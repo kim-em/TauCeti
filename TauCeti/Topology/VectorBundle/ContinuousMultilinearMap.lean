@@ -8,51 +8,58 @@ module
 public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 public import Mathlib.Topology.VectorBundle.Basic
 public import TauCeti.Topology.Algebra.Module.Multilinear.Symmetrize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector bundle of continuous multilinear maps
 
-Let `E₁` and `E₂` be topological vector bundles over the same base `B`, with model fibres the
-normed spaces `F₁` and `F₂`, and let `ι` be a finite index type. This file constructs the
-topological vector bundle whose fibre over `x` is the space
-`ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ E₁ x) (E₂ x)` of continuous multilinear maps
-`E₁ x × ⋯ × E₁ x → E₂ x`, with model fibre `ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂`.
+Let $`E_1` and $`E_2` be topological vector bundles over the same base $`B`, with model fibres the
+normed spaces $`F_1` and $`F_2`, and let $`\iota` be a finite index type. This file constructs the
+topological vector bundle whose fibre over $`x` is the space
+$`\operatorname{ContinuousMultilinearMap}(\Bbbk, (\iota \to E_1 x), E_2 x)` of continuous
+multilinear maps $`E_1 x \times \cdots \times E_1 x \to E_2 x`, with model fibre
+$`\operatorname{ContinuousMultilinearMap}(\Bbbk, (\iota \to F_1), F_2)`.
 
-For a finite-rank bundle `E₁` this is the bundle `(E₁*)^{⊗ι} ⊗ E₂`. For the tangent bundle `E₁`
-of a manifold, its sections are the `E₂`-valued covariant tensor fields of rank `card ι`; the
-iterated covariant derivatives `∇ʲσ` of a section `σ` of `E₂` are sections of this bundle with
-`ι = Fin j`, which is how they enter the expansion of a differential operator of order `m` as
-`Σ_{j ≤ m} Aⱼ (∇ʲσ)`.
+For a finite-rank bundle $`E_1` this is the bundle $`(E_1^*)^{\otimes\iota} \otimes E_2`. For the
+tangent bundle $`E_1` of a manifold, its sections are the $`E_2`-valued covariant tensor fields of
+rank $`\operatorname{card} \iota`; the iterated covariant derivatives $`\nabla^j \sigma` of a
+section $`\sigma` of $`E_2` are sections of this bundle with {forward_lean}`ι = Fin j`, which is how
+they enter the expansion of a differential operator of order $`m` as
+$`\sum_{j \le m} A_j(\nabla^j \sigma)`.
 
-The fibre `ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ E₁ x) (E₂ x)` carries the topology of uniform
-convergence on bounded sets, `ContinuousMultilinearMap.instTopologicalSpace`; the bundle
-structure makes each of its trivializations a homeomorphism onto the normed model fibre.
+The fibre $`\operatorname{ContinuousMultilinearMap}(\Bbbk, (\iota \to E_1 x), E_2 x)` carries the
+topology of uniform convergence on bounded sets,
+{name}`ContinuousMultilinearMap.instTopologicalSpace`; the bundle structure makes each of its
+trivializations a homeomorphism onto the normed model fibre.
 
 ## Main definitions
 
-* `ContinuousMultilinearMap.inCoordinates`: a fibrewise multilinear map read in the
+* {forward}`ContinuousMultilinearMap.inCoordinates`: a fibrewise multilinear map read in the
   trivializations at two base points.
-* `Bundle.Pretrivialization.continuousMultilinearMap`,
-  `Bundle.Trivialization.continuousMultilinearMap`: the (pre)trivialization induced by
-  trivializations of `E₁` and `E₂`.
-* `Bundle.ContinuousMultilinearMap.vectorPrebundle`: the vector prebundle collecting them, and the
-  instances `TopologicalSpace`, `FiberBundle` and `VectorBundle` it induces.
+* {forward}`Bundle.Pretrivialization.continuousMultilinearMap`,
+  {forward}`Bundle.Trivialization.continuousMultilinearMap`: the (pre)trivialization induced by
+  trivializations of $`E_1` and $`E_2`.
+* {forward}`Bundle.ContinuousMultilinearMap.vectorPrebundle`: the vector prebundle collecting them,
+  and the instances {name}`TopologicalSpace`, {name}`FiberBundle` and {name}`VectorBundle` it
+  induces.
 
 ## Main results
 
-* `TauCeti.continuousAt_continuousMultilinearMap_bundle`,
-  `TauCeti.continuousWithinAt_continuousMultilinearMap_bundle`: a map into the total space is
-  continuous exactly when its projection and its fibre component read in coordinates are.
+* {forward}`TauCeti.continuousAt_continuousMultilinearMap_bundle`,
+  {forward}`TauCeti.continuousWithinAt_continuousMultilinearMap_bundle`: a map into the total space
+  is continuous exactly when its projection and its fibre component read in coordinates are.
 
 ## Implementation notes
 
-The construction follows the topological vector bundle of continuous alternating maps of
-Yury Kudryashov, Heather Macbeth and Floris van Doorn in Mathlib
-(`Mathlib.Topology.VectorBundle.ContinuousAlternatingMap`), itself modelled on Heather Macbeth
-and Floris van Doorn's bundle of continuous linear maps (`Mathlib.Topology.VectorBundle.Hom`). As
-there, the definitions are exposed: the formulas for the trivializations, their inverses and
-coordinate changes hold by definition, and the topology and smooth structure of the bundle are
-read off the vector prebundle.
+The construction follows the topological vector bundle of continuous alternating maps of Yury
+Kudryashov, Heather Macbeth and Floris van Doorn in Mathlib
+({module -checked}`Mathlib.Topology.VectorBundle.ContinuousAlternatingMap`), itself modelled on
+Heather Macbeth and Floris van Doorn's bundle of continuous linear maps
+({module -checked}`Mathlib.Topology.VectorBundle.Hom`). As there, the definitions are exposed: the
+formulas for the trivializations, their inverses and coordinate changes hold by definition, and the
+topology and smooth structure of the bundle are read off the vector prebundle.
 -/
 
 @[expose] public section
@@ -80,16 +87,18 @@ variable {B₂ : Type*} (F₂ : Type*) [NormedAddCommGroup F₂] [NormedSpace �
   [TopologicalSpace B₂] [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
-/-- A continuous multilinear map `ϕ : E₁ x × ⋯ × E₁ x → E₂ y` between fibres of two vector
-bundles, read in the trivialization of `E₁` at `x₀` and the trivialization of `E₂` at `y₀`: it is
-`ϕ` precomposed in each variable with the inverse of the first and postcomposed with the second.
+/-- A continuous multilinear map $`\phi : E_1(x) \times \cdots \times E_1(x) \to E_2(y)` between
+fibres of two vector bundles, read in the trivialization of {lean}`E₁` at {lean}`x₀` and the
+trivialization of {lean}`E₂` at {lean}`y₀`: it is {lean}`ϕ` precomposed in each variable with the
+inverse of the first and postcomposed with the second.
 
-It uses `Bundle.Trivialization.symmL` and `Bundle.Trivialization.continuousLinearMapAt`, which
-are defined everywhere, so `ContinuousMultilinearMap.inCoordinates` makes sense even when `x`
-and `y` lie outside the base sets; inside them it is a conjugation by continuous linear
-equivalences (`ContinuousMultilinearMap.inCoordinates_eq`). It is the fibre component of the
-trivialization at `x₀` of the bundle of continuous multilinear maps when `x₀ = y₀` and `x = y`
-(`FiberBundle.trivializationAt_continuousMultilinearMap_apply`). -/
+It uses {name}`Bundle.Trivialization.symmL` and {name}`Bundle.Trivialization.continuousLinearMapAt`,
+which are defined everywhere, so {name}`ContinuousMultilinearMap.inCoordinates` makes sense even
+when {lean}`x` and {lean}`y` lie outside the base sets; inside them it is a conjugation by
+continuous linear equivalences ({forward}`ContinuousMultilinearMap.inCoordinates_eq`). It is the
+fibre component of the trivialization at {lean}`x₀` of the bundle of continuous multilinear maps
+when $`x_0 = y_0` and $`x = y`
+({forward}`FiberBundle.trivializationAt_continuousMultilinearMap_apply`). -/
 def inCoordinates (x₀ x : B₁) (y₀ y : B₂)
     (ϕ : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ E₁ x) (E₂ y)) :
     ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂ :=
@@ -103,8 +112,8 @@ theorem inCoordinates_apply (x₀ x : B₁) (y₀ y : B₂)
         (ϕ fun i ↦ (trivializationAt F₁ E₁ x₀).symmL 𝕜 x (v i)) :=
   rfl
 
-/-- Inside the base sets, `ContinuousMultilinearMap.inCoordinates` is the conjugation of `ϕ` by
-the continuous linear equivalences of the two trivializations. -/
+/-- Inside the base sets, {name}`ContinuousMultilinearMap.inCoordinates` is the conjugation of
+{lean}`ϕ` by the continuous linear equivalences of the two trivializations. -/
 theorem inCoordinates_eq {x₀ x : B₁} {y₀ y : B₂}
     {ϕ : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ E₁ x) (E₂ y)}
     (hx : x ∈ (trivializationAt F₁ E₁ x₀).baseSet)
@@ -116,9 +125,9 @@ theorem inCoordinates_eq {x₀ x : B₁} {y₀ y : B₂}
   ext
   simp [inCoordinates, *]
 
-/-- Rewrite `ContinuousMultilinearMap.inCoordinates` using a continuous linear equivalence in the
-target, assuming only that the point belongs to the base set in the target. This is the form
-that is useful when `ι` is empty, so that the source plays no role. -/
+/-- Rewrite {name}`ContinuousMultilinearMap.inCoordinates` using a continuous linear equivalence in
+the target, assuming only that the point belongs to the base set in the target. This is the form
+that is useful when {lean}`ι` is empty, so that the source plays no role. -/
 theorem inCoordinates_eq_of_mem_baseSet₂ {x₀ x : B₁} {y₀ y : B₂}
     {ϕ : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ E₁ x) (E₂ y)}
     (hy : y ∈ (trivializationAt F₂ E₂ y₀).baseSet) :
@@ -129,8 +138,9 @@ theorem inCoordinates_eq_of_mem_baseSet₂ {x₀ x : B₁} {y₀ y : B₂}
   ext
   simp [inCoordinates, *]
 
-/-- Changing the trivialization of the target bundle from the one at `y₁` to the one at `y₀`
-postcomposes `ContinuousMultilinearMap.inCoordinates` with the coordinate change between them. -/
+/-- Changing the trivialization of the target bundle from the one at {lean}`y₁` to the one at
+{lean}`y₀` postcomposes {name}`ContinuousMultilinearMap.inCoordinates` with the coordinate change
+between them. -/
 theorem coordChangeL_comp_inCoordinates {x₀ x : B₁} {y₀ y₁ y : B₂}
     (ϕ : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ E₁ x) (E₂ y))
     (hy₁ : y ∈ (trivializationAt F₂ E₂ y₁).baseSet)
@@ -174,11 +184,12 @@ variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] {E₂ 
   [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)]
 
 variable (𝕜 ι) in
-/-- For trivializations `e₁, e₁'` of `E₁` and `e₂, e₂'` of `E₂`, the coordinate change at `b`
-between the induced pretrivializations `Pretrivialization.continuousMultilinearMap 𝕜 ι e₁ e₂` and
-`Pretrivialization.continuousMultilinearMap 𝕜 ι e₁' e₂'` of the bundle of continuous multilinear
-maps: it precomposes each variable with the coordinate change from `e₁'` to `e₁` and
-postcomposes with the coordinate change from `e₂` to `e₂'`. -/
+/-- For trivializations $`e_1, e_1'` of {lean}`E₁` and $`e_2, e_2'` of {lean}`E₂`, the coordinate
+change at {lean}`b` between the induced pretrivializations
+{name}`Pretrivialization.continuousMultilinearMap` of $`e_1, e_2` and of $`e_1', e_2'` (over
+{lean}`𝕜` and {lean}`ι`) of the bundle of continuous multilinear maps: it precomposes each
+variable with the coordinate change from {lean}`e₁'` to {lean}`e₁` and postcomposes
+with the coordinate change from {lean}`e₂` to {lean}`e₂'`. -/
 def continuousMultilinearMapCoordChange (e₁ e₁' : Trivialization F₁ (π F₁ E₁))
     (e₂ e₂' : Trivialization F₂ (π F₂ E₂))
     [e₁.IsLinear 𝕜] [e₁'.IsLinear 𝕜] [e₂.IsLinear 𝕜] [e₂'.IsLinear 𝕜] (b : B) :
@@ -202,9 +213,9 @@ variable [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
 variable {e₁ e₁' : Trivialization F₁ (π F₁ E₁)} {e₂ e₂' : Trivialization F₂ (π F₂ E₂)}
 
 /-- The coordinate changes of the bundle of continuous multilinear maps are continuous on the
-intersection of the base sets: in each slot they are given by the coordinate changes of `E₁` and
-`E₂`, and `ContinuousMultilinearMap.compContinuousLinearMapL` depends multilinearly, hence
-continuously, on the maps it precomposes with. -/
+intersection of the base sets: in each slot they are given by the coordinate changes of {lean}`E₁`
+and {lean}`E₂`, and {name}`ContinuousMultilinearMap.compContinuousLinearMapL` depends multilinearly,
+hence continuously, on the maps it precomposes with. -/
 theorem continuousOn_continuousMultilinearMapCoordChange [Finite ι]
     [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂]
     [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁'] [MemTrivializationAtlas e₂]
@@ -226,10 +237,10 @@ theorem continuousOn_continuousMultilinearMapCoordChange [Finite ι]
 variable [e₁.IsLinear 𝕜] [e₁'.IsLinear 𝕜] [e₂.IsLinear 𝕜] [e₂'.IsLinear 𝕜]
 
 variable (𝕜 ι e₁ e₂) in
-/-- Given trivializations `e₁`, `e₂` of the vector bundles `E₁`, `E₂`, the induced
-pretrivialization of the bundle of continuous multilinear maps from `E₁` to `E₂`, over
-`e₁.baseSet ∩ e₂.baseSet`. It becomes a trivialization once the total space carries the topology
-of `Bundle.ContinuousMultilinearMap.vectorPrebundle`. -/
+/-- Given trivializations {lean}`e₁`, {lean}`e₂` of the vector bundles {lean}`E₁`, {lean}`E₂`, the
+induced pretrivialization of the bundle of continuous multilinear maps from {lean}`E₁` to
+{lean}`E₂`, over {lean}`e₁.baseSet ∩ e₂.baseSet`. It becomes a trivialization once the total space
+carries the topology of {forward}`Bundle.ContinuousMultilinearMap.vectorPrebundle`. -/
 def continuousMultilinearMap :
     Pretrivialization (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
       (π (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
@@ -328,9 +339,10 @@ variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E�
 
 variable (𝕜 ι F₁ E₁ F₂ E₂) in
 /-- The continuous multilinear maps between two topological vector bundles form a
-`VectorPrebundle`: its pretrivializations are those induced by pairs of trivializations in the
-atlases of `E₁` and `E₂`. This is the auxiliary construction behind the topology and the
-`FiberBundle` and `VectorBundle` instances on the bundle of continuous multilinear maps. -/
+{name}`VectorPrebundle`: its pretrivializations are those induced by pairs of trivializations in the
+atlases of {lean}`E₁` and {lean}`E₂`. This is the auxiliary construction behind the topology and the
+{name}`FiberBundle` and {name}`VectorBundle` instances on the bundle of continuous multilinear maps.
+-/
 def vectorPrebundle :
     VectorPrebundle 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
       (fun x ↦ ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ E₁ x) (E₂ x)) where
@@ -412,9 +424,9 @@ variable {e₁ : Trivialization F₁ (π F₁ E₁)} {e₂ : Trivialization F₂
 variable [he₁ : MemTrivializationAtlas e₁] [he₂ : MemTrivializationAtlas e₂]
 
 variable (𝕜 ι e₁ e₂) in
-/-- Given trivializations `e₁`, `e₂` in the atlases of the vector bundles `E₁`, `E₂`, the induced
-trivialization of the bundle of continuous multilinear maps from `E₁` to `E₂`, with base set
-`e₁.baseSet ∩ e₂.baseSet`. -/
+/-- Given trivializations {lean}`e₁`, {lean}`e₂` in the atlases of the vector bundles {lean}`E₁`,
+{lean}`E₂`, the induced trivialization of the bundle of continuous multilinear maps from {lean}`E₁`
+to {lean}`E₂`, with base set {lean}`e₁.baseSet ∩ e₂.baseSet`. -/
 def continuousMultilinearMap :
     Trivialization (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
       (π (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
@@ -445,7 +457,7 @@ theorem continuousMultilinearMap_apply
 end Bundle.Trivialization
 
 /-!
-### `trivializationAt` for the bundle of continuous multilinear maps
+### {name}`trivializationAt` for the bundle of continuous multilinear maps
 -/
 
 namespace FiberBundle

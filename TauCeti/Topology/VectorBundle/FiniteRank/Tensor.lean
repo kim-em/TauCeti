@@ -8,38 +8,47 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Pullback
 public import TauCeti.Topology.VectorBundle.TensorProduct.Operations
 public import TauCeti.Analysis.Normed.Operator.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of finite-rank bundle cores
 
-The tensor product of two point-indexed cores of ranks `a` and `b` has rank `a * b`, the
-intersections of the two charts at each point, and the Kronecker products of the two
-transition maps as its transitions (`ContinuousLinearMap.kronecker`, with coordinate pair
-`(i, j)` at index `finProdFinEquiv (i, j)`). The mixed-product law for Kronecker products is
-exactly the cocycle condition, so this is again a Mathlib `VectorBundleCore`.
+The tensor product of two point-indexed cores of ranks $`a` and $`b` has rank $`a \cdot b`, the
+intersections of the two charts at each point, and the Kronecker products of the two transition maps
+as its transitions ({name}`ContinuousLinearMap.kronecker`, with coordinate pair $`(i, j)` at index
+{forward_lean}`finProdFinEquiv (i, j)`). The mixed-product law for Kronecker products is exactly the
+cocycle condition, so this is again a Mathlib {name}`VectorBundleCore`.
 
-Two bundle morphisms have the Kronecker product of their chart operators as tensor product,
-a continuous fibrewise linear map whose fibre maps are the Kronecker products of the fibre maps
-(`FiniteRankBundleCore.fiberMap_tensorHom`). The construction is a bifunctor: it preserves
-identities and composition, is additive in each variable, preserves isomorphisms, and commutes
-strictly with pullback along continuous maps of bases (`pullback_tensor`,
-`pullbackMap_tensorHom`). The base is arbitrary, and the scalar field need not be complete.
+Two bundle morphisms have the Kronecker product of their chart operators as tensor product, a
+continuous fibrewise linear map whose fibre maps are the Kronecker products of the fibre maps
+({forward (full := TauCeti.FiniteRankBundleCore.fiberMap_tensorHom)}`FiniteRankBundleCore.fiberMap_tensorHom`).
+The construction is a bifunctor: it preserves identities and composition, is additive in each
+variable, preserves isomorphisms, and commutes strictly with pullback along continuous maps of bases
+({forward (full := TauCeti.FiniteRankBundleCore.pullback_tensor)}`pullback_tensor`,
+{forward (full := TauCeti.FiniteRankBundleCore.pullbackMap_tensorHom)}`pullbackMap_tensorHom`). The
+base is arbitrary, and the scalar field need not be complete.
 
-The fibre of `tensor A D` at `x` is the tensor product of the fibres of `A` and `D`
-(`FiniteRankBundleCore.tensorFiberEquiv`, reading the coordinate at `finProdFinEquiv (i, j)` as
-the coefficient of `Pi.single i 1 ⊗ₜ Pi.single j 1`). Over a complete scalar field this
-identification is a homeomorphism of total spaces with the tensor-product bundle
-`fun x ↦ A.core.Fiber x ⊗[𝕜] D.core.Fiber x` of
-`TauCeti.Topology.VectorBundle.TensorProduct.Basic`
-(`FiniteRankBundleCore.tensorTotalSpaceHomeomorph`): in the charts induced by the charts of `A`
-and `D` it is a fixed linear isomorphism of model fibres
-(`FiniteRankBundleCore.tensorFiberEquiv_inCoordinates`), because Kronecker products of
-transitions are `TensorProduct.map` of the transitions in these coordinates. It carries
-`tensorHom f g` to the fibrewise tensor product `TauCeti.bundleTensorMap` of the fibre maps
-(`FiniteRankBundleCore.tensorTotalSpaceHomeomorph_naturality`).
+The fibre of $`\operatorname{tensor}(A, D)` at $`x` is the tensor product of the fibres of $`A` and
+$`D`
+({forward (full := TauCeti.FiniteRankBundleCore.tensorFiberEquiv)}`FiniteRankBundleCore.tensorFiberEquiv`,
+reading the coordinate at {forward_lean}`finProdFinEquiv (i, j)` as the coefficient of
+$`e_i \otimes e_j`, with $`e_i` and $`e_j` the {name}`Pi.single` basis vectors). Over a complete
+scalar field this identification is a homeomorphism of total spaces with the tensor-product bundle
+$`x \mapsto \operatorname{Fiber}_A(x) \otimes_{\Bbbk} \operatorname{Fiber}_D(x)` of
+{module}`TauCeti.Topology.VectorBundle.TensorProduct.Basic`
+({forward (full := TauCeti.FiniteRankBundleCore.tensorTotalSpaceHomeomorph)}`FiniteRankBundleCore.tensorTotalSpaceHomeomorph`):
+in the charts induced by the charts of $`A` and $`D` it is a fixed linear isomorphism of model
+fibres
+({forward (full := TauCeti.FiniteRankBundleCore.tensorFiberEquiv_inCoordinates)}`FiniteRankBundleCore.tensorFiberEquiv_inCoordinates`),
+because Kronecker products of transitions are {name}`TensorProduct.map` of the transitions in these
+coordinates. It carries {forward (full := TauCeti.FiniteRankBundleCore.tensorHom)}`tensorHom` of
+$`f` and $`g` to the fibrewise tensor product {name}`TauCeti.bundleTensorMap` of the fibre maps
+({forward (full := TauCeti.FiniteRankBundleCore.tensorTotalSpaceHomeomorph_naturality)}`FiniteRankBundleCore.tensorTotalSpaceHomeomorph_naturality`).
 
 The construction uses Mathlib's coordinate cores and the coordinate morphisms
-`VectorBundleCore.CoordinateHom`.
+{name}`VectorBundleCore.CoordinateHom`.
 -/
 
 public section
@@ -231,7 +240,7 @@ variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 end Pullback
 
-/-! ### Identification with the tensor-product bundle -/
+/-! ## Identification with the tensor-product bundle -/
 
 section TensorProductBundle
 
@@ -243,9 +252,10 @@ variable (A D : FiniteRankBundleCore 𝕜 B)
 local instance (x : B) : IsModuleTopology 𝕜 ((tensor A D).core.Fiber x) :=
   inferInstanceAs (IsModuleTopology 𝕜 (Fin (A.rank * D.rank) → 𝕜))
 
-/-- The fibre of the tensor core `tensor A D` at `x` is the tensor product of the fibres of `A`
-and `D`: the coordinate at `finProdFinEquiv (i, j)` is the coefficient of
-`Pi.single i 1 ⊗ₜ Pi.single j 1` (`TauCeti.piTensorEquiv`). -/
+/-- The fibre of the tensor core {lean}`tensor A D` at {lean}`x` is the tensor product of the fibres
+of {lean}`A` and {lean}`D`: the coordinate at {forward_lean}`finProdFinEquiv (i, j)` is the
+coefficient of $`e_i \otimes e_j`, with $`e_i` and $`e_j` the {name}`Pi.single` basis vectors
+({name}`TauCeti.piTensorEquiv`). -/
 noncomputable def tensorFiberEquiv (x : B) :
     (tensor A D).core.Fiber x ≃L[𝕜] A.core.Fiber x ⊗[𝕜] D.core.Fiber x :=
   LinearEquiv.toContinuousLinearEquivOfIsModuleTopology
@@ -262,7 +272,7 @@ theorem tensorFiberEquiv_symm_apply (x : B) (u : A.core.Fiber x ⊗[𝕜] D.core
   (ContinuousLinearEquiv.symm_apply_eq _).2 ((tensorFiberEquiv_apply A D x _).trans
     ((piTensorEquiv 𝕜 A.rank D.rank).symm_apply_apply u)).symm
 
-/-- The coordinate of a pure tensor at `finProdFinEquiv (i, j)` is the product of the
+/-- The coordinate of a pure tensor at {lean}`finProdFinEquiv (i, j)` is the product of the
 coordinates of its factors. -/
 @[simp] theorem tensorFiberEquiv_symm_tmul_apply (x : B) (u : A.core.Fiber x)
     (w : D.core.Fiber x) (i : Fin A.rank) (j : Fin D.rank) :
@@ -270,16 +280,16 @@ coordinates of its factors. -/
   (congrFun (tensorFiberEquiv_symm_apply A D x (u ⊗ₜ w)) _).trans
     (piTensorEquiv_tmul_apply u w i j)
 
-/-- A coordinate vector supported at `finProdFinEquiv (i, j)` is a pure tensor of coordinate
+/-- A coordinate vector supported at {lean}`finProdFinEquiv (i, j)` is a pure tensor of coordinate
 vectors. -/
 @[simp] theorem tensorFiberEquiv_single (x : B) (i : Fin A.rank) (j : Fin D.rank) (r : 𝕜) :
     tensorFiberEquiv A D x (Pi.single (finProdFinEquiv (i, j)) r) =
       (Pi.single i r : A.core.Fiber x) ⊗ₜ (Pi.single j 1 : D.core.Fiber x) :=
   (tensorFiberEquiv_apply A D x _).trans (piTensorEquiv_symm_single i j r)
 
-/-- In the charts at `a` containing `x`, reading `tensorFiberEquiv A D x v` through
-`TensorProduct.inCoordinates` recovers the coordinates of `v` in `(tensor A D).core.localTriv a`,
-read as a tensor. -/
+/-- In the charts at {lean}`a` containing {lean}`x`, reading {lean}`tensorFiberEquiv A D x v`
+through {name}`TensorProduct.inCoordinates` recovers the coordinates of {lean}`v` in
+{lean}`(tensor A D).core.localTriv a`, read as a tensor. -/
 theorem tensorFiberEquiv_inCoordinates (a x : B)
     (hxA : x ∈ A.core.baseSet a) (hxD : x ∈ D.core.baseSet a)
     (v : (tensor A D).core.Fiber x) :
@@ -298,9 +308,9 @@ theorem tensorFiberEquiv_inCoordinates (a x : B)
     (v : Fin (A.rank * D.rank) → 𝕜)).symm).trans ?_
   exact (ProjectiveTensor.linearEquiv_symm_apply _).symm.trans (LinearMap.comp_apply _ _ _).symm
 
-/-- Near any point `p` of the total space of the tensor core, `tensorFiberEquiv` read through
-`TensorProduct.inCoordinates` at `p.proj` is a fixed linear map applied to the coordinates in
-`(tensor A D).core.localTriv p.proj`. -/
+/-- Near any point {lean}`p` of the total space of the tensor core, {name}`tensorFiberEquiv` read
+through {name}`TensorProduct.inCoordinates` at {lean}`p.proj` is a fixed linear map applied to the
+coordinates in {lean}`(tensor A D).core.localTriv p.proj`. -/
 theorem tensorFiberEquiv_inCoordinates_eventuallyEq (p : (tensor A D).core.TotalSpace) :
     (fun q : (tensor A D).core.TotalSpace ↦
       TensorProduct.inCoordinates (Fin A.rank → 𝕜) A.core.Fiber (Fin D.rank → 𝕜) D.core.Fiber
@@ -332,9 +342,9 @@ theorem continuous_tensorFiberEquiv :
     (piTensorEquiv 𝕜 A.rank D.rank).symm.toLinearMap).continuous_of_finiteDimensional
   exact (hL.continuousAt.comp hc).congr (tensorFiberEquiv_inCoordinates_eventuallyEq A D p).symm
 
-/-- The total space of the tensor core `tensor A D` is homeomorphic, over the identity of the
-base, to the tensor-product bundle `fun x ↦ A.core.Fiber x ⊗[𝕜] D.core.Fiber x`, by
-`tensorFiberEquiv` on every fibre. -/
+/-- The total space of the tensor core {lean}`tensor A D` is homeomorphic, over the identity of the
+base, to the tensor-product bundle {lean}`fun x ↦ A.core.Fiber x ⊗[𝕜] D.core.Fiber x`, by
+{name}`tensorFiberEquiv` on every fibre. -/
 noncomputable def tensorTotalSpaceHomeomorph :
     (tensor A D).core.TotalSpace ≃ₜ
       TotalSpace (ProjectiveTensor 𝕜 (Fin A.rank → 𝕜) (Fin D.rank → 𝕜))
@@ -362,8 +372,8 @@ variable {A A' D D' : FiniteRankBundleCore 𝕜 B}
   [∀ x, TopologicalSpace (A'.core.Fiber x ⊗[𝕜] D'.core.Fiber x)]
   [∀ x, IsModuleTopology 𝕜 (A'.core.Fiber x ⊗[𝕜] D'.core.Fiber x)]
 
-/-- Under `tensorFiberEquiv`, the tensor product `tensorHom f g` of bundle maps acts as the
-fibrewise tensor product `TauCeti.bundleTensorMap` of their fibre maps. -/
+/-- Under {name}`tensorFiberEquiv`, the tensor product {lean}`tensorHom f g` of bundle maps acts as
+the fibrewise tensor product {name}`TauCeti.bundleTensorMap` of their fibre maps. -/
 theorem tensorFiberEquiv_fiberMap_tensorHom (f : A ⟶ A') (g : D ⟶ D') (x : B)
     (v : (tensor A D).core.Fiber x) :
     tensorFiberEquiv A' D' x ((tensorHom f g).fiberMap x v) =
@@ -381,8 +391,9 @@ theorem tensorFiberEquiv_fiberMap_tensorHom (f : A ⟶ A') (g : D ⟶ D') (x : B
       (E₂ := D.core.Fiber) (E₂' := D'.core.Fiber) f.fiberMap g.fiberMap x u w).symm
   | add s t hs ht => rw [map_add, hs, ht]; exact (map_add _ s t).symm
 
-/-- `tensorTotalSpaceHomeomorph` intertwines `tensorHom f g` on the tensor core with the fibrewise
-tensor product `TauCeti.bundleTensorMap` of the fibre maps on the tensor-product bundle. -/
+/-- {name}`tensorTotalSpaceHomeomorph` intertwines {lean}`tensorHom f g` on the tensor core with the
+fibrewise tensor product {name}`TauCeti.bundleTensorMap` of the fibre maps on the tensor-product
+bundle. -/
 theorem tensorTotalSpaceHomeomorph_naturality [CompleteSpace 𝕜] (f : A ⟶ A') (g : D ⟶ D')
     (p : (tensor A D).core.TotalSpace) :
     tensorTotalSpaceHomeomorph A' D' ((tensorHom f g).totalSpaceMap p) =

@@ -11,28 +11,35 @@ import TauCeti.Topology.Constructions.SumProd
 
 import TauCeti.Topology.FiberBundle.Sigma
 import TauCeti.Topology.LocallyConstant.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small variable-rank vector-bundle atlases
 
-`TauCeti.FiniteRankAtlas` assembles point-indexed Mathlib vector-bundle cores on the
-clopen strata of a locally constant natural-number rank. Its data use only the base
-universe (and the scalar universe), not the universe of any original bundle's fibres.
-There is no bounded-rank or finite-cover hypothesis. `FiniteRankAtlas.stratumCore`
-packages each clopen rank stratum's coordinate core as a `TauCeti.FiniteRankBundleCore`.
+{forward}`TauCeti.FiniteRankAtlas` assembles point-indexed Mathlib vector-bundle cores on the clopen
+strata of a locally constant natural-number rank. Its data use only the base universe (and the
+scalar universe), not the universe of any original bundle's fibres. There is no bounded-rank or
+finite-cover hypothesis.
+{forward (full := TauCeti.FiniteRankAtlas.stratumCore)}`FiniteRankAtlas.stratumCore` packages each
+clopen rank stratum's coordinate core as a {name}`TauCeti.FiniteRankBundleCore`.
 
-The reconstructed total space is a native `Bundle.TotalSpace`, with the topology of the
+The reconstructed total space is a native {name}`Bundle.TotalSpace`, with the topology of the
 disjoint union of the core total spaces. Each core total space embeds openly, with image
 exactly its rank stratum. Thus its existing Mathlib vector-bundle topology is retained,
 rather than replaced by the product topology on coordinates.
 
-`FiniteRankAtlas.chartBaseSet` exposes the open domain in `X` of the preferred stratum chart
-at each base point. `FiniteRankAtlas.ofBundles` takes actual vector bundles on the rank strata,
-in any fibre universe. `FiniteRankAtlas.reconstructionHomeomorph` compares the reconstruction
-with their disjoint union, using `TauCeti.pointIndexedCoreHomeomorph` on each stratum. Its
-forward and inverse formulas retain the continuous linear fibre identifications.
-Over a point, `FiniteRankAtlas.fiberHomeomorphTotalSpace` identifies the only fibre with the
-reconstructed total space.
+{forward (full := TauCeti.FiniteRankAtlas.chartBaseSet)}`FiniteRankAtlas.chartBaseSet` exposes the
+open domain in $`X` of the preferred stratum chart at each base point.
+{forward (full := TauCeti.FiniteRankAtlas.ofBundles)}`FiniteRankAtlas.ofBundles` takes actual vector
+bundles on the rank strata, in any fibre universe.
+{forward (full := TauCeti.FiniteRankAtlas.reconstructionHomeomorph)}`FiniteRankAtlas.reconstructionHomeomorph`
+compares the reconstruction with their disjoint union, using
+{name}`TauCeti.pointIndexedCoreHomeomorph` on each stratum. Its forward and inverse formulas retain
+the continuous linear fibre identifications. Over a point,
+{forward (full := TauCeti.FiniteRankAtlas.fiberHomeomorphTotalSpace)}`FiniteRankAtlas.fiberHomeomorphTotalSpace`
+identifies the only fibre with the reconstructed total space.
 -/
 
 public section
@@ -64,8 +71,8 @@ variable {𝕜 X} (A : FiniteRankAtlas 𝕜 X)
 This is an abbreviation so the standard topological-module instances are available. -/
 abbrev Fiber (x : X) := Fin (A.rank x) → 𝕜
 
-/-- Package the point-indexed coordinate core on the rank-`n` clopen stratum of `A` as a
-`FiniteRankBundleCore`. -/
+/-- Package the point-indexed coordinate core on the rank-{lean}`n` clopen stratum of {lean}`A` as a
+{name}`FiniteRankBundleCore`. -/
 -- Reduce the rank also during implicit-argument matching of coordinate-map simp lemmas.
 @[expose, implicit_reducible]
 def stratumCore (n : ℕ) : FiniteRankBundleCore 𝕜 {x : X // A.rank x = n} where
@@ -73,11 +80,11 @@ def stratumCore (n : ℕ) : FiniteRankBundleCore 𝕜 {x : X // A.rank x = n} wh
   core := A.charts n
   indexAt_eq := A.indexAt_eq n
 
-/-- Rank of `A.stratumCore n`. -/
+/-- Rank of {lean}`A.stratumCore n`. -/
 @[simp]
 theorem rank_stratumCore (n : ℕ) : (A.stratumCore n).rank = n := (rfl)
 
-/-- Underlying `VectorBundleCore` of `A.stratumCore n`. -/
+/-- Underlying {name}`VectorBundleCore` of {lean}`A.stratumCore n`. -/
 @[simp]
 theorem core_stratumCore (n : ℕ) : (A.stratumCore n).core = A.charts n := (rfl)
 
@@ -102,7 +109,7 @@ theorem isOpenMap_gluedProj : IsOpenMap A.gluedProj := by
     (A.charts n).isOpenMap_proj
 
 /-- Reindex the disjoint union as a native total space over the original base.
-The cast uses the stratum equation to identify its coordinate index with the rank at `x`. -/
+The cast uses the stratum equation to identify its coordinate index with the rank at $`x`. -/
 private def totalSpaceEquiv : A.GluedTotalSpace ≃ TotalSpace Unit A.Fiber where
   toFun p := ⟨p.2.proj.val, fun i => p.2.snd (Fin.cast p.2.proj.property i)⟩
   invFun p := ⟨A.rank p.proj, ⟨⟨p.proj, rfl⟩, p.snd⟩⟩
@@ -115,7 +122,7 @@ private def totalSpaceEquiv : A.GluedTotalSpace ≃ TotalSpace Unit A.Fiber wher
     rfl
 
 /-- The reconstructed topology is the disjoint-union topology of the native bundle
-cores, transported to the total space over `X`. -/
+cores, transported to the total space over {lean}`X`. -/
 instance : TopologicalSpace (TotalSpace Unit A.Fiber) :=
   TopologicalSpace.induced (fun p : TotalSpace Unit A.Fiber =>
     (⟨A.rank p.proj, ⟨⟨p.proj, rfl⟩, p.snd⟩⟩ : A.GluedTotalSpace)) inferInstance
@@ -145,7 +152,7 @@ theorem isOpenEmbedding_stratum (n : ℕ) :
     IsOpenEmbedding (fun p : (A.charts n).TotalSpace => A.totalSpaceHomeomorph ⟨n, p⟩) :=
   A.totalSpaceHomeomorph.isOpenEmbedding.comp IsOpenEmbedding.sigmaMk
 
-/-- The image of the `n`th core total space is exactly the rank-`n` part of the
+/-- The image of the {lean}`n`th core total space is exactly the rank-{lean}`n` part of the
 reconstructed total space. -/
 theorem range_stratum (n : ℕ) :
     Set.range (fun p : (A.charts n).TotalSpace => A.totalSpaceHomeomorph ⟨n, p⟩) =
@@ -214,8 +221,8 @@ end Continuity
 
 section ChartBaseSet
 
-/-- The open domain in `X` of the preferred chart of `A` centred at `z`, lying inside the clopen
-stratum `{x : X | A.rank x = A.rank z}`. -/
+/-- The open domain in {lean}`X` of the preferred chart of {lean}`A` centred at {lean}`z`, lying
+inside the clopen stratum {lean}`{x : X | A.rank x = A.rank z}`. -/
 def chartBaseSet (z : X) : Set X :=
   Subtype.val '' (A.charts (A.rank z)).baseSet ⟨z, rfl⟩
 
@@ -223,8 +230,8 @@ theorem chartBaseSet_def (z : X) :
     A.chartBaseSet z = Subtype.val '' (A.charts (A.rank z)).baseSet ⟨z, rfl⟩ := (rfl)
 
 variable {A} in
-/-- Membership in `A.chartBaseSet z` means matching rank with `z` and membership in the stratum
-chart at `z`. -/
+/-- Membership in {lean}`A.chartBaseSet z` means matching rank with {lean}`z` and membership in the
+stratum chart at {lean}`z`. -/
 theorem mem_chartBaseSet_iff {z x : X} :
     x ∈ A.chartBaseSet z ↔
       ∃ hx : A.rank x = A.rank z, ⟨x, hx⟩ ∈ (A.charts (A.rank z)).baseSet ⟨z, rfl⟩ := by
@@ -235,12 +242,12 @@ theorem mem_chartBaseSet_iff {z x : X} :
     exact ⟨⟨x, hx⟩, hmem, rfl⟩
 
 variable {A} in
-/-- Every point in the preferred chart centred at `z` has the same rank as `z`. -/
+/-- Every point in the preferred chart centred at {lean}`z` has the same rank as {lean}`z`. -/
 theorem rank_eq_of_mem_chartBaseSet {z x : X} (hx : x ∈ A.chartBaseSet z) :
     A.rank x = A.rank z :=
   (mem_chartBaseSet_iff.1 hx).1
 
-/-- Each preferred chart domain `A.chartBaseSet z` is open in the base `X`. -/
+/-- Each preferred chart domain {lean}`A.chartBaseSet z` is open in the base {lean}`X`. -/
 theorem isOpen_chartBaseSet (z : X) : IsOpen (A.chartBaseSet z) :=
   (A.rank.isLocallyConstant.isOpen_fiber (A.rank z)).isOpenEmbedding_subtypeVal.isOpenMap _
     ((A.charts (A.rank z)).isOpen_baseSet ⟨z, rfl⟩)
@@ -250,8 +257,8 @@ theorem isOpen_chartBaseSet (z : X) : IsOpen (A.chartBaseSet z) :=
   mem_chartBaseSet_iff.2
     ⟨rfl, by simpa only [A.indexAt_eq] using (A.charts (A.rank z)).mem_baseSet_at ⟨z, rfl⟩⟩
 
-/-- On the rank-`m` stratum, the domain of the chart at `z` is the preimage of `A.chartBaseSet z.1`
-under `Subtype.val`. -/
+/-- On the rank-{lean}`m` stratum, the domain of the chart at {lean}`z` is the preimage of
+{lean}`A.chartBaseSet z.1` under {name}`Subtype.val`. -/
 theorem baseSet_charts {m : ℕ} (z : {x : X // A.rank x = m}) :
     (A.charts m).baseSet z = Subtype.val ⁻¹' A.chartBaseSet z.val := by
   rcases z with ⟨z, rfl⟩
@@ -259,8 +266,8 @@ theorem baseSet_charts {m : ℕ} (z : {x : X // A.rank x = m}) :
   simp [mem_chartBaseSet_iff, hx]
 
 variable {A} in
-/-- A point of the rank-`m` stratum belongs to the stratum chart at `z` if and only if its
-underlying point in `X` belongs to `A.chartBaseSet z.1`. -/
+/-- A point of the rank-{lean}`m` stratum belongs to the stratum chart at {lean}`z` if and only if
+its underlying point in {lean}`X` belongs to {lean}`A.chartBaseSet z.1`. -/
 theorem mem_baseSet_charts_iff {m : ℕ} {z x : {x : X // A.rank x = m}} :
     x ∈ (A.charts m).baseSet z ↔ x.val ∈ A.chartBaseSet z.val := by
   rw [A.baseSet_charts z, Set.mem_preimage]
@@ -290,8 +297,8 @@ The original fibre universe does not appear in the resulting atlas type. -/
 @[simp] theorem charts_ofBundles (n : ℕ) :
     (ofBundles 𝕜 r E).charts n = pointIndexedCore 𝕜 (Fin n → 𝕜) (E n) := (rfl)
 
-/-- The preferred chart domain of `ofBundles 𝕜 r E` at `z` is the image in `X` of the preferred
-stratum trivialization domain at `z`. -/
+/-- The preferred chart domain of {lean}`ofBundles 𝕜 r E` at {lean}`z` is the image in {lean}`X` of
+the preferred stratum trivialization domain at {lean}`z`. -/
 @[simp] theorem chartBaseSet_ofBundles (z : X) :
     (ofBundles 𝕜 r E).chartBaseSet z =
       Subtype.val '' (trivializationAt (Fin (r z) → 𝕜) (E (r z)) ⟨z, rfl⟩).baseSet := by
@@ -305,7 +312,7 @@ private noncomputable def gluedReconstructionHomeomorph :
 
 /-- The reconstructed atlas is homeomorphic, over the base, to the disjoint union
 of the original bundles. The fibre maps are the preferred-chart continuous linear
-equivalences `pointIndexedCoreFiberEquiv`. -/
+equivalences {name}`pointIndexedCoreFiberEquiv`. -/
 noncomputable def reconstructionHomeomorph :
     TotalSpace Unit (ofBundles 𝕜 r E).Fiber ≃ₜ Σ n : ℕ, TotalSpace (Fin n → 𝕜) (E n) :=
   (ofBundles 𝕜 r E).totalSpaceHomeomorph.symm.trans (gluedReconstructionHomeomorph 𝕜 r E)

@@ -8,32 +8,36 @@ module
 public import TauCeti.Topology.Triangulable.Vertices
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Complement
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Stellar.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite punctures of compact triangulable spaces
 
-Every finite set of points of a compact triangulable space is the image of a set of vertices in
-some finite triangulation: subdivide stellarly at the open simplex containing each point and move
-the new vertex onto it inside that open simplex
-(`AbstractSimplicialComplex.exists_homeomorph_subset_range_vertex`). The points may lie anywhere,
-for instance on the boundary of a manifold with boundary, and no manifold structure is assumed.
+Every finite set of points of a compact triangulable space is the image of a set of vertices in some
+finite triangulation: subdivide stellarly at the open simplex containing each point and move the new
+vertex onto it inside that open simplex
+({name}`AbstractSimplicialComplex.exists_homeomorph_subset_range_vertex`). The points may lie
+anywhere, for instance on the boundary of a manifold with boundary, and no manifold structure is
+assumed.
 
 Consequently a compact triangulable space remains of finite CW type after deleting any finite set:
 in the new triangulation the complement is the realization minus a set of vertices, which has
-finite CW type by `AbstractSimplicialComplex.instFiniteCWTypeComplVertexImage`. This supplies
+finite CW type by {name}`AbstractSimplicialComplex.instFiniteCWTypeComplVertexImage`. This supplies
 finite CW models for punctured compact surfaces, for instance the base of a branched cover with
 its branch values removed, in Euler-characteristic calculations.
 
 ## Main results
 
-* `Set.Finite.exists_triangulation_vertex_image`: a finite subset of a compact triangulable space
-  is the image of a set of vertices of a finite triangulation.
-* `Set.Finite.finiteCWType_compl_of_isTriangulable`: the complement of a finite subset of a
+* {forward}`Set.Finite.exists_triangulation_vertex_image`: a finite subset of a compact triangulable
+  space is the image of a set of vertices of a finite triangulation.
+* {forward}`Set.Finite.finiteCWType_compl_of_isTriangulable`: the complement of a finite subset of a
   compact triangulable space has finite CW type.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapters 2 and 3
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapters 2 and 3
   (stellar subdivision, complements of subpolyhedra).
 -/
 
@@ -65,7 +69,7 @@ theorem exists_triangulation_vertex_image {S : Set X} (hS : S.Finite)
 
 /-- Deleting finitely many points from a compact triangulable space leaves a space of finite CW
 type. The removed points are arbitrary; they need not be vertices of any given triangulation
-of `X`. -/
+of {lean}`X`. -/
 theorem finiteCWType_compl_of_isTriangulable {S : Set X} (hS : S.Finite)
     (htri : IsTriangulable.{w} X) : FiniteCWType ↥Sᶜ := by
   classical

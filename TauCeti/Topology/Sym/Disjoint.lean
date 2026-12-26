@@ -8,31 +8,36 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import TauCeti.Data.Sym.Disjoint
 public import TauCeti.Topology.Sym.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint open embeddings into a symmetric power
 
 Given open embeddings with pairwise disjoint ranges, ordered tuples mapped pointwise through those
 embeddings embed openly as unordered tuples. In particular, given pairwise disjoint open
-neighbourhoods `U i` of `n` distinct points, their product is an open subspace of `Sym α n`;
-obtaining such neighbourhoods in a Hausdorff space is a separate step. The proof comes from
-`Sym.ofFn` being continuous and open together with `IsOpenEmbedding.piMap`.
+neighbourhoods $`U(i)` of $`n` distinct points, their product is an open subspace of
+$`\operatorname{Sym} \alpha n`; obtaining such neighbourhoods in a Hausdorff space is a separate
+step. The proof comes from {name}`Sym.ofFn` being continuous and open together with
+{name (full := Topology.IsOpenEmbedding.piMap)}`IsOpenEmbedding.piMap`.
 
 Splitting over the distinct points of a tuple, with the multiplicities as the degrees, is how the
 symmetric power of a surface is charted: a neighbourhood of a tuple with distinct points
-`z₁, …, z_k` of multiplicities `n₁, …, n_k` is a product of the symmetric powers `Sym^{n_j}` of
-disjoint coordinate discs, each of which is an open subspace of affine space by
-`Sym.isOpenEmbedding_coeffEquiv_comp_map`. This is how `Sym^g(Σ)` gets its complex structure,
-after Ozsváth--Szabó ([arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1). The
-coefficient homeomorphism
-is in `TauCeti/Analysis/Polynomial/SymmetricPower.lean`, while the charts and charted structure are
-in `TauCeti/Geometry/Manifold/SymmetricPower.lean`. Family-level concatenation along disjoint open
-sets, and the Hausdorff separation producing the family that a given tuple needs, are in
-`TauCeti/Topology/Sym/Family.lean`.
+$`z_1, \ldots, z_k` of multiplicities $`n_1, \ldots, n_k` is a product of the symmetric powers
+$`\operatorname{Sym}^{n_j}` of disjoint coordinate discs, each of which is an open subspace of
+affine space by
+{name (scope := "TauCeti.Analysis.Polynomial.SymmetricPower")}`Sym.isOpenEmbedding_coeffEquiv_comp_map`.
+This is how $`\operatorname{Sym}^g(\Sigma)` gets its complex structure, after Ozsváth--Szabó
+([arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1). The coefficient homeomorphism is
+in {module -checked}`TauCeti.Analysis.Polynomial.SymmetricPower`, while the charts and charted
+structure are in {module -checked}`TauCeti.Geometry.Manifold.SymmetricPower`. Family-level
+concatenation along disjoint open sets, and the Hausdorff separation producing the family that a
+given tuple needs, are in {module -checked}`TauCeti.Topology.Sym.Family`.
 
 ## Main declaration
 
-* `Sym.isOpenEmbedding_ofFn_map`: open embeddings with pairwise disjoint ranges induce an
+* {forward}`Sym.isOpenEmbedding_ofFn_map`: open embeddings with pairwise disjoint ranges induce an
   open embedding from their product into the symmetric power.
 -/
 
@@ -46,11 +51,11 @@ variable {α : Type*} [TopologicalSpace α] {n : ℕ}
 
 /-! ### Tuples mapped into pairwise disjoint open ranges -/
 
-/-- **Away from the diagonal the symmetric power is a product.** Open embeddings with pairwise
+/-- *Away from the diagonal the symmetric power is a product.* Open embeddings with pairwise
 disjoint ranges induce an open embedding from their product into the symmetric power. Applied to
-subtype inclusions, this says conditionally that given pairwise disjoint open neighbourhoods `U i`
-of `n` distinct points, their product is an open subspace of `Sym α n`; constructing such a family
-in a Hausdorff space is a separate step. -/
+subtype inclusions, this says conditionally that given pairwise disjoint open neighbourhoods $`U(i)`
+of {lean}`n` distinct points, their product is an open subspace of {lean}`Sym α n`; constructing
+such a family in a Hausdorff space is a separate step. -/
 theorem isOpenEmbedding_ofFn_map {X : Fin n → Type*} [∀ i, TopologicalSpace (X i)]
     (f : ∀ i, X i → α) (hf : ∀ i, IsOpenEmbedding (f i))
     (h : Pairwise (Function.onFun Disjoint fun i => Set.range (f i))) :

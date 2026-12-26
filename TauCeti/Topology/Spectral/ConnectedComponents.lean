@@ -12,46 +12,51 @@ public import Mathlib.Topology.Spectral.Basic
 public import TauCeti.Topology.ConnectedComponents
 import Mathlib.Topology.Separation.Regular
 import TauCeti.Topology.Spectral.PatchCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of spectral spaces
 
 In a compact Hausdorff space the connected component of a point is the intersection of its clopen
 neighbourhoods, and the space of connected components is Hausdorff, hence profinite (Mathlib's
-`connectedComponent_eq_iInter_isClopen` and `ConnectedComponents.t2`). A spectral space is
-compact but rarely Hausdorff; this file proves both statements for spectral spaces, and more
+{name}`connectedComponent_eq_iInter_isClopen` and {name}`ConnectedComponents.t2`). A spectral space
+is compact but rarely Hausdorff; this file proves both statements for spectral spaces, and more
 generally for compact quasi-separated spaces with a basis of compact open sets.
 
-So for a spectral space `X`, `ConnectedComponents X` is profinite: compactness and total
-disconnectedness are Mathlib's instances `Quotient.compactSpace` and
-`ConnectedComponents.totallyDisconnectedSpace`, and the Hausdorff property is the instance below.
-Its clopen subsets are those of `X`, by `ConnectedComponents.clopensEquiv`. This is the
-profiniteness of the component space used for spectral spaces in the theory of perfectoid
-spaces and diamonds, see the proof of [Sch17, Lemma 7.2].
+So for a spectral space $`X`, the space {name}`ConnectedComponents` of $`X` is profinite:
+compactness and total disconnectedness are Mathlib's instances {name}`Quotient.compactSpace` and
+{name}`ConnectedComponents.totallyDisconnectedSpace`, and the Hausdorff property is the instance
+below. Its clopen subsets are those of $`X`, by {name}`ConnectedComponents.clopensEquiv`. This is
+the profiniteness of the component space used for spectral spaces in the theory of perfectoid spaces
+and diamonds, see the proof of \[Sch17, Lemma 7.2\].
 
-The proofs follow Mathlib's proofs of `connectedComponent_eq_iInter_isClopen` and
-`ConnectedComponents.t2`, with the normality of a compact Hausdorff space replaced by separation by
-compact open sets: two disjoint closed subsets `a`, `b` of a compact space with a basis of compact
-opens have compact open neighbourhoods `u ⊇ a` missing `b` and `v ⊇ b` missing `a`, and
-quasi-separatedness makes `u ∩ v` compact. Quasi-separatedness cannot be dropped: doubling the limit
-point `0` of `{0} ∪ {1 / n | n ≥ 1}` gives a compact space with a basis of compact opens, in which
-the two copies of `0` are separate components but lie in the same clopen sets.
+The proofs follow Mathlib's proofs of {name}`connectedComponent_eq_iInter_isClopen` and
+{name}`ConnectedComponents.t2`, with the normality of a compact Hausdorff space replaced by
+separation by compact open sets: two disjoint closed subsets $`a`, $`b` of a compact space with a
+basis of compact opens have compact open neighbourhoods $`u \supseteq a` missing $`b` and
+$`v \supseteq b` missing $`a`, and quasi-separatedness makes $`u \cap v` compact.
+Quasi-separatedness cannot be dropped: doubling the limit point $`0` of
+{lean}`{0} ∪ {1 / n | n ≥ 1}` gives a compact space with a basis of compact opens, in which the two
+copies of $`0` are separate components but lie in the same clopen sets.
 
 ## Main results
 
-* `PrespectralSpace.connectedComponent_eq_iInter_isClopen`: in a compact quasi-separated space with
-  a basis of compact open sets, the connected component of a point is the intersection of its
-  clopen neighbourhoods.
-* `ConnectedComponents.t2Space_of_prespectralSpace`: the space of connected components of such a
-  space, for instance of a spectral space, is Hausdorff.
-* `TauCeti.spectralSpace_connectedComponents`, `ConnectedComponents.isSpectralMap_coe`: when `X` is
-  compact and `ConnectedComponents X` is Hausdorff (in particular, when `X` is spectral or compact
-  Hausdorff), `ConnectedComponents X` is spectral and the quotient projection
-  `ConnectedComponents.mk : X → ConnectedComponents X` is a spectral map.
+* {forward}`PrespectralSpace.connectedComponent_eq_iInter_isClopen`: in a compact quasi-separated
+  space with a basis of compact open sets, the connected component of a point is the intersection of
+  its clopen neighbourhoods.
+* {forward}`ConnectedComponents.t2Space_of_prespectralSpace`: the space of connected components of
+  such a space, for instance of a spectral space, is Hausdorff.
+* {forward}`TauCeti.spectralSpace_connectedComponents`,
+  {forward}`ConnectedComponents.isSpectralMap_coe`: when $`X` is compact and the space
+  {name}`ConnectedComponents` of $`X` is Hausdorff (in particular, when $`X` is spectral or compact
+  Hausdorff), that space is spectral and the quotient projection {name}`ConnectedComponents.mk` is
+  a spectral map.
 
 ## References
 
-* [Sch17] P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343, §7.
+* \[Sch17\] P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343, §7.
 -/
 
 public section
@@ -148,15 +153,16 @@ namespace TauCeti
 
 universe u
 
-/-- When `X` is compact and `ConnectedComponents X` is Hausdorff (for instance, when `X` is
-spectral or compact Hausdorff), `ConnectedComponents X` is spectral. -/
+/-- When {lean}`X` is compact and {lean}`ConnectedComponents X` is Hausdorff (for instance, when
+{lean}`X` is spectral or compact Hausdorff), {lean}`ConnectedComponents X` is spectral. -/
 instance spectralSpace_connectedComponents (X : Type u) [TopologicalSpace X]
     [CompactSpace X] [T2Space (ConnectedComponents X)] :
     SpectralSpace (ConnectedComponents X) :=
   spectralSpace_of_zeroDimensionalSpace (ConnectedComponents X)
 
-/-- When `X` is compact and `ConnectedComponents X` is Hausdorff (for instance, when `X` is
-spectral), the quotient projection `X → ConnectedComponents X` is a spectral map. -/
+/-- When {lean}`X` is compact and {lean}`ConnectedComponents X` is Hausdorff (for instance, when
+{lean}`X` is spectral), the quotient projection {lean}`X → ConnectedComponents X` is a spectral map.
+-/
 theorem _root_.ConnectedComponents.isSpectralMap_coe {X : Type u} [TopologicalSpace X]
     [CompactSpace X] [T2Space (ConnectedComponents X)] :
     IsSpectralMap (ConnectedComponents.mk : X → ConnectedComponents X) :=

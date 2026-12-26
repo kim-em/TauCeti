@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.FiberBundle.GapTrivialization
 public import Mathlib.Topology.VectorBundle.Basic
 
+set_option doc.verso true
+
 /-!
 # Countable locally finite trivializing families of vector bundles
 
@@ -17,7 +19,7 @@ locally finite trivializing family. Paracompact Hausdorff bases are normal. The 
 the native partition of unity and native bundle trivializations, and imposes no finite-rank
 assumption.
 
-This is the chart-gluing part of Milnor and Stasheff, *Characteristic Classes*, Lemma 5.9.
+This is the chart-gluing part of Milnor and Stasheff, _Characteristic Classes_, Lemma 5.9.
 Metric-normalized frames and extension of weighted coordinates at zero weights require
 additional arguments.
 -/

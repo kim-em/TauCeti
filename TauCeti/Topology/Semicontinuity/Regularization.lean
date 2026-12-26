@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower semicontinuous regularization
@@ -13,7 +16,7 @@ public import TauCeti.Topology.Semicontinuity.Basic
 The greatest lower semicontinuous minorant of a function into a complete linear order is
 its lower limit along the neighbourhood filter at each point. This construction repairs the
 loss of lower semicontinuity when taking pointwise infima. The comparison principle
-`LowerSemicontinuousAt.le_lscRegularization` only needs a local inequality.
+{forward}`LowerSemicontinuousAt.le_lscRegularization` only needs a local inequality.
 -/
 
 public section
@@ -24,7 +27,7 @@ namespace TauCeti
 
 variable {X β : Type*} [TopologicalSpace X] [CompleteLinearOrder β] {u v : X → β} {x : X}
 
-/-- The lower semicontinuous regularization of `u`, including the value at the point itself
+/-- The lower semicontinuous regularization of {lean}`u`, including the value at the point itself
 in the lower limit. -/
 noncomputable def lscRegularization (u : X → β) (x : X) : β :=
   liminf u (𝓝 x)
@@ -54,8 +57,8 @@ theorem lowerSemicontinuous_lscRegularization (u : X → β) :
   simp_rw [funext (lscRegularization_def u), liminf_eq_iSup_iInf]
   exact lowerSemicontinuous_iSup_nhds fun s ↦ ⨅ y ∈ s, u y
 
-/-- Any local minorant lower semicontinuous at `x` bounds the regularization from below
-at `x`. -/
+/-- Any local minorant lower semicontinuous at {lean}`x` bounds the regularization from below
+at {lean}`x`. -/
 theorem _root_.LowerSemicontinuousAt.le_lscRegularization (hu : LowerSemicontinuousAt u x)
     (h : u ≤ᶠ[𝓝 x] v) : u x ≤ lscRegularization v x := by
   rw [lscRegularization_def]

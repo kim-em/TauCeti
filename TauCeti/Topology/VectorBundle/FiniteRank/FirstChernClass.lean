@@ -7,28 +7,39 @@ module
 
 public import TauCeti.Topology.VectorBundle.FiniteRank.Biproduct
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern class of a complex finite-rank core
 
-A complex point-indexed finite-rank core `C` over `B` reconstructs a complex vector bundle
-`C.core.Fiber` with model fibre `Fin C.rank → ℂ`. Its first Chern class
-`TauCeti.FiniteRankBundleCore.firstChernClass` is `TauCeti.firstChernClass` of this bundle, the
-first Chern class `c₁ ∈ H²(B; ℤ)` of its determinant line.
+A complex point-indexed finite-rank core $`C` over $`B` reconstructs a complex vector bundle
+{forward_lean (ns := TauCeti)}`fun (B : Type) [TopologicalSpace B] (C : FiniteRankBundleCore ℂ B) => C.core.Fiber`
+with model fibre
+{forward_lean (ns := TauCeti)}`fun (B : Type) [TopologicalSpace B] (C : FiniteRankBundleCore ℂ B) => Fin C.rank → ℂ`.
+Its first Chern class {forward}`TauCeti.FiniteRankBundleCore.firstChernClass` is
+{name}`TauCeti.firstChernClass` of this bundle, the first Chern class $`c_1 \in H^2(B; \mathbb{Z})`
+of its determinant line.
 
-Isomorphic cores have the same first Chern class (`firstChernClass_eq_of_iso`): the fibre maps of
-an isomorphism of cores form a fibrewise complex-linear isomorphism of the reconstructed bundles,
-continuous on total spaces. The ranks of isomorphic cores agree over a nonempty base, and over the
-empty base every first Chern class vanishes (`TauCeti.firstChernClass_eq_zero_of_isEmpty`). The
-first Chern class of a trivial core vanishes (`firstChernClass_trivial`), and that of the core
-presenting an actual complex vector bundle is the first Chern class of the bundle
-(`firstChernClass_ofBundle`).
+Isomorphic cores have the same first Chern class
+({forward (full := TauCeti.FiniteRankBundleCore.firstChernClass_eq_of_iso)}`firstChernClass_eq_of_iso`):
+the fibre maps of an isomorphism of cores form a fibrewise complex-linear isomorphism of the
+reconstructed bundles, continuous on total spaces. The ranks of isomorphic cores agree over a
+nonempty base, and over the empty base every first Chern class vanishes
+({name}`TauCeti.firstChernClass_eq_zero_of_isEmpty`). The first Chern class of a trivial core
+vanishes
+({forward (full := TauCeti.FiniteRankBundleCore.firstChernClass_trivial)}`firstChernClass_trivial`),
+and that of the core presenting an actual complex vector bundle is the first Chern class of the
+bundle
+({forward (full := TauCeti.FiniteRankBundleCore.firstChernClass_ofBundle)}`firstChernClass_ofBundle`).
 
-The first Chern class is additive under Whitney sums of cores (`firstChernClass_whitneySum`):
+The first Chern class is additive under Whitney sums of cores
+({forward (full := TauCeti.FiniteRankBundleCore.firstChernClass_whitneySum)}`firstChernClass_whitneySum`):
 the Whitney sum of cores reconstructs Mathlib's direct-sum bundle
-(`TauCeti.FiniteRankBundleCore.whitneySumTotalSpaceHomeomorph`), so this is the Whitney sum
-formula `TauCeti.firstChernClass_prod_eq_add`. In particular a trivial summand does not change the
-first Chern class.
+({name}`TauCeti.FiniteRankBundleCore.whitneySumTotalSpaceHomeomorph`), so this is the Whitney sum
+formula {name}`TauCeti.firstChernClass_prod_eq_add`. In particular a trivial summand does not change
+the first Chern class.
 -/
 
 public section
@@ -41,9 +52,9 @@ namespace TauCeti.FiniteRankBundleCore
 
 variable {B : Type} [TopologicalSpace B]
 
-/-- The first Chern class `c₁(C) ∈ H²(B; ℤ)` of a complex finite-rank core `C`: the first Chern
-class `TauCeti.firstChernClass` of the reconstructed complex vector bundle `C.core.Fiber`, with
-model fibre `Fin C.rank → ℂ`. -/
+/-- The first Chern class $`c_1(C) \in H^2(B; \mathbb{Z})` of a complex finite-rank core {lean}`C`:
+the first Chern class {name}`TauCeti.firstChernClass` of the reconstructed complex vector bundle
+{lean}`C.core.Fiber`, with model fibre {lean}`Fin C.rank → ℂ`. -/
 def firstChernClass (C : FiniteRankBundleCore ℂ B) :
     (TopCat.of B).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) 2 :=
@@ -54,8 +65,8 @@ theorem firstChernClass_def (C : FiniteRankBundleCore ℂ B) :
     C.firstChernClass = _root_.TauCeti.firstChernClass (Fin C.rank → ℂ) C.core.Fiber :=
   (rfl)
 
-/-- The first Chern class of the core presenting an actual complex vector bundle `E` is the first
-Chern class of `E`: the reconstructed bundle is isomorphic to `E`. -/
+/-- The first Chern class of the core presenting an actual complex vector bundle {lean}`E` is the
+first Chern class of {lean}`E`: the reconstructed bundle is isomorphic to {lean}`E`. -/
 @[simp]
 theorem firstChernClass_ofBundle (n : ℕ) (E : B → Type) [∀ b, AddCommGroup (E b)]
     [∀ b, Module ℂ (E b)] [∀ b, TopologicalSpace (E b)]
@@ -71,7 +82,7 @@ theorem firstChernClass_ofBundle (n : ℕ) (E : B → Type) [∀ b, AddCommGroup
     ((pointIndexedCoreHomeomorph ℂ (Fin n → ℂ) E).continuous.congr
       (pointIndexedCoreHomeomorph_apply ℂ (Fin n → ℂ) E))
 
-/-- **Isomorphic cores have the same first Chern class.** -/
+/-- *Isomorphic cores have the same first Chern class.* -/
 theorem firstChernClass_eq_of_iso {C C' : FiniteRankBundleCore ℂ B} (e : C ≅ C') :
     C.firstChernClass = C'.firstChernClass := by
   cases isEmpty_or_nonempty B
@@ -86,7 +97,7 @@ theorem firstChernClass_eq_of_iso {C C' : FiniteRankBundleCore ℂ B} (e : C ≅
   exact (_root_.TauCeti.firstChernClass_eq_of_fiberwise (φ := φ)
     (e.hom.continuous_totalSpaceMap.congr fun ⟨b, v⟩ ↦ e.hom.totalSpaceMap_mk b v))
 
-/-- **The first Chern class of a trivial core vanishes**: the standard basis vectors are constant
+/-- *The first Chern class of a trivial core vanishes*: the standard basis vectors are constant
 sections forming a global frame. -/
 @[simp]
 theorem firstChernClass_trivial (n : ℕ) : (trivial ℂ B n).firstChernClass = 0 :=
@@ -95,8 +106,8 @@ theorem firstChernClass_trivial (n : ℕ) : (trivial ℂ B n).firstChernClass = 
     (fun _ ↦ continuous_trivial_iff.2 ⟨continuous_id, continuous_const⟩)
     fun _ ↦ (Module.finBasis ℂ (Fin n → ℂ)).linearIndependent
 
-/-- **The Whitney sum formula for the first Chern class of cores**: for complex cores `C` and `D`
-over any topological space, `c₁(C ⊕ D) = c₁(C) + c₁(D)`. -/
+/-- *The Whitney sum formula for the first Chern class of cores*: for complex cores {lean}`C` and
+{lean}`D` over any topological space, $`c_1(C \oplus D) = c_1(C) + c_1(D)`. -/
 @[simp]
 theorem firstChernClass_whitneySum (C D : FiniteRankBundleCore ℂ B) :
     (whitneySum C D).firstChernClass = C.firstChernClass + D.firstChernClass := by

@@ -8,23 +8,34 @@ module
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Sets.Opens
 public import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of open sets
 
-The product `U ×ˢ V` of open sets `U` of `X` and `V` of `Y` is open in `X × Y`
-(`IsOpen.prod`). This file bundles it as an element of `Opens (X × Y)` through an `SProd`
-instance, as Mathlib does for `Closeds`, `Clopens`, `Compacts` and `CompactOpens`.
+The product {forward_lean}`U ×ˢ V` of open sets $`U` of $`X` and $`V` of $`Y` is open in
+$`X \times Y` ({name}`IsOpen.prod`). This file bundles it as an element of
+{name (full := TopologicalSpace.Opens)}`Opens` of $`X \times Y` through an {name}`SProd` instance,
+as Mathlib does for
+{name (full := TopologicalSpace.Closeds) (scope := "Mathlib.Topology.Sets.Closeds")}`Closeds`,
+{name (full := TopologicalSpace.Clopens) (scope := "Mathlib.Topology.Sets.Closeds")}`Clopens`,
+{name (full := TopologicalSpace.Compacts) (scope := "Mathlib.Topology.Sets.Compacts")}`Compacts` and
+{name (full := TopologicalSpace.CompactOpens) (scope := "Mathlib.Topology.Sets.Compacts")}`CompactOpens`.
 
 ## Main declarations
 
-* `TopologicalSpace.Opens.instSProd`: the open set `U ×ˢ V` of `X × Y`, with `coe_prod` and
-  `mem_prod`.
-* `TopologicalSpace.Opens.diagonalCompl`: the complement of the diagonal of a Hausdorff space `X`,
-  as an open set of `X × X`, with `coe_diagonalCompl` and `mem_diagonalCompl`.
-* `TopologicalSpace.Opens.coe_top_prod`: the whole open set of `X × Y` is the product of the
-  whole open sets.
-* `TauCeti.prodIooOpens`: the product of a space with an open real interval.
+* {forward}`TopologicalSpace.Opens.instSProd`: the open set {forward_lean}`U ×ˢ V` of $`X \times Y`,
+  with {forward (full := TopologicalSpace.Opens.coe_prod)}`coe_prod` and
+  {forward (full := TopologicalSpace.Opens.mem_prod)}`mem_prod`.
+* {forward}`TopologicalSpace.Opens.diagonalCompl`: the complement of the diagonal of a Hausdorff
+  space $`X`, as an open set of $`X \times X`, with
+  {forward (full := TopologicalSpace.Opens.coe_diagonalCompl)}`coe_diagonalCompl` and
+  {forward (full := TopologicalSpace.Opens.mem_diagonalCompl)}`mem_diagonalCompl`.
+* {forward}`TopologicalSpace.Opens.coe_top_prod`: the whole open set of $`X \times Y` is the product
+  of the whole open sets.
+* {forward}`TauCeti.prodIooOpens`: the product of a space with an open real interval.
 -/
 
 @[expose] public section
@@ -33,7 +44,8 @@ namespace TopologicalSpace.Opens
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The product `U ×ˢ V` of open sets `U` of `X` and `V` of `Y`, as an open set of `X × Y`. -/
+/-- The product {forward_lean}`U ×ˢ V` of open sets $`U` of {lean}`X` and $`V` of {lean}`Y`, as an
+open set of $`X \times Y`. -/
 instance instSProd : SProd (Opens X) (Opens Y) (Opens (X × Y)) where
   sprod U V := ⟨(U : Set X) ×ˢ (V : Set Y), U.isOpen.prod V.isOpen⟩
 
@@ -46,8 +58,8 @@ theorem coe_prod (U : Opens X) (V : Opens Y) :
 theorem mem_prod {U : Opens X} {V : Opens Y} {p : X × Y} : p ∈ U ×ˢ V ↔ p.1 ∈ U ∧ p.2 ∈ V :=
   Iff.rfl
 
-/-- The complement of the diagonal of a Hausdorff space `X`, the pairs `(x, y)` with `x ≠ y`, as
-an open set of `X × X`. -/
+/-- The complement of the diagonal of a Hausdorff space {lean}`X`, the pairs $`(x, y)` with
+$`x \ne y`, as an open set of $`X \times X`. -/
 def diagonalCompl (X : Type*) [TopologicalSpace X] [T2Space X] : Opens (X × X) :=
   ⟨(Set.diagonal X)ᶜ, isClosed_diagonal.isOpen_compl⟩
 
@@ -60,8 +72,9 @@ theorem coe_diagonalCompl (X : Type*) [TopologicalSpace X] [T2Space X] :
 theorem mem_diagonalCompl [T2Space X] {p : X × X} : p ∈ diagonalCompl X ↔ p.1 ≠ p.2 :=
   Iff.rfl
 
-/-- The whole open set of `X × Y` is the product of the whole open sets of `X` and `Y`. This is
-the hypothesis `hV` of the Schwartz kernel API for distributions on the whole product space. -/
+/-- The whole open set of $`X \times Y` is the product of the whole open sets of {lean}`X` and
+{lean}`Y`. This is the hypothesis about the open set $`V` of the Schwartz kernel API for
+distributions on the whole product space. -/
 theorem coe_top_prod :
     ((⊤ : Opens (X × Y)) : Set (X × Y)) = ((⊤ : Opens X) : Set X) ×ˢ ((⊤ : Opens Y) : Set Y) := by
   simp

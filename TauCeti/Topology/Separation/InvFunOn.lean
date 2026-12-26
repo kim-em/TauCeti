@@ -6,44 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous inverses of maps out of compact sets, and lifts through them
 
 A continuous injection from a compact space to a Hausdorff space is a closed embedding. This file
-records the version of that fact needed for the characteristic maps of cells: let `f` be continuous
-on a compact set `K`, with values in a Hausdorff space, injective on a subset `U ⊆ K`, and assume no
-point of `K \ U` has the same image as a point of `U`. Then the inverse `Function.invFunOn f U` is
-continuous on `f '' U` (`ContinuousOn.continuousOn_invFunOn_image_of_isCompact`). For a cell, `K`
-is the closed unit ball, `U` the open unit ball, and the boundary sphere is mapped outside the open
-cell.
+records the version of that fact needed for the characteristic maps of cells: let $`f` be continuous
+on a compact set $`K`, with values in a Hausdorff space, injective on a subset $`U \subseteq K`, and
+assume no point of $`K \setminus U` has the same image as a point of $`U`. Then the inverse
+{name}`Function.invFunOn` of $`f` and $`U` is continuous on $`f '' U`
+({forward}`ContinuousOn.continuousOn_invFunOn_image_of_isCompact`). For a cell, $`K` is the closed
+unit ball, $`U` the open unit ball, and the boundary sphere is mapped outside the open cell.
 
-The proof is the closed map argument: the preimage under the inverse of a closed set `C` is the
-trace on `f '' U` of the compact, hence closed, set `f '' (C ∩ K)`.
+The proof is the closed map argument: the preimage under the inverse of a closed set $`C` is the
+trace on $`f '' U` of the compact, hence closed, set $`f '' (C \cap K)`.
 
-Such an inverse lifts maps of the target through `f`, as in M. Brown's proof of the generalized
-Schoenflies theorem. Let `f` be continuous on `Q`, with values in a `T₁` space, and injective on
-`P` with inverse continuous on `f '' P`. Let `k` be continuous on `f '' Q` and the identity near
-`y` within `f '' Q`, and suppose that `k ∘ f` maps `Q \ f⁻¹(y)` into `f '' P` and that every point
-of `Q \ f⁻¹(y)` mapped into `f '' P` lies in `P`. Then there is a lift `g` of `k` through `f`,
-continuous on `Q` and fixing `Q ∩ f⁻¹(y)` pointwise, which is injective on every `R ⊆ Q` such that
-`k` is injective on `f '' R` and `f` is injective on `R \ f⁻¹(y)`
-(`ContinuousOn.exists_continuousOn_injOn_lift`).
+Such an inverse lifts maps of the target through $`f`, as in M. Brown's proof of the generalized
+Schoenflies theorem. Let $`f` be continuous on $`Q`, with values in a $`T_1` space, and injective on
+$`P` with inverse continuous on $`f '' P`. Let $`k` be continuous on $`f '' Q` and the identity near
+$`y` within $`f '' Q`, and suppose that $`k \circ f` maps $`Q \setminus f^{-1}(y)` into $`f '' P`
+and that every point of $`Q \setminus f^{-1}(y)` mapped into $`f '' P` lies in $`P`. Then there is a
+lift $`g` of $`k` through $`f`, continuous on $`Q` and fixing $`Q \cap f^{-1}(y)` pointwise, which
+is injective on every $`R \subseteq Q` such that $`k` is injective on $`f '' R` and $`f` is
+injective on $`R \setminus f^{-1}(y)` ({forward}`ContinuousOn.exists_continuousOn_injOn_lift`).
 
-For instance, let `f` be continuous on a compact set `K`, with values in a Hausdorff space, and
-injective on `K` away from the fibre over a point `y`, and let `k` be continuous and injective on
-`f '' K`, equal to the identity on `f '' K` near `y`, and mapping `f '' K` into `f '' (K ∩ U)` for
-a set `U` containing the fibre. Then the lift is continuous and injective on `K`, maps `K` into
-`K ∩ U`, and fixes every point of `K` at whose image `k` is the identity
-(`ContinuousOn.exists_continuousOn_injOn_mapsTo_of_mapsTo_image`). This is the shrinking step in
-M. Brown's proof that the only inverse set of a map of a cell is cellular.
+For instance, let $`f` be continuous on a compact set $`K`, with values in a Hausdorff space, and
+injective on $`K` away from the fibre over a point $`y`, and let $`k` be continuous and injective on
+$`f '' K`, equal to the identity on $`f '' K` near $`y`, and mapping $`f '' K` into
+$`f '' (K \cap U)` for a set $`U` containing the fibre. Then the lift is continuous and injective on
+$`K`, maps $`K` into $`K \cap U`, and fixes every point of $`K` at whose image $`k` is the identity
+({forward}`ContinuousOn.exists_continuousOn_injOn_mapsTo_of_mapsTo_image`). This is the shrinking
+step in M. Brown's proof that the only inverse set of a map of a cell is cellular.
 
-The compactness argument also applies to a map `f` continuous and injective on a closed set `s`
-which tends to a point `p ∉ f '' s` along `s` outside compact sets: the inverse `invFunOn f s` is
-continuous on `f '' s` (`ContinuousOn.continuousOn_invFunOn_image_of_tendsto_cocompact`), and it
-tends to the cocompact filter at `p` (`ContinuousOn.tendsto_invFunOn_cocompact`). This is the
-case of a conformal map of the closed upper half-plane onto the closure of a Jordan domain with one
-frontier point removed.
+The compactness argument also applies to a map $`f` continuous and injective on a closed set $`s`
+which tends to a point $`p \notin f '' s` along $`s` outside compact sets: the inverse
+$`\operatorname{invFunOn}(f, s)` is continuous on $`f '' s`
+({forward}`ContinuousOn.continuousOn_invFunOn_image_of_tendsto_cocompact`), and it tends to the
+cocompact filter at $`p` ({forward}`ContinuousOn.tendsto_invFunOn_cocompact`). This is the case of a
+conformal map of the closed upper half-plane onto the closure of a Jordan domain with one frontier
+point removed.
 -/
 
 public section
@@ -52,9 +56,10 @@ open Function Set Filter Topology
 
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
 
-/-- **Inverses of maps out of compact sets are continuous.** If `f` is continuous on a compact set
-`K` with values in a Hausdorff space, injective on `U ⊆ K`, and no point of `K \ U` has the same
-image as a point of `U`, then the inverse `invFunOn f U` of `f` on `U` is continuous on `f '' U`.
+/-- *Inverses of maps out of compact sets are continuous.* If {lean}`f` is continuous on a compact
+set {lean}`K` with values in a Hausdorff space, injective on $`U \subseteq K`, and no point of
+{lean}`K \ U` has the same image as a point of {lean}`U`, then the inverse {lean}`invFunOn f U` of
+{lean}`f` on {lean}`U` is continuous on $`f '' U`.
 -/
 theorem ContinuousOn.continuousOn_invFunOn_image_of_isCompact [Nonempty α] [T2Space β]
     {f : α → β} {K U : Set α} (hf : ContinuousOn f K) (hK : IsCompact K) (hUK : U ⊆ K)
@@ -72,13 +77,15 @@ theorem ContinuousOn.continuousOn_invFunOn_image_of_isCompact [Nonempty α] [T2S
     have hkU : k ∈ U := of_not_not fun hkU ↦ disjoint_left.1 hdisj ⟨k, ⟨hkK, hkU⟩, hky⟩ hy
     rwa [← hky, hinj.leftInvOn_invFunOn hkU]
 
-/-- **Lifting a map which is the identity near a point.** Let `f` be continuous on `Q`, with
-values in a `T₁` space, and injective on `P` with inverse continuous on `f '' P`. Let `k` be
-continuous on `f '' Q` and the identity near `y` within `f '' Q`. Suppose that `k ∘ f` maps
-`Q \ f⁻¹(y)` into `f '' P`, and that every point of `Q \ f⁻¹(y)` mapped into `f '' P` lies in
-`P`. Then there is a map `g`, continuous on `Q`, with `f ∘ g = k ∘ f` on `Q`, which fixes
-`Q ∩ f⁻¹(y)` pointwise, maps `Q \ f⁻¹(y)` into `P`, and is injective on every `R ⊆ Q` such that
-`k` is injective on `f '' R` and `f` is injective on `R \ f⁻¹(y)`. -/
+/-- *Lifting a map which is the identity near a point.* Let {lean}`f` be continuous on {lean}`Q`,
+with values in a $`T_1` space, and injective on {lean}`P` with inverse continuous on $`f '' P`. Let
+{lean}`k` be continuous on $`f '' Q` and the identity near {lean}`y` within $`f '' Q`. Suppose that
+$`k \circ f` maps $`Q \setminus f^{-1}(y)` into $`f '' P`, and that every point of
+$`Q \setminus f^{-1}(y)` mapped into $`f '' P` lies in {lean}`P`. Then there is a map $`g`,
+continuous on {lean}`Q`, with $`f \circ g = k \circ f` on {lean}`Q`, which fixes $`Q \cap f^{-1}(y)`
+pointwise, maps $`Q \setminus f^{-1}(y)` into {lean}`P`, and is injective on every $`R \subseteq Q`
+such that {lean}`k` is injective on $`f '' R` and {lean}`f` is injective on
+$`R \setminus f^{-1}(y)`. -/
 theorem ContinuousOn.exists_continuousOn_injOn_lift [Nonempty α] [T1Space β] {f : α → β}
     {Q P : Set α} {y : β} {k : β → β} (hf : ContinuousOn f Q)
     (hinv : ContinuousOn (invFunOn f P) (f '' P)) (hinj : InjOn f P)
@@ -126,12 +133,13 @@ theorem ContinuousOn.exists_continuousOn_injOn_lift [Nonempty α] [T1Space β] {
     · rwa [hgy hxy, hgy (hfx ▸ hxy)] at h
     · exact hfR ⟨hx, hxy⟩ ⟨hx', fun h ↦ hxy (hfx.trans h)⟩ hfx
 
-/-- **Lifting a map of the target through a map injective off one fibre.** Let `f` be continuous
-on a compact set `K` with values in a Hausdorff space, and injective on `K` away from the fibre
-`K ∩ f ⁻¹' {y}`. Let `k` be continuous and injective on `f '' K`, equal to the identity on `f '' K`
-near `y`, and mapping `f '' K` into `f '' (K ∩ U)` for a set `U` containing the fibre. Then there
-is a map `g`, continuous and injective on `K`, which maps `K` into `K ∩ U`, satisfies
-`f (g x) = k (f x)` on `K`, and fixes every point `x` of `K` with `k (f x) = f x`. -/
+/-- *Lifting a map of the target through a map injective off one fibre.* Let {lean}`f` be continuous
+on a compact set {lean}`K` with values in a Hausdorff space, and injective on {lean}`K` away from
+the fibre {lean}`K ∩ f ⁻¹' {y}`. Let {lean}`k` be continuous and injective on $`f '' K`, equal to
+the identity on $`f '' K` near {lean}`y`, and mapping $`f '' K` into $`f '' (K \cap U)` for a set
+{lean}`U` containing the fibre. Then there is a map $`g`, continuous and injective on {lean}`K`,
+which maps {lean}`K` into $`K \cap U`, satisfies $`f(g(x)) = k(f(x))` on {lean}`K`, and fixes every
+point $`x` of {lean}`K` with $`k(f(x)) = f(x)`. -/
 theorem ContinuousOn.exists_continuousOn_injOn_mapsTo_of_mapsTo_image [T2Space β] {f : α → β}
     {K : Set α} {y : β} (hf : ContinuousOn f K) (hK : IsCompact K)
     (hinj : InjOn f (K \ f ⁻¹' {y})) {U : Set α} (hXU : K ∩ f ⁻¹' {y} ⊆ U) {k : β → β}
@@ -168,11 +176,11 @@ theorem ContinuousOn.exists_continuousOn_injOn_mapsTo_of_mapsTo_image [T2Space �
     · exact hgy x hx hxy
     · exact hinj (hgP x hx hxy) ⟨hx, hxy⟩ ((hfg x hx).trans hkx)
 
-/-- **Inverses of injections out of closed sets.** Let `f` be continuous and injective on a closed
-set `s`, with values in a Hausdorff space, and let `f` tend to a point `p` outside `f '' s` along
-`s` outside compact sets. Then the inverse `invFunOn f s` is continuous on `f '' s`. This is the
-situation of a conformal map of the closed upper half-plane onto the closure of a Jordan domain
-with one frontier point removed. -/
+/-- *Inverses of injections out of closed sets.* Let {lean}`f` be continuous and injective on a
+closed set {lean}`s`, with values in a Hausdorff space, and let {lean}`f` tend to a point {lean}`p`
+outside $`f '' s` along {lean}`s` outside compact sets. Then the inverse {lean}`invFunOn f s` is
+continuous on $`f '' s`. This is the situation of a conformal map of the closed upper half-plane
+onto the closure of a Jordan domain with one frontier point removed. -/
 theorem ContinuousOn.continuousOn_invFunOn_image_of_tendsto_cocompact {X Y : Type*}
     [TopologicalSpace X] [Nonempty X] [TopologicalSpace Y] [T2Space Y] {f : X → Y} {s : Set X}
     {p : Y} (hf : ContinuousOn f s) (hs : IsClosed s) (hinj : InjOn f s)
@@ -201,10 +209,10 @@ theorem ContinuousOn.continuousOn_invFunOn_image_of_tendsto_cocompact {X Y : Typ
       (heq ⟨x₀, hx₀K, rfl⟩)
   exact (continuousWithinAt_inter (hV.mem_nhds hxV)).mp hw
 
-/-- Let `f` be continuous on a closed set `s`, with values in a Hausdorff space, and let `p` be a
-point outside `f '' s`. Then the inverse `invFunOn f s` tends to infinity, in the sense of the
-cocompact filter, at `p` within `f '' s`: the image of each compact part of `s` is closed and
-misses `p`. -/
+/-- Let {lean}`f` be continuous on a closed set {lean}`s`, with values in a Hausdorff space, and let
+{lean}`p` be a point outside $`f '' s`. Then the inverse {lean}`invFunOn f s` tends to infinity, in
+the sense of the cocompact filter, at {lean}`p` within $`f '' s`: the image of each compact part of
+{lean}`s` is closed and misses {lean}`p`. -/
 theorem ContinuousOn.tendsto_invFunOn_cocompact {X Y : Type*} [TopologicalSpace X] [Nonempty X]
     [TopologicalSpace Y] [T2Space Y] {f : X → Y} {s : Set X} {p : Y} (hf : ContinuousOn f s)
     (hs : IsClosed s) (hps : p ∉ f '' s) :

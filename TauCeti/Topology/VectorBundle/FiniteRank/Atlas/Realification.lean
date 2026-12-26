@@ -8,25 +8,28 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.CoordinateFunctor
 public import TauCeti.Topology.VectorBundle.FiniteRank.Realification
 
+set_option doc.verso true
+
 /-!
 # Realification of variable-rank bundle atlases
 
-Regarding a complex bundle of rank `n` as a real bundle of rank `2n` is the bundle operation
-`TauCeti.CoordinateFunctor.atlasFunctor` of the continuous coordinate functor
-`TauCeti.CoordinateFunctor.realify`, which reads complex matrices in real coordinates. Since
-realifying coordinate matrices is additive (`ContinuousLinearMap.realifyCoords_add`), realification
-of variable-rank atlases is an additive functor, so it preserves Whitney sums. The base is an
-arbitrary topological space and ranks need not be bounded.
+Regarding a complex bundle of rank $`n` as a real bundle of rank $`2n` is the bundle operation
+{name}`TauCeti.CoordinateFunctor.atlasFunctor` of the continuous coordinate functor
+{name}`TauCeti.CoordinateFunctor.realify`, which reads complex matrices in real coordinates. Since
+realifying coordinate matrices is additive ({name}`ContinuousLinearMap.realifyCoords_add`),
+realification of variable-rank atlases is an additive functor, so it preserves Whitney sums. The
+base is an arbitrary topological space and ranks need not be bounded.
 
 ## Main results
 
-* The instance `(TauCeti.CoordinateFunctor.realify.atlasFunctor X).Additive`.
+* The instance {name}`CategoryTheory.Functor.Additive` for the atlas functor of
+  {name}`TauCeti.CoordinateFunctor.realify` over a topological space $`X`.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Princeton (1974), §3, for continuous
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Princeton (1974), §3, for continuous
   functors on vector spaces and the bundle operations they induce.
-* M. F. Atiyah, *K-Theory*, W. A. Benjamin (1967), §1.2, for realification of complex bundles.
+* M. F. Atiyah, _K-Theory_, W. A. Benjamin (1967), §1.2, for realification of complex bundles.
 -/
 
 public section

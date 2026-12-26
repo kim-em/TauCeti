@@ -8,62 +8,69 @@ module
 public import TauCeti.CategoryTheory.Sites.Homology
 public import TauCeti.Topology.Sheaves.Cech.Flasque
 public import TauCeti.Topology.Sheaves.Cech.Sheafification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact sequence of Čech cohomology for sheaves on paracompact spaces
 
-Let `X` be a paracompact normal space (for instance a compact Hausdorff space, or a paracompact
+Let $`X` be a paracompact normal space (for instance a compact Hausdorff space, or a paracompact
 Hausdorff space such as a Hausdorff second-countable manifold) and
-`0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` a short exact sequence of sheaves of modules on `X`. The sequence of
-underlying presheaves need not be exact on the right, since sections of `F₃` lift to `F₂` only
-locally, so the long exact coefficient sequence of `TauCeti.CategoryTheory.cechCohomologyδ` does
-not apply to it directly. It applies to the presheaf cokernel `Q` of `F₁ ⟶ F₂`, and the canonical
-map `Q ⟶ F₃` becomes an isomorphism after sheafification. As `Q` vanishes on the empty open, the
-map `Q ⟶ F₃` induces isomorphisms on cover-colimit Čech cohomology
-(`TauCeti.Topology.isIso_cechCohomology_map_of_isIso_sheafification`). Transporting the presheaf
-connecting map along these isomorphisms gives the connecting map
-`CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ` and, writing `Hⁿ(X, F)` for the
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` a short exact
+sequence of sheaves of modules on $`X`. The sequence of underlying presheaves need not be exact on
+the right, since sections of $`F_3` lift to $`F_2` only locally, so the long exact coefficient
+sequence of {name}`TauCeti.CategoryTheory.cechCohomologyδ` does not apply to it directly. It applies
+to the presheaf cokernel $`Q` of $`F_1 \longrightarrow F_2`, and the canonical map
+$`Q \longrightarrow F_3` becomes an isomorphism after sheafification. As $`Q` vanishes on the empty
+open, the map $`Q \longrightarrow F_3` induces isomorphisms on cover-colimit Čech cohomology
+({name}`TauCeti.Topology.isIso_cechCohomology_map_of_isIso_sheafification`). Transporting the
+presheaf connecting map along these isomorphisms gives the connecting map
+{forward}`CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ` and, writing $`H^n(X, F)` for the
 cover-colimit Čech cohomology, a long exact sequence
-`⋯ ⟶ Hⁿ(X, F₂) ⟶ Hⁿ(X, F₃) ⟶ Hⁿ⁺¹(X, F₁) ⟶ Hⁿ⁺¹(X, F₂) ⟶ ⋯`, starting with a monomorphism
-in degree `0`.
+$`\cdots \longrightarrow H^n(X, F_2) \longrightarrow H^n(X, F_3) \longrightarrow H^{n+1}(X, F_1) \longrightarrow H^{n+1}(X, F_2) \longrightarrow \cdots`,
+starting with a monomorphism in degree $`0`.
 
 The connecting map is characterized by its compatibility with the connecting maps of short exact
-sequences of presheaves mapping to `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0`
-(`CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ_naturality_of_presheaf`), and is natural
-in morphisms of short exact sequences of sheaves.
+sequences of presheaves mapping to
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0`
+({forward}`CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ_naturality_of_presheaf`), and is
+natural in morphisms of short exact sequences of sheaves.
 
-When `X` is compact and `F₂` is flasque, its higher Čech cohomology vanishes
-(`TauCeti.Topology.isZero_cechCohomology_succ_of_isFlasque`), so the connecting map
-`Hⁿ(X, F₃) ⟶ Hⁿ⁺¹(X, F₁)` is an isomorphism for `n ≥ 1` and an epimorphism for `n = 0`. Applied
-to the embedding of a sheaf in its flasque Godement sheaf, this is the dimension shift used to
-compare Čech cohomology with derived-functor cohomology on compact Hausdorff spaces.
+When $`X` is compact and $`F_2` is flasque, its higher Čech cohomology vanishes
+({name}`TauCeti.Topology.isZero_cechCohomology_succ_of_isFlasque`), so the connecting map
+$`H^n(X, F_3) \longrightarrow H^{n+1}(X, F_1)` is an isomorphism for $`n \ge 1` and an epimorphism
+for $`n = 0`. Applied to the embedding of a sheaf in its flasque Godement sheaf, this is the
+dimension shift used to compare Čech cohomology with derived-functor cohomology on compact Hausdorff
+spaces.
 
 ## Main definitions
 
-* `CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ`: the connecting map
-  `Hⁿ(X, F₃) ⟶ Hⁿ⁺¹(X, F₁)`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ`: the connecting map
+  $`H^n(X, F_3) \longrightarrow H^{n+1}(X, F_1)`.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.ShortExact.cechCohomology_exact₁`,
-  `CategoryTheory.ShortComplex.ShortExact.cechCohomology_exact₂` and
-  `CategoryTheory.ShortComplex.ShortExact.cechCohomology_exact₃`: exactness of the long exact
-  sequence at every position, and
-  `CategoryTheory.ShortComplex.ShortExact.mono_cechCohomology_map_zero`: its first map is
+* {forward}`CategoryTheory.ShortComplex.ShortExact.cechCohomology_exact₁`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.cechCohomology_exact₂` and
+  {forward}`CategoryTheory.ShortComplex.ShortExact.cechCohomology_exact₃`: exactness of the long
+  exact sequence at every position, and
+  {forward}`CategoryTheory.ShortComplex.ShortExact.mono_cechCohomology_map_zero`: its first map is
   monic.
-* `CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ_naturality`: naturality in morphisms of
-  short exact sequences of sheaves.
-* `CategoryTheory.ShortComplex.ShortExact.δ_comp_toCechCohomology_app`: on a cover for which the
-  sequence of Čech complexes is short exact, the connecting map is that of the Čech complexes.
-* `CategoryTheory.ShortComplex.ShortExact.isIso_cechCohomologyδ_succ_of_isFlasque` and
-  `CategoryTheory.ShortComplex.ShortExact.epi_cechCohomologyδ_zero_of_isFlasque`: dimension
+* {forward}`CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ_naturality`: naturality in
+  morphisms of short exact sequences of sheaves.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.δ_comp_toCechCohomology_app`: on a cover for
+  which the sequence of Čech complexes is short exact, the connecting map is that of the Čech
+  complexes.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.isIso_cechCohomologyδ_succ_of_isFlasque` and
+  {forward}`CategoryTheory.ShortComplex.ShortExact.epi_cechCohomologyδ_zero_of_isFlasque`: dimension
   shifting along a short exact sequence with flasque middle term, on compact normal spaces.
 
 ## References
 
 * The Stacks Project, Cohomology of Sheaves, Lemma 20.16.2 (tag 09V2), for Čech cohomology of
   sheaves on compact Hausdorff spaces.
-* R. Godement, *Topologie algébrique et théorie des faisceaux*, Hermann, 1958, Chapter II, §5.10,
+* R. Godement, _Topologie algébrique et théorie des faisceaux_, Hermann, 1958, Chapter II, §5.10,
   for Čech cohomology of sheaves on paracompact spaces.
 -/
 
@@ -80,13 +87,14 @@ namespace CategoryTheory.ShortComplex.ShortExact
 variable {X : TopCat.{u}} {R : Type u} [Ring R]
   {S : ShortComplex (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))}
 
-/-- The presheaf cokernel `F₁ ⟶ F₂ ⟶ F₂ / F₁` of the first map of a sequence of sheaves. -/
+/-- The presheaf cokernel $`F_1 \longrightarrow F_2 \longrightarrow F_2 / F_1` of the first map of a
+sequence of sheaves. -/
 private abbrev presheafCokernelSequence (S : ShortComplex
     (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))) :
     ShortComplex ((Opens X)ᵒᵖ ⥤ ModuleCat.{u} R) :=
   ShortComplex.mk S.f.hom (cokernel.π S.f.hom) (cokernel.condition _)
 
-/-- The canonical map from the presheaf cokernel of `F₁ ⟶ F₂` to `F₃`. -/
+/-- The canonical map from the presheaf cokernel of $`F_1 \longrightarrow F_2` to $`F_3`. -/
 private abbrev cokernelToX₃ (S : ShortComplex
     (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))) :
     cokernel S.f.hom ⟶ S.X₃.obj :=
@@ -109,16 +117,17 @@ private lemma presheafCokernelSequence_map_shortExact (hS : S.ShortExact)
     ((presheafCokernelSequence S).map (cechComplexFunctor U.opens)).ShortExact :=
   (presheafCokernelSequence_shortExact hS).map_of_exact _
 
-/-- The long exact sequence starts with a monomorphism `H⁰(X, F₁) ⟶ H⁰(X, F₂)`. This holds on
-every topological space `X`. -/
+/-- The long exact sequence starts with a monomorphism $`H^0(X, F_1) \longrightarrow H^0(X, F_2)`.
+This holds on every topological space {lean}`X`. -/
 theorem mono_cechCohomology_map_zero (hS : S.ShortExact) :
     Mono ((cechCohomology X (ModuleCat.{u} R) 0).map S.f.hom) :=
   TauCeti.CategoryTheory.mono_cechCohomology_map_zero (S := presheafCokernelSequence S)
     PointOpenCover.toFormalCoproduct (fun _ _ h ↦ h) (presheafCokernelSequence_map_shortExact hS)
 
-/-- On an open cover `U` for which the sequence of Čech complexes of `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is
-short exact, the map from the Čech complex of the presheaf cokernel of `F₁ ⟶ F₂` to that of `F₃`
-is an isomorphism: both are cokernels of the same map of Čech complexes. -/
+/-- On an open cover {lean}`U` for which the sequence of Čech complexes of
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is short exact,
+the map from the Čech complex of the presheaf cokernel of $`F_1 \longrightarrow F_2` to that of
+$`F_3` is an isomorphism: both are cokernels of the same map of Čech complexes. -/
 private lemma isIso_cechComplexFunctor_map_cokernelToX₃ {ι : Type u} (U : ι → Opens X)
     (hSU : ((S.map (sheafToPresheaf _ _)).map (cechComplexFunctor U)).ShortExact)
     (hS : S.ShortExact) :
@@ -137,8 +146,8 @@ variable [HasSheafify (Opens.grothendieckTopology X) (ModuleCat.{u} R)]
   [ParacompactSpace X] [NormalSpace X]
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective (ModuleCat.{u} R)]
 
-/-- The map from the presheaf cokernel of `F₁ ⟶ F₂` to `F₃` induces isomorphisms on Čech
-cohomology. -/
+/-- The map from the presheaf cokernel of $`F_1 \longrightarrow F_2` to $`F_3` induces isomorphisms
+on Čech cohomology. -/
 private lemma isIso_cechCohomology_map_cokernelToX₃ (hS : S.ShortExact) (n : ℕ) :
     IsIso ((cechCohomology X (ModuleCat.{u} R) n).map (cokernelToX₃ S)) := by
   have := hS.isIso_presheafToSheaf_map_cokernelDesc
@@ -147,10 +156,11 @@ private lemma isIso_cechCohomology_map_cokernelToX₃ (hS : S.ShortExact) (n : �
       (TopCat.Sheaf.isTerminalOfEqEmpty S.X₂ rfl).isZero
   · exact (TopCat.Sheaf.isTerminalOfEqEmpty S.X₃ rfl).isZero
 
-/-- **The connecting map of Čech cohomology** for a short exact sequence
-`0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of sheaves of modules on a paracompact normal space: the map
-`Hⁿ(X, F₃) ⟶ Hⁿ⁺¹(X, F₁)`. It is characterized by
-`CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ_naturality_of_presheaf`. -/
+/-- *The connecting map of Čech cohomology* for a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of sheaves of
+modules on a paracompact normal space: the map $`H^n(X, F_3) \longrightarrow H^{n+1}(X, F_1)`. It is
+characterized by
+{forward}`CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ_naturality_of_presheaf`. -/
 def cechCohomologyδ (hS : S.ShortExact) (n : ℕ) :
     (cechCohomology X (ModuleCat.{u} R) n).obj S.X₃.obj ⟶
       (cechCohomology X (ModuleCat.{u} R) (n + 1)).obj S.X₁.obj :=
@@ -161,7 +171,7 @@ def cechCohomologyδ (hS : S.ShortExact) (n : ℕ) :
       (presheafCokernelSequence_map_shortExact hS) n
 
 /-- The connecting map of the presheaf cokernel sequence is the sheaf connecting map after the
-map induced by `F₂ / F₁ ⟶ F₃`. -/
+map induced by $`F_2 / F_1 \longrightarrow F_3`. -/
 @[reassoc]
 private lemma cechCohomology_map_cokernelToX₃_comp_δ (hS : S.ShortExact) (n : ℕ) :
     (cechCohomology X (ModuleCat.{u} R) n).map (cokernelToX₃ S) ≫ hS.cechCohomologyδ n =
@@ -171,11 +181,13 @@ private lemma cechCohomology_map_cokernelToX₃_comp_δ (hS : S.ShortExact) (n :
   have := isIso_cechCohomology_map_cokernelToX₃ hS n
   rw [cechCohomologyδ, IsIso.hom_inv_id_assoc]
 
-/-- **Characterization of the connecting map.** For a short exact sequence `T` of presheaves of
-modules mapping to the sequence of underlying presheaves of `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0`, the Čech
-connecting map of `T` is compatible with that of the sheaves. Taking for `T` the presheaf cokernel
-of `F₁ ⟶ F₂` determines `CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ`, as the map
-from that cokernel to `F₃` induces isomorphisms on Čech cohomology. -/
+/-- *Characterization of the connecting map.* For a short exact sequence {lean}`T` of presheaves of
+modules mapping to the sequence of underlying presheaves of
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0`, the Čech
+connecting map of {lean}`T` is compatible with that of the sheaves. Taking for {lean}`T` the
+presheaf cokernel of $`F_1 \longrightarrow F_2` determines
+{name}`CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ`, as the map from that cokernel to
+$`F_3` induces isomorphisms on Čech cohomology. -/
 @[reassoc]
 theorem cechCohomologyδ_naturality_of_presheaf (hS : S.ShortExact)
     {T : ShortComplex ((Opens X)ᵒᵖ ⥤ ModuleCat.{u} R)} (hT : T.ShortExact)
@@ -214,7 +226,7 @@ theorem cechCohomologyδ_naturality_of_presheaf (hS : S.ShortExact)
     rw [← hkc, Functor.map_comp, Category.assoc, cechCohomology_map_cokernelToX₃_comp_δ]
   exact h.trans h'.symm
 
-/-- **Naturality of the connecting map** in morphisms of short exact sequences of sheaves. -/
+/-- *Naturality of the connecting map* in morphisms of short exact sequences of sheaves. -/
 @[reassoc]
 theorem cechCohomologyδ_naturality (hS : S.ShortExact)
     {S' : ShortComplex (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))}
@@ -235,12 +247,13 @@ theorem cechCohomologyδ_naturality (hS : S.ShortExact)
     cechCohomology_map_cokernelToX₃_comp_δ_assoc, ← Functor.map_comp_assoc]
   exact h
 
-/-- **The connecting map on a fixed cover.** Let `U` be a `u`-small open cover of `X` for which
-the Čech complexes of `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` form a short exact sequence, for instance one on
-whose finite intersections `F₁` has no first cohomology. Then the connecting map of these Čech
-complexes is compatible with the connecting map
-`CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ` of cover-colimit Čech cohomology,
-through the maps `TauCeti.Topology.toCechCohomology` of `U`. -/
+/-- *The connecting map on a fixed cover.* Let {lean}`U` be a $`u`-small open cover of {lean}`X` for
+which the Čech complexes of
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` form a short
+exact sequence, for instance one on whose finite intersections $`F_1` has no first cohomology. Then
+the connecting map of these Čech complexes is compatible with the connecting map
+{name}`CategoryTheory.ShortComplex.ShortExact.cechCohomologyδ` of cover-colimit Čech cohomology,
+through the maps {name}`TauCeti.Topology.toCechCohomology` of {lean}`U`. -/
 @[reassoc]
 theorem δ_comp_toCechCohomology_app (hS : S.ShortExact) {ι : Type u} (U : ι → Opens X)
     (hU : IsOpenCover U)
@@ -278,7 +291,7 @@ theorem δ_comp_toCechCohomology_app (hS : S.ShortExact) {ι : Type u} (U : ι �
   exact ((TauCeti.CategoryTheory.toCechCohomology (ModuleCat.{u} R) _ _ n _ _).naturality_assoc
     (cokernelToX₃ S) _).symm
 
-/-- The map `Hⁿ(X, F₂) ⟶ Hⁿ(X, F₃)` followed by the connecting map is zero. -/
+/-- The map $`H^n(X, F_2) \longrightarrow H^n(X, F_3)` followed by the connecting map is zero. -/
 @[reassoc (attr := simp)]
 theorem cechCohomology_comp_δ (hS : S.ShortExact) (n : ℕ) :
     (cechCohomology X (ModuleCat.{u} R) n).map S.g.hom ≫ hS.cechCohomologyδ n = 0 := by
@@ -287,7 +300,8 @@ theorem cechCohomology_comp_δ (hS : S.ShortExact) (n : ℕ) :
   exact TauCeti.CategoryTheory.cechCohomology_comp_δ (S := presheafCokernelSequence S)
     PointOpenCover.toFormalCoproduct (fun _ _ h ↦ h) (presheafCokernelSequence_map_shortExact hS) n
 
-/-- The connecting map followed by the map `Hⁿ⁺¹(X, F₁) ⟶ Hⁿ⁺¹(X, F₂)` is zero. -/
+/-- The connecting map followed by the map $`H^{n+1}(X, F_1) \longrightarrow H^{n+1}(X, F_2)` is
+zero. -/
 @[reassoc (attr := simp)]
 theorem cechCohomologyδ_comp (hS : S.ShortExact) (n : ℕ) :
     hS.cechCohomologyδ n ≫ (cechCohomology X (ModuleCat.{u} R) (n + 1)).map S.f.hom = 0 := by
@@ -296,7 +310,7 @@ theorem cechCohomologyδ_comp (hS : S.ShortExact) (n : ℕ) :
     PointOpenCover.toFormalCoproduct (fun _ _ h ↦ h)
     (presheafCokernelSequence_map_shortExact hS) n).trans comp_zero
 
-/-- Exactness of `Hⁿ(X, F₁) ⟶ Hⁿ(X, F₂) ⟶ Hⁿ(X, F₃)`. -/
+/-- Exactness of $`H^n(X, F_1) \longrightarrow H^n(X, F_2) \longrightarrow H^n(X, F_3)`. -/
 theorem cechCohomology_exact₂ (hS : S.ShortExact) (n : ℕ) :
     (S.map (sheafToPresheaf _ _ ⋙ cechCohomology X (ModuleCat.{u} R) n)).Exact := by
   have := isIso_cechCohomology_map_cokernelToX₃ hS n
@@ -308,7 +322,7 @@ theorem cechCohomology_exact₂ (hS : S.ShortExact) (n : ℕ) :
   · simp
   · simp [← Functor.map_comp]
 
-/-- Exactness of `Hⁿ(X, F₂) ⟶ Hⁿ(X, F₃) ⟶ Hⁿ⁺¹(X, F₁)`. -/
+/-- Exactness of $`H^n(X, F_2) \longrightarrow H^n(X, F_3) \longrightarrow H^{n+1}(X, F_1)`. -/
 theorem cechCohomology_exact₃ (hS : S.ShortExact) (n : ℕ) :
     (ShortComplex.mk _ _ (hS.cechCohomology_comp_δ n)).Exact := by
   have := isIso_cechCohomology_map_cokernelToX₃ hS n
@@ -320,7 +334,7 @@ theorem cechCohomology_exact₃ (hS : S.ShortExact) (n : ℕ) :
   · simp [← Functor.map_comp]
   · simp [cechCohomology_map_cokernelToX₃_comp_δ]
 
-/-- Exactness of `Hⁿ(X, F₃) ⟶ Hⁿ⁺¹(X, F₁) ⟶ Hⁿ⁺¹(X, F₂)`. -/
+/-- Exactness of $`H^n(X, F_3) \longrightarrow H^{n+1}(X, F_1) \longrightarrow H^{n+1}(X, F_2)`. -/
 theorem cechCohomology_exact₁ (hS : S.ShortExact) (n : ℕ) :
     (ShortComplex.mk _ _ (hS.cechCohomologyδ_comp n)).Exact := by
   have := isIso_cechCohomology_map_cokernelToX₃ hS n
@@ -338,7 +352,8 @@ end CategoryTheory.ShortComplex.ShortExact
 /-! ### Dimension shifting on compact spaces
 
 Flasque sheaves have no higher Čech cohomology on compact spaces
-(`TauCeti.Topology.isZero_cechCohomology_succ_of_isFlasque`), where finite covers are cofinal. -/
+({name}`TauCeti.Topology.isZero_cechCohomology_succ_of_isFlasque`), where finite covers are cofinal.
+-/
 
 namespace CategoryTheory.ShortComplex.ShortExact
 
@@ -348,9 +363,9 @@ variable {X : TopCat.{u}} {R : Type u} [Ring R]
   [CompactSpace X] [NormalSpace X]
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective (ModuleCat.{u} R)]
 
-/-- **Dimension shifting.** On a compact normal space, if the middle term of
-`0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is flasque, the connecting map `Hⁿ⁺¹(X, F₃) ⟶ Hⁿ⁺²(X, F₁)` is an
-isomorphism. -/
+/-- *Dimension shifting.* On a compact normal space, if the middle term of
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is flasque, the
+connecting map $`H^{n+1}(X, F_3) \longrightarrow H^{n+2}(X, F_1)` is an isomorphism. -/
 theorem isIso_cechCohomologyδ_succ_of_isFlasque (hS : S.ShortExact)
     [TopCat.Presheaf.IsFlasque S.X₂.obj] (n : ℕ) :
     IsIso (hS.cechCohomologyδ (n + 1)) := by
@@ -364,10 +379,10 @@ theorem isIso_cechCohomologyδ_succ_of_isFlasque (hS : S.ShortExact)
       (hS.cechCohomology_exact₁ (n + 1))
   exact isIso_of_mono_of_epi _
 
-/-- **Dimension shifting in degree zero.** On a compact normal space, if the middle term of
-`0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is flasque, the connecting map `H⁰(X, F₃) ⟶ H¹(X, F₁)` is an
-epimorphism; its kernel is the image of `H⁰(X, F₂)`
-(`CategoryTheory.ShortComplex.ShortExact.cechCohomology_exact₃`). -/
+/-- *Dimension shifting in degree zero.* On a compact normal space, if the middle term of
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is flasque, the
+connecting map $`H^0(X, F_3) \longrightarrow H^1(X, F_1)` is an epimorphism; its kernel is the image
+of $`H^0(X, F_2)` ({name}`CategoryTheory.ShortComplex.ShortExact.cechCohomology_exact₃`). -/
 theorem epi_cechCohomologyδ_zero_of_isFlasque (hS : S.ShortExact)
     [TopCat.Presheaf.IsFlasque S.X₂.obj] :
     Epi (hS.cechCohomologyδ 0) :=

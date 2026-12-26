@@ -7,20 +7,26 @@ module
 
 public import TauCeti.Topology.VectorBundle.FiniteRank.Biproduct
 public import TauCeti.Topology.VectorBundle.FiniteRank.DoubleAlong
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Doubling a Whitney sum
 
-For complex cores `C` and `D` real along `A ⊆ X`, the Whitney sum `C ⊕ D` is real along `A`
-(`FiniteRankBundleCore.IsRealAlong.whitneySum`): its transitions are block diagonal with the
-transitions of `C` and `D` as blocks. In terms of bundle pairs, the real subbundle of
-`(C ⊕ D, F ⊕ F')` is the sum of the real subbundles. The projections and inclusions of the Whitney
-sum commute with coordinatewise conjugation at every point, since they are the coordinate blocks.
+For complex cores $`C` and $`D` real along $`A \subseteq X`, the Whitney sum $`C \oplus D` is real
+along $`A`
+({forward (full := TauCeti.FiniteRankBundleCore.IsRealAlong.whitneySum)}`FiniteRankBundleCore.IsRealAlong.whitneySum`):
+its transitions are block diagonal with the transitions of $`C` and $`D` as blocks. In terms of
+bundle pairs, the real subbundle of $`(C \oplus D, F \oplus F')` is the sum of the real subbundles.
+The projections and inclusions of the Whitney sum commute with coordinatewise conjugation at every
+point, since they are the coordinate blocks.
 
-Doubling commutes with Whitney sums (`doubleAlongWhitneySumIso`): the double of `C ⊕ D` is the
-Whitney sum of the doubles, by the identity in coordinates. This reduces the additivity of the
-Maslov index under direct sums of bundle pairs to the Whitney sum formula for the first Chern class
-of the doubles.
+Doubling commutes with Whitney sums
+({forward (full := TauCeti.FiniteRankBundleCore.doubleAlongWhitneySumIso)}`doubleAlongWhitneySumIso`):
+the double of $`C \oplus D` is the Whitney sum of the doubles, by the identity in coordinates. This
+reduces the additivity of the Maslov index under direct sums of bundle pairs to the Whitney sum
+formula for the first Chern class of the doubles.
 -/
 
 public section
@@ -35,8 +41,8 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X] {A : Set X} {C D : FiniteRankBundleCore ℂ X}
 
-/-- The Whitney sum of cores real along `A` is real along `A`: its transitions are block diagonal
-with the transitions of the summands as blocks. -/
+/-- The Whitney sum of cores real along {lean}`A` is real along {lean}`A`: its transitions are block
+diagonal with the transitions of the summands as blocks. -/
 theorem IsRealAlong.whitneySum (hC : C.IsRealAlong A) (hD : D.IsRealAlong A) :
     (whitneySum C D).IsRealAlong A :=
   -- The vectors of the Whitney sum are concatenated coordinate vectors (`rank_whitneySum`).
@@ -111,8 +117,8 @@ theorem fiberMap_doubleAlongWhitneySumHom (y : DoubleAlong A) :
   -- Both sides are the two blocks of `v`.
   rfl
 
-/-- **Doubling commutes with Whitney sums.** The double of `C ⊕ D` is the Whitney sum of the
-doubles of `C` and `D`, by the identity in coordinates. -/
+/-- *Doubling commutes with Whitney sums.* The double of $`C \oplus D` is the Whitney sum of the
+doubles of {lean}`C` and {lean}`D`, by the identity in coordinates. -/
 def doubleAlongWhitneySumIso :
     (whitneySum C D).doubleAlong (hC.whitneySum hD) ≅
       whitneySum (C.doubleAlong hC) (D.doubleAlong hD) :=

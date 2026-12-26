@@ -11,71 +11,81 @@ public import TauCeti.Topology.VectorBundle.Section
 import Mathlib.Topology.VectorBundle.FiniteDimensional
 import TauCeti.Topology.FiberBundle.Trivial
 import TauCeti.Topology.VectorBundle.Riemannian.Hermitian.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Banach space of continuous sections of a vector bundle
 
-Let `E → B` be a vector bundle with model fibre `F` over a normed field `𝕜`, whose fibres are normed
-spaces. Its continuous sections, those `s : Π x, E x` for which `x ↦ (x, s x)` is continuous into
-the total space, form the `𝕜`-module `TauCeti.ContinuousSection 𝕜 F E` (the carrier of
-`TauCeti.VectorBundle.continuousSectionsSubmodule`). When the base is compact and the fibre norm is
-continuous on the total space (`TauCeti.ContinuousFiberNorm`, for instance a continuous Hermitian
-or Riemannian metric), the sup norm `‖s‖ = ⨆ x, ‖s x‖` makes it a normed space
-(`TauCeti.ContinuousSection.norm_def`, `TauCeti.ContinuousSection.norm_le_iff`). For a
-finite-dimensional model fibre over `ℝ` or `ℂ` it is a Banach space
-(`TauCeti.ContinuousSection.instCompleteSpace`): a uniform limit of continuous sections is
+Let $`E \to B` be a vector bundle with model fibre $`F` over a normed field $`\mathbb{k}`, whose
+fibres are normed spaces. Its continuous sections, those $`s : \Pi x, E x` for which
+$`x \mapsto (x, s x)` is continuous into the total space, form the $`\mathbb{k}`-module
+{forward}`TauCeti.ContinuousSection` applied to $`𝕜`, $`F` and $`E` (the carrier of
+{name}`TauCeti.VectorBundle.continuousSectionsSubmodule`). When the base is compact and the fibre
+norm is continuous on the total space ({name}`TauCeti.ContinuousFiberNorm`, for instance a
+continuous Hermitian or Riemannian metric), the sup norm $`\|s\| = \sup_x \|s(x)\|` makes it a
+normed space ({forward}`TauCeti.ContinuousSection.norm_def`,
+{forward}`TauCeti.ContinuousSection.norm_le_iff`). For a finite-dimensional model fibre over
+$`\mathbb{R}` or $`\mathbb{C}` it is a Banach space
+({forward}`TauCeti.ContinuousSection.instCompleteSpace`): a uniform limit of continuous sections is
 continuous, because near each point the fibre norms bound the coordinates in a trivialization
-(`Bundle.Trivialization.exists_eventually_norm_le_mul_norm_symm`). On a trivial bundle `B × F` it is
-the space `C(B, F)` with its sup norm (`TauCeti.ContinuousSection.trivialEquiv`).
+({name}`Bundle.Trivialization.exists_eventually_norm_le_mul_norm_symm`). On a trivial bundle
+$`B \times F` it is the space $`C(B, F)` with its sup norm
+({forward}`TauCeti.ContinuousSection.trivialEquiv`).
 
-A bundle map `A y : E (ψ y) →L[𝕜] E' y` covering a map of bases `ψ : N → M` which carries
-continuous sections to continuous sections transports them,
-`(A^* s)(y) = A y (s (ψ y))` (`TauCeti.ContinuousSection.compBundleMap`). Its norm is at most any
-bound `C` of the fibre maps, and when the fibre maps are isometries and `ψ` is surjective, for
-instance for the action of a group element on an equivariant bundle with invariant metric, it is an
-isometry (`TauCeti.ContinuousSection.compBundleMapₗᵢ`).
+A bundle map of continuous $`\Bbbk`-linear maps $`A(y) : E(\psi(y)) \to E'(y)` covering a map of
+bases $`\psi : N \to M` which carries continuous sections to continuous sections transports them,
+$`(A^* s)(y) = A(y)(s(\psi(y)))`
+({forward}`TauCeti.ContinuousSection.compBundleMap`). Its norm is at most any bound $`C` of the
+fibre maps, and when the fibre maps are isometries and $`\psi` is surjective, for instance for the
+action of a group element on an equivariant bundle with invariant metric, it is an isometry
+({forward}`TauCeti.ContinuousSection.compBundleMapₗᵢ`).
 
-For a family `A g` depending on a parameter `g` in a topological space `G`, if transporting each
-continuous section gives a continuous family of vectors `(g, y) ↦ A g y (s (ψ g y))` and the fibre
-maps are uniformly bounded, then `(s, g) ↦ A g^* s` is jointly continuous
-(`TauCeti.ContinuousSection.continuous_compBundleMap`). In particular every orbit `g ↦ A g^* s` is
-continuous (`TauCeti.ContinuousSection.continuous_compBundleMap_apply`): for a topological group
+For a family $`A(g)` depending on a parameter $`g` in a topological space $`G`, if transporting each
+continuous section gives a continuous family of vectors $`(g, y) \mapsto A(g, y)(s(\psi(g, y)))` and
+the fibre maps are uniformly bounded, then $`(s, g) \mapsto A(g)^* s` is jointly continuous
+({forward}`TauCeti.ContinuousSection.continuous_compBundleMap`). In particular every orbit
+$`g \mapsto A(g)^* s` is continuous
+({forward}`TauCeti.ContinuousSection.continuous_compBundleMap_apply`): for a topological group
 acting continuously on a vector bundle over a compact base, by isometries of a continuous metric,
 this is the strong continuity of the induced action on continuous sections with the sup norm. Unlike
-for `Lᵖ` sections (`TauCeti.LpSection.continuous_compBundleMapₗᵢ`), no density argument is needed:
-each orbit is continuous since the base is compact.
+for $`L^p` sections
+({name (scope := "TauCeti.MeasureTheory.Function.LpSection.StrongContinuity")}`TauCeti.LpSection.continuous_compBundleMapₗᵢ`),
+no density argument is needed: each orbit is continuous since the base is compact.
 
 ## Main definitions
 
-* `TauCeti.ContinuousSection 𝕜 F E`: the continuous sections of `E`, a `𝕜`-module, normed by the
-  sup norm over a compact base.
-* `TauCeti.ContinuousSection.toSubmodule`: the identification with
-  `TauCeti.VectorBundle.continuousSectionsSubmodule`.
-* `TauCeti.ContinuousSection.evalCLM`: evaluation at a point, a continuous linear map of norm at
-  most `1` for the sup norm.
-* `TauCeti.ContinuousSection.compBundleMap`: transport along a bundle map, functorial by
-  `TauCeti.ContinuousSection.compBundleMap_comp` and `TauCeti.ContinuousSection.compBundleMap_id`.
-* `TauCeti.ContinuousSection.compBundleMapₗᵢ`: transport along an isometric bundle map covering a
-  surjective map, as a linear isometry.
-* `TauCeti.ContinuousSection.trivialEquiv`: continuous sections of a trivial bundle are continuous
-  maps to the fibre, with the same sup norm.
+* {forward}`TauCeti.ContinuousSection` applied to $`𝕜`, $`F` and $`E`: the continuous sections of
+  $`E`, a $`\mathbb{k}`-module, normed by the sup norm over a compact base.
+* {forward}`TauCeti.ContinuousSection.toSubmodule`: the identification with
+  {name}`TauCeti.VectorBundle.continuousSectionsSubmodule`.
+* {forward}`TauCeti.ContinuousSection.evalCLM`: evaluation at a point, a continuous linear map of
+  norm at most $`1` for the sup norm.
+* {forward}`TauCeti.ContinuousSection.compBundleMap`: transport along a bundle map, functorial by
+  {forward}`TauCeti.ContinuousSection.compBundleMap_comp` and
+  {forward}`TauCeti.ContinuousSection.compBundleMap_id`.
+* {forward}`TauCeti.ContinuousSection.compBundleMapₗᵢ`: transport along an isometric bundle map
+  covering a surjective map, as a linear isometry.
+* {forward}`TauCeti.ContinuousSection.trivialEquiv`: continuous sections of a trivial bundle are
+  continuous maps to the fibre, with the same sup norm.
 
 ## Main results
 
-* `TauCeti.ContinuousSection.norm_apply_le` and `TauCeti.ContinuousSection.norm_le_iff`: the
-  characterisation of the sup norm.
-* `TauCeti.ContinuousSection.instCompleteSpace`: completeness for finite-rank bundles.
-* `TauCeti.ContinuousSection.norm_compBundleMap_le`: the norm bound of transport.
-* `TauCeti.ContinuousSection.continuous_compBundleMap` and
-  `TauCeti.ContinuousSection.continuous_compBundleMap_apply`: joint and strong continuity of
-  transport along continuous families of bundle maps.
+* {forward}`TauCeti.ContinuousSection.norm_apply_le` and
+  {forward}`TauCeti.ContinuousSection.norm_le_iff`: the characterisation of the sup norm.
+* {forward}`TauCeti.ContinuousSection.instCompleteSpace`: completeness for finite-rank bundles.
+* {forward}`TauCeti.ContinuousSection.norm_compBundleMap_le`: the norm bound of transport.
+* {forward}`TauCeti.ContinuousSection.continuous_compBundleMap` and
+  {forward}`TauCeti.ContinuousSection.continuous_compBundleMap_apply`: joint and strong continuity
+  of transport along continuous families of bundle maps.
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, Benjamin, 1967, Chapter I (the space of sections `Γ(E)` of a vector
-  bundle over a compact space, with the sup norm of a metric).
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968) (the action of a compact group on the
-  sections of a `G`-vector bundle).
+* M. F. Atiyah, _K-Theory_, Benjamin, 1967, Chapter I (the space of sections $`\Gamma(E)` of a
+  vector bundle over a compact space, with the sup norm of a metric).
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968) (the action of a compact group on the
+  sections of a $`G`-vector bundle).
 -/
 
 public section
@@ -97,10 +107,12 @@ variable {𝕜 B F : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B] 
   [VectorBundle 𝕜 F E]
 
 variable (𝕜 F E) in
-/-- The **continuous sections** of a vector bundle `E → B` with model fibre `F`: the sections
-`s : Π x, E x` for which `x ↦ (x, s x)` is continuous into the total space. They form a `𝕜`-module,
-the carrier of `TauCeti.VectorBundle.continuousSectionsSubmodule`. When the base is compact and the
-fibre norm is continuous, it is normed by the sup norm `‖s‖ = ⨆ x, ‖s x‖`. -/
+/-- The *continuous sections* of a vector bundle $`E \to B` with model fibre {lean}`F`: the sections
+$`s : \Pi x, E x` for which $`x \mapsto (x, s x)` is continuous into the total space. They form a
+{lean}`𝕜`-module, the carrier of {name}`TauCeti.VectorBundle.continuousSectionsSubmodule`. When the
+base is compact and the fibre norm is continuous, it is normed by the sup norm
+$`\|s\| = \sup_x \|s(x)\|`.
+-/
 @[expose] def ContinuousSection : Type _ := VectorBundle.continuousSectionsSubmodule 𝕜 F E
 
 namespace ContinuousSection
@@ -116,8 +128,9 @@ instance : DFunLike (ContinuousSection 𝕜 F E) B E where
   coe_injective := Subtype.val_injective
 
 variable (𝕜 F E) in
-/-- The identification of `TauCeti.ContinuousSection 𝕜 F E` with the submodule
-`TauCeti.VectorBundle.continuousSectionsSubmodule 𝕜 F E` of all sections that it is built from. -/
+/-- The identification of {lean}`TauCeti.ContinuousSection 𝕜 F E` with the submodule
+{lean}`TauCeti.VectorBundle.continuousSectionsSubmodule 𝕜 F E` of all sections that it is built
+from. -/
 def toSubmodule : ContinuousSection 𝕜 F E ≃ₗ[𝕜] VectorBundle.continuousSectionsSubmodule 𝕜 F E :=
   LinearEquiv.refl 𝕜 (VectorBundle.continuousSectionsSubmodule 𝕜 F E)
 
@@ -144,7 +157,8 @@ theorem ext (h : ∀ x, s x = t x) : s = t :=
   DFunLike.ext _ _ h
 
 variable (𝕜) in
-/-- The continuous section given by a section `s` whose map into the total space is continuous. -/
+/-- The continuous section given by a section {lean}`s` whose map into the total space is
+continuous. -/
 def mk (s : ∀ x, E x) (hs : Continuous fun x ↦ TotalSpace.mk' F x (s x)) :
     ContinuousSection 𝕜 F E :=
   (⟨s, (VectorBundle.mem_continuousSectionsSubmodule 𝕜 F E s).2 hs⟩ :
@@ -196,8 +210,8 @@ theorem smul_apply (c : 𝕜) (s : ContinuousSection 𝕜 F E) (x : B) : (c • 
 
 /-! ### The sup norm -/
 
-/-- The sup norm `‖s‖ = ⨆ x, ‖s x‖` of a continuous section. It is a norm when the base is compact
-and the fibre norm is continuous (`TauCeti.ContinuousSection.norm_le_iff`). -/
+/-- The sup norm $`\|s\| = \sup_x \|s(x)\|` of a continuous section. It is a norm when the base is
+compact and the fibre norm is continuous ({forward}`TauCeti.ContinuousSection.norm_le_iff`). -/
 instance : Norm (ContinuousSection 𝕜 F E) :=
   ⟨fun s ↦ ⨆ x, ‖s x‖⟩
 
@@ -215,8 +229,8 @@ theorem bddAbove_range_norm (s : ContinuousSection 𝕜 F E) : BddAbove (range f
 theorem norm_apply_le (s : ContinuousSection 𝕜 F E) (x : B) : ‖s x‖ ≤ ‖s‖ :=
   le_ciSup s.bddAbove_range_norm x
 
-/-- The sup norm of a continuous section is at most a nonnegative constant `C` if and only if all of
-its fibre norms are. -/
+/-- The sup norm of a continuous section is at most a nonnegative constant {lean}`C` if and only if
+all of its fibre norms are. -/
 theorem norm_le_iff {C : ℝ} (hC : 0 ≤ C) : ‖s‖ ≤ C ↔ ∀ x, ‖s x‖ ≤ C :=
   ⟨fun h x ↦ (s.norm_apply_le x).trans h, fun h ↦ Real.iSup_le h hC⟩
 
@@ -246,9 +260,9 @@ theorem dist_apply_le (s t : ContinuousSection 𝕜 F E) (x : B) : dist (s x) (t
   simpa [dist_eq_norm, sub_apply] using (s - t).norm_apply_le x
 
 variable (𝕜) in
-/-- **Evaluation at a point**, `s ↦ s x`, as a continuous linear map from the continuous sections
-with the sup norm to the fibre over `x`. This is the bundle counterpart of
-`ContinuousMap.evalCLM`. -/
+/-- *Evaluation at a point*, $`s \mapsto s x`, as a continuous linear map from the continuous
+sections with the sup norm to the fibre over {lean}`x`. This is the bundle counterpart of
+{name}`ContinuousMap.evalCLM`. -/
 def evalCLM (x : B) : ContinuousSection 𝕜 F E →L[𝕜] E x :=
   LinearMap.mkContinuous
     { toFun s := s x
@@ -280,10 +294,11 @@ variable {𝕜 B F : Type*} [RCLike 𝕜] [TopologicalSpace B] [NormedAddCommGro
 
 namespace ContinuousSection
 
-/-- **Uniform limits of continuous sections are continuous.** For a vector bundle with
-finite-dimensional model fibre over `ℝ` or `ℂ` and continuous fibre norm, a section `f` which is
-approximated arbitrarily well in the fibre norms, uniformly over the base, by continuous sections is
-continuous. This is the bundle counterpart of `continuous_of_uniform_approx_of_continuous`. -/
+/-- *Uniform limits of continuous sections are continuous.* For a vector bundle with
+finite-dimensional model fibre over $`\mathbb{R}` or $`\mathbb{C}` and continuous fibre norm, a
+section {lean}`f` which is approximated arbitrarily well in the fibre norms, uniformly over the
+base, by continuous sections is continuous. This is the bundle counterpart of
+{name}`continuous_of_uniform_approx_of_continuous`. -/
 theorem continuous_of_uniform_approx {f : ∀ x, E x}
     (hf : ∀ ε > 0, ∃ s : ContinuousSection 𝕜 F E, ∀ x, ‖f x - s x‖ ≤ ε) :
     Continuous fun x ↦ TotalSpace.mk' F x (f x) := by
@@ -316,9 +331,9 @@ theorem continuous_of_uniform_approx {f : ∀ x, E x}
       _ = ε := by field_simp
   exact (e.continuousAt_section_iff he).2 (hcont.continuousAt hU)
 
-/-- **Completeness.** Over a compact base, the continuous sections of a vector bundle with
-finite-dimensional model fibre over `ℝ` or `ℂ` and continuous fibre norm form a Banach space under
-the sup norm. -/
+/-- *Completeness.* Over a compact base, the continuous sections of a vector bundle with
+finite-dimensional model fibre over $`\mathbb{R}` or $`\mathbb{C}` and continuous fibre norm form a
+Banach space under the sup norm. -/
 instance instCompleteSpace [CompactSpace B] : CompleteSpace (ContinuousSection 𝕜 F E) := by
   refine Metric.complete_of_cauchySeq_tendsto fun u hu ↦ ?_
   -- The fibres are finite-dimensional, hence complete.
@@ -368,9 +383,10 @@ section Single
 
 variable {ψ : N → B}
 
-/-- **Transport along a bundle map.** A bundle map `A y : E (ψ y) →L[𝕜] E' y` covering
-`ψ : N → B`, which carries continuous sections of `E` to continuous sections of `E'`, induces the
-linear map `s ↦ (y ↦ A y (s (ψ y)))` between the spaces of continuous sections. -/
+/-- *Transport along a bundle map.* A bundle map of continuous $`\Bbbk`-linear maps
+$`A(y) : E(\psi(y)) \to E'(y)` covering $`\psi : N \to B`, which carries continuous sections of
+{lean}`E` to continuous sections of {lean}`E'`, induces the linear map
+$`s \mapsto (y \mapsto A(y)(s(\psi(y))))` between the spaces of continuous sections. -/
 def compBundleMap (A : ∀ y, E (ψ y) →L[𝕜] E' y)
     (hA : ∀ s : ∀ x, E x, Continuous (fun x ↦ TotalSpace.mk' F x (s x)) →
       Continuous fun y ↦ TotalSpace.mk' F' y (A y (s (ψ y)))) :
@@ -394,8 +410,8 @@ theorem compBundleMap_id :
       LinearMap.id (R := 𝕜) (M := ContinuousSection 𝕜 F E) :=
   LinearMap.ext fun _ ↦ ext fun _ ↦ rfl
 
-/-- Transport along `A` followed by transport along `A₂` is transport along the composite bundle
-map `z ↦ A₂ z ∘ A (ψ₂ z)`, covering `ψ ∘ ψ₂`. -/
+/-- Transport along {lean}`A` followed by transport along {lean}`A₂` is transport along the
+composite bundle map $`z \mapsto A_2(z) \circ A(\psi_2(z))`, covering $`\psi \circ \psi_2`. -/
 theorem compBundleMap_comp {P F'' : Type*} [TopologicalSpace P] [NormedAddCommGroup F'']
     [NormedSpace 𝕜 F''] {E'' : P → Type*} [TopologicalSpace (TotalSpace F'' E'')]
     [∀ z, NormedAddCommGroup (E'' z)] [∀ z, NormedSpace 𝕜 (E'' z)] [FiberBundle F'' E'']
@@ -411,7 +427,8 @@ theorem compBundleMap_comp {P F'' : Type*} [TopologicalSpace P] [NormedAddCommGr
 
 variable [CompactSpace B] [CompactSpace N] [ContinuousFiberNorm F E] [ContinuousFiberNorm F' E']
 
-/-- Transport along a bundle map whose fibre maps have norm at most `C` has norm at most `C`. -/
+/-- Transport along a bundle map whose fibre maps have norm at most {lean}`C` has norm at most
+{lean}`C`. -/
 theorem norm_compBundleMap_le {A : ∀ y, E (ψ y) →L[𝕜] E' y}
     (hA : ∀ s : ∀ x, E x, Continuous (fun x ↦ TotalSpace.mk' F x (s x)) →
       Continuous fun y ↦ TotalSpace.mk' F' y (A y (s (ψ y))))
@@ -420,9 +437,10 @@ theorem norm_compBundleMap_le {A : ∀ y, E (ψ y) →L[𝕜] E' y}
   (norm_le_iff (by positivity)).2 fun y ↦ ((A y).le_of_opNorm_le (hAC y) _).trans
     (by gcongr; exact s.norm_apply_le (ψ y))
 
-/-- **Transport along an isometric bundle map.** A bundle map of linear isometries
-`A y : E (ψ y) →ₗᵢ[𝕜] E' y` covering a surjective map `ψ : N → B`, which carries continuous sections
-to continuous sections, induces a linear isometry `s ↦ (y ↦ A y (s (ψ y)))` for the sup norms. -/
+/-- *Transport along an isometric bundle map.* A bundle map of linear isometries $`A(y)`, a
+$`\mathbb{k}`-linear isometry from $`E(\psi(y))` to $`E'(y)`, covering a surjective map
+$`\psi : N \to B`, which carries continuous sections to continuous sections, induces a linear
+isometry $`s \mapsto (y \mapsto A(y)(s(\psi(y))))` for the sup norms. -/
 def compBundleMapₗᵢ (hψ : Function.Surjective ψ) (A : ∀ y, E (ψ y) →ₗᵢ[𝕜] E' y)
     (hA : ∀ s : ∀ x, E x, Continuous (fun x ↦ TotalSpace.mk' F x (s x)) →
       Continuous fun y ↦ TotalSpace.mk' F' y (A y (s (ψ y)))) :
@@ -454,8 +472,9 @@ theorem compBundleMapₗᵢ_id :
       (LinearIsometry.id : ContinuousSection 𝕜 F E →ₗᵢ[𝕜] ContinuousSection 𝕜 F E) :=
   LinearIsometry.ext fun _ ↦ ext fun _ ↦ rfl
 
-/-- Transport along `A` followed by transport along `A₂` is transport along the composite isometric
-bundle map `z ↦ A₂ z ∘ A (ψ₂ z)`, covering `ψ ∘ ψ₂`. -/
+/-- Transport along {lean}`A` followed by transport along {lean}`A₂` is transport along the
+composite isometric bundle map $`z \mapsto A_2(z) \circ A(\psi_2(z))`, covering
+$`\psi \circ \psi_2`. -/
 theorem compBundleMapₗᵢ_comp {P F'' : Type*} [TopologicalSpace P] [CompactSpace P]
     [NormedAddCommGroup F''] [NormedSpace 𝕜 F''] {E'' : P → Type*}
     [TopologicalSpace (TotalSpace F'' E'')] [∀ z, NormedAddCommGroup (E'' z)]
@@ -482,11 +501,12 @@ variable [CompactSpace N] [ContinuousFiberNorm F' E'] {G : Type*} [TopologicalSp
     Continuous fun q : G × N ↦ TotalSpace.mk' F' q.2 (A q.1 q.2 (s (ψ q.1 q.2))))
 
 include hcont in
-/-- **Strong continuity of transport along a continuous family of bundle maps.** Let
-`A g y : E (ψ g y) →L[𝕜] E' y` be bundle maps depending on a parameter `g` in a topological space
-`G`, over a compact base `N`. If transporting any continuous section `s` gives a continuous family
-of vectors `(g, y) ↦ A g y (s (ψ g y))`, then for every continuous section `s` the transported
-section depends continuously on `g` in the sup norm. -/
+/-- *Strong continuity of transport along a continuous family of bundle maps.* Let $`A(g, y)`,
+continuous $`\mathbb{k}`-linear maps from $`E(\psi(g, y))` to $`E'(y)`, be bundle maps depending on
+a parameter $`g` in a topological space {lean}`G`, over a compact base {lean}`N`. If transporting
+any continuous section {lean}`s` gives a continuous family of vectors
+$`(g, y) \mapsto A(g, y)(s(\psi(g, y)))`, then for every continuous section {lean}`s` the
+transported section depends continuously on $`g` in the sup norm. -/
 theorem continuous_compBundleMap_apply (s : ContinuousSection 𝕜 F E) :
     Continuous fun g ↦
       compBundleMap (A g) (fun s hs ↦ (hcont s hs).comp (.prodMk_right g)) s := by
@@ -499,12 +519,12 @@ theorem continuous_compBundleMap_apply (s : ContinuousSection 𝕜 F E) :
   simpa using (hg y).le
 
 include hcont in
-/-- **Joint continuity of transport along a continuous family of bundle maps.** Under the
-hypotheses of `TauCeti.ContinuousSection.continuous_compBundleMap_apply`, if moreover the fibre maps
-are uniformly bounded, `‖A g y‖ ≤ C`, then `(s, g) ↦ (y ↦ A g y (s (ψ g y)))` is jointly continuous
-for the sup norms. For a topological group acting on a vector bundle over a compact base by
-isometries of a continuous metric, this is the continuity of the induced action on continuous
-sections. -/
+/-- *Joint continuity of transport along a continuous family of bundle maps.* Under the hypotheses
+of {name}`TauCeti.ContinuousSection.continuous_compBundleMap_apply`, if moreover the fibre maps are
+uniformly bounded, $`\|A g y\| \le C`, then $`(s, g) \mapsto (y \mapsto A(g, y)(s(\psi(g, y))))` is
+jointly continuous for the sup norms. For a topological group acting on a vector bundle over a
+compact base by isometries of a continuous metric, this is the continuity of the induced action on
+continuous sections. -/
 theorem continuous_compBundleMap [CompactSpace B] [ContinuousFiberNorm F E] {C : ℝ≥0}
     (hAC : ∀ g y, ‖A g y‖ ≤ C) :
     Continuous fun q : ContinuousSection 𝕜 F E × G ↦
@@ -527,8 +547,8 @@ variable (𝕜 B F : Type*) [TopologicalSpace B] [NormedAddCommGroup F] [Nontriv
 
 namespace ContinuousSection
 
-/-- **Continuous sections of a trivial bundle.** Over a compact base, the continuous sections of the
-trivial bundle `B × F` are the continuous maps `B → F`, with the same sup norm. -/
+/-- *Continuous sections of a trivial bundle.* Over a compact base, the continuous sections of the
+trivial bundle $`B \times F` are the continuous maps $`B \to F`, with the same sup norm. -/
 def trivialEquiv : ContinuousSection 𝕜 F (Trivial B F) ≃ₗᵢ[𝕜] C(B, F) where
   toFun s := ⟨fun x ↦ s x, Trivial.continuous_section_iff.1 s.continuous⟩
   invFun f := mk 𝕜 (fun x ↦ f x) (Trivial.continuous_section_iff.2 f.continuous)

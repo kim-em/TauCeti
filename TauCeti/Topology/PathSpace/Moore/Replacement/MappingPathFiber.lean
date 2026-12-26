@@ -9,57 +9,63 @@ public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 public import TauCeti.Topology.Homotopy.MappingPath.Loop
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Trans
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moore fibre and the mapping-path fibre, with their loop actions
 
-Let `p : E → B` be continuous and `b ∈ B`. Two models of the homotopy fibre of `p` over `b` are
-in use: the fibre `F' = TauCeti.MooreReplacement.Fiber p b` of the Moore-path replacement, the
-pairs `(e, γ)` of a point `e ∈ E` and a Moore path `γ` from `p e` to `b`, and the mapping-path fibre
-`TauCeti.MappingPathFiber p b`, the same pairs with `γ` a path on the unit interval. The comparison
-of Moore paths with paths on the unit interval (`TauCeti.MoorePath.toUnitPath`,
-`TauCeti.MoorePath.ofUnitPath`) identifies them up to fibre homotopy equivalence over `E`
-(`TauCeti.MooreReplacement.Fiber.fiberHomotopyEquivMappingPathFiber`).
+Let $`p : E \to B` be continuous and $`b \in B`. Two models of the homotopy fibre of $`p` over $`b`
+are in use: the fibre $`F'` = {forward_lean (ns := TauCeti)}`TauCeti.MooreReplacement.Fiber p b` of
+the Moore-path replacement, the pairs $`(e, \gamma)` of a point $`e \in E` and a Moore path
+$`\gamma` from $`p(e)` to $`b`, and the mapping-path fibre {name}`TauCeti.MappingPathFiber` of $`p`
+and $`b`, the same pairs with $`\gamma` a path on the unit interval. The comparison of Moore paths
+with paths on the unit interval ({name}`TauCeti.MoorePath.toUnitPath`,
+{name}`TauCeti.MoorePath.ofUnitPath`) identifies them up to fibre homotopy equivalence over $`E`
+({forward}`TauCeti.MooreReplacement.Fiber.fiberHomotopyEquivMappingPathFiber`).
 
-The Moore loops at `b` act strictly on `F'`, by `(e, γ) · ω = (e, γ · ω)`
-(`TauCeti.MooreReplacement.Fiber.act`), and the loops on the unit interval at `b` act on the
-mapping-path fibre by concatenation (`TauCeti.MappingPathFiber.transLoop`), which is an action only
-up to homotopy. Under the comparison maps, together with the comparison of the two loop spaces
-(`TauCeti.MooreLoopSpace.toPath`, `Path.toMooreLoop`), the two actions correspond up to specified
-homotopies, continuous in the point of the fibre and the loop and fixing the point of `E`
+The Moore loops at $`b` act strictly on $`F'`, by
+$`(e, \gamma) \cdot \omega = (e, \gamma \cdot \omega)` ({name}`TauCeti.MooreReplacement.Fiber.act`),
+and the loops on the unit interval at $`b` act on the mapping-path fibre by concatenation
+({name}`TauCeti.MappingPathFiber.transLoop`), which is an action only up to homotopy. Under the
+comparison maps, together with the comparison of the two loop spaces
+({name}`TauCeti.MooreLoopSpace.toPath`, {name}`Path.toMooreLoop`), the two actions correspond up to
+specified homotopies, continuous in the point of the fibre and the loop and fixing the point of $`E`
 throughout:
 
-* `TauCeti.MooreReplacement.Fiber.toMappingPathFiberActHomotopy`: from `(x, ω)` to the
-  mapping-path fibre, concatenating the comparison of `x` with the loop of `ω` is homotopic to
-  comparing `x · ω`. On the path it is the homotopy `TauCeti.MoorePath.toUnitPathTransHomotopy`
-  for composable Moore paths, which reads `γ · ω` along a reparametrization of the unit interval
-  that runs at constant speed at one end and through `γ` on `[0, 1/2]` and `ω` on `[1/2, 1]` at
-  the other.
-* `TauCeti.MooreReplacement.Fiber.actOfMappingPathFiberHomotopy`: from `(y, ℓ)` to the Moore fibre,
-  the comparison of `y.trans ℓ`, a Moore path of length one, is homotopic to the comparison of `y`
-  acted on by the Moore loop of `ℓ`, of length two. On the path it is
-  `Path.transMoorePathHomotopy`, which stretches the duration from one to two.
+* {forward}`TauCeti.MooreReplacement.Fiber.toMappingPathFiberActHomotopy`: from $`(x, \omega)` to
+  the mapping-path fibre, concatenating the comparison of $`x` with the loop of $`\omega` is
+  homotopic to comparing $`x \cdot \omega`. On the path it is the homotopy
+  {name}`TauCeti.MoorePath.toUnitPathTransHomotopy` for composable Moore paths, which reads
+  $`\gamma \cdot \omega` along a reparametrization of the unit interval that runs at constant speed
+  at one end and through $`\gamma` on $`[0, 1/2]` and $`\omega` on $`[1/2, 1]` at the other.
+* {forward}`TauCeti.MooreReplacement.Fiber.actOfMappingPathFiberHomotopy`: from $`(y, \mathcal{l})`
+  to the Moore fibre, the comparison of $`\operatorname{trans}(y, \mathcal{l})`, a Moore path of
+  length one, is homotopic to the comparison of $`y` acted on by the Moore loop of $`\mathcal{l}`,
+  of length two. On the path it is {name}`Path.transMoorePathHomotopy`, which stretches the duration
+  from one to two.
 
 These are the fibre forms of the multiplicativity of the comparison of loop spaces up to homotopy
-(`TauCeti.MooreLoopSpace.mulToPathHomotopy`, `Path.transMooreLoopHomotopy`): constructions made
-with the strict Moore action on `F'` agree, up to these homotopies, with their fixed-interval
-counterparts on the mapping-path fibre.
+({name}`TauCeti.MooreLoopSpace.mulToPathHomotopy`, {name}`Path.transMooreLoopHomotopy`):
+constructions made with the strict Moore action on $`F'` agree, up to these homotopies, with their
+fixed-interval counterparts on the mapping-path fibre.
 
 ## Main definitions
 
-* `TauCeti.MooreReplacement.Fiber.toMappingPathFiber`,
-  `TauCeti.MooreReplacement.Fiber.ofMappingPathFiber`: the comparison maps.
-* `TauCeti.MooreReplacement.Fiber.fiberHomotopyEquivMappingPathFiber`: the fibre homotopy
-  equivalence over `E` between `F'` and `MappingPathFiber p b`.
-* `TauCeti.MooreReplacement.Fiber.toMappingPathFiberActHomotopy`,
-  `TauCeti.MooreReplacement.Fiber.actOfMappingPathFiberHomotopy`: the two actions correspond up to
-  homotopy under the comparison maps.
+* {forward}`TauCeti.MooreReplacement.Fiber.toMappingPathFiber`,
+  {forward}`TauCeti.MooreReplacement.Fiber.ofMappingPathFiber`: the comparison maps.
+* {forward}`TauCeti.MooreReplacement.Fiber.fiberHomotopyEquivMappingPathFiber`: the fibre homotopy
+  equivalence over $`E` between $`F'` and $`\operatorname{MappingPathFiber}(p, b)`.
+* {forward}`TauCeti.MooreReplacement.Fiber.toMappingPathFiberActHomotopy`,
+  {forward}`TauCeti.MooreReplacement.Fiber.actOfMappingPathFiberHomotopy`: the two actions
+  correspond up to homotopy under the comparison maps.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapters I.7 and III.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapters I.7 and III.
 -/
 
 public noncomputable section
@@ -75,8 +81,9 @@ variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B] (p 
 
 /-! ### The comparison maps -/
 
-/-- The comparison of the Moore fibre with the mapping-path fibre: `(e, γ) ↦ (e, γ.toUnitPath)`,
-the Moore path `γ` of length `L` read on the unit interval as `s ↦ γ (L s)`. -/
+/-- The comparison of the Moore fibre with the mapping-path fibre:
+$`(e, \gamma) \mapsto (e, \operatorname{toUnitPath}(\gamma))`, the Moore path $`\gamma` of length
+$`L` read on the unit interval as $`s \mapsto \gamma(L s)`. -/
 def toMappingPathFiber : C(Fiber p b, MappingPathFiber p b) where
   toFun x := ⟨(x.val.point, x.val.path.toUnitPath),
     by rw [MoorePath.toUnitPath_zero, source_path],
@@ -89,8 +96,9 @@ theorem toMappingPathFiber_val (x : Fiber p b) :
     (toMappingPathFiber p b x).val = (x.val.point, x.val.path.toUnitPath) :=
   (rfl)
 
-/-- The comparison of the mapping-path fibre with the Moore fibre: `(e, γ) ↦ (e, ofUnitPath γ)`,
-the path `γ` on the unit interval read as a Moore path of length one. -/
+/-- The comparison of the mapping-path fibre with the Moore fibre:
+$`(e, \gamma) \mapsto (e, \operatorname{ofUnitPath}(\gamma))`, the path $`\gamma` on the unit
+interval read as a Moore path of length one. -/
 def ofMappingPathFiber : C(MappingPathFiber p b, Fiber p b) where
   toFun y := ⟨MooreReplacement.mk y.val.1 (MoorePath.ofUnitPath y.val.2)
       (by rw [MoorePath.source_ofUnitPath, y.property.1]),
@@ -120,9 +128,9 @@ theorem toMappingPathFiber_ofMappingPathFiber (y : MappingPathFiber p b) :
     rw [toMappingPathFiber_val, point_ofMappingPathFiber, path_ofMappingPathFiber,
       MoorePath.toUnitPath_ofUnitPath]
 
-/-- The homotopy from `ofMappingPathFiber ∘ toMappingPathFiber` to the identity of the Moore
-fibre, through maps over `E`: `MoorePath.unitHomotopy` on the path, which keeps its end points,
-with the point of `E` fixed. -/
+/-- The homotopy from {name}`ofMappingPathFiber` $`\circ` {name}`toMappingPathFiber` to the identity
+of the Moore fibre, through maps over {lean}`E`: {name}`MoorePath.unitHomotopy` on the path, which
+keeps its end points, with the point of {lean}`E` fixed. -/
 def ofToMappingPathFiberHomotopy :
     ContinuousMap.HomotopyWith ((ofMappingPathFiber p b).comp (toMappingPathFiber p b))
       (ContinuousMap.id (Fiber p b)) fun f ↦ (proj p b).comp f = proj p b where
@@ -150,14 +158,15 @@ def ofToMappingPathFiberHomotopy :
     rw [ContinuousMap.comp_apply, proj_apply, proj_apply, val_eq_subtypeVal]
     exact point_mk _ _ _
 
-/-- Every stage of `ofToMappingPathFiberHomotopy` keeps the point of `E`. -/
+/-- Every stage of {name}`ofToMappingPathFiberHomotopy` keeps the point of {lean}`E`. -/
 @[simp]
 theorem point_ofToMappingPathFiberHomotopy (s : I) (x : Fiber p b) :
     (ofToMappingPathFiberHomotopy p b (s, x)).val.point = x.val.point := by
   rw [val_eq_subtypeVal]
   exact point_mk _ _ _
 
-/-- The path of `ofToMappingPathFiberHomotopy` at stage `s` is `MoorePath.unitHomotopy` at `s`. -/
+/-- The path of {name}`ofToMappingPathFiberHomotopy` at stage {lean}`s` is
+{name}`MoorePath.unitHomotopy` at {lean}`s`. -/
 @[simp]
 theorem path_ofToMappingPathFiberHomotopy (s : I) (x : Fiber p b) :
     (ofToMappingPathFiberHomotopy p b (s, x)).val.path =
@@ -165,11 +174,12 @@ theorem path_ofToMappingPathFiberHomotopy (s : I) (x : Fiber p b) :
   rw [val_eq_subtypeVal]
   exact path_mk _ _ _
 
-/-- **The Moore fibre and the mapping-path fibre are fibre homotopy equivalent over `E`**, by
-`toMappingPathFiber` and `ofMappingPathFiber`: both maps keep the point of `E`, the composite on
-the mapping-path fibre is the identity, and the composite on the Moore fibre is homotopic to the
-identity through maps over `E` (`ofToMappingPathFiberHomotopy`). Forgetting `E`, it is a homotopy
-equivalence `F' ≃ₕ MappingPathFiber p b` (`TauCeti.FiberHomotopyEquiv.toHomotopyEquiv`). -/
+/-- *The Moore fibre and the mapping-path fibre are fibre homotopy equivalent over {lean}`E`*, by
+{name}`toMappingPathFiber` and {name}`ofMappingPathFiber`: both maps keep the point of {lean}`E`,
+the composite on the mapping-path fibre is the identity, and the composite on the Moore fibre is
+homotopic to the identity through maps over {lean}`E` ({name}`ofToMappingPathFiberHomotopy`).
+Forgetting {lean}`E`, it is a homotopy equivalence $`F' \simeq_h` {lean}`MappingPathFiber p b`
+({name}`TauCeti.FiberHomotopyEquiv.toHomotopyEquiv`). -/
 def fiberHomotopyEquivMappingPathFiber :
     FiberHomotopyEquiv (proj p b) (MappingPathFiber.proj p b) where
   toFun := toMappingPathFiber p b
@@ -197,7 +207,8 @@ theorem fiberHomotopyEquivMappingPathFiber_invFun :
 
 /-! ### From the Moore action to concatenation -/
 
-/-- The Moore action followed by the comparison: `(x, ω) ↦ toMappingPathFiber (x · ω)`. -/
+/-- The Moore action followed by the comparison: $`(x, \omega) \mapsto` {name}`toMappingPathFiber`
+$`(x \cdot \omega)`. -/
 def toMappingPathFiberAct : C(Fiber p b × MooreLoopSpace B b, MappingPathFiber p b) :=
   (toMappingPathFiber p b).comp ⟨fun q ↦ q.1.act q.2, continuous_act⟩
 
@@ -206,8 +217,8 @@ theorem toMappingPathFiberAct_apply (x : Fiber p b) (ω : MooreLoopSpace B b) :
     toMappingPathFiberAct p b (x, ω) = toMappingPathFiber p b (x.act ω) :=
   (rfl)
 
-/-- The comparison followed by concatenation: `(x, ω)` goes to the comparison of `x`, followed by
-the loop `ω.toPath` on the unit interval. -/
+/-- The comparison followed by concatenation: $`(x, \omega)` goes to the comparison of $`x`,
+followed by the loop $`\operatorname{toPath}(\omega)` on the unit interval. -/
 def transLoopToMappingPathFiber : C(Fiber p b × MooreLoopSpace B b, MappingPathFiber p b) :=
   (MappingPathFiber.transLoop p b).comp
     ((toMappingPathFiber p b).prodMap ⟨MooreLoopSpace.toPath, MooreLoopSpace.continuous_toPath⟩)
@@ -218,12 +229,13 @@ theorem transLoopToMappingPathFiber_apply (x : Fiber p b) (ω : MooreLoopSpace B
       MappingPathFiber.transLoop p b (toMappingPathFiber p b x, ω.toPath) :=
   (rfl)
 
-/-- **The comparison intertwines the Moore action with concatenation, up to homotopy**: the
-homotopy from `(x, ω) ↦ toMappingPathFiber x` followed by the loop `ω.toPath` to
-`(x, ω) ↦ toMappingPathFiber (x · ω)`, continuous in `(x, ω)` and keeping the point of `E`
-(`TauCeti.MooreReplacement.Fiber.toMappingPathFiberActHomotopy_val_fst`). On the path it is
-`TauCeti.MoorePath.toUnitPathTransHomotopy` applied to the path of `x` and the Moore path of `ω`
-(`TauCeti.MooreReplacement.Fiber.toMappingPathFiberActHomotopy_val_snd`). -/
+/-- *The comparison intertwines the Moore action with concatenation, up to homotopy*: the homotopy
+from $`(x, \omega) \mapsto` {name}`toMappingPathFiber` $`(x)` followed by the loop
+$`\operatorname{toPath}(\omega)` to $`(x, \omega) \mapsto` {name}`toMappingPathFiber`
+$`(x \cdot \omega)`, continuous in $`(x, \omega)` and keeping the point of {lean}`E`
+({forward}`TauCeti.MooreReplacement.Fiber.toMappingPathFiberActHomotopy_val_fst`). On the path it is
+{name}`TauCeti.MoorePath.toUnitPathTransHomotopy` applied to the path of $`x` and the Moore path of
+$`\omega` ({forward}`TauCeti.MooreReplacement.Fiber.toMappingPathFiberActHomotopy_val_snd`). -/
 def toMappingPathFiberActHomotopy :
     ContinuousMap.Homotopy (transLoopToMappingPathFiber p b) (toMappingPathFiberAct p b) where
   toFun q := ⟨(q.2.1.val.point,
@@ -257,14 +269,15 @@ def toMappingPathFiberActHomotopy :
     dsimp only
     rw [ContinuousMap.Homotopy.apply_one, MoorePath.toUnitPathTrans_apply, path_act]
 
-/-- Every stage of `toMappingPathFiberActHomotopy` keeps the point of `E`. -/
+/-- Every stage of {name}`toMappingPathFiberActHomotopy` keeps the point of {lean}`E`. -/
 @[simp]
 theorem toMappingPathFiberActHomotopy_val_fst (τ : I) (x : Fiber p b) (ω : MooreLoopSpace B b) :
     (toMappingPathFiberActHomotopy p b (τ, (x, ω))).val.1 = x.val.point :=
   (rfl)
 
-/-- The path of `toMappingPathFiberActHomotopy` at stage `τ` is
-`TauCeti.MoorePath.toUnitPathTransHomotopy` at `τ` on the path of `x` and the Moore path of `ω`. -/
+/-- The path of {name}`toMappingPathFiberActHomotopy` at stage {lean}`τ` is
+{name}`TauCeti.MoorePath.toUnitPathTransHomotopy` at {lean}`τ` on the path of {lean}`x` and the
+Moore path of {lean}`ω`. -/
 @[simp]
 theorem toMappingPathFiberActHomotopy_val_snd (τ : I) (x : Fiber p b) (ω : MooreLoopSpace B b) :
     (toMappingPathFiberActHomotopy p b (τ, (x, ω))).val.2 =
@@ -273,8 +286,8 @@ theorem toMappingPathFiberActHomotopy_val_snd (τ : I) (x : Fiber p b) (ω : Moo
 
 /-! ### From concatenation to the Moore action -/
 
-/-- Concatenation followed by the comparison: `(y, ℓ) ↦ ofMappingPathFiber (y.trans ℓ)`, whose
-Moore path has length one. -/
+/-- Concatenation followed by the comparison: $`(y, \mathcal{l}) \mapsto` {name}`ofMappingPathFiber`
+$`(\operatorname{trans}(y, \mathcal{l}))`, whose Moore path has length one. -/
 def ofMappingPathFiberTransLoop : C(MappingPathFiber p b × Path b b, Fiber p b) :=
   (ofMappingPathFiber p b).comp (MappingPathFiber.transLoop p b)
 
@@ -284,8 +297,9 @@ theorem ofMappingPathFiberTransLoop_apply (y : MappingPathFiber p b) (ℓ : Path
       ofMappingPathFiber p b (MappingPathFiber.transLoop p b (y, ℓ)) :=
   (rfl)
 
-/-- The comparison followed by the Moore action:
-`(y, ℓ) ↦ ofMappingPathFiber y · ℓ.toMooreLoop`, whose Moore path has length two. -/
+/-- The comparison followed by the Moore action: $`(y, \mathcal{l}) \mapsto`
+{name}`ofMappingPathFiber` $`(y) \cdot \operatorname{toMooreLoop}(\mathcal{l})`, whose Moore path
+has length two. -/
 def actOfMappingPathFiber : C(MappingPathFiber p b × Path b b, Fiber p b) :=
   ⟨fun q ↦ (ofMappingPathFiber p b q.1).act q.2.toMooreLoop,
     continuous_act.comp (((ofMappingPathFiber p b).continuous.comp continuous_fst).prodMk
@@ -296,13 +310,15 @@ theorem actOfMappingPathFiber_apply (y : MappingPathFiber p b) (ℓ : Path b b) 
     actOfMappingPathFiber p b (y, ℓ) = (ofMappingPathFiber p b y).act ℓ.toMooreLoop :=
   (rfl)
 
-/-- **The comparison intertwines concatenation with the Moore action, up to homotopy**: the
-homotopy from `(y, ℓ) ↦ ofMappingPathFiber (y.trans ℓ)` to
-`(y, ℓ) ↦ ofMappingPathFiber y · ℓ.toMooreLoop`, continuous in `(y, ℓ)` and keeping the point of
-`E` (`TauCeti.MooreReplacement.Fiber.point_actOfMappingPathFiberHomotopy`). On the path it is
-`Path.transMoorePathHomotopy` applied to the path of `y` and the loop `ℓ`
-(`TauCeti.MooreReplacement.Fiber.path_actOfMappingPathFiberHomotopy`), which stretches the Moore
-path of `y.trans ℓ` from length one to length two. -/
+/-- *The comparison intertwines concatenation with the Moore action, up to homotopy*: the homotopy
+from $`(y, \mathcal{l}) \mapsto` {name}`ofMappingPathFiber`
+$`(\operatorname{trans}(y, \mathcal{l}))` to $`(y, \mathcal{l}) \mapsto` {name}`ofMappingPathFiber`
+$`(y) \cdot \operatorname{toMooreLoop}(\mathcal{l})`, continuous in $`(y, \mathcal{l})` and keeping
+the point of {lean}`E`
+({forward}`TauCeti.MooreReplacement.Fiber.point_actOfMappingPathFiberHomotopy`). On the path it is
+{name}`Path.transMoorePathHomotopy` applied to the path of $`y` and the loop $`\mathcal{l}`
+({forward}`TauCeti.MooreReplacement.Fiber.path_actOfMappingPathFiberHomotopy`), which stretches the
+Moore path of $`\operatorname{trans}(y, \mathcal{l})` from length one to length two. -/
 def actOfMappingPathFiberHomotopy :
     ContinuousMap.Homotopy (ofMappingPathFiberTransLoop p b) (actOfMappingPathFiber p b) where
   toFun q := ⟨MooreReplacement.mk q.2.1.val.1
@@ -341,15 +357,15 @@ def actOfMappingPathFiberHomotopy :
           MappingPathFiber.toContinuousMap_toPath]
       · exact (Path.toMoorePath_toMooreLoop ℓ).symm
 
-/-- Every stage of `actOfMappingPathFiberHomotopy` keeps the point of `E`. -/
+/-- Every stage of {name}`actOfMappingPathFiberHomotopy` keeps the point of {lean}`E`. -/
 @[simp]
 theorem point_actOfMappingPathFiberHomotopy (τ : I) (y : MappingPathFiber p b) (ℓ : Path b b) :
     (actOfMappingPathFiberHomotopy p b (τ, (y, ℓ))).val.point = y.val.1 := by
   rw [val_eq_subtypeVal]
   exact point_mk _ _ _
 
-/-- The path of `actOfMappingPathFiberHomotopy` at stage `τ` is `Path.transMoorePathHomotopy` at
-`τ` on the path of `y` and the loop `ℓ`. -/
+/-- The path of {name}`actOfMappingPathFiberHomotopy` at stage {lean}`τ` is
+{name}`Path.transMoorePathHomotopy` at {lean}`τ` on the path of {lean}`y` and the loop {lean}`ℓ`. -/
 @[simp]
 theorem path_actOfMappingPathFiberHomotopy (τ : I) (y : MappingPathFiber p b) (ℓ : Path b b) :
     (actOfMappingPathFiberHomotopy p b (τ, (y, ℓ))).val.path =
@@ -360,19 +376,19 @@ theorem path_actOfMappingPathFiberHomotopy (τ : I) (y : MappingPathFiber p b) (
 /-! ### The compatibilities up to homotopy -/
 
 /-- The comparison followed by concatenation is homotopic to the Moore action followed by the
-comparison (`toMappingPathFiberActHomotopy`). -/
+comparison ({name}`toMappingPathFiberActHomotopy`). -/
 theorem homotopic_transLoopToMappingPathFiber_toMappingPathFiberAct :
     (transLoopToMappingPathFiber p b).Homotopic (toMappingPathFiberAct p b) :=
   ⟨toMappingPathFiberActHomotopy p b⟩
 
 /-- Concatenation followed by the comparison is homotopic to the comparison followed by the Moore
-action (`actOfMappingPathFiberHomotopy`). -/
+action ({name}`actOfMappingPathFiberHomotopy`). -/
 theorem homotopic_ofMappingPathFiberTransLoop_actOfMappingPathFiber :
     (ofMappingPathFiberTransLoop p b).Homotopic (actOfMappingPathFiber p b) :=
   ⟨actOfMappingPathFiberHomotopy p b⟩
 
-/-- The Moore path of the path of a point `(e, γ)` of the mapping-path fibre is
-`MoorePath.ofUnitPath γ`. -/
+/-- The Moore path of the path of a point $`(e, \gamma)` of the mapping-path fibre is
+$`\operatorname{ofUnitPath}(\gamma)`. -/
 @[simp]
 theorem _root_.TauCeti.MappingPathFiber.toMoorePath_toPath (y : MappingPathFiber p b) :
     (MappingPathFiber.toPath p b y).toMoorePath = MoorePath.ofUnitPath y.val.2 := by

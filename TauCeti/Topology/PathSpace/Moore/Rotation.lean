@@ -7,51 +7,59 @@ module
 
 public import TauCeti.Topology.PathSpace.Moore.Comparison.FreeLoop
 public import TauCeti.Topology.PathSpace.Moore.Truncate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotating free Moore loops
 
-A free Moore loop `γ` of length `L` can be started at any of its points. The **rotation** of `γ`
-by a time `s ≤ L` (`TauCeti.MooreFreeLoopSpace.rotate`) is the free loop that starts at `γ s`,
-runs along `γ` to its end point, which is its starting point, and then along `γ` from its start
-back to `γ s`. It is the concatenation of the piece `γ.drop s` after time `s` with the truncation
-`γ.truncate s` before time `s`, so it has the same length `L`, and it depends continuously on the
-loop and the time (`TauCeti.MooreFreeLoopSpace.continuous_rotate`). The rotations by `0` and by
-every time `s ≥ L` are `γ` itself.
+A free Moore loop $`\gamma` of length $`L` can be started at any of its points. The *rotation* of
+$`\gamma` by a time $`s \le L` ({forward}`TauCeti.MooreFreeLoopSpace.rotate`) is the free loop that
+starts at $`\gamma s`, runs along $`\gamma` to its end point, which is its starting point, and then
+along $`\gamma` from its start back to $`\gamma s`. It is the concatenation of the piece
+$`\operatorname{drop}(\gamma, s)` after time $`s` with the truncation
+$`\operatorname{truncate}(\gamma, s)` before time $`s`, so it has the same length $`L`, and it
+depends continuously on the loop and the time
+({forward}`TauCeti.MooreFreeLoopSpace.continuous_rotate`). The rotations by $`0` and by every time
+$`s \ge L` are $`\gamma` itself.
 
-So, as `s` runs from `0` to `L`, the rotations of `γ` form a loop of free loops based at `γ`, the
-**rotation loop** `TauCeti.MooreFreeLoopSpace.rotationLoop γ` of duration `L`: the loop of loops
-whose adjoint is `(s, t) ↦ γ(s + t mod L)` for `s, t ≤ L`, which rotates `γ` once around itself
-(`TauCeti.MooreFreeLoopSpace.rotate_apply_of_le`,
-`TauCeti.MooreFreeLoopSpace.rotate_apply_length_sub_add`). Its base points trace
-`γ`: evaluating the rotation loop at the base point gives back `γ`, read as a based loop at its
-base point (`TauCeti.MooreFreeLoopSpace.map_basepointMap_rotationLoop`). Local systems on the free
-loop space are tested against this loop: a local system pulled back along evaluation at the base
-point has, along the rotation loop of `γ`, the monodromy of `γ` itself.
+So, as $`s` runs from $`0` to $`L`, the rotations of $`\gamma` form a loop of free loops based at
+$`\gamma`, the *rotation loop* of duration $`L`
+({forward}`TauCeti.MooreFreeLoopSpace.rotationLoop` of $`\gamma`): the loop of loops whose adjoint
+is $`(s, t) \mapsto \gamma(s + t \bmod L)` for $`s, t \le L`, which rotates $`\gamma` once around
+itself ({forward}`TauCeti.MooreFreeLoopSpace.rotate_apply_of_le`,
+{forward}`TauCeti.MooreFreeLoopSpace.rotate_apply_length_sub_add`). Its base points trace $`\gamma`:
+evaluating the rotation loop at the base point gives back $`\gamma`, read as a based loop at its
+base point ({forward}`TauCeti.MooreFreeLoopSpace.map_basepointMap_rotationLoop`). Local systems on
+the free loop space are tested against this loop: a local system pulled back along evaluation at the
+base point has, along the rotation loop of $`\gamma`, the monodromy of $`\gamma` itself.
 
-Reparametrized to circle maps (`TauCeti.MooreFreeLoopSpace.toCircleMap`), the rotation of `γ` by
-the fraction `s` of its length is `γ` precomposed with multiplication by `exp (2πis)`
-(`TauCeti.MooreFreeLoopSpace.toCircleMap_rotate`). So the torus swept out by the rotation loop
-factors through the circle.
+Reparametrized to circle maps ({name}`TauCeti.MooreFreeLoopSpace.toCircleMap`), the rotation of
+$`\gamma` by the fraction $`s` of its length is $`\gamma` precomposed with multiplication by
+$`\exp(2\pi i s)` ({forward}`TauCeti.MooreFreeLoopSpace.toCircleMap_rotate`). So the torus swept out
+by the rotation loop factors through the circle.
 
 ## Main definitions
 
-* `TauCeti.MooreFreeLoopSpace.rotate γ s`: the rotation of a free Moore loop by the time `s`.
-* `TauCeti.MooreFreeLoopSpace.rotationLoop γ`: the loop of rotations of `γ`, a Moore loop in the
-  free loop space based at `γ`.
+* {forward}`TauCeti.MooreFreeLoopSpace.rotate` of $`\gamma` and $`s`: the rotation of a free Moore
+  loop by the time $`s`.
+* {forward}`TauCeti.MooreFreeLoopSpace.rotationLoop` of $`\gamma`: the loop of rotations of
+  $`\gamma`, a Moore loop in the free loop space based at $`\gamma`.
 
 ## Main results
 
-* `TauCeti.MooreFreeLoopSpace.continuous_rotate`: rotation is jointly continuous.
-* `TauCeti.MooreFreeLoopSpace.length_rotate`, `TauCeti.MooreFreeLoopSpace.basepoint_rotate`: the
-  rotation by `s` has the same length and starts at `γ s`.
-* `TauCeti.MooreFreeLoopSpace.rotate_apply_of_le`,
-  `TauCeti.MooreFreeLoopSpace.rotate_apply_length_sub_add`: the values of the rotation by `s`,
-  before and after the end of `γ`.
-* `TauCeti.MooreFreeLoopSpace.map_basepointMap_rotationLoop`: the base points of the rotation loop
-  of `γ` trace `γ`.
-* `TauCeti.MooreFreeLoopSpace.toCircleMap_rotate`: as a circle map, the rotation by a fraction `s`
-  of the length is precomposition with multiplication by `exp (2πis)`.
+* {forward}`TauCeti.MooreFreeLoopSpace.continuous_rotate`: rotation is jointly continuous.
+* {forward}`TauCeti.MooreFreeLoopSpace.length_rotate`,
+  {forward}`TauCeti.MooreFreeLoopSpace.basepoint_rotate`: the rotation by $`s` has the same length
+  and starts at $`\gamma s`.
+* {forward}`TauCeti.MooreFreeLoopSpace.rotate_apply_of_le`,
+  {forward}`TauCeti.MooreFreeLoopSpace.rotate_apply_length_sub_add`: the values of the rotation by
+  $`s`, before and after the end of $`\gamma`.
+* {forward}`TauCeti.MooreFreeLoopSpace.map_basepointMap_rotationLoop`: the base points of the
+  rotation loop of $`\gamma` trace $`\gamma`.
+* {forward}`TauCeti.MooreFreeLoopSpace.toCircleMap_rotate`: as a circle map, the rotation by a
+  fraction $`s` of the length is precomposition with multiplication by $`\exp(2\pi i s)`.
 
 ## References
 
@@ -70,9 +78,9 @@ namespace MooreFreeLoopSpace
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The **rotation** of a free Moore loop `γ` by the time `s`: the piece of `γ` after time `s`,
-followed by the piece before time `s`. It starts and ends at `γ s`, and for `s ≥ γ.length` it is
-`γ` itself. -/
+/-- The *rotation* of a free Moore loop {lean}`γ` by the time {lean}`s`: the piece of {lean}`γ`
+after time {lean}`s`, followed by the piece before time {lean}`s`. It starts and ends at
+$`\gamma s`, and for {lean}`s ≥ γ.length` it is {lean}`γ` itself. -/
 def rotate (γ : MooreFreeLoopSpace X) (s : ℝ≥0) : MooreFreeLoopSpace X :=
   ⟨(γ.toMoorePath.drop s).trans (γ.toMoorePath.truncate s) (by
       rw [MoorePath.target_drop, MoorePath.source_truncate, target_toMoorePath,
@@ -86,19 +94,20 @@ theorem toMoorePath_rotate (γ : MooreFreeLoopSpace X) (s : ℝ≥0) :
         source_toMoorePath]) :=
   (rfl)
 
-/-- The rotation of `γ` by `s` starts at `γ s`. -/
+/-- The rotation of {lean}`γ` by {lean}`s` starts at $`\gamma s`. -/
 @[simp]
 theorem basepoint_rotate (γ : MooreFreeLoopSpace X) (s : ℝ≥0) :
     (γ.rotate s).basepoint = γ.toMoorePath s := by
   rw [← source_toMoorePath, toMoorePath_rotate, MoorePath.source_trans, MoorePath.source_drop]
 
-/-- Until `γ` ends, its rotation by `s` runs along `γ` from time `s`. -/
+/-- Until {lean}`γ` ends, its rotation by {lean}`s` runs along {lean}`γ` from time {lean}`s`. -/
 theorem rotate_apply_of_le (γ : MooreFreeLoopSpace X) {s t : ℝ≥0} (ht : t ≤ γ.length - s) :
     (γ.rotate s).toMoorePath t = γ.toMoorePath (s + t) := by
   rw [← length_toMoorePath, ← MoorePath.length_drop] at ht
   rw [toMoorePath_rotate, MoorePath.trans_apply_of_le _ _ _ ht, MoorePath.drop_apply]
 
-/-- Once `γ` has ended, its rotation by `s` runs along `γ` from its start, up to time `s`. -/
+/-- Once {lean}`γ` has ended, its rotation by {lean}`s` runs along {lean}`γ` from its start, up to
+time {lean}`s`. -/
 theorem rotate_apply_length_sub_add (γ : MooreFreeLoopSpace X) (s t : ℝ≥0) :
     (γ.rotate s).toMoorePath (γ.length - s + t) = γ.toMoorePath (min t s) := by
   rw [toMoorePath_rotate, ← length_toMoorePath, ← MoorePath.length_drop,
@@ -113,7 +122,7 @@ theorem length_rotate (γ : MooreFreeLoopSpace X) (s : ℝ≥0) : (γ.rotate s).
   · rw [min_eq_left hs, tsub_add_cancel_of_le hs]
   · rw [min_eq_right hs, tsub_eq_zero_of_le hs, zero_add]
 
-/-- The rotation by `0` is the identity. -/
+/-- The rotation by $`0` is the identity. -/
 @[simp]
 theorem rotate_zero (γ : MooreFreeLoopSpace X) : γ.rotate 0 = γ :=
   ext <| by simp only [toMoorePath_rotate, MoorePath.drop_zero, MoorePath.truncate_zero,
@@ -131,7 +140,7 @@ theorem rotate_of_length_le (γ : MooreFreeLoopSpace X) {s : ℝ≥0} (hs : γ.l
 theorem rotate_length (γ : MooreFreeLoopSpace X) : γ.rotate γ.length = γ :=
   γ.rotate_of_length_le le_rfl
 
-/-- **Rotation is continuous** in the loop and the time. -/
+/-- *Rotation is continuous* in the loop and the time. -/
 @[fun_prop]
 theorem continuous_rotate :
     Continuous fun p : MooreFreeLoopSpace X × ℝ≥0 ↦ p.1.rotate p.2 :=
@@ -149,8 +158,9 @@ protected theorem _root_.Continuous.mooreFreeLoopSpace_rotate {Y : Type*} [Topol
 
 /-! ### The rotation loop -/
 
-/-- The **rotation loop** of a free Moore loop `γ`: the loop of free loops `s ↦ γ.rotate s`, of
-duration `γ.length`, based at `γ`. It rotates `γ` once around itself. -/
+/-- The *rotation loop* of a free Moore loop {lean}`γ`: the loop of free loops
+{lean}`fun s ↦ γ.rotate s`, of duration {lean}`γ.length`, based at {lean}`γ`. It rotates {lean}`γ`
+once around itself. -/
 def rotationLoop (γ : MooreFreeLoopSpace X) : MooreLoopSpace (MooreFreeLoopSpace X) γ where
   toMoorePath :=
     { toFun := γ.rotate
@@ -161,20 +171,21 @@ def rotationLoop (γ : MooreFreeLoopSpace X) : MooreLoopSpace (MooreFreeLoopSpac
   source_eq := (MoorePath.source_def _).trans γ.rotate_zero
   target_eq := (MoorePath.target_def _).trans γ.rotate_length
 
-/-- The rotation loop of `γ` is the rotation of `γ` by the time `s` at the time `s`. -/
+/-- The rotation loop of {lean}`γ` is the rotation of {lean}`γ` by the time {lean}`s` at the time
+{lean}`s`. -/
 @[simp]
 theorem rotationLoop_apply (γ : MooreFreeLoopSpace X) (s : ℝ≥0) :
     γ.rotationLoop.toMoorePath s = γ.rotate s :=
   (rfl)
 
-/-- The rotation loop of `γ` lasts as long as `γ`. -/
+/-- The rotation loop of {lean}`γ` lasts as long as {lean}`γ`. -/
 @[simp]
 theorem length_rotationLoop (γ : MooreFreeLoopSpace X) : γ.rotationLoop.length = γ.length := by
   rw [← MooreLoopSpace.length_toMoorePath]
   rfl
 
-/-- **The base points of the rotation loop trace the loop**: evaluating the rotation loop of `γ` at
-the base point gives `γ`, read as a based loop at its base point. -/
+/-- *The base points of the rotation loop trace the loop*: evaluating the rotation loop of {lean}`γ`
+at the base point gives {lean}`γ`, read as a based loop at its base point. -/
 @[simp]
 theorem map_basepointMap_rotationLoop (γ : MooreFreeLoopSpace X) :
     MooreLoopSpace.map (basepointMap X) (basepointMap_apply γ) γ.rotationLoop = γ.toMooreLoop :=
@@ -183,9 +194,9 @@ theorem map_basepointMap_rotationLoop (γ : MooreFreeLoopSpace X) :
 
 /-! ### The rotation as a circle map -/
 
-/-- **Rotation is multiplication on the circle**: reparametrized to the circle, the rotation of a
-free Moore loop `γ` by the fraction `s` of its length is `γ` precomposed with multiplication by
-`exp (2πis)`. -/
+/-- *Rotation is multiplication on the circle*: reparametrized to the circle, the rotation of a free
+Moore loop {lean}`γ` by the fraction {lean}`s` of its length is {lean}`γ` precomposed with
+multiplication by $`\exp(2\pi i s)`. -/
 theorem toCircleMap_rotate_unitToCircle (γ : MooreFreeLoopSpace X) (s u : unitInterval) :
     toCircleMap (γ.rotate (γ.length * unitInterval.toNNReal s)) (unitToCircle u) =
       toCircleMap γ (unitToCircle u * unitToCircle s) := by
@@ -233,8 +244,9 @@ theorem toCircleMap_rotate_unitToCircle (γ : MooreFreeLoopSpace X) (s u : unitI
       Circle.exp_add_two_pi, ← unitToCircle_apply, toCircleMap_unitToCircle,
       MoorePath.toUnitPath_apply, length_toMoorePath, unitInterval.toNNReal_mk]
 
-/-- **Rotation is multiplication on the circle**: as a circle map, the rotation of `γ` by the
-fraction `s` of its length is `γ` precomposed with multiplication by `exp (2πis)`. -/
+/-- *Rotation is multiplication on the circle*: as a circle map, the rotation of {lean}`γ` by the
+fraction {lean}`s` of its length is {lean}`γ` precomposed with multiplication by $`\exp(2\pi i s)`.
+-/
 theorem toCircleMap_rotate (γ : MooreFreeLoopSpace X) (s : unitInterval) :
     toCircleMap (γ.rotate (γ.length * unitInterval.toNNReal s)) =
       (toCircleMap γ).comp (ContinuousMap.mulRight (unitToCircle s)) :=

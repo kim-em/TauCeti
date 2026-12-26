@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.VectorBundle.Orientation.Basic
 public import TauCeti.Topology.VectorBundle.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Orientations from positive bundle atlases
 

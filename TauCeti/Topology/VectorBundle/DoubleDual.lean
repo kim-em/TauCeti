@@ -12,17 +12,19 @@ public import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
 public import TauCeti.Topology.VectorBundle.Coordinates
 public import TauCeti.Topology.VectorBundle.Dual
 
+set_option doc.verso true
+
 /-!
 # Double-dual evaluation in vector bundles
 
 The canonical evaluation map into the continuous double dual is defined fibrewise without choosing
 norms on the fibres. Its formula is evaluation, and in every bundle frame it is Mathlib's
-`NormedSpace.inclusionInDoubleDual` on the model fibre. This supplies the double-dual part of
+{name}`NormedSpace.inclusionInDoubleDual` on the model fibre. This supplies the double-dual part of
 canonical identifications of dual tensor bundles, without choosing a metric or an orientation.
 
 The construction transports Mathlib's normed-space double-dual map through a bundle trivialization;
 the evaluation formula proves that the result does not depend on that trivialization. In finite
-dimensions over a complete field, `TauCeti.inclusionInDoubleDualEquiv` gives the inverse
+dimensions over a complete field, {name}`TauCeti.inclusionInDoubleDualEquiv` gives the inverse
 identification. Both identifications have constant expressions in the induced bundle charts,
 including rank zero.
 -/

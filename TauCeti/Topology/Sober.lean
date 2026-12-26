@@ -10,32 +10,35 @@ public import Mathlib.Topology.Sober
 public import TauCeti.Logic.Equiv.Set
 
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic points and generizations
 
-In a sober space, the generic points of irreducible components are precisely the points
-with no proper generization. Every point of a closed subset is a specialization of such a
-generic point of that subset, which has no proper generization in the subset
-(`IsClosed.exists_maximal_specializes`). These facts let one choose component-generic points
-without Noetherianity or a dimension argument. Likewise, a component-generic point in the image of
-a continuous map from a quasi-sober space is the image of a component-generic point
-(`Continuous.exists_mem_genericPoints_specializes_apply_eq`). In a Noetherian space, every dense
-open set contains all the component-generic points.
+In a sober space, the generic points of irreducible components are precisely the points with no
+proper generization. Every point of a closed subset is a specialization of such a generic point of
+that subset, which has no proper generization in the subset
+({forward}`IsClosed.exists_maximal_specializes`). These facts let one choose component-generic
+points without Noetherianity or a dimension argument. Likewise, a component-generic point in the
+image of a continuous map from a quasi-sober space is the image of a component-generic point
+({forward}`Continuous.exists_mem_genericPoints_specializes_apply_eq`). In a Noetherian space, every
+dense open set contains all the component-generic points.
 
 In a quasi-sober space where the closure of every component-generic point has nonempty
 interior, a generization-stable subset is dense exactly when it contains all component-generic
 points.
 
-In a sober space, `x ↦ closure {x}` is a bijection from component-generic points onto
-irreducible components. For a continuous map between sober spaces, bijections on
-component-generic points are therefore equivalent to bijections on irreducible components by
-closure of image; a continuous generalizing map between quasi-sober spaces sends irreducible
-components onto irreducible components by closure of image. Bijections on component-generic
-points restrict along open embeddings, and can be checked on an open cover of the target and its
-inverse-image cover of the source; this permits component labels obtained on affine charts to be
-glued. For a generalizing map, such as a flat morphism of schemes, a bijection on irreducible
-components by closure of image is inverted by taking preimages.
+In a sober space, $`x \mapsto \operatorname{closure}(\{x\})` is a bijection from component-generic
+points onto irreducible components. For a continuous map between sober spaces, bijections on
+component-generic points are therefore equivalent to bijections on irreducible components by closure
+of image; a continuous generalizing map between quasi-sober spaces sends irreducible components onto
+irreducible components by closure of image. Bijections on component-generic points restrict along
+open embeddings, and can be checked on an open cover of the target and its inverse-image cover of
+the source; this permits component labels obtained on affine charts to be glued. For a generalizing
+map, such as a flat morphism of schemes, a bijection on irreducible components by closure of image
+is inverted by taking preimages.
 -/
 
 public section
@@ -49,9 +52,10 @@ theorem Specializes.closure_eq_of_mem_genericPoints {x y : X}
     (hy : y ⤳ x) (hx : x ∈ genericPoints X) : _root_.closure {y} = _root_.closure {x} :=
   (hx.2 isIrreducible_singleton.closure hy.closure_subset).antisymm hy.closure_subset
 
-/-- If a continuous map from a quasi-sober space sends `x` to a component-generic point of a `T₀`
-space, then some component-generic point of the source specializing to `x` has the same image. In
-particular every component-generic point in the image is the image of a component-generic point. -/
+/-- If a continuous map from a quasi-sober space sends {lean}`x` to a component-generic point of a
+$`T_0` space, then some component-generic point of the source specializing to {lean}`x` has the same
+image. In particular every component-generic point in the image is the image of a component-generic
+point. -/
 theorem Continuous.exists_mem_genericPoints_specializes_apply_eq {Y : Type*}
     [TopologicalSpace Y] [QuasiSober X] [T0Space Y] {f : X → Y} (hf : Continuous f) {x : X}
     (hx : f x ∈ genericPoints Y) : ∃ η ∈ genericPoints X, η ⤳ x ∧ f η = f x := by
@@ -83,8 +87,8 @@ theorem mem_genericPoints_iff {x : X} :
       _ = closure {ht.genericPoint} := hgen.def.symm
       _ = closure {x} := by rw [heq]
 
-/-- In a sober space, `x ↦ closure {x}` maps the component-generic points bijectively onto the
-irreducible components. -/
+/-- In a sober space, $`x \mapsto \operatorname{closure}(\{x\})` maps the component-generic points
+bijectively onto the irreducible components. -/
 theorem bijOn_closure_singleton_genericPoints :
     BijOn (fun x : X ↦ closure {x}) (genericPoints X) (irreducibleComponents X) :=
   Equiv.bijOn_of_coe_eq genericPoints.equiv fun z ↦ by
@@ -131,7 +135,7 @@ theorem IsClosed.exists_genericPoint_specializes {X : Type*} [TopologicalSpace X
   exact ((genericPoints.isGenericPoint_ofComponent C).specializes mem_irreducibleComponent).map
     continuous_subtypeVal
 
-/-- Every point of a closed subset of a quasi-sober `T₀` space is a specialization of a point of
+/-- Every point of a closed subset of a quasi-sober $`T_0` space is a specialization of a point of
 the subset with no proper generization in the subset, namely the generic point of an irreducible
 component of the subset. -/
 theorem IsClosed.exists_maximal_specializes {X : Type*} [TopologicalSpace X] [QuasiSober X]
@@ -163,7 +167,9 @@ open TopologicalSpace in
 /-- For a closed subset of a Noetherian quasi-sober source, if its image misses the generic
 point of the target then so does the closure of that image.
 
-Adapted from [AxiomMath/MMP](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/AlgebraicGeometry/Morphisms/GenericSmoothness.lean#L137-L156). -/
+Adapted from
+[AxiomMath/MMP](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/AlgebraicGeometry/Morphisms/GenericSmoothness.lean#L137-L156).
+-/
 theorem Continuous.notMem_closure_image_of_notMem_image_genericPoint
     [NoetherianSpace X] [QuasiSober X] [T0Space Y]
     {f : X → Y} (hf : Continuous f) {Z : Set X} (hZ : IsClosed Z) {η : Y}
@@ -267,10 +273,10 @@ theorem Continuous.bijOn_genericPoints_iff
     obtain ⟨x, hx, hxy⟩ := h.surjOn (hcY.mapsTo hy)
     exact ⟨x, hx, hcY.injOn (hmaps hx) hy hxy⟩
 
-/-- Bijections on component-generic points restrict along open embeddings: if `f` is bijective
-on component-generic points, `f (j x) = k (g x)` for open embeddings `j` and `k`, and
-`f ⁻¹' range k ⊆ range j`, then `g` is bijective on component-generic points. The maps `f`
-and `g` need not be continuous. -/
+/-- Bijections on component-generic points restrict along open embeddings: if {lean}`f` is bijective
+on component-generic points, {lean}`∀ x, f (j x) = k (g x)` for open embeddings {lean}`j` and
+{lean}`k`, and {lean}`f ⁻¹' range k ⊆ range j`, then {lean}`g` is bijective on component-generic
+points. The maps {lean}`f` and {lean}`g` need not be continuous. -/
 theorem TauCeti.bijOn_genericPoints_of_isOpenEmbedding
     {U V : Type*} [TopologicalSpace U] [TopologicalSpace V]
     {f : X → Y} {j : U → X} {k : V → Y} {g : U → V}
@@ -289,9 +295,10 @@ theorem TauCeti.bijOn_genericPoints_of_isOpenEmbedding
     refine ⟨u, (hj.mem_genericPoints_iff u).mp hx, hk.injective ?_⟩
     rw [← hcomm, hxv]
 
-/-- A map is bijective on component-generic points exactly when it is so on every chart of an
-open cover of the target and its inverse-image cover of the source. The maps `f` and `g i` need
-not be continuous, and commute with the open embeddings as `f (j i x) = k i (g i x)`. -/
+/-- A map is bijective on component-generic points exactly when it is so on every chart of an open
+cover of the target and its inverse-image cover of the source. The maps {lean}`f` and
+{lean}`fun i ↦ g i` need not be continuous, and commute with the open embeddings as
+{lean}`∀ i x, f (j i x) = k i (g i x)`. -/
 theorem TauCeti.bijOn_genericPoints_iff_of_isOpenEmbedding
     {ι : Type*} {U V : ι → Type*}
     [∀ i, TopologicalSpace (U i)] [∀ i, TopologicalSpace (V i)]
@@ -323,11 +330,11 @@ theorem TauCeti.bijOn_genericPoints_iff_of_isOpenEmbedding
     obtain ⟨w, hw, hwz⟩ := (h i).surjOn ((hk i).mem_genericPoints_iff _ |>.mp hy)
     exact ⟨j i w, (hj i).mem_genericPoints_iff _ |>.mpr hw, by rw [hcomm, hwz]⟩
 
-/-- **Closure of image and preimage are inverse bijections on irreducible components.** Let
-`f` be a generalizing map into a quasi-sober space, for example a flat morphism of
-schemes, such that `Z ↦ closure (f '' Z)` maps the irreducible components of the source
-bijectively onto those of the target. Then `W ↦ f ⁻¹' W` maps the irreducible components of the
-target bijectively onto those of the source, inverting that bijection. -/
+/-- *Closure of image and preimage are inverse bijections on irreducible components.* Let {lean}`f`
+be a generalizing map into a quasi-sober space, for example a flat morphism of schemes, such that
+{lean}`fun Z ↦ closure (f '' Z)` maps the irreducible components of the source bijectively onto
+those of the target. Then {lean}`fun W ↦ f ⁻¹' W` maps the irreducible components of the target
+bijectively onto those of the source, inverting that bijection. -/
 theorem GeneralizingMap.invOn_preimage_closure_image_irreducibleComponents
     [QuasiSober Y] {f : X → Y}
     (hf : GeneralizingMap f)

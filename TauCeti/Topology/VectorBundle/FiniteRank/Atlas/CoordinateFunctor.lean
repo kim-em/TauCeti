@@ -9,54 +9,69 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Chart
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Combine
 public import TauCeti.Topology.VectorBundle.FiniteRank.CoordinateFunctor
 import TauCeti.Topology.Algebra.Module.Equiv.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous coordinate functors on variable-rank bundle atlases
 
-A continuous coordinate functor `Φ : TauCeti.CoordinateFunctor 𝕜 𝕜'` acts on constant-rank cores by
-applying `Φ` to their transitions (`TauCeti.CoordinateFunctor.mapCore`). This file extends that
-action to variable-rank atlases. The atlas `Φ.mapAtlas A` has the locally constant rank
-`Φ.rank ∘ A.rank` and the fibre `Fin (Φ.rank (A.rank x)) → 𝕜'` over `x`. On a rank stratum of
-`Φ.rank ∘ A.rank` the rank of `A` may still vary between clopen pieces, because `Φ.rank` need not
-be injective (for the exterior power `⋀ʲ` it is `n ↦ n.choose j`). On each piece the stratum core
-is `Φ.mapCore` of the pulled-back stratum core of `A`, and
-`TauCeti.CoordinateFunctor.mapAtlasStratumCore` glues the pieces along the locally constant rank
-of `A`. This is the stratum gluing `TauCeti.FiniteRankAtlas.combineStratumCore` of the Whitney sum
-and the tensor product, applied to `A` and `A` with `combine P _ = Φ.mapCore P`.
+A continuous coordinate functor $`\Phi`, a {name}`TauCeti.CoordinateFunctor` from $`\Bbbk` to
+$`\Bbbk'`, acts on constant-rank cores by applying $`\Phi` to their transitions
+({name}`TauCeti.CoordinateFunctor.mapCore`). This file extends that action to variable-rank atlases.
+The atlas $`\Phi`'s {forward}`TauCeti.CoordinateFunctor.mapAtlas` of $`A` has the locally constant
+rank $`\operatorname{rank}_\Phi \circ \operatorname{rank}_A` and the fibre the functions from
+{name}`Fin` of $`\Phi`'s {name}`TauCeti.CoordinateFunctor.rank` of the rank of $`A` at $`x` to
+$`\Bbbk'` over $`x`. On a rank stratum of $`\operatorname{rank}_\Phi \circ \operatorname{rank}_A`
+the rank of $`A` may still vary between clopen pieces, because $`\Phi`'s
+{name}`TauCeti.CoordinateFunctor.rank` need not be injective (for the exterior
+power $`\bigwedge^j` it is
+{forward_lean (ns := TauCeti.CoordinateFunctor)}`fun n : ℕ ↦ n.choose j`). On each piece the stratum
+core is $`\Phi`'s {name}`TauCeti.CoordinateFunctor.mapCore` of the pulled-back stratum core of $`A`,
+and {forward}`TauCeti.CoordinateFunctor.mapAtlasStratumCore` glues the pieces along the locally
+constant rank of $`A`. This is the stratum gluing {name}`TauCeti.FiniteRankAtlas.combineStratumCore`
+of the Whitney sum and the tensor product, applied to $`A` and $`A` with the combining function
+sending $`P` and any second core to $`\Phi`'s {name}`TauCeti.CoordinateFunctor.mapCore` of $`P`.
 
-Near every point the chart coordinates of `Φ.mapAtlas A` are the images under `Φ` of those of `A`
-(`TauCeti.CoordinateFunctor.chartCLM_mapAtlas`). By the local matrix criterion for bundle maps the
-images under `Φ` of the fibre maps of a bundle map therefore form a bundle map
-`TauCeti.CoordinateFunctor.mapAtlasHom`, and these assemble into a functor
-`TauCeti.CoordinateFunctor.atlasFunctor`, additive when the action of `Φ` on maps is. The
-construction commutes with pullback (`TauCeti.CoordinateFunctor.pullbackMapAtlasIso`) and sends
-trivial atlases to trivial atlases (`TauCeti.CoordinateFunctor.mapAtlasTrivialIso`), in both cases
-by the identity on every fibre. Ranks need not be bounded, the base is an arbitrary topological
-space, and the scalar fields need not be complete.
+Near every point the chart coordinates of $`\Phi`'s {forward}`TauCeti.CoordinateFunctor.mapAtlas`
+of $`A` are the images under $`\Phi` of those of
+$`A` ({forward}`TauCeti.CoordinateFunctor.chartCLM_mapAtlas`). By the local matrix criterion for
+bundle maps the images under $`\Phi` of the fibre maps of a bundle map therefore form a bundle map
+{forward}`TauCeti.CoordinateFunctor.mapAtlasHom`, and these assemble into a functor
+{forward}`TauCeti.CoordinateFunctor.atlasFunctor`, additive when the action of $`\Phi` on maps is.
+The construction commutes with pullback ({forward}`TauCeti.CoordinateFunctor.pullbackMapAtlasIso`)
+and sends trivial atlases to trivial atlases
+({forward}`TauCeti.CoordinateFunctor.mapAtlasTrivialIso`), in both cases by the identity on every
+fibre. Ranks need not be bounded, the base is an arbitrary topological space, and the scalar fields
+need not be complete.
 
 Conjugation, realification, complexification and the exterior powers are continuous coordinate
 functors, so this gives each of them on bundles of locally constant rank.
 
 ## Main definitions
 
-* `TauCeti.CoordinateFunctor.mapAtlas`: the atlas obtained by applying `Φ` to the transitions.
-* `TauCeti.CoordinateFunctor.mapAtlasHom`: the image of a bundle map.
-* `TauCeti.CoordinateFunctor.atlasFunctor`: the bundle operation of `Φ`, as a functor.
-* `TauCeti.CoordinateFunctor.pullbackMapAtlasIso`: the operation commutes with pullback.
-* `TauCeti.CoordinateFunctor.mapAtlasTrivialIso`: the operation preserves trivial atlases.
+* {forward}`TauCeti.CoordinateFunctor.mapAtlas`: the atlas obtained by applying $`\Phi` to the
+  transitions.
+* {forward}`TauCeti.CoordinateFunctor.mapAtlasHom`: the image of a bundle map.
+* {forward}`TauCeti.CoordinateFunctor.atlasFunctor`: the bundle operation of $`\Phi`, as a functor.
+* {forward}`TauCeti.CoordinateFunctor.pullbackMapAtlasIso`: the operation commutes with pullback.
+* {forward}`TauCeti.CoordinateFunctor.mapAtlasTrivialIso`: the operation preserves trivial atlases.
 
 ## Main results
 
-* `TauCeti.CoordinateFunctor.chartCLM_mapAtlas`, `TauCeti.CoordinateFunctor.chartSymmCLM_mapAtlas`
-  and `TauCeti.CoordinateFunctor.chartBaseSet_mapAtlas`: the charts of `Φ.mapAtlas A`.
-* `TauCeti.CoordinateFunctor.fiberCLM_mapAtlasHom`: the fibre maps of `Φ.mapAtlasHom f`.
-* `TauCeti.CoordinateFunctor.atlasFunctor_additive`: additivity.
+* {forward}`TauCeti.CoordinateFunctor.chartCLM_mapAtlas`,
+  {forward}`TauCeti.CoordinateFunctor.chartSymmCLM_mapAtlas` and
+  {forward}`TauCeti.CoordinateFunctor.chartBaseSet_mapAtlas`: the charts of $`\Phi`'s
+  {forward}`TauCeti.CoordinateFunctor.mapAtlas` of $`A`.
+* {forward}`TauCeti.CoordinateFunctor.fiberCLM_mapAtlasHom`: the fibre maps of $`\Phi`'s
+  {forward}`TauCeti.CoordinateFunctor.mapAtlasHom` of $`f`.
+* {forward}`TauCeti.CoordinateFunctor.atlasFunctor_additive`: additivity.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Princeton (1974), §3, for continuous
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Princeton (1974), §3, for continuous
   functors on vector spaces and the bundle operations they induce.
-* M. F. Atiyah, *K-Theory*, W. A. Benjamin (1967), §1.2.
+* M. F. Atiyah, _K-Theory_, W. A. Benjamin (1967), §1.2.
 -/
 
 public section
@@ -76,30 +91,34 @@ section Construction
 
 variable (A : FiniteRankAtlas 𝕜 X)
 
-/-- The rank `Φ.rank ∘ A.rank` of `Φ.mapAtlas A` is `op (A.rank x) (A.rank x)` for
-`op p _ = Φ.rank p`, so that `Φ.mapAtlas A` is the combination of `A` with itself by
-`fun P _ ↦ Φ.mapCore P`. -/
+/-- The rank {lean}`Φ.rank ∘ A.rank` of {lean}`Φ.mapAtlas A` is $`\operatorname{op}(r, r)` with $`r`
+the rank {lean}`A.rank x` for $`\operatorname{op}(p, \_)` equal to {forward_lean}`Φ.rank p`, so that
+{lean}`Φ.mapAtlas A` is the combination of {lean}`A` with itself by the function sending a core
+$`P` and any second core to $`\Phi`'s {name}`TauCeti.CoordinateFunctor.mapCore` of $`P`. -/
 private theorem rank_map_eq (x : X) :
     (⟨fun x ↦ Φ.rank (A.rank x), A.rank.isLocallyConstant.comp Φ.rank⟩ : LocallyConstant X ℕ) x =
       (fun p (_ : ℕ) ↦ Φ.rank p) (A.rank x) (A.rank x) :=
   (rfl)
 
-/-- The core of `Φ.mapAtlas A` on the rank-`n` stratum of `Φ.rank ∘ A.rank`: on each piece where
-`A` has rank `p`, `Φ.mapCore` of the pulled-back stratum core of `A`, with its model transported
-from `Fin (Φ.rank p) → 𝕜'` to `Fin n → 𝕜'`, glued along the locally constant rank of `A` by
-`TauCeti.FiniteRankAtlas.combineStratumCore`. -/
+/-- The core of {lean}`Φ.mapAtlas A` on the rank-{lean}`n` stratum of {lean}`Φ.rank ∘ A.rank`: on
+each piece where {lean}`A` has rank $`p`, $`\Phi`'s {name}`TauCeti.CoordinateFunctor.mapCore` of the
+pulled-back stratum core of {lean}`A`, with its model transported from
+$`\operatorname{Fin}(\operatorname{rank}_\Phi(p)) \to \Bbbk'` to
+{lean}`Fin n → 𝕜'`, glued along the locally constant rank of {lean}`A` by
+{name}`TauCeti.FiniteRankAtlas.combineStratumCore`. -/
 noncomputable def mapAtlasStratumCore (n : ℕ) :
     VectorBundleCore 𝕜' {x : X // Φ.rank (A.rank x) = n} (Fin n → 𝕜')
       {x : X // Φ.rank (A.rank x) = n} :=
   combineStratumCore (D := A) (op := fun p _ ↦ Φ.rank p) (rank_map_eq Φ A) (fun P _ ↦ Φ.mapCore P)
     (fun P _ ↦ Φ.rank_mapCore P) n
 
-/-- Every point of a stratum is its own preferred chart index in `Φ.mapAtlasStratumCore A n`. -/
+/-- Every point of a stratum is its own preferred chart index in {lean}`Φ.mapAtlasStratumCore A n`.
+-/
 @[simp] theorem indexAt_mapAtlasStratumCore (n : ℕ) (x : {x : X // Φ.rank (A.rank x) = n}) :
     (Φ.mapAtlasStratumCore A n).indexAt x = x :=
   indexAt_combineStratumCore (D := A) (op := fun p _ ↦ Φ.rank p) (rank_map_eq Φ A) _ _ n x
 
-/-- The chart domains of `Φ.mapAtlasStratumCore A n` are those of `A`. -/
+/-- The chart domains of {lean}`Φ.mapAtlasStratumCore A` at rank $`n` are those of {lean}`A`. -/
 private theorem image_baseSet_mapAtlasStratumCore (z : X) :
     Subtype.val '' (Φ.mapAtlasStratumCore A (Φ.rank (A.rank z))).baseSet ⟨z, rfl⟩ =
       A.chartBaseSet z := by
@@ -146,9 +165,10 @@ private theorem image_baseSet_mapAtlasStratumCore (z : X) :
 
 end Construction
 
-/-- **A continuous coordinate functor applied to a variable-rank atlas.** The atlas of locally
-constant rank `Φ.rank ∘ A.rank` whose transitions are, near every point, the images under `Φ` of
-the transitions of `A` (`TauCeti.CoordinateFunctor.chartCLM_mapAtlas`). -/
+/-- *A continuous coordinate functor applied to a variable-rank atlas.* The atlas of locally
+constant rank {lean}`Φ.rank ∘ A.rank` whose transitions are, near every point, the images under
+{lean}`Φ` of the transitions of {lean}`A` ({forward}`TauCeti.CoordinateFunctor.chartCLM_mapAtlas`).
+-/
 -- Expose the rank so that `(Φ.mapAtlas A).Fiber x` reduces to `Fin (Φ.rank (A.rank x)) → 𝕜'`, also
 -- during implicit matching of images of fibre maps.
 @[expose, implicit_reducible]
@@ -157,21 +177,21 @@ noncomputable def mapAtlas (A : FiniteRankAtlas 𝕜 X) : FiniteRankAtlas 𝕜' 
   charts := Φ.mapAtlasStratumCore A
   indexAt_eq := Φ.indexAt_mapAtlasStratumCore A
 
-/-- The rank of `Φ.mapAtlas A` is `Φ.rank` of the rank of `A`. -/
+/-- The rank of {lean}`Φ.mapAtlas A` is {lean}`Φ.rank` of the rank of {lean}`A`. -/
 @[simp] theorem rank_mapAtlas (A : FiniteRankAtlas 𝕜 X) :
     (Φ.mapAtlas A).rank = A.rank.map Φ.rank := (rfl)
 
-/-- Pointwise form of `TauCeti.CoordinateFunctor.rank_mapAtlas`. -/
+/-- Pointwise form of {name}`TauCeti.CoordinateFunctor.rank_mapAtlas`. -/
 theorem rank_mapAtlas_apply (A : FiniteRankAtlas 𝕜 X) (x : X) :
     (Φ.mapAtlas A).rank x = Φ.rank (A.rank x) := (rfl)
 
-/-- The chart domains of `Φ.mapAtlas A` are those of `A`. -/
+/-- The chart domains of {lean}`Φ.mapAtlas A` are those of {lean}`A`. -/
 @[simp] theorem chartBaseSet_mapAtlas (A : FiniteRankAtlas 𝕜 X) (z : X) :
     (Φ.mapAtlas A).chartBaseSet z = A.chartBaseSet z :=
   (FiniteRankAtlas.chartBaseSet_def _ z).trans (image_baseSet_mapAtlasStratumCore Φ A z)
 
-/-- Over points where `A` has the rank it has at `z`, the transitions of `Φ.mapAtlas A` are the
-images under `Φ` of the transitions of `A`. -/
+/-- Over points where {lean}`A` has the rank it has at {lean}`z`, the transitions of
+{lean}`Φ.mapAtlas A` are the images under {lean}`Φ` of the transitions of {lean}`A`. -/
 private theorem coordChange_mapAtlas_charts (A : FiniteRankAtlas 𝕜 X) {z i j y : X}
     (hi : A.rank i = A.rank z) (hj : A.rank j = A.rank z) (hy : A.rank y = A.rank z) :
     ((Φ.mapAtlas A).charts ((Φ.mapAtlas A).rank z)).coordChange ⟨i, congrArg Φ.rank hi⟩
@@ -201,8 +221,8 @@ private theorem coordChange_mapAtlas_charts (A : FiniteRankAtlas 𝕜 X) {z i j 
   exact (congrFun (congrArg _ (funext fun i ↦ congrArg v (Fin.cast_eq_self i))) _).trans
     (congrArg _ (Fin.cast_eq_self k))
 
-/-- Reindexing the fibre of `Φ.mapAtlas A` along ranks `Φ.rank m` is the image under `Φ` of the
-reindexing of the fibre of `A` along `m`. -/
+/-- Reindexing the fibre of {lean}`Φ.mapAtlas A` along ranks {lean}`Φ.rank m` is the image under
+{lean}`Φ` of the reindexing of the fibre of {lean}`A` along {lean}`m`. -/
 theorem coe_stratumFiberEquiv_mapAtlas (A : FiniteRankAtlas 𝕜 X) {x : X} {m : ℕ}
     (hA : A.rank x = m) :
     ((Φ.mapAtlas A).stratumFiberEquiv (congrArg Φ.rank hA) :
@@ -211,8 +231,8 @@ theorem coe_stratumFiberEquiv_mapAtlas (A : FiniteRankAtlas 𝕜 X) {x : X} {m :
   rw [stratumFiberEquiv_def, stratumFiberEquiv_def]
   exact (Φ.map_piCongrLeft_finCongr hA).symm
 
-/-- Reindexing coordinates back to the fibre of `Φ.mapAtlas A` is the image under `Φ` of the
-reindexing back to the fibre of `A`. -/
+/-- Reindexing coordinates back to the fibre of {lean}`Φ.mapAtlas A` is the image under {lean}`Φ` of
+the reindexing back to the fibre of {lean}`A`. -/
 theorem coe_stratumFiberEquiv_symm_mapAtlas (A : FiniteRankAtlas 𝕜 X) {x : X} {m : ℕ}
     (hA : A.rank x = m) :
     (((Φ.mapAtlas A).stratumFiberEquiv (congrArg Φ.rank hA)).symm :
@@ -222,16 +242,17 @@ theorem coe_stratumFiberEquiv_symm_mapAtlas (A : FiniteRankAtlas 𝕜 X) {x : X}
     ContinuousLinearEquiv.piCongrLeft_finCongr_symm]
   exact (Φ.map_piCongrLeft_finCongr hA.symm).symm
 
-/-- **Charts of `Φ.mapAtlas A`.** Over a point where `A` has the rank it has at `z`, the coordinates
-in the chart of `Φ.mapAtlas A` centred at `z` are the images under `Φ` of the coordinates of `A`. -/
+/-- *Charts of {lean}`Φ.mapAtlas A`.* Over a point where {lean}`A` has the rank it has at {lean}`z`,
+the coordinates in the chart of {lean}`Φ.mapAtlas A` centred at {lean}`z` are the images under
+{lean}`Φ` of the coordinates of {lean}`A`. -/
 theorem chartCLM_mapAtlas (A : FiniteRankAtlas 𝕜 X) {z x : X} (hA : A.rank x = A.rank z) :
     (Φ.mapAtlas A).chartCLM z x = Φ.map (A.chartCLM z x) := by
   rw [chartCLM_of_rank_eq (A := Φ.mapAtlas A) (congrArg Φ.rank hA), chartCLM_of_rank_eq hA,
     Φ.map_comp, coordChange_mapAtlas_charts Φ A hA rfl hA, coe_stratumFiberEquiv_mapAtlas]
 
-/-- **Inverse charts of `Φ.mapAtlas A`.** Over a point where `A` has the rank it has at `z`, the
-inverse chart coordinates of `Φ.mapAtlas A` centred at `z` are the images under `Φ` of those
-of `A`. -/
+/-- *Inverse charts of {lean}`Φ.mapAtlas A`.* Over a point where {lean}`A` has the rank it has at
+{lean}`z`, the inverse chart coordinates of {lean}`Φ.mapAtlas A` centred at {lean}`z` are the images
+under {lean}`Φ` of those of {lean}`A`. -/
 theorem chartSymmCLM_mapAtlas (A : FiniteRankAtlas 𝕜 X) {z x : X} (hA : A.rank x = A.rank z) :
     (Φ.mapAtlas A).chartSymmCLM z x = Φ.map (A.chartSymmCLM z x) := by
   rw [chartSymmCLM_of_rank_eq (A := Φ.mapAtlas A) (congrArg Φ.rank hA),
@@ -242,9 +263,9 @@ section MapAtlasHom
 
 variable {A D C : FiniteRankAtlas 𝕜 X}
 
-/-- The image under `Φ` of a bundle map, acting on every fibre as `Φ` of the fibre map. Near every
-point it is given in charts by the image under `Φ` of the local matrices of the original map, so it
-is continuous. -/
+/-- The image under {lean}`Φ` of a bundle map, acting on every fibre as {lean}`Φ` of the fibre map.
+Near every point it is given in charts by the image under {lean}`Φ` of the local matrices of the
+original map, so it is continuous. -/
 noncomputable def mapAtlasHom (f : A ⟶ D) : Φ.mapAtlas A ⟶ Φ.mapAtlas D where
   fiberMap x := (Φ.map (f.fiberCLM x)).toLinearMap
   continuous_totalSpaceMap := by
@@ -256,7 +277,7 @@ noncomputable def mapAtlasHom (f : A ⟶ D) : Φ.mapAtlas A ⟶ Φ.mapAtlas D wh
       D.rank.isLocallyConstant.eventually_eq z] with x hfx hA hD
     rw [chartCLM_mapAtlas Φ A hA, chartCLM_mapAtlas Φ D hD, ← Φ.map_comp, ← Φ.map_comp, hfx]
 
-/-- On every fibre, the image of a bundle map is the image under `Φ` of its fibre map. -/
+/-- On every fibre, the image of a bundle map is the image under {lean}`Φ` of its fibre map. -/
 @[simp] theorem fiberCLM_mapAtlasHom (f : A ⟶ D) (x : X) :
     (Φ.mapAtlasHom f).fiberCLM x = Φ.map (f.fiberCLM x) :=
   ContinuousLinearMap.ext fun v ↦ Hom.fiberCLM_apply _ x v
@@ -276,8 +297,8 @@ noncomputable def mapAtlasHom (f : A ⟶ D) : Φ.mapAtlas A ⟶ Φ.mapAtlas D wh
       fiberCLM_mapAtlasHom]
     exact Φ.map_comp _ _
 
-/-- The image of a sum of bundle maps is the sum of the images, when the action of `Φ` on maps is
-additive. -/
+/-- The image of a sum of bundle maps is the sum of the images, when the action of {lean}`Φ` on maps
+is additive. -/
 theorem mapAtlasHom_add (h : ∀ {m n : ℕ} (f g : (Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)),
     Φ.map (f + g) = Φ.map f + Φ.map g) (f g : A ⟶ D) :
     Φ.mapAtlasHom (f + g) = Φ.mapAtlasHom f + Φ.mapAtlasHom g :=
@@ -309,8 +330,8 @@ section Pullback
 
 variable {Y : Type w'} [TopologicalSpace Y]
 
-/-- The operation of `Φ` commutes with pullback: the pullback of `Φ.mapAtlas A` is `Φ.mapAtlas` of
-the pullback, by the identity on every fibre. -/
+/-- The operation of {lean}`Φ` commutes with pullback: the pullback of {lean}`Φ.mapAtlas A` is
+{lean}`Φ.mapAtlas (X := X)` of the pullback, by the identity on every fibre. -/
 noncomputable def pullbackMapAtlasIso (f : C(X, Y)) (A : FiniteRankAtlas 𝕜 Y) :
     Φ.mapAtlas (A.pullback f) ≅ (Φ.mapAtlas A).pullback f :=
   isoOfChart (fun x ↦ ContinuousLinearEquiv.refl 𝕜' _) fun z ↦ by
@@ -319,12 +340,12 @@ noncomputable def pullbackMapAtlasIso (f : C(X, Y)) (A : FiniteRankAtlas 𝕜 Y)
     -- The identities cancel between fibre types that agree after unfolding `pullback`.
     exact (ContinuousLinearMap.comp_id _).trans (ContinuousLinearMap.id_comp _).symm
 
-/-- The comparison `pullbackMapAtlasIso` is the identity on every fibre. -/
+/-- The comparison {name}`pullbackMapAtlasIso` is the identity on every fibre. -/
 @[simp] theorem fiberCLM_pullbackMapAtlasIso_hom (f : C(X, Y)) (A : FiniteRankAtlas 𝕜 Y) (x : X) :
     (Φ.pullbackMapAtlasIso f A).hom.fiberCLM x = ContinuousLinearMap.id 𝕜' _ :=
   fiberCLM_isoOfChart_hom _ _ x
 
-/-- The inverse comparison `pullbackMapAtlasIso` is the identity on every fibre. -/
+/-- The inverse comparison {name}`pullbackMapAtlasIso` is the identity on every fibre. -/
 @[simp] theorem fiberCLM_pullbackMapAtlasIso_inv (f : C(X, Y)) (A : FiniteRankAtlas 𝕜 Y) (x : X) :
     (Φ.pullbackMapAtlasIso f A).inv.fiberCLM x = ContinuousLinearMap.id 𝕜' _ :=
   fiberCLM_isoOfChart_inv _ _ x
@@ -333,8 +354,8 @@ end Pullback
 
 section Trivial
 
-/-- `Φ` sends the trivial atlas of rank `r` to the trivial atlas of rank `Φ.rank ∘ r`, by the
-identity on every fibre. -/
+/-- {lean}`Φ` sends the trivial atlas of rank {lean}`r` to the trivial atlas of rank
+{lean}`Φ.rank ∘ r`, by the identity on every fibre. -/
 noncomputable def mapAtlasTrivialIso (r : LocallyConstant X ℕ) :
     Φ.mapAtlas (trivial 𝕜 X r) ≅ trivial 𝕜' X (r.map Φ.rank) :=
   isoOfChart (fun x ↦ ContinuousLinearEquiv.refl 𝕜' _) fun z ↦ by
@@ -351,12 +372,12 @@ noncomputable def mapAtlasTrivialIso (r : LocallyConstant X ℕ) :
       (h₂.trans ((congrArg Φ.map h₁).trans (Φ.map_piCongrLeft_finCongr hr)).symm)).trans
       (ContinuousLinearMap.id_comp _).symm
 
-/-- The isomorphism `mapAtlasTrivialIso` is the identity on every fibre. -/
+/-- The isomorphism {name}`mapAtlasTrivialIso` is the identity on every fibre. -/
 @[simp] theorem fiberCLM_mapAtlasTrivialIso_hom (r : LocallyConstant X ℕ) (x : X) :
     (Φ.mapAtlasTrivialIso r).hom.fiberCLM x = ContinuousLinearMap.id 𝕜' _ :=
   fiberCLM_isoOfChart_hom _ _ x
 
-/-- The inverse of `mapAtlasTrivialIso` is the identity on every fibre. -/
+/-- The inverse of {name}`mapAtlasTrivialIso` is the identity on every fibre. -/
 @[simp] theorem fiberCLM_mapAtlasTrivialIso_inv (r : LocallyConstant X ℕ) (x : X) :
     (Φ.mapAtlasTrivialIso r).inv.fiberCLM x = ContinuousLinearMap.id 𝕜' _ :=
   fiberCLM_isoOfChart_inv _ _ x

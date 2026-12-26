@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Topology.VectorBundle.FiniteRank.Pullback
 public import TauCeti.Topology.VectorBundle.HomotopyInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of pullbacks of finite-rank bundle cores
 
-Over a paracompact R₁ base `X`, for instance a paracompact Hausdorff space, the pullbacks of a
-finite-rank bundle core `A : FiniteRankBundleCore 𝕜 Y` along homotopic maps `f₀ f₁ : C(X, Y)` are
-isomorphic in the category of finite-rank cores
-(`TauCeti.FiniteRankBundleCore.nonempty_pullback_iso_pullback_of_homotopic`), and hence the pullback
-of rank-`n` isomorphism classes depends only on the homotopy class of the map
-(`TauCeti.FiniteRankBundleCore.pullbackRankClass_eq_of_homotopic`). The scalars `𝕜` form a complete
-normed `ℝ`-algebra, such as `ℝ` or `ℂ`.
+Over a paracompact R₁ base $`X`, for instance a paracompact Hausdorff space, the pullbacks of a
+finite-rank bundle core $`A`, a {name}`TauCeti.FiniteRankBundleCore` over $`\mathbb{k}` and $`Y`,
+along homotopic maps $`f_0 f_1 : C(X, Y)` are isomorphic in the category of finite-rank cores
+({forward}`TauCeti.FiniteRankBundleCore.nonempty_pullback_iso_pullback_of_homotopic`), and hence the
+pullback of rank-$`n` isomorphism classes depends only on the homotopy class of the map
+({forward}`TauCeti.FiniteRankBundleCore.pullbackRankClass_eq_of_homotopic`). The scalars
+$`\mathbb{k}` form a complete normed $`\mathbb{R}`-algebra, such as $`\mathbb{R}` or $`\mathbb{C}`.
 
 The isomorphism is the native-bundle cylinder transport
-`ContinuousMap.Homotopic.exists_continuousLinearEquiv_pullback`, read in the preferred coordinates
-of the pulled-back cores through `TauCeti.FiniteRankBundleCore.pullbackHomeomorph`.
+{name}`ContinuousMap.Homotopic.exists_continuousLinearEquiv_pullback`, read in the preferred
+coordinates of the pulled-back cores through
+{name}`TauCeti.FiniteRankBundleCore.pullbackHomeomorph`.
 
 ## References
 
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.2, Theorem 1.6.
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.2, Theorem 1.6.
 -/
 
 public section
@@ -38,7 +42,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] 
   {X : Type*} [TopologicalSpace X] [R1Space X] [ParacompactSpace X]
   {Y : Type*} [TopologicalSpace Y]
 
-/-- **Homotopy invariance of finite-rank cores.** Over a paracompact R₁ base, the pullbacks of a
+/-- *Homotopy invariance of finite-rank cores.* Over a paracompact R₁ base, the pullbacks of a
 finite-rank core along homotopic maps are isomorphic. -/
 theorem nonempty_pullback_iso_pullback_of_homotopic (A : FiniteRankBundleCore 𝕜 Y)
     {f₀ f₁ : C(X, Y)} (h : f₀.Homotopic f₁) : Nonempty (A.pullback f₀ ≅ A.pullback f₁) := by
@@ -53,8 +57,8 @@ theorem nonempty_pullback_iso_pullback_of_homotopic (A : FiniteRankBundleCore �
   -- unfold to `Fin A.rank → 𝕜`, so the two total-space points agree by definition.
   rfl
 
-/-- Pullback of rank-`n` isomorphism classes of finite-rank cores along a map out of a paracompact
-R₁ base depends only on the homotopy class of the map. -/
+/-- Pullback of rank-{lean}`n` isomorphism classes of finite-rank cores along a map out of a
+paracompact R₁ base depends only on the homotopy class of the map. -/
 theorem pullbackRankClass_eq_of_homotopic {f₀ f₁ : C(X, Y)} (h : f₀.Homotopic f₁) (n : ℕ) :
     pullbackRankClass (𝕜 := 𝕜) f₀ n = pullbackRankClass f₁ n := by
   funext c

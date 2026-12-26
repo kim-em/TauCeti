@@ -10,57 +10,62 @@ public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.Sober
 public import TauCeti.Topology.Category.SpectralSpaceCat
 public import TauCeti.Topology.Spectral.LatticeSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stone duality for spectral spaces
 
-The quasi-compact open subsets of a spectral space form a bounded distributive lattice, and
-preimage along a spectral map is a bounded lattice homomorphism. *Stone duality for spectral
-spaces* says that this contravariant functor `TauCeti.SpectralSpaceCat.compactOpensFunctor`, from
-the category of spectral spaces and spectral maps to the opposite of the category of bounded
+The quasi-compact open subsets of a spectral space form a bounded distributive lattice, and preimage
+along a spectral map is a bounded lattice homomorphism. *Stone duality for spectral spaces* says
+that this contravariant functor {forward}`TauCeti.SpectralSpaceCat.compactOpensFunctor`, from the
+category of spectral spaces and spectral maps to the opposite of the category of bounded
 distributive lattices, is an equivalence of categories
-(`TauCeti.SpectralSpaceCat.stoneDuality`).
+({forward}`TauCeti.SpectralSpaceCat.stoneDuality`).
 
 The inverse sends a bounded distributive lattice to its spectrum of prime filters
-`TauCeti.LatticeSpectrum`, whose lattice of quasi-compact open sets recovers the lattice
-(`TauCeti.LatticeSpectrum.compactOpensOrderIso`), which gives essential surjectivity. Full
-faithfulness rests on the description of the points of a spectral space `X` by the prime filters
-of its lattice of quasi-compact open sets: the map sending `x` to the prime filter of quasi-compact
-open sets containing it is a homeomorphism `TauCeti.LatticeSpectrum.ofPointHomeomorph` from `X`
-onto the spectrum of this lattice. Injectivity is the T₀ axiom, since the quasi-compact open sets
-form a basis. For surjectivity, a prime filter `F` determines the closed set `Z` of points lying in
-no quasi-compact open set outside `F`; quasi-compactness shows that `Z` meets every member of `F`,
-which makes `Z` irreducible, and its generic point lies in exactly the members of `F`.
+{name}`TauCeti.LatticeSpectrum`, whose lattice of quasi-compact open sets recovers the lattice
+({name}`TauCeti.LatticeSpectrum.compactOpensOrderIso`), which gives essential surjectivity. Full
+faithfulness rests on the description of the points of a spectral space $`X` by the prime filters of
+its lattice of quasi-compact open sets: the map sending $`x` to the prime filter of quasi-compact
+open sets containing it is a homeomorphism {forward}`TauCeti.LatticeSpectrum.ofPointHomeomorph` from
+$`X` onto the spectrum of this lattice. Injectivity is the T₀ axiom, since the quasi-compact open
+sets form a basis. For surjectivity, a prime filter $`F` determines the closed set $`Z` of points
+lying in no quasi-compact open set outside $`F`; quasi-compactness shows that $`Z` meets every
+member of $`F`, which makes $`Z` irreducible, and its generic point lies in exactly the members of
+$`F`.
 
-Consequently, for `X` quasi-compact and quasi-separated and `Y` spectral, every bounded lattice
-homomorphism from the quasi-compact opens of `Y` to those of `X` is preimage along a unique
-spectral map `X → Y` (`SpectralMap.compactOpensComapEquiv`).
+Consequently, for $`X` quasi-compact and quasi-separated and $`Y` spectral, every bounded lattice
+homomorphism from the quasi-compact opens of $`Y` to those of $`X` is preimage along a unique
+spectral map $`X \to Y` ({forward}`SpectralMap.compactOpensComapEquiv`).
 
 ## Main definitions
 
-* `TauCeti.LatticeSpectrum.ofPoint x`: the prime filter of quasi-compact open sets containing `x`.
-* `TauCeti.LatticeSpectrum.ofPointHomeomorph`: a spectral space is homeomorphic to the spectrum of
+* {name}`TauCeti.LatticeSpectrum.ofPoint` applied to $`x`: the prime filter of quasi-compact open
+  sets containing $`x`.
+* {forward}`TauCeti.LatticeSpectrum.ofPointHomeomorph`: a spectral space is homeomorphic to the
+  spectrum of its lattice of quasi-compact open sets.
+* {forward}`SpectralMap.ofCompactOpensHom`: the spectral map whose preimage map is a given bounded
+  lattice homomorphism of quasi-compact opens.
+* {forward}`SpectralMap.compactOpensComapEquiv`: spectral maps $`X \to Y` correspond to bounded
+  lattice homomorphisms from the quasi-compact opens of $`Y` to those of $`X`.
+* {forward}`TauCeti.SpectralSpaceCat.compactOpensFunctor`: the functor sending a spectral space to
   its lattice of quasi-compact open sets.
-* `SpectralMap.ofCompactOpensHom`: the spectral map whose preimage map is a given bounded lattice
-  homomorphism of quasi-compact opens.
-* `SpectralMap.compactOpensComapEquiv`: spectral maps `X → Y` correspond to bounded lattice
-  homomorphisms from the quasi-compact opens of `Y` to those of `X`.
-* `TauCeti.SpectralSpaceCat.compactOpensFunctor`: the functor sending a spectral space to its
-  lattice of quasi-compact open sets.
-* `TauCeti.SpectralSpaceCat.stoneDuality`: Stone duality, the equivalence of the category of
-  spectral spaces with the opposite of the category of bounded distributive lattices.
-* `TauCeti.SpectralSpaceCat.stoneDualityInverseObjIso`: the inverse of Stone duality sends a
-  lattice to its spectrum.
-* `TauCeti.LatticeSpectrum.topCatFunctor`, `TauCeti.LatticeSpectrum.spectralSpaceCatFunctor`: the
-  spectrum of bounded distributive lattices, as a contravariant functor to topological spaces and
-  to spectral spaces.
+* {forward}`TauCeti.SpectralSpaceCat.stoneDuality`: Stone duality, the equivalence of the category
+  of spectral spaces with the opposite of the category of bounded distributive lattices.
+* {forward}`TauCeti.SpectralSpaceCat.stoneDualityInverseObjIso`: the inverse of Stone duality sends
+  a lattice to its spectrum.
+* {forward}`TauCeti.LatticeSpectrum.topCatFunctor`,
+  {forward}`TauCeti.LatticeSpectrum.spectralSpaceCatFunctor`: the spectrum of bounded distributive
+  lattices, as a contravariant functor to topological spaces and to spectral spaces.
 
 ## References
 
-* M. H. Stone, *Topological representations of distributive lattices and Brouwerian logics*,
+* M. H. Stone, _Topological representations of distributive lattices and Brouwerian logics_,
   Časopis pro pěstování matematiky a fysiky 67 (1938).
-* M. Hochster, *Prime ideal structure in commutative rings*, Trans. Amer. Math. Soc. 142 (1969).
-* M. Dickmann, N. Schwartz, M. Tressl, *Spectral Spaces*, Cambridge University Press (2019),
+* M. Hochster, _Prime ideal structure in commutative rings_, Trans. Amer. Math. Soc. 142 (1969).
+* M. Dickmann, N. Schwartz, M. Tressl, _Spectral Spaces_, Cambridge University Press (2019),
   Section 3.2.
 -/
 
@@ -82,8 +87,8 @@ section CompactSpace
 
 variable [CompactSpace X] [QuasiSeparatedSpace X]
 
-/-- The point of the spectrum of the lattice of quasi-compact open subsets of `X` given by
-`x : X`: the prime filter of quasi-compact open sets containing `x`. -/
+/-- The point of the spectrum of the lattice of quasi-compact open subsets of {lean}`X` given by
+$`x : X`: the prime filter of quasi-compact open sets containing {lean}`x`. -/
 noncomputable def ofPoint (x : X) : LatticeSpectrum (CompactOpens X) where
   toHom :=
     { toFun U := by classical exact decide (x ∈ U)
@@ -123,8 +128,8 @@ theorem ofPoint_injective [PrespectralSpace X] [T0Space X] :
     rw [← ofPoint_toHom_eq_true_iff, h, ofPoint_toHom_eq_true_iff]
   exact CompactOpens.isTopologicalBasis_range_coe.eq_iff.2 <| forall_mem_range.2 hmem
 
-/-- The closed set of points lying in no quasi-compact open set outside the prime filter `p`; in a
-spectral space its generic point is the point corresponding to `p`. -/
+/-- The closed set of points lying in no quasi-compact open set outside the prime filter {lean}`p`;
+in a spectral space its generic point is the point corresponding to {lean}`p`. -/
 private def pointLocus (p : LatticeSpectrum (CompactOpens X)) : Set X :=
   ⋂ (U : CompactOpens X) (_ : p.toHom U = false), (U : Set X)ᶜ
 
@@ -137,8 +142,9 @@ private theorem toHom_eq_true_of_mem_pointLocus {p : LatticeSpectrum (CompactOpe
   by_contra hU
   exact mem_iInter₂.1 hz U (Bool.eq_false_iff.2 hU) hzU
 
-/-- Every member of the prime filter `p` meets `pointLocus p`: otherwise, by quasi-compactness, it
-lies in a finite union of quasi-compact open sets outside the filter, and so outside the filter. -/
+/-- Every member of the prime filter {lean}`p` meets {lean}`pointLocus p`: otherwise, by
+quasi-compactness, it lies in a finite union of quasi-compact open sets outside the filter, and so
+outside the filter. -/
 private theorem pointLocus_inter_nonempty {p : LatticeSpectrum (CompactOpens X)}
     {U : CompactOpens X} (hU : p.toHom U = true) : (pointLocus p ∩ U).Nonempty := by
   by_contra hne
@@ -156,7 +162,7 @@ private theorem pointLocus_inter_nonempty {p : LatticeSpectrum (CompactOpens X)}
   rw [hU, hsup] at this
   exact absurd this (by decide)
 
-/-- `pointLocus p` is irreducible: its quasi-compact open neighbourhoods of points lie in the
+/-- {lean}`pointLocus p` is irreducible: its quasi-compact open neighbourhoods of points lie in the
 filter, which is closed under intersections. -/
 private theorem isIrreducible_pointLocus [PrespectralSpace X]
     (p : LatticeSpectrum (CompactOpens X)) : IsIrreducible (pointLocus p) := by
@@ -203,8 +209,8 @@ theorem isOpenMap_ofPoint : IsOpenMap (ofPoint : X → LatticeSpectrum (CompactO
     exact isOpen_basicOpen U
 
 variable (X) in
-/-- **Hochster**: a spectral space is homeomorphic to the spectrum of its lattice of
-quasi-compact open sets, through `x ↦ ofPoint x`. -/
+/-- *Hochster*: a spectral space is homeomorphic to the spectrum of its lattice of
+quasi-compact open sets, through {lean}`fun x : X ↦ ofPoint x`. -/
 noncomputable def ofPointHomeomorph : X ≃ₜ LatticeSpectrum (CompactOpens X) :=
   (Equiv.ofBijective _ ofPoint_bijective).toHomeomorphOfContinuousOpen continuous_ofPoint
     isOpenMap_ofPoint
@@ -245,7 +251,7 @@ theorem compactOpensComap_injective [CompactSpace Y] [QuasiSeparatedSpace Y] [Pr
 
 variable [SpectralSpace Y]
 
-/-- The function underlying `SpectralMap.ofCompactOpensHom h`. -/
+/-- The function underlying {lean}`SpectralMap.ofCompactOpensHom h`. -/
 private noncomputable def ofCompactOpensHomFun
     (h : BoundedLatticeHom (CompactOpens Y) (CompactOpens X)) (x : X) : Y :=
   (ofPointHomeomorph Y).symm ⟨(ofPoint x).toHom.comp h⟩
@@ -260,9 +266,9 @@ private theorem preimage_ofCompactOpensHomFun
     ofCompactOpensHomFun h ⁻¹' U = h U :=
   Set.ext fun _ ↦ ofCompactOpensHomFun_mem_iff
 
-/-- The spectral map `X → Y` whose preimage map on quasi-compact open sets is a given bounded
-lattice homomorphism `h`: it sends `x` to the point whose quasi-compact open neighbourhoods are
-the `U` with `x ∈ h U`. -/
+/-- The spectral map $`X \to Y` whose preimage map on quasi-compact open sets is a given bounded
+lattice homomorphism {lean}`h`: it sends $`x` to the point whose quasi-compact open neighbourhoods
+are the $`U` with $`x \in h U`. -/
 noncomputable def ofCompactOpensHom (h : BoundedLatticeHom (CompactOpens Y) (CompactOpens X)) :
     SpectralMap X Y where
   toFun := ofCompactOpensHomFun h
@@ -294,9 +300,9 @@ theorem ofCompactOpensHom_compactOpensComap (f : SpectralMap X Y) :
   compactOpensComap_injective (compactOpensComap_ofCompactOpensHom _)
 
 variable (X Y) in
-/-- Spectral maps from a quasi-compact quasi-separated space `X` to a spectral space `Y` correspond
-to bounded lattice homomorphisms from the quasi-compact open subsets of `Y` to those of `X`, through
-preimage. -/
+/-- Spectral maps from a quasi-compact quasi-separated space {lean}`X` to a spectral space {lean}`Y`
+correspond to bounded lattice homomorphisms from the quasi-compact open subsets of {lean}`Y` to
+those of {lean}`X`, through preimage. -/
 noncomputable def compactOpensComapEquiv :
     SpectralMap X Y ≃ BoundedLatticeHom (CompactOpens Y) (CompactOpens X) where
   toFun f := f.compactOpensComap
@@ -344,7 +350,7 @@ instance : compactOpensFunctor.{u}.EssSurj where
 
 instance : compactOpensFunctor.{u}.IsEquivalence where
 
-/-- **Stone duality for spectral spaces**: sending a spectral space to its lattice of
+/-- *Stone duality for spectral spaces*: sending a spectral space to its lattice of
 quasi-compact open subsets is an equivalence between the category of spectral spaces and spectral
 maps and the opposite of the category of bounded distributive lattices. -/
 noncomputable def stoneDuality : SpectralSpaceCat.{u} ≌ BddDistLat.{u}ᵒᵖ :=
@@ -354,8 +360,8 @@ noncomputable def stoneDuality : SpectralSpaceCat.{u} ≌ BddDistLat.{u}ᵒᵖ :
 theorem stoneDuality_functor : stoneDuality.{u}.functor = compactOpensFunctor :=
   (rfl)
 
-/-- The inverse of Stone duality sends a bounded distributive lattice `L` to its spectrum
-`TauCeti.LatticeSpectrum L`. -/
+/-- The inverse of Stone duality sends a bounded distributive lattice {lean}`L` to its spectrum
+{lean}`TauCeti.LatticeSpectrum L.unop`. -/
 noncomputable def stoneDualityInverseObjIso (L : BddDistLat.{u}ᵒᵖ) :
     stoneDuality.inverse.obj L ≅ of (LatticeSpectrum L.unop) :=
   stoneDuality.inverse.mapIso (BddDistLat.Iso.mk LatticeSpectrum.compactOpensOrderIso).op.symm ≪≫
@@ -368,16 +374,16 @@ end TauCeti.SpectralSpaceCat
 namespace TauCeti.LatticeSpectrum
 
 /-- The spectrum of bounded distributive lattices, as a contravariant functor to topological
-spaces: a bounded lattice homomorphism `f : L → M` induces the map pulling prime filters of `M`
-back to prime filters of `L`. -/
+spaces: a bounded lattice homomorphism $`f : L \to M` induces the map pulling prime filters of $`M`
+back to prime filters of $`L`. -/
 @[expose, simps]
 def topCatFunctor : BddDistLat.{u}ᵒᵖ ⥤ TopCat.{u} where
   obj L := TopCat.of (LatticeSpectrum L.unop)
   map f := TopCat.ofHom (comap f.unop.hom).toContinuousMap
 
 /-- The spectrum of bounded distributive lattices, as a contravariant functor to spectral spaces:
-a bounded lattice homomorphism `f : L → M` induces the spectral map pulling prime filters of `M`
-back to prime filters of `L`. -/
+a bounded lattice homomorphism $`f : L \to M` induces the spectral map pulling prime filters of $`M`
+back to prime filters of $`L`. -/
 @[expose, simps]
 def spectralSpaceCatFunctor : BddDistLat.{u}ᵒᵖ ⥤ SpectralSpaceCat.{u} where
   obj L := SpectralSpaceCat.of (LatticeSpectrum L.unop)

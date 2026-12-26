@@ -12,36 +12,39 @@ public import TauCeti.Topology.Sheaves.Godement.Basic
 
 import TauCeti.Algebra.Homology.Embedding.ExtendSubobject
 import TauCeti.Algebra.Homology.TotalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totalized Godement resolutions
 
 Apply the Godement resolution to each term of a cochain complex and totalize the resulting
 bicomplex. The first index is the resolution degree, so the total differential is the Godement
-differential plus the internal differential multiplied by `(-1) ^ p` in resolution degree `p`.
-For an integer-graded complex vanishing below `b`, reindex from `b` before totalizing. Each
+differential plus the internal differential multiplied by $`(-1)^p` in resolution degree $`p`.
+For an integer-graded complex vanishing below $`b`, reindex from $`b` before totalizing. Each
 diagonal is finite, and the total is a complex of flasque sheaves with the same lower bound.
 The augmentation is a quasi-isomorphism whenever the canonical morphism from each sheaf to
 its Godement sheaf is monic, as it is for sheaves of modules. More generally, it suffices
 that each coaugmented row is a quasi-isomorphism.
 
 The construction follows the Stacks Project, Lemma 20.30.2 (tag 0FKT), using the successive
-cokernel model `TauCeti.Topology.godementResolution` for each row. The theorem
-`HomologicalComplex₂.quasiIso_totalCoaugmentation` turns their exactness into the
+cokernel model {name}`TauCeti.Topology.godementResolution` for each row. The theorem
+{name}`HomologicalComplex₂.quasiIso_totalCoaugmentation` turns their exactness into the
 quasi-isomorphism of the total augmentation.
 
 ## Main definitions
 
-* `TauCeti.Topology.godementBicomplex`: resolve a nonnegatively graded complex degreewise.
-* `TauCeti.Topology.godementTotal`: the total complex, augmented by
-  `TauCeti.Topology.toGodementTotal`.
-* `TauCeti.Topology.godementTotalAt`: the total complex in the original integer grading.
+* {forward}`TauCeti.Topology.godementBicomplex`: resolve a nonnegatively graded complex degreewise.
+* {forward}`TauCeti.Topology.godementTotal`: the total complex, augmented by
+  {forward}`TauCeti.Topology.toGodementTotal`.
+* {forward}`TauCeti.Topology.godementTotalAt`: the total complex in the original integer grading.
 
 ## Main results
 
-* `TauCeti.Topology.mono_toGodementTotalAtPlus_hom`: for sheaves valued in a concrete category
-  with the usual stalk hypotheses, such as sheaves of modules, the augmentation of a complex
-  vanishing below `b` into its Godement total at `b` is a monomorphism.
+* {forward}`TauCeti.Topology.mono_toGodementTotalAtPlus_hom`: for sheaves valued in a concrete
+  category with the usual stalk hypotheses, such as sheaves of modules, the augmentation of a
+  complex vanishing below $`b` into its Godement total at $`b` is a monomorphism.
 -/
 
 public section
@@ -58,13 +61,13 @@ namespace TauCeti.Topology
 variable (C : Type*) [Category.{u} C] [Abelian C] [HasColimits C] [HasProducts.{u} C]
   (X : TopCat.{u}) [HasSheafify (Opens.grothendieckTopology X) C]
 
-/-- The Godement bicomplex has the Godement resolution of `K.X q` in row `q`. -/
+/-- The Godement bicomplex has the Godement resolution of $`K^q` in row $`q`. -/
 abbrev godementBicomplex :
     CochainComplex (X.Sheaf C) ℕ ⥤ HomologicalComplex₂ (X.Sheaf C) (.up ℕ) (.up ℕ) :=
   (godementResolution C X).mapHomologicalComplex (.up ℕ) ⋙ flipFunctor _ _ _
 
-/-- The row at internal degree `q` is the Godement resolution of the original term in degree
-`q`, with its Godement differentials. -/
+/-- The row at internal degree {lean}`q` is the Godement resolution of the original term in degree
+{lean}`q`, with its Godement differentials. -/
 lemma godementBicomplex_row (K : CochainComplex (X.Sheaf C) ℕ) (q : ℕ) :
     (((eval (X.Sheaf C) (.up ℕ) q).mapHomologicalComplex (.up ℕ)).obj
         ((godementBicomplex C X).obj K)) = (godementResolution C X).obj (K.X q) :=
@@ -74,8 +77,8 @@ lemma godementBicomplex_row (K : CochainComplex (X.Sheaf C) ℕ) (q : ℕ) :
 abbrev godementTotal : CochainComplex (X.Sheaf C) ℕ ⥤ CochainComplex (X.Sheaf C) ℕ :=
   godementBicomplex C X ⋙ totalFunctor _ _ _ _
 
-/-- On the summand in bidegree `(p, q)`, the total differential is the Godement
-differential plus `(-1)^p` times the internal differential. -/
+/-- On the summand in bidegree $`(p, q)`, the total differential is the Godement
+differential plus $`(-1)^p` times the internal differential. -/
 -- The functor abbreviations in these formulas are not simp normal forms.
 @[reassoc]
 lemma ι_godementTotal_d (K : CochainComplex (X.Sheaf C) ℕ) (p q : ℕ) :
@@ -158,8 +161,8 @@ def godementTotalXIsoCoproduct (K : CochainComplex (X.Sheaf C) ℕ) (n : ℕ) :
     (((godementBicomplex C X).obj K).toGradedObject.isColimitCofanMapObj _ n)
     (coproductIsCoproduct _)
 
-/-- Each term of a totalized Godement resolution is flasque. Its degree `n` term is a finite
-coproduct of Godement terms with indices `p + q = n`. -/
+/-- Each term of a totalized Godement resolution is flasque. Its degree {lean}`n` term is a finite
+coproduct of Godement terms with indices $`p + q = n`. -/
 instance isFlasque_godementTotal_obj_X (K : CochainComplex (X.Sheaf C) ℕ) (n : ℕ) :
     (((godementTotal C X).obj K).X n).IsFlasque := by
   let I := ComplexShape.π (.up ℕ) (.up ℕ) (.up ℕ) ⁻¹' {n}
@@ -191,18 +194,18 @@ section BoundedBelow
 
 variable (b : ℤ)
 
-/-- The totalized Godement resolution starting in degree `b`. The input is restricted to
-degrees at least `b`, resolved using the first-quadrant total, then placed back in the original
-integer grading. In degree `n ≥ b` the summands have indices `p + q = n`, where `p ≥ 0` is
-the Godement degree and `q ≥ b` is the original degree. Use
-`HomologicalComplex.extendXIso` on the first-quadrant total of the restricted complex
-to identify terms; `HomologicalComplex.extendMap_f` and `HomologicalComplex.extend_d_eq`
+/-- The totalized Godement resolution starting in degree {lean}`b`. The input is restricted to
+degrees at least {lean}`b`, resolved using the first-quadrant total, then placed back in the
+original integer grading. In degree $`n \ge b` the summands have indices $`p + q = n`, where
+$`p \ge 0` is the Godement degree and $`q \ge b` is the original degree. Use
+{name}`HomologicalComplex.extendXIso` on the first-quadrant total of the restricted complex to
+identify terms; {name}`HomologicalComplex.extendMap_f` and {name}`HomologicalComplex.extend_d_eq`
 transport maps and differentials through these identifications. -/
 abbrev godementTotalAt : CochainComplex (X.Sheaf C) ℤ ⥤ CochainComplex (X.Sheaf C) ℤ :=
   (ComplexShape.embeddingUpIntGE b).restrictionFunctor _ ⋙ godementTotal C X ⋙
     (ComplexShape.embeddingUpIntGE b).extendFunctor _
 
-/-- The natural augmentation from the stupid truncation in degrees at least `b` into the
+/-- The natural augmentation from the stupid truncation in degrees at least {lean}`b` into the
 totalized Godement resolution at the same bound. -/
 def toGodementTotalAt :
     (ComplexShape.embeddingUpIntGE b).stupidTruncFunctor (X.Sheaf C) ⟶ godementTotalAt C X b :=
@@ -217,7 +220,7 @@ lemma toGodementTotalAt_app (K : CochainComplex (X.Sheaf C) ℤ) :
         (K.restriction (ComplexShape.embeddingUpIntGE b))) (ComplexShape.embeddingUpIntGE b) :=
   (rfl)
 
-/-- At degree `b + q`, the truncation augmentation is the map to the Godement sheaf followed
+/-- At degree $`b + q`, the truncation augmentation is the map to the Godement sheaf followed
 by inclusion of the resolution-degree-zero summand, under the degreewise isomorphisms. -/
 @[simp]
 lemma toGodementTotalAt_app_f (K : CochainComplex (X.Sheaf C) ℤ) (q : ℕ) :
@@ -257,10 +260,10 @@ instance isFlasque_godementTotalAt_obj_X (K : CochainComplex (X.Sheaf C) ℤ) (n
       (sheafToPresheaf _ C).map_isZero hz
     exact ⟨fun _ ↦ (hF.obj _).epi _⟩
 
-/-- The augmentation of the truncated complex into the Godement total is a quasi-isomorphism
-when the coaugmented Godement rows of its restriction are quasi-isomorphisms.
-For a complex already vanishing below `b`, `HomologicalComplex.ιStupidTrunc` identifies the
-source with the original complex. -/
+/-- The augmentation of the truncated complex into the Godement total is a quasi-isomorphism when
+the coaugmented Godement rows of its restriction are quasi-isomorphisms. For a complex already
+vanishing below {lean}`b`, {name}`HomologicalComplex.ιStupidTrunc` identifies the source with the
+original complex. -/
 lemma quasiIso_toGodementTotalAt_app (K : CochainComplex (X.Sheaf C) ℤ)
     (hrows : ∀ q, QuasiIso ((toGodementResolution C X).app
       ((K.restriction (ComplexShape.embeddingUpIntGE b)).X q))) :
@@ -277,7 +280,7 @@ abbrev godementTotalAtPlus : CochainComplex (X.Sheaf C) ℤ ⥤ CochainComplex.P
     (fun _ ↦ ⟨b, inferInstance⟩)
 
 /-- The bounded-below Godement total vanishes below its starting degree. Instance search does not
-see through the full subcategory lift, so this restates `isStrictlyGE_godementTotalAt`. -/
+see through the full subcategory lift, so this restates {name}`isStrictlyGE_godementTotalAt`. -/
 instance isStrictlyGE_godementTotalAtPlus_obj (K : CochainComplex (X.Sheaf C) ℤ) :
     ((godementTotalAtPlus C X b).obj K).obj.IsStrictlyGE b :=
   isStrictlyGE_godementTotalAt C X b K
@@ -314,7 +317,7 @@ lemma toGodementTotalAtPlus_naturality {K L : CochainComplex.Plus (X.Sheaf C)}
   exact (toGodementTotalAt C X b).naturality f.hom
 
 /-- Exact coaugmented Godement rows make the augmentation from the original complex,
-whose terms vanish below `b`, to its Godement total a quasi-isomorphism. -/
+whose terms vanish below {lean}`b`, to its Godement total a quasi-isomorphism. -/
 lemma quasiIso_toGodementTotalAtPlus_hom (K : CochainComplex.Plus (X.Sheaf C))
     [K.obj.IsStrictlyGE b]
     (hrows : ∀ q, QuasiIso ((toGodementResolution C X).app
@@ -346,15 +349,15 @@ instance mono_toGodementTotal_app (K : CochainComplex (X.Sheaf C) ℕ) :
     -- instance search cannot find `mono_ιTotal` here
     exact @mono_comp _ _ _ _ _ _ (mono_toGodement_app C X _) _ (mono_ιTotal _ _ _ _ _ _)
 
-/-- The augmentation of the stupid truncation into the Godement total at `b` is a
+/-- The augmentation of the stupid truncation into the Godement total at {lean}`b` is a
 monomorphism. -/
 instance mono_toGodementTotalAt_app (b : ℤ) (K : CochainComplex (X.Sheaf C) ℤ) :
     Mono ((toGodementTotalAt C X b).app K) := by
   rw [toGodementTotalAt_app]
   infer_instance
 
-/-- The augmentation of a complex vanishing below `b` into its Godement total at `b` is a
-monomorphism. -/
+/-- The augmentation of a complex vanishing below {lean}`b` into its Godement total at {lean}`b` is
+a monomorphism. -/
 instance mono_toGodementTotalAtPlus_hom (b : ℤ) (K : CochainComplex.Plus (X.Sheaf C))
     [K.obj.IsStrictlyGE b] : Mono (toGodementTotalAtPlus C X b K).hom := by
   rw [← IsIso.inv_hom_id_assoc (K.obj.ιStupidTrunc (ComplexShape.embeddingUpIntGE b))

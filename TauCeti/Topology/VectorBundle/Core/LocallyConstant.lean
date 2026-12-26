@@ -9,25 +9,33 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Topology.VectorBundle.Core.Congr
 import Mathlib.Logic.Equiv.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing vector-bundle cores along a locally constant partition of the base
 
-Given a locally constant map `c : B → α` and a family of coordinate cores
-`Z a : VectorBundleCore R {x : B // c x = a} F (ι a)` with common model fibre `F` on the clopen
-fibres of `c`, `IsLocallyConstant.sigmaVectorBundleCore` assembles them into a single
-`VectorBundleCore R B F (Σ a : α, ι a)` over `B`. Charts from distinct fibres of `c` have disjoint
-open base sets in `B`, while charts from the same fibre retain the transitions of `Z a`.
+Given a locally constant map $`c : B \to \alpha` and a family of coordinate cores $`Z(a)`, each a
+{name}`VectorBundleCore` over $`\{x : B \mid c(x) = a\}` with index type $`\iota(a)` and common
+model fibre $`F` on the clopen fibres of $`c`,
+{forward}`IsLocallyConstant.sigmaVectorBundleCore` assembles them into a single
+{name}`VectorBundleCore` over $`B` with model fibre $`F` and index type
+$`\Sigma_{a : \alpha} \iota(a)`. Charts from distinct fibres of $`c` have disjoint open base sets
+in $`B`, while charts from the same fibre retain the transitions of $`Z(a)`.
 
-`IsLocallyConstant.sigmaVectorBundleCoreHomeomorph` identifies the disjoint union
-`Σ a : α, (Z a).TotalSpace` with the reconstructed total space over `B`, and
-`IsLocallyConstant.continuous_mk_sigmaVectorBundleCore_iff` characterizes continuity into the glued
-total space by continuity into each fibre core `(Z a).TotalSpace`.
+{forward}`IsLocallyConstant.sigmaVectorBundleCoreHomeomorph` identifies the disjoint union
+$`\Sigma_{a : \alpha} E_a`, where $`E_a` is the {name}`VectorBundleCore.TotalSpace` of $`Z(a)` with
+the reconstructed total space over $`B`, and
+{forward}`IsLocallyConstant.continuous_mk_sigmaVectorBundleCore_iff` characterizes continuity into
+the glued total space by continuity into each fibre core the {name}`VectorBundleCore.TotalSpace` of
+$`Z(a)`.
 
-When each fibre core `Z a` is indexed by the points of `{x : B // c x = a}`, reindexing along
-`(Equiv.sigmaFiberEquiv c).symm` produces a core `IsLocallyConstant.pointIndexedVectorBundleCore`
-indexed by `B` itself, preserving the property `indexAt x = x` whenever each `Z a` satisfies it.
-No finite-cover, decidable-equality, separation, or completeness assumption is required.
+When each fibre core $`Z(a)` is indexed by the points of $`\{x : B \mid c(x) = a\}`, reindexing
+along {forward_lean}`(Equiv.sigmaFiberEquiv c).symm` produces a core
+{forward}`IsLocallyConstant.pointIndexedVectorBundleCore` indexed by $`B` itself, preserving the
+property $`\operatorname{indexAt}(x) = x` whenever each $`Z(a)` satisfies it. No finite-cover,
+decidable-equality, separation, or completeness assumption is required.
 -/
 
 public section
@@ -43,8 +51,8 @@ variable {R B F α : Type*} [NontriviallyNormedField R] [TopologicalSpace B]
 section Sigma
 
 open scoped Classical in
-/-- Glue a family of `VectorBundleCore`s on the clopen fibres of a locally constant function
-`c : B → α` into a single `VectorBundleCore` over `B`. -/
+/-- Glue a family of {name}`VectorBundleCore`s on the clopen fibres of a locally constant function
+$`c : B \to \alpha` into a single {name}`VectorBundleCore` over {lean}`B`. -/
 noncomputable def sigmaVectorBundleCore (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F (ι a)) :
     VectorBundleCore R B F (Σ a : α, ι a) where
@@ -90,26 +98,27 @@ noncomputable def sigmaVectorBundleCore (hc : IsLocallyConstant c)
     subst hb hd
     simp [(Z (c x)).coordChange_comp i j k ⟨x, rfl⟩ ⟨⟨hi, hj⟩, hk⟩ v]
 
-/-- Each chart domain of `hc.sigmaVectorBundleCore Z` is the image in `B` of the corresponding
-fibre chart domain. -/
+/-- Each chart domain of {lean}`hc.sigmaVectorBundleCore Z` is the image in {lean}`B` of the
+corresponding fibre chart domain. -/
 theorem baseSet_sigmaVectorBundleCore (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F (ι a)) (p : Σ a : α, ι a) :
     (hc.sigmaVectorBundleCore Z).baseSet p = Subtype.val '' (Z p.1).baseSet p.2 := (rfl)
 
-/-- Base set of a local trivialization of `hc.sigmaVectorBundleCore Z`. -/
+/-- Base set of a local trivialization of {lean}`hc.sigmaVectorBundleCore Z`. -/
 @[simp]
 theorem localTriv_baseSet_sigmaVectorBundleCore (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F (ι a)) (p : Σ a : α, ι a) :
     ((hc.sigmaVectorBundleCore Z).localTriv p).baseSet =
       Subtype.val '' ((Z p.1).localTriv p.2).baseSet := (rfl)
 
-/-- Preferred chart index of `hc.sigmaVectorBundleCore Z` at a base point `x : B`. -/
+/-- Preferred chart index of {lean}`hc.sigmaVectorBundleCore Z` at a base point $`x : B`. -/
 @[simp]
 theorem indexAt_sigmaVectorBundleCore (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F (ι a)) (x : B) :
     (hc.sigmaVectorBundleCore Z).indexAt x = ⟨c x, (Z (c x)).indexAt ⟨x, rfl⟩⟩ := (rfl)
 
-/-- Preferred chart index of `hc.sigmaVectorBundleCore Z` at a point of the fibre `c ⁻¹' {a}`. -/
+/-- Preferred chart index of {lean}`hc.sigmaVectorBundleCore Z` at a point of the fibre
+{lean}`c ⁻¹' {a}`. -/
 theorem indexAt_sigmaVectorBundleCore_coe (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F (ι a))
     (a : α) (x : {x : B // c x = a}) :
@@ -117,7 +126,8 @@ theorem indexAt_sigmaVectorBundleCore_coe (hc : IsLocallyConstant c)
   rcases x with ⟨x, rfl⟩
   rfl
 
-/-- Transition operator of `hc.sigmaVectorBundleCore Z` between two charts on the same fibre. -/
+/-- Transition operator of {lean}`hc.sigmaVectorBundleCore Z` between two charts on the same fibre.
+-/
 @[simp]
 theorem coordChange_sigmaVectorBundleCore_same (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F (ι a))
@@ -127,8 +137,8 @@ theorem coordChange_sigmaVectorBundleCore_same (hc : IsLocallyConstant c)
   rcases x with ⟨x, rfl⟩
   simp [sigmaVectorBundleCore]
 
-/-- On each clopen fibre `c ⁻¹' {a}`, the preferred trivialization of the glued core agrees with
-the preferred trivialization of `Z a`. -/
+/-- On each clopen fibre {lean}`c ⁻¹' {a}`, the preferred trivialization of the glued core agrees
+with the preferred trivialization of {lean}`Z a`. -/
 theorem localTrivAt_sigmaVectorBundleCore_snd (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F (ι a))
     (a : α) (x₀ x : {x : B // c x = a}) (v : F) :
@@ -138,8 +148,9 @@ theorem localTrivAt_sigmaVectorBundleCore_snd (hc : IsLocallyConstant c)
     hc.indexAt_sigmaVectorBundleCore_coe Z a x, hc.indexAt_sigmaVectorBundleCore_coe Z a x₀,
     hc.coordChange_sigmaVectorBundleCore_same Z a _ _ x]
 
-/-- The disjoint union of the fibre total spaces `(Z a).TotalSpace` is homeomorphic over `B` to the
-reconstructed total space of `hc.sigmaVectorBundleCore Z`. -/
+/-- The disjoint union of the fibre total spaces the {name}`VectorBundleCore.TotalSpace` of $`Z(a)`
+is homeomorphic over {lean}`B` to the reconstructed total space of
+{lean}`hc.sigmaVectorBundleCore Z`. -/
 noncomputable def sigmaVectorBundleCoreHomeomorph (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F (ι a)) :
     (Σ a : α, (Z a).TotalSpace) ≃ₜ (hc.sigmaVectorBundleCore Z).TotalSpace where
@@ -181,23 +192,24 @@ noncomputable def sigmaVectorBundleCoreHomeomorph (hc : IsLocallyConstant c)
     rintro ⟨⟨_, _⟩, rfl⟩
     rfl
 
-/-- Evaluation of `sigmaVectorBundleCoreHomeomorph` on an element of a fibre total space. -/
+/-- Evaluation of {name}`sigmaVectorBundleCoreHomeomorph` on an element of a fibre total space. -/
 @[simp]
 theorem sigmaVectorBundleCoreHomeomorph_apply (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F (ι a))
     (p : Σ a : α, (Z a).TotalSpace) :
     hc.sigmaVectorBundleCoreHomeomorph Z p = ⟨p.2.proj.val, p.2.snd⟩ := (rfl)
 
-/-- Evaluation of the inverse of `sigmaVectorBundleCoreHomeomorph`. -/
+/-- Evaluation of the inverse of {name}`sigmaVectorBundleCoreHomeomorph`. -/
 @[simp]
 theorem sigmaVectorBundleCoreHomeomorph_symm_apply (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F (ι a))
     (p : (hc.sigmaVectorBundleCore Z).TotalSpace) :
     (hc.sigmaVectorBundleCoreHomeomorph Z).symm p = ⟨c p.proj, ⟨⟨p.proj, rfl⟩, p.snd⟩⟩ := (rfl)
 
-/-- A map into `(hc.sigmaVectorBundleCore Z).TotalSpace` over a continuous base map `b : Y → B` is
-continuous if and only if its restriction to every clopen fibre `{y : Y // c (b y) = a}` is
-continuous into `(Z a).TotalSpace`. -/
+/-- A map into {lean}`(hc.sigmaVectorBundleCore Z).TotalSpace` over a continuous base map
+$`b : Y \to B` is continuous if and only if its restriction to every clopen fibre
+$`\{y : Y \mid c(b(y)) = a\}` is continuous into the {name}`VectorBundleCore.TotalSpace` of $`Z(a)`.
+-/
 theorem continuous_mk_sigmaVectorBundleCore_iff {Y : Type*} [TopologicalSpace Y]
     (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F (ι a))
@@ -224,14 +236,14 @@ end Sigma
 
 section PointIndexed
 
-/-- Glue point-indexed `VectorBundleCore`s on the clopen fibres of a locally constant function
-`c : B → α` into a point-indexed `VectorBundleCore` on `B`. -/
+/-- Glue point-indexed {name}`VectorBundleCore`s on the clopen fibres of a locally constant function
+$`c : B \to \alpha` into a point-indexed {name}`VectorBundleCore` on {lean}`B`. -/
 noncomputable def pointIndexedVectorBundleCore (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F {x : B // c x = a}) :
     VectorBundleCore R B F B :=
   (hc.sigmaVectorBundleCore Z).reindex (Equiv.sigmaFiberEquiv c).symm
 
-/-- Chart domain of `hc.pointIndexedVectorBundleCore Z` at a base point `x : B`. -/
+/-- Chart domain of {lean}`hc.pointIndexedVectorBundleCore Z` at a base point $`x : B`. -/
 theorem baseSet_pointIndexedVectorBundleCore (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F {x : B // c x = a}) (x : B) :
     (hc.pointIndexedVectorBundleCore Z).baseSet x =
@@ -240,7 +252,8 @@ theorem baseSet_pointIndexedVectorBundleCore (hc : IsLocallyConstant c)
     baseSet_sigmaVectorBundleCore]
   rfl
 
-/-- Base set of the local trivialization of `hc.pointIndexedVectorBundleCore Z` at `x : B`. -/
+/-- Base set of the local trivialization of {lean}`hc.pointIndexedVectorBundleCore Z` at $`x : B`.
+-/
 @[simp]
 theorem localTriv_baseSet_pointIndexedVectorBundleCore (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F {x : B // c x = a}) (x : B) :
@@ -250,21 +263,24 @@ theorem localTriv_baseSet_pointIndexedVectorBundleCore (hc : IsLocallyConstant c
     localTriv_baseSet_sigmaVectorBundleCore]
   rfl
 
-/-- Preferred chart index of `hc.pointIndexedVectorBundleCore Z` in terms of the fibre core. -/
+/-- Preferred chart index of {lean}`hc.pointIndexedVectorBundleCore Z` in terms of the fibre core.
+-/
 @[simp]
 theorem indexAt_pointIndexedVectorBundleCore_eq (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F {x : B // c x = a}) (x : B) :
     (hc.pointIndexedVectorBundleCore Z).indexAt x = ((Z (c x)).indexAt ⟨x, rfl⟩).val := by
   simp [pointIndexedVectorBundleCore]
 
-/-- If every fibre core satisfies `indexAt x = x`, so does `hc.pointIndexedVectorBundleCore Z`. -/
+/-- If every fibre core satisfies $`\operatorname{indexAt}(x) = x`, so does
+{lean}`hc.pointIndexedVectorBundleCore Z`. -/
 theorem indexAt_pointIndexedVectorBundleCore (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F {x : B // c x = a})
     (hZ : ∀ a x, (Z a).indexAt x = x) (x : B) :
     (hc.pointIndexedVectorBundleCore Z).indexAt x = x := by
   simp [hZ]
 
-/-- Transition operator of `hc.pointIndexedVectorBundleCore Z` between points on the same fibre. -/
+/-- Transition operator of {lean}`hc.pointIndexedVectorBundleCore Z` between points on the same
+fibre. -/
 @[simp]
 theorem coordChange_pointIndexedVectorBundleCore_same (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F {x : B // c x = a})
@@ -279,14 +295,14 @@ theorem coordChange_pointIndexedVectorBundleCore_same (hc : IsLocallyConstant c)
     hc.coordChange_sigmaVectorBundleCore_same Z a i j x]
 
 /-- Homeomorphism between the disjoint union of the fibre total spaces and the reconstructed total
-space of `hc.pointIndexedVectorBundleCore Z`. -/
+space of {lean}`hc.pointIndexedVectorBundleCore Z`. -/
 noncomputable def pointIndexedVectorBundleCoreHomeomorph (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F {x : B // c x = a}) :
     (Σ a : α, (Z a).TotalSpace) ≃ₜ (hc.pointIndexedVectorBundleCore Z).TotalSpace :=
   (hc.sigmaVectorBundleCoreHomeomorph Z).trans
     ((hc.sigmaVectorBundleCore Z).reindexHomeomorph (Equiv.sigmaFiberEquiv c).symm)
 
-/-- Evaluation of `pointIndexedVectorBundleCoreHomeomorph` on a fibre total-space point. -/
+/-- Evaluation of {name}`pointIndexedVectorBundleCoreHomeomorph` on a fibre total-space point. -/
 @[simp]
 theorem pointIndexedVectorBundleCoreHomeomorph_apply (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F {x : B // c x = a})
@@ -295,7 +311,7 @@ theorem pointIndexedVectorBundleCoreHomeomorph_apply (hc : IsLocallyConstant c)
   (hc.sigmaVectorBundleCore Z).reindexHomeomorph_apply (Equiv.sigmaFiberEquiv c).symm
     (hc.sigmaVectorBundleCoreHomeomorph Z p)
 
-/-- Evaluation of the inverse of `pointIndexedVectorBundleCoreHomeomorph`. -/
+/-- Evaluation of the inverse of {name}`pointIndexedVectorBundleCoreHomeomorph`. -/
 @[simp]
 theorem pointIndexedVectorBundleCoreHomeomorph_symm_apply (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F {x : B // c x = a})
@@ -304,9 +320,9 @@ theorem pointIndexedVectorBundleCoreHomeomorph_symm_apply (hc : IsLocallyConstan
       ⟨c p.proj, ⟨⟨p.proj, rfl⟩, p.snd⟩⟩ := by
   rw [Homeomorph.symm_apply_eq, pointIndexedVectorBundleCoreHomeomorph_apply]
 
-/-- Continuity into `(hc.pointIndexedVectorBundleCore Z).TotalSpace` over a continuous base map
-`b : Y → B` reduces to continuity into `(Z a).TotalSpace` on each clopen fibre
-`{y : Y // c (b y) = a}`. -/
+/-- Continuity into {lean}`(hc.pointIndexedVectorBundleCore Z).TotalSpace` over a continuous base
+map $`b : Y \to B` reduces to continuity into the {name}`VectorBundleCore.TotalSpace` of $`Z(a)` on
+each clopen fibre $`\{y : Y \mid c(b(y)) = a\}`. -/
 theorem continuous_mk_pointIndexedVectorBundleCore_iff {Y : Type*} [TopologicalSpace Y]
     (hc : IsLocallyConstant c)
     (Z : ∀ a : α, VectorBundleCore R {x : B // c x = a} F {x : B // c x = a})

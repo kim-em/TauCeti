@@ -7,47 +7,54 @@ module
 
 public import TauCeti.Topology.PathSpace.Moore.FreeLoop
 public import Mathlib.Topology.Homotopy.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of Moore loop maps
 
-A based map `f : (X, x) → (Y, y)` induces the continuous monoid homomorphism
-`TauCeti.MooreLoopSpace.map f : Ω_x X → Ω_y Y` of Moore loop spaces, by postcomposition. This file
-shows that the induced map only depends on `f` up to based homotopy: a homotopy `F` from `f` to
-`g` relative to the base point gives the homotopy `(t, γ) ↦ F_t ∘ γ` from `Ω f` to `Ω g`, which
-does not move the constant loop of length zero (`TauCeti.MooreLoopSpace.homotopicRel_map`).
-Since the conclusion is again a based homotopy, the statement iterates to the double loop space
-`Ω²`. In particular `Ω` preserves pointed left homotopy inverses: if `r ∘ s ≃ id` relative to the
-base point, then `Ω r ∘ Ω s ≃ id` relative to the constant loop
-(`TauCeti.MooreLoopSpace.homotopicRel_comp_map_id`).
+A based map $`f : (X, x) \to (Y, y)` induces the continuous monoid homomorphism
+$`\Omega f : \Omega_x X \to \Omega_y Y` ({name}`TauCeti.MooreLoopSpace.map`) of Moore loop spaces,
+by postcomposition. This file shows that the induced map only depends on $`f` up to based
+homotopy: a homotopy $`F` from $`f` to $`g` relative to the base point gives the homotopy
+$`(t, \gamma) \mapsto F_t \circ \gamma` from $`\Omega f` to $`\Omega g`, which does not move the
+constant loop of length zero ({forward}`TauCeti.MooreLoopSpace.homotopicRel_map`). Since the
+conclusion is again a based homotopy, the statement iterates to the double loop space
+$`\Omega^2`. In particular $`\Omega` preserves pointed left homotopy inverses: if
+$`r \circ s \simeq id` relative to the base point, then $`\Omega r \circ \Omega s \simeq id`
+relative to the constant loop ({forward}`TauCeti.MooreLoopSpace.homotopicRel_comp_map_id`).
 
-Applied to a contraction of `Y` onto `y` that fixes `y`, homotopy invariance contracts every Moore
-loop pointwise to a constant loop of the same length; shrinking that length to zero then contracts
-the Moore loop space onto the unit, again relative to the unit
-(`TauCeti.MooreLoopSpace.homotopicRel_id_const_one`). The constant loops of positive length are
-not the unit, so the second stage cannot be dropped. Since the conclusion is of the same form as
+Applied to a contraction of $`Y` onto $`y` that fixes $`y`, homotopy invariance contracts every
+Moore loop pointwise to a constant loop of the same length; shrinking that length to zero then
+contracts the Moore loop space onto the unit, again relative to the unit
+({forward}`TauCeti.MooreLoopSpace.homotopicRel_id_const_one`). The constant loops of positive length
+are not the unit, so the second stage cannot be dropped. Since the conclusion is of the same form as
 the hypothesis, it iterates to the double Moore loop space.
 
-The same homotopy `(t, γ) ↦ F_t ∘ γ` shows that the free loop map `𝓛f : 𝓛X → 𝓛Y`
-(`TauCeti.MooreFreeLoopSpace.map`) only depends on `f` up to homotopy
-(`TauCeti.MooreFreeLoopSpace.homotopic_map`), so a homotopy equivalence `X ≃ₕ Y` induces a homotopy
-equivalence `𝓛X ≃ₕ 𝓛Y` (`ContinuousMap.HomotopyEquiv.mooreFreeLoopSpaceCongr`). For instance the
-bundle projection of a vector bundle, a homotopy equivalence, induces one of free loop spaces.
+The same homotopy $`(t, \gamma) \mapsto F_t \circ \gamma` shows that the free loop map
+$`\mathcal{L}f : \mathcal{L}X \to \mathcal{L}Y` ({name}`TauCeti.MooreFreeLoopSpace.map`) only
+depends on $`f` up to homotopy ({forward}`TauCeti.MooreFreeLoopSpace.homotopic_map`), so a homotopy
+equivalence $`X \simeq_{h} Y` induces a homotopy equivalence $`\mathcal{L}X \simeq_{h} \mathcal{L}Y`
+({forward}`ContinuousMap.HomotopyEquiv.mooreFreeLoopSpaceCongr`). For instance the bundle projection
+of a vector bundle, a homotopy equivalence, induces one of free loop spaces.
 
 ## Main results
 
-* `TauCeti.MooreLoopSpace.homotopicRel_map`: based maps homotopic relative to the base point
-  induce Moore loop maps homotopic relative to the constant loop.
-* `TauCeti.MooreLoopSpace.homotopicRel_comp_map_id`: the Moore loop functor preserves pointed
-  left homotopy inverses.
-* `TauCeti.MooreLoopSpace.homotopicRel_id_const_one`,
-  `TauCeti.MooreLoopSpace.contractibleSpace_of_homotopicRel`: a contraction of `Y` relative to
-  `y` contracts `Ω_y Y` relative to the unit; in particular `Ω_y Y` is contractible.
-* `TauCeti.MooreLoopSpace.contractibleSpace_of_subsingleton`: the Moore loop space of a point is
+* {forward}`TauCeti.MooreLoopSpace.homotopicRel_map`: based maps homotopic relative to the base
+  point induce Moore loop maps homotopic relative to the constant loop.
+* {forward}`TauCeti.MooreLoopSpace.homotopicRel_comp_map_id`: the Moore loop functor preserves
+  pointed left homotopy inverses.
+* {forward}`TauCeti.MooreLoopSpace.homotopicRel_id_const_one`,
+  {forward}`TauCeti.MooreLoopSpace.contractibleSpace_of_homotopicRel`: a contraction of $`Y`
+  relative to $`y` contracts $`\Omega_y Y` relative to the unit; in particular $`\Omega_y Y` is
   contractible.
-* `TauCeti.MooreFreeLoopSpace.homotopic_map`: homotopic maps induce homotopic free loop maps.
-* `ContinuousMap.HomotopyEquiv.mooreFreeLoopSpaceCongr`: the homotopy equivalence `𝓛X ≃ₕ 𝓛Y` of a
-  homotopy equivalence `X ≃ₕ Y`.
+* {forward}`TauCeti.MooreLoopSpace.contractibleSpace_of_subsingleton`: the Moore loop space of a
+  point is contractible.
+* {forward}`TauCeti.MooreFreeLoopSpace.homotopic_map`: homotopic maps induce homotopic free loop
+  maps.
+* {forward}`ContinuousMap.HomotopyEquiv.mooreFreeLoopSpaceCongr`: the homotopy equivalence
+  $`\mathcal{L}X \simeq_{h} \mathcal{L}Y` of a homotopy equivalence $`X \simeq_{h} Y`.
 -/
 
 public section
@@ -58,8 +65,9 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **Images of Moore paths along a homotopy** depend continuously on the time and the path: for a
-homotopy `F` from `f` to `g`, the map `(t, γ) ↦ F_t ∘ γ` is continuous. -/
+/-- *Images of Moore paths along a homotopy* depend continuously on the time and the path: for a
+homotopy {lean}`F` from {lean}`f` to {lean}`g`, the map $`(t, \gamma) \mapsto F_t \circ \gamma` is
+continuous. -/
 theorem MoorePath.continuous_map_homotopy {f g : C(X, Y)} (F : f.Homotopy g) :
     Continuous fun p : I × MoorePath X ↦ p.2.map (F.curry p.1) :=
   MoorePath.continuous_map_of_continuous_uncurry
@@ -69,9 +77,10 @@ namespace MooreLoopSpace
 
 variable {x : X} {y : Y}
 
-/-- **Homotopy invariance of the Moore loop functor.** If `f` and `g` are homotopic relative to
-the base point `x`, then the induced maps of Moore loop spaces are homotopic relative to the
-constant loop `1`, through the loops `F_t ∘ γ` for a homotopy `F` from `f` to `g`. -/
+/-- *Homotopy invariance of the Moore loop functor.* If {lean}`f` and {lean}`g` are homotopic
+relative to the base point {lean}`x`, then the induced maps of Moore loop spaces are homotopic
+relative to the constant loop $`1`, through the loops $`F_t \circ \gamma` for a homotopy $`F` from
+{lean}`f` to {lean}`g`. -/
 theorem homotopicRel_map {f g : C(X, Y)} (h : f.HomotopicRel g {x}) (hf : f x = y)
     (hg : g x = y) :
     (map f hf).toContinuousMap.HomotopicRel (map g hg).toContinuousMap {1} := by
@@ -92,9 +101,9 @@ theorem homotopicRel_map {f g : C(X, Y)} (h : f.HomotopicRel g {x}) (hf : f x = 
     ext1
     simp
 
-/-- **The Moore loop functor preserves pointed left homotopy inverses.** If `r ∘ s` is homotopic
-to the identity relative to the base point `x`, then `Ω r ∘ Ω s` is homotopic to the identity
-relative to the constant loop `1`. -/
+/-- *The Moore loop functor preserves pointed left homotopy inverses.* If $`r \circ s` is homotopic
+to the identity relative to the base point {lean}`x`, then $`\Omega r \circ \Omega s` is homotopic
+to the identity relative to the constant loop $`1`. -/
 theorem homotopicRel_comp_map_id {Z : Type*} [TopologicalSpace Z] {z : Z} {s : C(X, Z)}
     {r : C(Z, X)} (h : (r.comp s).HomotopicRel (ContinuousMap.id X) {x}) (hs : s x = z)
     (hr : r z = x) :
@@ -114,7 +123,7 @@ theorem homotopicRel_comp_map_id {Z : Type*} [TopologicalSpace Z] {z : Z} {s : C
     rfl
   simpa only [hcomp, hid] using homotopicRel_map h hrs (ContinuousMap.id_apply x)
 
-/-- **The constant loops shrink to the unit.** Sending a Moore loop to the constant loop at the
+/-- *The constant loops shrink to the unit.* Sending a Moore loop to the constant loop at the
 base point of the same length is homotopic, relative to the unit, to the constant map at the unit:
 the length shrinks linearly to zero. -/
 private theorem homotopicRel_constOfLength_const_one :
@@ -129,11 +138,11 @@ private theorem homotopicRel_constOfLength_const_one :
        subst hγ
        simp }⟩
 
-/-- **A contraction relative to the base point contracts the Moore loop space.** If the identity of
-`X` is homotopic to the constant map at `x` relative to `{x}`, then the identity of the Moore loop
-space `Ω_x X` is homotopic to the constant map at the unit relative to the unit. The homotopy first
-contracts every loop pointwise, which leaves the constant loop of the same length, and then shrinks
-that length to zero. -/
+/-- *A contraction relative to the base point contracts the Moore loop space.* If the identity of
+{lean}`X` is homotopic to the constant map at {lean}`x` relative to {lean}`({x} : Set X)`, then the
+identity of the Moore loop space $`\Omega_x X` is homotopic to the constant map at the unit relative
+to the unit. The homotopy first contracts every loop pointwise, which leaves the constant loop of
+the same length, and then shrinks that length to zero. -/
 theorem homotopicRel_id_const_one
     (h : (ContinuousMap.id X).HomotopicRel (ContinuousMap.const X x) {x}) :
     (ContinuousMap.id (MooreLoopSpace X x)).HomotopicRel (ContinuousMap.const _ 1) {1} := by
@@ -148,15 +157,15 @@ theorem homotopicRel_id_const_one
   rw [hid, hconst] at h₁
   exact h₁.trans homotopicRel_constOfLength_const_one
 
-/-- **The Moore loop space of a space contracting onto its base point is contractible**, when the
+/-- *The Moore loop space of a space contracting onto its base point is contractible*, when the
 contraction fixes the base point. -/
 theorem contractibleSpace_of_homotopicRel
     (h : (ContinuousMap.id X).HomotopicRel (ContinuousMap.const X x) {x}) :
     ContractibleSpace (MooreLoopSpace X x) :=
   (contractible_iff_id_nullhomotopic _).2 ⟨1, (homotopicRel_id_const_one h).homotopic⟩
 
-/-- **The Moore loop space of a point is contractible**, although it is not a point: it is the
-half-line `[0, ∞)` of durations (`TauCeti.MooreLoopSpace.lengthHomeomorph`). -/
+/-- *The Moore loop space of a point is contractible*, although it is not a point: it is the
+half-line $`[0, \infty)` of durations ({name}`TauCeti.MooreLoopSpace.lengthHomeomorph`). -/
 instance contractibleSpace_of_subsingleton [Subsingleton X] :
     ContractibleSpace (MooreLoopSpace X x) :=
   contractibleSpace_of_homotopicRel <| by
@@ -168,8 +177,8 @@ end MooreLoopSpace
 
 namespace MooreFreeLoopSpace
 
-/-- **Homotopy invariance of the free loop map.** Homotopic maps induce homotopic free loop maps,
-through the loops `F_t ∘ γ` for a homotopy `F`. -/
+/-- *Homotopy invariance of the free loop map.* Homotopic maps induce homotopic free loop maps,
+through the loops $`F_t \circ \gamma` for a homotopy $`F`. -/
 theorem homotopic_map {f g : C(X, Y)} (h : f.Homotopic g) : (map f).Homotopic (map g) := by
   obtain ⟨F⟩ := h
   refine ⟨⟨⟨fun p ↦ map (F.curry p.1) p.2, ?_⟩, fun γ ↦ ?_, fun γ ↦ ?_⟩⟩
@@ -184,7 +193,7 @@ theorem homotopic_map {f g : C(X, Y)} (h : f.Homotopic g) : (map f).Homotopic (m
 
 end MooreFreeLoopSpace
 
-/-- **Free loop spaces of homotopy equivalent spaces are homotopy equivalent**, through the free
+/-- *Free loop spaces of homotopy equivalent spaces are homotopy equivalent*, through the free
 loop maps of a homotopy equivalence and of its inverse. -/
 def _root_.ContinuousMap.HomotopyEquiv.mooreFreeLoopSpaceCongr
     (e : ContinuousMap.HomotopyEquiv X Y) :

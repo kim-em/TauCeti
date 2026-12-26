@@ -12,50 +12,56 @@ public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 import TauCeti.CategoryTheory.Sites.ConstantSheaf
 import TauCeti.CategoryTheory.Thin
 import TauCeti.Topology.Sheaves.SheafCondition.Sites
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant sheaves on irreducible spaces are flasque
 
-Let `X` be a topological space and `A` an object of a concrete category `D` in which
+Let $`X` be a topological space and $`A` an object of a concrete category $`D` in which
 sheafification is computed by a locally bijective map (as for abelian groups, modules or types).
-The constant sheaf `A_X` is the sheafification of the constant presheaf with value `A`, and in
-general its sections over an open `U` are the locally constant `A`-valued functions on `U`.
+The constant sheaf $`A_X` is the sheafification of the constant presheaf with value $`A`, and in
+general its sections over an open $`U` are the locally constant $`A`-valued functions on $`U`.
 
-When `U` is nonempty and preconnected, a locally constant function on `U` is constant: the
-canonical map `A ⟶ A_X(U)` is a bijection. A section `s` over `U` is locally the image of an
-element of `A`, this local value is unique because `A ⟶ A_X(W)` is injective for nonempty `W`,
-and the set of points where it equals a given element is open and closed in `U`. An irreducible
-open is preconnected, so on an irreducible space `X` every nonempty open has sections `A`, and the
-restriction maps between nonempty opens are identities under these identifications. Over the
-empty open the sections are a terminal object (a zero object when `D` has zero morphisms). Hence,
-when `D` has zero morphisms, the constant sheaf on an irreducible space is flasque. For sheaves of
-abelian groups its cohomology therefore vanishes in positive degrees, by the instance
-`TauCeti.Topology.subsingleton_H_succ_of_isFlasque` from `TauCeti.Topology.Sheaves.Flasque.Basic`,
-which callers import themselves. This does not happen automatically:
-`TauCeti.Topology.isFlasque_constantSheaf` is a theorem rather than an instance (instance search
-for it times out for abelian groups), so callers first write `have := isFlasque_constantSheaf A`.
-A spectral space with a generic point is irreducible, so this applies to it.
+When $`U` is nonempty and preconnected, a locally constant function on $`U` is constant: the
+canonical map $`A \longrightarrow A_X(U)` is a bijection. A section $`s` over $`U` is locally the
+image of an element of $`A`, this local value is unique because $`A \longrightarrow A_X(W)` is
+injective for nonempty $`W`, and the set of points where it equals a given element is open and
+closed in $`U`. An irreducible open is preconnected, so on an irreducible space $`X` every nonempty
+open has sections $`A`, and the restriction maps between nonempty opens are identities under these
+identifications. Over the empty open the sections are a terminal object (a zero object when $`D` has
+zero morphisms). Hence, when $`D` has zero morphisms, the constant sheaf on an irreducible space is
+flasque. For sheaves of abelian groups its cohomology therefore vanishes in positive degrees, by the
+instance
+{name (scope := "TauCeti.Topology.Sheaves.Flasque.Basic")}`TauCeti.Topology.subsingleton_H_succ_of_isFlasque`
+from {module -checked}`TauCeti.Topology.Sheaves.Flasque.Basic`, which callers import themselves.
+This does not happen automatically: {forward}`TauCeti.Topology.isFlasque_constantSheaf` is a theorem
+rather than an instance (instance search for it times out for abelian groups), so callers first
+write {tactic}`have := isFlasque_constantSheaf A`. A spectral space with a generic point is
+irreducible, so this applies to it.
 
 ## Main declarations
 
-* `TauCeti.Topology.injective_toSheafify_app_const`: on any space, the map `A ⟶ A_X(U)` is
-  injective when `U` is nonempty.
-* `TauCeti.Topology.bijective_toSheafify_app_const`: the map `A ⟶ A_X(U)` is bijective when `U`
-  is nonempty and preconnected; by `TauCeti.Topology.bijective_toSheafify_app_const_iff`, for a
-  preconnected `U` and `A` with two distinct elements, exactly when `U` is nonempty.
-* `TauCeti.Topology.constantSheaf_map_hom_app_surjective`: a surjection `A ⟶ B` is surjective on
-  the sections of the constant sheaves over a nonempty preconnected open.
-* `TauCeti.Topology.constantSheafSectionsIso`: the isomorphism `A ≅ A_X(U)` for nonempty
-  preconnected `U`;
-  by `TauCeti.Topology.constantSheafSectionsIso_hom_comp_map`, it turns restriction maps into
-  the identity of `A`.
-* `TauCeti.Topology.isFlasque_constantSheaf`: on an irreducible space, the constant sheaf is
-  flasque.
+* {forward}`TauCeti.Topology.injective_toSheafify_app_const`: on any space, the map
+  $`A \longrightarrow A_X(U)` is injective when $`U` is nonempty.
+* {forward}`TauCeti.Topology.bijective_toSheafify_app_const`: the map $`A \longrightarrow A_X(U)` is
+  bijective when $`U` is nonempty and preconnected; by
+  {forward}`TauCeti.Topology.bijective_toSheafify_app_const_iff`, for a preconnected $`U` and $`A`
+  with two distinct elements, exactly when $`U` is nonempty.
+* {forward}`TauCeti.Topology.constantSheaf_map_hom_app_surjective`: a surjection
+  $`A \longrightarrow B` is surjective on the sections of the constant sheaves over a nonempty
+  preconnected open.
+* {forward}`TauCeti.Topology.constantSheafSectionsIso`: the isomorphism $`A \cong A_X(U)` for
+  nonempty preconnected $`U`; by {forward}`TauCeti.Topology.constantSheafSectionsIso_hom_comp_map`,
+  it turns restriction maps into the identity of $`A`.
+* {forward}`TauCeti.Topology.isFlasque_constantSheaf`: on an irreducible space, the constant sheaf
+  is flasque.
 
 ## References
 
-* The Stacks Project, tag 02UW, proof of Lemma 20.20.2, *Cohomology of irreducible spaces*.
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Springer GTM 82 (1982), §10
+* The Stacks Project, tag 02UW, proof of Lemma 20.20.2, _Cohomology of irreducible spaces_.
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Springer GTM 82 (1982), §10
   (locally constant presheaves on good covers).
 -/
 
@@ -74,8 +80,8 @@ variable {X : TopCat.{u}} {D : Type*} [Category* D] {FD : D → D → Type*} {CD
   [HasWeakSheafify (Opens.grothendieckTopology X) D]
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective D]
 
-/-- Over a nonempty open `U`, the canonical map from `A` to the sections of the constant sheaf
-`A_X` over `U` is injective. -/
+/-- Over a nonempty open {lean}`U`, the canonical map from {lean}`A` to the sections of the constant
+sheaf $`A_X` over {lean}`U` is injective. -/
 theorem injective_toSheafify_app_const (A : D) {U : Opens X} (hU : (U : Set X).Nonempty) :
     Function.Injective
       ((toSheafify (Opens.grothendieckTopology X) ((Functor.const _).obj A)).app (op U)) := by
@@ -85,9 +91,9 @@ theorem injective_toSheafify_app_const (A : D) {U : Opens X} (hU : (U : Set X).N
     Presheaf.equalizerSieve_mem (Opens.grothendieckTopology X) _ a b h x hx
   simpa using hf
 
-/-- Over a nonempty preconnected open `U`, the canonical map from `A` to the sections of the
-constant sheaf `A_X` over `U` is bijective: a locally constant function on a connected space is
-constant. -/
+/-- Over a nonempty preconnected open {lean}`U`, the canonical map from {lean}`A` to the sections of
+the constant sheaf $`A_X` over {lean}`U` is bijective: a locally constant function on a connected
+space is constant. -/
 theorem bijective_toSheafify_app_const [(Opens.grothendieckTopology X).HasSheafCompose (forget D)]
     (A : D) {U : Opens X} (hne : (U : Set X).Nonempty) (hU : IsPreconnected (U : Set X)) :
     Function.Bijective
@@ -139,9 +145,9 @@ theorem bijective_toSheafify_app_const [(Opens.grothendieckTopology X).HasSheafC
   · exact (TopCat.Sheaf.subsingleton_obj_of_eq_empty F hW).elim _ _
   · rw [huniq (hall w (g.le hw)) ⟨W, g, hw, hb⟩]
 
-/-- Over a nonempty preconnected open `U`, a surjection `φ : A ⟶ B` induces a surjection
-`A_X(U) ⟶ B_X(U)` on the sections of the constant sheaves: every section of `B_X` over `U` is the
-constant section of some `b = φ a`. -/
+/-- Over a nonempty preconnected open {lean}`U`, a surjection $`\varphi : A \longrightarrow B`
+induces a surjection $`A_X(U) \longrightarrow B_X(U)` on the sections of the constant sheaves: every
+section of $`B_X` over {lean}`U` is the constant section of some $`b = \varphi a`. -/
 theorem constantSheaf_map_hom_app_surjective
     [(Opens.grothendieckTopology X).HasSheafCompose (forget D)] {A B : D} {φ : A ⟶ B}
     (hφ : Function.Surjective φ) {U : Opens X} (hne : (U : Set X).Nonempty)
@@ -155,9 +161,9 @@ theorem constantSheaf_map_hom_app_surjective
     simpa using ConcreteCategory.congr_hom
       (NatTrans.congr_app (toSheafify_comp_constantSheaf_map_hom _ φ) (op U)) a⟩
 
-/-- Over a preconnected open `U`, if `A` has two distinct elements, the canonical map from `A` to
-the sections of the constant sheaf `A_X` over `U` is bijective exactly when `U` is nonempty: over
-the empty open the sections form a single point. -/
+/-- Over a preconnected open {lean}`U`, if {lean}`A` has two distinct elements, the canonical map
+from {lean}`A` to the sections of the constant sheaf $`A_X` over {lean}`U` is bijective exactly when
+{lean}`U` is nonempty: over the empty open the sections form a single point. -/
 theorem bijective_toSheafify_app_const_iff
     [(Opens.grothendieckTopology X).HasSheafCompose (forget D)] (A : D) [Nontrivial (ToType A)]
     {U : Opens X} (hU : IsPreconnected (U : Set X)) :
@@ -170,8 +176,8 @@ theorem bijective_toSheafify_app_const_iff
   exact hab (h.1 ((TopCat.Sheaf.subsingleton_obj_of_eq_empty
     ((constantSheaf _ D).obj A) hU').elim _ _))
 
-/-- Over a nonempty preconnected open `U`, the sections of the constant sheaf `A_X` over `U` are
-`A`. -/
+/-- Over a nonempty preconnected open {lean}`U`, the sections of the constant sheaf $`A_X` over
+{lean}`U` are {lean}`A`. -/
 noncomputable def constantSheafSectionsIso
     [(Opens.grothendieckTopology X).HasSheafCompose (forget D)] [(forget D).ReflectsIsomorphisms]
     (A : D) {U : Opens X} (hne : (U : Set X).Nonempty) (hU : IsPreconnected (U : Set X)) :
@@ -187,8 +193,8 @@ theorem constantSheafSectionsIso_hom
       (toSheafify (Opens.grothendieckTopology X) ((Functor.const _).obj A)).app (op U) :=
   (rfl)
 
-/-- Under the identifications `A ≅ A_X(U)` of `constantSheafSectionsIso`, the restriction maps
-between nonempty preconnected opens are the identity of `A`. -/
+/-- Under the identifications $`A \cong A_X(U)` of {name}`constantSheafSectionsIso`, the restriction
+maps between nonempty preconnected opens are the identity of {lean}`A`. -/
 @[reassoc]
 theorem constantSheafSectionsIso_hom_comp_map
     [(Opens.grothendieckTopology X).HasSheafCompose (forget D)] [(forget D).ReflectsIsomorphisms]
@@ -203,9 +209,9 @@ theorem constantSheafSectionsIso_hom_comp_map
 morphisms in which sheafification is locally bijective (e.g. abelian groups, modules) is flasque.
 
 This is a theorem rather than an instance, because instance search for it times out for
-`AddCommGrpCat`. To get the vanishing of positive-degree cohomology from
-`TauCeti.Topology.subsingleton_H_succ_of_isFlasque`, first bring it into scope with
-`have := isFlasque_constantSheaf A`. -/
+{name}`AddCommGrpCat`. To get the vanishing of positive-degree cohomology from
+{name (scope := "TauCeti.Topology.Sheaves.Flasque.Basic")}`TauCeti.Topology.subsingleton_H_succ_of_isFlasque`,
+first bring it into scope with {tactic}`have := isFlasque_constantSheaf A`. -/
 theorem isFlasque_constantSheaf [IrreducibleSpace X]
     [(Opens.grothendieckTopology X).HasSheafCompose (forget D)] [HasZeroMorphisms D] (A : D) :
     TopCat.Presheaf.IsFlasque ((constantSheaf (Opens.grothendieckTopology X) D).obj A).obj where

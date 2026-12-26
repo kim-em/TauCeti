@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.UniformSpace.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of the factors of a product of uniform spaces
 
 Each factor of a complete product of nonempty uniform spaces is complete
-(`CompleteSpace.of_pi`), so such a product is complete if and only if every factor is
-(`completeSpace_pi_iff`). This is the family counterpart of Mathlib's
-`CompleteSpace.fst_of_prod`, `CompleteSpace.snd_of_prod` and `completeSpace_prod_of_nonempty`,
-and converses Mathlib's instance `Pi.complete`.
+({forward}`CompleteSpace.of_pi`), so such a product is complete if and only if every factor is
+({forward}`completeSpace_pi_iff`). This is the family counterpart of Mathlib's
+{name}`CompleteSpace.fst_of_prod`, {name}`CompleteSpace.snd_of_prod` and
+{name}`completeSpace_prod_of_nonempty`, and converses Mathlib's instance {name}`Pi.complete`.
 -/
 
 public section

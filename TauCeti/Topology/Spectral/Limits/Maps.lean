@@ -9,6 +9,8 @@ public import TauCeti.Topology.Spectral.Limits.Basic
 public import Mathlib.CategoryTheory.Filtered.Basic
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso true
+
 /-!
 # Maps into limits of spectral spaces
 
@@ -28,7 +30,7 @@ compatible-locus model of the limit.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, §2, Lemma 2.11 and its proof.
+* P. Scholze, _Étale cohomology of diamonds_, §2, Lemma 2.11 and its proof.
 -/
 
 public section

@@ -8,55 +8,61 @@ module
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Cup.Colimit
 public import TauCeti.Topology.Sheaves.Cech.Functoriality
 public import TauCeti.Topology.Sheaves.LocallyConstant.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cup products and pullback on the Čech cohomology of topological spaces
 
-Let `f : X ⟶ Y` be a continuous map, `P` a presheaf of `R`-algebras on `Y`, `Q` a presheaf of
-`R`-algebras on `X` and `α : P ⟶ f_* Q` a morphism of presheaves of algebras. For a family `U` of
-opens of `Y`, the pullback map of Čech complexes `TopCat.Hom.cechComplexPullback f U α` sends the
-Čech complex of the presheaf of modules underlying `P` for `U` to that of `Q` for the inverse-image
-family `f⁻¹(U)`. This file proves that it preserves the cup product of Čech cochains
-(`TauCeti.CategoryTheory.cechCup`) and the unit cochain:
+Let $`f : X \longrightarrow Y` be a continuous map, $`P` a presheaf of $`R`-algebras on $`Y`, $`Q` a
+presheaf of $`R`-algebras on $`X` and $`\alpha : P \longrightarrow f_* Q` a morphism of presheaves
+of algebras. For a family $`U` of opens of $`Y`, the pullback map of Čech complexes
+{name}`TopCat.Hom.cechComplexPullback` applied to $`f`, $`U` and α sends the Čech complex of the
+presheaf of modules underlying $`P` for $`U` to that of $`Q` for the inverse-image family
+$`f^{-1}(U)`. This file proves that it preserves the cup product of Čech cochains
+({name}`TauCeti.CategoryTheory.cechCup`) and the unit cochain:
 
-`f^* (a ⌣ b) = f^* a ⌣ f^* b` and `f^* 1 = 1`.
+$`f^*(a \smile b) = f^* a \smile f^* b` and $`f^* 1 = 1`.
 
-On each tuple the pullback applies the component of `α`, a homomorphism of algebras, and then
+On each tuple the pullback applies the component of $`\alpha`, a homomorphism of algebras, and then
 identifies the inverse image of an intersection with the intersection of the inverse images, so
-both steps are multiplicative (`TauCeti.CategoryTheory.cechComplexFunctor_map_cechCup`,
-`TauCeti.CategoryTheory.cechComplexCompIso_inv_cechCup`).
+both steps are multiplicative ({name}`TauCeti.CategoryTheory.cechComplexFunctor_map_cechCup`,
+{name}`TauCeti.CategoryTheory.cechComplexCompIso_inv_cechCup`).
 
 These identities pass to cohomology. On the Čech cohomology of a fixed cover they hold for the
-classes (`TopCat.Hom.homologyMap_cechComplexPullback_cechCupHomology`). The Čech cohomology
-`TauCeti.Topology.cechCohomology` of a topological space is the colimit over point-neighborhood
-covers, and its cup product is `TauCeti.CategoryTheory.cechCohomologyCup` for that system; the map
-from the cohomology of any small open cover is multiplicative and unital
-(`TauCeti.Topology.toCechCohomology_app_cechCupHomology`,
-`TauCeti.Topology.toCechCohomology_app_cechOneHomology`). Since the pullback on Čech cohomology
-`TopCat.Hom.cechCohomologyPullback` is computed on each cover by the pullback of cochains, it is a
-homomorphism of graded algebras:
+classes ({forward}`TopCat.Hom.homologyMap_cechComplexPullback_cechCupHomology`). The Čech cohomology
+{name}`TauCeti.Topology.cechCohomology` of a topological space is the colimit over
+point-neighborhood covers, and its cup product is {name}`TauCeti.CategoryTheory.cechCohomologyCup`
+for that system; the map from the cohomology of any small open cover is multiplicative and unital
+({forward}`TauCeti.Topology.toCechCohomology_app_cechCupHomology`,
+{forward}`TauCeti.Topology.toCechCohomology_app_cechOneHomology`). Since the pullback on Čech
+cohomology {name}`TopCat.Hom.cechCohomologyPullback` is computed on each cover by the pullback of
+cochains, it is a homomorphism of graded algebras:
 
-`f^* (x ⌣ y) = f^* x ⌣ f^* y` and `f^* 1 = 1`
+$`f^*(x \smile y) = f^* x \smile f^* y` and $`f^* 1 = 1`
 
-(`TopCat.Hom.cechCohomologyPullback_cechCohomologyCup`,
-`TopCat.Hom.cechCohomologyPullback_cechCohomologyOne`).
+({forward}`TopCat.Hom.cechCohomologyPullback_cechCohomologyCup`,
+{forward}`TopCat.Hom.cechCohomologyPullback_cechCohomologyOne`).
 
-The main example is Čech cohomology with constant coefficients: for the sheaves of `R`-algebras of
-locally constant functions `R_Y` and `R_X`, composing with `f` is a morphism
-`R_Y ⟶ f_* R_X` (`TopCat.Hom.locallyConstantAlgCatComap`), so pullback along any continuous map
-is a homomorphism of graded algebras `H^*(Y; R) → H^*(X; R)`. For a commutative ring `R` the cup
-product on `H^*(X; R)` is moreover graded commutative, `y ⌣ x = (-1) ^ (p q) x ⌣ y`, for every
-topological space `X` (`TauCeti.Topology.cechCohomologyCup_locallyConstantAlgCatPresheaf_comm`).
+The main example is Čech cohomology with constant coefficients: for the sheaves of $`R`-algebras of
+locally constant functions $`R_Y` and $`R_X`, composing with $`f` is a morphism
+$`R_Y \longrightarrow f_* R_X` ({name}`TopCat.Hom.locallyConstantAlgCatComap`), so pullback along
+any continuous map is a homomorphism of graded algebras $`H^*(Y; R) \to H^*(X; R)`. For a
+commutative ring $`R` the cup product on $`H^*(X; R)` is moreover graded commutative,
+$`y \smile x = (-1)^{pq} x \smile y`, for every topological space $`X`
+({forward}`TauCeti.Topology.cechCohomologyCup_locallyConstantAlgCatPresheaf_comm`).
 
 ## Main results
 
-* `TopCat.Hom.cechComplexPullback_cechCup`: pullback preserves cup products of Čech cochains.
-* `TopCat.Hom.cechComplexPullback_cechOne`: pullback preserves the unit cochain.
-* `TopCat.Hom.cechCohomologyPullback_cechCohomologyCup`,
-  `TopCat.Hom.cechCohomologyPullback_cechCohomologyOne`: pullback on Čech cohomology preserves cup
-  products and the unit class.
-* `TauCeti.Topology.cechCohomologyCup_locallyConstantAlgCatPresheaf_comm`: graded commutativity of
-  the cup product on Čech cohomology with constant coefficients.
+* {forward}`TopCat.Hom.cechComplexPullback_cechCup`: pullback preserves cup products of Čech
+  cochains.
+* {forward}`TopCat.Hom.cechComplexPullback_cechOne`: pullback preserves the unit cochain.
+* {forward}`TopCat.Hom.cechCohomologyPullback_cechCohomologyCup`,
+  {forward}`TopCat.Hom.cechCohomologyPullback_cechCohomologyOne`: pullback on Čech cohomology
+  preserves cup products and the unit class.
+* {forward}`TauCeti.Topology.cechCohomologyCup_locallyConstantAlgCatPresheaf_comm`: graded
+  commutativity of the cup product on Čech cohomology with constant coefficients.
 
 ## References
 
@@ -81,9 +87,10 @@ variable {X Y : TopCat.{u}} (f : X ⟶ Y) {ι : Type u} (U : ι → Opens Y) {R 
   [CommRing R] {P : Y.Presheaf (AlgCat.{u} R)} {Q : X.Presheaf (AlgCat.{u} R)}
   (α : P ⟶ (Presheaf.pushforward (AlgCat.{u} R) f).obj Q)
 
-/-- **Pullback preserves cup products.** For a continuous map `f : X ⟶ Y` and a morphism
-`α : P ⟶ f_* Q` of presheaves of algebras, the pullback of Čech cochains from `U` to the
-inverse-image family satisfies `f^* (a ⌣ b) = f^* a ⌣ f^* b`. -/
+/-- *Pullback preserves cup products.* For a continuous map $`f : X \longrightarrow Y` and a
+morphism $`\alpha : P \longrightarrow f_* Q` of presheaves of algebras, the pullback of Čech
+cochains from {lean}`U` to the inverse-image family satisfies
+$`f^*(a \smile b) = f^* a \smile f^* b`. -/
 theorem cechComplexPullback_cechCup {p q n : ℕ} (h : p + q = n) (a : (cechAlgebraComplex U P).X p)
     (b : (cechAlgebraComplex U P).X q) :
     ((cechComplexPullback (Q := Q ⋙ forget₂ (AlgCat.{u} R) (ModuleCat.{u} R)) f U
@@ -98,9 +105,9 @@ theorem cechComplexPullback_cechCup {p q n : ℕ} (h : p + q = n) (a : (cechAlge
     LinearMap.comp_apply]
   rw [cechComplexFunctor_map_cechCup, cechComplexCompIso_inv_cechCup]
 
-/-- **Pullback preserves the unit.** For a continuous map `f : X ⟶ Y` and a morphism
-`α : P ⟶ f_* Q` of presheaves of algebras, the pullback of Čech cochains sends the unit cochain
-to the unit cochain. -/
+/-- *Pullback preserves the unit.* For a continuous map $`f : X \longrightarrow Y` and a morphism
+$`\alpha : P \longrightarrow f_* Q` of presheaves of algebras, the pullback of Čech cochains sends
+the unit cochain to the unit cochain. -/
 @[simp]
 theorem cechComplexPullback_cechOne :
     ((cechComplexPullback (Q := Q ⋙ forget₂ (AlgCat.{u} R) (ModuleCat.{u} R)) f U
@@ -133,10 +140,10 @@ example {R : Type u} [CommRing R] {p q n : ℕ} (h : p + q = n)
             (forget₂ (AlgCat.{u} R) (ModuleCat.{u} R)))).f q |>.hom b) :=
   cechComplexPullback_cechCup f U _ h a b
 
-/-- **Pullback preserves cup products on the cohomology of a cover.** For a continuous map
-`f : X ⟶ Y` and a morphism `α : P ⟶ f_* Q` of presheaves of algebras, the map on Čech cohomology
-induced by the pullback of Čech cochains from `U` to the inverse-image family preserves the cup
-product. -/
+/-- *Pullback preserves cup products on the cohomology of a cover.* For a continuous map
+$`f : X \longrightarrow Y` and a morphism $`\alpha : P \longrightarrow f_* Q` of presheaves of
+algebras, the map on Čech cohomology induced by the pullback of Čech cochains from {lean}`U` to the
+inverse-image family preserves the cup product. -/
 @[simp]
 theorem homologyMap_cechComplexPullback_cechCupHomology {p q n : ℕ} (h : p + q = n)
     (a : (cechAlgebraComplex U P).homology p) (b : (cechAlgebraComplex U P).homology q) :
@@ -170,9 +177,9 @@ namespace TauCeti.Topology
 variable {X : TopCat.{u}} {R : Type u'} [CommRing R] {Q : X.Presheaf (AlgCat.{u} R)}
   [HasColimitsOfShape (PointOpenCover X) (ModuleCat.{u} R)]
 
-/-- **The cup product on the cohomology of a cover.** For a small open cover `U` of `X`, the map
-`TauCeti.Topology.toCechCohomology` from the Čech cohomology of `U` to the Čech cohomology of `X`
-carries the cup product of `U` to the cup product on `X`. -/
+/-- *The cup product on the cohomology of a cover.* For a small open cover {lean}`U` of {lean}`X`,
+the map {name}`TauCeti.Topology.toCechCohomology` from the Čech cohomology of {lean}`U` to the Čech
+cohomology of {lean}`X` carries the cup product of {lean}`U` to the cup product on {lean}`X`. -/
 theorem toCechCohomology_app_cechCupHomology {ι : Type u}
     (U : ι → Opens X) (hU : IsOpenCover U) {p q n : ℕ} (h : p + q = n)
     (a : (cechAlgebraComplex U Q).homology p) (b : (cechAlgebraComplex U Q).homology q) :
@@ -187,9 +194,9 @@ theorem toCechCohomology_app_cechCupHomology {ι : Type u}
   exact TauCeti.CategoryTheory.toCechCohomology_app_cechCupHomology _ (fun _ _ h ↦ h) Q h
     (FormalCoproduct.mk ι U) _ a b
 
-/-- For a small open cover `U` of `X`, the map `TauCeti.Topology.toCechCohomology` from the Čech
-cohomology of `U` to the Čech cohomology of `X` carries the unit class of `U` to the unit class
-on `X`. -/
+/-- For a small open cover {lean}`U` of {lean}`X`, the map {name}`TauCeti.Topology.toCechCohomology`
+from the Čech cohomology of {lean}`U` to the Čech cohomology of {lean}`X` carries the unit class of
+{lean}`U` to the unit class on {lean}`X`. -/
 theorem toCechCohomology_app_cechOneHomology {ι : Type u}
     (U : ι → Opens X) (hU : IsOpenCover U) :
     ((toCechCohomology (ModuleCat.{u} R) 0 U hU).app
@@ -199,10 +206,10 @@ theorem toCechCohomology_app_cechOneHomology {ι : Type u}
   exact TauCeti.CategoryTheory.toCechCohomology_app_cechOneHomology _ (fun _ _ h ↦ h) Q
     (FormalCoproduct.mk ι U) _
 
-/-- **Graded commutativity with constant coefficients.** For every topological space `X` and
-commutative ring `R`, the cup product on the Čech cohomology `H^*(X; R)` of the sheaf `R_X` of
-locally constant functions satisfies `y ⌣ x = (-1) ^ (p q) x ⌣ y` for classes `x` of degree `p`
-and `y` of degree `q`. -/
+/-- *Graded commutativity with constant coefficients.* For every topological space {lean}`X` and
+commutative ring {lean}`R`, the cup product on the Čech cohomology $`H^*(X; R)` of the sheaf $`R_X`
+of locally constant functions satisfies $`y \smile x = (-1)^{pq} x \smile y` for classes {lean}`x`
+of degree {lean}`p` and {lean}`y` of degree {lean}`q`. -/
 theorem cechCohomologyCup_locallyConstantAlgCatPresheaf_comm (X : TopCat.{u}) (R : Type u)
     [CommRing R] {p q n : ℕ} (h : p + q = n) (h' : q + p = n)
     (x : (cechCohomology X (ModuleCat.{u} R) p).obj
@@ -225,10 +232,11 @@ variable {X Y : TopCat.{u}} (f : X ⟶ Y) {R : Type u'} [CommRing R] {P : Y.Pres
   [HasColimitsOfShape (PointOpenCover X) (ModuleCat.{u} R)]
   [HasColimitsOfShape (PointOpenCover Y) (ModuleCat.{u} R)]
 
-/-- **Pullback on Čech cohomology preserves cup products.** For a continuous map `f : X ⟶ Y` and a
-morphism `α : P ⟶ f_* Q` of presheaves of algebras, the pullback
-`TopCat.Hom.cechCohomologyPullback` from the Čech cohomology of `P` on `Y` to that of `Q` on `X`
-satisfies `f^* (x ⌣ y) = f^* x ⌣ f^* y`. -/
+/-- *Pullback on Čech cohomology preserves cup products.* For a continuous map
+$`f : X \longrightarrow Y` and a morphism $`\alpha : P \longrightarrow f_* Q` of presheaves of
+algebras, the pullback {name}`TopCat.Hom.cechCohomologyPullback` from the Čech cohomology of
+{lean}`P` on {lean}`Y` to that of {lean}`Q` on {lean}`X` satisfies
+$`f^*(x \smile y) = f^* x \smile f^* y`. -/
 @[simp]
 theorem cechCohomologyPullback_cechCohomologyCup {p q n : ℕ} (h : p + q = n)
     (x : (TauCeti.Topology.cechCohomology Y (ModuleCat.{u} R) p).obj
@@ -255,7 +263,7 @@ theorem cechCohomologyPullback_cechCohomologyCup {p q n : ℕ} (h : p + q = n)
     homologyMap_cechComplexPullback_cechCupHomology]
   exact TauCeti.Topology.toCechCohomology_app_cechCupHomology _ _ h _ _
 
-/-- **Pullback on Čech cohomology preserves the unit class.** -/
+/-- *Pullback on Čech cohomology preserves the unit class.* -/
 @[simp]
 theorem cechCohomologyPullback_cechCohomologyOne :
     (cechCohomologyPullback (Q := Q ⋙ forget₂ (AlgCat.{u} R) (ModuleCat.{u} R)) f 0

@@ -10,42 +10,53 @@ public import Mathlib.Algebra.Group.TransferInstance
 public import Mathlib.Topology.ContinuousMap.Algebra
 import TauCeti.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of vector-bundle maps from coordinates
 
-`VectorBundleCore.CoordinateHom` consists of continuous operator-valued functions on
+{forward}`VectorBundleCore.CoordinateHom` consists of continuous operator-valued functions on
 source/target chart intersections, intertwining the two transition functions. Values
 are stored only on these intersections: there is no unconstrained off-chart data.
 For finite coordinate models these are continuous finite-matrix functions, independently
 of any original fibre universe.
 
-`CoordinateHom.totalSpaceMap` glues these operators to a continuous map of the actual
-Mathlib total spaces, linear on each fibre. `CoordinateHom.localTriv_fiberMap` recovers
-all the prescribed coordinates, and `CoordinateHom.fiberMap_injective` proves uniqueness.
-Thus coordinate descent loses no morphism data. The identity is represented by the
-transition functions themselves, not by constant identity matrices in different charts.
+{forward (full := VectorBundleCore.CoordinateHom.totalSpaceMap)}`CoordinateHom.totalSpaceMap` glues
+these operators to a continuous map of the actual Mathlib total spaces, linear on each fibre.
+{forward (full := VectorBundleCore.CoordinateHom.localTriv_fiberMap)}`CoordinateHom.localTriv_fiberMap`
+recovers all the prescribed coordinates, and
+{forward (full := VectorBundleCore.CoordinateHom.fiberMap_injective)}`CoordinateHom.fiberMap_injective`
+proves uniqueness. Thus coordinate descent loses no morphism data. The identity is represented by
+the transition functions themselves, not by constant identity matrices in different charts.
 
-Conversely, `CoordinateHom.ofContinuous` extracts the chart operators of any continuous
-section of Mathlib's Hom bundle between two cores; continuity in a pair of charts on their
-whole common domain, with chart expressions `VectorBundleCore.inChartCoordinates`, is
-`VectorBundleCore.continuousOn_inChartCoordinates`.
-`CoordinateHom.fiberMapEquiv` identifies coordinate morphisms with these continuous
-sections. For a finite-dimensional source model over a complete scalar field these are exactly
-the continuous fibrewise linear maps of total spaces, by `TauCeti.continuous_hom_bundle_iff`;
-when the source model is a finite coordinate space `α → 𝕜`,
-`CoordinateHom.ofContinuousTotalSpacePi` extracts the chart operators directly from a continuous
-total-space map without assuming `CompleteSpace 𝕜`.
-`CoordinateHom.invOfIsInvertible` inverts any coordinate morphism whose descended fibre maps are
-invertible as continuous linear maps.
-`CoordinateHom.comp` composes coordinate morphisms; in charts it multiplies the chart
-operators through any intermediate chart (`CoordinateHom.operator_comp`), and it is
-associative and unital for `CoordinateHom.id`.
-Coordinate morphisms form an abelian group under pointwise addition of chart operators,
-and composition is additive in both arguments.
+Conversely,
+{forward (full := VectorBundleCore.CoordinateHom.ofContinuous)}`CoordinateHom.ofContinuous` extracts
+the chart operators of any continuous section of Mathlib's Hom bundle between two cores; continuity
+in a pair of charts on their whole common domain, with chart expressions
+{name}`VectorBundleCore.inChartCoordinates`, is
+{name}`VectorBundleCore.continuousOn_inChartCoordinates`.
+{forward (full := VectorBundleCore.CoordinateHom.fiberMapEquiv)}`CoordinateHom.fiberMapEquiv`
+identifies coordinate morphisms with these continuous sections. For a finite-dimensional source
+model over a complete scalar field these are exactly the continuous fibrewise linear maps of total
+spaces, by {name}`TauCeti.continuous_hom_bundle_iff`; when the source model is a finite coordinate
+space $`\alpha \to \mathbb{k}`,
+{forward (full := VectorBundleCore.CoordinateHom.ofContinuousTotalSpacePi)}`CoordinateHom.ofContinuousTotalSpacePi`
+extracts the chart operators directly from a continuous total-space map without assuming
+{name}`CompleteSpace` for $`\mathbb{k}`.
+{forward (full := VectorBundleCore.CoordinateHom.invOfIsInvertible)}`CoordinateHom.invOfIsInvertible`
+inverts any coordinate morphism whose descended fibre maps are invertible as continuous linear maps.
+{forward (full := VectorBundleCore.CoordinateHom.comp)}`CoordinateHom.comp` composes coordinate
+morphisms; in charts it multiplies the chart operators through any intermediate chart
+({forward (full := VectorBundleCore.CoordinateHom.operator_comp)}`CoordinateHom.operator_comp`), and
+it is associative and unital for
+{forward (full := VectorBundleCore.CoordinateHom.id)}`CoordinateHom.id`. Coordinate morphisms form
+an abelian group under pointwise addition of chart operators, and composition is additive in both
+arguments.
 
-The construction uses Mathlib's `VectorBundleCore`, its local trivializations and the
-trivializations `Bundle.Trivialization.continuousLinearMap` of the Hom bundle.
+The construction uses Mathlib's {name}`VectorBundleCore`, its local trivializations and the
+trivializations {name}`Bundle.Trivialization.continuousLinearMap` of the Hom bundle.
 -/
 
 public section
@@ -62,7 +73,7 @@ variable {𝕜 B F G H ι κ ν : Type*} [NontriviallyNormedField 𝕜] [Topolog
 /-- Continuous chart operators intertwining source and target transition functions.
 Only values on actual chart intersections are part of the data. -/
 structure CoordinateHom (Z : VectorBundleCore 𝕜 B F ι) (W : VectorBundleCore 𝕜 B G κ) where
-  /-- The operator from source chart `i` to target chart `j`. -/
+  /-- The operator from source chart {lean}`i` to target chart {lean}`j`. -/
   operator : ∀ i j, C(↥(Z.baseSet i ∩ W.baseSet j), F →L[𝕜] G)
   /-- Changing either chart preserves the represented fibre map. -/
   compatible : ∀ i i' j j' (x : B) (hi : x ∈ Z.baseSet i) (hi' : x ∈ Z.baseSet i')
@@ -82,7 +93,7 @@ variable {Z : VectorBundleCore 𝕜 B F ι} {W : VectorBundleCore 𝕜 B G κ}
   funext i j
   exact ContinuousMap.ext (h i j)
 
-/-- The operator form of `CoordinateHom.compatible`: changing the target chart after a chart
+/-- The operator form of {name}`CoordinateHom.compatible`: changing the target chart after a chart
 operator agrees with changing the source chart before the other chart operator. -/
 theorem coordChange_comp_operator (a : CoordinateHom Z W) (i i' : ι) (j j' : κ) (x : B)
     (hi : x ∈ Z.baseSet i) (hi' : x ∈ Z.baseSet i') (hj : x ∈ W.baseSet j)
@@ -375,9 +386,10 @@ theorem comp_add (b : CoordinateHom W V) (a c : CoordinateHom Z W) :
   funext x
   simp only [fiberMap_comp, fiberMap_add, ContinuousLinearMap.comp_add]
 
-/-- When the source model is `α → 𝕜` with `[Fintype α]` (required by `VectorBundleCore 𝕜 B (α → 𝕜)`
-via Mathlib's `Pi.normedAddCommGroup`), any fibrewise continuous linear map inducing a continuous
-total-space map defines a coordinate morphism without `CompleteSpace 𝕜`. -/
+/-- When the source model is $`\alpha \to \mathbb{k}` with {lean}`[Fintype α]` (required by
+{lean}`VectorBundleCore 𝕜 B (α → 𝕜)` via Mathlib's {name}`Pi.normedAddCommGroup`), any fibrewise
+continuous linear map inducing a continuous total-space map defines a coordinate morphism without
+{lean}`CompleteSpace 𝕜`. -/
 -- `[Fintype α]` cannot be weakened to `[Finite α]` because `VectorBundleCore 𝕜 B (α → 𝕜) ι`
 -- requires `NormedAddCommGroup (α → 𝕜)`, which Mathlib only provides via `Pi.normedAddCommGroup`.
 def ofContinuousTotalSpacePi {α : Type*} [Fintype α] (Z : VectorBundleCore 𝕜 B (α → 𝕜) ι)
@@ -407,7 +419,7 @@ def ofContinuousTotalSpacePi {α : Type*} [Fintype α] (Z : VectorBundleCore �
   congrFun (fiberMap_ofContinuous f _) x
 
 /-- Extracting a coordinate morphism on a finite-coordinate source core from the descended fibre
-maps of `a` recovers `a`. -/
+maps of {lean}`a` recovers {lean}`a`. -/
 @[simp] theorem ofContinuousTotalSpacePi_fiberMap {α : Type*} [Fintype α]
     {Z : VectorBundleCore 𝕜 B (α → 𝕜) ι} {W : VectorBundleCore 𝕜 B G κ}
     (a : CoordinateHom Z W)
@@ -415,8 +427,8 @@ maps of `a` recovers `a`. -/
     ofContinuousTotalSpacePi Z W a.fiberMap ha = a :=
   fiberMap_injective (funext (fiberMap_ofContinuousTotalSpacePi Z W a.fiberMap ha))
 
-/-- On an overlap of charts `i` and `j`, `a.operator i j ⟨x, hi, hj⟩` is invertible as a
-continuous linear map if and only if `a.fiberMap x` is invertible. -/
+/-- On an overlap of charts {lean}`i` and {lean}`j`, {lean}`a.operator i j ⟨x, hi, hj⟩` is
+invertible as a continuous linear map if and only if {lean}`a.fiberMap x` is invertible. -/
 theorem operator_isInvertible_iff {Z : VectorBundleCore 𝕜 B F ι} {W : VectorBundleCore 𝕜 B G κ}
     (a : CoordinateHom Z W) {i : ι} {j : κ} {x : B}
     (hi : x ∈ Z.baseSet i) (hj : x ∈ W.baseSet j) :
@@ -426,8 +438,8 @@ theorem operator_isInvertible_iff {Z : VectorBundleCore 𝕜 B F ι} {W : Vector
   rw [a.operator_eq, inChartCoordinates_def, ← heW, ← heZ,
     ContinuousLinearMap.isInvertible_equiv_comp, ContinuousLinearMap.isInvertible_comp_equiv]
 
-/-- On an overlap of charts `i` and `j`, `a.operator i j ⟨x, hi, hj⟩` is bijective if and only if
-`a.fiberMap x` is bijective. -/
+/-- On an overlap of charts {lean}`i` and {lean}`j`, {lean}`a.operator i j ⟨x, hi, hj⟩` is bijective
+if and only if {lean}`a.fiberMap x` is bijective. -/
 theorem operator_bijective_iff {Z : VectorBundleCore 𝕜 B F ι} {W : VectorBundleCore 𝕜 B G κ}
     (a : CoordinateHom Z W) {i : ι} {j : κ} {x : B}
     (hi : x ∈ Z.baseSet i) (hj : x ∈ W.baseSet j) :
@@ -448,7 +460,7 @@ theorem continuous_operator_inverse {Z : VectorBundleCore 𝕜 B F ι}
     fun z ↦ (a.operator_isInvertible_iff z.property.2 z.property.1).2 (ha z.val)
 
 /-- Invert a coordinate morphism whose descended fibre maps are invertible everywhere, without
-assuming completeness of `𝕜`, `F`, or `G`. -/
+assuming completeness of {lean}`𝕜`, {lean}`F`, or {lean}`G`. -/
 noncomputable def invOfIsInvertible {Z : VectorBundleCore 𝕜 B F ι} {W : VectorBundleCore 𝕜 B G κ}
     (a : CoordinateHom Z W) (ha : ∀ x, (a.fiberMap x).IsInvertible) : CoordinateHom W Z where
   operator i j := ⟨fun z ↦ (a.operator j i ⟨z.val, z.property.2, z.property.1⟩).inverse,

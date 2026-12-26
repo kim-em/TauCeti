@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Sets.Opens
 public import TauCeti.Topology.VectorBundle.FiniteRank.Pullback
 
+set_option doc.verso true
+
 /-!
 # Gluing finite-rank bundle cores over two open sets
 

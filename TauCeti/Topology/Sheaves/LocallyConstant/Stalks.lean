@@ -7,25 +7,28 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Stalk
 public import TauCeti.Topology.Sheaves.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of the locally constant ring sheaf
 
-The native ring stalk of the sheaf of locally constant `R`-valued functions at any point is
-canonically `R`. The forward map evaluates a representative at the point; its inverse takes
+The native ring stalk of the sheaf of locally constant $`R`-valued functions at any point is
+canonically $`R`. The forward map evaluates a representative at the point; its inverse takes
 the germ of a constant function. In particular, two locally constant sections have the same
 germ precisely when their values at that point agree. No separation or local connectedness
 assumption on the space is needed, and the coefficient ring need not be commutative.
 
 The constant-ring adapter preserves module stalks semilinearly over this ring isomorphism
-(`TopCat.Sheaf.toLocallyConstantModuleStalkEquiv`). The equivalence sends each module germ
-to the same germ, so the ring-stalk action becomes the original `R`-action.
+({forward}`TopCat.Sheaf.toLocallyConstantModuleStalkEquiv`). The equivalence sends each module germ
+to the same germ, so the ring-stalk action becomes the original $`R`-action.
 
 This identification concerns stalks, not global sections: on a disconnected space the ring
-of global locally constant functions need not be `R`.
+of global locally constant functions need not be $`R`.
 
-The construction uses Mathlib's native stalk colimit, `FunLike.evalRingHom`, and
-`PresheafOfModules.germ_ringCat_smul` for the module structure on stalks.
+The construction uses Mathlib's native stalk colimit, {name}`FunLike.evalRingHom`, and
+{name}`PresheafOfModules.germ_ringCat_smul` for the module structure on stalks.
 -/
 
 public section
@@ -173,7 +176,7 @@ local instance : RingHomInvPair
   RingHomInvPair.of_ringEquiv_symm
     (locallyConstantRingCatStalkIso (R := R) x).ringCatIsoToRingEquiv
 
-/-- Passing from a sheaf of `R`-modules to a module over the locally constant ring sheaf
+/-- Passing from a sheaf of {lean}`R`-modules to a module over the locally constant ring sheaf
 preserves stalks, semilinearly along evaluation of the ring stalk. -/
 def toLocallyConstantModuleStalkEquiv :
     LinearEquiv (σ' :=

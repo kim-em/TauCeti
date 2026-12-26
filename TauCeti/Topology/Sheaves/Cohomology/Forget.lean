@@ -15,53 +15,60 @@ import TauCeti.Algebra.Homology.ShortComplex.PreservesHomology
 import TauCeti.CategoryTheory.Abelian.RightDerived
 import TauCeti.CategoryTheory.Sites.GlobalSections
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Terminal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived global sections of module sheaves and cohomology of the underlying abelian sheaves
 
-Let `R` be a commutative ring and `X` a topological space. A sheaf of `R`-modules `F` on `X` has
-two cohomology theories: the native right derived functors `RⁿΓ(F)` of the global sections functor
-`Γ` on sheaves of `R`-modules, defined through injective resolutions in that category, and Mathlib's
-`Ext`-based cohomology `Hⁿ(X, U F)` (`CategoryTheory.Sheaf.functorH`) of the underlying sheaf of
-abelian groups `U F`. This file constructs a natural isomorphism between the underlying abelian
-groups of the first and the second (`TauCeti.Topology.moduleCohomologyForgetComparison`).
+Let $`R` be a commutative ring and $`X` a topological space. A sheaf of $`R`-modules $`F` on $`X`
+has two cohomology theories: the native right derived functors $`R^n\Gamma(F)` of the global
+sections functor $`\Gamma` on sheaves of $`R`-modules, defined through injective resolutions in that
+category, and Mathlib's $`\operatorname{Ext}`-based cohomology $`H^n(X, U F)`
+({name}`CategoryTheory.Sheaf.functorH`) of the underlying sheaf of abelian groups $`U F`. This file
+constructs a natural isomorphism between the underlying abelian groups of the first and the second
+({forward}`TauCeti.Topology.moduleCohomologyForgetComparison`).
 
-The forgetful functor `U` need not send injective sheaves of modules to injective abelian sheaves
-(the `ℤ/2`-module `ℤ/2` is injective, but not as an abelian group), so the comparison does not
-come from a comparison of injective resolutions. Instead, both theories are computed by the
-Godement resolution `F ⟶ G⁰(F) ⟶ G¹(F) ⟶ ⋯`:
+The forgetful functor $`U` need not send injective sheaves of modules to injective abelian sheaves
+(the $`\mathbb{Z}/2`-module $`\mathbb{Z}/2` is injective, but not as an abelian group), so the
+comparison does not come from a comparison of injective resolutions. Instead, both theories are
+computed by the Godement resolution
+$`F \longrightarrow G^0(F) \longrightarrow G^1(F) \longrightarrow \cdots`:
 
-* `RⁿΓ(F)` is the cohomology of the global sections of the Godement resolution, because its terms
-  are flasque (`TauCeti.Topology.rightDerivedΓIsoGodement`);
-* forgetting the module structures is exact, so `U F ⟶ U G⁰(F) ⟶ U G¹(F) ⟶ ⋯` is a resolution of
-  `U F` by flasque abelian sheaves, which have no higher cohomology over any open
-  (`TauCeti.Topology.subsingleton_H'_succ_of_isFlasque`); hence its sections compute the
-  cohomology presheaf of `U F` (`CategoryTheory.Sheaf.H'.homologyIsoCohomologyPresheaf`),
-  naturally in `F` (`CategoryTheory.Sheaf.H'.homologyMap_comp_homologyIsoCohomologyPresheaf_hom`);
-* at the whole space the cohomology presheaf is `Hⁿ(X, U F)`
-  (`CategoryTheory.Sheaf.cohomologyPresheafEvaluationIsoFunctorH`), and the sections complex of
-  `U G(F)` over `X` is the complex of abelian groups underlying `Γ(G(F))`
-  (`CategoryTheory.Sheaf.ΓCompIsoSheafComposeCompΓ`).
+* $`R^n\Gamma(F)` is the cohomology of the global sections of the Godement resolution, because its
+  terms are flasque ({name}`TauCeti.Topology.rightDerivedΓIsoGodement`);
+* forgetting the module structures is exact, so
+  $`U F \longrightarrow U G^0(F) \longrightarrow U G^1(F) \longrightarrow \cdots` is a resolution of
+  $`U F` by flasque abelian sheaves, which have no higher cohomology over any open
+  ({name}`TauCeti.Topology.subsingleton_H'_succ_of_isFlasque`); hence its sections compute the
+  cohomology presheaf of $`U F` ({name}`CategoryTheory.Sheaf.H'.homologyIsoCohomologyPresheaf`),
+  naturally in $`F`
+  ({name}`CategoryTheory.Sheaf.H'.homologyMap_comp_homologyIsoCohomologyPresheaf_hom`);
+* at the whole space the cohomology presheaf is $`H^n(X, U F)`
+  ({name}`CategoryTheory.Sheaf.cohomologyPresheafEvaluationIsoFunctorH`), and the sections complex
+  of $`U G(F)` over $`X` is the complex of abelian groups underlying $`\Gamma(G(F))`
+  ({name}`CategoryTheory.Sheaf.ΓCompIsoSheafComposeCompΓ`).
 
-No separation, compactness or nonemptiness hypothesis is made on `X`.
+No separation, compactness or nonemptiness hypothesis is made on $`X`.
 
 The comparison is not an arbitrary isomorphism of groups. It respects the module structure: the
-action of `r ∈ R` on `RⁿΓ(F)`, which is the map induced by the scalar endomorphism `r : F ⟶ F`
-since right derived functors of linear functors are linear, corresponds to the map that this
-endomorphism induces on `Hⁿ(X, U F)`. In degree `0` it is the identity of the global sections of
-`F`, once `R⁰Γ(F)` and `H⁰(X, U F)` are both identified with them.
+action of $`r \in R` on $`R^n\Gamma(F)`, which is the map induced by the scalar endomorphism
+$`r : F \longrightarrow F` since right derived functors of linear functors are linear, corresponds
+to the map that this endomorphism induces on $`H^n(X, U F)`. In degree $`0` it is the identity of
+the global sections of $`F`, once $`R^0\Gamma(F)` and $`H^0(X, U F)` are both identified with them.
 
 ## Main definitions
 
-* `TauCeti.Topology.moduleCohomologyForgetComparison`: the natural isomorphism between the
-  underlying abelian groups of `RⁿΓ(F)` and `Hⁿ(X, U F)`.
+* {forward}`TauCeti.Topology.moduleCohomologyForgetComparison`: the natural isomorphism between the
+  underlying abelian groups of $`R^n\Gamma(F)` and $`H^n(X, U F)`.
 
 ## Main results
 
-* `TauCeti.Topology.moduleCohomologyForgetComparison_hom_app_smul`: the comparison intertwines
-  multiplication by `r` with the map induced by the scalar endomorphism `r` of `F`.
-* `TauCeti.Topology.equiv₀_moduleCohomologyForgetComparison_hom_app_toRightDerivedZero`: in degree
-  `0` the comparison is the identity on global sections.
+* {forward}`TauCeti.Topology.moduleCohomologyForgetComparison_hom_app_smul`: the comparison
+  intertwines multiplication by $`r` with the map induced by the scalar endomorphism $`r` of $`F`.
+* {forward}`TauCeti.Topology.equiv₀_moduleCohomologyForgetComparison_hom_app_toRightDerivedZero`: in
+  degree $`0` the comparison is the identity on global sections.
 
 ## References
 
@@ -85,7 +92,7 @@ namespace TauCeti.Topology
 variable {X : TopCat.{u}} {R : Type u} [CommRing R]
 
 variable (X R) in
-/-- Forgetting the module structure of a sheaf of `R`-modules sectionwise. -/
+/-- Forgetting the module structure of a sheaf of {lean}`R`-modules sectionwise. -/
 private abbrev forgetSheaf :=
   sheafCompose (Opens.grothendieckTopology X) (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})
 
@@ -93,12 +100,13 @@ section Resolution
 
 variable (F : X.Sheaf (ModuleCat.{u} R))
 
-/-- The Godement resolution of `F` with its module structures forgotten. -/
+/-- The Godement resolution of {lean}`F` with its module structures forgotten. -/
 private abbrev godementForget :
     CochainComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) ℕ :=
   ((forgetSheaf X R).mapHomologicalComplex _).obj ((godementResolution (ModuleCat.{u} R) X).obj F)
 
-/-- The augmentation of the Godement resolution of `F` with its module structures forgotten. -/
+/-- The augmentation of the Godement resolution of {lean}`F` with its module structures forgotten.
+-/
 private abbrev godementForgetι : (forgetSheaf X R).obj F ⟶ (godementForget F).X 0 :=
   (forgetSheaf X R).map ((toGodement (ModuleCat.{u} R) X).app F)
 
@@ -154,7 +162,7 @@ end Resolution
 
 variable (X R) in
 /-- Global sections of a complex of module sheaves, viewed as abelian groups, are the sections
-over `⊤` of the underlying complex of abelian presheaves. -/
+over {lean}`(⊤ : Opens X)` of the underlying complex of abelian presheaves. -/
 private def moduleForgetChainNatIso :
     (Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).mapHomologicalComplex (.up ℕ) ⋙
         (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}).mapHomologicalComplex (.up ℕ) ≅
@@ -169,10 +177,10 @@ private def moduleForgetChainNatIso :
     Functor.isoWhiskerLeft _ (Functor.mapHomologicalComplexCompIso (Iso.refl _) _).symm
 
 variable (X R) in
-/-- **Derived global sections of module sheaves compute the cohomology of the underlying abelian
-sheaves.** For sheaves of modules over a commutative ring on any topological space, the abelian
-group underlying `RⁿΓ(F)` is naturally isomorphic to the `Ext`-based cohomology `Hⁿ(X, U F)` of
-the underlying abelian sheaf `U F`. -/
+/-- *Derived global sections of module sheaves compute the cohomology of the underlying abelian
+sheaves.* For sheaves of modules over a commutative ring on any topological space, the abelian group
+underlying $`R^n\Gamma(F)` is naturally isomorphic to the $`\operatorname{Ext}`-based cohomology
+$`H^n(X, U F)` of the underlying abelian sheaf $`U F`. -/
 def moduleCohomologyForgetComparison
     (n : ℕ) :
     (Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).rightDerived n ⋙
@@ -203,8 +211,9 @@ def moduleCohomologyForgetComparison
     Functor.isoWhiskerLeft (forgetSheaf X R)
       (Sheaf.cohomologyPresheafEvaluationIsoFunctorH _ n isTerminalTop)
 
-/-- **The comparison is compatible with the scalar action.** Multiplication by `r` on `RⁿΓ(F)`
-corresponds to the map induced on `Hⁿ(X, U F)` by the scalar endomorphism `r : F ⟶ F`. -/
+/-- *The comparison is compatible with the scalar action.* Multiplication by {lean}`r` on
+$`R^n\Gamma(F)` corresponds to the map induced on $`H^n(X, U F)` by the scalar endomorphism
+$`r : F \longrightarrow F`. -/
 theorem moduleCohomologyForgetComparison_hom_app_smul (n : ℕ)
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) (r : R)
     (x : ((Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).rightDerived n).obj F) :
@@ -219,9 +228,10 @@ theorem moduleCohomologyForgetComparison_hom_app_smul (n : ℕ)
   rw [CategoryTheory.Functor.map_id] at h
   simpa using h
 
-/-- **Degree-zero normalization of the comparison.** In degree `0`, the comparison sends the
-image in `R⁰Γ(F)` of a global section `s` of `F` to the class in `H⁰(X, U F)` that corresponds to
-`s` itself under the identification of `H⁰(X, U F)` with the sections of `F` over `X`. -/
+/-- *Degree-zero normalization of the comparison.* In degree $`0`, the comparison sends the image in
+$`R^0\Gamma(F)` of a global section {lean}`s` of {lean}`F` to the class in $`H^0(X, U F)` that
+corresponds to {lean}`s` itself under the identification of $`H^0(X, U F)` with the sections of
+{lean}`F` over {lean}`X`. -/
 theorem equiv₀_moduleCohomologyForgetComparison_hom_app_toRightDerivedZero
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))
     (s : (Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).obj F) :

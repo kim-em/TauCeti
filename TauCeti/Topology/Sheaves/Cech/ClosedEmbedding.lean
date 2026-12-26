@@ -7,46 +7,52 @@ module
 
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 public import TauCeti.Topology.Sheaves.Cech.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of a pushforward along a closed embedding
 
-Let `f : X ⟶ Y` be a closed embedding of a nonempty space `X`, or more generally an inducing map
-with closed range, and `Q` a presheaf on `X`. The Čech cohomology of the pushforward `f_* Q` on
-`Y` is the Čech cohomology of `Q` on `X`, in every degree: pullback along `f`
-(`TopCat.Hom.cechCohomologyPullback`) is an isomorphism `Hⁿ(Y, f_* Q) ≅ Hⁿ(X, Q)`
-(`TauCeti.Topology.cechCohomologyPushforwardIso`). No separation, compactness or sheaf condition
-is needed. For instance, cohomology on a component of a nodal curve, pushed forward to the
+Let $`f : X \longrightarrow Y` be a closed embedding of a nonempty space $`X`, or more generally an
+inducing map with closed range, and $`Q` a presheaf on $`X`. The Čech cohomology of the pushforward
+$`f_* Q` on $`Y` is the Čech cohomology of $`Q` on $`X`, in every degree: pullback along $`f`
+({name}`TopCat.Hom.cechCohomologyPullback`) is an isomorphism $`H^n(Y, f_* Q) \cong H^n(X, Q)`
+({forward}`TauCeti.Topology.cechCohomologyPushforwardIso`). No separation, compactness or sheaf
+condition is needed. For instance, cohomology on a component of a nodal curve, pushed forward to the
 curve, is computed on the component.
 
-For a cover `U` of `Y`, the Čech complex of `f_* Q` for `U` is the Čech complex of `Q` for the
-inverse-image family `f⁻¹ U`, so the pullback is computed cover by cover. Its inverse extends
-covers of `X` to covers of `Y` (`TauCeti.Topology.PointOpenCover.extend`): a point-neighborhood
-cover `V` of `X` gives the cover of `Y` assigning to each point `y` the open
-`f (V x) ∪ (range f)ᶜ`, where `x = invFun f y` is a preimage of `y` when there is one and an
-arbitrary point of `X` otherwise. Since `f` is inducing, the inverse image of
-`f (V x) ∪ (range f)ᶜ` is `V x`, so the inverse image of this cover is the family
-`y ↦ V (invFun f y)`. It refines `V` through `invFun f`
-(`TauCeti.Topology.PointOpenCover.extendRefinement`), so these covers give splittings in the sense
-of `TopCat.Hom.CechPullbackSplitting`, and the pullback is an isomorphism by
-`TopCat.Hom.isIso_cechCohomologyPullback_of_forall_exists_splitting`.
+For a cover $`U` of $`Y`, the Čech complex of $`f_* Q` for $`U` is the Čech complex of $`Q` for the
+inverse-image family $`f^{-1} U`, so the pullback is computed cover by cover. Its inverse extends
+covers of $`X` to covers of $`Y` ({name}`TauCeti.Topology.PointOpenCover.extend`): a
+point-neighborhood cover $`V` of $`X` gives the cover of $`Y` assigning to each point $`y` the open
+$`f(V(x)) \cup (\operatorname{range}(f))^c`, where $`x = \operatorname{invFun}(f, y)` is a preimage
+of $`y` when there is one and an arbitrary point of $`X` otherwise. Since $`f` is inducing, the
+inverse image of $`f(V(x)) \cup (\operatorname{range}(f))^c` is $`V(x)`, so the inverse image of
+this cover is the family $`y \mapsto V(\operatorname{invFun}(f, y))`. It refines $`V` through
+{name}`Function.invFun` of $`f` ({name}`TauCeti.Topology.PointOpenCover.extendRefinement`), so these
+covers give splittings in the sense of {name}`TopCat.Hom.CechPullbackSplitting`, and the pullback is
+an isomorphism by {name}`TopCat.Hom.isIso_cechCohomologyPullback_of_forall_exists_splitting`.
 
-For arbitrary presheaves the nonemptiness assumption matters. If `X` is empty and `Y` is a
-point, the degree `0` Čech cohomology of `f_* Q` is `Q(∅)`, while every Čech cohomology group
-on the empty space vanishes. For a sheaf, `Q(∅)` is zero and the comparison holds for all `X`.
+For arbitrary presheaves the nonemptiness assumption matters. If $`X` is empty and $`Y` is a point,
+the degree $`0` Čech cohomology of $`f_* Q` is $`Q(\emptyset)`, while every Čech cohomology group on
+the empty space vanishes. For a sheaf, $`Q(\emptyset)` is zero and the comparison holds for all
+$`X`.
 
 ## Main results
 
-* `TopCat.Hom.isIso_cechCohomologyPullback_of_isInducing_of_isClosed_range`: for an inducing map
-  with closed range and an isomorphism of coefficients `P ≅ f_* Q`, the pullback
-  `Hⁿ(Y, P) ⟶ Hⁿ(X, Q)` is an isomorphism.
-* `TauCeti.Topology.cechCohomologyPushforwardIso`: the isomorphism `Hⁿ(Y, f_* Q) ≅ Hⁿ(X, Q)`,
-  natural in `Q` (`TauCeti.Topology.cechCohomologyPushforwardIso_naturality`).
-* `TauCeti.Topology.cechCohomologyPushforwardIsoOfSheaf` allows an empty source for sheaves.
+* {forward}`TopCat.Hom.isIso_cechCohomologyPullback_of_isInducing_of_isClosed_range`: for an
+  inducing map with closed range and an isomorphism of coefficients $`P \cong f_* Q`, the pullback
+  $`H^n(Y, P) \longrightarrow H^n(X, Q)` is an isomorphism.
+* {forward}`TauCeti.Topology.cechCohomologyPushforwardIso`: the isomorphism
+  $`H^n(Y, f_* Q) \cong H^n(X, Q)`, natural in $`Q`
+  ({forward}`TauCeti.Topology.cechCohomologyPushforwardIso_naturality`).
+* {forward}`TauCeti.Topology.cechCohomologyPushforwardIsoOfSheaf` allows an empty source for
+  sheaves.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977,
+* R. Hartshorne, _Algebraic Geometry_, Graduate Texts in Mathematics 52, Springer, 1977,
   Lemma III.2.10, for the corresponding statement in sheaf cohomology.
 * The Stacks Project, Cohomology of Sheaves, §20.15 (tag 09UY), for refinement maps of Čech
   complexes.
@@ -70,10 +76,10 @@ variable {f : X ⟶ Y} (n : ℕ) {P : Y.Presheaf A} {Q : X.Presheaf A}
   (hr : IsClosed (Set.range f)) [Nonempty X] [IsIso α]
 
 include hf hr in
-/-- **Splittings for inducing maps with closed range.** Refine `T` by a point-neighborhood cover
-`V` of `X` and intersect `U₀` with the extension of `V`. The inverse image of this cover refines
-`V` through `TauCeti.Topology.PointOpenCover.extendRefinement`, and pulling back to it is an
-isomorphism of Čech complexes because `α` is. -/
+/-- *Splittings for inducing maps with closed range.* Refine {lean}`T` by a point-neighborhood cover
+$`V` of {lean}`X` and intersect {lean}`U₀` with the extension of $`V`. The inverse image of this
+cover refines $`V` through {name}`TauCeti.Topology.PointOpenCover.extendRefinement`, and pulling
+back to it is an isomorphism of Čech complexes because {lean}`α` is. -/
 private theorem exists_splitting_of_isInducing {τ : Type u} (T : τ → Opens X)
     (hT : IsOpenCover T) (U₀ : PointOpenCover Y) :
     ∃ D : CechPullbackSplitting α T,
@@ -91,10 +97,10 @@ variable [CategoryWithHomology A] [HasColimitsOfShape (PointOpenCover X) A]
   [HasColimitsOfShape (PointOpenCover Y) A]
 
 include hf hr in
-/-- **Pullback along an inducing map with closed range is an isomorphism on Čech cohomology.** If
-`f` is an inducing map with closed range from a nonempty space, for instance a closed embedding,
-and the coefficient morphism `P ⟶ f_* Q` is an isomorphism, then pullback
-`Hⁿ(Y, P) ⟶ Hⁿ(X, Q)` is an isomorphism. -/
+/-- *Pullback along an inducing map with closed range is an isomorphism on Čech cohomology.* If
+{lean}`f` is an inducing map with closed range from a nonempty space, for instance a closed
+embedding, and the coefficient morphism $`P \longrightarrow f_* Q` is an isomorphism, then pullback
+$`H^n(Y, P) \longrightarrow H^n(X, Q)` is an isomorphism. -/
 theorem isIso_cechCohomologyPullback_of_isInducing_of_isClosed_range :
     IsIso (cechCohomologyPullback f n α) :=
   isIso_cechCohomologyPullback_of_forall_exists_splitting n fun T hT U₀ ↦
@@ -111,10 +117,10 @@ variable [CategoryWithHomology A] [HasColimitsOfShape (PointOpenCover X) A]
   (hr : IsClosed (Set.range f)) [Nonempty X] (n : ℕ) (Q : X.Presheaf A)
 
 include hf hr in
-/-- **Čech cohomology of a pushforward along a closed embedding.** For an inducing map `f` with
-closed range from a nonempty space `X`, for instance a closed embedding, and a presheaf `Q` on `X`,
-the Čech cohomology of `f_* Q` on `Y` is the Čech cohomology of `Q` on `X`, by pullback along
-`f`. -/
+/-- *Čech cohomology of a pushforward along a closed embedding.* For an inducing map {lean}`f` with
+closed range from a nonempty space {lean}`X`, for instance a closed embedding, and a presheaf
+{lean}`Q` on {lean}`X`, the Čech cohomology of $`f_* Q` on {lean}`Y` is the Čech cohomology of
+{lean}`Q` on {lean}`X`, by pullback along {lean}`f`. -/
 def cechCohomologyPushforwardIso :
     (cechCohomology Y A n).obj ((TopCat.Presheaf.pushforward A f).obj Q) ≅
       (cechCohomology X A n).obj Q :=
@@ -122,14 +128,14 @@ def cechCohomologyPushforwardIso :
     (𝟙 ((TopCat.Presheaf.pushforward A f).obj Q)) hf hr
   asIso (TopCat.Hom.cechCohomologyPullback f n (𝟙 _))
 
-/-- The isomorphism `Hⁿ(Y, f_* Q) ≅ Hⁿ(X, Q)` is pullback along `f`. -/
+/-- The isomorphism $`H^n(Y, f_* Q) \cong H^n(X, Q)` is pullback along {lean}`f`. -/
 @[simp]
 theorem cechCohomologyPushforwardIso_hom :
     (cechCohomologyPushforwardIso hf hr n Q).hom =
       TopCat.Hom.cechCohomologyPullback f n (𝟙 _) :=
   (rfl)
 
-/-- The isomorphism `Hⁿ(Y, f_* Q) ≅ Hⁿ(X, Q)` is natural in the presheaf `Q`. -/
+/-- The isomorphism $`H^n(Y, f_* Q) \cong H^n(X, Q)` is natural in the presheaf {lean}`Q`. -/
 @[reassoc]
 theorem cechCohomologyPushforwardIso_naturality {Q' : X.Presheaf A} (γ : Q ⟶ Q') :
     (cechCohomology Y A n).map ((TopCat.Presheaf.pushforward A f).map γ) ≫

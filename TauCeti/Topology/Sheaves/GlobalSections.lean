@@ -8,13 +8,16 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Topology.Sheaves.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global sections of sheaves of modules
 
 Isomorphic sheaves of modules have global sections of the same finrank
-(`TauCeti.Topology.finrank_obj_top_eq_of_iso`). This requires no finiteness assumption on the
-modules and no relation between the space, scalar and module universes.
+({forward}`TauCeti.Topology.finrank_obj_top_eq_of_iso`). This requires no finiteness assumption on
+the modules and no relation between the space, scalar and module universes.
 -/
 
 public section

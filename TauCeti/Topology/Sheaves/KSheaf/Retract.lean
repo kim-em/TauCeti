@@ -8,25 +8,30 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
 public import Mathlib.CategoryTheory.MorphismProperty.Retract
 public import TauCeti.Topology.Sheaves.KSheaf.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Retracts of homotopy K-sheaves
 
-A K-presheaf `G` of cochain complexes is a retract of a K-presheaf `F` when there are morphisms of
-K-presheaves `i : G ⟶ F` and `r : F ⟶ G` with `i ≫ r = 𝟙 G`. This file proves that a retract of a
-homotopy K-sheaf (`TopCat.KPresheaf.IsHomotopyKSheaf`, Pardon, Definition A.2.5) is a homotopy
-K-sheaf (`TopCat.KPresheaf.IsHomotopyKSheaf.of_retract`). Each of the three axioms asks that some
-morphism built naturally from the K-presheaf be a quasi-isomorphism, or that a complex be acyclic,
-and quasi-isomorphisms are stable under retracts (Mathlib's
-`HomologicalComplex.quasiIso` is `MorphismProperty.IsStableUnderRetracts`):
+A K-presheaf $`G` of cochain complexes is a retract of a K-presheaf $`F` when there are morphisms of
+K-presheaves $`i : G \longrightarrow F` and $`r : F \longrightarrow G` with $`i \gg r = 𝟙 G`. This
+file proves that a retract of a homotopy K-sheaf ({name}`TopCat.KPresheaf.IsHomotopyKSheaf`, Pardon,
+Definition A.2.5) is a homotopy K-sheaf ({forward}`TopCat.KPresheaf.IsHomotopyKSheaf.of_retract`).
+Each of the three axioms asks that some morphism built naturally from the K-presheaf be a
+quasi-isomorphism, or that a complex be acyclic, and quasi-isomorphisms are stable under retracts
+(Mathlib's {name}`HomologicalComplex.quasiIso` is
+{name (full := CategoryTheory.MorphismProperty.IsStableUnderRetracts)}`MorphismProperty.IsStableUnderRetracts`):
 
-* `G(∅)` is a retract of the acyclic complex `F(∅)`, so its cohomology is a retract of zero;
-* the Mayer–Vietoris map `mappingCone φ ⟶ G(K₂ ∩ K₃)` of `G` is a retract of that of `F`, through
-  the maps of mapping cones induced by `i` and `r`
-  (`TopCat.KPresheaf.mayerVietorisDescRetractArrow`), since the Mayer–Vietoris map is natural
-  (`TopCat.KPresheaf.mappingConeMap_comp_mayerVietorisDesc`);
-* the map from a colimit of the `G(L)`, over the compact neighbourhoods `L` of `K`, to `G(K)` is a
-  retract of the corresponding map for `F`.
+* $`G(\emptyset)` is a retract of the acyclic complex $`F(\emptyset)`, so its cohomology is a
+  retract of zero;
+* the Mayer–Vietoris map $`\operatorname{mappingCone}(\varphi) \longrightarrow G(K_2 \cap K_3)` of
+  $`G` is a retract of that of $`F`, through the maps of mapping cones induced by $`i` and $`r`
+  ({forward}`TopCat.KPresheaf.mayerVietorisDescRetractArrow`), since the Mayer–Vietoris map is
+  natural ({name}`TopCat.KPresheaf.mappingConeMap_comp_mayerVietorisDesc`);
+* the map from a colimit of the $`G(L)`, over the compact neighbourhoods $`L` of $`K`, to $`G(K)` is
+  a retract of the corresponding map for $`F`.
 
 The main example is the complex of invariants of a finite group acting on a homotopy K-sheaf, with
 coefficients in which the order of the group is invertible: averaging over the group retracts the
@@ -35,10 +40,10 @@ virtual complexes of an implicit atlas are of this form.
 
 ## Main results
 
-* `TopCat.KPresheaf.mayerVietorisDescRetractArrow`: the Mayer–Vietoris map of a retract is a
-  retract of the Mayer–Vietoris map.
-* `TopCat.KPresheaf.IsHomotopyKSheaf.of_retract`: a retract of a homotopy K-sheaf is a homotopy
-  K-sheaf.
+* {forward}`TopCat.KPresheaf.mayerVietorisDescRetractArrow`: the Mayer–Vietoris map of a retract is
+  a retract of the Mayer–Vietoris map.
+* {forward}`TopCat.KPresheaf.IsHomotopyKSheaf.of_retract`: a retract of a homotopy K-sheaf is a
+  homotopy K-sheaf.
 
 ## References
 
@@ -59,10 +64,11 @@ namespace TopCat.KPresheaf
 variable {X : TopCat.{w}} [T2Space X] {C : Type u} [Category.{v} C] [Abelian C]
   {F G : KPresheaf (CochainComplex C ℤ) X}
 
-/-- **The Mayer–Vietoris map of a retract is a retract.** If `G` is a retract of `F`, then for a
-bicartesian square `K₁ = K₂ ⊓ K₃`, `K₄ = K₂ ⊔ K₃` of compact sets, the Mayer–Vietoris map
-`mappingCone φ ⟶ G(K₁)` of `G` is a retract of that of `F`, through the maps of mapping cones
-induced by the two morphisms of the retract. -/
+/-- *The Mayer–Vietoris map of a retract is a retract.* If {lean}`G` is a retract of {lean}`F`, then
+for a bicartesian square $`K_1 = K_2 \sqcap K_3`, $`K_4 = K_2 \sqcup K_3` of compact sets, the
+Mayer–Vietoris map $`\operatorname{mappingCone}(\varphi) \longrightarrow G(K_1)` of {lean}`G` is a
+retract of that of {lean}`F`, through the maps of mapping cones induced by the two morphisms of the
+retract. -/
 def mayerVietorisDescRetractArrow (e : Retract G F) {K₁ K₂ K₃ K₄ : Compacts X}
     (h : Lattice.BicartSq K₁ K₂ K₃ K₄) :
     RetractArrow (G.mayerVietorisDesc h) (F.mayerVietorisDesc h) where
@@ -83,11 +89,11 @@ def mayerVietorisDescRetractArrow (e : Retract G F) {K₁ K₂ K₃ K₄ : Compa
 
 variable [HasColimitsOfSize.{w, w} C]
 
-/-- **A retract of a homotopy K-sheaf is a homotopy K-sheaf.** If `G` is a retract of a homotopy
-K-sheaf `F`, in the category of K-presheaves of cochain complexes, then `G` is a homotopy K-sheaf:
-each of its axioms is a retract of the corresponding axiom of `F`. The category `C` is assumed to
-have all `w`-small colimits (`HasColimitsOfSize.{w, w}`), among them the colimits over the compact
-neighbourhoods of a compact set. -/
+/-- *A retract of a homotopy K-sheaf is a homotopy K-sheaf.* If {lean}`G` is a retract of a homotopy
+K-sheaf {lean}`F`, in the category of K-presheaves of cochain complexes, then {lean}`G` is a
+homotopy K-sheaf: each of its axioms is a retract of the corresponding axiom of {lean}`F`. The
+category {lean}`C` is assumed to have all $`w`-small colimits ({lean}`HasColimitsOfSize.{w, w}`),
+among them the colimits over the compact neighbourhoods of a compact set. -/
 theorem IsHomotopyKSheaf.of_retract (e : Retract G F) (hF : F.IsHomotopyKSheaf) :
     G.IsHomotopyKSheaf where
   acyclic_bot n := by

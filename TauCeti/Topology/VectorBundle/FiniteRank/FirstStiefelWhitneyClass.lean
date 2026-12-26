@@ -9,54 +9,62 @@ public import TauCeti.AlgebraicTopology.Cellular.RealProjective.Cohomology.Infin
 public import TauCeti.Topology.Grassmannian.Infinite.Classification
 import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
 import TauCeti.AlgebraicTopology.Cohomology.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Stiefel–Whitney class of a real line bundle
 
-Over a paracompact `R₁` space `X`, homotopy classes of maps `X → RP∞` classify real line bundles,
-where `RP∞` is the rank-one infinite Grassmannian `TauCeti.infiniteGrassmannian ℝ 1`
-(`TauCeti.infiniteGrassmannian.classificationEquiv`). The **first Stiefel–Whitney class**
-`w₁(L) ∈ H¹(X; 𝔽₂)` of a real line bundle `L`
-(`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass`, for a rank-one core) is the pullback
-`f^* a` of the generator `a` of `H¹(RP∞; 𝔽₂)` (`TauCeti.RealProjectiveSpace.Infinite.generator`, the
-unique nonzero class) along a classifying map `f : X → RP∞` of `L`, one along which the
-tautological line pulls back to `L`. Two classifying maps of `L` are homotopic, so they pull `a`
-back to the same class: `w₁(L) = f^* a` for every classifying map `f`
-(`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_eq_of_iso_pullback`).
+Over a paracompact $`R_1` space $`X`, homotopy classes of maps $`X \to \mathrm{RP}^{\infty}`
+classify real line bundles, where $`\mathrm{RP}^{\infty}` is the rank-one infinite Grassmannian
+{lean}`TauCeti.infiniteGrassmannian ℝ 1` ({name}`TauCeti.infiniteGrassmannian.classificationEquiv`).
+The *first Stiefel–Whitney class* $`w_1(L) \in H^1(X; \mathbb{F}_2)` of a real line bundle $`L`
+({forward}`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass`, for a rank-one core) is the
+pullback $`f^* a` of the generator $`a` of $`H^1(\mathrm{RP}^{\infty}; \mathbb{F}_2)`
+({name}`TauCeti.RealProjectiveSpace.Infinite.generator`, the unique nonzero class) along a
+classifying map $`f : X \to \mathrm{RP}^{\infty}` of $`L`, one along which the tautological line
+pulls back to $`L`. Two classifying maps of $`L` are homotopic, so they pull $`a` back to the same
+class: $`w_1(L) = f^* a` for every classifying map $`f`
+({forward}`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_eq_of_iso_pullback`).
 
 It has the following first properties.
 
 * Isomorphic line bundles have the same class
-  (`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_eq_of_iso`).
-* It is natural under pullback along continuous maps of paracompact `R₁` spaces,
-  `w₁(g^* L) = g^* w₁(L)` (`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_pullback`).
-* The trivial line has `w₁ = 0` (`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_trivial`):
-  it is classified by a constant map.
-* The tautological line over `RP∞` has `w₁ = a`
-  (`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_tautologicalCore`): it is classified by
-  the identity.
-* The tautological line over `RPⁿ`, pulled back along the stage `RPⁿ → RP∞`, has nonzero `w₁` for
-  `n ≥ 1`
-  (`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_pullback_toInfiniteGrassmannian_ne_zero`),
-  since restriction `H¹(RP∞; 𝔽₂) → H¹(RPⁿ; 𝔽₂)` is injective. For `n = 1` this is the Möbius line
-  over the circle `RP¹`, the basic example of a line bundle that is not trivial. The same holds
-  for the tautological line of the finite Grassmannian `Gr₁(ℝⁿ⁺²)`
-  (`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_ofBundle_finiteTautological_ne_zero`).
+  ({forward}`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_eq_of_iso`).
+* It is natural under pullback along continuous maps of paracompact $`R_1` spaces,
+  $`w_1(g^* L) = g^* w_1(L)`
+  ({forward}`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_pullback`).
+* The trivial line has $`w_1 = 0`
+  ({forward}`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_trivial`): it is classified by a
+  constant map.
+* The tautological line over $`\mathrm{RP}^{\infty}` has $`w_1 = a`
+  ({forward}`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_tautologicalCore`): it is
+  classified by the identity.
+* The tautological line over $`\mathrm{RP}^{n}`, pulled back along the stage
+  $`\mathrm{RP}^{n} \to \mathrm{RP}^{\infty}`, has nonzero $`w_1` for $`n \ge 1`
+  ({forward}`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_pullback_toInfiniteGrassmannian_ne_zero`),
+  since restriction
+  $`H^1(\mathrm{RP}^{\infty}; \mathbb{F}_2) \to H^1(\mathrm{RP}^{n}; \mathbb{F}_2)` is injective.
+  For $`n = 1` this is the Möbius line over the circle $`\mathrm{RP}^{1}`, the basic example of a
+  line bundle that is not trivial. The same holds for the tautological line of the finite
+  Grassmannian $`\mathrm{Gr}_1(\mathbb{R}^{n+2})`
+  ({forward}`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_ofBundle_finiteTautological_ne_zero`).
 
-The class `w₁` of the tautological line of the projectivization `P(E)` of a real vector bundle `E`
-is the degree-one class of the Leray–Hirsch description of `H*(P(E); 𝔽₂)`, whose relation defines
-the higher Stiefel–Whitney classes of `E`.
+The class $`w_1` of the tautological line of the projectivization $`P(E)` of a real vector bundle
+$`E` is the degree-one class of the Leray–Hirsch description of $`H^*(P(E); \mathbb{F}_2)`, whose
+relation defines the higher Stiefel–Whitney classes of $`E`.
 
 ## Main definitions
 
-* `TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass`: `w₁(L) ∈ H¹(X; 𝔽₂)` of a rank-one real
-  core `L` over a paracompact `R₁` space.
+* {forward}`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass`:
+  $`w_1(L) \in H^1(X; \mathbb{F}_2)` of a rank-one real core $`L` over a paracompact $`R_1` space.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76, Princeton
+* J. Milnor and J. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76, Princeton
   (1974), §5 and §7 (Theorem 7.1 and the axioms of §4).
-* A. Hatcher, *Vector Bundles and K-Theory*, §3.1 (Theorem 3.1 and Proposition 3.10).
+* A. Hatcher, _Vector Bundles and K-Theory_, §3.1 (Theorem 3.1 and Proposition 3.10).
 -/
 
 public section
@@ -71,7 +79,8 @@ open infiniteGrassmannian RealProjectiveSpace.Infinite
 
 variable {X : Type} [TopologicalSpace X]
 
-/-- Homotopic maps into `RP∞` pull the generator of `H¹(RP∞; 𝔽₂)` back to the same class. -/
+/-- Homotopic maps into $`\mathrm{RP}^{\infty}` pull the generator of
+$`H^1(\mathrm{RP}^{\infty}; \mathbb{F}_2)` back to the same class. -/
 private theorem singularCohomologyMap_generator_eq_of_homotopic
     {f g : C(X, infiniteGrassmannian ℝ 1)} (h : f.Homotopic g) :
     TopCat.singularCohomologyMap (TopCat.ofHom f) 1 generator =
@@ -81,10 +90,10 @@ private theorem singularCohomologyMap_generator_eq_of_homotopic
 
 variable [ParacompactSpace X] [R1Space X]
 
-/-- **The first Stiefel–Whitney class** `w₁(L) ∈ H¹(X; 𝔽₂)` of a real line bundle `L`, presented by
-a rank-one core over a paracompact `R₁` space `X`: the pullback of the generator of `H¹(RP∞; 𝔽₂)`
-along a classifying map of `L`
-(`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_eq_of_iso_pullback`). -/
+/-- *The first Stiefel–Whitney class* $`w_1(L) \in H^1(X; \mathbb{F}_2)` of a real line bundle
+{lean}`L`, presented by a rank-one core over a paracompact $`R_1` space {lean}`X`: the pullback of
+the generator of $`H^1(\mathrm{RP}^{\infty}; \mathbb{F}_2)` along a classifying map of {lean}`L`
+({forward}`TauCeti.FiniteRankBundleCore.firstStiefelWhitneyClass_eq_of_iso_pullback`). -/
 def firstStiefelWhitneyClass (L : FiniteRankBundleCore ℝ X) (hL : L.rank = 1) :
     (TopCat.of X).singularCohomology (𝟙_ (ModuleCat.{0} (ZMod 2))) (ZMod 2)
       (𝟙_ (ModuleCat.{0} (ZMod 2))) 1 :=
@@ -94,8 +103,9 @@ def firstStiefelWhitneyClass (L : FiniteRankBundleCore ℝ X) (hL : L.rank = 1) 
     (fun _ _ h ↦ singularCohomologyMap_generator_eq_of_homotopic h)
     ((classificationEquiv ℝ X 1).symm (Quotient.mk _ ⟨L, hL⟩))
 
-/-- **`w₁` is the pullback of the generator along any classifying map**: if the tautological line
-pulls back along `f : X → RP∞` to a line isomorphic to `L`, then `w₁(L) = f^* a`. -/
+/-- *$`w_1` is the pullback of the generator along any classifying map*: if the tautological line
+pulls back along $`f : X \to \mathrm{RP}^{\infty}` to a line isomorphic to {lean}`L`, then
+$`w_1(L) = f^* a`. -/
 theorem firstStiefelWhitneyClass_eq_of_iso_pullback {L : FiniteRankBundleCore ℝ X}
     (hL : L.rank = 1) {f : C(X, infiniteGrassmannian ℝ 1)}
     (e : (tautologicalCore ℝ 1).pullback f ≅ L) :
@@ -106,15 +116,16 @@ theorem firstStiefelWhitneyClass_eq_of_iso_pullback {L : FiniteRankBundleCore �
   rw [firstStiefelWhitneyClass, hf]
   exact (Quotient.lift_mk _ _ f)
 
-/-- The first Stiefel–Whitney class of the pullback of the tautological line along `f : X → RP∞`
-is the pullback `f^* a` of the generator of `H¹(RP∞; 𝔽₂)`. -/
+/-- The first Stiefel–Whitney class of the pullback of the tautological line along
+$`f : X \to \mathrm{RP}^{\infty}` is the pullback $`f^* a` of the generator of
+$`H^1(\mathrm{RP}^{\infty}; \mathbb{F}_2)`. -/
 theorem firstStiefelWhitneyClass_pullback_tautologicalCore (f : C(X, infiniteGrassmannian ℝ 1))
     (hL : ((tautologicalCore ℝ 1).pullback f).rank = 1) :
     ((tautologicalCore ℝ 1).pullback f).firstStiefelWhitneyClass hL =
       TopCat.singularCohomologyMap (TopCat.ofHom f) 1 generator :=
   firstStiefelWhitneyClass_eq_of_iso_pullback hL (Iso.refl _)
 
-/-- **Isomorphic line bundles have the same first Stiefel–Whitney class.** -/
+/-- *Isomorphic line bundles have the same first Stiefel–Whitney class.* -/
 theorem firstStiefelWhitneyClass_eq_of_iso {L L' : FiniteRankBundleCore ℝ X} (e : L ≅ L')
     (hL : L.rank = 1) (hL' : L'.rank = 1) :
     L.firstStiefelWhitneyClass hL = L'.firstStiefelWhitneyClass hL' := by
@@ -122,8 +133,10 @@ theorem firstStiefelWhitneyClass_eq_of_iso {L L' : FiniteRankBundleCore ℝ X} (
   rw [firstStiefelWhitneyClass_eq_of_iso_pullback hL e₀,
     firstStiefelWhitneyClass_eq_of_iso_pullback hL' (e₀ ≪≫ e)]
 
-/-- **Naturality of the first Stiefel–Whitney class**: for a continuous map `g : X' → X` of
-paracompact `R₁` spaces and a real line bundle `L` over `X`, `w₁(g^* L) = g^* w₁(L)`. -/
+/-- *Naturality of the first Stiefel–Whitney class*: for a continuous map $`g : X' \to X` of
+paracompact $`R_1` spaces and a real line bundle {lean}`L` over {lean}`X`,
+$`w_1(g^* L) = g^* w_1(L)`.
+-/
 theorem firstStiefelWhitneyClass_pullback {X' : Type} [TopologicalSpace X'] [ParacompactSpace X']
     [R1Space X'] (L : FiniteRankBundleCore ℝ X) (hL : L.rank = 1) (g : C(X', X))
     (hL' : (L.pullback g).rank = 1) :
@@ -139,7 +152,7 @@ theorem firstStiefelWhitneyClass_pullback {X' : Type} [TopologicalSpace X'] [Par
     firstStiefelWhitneyClass_eq_of_iso_pullback hL e, TopCat.ofHom_comp,
     TopCat.singularCohomologyMap_comp, ConcreteCategory.comp_apply]
 
-/-- **The trivial line has vanishing first Stiefel–Whitney class**: it is classified by a constant
+/-- *The trivial line has vanishing first Stiefel–Whitney class*: it is classified by a constant
 map, which is nullhomotopic. -/
 @[simp]
 theorem firstStiefelWhitneyClass_trivial (hL : (trivial ℝ X 1).rank = 1) :
@@ -151,8 +164,8 @@ theorem firstStiefelWhitneyClass_trivial (hL : (trivial ℝ X 1).rank = 1) :
       ⟨basepoint ℝ 1, ContinuousMap.Homotopic.refl _⟩ one_ne_zero]
   simp only [ModuleCat.hom_zero, LinearMap.zero_apply]
 
-/-- **The tautological line over `RP∞` has first Stiefel–Whitney class the generator** of
-`H¹(RP∞; 𝔽₂)`: it is classified by the identity. -/
+/-- *The tautological line over $`\mathrm{RP}^{\infty}` has first Stiefel–Whitney class the
+generator* of $`H^1(\mathrm{RP}^{\infty}; \mathbb{F}_2)`: it is classified by the identity. -/
 @[simp]
 theorem firstStiefelWhitneyClass_tautologicalCore (hL : (tautologicalCore ℝ 1).rank = 1) :
     (tautologicalCore ℝ 1).firstStiefelWhitneyClass hL = generator := by
@@ -161,7 +174,9 @@ theorem firstStiefelWhitneyClass_tautologicalCore (hL : (tautologicalCore ℝ 1)
     TopCat.singularCohomologyMap_id, ConcreteCategory.id_apply]
 
 /-- The first Stiefel–Whitney class of the tautological line of the finite Grassmannian
-`Gr₁(ℝⁿ)` is the pullback of the generator of `H¹(RP∞; 𝔽₂)` along the stage `Gr₁(ℝⁿ) → RP∞`. -/
+$`\mathrm{Gr}_1(\mathbb{R}^{n})` is the pullback of the generator of
+$`H^1(\mathrm{RP}^{\infty}; \mathbb{F}_2)` along the stage
+$`\mathrm{Gr}_1(\mathbb{R}^{n}) \to \mathrm{RP}^{\infty}`. -/
 theorem firstStiefelWhitneyClass_ofBundle_finiteTautological (n : ℕ)
     (hL : (ofBundle ℝ 1 (finiteGrassmannian.Tautological ℝ 1 n)).rank = 1) :
     (ofBundle ℝ 1 (finiteGrassmannian.Tautological ℝ 1 n)).firstStiefelWhitneyClass hL =
@@ -170,9 +185,10 @@ theorem firstStiefelWhitneyClass_ofBundle_finiteTautological (n : ℕ)
   firstStiefelWhitneyClass_eq_of_iso_pullback hL
     (finiteGrassmannian.pullbackTautologicalCoreIso 1 n)
 
-/-- **The tautological line over `RPⁿ`, `n ≥ 1`, has nonzero first Stiefel–Whitney class**: its
-class is the restriction of the generator of `H¹(RP∞; 𝔽₂)` along the stage `RPⁿ → RP∞`, which is
-injective on `H¹`. For `n = 1` this is the Möbius line over the circle `RP¹`. -/
+/-- *The tautological line over $`\mathrm{RP}^{n}`, $`n \ge 1`, has nonzero first Stiefel–Whitney
+class*: its class is the restriction of the generator of $`H^1(\mathrm{RP}^{\infty}; \mathbb{F}_2)`
+along the stage $`\mathrm{RP}^{n} \to \mathrm{RP}^{\infty}`, which is injective on $`H^1`. For
+$`n = 1` this is the Möbius line over the circle $`\mathrm{RP}^{1}`. -/
 theorem firstStiefelWhitneyClass_pullback_toInfiniteGrassmannian_ne_zero {n : ℕ} (hn : n ≠ 0)
     (hL : ((tautologicalCore ℝ 1).pullback (RealProjectiveSpace.toInfiniteGrassmannian n)).rank =
       1) :
@@ -181,8 +197,9 @@ theorem firstStiefelWhitneyClass_pullback_toInfiniteGrassmannian_ne_zero {n : �
   rw [firstStiefelWhitneyClass_pullback_tautologicalCore]
   exact singularCohomologyMap_generator_ne_zero hn
 
-/-- **The tautological line of `Gr₁(ℝⁿ⁺²)` has nonzero first Stiefel–Whitney class.** Through
-`RPⁿ⁺¹ ≃ Gr₁(ℝⁿ⁺²)` its class restricts to that of the tautological line over `RPⁿ⁺¹`. -/
+/-- *The tautological line of $`\mathrm{Gr}_1(\mathbb{R}^{n+2})` has nonzero first Stiefel–Whitney
+class.* Through $`\mathrm{RP}^{n+1} \simeq \mathrm{Gr}_1(\mathbb{R}^{n+2})` its class restricts to
+that of the tautological line over $`\mathrm{RP}^{n+1}`. -/
 theorem firstStiefelWhitneyClass_ofBundle_finiteTautological_ne_zero (n : ℕ)
     (hL : (ofBundle ℝ 1 (finiteGrassmannian.Tautological ℝ 1 (n + 2))).rank = 1) :
     (ofBundle ℝ 1 (finiteGrassmannian.Tautological ℝ 1 (n + 2))).firstStiefelWhitneyClass hL ≠

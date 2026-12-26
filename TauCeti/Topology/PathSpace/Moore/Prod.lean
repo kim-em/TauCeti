@@ -6,52 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.PathSpace.Moore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moore paths and Moore loops in a product
 
-A Moore path in a product `X × Y` is a pair of Moore paths in `X` and in `Y` run in the same time:
-its two components have the same length. Two Moore paths of equal length `γ` and `δ` pair to the
-Moore path `γ.prod δ` (`TauCeti.MoorePath.prod`), and the components of a Moore path in `X × Y`
-identify the Moore paths in `X × Y` with the pairs of Moore paths of equal length
-(`TauCeti.MoorePath.prodHomeomorph`).
+A Moore path in a product $`X \times Y` is a pair of Moore paths in $`X` and in $`Y` run in the same
+time: its two components have the same length. Two Moore paths of equal length $`\gamma` and
+$`\delta` pair to the Moore path $`\operatorname{prod}(\gamma, \delta)`
+({forward}`TauCeti.MoorePath.prod`), and the components of a Moore path in $`X \times Y` identify
+the Moore paths in $`X \times Y` with the pairs of Moore paths of equal length
+({forward}`TauCeti.MoorePath.prodHomeomorph`).
 
 For Moore loops this says that the Moore loop space of a product is the fibre product of the two
 Moore loop spaces over their lengths, not their product:
 
-`Ω_{(x, y)}(X × Y) ≅ Ω_x X ×_{[0, ∞)} Ω_y Y`
+$`\Omega_{(x, y)}(X \times Y) \cong \Omega_x X \times_{[0, \infty)} \Omega_y Y`
 
-(`TauCeti.MooreLoopSpace.prodContinuousMulEquiv`), an isomorphism of topological monoids onto the
-submonoid of pairs of loops of equal length (`TauCeti.MooreLoopSpace.lengthEqLocus`). A pair of
-loops of different lengths, for instance a nonconstant loop in `X` and the unit of `Ω_y Y`, comes
-from no Moore loop in `X × Y`.
+({forward}`TauCeti.MooreLoopSpace.prodContinuousMulEquiv`), an isomorphism of topological monoids
+onto the submonoid of pairs of loops of equal length
+({forward}`TauCeti.MooreLoopSpace.lengthEqLocus`). A pair of loops of different lengths, for
+instance a nonconstant loop in $`X` and the unit of $`\Omega_y Y`, comes from no Moore loop in
+$`X \times Y`.
 
-Under this identification the Moore loop map of the first projection `X × Y → X` is the first
-projection of the fibre product. Its fibre over a Moore loop `γ` at `x` is therefore the space of
-Moore loops at `y` of the length of `γ` (`TauCeti.MooreLoopSpace.fiberFstHomeomorph`). For a loop
-`γ` of positive length `L`, reparametrizing to the unit interval identifies these with the loop
-space `Path y y` (`TauCeti.MooreLoopSpace.lengthLevelHomeomorph`), while over the unit, of length
-zero, the fibre is a single point (`TauCeti.MooreLoopSpace.length_eq_zero_iff`). For a
-general continuous map, `TauCeti.Topology.PathSpace.Moore.LoopFibration` identifies the fibre of
-its Moore loop map with the loop space of the fibre only over the constant loops of positive length
-(`TauCeti.MooreLoopSpace.fiberConstOfLengthHomeomorph`). For the first projection of a product the
-description extends to every Moore loop of positive length.
+Under this identification the Moore loop map of the first projection $`X \times Y \to X` is the
+first projection of the fibre product. Its fibre over a Moore loop $`\gamma` at $`x` is therefore
+the space of Moore loops at $`y` of the length of $`\gamma`
+({forward}`TauCeti.MooreLoopSpace.fiberFstHomeomorph`). For a loop $`\gamma` of positive length
+$`L`, reparametrizing to the unit interval identifies these with the loop space
+{name (scope := "Mathlib.Topology.Path")}`Path` from $`y` to $`y`
+({name (scope := "TauCeti.Topology.PathSpace.Moore.Comparison.Basic")}`TauCeti.MooreLoopSpace.lengthLevelHomeomorph`),
+while over the unit, of length zero, the fibre is a single point
+({name}`TauCeti.MooreLoopSpace.length_eq_zero_iff`). For a general continuous map,
+{module -checked}`TauCeti.Topology.PathSpace.Moore.LoopFibration` identifies the fibre of its Moore
+loop map with the loop space of the fibre only over the constant loops of positive length
+({name (scope := "TauCeti.Topology.PathSpace.Moore.LoopFibration")}`TauCeti.MooreLoopSpace.fiberConstOfLengthHomeomorph`).
+For the first projection of a product the description extends to every Moore loop of positive
+length.
 
 ## Main definitions
 
-* `TauCeti.MoorePath.prod`: the Moore path in `X × Y` of two Moore paths of equal length.
-* `TauCeti.MoorePath.prodHomeomorph`: Moore paths in `X × Y` are pairs of Moore paths of equal
+* {forward}`TauCeti.MoorePath.prod`: the Moore path in $`X \times Y` of two Moore paths of equal
   length.
-* `TauCeti.MooreLoopSpace.lengthEqLocus`: the submonoid of pairs of Moore loops of equal length.
-* `TauCeti.MooreLoopSpace.prodContinuousMulEquiv`: `Ω_{(x, y)}(X × Y) ≅ Ω_x X ×_{[0, ∞)} Ω_y Y`.
-* `TauCeti.MooreLoopSpace.fiberFstHomeomorph`: the fibre of the Moore loop map of the first
-  projection over `γ` is the space of Moore loops at `y` of the length of `γ`.
+* {forward}`TauCeti.MoorePath.prodHomeomorph`: Moore paths in $`X \times Y` are pairs of Moore paths
+  of equal length.
+* {forward}`TauCeti.MooreLoopSpace.lengthEqLocus`: the submonoid of pairs of Moore loops of equal
+  length.
+* {forward}`TauCeti.MooreLoopSpace.prodContinuousMulEquiv`:
+  $`\Omega_{(x, y)}(X \times Y) \cong \Omega_x X \times_{[0, \infty)} \Omega_y Y`.
+* {forward}`TauCeti.MooreLoopSpace.fiberFstHomeomorph`: the fibre of the Moore loop map of the first
+  projection over $`\gamma` is the space of Moore loops at $`y` of the length of $`\gamma`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter III.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter III.
 -/
 
 public noncomputable section
@@ -67,8 +79,8 @@ namespace MoorePath
 
 /-! ### Moore paths in a product -/
 
-/-- The **product of two Moore paths of equal length**: the Moore path `t ↦ (γ t, δ t)` in
-`X × Y`, of the common length. -/
+/-- The *product of two Moore paths of equal length*: the Moore path
+$`t \mapsto (\gamma t, \delta t)` in $`X \times Y`, of the common length. -/
 def prod (γ : MoorePath X) (δ : MoorePath Y) (h : γ.length = δ.length) : MoorePath (X × Y) where
   toFun t := (γ t, δ t)
   length := γ.length
@@ -105,7 +117,7 @@ theorem map_snd_prod (γ : MoorePath X) (δ : MoorePath Y) (h : γ.length = δ.l
     (γ.prod δ h).map .snd = δ :=
   ext (by simp [h]) fun _ ↦ by simp
 
-/-- A Moore path in `X × Y` is the product of its two components. -/
+/-- A Moore path in $`X \times Y` is the product of its two components. -/
 @[simp]
 theorem prod_map_fst_map_snd (γ : MoorePath (X × Y)) :
     (γ.map .fst).prod (γ.map .snd) ((length_map _ _).trans (length_map _ _).symm) = γ :=
@@ -122,8 +134,9 @@ theorem _root_.Continuous.moorePath_prod {f : Z → MoorePath X} {g : Z → Moor
       ((hg.comp continuous_fst).moorePath_eval continuous_snd)
 
 variable (X Y) in
-/-- **Moore paths in a product are pairs of Moore paths of equal length**: a Moore path in `X × Y`
-is sent to its two components, and a pair of Moore paths of equal length to their product. -/
+/-- *Moore paths in a product are pairs of Moore paths of equal length*: a Moore path in
+$`X \times Y` is sent to its two components, and a pair of Moore paths of equal length to their
+product. -/
 def prodHomeomorph :
     MoorePath (X × Y) ≃ₜ {p : MoorePath X × MoorePath Y // p.1.length = p.2.length} where
   toFun γ := ⟨(γ.map .fst, γ.map .snd), (length_map _ _).trans (length_map _ _).symm⟩
@@ -153,7 +166,7 @@ variable {x : X} {y : Y}
 
 /-! ### Moore loops in a product -/
 
-/-- The **product of two Moore loops of equal length**, a Moore loop in `X × Y` at `(x, y)`. -/
+/-- The *product of two Moore loops of equal length*, a Moore loop in $`X \times Y` at $`(x, y)`. -/
 def prod (γ : MooreLoopSpace X x) (δ : MooreLoopSpace Y y) (h : γ.length = δ.length) :
     MooreLoopSpace (X × Y) (x, y) :=
   ⟨γ.toMoorePath.prod δ.toMoorePath (by simpa using h), by simp, by simp⟩
@@ -182,7 +195,7 @@ theorem map_snd_prod (γ : MooreLoopSpace X x) (δ : MooreLoopSpace Y y)
     map (ContinuousMap.snd : C(X × Y, Y)) rfl (γ.prod δ h) = δ :=
   ext (by simp)
 
-/-- A Moore loop in `X × Y` is the product of its two components. -/
+/-- A Moore loop in $`X \times Y` is the product of its two components. -/
 @[simp]
 theorem prod_map_fst_map_snd (γ : MooreLoopSpace (X × Y) (x, y)) :
     (map (ContinuousMap.fst : C(X × Y, X)) rfl γ).prod
@@ -190,16 +203,16 @@ theorem prod_map_fst_map_snd (γ : MooreLoopSpace (X × Y) (x, y)) :
       ((length_map _ _ _).trans (length_map _ _ _).symm) = γ :=
   ext (by simp)
 
-/-- The second component of a Moore loop in `X × Y` whose first component is `γ` has the length
-of `γ`. -/
+/-- The second component of a Moore loop in $`X \times Y` whose first component is {lean}`γ` has the
+length of {lean}`γ`. -/
 theorem length_map_snd_of_map_fst_eq {γ : MooreLoopSpace X x}
     {η : MooreLoopSpace (X × Y) (x, y)} (hη : map (ContinuousMap.fst : C(X × Y, X)) rfl η = γ) :
     (map (ContinuousMap.snd : C(X × Y, Y)) rfl η).length = γ.length := by
   subst hη
   exact (length_map _ _ _).trans (length_map _ _ _).symm
 
-/-- A Moore loop in `X × Y` whose first component is `γ` is the product of `γ` with its second
-component. -/
+/-- A Moore loop in $`X \times Y` whose first component is {lean}`γ` is the product of {lean}`γ`
+with its second component. -/
 theorem prod_map_snd_of_map_fst_eq {γ : MooreLoopSpace X x} {η : MooreLoopSpace (X × Y) (x, y)}
     (hη : map (ContinuousMap.fst : C(X × Y, X)) rfl η = γ)
     (h : γ.length = (map (ContinuousMap.snd : C(X × Y, Y)) rfl η).length) :
@@ -218,9 +231,9 @@ theorem _root_.Continuous.mooreLoopSpace_prod {f : Z → MooreLoopSpace X x}
       fun z ↦ by simpa using h z
 
 variable (x y) in
-/-- The pairs of Moore loops at `x` and at `y` of equal length: the fibre product
-`Ω_x X ×_{[0, ∞)} Ω_y Y` of the two lengths, a submonoid of `Ω_x X × Ω_y Y` since lengths add
-under concatenation. -/
+/-- The pairs of Moore loops at {lean}`x` and at {lean}`y` of equal length: the fibre product
+$`\Omega_x X \times_{[0, \infty)} \Omega_y Y` of the two lengths, a submonoid of
+$`\Omega_x X \times \Omega_y Y` since lengths add under concatenation. -/
 def lengthEqLocus : Submonoid (MooreLoopSpace X x × MooreLoopSpace Y y) :=
   ((lengthHom x : MooreLoopSpace X x →* Multiplicative ℝ≥0).comp (MonoidHom.fst _ _)).eqLocusM
     ((lengthHom y : MooreLoopSpace Y y →* Multiplicative ℝ≥0).comp (MonoidHom.snd _ _))
@@ -231,10 +244,10 @@ theorem mem_lengthEqLocus {p : MooreLoopSpace X x × MooreLoopSpace Y y} :
   simp [lengthEqLocus, MonoidHom.mem_eqLocusM, lengthHom_apply]
 
 variable (x y) in
-/-- **The Moore loop space of a product is the fibre product of the Moore loop spaces over their
-lengths**: a Moore loop in `X × Y` at `(x, y)` is sent to its two components, which are Moore
+/-- *The Moore loop space of a product is the fibre product of the Moore loop spaces over their
+lengths*: a Moore loop in $`X \times Y` at $`(x, y)` is sent to its two components, which are Moore
 loops of equal length, and this is an isomorphism of topological monoids onto the submonoid
-`TauCeti.MooreLoopSpace.lengthEqLocus` of pairs of loops of equal length. -/
+{name}`TauCeti.MooreLoopSpace.lengthEqLocus` of pairs of loops of equal length. -/
 def prodContinuousMulEquiv : MooreLoopSpace (X × Y) (x, y) ≃ₜ* lengthEqLocus x y where
   toFun γ := ⟨(map (ContinuousMap.fst : C(X × Y, X)) rfl γ,
     map (ContinuousMap.snd : C(X × Y, Y)) rfl γ),
@@ -283,9 +296,10 @@ theorem prod_one_one :
 
 /-! ### The fibres of the Moore loop map of the first projection -/
 
-/-- **The fibre of the Moore loop map of the first projection** `X × Y → X` over a Moore loop `γ`
-at `x` is the space of Moore loops at `y` of the length of `γ`: a loop in the fibre is sent to
-its second component, and a loop `δ` of the length of `γ` to the product of `γ` and `δ`. -/
+/-- *The fibre of the Moore loop map of the first projection* $`X \times Y \to X` over a Moore loop
+{lean}`γ` at {lean}`x` is the space of Moore loops at {lean}`y` of the length of {lean}`γ`: a loop
+in the fibre is sent to its second component, and a loop $`\delta` of the length of {lean}`γ` to the
+product of {lean}`γ` and $`\delta`. -/
 def fiberFstHomeomorph (γ : MooreLoopSpace X x) :
     (map (ContinuousMap.fst : C(X × Y, X)) rfl ⁻¹' {γ} : Set (MooreLoopSpace (X × Y) (x, y))) ≃ₜ
       (length ⁻¹' {γ.length} : Set (MooreLoopSpace Y y)) where

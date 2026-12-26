@@ -9,22 +9,27 @@ public import TauCeti.Algebra.Category.ModuleCat.AB
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.CohomologyPresheaves
 public import TauCeti.Topology.Sheaves.Cech.Hypercohomology
 public import TauCeti.Topology.Sheaves.Cech.LocallyZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally acyclic complexes have no Čech hypercohomology
 
-On a paracompact normal space, in particular on a compact or a paracompact Hausdorff space, let `M`
+On a paracompact normal space, in particular on a compact or a paracompact Hausdorff space, let $`M`
 be a presheaf of complexes of modules whose values all vanish below a common degree. Suppose each
-cohomology presheaf `M ⋙ homologyFunctor q` vanishes on the empty open and has zero sheafification;
-that is, every cocycle of `M` is locally a coboundary, and `M` has no cohomology over the empty
-open. Then `M` has zero cover-colimit Čech hypercohomology in every degree
-(`TauCeti.Topology.isZero_cechHypercohomology_obj_of_isZero_sheafify`).
+cohomology presheaf, the composite $`H^q \circ M` of $`M` with
+{name}`HomologicalComplex.homologyFunctor` in degree $`q`, vanishes on the empty open and has zero
+sheafification; that is, every cocycle of $`M` is locally a coboundary, and $`M` has no cohomology
+over the empty open. Then $`M` has zero cover-colimit Čech hypercohomology in every degree
+({forward}`TauCeti.Topology.isZero_cechHypercohomology_obj_of_isZero_sheafify`).
 
 Each cohomology presheaf has zero Čech cohomology by
-`TauCeti.Topology.isZero_cechCohomology_obj_of_isZero_sheafify`, and an induction over canonical
-truncations, `TauCeti.CategoryTheory.isZero_cechHypercohomology_obj_of_isZero_cechCohomology`,
-gives the vanishing of hypercohomology. The hypothesis on the empty open cannot be dropped, as
-for a single presheaf: the Čech complexes see the values of `M` on empty intersections.
+{name}`TauCeti.Topology.isZero_cechCohomology_obj_of_isZero_sheafify`, and an induction over
+canonical truncations,
+{name}`TauCeti.CategoryTheory.isZero_cechHypercohomology_obj_of_isZero_cechCohomology`, gives the
+vanishing of hypercohomology. The hypothesis on the empty open cannot be dropped, as for a single
+presheaf: the Čech complexes see the values of $`M` on empty intersections.
 
 ## References
 
@@ -46,10 +51,10 @@ variable {X : TopCat.{u}} [ParacompactSpace X] [NormalSpace X] {R : Type u} [Rin
   [HasWeakSheafify (Opens.grothendieckTopology X) (ModuleCat.{u} R)]
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective (ModuleCat.{u} R)]
 
-/-- **Locally acyclic complexes have no Čech hypercohomology.** On a paracompact normal space, a
-presheaf of complexes of modules whose values vanish below a common degree `b`, whose cohomology
-presheaves all vanish on the empty open and have zero sheafification, has zero cover-colimit
-Čech hypercohomology in every degree. -/
+/-- *Locally acyclic complexes have no Čech hypercohomology.* On a paracompact normal space, a
+presheaf of complexes of modules whose values vanish below a common degree {lean}`b`, whose
+cohomology presheaves all vanish on the empty open and have zero sheafification, has zero
+cover-colimit Čech hypercohomology in every degree. -/
 theorem isZero_cechHypercohomology_obj_of_isZero_sheafify
     (M : (Opens X)ᵒᵖ ⥤ CochainComplex (ModuleCat.{u} R) ℤ) (b : ℤ)
     (hM : ∀ U q, q < b → IsZero ((M.obj U).X q))

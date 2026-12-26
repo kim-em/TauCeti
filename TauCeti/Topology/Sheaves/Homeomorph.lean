@@ -9,13 +9,17 @@ public import Mathlib.CategoryTheory.Sites.Equivalence
 public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 public import TauCeti.Topology.Category.TopCat.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaves under a homeomorphism across universes
 
-The order equivalence on opens supplied by a homeomorphism identifies their covering sieves.
-The resulting equivalence of sheaf categories keeps the coefficient objects unchanged.
-`Homeomorph.globalSectionsIso` compares global sections before and after `sheafCongr`.
+The order equivalence on opens supplied by a homeomorphism identifies their covering sieves. The
+resulting equivalence of sheaf categories keeps the coefficient objects unchanged.
+{forward}`Homeomorph.globalSectionsIso` compares global sections before and after
+{name (full := CategoryTheory.Equivalence.sheafCongr)}`sheafCongr`.
 -/
 
 public noncomputable section

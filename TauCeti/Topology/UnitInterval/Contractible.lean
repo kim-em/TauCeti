@@ -8,17 +8,19 @@ module
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.UnitInterval
 
+set_option doc.verso true
+
 /-!
 # The unit interval is contractible
 
-The unit interval `[0, 1]` is a convex subset of `ℝ`, so it is contractible.
+The unit interval $`[0, 1]` is a convex subset of $`\mathbb{R}`, so it is contractible.
 -/
 
 public section
 
 namespace unitInterval
 
-/-- The unit interval is contractible, as a convex subset of `ℝ`. -/
+/-- The unit interval is contractible, as a convex subset of $`\mathbb{R}`. -/
 instance contractibleSpace : ContractibleSpace unitInterval :=
   (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0, by simp⟩
 

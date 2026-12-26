@@ -14,25 +14,30 @@ public import TauCeti.Topology.VectorBundle.Smul
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Topology.ContinuousMap.CompactlySupported
 import TauCeti.Topology.VectorBundle.OrthonormalTrivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported continuous sections of a vector bundle
 
-The compactly supported continuous sections of a real vector bundle `E` with normed fibres form a
-submodule `TauCeti.compactlySupportedSections F E` of all sections: the sections `X` with
-`x ↦ (x, X x)` continuous into the total space and with fibre norm `x ↦ ‖X x‖` of compact support.
-It is stable under multiplication by continuous functions
-(`TauCeti.smul_mem_compactlySupportedSections`).
+The compactly supported continuous sections of a real vector bundle $`E` with normed fibres form a
+submodule {name}`TauCeti.compactlySupportedSections` (with model fibre $`F`) of all sections: the
+sections $`X` with $`x \mapsto (x, X x)` continuous into the total space and with fibre norm
+$`x \mapsto \|X x\|` of compact support. It is stable under multiplication by continuous functions
+({forward}`TauCeti.smul_mem_compactlySupportedSections`).
 
 Locally, such sections are compactly supported continuous maps into the model fibre. For a linear
-trivialization `e` and a map `ι : Ω → B` into its base set, `Bundle.Trivialization.localSection`
-is the section with coordinates `f : Ω → F` in `e` read through `ι`, extended by zero off the range
-of `ι`, and `Bundle.Trivialization.localCoord` reads the coordinates of a section through `ι`. When
-`ι` is an open embedding into a Hausdorff base, the two are mutually inverse between `C_c(Ω, F)`
-and the compactly supported continuous sections supported in the range of `ι`
-(`Bundle.Trivialization.localSectionₗ`, `Bundle.Trivialization.localCoordCompactlySupported`); when
-the fibre maps of `e` are isometries, they preserve norms and fibre inner products
-(`Bundle.Trivialization.inner_localSection_apply_left`).
+trivialization $`e` and a map $`\iota : \Omega \to B` into its base set,
+{forward}`Bundle.Trivialization.localSection` is the section with coordinates $`f : \Omega \to F` in
+$`e` read through $`\iota`, extended by zero off the range of $`\iota`, and
+{forward}`Bundle.Trivialization.localCoord` reads the coordinates of a section through $`\iota`.
+When $`\iota` is an open embedding into a Hausdorff base, the two are mutually inverse between
+$`C_c(\Omega, F)` and the compactly supported continuous sections supported in the range of $`\iota`
+({forward}`Bundle.Trivialization.localSectionₗ`,
+{forward}`Bundle.Trivialization.localCoordCompactlySupported`); when the fibre maps of $`e` are
+isometries, they preserve norms and fibre inner products
+({forward}`Bundle.Trivialization.inner_localSection_apply_left`).
 -/
 
 public section
@@ -63,9 +68,9 @@ private theorem continuous_smul_and_hasCompactSupport {c : B → ℝ} (hc : Cont
     exact hx.2⟩
 
 variable (F E) in
-/-- The compactly supported continuous sections of a real vector bundle `E` with normed fibres:
-the sections `X` with `x ↦ (x, X x)` continuous into the total space and with fibre norm
-`x ↦ ‖X x‖` of compact support. -/
+/-- The compactly supported continuous sections of a real vector bundle {lean}`E` with normed
+fibres: the sections $`X` with $`x \mapsto (x, X x)` continuous into the total space and with fibre
+norm $`x \mapsto \|X x\|` of compact support. -/
 def compactlySupportedSections : Submodule ℝ (∀ x, E x) where
   carrier := {X | Continuous (fun x ↦ TotalSpace.mk' F x (X x)) ∧
     HasCompactSupport fun x ↦ ‖X x‖}
@@ -80,8 +85,8 @@ def compactlySupportedSections : Submodule ℝ (∀ x, E x) where
     simp [HasCompactSupport]⟩
   smul_mem' c _ hX := continuous_smul_and_hasCompactSupport continuous_const hX
 
-/-- A section is compactly supported and continuous when `x ↦ (x, X x)` is continuous into the
-total space and its fibre norm has compact support. -/
+/-- A section is compactly supported and continuous when $`x \mapsto (x, X x)` is continuous into
+the total space and its fibre norm has compact support. -/
 @[simp]
 theorem mem_compactlySupportedSections_iff {X : ∀ x, E x} :
     X ∈ compactlySupportedSections F E ↔
@@ -119,22 +124,23 @@ variable {Ω B F : Type*} [TopologicalSpace B] [NormedAddCommGroup F]
   (e : Trivialization F (π F E)) [e.IsLinear ℝ] {ι : Ω → B}
 
 variable (ι) in
-/-- The section of `E` with coordinates `f` in the trivialization `e`, read through `ι`: its value
-at `ι y` is `e.symm (ι y) (f y)`, and it vanishes off the range of `ι`. -/
+/-- The section of {lean}`E` with coordinates {lean}`f` in the trivialization {lean}`e`, read
+through {lean}`ι`: its value at $`\iota y` is $`e^{-1}(\iota(y), f(y))`, and it vanishes off the
+range of {lean}`ι`. -/
 def localSection (f : Ω → F) : ∀ x, E x :=
   e.sectionFromCoordinates (𝕜 := ℝ) (extend ι f 0)
 
-/-- The local section is the section with coordinates `f` extended by zero along `ι`. -/
+/-- The local section is the section with coordinates {lean}`f` extended by zero along {lean}`ι`. -/
 theorem localSection_def (f : Ω → F) :
     e.localSection ι f = e.sectionFromCoordinates (𝕜 := ℝ) (extend ι f 0) :=
   (rfl)
 
-/-- At a point `ι y`, the local section is `e.symm (ι y) (f y)`. -/
+/-- At a point {lean}`ι y`, the local section is {lean}`e.symm (ι y) (f y)`. -/
 theorem localSection_apply (hι : Injective ι) (hιe : range ι ⊆ e.baseSet) (f : Ω → F) (y : Ω) :
     e.localSection ι f (ι y) = e.symm (ι y) (f y) := by
   simp [localSection, hι.extend_apply, e.symmL_apply (hιe (mem_range_self y))]
 
-/-- The local section vanishes off the range of `ι`. -/
+/-- The local section vanishes off the range of {lean}`ι`. -/
 theorem localSection_of_notMem (f : Ω → F) {x : B} (hx : x ∉ range ι) :
     e.localSection ι f x = 0 := by
   rw [localSection, sectionFromCoordinates_apply, extend_apply' _ _ _ fun ⟨y, hy⟩ ↦ hx ⟨y, hy⟩,
@@ -226,7 +232,7 @@ def localSectionₗ (hι : IsOpenEmbedding ι) (hιe : range ι ⊆ e.baseSet) :
   map_add' f g := Subtype.ext (localSection_add e f g)
   map_smul' c f := Subtype.ext (localSection_smul e c f)
 
-/-- The linear map `localSectionₗ` sends a coordinate field to its local section. -/
+/-- The linear map {name}`localSectionₗ` sends a coordinate field to its local section. -/
 @[simp]
 theorem coe_localSectionₗ_apply (hι : IsOpenEmbedding ι) (hιe : range ι ⊆ e.baseSet)
     (f : C_c(Ω, F)) : (e.localSectionₗ ι hι hιe f : ∀ x, E x) = e.localSection ι f :=
@@ -242,13 +248,13 @@ variable {Ω B F : Type*} [TopologicalSpace Ω] [TopologicalSpace B] [Topologica
   {E : B → Type*} [TopologicalSpace (TotalSpace F E)] (e : Trivialization F (π F E)) {ι : Ω → B}
 
 variable (ι) in
-/-- The coordinates in the trivialization `e` of a section, read through `ι`. -/
+/-- The coordinates in the trivialization {lean}`e` of a section, read through {lean}`ι`. -/
 def localCoord (X : ∀ x, E x) : Ω → F :=
   fun y ↦ (e ⟨ι y, X (ι y)⟩).2
 
 omit [TopologicalSpace Ω] in
-/-- The coordinates of a section read through `ι` are its coordinates in `e` at the points of the
-range of `ι`. -/
+/-- The coordinates of a section read through {lean}`ι` are its coordinates in {lean}`e` at the
+points of the range of {lean}`ι`. -/
 theorem localCoord_apply (X : ∀ x, E x) (y : Ω) : e.localCoord ι X y = (e ⟨ι y, X (ι y)⟩).2 :=
   (rfl)
 
@@ -294,7 +300,7 @@ theorem tsupport_localCoord_subset (hι : Continuous ι) (hιe : range ι ⊆ e.
   closure_minimal ((e.support_localCoord_subset hιe X).trans (preimage_mono subset_closure))
     ((isClosed_tsupport _).preimage hι)
 
-/-- The coordinates of a section with compact support in the range of `ι` have compact
+/-- The coordinates of a section with compact support in the range of {lean}`ι` have compact
 support. -/
 theorem hasCompactSupport_localCoord (hι : IsOpenEmbedding ι) (hιe : range ι ⊆ e.baseSet)
     {X : ∀ x, E x} (hX : HasCompactSupport fun x ↦ ‖X x‖)
@@ -305,7 +311,7 @@ theorem hasCompactSupport_localCoord (hι : IsOpenEmbedding ι) (hιe : range ι
 variable [FiberBundle F E]
 
 omit [TopologicalSpace Ω] in
-/-- A section supported in the range of `ι` is the local section of its coordinates. -/
+/-- A section supported in the range of {lean}`ι` is the local section of its coordinates. -/
 theorem localSection_localCoord (hι : Injective ι) (hιe : range ι ⊆ e.baseSet)
     {X : ∀ x, E x} (hXι : tsupport (fun x ↦ ‖X x‖) ⊆ range ι) :
     e.localSection ι (e.localCoord ι X) = X := by
@@ -334,9 +340,9 @@ variable {Ω B F : Type*} [TopologicalSpace Ω] [TopologicalSpace B] [T2Space B]
   [VectorBundle ℝ F E] (e : Trivialization F (π F E)) [e.IsLinear ℝ] {ι : Ω → B}
 
 variable (ι) in
-/-- The coordinates in a linear trivialization `e`, read through an open embedding `ι` into its
-base set, of a compactly supported continuous section supported in the range of `ι`, as a compactly
-supported continuous map. -/
+/-- The coordinates in a linear trivialization {lean}`e`, read through an open embedding {lean}`ι`
+into its base set, of a compactly supported continuous section supported in the range of {lean}`ι`,
+as a compactly supported continuous map. -/
 def localCoordCompactlySupported (hι : IsOpenEmbedding ι) (hιe : range ι ⊆ e.baseSet)
     (X : compactlySupportedSections F E) (hX : tsupport (fun x ↦ ‖(X : ∀ x, E x) x‖) ⊆ range ι) :
     C_c(Ω, F) where
@@ -347,15 +353,15 @@ def localCoordCompactlySupported (hι : IsOpenEmbedding ι) (hιe : range ι ⊆
     (hasCompactSupport_of_mem_compactlySupportedSections X.property) hX
 
 omit [T2Space B] in
-/-- The compactly supported coordinates of a section are its coordinates `localCoord`. -/
+/-- The compactly supported coordinates of a section are its coordinates {name}`localCoord`. -/
 @[simp]
 theorem coe_localCoordCompactlySupported (hι : IsOpenEmbedding ι) (hιe : range ι ⊆ e.baseSet)
     (X : compactlySupportedSections F E) (hX : tsupport (fun x ↦ ‖(X : ∀ x, E x) x‖) ⊆ range ι) :
     ⇑(e.localCoordCompactlySupported ι hι hιe X hX) = e.localCoord ι X :=
   (rfl)
 
-/-- A compactly supported continuous section supported in the range of `ι` is the local section of
-its compactly supported coordinates. -/
+/-- A compactly supported continuous section supported in the range of {lean}`ι` is the local
+section of its compactly supported coordinates. -/
 @[simp]
 theorem localSectionₗ_localCoordCompactlySupported (hι : IsOpenEmbedding ι)
     (hιe : range ι ⊆ e.baseSet) (X : compactlySupportedSections F E)
@@ -384,15 +390,17 @@ variable {Ω B F : Type*} [TopologicalSpace B] [NormedAddCommGroup F] [InnerProd
   [∀ x, InnerProductSpace ℝ (E x)] [FiberBundle F E] (e : Trivialization F (π F E))
   [e.IsLinear ℝ] {ι : Ω → B}
 
-/-- For an isometric trivialization, the fibre inner product of a local section with a section `X`
-at `ι y` is the inner product of the coordinates `f y` with the coordinates of `X`. -/
+/-- For an isometric trivialization, the fibre inner product of a local section with a section
+{lean}`X` at {lean}`ι y` is the inner product of the coordinates {lean}`f y` with the coordinates of
+{lean}`X`. -/
 theorem inner_localSection_apply_left (he : ∀ b ∈ e.baseSet, ∀ v : E b, ‖(e ⟨b, v⟩).2‖ = ‖v‖)
     (hι : Injective ι) (hιe : range ι ⊆ e.baseSet) (f : Ω → F) (X : ∀ x, E x) (y : Ω) :
     ⟪e.localSection ι f (ι y), X (ι y)⟫_ℝ = ⟪f y, e.localCoord ι X y⟫_ℝ := by
   rw [localSection_apply e hι hιe, e.inner_symm_apply_left he (hιe ⟨y, rfl⟩), localCoord_apply]
 
-/-- For an isometric trivialization, the fibre inner product of a section `X` with a local section
-at `ι y` is the inner product of the coordinates of `X` with the coordinates `f y`. -/
+/-- For an isometric trivialization, the fibre inner product of a section {lean}`X` with a local
+section at {lean}`ι y` is the inner product of the coordinates of {lean}`X` with the coordinates
+{lean}`f y`. -/
 theorem inner_localSection_apply_right (he : ∀ b ∈ e.baseSet, ∀ v : E b, ‖(e ⟨b, v⟩).2‖ = ‖v‖)
     (hι : Injective ι) (hιe : range ι ⊆ e.baseSet) (f : Ω → F) (X : ∀ x, E x) (y : Ω) :
     ⟪X (ι y), e.localSection ι f (ι y)⟫_ℝ = ⟪e.localCoord ι X y, f y⟫_ℝ := by

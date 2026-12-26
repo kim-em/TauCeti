@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Semicontinuity.Basic
 
+set_option doc.verso true
+
 /-!
 # Lower semicontinuity from compact minimizing lifts
 

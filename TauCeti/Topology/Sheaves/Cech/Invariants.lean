@@ -8,47 +8,57 @@ module
 public import Mathlib.CategoryTheory.Sites.Limits
 public import TauCeti.CategoryTheory.Limits.Preserves.Shapes.SingleObj
 public import TauCeti.Topology.Sheaves.Cech.Supports
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology commutes with invariants of a finite group of invertible order
 
-Let a finite group `G` act on a presheaf `P` on a topological space `X`, with values in a
-`k`-linear category `A`, where the order of `G` is a unit of `k`: the action is a functor
-`J : SingleObj G ⥤ ((Opens X)ᵒᵖ ⥤ A)`. Its limit is the presheaf of invariants `P^G`, and the
-action of `G` on `P` induces an action on the Čech cohomology `Hⁿ(X; P)`. The comparison map
+Let a finite group $`G` act on a presheaf $`P` on a topological space $`X`, with values in a
+$`k`-linear category $`A`, where the order of $`G` is a unit of $`k`: the action is a functor
+$`J \colon \operatorname{SingleObj}(G) \to ((\operatorname{Opens}(X))^{\mathrm{op}} \to A)`. Its
+limit is the presheaf of invariants $`P^G`, and the action of $`G` on $`P` induces an action on the
+Čech cohomology $`H^n(X; P)`. The comparison map
 
-`Hⁿ(X; P^G) ⟶ Hⁿ(X; P)^G`,
+$`H^n(X; P^G) \longrightarrow H^n(X; P)^G`,
 
-the map `CategoryTheory.Limits.limit.post J` induced by the inclusion `P^G ⟶ P`, is an isomorphism
-(`TauCeti.Topology.isIso_limit_post_cechCohomology`). The reason is formal: Čech cohomology is a
-`k`-linear functor of the presheaf, and linear functors commute with invariants of finite groups
-of invertible order (`CategoryTheory.Limits.SingleObj.preservesLimitsOfShape_of_isUnit`), because
-the averaging map `|G|⁻¹ • ∑_{g ∈ G} g` retracts an object onto its invariants. The same holds for
-the Čech cohomology `Hⁿ_S(X; P)` with supports in a closed subset `S`
-(`TauCeti.Topology.isIso_limit_post_supportedCechCohomology_obj`), for the Čech cohomology
-`Hⁿ_c(X; P)` with compact supports
-(`TauCeti.Topology.isIso_limit_post_compactSupportCechCohomology`), and for an action on a
+the map {name}`CategoryTheory.Limits.limit.post` of $`J` induced by the inclusion
+$`P^G \longrightarrow P`, is an isomorphism
+({forward}`TauCeti.Topology.isIso_limit_post_cechCohomology`). The reason is formal: Čech cohomology
+is a $`k`-linear functor of the presheaf, and linear functors commute with invariants of finite
+groups of invertible order
+({name}`CategoryTheory.Limits.SingleObj.preservesLimitsOfShape_of_isUnit`), because the averaging
+map $`|G|^{-1} \cdot \sum_{g \in G} g` retracts an object onto its invariants. The same holds for
+the Čech cohomology $`H^n_S(X; P)` with supports in a closed subset $`S`
+({forward}`TauCeti.Topology.isIso_limit_post_supportedCechCohomology_obj`), for the Čech cohomology
+$`H^n_c(X; P)` with compact supports
+({forward}`TauCeti.Topology.isIso_limit_post_compactSupportCechCohomology`), and for an action on a
 sheaf, whose invariants are a sheaf
-(`TauCeti.Topology.isIso_limit_post_sheafToPresheaf_comp_cechCohomology`).
+({forward}`TauCeti.Topology.isIso_limit_post_sheafToPresheaf_comp_cechCohomology`).
 
-For a finite group `Γ` acting on `X` with quotient map `π : X ⟶ X/Γ` and a sheaf `F` on `X/Γ`,
-Pardon computes the Čech cohomology of `X/Γ` as the invariants of that of `X` by the chain
+For a finite group $`\Gamma` acting on $`X` with quotient map $`\pi : X \longrightarrow X/\Gamma`
+and a sheaf $`F` on $`X/\Gamma`, Pardon computes the Čech cohomology of $`X/\Gamma` as the
+invariants of that of $`X` by the chain
 
-`Hⁿ(X/Γ; F) ⟶ Hⁿ(X/Γ; (π_* π^* F)^Γ) ⟶ Hⁿ(X/Γ; π_* π^* F)^Γ ⟶ Hⁿ(X; π^* F)^Γ`
+$`H^n(X/\Gamma; F) \longrightarrow H^n(X/\Gamma; (\pi_* \pi^* F)^\Gamma) \longrightarrow H^n(X/\Gamma; \pi_* \pi^* F)^\Gamma \longrightarrow H^n(X; \pi^* F)^\Gamma`
 
-of isomorphisms, when `|Γ|` is invertible. The second map is the comparison map above, for the
-action of `Γ` on the sheaf `π_* π^* F`. Over `ℤ` it need not be an isomorphism: the other two
-maps are isomorphisms for all coefficients, while for the antipodal action of `ℤ/2` on `S¹` the
-composite, the pullback `H¹(S¹; ℤ) ⟶ H¹(S¹; ℤ)^Γ = ℤ` along the double cover, is multiplication
-by `2`.
+of isomorphisms, when $`|\Gamma|` is invertible. The second map is the comparison map above, for the
+action of $`\Gamma` on the sheaf $`\pi_* \pi^* F`. Over $`\mathbb{Z}` it need not be an isomorphism:
+the other two maps are isomorphisms for all coefficients, while for the antipodal action of
+$`\mathbb{Z}/2` on $`S^1` the composite, the pullback
+$`H^1(S^1; \mathbb{Z}) \longrightarrow H^1(S^1; \mathbb{Z})^\Gamma = \mathbb{Z}` along the double
+cover, is multiplication by $`2`.
 
 ## Main results
 
-* `TauCeti.Topology.isIso_limit_post_cechCohomology`: `Hⁿ(X; P^G) ≅ Hⁿ(X; P)^G`.
-* `TauCeti.Topology.isIso_limit_post_supportedCechCohomology_obj`: `Hⁿ_S(X; P^G) ≅ Hⁿ_S(X; P)^G`.
-* `TauCeti.Topology.isIso_limit_post_compactSupportCechCohomology`: `Hⁿ_c(X; P^G) ≅ Hⁿ_c(X; P)^G`.
-* `TauCeti.Topology.isIso_limit_post_sheafToPresheaf_comp_cechCohomology`: the same for an action
-  on a sheaf.
+* {forward}`TauCeti.Topology.isIso_limit_post_cechCohomology`: $`H^n(X; P^G) \cong H^n(X; P)^G`.
+* {forward}`TauCeti.Topology.isIso_limit_post_supportedCechCohomology_obj`:
+  $`H^n_S(X; P^G) \cong H^n_S(X; P)^G`.
+* {forward}`TauCeti.Topology.isIso_limit_post_compactSupportCechCohomology`:
+  $`H^n_c(X; P^G) \cong H^n_c(X; P)^G`.
+* {forward}`TauCeti.Topology.isIso_limit_post_sheafToPresheaf_comp_cechCohomology`: the same for an
+  action on a sheaf.
 
 ## References
 
@@ -73,19 +83,19 @@ section Cech
 
 include hG
 
-/-- **The Čech cohomology of the invariants is the invariants of the Čech cohomology.** For an
-action `J` of a finite group `G`, whose order is a unit of `k`, on a presheaf `P` with values in
-a `k`-linear category, the map `Hⁿ(X; P^G) ⟶ Hⁿ(X; P)^G` induced by the inclusion of the
-invariants is an isomorphism. -/
+/-- *The Čech cohomology of the invariants is the invariants of the Čech cohomology.* For an action
+{lean}`J` of a finite group {lean}`G`, whose order is a unit of {lean}`k`, on a presheaf $`P` with
+values in a {lean}`k`-linear category, the map $`H^n(X; P^G) \longrightarrow H^n(X; P)^G` induced by
+the inclusion of the invariants is an isomorphism. -/
 theorem isIso_limit_post_cechCohomology (J : SingleObj G ⥤ (Opens X)ᵒᵖ ⥤ A) [HasLimit J]
     [HasLimit (J ⋙ cechCohomology X A n)] : IsIso (limit.post J (cechCohomology X A n)) :=
   haveI := SingleObj.preservesLimitsOfShape_of_isUnit hG (cechCohomology X A n)
   inferInstance
 
-/-- **The Čech cohomology of the invariants of a sheaf.** For an action `J` of a finite group `G`,
-whose order is a unit of `k`, on a sheaf `F` with values in a `k`-linear category, the invariants
-`F^G` are a sheaf, and the map `Hⁿ(X; F^G) ⟶ Hⁿ(X; F)^G` induced by their inclusion is an
-isomorphism. -/
+/-- *The Čech cohomology of the invariants of a sheaf.* For an action {lean}`J` of a finite group
+{lean}`G`, whose order is a unit of {lean}`k`, on a sheaf $`F` with values in a {lean}`k`-linear
+category, the invariants $`F^G` are a sheaf, and the map $`H^n(X; F^G) \longrightarrow H^n(X; F)^G`
+induced by their inclusion is an isomorphism. -/
 theorem isIso_limit_post_sheafToPresheaf_comp_cechCohomology [HasLimitsOfShape (SingleObj G) A]
     (J : SingleObj G ⥤ TopCat.Sheaf A X) :
     IsIso (limit.post J (sheafToPresheaf _ A ⋙ cechCohomology X A n)) :=
@@ -100,10 +110,11 @@ variable [HasKernels A]
 
 include hG
 
-/-- **Čech cohomology with supports commutes with invariants.** For an action `J` of a finite group
-`G`, whose order is a unit of `k`, on a presheaf `P` with values in a `k`-linear category, and a
-closed subset `S`, the map `Hⁿ_S(X; P^G) ⟶ Hⁿ_S(X; P)^G` induced by the inclusion of the
-invariants is an isomorphism. -/
+/-- *Čech cohomology with supports commutes with invariants.* For an action {lean}`J` of a finite
+group {lean}`G`, whose order is a unit of {lean}`k`, on a presheaf $`P` with values in a
+{lean}`k`-linear category, and a closed subset {lean}`S`, the map
+$`H^n_S(X; P^G) \longrightarrow H^n_S(X; P)^G` induced by the inclusion of the invariants is an
+isomorphism. -/
 theorem isIso_limit_post_supportedCechCohomology_obj (S : Closeds X)
     (J : SingleObj G ⥤ (Opens X)ᵒᵖ ⥤ A) [HasLimit J]
     [HasLimit (J ⋙ (supportedCechCohomology X A n).obj S)] :
@@ -111,10 +122,10 @@ theorem isIso_limit_post_supportedCechCohomology_obj (S : Closeds X)
   haveI := SingleObj.preservesLimitsOfShape_of_isUnit hG ((supportedCechCohomology X A n).obj S)
   inferInstance
 
-/-- **Čech cohomology with compact supports commutes with invariants.** For an action `J` of a
-finite group `G`, whose order is a unit of `k`, on a presheaf `P` on a Hausdorff space with
-values in a `k`-linear category, the map `Hⁿ_c(X; P^G) ⟶ Hⁿ_c(X; P)^G` induced by the inclusion
-of the invariants is an isomorphism. -/
+/-- *Čech cohomology with compact supports commutes with invariants.* For an action {lean}`J` of a
+finite group {lean}`G`, whose order is a unit of {lean}`k`, on a presheaf $`P` on a Hausdorff space
+with values in a {lean}`k`-linear category, the map $`H^n_c(X; P^G) \longrightarrow H^n_c(X; P)^G`
+induced by the inclusion of the invariants is an isomorphism. -/
 theorem isIso_limit_post_compactSupportCechCohomology [T2Space X]
     [HasColimitsOfShape (Compacts X) A] (J : SingleObj G ⥤ (Opens X)ᵒᵖ ⥤ A) [HasLimit J]
     [HasLimit (J ⋙ compactSupportCechCohomology X A n)] :

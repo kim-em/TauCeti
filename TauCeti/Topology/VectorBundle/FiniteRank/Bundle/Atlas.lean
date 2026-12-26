@@ -13,60 +13,78 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 import TauCeti.Topology.Algebra.Module.Equiv.Basic
 import TauCeti.Topology.Algebra.Module.Equiv.Pi
 import TauCeti.Topology.FiberBundle.TotalSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genuine variable-rank bundles are equivalent to their small atlases
 
-A genuine finite-rank bundle `E : TauCeti.FiniteRankBundle.{w} 𝕜 X` has fibres in an arbitrary
-universe `w`, while a variable-rank atlas `TauCeti.FiniteRankAtlas 𝕜 X` stores only the rank and
-point-indexed coordinate cores on the clopen rank strata, all in the universes of `X` and `𝕜`.
-This file compares the two categories.
+A genuine finite-rank bundle $`E` (of type {name}`TauCeti.FiniteRankBundle` in fibre universe $`w`,
+over $`X` with scalars $`\mathbb{k}`) has fibres in an arbitrary universe $`w`, while a
+variable-rank atlas (of type {name}`TauCeti.FiniteRankAtlas` over $`X` with scalars $`\mathbb{k}`)
+stores only the rank and point-indexed coordinate cores on the clopen rank strata, all in the
+universes of $`X` and $`\mathbb{k}`. This file compares the two categories.
 
-`FiniteRankBundle.toAtlas E` is the atlas of the preferred stratum trivializations of `E`, and
-`FiniteRankBundle.toAtlasHomeomorph E` identifies the total space of `E` with the reconstructed
-total space of that atlas, over the identity of `X` and by the preferred chart
-`FiniteRankBundle.fiberContinuousLinearEquiv` on each fibre. Conjugating bundle maps by these
-identifications gives the additive functor `FiniteRankBundle.toAtlasFunctor`, which is fully
-faithful (`FiniteRankBundle.fullyFaithfulToAtlasFunctor`).
+{forward}`TauCeti.FiniteRankBundle.toAtlas` of $`E` is the atlas of the preferred stratum
+trivializations of $`E`, and {forward}`TauCeti.FiniteRankBundle.toAtlasHomeomorph` of $`E`
+identifies the total space of $`E` with the reconstructed total space of that atlas, over the
+identity of $`X` and by the preferred chart
+{name (full := TauCeti.FiniteRankBundle.fiberContinuousLinearEquiv)}`FiniteRankBundle.fiberContinuousLinearEquiv`
+on each fibre. Conjugating bundle maps by these identifications gives the additive functor
+{forward (full := TauCeti.FiniteRankBundle.toAtlasFunctor)}`FiniteRankBundle.toAtlasFunctor`, which
+is fully faithful
+({forward (full := TauCeti.FiniteRankBundle.fullyFaithfulToAtlasFunctor)}`FiniteRankBundle.fullyFaithfulToAtlasFunctor`).
 
-Conversely `FiniteRankAtlas.toBundle.{w} A` reconstructs from an atlas `A` a genuine bundle with
-fibres `ULift.{w} (A.Fiber x)`; this is the functor `FiniteRankAtlas.toBundleFunctor`, and
-`FiniteRankAtlas.toAtlasToBundleIso` shows, naturally in `A`, that `A` is recovered. Read back
-through the fully faithful comparison functor, these isomorphisms also recover every genuine bundle
-from its atlas (`FiniteRankBundle.toAtlasFunctorCompToBundleFunctorIso`). Hence
-`toAtlasFunctor` is an equivalence `FiniteRankBundle.atlasEquivalence`, with inverse
-`toBundleFunctor`, whenever the fibre universe can hold the scalars, that is for
-`FiniteRankBundle.{max v w} 𝕜 X` with `𝕜 : Type v`. In every fibre universe the category of
-genuine bundles is essentially small, in the universe of `X` and `𝕜`. No compactness, separation,
-finite-cover or bounded-rank hypothesis is needed.
+Conversely the bundle built by {forward}`TauCeti.FiniteRankAtlas.toBundle` in fibre universe $`w`
+from $`A` reconstructs from an atlas $`A` a genuine bundle with fibres the lift by {name}`ULift` to
+universe $`w` of the fibre {name}`TauCeti.FiniteRankAtlas.Fiber` of $`A` at $`x`; this is the
+functor
+{forward (full := TauCeti.FiniteRankAtlas.toBundleFunctor)}`FiniteRankAtlas.toBundleFunctor`, and
+{forward (full := TauCeti.FiniteRankAtlas.toAtlasToBundleIso)}`FiniteRankAtlas.toAtlasToBundleIso`
+shows, naturally in $`A`, that $`A` is recovered. Read back through the fully faithful comparison
+functor, these isomorphisms also recover every genuine bundle from its atlas
+({forward (full := TauCeti.FiniteRankBundle.toAtlasFunctorCompToBundleFunctorIso)}`FiniteRankBundle.toAtlasFunctorCompToBundleFunctorIso`).
+Hence {forward (full := TauCeti.FiniteRankBundle.toAtlasFunctor)}`toAtlasFunctor` is an equivalence
+{forward (full := TauCeti.FiniteRankBundle.atlasEquivalence)}`FiniteRankBundle.atlasEquivalence`,
+with inverse {forward (full := TauCeti.FiniteRankAtlas.toBundleFunctor)}`toBundleFunctor`, whenever
+the fibre universe can hold the scalars, that is for {name}`TauCeti.FiniteRankBundle` over $`X`
+with scalars $`\mathbb{k}` in fibre universe $`\max(v, w)`, where $`\mathbb{k}` lives in universe
+$`v`. In every fibre universe the category of genuine bundles is essentially small, in the
+universe of $`X` and $`\mathbb{k}`. No compactness, separation, finite-cover or bounded-rank
+hypothesis is needed.
 
 ## Main definitions
 
-* `TauCeti.FiniteRankBundle.toAtlas`: the coordinate atlas of a genuine bundle.
-* `TauCeti.FiniteRankBundle.toAtlasFunctor`: the comparison functor
-  `FiniteRankBundle.{w} 𝕜 X ⥤ FiniteRankAtlas 𝕜 X`.
-* `TauCeti.FiniteRankAtlas.toBundle`: the genuine bundle reconstructed from an atlas.
-* `TauCeti.FiniteRankAtlas.toBundleFunctor`: the reconstruction functor
-  `FiniteRankAtlas 𝕜 X ⥤ FiniteRankBundle.{max v w} 𝕜 X`.
-* `TauCeti.FiniteRankBundle.atlasEquivalence`: the equivalence
-  `FiniteRankBundle.{max v w} 𝕜 X ≌ FiniteRankAtlas 𝕜 X`.
+* {forward}`TauCeti.FiniteRankBundle.toAtlas`: the coordinate atlas of a genuine bundle.
+* {forward}`TauCeti.FiniteRankBundle.toAtlasFunctor`: the comparison functor from
+  {name}`TauCeti.FiniteRankBundle` (fibre universe $`w`, over $`X` with scalars $`\mathbb{k}`) to
+  {name}`TauCeti.FiniteRankAtlas` (over $`X` with scalars $`\mathbb{k}`).
+* {forward}`TauCeti.FiniteRankAtlas.toBundle`: the genuine bundle reconstructed from an atlas.
+* {forward}`TauCeti.FiniteRankAtlas.toBundleFunctor`: the reconstruction functor from
+  {name}`TauCeti.FiniteRankAtlas` (over $`X` with scalars $`\mathbb{k}`) to
+  {name}`TauCeti.FiniteRankBundle` (fibre universe $`\max(v, w)`, over $`X` with scalars
+  $`\mathbb{k}`).
+* {forward}`TauCeti.FiniteRankBundle.atlasEquivalence`: the equivalence between
+  {name}`TauCeti.FiniteRankBundle` (fibre universe $`\max(v, w)`, over $`X` with scalars
+  $`\mathbb{k}`) and {name}`TauCeti.FiniteRankAtlas` (over $`X` with scalars $`\mathbb{k}`).
 
 ## Main results
 
-* `TauCeti.FiniteRankBundle.fullyFaithfulToAtlasFunctor`: the comparison functor is fully
+* {forward}`TauCeti.FiniteRankBundle.fullyFaithfulToAtlasFunctor`: the comparison functor is fully
   faithful in every fibre universe.
-* `TauCeti.FiniteRankAtlas.toAtlasToBundleIso`: every atlas is isomorphic to the atlas of its
-  reconstruction, so the comparison functor is essentially surjective from fibre universe
-  `max v w`. These isomorphisms form the natural isomorphism
-  `TauCeti.FiniteRankAtlas.toBundleFunctorCompToAtlasFunctorIso`.
-* `TauCeti.FiniteRankBundle.toAtlasFunctorCompToBundleFunctorIso`: every genuine bundle with
-  fibre universe `max v w` is naturally isomorphic to the reconstruction of its atlas.
-* `TauCeti.FiniteRankBundle.instEssentiallySmall`: genuine bundles form an essentially small
-  category.
+* {forward}`TauCeti.FiniteRankAtlas.toAtlasToBundleIso`: every atlas is isomorphic to the atlas of
+  its reconstruction, so the comparison functor is essentially surjective from fibre universe
+  $`\max(v, w)`. These isomorphisms form the natural isomorphism
+  {forward}`TauCeti.FiniteRankAtlas.toBundleFunctorCompToAtlasFunctorIso`.
+* {forward}`TauCeti.FiniteRankBundle.toAtlasFunctorCompToBundleFunctorIso`: every genuine bundle
+  with fibre universe $`\max(v, w)` is naturally isomorphic to the reconstruction of its atlas.
+* {forward}`TauCeti.FiniteRankBundle.instEssentiallySmall`: genuine bundles form an essentially
+  small category.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press (1951), Part I, §2–3,
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press (1951), Part I, §2–3,
   for coordinate bundles and the construction of a bundle from its coordinate transformations.
 -/
 
@@ -87,14 +105,14 @@ variable (E : FiniteRankBundle.{w} 𝕜 X) {F G : FiniteRankBundle.{w} 𝕜 X}
 /-! ### The atlas of a genuine bundle -/
 
 /-- The small coordinate atlas of a genuine variable-rank bundle: on each clopen rank stratum, the
-point-indexed core of the preferred trivializations of `E`. -/
+point-indexed core of the preferred trivializations of {lean}`E`. -/
 -- Reducible, so that the atlas fibres are the coordinate fibres `Fin (E.rank x) → 𝕜` and the
 -- reconstruction API of `FiniteRankAtlas.ofBundles` applies to it.
 noncomputable abbrev toAtlas : FiniteRankAtlas 𝕜 X :=
   FiniteRankAtlas.ofBundles 𝕜 E.rank E.StratumFiber
 
-/-- The total space of a genuine bundle is homeomorphic, over `X`, to the reconstructed total space
-of its atlas. On each fibre it is the preferred chart `E.fiberContinuousLinearEquiv`. -/
+/-- The total space of a genuine bundle is homeomorphic, over {lean}`X`, to the reconstructed total
+space of its atlas. On each fibre it is the preferred chart {lean}`E.fiberContinuousLinearEquiv`. -/
 noncomputable def toAtlasHomeomorph :
     TotalSpace Unit E.Fiber ≃ₜ TotalSpace Unit E.toAtlas.Fiber :=
   E.totalSpaceHomeomorph.symm.trans
@@ -139,7 +157,7 @@ theorem fiberMap_toAtlasMap_apply (f : E ⟶ F) (x : X) (v : E.toAtlas.Fiber x) 
   (rfl)
 
 /-- A map of atlases of genuine bundles, read back through the preferred charts, as a bundle
-map. This inverts `toAtlasMap`. -/
+map. This inverts {name}`toAtlasMap`. -/
 noncomputable def ofAtlasMap (g : E.toAtlas ⟶ F.toAtlas) : E ⟶ F where
   fiberMap x := (F.fiberContinuousLinearEquiv x).symm.toLinearMap ∘ₗ g.fiberMap x ∘ₗ
     (E.fiberContinuousLinearEquiv x).toLinearMap
@@ -224,8 +242,8 @@ instance : (toAtlasFunctor.{w} 𝕜 X).Faithful := fullyFaithfulToAtlasFunctor.f
 instance : (toAtlasFunctor.{w} 𝕜 X).Additive where
   map_add := toAtlasMap_add _ _ _
 
-/-- Genuine finite-rank bundles over `X`, with fibres in any universe, form an essentially small
-category in the universe of `X` and `𝕜`. -/
+/-- Genuine finite-rank bundles over {lean}`X`, with fibres in any universe, form an essentially
+small category in the universe of {lean}`X` and {lean}`𝕜`. -/
 instance instEssentiallySmall : EssentiallySmall.{max u v} (FiniteRankBundle.{w} 𝕜 X) :=
   essentiallySmall_of_fully_faithful (toAtlasFunctor 𝕜 X)
 
@@ -237,8 +255,9 @@ namespace FiniteRankAtlas
 
 variable (A : FiniteRankAtlas 𝕜 X)
 
-/-- The genuine bundle reconstructed from an atlas, with fibres `ULift.{w} (A.Fiber x)` and the
-bundle structure of the core of `A` on each rank stratum. -/
+/-- The genuine bundle reconstructed from an atlas, with fibres the lift by {name}`ULift` to
+universe $`w` of the fibre {name}`TauCeti.FiniteRankAtlas.Fiber` of $`A` at $`x` and the bundle
+structure of the core of {lean}`A` on each rank stratum. -/
 -- Reducible, so that the fibres are `ULift.{w} (A.Fiber x)` and the API of
 -- `FiniteRankBundle.ofBundles` applies to it.
 noncomputable abbrev toBundle : FiniteRankBundle.{max v w} 𝕜 X :=
@@ -246,8 +265,8 @@ noncomputable abbrev toBundle : FiniteRankBundle.{max v w} 𝕜 X :=
     fun _ x ↦ ContinuousLinearEquiv.ulift.trans
       (ContinuousLinearEquiv.piCongrLeft 𝕜 (fun _ ↦ 𝕜) (finCongr x.property))
 
-/-- The total space of the reconstructed bundle is homeomorphic, over `X`, to the reconstructed
-total space of the atlas, by `ULift.down` on each fibre. -/
+/-- The total space of the reconstructed bundle is homeomorphic, over {lean}`X`, to the
+reconstructed total space of the atlas, by {name}`ULift.down` on each fibre. -/
 noncomputable def toBundleHomeomorph :
     TotalSpace Unit (toBundle.{w} A).Fiber ≃ₜ TotalSpace Unit A.Fiber :=
   (FiniteRankBundle.ofBundlesHomeomorph 𝕜 A.rank _ _ _).trans A.totalSpaceHomeomorph
@@ -270,7 +289,7 @@ noncomputable def toBundleHomeomorph :
 
 /-- Every atlas is isomorphic to the atlas of the genuine bundle reconstructed from it. On each
 fibre the isomorphism is the inverse preferred chart of the reconstruction, followed by
-`ULift.down`. -/
+{name}`ULift.down`. -/
 noncomputable def toAtlasToBundleIso : (toBundle.{w} A).toAtlas ≅ A :=
   isoMk (fun x ↦ (((toBundle.{w} A).fiberContinuousLinearEquiv x).symm.trans
       ContinuousLinearEquiv.ulift).toLinearEquiv)
@@ -300,8 +319,9 @@ noncomputable def toAtlasToBundleIso : (toBundle.{w} A).toAtlas ≅ A :=
       (toBundle.{w} A).fiberContinuousLinearEquiv x (ULift.up v) :=
   LinearMap.congr_fun (fiberMap_isoMk_inv _ _ _ x) v
 
-/-- A linear map conjugated by `ContinuousLinearEquiv.ulift` acts on `ULift` by `ULift.down`,
-the map and `ULift.up`. This evaluates the fibre maps of `toBundleMap`. -/
+/-- A linear map conjugated by {name}`ContinuousLinearEquiv.ulift` acts on {name}`ULift` by
+{name}`ULift.down`, the map and {name}`ULift.up`. This evaluates the fibre maps of
+{forward}`toBundleMap`. -/
 private theorem ulift_conj_apply {M N : Type*} [AddCommMonoid M] [Module 𝕜 M]
     [TopologicalSpace M] [AddCommMonoid N] [Module 𝕜 N] [TopologicalSpace N] (φ : M →ₗ[𝕜] N)
     (u : ULift.{w} M) :
@@ -309,8 +329,9 @@ private theorem ulift_conj_apply {M N : Type*} [AddCommMonoid M] [Module 𝕜 M]
       (ContinuousLinearEquiv.ulift : ULift.{w} M ≃L[𝕜] M).toLinearMap) u = ULift.up (φ u.down) := by
   simp
 
-/-- An atlas map as a map of the reconstructed genuine bundles, acting on the fibres
-`ULift.{w} (A.Fiber x)` through `ULift.down` and `ULift.up`. -/
+/-- An atlas map as a map of the reconstructed genuine bundles, acting on the fibres the lift by
+{name}`ULift` to universe $`w` of the fibre {name}`TauCeti.FiniteRankAtlas.Fiber` of $`A` at $`x`
+through {name}`ULift.down` and {name}`ULift.up`. -/
 noncomputable def toBundleMap {B : FiniteRankAtlas 𝕜 X} (g : A ⟶ B) :
     toBundle.{w} A ⟶ toBundle.{w} B where
   fiberMap x := ContinuousLinearEquiv.ulift.symm.toLinearMap ∘ₗ g.fiberMap x ∘ₗ
@@ -357,7 +378,7 @@ variable (𝕜 X) in
 @[simp] theorem toBundleFunctor_map {B : FiniteRankAtlas 𝕜 X} (g : A ⟶ B) :
     (toBundleFunctor.{w} 𝕜 X).map g = toBundleMap.{w} A g := (rfl)
 
-/-- `toAtlasToBundleIso` is natural in the atlas. -/
+/-- {name}`toAtlasToBundleIso` is natural in the atlas. -/
 theorem toAtlasToBundleIso_hom_naturality {B : FiniteRankAtlas 𝕜 X} (g : A ⟶ B) :
     FiniteRankBundle.toAtlasMap _ (toBundleMap.{w} A g) ≫ (toAtlasToBundleIso.{w} B).hom =
       (toAtlasToBundleIso.{w} A).hom ≫ g :=
@@ -373,7 +394,7 @@ theorem toAtlasToBundleIso_hom_naturality {B : FiniteRankAtlas 𝕜 X} (g : A �
 
 variable (𝕜 X) in
 /-- Reconstructing a genuine bundle from an atlas and taking its atlas is naturally isomorphic to
-the identity, by `toAtlasToBundleIso`. -/
+the identity, by {name}`toAtlasToBundleIso`. -/
 noncomputable def toBundleFunctorCompToAtlasFunctorIso :
     toBundleFunctor.{w} 𝕜 X ⋙ FiniteRankBundle.toAtlasFunctor 𝕜 X ≅ 𝟭 (FiniteRankAtlas 𝕜 X) :=
   NatIso.ofComponents (fun A ↦ toAtlasToBundleIso.{w} A) fun g ↦
@@ -397,9 +418,10 @@ instance : (toAtlasFunctor.{max v w} 𝕜 X).EssSurj where
 instance : (toAtlasFunctor.{max v w} 𝕜 X).IsEquivalence where
 
 variable (𝕜 X) in
-/-- Taking the atlas of a genuine bundle and reconstructing a bundle from it is naturally
-isomorphic to the identity: at `E` the isomorphism is `FiniteRankAtlas.toAtlasToBundleIso`
-for `E.toAtlas`, read back as a bundle isomorphism through `ofAtlasMap`. -/
+/-- Taking the atlas of a genuine bundle and reconstructing a bundle from it is naturally isomorphic
+to the identity: at $`E` the isomorphism is {name}`FiniteRankAtlas.toAtlasToBundleIso` for
+{name}`TauCeti.FiniteRankBundle.toAtlas` of $`E`, read back as a bundle isomorphism through
+{name}`ofAtlasMap`. -/
 noncomputable def toAtlasFunctorCompToBundleFunctorIso :
     toAtlasFunctor 𝕜 X ⋙ FiniteRankAtlas.toBundleFunctor.{w} 𝕜 X ≅
       𝟭 (FiniteRankBundle.{max v w} 𝕜 X) :=
@@ -426,8 +448,8 @@ noncomputable def toAtlasFunctorCompToBundleFunctorIso :
       ofAtlasMap E (FiniteRankAtlas.toAtlasToBundleIso.{w} E.toAtlas).inv :=
   (rfl)
 
-/-- The triangle identity of `atlasEquivalence`: the atlas of the unit at `E` is inverse to the
-counit at the atlas of `E`. -/
+/-- The triangle identity of {forward}`atlasEquivalence`: the atlas of the unit at {lean}`E` is
+inverse to the counit at the atlas of {lean}`E`. -/
 theorem toAtlasFunctor_map_toAtlasFunctorCompToBundleFunctorIso_inv_app_comp
     (E : FiniteRankBundle.{max v w} 𝕜 X) :
     (toAtlasFunctor 𝕜 X).map ((toAtlasFunctorCompToBundleFunctorIso.{w} 𝕜 X).inv.app E) ≫
@@ -438,9 +460,10 @@ theorem toAtlasFunctor_map_toAtlasFunctorCompToBundleFunctorIso_inv_app_comp
 
 variable (𝕜 X) in
 /-- Genuine variable-rank bundles whose fibre universe can hold the scalars are equivalent to the
-small variable-rank atlases, by `toAtlasFunctor` with inverse `FiniteRankAtlas.toBundleFunctor`,
-unit the inverse of `toAtlasFunctorCompToBundleFunctorIso` and counit
-`FiniteRankAtlas.toBundleFunctorCompToAtlasFunctorIso`. -/
+small variable-rank atlases, by {name}`toAtlasFunctor` with inverse
+{name}`FiniteRankAtlas.toBundleFunctor`, unit the inverse of
+{name}`toAtlasFunctorCompToBundleFunctorIso` and counit
+{name}`FiniteRankAtlas.toBundleFunctorCompToAtlasFunctorIso`. -/
 -- Exposed because the statements of `atlasEquivalence_unitIso` and `atlasEquivalence_counitIso`
 -- only typecheck when the functor and inverse unfold.
 @[expose] noncomputable def atlasEquivalence :

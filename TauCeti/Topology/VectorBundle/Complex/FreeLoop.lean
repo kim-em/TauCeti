@@ -8,39 +8,43 @@ module
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.TorusClass
 public import TauCeti.Topology.VectorBundle.Complex.TorusClutching
 import TauCeti.Topology.VectorBundle.FiberCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chern transgression of loops of free loops
 
-Let `E` be a complex vector bundle over a space `X`, with finite-dimensional model fibre `F`. A
-loop `Λ` of free loops of `X` at a free loop `γ` sweeps out the torus `(s, t) ↦ Λ t (exp (2πis))`
-(`TauCeti.freeLoopTorusCube`), whose class in `H₂(X; ℤ)` is the torus class of `Λ`
-(`TauCeti.freeLoopTorusClassHom`). The **Chern transgression**
-`TauCeti.freeLoopClutchingNumberHom F E γ` sends `Λ` to the first Chern number of `E` on this
-torus, its torus clutching number (`TauCeti.torusClutchingNumber`). It is a homomorphism
-`π₁(𝓛X, γ) → ℤ`, the free-loop counterpart of the clutching number homomorphism
-`TauCeti.clutchingNumberHom` on `π₂(X, x)`:
+Let $`E` be a complex vector bundle over a space $`X`, with finite-dimensional model fibre $`F`. A
+loop $`\Lambda` of free loops of $`X` at a free loop $`\gamma` sweeps out the torus
+$`(s, t) \mapsto \Lambda(t)(\exp(2\pi i s))` ({name}`TauCeti.freeLoopTorusCube`), whose class in
+$`H_2(X; \mathbb{Z})` is the torus class of $`\Lambda` ({name}`TauCeti.freeLoopTorusClassHom`). The
+*Chern transgression* {forward}`TauCeti.freeLoopClutchingNumberHom` applied to $`F`, $`E` and
+$`\gamma` (F, E, γ) sends $`\Lambda` to the first Chern number of $`E` on this torus, its torus
+clutching number ({name}`TauCeti.torusClutchingNumber`). It is a homomorphism
+$`\pi_1(\mathcal{L}X, \gamma) \to \mathbb{Z}`, the free-loop counterpart of the clutching number
+homomorphism {name}`TauCeti.clutchingNumberHom` on $`\pi_2(X, x)`:
 
 * the torus clutching number is invariant under homotopies through maps of the torus
-  (`TauCeti.torusClutchingNumber_eq_of_homotopy`), and a homotopy of loops of free loops relative
-  to their ends sweeps out such a homotopy;
+  ({name}`TauCeti.torusClutchingNumber_eq_of_homotopy`), and a homotopy of loops of free loops
+  relative to their ends sweeps out such a homotopy;
 * the product of two loops of free loops sweeps out their two tori one after the other, along
-  their common circle `γ`, and torus clutching numbers add up under this concatenation
-  (`TauCeti.torusClutchingNumber_eq_add`).
+  their common circle $`\gamma`, and torus clutching numbers add up under this concatenation
+  ({name}`TauCeti.torusClutchingNumber_eq_add`).
 
 The Chern transgression is the Chern counterpart of the torus class, and it has the same two
 degenerate cases:
 
-* at the constant loop at `x`, a loop of free loops all starting at `x` sweeps out a sphere based
-  at `x` (`GenLoop.freeLoopTorus`), and its Chern transgression is the clutching number of `E` on
-  that sphere (`TauCeti.freeLoopClutchingNumberHom_ofMul_mk_eq_clutchingNumber`), as its torus
-  class is the Hurewicz class of the sphere
-  (`TauCeti.cubicalFreeLoopTorusClassHom_eq_cubicalHurewicz`);
-* a loop of constant loops sweeps out a torus that does not depend on the circle coordinate, and
-  its Chern transgression vanishes
-  (`TauCeti.freeLoopClutchingNumberHom_ofMul_mk_eq_zero_of_forall_const`): a frame along the
-  circle of points it runs through, twisted by a path of automorphisms to close up, is a frame over
-  the square that agrees across its vertical edges.
+* at the constant loop at $`x`, a loop of free loops all starting at $`x` sweeps out a sphere based
+  at $`x` ({name}`GenLoop.freeLoopTorus`), and its Chern transgression is the clutching number of
+  $`E` on that sphere ({forward}`TauCeti.freeLoopClutchingNumberHom_ofMul_mk_eq_clutchingNumber`),
+  as its torus class is the Hurewicz class of the sphere
+  ({name}`TauCeti.cubicalFreeLoopTorusClassHom_eq_cubicalHurewicz`);
+* a loop of constant loops sweeps out a torus that does not depend on the circle coordinate, and its
+  Chern transgression vanishes
+  ({forward}`TauCeti.freeLoopClutchingNumberHom_ofMul_mk_eq_zero_of_forall_const`): a frame along
+  the circle of points it runs through, twisted by a path of automorphisms to close up, is a frame
+  over the square that agrees across its vertical edges.
 
 In the Floer theory of a symplectomorphism, a loop of seamed paths sweeps out a torus in the
 mapping torus, and the Chern transgression of the vertical tangent bundle on these tori is, with
@@ -48,20 +52,21 @@ the area transgression, one of the two periods of loops of seamed paths.
 
 ## Main definitions
 
-* `TauCeti.freeLoopClutchingNumberHom F E γ`: the Chern transgression `π₁(𝓛X, γ) → ℤ` of `E`.
+* {forward}`TauCeti.freeLoopClutchingNumberHom` applied to $`F`, $`E` and $`\gamma` (F, E, γ): the
+  Chern transgression $`\pi_1(\mathcal{L}X, \gamma) \to \mathbb{Z}` of $`E`.
 
 ## Main results
 
-* `TauCeti.freeLoopClutchingNumberHom_ofMul_mk`: the Chern transgression of a loop of free loops
-  is the torus clutching number of the torus it sweeps out.
-* `TauCeti.freeLoopClutchingNumberHom_ofMul_mk_eq_clutchingNumber`: on loops of based loops it is
-  the clutching number of the sphere they sweep out.
-* `TauCeti.freeLoopClutchingNumberHom_ofMul_mk_eq_zero_of_forall_const`: it vanishes on loops of
-  constant loops.
+* {forward}`TauCeti.freeLoopClutchingNumberHom_ofMul_mk`: the Chern transgression of a loop of free
+  loops is the torus clutching number of the torus it sweeps out.
+* {forward}`TauCeti.freeLoopClutchingNumberHom_ofMul_mk_eq_clutchingNumber`: on loops of based loops
+  it is the clutching number of the sphere they sweep out.
+* {forward}`TauCeti.freeLoopClutchingNumberHom_ofMul_mk_eq_zero_of_forall_const`: it vanishes on
+  loops of constant loops.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a closed surface by clutching).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.2 (the first Chern class on tori swept
@@ -83,7 +88,7 @@ variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [No
   [VectorBundle ℂ F E] [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℂ (E x)]
 
 variable (F E) in
-/-- **Homotopy invariance.** Homotopic loops of free loops sweep out tori with the same torus
+/-- *Homotopy invariance.* Homotopic loops of free loops sweep out tori with the same torus
 clutching number. -/
 private theorem torusClutchingNumber_freeLoopTorusCube_eq_of_homotopic {γ : C(Circle, X)}
     {Λ Λ' : Ω^ (Fin 1) C(Circle, X) γ} (h : GenLoop.Homotopic Λ Λ') :
@@ -112,9 +117,9 @@ private theorem torusClutchingNumber_freeLoopTorusCube_eq_of_homotopic {γ : C(C
     GenLoop.boundary Λ (fun _ ↦ 0) ⟨0, Or.inl rfl⟩]
 
 variable (F E) in
-/-- **Additivity.** The torus swept out by the concatenation `GenLoop.transAt 0 Λ' Λ` of two loops
-of free loops at `γ`, `Λ'` followed by `Λ`, has torus clutching number the sum of those of the tori
-swept out by `Λ'` and by `Λ`. -/
+/-- *Additivity.* The torus swept out by the concatenation {lean}`GenLoop.transAt 0 Λ' Λ` of two
+loops of free loops at {lean}`γ`, {lean}`Λ'` followed by {lean}`Λ`, has torus clutching number the
+sum of those of the tori swept out by {lean}`Λ'` and by {lean}`Λ`. -/
 private theorem torusClutchingNumber_freeLoopTorusCube_transAt {γ : C(Circle, X)}
     (Λ Λ' : Ω^ (Fin 1) C(Circle, X) γ) :
     torusClutchingNumber F E
@@ -148,9 +153,10 @@ private theorem torusClutchingNumber_freeLoopTorusCube_transAt {γ : C(Circle, X
         GenLoop.boundary Λ (fun _ ↦ 0) ⟨0, Or.inl rfl⟩]
 
 variable (F E) in
-/-- **The Chern transgression of loops of free loops**: the homomorphism `π₁(𝓛X, γ) → ℤ` sending a
-loop `Λ` of free loops at `γ` to the first Chern number of `E` on the torus
-`(s, t) ↦ Λ t (exp (2πis))` that it sweeps out, its torus clutching number. -/
+/-- *The Chern transgression of loops of free loops*: the homomorphism
+$`\pi_1(\mathcal{L}X, \gamma) \to \mathbb{Z}` sending a loop $`\Lambda` of free loops at {lean}`γ`
+to the first Chern number of {lean}`E` on the torus $`(s, t) \mapsto \Lambda(t)(\exp(2\pi i s))`
+that it sweeps out, its torus clutching number. -/
 def freeLoopClutchingNumberHom (γ : C(Circle, X)) :
     Additive (HomotopyGroup (Fin 1) C(Circle, X) γ) →+ ℤ :=
   AddMonoidHom.mk' (fun a ↦ Quotient.liftOn (Additive.toMul a : HomotopyGroup (Fin 1) _ γ)
@@ -172,10 +178,10 @@ theorem freeLoopClutchingNumberHom_ofMul_mk {γ : C(Circle, X)} (Λ : Ω^ (Fin 1
       torusClutchingNumber F E (freeLoopTorusCube (Λ : SingularCube C(Circle, X) 1)) :=
   (rfl)
 
-/-- **The Chern transgression of a loop of based loops is a clutching number of a sphere.** For a
-loop `Λ` of free loops at the constant loop at `x` whose loops all start at `x`, the Chern
-transgression of `Λ` is the clutching number of `E` on the sphere it sweeps out, read as an element
-of `π₂(X, x)`. -/
+/-- *The Chern transgression of a loop of based loops is a clutching number of a sphere.* For a loop
+{lean}`Λ` of free loops at the constant loop at {lean}`x` whose loops all start at {lean}`x`, the
+Chern transgression of {lean}`Λ` is the clutching number of {lean}`E` on the sphere it sweeps out,
+read as an element of $`\pi_2(X, x)`. -/
 theorem freeLoopClutchingNumberHom_ofMul_mk_eq_clutchingNumber {x : X}
     (Λ : Ω^ (Fin 1) C(Circle, X) (ContinuousMap.const Circle x)) (hΛ : ∀ t, Λ t 1 = x) :
     freeLoopClutchingNumberHom F E _ (Additive.ofMul ⟦Λ⟧) =
@@ -187,9 +193,9 @@ theorem freeLoopClutchingNumberHom_ofMul_mk_eq_clutchingNumber {x : X}
   rw [freeLoopClutchingNumberHom_ofMul_mk, ← h]
   exact torusClutchingNumber_eq_clutchingNumber (GenLoop.freeLoopTorus Λ hΛ)
 
-/-- **The Chern transgression of a loop of constant loops vanishes**: the torus swept out by a
+/-- *The Chern transgression of a loop of constant loops vanishes*: the torus swept out by a
 loop of constant loops does not depend on the circle coordinate, and its torus clutching number is
-`0`. -/
+$`0`. -/
 theorem freeLoopClutchingNumberHom_ofMul_mk_eq_zero_of_forall_const {γ : C(Circle, X)}
     (Λ : Ω^ (Fin 1) C(Circle, X) γ) (hΛ : ∀ t z, Λ t z = Λ t 1) :
     freeLoopClutchingNumberHom F E γ (Additive.ofMul ⟦Λ⟧) = 0 := by

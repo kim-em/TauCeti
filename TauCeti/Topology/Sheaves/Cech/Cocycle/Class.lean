@@ -10,52 +10,55 @@ public import TauCeti.Topology.Sheaves.Cech.Cofinal
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.WithAlgebraicStructures
 import TauCeti.Algebra.Category.ModuleCat.FilteredColimits
 import TauCeti.Topology.Sets.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes of degree one Čech cocycles in the Čech cohomology of a space
 
-Let `P` be a presheaf of modules on a topological space `X`. A one-cocycle `c` of `P` for an open
-cover `U` of `X` has a class in the degree one cohomology `H¹(U, P)` of the Čech complex of the
-cover (`TauCeti.Topology.CechOne.toHomology`), and through the structure map
-`TauCeti.Topology.toCechCohomology` a class in the Čech cohomology `H¹(X, P)`, the colimit of the
-`H¹(U, P)` over all open covers. This file describes when that class vanishes.
+Let $`P` be a presheaf of modules on a topological space $`X`. A one-cocycle $`c` of $`P` for an
+open cover $`U` of $`X` has a class in the degree one cohomology $`H^1(U, P)` of the Čech complex of
+the cover ({name}`TauCeti.Topology.CechOne.toHomology`), and through the structure map
+{name}`TauCeti.Topology.toCechCohomology` a class in the Čech cohomology $`H^1(X, P)`, the colimit
+of the $`H^1(U, P)` over all open covers. This file describes when that class vanishes.
 
-* The colimit is filtered, so if the class of `c` in `H¹(X, P)` vanishes, then the restriction of
-  `c` to some point-neighbourhood refinement of `U` is a coboundary
-  (`TauCeti.Topology.CechOne.exists_d₀₁_eq_cochainsMap₁_of_toCechCohomology_eq_zero`).
-* For a sheaf `F`, a cocycle which becomes a coboundary on a refinement is already a coboundary
-  (`TauCeti.Topology.CechOne.exists_d₀₁_eq_of_d₀₁_eq_cochainsMap₁`). Hence the map
-  `H¹(U, F) → H¹(X, F)` is injective for every open cover `U`: the class of `c` in `H¹(X, F)`
-  vanishes exactly when `c` is a coboundary for `U`
-  (`TauCeti.Topology.CechOne.toCechCohomology_toHomology_eq_zero_iff`).
-* Conversely, every element of `H¹(X, P)` is the class of a cocycle for some point-neighbourhood
-  cover (`TauCeti.Topology.CechOne.exists_toCechCohomology_toHomology_eq`).
+* The colimit is filtered, so if the class of $`c` in $`H^1(X, P)` vanishes, then the restriction of
+  $`c` to some point-neighbourhood refinement of $`U` is a coboundary
+  ({forward}`TauCeti.Topology.CechOne.exists_d₀₁_eq_cochainsMap₁_of_toCechCohomology_eq_zero`).
+* For a sheaf $`F`, a cocycle which becomes a coboundary on a refinement is already a coboundary
+  ({name}`TauCeti.Topology.CechOne.exists_d₀₁_eq_of_d₀₁_eq_cochainsMap₁`). Hence the map
+  $`H^1(U, F) \to H^1(X, F)` is injective for every open cover $`U`: the class of $`c` in
+  $`H^1(X, F)` vanishes exactly when $`c` is a coboundary for $`U`
+  ({forward}`TauCeti.Topology.CechOne.toCechCohomology_toHomology_eq_zero_iff`).
+* Conversely, every element of $`H^1(X, P)` is the class of a cocycle for some point-neighbourhood
+  cover ({forward}`TauCeti.Topology.CechOne.exists_toCechCohomology_toHomology_eq`).
 
 So for a sheaf, a cocycle on any cover which is not a coboundary there stays nonzero in the
-cover-independent Čech cohomology, and the vanishing of a class in `H¹(X, F)` can be tested on any
+cover-independent Čech cohomology, and the vanishing of a class in $`H^1(X, F)` can be tested on any
 single cover carrying a representative.
 
-Cocycles on two different covers `U` and `V` are compared on their common refinement by the
-pairwise intersections `U i ⊓ V k`: if their restrictions there have the same class, then they
-have the same class in `H¹(X, P)`
-(`TauCeti.Topology.CechOne.toCechCohomology_toHomology_eq_of_toHomology_inf_eq`).
+Cocycles on two different covers $`U` and $`V` are compared on their common refinement by the
+pairwise intersections $`U i \sqcap V k`: if their restrictions there have the same class, then they
+have the same class in $`H^1(X, P)`
+({forward}`TauCeti.Topology.CechOne.toCechCohomology_toHomology_eq_of_toHomology_inf_eq`).
 
 ## Main results
 
-* `TauCeti.Topology.CechOne.exists_d₀₁_eq_cochainsMap₁_of_toCechCohomology_eq_zero`: a cocycle
-  whose class in the Čech cohomology of `X` vanishes is a coboundary on some refinement.
-* `TauCeti.Topology.CechOne.toCechCohomology_toHomology_eq_zero_iff`: for a sheaf, the class of a
-  cocycle in the Čech cohomology of `X` vanishes exactly when it is a coboundary.
-* `TauCeti.Topology.CechOne.exists_toCechCohomology_toHomology_eq`: every class in the Čech
-  cohomology of `X` is the class of a cocycle on a point-neighbourhood cover.
-* `TauCeti.Topology.CechOne.toCechCohomology_toHomology_eq_of_toHomology_inf_eq`: cocycles on two
-  covers whose restrictions to the pairwise intersections have the same class there have the same
-  class in the Čech cohomology of `X`.
+* {forward}`TauCeti.Topology.CechOne.exists_d₀₁_eq_cochainsMap₁_of_toCechCohomology_eq_zero`: a
+  cocycle whose class in the Čech cohomology of $`X` vanishes is a coboundary on some refinement.
+* {forward}`TauCeti.Topology.CechOne.toCechCohomology_toHomology_eq_zero_iff`: for a sheaf, the
+  class of a cocycle in the Čech cohomology of $`X` vanishes exactly when it is a coboundary.
+* {forward}`TauCeti.Topology.CechOne.exists_toCechCohomology_toHomology_eq`: every class in the Čech
+  cohomology of $`X` is the class of a cocycle on a point-neighbourhood cover.
+* {forward}`TauCeti.Topology.CechOne.toCechCohomology_toHomology_eq_of_toHomology_inf_eq`: cocycles
+  on two covers whose restrictions to the pairwise intersections have the same class there have the
+  same class in the Čech cohomology of $`X`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §12, Lemma 12.4 and the remark after Definition 12.5 (the maps `H¹(U, F) → H¹(X, F)` are
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §12, Lemma 12.4 and the remark after Definition 12.5 (the maps $`H^1(U, F) \to H^1(X, F)` are
   injective).
 -/
 
@@ -71,10 +74,10 @@ namespace TauCeti.Topology.CechOne
 
 variable {X : TopCat.{u}} {R : Type r} [Ring R]
 
-/-- **A cocycle whose Čech class vanishes is a coboundary on a refinement.** If the class of a
-one-cocycle `c` of a presheaf of modules `P` for an open cover `U` of `X` vanishes in the degree
-one Čech cohomology of `X`, then the restriction of `c` along some point-neighbourhood refinement
-`φ` of `U` is the coboundary of a zero-cochain. -/
+/-- *A cocycle whose Čech class vanishes is a coboundary on a refinement.* If the class of a
+one-cocycle {lean}`c` of a presheaf of modules {lean}`P` for an open cover {lean}`U` of {lean}`X`
+vanishes in the degree one Čech cohomology of {lean}`X`, then the restriction of {lean}`c` along
+some point-neighbourhood refinement $`\varphi` of {lean}`U` is the coboundary of a zero-cochain. -/
 theorem exists_d₀₁_eq_cochainsMap₁_of_toCechCohomology_eq_zero
     {P : (Opens X)ᵒᵖ ⥤ ModuleCat.{max u v} R} {ι : Type u} {U : ι → Opens X}
     (hU : IsOpenCover U) {c : cocycles₁ P U}
@@ -105,10 +108,11 @@ theorem exists_d₀₁_eq_cochainsMap₁_of_toCechCohomology_eq_zero
   rw [hb, cocyclesMap₁_apply_coe, cocyclesMap₁_apply_coe, cochainsMap₁_comp,
     LinearMap.comp_apply]
 
-/-- **For a sheaf, the Čech class of a cocycle vanishes exactly when it is a coboundary.** Let `F`
-be a sheaf of modules on `X` and `c` a one-cocycle of `F` for an open cover `U` of `X`. Its class
-in the degree one Čech cohomology of `X` vanishes if and only if `c` is the coboundary of a
-zero-cochain for `U`: the map `H¹(U, F) → H¹(X, F)` is injective. -/
+/-- *For a sheaf, the Čech class of a cocycle vanishes exactly when it is a coboundary.* Let
+{lean}`F` be a sheaf of modules on {lean}`X` and {lean}`c` a one-cocycle of {lean}`F` for an open
+cover {lean}`U` of {lean}`X`. Its class in the degree one Čech cohomology of {lean}`X` vanishes if
+and only if {lean}`c` is the coboundary of a zero-cochain for {lean}`U`: the map
+$`H^1(U, F) \to H^1(X, F)` is injective. -/
 theorem toCechCohomology_toHomology_eq_zero_iff (F : TopCat.Sheaf (ModuleCat.{max u v} R) X)
     {ι : Type u} {U : ι → Opens X} (hU : IsOpenCover U) (c : cocycles₁ F.obj U) :
     (toCechCohomology (ModuleCat.{max u v} R) 1 U hU).app F.obj (toHomology F.obj U c) = 0 ↔
@@ -118,9 +122,9 @@ theorem toCechCohomology_toHomology_eq_zero_iff (F : TopCat.Sheaf (ModuleCat.{ma
     exact exists_d₀₁_eq_of_d₀₁_eq_cochainsMap₁ F V.isOpenCover φ c.property hb
   · rw [(toHomology_eq_zero_iff _ _ _).2 h, map_zero]
 
-/-- **Every degree one Čech class is the class of a cocycle.** Every element of the degree one Čech
-cohomology of a presheaf of modules `P` on `X` is the class of a one-cocycle of `P` for some
-point-neighbourhood cover of `X`. -/
+/-- *Every degree one Čech class is the class of a cocycle.* Every element of the degree one Čech
+cohomology of a presheaf of modules {lean}`P` on {lean}`X` is the class of a one-cocycle of
+{lean}`P` for some point-neighbourhood cover of {lean}`X`. -/
 theorem exists_toCechCohomology_toHomology_eq {P : (Opens X)ᵒᵖ ⥤ ModuleCat.{max u v} R}
     (x : (cechCohomology X (ModuleCat.{max u v} R) 1).obj P) :
     ∃ (V : PointOpenCover X) (c : cocycles₁ P V.opens),
@@ -136,10 +140,11 @@ theorem exists_toCechCohomology_toHomology_eq {P : (Opens X)ᵒᵖ ⥤ ModuleCat
   rw [toCechCohomology_opens, cechCohomologyι_app]
   exact ha
 
-/-- **Comparing cocycles on two covers.** Let `c` and `c'` be one-cocycles of a presheaf of modules
-`P` for open covers `U` and `V` of `X`. If their restrictions to the cover by the pairwise
-intersections `U i ⊓ V k` have the same class in its Čech cohomology, then `c` and `c'` have the
-same class in the degree one Čech cohomology of `X`. -/
+/-- *Comparing cocycles on two covers.* Let {lean}`c` and {lean}`c'` be one-cocycles of a presheaf
+of modules {lean}`P` for open covers {lean}`U` and {lean}`V` of {lean}`X`. If their restrictions to
+the cover by the pairwise intersections $`U i \sqcap V k` have the same class in its Čech
+cohomology, then {lean}`c` and {lean}`c'` have the same class in the degree one Čech cohomology of
+{lean}`X`. -/
 theorem toCechCohomology_toHomology_eq_of_toHomology_inf_eq
     {P : (Opens X)ᵒᵖ ⥤ ModuleCat.{max u v} R} {ι κ : Type u} {U : ι → Opens X}
     {V : κ → Opens X} (hU : IsOpenCover U) (hV : IsOpenCover V) {c : cocycles₁ P U}

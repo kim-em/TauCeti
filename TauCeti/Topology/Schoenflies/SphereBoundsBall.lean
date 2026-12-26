@@ -11,63 +11,72 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import TauCeti.AlgebraicTopology.Disk
 import TauCeti.AlgebraicTopology.Sphere.Contractible
 import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alexander's theorem and 3-manifold irreducibility instances
 
-Every closed locally flat 2-sphere in the 3-sphere `S³` separates `S³` into two connected
-components and bounds an embedded closed 3-ball on **each** side; in particular `S³` satisfies the
-tame irreducibility predicate `TauCeti.IsSphereBoundsBall`. Likewise, every closed locally flat
-2-sphere in a 3-dimensional real normed space `E` bounds its filled hull as an embedded closed
+Every closed locally flat 2-sphere in the 3-sphere $`S^3` separates $`S^3` into two connected
+components and bounds an embedded closed 3-ball on *each* side; in particular $`S^3` satisfies the
+tame irreducibility predicate {name}`TauCeti.IsSphereBoundsBall`. Likewise, every closed locally
+flat 2-sphere in a 3-dimensional real normed space $`E` bounds its filled hull as an embedded closed
 3-ball.
 
-Because a local bicollar of `TopCat.sphere n` into a real normed space `E` or unit sphere `S(F)`
-forces `FiniteDimensional` and `finrank ℝ E = n + 1` (resp. `finrank ℝ F = n + 2`) by
-`TauCeti.IsLocallyBicollared.finrank_eq_of_topCatSphere` and
-`TauCeti.IsLocallyBicollared.finrank_eq_of_topCatSphere_sphere`
-(`TauCeti.Geometry.Manifold.LocallyFlat.Brown`), the closed-disk extension theorems and
-`TauCeti.IsSphereBoundsBall` hold without any auxiliary dimension hypotheses on `E` or `F`: for
-`finrank ℝ F = 4` (`S(F) ≅ S³`, non-vacuously witnessed by
-`TauCeti.isLocallyFlat_equatorInclusion`) this is **Alexander's theorem**, while for
-`finrank ℝ F ≠ 4` no locally flat `(ℝ², ℝ)`-embedding of `S²` into `S(F)` exists.
+Because a local bicollar of {forward_lean}`TopCat.sphere n` into a real normed space $`E` or unit
+sphere $`S(F)` forces {name}`FiniteDimensional` and $`\operatorname{finrank}(\mathbb{R}, E) = n + 1`
+(resp. $`\operatorname{finrank}(\mathbb{R}, F) = n + 2`) by
+{name}`TauCeti.IsLocallyBicollared.finrank_eq_of_topCatSphere` and
+{name}`TauCeti.IsLocallyBicollared.finrank_eq_of_topCatSphere_sphere`
+({module}`TauCeti.Geometry.Manifold.LocallyFlat.Brown`), the closed-disk extension theorems and
+{name}`TauCeti.IsSphereBoundsBall` hold without any auxiliary dimension hypotheses on $`E` or $`F`:
+for $`\operatorname{finrank}(\mathbb{R}, F) = 4` ($`S(F) \cong S^3`, non-vacuously witnessed by
+{name}`TauCeti.isLocallyFlat_equatorInclusion`) this is *Alexander's theorem*, while for
+$`\operatorname{finrank}(\mathbb{R}, F) \ne 4` no locally flat
+$`(\mathbb{R}^2, \mathbb{R})`-embedding of $`S^2` into $`S(F)` exists.
 
 Historically, J. W. Alexander proved the piecewise-linear 3-sphere theorem in 1924, while his
 horned sphere showed that local flatness cannot be dropped in the topological category; M. Brown's
 bicollaring and generalized Schoenflies theorems yield the locally flat topological form in every
 dimension.
 
-As a contrasting reducibility witness, a product `X × S²` of any nonempty 1-manifold `X` (such as
-`Circle × S²` or `ℝ × S²`) does **not** satisfy `TauCeti.IsSphereBoundsBall`: a fiber `{x₀} × S²`
-is a closed locally flat 2-sphere (bicollared by
-`TauCeti.isBicollared_prodMkRight_of_finrank_eq_one` in
-`TauCeti.Geometry.Manifold.LocallyFlat.Bicollar`) whose extension across `𝔻³` would contract `S²`
-via second-factor projection.
+As a contrasting reducibility witness, a product $`X \times S^2` of any nonempty 1-manifold $`X`
+(such as $`\operatorname{Circle} \times S^2` or $`\mathbb{R} \times S^2`) does *not* satisfy
+{name}`TauCeti.IsSphereBoundsBall`: a fiber $`\{x_0\} \times S^2` is a closed locally flat 2-sphere
+(bicollared by {name}`TauCeti.isBicollared_prodMkRight_of_finrank_eq_one` in
+{module}`TauCeti.Geometry.Manifold.LocallyFlat.Bicollar`) whose extension across $`\mathbb{D}^3`
+would contract $`S^2` via second-factor projection.
 
 ## Main results
 
-* `TauCeti.IsLocallyFlat.exists_isClosedEmbedding_disk_sphere`: a locally flat `n`-sphere
-  `TopCat.sphere n → S(F)` extends across `TopCat.disk (n + 1)` to a closed embedding onto the
-  closure of either complementary component.
-* `TauCeti.isSphereBoundsBall_sphere` and `TauCeti.isSphereBoundsBall_topCatSphere`:
-  **Alexander's theorem** — `S(F)` (in particular `S³`) and `TopCat.sphere n` (in particular
-  `TopCat.sphere 3`) satisfy `TauCeti.IsSphereBoundsBall`.
-* `TauCeti.IsLocallyFlat.exists_isClosedEmbedding_disk_filledHull` and
-  `TauCeti.isSphereBoundsBall_normedSpace`: closed-disk filling of `filledHull` and
-  `TauCeti.IsSphereBoundsBall` for real normed spaces (in particular `ℝ³`).
-* `TauCeti.not_isSphereBoundsBall_prod_sphere`,
-  `TauCeti.not_isSphereBoundsBall_circle_prod_sphere`, and
-  `TauCeti.not_isSphereBoundsBall_real_prod_sphere`: `X × S²` fails `TauCeti.IsSphereBoundsBall`
-  for every nonempty 1-manifold `X` (in particular `S¹ × S²` and `ℝ × S²`).
+* {forward}`TauCeti.IsLocallyFlat.exists_isClosedEmbedding_disk_sphere`: a locally flat $`n`-sphere
+  {forward_lean}`TopCat.sphere n` $`\to S(F)` extends across
+  {forward_lean}`TopCat.disk (n + 1)` to a closed embedding
+  onto the closure of either complementary component.
+* {forward}`TauCeti.isSphereBoundsBall_sphere` and
+  {forward}`TauCeti.isSphereBoundsBall_topCatSphere`: *Alexander's theorem* — $`S(F)` (in particular
+  $`S^3`) and {forward_lean}`TopCat.sphere n` (in particular {lean}`TopCat.sphere 3`) satisfy
+  {name}`TauCeti.IsSphereBoundsBall`.
+* {forward}`TauCeti.IsLocallyFlat.exists_isClosedEmbedding_disk_filledHull` and
+  {forward}`TauCeti.isSphereBoundsBall_normedSpace`: closed-disk filling of
+  {name (full := TauCeti.filledHull)}`filledHull` and {name}`TauCeti.IsSphereBoundsBall` for real
+  normed spaces (in particular $`\mathbb{R}^3`).
+* {forward}`TauCeti.not_isSphereBoundsBall_prod_sphere`,
+  {forward}`TauCeti.not_isSphereBoundsBall_circle_prod_sphere`, and
+  {forward}`TauCeti.not_isSphereBoundsBall_real_prod_sphere`: $`X \times S^2` fails
+  {name}`TauCeti.IsSphereBoundsBall` for every nonempty 1-manifold $`X` (in particular
+  $`S^1 \times S^2` and $`\mathbb{R} \times S^2`).
 
 ## References
 
-* J. W. Alexander, *On the subdivision of 3-space by a polyhedron*, Proc. Nat. Acad. Sci. U.S.A.
+* J. W. Alexander, _On the subdivision of 3-space by a polyhedron_, Proc. Nat. Acad. Sci. U.S.A.
   10 (1924), 6–8.
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76.
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341.
-* A. Hatcher, *Notes on Basic 3-Manifold Topology*, Theorem 1.1.
+* A. Hatcher, _Notes on Basic 3-Manifold Topology_, Theorem 1.1.
 -/
 
 public section
@@ -78,12 +87,13 @@ namespace TauCeti
 
 universe u v
 
-/-! ### Disk extensions and Alexander's theorem on `S³` -/
+/-! ### Disk extensions and Alexander's theorem on $`S^3` -/
 
-/-- **Two-sided closed-disk extension for locally flat spheres in `S(F)`.** Let `F` be a real
-normed space and let `f : C((TopCat.sphere n : TopCat.{u}), sphere (0 : F) 1)` be locally flat. For
-every exterior point `y ∉ range f`, `f` extends across `TopCat.disk (n + 1)` to a closed embedding
-whose image is `closure (connectedComponentIn (range f)ᶜ y)`. -/
+/-- *Two-sided closed-disk extension for locally flat spheres in $`S(F)`.* Let {lean}`F` be a real
+normed space and let {lean}`f : C((TopCat.sphere n : TopCat.{u}), sphere (0 : F) 1)` be locally
+flat. For every exterior point {lean}`y ∉ range f`, {lean}`f` extends across
+{lean}`TopCat.disk (n + 1)` to a closed embedding whose image is
+{lean}`closure (connectedComponentIn (range f)ᶜ y)`. -/
 theorem IsLocallyFlat.exists_isClosedEmbedding_disk_sphere
     {F : Type v} {H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
     {n : ℕ} {f : C((TopCat.sphere n : TopCat.{u}), sphere (0 : F) 1)} (hf : IsLocallyFlat H ℝ f)
@@ -111,11 +121,12 @@ theorem IsLocallyFlat.exists_isClosedEmbedding_disk_sphere
     exact congrArg f (eS.symm_apply_apply s)
   · rw [ContinuousMap.coe_mk, eD.surjective.range_comp, hg₀_range, hrange]
 
-/-- **Alexander's theorem:** for any real normed space `F`, the unit sphere `sphere (0 : F) 1`
-satisfies `TauCeti.IsSphereBoundsBall`. When `finrank ℝ F = 4` (`S(F) ≅ S³`, witnessed
-non-vacuously by `TauCeti.isLocallyFlat_equatorInclusion`), every closed locally flat embedded
-2-sphere bounds an embedded 3-ball on each side; when `finrank ℝ F ≠ 4`, no locally flat
-`(ℝ², ℝ)`-embedding of `S²` into `S(F)` exists. -/
+/-- *Alexander's theorem:* for any real normed space {lean}`F`, the unit sphere
+{lean}`sphere (0 : F) 1` satisfies {name}`TauCeti.IsSphereBoundsBall`. When {lean}`finrank ℝ F = 4`
+($`S(F) \cong S^3`, witnessed non-vacuously by {name}`TauCeti.isLocallyFlat_equatorInclusion`),
+every closed locally flat embedded 2-sphere bounds an embedded 3-ball on each side; when
+{lean}`finrank ℝ F ≠ 4`, no locally flat $`(\mathbb{R}^2, \mathbb{R})`-embedding of $`S^2` into
+$`S(F)` exists. -/
 theorem isSphereBoundsBall_sphere (F : Type u) [NormedAddCommGroup F] [NormedSpace ℝ F] :
     IsSphereBoundsBall (sphere (0 : F) 1) := by
   rw [isSphereBoundsBall_iff]
@@ -141,18 +152,18 @@ theorem isSphereBoundsBall_sphere (F : Type u) [NormedAddCommGroup F] [NormedSpa
   obtain ⟨g, hg_emb, hg_bdry, -⟩ := hf_flat.exists_isClosedEmbedding_disk_sphere hy
   exact ⟨g, hg_emb, hg_bdry⟩
 
-/-- **Alexander's theorem (`TopCat.sphere` form):** Mathlib's universe-polymorphic `n`-sphere
-`TopCat.sphere n` (in particular the 3-sphere `TopCat.sphere 3`) satisfies
-`TauCeti.IsSphereBoundsBall`. -/
+/-- *Alexander's theorem ({name}`TopCat.sphere` form):* Mathlib's universe-polymorphic
+{lean}`n`-sphere {lean}`TopCat.sphere n` (in particular the 3-sphere {lean}`TopCat.sphere 3`)
+satisfies {name}`TauCeti.IsSphereBoundsBall`. -/
 theorem isSphereBoundsBall_topCatSphere (n : ℕ) :
     IsSphereBoundsBall (TopCat.sphere.{u} n) :=
   Homeomorph.ulift.symm.isSphereBoundsBall (isSphereBoundsBall_sphere _)
 
 /-! ### Disk extensions and irreducibility of real normed spaces -/
 
-/-- **Closed-disk extension in real normed spaces.** Every locally flat `n`-sphere
-`f : C((TopCat.sphere n : TopCat.{u}), E)` in a real normed space `E` extends across
-`TopCat.disk (n + 1)` to a closed embedding whose image is `filledHull (range f)`. -/
+/-- *Closed-disk extension in real normed spaces.* Every locally flat {lean}`n`-sphere
+{lean}`f : C((TopCat.sphere n : TopCat.{u}), E)` in a real normed space {lean}`E` extends across
+{lean}`TopCat.disk (n + 1)` to a closed embedding whose image is {lean}`filledHull (range f)`. -/
 theorem IsLocallyFlat.exists_isClosedEmbedding_disk_filledHull
     {E : Type v} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {n : ℕ} {f : C((TopCat.sphere n : TopCat.{u}), E)} (hf : IsLocallyFlat H ℝ f) :
@@ -186,9 +197,10 @@ theorem IsLocallyFlat.exists_isClosedEmbedding_disk_filledHull
     exact congrArg f (eS.symm_apply_apply s)
   · rw [ContinuousMap.coe_mk, eD.surjective.range_comp, hg₀_range, hrange]
 
-/-- **Every real normed space satisfies `TauCeti.IsSphereBoundsBall`.** When `finrank ℝ E = 3`
-(`E ≅ ℝ³`), every closed locally flat embedded 2-sphere bounds `filledHull (range f)` as an embedded
-3-ball; when `finrank ℝ E ≠ 3`, no locally flat `(ℝ², ℝ)`-embedding of `S²` into `E` exists. -/
+/-- *Every real normed space satisfies {name}`TauCeti.IsSphereBoundsBall`.* When
+{lean}`finrank ℝ E = 3` ($`E \cong \mathbb{R}^3`), every closed locally flat embedded 2-sphere
+bounds {lean}`filledHull (range f)` as an embedded 3-ball; when {lean}`finrank ℝ E ≠ 3`, no locally
+flat $`(\mathbb{R}^2, \mathbb{R})`-embedding of $`S^2` into {lean}`E` exists. -/
 theorem isSphereBoundsBall_normedSpace (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] :
     IsSphereBoundsBall E := by
   rw [isSphereBoundsBall_iff]
@@ -196,12 +208,13 @@ theorem isSphereBoundsBall_normedSpace (E : Type u) [NormedAddCommGroup E] [Norm
   obtain ⟨g, hg_emb, hg_bdry, -⟩ := hf_flat.exists_isClosedEmbedding_disk_filledHull
   exact ⟨g, hg_emb, hg_bdry⟩
 
-/-! ### Reducibility of `X × S²` (`S¹ × S²` and `ℝ × S²`) -/
+/-! ### Reducibility of $`X \times S^2` ($`S^1 \times S^2` and $`\mathbb{R} \times S^2`) -/
 
-/-- **Products of nonempty 1-manifolds with 2-spheres are reducible.** For any nonempty space `X`
-charted on a 1-dimensional real normed space `H` and any 3-dimensional real normed space `E`,
-`X × sphere (0 : E) 1` does not satisfy `TauCeti.IsSphereBoundsBall`: a fiber `{x₀} × S(E)` is a
-closed locally flat 2-sphere that cannot bound a 3-ball because `S(E)` is not contractible. -/
+/-- *Products of nonempty 1-manifolds with 2-spheres are reducible.* For any nonempty space
+{lean}`X` charted on a 1-dimensional real normed space {lean}`H` and any 3-dimensional real normed
+space {lean}`E`, {lean}`X × sphere (0 : E) 1` does not satisfy {name}`TauCeti.IsSphereBoundsBall`: a
+fiber $`\{x_0\} \times S(E)` is a closed locally flat 2-sphere that cannot bound a 3-ball because
+$`S(E)` is not contractible. -/
 theorem not_isSphereBoundsBall_prod_sphere {X E : Type u} {H : Type*}
     [TopologicalSpace X] [Nonempty X]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [ChartedSpace H X] (hH : finrank ℝ H = 1)
@@ -244,13 +257,13 @@ theorem not_isSphereBoundsBall_prod_sphere {X E : Type u} {H : Type*}
   have : ContractibleSpace S₀ := eU.symm.contractibleSpace
   exact not_contractibleSpace_sphere ‹ContractibleSpace S₀›
 
-/-- **`S¹ × S²` is reducible:** `Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1` does not satisfy
-`TauCeti.IsSphereBoundsBall`. -/
+/-- *$`S^1 \times S^2` is reducible:* {lean}`Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1` does
+not satisfy {name}`TauCeti.IsSphereBoundsBall`. -/
 theorem not_isSphereBoundsBall_circle_prod_sphere :
     ¬ IsSphereBoundsBall (Circle × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
   not_isSphereBoundsBall_prod_sphere (H := EuclideanSpace ℝ (Fin 1)) (by simp) (by simp)
 
-/-- **`ℝ × S²` does not satisfy `TauCeti.IsSphereBoundsBall`.** -/
+/-- *$`\mathbb{R} \times S^2` does not satisfy {name}`TauCeti.IsSphereBoundsBall`.* -/
 theorem not_isSphereBoundsBall_real_prod_sphere :
     ¬ IsSphereBoundsBall (ℝ × sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
   not_isSphereBoundsBall_prod_sphere (H := ℝ) (by simp) (by simp)

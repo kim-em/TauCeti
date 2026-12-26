@@ -10,69 +10,81 @@ public import TauCeti.Topology.VectorBundle.Complex.TorusClutching
 import TauCeti.Topology.UnitInterval.Basic
 import TauCeti.Topology.VectorBundle.Smul
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frames of complex line bundles from vanishing clutching numbers
 
-Let `E` be a complex vector bundle over a space `X` whose model fibre `F` is a complex line,
-`dim_ℂ F = 1`. Along a map `u : I² → X` of the square, a boundary frame `τ` of `E`, continuous on
-the boundary `∂I²`, extends to a frame continuous on the whole square exactly when its relative
-clutching number `TauCeti.relativeClutchingNumber u τ` is `0`
-(`TauCeti.relativeClutchingNumber_eq_zero_iff_of_finrank_eq_one`). One direction holds in every
-rank (`TauCeti.relativeClutchingNumber_eq_zero_of_continuous`). For a line the converse holds as
-well, because an automorphism of a complex line is multiplication by its determinant, and the
-group of nonzero complex numbers is detected by the degree of the normalized determinant.
+Let $`E` be a complex vector bundle over a space $`X` whose model fibre $`F` is a complex line,
+$`\dim_{\mathbb{C}} F = 1`. Along a map $`u : I^2 \to X` of the square, a boundary frame $`\tau` of
+$`E`, continuous on the boundary $`\partial I^2`, extends to a frame continuous on the whole square
+exactly when its relative clutching number, {name}`TauCeti.relativeClutchingNumber` of $`u` and
+$`\tau`, is $`0`
+({forward}`TauCeti.relativeClutchingNumber_eq_zero_iff_of_finrank_eq_one`). One direction holds
+in every rank ({name}`TauCeti.relativeClutchingNumber_eq_zero_of_continuous`). For a line the
+converse holds as well, because an automorphism of a complex line is multiplication by its
+determinant, and the group of nonzero complex numbers is detected by the degree of the normalized
+determinant.
 
-Explicitly, let `φ` be a frame continuous on the whole square. On `∂I²` the boundary frame is
-`τ = φ ∘ c` for the continuous nonvanishing function `c = det (φ⁻¹ ∘ τ)`, and the relative
-clutching number is the degree of `c / |c|` around `∂I²`. When this degree is `0`, `c / |c|`
-has a lift through `Circle.exp` continuous on the whole square
-(`TauCeti.exists_continuous_lift_of_squareBoundaryDegree_eq_zero`), and `log |c|` extends from
-`∂I²` by the Tietze extension theorem. Their exponentials give a continuous nonvanishing extension
-`a` of `c`, and `φ ∘ a` is the required frame.
+Explicitly, let $`\varphi` be a frame continuous on the whole square. On $`\partial I^2` the
+boundary frame is $`\tau = \varphi \circ c` for the continuous nonvanishing function
+$`c = \det (\varphi^{-1} \circ \tau)`, and the relative clutching number is the degree of $`c / |c|`
+around $`\partial I^2`. When this degree is $`0`, $`c / |c|` has a lift through {name}`Circle.exp`
+continuous on the whole square
+({name}`TauCeti.exists_continuous_lift_of_squareBoundaryDegree_eq_zero`), and $`\log |c|` extends
+from $`\partial I^2` by the Tietze extension theorem. Their exponentials give a continuous
+nonvanishing extension $`a` of $`c`, and $`\varphi \circ a` is the required frame.
 
-**Tori.** A map `u` of the square that agrees on opposite edges is a map of the torus, and its torus
-clutching number `TauCeti.torusClutchingNumber F E u` is the first Chern number of the pulled-back
-line on the torus. It is the relative clutching number of a torus frame, which takes the same values
-on opposite edges, so when it is `0` the torus frame extends to a frame over the whole square that
-still takes the same values on opposite edges: a nowhere vanishing continuous section of the line
-over the torus. So a complex line along a map of the torus has such a frame exactly when its
-torus clutching number is `0` (`TauCeti.torusClutchingNumber_eq_zero_iff_of_finrank_eq_one`): a
-complex line over the torus is trivial exactly when its first Chern number vanishes. This is how
-the normal line of an embedded square-zero torus in an almost complex four-manifold is framed, so
-that its normal Cauchy–Riemann operator can be written on the trivial line over the torus.
+*Tori.* A map $`u` of the square that agrees on opposite edges is a map of the torus, and its torus
+clutching number {name}`TauCeti.torusClutchingNumber` of $`F`, $`E` and $`u` is the first Chern
+number of the pulled-back line on the torus. It is the relative clutching number of a torus frame,
+which takes the same values on opposite edges, so when it is $`0` the torus frame extends to a frame
+over the whole square that still takes the same values on opposite edges: a nowhere vanishing
+continuous section of the line over the torus. So a complex line along a map of the torus has such a
+frame exactly when its torus clutching number is $`0`
+({forward}`TauCeti.torusClutchingNumber_eq_zero_iff_of_finrank_eq_one`): a complex line over the
+torus is trivial exactly when its first Chern number vanishes. This is how the normal line of an
+embedded square-zero torus in an almost complex four-manifold is framed, so that its normal
+Cauchy–Riemann operator can be written on the trivial line over the torus.
 
-**Lines over a torus.** If `X` itself is a torus glued from the square by `u`, that is, `u` is a
+*Lines over a torus.* If $`X` itself is a torus glued from the square by $`u`, that is, $`u` is a
 quotient map identifying exactly the points whose coordinates differ by integers (for instance
-`Module.Basis.cubeToQuotient` for a lattice torus `E ⧸ Λ`), such a frame descends to `X`: a complex
-line over the torus `X` with torus clutching number `0` has a continuous nowhere vanishing section
-(`TauCeti.exists_continuous_forall_ne_zero_of_torusClutchingNumber_eq_zero`). Conversely, a
-continuous nowhere vanishing section over any `X` frames the line along every map of the square, so
+{name (scope := "TauCeti.Algebra.Module.ZLattice.Quotient.Cube")}`Module.Basis.cubeToQuotient` for a
+lattice torus $`E / \Lambda`), such a frame descends to $`X`: a complex line over the torus $`X`
+with torus clutching number $`0` has a continuous nowhere vanishing section
+({forward}`TauCeti.exists_continuous_forall_ne_zero_of_torusClutchingNumber_eq_zero`). Conversely, a
+continuous nowhere vanishing section over any $`X` frames the line along every map of the square, so
 the torus clutching number vanishes along every map of the torus
-(`TauCeti.torusClutchingNumber_eq_zero_of_continuous_ne_zero`).
+({forward}`TauCeti.torusClutchingNumber_eq_zero_of_continuous_ne_zero`).
 
 ## Main results
 
-* `TauCeti.exists_continuous_frame_eqOn_of_relativeClutchingNumber_eq_zero`: a boundary frame of a
-  line bundle along the square with relative clutching number `0` extends to a continuous frame.
-* `TauCeti.relativeClutchingNumber_eq_zero_iff_of_finrank_eq_one`: the resulting characterization.
-* `TauCeti.exists_continuous_frame_of_torusClutchingNumber_eq_zero`: a line bundle along a map of
-  the torus with torus clutching number `0` has a continuous frame over the square taking the same
-  values on opposite edges.
-* `TauCeti.torusClutchingNumber_eq_zero_iff_of_finrank_eq_one`: the resulting characterization.
-* `TauCeti.exists_continuous_forall_ne_zero_of_torusClutchingNumber_eq_zero`: a line bundle over a
-  torus glued from the square, with torus clutching number `0`, has a continuous nowhere vanishing
-  section.
-* `TauCeti.torusClutchingNumber_eq_zero_of_continuous_ne_zero`: a line bundle with a continuous
-  nowhere vanishing section has torus clutching number `0` along every map of the square.
-* `TauCeti.torusClutchingNumber_eq_zero_iff_exists_continuous_forall_ne_zero`: the resulting
-  characterization over a torus glued from the square.
+* {forward}`TauCeti.exists_continuous_frame_eqOn_of_relativeClutchingNumber_eq_zero`: a boundary
+  frame of a line bundle along the square with relative clutching number $`0` extends to a
+  continuous frame.
+* {forward}`TauCeti.relativeClutchingNumber_eq_zero_iff_of_finrank_eq_one`: the resulting
+  characterization.
+* {forward}`TauCeti.exists_continuous_frame_of_torusClutchingNumber_eq_zero`: a line bundle along a
+  map of the torus with torus clutching number $`0` has a continuous frame over the square taking
+  the same values on opposite edges.
+* {forward}`TauCeti.torusClutchingNumber_eq_zero_iff_of_finrank_eq_one`: the resulting
+  characterization.
+* {forward}`TauCeti.exists_continuous_forall_ne_zero_of_torusClutchingNumber_eq_zero`: a line bundle
+  over a torus glued from the square, with torus clutching number $`0`, has a continuous nowhere
+  vanishing section.
+* {forward}`TauCeti.torusClutchingNumber_eq_zero_of_continuous_ne_zero`: a line bundle with a
+  continuous nowhere vanishing section has torus clutching number $`0` along every map of the
+  square.
+* {forward}`TauCeti.torusClutchingNumber_eq_zero_iff_exists_continuous_forall_ne_zero`: the
+  resulting characterization over a torus glued from the square.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a closed surface by clutching).
-* A. Hatcher, *Vector Bundles and K-Theory*, Section 1.2 (clutching functions classify bundles
+* A. Hatcher, _Vector Bundles and K-Theory_, Section 1.2 (clutching functions classify bundles
   over spheres).
 -/
 
@@ -93,10 +105,11 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-! ### Boundary frames along the square -/
 
-/-- **Boundary frames of lines with relative clutching number zero extend.** Let `E` be a complex
-line bundle, `dim_ℂ F = 1`, and `τ` a boundary frame of `E` along a map `u` of the square,
-continuous on the boundary `∂I²`. If its relative clutching number is `0`, there is a frame `Ψ`
-of `E` along `u` continuous on the whole square and equal to `τ` on `∂I²`. -/
+/-- *Boundary frames of lines with relative clutching number zero extend.* Let {lean}`E` be a
+complex line bundle, $`\dim_{\mathbb{C}} F = 1`, and {lean}`τ` a boundary frame of {lean}`E` along a
+map {lean}`u` of the square, continuous on the boundary $`\partial I^2`. If its relative clutching
+number is $`0`, there is a frame $`\Psi` of {lean}`E` along {lean}`u` continuous on the whole square
+and equal to {lean}`τ` on $`\partial I^2`. -/
 theorem exists_continuous_frame_eqOn_of_relativeClutchingNumber_eq_zero
     (hF : finrank ℂ F = 1) {u : C(Fin 2 → I, X)} {τ : ∀ y, F ≃L[ℂ] E (u y)}
     (hτ : ContinuousOn (fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (u q.1) (τ q.1 q.2))
@@ -153,9 +166,10 @@ theorem exists_continuous_frame_eqOn_of_relativeClutchingNumber_eq_zero
     have hτv : τ y v = φ y (g y v) := by simp [g]
     rw [hΨ, hτv, hgc, hac y hy]
 
-/-- **Relative clutching numbers of lines.** For a complex line bundle `E`, `dim_ℂ F = 1`, a
-boundary frame `τ` along a map `u` of the square, continuous on the boundary `∂I²`, has relative
-clutching number `0` exactly when it agrees on `∂I²` with a frame continuous on the whole square. -/
+/-- *Relative clutching numbers of lines.* For a complex line bundle {lean}`E`,
+$`\dim_{\mathbb{C}} F = 1`, a boundary frame {lean}`τ` along a map {lean}`u` of the square,
+continuous on the boundary $`\partial I^2`, has relative clutching number $`0` exactly when it
+agrees on $`\partial I^2` with a frame continuous on the whole square. -/
 theorem relativeClutchingNumber_eq_zero_iff_of_finrank_eq_one (hF : finrank ℂ F = 1)
     {u : C(Fin 2 → I, X)} {τ : ∀ y, F ≃L[ℂ] E (u y)}
     (hτ : ContinuousOn (fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (u q.1) (τ q.1 q.2))
@@ -171,11 +185,11 @@ theorem relativeClutchingNumber_eq_zero_iff_of_finrank_eq_one (hF : finrank ℂ 
 
 /-! ### Frames along maps of the torus -/
 
-/-- **Lines over the torus with clutching number zero are trivial.** Let `E` be a complex line
-bundle, `dim_ℂ F = 1`, and `u` a map of the square that agrees on opposite edges, so that it is a
-map of the torus. If the torus clutching number of `E` along `u` is `0`, then `E` has a frame `Ψ`
-along `u`, continuous on the whole square, that takes the same values on opposite edges: a
-trivialization of the pulled-back line over the torus. -/
+/-- *Lines over the torus with clutching number zero are trivial.* Let {lean}`E` be a complex line
+bundle, $`\dim_{\mathbb{C}} F = 1`, and {lean}`u` a map of the square that agrees on opposite edges,
+so that it is a map of the torus. If the torus clutching number of {lean}`E` along {lean}`u` is
+$`0`, then {lean}`E` has a frame $`\Psi` along {lean}`u`, continuous on the whole square, that takes
+the same values on opposite edges: a trivialization of the pulled-back line over the torus. -/
 theorem exists_continuous_frame_of_torusClutchingNumber_eq_zero (hF : finrank ℂ F = 1)
     {u : C(Fin 2 → I, X)} (hR : ∀ t, u ![1, t] = u ![0, t]) (hT : ∀ s, u ![s, 1] = u ![s, 0])
     (h₀ : torusClutchingNumber F E u = 0) :
@@ -196,10 +210,10 @@ theorem exists_continuous_frame_of_torusClutchingNumber_eq_zero (hF : finrank �
   · rw [hΨ _ ⟨1, Or.inr rfl⟩, hΨ _ ⟨1, Or.inl rfl⟩]
     exact hτ.top_eq_bottom s v
 
-/-- **Torus clutching numbers of lines.** For a complex line bundle `E`, `dim_ℂ F = 1`, and a map
-`u` of the square that agrees on opposite edges, the torus clutching number of `E` along `u` is
-`0` exactly when `E` has a frame along `u`, continuous on the whole square, that takes the same
-values on opposite edges. -/
+/-- *Torus clutching numbers of lines.* For a complex line bundle {lean}`E`,
+$`\dim_{\mathbb{C}} F = 1`, and a map {lean}`u` of the square that agrees on opposite edges, the
+torus clutching number of {lean}`E` along {lean}`u` is $`0` exactly when {lean}`E` has a frame along
+{lean}`u`, continuous on the whole square, that takes the same values on opposite edges. -/
 theorem torusClutchingNumber_eq_zero_iff_of_finrank_eq_one (hF : finrank ℂ F = 1)
     {u : C(Fin 2 → I, X)} (hR : ∀ t, u ![1, t] = u ![0, t]) (hT : ∀ s, u ![s, 1] = u ![s, 0]) :
     torusClutchingNumber F E u = 0 ↔
@@ -212,11 +226,12 @@ theorem torusClutchingNumber_eq_zero_iff_of_finrank_eq_one (hF : finrank ℂ F =
   ⟨exists_continuous_frame_of_torusClutchingNumber_eq_zero hF hR hT,
     fun ⟨_, hΨc, hΨR, hΨT⟩ ↦ torusClutchingNumber_eq_zero_of_frame hΨc hΨR hΨT⟩
 
-/-- **Lines over a torus with clutching number zero have a nowhere vanishing section.** Let `E` be
-a complex line bundle over `X`, `dim_ℂ F = 1`, and let `u` be a quotient map from the square onto
-`X` that identifies exactly the points whose coordinates differ by integers, so that `X` is the
-torus glued from the square along opposite edges. If the torus clutching number of `E` along `u` is
-`0`, then `E` has a continuous nowhere vanishing section over `X`. -/
+/-- *Lines over a torus with clutching number zero have a nowhere vanishing section.* Let {lean}`E`
+be a complex line bundle over {lean}`X`, $`\dim_{\mathbb{C}} F = 1`, and let {lean}`u` be a quotient
+map from the square onto {lean}`X` that identifies exactly the points whose coordinates differ by
+integers, so that {lean}`X` is the torus glued from the square along opposite edges. If the torus
+clutching number of {lean}`E` along {lean}`u` is $`0`, then {lean}`E` has a continuous nowhere
+vanishing section over {lean}`X`. -/
 theorem exists_continuous_forall_ne_zero_of_torusClutchingNumber_eq_zero (hF : finrank ℂ F = 1)
     {u : C(Fin 2 → I, X)} (hu : Topology.IsQuotientMap u)
     (hfib : ∀ y y', u y = u y' ↔ ∀ i, ∃ n : ℤ, (y' i : ℝ) - y i = n)
@@ -269,9 +284,9 @@ theorem exists_continuous_forall_ne_zero_of_torusClutchingNumber_eq_zero (hF : f
   rw [hs, hu.continuous_iff, hGu]
   exact hg
 
-/-- **A nowhere vanishing section forces clutching number zero.** If a complex line bundle `E`,
-`dim_ℂ F = 1`, has a continuous nowhere vanishing section over `X`, then its torus clutching number
-along every map `u` of the square is `0`. -/
+/-- *A nowhere vanishing section forces clutching number zero.* If a complex line bundle {lean}`E`,
+$`\dim_{\mathbb{C}} F = 1`, has a continuous nowhere vanishing section over {lean}`X`, then its
+torus clutching number along every map {lean}`u` of the square is $`0`. -/
 theorem torusClutchingNumber_eq_zero_of_continuous_ne_zero (hF : finrank ℂ F = 1)
     (u : C(Fin 2 → I, X)) {s : Π x, E x} (hs : Continuous fun x ↦ TotalSpace.mk' F x (s x))
     (hs₀ : ∀ x, s x ≠ 0) : torusClutchingNumber F E u = 0 := by
@@ -292,10 +307,11 @@ theorem torusClutchingNumber_eq_zero_of_continuous_ne_zero (hF : finrank ℂ F =
   · rw [hΨ, hΨ, hR t]
   · rw [hΨ, hΨ, hT s']
 
-/-- **Torus clutching numbers of lines over a torus.** Let `E` be a complex line bundle over `X`,
-`dim_ℂ F = 1`, and `u` a quotient map from the square onto `X` that identifies exactly the points
-whose coordinates differ by integers. The torus clutching number of `E` along `u` is `0` exactly
-when `E` has a continuous nowhere vanishing section over `X`. -/
+/-- *Torus clutching numbers of lines over a torus.* Let {lean}`E` be a complex line bundle over
+{lean}`X`, $`\dim_{\mathbb{C}} F = 1`, and {lean}`u` a quotient map from the square onto {lean}`X`
+that identifies exactly the points whose coordinates differ by integers. The torus clutching number
+of {lean}`E` along {lean}`u` is $`0` exactly when {lean}`E` has a continuous nowhere vanishing
+section over {lean}`X`. -/
 theorem torusClutchingNumber_eq_zero_iff_exists_continuous_forall_ne_zero (hF : finrank ℂ F = 1)
     {u : C(Fin 2 → I, X)} (hu : Topology.IsQuotientMap u)
     (hfib : ∀ y y', u y = u y' ↔ ∀ i, ∃ n : ℤ, (y' i : ℝ) - y i = n) :

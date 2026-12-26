@@ -14,116 +14,133 @@ public import TauCeti.Topology.FiberBundle.ModelFiber
 public import TauCeti.Topology.VectorBundle.ZeroSection
 import TauCeti.AlgebraicTopology.Cohomology.Kronecker
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thom classes and Euler classes of vector bundles
 
-Let `E → B` be a real vector bundle with finite-dimensional model fibre `F` of rank `r`, and let
-`E₀ ⊆ E` be the complement of the zero section (`TauCeti.zeroSectionCompl`), an open set
-(`TauCeti.isOpen_zeroSectionCompl`). The *Thom pair* of
-the bundle is the topological pair `(E, E₀)` (`TauCeti.thomPair`). A *Thom class* is a relative
-class `u ∈ Hʳ(E, E₀)` whose restriction to every fibre pair `(E_b, E_b ∖ {0})` generates the
-cohomology of that pair (`TauCeti.IsThomClass`). With ordinary integral coefficients (specified
-below) this is a cohomological orientation of the bundle; by the Thom isomorphism theorem, which
-is not formalized here, every orientation determines a unique Thom class, and `-u` belongs to the
-opposite orientation.
+Let $`E \to B` be a real vector bundle with finite-dimensional model fibre $`F` of rank $`r`, and
+let $`E_0 \subseteq E` be the complement of the zero section ({name}`TauCeti.zeroSectionCompl`), an
+open set ({name}`TauCeti.isOpen_zeroSectionCompl`). The _Thom pair_ of the bundle is the topological
+pair $`(E, E_0)` ({forward}`TauCeti.thomPair`). A _Thom class_ is a relative class
+$`u \in H^r(E, E_0)` whose restriction to every fibre pair $`(E_b, E_b \setminus \{0\})` generates
+the cohomology of that pair ({forward}`TauCeti.IsThomClass`). With ordinary integral coefficients
+(specified below) this is a cohomological orientation of the bundle; by the Thom isomorphism
+theorem, which is not formalized here, every orientation determines a unique Thom class, and $`-u`
+belongs to the opposite orientation.
 
-The *Euler class* of a relative class `u ∈ Hⁿ(E, E₀)` is its image in `Hⁿ(B)` under the
-restriction `Hⁿ(E, E₀) ⟶ Hⁿ(E)` followed by pullback along the zero section
-(`TauCeti.eulerClass`). With ordinary integral coefficients, for a Thom class this is the Euler
-class of the oriented bundle, the characteristic class whose evaluation on surfaces appears in
+The _Euler class_ of a relative class $`u \in H^n(E, E_0)` is its image in $`H^n(B)` under the
+restriction $`H^n(E, E_0) \longrightarrow H^n(E)` followed by pullback along the zero section
+({forward}`TauCeti.eulerClass`). With ordinary integral coefficients, for a Thom class this is the
+Euler class of the oriented bundle, the characteristic class whose evaluation on surfaces appears in
 the Euler class inequalities for foliations.
 
 The Euler class is natural under maps of Thom pairs covering a map of bases
-(`TauCeti.eulerClass_naturality`), in particular under pullback of bundles
-(`TauCeti.eulerClass_pullback`). A map of Thom pairs restricting to isomorphisms of fibre pairs
-carries Thom classes to Thom classes (`TauCeti.IsThomClass.singularCohomologyMap`); in particular,
-pullback of bundles does (`TauCeti.IsThomClass.pullback`). Coefficient postcomposition also
-preserves Thom classes when it is surjective in the Thom degree on the cohomology of each fibre
-pair (`TauCeti.IsThomClass.homologyMap_linearYonedaObjMap`). The zero section is homotopic, through
-`t • s`, to any continuous section `s` (`TauCeti.zeroSectionHomotopy`), so the Euler class of `u`
-is the pull-back along `s` of its image in `Hⁿ(E)`
-(`TauCeti.eulerClass_eq_singularCohomologyπ_comp_singularCohomologyMap`). So if `s` is nonzero off a
-set `S`, the Euler class of `u` is the image of the pull-back `s^* u ∈ Hⁿ(B, B ∖ S)`
-(`TauCeti.eulerClass_eq_singularCohomologyMap_thomPairMapOfNeZero`). In particular, a bundle with a
-nowhere-vanishing continuous section has zero Euler class
-(`TauCeti.eulerClass_eq_zero_of_forall_ne_zero`): every relative class restricts to zero on `E₀`.
-So a trivial bundle of positive rank has zero Euler class (`TauCeti.eulerClass_trivial_eq_zero`).
+({forward}`TauCeti.eulerClass_naturality`), in particular under pullback of bundles
+({forward}`TauCeti.eulerClass_pullback`). A map of Thom pairs restricting to isomorphisms of fibre
+pairs carries Thom classes to Thom classes ({forward}`TauCeti.IsThomClass.singularCohomologyMap`);
+in particular, pullback of bundles does ({forward}`TauCeti.IsThomClass.pullback`). Coefficient
+postcomposition also preserves Thom classes when it is surjective in the Thom degree on the
+cohomology of each fibre pair ({forward}`TauCeti.IsThomClass.homologyMap_linearYonedaObjMap`). The
+zero section is homotopic, through $`t \cdot s`, to any continuous section $`s`
+({forward}`TauCeti.zeroSectionHomotopy`), so the Euler class of $`u` is the pull-back along $`s` of
+its image in $`H^n(E)`
+({forward}`TauCeti.eulerClass_eq_singularCohomologyπ_comp_singularCohomologyMap`). So if $`s` is
+nonzero off a set $`S`, the Euler class of $`u` is the image of the pull-back
+$`s^* u \in H^n(B, B \setminus S)`
+({forward}`TauCeti.eulerClass_eq_singularCohomologyMap_thomPairMapOfNeZero`). In particular, a
+bundle with a nowhere-vanishing continuous section has zero Euler class
+({forward}`TauCeti.eulerClass_eq_zero_of_forall_ne_zero`): every relative class restricts to zero on
+$`E_0`. So a trivial bundle of positive rank has zero Euler class
+({forward}`TauCeti.eulerClass_trivial_eq_zero`).
 
-Changing only the model fibre `F` of the same fibres `E`, for a topology on `TotalSpace F' E`
-making the identity of points to `TotalSpace F E` inducing, gives the isomorphism of Thom pairs
-`TauCeti.thomPairModelFiberIso`. It is the identity over the base
-(`TauCeti.thomPairModelFiberIso_hom_fst_comp_thomPairProj`) and on every fibre
-(`TauCeti.fiberThomPairMap_comp_thomPairModelFiberIso_hom`), so the bundle has a Thom class for
-one model fibre exactly when it has one for the other
-(`TauCeti.exists_isThomClass_iff_of_isInducing`). Statements proved for a model fibre in the
-universe of the base can be transported along it to model fibres in any universe; this is how the
-homology Thom isomorphism (`TauCeti.isIso_homologyThomMap`, `TauCeti.homologyThomIso`) and the
-existence of Thom classes (`TauCeti.exists_isThomClass_of_two_eq_zero`,
-`TauCeti.VectorBundleOrientation.exists_isThomClass`) hold for model fibres in any universe.
+Changing only the model fibre $`F` of the same fibres $`E`, for a topology on
+{name}`Bundle.TotalSpace` of $`F'` and $`E` making the identity of points to
+{name}`Bundle.TotalSpace` of $`F` and $`E` inducing, gives the isomorphism of Thom pairs
+{forward}`TauCeti.thomPairModelFiberIso`. It is the identity over the base
+({forward}`TauCeti.thomPairModelFiberIso_hom_fst_comp_thomPairProj`) and on every fibre
+({forward}`TauCeti.fiberThomPairMap_comp_thomPairModelFiberIso_hom`), so the bundle has a Thom class
+for one model fibre exactly when it has one for the other
+({forward}`TauCeti.exists_isThomClass_iff_of_isInducing`). Statements proved for a model fibre in
+the universe of the base can be transported along it to model fibres in any universe; this is how
+the homology Thom isomorphism
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Homology")}`TauCeti.isIso_homologyThomMap`,
+{name (scope := "TauCeti.Topology.VectorBundle.Thom.Homology")}`TauCeti.homologyThomIso`) and the
+existence of Thom classes
+({name (scope := "TauCeti.Topology.VectorBundle.MayerVietoris.DirectedUnion")}`TauCeti.exists_isThomClass_of_two_eq_zero`,
+{name (scope := "TauCeti.Topology.VectorBundle.Orientation.ThomClass")}`TauCeti.VectorBundleOrientation.exists_isThomClass`)
+hold for model fibres in any universe.
 
-The projection `π : E → B` is a homotopy equivalence with homotopy inverse the zero section
-(`TauCeti.VectorBundle.totalSpaceHomotopyEquiv`), so pullback along the zero section is an
-isomorphism `Hⁿ(E) ≅ Hⁿ(B)` with inverse `π^*`
-(`TauCeti.singularCohomologyMap_zeroSectionHom_comp_singularCohomologyMap_thomPairProj`,
-`TauCeti.isIso_singularCohomologyMap_zeroSectionHom`,
-`TauCeti.isIso_singularCohomologyMap_thomPairProj`); so pulling the Euler class of `u` back along
-`π` gives the image of `u` in `Hⁿ(E)` (`TauCeti.singularCohomologyMap_thomPairProj_eulerClass`).
-Replacing `Hⁿ(E)` by `Hⁿ(B)` in the long exact sequence of the Thom pair gives the exact sequence
+The projection $`\pi : E \to B` is a homotopy equivalence with homotopy inverse the zero section
+({name}`TauCeti.VectorBundle.totalSpaceHomotopyEquiv`), so pullback along the zero section is an
+isomorphism $`H^n(E) \cong H^n(B)` with inverse $`\pi^*`
+({forward}`TauCeti.singularCohomologyMap_zeroSectionHom_comp_singularCohomologyMap_thomPairProj`,
+{forward}`TauCeti.isIso_singularCohomologyMap_zeroSectionHom`,
+{forward}`TauCeti.isIso_singularCohomologyMap_thomPairProj`); so pulling the Euler class of $`u`
+back along $`\pi` gives the image of $`u` in $`H^n(E)`
+({forward}`TauCeti.singularCohomologyMap_thomPairProj_eulerClass`). Replacing $`H^n(E)` by $`H^n(B)`
+in the long exact sequence of the Thom pair gives the exact sequence
 
-`⋯ ⟶ Hᵐ(E, E₀) ⟶ Hᵐ(B) ⟶ Hᵐ(E₀) ⟶ Hᵐ⁺¹(E, E₀) ⟶ Hᵐ⁺¹(B) ⟶ ⋯`
+$`\cdots \longrightarrow H^m(E, E_0) \longrightarrow H^m(B) \longrightarrow H^m(E_0) \longrightarrow H^{m+1}(E, E_0) \longrightarrow H^{m+1}(B) \longrightarrow \cdots`
 
-of the Euler class maps, the pullback along the restriction `π₀ : E₀ → B` of the projection
-(`TauCeti.zeroSectionComplProjHom`) and the connecting morphisms of the pair
-(`TauCeti.exact_eulerClass_singularCohomologyMap_zeroSectionComplProjHom`,
-`TauCeti.exact_singularCohomologyMap_zeroSectionComplProjHom_singularCohomologyδ`,
-`TauCeti.exact_singularCohomologyδ_eulerClass`), the start of the Gysin sequence. So the Euler
-class map `Hˡ⁺¹(E, E₀) ⟶ Hˡ⁺¹(B)` is injective as soon as `π₀^*` is onto `Hˡ(E₀)`
-(`TauCeti.injective_eulerClass_of_surjective`). For a line bundle whose nonzero vectors form a
-path-connected space this holds in degree `0`, so a nonzero class of `H¹(E, E₀)` has nonzero Euler
-class (`TauCeti.injective_eulerClass_of_pathConnectedSpace`). The nonzero vectors of the trivial
-line `B × ℝ` form two components, and its Euler class vanishes
-(`TauCeti.eulerClass_trivial_eq_zero`).
+of the Euler class maps, the pullback along the restriction $`\pi_0 : E_0 \to B` of the projection
+({forward}`TauCeti.zeroSectionComplProjHom`) and the connecting morphisms of the pair
+({forward}`TauCeti.exact_eulerClass_singularCohomologyMap_zeroSectionComplProjHom`,
+{forward}`TauCeti.exact_singularCohomologyMap_zeroSectionComplProjHom_singularCohomologyδ`,
+{forward}`TauCeti.exact_singularCohomologyδ_eulerClass`), the start of the Gysin sequence. So the
+Euler class map $`H^{l+1}(E, E_0) \longrightarrow H^{l+1}(B)` is injective as soon as $`\pi_0^*` is
+onto $`H^l(E_0)` ({forward}`TauCeti.injective_eulerClass_of_surjective`). For a line bundle whose
+nonzero vectors form a path-connected space this holds in degree $`0`, so a nonzero class of
+$`H^1(E, E_0)` has nonzero Euler class
+({forward}`TauCeti.injective_eulerClass_of_pathConnectedSpace`). The nonzero vectors of the trivial
+line $`B \times \mathbb{R}` form two components, and its Euler class vanishes
+({forward}`TauCeti.eulerClass_trivial_eq_zero`).
 
-Cohomology is the singular cohomology of `TauCeti/AlgebraicTopology/Cohomology/`, with the same
-general coefficients: `Hom(C(X; R), M)` in a `k`-linear abelian category `C`. Integral cohomology
-uses `C := ModuleCat ℤ`, `k := ℤ`, and `R = M = ModuleCat.of ℤ ℤ`.
+Cohomology is the singular cohomology of TauCeti/AlgebraicTopology/Cohomology/, with the same
+general coefficients: $`\operatorname{Hom}(C(X; R), M)` in a $`k`-linear abelian category $`C`.
+Integral cohomology uses $`C :=` {lean}`ModuleCat ℤ`, $`k := \mathbb{Z}`, and $`R = M =`
+{lean}`ModuleCat.of ℤ ℤ`.
 
 ## Main definitions
 
-* `TauCeti.thomPair`: the Thom pair `(E, E₀)`.
-* `TauCeti.thomPairOver`: the Thom pair `(E|_W, E₀|_W)` of the restriction to a subset `W` of the
-  base; over the whole base it is the Thom pair `(E, E₀)` (`TauCeti.thomPairOverUnivIso`).
-* `TauCeti.thomPairOverMap`: the restriction map `(E|_W, E₀|_W) ⟶ (E|_{W'}, E₀|_{W'})` for
-  `W ⊆ W'`.
-* `TauCeti.fiberThomPairMap`, `TauCeti.fiberThomPairOverMap`: the inclusions of the fibre pair
-  `(E_b, E_b ∖ {0})` into the Thom pair and into the Thom pair over a set containing `b`; over a
-  subsingleton base, `fiberThomPairMap` is an isomorphism
-  (`TauCeti.isIso_fiberThomPairMap_of_subsingleton`).
-* `TauCeti.thomPairMapOfNeZero`: a continuous map `f : X → E` taking nonzero values off a set `S`,
-  as a map of pairs `(X, X ∖ S) ⟶ (E, E₀)`.
-* `TauCeti.thomPairProj`, `TauCeti.thomPairOverProj`: the projection of the total space to the base,
-  and its restriction over `W ⊆ B`, as morphisms out of the ambient spaces of the Thom pairs.
-* `TauCeti.zeroSectionComplProj`: the restriction `π₀ : E₀ → B` of the projection to the
-  complement of the zero section, and `TauCeti.zeroSectionComplProjHom`, the same map as a
-  morphism out of the subspace of the Thom pair.
-* `TauCeti.IsThomClass`: a relative class restricting to a generator on every fibre.
-* `TauCeti.zeroSectionHomotopy`: the straight-line homotopy `t • s` from the zero section to a
-  continuous section `s`.
-* `TauCeti.eulerClass`: the Euler class `Hⁿ(E, E₀) ⟶ Hⁿ(B)`.
-* `TauCeti.negTotalSpace`, `TauCeti.negThomPairMap`: fibrewise negation, as a self-map of the
-  total space and of the Thom pair; it does not change Euler classes
-  (`TauCeti.singularCohomologyMap_negThomPairMap_comp_eulerClass`). On a fibre it is conjugate to
-  negation of `F` (`TauCeti.fiberThomPairMap_comp_negThomPairMap`).
+* {forward}`TauCeti.thomPair`: the Thom pair $`(E, E_0)`.
+* {forward}`TauCeti.thomPairOver`: the Thom pair $`(E|_W, E_0|_W)` of the restriction to a subset
+  $`W` of the base; over the whole base it is the Thom pair $`(E, E_0)`
+  ({forward}`TauCeti.thomPairOverUnivIso`).
+* {forward}`TauCeti.thomPairOverMap`: the restriction map
+  $`(E|_W, E_0|_W) \longrightarrow (E|_{W'}, E_0|_{W'})` for $`W \subseteq W'`.
+* {forward}`TauCeti.fiberThomPairMap`, {forward}`TauCeti.fiberThomPairOverMap`: the inclusions of
+  the fibre pair $`(E_b, E_b \setminus \{0\})` into the Thom pair and into the Thom pair over a set
+  containing $`b`; over a subsingleton base,
+  {forward (full := TauCeti.fiberThomPairMap)}`fiberThomPairMap` is an isomorphism
+  ({forward}`TauCeti.isIso_fiberThomPairMap_of_subsingleton`).
+* {forward}`TauCeti.thomPairMapOfNeZero`: a continuous map $`f : X \to E` taking nonzero values off
+  a set $`S`, as a map of pairs $`(X, X \setminus S) \longrightarrow (E, E_0)`.
+* {forward}`TauCeti.thomPairProj`, {forward}`TauCeti.thomPairOverProj`: the projection of the total
+  space to the base, and its restriction over $`W \subseteq B`, as morphisms out of the ambient
+  spaces of the Thom pairs.
+* {forward}`TauCeti.zeroSectionComplProj`: the restriction $`\pi_0 : E_0 \to B` of the projection to
+  the complement of the zero section, and {forward}`TauCeti.zeroSectionComplProjHom`, the same map
+  as a morphism out of the subspace of the Thom pair.
+* {forward}`TauCeti.IsThomClass`: a relative class restricting to a generator on every fibre.
+* {forward}`TauCeti.zeroSectionHomotopy`: the straight-line homotopy $`t \cdot s` from the zero
+  section to a continuous section $`s`.
+* {forward}`TauCeti.eulerClass`: the Euler class $`H^n(E, E_0) \longrightarrow H^n(B)`.
+* {forward}`TauCeti.negTotalSpace`, {forward}`TauCeti.negThomPairMap`: fibrewise negation, as a
+  self-map of the total space and of the Thom pair; it does not change Euler classes
+  ({forward}`TauCeti.singularCohomologyMap_negThomPairMap_comp_eulerClass`). On a fibre it is
+  conjugate to negation of $`F` ({forward}`TauCeti.fiberThomPairMap_comp_negThomPairMap`).
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
-  Princeton (1974), §9 (the fundamental class `u ∈ Hⁿ(E, E₀; ℤ)` of an oriented bundle, the Euler
-  class, its naturality and its vanishing for a bundle with a nowhere-zero section), §10 (the
-  Thom isomorphism) and §12 (the exact sequence of the pair `(E, E₀)` in the proof of the Gysin
-  sequence, Theorem 12.2).
-* A. Hatcher, *Vector Bundles and K-Theory*, §4.D (Thom classes).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
+  Princeton (1974), §9 (the fundamental class $`u \in H^n(E, E_0; \mathbb{Z})` of an oriented
+  bundle, the Euler class, its naturality and its vanishing for a bundle with a nowhere-zero
+  section), §10 (the Thom isomorphism) and §12 (the exact sequence of the pair $`(E, E_0)` in the
+  proof of the Gysin sequence, Theorem 12.2).
+* A. Hatcher, _Vector Bundles and K-Theory_, §4.D (Thom classes).
 -/
 
 public section
@@ -142,16 +159,16 @@ variable {B : Type w} (F : Type*) (E : B → Type w) [∀ b, Zero (E b)]
 
 variable [TopologicalSpace (TotalSpace F E)]
 
-/-- The Thom pair `(E, E₀)` of a bundle: its total space relative to the complement of the zero
+/-- The Thom pair $`(E, E_0)` of a bundle: its total space relative to the complement of the zero
 section. -/
 abbrev thomPair : TopPair.{w} :=
   TopPair.ofSubset (X := TopCat.of (TotalSpace F E)) (zeroSectionCompl F E)
 
 variable {F E} in
 /-- The Thom pair of a bundle does not depend on its model fibre: when the topology on the total
-space with model fibre `F'` is induced along the identity of points from the total space with model
-fibre `F`, the identity of points is an isomorphism of Thom pairs `(E, E₀)`
-(`TauCeti.totalSpaceModelFiberHomeomorph`). -/
+space with model fibre {lean}`F'` is induced along the identity of points from the total space with
+model fibre {lean}`F`, the identity of points is an isomorphism of Thom pairs $`(E, E_0)`
+({name}`TauCeti.totalSpaceModelFiberHomeomorph`). -/
 def thomPairModelFiberIso {F' : Type*} [TopologicalSpace (TotalSpace F' E)]
     (h_ind : Topology.IsInducing fun p : TotalSpace F' E ↦ TotalSpace.mk' F p.proj p.snd) :
     thomPair F' E ≅ thomPair F E :=
@@ -177,21 +194,21 @@ theorem thomPairModelFiberIso_inv_fst_apply {F' : Type*} [TopologicalSpace (Tota
   exact (TopPair.ofSubsetMap_fst_apply (X := TopCat.of (TotalSpace F E))
     (B := zeroSectionCompl F E) _ _ p).trans (totalSpaceModelFiberHomeomorph_symm_apply h_ind p)
 
-/-- The Thom pair `(E|_W, E₀|_W)` of the restriction of a bundle to a subset `W` of its base: the
-vectors over `W`, relative to the nonzero ones, as subspaces of the total space. -/
+/-- The Thom pair $`(E|_W, E_0|_W)` of the restriction of a bundle to a subset {lean}`W` of its
+base: the vectors over {lean}`W`, relative to the nonzero ones, as subspaces of the total space. -/
 abbrev thomPairOver (W : Set B) : TopPair.{w} :=
   TopPair.ofInclusion (X := TopCat.of (TotalSpace F E))
     (inter_subset_left : π F E ⁻¹' W ∩ zeroSectionCompl F E ⊆ π F E ⁻¹' W)
 
-/-- Over the whole base, the Thom pair `(E|_B, E₀|_B)` of the restriction is the Thom pair
-`(E, E₀)`. -/
+/-- Over the whole base, the Thom pair $`(E|_B, E_0|_B)` of the restriction is the Thom pair
+$`(E, E_0)`. -/
 def thomPairOverUnivIso : thomPairOver F E univ ≅ thomPair F E :=
   have := TopCat.isIso_restrictPreimagePairMap (X := TopCat.of (TotalSpace F E)) (π F E)
     (zeroSectionCompl F E) (S := univ) fun _ ↦ trivial
   asIso (TopCat.restrictPreimagePairMap _ _ univ)
 
-/-- The isomorphism `thomPairOverUnivIso` is the inclusion `TopCat.restrictPreimagePairMap` of the
-pair over the whole base into `(E, E₀)`. -/
+/-- The isomorphism {name}`thomPairOverUnivIso` is the inclusion
+{name}`TopCat.restrictPreimagePairMap` of the pair over the whole base into $`(E, E_0)`. -/
 theorem thomPairOverUnivIso_hom :
     (thomPairOverUnivIso F E).hom = TopCat.restrictPreimagePairMap (X := TopCat.of (TotalSpace F E))
       (π F E) (zeroSectionCompl F E) univ :=
@@ -203,7 +220,7 @@ theorem thomPairOverUnivIso_hom_fst_apply (v : π F E ⁻¹' univ) :
   TopCat.restrictPreimagePairMap_fst_apply (X := TopCat.of (TotalSpace F E)) (π F E)
     (zeroSectionCompl F E) univ v
 
-/-- On total spaces, the isomorphism `thomPairOverUnivIso` is the inclusion of the subtype. -/
+/-- On total spaces, the isomorphism {name}`thomPairOverUnivIso` is the inclusion of the subtype. -/
 theorem thomPairOverUnivIso_hom_fst_eq :
     (TopPair.Hom.fst (thomPairOverUnivIso F E).hom).hom =
       ContinuousMap.subtypeVal (π F E ⁻¹' univ) :=
@@ -225,8 +242,8 @@ theorem thomPairOverUnivIso_inv_snd_apply (v : zeroSectionCompl F E) :
   Subtype.ext (congrArg Subtype.val ((TopPair.Hom.w_apply (thomPairOverUnivIso F E).inv v).trans
     (thomPairOverUnivIso_inv_fst_apply F E v.val)) :)
 
-/-- For `W ⊆ W'`, the map of Thom pairs `(E|_W, E₀|_W) ⟶ (E|_{W'}, E₀|_{W'})` induced by the
-inclusion. -/
+/-- For $`W \subseteq W'`, the map of Thom pairs
+$`(E|_W, E_0|_W) \longrightarrow (E|_{W'}, E_0|_{W'})` induced by the inclusion. -/
 def thomPairOverMap {W W' : Set B} (h : W ⊆ W') : thomPairOver F E W ⟶ thomPairOver F E W' :=
   TopPair.ofHom (TopCat.ofHom (ContinuousMap.inclusion (preimage_mono h)))
     (TopCat.ofHom (ContinuousMap.inclusion (inter_subset_inter_left _ (preimage_mono h))))
@@ -237,7 +254,8 @@ theorem thomPairOverMap_fst_apply {W W' : Set B} (h : W ⊆ W') (v : π F E ⁻�
     TopPair.Hom.fst (thomPairOverMap F E h) v = ⟨v.val, h v.property⟩ :=
   (rfl)
 
-/-- The map of ambient spaces of `thomPairOverMap F E h` is the inclusion `E|_W ⊆ E|_{W'}`. -/
+/-- The map of ambient spaces of {lean}`thomPairOverMap F E h` is the inclusion
+$`E|_W \subseteq E|_{W'}`. -/
 theorem thomPairOverMap_fst {W W' : Set B} (h : W ⊆ W') :
     TopPair.Hom.fst (thomPairOverMap F E h) =
       TopCat.ofHom (ContinuousMap.inclusion (preimage_mono h)) :=
@@ -258,8 +276,9 @@ theorem thomPairOverMap_comp_thomPairOverMap {W W' W'' : Set B} (h : W ⊆ W') (
     thomPairOverMap F E h ≫ thomPairOverMap F E h' = thomPairOverMap F E (h.trans h') :=
   TopPair.hom_ext_of_fst _ (TopCat.ext fun _ ↦ rfl)
 
-/-- For `W ⊆ W'`, the inclusion of Thom pairs `(E|_W, E₀|_W) ⟶ (E|_{W'}, E₀|_{W'})` followed by the
-inclusion of `(E|_{W'}, E₀|_{W'})` into `(E, E₀)` is the inclusion of `(E|_W, E₀|_W)`. -/
+/-- For $`W \subseteq W'`, the inclusion of Thom pairs
+$`(E|_W, E_0|_W) \longrightarrow (E|_{W'}, E_0|_{W'})` followed by the inclusion of
+$`(E|_{W'}, E_0|_{W'})` into $`(E, E_0)` is the inclusion of $`(E|_W, E_0|_W)`. -/
 @[reassoc (attr := simp)]
 theorem thomPairOverMap_comp_restrictPreimagePairMap {W W' : Set B} (h : W ⊆ W') :
     thomPairOverMap F E h ≫ TopCat.restrictPreimagePairMap (X := TopCat.of (TotalSpace F E))
@@ -270,9 +289,9 @@ theorem thomPairOverMap_comp_restrictPreimagePairMap {W W' : Set B} (h : W ⊆ W
 
 variable {F E} {X : Type w} [TopologicalSpace X]
 
-/-- The map of pairs `(X, X ∖ S) ⟶ (E, E₀)` into the Thom pair of a bundle given by a continuous
-map `f : X → E` which takes nonzero values off `S`. For a section `s` and `S` its zero set, this is
-`s` as a map of pairs. -/
+/-- The map of pairs $`(X, X \setminus S) \longrightarrow (E, E_0)` into the Thom pair of a bundle
+given by a continuous map $`f : X \to E` which takes nonzero values off {lean}`S`. For a section
+$`s` and {lean}`S` its zero set, this is $`s` as a map of pairs. -/
 def thomPairMapOfNeZero (f : C(X, TotalSpace F E)) {S : Set X} (h : ∀ x ∉ S, (f x).snd ≠ 0) :
     TopPair.ofSubset (Sᶜ : Set (TopCat.of X)) ⟶ thomPair F E :=
   TopPair.ofSubsetMap (TopCat.ofHom f) fun x hx ↦ mem_zeroSectionCompl.2 (h x hx)
@@ -286,8 +305,8 @@ theorem thomPairMapOfNeZero_fst (f : C(X, TotalSpace F E)) {S : Set X}
     (h : ∀ x ∉ S, (f x).snd ≠ 0) : TopPair.Hom.fst (thomPairMapOfNeZero f h) = TopCat.ofHom f :=
   TopPair.ofSubsetMap_fst _ _
 
-/-- Precomposing `thomPairMapOfNeZero f` with the map of pairs induced by a continuous map `g`
-gives `thomPairMapOfNeZero` of any map equal to `f ∘ g`. -/
+/-- Precomposing {lean}`thomPairMapOfNeZero f` with the map of pairs induced by a continuous map
+{lean}`g` gives {name}`thomPairMapOfNeZero` of any map equal to $`f \circ g`. -/
 theorem ofSubsetMap_comp_thomPairMapOfNeZero_of_comp_eq {Y : Type w} [TopologicalSpace Y]
     (f : C(X, TotalSpace F E)) {S : Set X} (h : ∀ x ∉ S, (f x).snd ≠ 0) (g : C(Y, X)) {T : Set Y}
     (hg : MapsTo (TopCat.ofHom g) (Tᶜ : Set (TopCat.of Y)) (Sᶜ : Set (TopCat.of X)))
@@ -329,7 +348,8 @@ variable {B : Type w} [TopologicalSpace B] (F : Type*) [TopologicalSpace F] (E :
   [TopologicalSpace (TotalSpace F E)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E]
   [∀ b, Zero (E b)]
 
-/-- The inclusion `(E_b, E_b ∖ {0}) ⟶ (E, E₀)` of the fibre over `b` into the Thom pair. -/
+/-- The inclusion $`(E_b, E_b \setminus \{0\}) \longrightarrow (E, E_0)` of the fibre over {lean}`b`
+into the Thom pair. -/
 def fiberThomPairMap (b : B) :
     TopPair.ofSubset (X := TopCat.of (E b)) ({0}ᶜ : Set (E b)) ⟶ thomPair F E :=
   TopPair.ofSubsetMap (TopCat.ofHom ⟨TotalSpace.mk b, FiberBundle.continuous_totalSpaceMk F E b⟩)
@@ -341,21 +361,22 @@ theorem fiberThomPairMap_fst_apply (b : B) (x : E b) :
   unfold fiberThomPairMap
   exact TopPair.ofSubsetMap_fst_apply _ _ _
 
-/-- The map of ambient spaces of the fibre inclusion over `b` is `x ↦ (b, x)`. -/
+/-- The map of ambient spaces of the fibre inclusion over {lean}`b` is $`x \mapsto (b, x)`. -/
 theorem fiberThomPairMap_fst (b : B) :
     TopPair.Hom.fst (fiberThomPairMap F E b) =
       TopCat.ofHom ⟨TotalSpace.mk b, FiberBundle.continuous_totalSpaceMk F E b⟩ :=
   TopCat.ext (fiberThomPairMap_fst_apply F E b)
 
-/-- The fibre inclusion of a Thom pair is the map of pairs induced by `x ↦ (b, x)`. -/
+/-- The fibre inclusion of a Thom pair is the map of pairs induced by $`x \mapsto (b, x)`. -/
 theorem fiberThomPairMap_eq_ofSubsetMap (b : B) :
     fiberThomPairMap F E b = TopPair.ofSubsetMap
       (TopCat.ofHom ⟨TotalSpace.mk b, FiberBundle.continuous_totalSpaceMk F E b⟩)
       (fun _ hx ↦ mem_zeroSectionCompl.2 hx) :=
   (rfl)
 
-/-- Over a subsingleton base `B`, the inclusion `(E_b, E_b ∖ {0}) ⟶ (E, E₀)` of the fibre over `b`
-into the Thom pair is an isomorphism in `TopPair`. -/
+/-- Over a subsingleton base {lean}`B`, the inclusion
+$`(E_b, E_b \setminus \{0\}) \longrightarrow (E, E_0)` of the fibre over {lean}`b` into the Thom
+pair is an isomorphism in {name}`TopPair`. -/
 instance isIso_fiberThomPairMap_of_subsingleton [Subsingleton B] (b : B) :
     IsIso (fiberThomPairMap F E b) := by
   let e : E b ≃ₜ TotalSpace F E :=
@@ -371,14 +392,15 @@ instance isIso_fiberThomPairMap_of_subsingleton [Subsingleton B] (b : B) :
     rw [fiberThomPairMap_eq_ofSubsetMap]
     exact Subtype.ext (TopPair.ofSubsetMap_snd_apply _ _ _)
 
-/-- The projection `π : E ⟶ B` of a fibre bundle, as a morphism of topological spaces out of the
-ambient space of its Thom pair. -/
+/-- The projection $`\pi : E \longrightarrow B` of a fibre bundle, as a morphism of topological
+spaces out of the ambient space of its Thom pair. -/
 def thomPairProj : (thomPair F E).fst ⟶ TopCat.of B :=
   TopCat.ofHom ⟨π F E, FiberBundle.continuous_proj F E⟩
 
-/-- The projection of a Thom pair is the bundle projection `π F E`, so the pairs over subsets `W`
-of the base built from it (as in `TopCat.pullbackCupRestrict`) are the Thom pairs
-`thomPairOver F E W`. -/
+/-- The projection of a Thom pair is the bundle projection {lean}`π F E`, so the pairs over subsets
+$`W` of the base built from it (as in
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cup.Pullback")}`TopCat.pullbackCupRestrict`)
+are the Thom pairs {name (full := TauCeti.thomPairOver)}`thomPairOver` of $`F`, $`E` and $`W`. -/
 theorem thomPairProj_def :
     thomPairProj F E = TopCat.ofHom ⟨π F E, FiberBundle.continuous_proj F E⟩ :=
   (rfl)
@@ -387,7 +409,7 @@ theorem thomPairProj_def :
 theorem thomPairProj_apply (v : TotalSpace F E) : thomPairProj F E v = v.proj :=
   (rfl)
 
-/-- The projection `π₀ : E₀ → B` of the complement of the zero section to the base, the
+/-- The projection $`\pi_0 : E_0 \to B` of the complement of the zero section to the base, the
 restriction of the bundle projection. -/
 @[expose] def zeroSectionComplProj : C(zeroSectionCompl F E, B) :=
   ⟨fun v ↦ (v : TotalSpace F E).proj, (FiberBundle.continuous_proj F E).comp continuous_subtypeVal⟩
@@ -397,8 +419,8 @@ theorem zeroSectionComplProj_apply (v : zeroSectionCompl F E) :
     zeroSectionComplProj F E v = (v : TotalSpace F E).proj :=
   (rfl)
 
-/-- The projection `π₀ : E₀ → B` (`TauCeti.zeroSectionComplProj`) as a morphism of topological
-spaces out of the subspace of the Thom pair. -/
+/-- The projection $`\pi_0 : E_0 \to B` ({name}`TauCeti.zeroSectionComplProj`) as a morphism of
+topological spaces out of the subspace of the Thom pair. -/
 def zeroSectionComplProjHom : (thomPair F E).snd ⟶ TopCat.of B :=
   TopCat.ofHom (zeroSectionComplProj F E)
 
@@ -410,7 +432,7 @@ theorem zeroSectionComplProjHom_apply (v : zeroSectionCompl F E) :
     zeroSectionComplProjHom F E v = (v : TotalSpace F E).proj :=
   thomPairProj_apply F E (v : TotalSpace F E)
 
-/-- The fibre inclusion over `b` followed by the projection is constant at `b`. -/
+/-- The fibre inclusion over {lean}`b` followed by the projection is constant at {lean}`b`. -/
 theorem fiberThomPairMap_fst_comp_thomPairProj (b : B) :
     TopPair.Hom.fst (fiberThomPairMap F E b) ≫ thomPairProj F E =
       TopCat.ofHom (ContinuousMap.const _ b) :=
@@ -460,36 +482,41 @@ theorem fiberThomPairMap_comp_thomPairModelFiberIso_inv {F' : Type*} [Topologica
     fiberThomPairMap F E b ≫ (thomPairModelFiberIso h_ind).inv = fiberThomPairMap F' E b := by
   rw [Iso.comp_inv_eq, fiberThomPairMap_comp_thomPairModelFiberIso_hom]
 
-/-- The projection `E|_W ⟶ W` of a fibre bundle restricted to a subset `W` of its base, as a
-morphism of topological spaces out of the ambient space of `TauCeti.thomPairOver`. -/
+/-- The projection $`E|_W \longrightarrow W` of a fibre bundle restricted to a subset {lean}`W` of
+its base, as a morphism of topological spaces out of the ambient space of
+{name}`TauCeti.thomPairOver`. -/
 def thomPairOverProj (W : Set B) : (thomPairOver F E W).fst ⟶ TopCat.of W :=
   TopCat.ofHom
     ((⟨π F E, FiberBundle.continuous_proj F E⟩ : C(TotalSpace F E, B)).restrictPreimage W)
 
-/-- `TauCeti.thomPairOverProj` is the preimage restriction of the bundle projection `π F E`,
-matching the projection used in `TopCat.pullbackCupRestrict`. -/
+/-- {name}`TauCeti.thomPairOverProj` is the preimage restriction of the bundle projection
+{lean}`π F E`, matching the projection used in
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cup.Pullback")}`TopCat.pullbackCupRestrict`.
+-/
 theorem thomPairOverProj_def (W : Set B) :
     thomPairOverProj F E W =
       TopCat.ofHom
         ((⟨π F E, FiberBundle.continuous_proj F E⟩ : C(TotalSpace F E, B)).restrictPreimage W) :=
   (rfl)
 
-/-- Evaluating `TauCeti.thomPairOverProj` returns the base projection as a point of `W`. -/
+/-- Evaluating {name}`TauCeti.thomPairOverProj` returns the base projection as a point of {lean}`W`.
+-/
 @[simp]
 theorem thomPairOverProj_apply {W : Set B} (v : (thomPairOver F E W).fst) :
     thomPairOverProj F E W v = ⟨v.val.proj, v.property⟩ :=
   (rfl)
 
-/-- For `W ⊆ W'`, the restriction map of Thom pairs commutes with `TauCeti.thomPairOverProj` and the
-inclusion `W ↪ W'`. -/
+/-- For $`W \subseteq W'`, the restriction map of Thom pairs commutes with
+{name}`TauCeti.thomPairOverProj` and the inclusion $`W \hookrightarrow W'`. -/
 @[reassoc]
 theorem thomPairOverMap_fst_comp_thomPairOverProj {W W' : Set B} (h : W ⊆ W') :
     TopPair.Hom.fst (thomPairOverMap F E h) ≫ thomPairOverProj F E W' =
       thomPairOverProj F E W ≫ TopCat.ofHom (ContinuousMap.inclusion h) :=
   TopCat.ext fun _ ↦ rfl
 
-/-- The inclusion of `(E|_W, E₀|_W)` into `(E, E₀)` commutes with `TauCeti.thomPairOverProj`,
-`TauCeti.thomPairProj`, and the subtype inclusion `W ↪ B`. -/
+/-- The inclusion of $`(E|_W, E_0|_W)` into $`(E, E_0)` commutes with
+{name}`TauCeti.thomPairOverProj`, {name}`TauCeti.thomPairProj`, and the subtype inclusion
+$`W \hookrightarrow B`. -/
 @[reassoc]
 theorem restrictPreimagePairMap_fst_comp_thomPairProj (W : Set B) :
     TopPair.Hom.fst (TopCat.restrictPreimagePairMap (X := TopCat.of (TotalSpace F E)) (π F E)
@@ -498,8 +525,8 @@ theorem restrictPreimagePairMap_fst_comp_thomPairProj (W : Set B) :
   TopCat.ext fun v ↦ (TopCat.comp_app _ _ v).trans
     (congrArg (thomPairProj F E) (TopCat.restrictPreimagePairMap_fst_apply _ _ W v))
 
-/-- The inclusion `(E_b, E_b ∖ {0}) ⟶ (E|_W, E₀|_W)` of the fibre over a point `b ∈ W` into the
-Thom pair of the restriction to `W`. -/
+/-- The inclusion $`(E_b, E_b \setminus \{0\}) \longrightarrow (E|_W, E_0|_W)` of the fibre over a
+point $`b \in W` into the Thom pair of the restriction to {lean}`W`. -/
 @[expose] def fiberThomPairOverMap {W : Set B} {b : B} (hb : b ∈ W) :
     TopPair.ofSubset (X := TopCat.of (E b)) ({0}ᶜ : Set (E b)) ⟶ thomPairOver F E W :=
   TopPair.ofHom
@@ -514,23 +541,23 @@ theorem fiberThomPairOverMap_fst_apply {W : Set B} {b : B} (hb : b ∈ W) (x : E
     TopPair.Hom.fst (fiberThomPairOverMap F E hb) x = ⟨TotalSpace.mk b x, hb⟩ :=
   (rfl)
 
-/-- The map of ambient spaces of the fibre inclusion over `b ∈ W` is `x ↦ (b, x)`. -/
+/-- The map of ambient spaces of the fibre inclusion over $`b \in W` is $`x \mapsto (b, x)`. -/
 theorem fiberThomPairOverMap_fst {W : Set B} {b : B} (hb : b ∈ W) :
     TopPair.Hom.fst (fiberThomPairOverMap F E hb) =
       TopCat.ofHom ⟨fun x ↦ ⟨TotalSpace.mk b x, hb⟩,
         (FiberBundle.continuous_totalSpaceMk F E b).subtype_mk _⟩ :=
   (rfl)
 
-/-- The fibre inclusion over `b ∈ W` into `(E|_W, E₀|_W)` followed by `TauCeti.thomPairOverProj` is
-constant at `⟨b, hb⟩`. -/
+/-- The fibre inclusion over $`b \in W` into $`(E|_W, E_0|_W)` followed by
+{name}`TauCeti.thomPairOverProj` is constant at $`\langle b, hb\rangle`. -/
 @[reassoc]
 theorem fiberThomPairOverMap_fst_comp_thomPairOverProj {W : Set B} {b : B} (hb : b ∈ W) :
     TopPair.Hom.fst (fiberThomPairOverMap F E hb) ≫ thomPairOverProj F E W =
       TopCat.ofHom (ContinuousMap.const _ ⟨b, hb⟩) :=
   TopCat.ext fun _ ↦ rfl
 
-/-- The fibre inclusion into `(E|_W, E₀|_W)` followed by the inclusion of `(E|_W, E₀|_W)` into
-`(E, E₀)` is the fibre inclusion into the Thom pair `(E, E₀)`. -/
+/-- The fibre inclusion into $`(E|_W, E_0|_W)` followed by the inclusion of $`(E|_W, E_0|_W)` into
+$`(E, E_0)` is the fibre inclusion into the Thom pair $`(E, E_0)`. -/
 @[reassoc (attr := simp)]
 theorem fiberThomPairOverMap_comp_restrictPreimagePairMap {W : Set B} {b : B} (hb : b ∈ W) :
     fiberThomPairOverMap F E hb ≫ TopCat.restrictPreimagePairMap
@@ -546,8 +573,8 @@ theorem fiberThomPairOverMap_comp_thomPairOverMap {W W' : Set B} (h : W ⊆ W') 
     fiberThomPairOverMap F E hb ≫ thomPairOverMap F E h = fiberThomPairOverMap F E (h hb) :=
   TopPair.hom_ext_of_fst _ (TopCat.ext fun _ ↦ rfl)
 
-/-- Over the whole base, the fibre inclusion into `(E|_B, E₀|_B)` is the fibre inclusion into the
-Thom pair `(E, E₀)`. -/
+/-- Over the whole base, the fibre inclusion into $`(E|_B, E_0|_B)` is the fibre inclusion into the
+Thom pair $`(E, E_0)`. -/
 @[reassoc (attr := simp)]
 theorem fiberThomPairOverMap_comp_thomPairOverUnivIso_hom (b : B) :
     fiberThomPairOverMap F E (mem_univ b) ≫ (thomPairOverUnivIso F E).hom =
@@ -555,10 +582,10 @@ theorem fiberThomPairOverMap_comp_thomPairOverUnivIso_hom (b : B) :
   TopPair.hom_ext_of_fst _ (TopCat.ext fun x ↦
     (thomPairOverUnivIso_hom_fst_apply F E _).trans (fiberThomPairMap_fst_apply F E b x).symm)
 
-/-- The fibre inclusion over `b` into the Thom pair `(E, E₀)`, followed by the inclusion of the
-pair over the whole base into the pair over a set `W'` covering the base, is the fibre inclusion
-into the pair over any `W ⊆ W'` containing `b`, followed by the inclusion of the pair over `W`
-into the pair over `W'`. -/
+/-- The fibre inclusion over {lean}`b` into the Thom pair $`(E, E_0)`, followed by the inclusion of
+the pair over the whole base into the pair over a set {lean}`W'` covering the base, is the fibre
+inclusion into the pair over any $`W \subseteq W'` containing {lean}`b`, followed by the inclusion
+of the pair over {lean}`W` into the pair over {lean}`W'`. -/
 theorem fiberThomPairMap_comp_thomPairOverUnivIso_inv_comp_thomPairOverMap {W W' : Set B}
     (h : univ ⊆ W') (h' : W ⊆ W') {b : B} (hb : b ∈ W) :
     fiberThomPairMap F E b ≫ (thomPairOverUnivIso F E).inv ≫ thomPairOverMap F E h =
@@ -568,14 +595,15 @@ theorem fiberThomPairMap_comp_thomPairOverUnivIso_inv_comp_thomPairOverMap {W W'
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A Thom class of a real vector bundle with finite-dimensional model fibre `F` of rank
-`r = finrank ℝ F`: a relative class `u ∈ Hʳ(E, E₀)` whose restriction to the fibre pair
-`(E_b, E_b ∖ {0})` over every point `b` generates the `k`-module `Hʳ(E_b, E_b ∖ {0})`. With ordinary
-integral coefficients (`C := ModuleCat ℤ`, `k := ℤ`, `R = M = ModuleCat.of ℤ ℤ`) this is the notion
-of a cohomological orientation of the bundle.
+/-- A Thom class of a real vector bundle with finite-dimensional model fibre {lean}`F` of rank
+$`r = \operatorname{finrank}(\mathbb{R}, F)`: a relative class $`u \in H^r(E, E_0)` whose
+restriction to the fibre pair $`(E_b, E_b \setminus \{0\})` over every point $`b` generates the
+{lean}`k`-module $`H^r(E_b, E_b \setminus \{0\})`. With ordinary integral coefficients ($`C :=`
+{lean}`ModuleCat ℤ`, $`k := \mathbb{Z}`, $`R = M =` {lean}`ModuleCat.of ℤ ℤ`) this is the notion of
+a cohomological orientation of the bundle.
 
-Finite-dimensionality of `F` is part of the predicate: otherwise `finrank ℝ F = 0` and the
-degree-zero condition would hold vacuously, so a bundle with infinite-dimensional fibres has no
+Finite-dimensionality of {lean}`F` is part of the predicate: otherwise {lean}`finrank ℝ F = 0` and
+the degree-zero condition would hold vacuously, so a bundle with infinite-dimensional fibres has no
 Thom class. -/
 def IsThomClass (u : (thomPair F E).singularCohomology R k M (finrank ℝ F)) : Prop :=
   FiniteDimensional ℝ F ∧
@@ -597,10 +625,11 @@ theorem IsThomClass.neg {u : (thomPair F E).singularCohomology R k M (finrank �
   exact hu.2 b
 
 variable {F E} in
-/-- **Thom classes pull back along fibrewise isomorphisms.** Let `φ : (E', E'₀) ⟶ (E, E₀)` be a map
-of Thom pairs which, over a map of bases `g : B' → B`, restricts on the fibre over every `b'` to an
-isomorphism `ψ b'` of fibre pairs `(E'_{b'}, E'_{b'} ∖ {0}) ≅ (E_{g b'}, E_{g b'} ∖ {0})`. Then `φ`
-pulls Thom classes of `E` back to Thom classes of `E'`. -/
+/-- *Thom classes pull back along fibrewise isomorphisms.* Let
+$`\varphi : (E', E'_0) \longrightarrow (E, E_0)` be a map of Thom pairs which, over a map of bases
+$`g : B' \to B`, restricts on the fibre over every $`b'` to an isomorphism $`\psi b'` of fibre pairs
+$`(E'_{b'}, E'_{b'} \setminus \{0\}) \cong (E_{g(b')}, E_{g(b')} \setminus \{0\})`. Then {lean}`φ`
+pulls Thom classes of {lean}`E` back to Thom classes of {lean}`E'`. -/
 theorem IsThomClass.singularCohomologyMap {B' : Type w} [TopologicalSpace B'] {E' : B' → Type w}
     [TopologicalSpace (TotalSpace F E')] [∀ b, TopologicalSpace (E' b)] [FiberBundle F E']
     [∀ b, Zero (E' b)] {u : (thomPair F E).singularCohomology R k M (finrank ℝ F)}
@@ -625,8 +654,8 @@ theorem IsThomClass.singularCohomologyMap {B' : Type w} [TopologicalSpace B'] {E
   exact h
 
 variable {F E} in
-/-- Postcomposition by `f` sends a Thom class to a Thom class if the induced cohomology map
-is surjective in degree `finrank ℝ F` on each fibre pair. The new fibre generators are the images
+/-- Postcomposition by {lean}`f` sends a Thom class to a Thom class if the induced cohomology map is
+surjective in degree {lean}`finrank ℝ F` on each fibre pair. The new fibre generators are the images
 of the original ones. This reduces coefficient transport to checking surjectivity on the fibres. -/
 theorem IsThomClass.homologyMap_linearYonedaObjMap
     {u : (thomPair F E).singularCohomology R k M (finrank ℝ F)} (hu : IsThomClass F E u)
@@ -658,9 +687,10 @@ section ModelThomClass
 variable {B : Type w} [TopologicalSpace B] {E : B → Type w} [∀ b, Zero (E b)]
   [∀ b, TopologicalSpace (E b)]
 
-/-- A class `u` of `Hⁿ(E, E₀)` for the model fibre `F₂` restricting to a generator of the
-cohomology of every fibre pair pulls back, along a map of Thom pairs `φ` for a second model fibre
-`F₁` which is the identity on the fibres, to a class with the same property, in any degree `n`. -/
+/-- A class {lean}`u` of $`H^n(E, E_0)` for the model fibre {lean}`F₂` restricting to a generator of
+the cohomology of every fibre pair pulls back, along a map of Thom pairs {lean}`φ` for a second
+model fibre {lean}`F₁` which is the identity on the fibres, to a class with the same property, in
+any degree {lean}`n`. -/
 theorem span_singularCohomologyMap_fiberThomPairMap_eq_top_of_comp_eq {F₁ F₂ : Type*}
     [TopologicalSpace F₁] [TopologicalSpace F₂] [TopologicalSpace (TotalSpace F₁ E)]
     [TopologicalSpace (TotalSpace F₂ E)] [FiberBundle F₁ E] [FiberBundle F₂ E]
@@ -691,11 +721,11 @@ private theorem exists_isThomClass_of_fiberThomPairMap_comp {F₁ F₂ : Type*}
     hF ▸ ⟨_, span_singularCohomologyMap_fiberThomPairMap_eq_top_of_comp_eq φ hφ hu.2⟩
   exact ⟨v, isThomClass_iff.2 ⟨inferInstance, hv⟩⟩
 
-/-- **Thom classes for two model fibres.** For a topology on `TotalSpace F' E` making the identity
-of points to `TotalSpace F E` inducing, and model fibres `F` and `F'` of the same finite dimension,
-the same fibres `E` have a Thom class for the model fibre `F` exactly when they have one for the
-model fibre `F'`: the isomorphism of Thom pairs `TauCeti.thomPairModelFiberIso` is the identity on
-the fibres. -/
+/-- *Thom classes for two model fibres.* For a topology on {lean}`TotalSpace F' E` making the
+identity of points to {lean}`TotalSpace F E` inducing, and model fibres {lean}`F` and {lean}`F'` of
+the same finite dimension, the same fibres {lean}`E` have a Thom class for the model fibre {lean}`F`
+exactly when they have one for the model fibre {lean}`F'`: the isomorphism of Thom pairs
+{name}`TauCeti.thomPairModelFiberIso` is the identity on the fibres. -/
 theorem exists_isThomClass_iff_of_isInducing {F F' : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] [NormedAddCommGroup F'] [NormedSpace ℝ F']
     [FiniteDimensional ℝ F'] [TopologicalSpace (TotalSpace F E)]
@@ -713,9 +743,9 @@ end ModelThomClass
 
 section Pullback
 
-/-- The canonical map from the total space of a pullback bundle `f *ᵖ E` to the total space of `E`
-keeps each vector, so the nonzero vectors of `f *ᵖ E` are exactly the points sent to nonzero vectors
-of `E`. -/
+/-- The canonical map from the total space of a pullback bundle {lean}`f *ᵖ E` to the total space of
+{lean}`E` keeps each vector, so the nonzero vectors of {lean}`f *ᵖ E` are exactly the points sent to
+nonzero vectors of {lean}`E`. -/
 theorem preimage_pullbackLift_zeroSectionCompl {B B' : Type w} {F : Type*} {E : B → Type w}
     [∀ b, AddCommMonoid (E b)] (f : B' → B) :
     Pullback.lift f ⁻¹' zeroSectionCompl F E = zeroSectionCompl F (f *ᵖ E) := by
@@ -728,11 +758,13 @@ variable {B : Type w} [TopologicalSpace B] (F : Type*) (E : B → Type w)
   [TopologicalSpace (TotalSpace F E)] [∀ b, Zero (E b)] {B' : Type w}
   [TopologicalSpace B'] (f : C(B', B))
 
-/-- The zero of a fibre of the pullback `f*E` is the zero of the corresponding fibre of `E`. -/
+/-- The zero of a fibre of the pullback $`f\cdot E` is the zero of the corresponding fibre of
+{lean}`E`. -/
 local instance pullbackFiberZero (b' : B') : Zero (((⇑f) *ᵖ E) b') :=
   inferInstanceAs (Zero (E (f b')))
 
-/-- The map `(f*E, (f*E)₀) ⟶ (E, E₀)` of Thom pairs covering a continuous map `f : B' → B`. -/
+/-- The map $`(f\cdot E, (f\cdot E)_0) \longrightarrow (E, E_0)` of Thom pairs covering a continuous
+map $`f : B' \to B`. -/
 def pullbackThomPairMap : thomPair F ((⇑f) *ᵖ E) ⟶ thomPair F E :=
   TopPair.ofSubsetMap (TopCat.ofHom ⟨Pullback.lift f, Pullback.continuous_lift F E f⟩)
     fun _ hv ↦ mem_zeroSectionCompl.2 (mem_zeroSectionCompl.1 hv :)
@@ -743,8 +775,8 @@ theorem pullbackThomPairMap_fst_apply (v : TotalSpace F ((⇑f) *ᵖ E)) :
   unfold pullbackThomPairMap
   exact TopPair.ofSubsetMap_fst_apply _ _ _
 
-/-- On nonzero vectors, the map of Thom pairs `(f*E, (f*E)₀) ⟶ (E, E₀)` is the canonical map of the
-pull-back. -/
+/-- On nonzero vectors, the map of Thom pairs $`(f\cdot E, (f\cdot E)_0) \longrightarrow (E, E_0)`
+is the canonical map of the pull-back. -/
 theorem pullbackThomPairMap_snd_apply (v : (thomPair F ((⇑f) *ᵖ E)).snd) :
     (TopPair.Hom.snd (pullbackThomPairMap F E f) v).val = Pullback.lift f v.val := by
   unfold pullbackThomPairMap
@@ -752,8 +784,8 @@ theorem pullbackThomPairMap_snd_apply (v : (thomPair F ((⇑f) *ᵖ E)).snd) :
 
 variable [TopologicalSpace F] [∀ b, TopologicalSpace (E b)] [FiberBundle F E]
 
-/-- The fibre of the Thom pair of `f*E` over `b'` is included in the Thom pair of `E` as the fibre
-over `f b'`. -/
+/-- The fibre of the Thom pair of $`f\cdot E` over {lean}`b'` is included in the Thom pair of
+{lean}`E` as the fibre over {lean}`f b'`. -/
 theorem fiberThomPairMap_comp_pullbackThomPairMap (b' : B') :
     fiberThomPairMap F ((⇑f) *ᵖ E) b' ≫ pullbackThomPairMap F E f = fiberThomPairMap F E (f b') :=
   TopPair.ofSubsetMap_comp_ofSubsetMap_of_comp_eq _ _ _ (TopCat.ext fun _ ↦ rfl)
@@ -767,7 +799,8 @@ theorem pullbackThomPairMap_fst_comp_thomPairProj :
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 variable {F E} in
-/-- The pullback of a Thom class of `E` along a continuous map `f` is a Thom class of `f*E`. -/
+/-- The pullback of a Thom class of {lean}`E` along a continuous map {lean}`f` is a Thom class of
+$`f\cdot E`. -/
 theorem IsThomClass.pullback {u : (thomPair F E).singularCohomology R k M (finrank ℝ F)}
     (hu : IsThomClass F E u) :
     IsThomClass F ((⇑f) *ᵖ E) (TopPair.singularCohomologyMap (pullbackThomPairMap F E f) _ u) :=
@@ -782,8 +815,8 @@ variable {B : Type w} [TopologicalSpace B] (F : Type*) [NormedAddCommGroup F] [N
   (E : B → Type w) [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommMonoid (E b)]
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- The zero section `B ⟶ E` of a real vector bundle, as a morphism of topological spaces into
-the ambient space of the Thom pair. -/
+/-- The zero section $`B \longrightarrow E` of a real vector bundle, as a morphism of topological
+spaces into the ambient space of the Thom pair. -/
 def zeroSectionHom : TopCat.of B ⟶ (thomPair F E).fst :=
   TopCat.ofHom ⟨zeroSection F E, Trivialization.continuous_zeroSection ℝ⟩
 
@@ -823,9 +856,9 @@ private theorem ofHom_totalSpaceHomotopyEquiv_invFun :
     (zeroSectionHom_apply F E b).symm
 
 variable (R k M) in
-/-- **The zero section induces an isomorphism on cohomology**, with inverse the pullback along the
-projection (`TauCeti.VectorBundle.totalSpaceHomotopyEquiv`): pulling a class of the total space
-back along the zero section and then to the total space gives the class back. -/
+/-- *The zero section induces an isomorphism on cohomology*, with inverse the pullback along the
+projection ({name}`TauCeti.VectorBundle.totalSpaceHomotopyEquiv`): pulling a class of the total
+space back along the zero section and then to the total space gives the class back. -/
 @[reassoc (attr := simp)]
 theorem singularCohomologyMap_zeroSectionHom_comp_singularCohomologyMap_thomPairProj (n : ℕ) :
     TopCat.singularCohomologyMap (R := R) (k := k) (M := M) (zeroSectionHom F E) n ≫
@@ -835,9 +868,9 @@ theorem singularCohomologyMap_zeroSectionHom_comp_singularCohomologyMap_thomPair
     ContinuousMap.HomotopyEquiv.singularCohomologyIso_inv, ofHom_totalSpaceHomotopyEquiv_toFun,
     ofHom_totalSpaceHomotopyEquiv_invFun] at h
 
-/-- **The projection induces an isomorphism on homology**, with inverse the push-forward along the
+/-- *The projection induces an isomorphism on homology*, with inverse the push-forward along the
 zero section: the zero section after the projection is homotopic to the identity of the total
-space (`TauCeti.VectorBundle.totalSpaceHomotopyEquiv`), so pushing a class of the total space
+space ({name}`TauCeti.VectorBundle.totalSpaceHomotopyEquiv`), so pushing a class of the total space
 forward to the base and back along the zero section gives the class back. -/
 @[reassoc (attr := simp)]
 theorem singularHomologyFunctor_map_thomPairProj_comp_map_zeroSectionHom (N : C) (n : ℕ) :
@@ -868,14 +901,14 @@ theorem singularCohomologyMap_thomPairProj_singularCohomologyMap_zeroSectionHom_
     singularCohomologyMap_zeroSectionHom_comp_singularCohomologyMap_thomPairProj,
     ConcreteCategory.id_apply]
 
-/-- Pulling back along the projection is an isomorphism `Hⁿ(B) ≅ Hⁿ(E)`, with inverse the pull-back
-along the zero section. -/
+/-- Pulling back along the projection is an isomorphism $`H^n(B) \cong H^n(E)`, with inverse the
+pull-back along the zero section. -/
 instance isIso_singularCohomologyMap_thomPairProj (n : ℕ) :
     IsIso (TopCat.singularCohomologyMap (R := R) (k := k) (M := M) (thomPairProj F E) n) :=
   ⟨_, singularCohomologyMap_thomPairProj_comp_singularCohomologyMap_zeroSectionHom R k M F E n,
     singularCohomologyMap_zeroSectionHom_comp_singularCohomologyMap_thomPairProj R k M F E n⟩
 
-/-- Pulling back along the zero section is an isomorphism `Hⁿ(E) ≅ Hⁿ(B)`, with inverse the
+/-- Pulling back along the zero section is an isomorphism $`H^n(E) \cong H^n(B)`, with inverse the
 pull-back along the projection. -/
 instance isIso_singularCohomologyMap_zeroSectionHom (n : ℕ) :
     IsIso (TopCat.singularCohomologyMap (R := R) (k := k) (M := M) (zeroSectionHom F E) n) :=
@@ -903,8 +936,8 @@ theorem singularCohomologyMap_thomPairProj_injective (n : ℕ) :
   Function.LeftInverse.injective
     singularCohomologyMap_zeroSectionHom_singularCohomologyMap_thomPairProj_apply
 
-/-- Fibrewise negation `v ↦ -v` of a real vector bundle, written `v ↦ (-1) • v`, as a self-map of
-its total space. -/
+/-- Fibrewise negation $`v \mapsto -v` of a real vector bundle, written $`v \mapsto (-1) \cdot v`,
+as a self-map of its total space. -/
 def negTotalSpace : C(TotalSpace F E, TotalSpace F E) where
   toFun v := TotalSpace.mk' F v.proj ((-1 : ℝ) • v.snd)
   continuous_toFun := continuous_const.smul_totalSpace continuous_id
@@ -914,7 +947,7 @@ theorem negTotalSpace_apply (v : TotalSpace F E) :
     negTotalSpace F E v = TotalSpace.mk' F v.proj ((-1 : ℝ) • v.snd) :=
   (rfl)
 
-/-- Fibrewise negation `v ↦ -v`, as a self-map of the Thom pair `(E, E₀)`. -/
+/-- Fibrewise negation $`v \mapsto -v`, as a self-map of the Thom pair $`(E, E_0)`. -/
 def negThomPairMap : thomPair F E ⟶ thomPair F E :=
   TopPair.ofSubsetMap (TopCat.ofHom (negTotalSpace F E)) fun _ hv ↦
     mem_zeroSectionCompl.2 (smul_ne_zero (neg_ne_zero.2 one_ne_zero) (mem_zeroSectionCompl.1 hv))
@@ -931,7 +964,8 @@ theorem zeroSectionHom_comp_negThomPairMap_fst :
     (congrArg (TotalSpace.mk' F b) (smul_zero (-1 : ℝ)))
 
 variable {F E} in
-/-- The straight-line homotopy `t • s` from the zero section to a continuous section `s`. -/
+/-- The straight-line homotopy $`t \cdot s` from the zero section to a continuous section {lean}`s`.
+-/
 def zeroSectionHomotopy {s : ∀ b, E b} (hs : Continuous fun b ↦ TotalSpace.mk' F b (s b)) :
     TopCat.Homotopy (zeroSectionHom F E) (TopCat.ofHom ⟨_, hs⟩) where
   toFun p := TotalSpace.mk' F p.2 ((p.1 : ℝ) • s p.2)
@@ -942,11 +976,11 @@ def zeroSectionHomotopy {s : ∀ b, E b} (hs : Continuous fun b ↦ TotalSpace.m
   map_one_left b := congrArg (TotalSpace.mk' F b) (one_smul ℝ (s b))
 
 variable (R k M) in
-/-- The Euler class `e(u) ∈ Hⁿ(B)` of a relative class `u ∈ Hⁿ(E, E₀)` of a real vector bundle, as
-a morphism `Hⁿ(E, E₀) ⟶ Hⁿ(B)`: restriction from the Thom pair to the total space, followed by
-pullback along the zero section. With ordinary integral coefficients (`C := ModuleCat ℤ`,
-`k := ℤ`, `R = M = ModuleCat.of ℤ ℤ`), the Euler class of an oriented bundle is the image of its
-Thom class (`TauCeti.IsThomClass`). -/
+/-- The Euler class $`e(u) \in H^n(B)` of a relative class $`u \in H^n(E, E_0)` of a real vector
+bundle, as a morphism $`H^n(E, E_0) \longrightarrow H^n(B)`: restriction from the Thom pair to the
+total space, followed by pullback along the zero section. With ordinary integral coefficients
+($`C :=` {lean}`ModuleCat ℤ`, $`k := \mathbb{Z}`, $`R = M =` {lean}`ModuleCat.of ℤ ℤ`), the Euler
+class of an oriented bundle is the image of its Thom class ({name}`TauCeti.IsThomClass`). -/
 def eulerClass (n : ℕ) :
     (thomPair F E).singularCohomology R k M n ⟶ (TopCat.of B).singularCohomology R k M n :=
   (thomPair F E).singularCohomologyπ R k M n ≫ TopCat.singularCohomologyMap (zeroSectionHom F E) n
@@ -956,9 +990,9 @@ theorem eulerClass_def (n : ℕ) :
       TopCat.singularCohomologyMap (zeroSectionHom F E) n :=
   (rfl)
 
-/-- **Naturality of the Euler class.** A map of Thom pairs `φ : (E', E'₀) ⟶ (E, E₀)` which carries
-the zero section over a map of bases `f : B' ⟶ B` to the zero section intertwines the Euler
-classes. -/
+/-- *Naturality of the Euler class.* A map of Thom pairs
+$`\varphi : (E', E'_0) \longrightarrow (E, E_0)` which carries the zero section over a map of bases
+$`f : B' \longrightarrow B` to the zero section intertwines the Euler classes. -/
 theorem eulerClass_naturality {B' : Type w} [TopologicalSpace B'] {F' : Type*}
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] {E' : B' → Type w}
     [TopologicalSpace (TotalSpace F' E')] [∀ b, AddCommMonoid (E' b)] [∀ b, Module ℝ (E' b)]
@@ -970,9 +1004,9 @@ theorem eulerClass_naturality {B' : Type w} [TopologicalSpace B'] {F' : Type*}
   rw [eulerClass_def, eulerClass_def, Category.assoc, ← TopCat.singularCohomologyMap_comp, ← h,
     TopCat.singularCohomologyMap_comp, TopPair.singularCohomologyπ_naturality_assoc]
 
-/-- **The Euler class through a section.** For a continuous section `s` of a real vector bundle,
-the Euler class of a relative class `u ∈ Hⁿ(E, E₀)` is the pull-back along `s` of its image in
-`Hⁿ(E)`: the zero section is homotopic to `s` through `t • s`. -/
+/-- *The Euler class through a section.* For a continuous section {lean}`s` of a real vector bundle,
+the Euler class of a relative class $`u \in H^n(E, E_0)` is the pull-back along {lean}`s` of its
+image in $`H^n(E)`: the zero section is homotopic to {lean}`s` through $`t \cdot s`. -/
 theorem eulerClass_eq_singularCohomologyπ_comp_singularCohomologyMap {s : ∀ b, E b}
     (hs : Continuous fun b ↦ TotalSpace.mk' F b (s b)) (n : ℕ) :
     eulerClass R k M F E n = (thomPair F E).singularCohomologyπ R k M n ≫
@@ -981,10 +1015,10 @@ theorem eulerClass_eq_singularCohomologyπ_comp_singularCohomologyMap {s : ∀ b
   exact congrArg ((thomPair F E).singularCohomologyπ R k M n ≫ ·)
     ((zeroSectionHomotopy hs).congr_singularCohomologyMap R k M n)
 
-/-- **The Euler class through a section nonzero off a set.** If a real vector bundle has a
-continuous section `s` which is nonzero off a set `S ⊆ B`, then the Euler class of a relative class
-`u ∈ Hⁿ(E, E₀)` is the image in `Hⁿ(B)` of its pull-back `s^* u ∈ Hⁿ(B, B ∖ S)` along
-`s : (B, B ∖ S) ⟶ (E, E₀)`. -/
+/-- *The Euler class through a section nonzero off a set.* If a real vector bundle has a continuous
+section {lean}`s` which is nonzero off a set $`S \subseteq B`, then the Euler class of a relative
+class $`u \in H^n(E, E_0)` is the image in $`H^n(B)` of its pull-back
+$`s^* u \in H^n(B, B \setminus S)` along $`s : (B, B \setminus S) \longrightarrow (E, E_0)`. -/
 theorem eulerClass_eq_singularCohomologyMap_thomPairMapOfNeZero {s : ∀ b, E b}
     (hs : Continuous fun b ↦ TotalSpace.mk' F b (s b)) {S : Set B} (hS : ∀ b ∉ S, s b ≠ 0)
     (n : ℕ) :
@@ -997,10 +1031,10 @@ theorem eulerClass_eq_singularCohomologyMap_thomPairMapOfNeZero {s : ∀ b, E b}
   rw [eulerClass_eq_singularCohomologyπ_comp_singularCohomologyMap F E hs]
   exact h
 
-/-- **A nowhere-vanishing section kills the Euler class.** If a real vector bundle has a continuous
-section `s` with `s b ≠ 0` for every `b`, then its Euler class vanishes in every degree: the zero
-section is homotopic through `t • s` to `s`, which takes values in `E₀`, and every relative class
-restricts to zero on `E₀`. -/
+/-- *A nowhere-vanishing section kills the Euler class.* If a real vector bundle has a continuous
+section {lean}`s` with $`s b \ne 0` for every $`b`, then its Euler class vanishes in every degree:
+the zero section is homotopic through $`t \cdot s` to {lean}`s`, which takes values in $`E_0`, and
+every relative class restricts to zero on $`E_0`. -/
 theorem eulerClass_eq_zero_of_forall_ne_zero {s : ∀ b, E b}
     (hs : Continuous fun b ↦ TotalSpace.mk' F b (s b)) (hs₀ : ∀ b, s b ≠ 0) (n : ℕ) :
     eulerClass R k M F E n = 0 := by
@@ -1013,8 +1047,8 @@ theorem eulerClass_eq_zero_of_forall_ne_zero {s : ∀ b, E b}
     h _ compl_empty]
   exact comp_zero
 
-/-- **The Euler class is invariant under fibrewise negation**: pulling a relative class back along
-`v ↦ -v` does not change its Euler class, since negation fixes the zero section. -/
+/-- *The Euler class is invariant under fibrewise negation*: pulling a relative class back along
+$`v \mapsto -v` does not change its Euler class, since negation fixes the zero section. -/
 theorem singularCohomologyMap_negThomPairMap_comp_eulerClass (n : ℕ) :
     TopPair.singularCohomologyMap (negThomPairMap F E) n ≫ eulerClass R k M F E n =
       eulerClass R k M F E n := by
@@ -1023,8 +1057,8 @@ theorem singularCohomologyMap_negThomPairMap_comp_eulerClass (n : ℕ) :
     TopCat.singularCohomologyMap_id, Category.comp_id]
 
 variable {B' : Type w} [TopologicalSpace B'] (f : C(B', B)) in
-/-- The Euler class of a pullback bundle `f*E` is the pullback along `f` of the Euler class of
-`E`. -/
+/-- The Euler class of a pullback bundle $`f\cdot E` is the pullback along {lean}`f` of the Euler
+class of {lean}`E`. -/
 theorem eulerClass_pullback (n : ℕ) :
     TopPair.singularCohomologyMap (pullbackThomPairMap F E f) n ≫
         eulerClass R k M F ((⇑f) *ᵖ E) n =
@@ -1034,8 +1068,9 @@ theorem eulerClass_pullback (n : ℕ) :
 
 variable (R k M)
 
-/-- **Exactness at the cohomology of the base**: `Hᵐ(E, E₀) ⟶ Hᵐ(B) ⟶ Hᵐ(E₀)`, the Euler class map
-followed by the pullback along `π₀ : E₀ → B`, is exact. -/
+/-- *Exactness at the cohomology of the base*:
+$`H^m(E, E_0) \longrightarrow H^m(B) \longrightarrow H^m(E_0)`, the Euler class map followed by the
+pullback along $`\pi_0 : E_0 \to B`, is exact. -/
 theorem exact_eulerClass_singularCohomologyMap_zeroSectionComplProjHom (m : ℕ) :
     Function.Exact (eulerClass R k M F E m)
       (TopCat.singularCohomologyMap (zeroSectionComplProjHom F E) m) := by
@@ -1053,9 +1088,10 @@ theorem exact_eulerClass_singularCohomologyMap_zeroSectionComplProjHom (m : ℕ)
   · rw [← hx, eulerClass_def, ConcreteCategory.comp_apply,
       singularCohomologyMap_thomPairProj_singularCohomologyMap_zeroSectionHom_apply]
 
-/-- **Exactness at the cohomology of `E₀`**: `Hˡ(B) ⟶ Hˡ(E₀) ⟶ Hᵐ(E, E₀)`, the pullback along
-`π₀ : E₀ → B` followed by the connecting morphism of the pair `(E, E₀)`, is exact, for
-`l + 1 = m`. -/
+/-- *Exactness at the cohomology of $`E_0`*:
+$`H^l(B) \longrightarrow H^l(E_0) \longrightarrow H^m(E, E_0)`, the pullback along
+$`\pi_0 : E_0 \to B` followed by the connecting morphism of the pair $`(E, E_0)`, is exact, for
+$`l + 1 = m`. -/
 theorem exact_singularCohomologyMap_zeroSectionComplProjHom_singularCohomologyδ (l m : ℕ)
     (hl : l + 1 = m) :
     Function.Exact (TopCat.singularCohomologyMap (zeroSectionComplProjHom F E) l)
@@ -1072,8 +1108,9 @@ theorem exact_singularCohomologyMap_zeroSectionComplProjHom_singularCohomologyδ
   rwa [ConcreteCategory.comp_apply,
     singularCohomologyMap_thomPairProj_singularCohomologyMap_zeroSectionHom_apply]
 
-/-- **Exactness at relative cohomology**: `Hˡ(E₀) ⟶ Hᵐ(E, E₀) ⟶ Hᵐ(B)`, the connecting morphism of
-the pair `(E, E₀)` followed by the Euler class map, is exact, for `l + 1 = m`. -/
+/-- *Exactness at relative cohomology*:
+$`H^l(E_0) \longrightarrow H^m(E, E_0) \longrightarrow H^m(B)`, the connecting morphism of the pair
+$`(E, E_0)` followed by the Euler class map, is exact, for $`l + 1 = m`. -/
 theorem exact_singularCohomologyδ_eulerClass (l m : ℕ) (hl : l + 1 = m) :
     Function.Exact ((thomPair F E).singularCohomologyδ R k M l m hl) (eulerClass R k M F E m) := by
   have hex : Function.Exact ((thomPair F E).singularCohomologyδ R k M l m hl)
@@ -1087,7 +1124,7 @@ theorem exact_singularCohomologyδ_eulerClass (l m : ℕ) (hl : l + 1 = m) :
   rw [← singularCohomologyMap_thomPairProj_singularCohomologyMap_zeroSectionHom_apply
     ((thomPair F E).singularCohomologyπ R k M m y), h, map_zero]
 
-/-- The Euler class map followed by the pullback along `π₀ : E₀ → B` is zero. -/
+/-- The Euler class map followed by the pullback along $`\pi_0 : E_0 \to B` is zero. -/
 @[reassoc (attr := simp)]
 theorem eulerClass_comp_singularCohomologyMap_zeroSectionComplProjHom (m : ℕ) :
     eulerClass R k M F E m ≫ TopCat.singularCohomologyMap (zeroSectionComplProjHom F E) m = 0 := by
@@ -1096,8 +1133,8 @@ theorem eulerClass_comp_singularCohomologyMap_zeroSectionComplProjHom (m : ℕ) 
     (exact_eulerClass_singularCohomologyMap_zeroSectionComplProjHom R k M F E
       m).apply_apply_eq_zero y
 
-/-- The pullback along `π₀ : E₀ → B` followed by the connecting morphism of the pair `(E, E₀)` is
-zero. -/
+/-- The pullback along $`\pi_0 : E_0 \to B` followed by the connecting morphism of the pair
+$`(E, E_0)` is zero. -/
 @[reassoc (attr := simp)]
 theorem singularCohomologyMap_zeroSectionComplProjHom_comp_singularCohomologyδ (l m : ℕ)
     (hl : l + 1 = m) :
@@ -1107,17 +1144,18 @@ theorem singularCohomologyMap_zeroSectionComplProjHom_comp_singularCohomologyδ 
   exact (exact_singularCohomologyMap_zeroSectionComplProjHom_singularCohomologyδ R k M F E l m
     hl).apply_apply_eq_zero y
 
-/-- The connecting morphism of the pair `(E, E₀)` followed by the Euler class map is zero. -/
+/-- The connecting morphism of the pair $`(E, E_0)` followed by the Euler class map is zero. -/
 @[reassoc (attr := simp)]
 theorem singularCohomologyδ_comp_eulerClass (l m : ℕ) (hl : l + 1 = m) :
     (thomPair F E).singularCohomologyδ R k M l m hl ≫ eulerClass R k M F E m = 0 := by
   ext y
   exact (exact_singularCohomologyδ_eulerClass R k M F E l m hl).apply_apply_eq_zero y
 
-/-- **The Euler class map is injective when `π₀^*` is onto.** If the pullback
-`Hˡ(B) ⟶ Hˡ(E₀)` along `π₀ : E₀ → B` is surjective, then the Euler class map
-`Hᵐ(E, E₀) ⟶ Hᵐ(B)`, `l + 1 = m`, is injective: by exactness a class with vanishing Euler class is
-the coboundary of a class of `Hˡ(E₀)`, which comes from `Hˡ(B)` and so has zero coboundary. -/
+/-- *The Euler class map is injective when $`\pi_0^*` is onto.* If the pullback
+$`H^l(B) \longrightarrow H^l(E_0)` along $`\pi_0 : E_0 \to B` is surjective, then the Euler class
+map $`H^m(E, E_0) \longrightarrow H^m(B)`, $`l + 1 = m`, is injective: by exactness a class with
+vanishing Euler class is the coboundary of a class of $`H^l(E_0)`, which comes from $`H^l(B)` and so
+has zero coboundary. -/
 theorem injective_eulerClass_of_surjective (l m : ℕ) (hl : l + 1 = m)
     (h : Function.Surjective
       (TopCat.singularCohomologyMap (R := R) (k := k) (M := M) (zeroSectionComplProjHom F E) l)) :
@@ -1128,8 +1166,8 @@ theorem injective_eulerClass_of_surjective (l m : ℕ) (hl : l + 1 = m)
   exact (exact_singularCohomologyMap_zeroSectionComplProjHom_singularCohomologyδ R k M F E l m
     hl).apply_apply_eq_zero x
 
-/-- **The Euler class map of a line bundle with path-connected nonzero vectors is injective** in
-the degree `finrank ℝ F = 1` of Thom classes: `π₀^*` is onto `H⁰(E₀)`, since `E₀` is
+/-- *The Euler class map of a line bundle with path-connected nonzero vectors is injective* in
+the degree {lean}`finrank ℝ F = 1` of Thom classes: $`\pi_0^*` is onto $`H^0(E_0)`, since $`E_0` is
 path-connected. -/
 theorem injective_eulerClass_of_pathConnectedSpace (hF : finrank ℝ F = 1)
     [PathConnectedSpace (zeroSectionCompl F E)] :
@@ -1139,8 +1177,8 @@ theorem injective_eulerClass_of_pathConnectedSpace (hF : finrank ℝ F = 1)
   injective_eulerClass_of_surjective R k M F E 0 _ hF.symm
     (TopCat.surjective_singularCohomologyMap_zero_of_pathConnectedSpace _ k)
 
-/-- Pulling the Euler class of a relative class `u ∈ Hⁿ(E, E₀)` back along the projection gives
-the image of `u` in `Hⁿ(E)`. -/
+/-- Pulling the Euler class of a relative class $`u \in H^n(E, E_0)` back along the projection gives
+the image of {lean}`u` in $`H^n(E)`. -/
 @[simp]
 theorem singularCohomologyMap_thomPairProj_eulerClass (n : ℕ)
     (u : (thomPair F E).singularCohomology R k M n) :
@@ -1157,9 +1195,9 @@ variable {B : Type w} [TopologicalSpace B] (F : Type w) [NormedAddCommGroup F] [
   (E : B → Type w) [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommMonoid (E b)]
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- **Fibrewise negation is conjugate to negation of `F`.** On the fibre over `b`, read through a
-continuous linear equivalence `t : E b ≃L[ℝ] F`, the map `negThomPairMap` is
-`t⁻¹ ∘ (x ↦ -x) ∘ t`. -/
+/-- *Fibrewise negation is conjugate to negation of {lean}`F`.* On the fibre over {lean}`b`, read
+through a continuous linear equivalence {lean}`t : E b ≃L[ℝ] F`, the map {name}`negThomPairMap` is
+$`t^{-1} \circ (x \mapsto -x) \circ t`. -/
 theorem fiberThomPairMap_comp_negThomPairMap (b : B) (t : E b ≃L[ℝ] F) :
     fiberThomPairMap F E b ≫ negThomPairMap F E =
       t.complZeroPairIso.hom ≫ (ContinuousLinearEquiv.neg ℝ : F ≃L[ℝ] F).complZeroPairIso.hom ≫
@@ -1187,7 +1225,8 @@ theorem fiberThomPairMap_comp_negThomPairMap (b : B) (t : E b ≃L[ℝ] F) :
 
 end FiberNeg
 
-/-- A trivial real vector bundle `B × V` of positive rank has zero Euler class in every degree. -/
+/-- A trivial real vector bundle $`B \times V` of positive rank has zero Euler class in every
+degree. -/
 theorem eulerClass_trivial_eq_zero (B : Type w) [TopologicalSpace B] (V : Type w)
     [NormedAddCommGroup V] [NormedSpace ℝ V] [Nontrivial V] (n : ℕ) :
     eulerClass R k M V (Trivial B V) n = 0 := by

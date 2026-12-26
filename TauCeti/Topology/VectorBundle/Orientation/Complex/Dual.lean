@@ -8,27 +8,31 @@ module
 public import TauCeti.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FiberwiseEquiv
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler class of the dual of a Hermitian bundle
 
-Let `E → B` be a complex vector bundle of complex rank `r + 1`. A fibrewise conjugate-linear
-isomorphism, continuous on total spaces, multiplies the Euler class `e(E_ℝ)` by `(-1) ^ (r + 1)`
-(`TauCeti.complexEulerClass_eq_neg_one_pow_smul_of_conjugateFiberwise`).
+Let $`E \to B` be a complex vector bundle of complex rank $`r + 1`. A fibrewise conjugate-linear
+isomorphism, continuous on total spaces, multiplies the Euler class $`e(E_{\mathbb{R}})` by
+$`(-1)^{r + 1}` ({name}`TauCeti.complexEulerClass_eq_neg_one_pow_smul_of_conjugateFiberwise`).
 
-When the fibres of `E` carry a Hermitian inner product whose norm is continuous on the total space
-(`TauCeti.ContinuousFiberNorm`), the fibrewise Riesz map `v ↦ ⟪v, ·⟫` (`TauCeti.bundleToDual`) is
-such an isomorphism onto the dual bundle `fun b ↦ StrongDual ℂ (E b)`. So
-`e(E*) = (-1) ^ (r + 1) e(E)` (`TauCeti.complexEulerClass_dual_of_continuousFiberNorm`), and for a
-line bundle `e(L*) = -e(L)`
-(`TauCeti.complexEulerClass_dual_eq_neg_of_finrank_eq_one_of_continuousFiberNorm`).
+When the fibres of $`E` carry a Hermitian inner product whose norm is continuous on the total space
+({name}`TauCeti.ContinuousFiberNorm`), the fibrewise Riesz map $`v \mapsto \langle v, \cdot \rangle`
+({name}`TauCeti.bundleToDual`) is such an isomorphism onto the dual bundle
+$`b \mapsto \operatorname{StrongDual}(\mathbb{C}, E(b))`. So $`e(E^*) = (-1)^{r + 1} e(E)`
+({forward}`TauCeti.complexEulerClass_dual_of_continuousFiberNorm`), and for a line bundle
+$`e(L^*) = -e(L)`
+({forward}`TauCeti.complexEulerClass_dual_eq_neg_of_finrank_eq_one_of_continuousFiberNorm`).
 
-The Hermitian metric is a hypothesis: it supplies the conjugate-linear isomorphism `E ≅ E*`, and no
-metric is chosen.
+The Hermitian metric is a hypothesis: it supplies the conjugate-linear isomorphism $`E \cong E^*`,
+and no metric is chosen.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14, Lemma 14.9 (the dual of a Hermitian bundle).
 -/
 
@@ -56,9 +60,9 @@ variable {F : Type w} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensio
 variable [ContinuousFiberNorm F E] [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F]
   [∀ b, Module ℝ (E b)] [∀ b, IsScalarTower ℝ ℂ (E b)]
 
-/-- **The Euler class of the dual of a Hermitian bundle.** For a complex vector bundle `E` of
-complex rank `r + 1` whose fibres carry a Hermitian inner product with continuous norm, the dual
-bundle `E*` has `e(E*) = (-1) ^ (r + 1) e(E)`. -/
+/-- *The Euler class of the dual of a Hermitian bundle.* For a complex vector bundle {lean}`E` of
+complex rank $`r + 1` whose fibres carry a Hermitian inner product with continuous norm, the dual
+bundle $`E^*` has $`e(E^*) = (-1)^{r + 1} e(E)`. -/
 theorem complexEulerClass_dual_of_continuousFiberNorm (hF : finrank ℂ (StrongDual ℂ F) = r + 1) :
     complexEulerClass (StrongDual ℂ F) (fun b ↦ StrongDual ℂ (E b)) hF =
       (-1 : ℤ) ^ (r + 1) •
@@ -69,8 +73,8 @@ theorem complexEulerClass_dual_of_continuousFiberNorm (hF : finrank ℂ (StrongD
     (φ := fun b ↦ (bundleToDual F E ℂ b).toContinuousLinearEquiv) (continuous_bundleToDual ℂ)
   rw [h, smul_smul, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_smul]
 
-/-- **The Euler class of the dual of a Hermitian line bundle is the negative**:
-`e(L*) = -e(L)`. -/
+/-- *The Euler class of the dual of a Hermitian line bundle is the negative*:
+$`e(L^*) = -e(L)`. -/
 theorem complexEulerClass_dual_eq_neg_of_finrank_eq_one_of_continuousFiberNorm
     (hF : finrank ℂ (StrongDual ℂ F) = 0 + 1) :
     complexEulerClass (StrongDual ℂ F) (fun b ↦ StrongDual ℂ (E b)) hF =

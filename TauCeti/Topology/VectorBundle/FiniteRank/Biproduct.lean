@@ -10,36 +10,50 @@ public import TauCeti.Topology.Algebra.Module.Equiv.Fin
 public import Mathlib.Analysis.Normed.Operator.Prod
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.Topology.VectorBundle.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Whitney sums of finite-rank bundle cores
 
-The Whitney sum of two point-indexed cores uses the intersections of their charts
-and block-diagonal transition maps, transported by `TauCeti.splitCoords` to the
-standard model `Fin (A.rank + D.rank) → 𝕜`. Its projections and inclusions are
-continuous coordinate morphisms, hence continuous fibrewise linear maps of the
-reconstructed Mathlib bundles.
+The Whitney sum of two point-indexed cores uses the intersections of their charts and block-diagonal
+transition maps, transported by {name}`TauCeti.splitCoords` to the standard model
+$`\operatorname{Fin}(n) \to \Bbbk`, where $`n` is the sum of the ranks of $`A` and $`D`. Its
+projections and inclusions are continuous coordinate morphisms, hence continuous fibrewise linear
+maps of the reconstructed Mathlib bundles.
 
-`whitneyBiconeIsBilimit` proves the product and coproduct universal properties of
-this geometric sum, with concrete pairing (`whitneyLift`), copairing (`whitneyDesc`),
-functorial action on pairs of morphisms and isomorphisms (`whitneyMap`,
-`whitneyMapIso`), and symmetry, associativity, and rank-zero unit isomorphisms
-(`whitneyCommIso`, `whitneyAssocIso`, `whitneyZeroLeftIso`, `whitneyZeroRightIso`).
-Thus `FiniteRankBundleCore` has binary biproducts, including zero-rank bundles and
-bundles over the empty base.
+{forward (full := TauCeti.FiniteRankBundleCore.whitneyBiconeIsBilimit)}`whitneyBiconeIsBilimit`
+proves the product and coproduct universal properties of this geometric sum, with concrete pairing
+({forward (full := TauCeti.FiniteRankBundleCore.whitneyLift)}`whitneyLift`), copairing
+({forward (full := TauCeti.FiniteRankBundleCore.whitneyDesc)}`whitneyDesc`), functorial action on
+pairs of morphisms and isomorphisms
+({forward (full := TauCeti.FiniteRankBundleCore.whitneyMap)}`whitneyMap`,
+{forward (full := TauCeti.FiniteRankBundleCore.whitneyMapIso)}`whitneyMapIso`), and symmetry,
+associativity, and rank-zero unit isomorphisms
+({forward (full := TauCeti.FiniteRankBundleCore.whitneyCommIso)}`whitneyCommIso`,
+{forward (full := TauCeti.FiniteRankBundleCore.whitneyAssocIso)}`whitneyAssocIso`,
+{forward (full := TauCeti.FiniteRankBundleCore.whitneyZeroLeftIso)}`whitneyZeroLeftIso`,
+{forward (full := TauCeti.FiniteRankBundleCore.whitneyZeroRightIso)}`whitneyZeroRightIso`). Thus
+{forward_lean (ns := TauCeti.FiniteRankBundleCore)}`FiniteRankBundleCore` has binary biproducts,
+including zero-rank bundles and bundles over the empty base.
 
-`whitneySumTotalSpaceHomeomorph` identifies the reconstructed total space of
-`whitneySum A D` with the total space of Mathlib's native direct-sum bundle
-`A.core.Fiber ×ᵇ D.core.Fiber`, over the identity of the base and by
-`whitneySumFiberEquiv` (`TauCeti.splitCoords`) on each fibre, intertwining the
-projections, inclusions, and direct sums of bundle maps, and
-`continuous_mk_whitneySum_iff` characterizes continuity of maps into
-`(whitneySum A D).core.TotalSpace` by continuity of their two coordinate blocks. The
-base is arbitrary, and the scalar field need not be complete.
+{forward (full := TauCeti.FiniteRankBundleCore.whitneySumTotalSpaceHomeomorph)}`whitneySumTotalSpaceHomeomorph`
+identifies the reconstructed total space of
+{forward}`TauCeti.FiniteRankBundleCore.whitneySum` of $`A` and $`D` with the total space of
+Mathlib's native direct-sum bundle $`x \mapsto A_x \times D_x` (the fibrewise product of the
+fibres of the cores of $`A` and $`D`), over the identity of the base and by
+{forward (full := TauCeti.FiniteRankBundleCore.whitneySumFiberEquiv)}`whitneySumFiberEquiv`
+({name}`TauCeti.splitCoords`) on each fibre, intertwining the projections, inclusions, and direct
+sums of bundle maps, and
+{forward (full := TauCeti.FiniteRankBundleCore.continuous_mk_whitneySum_iff)}`continuous_mk_whitneySum_iff`
+characterizes continuity of maps into the total space of the core of the Whitney sum
+{forward}`TauCeti.FiniteRankBundleCore.whitneySum` of $`A` and $`D` by continuity of their two
+coordinate blocks. The base is arbitrary, and the scalar field need not be complete.
 
 The construction uses Mathlib's coordinate cores, its direct-sum vector bundle
-`Bundle.Prod`, and its preadditive criterion
-`CategoryTheory.Limits.isBinaryBilimitOfTotal`.
+{name}`VectorBundle.prod`, and its preadditive criterion
+{name}`CategoryTheory.Limits.isBinaryBilimitOfTotal`.
 -/
 
 public section
@@ -709,8 +723,8 @@ end Coherence
 
 section MathlibProd
 
-/-- The coordinate vector in the Whitney-sum core over `x`, split into its pair of vectors in the
-fibres of `A` and `D`. -/
+/-- The coordinate vector in the Whitney-sum core over {lean}`x`, split into its pair of vectors in
+the fibres of {lean}`A` and {lean}`D`. -/
 def whitneySumFiberEquiv (A D : FiniteRankBundleCore 𝕜 B) (x : B) :
     (whitneySum A D).core.Fiber x ≃L[𝕜] (A.core.Fiber ×ᵇ D.core.Fiber) x :=
   splitCoords (𝕜 := 𝕜) A.rank D.rank
@@ -749,7 +763,7 @@ theorem whitneySumFiberEquiv_whitneyInr (A D : FiniteRankBundleCore 𝕜 B) (x :
   rw [DFunLike.congr_fun (fiberMap_whitneyInr A D x) w]
   exact (splitCoords (𝕜 := 𝕜) A.rank D.rank).apply_symm_apply (0, w)
 
-/-- Under `whitneySumFiberEquiv`, the direct sum of two bundle maps acts componentwise on the
+/-- Under {name}`whitneySumFiberEquiv`, the direct sum of two bundle maps acts componentwise on the
 direct-sum fibres. -/
 theorem whitneySumFiberEquiv_fiberMap_whitneyMap {A A' D D' : FiniteRankBundleCore 𝕜 B}
     (f : A ⟶ A') (g : D ⟶ D') (x : B) (v : (whitneySum A D).core.Fiber x) :
@@ -760,9 +774,10 @@ theorem whitneySumFiberEquiv_fiberMap_whitneyMap {A A' D D' : FiniteRankBundleCo
   rw [whitneySumFiberEquiv_apply A D x v]
   exact splitCoords_fiberMap_whitneyMap f g x v
 
-/-- In matching local trivializations at `i`, `whitneySumFiberEquiv` intertwines the Whitney-sum
-core chart with Mathlib's product trivialization `(A.core.localTriv i).prod (D.core.localTriv i)`.
-This holds for every `p`, with no base-set hypothesis. -/
+/-- In matching local trivializations at {lean}`i`, {name}`whitneySumFiberEquiv` intertwines the
+Whitney-sum core chart with Mathlib's product trivialization
+{lean}`(A.core.localTriv i).prod (D.core.localTriv i)`. This holds for every {lean}`p`, with no
+base-set hypothesis. -/
 theorem localTriv_prod_whitneySumFiberEquiv (A D : FiniteRankBundleCore 𝕜 B) (i : B)
     (p : (whitneySum A D).core.TotalSpace) :
     (((A.core.localTriv i).prod (D.core.localTriv i))
@@ -772,9 +787,9 @@ theorem localTriv_prod_whitneySumFiberEquiv (A D : FiniteRankBundleCore 𝕜 B) 
     A.indexAt_eq, D.indexAt_eq, (whitneySum A D).indexAt_eq, whitneySumFiberEquiv_apply]
   exact (splitCoords_coordChange_whitneySum A D p.proj i p.proj p.snd).symm
 
-/-- In matching local trivializations at `i`, `(whitneySumFiberEquiv A D q.proj).symm` intertwines
-Mathlib's product trivialization `(A.core.localTriv i).prod (D.core.localTriv i)` with the
-Whitney-sum core chart. This holds for every `q`, with no base-set hypothesis. -/
+/-- In matching local trivializations at {lean}`i`, {lean}`(whitneySumFiberEquiv A D q.proj).symm`
+intertwines Mathlib's product trivialization {lean}`(A.core.localTriv i).prod (D.core.localTriv i)`
+with the Whitney-sum core chart. This holds for every {lean}`q`, with no base-set hypothesis. -/
 theorem localTriv_whitneySumFiberEquiv_symm (A D : FiniteRankBundleCore 𝕜 B) (i : B)
     (q : TotalSpace ((Fin A.rank → 𝕜) × (Fin D.rank → 𝕜)) (A.core.Fiber ×ᵇ D.core.Fiber)) :
     ((whitneySum A D).core.localTriv i
@@ -787,8 +802,8 @@ theorem localTriv_whitneySumFiberEquiv_symm (A D : FiniteRankBundleCore 𝕜 B) 
   simp only [ContinuousLinearEquiv.apply_symm_apply]
 
 /-- The reconstructed total space of the Whitney sum is homeomorphic to Mathlib's native
-direct-sum bundle `A.core.Fiber ×ᵇ D.core.Fiber`, over the identity of the base and by
-`whitneySumFiberEquiv` on each fibre. -/
+direct-sum bundle {lean}`A.core.Fiber ×ᵇ D.core.Fiber`, over the identity of the base and by
+{name}`whitneySumFiberEquiv` on each fibre. -/
 def whitneySumTotalSpaceHomeomorph (A D : FiniteRankBundleCore 𝕜 B) :
     (whitneySum A D).core.TotalSpace ≃ₜ
       TotalSpace ((Fin A.rank → 𝕜) × (Fin D.rank → 𝕜)) (A.core.Fiber ×ᵇ D.core.Fiber) where
@@ -829,8 +844,8 @@ theorem whitneySumTotalSpaceHomeomorph_symm_apply (A D : FiniteRankBundleCore �
     (whitneySumTotalSpaceHomeomorph A D).symm p =
       ⟨p.proj, (whitneySumFiberEquiv A D p.proj).symm p.snd⟩ := (rfl)
 
-/-- `whitneySumTotalSpaceHomeomorph` intertwines `whitneyMap f g` on the Whitney sum with the
-componentwise action of `f` and `g` on Mathlib's direct-sum bundle. -/
+/-- {name}`whitneySumTotalSpaceHomeomorph` intertwines {lean}`whitneyMap f g` on the Whitney sum
+with the componentwise action of {lean}`f` and {lean}`g` on Mathlib's direct-sum bundle. -/
 theorem whitneySumTotalSpaceHomeomorph_naturality {A A' D D' : FiniteRankBundleCore 𝕜 B}
     (f : A ⟶ A') (g : D ⟶ D') (p : (whitneySum A D).core.TotalSpace) :
     whitneySumTotalSpaceHomeomorph A' D' ((whitneyMap f g).totalSpaceMap p) =
@@ -842,9 +857,9 @@ theorem whitneySumTotalSpaceHomeomorph_naturality {A A' D D' : FiniteRankBundleC
   exact congrArg (TotalSpace.mk' ((Fin A'.rank → 𝕜) × (Fin D'.rank → 𝕜)) x)
     (whitneySumFiberEquiv_fiberMap_whitneyMap f g x v)
 
-/-- A map into `(whitneySum A D).core.TotalSpace` is continuous if and only if its two coordinate
-blocks under `splitCoords` define continuous maps into `A.core.TotalSpace` and
-`D.core.TotalSpace`. -/
+/-- A map into {lean}`(whitneySum A D).core.TotalSpace` is continuous if and only if its two
+coordinate blocks under {name}`splitCoords` define continuous maps into {lean}`A.core.TotalSpace`
+and {lean}`D.core.TotalSpace`. -/
 theorem continuous_mk_whitneySum_iff {Y : Type*} [TopologicalSpace Y]
     (A D : FiniteRankBundleCore 𝕜 B) {b : Y → B} {s : Y → Fin (A.rank + D.rank) → 𝕜} :
     Continuous (fun y => (⟨b y, s y⟩ : (whitneySum A D).core.TotalSpace)) ↔

@@ -11,6 +11,9 @@ public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 import TauCeti.Analysis.InnerProductSpace.IsometricSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metrics on associated vector bundles
@@ -23,14 +26,14 @@ not depend on the frame. The fibre norm is continuous on the existing total spac
 The construction works over both real and complex scalars. In the complex case its inner
 product is conjugate-linear in the first slot, as in the model Hermitian space.
 
-The fibre inner product is the fibre map induced, as in `TauCeti.AssociatedBundle.bilinMap`, by
-the inner product of the model viewed as a continuous real bilinear map
-(`TauCeti.AssociatedBundle.inner_eq_bilinMap`).
+The fibre inner product is the fibre map induced, as in {name}`TauCeti.AssociatedBundle.bilinMap`,
+by the inner product of the model viewed as a continuous real bilinear map
+({forward}`TauCeti.AssociatedBundle.inner_eq_bilinMap`).
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, volume I, Chapter I, §5.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, §10.7.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, volume I, Chapter I, §5.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, §10.7.
 -/
 
 public noncomputable section
@@ -117,8 +120,8 @@ theorem toContinuousLinearEquiv_mkLinearIsometryEquiv [NormedSpace 𝕜 F]
   exact (mkContinuousLinearEquiv_apply (𝕜 := 𝕜) (G := G) p v).symm
 
 /-- Reading a fibre vector in a principal frame does not depend on the scalar field: the inverse of
-the continuous linear frame identification over `𝕜₀` agrees with the inverse of the isometric one
-over `𝕜`. -/
+the continuous linear frame identification over {lean}`𝕜₀` agrees with the inverse of the isometric
+one over {lean}`𝕜`. -/
 theorem mkContinuousLinearEquiv_symm_apply_eq_mkLinearIsometryEquiv_symm
     {𝕜₀ : Type*} [NontriviallyNormedField 𝕜₀] [NormedSpace 𝕜₀ F] [SMulCommClass G 𝕜₀ F]
     [NormedSpace 𝕜 F] [SMulCommClass G 𝕜 F] {b : B} (p : P b) (y : AssociatedBundle G P F b) :
@@ -176,10 +179,10 @@ theorem inner_trivializationAt {i b : B}
       norm_map' := norm_trivializationAt hb }
   exact L.inner_map_map v w
 
-/-- **The invariant fibre metric is an induced fibre map.** For an isometric linear action of `G`
-on the real or complex inner product space `F`, the fibre inner product of `P ×_G F` is the fibre
-map (`TauCeti.AssociatedBundle.bilinMap`) induced by the inner product of `F`, viewed as a
-continuous `ℝ`-bilinear map. -/
+/-- *The invariant fibre metric is an induced fibre map.* For an isometric linear action of
+{lean}`G` on the real or complex inner product space {lean}`F`, the fibre inner product of
+$`P \times_G F` is the fibre map ({name}`TauCeti.AssociatedBundle.bilinMap`) induced by the inner
+product of {lean}`F`, viewed as a continuous $`\mathbb{R}`-bilinear map. -/
 theorem inner_eq_bilinMap [NormedSpace ℝ F] [IsScalarTower ℝ 𝕜' F] {b : B}
     (v w : AssociatedBundle G P F b) :
     ⟪v, w⟫_𝕜' =

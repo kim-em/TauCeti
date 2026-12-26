@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Order.Filter.Curry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated limits in regular spaces, and neighbourhoods in normal spaces
 
-Let `f` be a function of two variables with values in a regular space, converging to `a` along a
-product filter `l₁ ×ˢ l₂`. If, for each `x`, the function `f x` converges along `l₂` to `g x`,
-then `g` converges to `a` along `l₁`, provided `l₂` is not trivial
-(`Filter.Tendsto.tendsto_of_forall_tendsto`): the closed neighbourhoods of `a` form a basis, and
-each of them contains the partial limits of the values it eventually contains. The same holds for
-the partial limits in the first variable (`Filter.Tendsto.tendsto_of_forall_tendsto'`).
+Let $`f` be a function of two variables with values in a regular space, converging to $`a` along a
+product filter {forward_lean}`l₁ ×ˢ l₂`. If, for each $`x`, the function $`f(x)` converges along
+$`l_2` to $`g(x)`, then $`g` converges to $`a` along $`l_1`, provided $`l_2` is not trivial
+({forward}`Filter.Tendsto.tendsto_of_forall_tendsto`): the closed neighbourhoods of $`a` form a
+basis, and each of them contains the partial limits of the values it eventually contains. The same
+holds for the partial limits in the first variable
+({forward}`Filter.Tendsto.tendsto_of_forall_tendsto'`).
 
 In a normal space, an open set containing the intersection of finitely many closed sets contains
 the intersection of some open neighbourhoods of them
-(`TauCeti.Topology.exists_isOpen_subset_iInter_subset`).
+({forward}`TauCeti.Topology.exists_isOpen_subset_iInter_subset`).
 -/
 
 public section
@@ -32,9 +36,9 @@ namespace Filter.Tendsto
 variable {α β X : Type*} [TopologicalSpace X] [RegularSpace X] {l₁ : Filter α} {l₂ : Filter β}
   {f : α → β → X} {a : X}
 
-/-- **Partial limits in the second variable converge to the joint limit.** If `f` converges to
-`a` along `l₁ ×ˢ l₂` and `f x` converges to `g x` along `l₂` for every `x`, then `g` converges to
-`a` along `l₁`. -/
+/-- *Partial limits in the second variable converge to the joint limit.* If {lean}`f` converges to
+{lean}`a` along {lean}`l₁ ×ˢ l₂` and $`f(x)` converges to $`g(x)` along {lean}`l₂` for every $`x`,
+then {lean}`g` converges to {lean}`a` along {lean}`l₁`. -/
 theorem tendsto_of_forall_tendsto [l₂.NeBot]
     (h : Tendsto (fun p : α × β ↦ f p.1 p.2) (l₁ ×ˢ l₂) (𝓝 a)) {g : α → X}
     (hg : ∀ x, Tendsto (f x) l₂ (𝓝 (g x))) : Tendsto g l₁ (𝓝 a) := by
@@ -43,9 +47,9 @@ theorem tendsto_of_forall_tendsto [l₂.NeBot]
   filter_upwards [(h.eventually hs).curry] with x hx
   exact hsc.mem_of_tendsto (hg x) hx
 
-/-- **Partial limits in the first variable converge to the joint limit.** If `f` converges to
-`a` along `l₁ ×ˢ l₂` and `x ↦ f x y` converges to `g y` along `l₁` for every `y`, then `g`
-converges to `a` along `l₂`. -/
+/-- *Partial limits in the first variable converge to the joint limit.* If {lean}`f` converges to
+{lean}`a` along {lean}`l₁ ×ˢ l₂` and $`x \mapsto f x y` converges to $`g(y)` along {lean}`l₁` for
+every $`y`, then {lean}`g` converges to {lean}`a` along {lean}`l₂`. -/
 theorem tendsto_of_forall_tendsto' [l₁.NeBot]
     (h : Tendsto (fun p : α × β ↦ f p.1 p.2) (l₁ ×ˢ l₂) (𝓝 a)) {g : β → X}
     (hg : ∀ y, Tendsto (fun x ↦ f x y) l₁ (𝓝 (g y))) : Tendsto g l₂ (𝓝 a) :=

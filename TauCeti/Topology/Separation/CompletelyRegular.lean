@@ -8,20 +8,24 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completely regular spaces
 
-A weakly locally compact `R₁` space, in particular a locally compact Hausdorff space, is
-completely regular (`TauCeti.completelyRegularSpace_of_locallyCompact`): Urysohn's lemma separates
-the compact closure of a point from a closed set not containing the point. Mathlib registers the
-corresponding instance of `RegularSpace`. So every Hausdorff space locally homeomorphic to a
-finite-dimensional real normed space, such as a surface, is completely regular, and continuous real
-functions separate its points.
+A weakly locally compact $`R_1` space, in particular a locally compact Hausdorff space, is
+completely regular ({forward}`TauCeti.completelyRegularSpace_of_locallyCompact`): Urysohn's lemma
+separates the compact closure of a point from a closed set not containing the point. Mathlib
+registers the corresponding instance of {name}`RegularSpace`. So every Hausdorff space locally
+homeomorphic to a finite-dimensional real normed space, such as a surface, is completely regular,
+and continuous real functions separate its points.
 
-A finite subset `s` of a completely regular `T₁` space is mapped injectively into a finite power of
-`ℝ` by a continuous map sending a chosen point to `0` (`Set.Finite.exists_continuousMap_injOn`):
-take a coordinate for each ordered pair of distinct points of `s`, separating them.
+A finite subset $`s` of a completely regular $`T_1` space is mapped injectively into a finite power
+of $`\mathbb{R}` by a continuous map sending a chosen point to $`0`
+({forward}`Set.Finite.exists_continuousMap_injOn`): take a coordinate for each ordered pair of
+distinct points of $`s`, separating them.
 -/
 
 public section
@@ -32,7 +36,7 @@ universe u
 
 namespace TauCeti
 
-/-- A weakly locally compact `R₁` space, in particular a locally compact Hausdorff space, is
+/-- A weakly locally compact $`R_1` space, in particular a locally compact Hausdorff space, is
 completely regular: Urysohn's lemma separates the compact closure of a point from every closed set
 not containing it. -/
 -- see Note [lower instance priority]
@@ -48,9 +52,9 @@ instance (priority := 100) completelyRegularSpace_of_locallyCompact {X : Type*}
 
 end TauCeti
 
-/-- A finite subset `s` of a completely regular `T₁` space is mapped injectively into a finite
-power of `ℝ` by a continuous map sending a chosen point `x₀` to `0`: a coordinate for each ordered
-pair of distinct points of `s`, separating them. -/
+/-- A finite subset {lean}`s` of a completely regular $`T_1` space is mapped injectively into a
+finite power of $`\mathbb{R}` by a continuous map sending a chosen point {lean}`x₀` to $`0`: a
+coordinate for each ordered pair of distinct points of {lean}`s`, separating them. -/
 theorem Set.Finite.exists_continuousMap_injOn {X : Type u} [TopologicalSpace X] [T35Space X]
     {s : Set X} (hs : s.Finite) (x₀ : X) :
     ∃ (ι : Type u) (_ : Fintype ι) (g : C(X, ι → ℝ)), g x₀ = 0 ∧ InjOn g s := by

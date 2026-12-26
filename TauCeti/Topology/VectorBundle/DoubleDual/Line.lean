@@ -8,12 +8,15 @@ module
 public import TauCeti.Topology.VectorBundle.DoubleDual
 public import TauCeti.Topology.VectorBundle.Hom
 
+set_option doc.verso true
+
 /-!
 # Double duality with values in a line bundle
 
-For a finite-rank vector bundle `V` and a line bundle `L`, evaluation identifies `V` with
-`Hom(Hom(V, L), L)`. In the induced Hom frames the two occurrences of the line transition
-cancel, and evaluation is the ordinary scalar double-dual map on the model fibre.
+For a finite-rank vector bundle $`V` and a line bundle $`L`, evaluation identifies $`V` with
+$`\operatorname{Hom}(\operatorname{Hom}(V, L), L)`. In the induced Hom frames the two occurrences of
+the line transition cancel, and evaluation is the ordinary scalar double-dual map on the model
+fibre.
 -/
 
 public noncomputable section
@@ -32,7 +35,7 @@ variable {𝕜 B F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 namespace TauCeti
 
 /-- Evaluation identifies a finite-dimensional fibre with its double dual taken with values
-in a line. Transporting `bundleDoubleDualEquiv` through a local frame of the line gives this
+in a line. Transporting {name}`bundleDoubleDualEquiv` through a local frame of the line gives this
 identification without a global nonvanishing section. -/
 def bundleLineDoubleDualEquiv (x : B) :
     letI := VectorBundle.isTopologicalAddGroup 𝕜 𝕜 L

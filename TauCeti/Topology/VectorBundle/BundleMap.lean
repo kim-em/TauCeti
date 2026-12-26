@@ -10,34 +10,39 @@ public import Mathlib.Topology.VectorBundle.Constructions
 public import TauCeti.Topology.FiberBundle.Trivial
 
 import TauCeti.Topology.VectorBundle.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bundle maps continuous in charts
 
-Let `E → M` and `E' → N` be vector bundles and `ψ : N → M` a map of the bases. A family of
-continuous linear maps `A y : E (ψ y) →L[𝕜] E' y` is a *bundle map covering `ψ`*. It is
-*continuous in charts* (`TauCeti.IsContinuousBundleMap`) when, for every vector `v` of the model
-fibre and every pair of atlas charts, the coordinates of `A y` applied to the chart section through
-`v` depend continuously on `y`. The map `ψ` itself is not required to be continuous.
+Let $`E \to M` and $`E' \to N` be vector bundles and $`\psi : N \to M` a map of the bases. A family
+of continuous linear maps $`A(y)`, a continuous $`\Bbbk`-linear map from $`E(\psi(y))` to $`E'(y)`
+is a _bundle map covering $`\psi`_. It is _continuous in charts_
+({forward}`TauCeti.IsContinuousBundleMap`) when, for every vector $`v` of the model fibre and every
+pair of atlas charts, the coordinates of $`A(y)` applied to the chart section through $`v` depend
+continuously on $`y`. The map $`\psi` itself is not required to be continuous.
 
 ## Main definitions
 
-* `TauCeti.IsContinuousBundleMap`: a bundle map covering `ψ` is continuous in charts.
+* {forward}`TauCeti.IsContinuousBundleMap`: a bundle map covering $`\psi` is continuous in charts.
 
 ## Main results
 
-* `TauCeti.isContinuousBundleMap_id`: the identity bundle map is continuous in charts.
-* `TauCeti.isContinuousBundleMap_id_of_continuous`: a bundle map over the identity of the base is
-  continuous in charts when it is continuous on total spaces.
-* `TauCeti.IsContinuousBundleMap.comp`: the composite of bundle maps continuous in charts, the
-  second covering a continuous map, is continuous in charts when the middle bundle has finite rank.
-* `TauCeti.IsContinuousBundleMap.continuous_section`: a bundle map continuous in charts, covering a
-  continuous map, carries continuous sections to continuous sections when the source bundle has
-  finite rank.
-* `TauCeti.isContinuousBundleMap_trivial_iff`: for trivial bundles, continuity in charts is
-  continuity of `y ↦ A y v` for every vector `v`.
-* `TauCeti.isContinuousBundleMap_of_continuous_apply`: a bundle map out of a trivial bundle is
-  continuous in charts when it carries constant sections to continuous sections.
+* {forward}`TauCeti.isContinuousBundleMap_id`: the identity bundle map is continuous in charts.
+* {forward}`TauCeti.isContinuousBundleMap_id_of_continuous`: a bundle map over the identity of the
+  base is continuous in charts when it is continuous on total spaces.
+* {forward}`TauCeti.IsContinuousBundleMap.comp`: the composite of bundle maps continuous in charts,
+  the second covering a continuous map, is continuous in charts when the middle bundle has finite
+  rank.
+* {forward}`TauCeti.IsContinuousBundleMap.continuous_section`: a bundle map continuous in charts,
+  covering a continuous map, carries continuous sections to continuous sections when the source
+  bundle has finite rank.
+* {forward}`TauCeti.isContinuousBundleMap_trivial_iff`: for trivial bundles, continuity in charts is
+  continuity of $`y \mapsto A y v` for every vector $`v`.
+* {forward}`TauCeti.isContinuousBundleMap_of_continuous_apply`: a bundle map out of a trivial bundle
+  is continuous in charts when it carries constant sections to continuous sections.
 -/
 
 public section
@@ -60,11 +65,11 @@ variable {𝕜 M N P F F' F'' : Type*} [NontriviallyNormedField 𝕜]
   {ψ : N → M}
 
 variable (𝕜 F F') in
-/-- A family of continuous linear maps `A y : E (ψ y) →L[𝕜] E' y`, a bundle map covering
-`ψ : N → M`, is *continuous in charts* when, for every atlas chart `e` of `E`, every atlas chart
-`e'` of `E'` and every vector `v` of the model fibre of `E`, the coordinates in `e'` of `A y`
-applied to the vector of `E (ψ y)` with coordinates `v` in `e` depend continuously on `y` wherever
-both charts are defined. -/
+/-- A family of continuous linear maps $`A(y)`, a continuous $`\Bbbk`-linear map from $`E(\psi(y))`
+to $`E'(y)`, a bundle map covering $`\psi : N \to M`, is _continuous in charts_ when, for every
+atlas chart $`e` of {lean}`E`, every atlas chart $`e'` of {lean}`E'` and every vector $`v` of the
+model fibre of {lean}`E`, the coordinates in $`e'` of $`A(y)` applied to the vector of $`E(\psi(y))`
+with coordinates $`v` in $`e` depend continuously on $`y` wherever both charts are defined. -/
 def IsContinuousBundleMap (ψ : N → M) (A : ∀ y, E (ψ y) →L[𝕜] E' y) : Prop :=
   ∀ (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
     (e' : Trivialization F' (π F' E')) [MemTrivializationAtlas e'] (v : F),
@@ -91,9 +96,9 @@ theorem isContinuousBundleMap_id :
     e'.continuousLinearMapAt_apply_of_mem (R := 𝕜) hx.2, ContinuousLinearEquiv.coe_coe,
     e.coordChangeL_apply e' hx]
 
-/-- A family of continuous linear maps `A x : E x →L[𝕜] E₂ x` between vector bundles over the same
-base, a bundle map over the identity, is continuous in charts as soon as it is continuous on total
-spaces. -/
+/-- A family of continuous linear maps {lean}`A x : E x →L[𝕜] E₂ x` between vector bundles over the
+same base, a bundle map over the identity, is continuous in charts as soon as it is continuous on
+total spaces. -/
 theorem isContinuousBundleMap_id_of_continuous {E₂ : M → Type*}
     [TopologicalSpace (TotalSpace F' E₂)] [∀ x, NormedAddCommGroup (E₂ x)]
     [∀ x, NormedSpace 𝕜 (E₂ x)] [FiberBundle F' E₂] [VectorBundle 𝕜 F' E₂]
@@ -110,9 +115,9 @@ theorem isContinuousBundleMap_id_of_continuous {E₂ : M → Type*}
   refine ((e'.continuousOn_section_iff inter_subset_right).1 h).congr fun y hy ↦ ?_
   simp [e'.continuousLinearMapAt_apply_of_mem 𝕜 hy.2, e.symmL_apply hy.1]
 
-/-- The composite `z ↦ A₂ z ∘ A (ψ₂ z)` of a bundle map `A` covering `ψ` and a bundle map `A₂`
-covering a continuous map `ψ₂`, both continuous in charts, is continuous in charts when the middle
-bundle has finite rank. -/
+/-- The composite {lean}`fun z ↦ A₂ z ∘ A (ψ₂ z)` of a bundle map {lean}`A` covering {lean}`ψ` and a
+bundle map {lean}`A₂` covering a continuous map {lean}`ψ₂`, both continuous in charts, is continuous
+in charts when the middle bundle has finite rank. -/
 theorem IsContinuousBundleMap.comp [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F'] {ψ₂ : P → N}
     (hψ₂ : Continuous ψ₂) {A : ∀ y, E (ψ y) →L[𝕜] E' y} {A₂ : ∀ z, E' (ψ₂ z) →L[𝕜] E'' z}
     (hA : IsContinuousBundleMap 𝕜 F F' ψ A) (hA₂ : IsContinuousBundleMap 𝕜 F' F'' ψ₂ A₂) :
@@ -139,9 +144,10 @@ theorem IsContinuousBundleMap.comp [CompleteSpace 𝕜] [FiniteDimensional 𝕜 
   simp only [Function.comp_apply, ContinuousLinearMap.comp_apply,
     e'.symmL_continuousLinearMapAt hz.2]
 
-/-- **Transport of continuous sections.** A bundle map `A y : E (ψ y) →L[𝕜] E' y` continuous in
-charts, covering a continuous map `ψ`, carries a continuous section `s` of `E` to the continuous
-section `y ↦ A y (s (ψ y))` of `E'`, when the model fibre of `E` is finite-dimensional. -/
+/-- *Transport of continuous sections.* A bundle map {lean}`(A : ∀ y, E (ψ y) →L[𝕜] E' y)`
+continuous in charts, covering a continuous map {lean}`ψ`, carries a continuous section {lean}`s`
+of {lean}`E` to the continuous section {lean}`fun y ↦ A y (s (ψ y))` of {lean}`E'`, when the model
+fibre of {lean}`E` is finite-dimensional. -/
 theorem IsContinuousBundleMap.continuous_section [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
     (hψ : Continuous ψ) {A : ∀ y, E (ψ y) →L[𝕜] E' y} (hA : IsContinuousBundleMap 𝕜 F F' ψ A)
     {s : ∀ x, E x} (hs : Continuous fun x ↦ TotalSpace.mk' F x (s x)) :
@@ -174,7 +180,7 @@ theorem IsContinuousBundleMap.continuous_section [CompleteSpace 𝕜] [FiniteDim
 
 variable (𝕜 F F' ψ) in
 /-- For trivial bundles, a bundle map is continuous in charts exactly when it is strongly
-continuous: `y ↦ A y v` is continuous for every vector `v`. -/
+continuous: $`y \mapsto A y v` is continuous for every vector $`v`. -/
 theorem isContinuousBundleMap_trivial_iff {A : ∀ y, Trivial M F (ψ y) →L[𝕜] Trivial N F' y} :
     IsContinuousBundleMap 𝕜 F F' ψ A ↔ ∀ v : F, Continuous fun y ↦ A y v := by
   -- In the trivial charts, the chart expression of `A` is `y ↦ A y v` on all of `N`.
@@ -191,10 +197,11 @@ theorem isContinuousBundleMap_trivial_iff {A : ∀ y, Trivial M F (ψ y) →L[�
   obtain rfl := Trivial.eq_trivialization N F' e'
   exact (key v).2 (h v)
 
-/-- **Bundle maps out of a trivial bundle.** A bundle map from the trivial bundle `M × F` is
+/-- *Bundle maps out of a trivial bundle.* A bundle map from the trivial bundle $`M \times F` is
 continuous in charts as soon as it carries every constant section to a continuous section: for each
-vector `v`, `y ↦ A y v` is continuous into the total space. For a finite-dimensional `F` and a
-continuous `ψ`, the converse is `TauCeti.IsContinuousBundleMap.continuous_section`. -/
+vector {lean}`v`, $`y \mapsto A y v` is continuous into the total space. For a finite-dimensional
+{lean}`F` and a continuous {lean}`ψ`, the converse is
+{name}`TauCeti.IsContinuousBundleMap.continuous_section`. -/
 theorem isContinuousBundleMap_of_continuous_apply {A : ∀ y, Trivial M F (ψ y) →L[𝕜] E' y}
     (hA : ∀ v : F, Continuous fun y ↦ TotalSpace.mk' F' y (A y v)) :
     IsContinuousBundleMap 𝕜 F F' ψ A := by

@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Equiv
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The base change of the Moore-path replacement of the identity
 
-For the identity of `B`, the Moore-path replacement is the space of Moore paths in `B` with their
-end point. Its base change along a map `g : B' → B`, the space of pairs `(y, (e, γ))` of a point
-`y ∈ B'` and a Moore path `γ` from `e` to `g y`, retracts onto `B'` up to homotopy: the projection
-to `B'` is a homotopy equivalence, with homotopy inverse `y ↦ (y, (g y, const))`
-(`TauCeti.MooreReplacement.pullbackIdHomotopyEquiv`). It is the base change along `g`
-(`TauCeti.FiberHomotopyEquiv.pullback`) of the fibre homotopy equivalence between the Hurewicz
-fibration `id` and its replacement (`TauCeti.MooreReplacement.fiberHomotopyEquiv`), followed by
-the identification of the base change of `id` along `g` with `B'`. Moving the point `e` along `γ`
-joins the map `(y, (e, γ)) ↦ e` to `g` after the projection
-(`TauCeti.MooreReplacement.homotopic_proj_comp_pullbackSnd`).
+For the identity of $`B`, the Moore-path replacement is the space of Moore paths in $`B` with their
+end point. Its base change along a map $`g : B' \to B`, the space of pairs $`(y, (e, \gamma))` of a
+point $`y \in B'` and a Moore path $`\gamma` from $`e` to $`g(y)`, retracts onto $`B'` up to
+homotopy: the projection to $`B'` is a homotopy equivalence, with homotopy inverse
+$`y \mapsto (y, (g(y), \operatorname{const}))`
+({forward}`TauCeti.MooreReplacement.pullbackIdHomotopyEquiv`). It is the base change along $`g`
+({name}`TauCeti.FiberHomotopyEquiv.pullback`) of the fibre homotopy equivalence between the Hurewicz
+fibration {name}`id` and its replacement ({name}`TauCeti.MooreReplacement.fiberHomotopyEquiv`),
+followed by the identification of the base change of {name}`id` along $`g` with $`B'`. Moving the
+point $`e` along $`\gamma` joins the map $`(y, (e, \gamma)) \mapsto e` to $`g` after the projection
+({forward}`TauCeti.MooreReplacement.homotopic_proj_comp_pullbackSnd`).
 
 ## Main definitions
 
-* `TauCeti.MooreReplacement.pullbackIdHomotopyEquiv`: the projection from the base change along
-  `g : B' → B` of the Moore-path replacement of the identity of `B` to `B'`, as a homotopy
-  equivalence.
+* {forward}`TauCeti.MooreReplacement.pullbackIdHomotopyEquiv`: the projection from the base change
+  along $`g : B' \to B` of the Moore-path replacement of the identity of $`B` to $`B'`, as a
+  homotopy equivalence.
 
 ## Main results
 
-* `TauCeti.MooreReplacement.homotopic_proj_comp_pullbackSnd`: on the base change along `g`,
-  `(y, (e, γ)) ↦ e` is homotopic to `(y, (e, γ)) ↦ g y`.
+* {forward}`TauCeti.MooreReplacement.homotopic_proj_comp_pullbackSnd`: on the base change along
+  $`g`, $`(y, (e, \gamma)) \mapsto e` is homotopic to $`(y, (e, \gamma)) \mapsto g y`.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter I.7.
 -/
 
 public section
@@ -46,9 +50,9 @@ namespace TauCeti.MooreReplacement
 
 variable {B B' : Type*} [TopologicalSpace B] [TopologicalSpace B']
 
-/-- **On the base change of the replacement of the identity, `e` is homotopic to `g y`**: on the
-base change along `g` of the Moore-path replacement of the identity of `B`, moving `e` along `γ`
-joins `(y, (e, γ)) ↦ e` to `(y, (e, γ)) ↦ g y`. -/
+/-- *On the base change of the replacement of the identity, $`e` is homotopic to $`g(y)`*: on the
+base change along {lean}`g` of the Moore-path replacement of the identity of {lean}`B`, moving $`e`
+along $`\gamma` joins $`(y, (e, \gamma)) \mapsto e` to $`(y, (e, \gamma)) \mapsto g y`. -/
 theorem homotopic_proj_comp_pullbackSnd (g : C(B', B)) :
     ((proj (.id B)).comp (ContinuousMap.pullbackSnd ⇑g ⇑(endpoint (.id B)))).Homotopic
       (g.comp (ContinuousMap.pullbackFst ⇑g ⇑(endpoint (.id B)))) := by
@@ -60,11 +64,11 @@ theorem homotopic_proj_comp_pullbackSnd (g : C(B', B)) :
     ContinuousMap.ext fun z ↦ by simp
   rwa [ContinuousMap.id_comp, hsq] at h
 
-/-- **The base change of the Moore-path replacement of the identity retracts onto the base**: for
-`g : B' → B`, the projection from the space of pairs `(y, (e, γ))` of a point `y ∈ B'` and a Moore
-path `γ` from `e` to `g y` onto `B'` is a homotopy equivalence, with homotopy inverse
-`y ↦ (y, (g y, const))`. It is the base change along `g` of the fibre homotopy equivalence
-between `id` and its replacement. -/
+/-- *The base change of the Moore-path replacement of the identity retracts onto the base*: for
+$`g : B' \to B`, the projection from the space of pairs $`(y, (e, \gamma))` of a point $`y \in B'`
+and a Moore path $`\gamma` from $`e` to $`g(y)` onto {lean}`B'` is a homotopy equivalence, with
+homotopy inverse $`y \mapsto (y, (g(y), \operatorname{const}))`. It is the base change along
+{lean}`g` of the fibre homotopy equivalence between {name}`id` and its replacement. -/
 def pullbackIdHomotopyEquiv (g : C(B', B)) :
     ContinuousMap.HomotopyEquiv (MooreReplacementPullback (.id B) g) B' :=
   -- `isHurewiczFibration_id` is about `id`, the coercion of `ContinuousMap.id B`
@@ -72,8 +76,8 @@ def pullbackIdHomotopyEquiv (g : C(B', B)) :
       (ContinuousMap.coe_id B ▸ isHurewiczFibration_id)).symm.pullback ⇑g).toHomotopyEquiv
     (Homeomorph.pullbackId g).toHomotopyEquiv
 
-/-- The homotopy equivalence `TauCeti.MooreReplacement.pullbackIdHomotopyEquiv` is the projection
-`(y, (e, γ)) ↦ y`. -/
+/-- The homotopy equivalence {name}`TauCeti.MooreReplacement.pullbackIdHomotopyEquiv` is the
+projection $`(y, (e, \gamma)) \mapsto y`. -/
 @[simp]
 theorem pullbackIdHomotopyEquiv_apply (g : C(B', B))
     (z : MooreReplacementPullback (.id B) g) :
@@ -82,8 +86,8 @@ theorem pullbackIdHomotopyEquiv_apply (g : C(B', B))
     Homeomorph.coe_toHomotopyEquiv, FiberHomotopyEquiv.toHomotopyEquiv_apply,
     Homeomorph.pullbackId_apply, FiberHomotopyEquiv.coe_pullback_toFun_apply]
 
-/-- The homotopy inverse of `TauCeti.MooreReplacement.pullbackIdHomotopyEquiv` sends `y` to the
-constant path at `g y`. -/
+/-- The homotopy inverse of {name}`TauCeti.MooreReplacement.pullbackIdHomotopyEquiv` sends {lean}`y`
+to the constant path at {lean}`g y`. -/
 @[simp]
 theorem coe_pullbackIdHomotopyEquiv_symm_apply (g : C(B', B)) (y : B') :
     ((pullbackIdHomotopyEquiv g).symm y : B' × MooreReplacement (.id B)) =

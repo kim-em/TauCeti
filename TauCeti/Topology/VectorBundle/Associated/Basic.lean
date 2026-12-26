@@ -9,28 +9,31 @@ public import TauCeti.Topology.FiberBundle.Associated.Basic
 public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector structures on associated bundles
 
 A continuous linear action on a finite-dimensional normed space makes the existing associated
-bundle into a native `VectorBundle`, with its original topology and atlas. A point of the
+bundle into a native {name}`VectorBundle`, with its original topology and atlas. A point of the
 principal fibre identifies the model vector space linearly with the associated fibre; changing
-that point acts by the given representation, with the convention `[p g, v] = [p, g v]`.
+that point acts by the given representation, with the convention $`[p g, v] = [p, g v]`.
 
-Structure on the model that is compatible with the representation therefore descends to the
-fibers. A family `φ` of linear maps out of the model, indexed by the principal fiber and
-equivariant in the sense `φ (p g) v = φ p (g v)`, induces
-`TauCeti.AssociatedBundle.descendLinearMap`, which reads `[p, v] ↦ φ p v` in every frame `p`
-(`TauCeti.AssociatedBundle.descendLinearMap_mk`). An equivariant alternating map `η` induces
-`TauCeti.AssociatedBundle.alternatingMap`, which reads `[p, v i] ↦ [p, η v]` in every frame `p`
-(`TauCeti.AssociatedBundle.alternatingMap_mk`).
-The induced alternating map vanishes only when `η` does
-(`TauCeti.AssociatedBundle.alternatingMap_eq_zero_iff`).
+Structure on the model that is compatible with the representation therefore descends to the fibers.
+A family $`\varphi` of linear maps out of the model, indexed by the principal fiber and equivariant
+in the sense $`\varphi(p g)(v) = \varphi(p)(g v)`, induces
+{forward}`TauCeti.AssociatedBundle.descendLinearMap`, which reads $`[p, v] \mapsto \varphi p v` in
+every frame $`p` ({forward}`TauCeti.AssociatedBundle.descendLinearMap_mk`). An equivariant
+alternating map $`\eta` induces {forward}`TauCeti.AssociatedBundle.alternatingMap`, which reads
+$`[p, v i] \mapsto [p, \eta v]` in every frame $`p`
+({forward}`TauCeti.AssociatedBundle.alternatingMap_mk`). The induced alternating map vanishes only
+when $`\eta` does ({forward}`TauCeti.AssociatedBundle.alternatingMap_eq_zero_iff`).
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, §10.7.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, §10.7.
 -/
 
 public section
@@ -165,14 +168,14 @@ theorem mk_smul_scalar {b : B} (p : P b) (r : 𝕜) (v : F) :
   by simpa only [mkContinuousLinearEquiv_apply] using
     (mkContinuousLinearEquiv 𝕜 G p).map_smul r v
 
-/-- With scalar model fibre, the class of `r` in a fixed principal frame is `r` times the class
-of `1`. -/
+/-- With scalar model fibre, the class of {lean}`r` in a fixed principal frame is {lean}`r` times
+the class of $`1`. -/
 theorem mk_eq_smul_mk_one [DistribMulAction G 𝕜] [SMulCommClass G 𝕜 𝕜] [ContinuousSMul G 𝕜]
     {b : B} (p : P b) (r : 𝕜) : mk G p r = r • mk G p (1 : 𝕜) := by
   rw [← mk_smul_scalar, smul_eq_mul, mul_one]
 
-/-- **Pure tensors in fixed frames**: for associated bundles with scalar model fibre,
-`[p, a] ⊗ [q, c] = (a c) ([p, 1] ⊗ [q, 1])`. -/
+/-- *Pure tensors in fixed frames*: for associated bundles with scalar model fibre,
+$`[p, a] \otimes [q, c] = (a c) ([p, 1] \otimes [q, 1])`. -/
 theorem mk_tmul_mk_eq_smul [DistribMulAction G 𝕜] [SMulCommClass G 𝕜 𝕜] [ContinuousSMul G 𝕜]
     {G' : Type*} [Group G'] [TopologicalSpace G']
     {Q : B → Type*} [TopologicalSpace (TotalSpace G' Q)] [∀ b, TopologicalSpace (Q b)]
@@ -225,9 +228,9 @@ theorem coordChangeL_apply [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
     exact ⟨⟨hb.1, mem_baseSet_trivializationAt G P b⟩, hb.2⟩
   · simpa only [baseSet_trivializationAt] using hb
 
-/-- **The class `[p, v]` in a preferred chart.** Over a point `b` of the base set of the preferred
-chart at `b'`, the class `[p, v]` is the inverse of that chart applied to `(e p).2 • v`, where
-`e = trivializationAt G P b'`. -/
+/-- *The class $`[p, v]` in a preferred chart.* Over a point {lean}`b` of the base set of the
+preferred chart at {lean}`b'`, the class $`[p, v]` is the inverse of that chart applied to
+$`e(p)_2 \cdot v`, where $`e = \operatorname{trivializationAt}(G, P, b')`. -/
 theorem mk_eq_symmL [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] {b' b : B}
     (hb : b ∈ (trivializationAt G P b').baseSet) (p : P b) (v : F) :
     mk G p v = (trivializationAt F (AssociatedBundle G P F) b').symmL 𝕜 b
@@ -238,9 +241,10 @@ theorem mk_eq_symmL [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] {b' b : B}
     ← Trivialization.continuousLinearMapAt_apply_of_mem (R := 𝕜) _ hb',
     Trivialization.symmL_continuousLinearMapAt _ hb']
 
-/-- **A point of `P ×_G F` read in a frame.** Let `p` be a point of `P` over a point `b` of the base
-set of the preferred trivialization at `b₀`, with coordinate `g` there. The model vector `X` with
-`[p, X] = Y` is `g⁻¹ • Y'`, where `Y'` is the coordinate of `Y` in the associated chart at `b₀`. -/
+/-- *A point of $`P \times_G F` read in a frame.* Let {lean}`p` be a point of {lean}`P` over a point
+{lean}`b` of the base set of the preferred trivialization at {lean}`b₀`, with coordinate $`g` there.
+The model vector $`X` with $`[p, X] = Y` is $`g^{-1} \cdot Y'`, where $`Y'` is the coordinate of
+{lean}`Y` in the associated chart at {lean}`b₀`. -/
 theorem mkContinuousLinearEquiv_symm_apply_eq_inv_smul [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
     {b₀ b : B} (hb : b ∈ (trivializationAt G P b₀).baseSet) (p : P b)
     (Y : AssociatedBundle G P F b) :
@@ -252,10 +256,10 @@ theorem mkContinuousLinearEquiv_symm_apply_eq_inv_smul [CompleteSpace 𝕜] [Fin
   rw [ContinuousLinearEquiv.symm_apply_eq, mkContinuousLinearEquiv_apply, mk_eq_symmL (𝕜 := 𝕜) hb,
     smul_inv_smul, Trivialization.symmL_apply _ hb', Trivialization.symm_apply_apply_mk _ hb']
 
-/-- **Points as classes in the preferred section.** Over a point `b` of the base set of the
-preferred chart at `b'`, every point `v` of the associated bundle is the class of its coordinate in
-the associated chart at `b'`, taken in the point of `P` with coordinate `1` in the preferred
-trivialization of `P` at `b'`. -/
+/-- *Points as classes in the preferred section.* Over a point {lean}`b` of the base set of the
+preferred chart at {lean}`b'`, every point {lean}`v` of the associated bundle is the class of its
+coordinate in the associated chart at {lean}`b'`, taken in the point of {lean}`P` with coordinate
+$`1` in the preferred trivialization of {lean}`P` at {lean}`b'`. -/
 theorem mk_symm_one_trivializationAt_snd [∀ b, Nonempty (P b)] {b' b : B}
     (hb : b ∈ (trivializationAt G P b').baseSet) (v : AssociatedBundle G P F b) :
     mk G ((trivializationAt G P b').symm b 1)
@@ -267,10 +271,10 @@ theorem mk_symm_one_trivializationAt_snd [∀ b, Nonempty (P b)] {b' b : B}
     (Eq.trans ?_ ((trivializationAt F (AssociatedBundle G P F) b').symm_apply_apply_mk hb' v))
   rw [trivializationAt_mk_symm_one_snd hb]
 
-/-- **Sections as classes in the preferred section.** Near a point `b` of the base set of the
-preferred chart at `b'`, every section `σ` of the associated bundle is the class of its coordinate
-in the associated chart at `b'`, taken in the point of `P` with coordinate `1` in the preferred
-trivialization of `P` at `b'`. -/
+/-- *Sections as classes in the preferred section.* Near a point {lean}`b` of the base set of the
+preferred chart at {lean}`b'`, every section {lean}`σ` of the associated bundle is the class of its
+coordinate in the associated chart at {lean}`b'`, taken in the point of {lean}`P` with coordinate
+$`1` in the preferred trivialization of {lean}`P` at {lean}`b'`. -/
 theorem eventually_eq_mk_symm_one_trivializationAt_snd [∀ b, Nonempty (P b)] {b' b : B}
     (hb : b ∈ (trivializationAt G P b').baseSet) (σ : ∀ c, AssociatedBundle G P F c) :
     ∀ᶠ c in 𝓝 b, σ c = mk G ((trivializationAt G P b').symm c 1)
@@ -281,8 +285,8 @@ theorem eventually_eq_mk_symm_one_trivializationAt_snd [∀ b, Nonempty (P b)] {
 /-! ### Descent of structure on the model -/
 
 variable (G P) in
-/-- The point of the principal fiber over `b` with coordinate `1` in the chart at `b`, used to
-read structure on the model in the fibers. -/
+/-- The point of the principal fiber over {lean}`b` with coordinate $`1` in the chart at {lean}`b`,
+used to read structure on the model in the fibers. -/
 private def refPoint (b : B) : P b := (FiberBundle.homeomorphAt G P b).symm 1
 
 variable (𝕜 G P F) in
@@ -308,12 +312,13 @@ section LinearMap
 variable {S M : Type*} [Semiring S] [AddCommMonoid M] [Module S M] [Module S F]
 
 variable (𝕜 G P) in
-/-- The linear map on the fiber over `b` induced by a family `φ` of linear maps out of the model,
-indexed by the principal fiber over `b`, read through a fixed reference point `p₀` as
-`[p₀, v] ↦ φ p₀ v`. The maps may be linear over any scalars `S` compatible with the
-`𝕜`-linear structure, such as `ℝ` for complex `𝕜`. When `φ` is equivariant,
-`φ (p g) v = φ p (g v)`, it reads `[p, v] ↦ φ p v` in every frame `p`
-(`TauCeti.AssociatedBundle.descendLinearMap_mk`), so it does not depend on that choice. -/
+/-- The linear map on the fiber over {lean}`b` induced by a family {lean}`φ` of linear maps out of
+the model, indexed by the principal fiber over {lean}`b`, read through a fixed reference point
+$`p_0` as $`[p_0, v] \mapsto \varphi p_0 v`. The maps may be linear over any scalars {lean}`S`
+compatible with the {lean}`𝕜`-linear structure, such as $`\mathbb{R}` for complex {lean}`𝕜`. When
+{lean}`φ` is equivariant, $`\varphi(p g)(v) = \varphi(p)(g v)`, it reads
+$`[p, v] \mapsto \varphi p v` in every frame $`p`
+({forward}`TauCeti.AssociatedBundle.descendLinearMap_mk`), so it does not depend on that choice. -/
 def descendLinearMap {b : B} [Module S (AssociatedBundle G P F b)]
     [LinearMap.CompatibleSMul (AssociatedBundle G P F b) F S 𝕜] (φ : P b → F →ₗ[S] M) :
     AssociatedBundle G P F b →ₗ[S] M :=
@@ -321,8 +326,8 @@ def descendLinearMap {b : B} [Module S (AssociatedBundle G P F b)]
     (((mkContinuousLinearEquiv 𝕜 G (F := F) (refPoint G P b)).symm.toLinearEquiv :
       AssociatedBundle G P F b →ₗ[𝕜] F).restrictScalars S)
 
-/-- **An equivariant family of linear maps descends**: if `φ (p g) v = φ p (g v)`, the induced
-linear map sends `[p, v]` to `φ p v` in every frame `p`. -/
+/-- *An equivariant family of linear maps descends*: if $`\varphi(p g)(v) = \varphi(p)(g v)`, the
+induced linear map sends $`[p, v]` to {lean}`φ p v` in every frame {lean}`p`. -/
 theorem descendLinearMap_mk {b : B} [Module S (AssociatedBundle G P F b)]
     [LinearMap.CompatibleSMul (AssociatedBundle G P F b) F S 𝕜] {φ : P b → F →ₗ[S] M}
     (hφ : ∀ (p : P b) (g : G) (v : F), φ (op g • p) v = φ p (g • v)) (p : P b) (v : F) :
@@ -344,10 +349,10 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
   [DistribMulAction G F'] [SMulCommClass G 𝕜 F'] [ContinuousSMul G F'] {ι : Type*}
 
 variable (G P) in
-/-- The alternating map on the fibers over `b` induced by an alternating map `η` on the model,
-read through a fixed reference point of the principal fiber over `b`. When `η` is equivariant it
-reads `[p, v i] ↦ [p, η v]` in every frame `p` (`TauCeti.AssociatedBundle.alternatingMap_mk`), so it
-does not depend on that choice. -/
+/-- The alternating map on the fibers over {lean}`b` induced by an alternating map {lean}`η` on the
+model, read through a fixed reference point of the principal fiber over {lean}`b`. When {lean}`η` is
+equivariant it reads $`[p, v i] \mapsto [p, \eta v]` in every frame $`p`
+({forward}`TauCeti.AssociatedBundle.alternatingMap_mk`), so it does not depend on that choice. -/
 def alternatingMap (η : F [⋀^ι]→ₗ[𝕜] F') (b : B) :
     AssociatedBundle G P F b [⋀^ι]→ₗ[𝕜] AssociatedBundle G P F' b :=
   ((mkContinuousLinearEquiv 𝕜 G (F := F') (refPoint G P b)).toLinearEquiv :
@@ -355,8 +360,9 @@ def alternatingMap (η : F [⋀^ι]→ₗ[𝕜] F') (b : B) :
     (η.compLinearMap ((mkContinuousLinearEquiv 𝕜 G (F := F) (refPoint G P b)).symm.toLinearEquiv :
       AssociatedBundle G P F b →ₗ[𝕜] F))
 
-/-- **An equivariant alternating map in a frame.** If `η (g • v) = g • η v`, then in every
-frame `p` the induced alternating map sends the classes `[p, v i]` to `[p, η v]`. -/
+/-- *An equivariant alternating map in a frame.* If $`\eta (g \cdot v) = g \cdot \eta v`, then in
+every frame {lean}`p` the induced alternating map sends the classes $`[p, v(i)]` to $`[p, \eta v]`.
+-/
 @[simp]
 theorem alternatingMap_mk {η : F [⋀^ι]→ₗ[𝕜] F'}
     (hη : ∀ (g : G) (v : ι → F), η (fun i ↦ g • v i) = g • η v) {b : B} (p : P b)

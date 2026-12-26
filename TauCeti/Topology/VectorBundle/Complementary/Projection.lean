@@ -16,6 +16,8 @@ import TauCeti.Analysis.Normed.Operator.IdempotentRange
 import TauCeti.Topology.VectorBundle.Coordinates
 import TauCeti.Topology.VectorBundle.Trivialization
 
+set_option doc.verso true
+
 /-!
 # Continuity of complementary bundle subspaces
 
@@ -47,7 +49,7 @@ variable {B : Type*} [TopologicalSpace B]
   (hcompl : ∀ x, IsCompl (V x) (W x))
 
 variable (F) in
-/-- The projection onto a fibre subspace along its complement. The model fibre `F` is explicit
+/-- The projection onto a fibre subspace along its complement. The model fibre {lean}`F` is explicit
 because it only supplies the finite-dimensionality and Hausdorff instances on the fibres. -/
 noncomputable def projection (x : Λ) : E (x : B) →L[ℝ] E (x : B) := by
   letI := VectorBundle.finiteDimensional ℝ F E (x : B)
@@ -98,7 +100,7 @@ theorem symmL_projectionInCoordinates_apply
   rw [projectionInCoordinates_apply, e.symmL_continuousLinearMapAt hx, projection_apply]
 
 /-- In the trivialization at a base point, the coordinate projection is the coordinate
-expression `ContinuousLinearMap.inCoordinates` of the fibre projection. -/
+expression {name}`ContinuousLinearMap.inCoordinates` of the fibre projection. -/
 theorem projectionInCoordinates_trivializationAt (x₀ : B) (x : Λ) :
     projectionInCoordinates V W hcompl (trivializationAt F E x₀) x =
       ContinuousLinearMap.inCoordinates F E F E x₀ x x₀ x (projection F V W hcompl x) := by
@@ -116,9 +118,9 @@ theorem isIdempotentElem_projectionInCoordinates
     e.symmL_continuousLinearMapAt hx,
     Submodule.projection_apply_of_mem_left _ (Submodule.projection_apply_mem _ _)]
 
-/-- Characterization of a coordinate projection over the base set: an operator `A` is the
-coordinate projection exactly when, back in the fibre, every `A v` lies in the first subspace and
-every `v - A v` in the second. -/
+/-- Characterization of a coordinate projection over the base set: an operator {lean}`A` is the
+coordinate projection exactly when, back in the fibre, every $`A(v)` lies in the first subspace and
+every $`v - A(v)` in the second. -/
 theorem projectionInCoordinates_eq_iff
     (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     {x : Λ} (hx : (x : B) ∈ e.baseSet) (A : F →L[ℝ] F) :
@@ -148,8 +150,8 @@ variable
 omit [FiniteDimensional ℝ F] [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℝ (E x)]
   [VectorBundle ℝ F E] in
 include hV hW in
-/-- Over the base set of a linear trivialization, the triples `(x, t, A)` for which every `A v`
-lies in the first subspace and every `t • v - A v` in the second form a closed set. -/
+/-- Over the base set of a linear trivialization, the triples $`(x, t, A)` for which every $`A(v)`
+lies in the first subspace and every $`t \cdot v - A v` in the second form a closed set. -/
 private theorem isClosed_setOf_mem_mem
     (e : Trivialization F (π F E)) [e.IsLinear ℝ] :
     IsClosed {z : {x : Λ | (x : B) ∈ e.baseSet} × ℝ × (F →L[ℝ] F) | ∀ v : F,

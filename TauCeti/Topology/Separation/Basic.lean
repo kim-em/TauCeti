@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Avoiding finitely many points, and dense sets near non-isolated points
 
-In a `T1Space` the complement of a point is open (Mathlib's `isOpen_ne`). Intersecting finitely
-many such complements and pulling back along a continuous map shows that the points where a
-continuous map into a `T1Space` avoids finitely many given values form an open set
-(`TauCeti.isOpen_forall_ne`). For instance, the real coordinates of the complex plane minus
-finitely many points form an open subset of `ℝ × ℝ`.
+In a {name}`T1Space` the complement of a point is open (Mathlib's {name}`isOpen_ne`). Intersecting
+finitely many such complements and pulling back along a continuous map shows that the points where a
+continuous map into a {name}`T1Space` avoids finitely many given values form an open set
+({forward}`TauCeti.isOpen_forall_ne`). For instance, the real coordinates of the complex plane minus
+finitely many points form an open subset of $`\mathbb{R} \times \mathbb{R}`.
 
-Mathlib's `Dense.infinite` shows that a dense set in an infinite `T1Space` is infinite. This file
-also gives the local version: a dense set meets every neighbourhood of a non-isolated point in
-infinitely many points (`Dense.infinite_inter_of_mem_nhds`). For instance, a dense set of regular
-values of a map to `ℂ` contains any number of values close to a given one.
+Mathlib's {name}`Dense.infinite` shows that a dense set in an infinite {name}`T1Space` is infinite.
+This file also gives the local version: a dense set meets every neighbourhood of a non-isolated
+point in infinitely many points ({forward}`Dense.infinite_inter_of_mem_nhds`). For instance, a dense
+set of regular values of a map to $`\mathbb{C}` contains any number of values close to a given one.
 
-Finally, a disjoint union of `T₁` spaces is `T₁` (`Sum.t1Space`): each summand is a closed
-embedding, so it carries the closed points of the summands to closed points.
+Finally, a disjoint union of $`T_1` spaces is $`T_1` ({forward}`Sum.t1Space`): each summand is a
+closed embedding, so it carries the closed points of the summands to closed points.
 -/
 
 public section
@@ -31,8 +34,8 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-- The points where a continuous map into a `T1Space` avoids finitely many values `c i` form an
-open set. -/
+/-- The points where a continuous map into a {name}`T1Space` avoids finitely many values $`c(i)`
+form an open set. -/
 theorem isOpen_forall_ne {X Y ι : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T1Space Y]
     [Finite ι] {f : X → Y} (hf : Continuous f) {c : ι → Y} :
     IsOpen {x : X | ∀ i, f x ≠ c i} := by
@@ -41,8 +44,8 @@ theorem isOpen_forall_ne {X Y ι : Type*} [TopologicalSpace X] [TopologicalSpace
 
 end TauCeti
 
-/-- A dense set meets every neighbourhood of a non-isolated point of a `T1Space` in infinitely many
-points. -/
+/-- A dense set meets every neighbourhood of a non-isolated point of a {name}`T1Space` in infinitely
+many points. -/
 theorem Dense.infinite_inter_of_mem_nhds {X : Type*} [TopologicalSpace X] [T1Space X]
     {s t : Set X} (hs : Dense s) {x : X} [(𝓝[≠] x).NeBot] (ht : t ∈ 𝓝 x) : (s ∩ t).Infinite := by
   intro hfin
@@ -50,7 +53,7 @@ theorem Dense.infinite_inter_of_mem_nhds {X : Type*} [TopologicalSpace X] [T1Spa
   obtain ⟨z, hz, hzs⟩ := hs.inter_open_nonempty _ (isOpen_interior.sdiff hfin.isClosed) ⟨y, hy⟩
   exact hz.2 ⟨hzs, interior_subset hz.1⟩
 
-/-- A disjoint union of `T₁` spaces is `T₁`: the inclusions of the summands are closed maps, so
+/-- A disjoint union of $`T_1` spaces is $`T_1`: the inclusions of the summands are closed maps, so
 they send points to closed points. -/
 instance Sum.t1Space {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T1Space X]
     [T1Space Y] : T1Space (X ⊕ Y) :=

@@ -11,6 +11,9 @@ import Mathlib.LinearAlgebra.Projection
 import TauCeti.CategoryTheory.Thin
 import TauCeti.Topology.Sheaves.DisjointGluing
 import TauCeti.Topology.Sheaves.Presheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global sections as a complete module over locally constant functions
@@ -22,14 +25,15 @@ complete part of that module.
 
 ## Main results
 
-* `TopCat.Sheaf.charFnRangeEquivSections`: restriction identifies the characteristic-function
-  summand with sections over a clopen.
-* `TopCat.Sheaf.ker_restrictLocallyConstantSections_clopen`: the kernel of restriction to a
+* {forward}`TopCat.Sheaf.charFnRangeEquivSections`: restriction identifies the
+  characteristic-function summand with sections over a clopen.
+* {forward}`TopCat.Sheaf.ker_restrictLocallyConstantSections_clopen`: the kernel of restriction to a
   clopen is the complementary summand.
-* `TopCat.Sheaf.existsUnique_gluing_compactOpens`: compatible sections on a cover by compact
-  opens glue to a unique global section.
-* `TopCat.Sheaf.completeModules_globalSections` and `TopCat.Sheaf.globalSectionsToCompleteModules`:
-  global sections form a complete module, functorially in the sheaf.
+* {forward}`TopCat.Sheaf.existsUnique_gluing_compactOpens`: compatible sections on a cover by
+  compact opens glue to a unique global section.
+* {forward}`TopCat.Sheaf.completeModules_globalSections` and
+  {forward}`TopCat.Sheaf.globalSectionsToCompleteModules`: global sections form a complete module,
+  functorially in the sheaf.
 
 ## References
 
@@ -39,8 +43,11 @@ complete part of that module.
   with the complete part. The functor to complete modules is the global-sections direction of
   Lemma B.2.5.
 * [TauCeti PR #49415](https://github.com/TauCetiProject/TauCeti/pull/49415) at
-  `639bc4fd401e26b5f6b74b6976da19c5a1af9884` supplies statements and proof arguments for extension
-  by zero, restriction after characteristic-function multiplication, and completeness by gluing.
+  [639bc4fd401e26b5f6b74b6976da19c5a1af9884][TauCeti-639bc4f] supplies statements and proof
+  arguments for extension by zero, restriction after characteristic-function multiplication, and
+  completeness by gluing.
+
+[TauCeti-639bc4f]: https://github.com/TauCetiProject/TauCeti/tree/639bc4fd401e26b5f6b74b6976da19c5a1af9884
 -/
 
 public section

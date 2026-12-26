@@ -12,55 +12,62 @@ public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Sets.Opens
 public import Mathlib.Topology.Separation.Regular
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Carrying a basis from families of sets to families of opens
 
 A basis of a topological space is presented in two ways in Mathlib, and neither is canonical:
-`TopologicalSpace.IsTopologicalBasis` takes a `Set (Set X)`, while `TopologicalSpace.Opens.IsBasis`
-takes a `Set (Opens X)`. This file bridges the first form to the second, for consumers stated in
-terms of `Opens` — the sheaf-theoretic ones, since `Opens X` is the category a presheaf on `X` is
-indexed by.
+{name}`TopologicalSpace.IsTopologicalBasis` takes a {forward_lean}`Set (Set X)`, while
+{name}`TopologicalSpace.Opens.IsBasis` takes a $`\operatorname{Set}(\operatorname{Opens}(X))`. This
+file bridges the first form to the second, for consumers stated in terms of
+{forward_lean (ns := TopologicalSpace.Opens.IsBasis)}`Opens` — the sheaf-theoretic ones, since
+$`\operatorname{Opens}(X)` is the category a presheaf on $`X` is indexed by.
 
 ## Main results
 
-* `TopologicalSpace.Opens.infLELeftContinuousMap` and
-  `TopologicalSpace.Opens.infLERightContinuousMap`: the bundled continuous inclusions of an
+* {forward}`TopologicalSpace.Opens.infLELeftContinuousMap` and
+  {forward}`TopologicalSpace.Opens.infLERightContinuousMap`: the bundled continuous inclusions of an
   open intersection into its two open sets.
-* `TopologicalSpace.IsTopologicalBasis.isBasis_opens` : a basis presented as a family of sets
-  yields one presented as a family of `Opens`.
-* `TopologicalSpace.Opens.isClosed_setOf_not_exists` : the points with no open neighbourhood
-  satisfying a given predicate form a closed set.
-* `TopologicalSpace.Opens.exists_le_preimage_coe_eq` : every open subset of an open set `Ω`,
-  viewed as a subspace, is the trace of an open set contained in `Ω`.
-* `TopologicalSpace.Opens.exists_between_and_isCompact_closure` : in a locally compact regular
-  space, a compact subset of an open set `U` lies in an open set with compact closure inside `U`;
-  `TopologicalSpace.Opens.exists_mem_and_isCompact_closure` is the case of a point.
-* `TopologicalSpace.Opens.le_iSup_iff_subset_iUnion` : an open set lies below the supremum of a
-  family of open sets exactly when their underlying sets cover it.
-* `TopologicalSpace.Opens.isBasis_setOf_exists_mem_subset` : the open sets contained in a member
-  of an open cover form a basis.
-* `TopologicalSpace.Opens.isEmpty_of_iSup_eq_top` : an empty family of open sets covers only the
-  empty space.
-* `TopologicalSpace.Opens.eq_bot_of_not_nonempty` : an open set with no points is the empty open
-  set.
-* `TopologicalSpace.Opens.isEmpty_bot` : the empty open set has no points.
-* `TauCeti.TopologicalSpace.Opens.isClopen_of_pairwiseDisjoint_iSup_eq_top` : every member of a
-  pairwise-disjoint open cover is clopen.
-* `TopologicalSpace.Opens.isCompl_comap_iff` : the preimages of two open sets under a continuous
-  map are complementary exactly when the range lies in their union and misses their intersection.
-* `TopologicalSpace.Opens.coe_comap_prodSwap` : pulling back an open set `s ×ˢ t` along the swap
-  of factors gives `t ×ˢ s`.
-* `TopologicalSpace.Opens.instLocallyCompactSpace` : an open subset of a locally compact space is
-  locally compact.
-* `TopologicalSpace.Opens.sigmaCompactSpace_top` : the open subset `⊤` of a σ-compact space is
-  σ-compact.
-* `TopologicalSpace.Opens.IsBasis.exists_finset_sup_le_of_isCompact` : a compact subset of an
-  open set has a neighbourhood inside it which is a finite union of basis members.
-* `IsCompact.preimage_val_of_pairwise_disjoint` : a compact set covered by open sets meeting it in
-  pairwise disjoint sets has compact preimage in each of them.
-* `TopologicalSpace.Opens.IsBasis.insert_bot` : adjoining `⊥` to a basis gives a basis.
-* `TopologicalSpace.Opens.coe_piObj` : a finite categorical product of open sets is their
+* {forward}`TopologicalSpace.IsTopologicalBasis.isBasis_opens` : a basis presented as a family of
+  sets yields one presented as a family of
+  {forward_lean (ns := TopologicalSpace.Opens.IsBasis)}`Opens`.
+* {forward}`TopologicalSpace.Opens.isClosed_setOf_not_exists` : the points with no open
+  neighbourhood satisfying a given predicate form a closed set.
+* {forward}`TopologicalSpace.Opens.exists_le_preimage_coe_eq` : every open subset of an open set
+  $`\Omega`, viewed as a subspace, is the trace of an open set contained in $`\Omega`.
+* {forward}`TopologicalSpace.Opens.exists_between_and_isCompact_closure` : in a locally compact
+  regular space, a compact subset of an open set $`U` lies in an open set with compact closure
+  inside $`U`; {forward}`TopologicalSpace.Opens.exists_mem_and_isCompact_closure` is the case of a
+  point.
+* {forward}`TopologicalSpace.Opens.le_iSup_iff_subset_iUnion` : an open set lies below the supremum
+  of a family of open sets exactly when their underlying sets cover it.
+* {forward}`TopologicalSpace.Opens.isBasis_setOf_exists_mem_subset` : the open sets contained in a
+  member of an open cover form a basis.
+* {forward}`TopologicalSpace.Opens.isEmpty_of_iSup_eq_top` : an empty family of open sets covers
+  only the empty space.
+* {forward}`TopologicalSpace.Opens.eq_bot_of_not_nonempty` : an open set with no points is the empty
+  open set.
+* {forward}`TopologicalSpace.Opens.isEmpty_bot` : the empty open set has no points.
+* {forward}`TauCeti.TopologicalSpace.Opens.isClopen_of_pairwiseDisjoint_iSup_eq_top` : every member
+  of a pairwise-disjoint open cover is clopen.
+* {forward}`TopologicalSpace.Opens.isCompl_comap_iff` : the preimages of two open sets under a
+  continuous map are complementary exactly when the range lies in their union and misses their
+  intersection.
+* {forward}`TopologicalSpace.Opens.coe_comap_prodSwap` : pulling back an open set
+  {forward_lean}`s ×ˢ t` along the swap of factors gives {forward_lean}`t ×ˢ s`.
+* {forward}`TopologicalSpace.Opens.instLocallyCompactSpace` : an open subset of a locally compact
+  space is locally compact.
+* {forward}`TopologicalSpace.Opens.sigmaCompactSpace_top` : the open subset $`\top` of a σ-compact
+  space is σ-compact.
+* {forward}`TopologicalSpace.Opens.IsBasis.exists_finset_sup_le_of_isCompact` : a compact subset of
+  an open set has a neighbourhood inside it which is a finite union of basis members.
+* {forward}`IsCompact.preimage_val_of_pairwise_disjoint` : a compact set covered by open sets
+  meeting it in pairwise disjoint sets has compact preimage in each of them.
+* {forward}`TopologicalSpace.Opens.IsBasis.insert_bot` : adjoining $`\bot` to a basis gives a basis.
+* {forward}`TopologicalSpace.Opens.coe_piObj` : a finite categorical product of open sets is their
   intersection.
 -/
 
@@ -70,10 +77,10 @@ namespace TopologicalSpace.IsTopologicalBasis
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **A basis of sets is a basis of opens.** A basis presented as a `Set (Set X)`, the form
-`TopologicalSpace.IsTopologicalBasis` takes, yields one presented as a `Set (Opens X)`, the form
-`Opens.IsBasis` takes: keep the opens whose underlying set is a member. Nothing is lost, since
-every member of a topological basis is open. -/
+/-- *A basis of sets is a basis of opens.* A basis presented as a {lean}`Set (Set X)`, the form
+{name}`TopologicalSpace.IsTopologicalBasis` takes, yields one presented as a {lean}`Set (Opens X)`,
+the form {name}`Opens.IsBasis` takes: keep the opens whose underlying set is a member. Nothing is
+lost, since every member of a topological basis is open. -/
 theorem isBasis_opens {S : Set (Set X)} (hS : IsTopologicalBasis S) :
     Opens.IsBasis {U : Opens X | (U : Set X) ∈ S} := by
   rwa [Opens.IsBasis, ← Set.preimage_ofPred_eq, Set.ofPred_mem_eq,
@@ -98,8 +105,8 @@ abbrev infLERightContinuousMap (U V : Opens X) : C(↥(U ⊓ V), V) :=
 theorem interior_coe (U : Opens X) : Opens.interior (U : Set X) = U :=
   Opens.ext U.isOpen.interior_eq
 
-/-- A set of the form `{x | ¬ ∃ U : Opens X, x ∈ U ∧ P U}` is closed: its complement is the union
-of the open sets `U` with `P U`. -/
+/-- A set of the form {lean}`{x | ¬ ∃ U : Opens X, x ∈ U ∧ P U}` is closed: its complement is the
+union of the open sets $`U` with $`P(U)`. -/
 theorem isClosed_setOf_not_exists (P : Opens X → Prop) :
     IsClosed {x : X | ¬ ∃ U : Opens X, x ∈ U ∧ P U} := by
   rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
@@ -107,25 +114,25 @@ theorem isClosed_setOf_not_exists (P : Opens X → Prop) :
   obtain ⟨U, hxU, hU⟩ := not_not.mp hx
   exact ⟨U, fun y hy ↦ not_not.mpr ⟨U, hy, hU⟩, U.isOpen, hxU⟩
 
-/-- Every open subset `W` of the subspace `Ω` is the trace on `Ω` of an open set `U ≤ Ω`, namely
-its image in `X`. -/
+/-- Every open subset {lean}`W` of the subspace {lean}`Ω` is the trace on {lean}`Ω` of an open set
+$`U \le \Omega`, namely its image in {lean}`X`. -/
 theorem exists_le_preimage_coe_eq (Ω : Opens X) {W : Set Ω} (hW : IsOpen W) :
     ∃ U : Opens X, U ≤ Ω ∧ ((↑) : Ω → X) ⁻¹' (U : Set X) = W :=
   ⟨⟨(↑) '' W, Ω.isOpen.isOpenMap_subtypeVal W hW⟩, Subtype.coe_image_subset _ _,
     Set.preimage_image_eq W Subtype.val_injective⟩
 
-/-- In a locally compact regular space, every compact subset `K` of an open set `U` lies in an
-open set whose closure is compact and contained in `U`. This is
-`exists_open_between_and_isCompact_closure` with the open sets bundled as `Opens`. -/
+/-- In a locally compact regular space, every compact subset {lean}`K` of an open set {lean}`U` lies
+in an open set whose closure is compact and contained in {lean}`U`. This is
+{name}`exists_open_between_and_isCompact_closure` with the open sets bundled as {name}`Opens`. -/
 theorem exists_between_and_isCompact_closure [LocallyCompactSpace X] [RegularSpace X]
     {K : Set X} (hK : IsCompact K) {U : Opens X} (hKU : K ⊆ U) :
     ∃ V : Opens X, K ⊆ V ∧ closure (V : Set X) ⊆ U ∧ IsCompact (closure (V : Set X)) := by
   obtain ⟨V, hVo, hKV, hVU, hVc⟩ := exists_open_between_and_isCompact_closure hK U.isOpen hKU
   exact ⟨⟨V, hVo⟩, hKV, hVU, hVc⟩
 
-/-- In a locally compact regular space, every point `x` of an open set `U` lies in an open set
-whose closure is compact and contained in `U`. This is the case `K = {x}` of
-`TopologicalSpace.Opens.exists_between_and_isCompact_closure`. -/
+/-- In a locally compact regular space, every point {lean}`x` of an open set {lean}`U` lies in an
+open set whose closure is compact and contained in {lean}`U`. This is the case $`K = \{x\}` of
+{name}`TopologicalSpace.Opens.exists_between_and_isCompact_closure`. -/
 theorem exists_mem_and_isCompact_closure [LocallyCompactSpace X] [RegularSpace X] {x : X}
     {U : Opens X} (hx : x ∈ U) :
     ∃ V : Opens X, x ∈ V ∧ closure (V : Set X) ⊆ U ∧ IsCompact (closure (V : Set X)) := by
@@ -139,7 +146,7 @@ theorem le_iSup_iff_subset_iUnion {ι : Sort*} {U : Opens X} {V : ι → Opens X
     U ≤ ⨆ i, V i ↔ (U : Set X) ⊆ ⋃ i, (V i : Set X) := by
   rw [← SetLike.coe_subset_coe, coe_iSup]
 
-/-- The open sets contained in a member of an open cover `𝒰` form a basis of the topology. -/
+/-- The open sets contained in a member of an open cover {lean}`𝒰` form a basis of the topology. -/
 theorem isBasis_setOf_exists_mem_subset {𝒰 : Set (Set X)} (h𝒰o : ∀ U ∈ 𝒰, IsOpen U)
     (h𝒰c : ⋃₀ 𝒰 = Set.univ) : Opens.IsBasis {V : Opens X | ∃ U ∈ 𝒰, (V : Set X) ⊆ U} := by
   refine Opens.isBasis_iff_nbhd.2 fun {O x} hx ↦ ?_
@@ -189,8 +196,8 @@ theorem isCompl_comap_iff {Y : Type*} [TopologicalSpace Y] {f : C(X, Y)} (U V : 
     Set.preimage_eq_empty_iff, Set.preimage_eq_univ_iff]
   exact and_comm.trans (and_congr_right' disjoint_comm)
 
-/-- Pulling back an open set `V = s ×ˢ t` of `X × Y` along the swap `Y × X → X × Y` gives
-`t ×ˢ s`. -/
+/-- Pulling back an open set {lean}`V = s ×ˢ t` of $`X \times Y` along the swap
+$`Y \times X \to X \times Y` gives {lean}`t ×ˢ s`. -/
 theorem coe_comap_prodSwap {Y : Type*} [TopologicalSpace Y] {V : Opens (X × Y)} {s : Set X}
     {t : Set Y} (hV : (V : Set (X × Y)) = s ×ˢ t) :
     (comap ContinuousMap.prodSwap V : Set (Y × X)) = t ×ˢ s := by
@@ -201,7 +208,7 @@ theorem coe_comap_prodSwap {Y : Type*} [TopologicalSpace Y] {V : Opens (X × Y)}
 instance instLocallyCompactSpace [LocallyCompactSpace X] (U : Opens X) : LocallyCompactSpace U :=
   U.isOpen.locallyCompactSpace
 
-/-- The open subset `⊤` of a σ-compact space is σ-compact, being a closed subspace. -/
+/-- The open subset $`\top` of a σ-compact space is σ-compact, being a closed subspace. -/
 instance sigmaCompactSpace_top [SigmaCompactSpace X] : SigmaCompactSpace (⊤ : Opens X) :=
   IsClosed.sigmaCompactSpace (by simp)
 
@@ -251,7 +258,7 @@ theorem exists_finset_sup_le_of_isCompact (hB : Opens.IsBasis B) {K : Set X}
       obtain ⟨W, _, rfl⟩ := Finset.mem_image.mp hV
       exact W.property.2
 
-/-- Adjoining `⊥` to a basis of opens gives a basis. -/
+/-- Adjoining $`\bot` to a basis of opens gives a basis. -/
 theorem insert_bot (hB : Opens.IsBasis B) : Opens.IsBasis (insert ⊥ B) := by
   rw [Opens.IsBasis, Set.image_insert_eq, Opens.coe_bot]
   exact hB.insert_empty
@@ -259,8 +266,8 @@ theorem insert_bot (hB : Opens.IsBasis B) : Opens.IsBasis (insert ⊥ B) := by
 end TopologicalSpace.Opens.IsBasis
 
 open Set in
-/-- A compact set `A` covered by open sets `U i` which meet `A` in pairwise disjoint sets meets each
-of them in a compact set, so its preimage in each of them is compact. -/
+/-- A compact set {lean}`A` covered by open sets {lean}`U i` which meet {lean}`A` in pairwise
+disjoint sets meets each of them in a compact set, so its preimage in each of them is compact. -/
 theorem IsCompact.preimage_val_of_pairwise_disjoint {X ι : Type*} [TopologicalSpace X]
     {U : ι → TopologicalSpace.Opens X} {A : Set X} (hA : IsCompact A)
     (hU : Pairwise fun i k ↦ Disjoint (A ∩ U i) (A ∩ U k)) (hAU : A ⊆ ⋃ i, (U i : Set X))

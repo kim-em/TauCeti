@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Compactness.Compact
 
+set_option doc.verso true
+
 /-!
 # Approximation by ranges of uniformly converging maps
 

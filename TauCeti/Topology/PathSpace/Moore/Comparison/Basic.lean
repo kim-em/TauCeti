@@ -17,8 +17,9 @@ set_option doc.verso true
 # Moore paths and paths on the unit interval
 
 Moore paths compare with the fixed-interval model $`C(I, X)` of paths parametrized by the unit
-interval $`I = [0, 1]`. A path $`f : C(I, X)` becomes the Moore path `MoorePath.ofUnitPath f` of
-length one, stopped at time one; a Moore path $`\gamma` of length $`L` becomes the path
+interval $`I = [0, 1]`. A path $`f : C(I, X)` becomes the Moore path
+{forward (full := TauCeti.MoorePath.ofUnitPath)}`MoorePath.ofUnitPath` f of length one, stopped at
+time one; a Moore path $`\gamma` of length $`L` becomes the path
 {forward (full := TauCeti.MoorePath.toUnitPath)}`MoorePath.toUnitPath` γ, given by
 $`s \mapsto \gamma(L s)` on the unit interval. Going from $`C(I, X)` to the Moore paths and back is
 the identity ({forward (full := TauCeti.MoorePath.toUnitPath_ofUnitPath)}`toUnitPath_ofUnitPath`);

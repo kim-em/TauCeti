@@ -12,43 +12,47 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Topology.Order.Compact
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundedness on a strip from uniform convergence at both ends
 
-A map `f` continuous on a strip `ℝ × T`, with `T` compact, that converges uniformly in the second
-variable as the first tends to `-∞` and to `+∞` is bounded on the strip
-(`TauCeti.exists_forall_norm_le_of_tendstoUniformlyOn`). No continuity of the limits is needed: far
-enough out, `f (s, t)` is within `2` of the value at the end of a compact piece `[Rm, Rp] × T`,
-on which `f` is bounded.
+A map $`f` continuous on a strip $`\mathbb{R} \times T`, with $`T` compact, that converges uniformly
+in the second variable as the first tends to $`-\infty` and to $`+\infty` is bounded on the strip
+({forward}`TauCeti.exists_forall_norm_le_of_tendstoUniformlyOn`). No continuity of the limits is
+needed: far enough out, $`f(s, t)` is within $`2` of the value at the end of a compact piece
+$`[R_m, R_p] \times T`, on which $`f` is bounded.
 
 This is how the coefficients of linearized operators along Floer cylinders, whose loops converge
 uniformly at both ends, are shown to be bounded.
 
-Along a single end, a map `g` continuous on `α × β` is eventually bounded along the graphs
-`x ↦ (x, F i x)` of a family converging uniformly on a compact set `s` to a limit continuous on `s`
-(`IsCompact.exists_eventually_forall_norm_le_of_tendstoUniformlyOn`): the graphs converge uniformly
-to the compact graph of the limit, near which `g` is bounded.
+Along a single end, a map $`g` continuous on $`\alpha \times \beta` is eventually bounded along the
+graphs $`x \mapsto (x, F i x)` of a family converging uniformly on a compact set $`s` to a limit
+continuous on $`s` ({forward}`IsCompact.exists_eventually_forall_norm_le_of_tendstoUniformlyOn`):
+the graphs converge uniformly to the compact graph of the limit, near which $`g` is bounded.
 
-If the limit is continuous at `c` with `‖f c‖ < R`, then on one ball around `c` the limit and,
-eventually, every term of a family converging uniformly near `c` have norm at most `R`
-(`ContinuousAt.exists_ball_eventually_forall_norm_le_of_tendstoUniformlyOn`).
+If the limit is continuous at $`c` with $`\|f c\| < R`, then on one ball around $`c` the limit and,
+eventually, every term of a family converging uniformly near $`c` have norm at most $`R`
+({forward}`ContinuousAt.exists_ball_eventually_forall_norm_le_of_tendstoUniformlyOn`).
 
-If maps converge uniformly on a set to a limit of norm at most `c` there, then eventually they all
-have norm at most `c + 1` there (`TendstoUniformlyOn.eventually_forall_norm_le_add_one`).
+If maps converge uniformly on a set to a limit of norm at most $`c` there, then eventually they all
+have norm at most $`c + 1` there ({forward}`TendstoUniformlyOn.eventually_forall_norm_le_add_one`).
 
-A sequence of maps continuous on a compact set `K` and converging uniformly on `K` is uniformly
-bounded on `K` (`TendstoUniformlyOn.exists_forall_norm_le_of_isCompact`): far out, every term is
-within `2` of one fixed term, and the finitely many remaining terms are bounded.
+A sequence of maps continuous on a compact set $`K` and converging uniformly on $`K` is uniformly
+bounded on $`K` ({forward}`TendstoUniformlyOn.exists_forall_norm_le_of_isCompact`): far out, every
+term is within $`2` of one fixed term, and the finitely many remaining terms are bounded.
 
-On the cylinder, a continuous map `f` of period one in `t` whose loops converge uniformly at each
-end is bounded (`TauCeti.exists_forall_norm_le_of_periodic_of_tendstoUniformlyOn`); in particular
-so is one that, far out on each end, does not depend on `s`
-(`TauCeti.exists_forall_norm_le_of_periodic_of_eventually_eq`), and one that, far out on each end,
-is a continuous function `g± (t, v (s, t))` of a map `v` whose loops converge uniformly on `[0, 1]`
-to continuous loops (`TauCeti.exists_forall_norm_le_of_periodic_of_eventually_eq_comp`). With
-`v = (u, du)` this bounds frames along maps `u` of the cylinder whose loops and derivatives
-converge uniformly at both ends, such as Floer trajectories.
+On the cylinder, a continuous map $`f` of period one in $`t` whose loops converge uniformly at each
+end is bounded ({forward}`TauCeti.exists_forall_norm_le_of_periodic_of_tendstoUniformlyOn`); in
+particular so is one that, far out on each end, does not depend on $`s`
+({forward}`TauCeti.exists_forall_norm_le_of_periodic_of_eventually_eq`), and one that, far out on
+each end, is a continuous function $`g\pm (t, v (s, t))` of a map $`v` whose loops converge
+uniformly on $`[0, 1]` to continuous loops
+({forward}`TauCeti.exists_forall_norm_le_of_periodic_of_eventually_eq_comp`). With $`v = (u, du)`
+this bounds frames along maps $`u` of the cylinder whose loops and derivatives converge uniformly at
+both ends, such as Floer trajectories.
 -/
 
 public section
@@ -57,8 +61,9 @@ open Filter Set Topology Function
 
 namespace TauCeti
 
-/-- A map continuous on a strip `ℝ × T`, with `T` compact, that converges uniformly on `T` as the
-first variable tends to `-∞` and to `+∞` is bounded on the strip. -/
+/-- A map continuous on a strip $`\mathbb{R} \times T`, with {lean}`T` compact, that converges
+uniformly on {lean}`T` as the first variable tends to $`-\infty` and to $`+\infty` is bounded on the
+strip. -/
 theorem exists_forall_norm_le_of_tendstoUniformlyOn {β E : Type*} [TopologicalSpace β]
     [SeminormedAddCommGroup E] {T : Set β} (hT : IsCompact T) {f : ℝ × β → E}
     (hf : ContinuousOn f (univ ×ˢ T))
@@ -84,8 +89,8 @@ theorem exists_forall_norm_le_of_tendstoUniformlyOn {β E : Type*} [TopologicalS
       (hRp R (le_max_right _ _) t ht)
   · linarith [hC (s, t) ⟨⟨hs.le, hs'.le⟩, ht⟩]
 
-/-- A continuous function on the cylinder, of period one in `t`, whose loops converge uniformly on
-`[0, 1]` as `s → -∞` and as `s → +∞`, is bounded. -/
+/-- A continuous function on the cylinder, of period one in $`t`, whose loops converge uniformly on
+$`[0, 1]` as $`s \to -\infty` and as $`s \to +\infty`, is bounded. -/
 theorem exists_forall_norm_le_of_periodic_of_tendstoUniformlyOn {E : Type*}
     [SeminormedAddCommGroup E] {f : ℝ × ℝ → E} (hf : Continuous f)
     (hper : ∀ s t, f (s, t + 1) = f (s, t)) {gm gp : ℝ → E}
@@ -100,8 +105,8 @@ theorem exists_forall_norm_le_of_periodic_of_tendstoUniformlyOn {E : Type*}
   rw [show f (s, t) = f (s, t') from heq]
   exact hC s t' (Ico_subset_Icc_self ht')
 
-/-- A continuous function on the cylinder, of period one in `t`, which far out on each end does not
-depend on `s`, is bounded. -/
+/-- A continuous function on the cylinder, of period one in $`t`, which far out on each end does not
+depend on $`s`, is bounded. -/
 theorem exists_forall_norm_le_of_periodic_of_eventually_eq {E : Type*}
     [SeminormedAddCommGroup E] {f : ℝ × ℝ → E} (hf : Continuous f)
     (hper : ∀ s t, f (s, t + 1) = f (s, t)) {gm gp : ℝ → E}
@@ -112,9 +117,9 @@ theorem exists_forall_norm_le_of_periodic_of_eventually_eq {E : Type*}
     (tendstoUniformlyOn_const g l _).congr (h.mono fun s hs t _ ↦ (hs t).symm)
   exact exists_forall_norm_le_of_periodic_of_tendstoUniformlyOn hf hper (hlim hm) (hlim hp)
 
-/-- A continuous function on the cylinder, of period one in `t`, which far out on each end is a
-continuous function `g± (t, v (s, t))` of a map `v` whose loops converge uniformly on `[0, 1]` to
-loops continuous on `[0, 1]`, is bounded. -/
+/-- A continuous function on the cylinder, of period one in $`t`, which far out on each end is a
+continuous function $`g\pm (t, v (s, t))` of a map {lean}`v` whose loops converge uniformly on
+$`[0, 1]` to loops continuous on $`[0, 1]`, is bounded. -/
 theorem exists_forall_norm_le_of_periodic_of_eventually_eq_comp {B E : Type*} [UniformSpace B]
     [SeminormedAddCommGroup E] {f : ℝ × ℝ → E} (hf : Continuous f)
     (hper : ∀ s t, f (s, t + 1) = f (s, t)) {v : ℝ × ℝ → B} {ym yp : ℝ → B}
@@ -134,8 +139,9 @@ theorem exists_forall_norm_le_of_periodic_of_eventually_eq_comp {B E : Type*} [U
 
 end TauCeti
 
-/-- If `F i → f` uniformly on a compact set `s`, with `f` continuous on `s`, then a continuous map
-`g` is eventually bounded along the graphs `x ↦ (x, F i x)` over `s`. -/
+/-- If $`F i \to f` uniformly on a compact set {lean}`s`, with {lean}`f` continuous on {lean}`s`,
+then a continuous map {lean}`g` is eventually bounded along the graphs $`x \mapsto (x, F i x)` over
+{lean}`s`. -/
 theorem IsCompact.exists_eventually_forall_norm_le_of_tendstoUniformlyOn {ι α β E : Type*}
     [UniformSpace α] [UniformSpace β] [SeminormedAddCommGroup E] {F : ι → α → β} {f : α → β}
     {s : Set α} {p : Filter ι} (hs : IsCompact s) (hf : ContinuousOn f s) {g : α × β → E}
@@ -150,9 +156,9 @@ theorem IsCompact.exists_eventually_forall_norm_le_of_tendstoUniformlyOn {ι α 
   rw [dist_eq_norm'] at h₁
   linarith [hC _ (mem_image_of_mem _ hx), norm_le_insert' (g (x, F i x)) (g (x, f x))]
 
-/-- **Converging maps near a point.** If `F i → f` uniformly on `ball c ρ` and `f` is continuous
-at `c` with `‖f c‖ < R`, then on a smaller ball around `c` the values of `f`, and eventually those
-of every `F i`, have norm at most `R`. -/
+/-- *Converging maps near a point.* If $`F i \to f` uniformly on $`\operatorname{ball}(c, \rho)` and
+{lean}`f` is continuous at {lean}`c` with {lean}`‖f c‖ < R`, then on a smaller ball around {lean}`c`
+the values of {lean}`f`, and eventually those of every $`F i`, have norm at most {lean}`R`. -/
 theorem ContinuousAt.exists_ball_eventually_forall_norm_le_of_tendstoUniformlyOn {ι X E : Type*}
     [PseudoMetricSpace X] [SeminormedAddCommGroup E] {F : ι → X → E} {f : X → E} {p : Filter ι}
     {c : X} {ρ R : ℝ} (hf : ContinuousAt f c) (hR : ‖f c‖ < R) (hρ : 0 < ρ)
@@ -174,8 +180,8 @@ theorem ContinuousAt.exists_ball_eventually_forall_norm_le_of_tendstoUniformlyOn
     rw [dist_eq_norm] at h₁
     linarith [hfη x hx, norm_sub_norm_le (F i x) (f x), norm_sub_rev (f x) (F i x)]
 
-/-- If maps `F i` converge uniformly on `s` to `f` and `‖f x‖ ≤ c` on `s`, then eventually
-`‖F i x‖ ≤ c + 1` on `s`. -/
+/-- If maps $`F i` converge uniformly on {lean}`s` to {lean}`f` and $`\|f x\| \le c` on {lean}`s`,
+then eventually $`\|F i x\| \le c + 1` on {lean}`s`. -/
 theorem _root_.TendstoUniformlyOn.eventually_forall_norm_le_add_one {ι α E : Type*}
     [SeminormedAddCommGroup E] {F : ι → α → E} {f : α → E} {l : Filter ι} {s : Set α} {c : ℝ}
     (h : TendstoUniformlyOn F f l s) (hf : ∀ x ∈ s, ‖f x‖ ≤ c) :
@@ -186,8 +192,8 @@ theorem _root_.TendstoUniformlyOn.eventually_forall_norm_le_add_one {ι α E : T
   calc ‖F i x‖ ≤ ‖f x‖ + ‖F i x - f x‖ := norm_le_insert' _ _
     _ ≤ c + 1 := add_le_add (hf x hx) this.le
 
-/-- A sequence of maps continuous on a compact set `K` that converges uniformly on `K` is uniformly
-bounded on `K`. No continuity of the limit is needed. -/
+/-- A sequence of maps continuous on a compact set {lean}`K` that converges uniformly on {lean}`K`
+is uniformly bounded on {lean}`K`. No continuity of the limit is needed. -/
 theorem TendstoUniformlyOn.exists_forall_norm_le_of_isCompact {α E : Type*} [TopologicalSpace α]
     [SeminormedAddCommGroup E] {F : ℕ → α → E} {f : α → E} {K : Set α}
     (h : TendstoUniformlyOn F f atTop K) (hK : IsCompact K) (hF : ∀ n, ContinuousOn (F n) K) :

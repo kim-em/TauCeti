@@ -14,34 +14,41 @@ public import TauCeti.CategoryTheory.Sites.Over.Basic
 
 public import Mathlib.Topology.Sheaves.Over
 public import TauCeti.Topology.Category.TopCat.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open embeddings and over categories of open subsets
 
-Let `f : X ⟶ Y` be an open embedding of topological spaces, with open image `U = range f`.
-Mathlib's `TopologicalSpace.Opens.overEquivalence` identifies `Over U` with the open subsets of the
-subspace `U`. This file gives the corresponding equivalence `Over U ≌ Opens X` for the open
-embedding itself: an open subset `W ⊆ U` goes to `f⁻¹(W)`, and an open subset `V ⊆ X` goes back to
-`f(V)`. The equivalence is a dense subsite in both directions, so it induces an equivalence of
-sheaf categories under which a sheaf `F` on `Y`, restricted to `U`, becomes the sheaf
-`V ↦ F(f(V))` on `X`.
+Let $`f : X \longrightarrow Y` be an open embedding of topological spaces, with open image
+$`U = \operatorname{range}(f)`. Mathlib's {name}`TopologicalSpace.Opens.overEquivalence` identifies
+$`\operatorname{Over}(U)` with the open subsets of the subspace $`U`. This file gives the
+corresponding equivalence $`\operatorname{Over}(U) \simeq \operatorname{Opens}(X)` for the open
+embedding itself: an open subset $`W \subseteq U` goes to $`f^{-1}(W)`, and an open subset
+$`V \subseteq X` goes back to $`f(V)`. The equivalence is a dense subsite in both directions, so it
+induces an equivalence of sheaf categories under which a sheaf $`F` on $`Y`, restricted to $`U`,
+becomes the sheaf $`V \mapsto F(f(V))` on $`X`.
 
-Working with `f` rather than with the subspace `U` keeps that sheaf literally equal to the
-pushforward along `f(-)`, which is how Mathlib defines the restriction of a sheaf of modules along
+Working with $`f` rather than with the subspace $`U` keeps that sheaf literally equal to the
+pushforward along $`f(-)`, which is how Mathlib defines the restriction of a sheaf of modules along
 an open immersion of schemes.
 
 The construction of the dense-subsite instances is adapted from
-`Mathlib.Topology.Sheaves.Over`, by Joël Riou.
+{module}`Mathlib.Topology.Sheaves.Over`, by Joël Riou.
 
 ## Main declarations
 
-* `Topology.IsOpenEmbedding.overEquivalence`: the equivalence `Over (range f) ≌ Opens X`.
+* {forward}`Topology.IsOpenEmbedding.overEquivalence`: the equivalence
+  $`\operatorname{Over}(\operatorname{range}(f)) \simeq \operatorname{Opens}(X)`.
 * The instances saying that its functor and inverse are dense subsites for the Grothendieck
   topologies of open covers.
-* `Topology.IsOpenEmbedding.overPullbackSheafCongrIso`: restricting a sheaf on `Y` to `range f`
-  and transporting it along `overEquivalence` is pushforward along the image functor `f(-)`.
-* `TopologicalSpace.Opens.isLeftAdjoint_sheafRestrict`: restriction of sheaves to an open subset
-  is a left adjoint whenever restriction to the over site is a left adjoint.
+* {forward}`Topology.IsOpenEmbedding.overPullbackSheafCongrIso`: restricting a sheaf on $`Y` to
+  $`\operatorname{range}(f)` and transporting it along
+  {forward (full := Topology.IsOpenEmbedding.overEquivalence)}`overEquivalence` is pushforward along
+  the image functor $`f(-)`.
+* {forward}`TopologicalSpace.Opens.isLeftAdjoint_sheafRestrict`: restriction of sheaves to an open
+  subset is a left adjoint whenever restriction to the over site is a left adjoint.
 -/
 
 public section
@@ -54,8 +61,9 @@ namespace Topology.IsOpenEmbedding
 
 variable {X Y : TopCat.{u}} {f : X ⟶ Y} (hf : IsOpenEmbedding f)
 
-/-- An open embedding `f : X ⟶ Y` identifies the open subsets of `Y` contained in the range of
-`f` with the open subsets of `X`, by taking preimages and images under `f`. -/
+/-- An open embedding $`f : X \longrightarrow Y` identifies the open subsets of {lean}`Y` contained
+in the range of {lean}`f` with the open subsets of {lean}`X`, by taking preimages and images under
+{lean}`f`. -/
 def overEquivalence :
     Over (⟨Set.range f, hf.isOpen_range⟩ : Opens Y) ≌ Opens X where
   functor.obj W := (Opens.map f).obj W.left
@@ -71,8 +79,8 @@ lemma overEquivalence_functor_obj (W : Over (⟨Set.range f, hf.isOpen_range⟩ 
     hf.overEquivalence.functor.obj W = (Opens.map f).obj W.left :=
   (rfl)
 
-/-- The inverse of `overEquivalence`, followed by the forgetful functor from the over category,
-is the image functor on open subsets. -/
+/-- The inverse of {name}`overEquivalence`, followed by the forgetful functor from the over
+category, is the image functor on open subsets. -/
 def overEquivalenceInverseCompForgetIso :
     hf.overEquivalence.inverse ⋙ Over.forget _ ≅ hf.functor :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _)
@@ -111,7 +119,7 @@ instance isContinuous_functor : hf.functor.IsContinuous
   hf.functor_isContinuous
 
 /-- Restriction to the range of an open embedding, followed by transport along
-`overEquivalence`, is naturally isomorphic to pushforward along the image functor on opens. -/
+{name}`overEquivalence`, is naturally isomorphic to pushforward along the image functor on opens. -/
 def overPullbackSheafCongrIso (A : Type*) [Category A] :
     (Opens.grothendieckTopology Y).overPullback A
         (⟨Set.range f, hf.isOpen_range⟩ : Opens Y) ⋙
@@ -128,8 +136,8 @@ end Topology.IsOpenEmbedding
 
 namespace TopologicalSpace.Opens
 
-/-- Restriction of sheaves to an open subset `U` is a left adjoint whenever restriction to the over
-site `Over U` is a left adjoint. -/
+/-- Restriction of sheaves to an open subset {lean}`U` is a left adjoint whenever restriction to the
+over site {lean}`Over U` is a left adjoint. -/
 instance isLeftAdjoint_sheafRestrict {X : TopCat} (U : Opens X) {A : Type*} [Category* A]
     [((Opens.grothendieckTopology X).overPullback A U).IsLeftAdjoint] :
     (U.sheafRestrict (C := A)).IsLeftAdjoint :=
@@ -204,20 +212,21 @@ instance inclusionSites_continuous (h : V ≤ U) :
   Topology.IsOpenEmbedding.functor_isContinuous (X := TopCat.of V) (Y := TopCat.of U)
     (f := (Opens.toTopCat X).map (homOfLE h)) (isOpenEmbedding_of_le h)
 
-/-- For `V ≤ U`, restriction of sheaves on the subspace `U` to the subspace `V`. -/
+/-- For $`V \le U`, restriction of sheaves on the subspace {lean}`U` to the subspace {lean}`V`. -/
 @[expose]
 def restrictAlongInclusion (h : V ≤ U) :
     (TopCat.of U).Sheaf A ⥤ (TopCat.of V).Sheaf A :=
   (inclusionSites h).sheafPushforwardContinuous A
     (Opens.grothendieckTopology V) (Opens.grothendieckTopology U)
 
-/-- Sections of a restricted sheaf on an open `D` of `V` are sections on `D` viewed in `U`. -/
+/-- Sections of a restricted sheaf on an open {lean}`D` of {lean}`V` are sections on {lean}`D`
+viewed in {lean}`U`. -/
 @[simp]
 lemma restrictAlongInclusion_obj_obj (h : V ≤ U) (F : (TopCat.of U).Sheaf A) (D : Opens V) :
     ((restrictAlongInclusion h).obj F).obj.obj (op D) = F.obj.obj (op ((inclusionSites h).obj D)) :=
   (rfl)
 
-/-- Restriction maps of a restricted sheaf are those of the opens viewed in `U`. -/
+/-- Restriction maps of a restricted sheaf are those of the opens viewed in {lean}`U`. -/
 @[simp]
 lemma restrictAlongInclusion_obj_map (h : V ≤ U) (F : (TopCat.of U).Sheaf A) {D D' : Opens V}
     (f : D ⟶ D') :
@@ -225,14 +234,15 @@ lemma restrictAlongInclusion_obj_map (h : V ≤ U) (F : (TopCat.of U).Sheaf A) {
   (rfl)
 
 /-- A morphism of restricted sheaves has the components of the original morphism on the opens
-viewed in `U`. -/
+viewed in {lean}`U`. -/
 @[simp]
 lemma restrictAlongInclusion_map_hom_app (h : V ≤ U) {F G : (TopCat.of U).Sheaf A} (φ : F ⟶ G)
     (D : Opens V) :
     ((restrictAlongInclusion h).map φ).hom.app (op D) = φ.hom.app (op ((inclusionSites h).obj D)) :=
   (rfl)
 
-/-- For `V ≤ U`, restricting a sheaf on `X` to `U` and then to `V` is restricting it to `V`. -/
+/-- For $`V \le U`, restricting a sheaf on {lean}`X` to {lean}`U` and then to {lean}`V` is
+restricting it to {lean}`V`. -/
 def sheafRestrictionCompositionIso (h : V ≤ U) :
     U.sheafRestrict ⋙ restrictAlongInclusion (A := A) h ≅
       V.sheafRestrict (C := A) := by
@@ -244,8 +254,8 @@ def sheafRestrictionCompositionIso (h : V ≤ U) :
     (inclusionSites_continuous h) U.isOpenEmbedding.functor_isContinuous
     V.isOpenEmbedding.functor_isContinuous
 
-/-- The components of `sheafRestrictionCompositionIso` are the presheaf maps along the equality of
-the two image opens. -/
+/-- The components of {name}`sheafRestrictionCompositionIso` are the presheaf maps along the
+equality of the two image opens. -/
 @[simp]
 lemma sheafRestrictionCompositionIso_hom_app_hom_app (h : V ≤ U) (F : X.Sheaf A) (D : Opens V) :
     ((sheafRestrictionCompositionIso h).hom.app F).hom.app (op D) =

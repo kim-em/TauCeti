@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Hemisphere
 public import TauCeti.Topology.CellularSet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preimages of closed hemispheres under a map with a cellular inverse set
 
-Let `S` be the unit sphere of a finite-dimensional real inner product space, let `p ∈ S`, and let
-`g : S → S` be a continuous surjection which is injective over the closed hemisphere
-`{y | 0 ≤ ⟪y, p⟫}` except on the inverse set `g⁻¹(p)`, collapsed to the pole. If `g⁻¹(p)` is
-cellular, then the preimage `g⁻¹{y | 0 ≤ ⟪y, p⟫}` is a closed disc: it is homeomorphic to the
-closed unit ball of the hyperplane `(ℝ ∙ p)ᗮ`, by a homeomorphism which agrees with `g` on the
-preimage of the equator and carries that preimage exactly onto the boundary sphere of the ball
-(`TauCeti.IsCellularSet.exists_homeomorph_preimage_hemisphere`).
+Let $`S` be the unit sphere of a finite-dimensional real inner product space, let $`p \in S`, and
+let $`g : S \to S` be a continuous surjection which is injective over the closed hemisphere
+$`\{y \mid 0 \le \langle y, p \rangle\}` except on the inverse set $`g^{-1}(p)`, collapsed to the
+pole. If $`g^{-1}(p)` is cellular, then the preimage $`g^{-1}\{y \mid 0 \le \langle y, p \rangle\}`
+is a closed disc: it is homeomorphic to the closed unit ball of the hyperplane
+$`(\mathbb{R} \cdot p)^{\perp}`, by a homeomorphism which agrees with $`g` on the preimage of the
+equator and carries that preimage exactly onto the boundary sphere of the ball
+({forward}`TauCeti.IsCellularSet.exists_homeomorph_preimage_hemisphere`).
 
 This is the step of M. Brown's proof of the generalized Schoenflies theorem which recognizes the
-closures of the two complementary domains of a bicollared sphere `Σ ⊆ S` as discs. There `g`
-collapses each of the two components of the complement of the open bicollar to a pole and sends
-`Σ` onto the equator, and its two inverse sets over the poles are cellular; the preimages of the
-two closed hemispheres are the closures of the two complementary domains of `Σ`, with frontier
-`Σ`. The homeomorphism is `g` corrected by the collapse of the cellular inverse set
-(`TauCeti.IsCellularSet.exists_homeomorph_image`), followed by the projection of the closed
-hemisphere onto the ball (`TauCeti.hemisphereHomeomorph`).
+closures of the two complementary domains of a bicollared sphere $`\Sigma \subseteq S` as discs.
+There $`g` collapses each of the two components of the complement of the open bicollar to a pole and
+sends $`\Sigma` onto the equator, and its two inverse sets over the poles are cellular; the
+preimages of the two closed hemispheres are the closures of the two complementary domains of
+$`\Sigma`, with frontier $`\Sigma`. The homeomorphism is $`g` corrected by the collapse of the
+cellular inverse set ({name}`TauCeti.IsCellularSet.exists_homeomorph_image`), followed by the
+projection of the closed hemisphere onto the ball ({name}`TauCeti.hemisphereHomeomorph`).
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76, proof of Theorem 5.
 -/
 
@@ -45,13 +49,15 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ChartedSpace E (sphere (0 : F) 1)]
 
-/-- **A map of the sphere with a cellular inverse set over a pole is a disc over the closed
-hemisphere.** Let `g` be a continuous surjection of the unit sphere `S` of a finite-dimensional real
-inner product space `F` onto itself, modelled as a topological manifold on `E`, and let `p ∈ S`.
-Suppose that over the closed hemisphere `{y | 0 ≤ ⟪y, p⟫}` the map `g` is injective except on the
-cellular set `g⁻¹(p)`. Then `{x | 0 ≤ ⟪g x, p⟫}` is homeomorphic to the closed unit ball of
-`(ℝ ∙ p)ᗮ`, by a homeomorphism `h` with `h x = g x` whenever `g x` is on the equator, and which
-sends `x` to the boundary sphere of the ball exactly when `g x` is on the equator. -/
+/-- *A map of the sphere with a cellular inverse set over a pole is a disc over the closed
+hemisphere.* Let {lean}`g` be a continuous surjection of the unit sphere $`S` of a
+finite-dimensional real inner product space {lean}`F` onto itself, modelled as a topological
+manifold on {lean}`E`, and let $`p \in S`. Suppose that over the closed hemisphere
+$`\{y \mid 0 \le \langle y, p \rangle\}` the map {lean}`g` is injective except on the cellular set
+$`g^{-1}(p)`. Then {lean}`{x | 0 ≤ ⟪(g x : F), (p : F)⟫}` is homeomorphic to the closed unit ball of
+$`(\mathbb{R} \cdot p)^{\perp}`, by a homeomorphism $`h` with $`h(x) = g(x)` whenever $`g(x)` is on
+the equator, and which sends $`x` to the boundary sphere of the ball exactly when $`g(x)` is on the
+equator. -/
 theorem IsCellularSet.exists_homeomorph_preimage_hemisphere
     {g : sphere (0 : F) 1 → sphere (0 : F) 1} {p : sphere (0 : F) 1}
     (hA : IsCellularSet E (g ⁻¹' {p})) (hg : Continuous g) (hgs : Surjective g)

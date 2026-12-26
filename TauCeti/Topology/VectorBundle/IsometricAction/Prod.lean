@@ -8,29 +8,33 @@ module
 public import TauCeti.Analysis.Normed.Operator.LinearIsometry.Prod
 public import TauCeti.Topology.VectorBundle.IsometricAction
 public import TauCeti.Topology.VectorBundle.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric actions on Whitney sums
 
-Two actions `Φ₁` and `Φ₂` of a group `G` on vector bundles `E₁ → M` and `E₂ → M` by fibrewise
-linear isometries, covering the same action of `G` on `M`, give the componentwise action
-`g • (v, w) = (g • v, g • w)` on the Whitney sum `E₁ ×ᵇ E₂`
-(`TauCeti.IsometricBundleAction.prod`). Its fibres `E₁ x × E₂ x` carry the supremum norm, for which
-the componentwise maps are again isometries, and its fibre maps are continuous in charts because
-those of `Φ₁` and `Φ₂` are (`TauCeti.IsContinuousBundleMap.prodMap`).
+Two actions $`\Phi_1` and $`\Phi_2` of a group $`G` on vector bundles $`E_1 \to M` and $`E_2 \to M`
+by fibrewise linear isometries, covering the same action of $`G` on $`M`, give the componentwise
+action $`g \cdot (v, w) = (g \cdot v, g \cdot w)` on the Whitney sum $`E_1 \times^{\mathrm{b}} E_2`
+({forward}`TauCeti.IsometricBundleAction.prod`). Its fibres $`E_1 x \times E_2 x` carry the supremum
+norm, for which the componentwise maps are again isometries, and its fibre maps are continuous in
+charts because those of $`\Phi_1` and $`\Phi_2` are ({name}`TauCeti.IsContinuousBundleMap.prodMap`).
 
-For instance, the actions of `G × H` on external tensor products
-(`TauCeti.IsometricBundleAction.externalTensor`) give the action on the graded sums
-`E₀ ⊠ F₀ ×ᵇ E₁ ⊠ F₁` and `E₁ ⊠ F₀ ×ᵇ E₀ ⊠ F₁` between which the external product of two elliptic
-symbols acts, so that operators between these sums can be averaged over `G × H`.
+For instance, the actions of $`G \times H` on external tensor products
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.IsometricAction")}`TauCeti.IsometricBundleAction.externalTensor`)
+give the action on the graded sums $`E_0 \boxtimes F_0 \times^{\mathrm{b}} E_1 \boxtimes F_1` and
+$`E_1 \boxtimes F_0 \times^{\mathrm{b}} E_0 \boxtimes F_1` between which the external product of two
+elliptic symbols acts, so that operators between these sums can be averaged over $`G \times H`.
 
 ## Main definitions
 
-* `TauCeti.IsometricBundleAction.prod`: the componentwise action on a Whitney sum.
+* {forward}`TauCeti.IsometricBundleAction.prod`: the componentwise action on a Whitney sum.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1 (sums of `G`-vector bundles).
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1 (sums of $`G`-vector bundles).
 -/
 
 public section
@@ -52,10 +56,10 @@ variable {𝕜 M F₁ F₂ : Type*} [NontriviallyNormedField 𝕜] [TopologicalS
   {G : Type*} [Group G] [MulAction G M]
   (Φ₁ : IsometricBundleAction 𝕜 F₁ E₁ G) (Φ₂ : IsometricBundleAction 𝕜 F₂ E₂ G)
 
-/-- **The isometric action on a Whitney sum.** Actions of `G` on `E₁` and `E₂` by fibrewise linear
-isometries covering the same action on the base give the componentwise action
-`g • (v, w) = (g • v, g • w)` on the Whitney sum `E₁ ×ᵇ E₂`, whose fibres carry the supremum
-norm. -/
+/-- *The isometric action on a Whitney sum.* Actions of {lean}`G` on {lean}`E₁` and {lean}`E₂` by
+fibrewise linear isometries covering the same action on the base give the componentwise action
+$`g \cdot (v, w) = (g \cdot v, g \cdot w)` on the Whitney sum {lean}`E₁ ×ᵇ E₂`, whose fibres carry
+the supremum norm. -/
 def prod : IsometricBundleAction 𝕜 (F₁ × F₂) (E₁ ×ᵇ E₂) G where
   toFun g y := (Φ₁ g y).prodMap (Φ₂ g y)
   map_one' s y := by

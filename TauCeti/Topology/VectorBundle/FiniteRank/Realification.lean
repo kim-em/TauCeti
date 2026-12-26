@@ -8,34 +8,39 @@ module
 public import TauCeti.Analysis.Complex.CoordinateRealification
 public import TauCeti.Topology.VectorBundle.FiniteRank.Biproduct
 public import TauCeti.Topology.VectorBundle.FiniteRank.CoordinateFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realification and complexification of finite-rank bundle cores
 
-The realification of a complex core of rank `n` is the real core of rank `n + n` with the same
+The realification of a complex core of rank $`n` is the real core of rank $`n + n` with the same
 charts, whose transitions are the original complex transition matrices read in the real
-coordinates `TauCeti.realCoords` (real parts first, imaginary parts second). The
-complexification of a real core of rank `n` is the complex core of rank `n` with the same charts,
+coordinates {name}`TauCeti.realCoords` (real parts first, imaginary parts second). The
+complexification of a real core of rank $`n` is the complex core of rank $`n` with the same charts,
 whose transitions are the complex-linear extensions of the real transition matrices. Both arise
-from continuous coordinate functors (`TauCeti.CoordinateFunctor.realify`,
-`TauCeti.CoordinateFunctor.complexify`), so they are functors
+from continuous coordinate functors ({forward}`TauCeti.CoordinateFunctor.realify`,
+{forward}`TauCeti.CoordinateFunctor.complexify`), so they are functors
 
-* `FiniteRankBundleCore.realify B : FiniteRankBundleCore ℂ B ⥤ FiniteRankBundleCore ℝ B`,
-* `FiniteRankBundleCore.complexify B : FiniteRankBundleCore ℝ B ⥤ FiniteRankBundleCore ℂ B`,
+* {forward}`TauCeti.FiniteRankBundleCore.realify`, from complex to real cores over $`B`,
+* {forward}`TauCeti.FiniteRankBundleCore.complexify`, from real to complex cores over $`B`,
 
 acting on bundle maps by realifying or complexifying their fibre maps. Both functors are additive,
 hence preserve Whitney sums, and they send trivial cores to trivial cores
-(`TauCeti.CoordinateFunctor.mapCoreTrivialIso`).
+({name}`TauCeti.CoordinateFunctor.mapCoreTrivialIso`).
 
-`FiniteRankBundleCore.realifyComplexifyIso` identifies the realification of the complexification
-of a real core `A` with the Whitney sum `A ⊕ A`, by the identity on coordinates; it is natural in
-`A` (`realifyComplexifyIso_naturality_fst`, `realifyComplexifyIso_naturality_snd`). This is the
-bundle-level form of the relation `r ∘ c = 2` between realification and complexification in real
-K-theory.
+{forward (full := TauCeti.FiniteRankBundleCore.realifyComplexifyIso)}`FiniteRankBundleCore.realifyComplexifyIso`
+identifies the realification of the complexification of a real core $`A` with the Whitney sum
+$`A \oplus A`, by the identity on coordinates; it is natural in $`A`
+({forward (full := TauCeti.FiniteRankBundleCore.realifyComplexifyIso_naturality_fst)}`realifyComplexifyIso_naturality_fst`,
+{forward (full := TauCeti.FiniteRankBundleCore.realifyComplexifyIso_naturality_snd)}`realifyComplexifyIso_naturality_snd`).
+This is the bundle-level form of the relation $`r \circ c = 2` between realification and
+complexification in real K-theory.
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, §1.2 and §3.
+* M. F. Atiyah, _K-Theory_, §1.2 and §3.
 -/
 
 public section
@@ -46,8 +51,9 @@ namespace TauCeti
 
 namespace CoordinateFunctor
 
-/-- Realification of complex coordinate spaces: `Fin n → ℂ` is read in the real coordinates
-`Fin (n + n) → ℝ`, and complex-linear maps are read as real-linear maps. -/
+/-- Realification of complex coordinate spaces: {forward_lean}`Fin n → ℂ` is read in the real
+coordinates {forward_lean}`Fin (n + n) → ℝ`, and complex-linear maps are read as real-linear maps.
+-/
 -- Expose the dimension function so that coordinate spaces of realifications reduce.
 @[expose]
 noncomputable def realify : CoordinateFunctor ℂ ℝ where
@@ -62,8 +68,8 @@ noncomputable def realify : CoordinateFunctor ℂ ℝ where
 @[simp] theorem map_realify {m n : ℕ} (g : (Fin m → ℂ) →L[ℂ] (Fin n → ℂ)) :
     realify.map g = g.realifyCoords := (rfl)
 
-/-- Complexification of real coordinate spaces: `Fin n → ℝ` becomes `Fin n → ℂ`, and real-linear
-maps are extended complex-linearly. -/
+/-- Complexification of real coordinate spaces: {forward_lean}`Fin n → ℝ` becomes
+{forward_lean}`Fin n → ℂ`, and real-linear maps are extended complex-linearly. -/
 -- Expose the dimension function so that coordinate spaces of complexifications reduce.
 @[expose]
 noncomputable def complexify : CoordinateFunctor ℝ ℂ where
@@ -86,15 +92,15 @@ universe u
 
 variable (B : Type u) [TopologicalSpace B]
 
-/-- Realification of complex finite-rank bundle cores: a complex bundle of rank `n` is regarded as
-a real bundle of rank `n + n`. -/
+/-- Realification of complex finite-rank bundle cores: a complex bundle of rank $`n` is regarded as
+a real bundle of rank $`n + n`. -/
 -- Expose the object map so that coordinate spaces of realifications reduce.
 @[expose]
 noncomputable def realify : FiniteRankBundleCore ℂ B ⥤ FiniteRankBundleCore ℝ B :=
   CoordinateFunctor.realify.functor B
 
-/-- Complexification of real finite-rank bundle cores: a real bundle of rank `n` is tensored
-fibrewise with `ℂ`, giving a complex bundle of rank `n`. -/
+/-- Complexification of real finite-rank bundle cores: a real bundle of rank $`n` is tensored
+fibrewise with $`\mathbb{C}`, giving a complex bundle of rank $`n`. -/
 -- Expose the object map so that coordinate spaces of complexifications reduce.
 @[expose]
 noncomputable def complexify : FiniteRankBundleCore ℝ B ⥤ FiniteRankBundleCore ℂ B :=
@@ -149,9 +155,9 @@ theorem complexify_obj (A : FiniteRankBundleCore ℝ B) :
 
 /-! ### Realification of a complexification -/
 
-/-- The realification of the complexification of a real core `A` is the Whitney sum `A ⊕ A`:
-the real and imaginary parts of the complexified fibre give the two summands. On coordinates the
-isomorphism is the identity of `Fin (A.rank + A.rank) → ℝ`. -/
+/-- The realification of the complexification of a real core {lean}`A` is the Whitney sum
+$`A \oplus A`: the real and imaginary parts of the complexified fibre give the two summands. On
+coordinates the isomorphism is the identity of {lean}`Fin (A.rank + A.rank) → ℝ`. -/
 noncomputable def realifyComplexifyIso (A : FiniteRankBundleCore ℝ B) :
     (realify B).obj ((complexify B).obj A) ≅ whitneySum A A :=
   constIso (fun _ => (Set.inter_self _).ge) (ContinuousLinearEquiv.refl ℝ _)
@@ -171,7 +177,7 @@ noncomputable def realifyComplexifyIso (A : FiniteRankBundleCore ℝ B) :
   rw [realifyComplexifyIso]
   exact fiberMap_constIso_inv _ _ _ x
 
-/-- Naturality of `realifyComplexifyIso`, on the first Whitney summand. -/
+/-- Naturality of {name}`realifyComplexifyIso`, on the first Whitney summand. -/
 @[reassoc]
 theorem realifyComplexifyIso_naturality_fst {A D : FiniteRankBundleCore ℝ B} (f : A ⟶ D) :
     (realify B).map ((complexify B).map f) ≫ (realifyComplexifyIso D).hom ≫ whitneyFst D D =
@@ -183,7 +189,7 @@ theorem realifyComplexifyIso_naturality_fst {A D : FiniteRankBundleCore ℝ B} (
   exact ContinuousLinearMap.ext fun v => congrArg Prod.fst
     (ContinuousLinearMap.splitCoords_realifyCoords_complexifyCoords (f.fiberMap x) v)
 
-/-- Naturality of `realifyComplexifyIso`, on the second Whitney summand. -/
+/-- Naturality of {name}`realifyComplexifyIso`, on the second Whitney summand. -/
 @[reassoc]
 theorem realifyComplexifyIso_naturality_snd {A D : FiniteRankBundleCore ℝ B} (f : A ⟶ D) :
     (realify B).map ((complexify B).map f) ≫ (realifyComplexifyIso D).hom ≫ whitneySnd D D =

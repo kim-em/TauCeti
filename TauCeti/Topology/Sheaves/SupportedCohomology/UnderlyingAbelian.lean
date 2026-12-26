@@ -8,54 +8,62 @@ module
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.UnderlyingAbelian
 public import TauCeti.Topology.Sheaves.Flasque.Module
 import Mathlib.Algebra.FiveLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology with supports of a sheaf of modules and of its underlying abelian sheaf
 
-Let `R` be a commutative ring and `F` a sheaf of `R`-modules on a topological space `X`. Its
-cohomology with supports in a closed subset `S` can be computed in sheaves of `R`-modules, as
-`H_Sⁿ(W, F) = Extⁿ(Q_S(W), F)` (`CategoryTheory.Sheaf.supportedModuleH`), or in abelian sheaves,
-as the cohomology with supports of the underlying abelian sheaf of `F`
-(`CategoryTheory.Sheaf.supportedH`). This file proves that the two agree.
+Let $`R` be a commutative ring and $`F` a sheaf of $`R`-modules on a topological space $`X`. Its
+cohomology with supports in a closed subset $`S` can be computed in sheaves of $`R`-modules, as
+$`H_S^n(W, F) = \operatorname{Ext}^n(Q_S(W), F)` ({name}`CategoryTheory.Sheaf.supportedModuleH`), or
+in abelian sheaves, as the cohomology with supports of the underlying abelian sheaf of $`F`
+({name}`CategoryTheory.Sheaf.supportedH`). This file proves that the two agree.
 
-More generally, for an inclusion of opens `i : U ⟶ V` the comparison
-`Extⁿ(R_{V,U}, F) ⟶ Hⁿ(V, U; F)` of `TauCeti.CategoryTheory.relativeExtToForget` is bijective in
-every degree (`TauCeti.CategoryTheory.relativeExtToForget_bijective`). In degree zero both sides
-are the sections over `V` restricting to zero on `U`. In higher degrees one shifts dimension
-along `0 ⟶ F ⟶ I ⟶ I / F ⟶ 0` with `I` an injective sheaf of `R`-modules: `I` has no higher `Ext`
-in sheaves of `R`-modules, and its underlying abelian sheaf is flasque, so it has no higher
-relative cohomology either; the comparison commutes with the connecting maps, and the five lemma
-concludes. The induction follows Mathlib's
-`CategoryTheory.Functor.mapExt_bijective_of_preservesInjectiveObjects`, which treats a fully
-faithful exact functor preserving injectives.
+More generally, for an inclusion of opens $`i : U \longrightarrow V` the comparison
+$`\operatorname{Ext}^n(R_{V,U}, F) \longrightarrow H^n(V, U; F)` of
+{name}`TauCeti.CategoryTheory.relativeExtToForget` is bijective in every degree
+({forward}`TauCeti.CategoryTheory.relativeExtToForget_bijective`). In degree zero both sides are the
+sections over $`V` restricting to zero on $`U`. In higher degrees one shifts dimension along
+$`0 \longrightarrow F \longrightarrow I \longrightarrow I / F \longrightarrow 0` with $`I` an
+injective sheaf of $`R`-modules: $`I` has no higher $`\operatorname{Ext}` in sheaves of
+$`R`-modules, and its underlying abelian sheaf is flasque, so it has no higher relative cohomology
+either; the comparison commutes with the connecting maps, and the five lemma concludes. The
+induction follows Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective")}`CategoryTheory.Functor.mapExt_bijective_of_preservesInjectiveObjects`,
+which treats a fully faithful exact functor preserving injectives.
 
-For cohomology with supports this gives an additive equivalence from `H_Sⁿ(W, F)` computed with
-module coefficients to `H_Sⁿ(W, F)` computed with the underlying abelian sheaf
-(`CategoryTheory.Sheaf.supportedModuleHForgetAddEquiv`). It is the identity on supported sections
-in degree zero, and it is compatible with restriction to smaller opens, with morphisms of
+For cohomology with supports this gives an additive equivalence from $`H_S^n(W, F)` computed with
+module coefficients to $`H_S^n(W, F)` computed with the underlying abelian sheaf
+({forward}`CategoryTheory.Sheaf.supportedModuleHForgetAddEquiv`). It is the identity on supported
+sections in degree zero, and it is compatible with restriction to smaller opens, with morphisms of
 coefficient sheaves and with the connecting maps of short exact sequences of coefficients. As
-presheaves, `W ↦ H_Sⁿ(W, F)` computed with module coefficients has underlying presheaf of abelian
-groups `W ↦ H_Sⁿ(W, F)` computed with abelian coefficients
-(`CategoryTheory.Sheaf.supportedModuleHPresheafForgetIso`). This is how statements about the
-abelian theory transfer to sheaves of modules, for instance the vanishing criterion
-`CategoryTheory.Sheaf.isZero_supportedHSheaf_iff_isZero_supportedModuleHSheaf` for `𝓗_Sⁿ(F)`.
+presheaves, $`W \mapsto H_S^n(W, F)` computed with module coefficients has underlying presheaf of
+abelian groups $`W \mapsto H_S^n(W, F)` computed with abelian coefficients
+({forward}`CategoryTheory.Sheaf.supportedModuleHPresheafForgetIso`). This is how statements about
+the abelian theory transfer to sheaves of modules, for instance the vanishing criterion
+{name (scope := "TauCeti.Topology.Sheaves.LocalCohomology.UnderlyingAbelian")}`CategoryTheory.Sheaf.isZero_supportedHSheaf_iff_isZero_supportedModuleHSheaf`
+for $`\mathcal{H}_S^n(F)`.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.relativeExtToForget_bijective`: the relative comparison is bijective;
-* `CategoryTheory.Sheaf.supportedModuleHForgetAddEquiv`: `H_Sⁿ(W, F)` computed with module
-  coefficients is additively equivalent to `H_Sⁿ(W, F)` computed with the underlying abelian sheaf;
-* `CategoryTheory.Sheaf.supportedModuleHForgetAddEquiv_supportedModuleHPresheaf_map`,
-  `CategoryTheory.Sheaf.supportedModuleHForgetAddEquiv_comp`: compatibility with restriction and
-  with `Ext` classes between coefficient sheaves;
-* `CategoryTheory.Sheaf.supportedModuleHPresheafForgetIso`: the isomorphism of presheaves of
-  abelian groups.
+* {forward}`TauCeti.CategoryTheory.relativeExtToForget_bijective`: the relative comparison is
+  bijective;
+* {forward}`CategoryTheory.Sheaf.supportedModuleHForgetAddEquiv`: $`H_S^n(W, F)` computed with
+  module coefficients is additively equivalent to $`H_S^n(W, F)` computed with the underlying
+  abelian sheaf;
+* {forward}`CategoryTheory.Sheaf.supportedModuleHForgetAddEquiv_supportedModuleHPresheaf_map`,
+  {forward}`CategoryTheory.Sheaf.supportedModuleHForgetAddEquiv_comp`: compatibility with
+  restriction and with $`\operatorname{Ext}` classes between coefficient sheaves;
+* {forward}`CategoryTheory.Sheaf.supportedModuleHPresheafForgetIso`: the isomorphism of presheaves
+  of abelian groups.
 
 ## References
 
-* A. Grothendieck, *Sur quelques points d'algèbre homologique*, Tôhoku Math. J. 9 (1957), §3.
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
-* M. Kashiwara and P. Schapira, *Sheaves on Manifolds*, §2.6.
+* A. Grothendieck, _Sur quelques points d'algèbre homologique_, Tôhoku Math. J. 9 (1957), §3.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
+* M. Kashiwara and P. Schapira, _Sheaves on Manifolds_, §2.6.
 -/
 
 public section
@@ -69,9 +77,10 @@ namespace TauCeti.CategoryTheory
 variable {X : TopCat.{u}} (R : Type u) [CommRing R]
 
 attribute [local instance] Ext.subsingleton_of_injective in
-/-- For an inclusion of opens `i : U ⟶ V`, the comparison `Extⁿ(R_{V,U}, F) ⟶ Hⁿ(V, U; F)`
-between the relative cohomology of a sheaf of `R`-modules and that of its underlying abelian sheaf
-is bijective in every degree. -/
+/-- For an inclusion of opens $`i : U \longrightarrow V`, the comparison
+$`\operatorname{Ext}^n(R_{V,U}, F) \longrightarrow H^n(V, U; F)` between the relative cohomology of
+a sheaf of {lean}`R`-modules and that of its underlying abelian sheaf is bijective in every degree.
+-/
 theorem relativeExtToForget_bijective {U V : Opens X} (i : U ⟶ V)
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) (n : ℕ) :
     Function.Bijective (relativeExtToForget.{u, u} _ R i F n) := by
@@ -117,9 +126,9 @@ variable {X : TopCat.{u}} {R : Type u} [CommRing R]
 
 noncomputable section
 
-/-- Cohomology with supports in `S` of a sheaf of `R`-modules `F`, computed with module
-coefficients, is additively equivalent to the cohomology with supports in `S` of the underlying
-abelian sheaf of `F`. -/
+/-- Cohomology with supports in {lean}`S` of a sheaf of {lean}`R`-modules {lean}`F`, computed with
+module coefficients, is additively equivalent to the cohomology with supports in {lean}`S` of the
+underlying abelian sheaf of {lean}`F`. -/
 def supportedModuleHForgetAddEquiv (S : Closeds X) (W : Opens X) (n : ℕ) :
     F.supportedModuleH S W n ≃+
       ((sheafCompose _ (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})).obj F).supportedH S W n :=
@@ -131,8 +140,8 @@ lemma supportedModuleHForgetAddEquiv_apply (S : Closeds X) (W : Opens X) {n : �
     F.supportedModuleHForgetAddEquiv S W n x = relativeExtToForget _ R (S.complInclusion W) F n x :=
   (rfl)
 
-/-- In degree zero, the equivalence `supportedModuleHForgetAddEquiv` is the identity on the sections
-of `F` supported in `S`. -/
+/-- In degree zero, the equivalence {name}`supportedModuleHForgetAddEquiv` is the identity on the
+sections of {lean}`F` supported in {lean}`S`. -/
 lemma coe_supportedHZeroEquiv_supportedModuleHForgetAddEquiv (S : Closeds X) (W : Opens X)
     (x : F.supportedModuleH S W 0) :
     ((((sheafCompose _ (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})).obj F).supportedHZeroEquiv S
@@ -141,7 +150,8 @@ lemma coe_supportedHZeroEquiv_supportedModuleHForgetAddEquiv (S : Closeds X) (W 
   rw [coe_supportedHZeroEquiv_apply, coe_supportedModuleHZeroEquiv_apply]
   exact coe_relativeH'_zeroEquiv_relativeExtToForget _ R (S.complInclusion W) F x
 
-/-- The equivalence `supportedModuleHForgetAddEquiv` commutes with restriction to smaller opens. -/
+/-- The equivalence {name}`supportedModuleHForgetAddEquiv` commutes with restriction to smaller
+opens. -/
 lemma supportedModuleHForgetAddEquiv_supportedModuleHPresheaf_map (S : Closeds X) {n : ℕ}
     {W W' : (Opens X)ᵒᵖ} (h : W ⟶ W') (x : F.supportedModuleH S W.unop n) :
     F.supportedModuleHForgetAddEquiv S W'.unop n ((F.supportedModuleHPresheaf S n).map h x) =
@@ -151,10 +161,10 @@ lemma supportedModuleHForgetAddEquiv_supportedModuleHPresheaf_map (S : Closeds X
   exact relativeExtToForget_mk₀_relativeFreeModuleYonedaSheafMap_comp _ R
     (S.complInclusion W'.unop) (S.complInclusion W.unop) _ h.unop rfl F x
 
-/-- The equivalence `supportedModuleHForgetAddEquiv` is natural in the coefficients: it carries the
-Yoneda product with an `Ext` class between sheaves of `R`-modules, such as a morphism of sheaves or
-the connecting class of a short exact sequence, to the Yoneda product with the underlying `Ext`
-class of abelian sheaves. -/
+/-- The equivalence {name}`supportedModuleHForgetAddEquiv` is natural in the coefficients: it
+carries the Yoneda product with an {name}`Ext` class between sheaves of {lean}`R`-modules, such as a
+morphism of sheaves or the connecting class of a short exact sequence, to the Yoneda product with
+the underlying {name}`Ext` class of abelian sheaves. -/
 lemma supportedModuleHForgetAddEquiv_comp
     {G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} (S : Closeds X) (W : Opens X)
     {m n k : ℕ} (x : F.supportedModuleH S W m) (α : Ext F G n) (h : m + n = k) :
@@ -163,8 +173,9 @@ lemma supportedModuleHForgetAddEquiv_comp
         (α.mapExactFunctor (sheafCompose _ (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}))) h :=
   relativeExtToForget_comp _ R _ x α h
 
-/-- The presheaf `W ↦ H_Sⁿ(W, F)` of a sheaf of `R`-modules, viewed as a presheaf of abelian
-groups, is isomorphic to the presheaf `W ↦ H_Sⁿ(W, F)` of its underlying abelian sheaf. -/
+/-- The presheaf $`W \mapsto H_S^n(W, F)` of a sheaf of {lean}`R`-modules, viewed as a presheaf of
+abelian groups, is isomorphic to the presheaf $`W \mapsto H_S^n(W, F)` of its underlying abelian
+sheaf. -/
 def supportedModuleHPresheafForgetIso (S : Closeds X) (n : ℕ) :
     F.supportedModuleHPresheaf S n ⋙ forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u} ≅
       ((sheafCompose _ (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})).obj F).supportedHPresheaf

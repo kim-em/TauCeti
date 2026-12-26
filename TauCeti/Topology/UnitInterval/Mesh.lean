@@ -10,6 +10,8 @@ import TauCeti.Data.Finset.Sort
 import Mathlib.Topology.Algebra.Module.Cardinality
 import TauCeti.Topology.UnitInterval
 
+set_option doc.verso true
+
 /-!
 # Interval meshes with prescribed and forbidden times
 
@@ -18,10 +20,13 @@ finite mesh by prescribed times then keeps each new interval inside an original 
 This allows subdivisions subordinate to a cover to include the breakpoints of a piecewise
 affine path and avoid its wall crossings.
 
-Adapted from `Mei/Topology/UnitInterval.lean` in
+Adapted from [Mei/Topology/UnitInterval.lean][UnitInterval] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[UnitInterval]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Topology/UnitInterval.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -59,7 +64,7 @@ end Set.Countable
 
 namespace unitInterval
 
-/-- A mesh of the unit interval starting at `0` and eventually equal to `1` can be refined to
+/-- A mesh of the unit interval starting at $`0` and eventually equal to $`1` can be refined to
 a monotone mesh passing through finitely many prescribed times. Every vertex of the refinement
 is an original vertex or a prescribed time. Every cell of the refinement lies between two
 consecutive original vertices, so for a monotone original mesh it lies in an original cell. -/

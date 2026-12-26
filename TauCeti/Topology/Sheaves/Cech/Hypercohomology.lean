@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Lattice
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Colimit
 public import TauCeti.Topology.Sheaves.CoverSystems
 
+set_option doc.verso true
+
 /-!
 # Čech hypercohomology on a topological space
 
@@ -18,15 +20,16 @@ point-neighborhood covers. Every small open cover admits such a refinement. Tran
 are independent of raw refinement functions by the total Čech prism, not because the raw
 refinement category is filtered.
 
-This is the direct-sum total convention `δ + (-1)^p d`, with nonnegative Čech degree `p`.
+This is the direct-sum total convention $`\delta + (-1)^p d`, with nonnegative Čech degree $`p`.
 The construction itself makes sense without a lower bound on the coefficient complex.
 Derived comparisons and convergence of spectral sequences require additional hypotheses
 and are not asserted here. Hypercohomology vanishes on the empty space for every presheaf
 of complexes, even one whose value on the empty open is nonzero.
 
-The general structure maps and descent API are `TauCeti.CategoryTheory.cechHypercohomologyι`
-and `TauCeti.CategoryTheory.cechHypercohomologyDesc`, specialized to
-`PointOpenCover.toFormalCoproduct` and the refinement relation `fun _ _ h ↦ h`.
+The general structure maps and descent API are {name}`TauCeti.CategoryTheory.cechHypercohomologyι`
+and {name}`TauCeti.CategoryTheory.cechHypercohomologyDesc`, specialized to
+{name (full := TauCeti.Topology.PointOpenCover.toFormalCoproduct)}`PointOpenCover.toFormalCoproduct`
+and the refinement relation {lean}`fun _ _ h ↦ h`.
 
 ## References
 
@@ -48,9 +51,9 @@ variable (X : Type u) [TopologicalSpace X] (A : Type u') [Category.{v'} A] [Prea
   [HasZeroObject A] [HasProducts.{u} A] [HasCoproducts.{0} A] [CategoryWithHomology A]
   [HasColimitsOfShape (PointOpenCover X) A] (n : ℤ)
 
-/-- Degree `n` Čech hypercohomology of presheaves of integer-graded complexes on `X`, as the
-colimit of total Čech cohomology over point-neighborhood covers. Taking `A = ModuleCat R`
-gives hypercohomology of presheaves of complexes of modules. -/
+/-- Degree {lean}`n` Čech hypercohomology of presheaves of integer-graded complexes on {lean}`X`, as
+the colimit of total Čech cohomology over point-neighborhood covers. Taking $`A` to be
+{name}`ModuleCat` $`R` gives hypercohomology of presheaves of complexes of modules. -/
 abbrev cechHypercohomology : ((Opens X)ᵒᵖ ⥤ CochainComplex A ℤ) ⥤ A :=
   TauCeti.CategoryTheory.cechHypercohomology A PointOpenCover.toFormalCoproduct
     (fun _ _ h ↦ h) n

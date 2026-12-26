@@ -7,47 +7,51 @@ module
 
 public import TauCeti.Topology.VectorBundle.LinearAction.Hom
 public import TauCeti.Topology.VectorBundle.TensorProduct.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tensor products of `G`-vector bundles
+# Tensor products of $`G`-vector bundles
 
-Let a group `G` act on two vector bundles `E₁ → M` and `E₂ → M` of finite rank by linear
-isomorphisms of the fibres covering one action on `M` (`TauCeti.LinearBundleAction`). Then `G` acts
-on the fibrewise tensor product `y ↦ E₁ y ⊗ E₂ y`
-(`TauCeti.Topology.VectorBundle.TensorProduct.Basic`) by tensor products of the fibre maps: `g` maps
-`v ⊗ w` over `g⁻¹ • y` to `Φ₁ g y v ⊗ Φ₂ g y w` over `y`
-(`TauCeti.LinearBundleAction.tensorProduct`).
+Let a group $`G` act on two vector bundles $`E_1 \to M` and $`E_2 \to M` of finite rank by linear
+isomorphisms of the fibres covering one action on $`M` ({name}`TauCeti.LinearBundleAction`). Then
+$`G` acts on the fibrewise tensor product $`y \mapsto E_1 y \otimes E_2 y`
+({module}`TauCeti.Topology.VectorBundle.TensorProduct.Basic`) by tensor products of the fibre maps:
+$`g` maps $`v \otimes w` over $`g^{-1} \cdot y` to $`\Phi_1 g y v \otimes \Phi_2 g y w` over $`y`
+({forward}`TauCeti.LinearBundleAction.tensorProduct`).
 
 The continuity of the action on the total space of the tensor product, which the definition of a
-`G`-vector bundle requires, is checked in charts. Read in trivializations, the inverse fibre maps of
-the two factors form continuous families of operators in `(g, y)`
-(`TauCeti.LinearBundleAction.continuousOn_continuousLinearMapAt_comp_symm_comp_symmL`), and the
-chart expression of the inverse fibre map of the tensor product is the projective tensor product of
-these two families, which depends continuously on them.
+$`G`-vector bundle requires, is checked in charts. Read in trivializations, the inverse fibre maps
+of the two factors form continuous families of operators in $`(g, y)`
+({name}`TauCeti.LinearBundleAction.continuousOn_continuousLinearMapAt_comp_symm_comp_symmL`), and
+the chart expression of the inverse fibre map of the tensor product is the projective tensor product
+of these two families, which depends continuously on them.
 
 The fibrewise symmetry of tensor products and the contraction of a dual vector with a vector are
 equivariant for these actions
-(`TauCeti.LinearBundleAction.bundleTensorCommEquiv_tensorProduct_apply` and
-`TauCeti.LinearBundleAction.bundleDualTensorHom_tensorProduct_apply`).
+({forward}`TauCeti.LinearBundleAction.bundleTensorCommEquiv_tensorProduct_apply` and
+{forward}`TauCeti.LinearBundleAction.bundleDualTensorHom_tensorProduct_apply`).
 
 ## Main definitions
 
-* `TauCeti.LinearBundleAction.tensorProduct`: the action on the tensor product of two `G`-vector
-  bundles of finite rank.
+* {forward}`TauCeti.LinearBundleAction.tensorProduct`: the action on the tensor product of two
+  $`G`-vector bundles of finite rank.
 
 ## Main results
 
-* `TauCeti.LinearBundleAction.tensorProduct_apply_tmul`,
-  `TauCeti.LinearBundleAction.tensorProduct_symm_apply_tmul`: the fibre maps of the tensor product
-  on pure tensors.
-* `TauCeti.LinearBundleAction.bundleTensorCommEquiv_tensorProduct_apply`: swapping the factors
-  intertwines the actions on `E₁ ⊗ E₂` and `E₂ ⊗ E₁`.
-* `TauCeti.LinearBundleAction.bundleDualTensorHom_tensorProduct_apply`: the contraction
-  `E₁* ⊗ E₂ → Hom(E₁, E₂)` intertwines the action on `E₁* ⊗ E₂` with the action on homomorphisms.
+* {forward}`TauCeti.LinearBundleAction.tensorProduct_apply_tmul`,
+  {forward}`TauCeti.LinearBundleAction.tensorProduct_symm_apply_tmul`: the fibre maps of the tensor
+  product on pure tensors.
+* {forward}`TauCeti.LinearBundleAction.bundleTensorCommEquiv_tensorProduct_apply`: swapping the
+  factors intertwines the actions on $`E_1 \otimes E_2` and $`E_2 \otimes E_1`.
+* {forward}`TauCeti.LinearBundleAction.bundleDualTensorHom_tensorProduct_apply`: the contraction
+  $`E_1^* \otimes E_2 \to \operatorname{Hom}(E_1, E_2)` intertwines the action on
+  $`E_1^* \otimes E_2` with the action on homomorphisms.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1 (`G`-vector bundles and the
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1 ($`G`-vector bundles and the
   operations on them).
 -/
 
@@ -97,10 +101,10 @@ private theorem congr_apply_eq_of_totalSpaceMk_eq {a b c : M} (hab : a = b)
   obtain rfl : φ₂ = ψ₂ := LinearEquiv.ext fun u ↦ h₂ u u rfl
   rfl
 
-/-- **Continuity of the action on the tensor product.** For bundles of finite rank over a complete
-field, the map sending `g` and a tensor `t` over `y` to the tensor
-`((Φ₁ g y)⁻¹ ⊗ (Φ₂ g y)⁻¹) t` over `g⁻¹ • y` is continuous on `G` times the total space of the
-tensor product bundle. -/
+/-- *Continuity of the action on the tensor product.* For bundles of finite rank over a complete
+field, the map sending $`g` and a tensor $`t` over $`y` to the tensor
+$`((\Phi_1 g y)^{-1} \otimes (\Phi_2 g y)^{-1}) t` over $`g^{-1} \cdot y` is continuous on {lean}`G`
+times the total space of the tensor product bundle. -/
 private theorem continuous_tensorProductSymm [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁]
     [FiniteDimensional 𝕜 F₂] :
     Continuous fun q : G × TotalSpace PF₁F₂ TE₁E₂ ↦
@@ -150,9 +154,10 @@ private theorem continuous_tensorProductSymm [CompleteSpace 𝕜] [FiniteDimensi
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁] [FiniteDimensional 𝕜 F₂]
 
-/-- **The tensor product of two `G`-vector bundles.** For actions `Φ₁` and `Φ₂` of `G` on bundles
-`E₁` and `E₂` of finite rank over a complete field, `g` maps a tensor over `g⁻¹ • y` to its image
-under the tensor product `Φ₁ g y ⊗ Φ₂ g y` of the fibre maps, so `v ⊗ w ↦ Φ₁ g y v ⊗ Φ₂ g y w`. -/
+/-- *The tensor product of two {lean}`G`-vector bundles.* For actions {lean}`Φ₁` and {lean}`Φ₂` of
+{lean}`G` on bundles {lean}`E₁` and {lean}`E₂` of finite rank over a complete field, $`g` maps a
+tensor over $`g^{-1} \cdot y` to its image under the tensor product $`\Phi_1 g y \otimes \Phi_2 g y`
+of the fibre maps, so $`v \otimes w \mapsto \Phi_1 g y v \otimes \Phi_2 g y w`. -/
 def tensorProduct : LinearBundleAction 𝕜 PF₁F₂ TE₁E₂ G where
   toFun g := bundleTensorCongr (E₁ := fun x ↦ E₁ (g⁻¹ • x)) (E₂ := fun x ↦ E₂ (g⁻¹ • x))
     (Φ₁ g) (Φ₂ g)
@@ -208,8 +213,8 @@ theorem tensorProduct_symm_apply_tmul (g : G) (y : M) (v : E₁ y) (w : E₂ y) 
     (Φ₁.tensorProduct Φ₂ g y).symm (v ⊗ₜ[𝕜] w) = (Φ₁ g y).symm v ⊗ₜ[𝕜] (Φ₂ g y).symm w := by
   simp [tensorProduct_symm_apply]
 
-/-- **Swapping the factors is equivariant.** The fibrewise symmetry `E₁ ⊗ E₂ ≅ E₂ ⊗ E₁` intertwines
-the actions on the two tensor products. -/
+/-- *Swapping the factors is equivariant.* The fibrewise symmetry
+$`E_1 \otimes E_2 \cong E_2 \otimes E_1` intertwines the actions on the two tensor products. -/
 theorem bundleTensorCommEquiv_tensorProduct_apply
     [∀ x, TopologicalSpace (E₂ x ⊗[𝕜] E₁ x)] [∀ x, IsModuleTopology 𝕜 (E₂ x ⊗[𝕜] E₁ x)]
     (g : G) (y : M) (t : E₁ (g⁻¹ • y) ⊗[𝕜] E₂ (g⁻¹ • y)) :
@@ -234,9 +239,10 @@ variable [ContinuousInv G] [CompleteSpace 𝕜] {F₁ F₂ : Type*} [NormedAddCo
   [∀ x, IsModuleTopology 𝕜 (StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x)]
   (Φ₁ : LinearBundleAction 𝕜 F₁ E₁ G) (Φ₂ : LinearBundleAction 𝕜 F₂ E₂ G)
 
-/-- **The contraction `E₁* ⊗ E₂ → Hom(E₁, E₂)` is equivariant.** The fibrewise map sending
-`φ ⊗ w` to `v ↦ φ v • w` intertwines the action on the tensor product of the dual of `E₁` with
-`E₂` and the action on homomorphisms from `E₁` to `E₂`. -/
+/-- *The contraction $`E_1^* \otimes E_2 \to \operatorname{Hom}(E_1, E_2)` is equivariant.* The
+fibrewise map sending $`\varphi \otimes w` to $`v \mapsto \varphi v \cdot w` intertwines the action
+on the tensor product of the dual of {lean}`E₁` with {lean}`E₂` and the action on homomorphisms from
+{lean}`E₁` to {lean}`E₂`. -/
 theorem bundleDualTensorHom_tensorProduct_apply (g : G) (y : M)
     (t : StrongDual 𝕜 (E₁ (g⁻¹ • y)) ⊗[𝕜] E₂ (g⁻¹ • y)) :
     bundleDualTensorHom y (Φ₁.dual.tensorProduct Φ₂ g y t) =

@@ -9,27 +9,31 @@ public import Mathlib.Topology.Algebra.Monoid.Defs
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import Mathlib.Topology.UniformSpace.UniformApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally uniform limits of translates along a strip
 
-Let `u i` be a family of maps continuous on a set `F ⊆ ℝ × β`, and translate `u i` along the
-first coordinate by the parameter `s_i`. If the translated windows `[a + s_i, b + s_i] × T`
-eventually lie in `F`, the translates `z ↦ u i (z + (s_i, 0))` are eventually continuous on
-`[a, b] × T`. When they converge locally uniformly on the strip `ℝ × T` and `T` is compact, the
-convergence is uniform on each window and the limit is continuous there
-(`TauCeti.tendstoUniformlyOn_Icc_prod_comp_add_and_continuousOn`). A relation
-`u i (r + s_i, t₀) = u i (r + s_i, t₁)` holding eventually passes to the limit
-(`TauCeti.apply_eq_apply_of_tendstoLocallyUniformlyOn_comp_add`), as for boundary conditions
-along the end.
+Let $`u(i)` be a family of maps continuous on a set $`F \subseteq \mathbb{R} \times \beta`, and
+translate $`u(i)` along the first coordinate by the parameter $`s_i`. If the translated windows
+$`[a + s_i, b + s_i] \times T` eventually lie in $`F`, the translates
+$`z \mapsto u i (z + (s_i, 0))` are eventually continuous on $`[a, b] \times T`. When they converge
+locally uniformly on the strip $`\mathbb{R} \times T` and $`T` is compact, the convergence is
+uniform on each window and the limit is continuous there
+({forward}`TauCeti.tendstoUniformlyOn_Icc_prod_comp_add_and_continuousOn`). A relation
+$`u i (r + s_i, t_0) = u i (r + s_i, t_1)` holding eventually passes to the limit
+({forward}`TauCeti.apply_eq_apply_of_tendstoLocallyUniformlyOn_comp_add`), as for boundary
+conditions along the end.
 
 This is the setting of translates along a cylindrical end, as for Floer cylinders: of a single
-map `u i = u`, or of a sequence of solutions translated along their necks.
+map $`u(i) = u`, or of a sequence of solutions translated along their necks.
 
-Fields on the strip that agree up to the translation by `2R` of a long neck, for every long neck,
-are eventually constant in `s` at both ends, so they converge uniformly there to the same field
-(`TauCeti.tendstoUniformlyOn_of_eq_translate`). This is how the coefficient fields of the two
-pieces of an operator glued along a neck are seen to have matching ends.
+Fields on the strip that agree up to the translation by $`2R` of a long neck, for every long neck,
+are eventually constant in $`s` at both ends, so they converge uniformly there to the same field
+({forward}`TauCeti.tendstoUniformlyOn_of_eq_translate`). This is how the coefficient fields of the
+two pieces of an operator glued along a neck are seen to have matching ends.
 -/
 
 public section
@@ -42,11 +46,11 @@ variable {ι β γ : Type*} [TopologicalSpace β] [AddZeroClass β]
   [UniformSpace γ] {l : Filter ι} {s : ι → ℝ} {T : Set β} {F : Set (ℝ × β)} {u : ι → ℝ × β → γ}
   {v : ℝ × β → γ}
 
-/-- Let `u i` be eventually continuous on `F`, and let the translated window
-`[a + s_i, b + s_i] × T` eventually lie in `F`. If the translates `z ↦ u i (z + (s_i, 0))` converge
-locally uniformly on the strip `ℝ × T` to `v`, and `T` is compact, then on the window `[a, b] × T`
-the translates converge uniformly to `v`, they are eventually continuous, and `v` is
-continuous. -/
+/-- Let $`u(i)` be eventually continuous on {lean}`F`, and let the translated window
+$`[a + s_i, b + s_i] \times T` eventually lie in {lean}`F`. If the translates
+$`z \mapsto u i (z + (s_i, 0))` converge locally uniformly on the strip $`\mathbb{R} \times T` to
+{lean}`v`, and {lean}`T` is compact, then on the window $`[a, b] \times T` the translates converge
+uniformly to {lean}`v`, they are eventually continuous, and {lean}`v` is continuous. -/
 theorem tendstoUniformlyOn_Icc_prod_comp_add_and_continuousOn [l.NeBot] {a b : ℝ}
     (hT : IsCompact T) (hu : ∀ᶠ i in l, ContinuousOn (u i) F)
     (hW : ∀ᶠ i in l, Icc (a + s i) (b + s i) ×ˢ T ⊆ F)
@@ -67,10 +71,11 @@ theorem tendstoUniformlyOn_Icc_prod_comp_add_and_continuousOn [l.NeBot] {a b : �
     exact ⟨⟨by simp [h₁], by simp [h₂]⟩, by simpa using h₃⟩
   exact ⟨hUC, hcont, hUC.continuousOn hcont.frequently⟩
 
-/-- If the translates `z ↦ u i (z + (s_i, 0))` converge locally uniformly on the strip `ℝ × T`
-to `v`, and the values `u i (r + s_i, t₀)` and `u i (r + s_i, t₁)` at two points `t₀, t₁ ∈ T`
-eventually agree, then `v (r, t₀) = v (r, t₁)`. For instance, a boundary condition
-`u i (s, 0) = u i (s, 1)` along a cylindrical end passes to the limit of the translates. -/
+/-- If the translates $`z \mapsto u i (z + (s_i, 0))` converge locally uniformly on the strip
+$`\mathbb{R} \times T` to {lean}`v`, and the values $`u i (r + s_i, t_0)` and $`u i (r + s_i, t_1)`
+at two points $`t_0, t_1 \in T` eventually agree, then {lean}`v (r, t₀) = v (r, t₁)`. For instance,
+a boundary condition $`u(i)(s, 0) = u(i)(s, 1)` along a cylindrical end passes to the limit of the
+translates. -/
 theorem apply_eq_apply_of_tendstoLocallyUniformlyOn_comp_add [l.NeBot] [T2Space γ] {t₀ t₁ : β}
     (ht₀ : t₀ ∈ T) (ht₁ : t₁ ∈ T) (r : ℝ)
     (hper : ∀ᶠ i in l, u i (r + s i, t₀) = u i (r + s i, t₁))
@@ -81,10 +86,10 @@ theorem apply_eq_apply_of_tendstoLocallyUniformlyOn_comp_add [l.NeBot] [T2Space 
   filter_upwards [hper] with i hi
   simpa using hi
 
-/-- **Fields that agree up to the translation by `2R`.** Let `M` and `N` be fields on the strip
-such that, for every `R ≥ T₀ + 1`, `M(s, t) = N(s - 2R, t)` whenever `T₀ < s < 2R`. Then `M(s, ·)`
-as `s → ∞` and `N(s, ·)` as `s → -∞` are eventually the field `N(-T₀ - 2, ·)`, so both converge
-to it uniformly. -/
+/-- *Fields that agree up to the translation by $`2R`.* Let {lean}`M` and {lean}`N` be fields on the
+strip such that, for every $`R \ge T_0 + 1`, $`M(s, t) = N(s - 2R, t)` whenever $`T_0 < s < 2R`.
+Then $`M(s, \cdot)` as $`s \to \infty` and $`N(s, \cdot)` as $`s \to -\infty` are eventually the
+field $`N(-T_0 - 2, \cdot)`, so both converge to it uniformly. -/
 theorem tendstoUniformlyOn_of_eq_translate {E : Type*} [UniformSpace E] {T₀ : ℝ}
     (hT₀ : 0 ≤ T₀) {M N : ℝ × ℝ → E}
     (h : ∀ R, T₀ + 1 ≤ R → ∀ ζ : ℝ × ℝ, T₀ < ζ.1 → ζ.1 < 2 * R → M ζ = N (ζ.1 - 2 * R, ζ.2)) :

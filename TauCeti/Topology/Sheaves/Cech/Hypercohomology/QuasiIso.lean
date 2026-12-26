@@ -12,25 +12,29 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.LongExactS
 public import TauCeti.Topology.Sheaves.Cech.Hypercohomology.LocallyZero
 
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomorphic quasi-isomorphisms of sheaf complexes and Čech hypercohomology
 
-On a paracompact normal space `X`, in particular on a compact or a paracompact Hausdorff space,
-let `f : K ⟶ L` be a monomorphism and quasi-isomorphism of complexes of sheaves of modules, where
-`L` vanishes below some degree. Then `f` induces isomorphisms on the cover-colimit Čech
-hypercohomology of the presheaves of section complexes, in every degree
-(`TauCeti.Topology.isIso_cechHypercohomology_complexToPresheaf_map_of_mono_of_quasiIso`).
+On a paracompact normal space $`X`, in particular on a compact or a paracompact Hausdorff space, let
+$`f : K \longrightarrow L` be a monomorphism and quasi-isomorphism of complexes of sheaves of
+modules, where $`L` vanishes below some degree. Then $`f` induces isomorphisms on the cover-colimit
+Čech hypercohomology of the presheaves of section complexes, in every degree
+({forward}`TauCeti.Topology.isIso_cechHypercohomology_complexToPresheaf_map_of_mono_of_quasiIso`).
 
-A quasi-isomorphism of complexes of sheaves need not be a quasi-isomorphism on the sections over
-a nonempty open, not even on global sections, so this does not follow from objectwise
-quasi-isomorphism invariance. Instead, the presheaf cokernel `M` of `f` gives a sequence
-`0 ⟶ K ⟶ L ⟶ M ⟶ 0` of presheaves of complexes, short exact over every open. Sheafification is
-exact and recovers `f`, so the cohomology presheaves of `M` have zero sheafification
-(`HomologicalComplex.isZero_presheafToSheaf_obj_homology_cokernel`); `M` vanishes on the empty
-open and below the bound of `L`. Hence `M` has no Čech hypercohomology, by
-`TauCeti.Topology.isZero_cechHypercohomology_obj_of_isZero_sheafify`, and the long exact sequence
-of Čech hypercohomology concludes.
+A quasi-isomorphism of complexes of sheaves need not be a quasi-isomorphism on the sections over a
+nonempty open, not even on global sections, so this does not follow from objectwise
+quasi-isomorphism invariance. Instead, the presheaf cokernel $`M` of $`f` gives a sequence
+$`0 \longrightarrow K \longrightarrow L \longrightarrow M \longrightarrow 0` of presheaves of
+complexes, short exact over every open. Sheafification is exact and recovers $`f`, so the cohomology
+presheaves of $`M` have zero sheafification
+({name}`HomologicalComplex.isZero_presheafToSheaf_obj_homology_cokernel`); $`M` vanishes on the
+empty open and below the bound of $`L`. Hence $`M` has no Čech hypercohomology, by
+{name}`TauCeti.Topology.isZero_cechHypercohomology_obj_of_isZero_sheafify`, and the long exact
+sequence of Čech hypercohomology concludes.
 
 The main application is the augmentation of a bounded-below complex into its totalized Godement
 resolution, which identifies Čech hypercohomology with derived global sections.
@@ -54,13 +58,12 @@ namespace TauCeti.Topology
 
 variable {X : TopCat.{u}} {R : Type u} [Ring R]
 
-/-- **Monomorphic quasi-isomorphisms preserve Čech hypercohomology.** On a paracompact normal
-space, for instance a compact or a paracompact Hausdorff space, a monomorphism and
-quasi-isomorphism `f : K ⟶ L` of complexes of sheaves of modules, where `L` vanishes below a
-degree `b`, induces isomorphisms on the cover-colimit Čech hypercohomology of the presheaves of
-section complexes in every degree.
-The map `f` need not be a quasi-isomorphism on the sections over a nonempty open, not even on
-global sections. -/
+/-- *Monomorphic quasi-isomorphisms preserve Čech hypercohomology.* On a paracompact normal space,
+for instance a compact or a paracompact Hausdorff space, a monomorphism and quasi-isomorphism
+$`f : K \longrightarrow L` of complexes of sheaves of modules, where {lean}`L` vanishes below a
+degree {lean}`b`, induces isomorphisms on the cover-colimit Čech hypercohomology of the presheaves
+of section complexes in every degree. The map {lean}`f` need not be a quasi-isomorphism on the
+sections over a nonempty open, not even on global sections. -/
 theorem isIso_cechHypercohomology_complexToPresheaf_map_of_mono_of_quasiIso
     [ParacompactSpace X] [NormalSpace X]
     {K L : CochainComplex (X.Sheaf (ModuleCat.{u} R)) ℤ} (f : K ⟶ L) [Mono f] [QuasiIso f]

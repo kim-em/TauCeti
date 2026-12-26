@@ -10,92 +10,108 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Relative
 public import TauCeti.Topology.Sheaves.Flasque.Basic
 public import TauCeti.Topology.Sheaves.Stalks.Support
 import Mathlib.Algebra.Category.Grp.FilteredColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaf cohomology with closed supports
 
-Let `F` be a sheaf of abelian groups on a topological space `X`, let `W` be an open subset and
-let `S` be a closed subset. The sections of `F` over `W` *supported in `S`* are those whose
-restriction to `W ∖ S` vanishes; they form the subgroup `Γ_S(W, F)` of `F(W)`, and a morphism of
-sheaves maps supported sections to supported sections.
+Let $`F` be a sheaf of abelian groups on a topological space $`X`, let $`W` be an open subset and
+let $`S` be a closed subset. The sections of $`F` over $`W` _supported in $`S`_ are those whose
+restriction to $`W \setminus S` vanishes; they form the subgroup $`\Gamma_S(W, F)` of $`F(W)`, and a
+morphism of sheaves maps supported sections to supported sections.
 
-The cohomology of `F` on `W` with supports in `S` is the relative cohomology
-`H_Sⁿ(W, F) = Hⁿ(W, W ∖ S; F) = Extⁿ(ℤ_{W, W ∖ S}, F)` of the inclusion `W ∖ S ⟶ W`
-(`CategoryTheory.Sheaf.relativeH'`), where `ℤ_{W, W ∖ S}` is the cokernel of the map of free
-abelian sheaves `ℤ_{W ∖ S} ⟶ ℤ_W`. In degree zero it is `Γ_S(W, F)`, and the long exact sequence of
-the pair is the support sequence
+The cohomology of $`F` on $`W` with supports in $`S` is the relative cohomology
+$`H_S^n(W, F) = H^n(W, W \setminus S; F) = \operatorname{Ext}^n(\mathbb{Z}_{W, W \setminus S}, F)`
+of the inclusion $`W \setminus S \longrightarrow W` ({name}`CategoryTheory.Sheaf.relativeH'`), where
+$`\mathbb{Z}_{W, W \setminus S}` is the cokernel of the map of free abelian sheaves
+$`\mathbb{Z}_{W \setminus S} \longrightarrow \mathbb{Z}_W`. In degree zero it is $`\Gamma_S(W, F)`,
+and the long exact sequence of the pair is the support sequence
 
-`⋯ ⟶ H_Sⁿ(W, F) ⟶ Hⁿ(W, F) ⟶ Hⁿ(W ∖ S, F) ⟶ H_Sⁿ⁺¹(W, F) ⟶ ⋯`
+$`\cdots \longrightarrow H_S^n(W, F) \longrightarrow H^n(W, F) \longrightarrow H^n(W \setminus S, F) \longrightarrow H_S^{n+1}(W, F) \longrightarrow \cdots`
 
-(`CategoryTheory.Sheaf.relativeH'.exact_toH'_cohomologyPresheaf_map`,
-`relativeH'.exact_cohomologyPresheaf_map_δ` and `relativeH'.exact_δ_toH'`). Flasque sheaves have
-no cohomology with supports in positive degrees; this is the acyclicity input for computing
-cohomology with supports by flasque resolutions.
+({name}`CategoryTheory.Sheaf.relativeH'.exact_toH'_cohomologyPresheaf_map`,
+{name (full := CategoryTheory.Sheaf.relativeH'.exact_cohomologyPresheaf_map_δ)}`relativeH'.exact_cohomologyPresheaf_map_δ`
+and {name (full := CategoryTheory.Sheaf.relativeH'.exact_δ_toH')}`relativeH'.exact_δ_toH'`). Flasque
+sheaves have no cohomology with supports in positive degrees; this is the acyclicity input for
+computing cohomology with supports by flasque resolutions.
 
-For closed subsets `Z ≤ S`, the triple `W ∖ S ⟶ W ∖ Z ⟶ W` gives the long exact sequence of
+For closed subsets $`Z \le S`, the triple
+$`W \setminus S \longrightarrow W \setminus Z \longrightarrow W` gives the long exact sequence of
 supports
 
-`⋯ ⟶ H_Zⁿ(W, F) ⟶ H_Sⁿ(W, F) ⟶ H_Sⁿ(W ∖ Z, F) ⟶ H_Zⁿ⁺¹(W, F) ⟶ ⋯`,
+$`\cdots \longrightarrow H_Z^n(W, F) \longrightarrow H_S^n(W, F) \longrightarrow H_S^n(W \setminus Z, F) \longrightarrow H_Z^{n+1}(W, F) \longrightarrow \cdots`,
 
-whose first map enlarges the support and whose second map is restriction to `W ∖ Z`.
+whose first map enlarges the support and whose second map is restriction to $`W \setminus Z`.
 
-For opens `W' ≤ W`, the inclusion of pairs `(W', W' ∖ S) ⟶ (W, W ∖ S)` induces restriction maps
-`H_Sⁿ(W, F) ⟶ H_Sⁿ(W', F)`, which make `W ↦ H_Sⁿ(W, F)` a presheaf; sheafifying it gives the local
-cohomology sheaves of `F` with supports in `S` (`TauCeti.Topology.Sheaves.LocalCohomology.Basic`).
-On an open `W` disjoint from `S` the inclusion `W ∖ S ⟶ W` is an isomorphism, so `H_Sⁿ(W, F) = 0`.
-*Excision* says that cohomology with supports in `S` only depends on a neighbourhood of `S`: if
-`S ∩ W ⊆ W'`, restriction is an isomorphism `H_Sⁿ(W, F) ≃+ H_Sⁿ(W', F)`. The proof shows that the
-map of relative free sheaves `ℤ_{W', W' ∖ S} ⟶ ℤ_{W, W ∖ S}` is already an isomorphism, by the
-Yoneda criterion `TauCeti.CategoryTheory.isIso_relativeFreeYonedaSheafMap_iff`: a section over `W'`
-supported in `S` glues with zero on `W ∖ S` to a unique section over `W` supported in `S`.
+For opens $`W' \le W`, the inclusion of pairs
+$`(W', W' \setminus S) \longrightarrow (W, W \setminus S)` induces restriction maps
+$`H_S^n(W, F) \longrightarrow H_S^n(W', F)`, which make $`W \mapsto H_S^n(W, F)` a presheaf;
+sheafifying it gives the local cohomology sheaves of $`F` with supports in $`S`
+({module -checked}`TauCeti.Topology.Sheaves.LocalCohomology.Basic`). On an open $`W` disjoint from
+$`S` the inclusion $`W \setminus S \longrightarrow W` is an isomorphism, so $`H_S^n(W, F) = 0`.
+_Excision_ says that cohomology with supports in $`S` only depends on a neighbourhood of $`S`: if
+$`S \cap W \subseteq W'`, restriction is an isomorphism $`H_S^n(W, F) \simeq_{+} H_S^n(W', F)`. The
+proof shows that the map of relative free sheaves
+$`\mathbb{Z}_{W', W' \setminus S} \longrightarrow \mathbb{Z}_{W, W \setminus S}` is already an
+isomorphism, by the Yoneda criterion
+{name}`TauCeti.CategoryTheory.isIso_relativeFreeYonedaSheafMap_iff`: a section over $`W'` supported
+in $`S` glues with zero on $`W \setminus S` to a unique section over $`W` supported in $`S`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.supportedSections F S W`: the sections `Γ_S(W, F)` of `F` over `W`
-  supported in `S`;
-* `CategoryTheory.Sheaf.supportedH F S W n`: the cohomology `H_Sⁿ(W, F)` of `F` on `W` with
-  supports in `S`;
-* `CategoryTheory.Sheaf.supportedHZeroEquiv`: `H_S⁰(W, F) ≃+ Γ_S(W, F)`;
-* `CategoryTheory.Sheaf.subsingleton_supportedH_of_le_compl`: `H_Sⁿ(W, F) = 0` when `W` is disjoint
-  from `S`;
-* `CategoryTheory.Sheaf.relativeH'.subsingleton_succ_of_isFlasque`: a flasque sheaf has no relative
-  cohomology in positive degrees for an inclusion of opens; in particular it has no cohomology with
-  supports in positive degrees.
-* `CategoryTheory.Sheaf.relativeH'.extClass_postcomp_bijective_of_isFlasque`: dimension
-  shifting, the connecting maps `Hⁿ⁺¹(V, U; F₃) ⟶ Hⁿ⁺²(V, U; F₁)` of a short exact sequence
-  `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` with `F₂` flasque are bijective;
-* `CategoryTheory.Sheaf.supportedHRestrict`: the restriction map `H_Sⁿ(W, F) ⟶ H_Sⁿ(W', F)` for
-  `W' ≤ W`, and `CategoryTheory.Sheaf.supportedHPresheaf F S n`, the presheaf `W ↦ H_Sⁿ(W, F)`;
-* `CategoryTheory.Sheaf.relativeH'.mk₀_g_postcomp_bijective_of_isFlasque`: for such a sequence
-  with `F₁` flasque, the maps `Hⁿ⁺¹(V, U; F₂) ⟶ Hⁿ⁺¹(V, U; F₃)` are bijective;
-* `CategoryTheory.Sheaf.supportedHPresheafPostcomp`: the morphism of presheaves
-  `H_Sᵐ(-, F) ⟶ H_Sᵏ(-, G)` given by the Yoneda product with a class in `Extⁿ(F, G)`, an
-  isomorphism when the Yoneda products are bijective on every open
-  (`CategoryTheory.Sheaf.isIso_supportedHPresheafPostcomp`);
-* `CategoryTheory.Sheaf.supportedHPresheafδ`: the connecting morphism
-  `H_Sⁿ(-, F₃) ⟶ H_Sⁿ⁺¹(-, F₁)` of presheaves attached to a short exact sequence
-  `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0`, an isomorphism in positive degrees when `F₂` is flasque
-  (`CategoryTheory.Sheaf.isIso_supportedHPresheafδ_succ`);
-* `CategoryTheory.Sheaf.supportedHEquivOfSubset`: cohomology with supports in `S` on an open
-  `W ⊆ S` is cohomology, `H_Sⁿ(W, F) ≃+ Hⁿ(W, F)`, for instance for `S = X`;
-* `CategoryTheory.Sheaf.existsUnique_mem_supportedSections_map_eq`: excision for sections
-  supported in `S`;
-* `TopologicalSpace.Closeds.isIso_relativeFreeYonedaSheafMap_complInclusion`: excision for the
-  relative free sheaves `ℤ_{W, W ∖ S}`;
-* `CategoryTheory.Sheaf.supportedHExcisionEquiv`: excision `H_Sⁿ(W, F) ≃+ H_Sⁿ(W', F)` when
-  `S ∩ W ⊆ W'`;
-* `CategoryTheory.Sheaf.supportedHMap` and `CategoryTheory.Sheaf.supportedHδ`: for `Z ≤ S`, the map
-  `H_Zⁿ(W, F) ⟶ H_Sⁿ(W, F)` and the connecting map `H_Sⁿ(W ∖ Z, F) ⟶ H_Zⁿ⁺¹(W, F)` of the long
-  exact sequence of supports, whose exactness is
-  `CategoryTheory.Sheaf.exact_supportedHMap_supportedHRestrict`,
-  `CategoryTheory.Sheaf.exact_supportedHRestrict_supportedHδ` and
-  `CategoryTheory.Sheaf.exact_supportedHδ_supportedHMap`.
+* {forward_lean}`CategoryTheory.Sheaf.supportedSections F S W`: the sections $`\Gamma_S(W, F)` of
+  $`F` over $`W` supported in $`S`;
+* {forward_lean}`CategoryTheory.Sheaf.supportedH F S W n`: the cohomology $`H_S^n(W, F)` of $`F` on
+  $`W` with supports in $`S`;
+* {forward}`CategoryTheory.Sheaf.supportedHZeroEquiv`: $`H_S^0(W, F) \simeq_{+} \Gamma_S(W, F)`;
+* {forward}`CategoryTheory.Sheaf.subsingleton_supportedH_of_le_compl`: $`H_S^n(W, F) = 0` when $`W`
+  is disjoint from $`S`;
+* {forward}`CategoryTheory.Sheaf.relativeH'.subsingleton_succ_of_isFlasque`: a flasque sheaf has no
+  relative cohomology in positive degrees for an inclusion of opens; in particular it has no
+  cohomology with supports in positive degrees.
+* {forward}`CategoryTheory.Sheaf.relativeH'.extClass_postcomp_bijective_of_isFlasque`: dimension
+  shifting, the connecting maps $`H^{n+1}(V, U; F_3) \longrightarrow H^{n+2}(V, U; F_1)` of a short
+  exact sequence $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0`
+  with $`F_2` flasque are bijective;
+* {forward}`CategoryTheory.Sheaf.supportedHRestrict`: the restriction map
+  $`H_S^n(W, F) \longrightarrow H_S^n(W', F)` for $`W' \le W`, and
+  {forward_lean}`CategoryTheory.Sheaf.supportedHPresheaf F S n`, the presheaf
+  $`W \mapsto H_S^n(W, F)`;
+* {forward}`CategoryTheory.Sheaf.relativeH'.mk₀_g_postcomp_bijective_of_isFlasque`: for such a
+  sequence with $`F_1` flasque, the maps $`H^{n+1}(V, U; F_2) \longrightarrow H^{n+1}(V, U; F_3)`
+  are bijective;
+* {forward}`CategoryTheory.Sheaf.supportedHPresheafPostcomp`: the morphism of presheaves
+  $`H_S^m(-, F) \longrightarrow H_S^k(-, G)` given by the Yoneda product with a class in
+  $`\operatorname{Ext}^n(F, G)`, an isomorphism when the Yoneda products are bijective on every open
+  ({forward}`CategoryTheory.Sheaf.isIso_supportedHPresheafPostcomp`);
+* {forward}`CategoryTheory.Sheaf.supportedHPresheafδ`: the connecting morphism
+  $`H_S^n(-, F_3) \longrightarrow H_S^{n+1}(-, F_1)` of presheaves attached to a short exact
+  sequence $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0`, an
+  isomorphism in positive degrees when $`F_2` is flasque
+  ({forward}`CategoryTheory.Sheaf.isIso_supportedHPresheafδ_succ`);
+* {forward}`CategoryTheory.Sheaf.supportedHEquivOfSubset`: cohomology with supports in $`S` on an
+  open $`W \subseteq S` is cohomology, $`H_S^n(W, F) \simeq_{+} H^n(W, F)`, for instance for
+  $`S = X`;
+* {forward}`CategoryTheory.Sheaf.existsUnique_mem_supportedSections_map_eq`: excision for sections
+  supported in $`S`;
+* {forward}`TopologicalSpace.Closeds.isIso_relativeFreeYonedaSheafMap_complInclusion`: excision for
+  the relative free sheaves $`\mathbb{Z}_{W, W \setminus S}`;
+* {forward}`CategoryTheory.Sheaf.supportedHExcisionEquiv`: excision
+  $`H_S^n(W, F) \simeq_{+} H_S^n(W', F)` when $`S \cap W \subseteq W'`;
+* {forward}`CategoryTheory.Sheaf.supportedHMap` and {forward}`CategoryTheory.Sheaf.supportedHδ`: for
+  $`Z \le S`, the map $`H_Z^n(W, F) \longrightarrow H_S^n(W, F)` and the connecting map
+  $`H_S^n(W \setminus Z, F) \longrightarrow H_Z^{n+1}(W, F)` of the long exact sequence of supports,
+  whose exactness is {forward}`CategoryTheory.Sheaf.exact_supportedHMap_supportedHRestrict`,
+  {forward}`CategoryTheory.Sheaf.exact_supportedHRestrict_supportedHδ` and
+  {forward}`CategoryTheory.Sheaf.exact_supportedHδ_supportedHMap`.
 
 ## References
 
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
-* R. Hartshorne, *Algebraic Geometry*, Exercises III.2.3–2.4.
-* M. Kashiwara and P. Schapira, *Sheaves on Manifolds*, §2.3 and §2.6.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
+* R. Hartshorne, _Algebraic Geometry_, Exercises III.2.3–2.4.
+* M. Kashiwara and P. Schapira, _Sheaves on Manifolds_, §2.3 and §2.6.
 -/
 
 public section
@@ -104,13 +120,14 @@ open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
-/-- The inclusion `W ∖ S ⟶ W` of the complement of a closed subset `S` in an open `W`. -/
+/-- The inclusion $`W \setminus S \longrightarrow W` of the complement of a closed subset {lean}`S`
+in an open {lean}`W`. -/
 abbrev TopologicalSpace.Closeds.complInclusion {X : TopCat.{u}} (S : Closeds X) (W : Opens X) :
     W ⊓ S.compl ⟶ W :=
   homOfLE inf_le_left
 
-/-- The preimage of the complement `W ∖ S` of a closed subset `S` in an open `W` is the complement
-of the preimage of `S` in the preimage of `W`. -/
+/-- The preimage of the complement $`W \setminus S` of a closed subset {lean}`S` in an open
+{lean}`W` is the complement of the preimage of {lean}`S` in the preimage of {lean}`W`. -/
 lemma TopologicalSpace.Closeds.map_inf_compl {X Y : TopCat.{u}} (f : X ⟶ Y) (S : Closeds Y)
     (W : Opens Y) :
     (Opens.map f).obj (W ⊓ S.compl) = (Opens.map f).obj W ⊓ (S.preimage f.hom.continuous).compl :=
@@ -126,8 +143,8 @@ variable {X : TopCat.{u}} (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCa
 
 noncomputable section
 
-/-- The sections of `F` over `W` supported in the closed subset `S`, that is, whose restriction to
-`W ∖ S` vanishes. -/
+/-- The sections of {lean}`F` over {lean}`W` supported in the closed subset {lean}`S`, that is,
+whose restriction to $`W \setminus S` vanishes. -/
 def supportedSections (S : Closeds X) (W : Opens X) : AddSubgroup (F.obj.obj (op W)) :=
   (F.obj.map (S.complInclusion W).op).hom.ker
 
@@ -136,21 +153,23 @@ lemma mem_supportedSections_iff {S : Closeds X} {W : Opens X} {s : F.obj.obj (op
     s ∈ F.supportedSections S W ↔ F.obj.map (S.complInclusion W).op s = 0 :=
   Iff.rfl
 
-/-- A section is supported in `S` exactly when its support, the set of points at which its germ
-is nonzero, lies in `S`. -/
+/-- A section is supported in {lean}`S` exactly when its support, the set of points at which its
+germ is nonzero, lies in {lean}`S`. -/
 lemma mem_supportedSections_iff_sectionSupport_subset {S : Closeds X} {W : Opens X}
     {s : F.obj.obj (op W)} : s ∈ F.supportedSections S W ↔
       TopCat.Presheaf.sectionSupport F.obj s ⊆ S :=
   TopCat.Presheaf.map_eq_zero_iff_sectionSupport_subset F S s
 
-/-- A morphism of sheaves maps sections supported in `S` to sections supported in `S`. -/
+/-- A morphism of sheaves maps sections supported in {lean}`S` to sections supported in {lean}`S`.
+-/
 lemma map_mem_supportedSections {F G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
     (f : F ⟶ G) {S : Closeds X} {W : Opens X} {s : F.obj.obj (op W)}
     (hs : s ∈ F.supportedSections S W) : f.hom.app (op W) s ∈ G.supportedSections S W := by
   rw [mem_supportedSections_iff] at hs ⊢
   simp [← NatTrans.naturality_apply, hs]
 
-/-- The restriction of a section supported in `S` to a smaller open is supported in `S`. -/
+/-- The restriction of a section supported in {lean}`S` to a smaller open is supported in {lean}`S`.
+-/
 lemma map_mem_supportedSections_of_le {S : Closeds X} {W' W : Opens X} (h : W' ≤ W)
     {s : F.obj.obj (op W)} (hs : s ∈ F.supportedSections S W) :
     F.obj.map (homOfLE h).op s ∈ F.supportedSections S W' := by
@@ -159,12 +178,13 @@ lemma map_mem_supportedSections_of_le {S : Closeds X} {W' W : Opens X} (h : W' �
   simpa [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp] using
     congr(F.obj.map (homOfLE (inf_le_inf_right S.compl h)).op $hs)
 
-/-- The cohomology `H_Sⁿ(W, F)` of `F` on `W` with supports in the closed subset `S`: the relative
-cohomology of the inclusion `W ∖ S ⟶ W`. -/
+/-- The cohomology $`H_S^n(W, F)` of {lean}`F` on {lean}`W` with supports in the closed subset
+{lean}`S`: the relative cohomology of the inclusion $`W \setminus S \longrightarrow W`. -/
 abbrev supportedH (S : Closeds X) (W : Opens X) (n : ℕ) : Type u :=
   F.relativeH' (S.complInclusion W) n
 
-/-- Degree-zero cohomology with supports in `S` is the group of sections supported in `S`. -/
+/-- Degree-zero cohomology with supports in {lean}`S` is the group of sections supported in
+{lean}`S`. -/
 def supportedHZeroEquiv (S : Closeds X) (W : Opens X) :
     F.supportedH S W 0 ≃+ F.supportedSections S W :=
   relativeH'.zeroEquiv F (S.complInclusion W)
@@ -175,15 +195,16 @@ lemma coe_supportedHZeroEquiv_apply (S : Closeds X) (W : Opens X) (x : F.support
       relativeH'.zeroEquiv F (S.complInclusion W) x :=
   (rfl)
 
-/-- The restriction map `H_Sⁿ(W, F) ⟶ H_Sⁿ(W', F)` of cohomology with supports in `S` to a smaller
-open `W' ≤ W`, induced by the inclusion of pairs `(W', W' ∖ S) ⟶ (W, W ∖ S)`. -/
+/-- The restriction map $`H_S^n(W, F) \longrightarrow H_S^n(W', F)` of cohomology with supports in
+{lean}`S` to a smaller open $`W' \le W`, induced by the inclusion of pairs
+$`(W', W' \setminus S) \longrightarrow (W, W \setminus S)`. -/
 def supportedHRestrict (S : Closeds X) {W' W : Opens X} (h : W' ≤ W) (n : ℕ) :
     F.supportedH S W n →+ F.supportedH S W' n :=
   relativeH'.map F (S.complInclusion W) (S.complInclusion W')
     (homOfLE (inf_le_inf_right S.compl h)) (homOfLE h) rfl n
 
 /-- Restriction of cohomology with supports is the map of relative cohomology induced by the
-inclusion of pairs `(W', W' ∖ S) ⟶ (W, W ∖ S)`. -/
+inclusion of pairs $`(W', W' \setminus S) \longrightarrow (W, W \setminus S)`. -/
 lemma supportedHRestrict_apply (S : Closeds X) {W' W : Opens X} (h : W' ≤ W) {n : ℕ}
     (x : F.supportedH S W n) :
     F.supportedHRestrict S h n x =
@@ -204,7 +225,7 @@ lemma supportedHRestrict_supportedHRestrict (S : Closeds X) {W'' W' W : Opens X}
       F.supportedHRestrict S (h'.trans h) n x :=
   relativeH'.map_map F _ _ _ _ _ _ _ _ _ x
 
-/-- Restriction of cohomology with supports commutes with the Yoneda product by an `Ext` class
+/-- Restriction of cohomology with supports commutes with the Yoneda product by an {name}`Ext` class
 between coefficient sheaves, such as the map induced by a morphism of sheaves or the connecting
 class of a short exact sequence of sheaves. -/
 lemma supportedHRestrict_comp {G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
@@ -214,7 +235,7 @@ lemma supportedHRestrict_comp {G : Sheaf (Opens.grothendieckTopology X) AddCommG
   simp only [supportedHRestrict, relativeH'.map_apply]
   exact (Ext.comp_assoc _ _ _ (zero_add m) hk (by omega)).symm
 
-/-- Under `supportedHZeroEquiv`, restriction of degree-zero cohomology with supports is the
+/-- Under {name}`supportedHZeroEquiv`, restriction of degree-zero cohomology with supports is the
 restriction of sections. -/
 lemma coe_supportedHZeroEquiv_supportedHRestrict (S : Closeds X) {W' W : Opens X} (h : W' ≤ W)
     (x : F.supportedH S W 0) :
@@ -222,8 +243,8 @@ lemma coe_supportedHZeroEquiv_supportedHRestrict (S : Closeds X) {W' W : Opens X
       F.obj.map (homOfLE h).op (F.supportedHZeroEquiv S W x) :=
   relativeH'.coe_zeroEquiv_map F _ _ _ _ _ x
 
-/-- The presheaf `W ↦ H_Sⁿ(W, F)` of cohomology with supports in `S`, with the restriction maps
-`CategoryTheory.Sheaf.supportedHRestrict`. -/
+/-- The presheaf $`W \mapsto H_S^n(W, F)` of cohomology with supports in {lean}`S`, with the
+restriction maps {name}`CategoryTheory.Sheaf.supportedHRestrict`. -/
 @[expose, simps map]
 def supportedHPresheaf (S : Closeds X) (n : ℕ) : TopCat.Presheaf AddCommGrpCat.{u} X where
   obj W := AddCommGrpCat.of (F.supportedH S W.unop n)
@@ -240,17 +261,18 @@ lemma supportedHPresheaf_obj (S : Closeds X) (n : ℕ) (W : (Opens X)ᵒᵖ) :
     (F.supportedHPresheaf S n).obj W = AddCommGrpCat.of (F.supportedH S W.unop n) :=
   (rfl)
 
-/-- Cohomology with supports in `S` vanishes on an open `W` disjoint from `S`, where the inclusion
-`W ∖ S ⟶ W` is an isomorphism. -/
+/-- Cohomology with supports in {lean}`S` vanishes on an open {lean}`W` disjoint from {lean}`S`,
+where the inclusion $`W \setminus S \longrightarrow W` is an isomorphism. -/
 theorem subsingleton_supportedH_of_le_compl (S : Closeds X) {W : Opens X} (hW : W ≤ S.compl)
     (n : ℕ) : Subsingleton (F.supportedH S W n) :=
   haveI : IsIso (S.complInclusion W) :=
     ⟨homOfLE (le_inf le_rfl hW), Subsingleton.elim _ _, Subsingleton.elim _ _⟩
   relativeH'.subsingleton_of_isIso F _ n
 
-/-- Cohomology with supports in `S` on an open `W` contained in `S` is cohomology: the map
-`H_Sⁿ(W, F) ⟶ Hⁿ(W, F)` of the support sequence is bijective, since its third term is the
-cohomology of the empty open `W ∖ S`. For `S = ⊤` this says `H_Xⁿ(W, F) ≃+ Hⁿ(W, F)`. -/
+/-- Cohomology with supports in {lean}`S` on an open {lean}`W` contained in {lean}`S` is cohomology:
+the map $`H_S^n(W, F) \longrightarrow H^n(W, F)` of the support sequence is bijective, since its
+third term is the cohomology of the empty open $`W \setminus S`. For $`S = \top` this says
+$`H_X^n(W, F) \simeq_{+} H^n(W, F)`. -/
 noncomputable def supportedHEquivOfSubset (S : Closeds X) {W : Opens X} (hW : (W : Set X) ⊆ S)
     (n : ℕ) : F.supportedH S W n ≃+ F.H' n W :=
   relativeH'.toH'AddEquiv F _
@@ -265,9 +287,10 @@ lemma supportedHEquivOfSubset_apply (S : Closeds X) {W : Opens X} (hW : (W : Set
     F.supportedHEquivOfSubset S hW n x = relativeH'.toH' F (S.complInclusion W) n x :=
   relativeH'.toH'AddEquiv_apply _ _ _ x
 
-/-- Excision for sections with supports: if `W' ≤ W` and `S ∩ W ⊆ W'` (that is,
-`W ≤ W' ⊔ (X ∖ S)`), then every section over `W'` supported in `S` is the restriction of a unique
-section over `W` supported in `S`, namely the one gluing it with zero on `W ∖ S`. -/
+/-- Excision for sections with supports: if $`W' \le W` and $`S \cap W \subseteq W'` (that is,
+$`W \le W' \sqcup (X \setminus S)`), then every section over {lean}`W'` supported in {lean}`S` is
+the restriction of a unique section over {lean}`W` supported in {lean}`S`, namely the one gluing it
+with zero on $`W \setminus S`. -/
 theorem existsUnique_mem_supportedSections_map_eq {S : Closeds X} {W' W : Opens X} (h : W' ≤ W)
     (hW : W ≤ W' ⊔ S.compl) {s : F.obj.obj (op W')} (hs : s ∈ F.supportedSections S W') :
     ∃! t : F.obj.obj (op W), t ∈ F.supportedSections S W ∧ F.obj.map (homOfLE h).op t = s := by
@@ -305,8 +328,10 @@ namespace TopologicalSpace.Closeds
 
 open TauCeti.CategoryTheory
 
-/-- Excision for the relative free sheaves of closed supports: if `W' ≤ W` and `S ∩ W ⊆ W'` (that
-is, `W ≤ W' ⊔ (X ∖ S)`), the map `ℤ_{W', W' ∖ S} ⟶ ℤ_{W, W ∖ S}` is an isomorphism. -/
+/-- Excision for the relative free sheaves of closed supports: if $`W' \le W` and
+$`S \cap W \subseteq W'` (that is, $`W \le W' \sqcup (X \setminus S)`), the map
+$`\mathbb{Z}_{W', W' \setminus S} \longrightarrow \mathbb{Z}_{W, W \setminus S}` is an isomorphism.
+-/
 theorem isIso_relativeFreeYonedaSheafMap_complInclusion {X : TopCat.{u}} (S : Closeds X)
     {W' W : Opens X} (h : W' ≤ W) (hW : W ≤ W' ⊔ S.compl) :
     IsIso (relativeFreeYonedaSheafMap (Opens.grothendieckTopology X) (S.complInclusion W')
@@ -322,8 +347,9 @@ namespace Sheaf
 
 variable {X : TopCat.{u}} (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
 
-/-- Excision for cohomology with supports: if `W' ≤ W` and `S ∩ W ⊆ W'` (that is,
-`W ≤ W' ⊔ (X ∖ S)`), restriction is an isomorphism `H_Sⁿ(W, F) ≃+ H_Sⁿ(W', F)`. -/
+/-- Excision for cohomology with supports: if $`W' \le W` and $`S \cap W \subseteq W'` (that is,
+$`W \le W' \sqcup (X \setminus S)`), restriction is an isomorphism
+$`H_S^n(W, F) \simeq_{+} H_S^n(W', F)`. -/
 noncomputable def supportedHExcisionEquiv (S : Closeds X) {W' W : Opens X} (h : W' ≤ W)
     (hW : W ≤ W' ⊔ S.compl) (n : ℕ) : F.supportedH S W n ≃+ F.supportedH S W' n :=
   haveI := S.isIso_relativeFreeYonedaSheafMap_complInclusion h hW
@@ -341,8 +367,9 @@ section supportSequence
 
 variable {Z S : Closeds X}
 
-/-- For closed subsets `Z ≤ S`, the map `H_Zⁿ(W, F) ⟶ H_Sⁿ(W, F)` enlarging the support, induced
-by the inclusion of pairs `(W, W ∖ S) ⟶ (W, W ∖ Z)`. -/
+/-- For closed subsets $`Z \le S`, the map $`H_Z^n(W, F) \longrightarrow H_S^n(W, F)` enlarging the
+support, induced by the inclusion of pairs $`(W, W \setminus S) \longrightarrow (W, W \setminus Z)`.
+-/
 noncomputable def supportedHMap (hZS : Z ≤ S) (W : Opens X) (n : ℕ) :
     F.supportedH Z W n →+ F.supportedH S W n :=
   relativeH'.map F (Z.complInclusion W) (S.complInclusion W)
@@ -360,7 +387,7 @@ lemma supportedHMap_supportedHMap {T : Closeds X} (hZS : Z ≤ S) (hST : S ≤ T
     F.supportedHMap hST W n (F.supportedHMap hZS W n x) = F.supportedHMap (hZS.trans hST) W n x :=
   relativeH'.map_map F _ _ _ _ _ _ _ _ _ x
 
-/-- Enlarging the support commutes with restriction to a smaller open `W' ≤ W`. -/
+/-- Enlarging the support commutes with restriction to a smaller open $`W' \le W`. -/
 @[simp]
 lemma supportedHRestrict_supportedHMap (hZS : Z ≤ S) {W' W : Opens X} (h : W' ≤ W) {n : ℕ}
     (x : F.supportedH Z W n) :
@@ -371,8 +398,8 @@ lemma supportedHRestrict_supportedHMap (hZS : Z ≤ S) {W' W : Opens X} (h : W' 
   -- agree because `Opens X` is a thin category
   rfl
 
-/-- Under `supportedHZeroEquiv`, enlarging the support in degree zero is the inclusion of
-`Γ_Z(W, F)` in `Γ_S(W, F)`. -/
+/-- Under {name}`supportedHZeroEquiv`, enlarging the support in degree zero is the inclusion of
+$`\Gamma_Z(W, F)` in $`\Gamma_S(W, F)`. -/
 lemma coe_supportedHZeroEquiv_supportedHMap (hZS : Z ≤ S) (W : Opens X)
     (x : F.supportedH Z W 0) :
     (F.supportedHZeroEquiv S W (F.supportedHMap hZS W 0 x) : F.obj.obj (op W)) =
@@ -380,14 +407,16 @@ lemma coe_supportedHZeroEquiv_supportedHMap (hZS : Z ≤ S) (W : Opens X)
   rw [coe_supportedHZeroEquiv_apply, supportedHMap, relativeH'.coe_zeroEquiv_map]
   simp
 
-/-- The connecting map `H_Sⁿ(W ∖ Z, F) ⟶ H_Zⁿ⁺¹(W, F)` of the long exact sequence of supports: the
-connecting map of the triple `(W ∖ Z) ∖ S ⟶ W ∖ Z ⟶ W`. -/
+/-- The connecting map $`H_S^n(W \setminus Z, F) \longrightarrow H_Z^{n+1}(W, F)` of the long exact
+sequence of supports: the connecting map of the triple
+$`(W \setminus Z) \setminus S \longrightarrow W \setminus Z \longrightarrow W`. -/
 noncomputable def supportedHδ (Z S : Closeds X) (W : Opens X) {n₀ n₁ : ℕ} (h : 1 + n₀ = n₁) :
     F.supportedH S (W ⊓ Z.compl) n₀ →+ F.supportedH Z W n₁ :=
   relativeH'.tripleδ F (S.complInclusion (W ⊓ Z.compl)) (Z.complInclusion W) h
 
 /-- The connecting map of the long exact sequence of supports is the connecting map
-`Hⁿ(W ∖ Z, (W ∖ Z) ∖ S; F) ⟶ Hⁿ⁺¹(W, W ∖ Z; F)` of the triple `(W ∖ Z) ∖ S ⟶ W ∖ Z ⟶ W`. -/
+$`H^n(W \setminus Z, (W \setminus Z) \setminus S; F) \longrightarrow H^{n+1}(W, W \setminus Z; F)`
+of the triple $`(W \setminus Z) \setminus S \longrightarrow W \setminus Z \longrightarrow W`. -/
 lemma supportedHδ_apply (Z S : Closeds X) (W : Opens X) {n₀ n₁ : ℕ} (h : 1 + n₀ = n₁)
     (x : F.supportedH S (W ⊓ Z.compl) n₀) :
     F.supportedHδ Z S W h x =
@@ -395,8 +424,8 @@ lemma supportedHδ_apply (Z S : Closeds X) (W : Opens X) {n₀ n₁ : ℕ} (h : 
   -- `supportedHδ` is defined as this connecting map
   (rfl)
 
-/-- If `Z ≤ S`, the cohomology with supports `H_Sⁿ(W, F)` is the relative cohomology of the
-triple's composite inclusion `(W ∖ Z) ∖ S ⟶ W`. -/
+/-- If $`Z \le S`, the cohomology with supports $`H_S^n(W, F)` is the relative cohomology of the
+triple's composite inclusion $`(W \setminus Z) \setminus S \longrightarrow W`. -/
 private noncomputable def supportedHTripleEquiv (hZS : Z ≤ S) (W : Opens X) (n : ℕ) :
     F.supportedH S W n ≃+ F.relativeH' (S.complInclusion (W ⊓ Z.compl) ≫ Z.complInclusion W) n :=
   -- since `S.compl ≤ Z.compl`, the opens `(W ∖ Z) ∖ S` and `W ∖ S` are equal
@@ -419,7 +448,7 @@ private lemma map_triple_eq_supportedHMap (hZS : Z ≤ S) (W : Opens X) (n : ℕ
   -- the two morphisms of pairs agree, because `Opens X` is a thin category
   rfl
 
-/-- Restricting to `W ∖ Z` is the second map of the long exact sequence of the triple. -/
+/-- Restricting to $`W \setminus Z` is the second map of the long exact sequence of the triple. -/
 private lemma map_triple_comp_eq_supportedHRestrict (hZS : Z ≤ S) (W : Opens X) (n : ℕ) :
     (relativeH'.map F (S.complInclusion (W ⊓ Z.compl) ≫ Z.complInclusion W)
         (S.complInclusion (W ⊓ Z.compl)) (𝟙 _) (Z.complInclusion W) (by simp) n).comp
@@ -432,9 +461,10 @@ private lemma map_triple_comp_eq_supportedHRestrict (hZS : Z ≤ S) (W : Opens X
   -- the two morphisms of pairs agree, because `Opens X` is a thin category
   rfl
 
-/-- The long exact sequence of supports `⋯ ⟶ H_Zⁿ(W, F) ⟶ H_Sⁿ(W, F) ⟶ H_Sⁿ(W ∖ Z, F) ⟶ ⋯` for
-closed subsets `Z ≤ S` is exact at `H_Sⁿ(W, F)`: a class with supports in `S` comes from a class
-with supports in `Z` exactly when it restricts to zero on `W ∖ Z`. -/
+/-- The long exact sequence of supports
+$`\cdots \longrightarrow H_Z^n(W, F) \longrightarrow H_S^n(W, F) \longrightarrow H_S^n(W \setminus Z, F) \longrightarrow \cdots`
+for closed subsets $`Z \le S` is exact at $`H_S^n(W, F)`: a class with supports in {lean}`S` comes
+from a class with supports in {lean}`Z` exactly when it restricts to zero on $`W \setminus Z`. -/
 theorem exact_supportedHMap_supportedHRestrict (hZS : Z ≤ S) (W : Opens X) (n : ℕ) :
     Function.Exact (F.supportedHMap hZS W n)
       (F.supportedHRestrict S (inf_le_left : W ⊓ Z.compl ≤ W) n) :=
@@ -443,9 +473,9 @@ theorem exact_supportedHMap_supportedHRestrict (hZS : Z ≤ S) (W : Opens X) (n 
     (map_triple_comp_eq_supportedHRestrict F hZS W n)
     (relativeH'.exact_map_map F (S.complInclusion (W ⊓ Z.compl)) (Z.complInclusion W) n)
 
-/-- The long exact sequence of supports for closed subsets `Z ≤ S` is exact at
-`H_Sⁿ(W ∖ Z, F)`: the kernel of the connecting map consists of the restrictions of classes on `W`
-with supports in `S`. -/
+/-- The long exact sequence of supports for closed subsets $`Z \le S` is exact at
+$`H_S^n(W \setminus Z, F)`: the kernel of the connecting map consists of the restrictions of classes
+on {lean}`W` with supports in {lean}`S`. -/
 theorem exact_supportedHRestrict_supportedHδ (hZS : Z ≤ S) (W : Opens X) {n₀ n₁ : ℕ}
     (h : 1 + n₀ = n₁) :
     Function.Exact (F.supportedHRestrict S (inf_le_left : W ⊓ Z.compl ≤ W) n₀)
@@ -454,9 +484,9 @@ theorem exact_supportedHRestrict_supportedHδ (hZS : Z ≤ S) (W : Opens X) {n�
     (AddEquiv.refl _) (map_triple_comp_eq_supportedHRestrict F hZS W n₀) rfl
     (relativeH'.exact_map_tripleδ F (S.complInclusion (W ⊓ Z.compl)) (Z.complInclusion W) h)
 
-/-- The long exact sequence of supports for closed subsets `Z ≤ S` is exact at
-`H_Zⁿ⁺¹(W, F)`: a class with supports in `Z` becomes zero with supports in `S` exactly when it
-comes from `H_Sⁿ(W ∖ Z, F)` under the connecting map. -/
+/-- The long exact sequence of supports for closed subsets $`Z \le S` is exact at
+$`H_Z^{n+1}(W, F)`: a class with supports in {lean}`Z` becomes zero with supports in {lean}`S`
+exactly when it comes from $`H_S^n(W \setminus Z, F)` under the connecting map. -/
 theorem exact_supportedHδ_supportedHMap (hZS : Z ≤ S) (W : Opens X) {n₀ n₁ : ℕ}
     (h : 1 + n₀ = n₁) :
     Function.Exact (F.supportedHδ Z S W h) (F.supportedHMap hZS W n₁) :=
@@ -479,7 +509,7 @@ namespace relativeH'
 variable {X : TopCat.{u}} (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
 
 /-- A flasque sheaf has no relative cohomology in positive degrees for an inclusion of opens. In
-particular, `H_Sⁿ⁺¹(W, F)` vanishes for a flasque sheaf `F`. -/
+particular, $`H_S^{n+1}(W, F)` vanishes for a flasque sheaf {lean}`F`. -/
 instance subsingleton_succ_of_isFlasque [TopCat.Presheaf.IsFlasque F.obj]
     {U V : Opens X} (i : U ⟶ V) (n : ℕ) : Subsingleton (F.relativeH' i (n + 1)) := by
   cases n with
@@ -489,10 +519,11 @@ instance subsingleton_succ_of_isFlasque [TopCat.Presheaf.IsFlasque F.obj]
     infer_instance
   | succ n => exact subsingleton_add_two F i inferInstance inferInstance
 
-/-- **Dimension shifting** for relative cohomology: if `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is a short exact
-sequence of sheaves with `F₂` flasque, the connecting map `Hⁿ⁺¹(V, U; F₃) ⟶ Hⁿ⁺²(V, U; F₁)` is
-bijective. In particular this applies to cohomology with supports
-`H_Sⁿ⁺¹(W, F₃) ⟶ H_Sⁿ⁺²(W, F₁)`. -/
+/-- *Dimension shifting* for relative cohomology: if
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is a short exact
+sequence of sheaves with $`F_2` flasque, the connecting map
+$`H^{n+1}(V, U; F_3) \longrightarrow H^{n+2}(V, U; F_1)` is bijective. In particular this applies to
+cohomology with supports $`H_S^{n+1}(W, F_3) \longrightarrow H_S^{n+2}(W, F_1)`. -/
 theorem extClass_postcomp_bijective_of_isFlasque
     {T : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})}
     (hT : T.ShortExact) [TopCat.Presheaf.IsFlasque T.X₂.obj] {U V : Opens X} (i : U ⟶ V)
@@ -502,8 +533,10 @@ theorem extClass_postcomp_bijective_of_isFlasque
   hT.extClass_postcomp_bijective _ rfl (subsingleton_succ_of_isFlasque T.X₂ i n)
     (subsingleton_succ_of_isFlasque T.X₂ i (n + 1))
 
-/-- If `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is a short exact sequence of sheaves with `F₁` flasque, the map
-`Hⁿ⁺¹(V, U; F₂) ⟶ Hⁿ⁺¹(V, U; F₃)` induced by `F₂ ⟶ F₃` is bijective. -/
+/-- If $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is a short
+exact sequence of sheaves with $`F_1` flasque, the map
+$`H^{n+1}(V, U; F_2) \longrightarrow H^{n+1}(V, U; F_3)` induced by $`F_2 \longrightarrow F_3` is
+bijective. -/
 theorem mk₀_g_postcomp_bijective_of_isFlasque
     {T : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})}
     (hT : T.ShortExact) [TopCat.Presheaf.IsFlasque T.X₁.obj] {U V : Opens X} (i : U ⟶ V)
@@ -524,10 +557,11 @@ open Abelian
 variable {X : TopCat.{u}} (S : Closeds X)
   {T : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})}
 
-/-- The morphism of presheaves `H_Sᵐ(-, F) ⟶ H_Sᵏ(-, G)` given by the Yoneda product with an `Ext`
-class `α : Extⁿ(F, G)`, where `m + n = k`. For `α = Ext.mk₀ f` this is the map induced by a
-morphism of sheaves `f : F ⟶ G`, and for the class of a short exact sequence it is the connecting
-morphism `CategoryTheory.Sheaf.supportedHPresheafδ`. -/
+/-- The morphism of presheaves $`H_S^m(-, F) \longrightarrow H_S^k(-, G)` given by the Yoneda
+product with an {name}`Ext` class $`\alpha : \operatorname{Ext}^n(F, G)`, where $`m + n = k`. For
+$`\alpha` equal to {name}`CategoryTheory.Abelian.Ext.mk₀` applied to $`f` this is the map induced by
+a morphism of sheaves $`f : F \longrightarrow G`, and for the class of a short exact sequence it is
+the connecting morphism {forward}`CategoryTheory.Sheaf.supportedHPresheafδ`. -/
 noncomputable def supportedHPresheafPostcomp {F G : Sheaf (Opens.grothendieckTopology X)
     AddCommGrpCat.{u}} {m n k : ℕ} (α : Ext F G n) (hk : m + n = k) :
     F.supportedHPresheaf S m ⟶ G.supportedHPresheaf S k where
@@ -543,8 +577,8 @@ lemma supportedHPresheafPostcomp_app_apply {F G : Sheaf (Opens.grothendieckTopol
     (supportedHPresheafPostcomp S α hk).app W x = x.comp α hk :=
   (rfl)
 
-/-- The Yoneda product with the identity class `Ext.mk₀ (𝟙 F)` is the identity of
-`H_Sⁿ(-, F)`. -/
+/-- The Yoneda product with the identity class {lean}`Ext.mk₀ (𝟙 F)` is the identity of
+$`H_S^n(-, F)`. -/
 @[simp]
 lemma supportedHPresheafPostcomp_mk₀_id (F : Sheaf (Opens.grothendieckTopology X)
     AddCommGrpCat.{u}) (n : ℕ) :
@@ -552,8 +586,10 @@ lemma supportedHPresheafPostcomp_mk₀_id (F : Sheaf (Opens.grothendieckTopology
   ext W x
   exact Ext.comp_mk₀_id x
 
-/-- Successive Yoneda products with `α : Extⁿ(F, G)` and `β : Extⁿ'(G, H)` agree with the
-Yoneda product with `α.comp β : Extᵖ(F, H)`, where `n + n' = p`. -/
+/-- Successive Yoneda products with $`\alpha : \operatorname{Ext}^n(F, G)` and
+$`\beta : \operatorname{Ext}^{n'}(G, H)` agree with the Yoneda product with the composite
+{name}`CategoryTheory.Abelian.Ext.comp` of $`\alpha` and $`\beta` in $`\operatorname{Ext}^p(F, H)`,
+where $`n + n' = p`. -/
 @[reassoc]
 lemma supportedHPresheafPostcomp_comp {F G H : Sheaf (Opens.grothendieckTopology X)
     AddCommGrpCat.{u}} {m n n' k l p : ℕ} (α : Ext F G n) (β : Ext G H n') (hk : m + n = k)
@@ -563,8 +599,9 @@ lemma supportedHPresheafPostcomp_comp {F G H : Sheaf (Opens.grothendieckTopology
   ext W x
   exact Ext.comp_assoc x α β hk hp (by lia)
 
-/-- The connecting morphism `H_Sⁿ(-, F₃) ⟶ H_Sⁿ⁺¹(-, F₁)` of presheaves of cohomology with
-supports attached to a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of sheaves. -/
+/-- The connecting morphism $`H_S^n(-, F_3) \longrightarrow H_S^{n+1}(-, F_1)` of presheaves of
+cohomology with supports attached to a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of sheaves. -/
 noncomputable def supportedHPresheafδ (hT : T.ShortExact) (n : ℕ) :
     T.X₃.supportedHPresheaf S n ⟶ T.X₁.supportedHPresheaf S (n + 1) :=
   supportedHPresheafPostcomp S hT.extClass rfl
@@ -577,8 +614,9 @@ lemma supportedHPresheafδ_app_apply (hT : T.ShortExact) (n : ℕ) (W : (Opens X
     (supportedHPresheafδ S hT n).app W x = x.comp hT.extClass rfl :=
   (rfl)
 
-/-- If the Yoneda products `H_Sᵐ(W, F) ⟶ H_Sᵏ(W, G)` with `α` are bijective for every open `W`,
-then `CategoryTheory.Sheaf.supportedHPresheafPostcomp` is an isomorphism of presheaves. -/
+/-- If the Yoneda products $`H_S^m(W, F) \longrightarrow H_S^k(W, G)` with {lean}`α` are bijective
+for every open $`W`, then {name}`CategoryTheory.Sheaf.supportedHPresheafPostcomp` is an isomorphism
+of presheaves. -/
 theorem isIso_supportedHPresheafPostcomp {F G : Sheaf (Opens.grothendieckTopology X)
     AddCommGrpCat.{u}} {m n k : ℕ} (α : Ext F G n) (hk : m + n = k)
     (h : ∀ W : Opens X, Function.Bijective
@@ -590,8 +628,8 @@ theorem isIso_supportedHPresheafPostcomp {F G : Sheaf (Opens.grothendieckTopolog
     exact h W.unop
   exact NatIso.isIso_of_isIso_app _
 
-/-- An isomorphism of sheaves `f : F ⟶ G` induces an isomorphism of presheaves
-`H_Sⁿ(-, F) ≅ H_Sⁿ(-, G)`. -/
+/-- An isomorphism of sheaves $`f : F \longrightarrow G` induces an isomorphism of presheaves
+$`H_S^n(-, F) \cong H_S^n(-, G)`. -/
 instance isIso_supportedHPresheafPostcomp_mk₀ {F G : Sheaf (Opens.grothendieckTopology X)
     AddCommGrpCat.{u}} (f : F ⟶ G) [IsIso f] (n : ℕ) :
     IsIso (supportedHPresheafPostcomp S (Ext.mk₀ f) (add_zero n)) :=
@@ -599,8 +637,9 @@ instance isIso_supportedHPresheafPostcomp_mk₀ {F G : Sheaf (Opens.grothendieck
     Function.bijective_iff_has_inverse.2 ⟨(Ext.mk₀ (inv f)).postcomp _ (add_zero n),
       fun x ↦ by simp, fun x ↦ by simp⟩
 
-/-- If `F₂` is flasque, the connecting morphism `H_Sᵃ⁺¹(-, F₃) ⟶ H_Sᵏ(-, F₁)`, for `k = a + 2`, is
-an isomorphism of presheaves. -/
+/-- If $`F_2` is flasque, the connecting morphism
+$`H_S^{a+1}(-, F_3) \longrightarrow H_S^k(-, F_1)`, for $`k = a + 2`, is an isomorphism of
+presheaves. -/
 theorem isIso_supportedHPresheafPostcomp_extClass (hT : T.ShortExact)
     [TopCat.Presheaf.IsFlasque T.X₂.obj] {a k : ℕ} (hk : a + 1 + 1 = k) :
     IsIso (supportedHPresheafPostcomp S hT.extClass hk) :=
@@ -608,16 +647,16 @@ theorem isIso_supportedHPresheafPostcomp_extClass (hT : T.ShortExact)
     subst hk
     exact relativeH'.extClass_postcomp_bijective_of_isFlasque hT _ a
 
-/-- If `F₁` is flasque, the morphism `H_Sᵃ⁺¹(-, F₂) ⟶ H_Sᵃ⁺¹(-, F₃)` induced by `F₂ ⟶ F₃` is an
-isomorphism of presheaves. -/
+/-- If $`F_1` is flasque, the morphism $`H_S^{a+1}(-, F_2) \longrightarrow H_S^{a+1}(-, F_3)`
+induced by $`F_2 \longrightarrow F_3` is an isomorphism of presheaves. -/
 theorem isIso_supportedHPresheafPostcomp_mk₀_g (hT : T.ShortExact)
     [TopCat.Presheaf.IsFlasque T.X₁.obj] (a : ℕ) :
     IsIso (supportedHPresheafPostcomp S (Ext.mk₀ T.g) (add_zero (a + 1))) :=
   isIso_supportedHPresheafPostcomp S _ _ fun _ ↦
     relativeH'.mk₀_g_postcomp_bijective_of_isFlasque hT _ a
 
-/-- If `F₂` is flasque, the connecting morphism `H_Sⁿ⁺¹(-, F₃) ⟶ H_Sⁿ⁺²(-, F₁)` is an
-isomorphism of presheaves. -/
+/-- If $`F_2` is flasque, the connecting morphism
+$`H_S^{n+1}(-, F_3) \longrightarrow H_S^{n+2}(-, F_1)` is an isomorphism of presheaves. -/
 instance isIso_supportedHPresheafδ_succ (hT : T.ShortExact) [TopCat.Presheaf.IsFlasque T.X₂.obj]
     (n : ℕ) : IsIso (supportedHPresheafδ S hT (n + 1)) :=
   isIso_supportedHPresheafPostcomp_extClass S hT rfl

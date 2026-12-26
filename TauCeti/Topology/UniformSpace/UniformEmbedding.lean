@@ -6,12 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally bounded subtypes
 
-A totally bounded subset `s` of a uniform space is totally bounded as a uniform space, that is,
-`univ : Set s` is totally bounded (`TotallyBounded.totallyBounded_univ`).
+A totally bounded subset $`s` of a uniform space is totally bounded as a uniform space, that is,
+{forward_lean}`(Set.univ : Set s)` is totally bounded
+({forward}`TotallyBounded.totallyBounded_univ`).
 -/
 
 public section

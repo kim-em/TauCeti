@@ -10,32 +10,39 @@ public import TauCeti.Topology.Algebra.Module.Alternating.ExteriorPowerDual
 public import TauCeti.Topology.VectorBundle.ContinuousAlternatingMap
 public import TauCeti.Topology.VectorBundle.Determinant
 public import TauCeti.Topology.VectorBundle.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a dual bundle
 
-The determinant line of the dual bundle `V^* = (x ↦ V x →L[𝕜] 𝕜)` of a vector bundle `V` with
-model fibre `F` of dimension `r` is the bundle of top-degree forms on `V`, Mathlib's bundle
-`x ↦ V x [⋀^Fin r]→L[𝕜] 𝕜` of continuous alternating maps into the trivial line. On each fibre
-the identification `TauCeti.DetBundle.dualAlternatingEquiv` sends `φ₁ ∧ ⋯ ∧ φᵣ` to the form
-`v ↦ det (φⱼ (vᵢ))` (`TauCeti.DetBundle.dualAlternatingEquiv_ιMulti_apply`); it is
-`exteriorPower.continuousPairingDualEquiv`, the exterior power pairing
-`⋀ʳ (V_x^*) ≃ (⋀ʳ V_x)^*` (`TauCeti.DetBundle.dualAlternatingEquiv_apply`). In the
-trivializations of the two bundles induced by one trivialization of `V`, it is multiplication by a
-fixed top-degree form on the model fibre
-(`TauCeti.DetBundle.trivializationAt_dualAlternatingEquiv`).
+The determinant line of the dual bundle $`V^*`, with fibre $`V_x^* = (V_x \to_{L[\Bbbk]} \Bbbk)` of
+continuous linear maps at $`x`, of a vector bundle $`V` with model fibre $`F` of dimension $`r` is
+the bundle of top-degree forms on $`V`, Mathlib's bundle
+$`x \mapsto (V_x [\bigwedge^{\operatorname{Fin} r}] \to_{L[\Bbbk]} \Bbbk)` of continuous alternating
+maps ({name}`ContinuousAlternatingMap`) into the trivial line. On each fibre the
+identification {forward}`TauCeti.DetBundle.dualAlternatingEquiv` sends
+$`\varphi_1 \land \cdots \land \varphi_r` to the form $`v \mapsto \det (\varphi_j (v_i))`
+({forward}`TauCeti.DetBundle.dualAlternatingEquiv_ιMulti_apply`); it is
+{name}`exteriorPower.continuousPairingDualEquiv`, the exterior power pairing between
+$`\bigwedge^r (V_x^*)` and $`(\bigwedge^r V_x)^*`
+({forward}`TauCeti.DetBundle.dualAlternatingEquiv_apply`). In the trivializations of the two bundles
+induced by one trivialization of $`V`, it is multiplication by a fixed top-degree form on the model
+fibre ({forward}`TauCeti.DetBundle.trivializationAt_dualAlternatingEquiv`).
 
 ## Main declarations
 
-* `TauCeti.DetBundle.dualAlternatingEquiv`: `det (V_x^*)` is the line of top-degree forms on `V_x`.
-* `TauCeti.DetBundle.trivializationAt_dualAlternatingEquiv`: in induced charts it is
+* {forward}`TauCeti.DetBundle.dualAlternatingEquiv`: $`\det(V_x^*)` is the line of top-degree forms
+  on $`V_x`.
+* {forward}`TauCeti.DetBundle.trivializationAt_dualAlternatingEquiv`: in induced charts it is
   multiplication by a fixed top-degree form.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §3.
-* N. Bourbaki, *Algebra I*, Chapter III, §11 (duality in the exterior algebra).
+* N. Bourbaki, _Algebra I_, Chapter III, §11 (duality in the exterior algebra).
 -/
 
 public section
@@ -54,11 +61,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [VectorBundle 𝕜 F V]
 
 variable (𝕜 F V) in
-/-- **The determinant line of the dual is the line of top-degree forms.** Over `x`, the
-determinant line `⋀ʳ (V_x^*)` of the dual of a vector bundle `V` of rank `r` is identified with
-the continuous alternating `r`-forms on `V_x` by the exterior power pairing
-`exteriorPower.continuousPairingDualEquiv`, which sends `φ₁ ∧ ⋯ ∧ φᵣ` to `v ↦ det (φⱼ (vᵢ))`
-(`TauCeti.DetBundle.dualAlternatingEquiv_ιMulti_apply`). -/
+/-- *The determinant line of the dual is the line of top-degree forms.* Over {lean}`x`, the
+determinant line $`\bigwedge^r (V_x^*)` of the dual of a vector bundle {lean}`V` of rank $`r` is
+identified with the continuous alternating $`r`-forms on $`V_x` by the exterior power pairing
+{name}`exteriorPower.continuousPairingDualEquiv`, which sends
+$`\varphi_1 \land \cdots \land \varphi_r` to $`v \mapsto \det (\varphi_j (v_i))`
+({forward}`TauCeti.DetBundle.dualAlternatingEquiv_ιMulti_apply`). -/
 def dualAlternatingEquiv (x : B) :
     DetBundle 𝕜 (F →L[𝕜] 𝕜) (fun x ↦ V x →L[𝕜] 𝕜) x ≃L[𝕜]
       V x [⋀^Fin (finrank 𝕜 F)]→L[𝕜] 𝕜 :=
@@ -74,9 +82,9 @@ def dualAlternatingEquiv (x : B) :
   haveI := isModuleTopologyOfFiniteDimensional (𝕜 := 𝕜) (E := V x [⋀^Fin (finrank 𝕜 F)]→L[𝕜] 𝕜)
   e.toContinuousLinearEquivOfIsModuleTopology
 
-/-- `TauCeti.DetBundle.dualAlternatingEquiv` is the exterior power pairing
-`exteriorPower.continuousPairingDualEquiv` on the fibre. The topological and finiteness
-hypotheses on `V x`, which hold for every fibre of `V`, are those of the pairing. -/
+/-- {name}`TauCeti.DetBundle.dualAlternatingEquiv` is the exterior power pairing
+{name}`exteriorPower.continuousPairingDualEquiv` on the fibre. The topological and finiteness
+hypotheses on {lean}`V x`, which hold for every fibre of {lean}`V`, are those of the pairing. -/
 theorem dualAlternatingEquiv_apply (x : B) [IsTopologicalAddGroup (V x)]
     [ContinuousSMul 𝕜 (V x)] [T2Space (V x)] [FiniteDimensional 𝕜 (V x)]
     (ξ : DetBundle 𝕜 (F →L[𝕜] 𝕜) (fun x ↦ V x →L[𝕜] 𝕜) x) :
@@ -87,8 +95,8 @@ theorem dualAlternatingEquiv_apply (x : B) [IsTopologicalAddGroup (V x)]
   unfold dualAlternatingEquiv
   simp only [LinearEquiv.coe_toContinuousLinearEquivOfIsModuleTopology, LinearEquiv.trans_apply]
 
-/-- `TauCeti.DetBundle.dualAlternatingEquiv` sends `φ₁ ∧ ⋯ ∧ φᵣ` to the form
-`v ↦ det (φⱼ (vᵢ))`. -/
+/-- {name}`TauCeti.DetBundle.dualAlternatingEquiv` sends $`\varphi_1 \land \cdots \land \varphi_r`
+to the form $`v \mapsto \det (\varphi_j (v_i))`. -/
 @[simp]
 theorem dualAlternatingEquiv_ιMulti_apply (x : B)
     (φ : Fin (finrank 𝕜 (F →L[𝕜] 𝕜)) → V x →L[𝕜] 𝕜) (v : Fin (finrank 𝕜 F) → V x) :
@@ -103,10 +111,12 @@ theorem dualAlternatingEquiv_ιMulti_apply (x : B)
       (linearEquiv_apply (x := x) _)).trans <|
     exteriorPower.continuousPairingDualEquiv_ιMulti_apply _ φ v
 
-/-- In the trivializations induced by the preferred trivialization of `V` at `a`,
-`TauCeti.DetBundle.dualAlternatingEquiv` is multiplication by a fixed top-degree form on the model
-fibre: the form corresponding to the generator `(TauCeti.DetBundle.modelCoord (F →L[𝕜] 𝕜)).symm 1`
-of the determinant line of the dual model fibre. -/
+/-- In the trivializations induced by the preferred trivialization of {lean}`V` at {lean}`a`,
+{name}`TauCeti.DetBundle.dualAlternatingEquiv` is multiplication by a fixed top-degree form on the
+model fibre: the form corresponding to the generator
+{lean}`(TauCeti.DetBundle.modelCoord (F →L[𝕜] 𝕜)).symm (1 : 𝕜)`
+of the determinant line of the dual model fibre.
+-/
 theorem trivializationAt_dualAlternatingEquiv (a : B) {x : B}
     (hx : x ∈ (trivializationAt F V a).baseSet)
     (ξ : DetBundle 𝕜 (F →L[𝕜] 𝕜) (fun x ↦ V x →L[𝕜] 𝕜) x) :

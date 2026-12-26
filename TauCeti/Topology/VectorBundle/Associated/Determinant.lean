@@ -8,41 +8,48 @@ module
 public import TauCeti.Topology.VectorBundle.Associated.Basic
 public import TauCeti.Topology.VectorBundle.Determinant
 public import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines of associated vector bundles
 
-Let `P` be a principal `G`-bundle and let `G` act linearly on finite-dimensional normed spaces
-`F` and `F'`, with `F` of dimension `n`. An alternating map `η : Fⁿ → F'` that is equivariant,
-`η (g • v₀, …, g • vₙ₋₁) = g • η v`, descends to the fibres of the associated bundles
-(`TauCeti.AssociatedBundle.alternatingMap`), and so induces on each fibre a linear map from the
-top exterior power `⋀ⁿ (P ×_G F)_x`, the fibre of the determinant line `det (P ×_G F)`
-(`TauCeti.DetBundle`), to the fibre `(P ×_G F')_x`
-(`TauCeti.AssociatedBundle.detMap`). In every principal frame `p` it reads
+Let $`P` be a principal $`G`-bundle and let $`G` act linearly on finite-dimensional normed spaces
+$`F` and $`F'`, with $`F` of dimension $`n`. An alternating map $`\eta : F^n \to F'` that is
+equivariant, $`\eta (g \cdot v_0, \ldots, g \cdot v_{n-1}) = g \cdot \eta v`, descends to the fibres
+of the associated bundles ({name}`TauCeti.AssociatedBundle.alternatingMap`), and so induces on each
+fibre a linear map from the top exterior power $`\bigwedge^n (P \times_G F)_x`, the fibre of the
+determinant line $`\det (P \times_G F)` ({name}`TauCeti.DetBundle`), to the fibre
+$`(P \times_G F')_x` ({forward}`TauCeti.AssociatedBundle.detMap`). In every principal frame $`p` it
+reads
 
-`[p, v₀] ∧ ⋯ ∧ [p, vₙ₋₁] ↦ [p, η v]`
+$`[p, v_0] \land \cdots \land [p, v_{n-1}] \mapsto [p, \eta v]`
 
-(`TauCeti.AssociatedBundle.detMap_ιMulti_mk`).
+({forward}`TauCeti.AssociatedBundle.detMap_ιMulti_mk`).
 
 These fibre maps form a continuous bundle map of total spaces
-(`TauCeti.AssociatedBundle.continuous_detMap`): in the charts of `det (P ×_G F)` and of
-`P ×_G F'` induced by a local trivialization of `P`, the fibre map is multiplication by the fixed
-vector `η (b₀, …, bₙ₋₁)` of `F'`, where `b` is the basis of `F` used to coordinatize determinant
-lines (`TauCeti.AssociatedBundle.trivializationAt_detMap_snd`). When `F'` is a line and
-`η ≠ 0` the fibre maps are isomorphisms (`TauCeti.AssociatedBundle.detMap_bijective`), and they
-form an isomorphism of line bundles `det (P ×_G F) ≃ P ×_G F'`, a homeomorphism of total spaces
-that is linear on each fibre (`TauCeti.AssociatedBundle.detHomeomorph`).
+({forward}`TauCeti.AssociatedBundle.continuous_detMap`): in the charts of $`\det (P \times_G F)` and
+of $`P \times_G F'` induced by a local trivialization of $`P`, the fibre map is multiplication by
+the fixed vector $`\eta (b_0, \ldots, b_{n-1})` of $`F'`, where $`b` is the basis of $`F` used to
+coordinatize determinant lines ({forward}`TauCeti.AssociatedBundle.trivializationAt_detMap_snd`).
+When $`F'` is a line and $`\eta \ne 0` the fibre maps are isomorphisms
+({forward}`TauCeti.AssociatedBundle.detMap_bijective`), and they form an isomorphism of line bundles
+$`\det (P \times_G F) \simeq P \times_G F'`, a homeomorphism of total spaces that is linear on each
+fibre ({forward}`TauCeti.AssociatedBundle.detHomeomorph`).
 
-The main example is the determinant line of a spinor bundle: for a principal `Spinᶜ(4)`-bundle, the
-half-spin representations have determinant the character `[s, z] ↦ z²`, so a nonzero alternating
-two-form on a half-spinor space identifies the determinant line of the spinor bundle `W^±` with
-the determinant line `L` of the `Spinᶜ` structure (`Orientation.spinorDetHomeomorph`).
+The main example is the determinant line of a spinor bundle: for a principal
+$`\operatorname{Spin}^c(4)`-bundle, the half-spin representations have determinant the character
+$`[s, z] \mapsto z^2`, so a nonzero alternating two-form on a half-spinor space identifies the
+determinant line of the spinor bundle $`W^\pm` with the determinant line $`L` of the
+$`\operatorname{Spin}^c` structure
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.SpinC.Basic")}`Orientation.spinorDetHomeomorph`).
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §10.7.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §3.
 -/
 
@@ -65,20 +72,20 @@ variable {𝕜 B G F F' : Type*} [NontriviallyNormedField 𝕜]
   {n : ℕ}
 
 variable (G P) in
-/-- The linear map from the fibre over `x` of the determinant line `det (P ×_G F)` to the fibre
-of `P ×_G F'` induced by an alternating map `η` of `n = dim F` arguments: the linear map on
-`⋀ⁿ (P ×_G F)_x` induced by the descended alternating map
-`TauCeti.AssociatedBundle.alternatingMap G P η x`. For equivariant `η` it reads
-`[p, v₀] ∧ ⋯ ∧ [p, vₙ₋₁] ↦ [p, η v]` in every principal frame `p`
-(`TauCeti.AssociatedBundle.detMap_ιMulti_mk`). -/
+/-- The linear map from the fibre over {lean}`x` of the determinant line $`\det (P \times_G F)` to
+the fibre of $`P \times_G F'` induced by an alternating map {lean}`η` of $`n = \dim F` arguments:
+the linear map on $`\bigwedge^n (P \times_G F)_x` induced by the descended alternating map
+{lean}`TauCeti.AssociatedBundle.alternatingMap G P η x`. For equivariant {lean}`η` it reads
+$`[p, v_0] \land \cdots \land [p, v_{n-1}] \mapsto [p, \eta v]` in every principal frame $`p`
+({forward}`TauCeti.AssociatedBundle.detMap_ιMulti_mk`). -/
 def detMap (hn : finrank 𝕜 F = n) (η : F [⋀^Fin n]→ₗ[𝕜] F') (x : B) :
     DetBundle 𝕜 F (AssociatedBundle G P F) x →ₗ[𝕜] AssociatedBundle G P F' x :=
   exteriorPower.alternatingMapLinearEquiv (alternatingMap G P η x) ∘ₗ
     ((LinearEquiv.ofEq _ _ (congrArg (⋀[𝕜]^· (AssociatedBundle G P F x)) hn)).toLinearMap ∘ₗ
       (DetBundle.linearEquiv 𝕜 F (AssociatedBundle G P F) x).toLinearMap)
 
-/-- `TauCeti.AssociatedBundle.detMap` is the linear map induced on the top exterior power of the
-fibre by the descended alternating map. -/
+/-- {name}`TauCeti.AssociatedBundle.detMap` is the linear map induced on the top exterior power of
+the fibre by the descended alternating map. -/
 theorem detMap_apply (hn : finrank 𝕜 F = n) (η : F [⋀^Fin n]→ₗ[𝕜] F') (x : B)
     (w : DetBundle 𝕜 F (AssociatedBundle G P F) x) :
     detMap G P hn η x w =
@@ -87,8 +94,9 @@ theorem detMap_apply (hn : finrank 𝕜 F = n) (η : F [⋀^Fin n]→ₗ[𝕜] F
           (DetBundle.linearEquiv 𝕜 F (AssociatedBundle G P F) x w)) :=
   (rfl)
 
-/-- **The determinant map in a principal frame.** For an equivariant `η`, in every frame `p` of
-`P` over `x`, `TauCeti.AssociatedBundle.detMap` sends `[p, v₀] ∧ ⋯ ∧ [p, vₙ₋₁]` to `[p, η v]`. -/
+/-- *The determinant map in a principal frame.* For an equivariant {lean}`η`, in every frame
+{lean}`p` of {lean}`P` over {lean}`x`, {name}`TauCeti.AssociatedBundle.detMap` sends
+$`[p, v_0] \land \cdots \land [p, v_{n-1}]` to $`[p, \eta v]`. -/
 @[simp]
 theorem detMap_ιMulti_mk (hn : finrank 𝕜 F = n) {η : F [⋀^Fin n]→ₗ[𝕜] F'}
     (hη : ∀ (g : G) (v : Fin n → F), η (fun i ↦ g • v i) = g • η v) {x : B} (p : P x)
@@ -106,8 +114,8 @@ theorem detMap_ιMulti_mk (hn : finrank 𝕜 F = n) {η : F [⋀^Fin n]→ₗ[�
   simpa only [Function.comp_def, Fin.cast_cast, Fin.cast_eq_self] using
     alternatingMap_mk hη p v
 
-/-- **The determinant map is an isomorphism onto a line.** If `F'` is a line and `η ≠ 0`, each
-fibre map `TauCeti.AssociatedBundle.detMap` is bijective. -/
+/-- *The determinant map is an isomorphism onto a line.* If {lean}`F'` is a line and $`\eta \ne 0`,
+each fibre map {name}`TauCeti.AssociatedBundle.detMap` is bijective. -/
 theorem detMap_bijective (hn : finrank 𝕜 F = n) (hF' : finrank 𝕜 F' = 1)
     {η : F [⋀^Fin n]→ₗ[𝕜] F'} (hη : η ≠ 0) (x : B) :
     Function.Bijective (detMap G P hn η x) := by
@@ -118,15 +126,16 @@ theorem detMap_bijective (hn : finrank 𝕜 F = n) (hF' : finrank 𝕜 F' = 1)
     |>.comp (DetBundle.linearEquiv 𝕜 F _ x).bijective)
 
 variable (G P) in
-/-- **The determinant line isomorphism on a fibre.** If `F'` is a line and `η ≠ 0`, the fibre map
-`TauCeti.AssociatedBundle.detMap` is a linear isomorphism `det (P ×_G F)_x ≃ (P ×_G F')_x`
-(`TauCeti.AssociatedBundle.detMap_bijective`). -/
+/-- *The determinant line isomorphism on a fibre.* If {lean}`F'` is a line and $`\eta \ne 0`, the
+fibre map {name}`TauCeti.AssociatedBundle.detMap` is a linear isomorphism
+$`\det (P \times_G F)_x \simeq (P \times_G F')_x`
+({name}`TauCeti.AssociatedBundle.detMap_bijective`). -/
 def detEquiv (hn : finrank 𝕜 F = n) (hF' : finrank 𝕜 F' = 1) {η : F [⋀^Fin n]→ₗ[𝕜] F'}
     (hη₀ : η ≠ 0) (x : B) :
     DetBundle 𝕜 F (AssociatedBundle G P F) x ≃ₗ[𝕜] AssociatedBundle G P F' x :=
   LinearEquiv.ofBijective (detMap G P hn η x) (detMap_bijective hn hF' hη₀ x)
 
-/-- `TauCeti.AssociatedBundle.detEquiv` is the determinant map on each fibre. -/
+/-- {name}`TauCeti.AssociatedBundle.detEquiv` is the determinant map on each fibre. -/
 @[simp]
 theorem detEquiv_apply (hn : finrank 𝕜 F = n) (hF' : finrank 𝕜 F' = 1)
     {η : F [⋀^Fin n]→ₗ[𝕜] F'} (hη₀ : η ≠ 0) (x : B)
@@ -134,9 +143,10 @@ theorem detEquiv_apply (hn : finrank 𝕜 F = n) (hF' : finrank 𝕜 F' = 1)
     detEquiv G P hn hF' hη₀ x w = detMap G P hn η x w :=
   (rfl)
 
-/-- **The inverse determinant line isomorphism in a principal frame.** For an equivariant `η`, in
-every frame `p` of `P` over `x`, the inverse of `TauCeti.AssociatedBundle.detEquiv` sends `[p, η v]`
-to `[p, v₀] ∧ ⋯ ∧ [p, vₙ₋₁]`. -/
+/-- *The inverse determinant line isomorphism in a principal frame.* For an equivariant {lean}`η`,
+in every frame {lean}`p` of {lean}`P` over {lean}`x`, the inverse of
+{name}`TauCeti.AssociatedBundle.detEquiv` sends $`[p, \eta v]` to
+$`[p, v_0] \land \cdots \land [p, v_{n-1}]`. -/
 @[simp]
 theorem detEquiv_symm_mk (hn : finrank 𝕜 F = n) (hF' : finrank 𝕜 F' = 1)
     {η : F [⋀^Fin n]→ₗ[𝕜] F'} (hη : ∀ (g : G) (v : Fin n → F), η (fun i ↦ g • v i) = g • η v)
@@ -149,10 +159,10 @@ theorem detEquiv_symm_mk (hn : finrank 𝕜 F = n) (hF' : finrank 𝕜 F' = 1)
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
 
-/-- **The determinant map in the charts at `a`.** Over the base set of the preferred chart of `P`
-at `a`, the chart coordinate of the image of `w` is the chart coordinate of `w` times the fixed
-vector `η (b₀, …, bₙ₋₁)`, where `b` is the basis `Module.finBasis 𝕜 F` coordinatizing the
-determinant line. -/
+/-- *The determinant map in the charts at {lean}`a`.* Over the base set of the preferred chart of
+{lean}`P` at {lean}`a`, the chart coordinate of the image of {lean}`w` is the chart coordinate of
+{lean}`w` times the fixed vector $`\eta (b_0, \ldots, b_{n-1})`, where $`b` is the basis
+{lean}`Module.finBasis 𝕜 F` coordinatizing the determinant line. -/
 theorem trivializationAt_detMap_snd (hn : finrank 𝕜 F = n) {η : F [⋀^Fin n]→ₗ[𝕜] F'}
     (hη : ∀ (g : G) (v : Fin n → F), η (fun i ↦ g • v i) = g • η v) {a x : B}
     (hx : x ∈ (trivializationAt F (AssociatedBundle G P F) a).baseSet)
@@ -183,9 +193,9 @@ theorem trivializationAt_detMap_snd (hn : finrank 𝕜 F = n) {η : F [⋀^Fin n
   rw [hg]
   exact trivializationAt_mk_inv_smul_snd hxP q _
 
-/-- **The determinant map is continuous.** For an equivariant `η`, the fibre maps
-`TauCeti.AssociatedBundle.detMap` form a continuous map from the total space of the determinant
-line `det (P ×_G F)` to the total space of `P ×_G F'`. -/
+/-- *The determinant map is continuous.* For an equivariant {lean}`η`, the fibre maps
+{name}`TauCeti.AssociatedBundle.detMap` form a continuous map from the total space of the
+determinant line $`\det (P \times_G F)` to the total space of $`P \times_G F'`. -/
 theorem continuous_detMap (hn : finrank 𝕜 F = n) {η : F [⋀^Fin n]→ₗ[𝕜] F'}
     (hη : ∀ (g : G) (v : Fin n → F), η (fun i ↦ g • v i) = g • η v) :
     Continuous fun w : TotalSpace 𝕜 (DetBundle 𝕜 F (AssociatedBundle G P F)) ↦
@@ -205,11 +215,12 @@ theorem continuous_detMap (hn : finrank 𝕜 F = n) {η : F [⋀^Fin n]→ₗ[�
 /-! ### The isomorphism of line bundles -/
 
 variable (G P) in
-/-- **The determinant line of an associated bundle.** If `F'` is a line and `η` is a nonzero
-equivariant alternating map of `n = dim F` arguments, the fibre maps
-`TauCeti.AssociatedBundle.detMap` form an isomorphism of line bundles
-`det (P ×_G F) ≃ P ×_G F'`: a homeomorphism of total spaces over the identity of `B`, linear on
-each fibre, reading `[p, v₀] ∧ ⋯ ∧ [p, vₙ₋₁] ↦ [p, η v]` in every principal frame `p`. -/
+/-- *The determinant line of an associated bundle.* If {lean}`F'` is a line and {lean}`η` is a
+nonzero equivariant alternating map of $`n = \dim F` arguments, the fibre maps
+{name}`TauCeti.AssociatedBundle.detMap` form an isomorphism of line bundles
+$`\det (P \times_G F) \simeq P \times_G F'`: a homeomorphism of total spaces over the identity of
+{lean}`B`, linear on each fibre, reading
+$`[p, v_0] \land \cdots \land [p, v_{n-1}] \mapsto [p, \eta v]` in every principal frame $`p`. -/
 def detHomeomorph (hn : finrank 𝕜 F = n) (hF' : finrank 𝕜 F' = 1) {η : F [⋀^Fin n]→ₗ[𝕜] F'}
     (hη : ∀ (g : G) (v : Fin n → F), η (fun i ↦ g • v i) = g • η v) (hη₀ : η ≠ 0) :
     TotalSpace 𝕜 (DetBundle 𝕜 F (AssociatedBundle G P F)) ≃ₜ

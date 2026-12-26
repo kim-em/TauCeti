@@ -7,27 +7,33 @@ module
 
 public import Mathlib.Data.Bundle
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identifying the fibres over equal points
 
-For a family `E : X → Type*` of topological modules over a semiring `R`, for instance the fibres of
-a vector bundle, an equality `a = b` of points of `X` identifies the fibres `E a` and `E b` as
-topological modules (`TauCeti.fiberCast`). This identification does not move points of the total
-space (`TauCeti.mk_fiberCast`), so a frame along one map can be read as a frame along another map
-with the same values. It is the identity for `rfl` and is compatible with inverses and composition
-(`TauCeti.fiberCast_rfl`, `TauCeti.fiberCast_symm`, `TauCeti.fiberCast_trans`), and it commutes
-with every family of maps between the fibres of two families (`TauCeti.apply_fiberCast`).
+For a family $`E : X \to \mathrm{Type}^*` of topological modules over a semiring $`R`, for instance
+the fibres of a vector bundle, an equality $`a = b` of points of $`X` identifies the fibres $`E(a)`
+and $`E(b)` as topological modules ({forward}`TauCeti.fiberCast`). This identification does not move
+points of the total space ({forward}`TauCeti.mk_fiberCast`), so a frame along one map can be read as
+a frame along another map with the same values. It is the identity for {name}`rfl` and is compatible
+with inverses and composition ({forward}`TauCeti.fiberCast_rfl`, {forward}`TauCeti.fiberCast_symm`,
+{forward}`TauCeti.fiberCast_trans`), and it commutes with every family of maps between the fibres of
+two families ({forward}`TauCeti.apply_fiberCast`).
 
 ## Main definitions
 
-* `TauCeti.fiberCast`: the identification `E a ≃L[R] E b` of the fibres over two equal points.
+* {forward}`TauCeti.fiberCast`: the identification the continuous $`R`-linear equivalence from
+  $`E(a)` to $`E(b)` of the fibres over two equal points.
 
 ## Main results
 
-* `TauCeti.mk_fiberCast`: `TauCeti.fiberCast` does not move points of the total space.
-* `TauCeti.fiberCast_apply`: `TauCeti.fiberCast` acts on a vector by transport along the
-  equality.
+* {forward}`TauCeti.mk_fiberCast`: {forward}`TauCeti.fiberCast` does not move points of the total
+  space.
+* {forward}`TauCeti.fiberCast_apply`: {forward}`TauCeti.fiberCast` acts on a vector by transport
+  along the equality.
 -/
 
 public section
@@ -41,19 +47,19 @@ namespace TauCeti
 variable {R X : Type*} [Semiring R] {E : X → Type*} [∀ x, AddCommMonoid (E x)]
   [∀ x, Module R (E x)] [∀ x, TopologicalSpace (E x)]
 
-/-- The identification of the fibres of `E` over two equal points, which lets a frame along one
-map be read as a frame along another map with the same values. -/
+/-- The identification of the fibres of {lean}`E` over two equal points, which lets a frame along
+one map be read as a frame along another map with the same values. -/
 def fiberCast {a b : X} (h : a = b) : E a ≃L[R] E b :=
   h ▸ ContinuousLinearEquiv.refl R (E a)
 
-/-- `TauCeti.fiberCast` does not move points of the total space. -/
+/-- {name}`TauCeti.fiberCast` does not move points of the total space. -/
 @[simp]
 theorem mk_fiberCast {F : Type*} {a b : X} (h : a = b) (w : E a) :
     TotalSpace.mk' F b (fiberCast (R := R) h w) = TotalSpace.mk' F a w := by
   subst h
   rfl
 
-/-- `TauCeti.fiberCast` acts on a vector by transport along the equality of base points. -/
+/-- {name}`TauCeti.fiberCast` acts on a vector by transport along the equality of base points. -/
 theorem fiberCast_apply {a b : X} (h : a = b) (v : E a) : fiberCast (R := R) h v = h ▸ v := by
   subst h
   rfl
@@ -65,8 +71,8 @@ theorem fiberCast_rfl {a : X} :
   ext
   rfl
 
-/-- The inverse of the identification of the fibres along `h` is the identification along
-`h.symm`. -/
+/-- The inverse of the identification of the fibres along {lean}`h` is the identification along
+{lean}`h.symm`. -/
 @[simp]
 theorem fiberCast_symm {a b : X} (h : a = b) :
     (fiberCast (R := R) (E := E) h).symm = fiberCast h.symm := by

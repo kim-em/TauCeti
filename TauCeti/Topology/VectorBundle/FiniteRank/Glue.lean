@@ -8,31 +8,48 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 import TauCeti.Analysis.Normed.Module.ContinuousInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing two finite-rank cores along a morphism invertible near a closed set
 
-Let `Φ : P ⟶ Q` be a morphism of point-indexed finite-rank cores of the same rank over `B`, whose
-fibre maps are invertible at every point of an open set `V`, and let `K ⊆ V` be closed. The glued
-core `GluingData.glue` uses, at a point `i ∈ V`, the chart of `P` labelled `i` restricted to `V`,
-and at a point `i ∉ V` the chart of `Q` labelled `i` restricted to the complement of `K`. Its
-transitions are those of `P` between charts of `P`, those of `Q` between charts of `Q`, and the
-chart operators of `Φ` or their inverses between charts of different kinds. Coordinates of `P`
-are carried to those of `Q` by reindexing along the rank equality (`GluingData.rankEquiv`).
+Let $`\Phi : P \longrightarrow Q` be a morphism of point-indexed finite-rank cores of the same rank
+over $`B`, whose fibre maps are invertible at every point of an open set
+{forward (full := TauCeti.FiniteRankBundleCore.GluingData.V)}`V`, and let $`K \subseteq V` be
+closed. The glued core
+{forward (full := TauCeti.FiniteRankBundleCore.GluingData.glue)}`GluingData.glue` uses, at a point
+$`i \in V`, the chart of $`P` labelled $`i` restricted to
+{forward (full := TauCeti.FiniteRankBundleCore.GluingData.V)}`V`, and at a point $`i \notin V` the
+chart of $`Q` labelled $`i` restricted to the complement of
+{forward (full := TauCeti.FiniteRankBundleCore.GluingData.K)}`K`. Its transitions are those of $`P`
+between charts of $`P`, those of $`Q` between charts of $`Q`, and the chart operators of $`\Phi` or
+their inverses between charts of different kinds. Coordinates of $`P` are carried to those of $`Q`
+by reindexing along the rank equality
+({forward (full := TauCeti.FiniteRankBundleCore.GluingData.rankEquiv)}`GluingData.rankEquiv`).
 
-The glued core is isomorphic to `Q` (`GluingData.glueIso`): its chart operators are those of `Φ`
-from charts of `P`, and transitions of `Q` from charts of `Q`. Over `K` only charts of `P` occur
-(`GluingData.mem_V_of_mem_baseSet_glue`), and there the transitions of the glued core are those
-of `P` (`GluingData.coordChange_of_mem_of_mem`). The bundle is therefore unchanged up to
-isomorphism, while near `K` it is presented by the atlas of `P`.
+The glued core is isomorphic to $`Q`
+({forward (full := TauCeti.FiniteRankBundleCore.GluingData.glueIso)}`GluingData.glueIso`): its chart
+operators are those of $`\Phi` from charts of $`P`, and transitions of $`Q` from charts of $`Q`.
+Over {forward (full := TauCeti.FiniteRankBundleCore.GluingData.K)}`K` only charts of $`P` occur
+({forward (full := TauCeti.FiniteRankBundleCore.GluingData.mem_V_of_mem_baseSet_glue)}`GluingData.mem_V_of_mem_baseSet_glue`),
+and there the transitions of the glued core are those of $`P`
+({forward (full := TauCeti.FiniteRankBundleCore.GluingData.coordChange_of_mem_of_mem)}`GluingData.coordChange_of_mem_of_mem`).
+The bundle is therefore unchanged up to isomorphism, while near
+{forward (full := TauCeti.FiniteRankBundleCore.GluingData.K)}`K` it is presented by the atlas of
+$`P`.
 
-All cocycle identities reduce to one statement: reading a chart of the glued core in a chart of
-`Q` (`GluingData.chartToQ`) is compatible with the transitions on both sides
-(`GluingData.coordChange_comp_chartToQ`, `GluingData.chartToQ_comp_coordChange`), and is
-invertible (`GluingData.isInvertible_chartToQ`).
+All cocycle identities reduce to one statement: reading a chart of the glued core in a chart of $`Q`
+({forward (full := TauCeti.FiniteRankBundleCore.GluingData.chartToQ)}`GluingData.chartToQ`) is
+compatible with the transitions on both sides
+({forward (full := TauCeti.FiniteRankBundleCore.GluingData.coordChange_comp_chartToQ)}`GluingData.coordChange_comp_chartToQ`,
+{forward (full := TauCeti.FiniteRankBundleCore.GluingData.chartToQ_comp_coordChange)}`GluingData.chartToQ_comp_coordChange`),
+and is invertible
+({forward (full := TauCeti.FiniteRankBundleCore.GluingData.isInvertible_chartToQ)}`GluingData.isInvertible_chartToQ`).
 
-The construction uses `VectorBundleCore.CoordinateHom` and its inversion
-`VectorBundleCore.CoordinateHom.invOfIsInvertible`.
+The construction uses {name}`VectorBundleCore.CoordinateHom` and its inversion
+{name}`VectorBundleCore.CoordinateHom.invOfIsInvertible`.
 -/
 
 public section
@@ -46,29 +63,40 @@ namespace TauCeti.FiniteRankBundleCore
 variable {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
   {P Q : FiniteRankBundleCore 𝕜 B}
 
-/-- Data for gluing `P` near a closed set `K` to `Q` away from `K` along a morphism `Φ : P ⟶ Q`:
-equal ranks, and an open set `V` containing `K` at whose points `Φ` is invertible. -/
+/-- Data for gluing {lean}`P` near a closed set
+{forward (full := TauCeti.FiniteRankBundleCore.GluingData.K)}`K` to {lean}`Q` away from
+{forward (full := TauCeti.FiniteRankBundleCore.GluingData.K)}`K` along a morphism
+$`\Phi : P \longrightarrow Q`: equal ranks, and an open set
+{forward (full := TauCeti.FiniteRankBundleCore.GluingData.V)}`V` containing
+{forward (full := TauCeti.FiniteRankBundleCore.GluingData.K)}`K` at whose points {lean}`Φ` is
+invertible. -/
 structure GluingData (Φ : P ⟶ Q) where
   /-- The two cores have the same rank. -/
   rank_eq : P.rank = Q.rank
-  /-- The open set at whose points `Φ` is invertible; its points label charts of `P`. -/
+  /-- The open set at whose points {lean}`Φ` is invertible; its points label charts of {lean}`P`. -/
   V : Set B
-  /-- The closed set over which only charts of `P` are used. -/
+  /-- The closed set over which only charts of {lean}`P` are used. -/
   K : Set B
-  /-- The charts of `P` are restricted to the open set `V`. -/
+  /-- The charts of {lean}`P` are restricted to the open set
+  {name (full := TauCeti.FiniteRankBundleCore.GluingData.V)}`V`. -/
   isOpen_V : IsOpen V
-  /-- The charts of `Q` are restricted to the open complement of `K`. -/
+  /-- The charts of {lean}`Q` are restricted to the open complement of
+  {name (full := TauCeti.FiniteRankBundleCore.GluingData.K)}`K`. -/
   isClosed_K : IsClosed K
-  /-- `K` lies in `V`, so every point lies in the chart of the glued core labelled by itself. -/
+  /-- {name (full := TauCeti.FiniteRankBundleCore.GluingData.K)}`K` lies in
+  {name (full := TauCeti.FiniteRankBundleCore.GluingData.V)}`V`, so every point lies in the chart of
+  the glued core labelled by itself. -/
   K_subset_V : K ⊆ V
-  /-- `Φ` is invertible at every point of `V`. -/
+  /-- {lean}`Φ` is invertible at every point of
+  {name (full := TauCeti.FiniteRankBundleCore.GluingData.V)}`V`. -/
   isInvertible_fiberMap : ∀ x ∈ V, (Φ.fiberMap x).IsInvertible
 
 namespace GluingData
 
 variable {Φ : P ⟶ Q} (D : GluingData Φ) {i j k k' x : B}
 
-/-- Coordinates of `P` read as coordinates of `Q` by reindexing along the rank equality. -/
+/-- Coordinates of {lean}`P` read as coordinates of {lean}`Q` by reindexing along the rank equality.
+-/
 def rankEquiv : (Fin P.rank → 𝕜) ≃L[𝕜] (Fin Q.rank → 𝕜) :=
   rankCongr 𝕜 D.rank_eq
 
@@ -84,8 +112,8 @@ def rankEquiv : (Fin P.rank → 𝕜) ≃L[𝕜] (Fin Q.rank → 𝕜) :=
   exact D.rankEquiv.symm_apply_apply (f v)
 
 open Classical in
-/-- The chart domain of the glued core labelled by `i`: the chart of `P` inside `V` when `i ∈ V`,
-and the chart of `Q` outside `K` otherwise. -/
+/-- The chart domain of the glued core labelled by {lean}`i`: the chart of {lean}`P` inside
+{name}`V` when $`i \in V`, and the chart of {lean}`Q` outside {name}`K` otherwise. -/
 def baseSet (i : B) : Set B :=
   if i ∈ D.V then P.core.baseSet i ∩ D.V else Q.core.baseSet i ∩ D.Kᶜ
 
@@ -99,20 +127,20 @@ theorem baseSet_subset_of_mem (hi : i ∈ D.V) : D.baseSet i ⊆ P.core.baseSet 
 theorem baseSet_subset_of_notMem (hi : i ∉ D.V) : D.baseSet i ⊆ Q.core.baseSet i :=
   D.baseSet_of_notMem hi ▸ inter_subset_left
 
-/-- The overlap of two charts of the glued core coming from `P` lies in the overlap of the charts of
-`P`. -/
+/-- The overlap of two charts of the glued core coming from {lean}`P` lies in the overlap of the
+charts of {lean}`P`. -/
 theorem baseSet_inter_subset_of_mem_of_mem (hi : i ∈ D.V) (hj : j ∈ D.V) :
     D.baseSet i ∩ D.baseSet j ⊆ P.core.baseSet i ∩ P.core.baseSet j :=
   inter_subset_inter (D.baseSet_subset_of_mem hi) (D.baseSet_subset_of_mem hj)
 
-/-- The overlap of a chart of the glued core coming from `Q` with one coming from `P` lies in the
-overlap of the chart of `P` with the chart of `Q`. -/
+/-- The overlap of a chart of the glued core coming from {lean}`Q` with one coming from {lean}`P`
+lies in the overlap of the chart of {lean}`P` with the chart of {lean}`Q`. -/
 theorem baseSet_inter_subset_of_notMem_of_mem (hi : i ∉ D.V) (hj : j ∈ D.V) :
     D.baseSet i ∩ D.baseSet j ⊆ P.core.baseSet j ∩ Q.core.baseSet i :=
   fun _ hx ↦ ⟨D.baseSet_subset_of_mem hj hx.2, D.baseSet_subset_of_notMem hi hx.1⟩
 
-/-- The overlap of a chart of the glued core with one coming from `Q` lies in the overlap of the
-first with the chart of `Q`. -/
+/-- The overlap of a chart of the glued core with one coming from {lean}`Q` lies in the overlap of
+the first with the chart of {lean}`Q`. -/
 theorem baseSet_inter_subset_of_notMem (hj : j ∉ D.V) :
     D.baseSet i ∩ D.baseSet j ⊆ D.baseSet i ∩ Q.core.baseSet j :=
   inter_subset_inter_right _ (D.baseSet_subset_of_notMem hj)
@@ -128,8 +156,9 @@ theorem mem_baseSet_self (x : B) : x ∈ D.baseSet x := by
   · rw [D.baseSet_of_notMem hx]; exact ⟨Q.mem_baseSet_self x, fun hK ↦ hx (D.K_subset_V hK)⟩
 
 open Classical in
-/-- The chart of the glued core labelled `i`, read in the chart of `Q` labelled `k` at `x`: through
-`Φ` from a chart of `P`, and by the transition of `Q` from a chart of `Q`. -/
+/-- The chart of the glued core labelled {lean}`i`, read in the chart of {lean}`Q` labelled
+{lean}`k` at {lean}`x`: through {lean}`Φ` from a chart of {lean}`P`, and by the transition of
+{lean}`Q` from a chart of {lean}`Q`. -/
 def chartToQ (i k x : B) : (Fin Q.rank → 𝕜) →L[𝕜] (Fin Q.rank → 𝕜) :=
   if i ∈ D.V then
     (P.core.inChartCoordinates Q.core i k x (Φ.fiberMap x)).comp
@@ -141,7 +170,8 @@ theorem chartToQ_of_mem (hi : i ∈ D.V) :
       D.rankEquiv.symm.toContinuousLinearMap := by
   rw [chartToQ, ite_eq_left hi]
 
-/-- From a chart of `P`, reading in a chart of `Q` is the chart operator of `Φ`. -/
+/-- From a chart of {lean}`P`, reading in a chart of {lean}`Q` is the chart operator of {lean}`Φ`.
+-/
 theorem chartToQ_eq_operator (hi : i ∈ D.V) (hx : x ∈ P.core.baseSet i)
     (hk : x ∈ Q.core.baseSet k) :
     D.chartToQ i k x =
@@ -151,7 +181,8 @@ theorem chartToQ_eq_operator (hi : i ∈ D.V) (hx : x ∈ P.core.baseSet i)
 theorem chartToQ_of_notMem (hi : i ∉ D.V) : D.chartToQ i k x = Q.core.coordChange i k x := by
   rw [chartToQ, ite_eq_right hi]
 
-/-- Reading a chart of the glued core in two charts of `Q` differs by the transition of `Q`. -/
+/-- Reading a chart of the glued core in two charts of {lean}`Q` differs by the transition of
+{lean}`Q`. -/
 theorem coordChange_comp_chartToQ (hx : x ∈ D.baseSet i) (hk : x ∈ Q.core.baseSet k)
     (hk' : x ∈ Q.core.baseSet k') :
     (Q.core.coordChange k k' x).comp (D.chartToQ i k x) = D.chartToQ i k' x := by
@@ -164,7 +195,7 @@ theorem coordChange_comp_chartToQ (hx : x ∈ D.baseSet i) (hk : x ∈ Q.core.ba
   · rw [D.chartToQ_of_notMem hi, D.chartToQ_of_notMem hi]
     exact Q.core.coordChange_linear_comp i k k' x ⟨⟨D.baseSet_subset_of_notMem hi hx, hk⟩, hk'⟩
 
-/-- From a chart of `P` in the glued core, the chart operator of `Φ` is invertible. -/
+/-- From a chart of {lean}`P` in the glued core, the chart operator of {lean}`Φ` is invertible. -/
 theorem isInvertible_inChartCoordinates (hj : j ∈ D.V) (hx : x ∈ D.baseSet j)
     (hk : x ∈ Q.core.baseSet k) :
     (P.core.inChartCoordinates Q.core j k x (Φ.fiberMap x)).IsInvertible := by
@@ -172,7 +203,7 @@ theorem isInvertible_inChartCoordinates (hj : j ∈ D.V) (hx : x ∈ D.baseSet j
   rw [← Φ.operator_eq j k ⟨x, hx.1, hk⟩]
   exact (Φ.operator_isInvertible_iff hx.1 hk).2 (D.isInvertible_fiberMap x hx.2)
 
-/-- A chart of the glued core read in a chart of `Q` is invertible. -/
+/-- A chart of the glued core read in a chart of {lean}`Q` is invertible. -/
 theorem isInvertible_chartToQ (hx : x ∈ D.baseSet i) (hk : x ∈ Q.core.baseSet k) :
     (D.chartToQ i k x).IsInvertible := by
   by_cases hi : i ∈ D.V
@@ -193,9 +224,9 @@ theorem continuousOn_chartToQ (i k : B) :
       fun x _ ↦ D.chartToQ_of_notMem hi
 
 open Classical in
-/-- The transitions of the glued core: those of `P` between charts of `P`, those of `Q` between
-charts of `Q`, the chart operators of `Φ` from a chart of `P` to one of `Q`, and their inverses
-from a chart of `Q` to one of `P`. -/
+/-- The transitions of the glued core: those of {lean}`P` between charts of {lean}`P`, those of
+{lean}`Q` between charts of {lean}`Q`, the chart operators of {lean}`Φ` from a chart of {lean}`P` to
+one of {lean}`Q`, and their inverses from a chart of {lean}`Q` to one of {lean}`P`. -/
 def coordChange (i j x : B) : (Fin Q.rank → 𝕜) →L[𝕜] (Fin Q.rank → 𝕜) :=
   if j ∈ D.V then
     if i ∈ D.V then
@@ -218,8 +249,8 @@ theorem coordChange_of_notMem_of_mem (hi : i ∉ D.V) (hj : j ∈ D.V) :
 theorem coordChange_of_notMem (hj : j ∉ D.V) : D.coordChange i j x = D.chartToQ i j x := by
   rw [coordChange, ite_eq_right hj]
 
-/-- Changing charts of the glued core is compatible with reading them in any chart of `Q`. This
-single identity yields every cocycle condition. -/
+/-- Changing charts of the glued core is compatible with reading them in any chart of {lean}`Q`.
+This single identity yields every cocycle condition. -/
 theorem chartToQ_comp_coordChange (hi : x ∈ D.baseSet i) (hj : x ∈ D.baseSet j)
     (hk : x ∈ Q.core.baseSet k) :
     (D.chartToQ j k x).comp (D.coordChange i j x) = D.chartToQ i k x := by
@@ -280,8 +311,9 @@ theorem continuousOn_coordChange (i j : B) :
   · exact ((D.continuousOn_chartToQ i j).mono (D.baseSet_inter_subset_of_notMem hjV)).congr
       fun x _ ↦ D.coordChange_of_notMem hjV
 
-/-- The glued core: at a point of `V` the chart of `P` labelled by it, restricted to `V`, and at
-any other point the chart of `Q` labelled by it, restricted to the complement of `K`. -/
+/-- The glued core: at a point of {name}`V` the chart of {lean}`P` labelled by it, restricted to
+{name}`V`, and at any other point the chart of {lean}`Q` labelled by it, restricted to the
+complement of {name}`K`. -/
 -- Expose the rank projection so the dependent fibre model reduces to `Fin Q.rank → 𝕜`, also during
 -- implicit-argument matching of coordinate-map lemmas.
 @[expose, implicit_reducible]
@@ -301,7 +333,8 @@ def glue : FiniteRankBundleCore 𝕜 B where
 @[simp] theorem rank_glue : D.glue.rank = Q.rank := (rfl)
 
 /-- Stated for the whole family of chart domains, so that the left-hand side is simp-normal: the
-applied form `D.glue.core.baseSet i` is rewritten by `VectorBundleCore.baseSet_at` first. -/
+applied form {lean}`D.glue.core.baseSet` applied to $`i` is rewritten by
+{name}`VectorBundleCore.baseSet_at` first. -/
 @[simp] theorem baseSet_glue : D.glue.core.baseSet = D.baseSet := (rfl)
 
 @[simp] theorem localTriv_baseSet_glue (i : B) : (D.glue.core.localTriv i).baseSet = D.baseSet i :=
@@ -310,14 +343,14 @@ applied form `D.glue.core.baseSet i` is rewritten by `VectorBundleCore.baseSet_a
 @[simp] theorem coordChange_glue (i j x : B) :
     D.glue.core.coordChange i j x = D.coordChange i j x := (rfl)
 
-/-- Over `K`, every chart of the glued core containing the point is a chart of `P`. -/
+/-- Over {name}`K`, every chart of the glued core containing the point is a chart of {lean}`P`. -/
 theorem mem_V_of_mem_baseSet_glue (hx : x ∈ D.K) (hi : x ∈ D.glue.core.baseSet i) : i ∈ D.V := by
   by_contra hiV
   rw [baseSet_glue, D.baseSet_of_notMem hiV] at hi
   exact hi.2 hx
 
-/-- The comparison of the glued core with `Q`: from a chart of `P` the chart operators of `Φ`, and
-from a chart of `Q` the transitions of `Q`. -/
+/-- The comparison of the glued core with {lean}`Q`: from a chart of {lean}`P` the chart operators
+of {lean}`Φ`, and from a chart of {lean}`Q` the transitions of {lean}`Q`. -/
 def glueHom : D.glue ⟶ Q where
   operator i k := ⟨fun y ↦ D.chartToQ i k y, (D.continuousOn_chartToQ i k).domRestrict⟩
   compatible i i' k k' x hi hi' hk hk' v := by
@@ -327,30 +360,32 @@ def glueHom : D.glue ⟶ Q where
     exact h₁.trans h₂.symm
 
 /-- Stated for the whole chart operator, so that the left-hand side is simp-normal: applied to a
-point, the type of the point is rewritten by `VectorBundleCore.baseSet_at` first. -/
+point, the type of the point is rewritten by {name}`VectorBundleCore.baseSet_at` first. -/
 @[simp] theorem operator_glueHom (i k : B) :
     D.glueHom.operator i k =
       ⟨fun y ↦ D.chartToQ i k y, (D.continuousOn_chartToQ i k).domRestrict⟩ := (rfl)
 
-/-- In charts, the comparison with `Q` reads each chart of the glued core in the chart of `Q`. -/
+/-- In charts, the comparison with {lean}`Q` reads each chart of the glued core in the chart of
+{lean}`Q`. -/
 theorem inChartCoordinates_glueHom (hi : x ∈ D.glue.core.baseSet i)
     (hk : x ∈ Q.core.baseSet k) :
     D.glue.core.inChartCoordinates Q.core i k x (D.glueHom.fiberMap x) = D.chartToQ i k x :=
   (D.glueHom.operator_eq i k ⟨x, hi, hk⟩).symm
 
-/-- On the fibre at `x`, the comparison with `Q` reads the chart of the glued core at `x` in the
-chart of `Q` at `x`. -/
+/-- On the fibre at {lean}`x`, the comparison with {lean}`Q` reads the chart of the glued core at
+{lean}`x` in the chart of {lean}`Q` at {lean}`x`. -/
 theorem fiberMap_glueHom (x : B) : D.glueHom.fiberMap x = D.chartToQ x x x :=
   -- `operator_self` at `x`, whose left-hand side is `chartToQ x x x` by `operator_glueHom`.
   (operator_self D.glueHom x).symm
 
-/-- At a point of `V`, the comparison with `Q` is `Φ` after reindexing coordinates. -/
+/-- At a point of {name}`V`, the comparison with {lean}`Q` is {lean}`Φ` after reindexing
+coordinates. -/
 theorem fiberMap_glueHom_of_mem (hx : x ∈ D.V) :
     D.glueHom.fiberMap x = (Φ.fiberMap x).comp D.rankEquiv.symm.toContinuousLinearMap := by
   rw [D.fiberMap_glueHom, D.chartToQ_eq_operator hx (P.mem_baseSet_self x) (Q.mem_baseSet_self x),
     operator_self]
 
-/-- Away from `V`, the comparison with `Q` is the identity. -/
+/-- Away from {name}`V`, the comparison with {lean}`Q` is the identity. -/
 theorem fiberMap_glueHom_of_notMem (hx : x ∉ D.V) :
     D.glueHom.fiberMap x = ContinuousLinearMap.id 𝕜 (Fin Q.rank → 𝕜) := by
   rw [D.fiberMap_glueHom, D.chartToQ_of_notMem hx]
@@ -363,7 +398,8 @@ theorem isInvertible_fiberMap_glueHom (x : B) : (D.glueHom.fiberMap x).IsInverti
   · rw [D.fiberMap_glueHom_of_notMem hx]
     exact ContinuousLinearMap.isInvertible_equiv (f := ContinuousLinearEquiv.refl 𝕜 _)
 
-/-- The glued core is isomorphic to `Q`, by `Φ` at points of `V` and the identity elsewhere. -/
+/-- The glued core is isomorphic to {lean}`Q`, by {lean}`Φ` at points of {name}`V` and the identity
+elsewhere. -/
 def glueIso : D.glue ≅ Q where
   hom := D.glueHom
   inv := D.glueHom.invOfIsInvertible D.isInvertible_fiberMap_glueHom
@@ -376,7 +412,7 @@ def glueIso : D.glue ≅ Q where
     D.glueIso.inv = D.glueHom.invOfIsInvertible D.isInvertible_fiberMap_glueHom := (rfl)
 
 /-- In charts, the inverse comparison inverts the reading of a chart of the glued core in a chart
-of `Q`. -/
+of {lean}`Q`. -/
 theorem inChartCoordinates_glueIso_inv (hk : x ∈ Q.core.baseSet k)
     (hi : x ∈ D.glue.core.baseSet i) :
     Q.core.inChartCoordinates D.glue.core k i x (D.glueIso.inv.fiberMap x) =

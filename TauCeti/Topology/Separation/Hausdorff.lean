@@ -6,54 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed equalizers, limits of coincidences and relatively compact images in Hausdorff spaces
 
-Mathlib's `isClosed_eq` shows that the locus `{ x : X | f x = g x }` where two continuous maps into
-a Hausdorff space agree is closed. Intersecting over one or two arbitrary index types (possibly
-propositions, for bounded quantifiers) shows that the simultaneous agreement locus of a singly or
-doubly indexed family of pairs of continuous maps into Hausdorff spaces is closed. In the same
-vein, if the values of a map `g` near `b` keep meeting the image under a map `f` of every
-neighbourhood of `a`, then `g b = f a` when both maps are continuous there and the target is
-Hausdorff. The points where a continuous map avoids finitely many continuously varying values
-form an open set; so if a continuous map `f` avoids at `x` the limits of finitely many converging
-values, it avoids the values themselves, eventually, on a whole neighbourhood of `x`, since the
-pairs `(c, y)` with `f y` off every `c i` form an open set. For the same reason, finitely many
+Mathlib's {name}`isClosed_eq` shows that the locus $`\{ x \in X \mid f(x) = g(x) \}` where two
+continuous maps into a Hausdorff space agree is closed. Intersecting over one or two arbitrary index
+types (possibly propositions, for bounded quantifiers) shows that the simultaneous agreement locus
+of a singly or doubly indexed family of pairs of continuous maps into Hausdorff spaces is closed. In
+the same vein, if the values of a map $`g` near $`b` keep meeting the image under a map $`f` of
+every neighbourhood of $`a`, then $`g(b) = f(a)` when both maps are continuous there and the target
+is Hausdorff. The points where a continuous map avoids finitely many continuously varying values
+form an open set; so if a continuous map $`f` avoids at $`x` the limits of finitely many converging
+values, it avoids the values themselves, eventually, on a whole neighbourhood of $`x`, since the
+pairs $`(c, y)` with $`f(y)` off every $`c(i)` form an open set. For the same reason, finitely many
 maps continuous at a point and taking pairwise distinct values there stay pairwise distinct near
-that point. Mathlib's `Set.EqOn.of_subset_closure` says that two maps continuous on `t` which
-agree on a subset `s` of `t` dense in `t` agree on `t`; likewise, if at every point of `s` a map
-takes the value of one of finitely many maps, the index depending on the point, the same holds at
-every point of `t`, since the locus where it agrees with some one of them is closed.
+that point. Mathlib's {name}`Set.EqOn.of_subset_closure` says that two maps continuous on $`t` which
+agree on a subset $`s` of $`t` dense in $`t` agree on $`t`; likewise, if at every point of $`s` a
+map takes the value of one of finitely many maps, the index depending on the point, the same holds
+at every point of $`t`, since the locus where it agrees with some one of them is closed.
 
-Mathlib's `image_closure_of_isCompact` identifies the image of a compact closure with the closure
-of the image; consequently a map into a Hausdorff space that is continuous on the closure of a
-relatively compact set sends it to a relatively compact set (`IsCompact.closure_image`).
+Mathlib's {name}`image_closure_of_isCompact` identifies the image of a compact closure with the
+closure of the image; consequently a map into a Hausdorff space that is continuous on the closure of
+a relatively compact set sends it to a relatively compact set ({forward}`IsCompact.closure_image`).
 
-Mathlib's `ContinuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE` upgrades agreement on a punctured
-neighbourhood of a non-isolated point to agreement on a neighbourhood; evaluating at the point gives
-`ContinuousAt.eq_of_eventuallyEq_nhdsNE`.
+Mathlib's {name}`ContinuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE` upgrades agreement on a
+punctured neighbourhood of a non-isolated point to agreement on a neighbourhood; evaluating at the
+point gives {forward}`ContinuousAt.eq_of_eventuallyEq_nhdsNE`.
 
 ## Main results
 
-* `TauCeti.isClosed_forall_eq`: `{ x : X | ∀ i, f i x = g i x }` is closed for continuous maps
-  into Hausdorff spaces.
-* `TauCeti.isClosed_forall₂_eq`: `{ x : X | ∀ i j, f i j x = g i j x }` is closed for doubly
-  indexed continuous maps into Hausdorff spaces.
-* `TauCeti.eq_of_frequently_mem_image`: if `g y` keeps meeting `f` of every neighbourhood of `a`
-  as `y → b`, then `g b = f a` for maps into a Hausdorff space continuous at `a` and `b`.
-* `TauCeti.isOpen_forall_ne_fun`: `{ x : X | ∀ i, f x ≠ g x i }` is open for continuous maps into
-  a Hausdorff space and finitely many indices.
-* `TauCeti.exists_eq_of_subset_closure`: if `f` agrees at each point of `s` with one of finitely
-  many maps `g i`, all continuous on `t` with `s ⊆ t ⊆ closure s`, then so it does on `t`.
-* `TauCeti.exists_mem_nhds_eventually_subset_setOf_forall_ne`: if `f x` avoids the limits `c₀ i`
-  of finitely many converging values `cₙ i`, a neighbourhood of `x` eventually avoids the `cₙ i`.
-* `TauCeti.eventually_injOn_of_continuousAt`: continuous maps through distinct points stay
+* {forward}`TauCeti.isClosed_forall_eq`: $`\{ x \in X \mid \forall i,\ f(i, x) = g(i, x) \}` is
+  closed for continuous maps into Hausdorff spaces.
+* {forward}`TauCeti.isClosed_forall₂_eq`:
+  $`\{ x \in X \mid \forall i\, j,\ f(i, j, x) = g(i, j, x) \}` is closed for doubly indexed
+  continuous maps into Hausdorff spaces.
+* {forward}`TauCeti.eq_of_frequently_mem_image`: if $`g(y)` keeps meeting $`f` of every
+  neighbourhood of $`a` as $`y \to b`, then $`g(b) = f(a)` for maps into a Hausdorff space
+  continuous at $`a` and $`b`.
+* {forward}`TauCeti.isOpen_forall_ne_fun`: $`\{ x \in X \mid \forall i,\ f(x) \ne g(x, i) \}` is
+  open for continuous maps into a Hausdorff space and finitely many indices.
+* {forward}`TauCeti.exists_eq_of_subset_closure`: if $`f` agrees at each point of $`s` with one of
+  finitely many maps $`g(i)`, all continuous on $`t` with
+  $`s \subseteq t \subseteq \operatorname{closure}(s)`, then so it does on $`t`.
+* {forward}`TauCeti.exists_mem_nhds_eventually_subset_setOf_forall_ne`: if $`f(x)` avoids the limits
+  $`c_0 i` of finitely many converging values $`c_n i`, a neighbourhood of $`x` eventually avoids
+  the $`c_n i`.
+* {forward}`TauCeti.eventually_injOn_of_continuousAt`: continuous maps through distinct points stay
   pairwise distinct nearby.
-* `IsCompact.closure_image`: a map into a Hausdorff space, continuous on the closure of `s`, sends
-  a set `s` with compact closure to a set with compact closure.
-* `ContinuousAt.eq_of_eventuallyEq_nhdsNE`: two maps into a Hausdorff space continuous at a
-  non-isolated point `x` that agree on a punctured neighbourhood of `x` agree at `x`.
+* {forward}`IsCompact.closure_image`: a map into a Hausdorff space, continuous on the closure of
+  $`s`, sends a set $`s` with compact closure to a set with compact closure.
+* {forward}`ContinuousAt.eq_of_eventuallyEq_nhdsNE`: two maps into a Hausdorff space continuous at a
+  non-isolated point $`x` that agree on a punctured neighbourhood of $`x` agree at $`x`.
 -/
 
 public section
@@ -81,9 +88,9 @@ theorem isClosed_forall₂_eq {X : Type*} [TopologicalSpace X] {ι : Sort*} {κ 
   rw [Set.ofPred_forall]
   exact isClosed_iInter fun i => isClosed_forall_eq (hf i) (hg i)
 
-/-- If, for every neighbourhood `s` of `a`, there are points `y` arbitrarily close to `b` with
-`g y ∈ f '' s`, then `g b = f a`, for maps `f` and `g` into a Hausdorff space continuous at `a` and
-`b`. -/
+/-- If, for every neighbourhood $`s` of {lean}`a`, there are points $`y` arbitrarily close to
+{lean}`b` with $`g y \in f '' s`, then {lean}`g b = f a`, for maps {lean}`f` and {lean}`g` into a
+Hausdorff space continuous at {lean}`a` and {lean}`b`. -/
 theorem eq_of_frequently_mem_image {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [TopologicalSpace Z] [T2Space Z] {f : X → Z} {g : Y → Z} {a : X} {b : Y}
     (hf : ContinuousAt f a) (hg : ContinuousAt g b)
@@ -95,17 +102,18 @@ theorem eq_of_frequently_mem_image {X Y Z : Type*} [TopologicalSpace X] [Topolog
   exact Set.disjoint_left.1 hVW hyV (hxy ▸ hx)
 
 /-- The points where a continuous map into a Hausdorff space avoids finitely many continuously
-varying values `g x i` form an open set. -/
+varying values $`g(x, i)` form an open set. -/
 theorem isOpen_forall_ne_fun {X Y ι : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y]
     [Finite ι] {f : X → Y} {g : X → ι → Y} (hf : Continuous f) (hg : Continuous g) :
     IsOpen {x : X | ∀ i, f x ≠ g x i} := by
   rw [Set.ofPred_forall]
   exact isOpen_iInter_of_finite fun i ↦ isOpen_ne_fun hf ((continuous_apply i).comp hg)
 
-/-- **Coincidence with one of finitely many maps passes to the closure.** Let `f` and finitely many
-maps `g i` into a Hausdorff space be continuous on `t`, and let `s ⊆ t ⊆ closure s`. If at every
-point of `s` the map `f` agrees with some `g i`, then so it does at every point of `t`. This is the
-finite-family version of Mathlib's `Set.EqOn.of_subset_closure`. -/
+/-- *Coincidence with one of finitely many maps passes to the closure.* Let {lean}`f` and finitely
+many maps $`g(i)` into a Hausdorff space be continuous on {lean}`t`, and let
+$`s \subseteq t \subseteq \operatorname{closure}(s)`. If at every point of {lean}`s` the map
+{lean}`f` agrees with some $`g(i)`, then so it does at every point of {lean}`t`. This is the
+finite-family version of Mathlib's {name}`Set.EqOn.of_subset_closure`. -/
 theorem exists_eq_of_subset_closure {X Y ι : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [T2Space Y] [Finite ι] {s t : Set X} {f : X → Y} {g : ι → X → Y}
     (h : ∀ x ∈ s, ∃ i, f x = g i x) (hf : ContinuousOn f t) (hg : ∀ i, ContinuousOn (g i) t)
@@ -121,11 +129,11 @@ theorem exists_eq_of_subset_closure {X Y ι : Type*} [TopologicalSpace X] [Topol
   obtain ⟨i, hi⟩ := h y hys
   exact hy i hi
 
-/-- **Staying off converging values.** Let `f` be a continuous map into a Hausdorff space, and let
-finitely many values `cₙ i` converge to `c₀ i` along `l`. If `f x ≠ c₀ i` for every `i`, then some
-neighbourhood `N` of `x` satisfies: eventually, `f` avoids every `cₙ i` on `N`. For instance, a
-point of the plane off the limits of finitely many moving punctures has one neighbourhood which
-eventually avoids the punctures. -/
+/-- *Staying off converging values.* Let {lean}`f` be a continuous map into a Hausdorff space, and
+let finitely many values $`c_n i` converge to $`c_0 i` along {lean}`l`. If $`f x \ne c_0 i` for
+every $`i`, then some neighbourhood $`N` of {lean}`x` satisfies: eventually, {lean}`f` avoids every
+$`c_n i` on $`N`. For instance, a point of the plane off the limits of finitely many moving
+punctures has one neighbourhood which eventually avoids the punctures. -/
 theorem exists_mem_nhds_eventually_subset_setOf_forall_ne {X Y ι α : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space Y] [Finite ι] {f : X → Y} (hf : Continuous f) {l : Filter α}
     {c : α → ι → Y} {c₀ : ι → Y} (hc : Tendsto c l (𝓝 c₀)) {x : X} (hx : ∀ i, f x ≠ c₀ i) :
@@ -137,8 +145,9 @@ theorem exists_mem_nhds_eventually_subset_setOf_forall_ne {X Y ι α : Type*} [T
   obtain ⟨U, hU, N, hN, hUN⟩ := mem_nhds_prod_iff.1 (hO.mem_nhds hmem)
   exact ⟨N, hN, (hc.eventually hU).mono fun n hn y hy ↦ hUN (Set.mk_mem_prod hn hy)⟩
 
-/-- **Branches through distinct points stay apart.** Maps `f w`, for `w` in a finite set `s`, into
-a Hausdorff space, continuous at `x` with `f w x = w`, are pairwise distinct near `x`. -/
+/-- *Branches through distinct points stay apart.* Maps $`f(w)`, for $`w` in a finite set {lean}`s`,
+into a Hausdorff space, continuous at {lean}`x` with $`f(w, x) = w`, are pairwise distinct near
+{lean}`x`. -/
 theorem eventually_injOn_of_continuousAt {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space Y] {s : Finset Y} {f : Y → X → Y} {x : X}
     (hf : ∀ w ∈ s, f w x = w ∧ ContinuousAt (f w) x) :
@@ -153,16 +162,16 @@ theorem eventually_injOn_of_continuousAt {X Y : Type*} [TopologicalSpace X]
 
 end TauCeti
 
-/-- A map into a Hausdorff space that is continuous on the closure of `s` sends a set `s` with
-compact closure to a set with compact closure. -/
+/-- A map into a Hausdorff space that is continuous on the closure of {lean}`s` sends a set
+{lean}`s` with compact closure to a set with compact closure. -/
 theorem IsCompact.closure_image {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [T2Space Y] {s : Set X} (hs : IsCompact (closure s)) {f : X → Y}
     (hf : ContinuousOn f (closure s)) : IsCompact (closure (f '' s)) := by
   rw [← image_closure_of_isCompact hs hf]
   exact hs.image_of_continuousOn hf
 
-/-- Two maps into a Hausdorff space continuous at a non-isolated point `x` that agree on a punctured
-neighbourhood of `x` agree at `x`. -/
+/-- Two maps into a Hausdorff space continuous at a non-isolated point {lean}`x` that agree on a
+punctured neighbourhood of {lean}`x` agree at {lean}`x`. -/
 theorem ContinuousAt.eq_of_eventuallyEq_nhdsNE {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space Y] {f g : X → Y} {x : X} [(𝓝[≠] x).NeBot]
     (hf : ContinuousAt f x) (hg : ContinuousAt g x) (h : f =ᶠ[𝓝[≠] x] g) : f x = g x :=

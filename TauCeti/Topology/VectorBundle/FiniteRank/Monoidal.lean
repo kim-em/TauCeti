@@ -9,41 +9,51 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Tensor
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric monoidal category of finite-rank bundle cores
 
-The tensor product `FiniteRankBundleCore.tensor` of point-indexed cores, with the trivial line
-bundle `trivial 𝕜 B 1` as unit, makes `FiniteRankBundleCore 𝕜 B` a symmetric monoidal
-category in which the tensor product is additive in each variable
-(`MonoidalPreadditive`). The structure isomorphisms are actual bundle isomorphisms with a fixed
-coordinate matrix on every fibre:
+The tensor product {name (full := TauCeti.FiniteRankBundleCore.tensor)}`FiniteRankBundleCore.tensor`
+of point-indexed cores, with the trivial line bundle $`\operatorname{trivial}(\Bbbk, B, 1)` as unit,
+makes $`\operatorname{FiniteRankBundleCore}(\Bbbk, B)` a symmetric monoidal category in which the
+tensor product is additive in each variable
+({name (full := CategoryTheory.MonoidalPreadditive)}`MonoidalPreadditive`). The structure
+isomorphisms are actual bundle isomorphisms with a fixed coordinate matrix on every fibre:
 
-* the associator `(A ⊗ D) ⊗ C ≅ A ⊗ (D ⊗ C)` is `ContinuousLinearEquiv.kroneckerAssoc`;
-* the unitors `𝟙 ⊗ A ≅ A` and `A ⊗ 𝟙 ≅ A` are `ContinuousLinearEquiv.kroneckerLid` and
-  `ContinuousLinearEquiv.kroneckerRid`;
-* the braiding `A ⊗ D ≅ D ⊗ A` is the coordinate swap `ContinuousLinearEquiv.kroneckerComm`.
+* the associator $`(A \otimes D) \otimes C \cong A \otimes (D \otimes C)` is
+  {name}`ContinuousLinearEquiv.kroneckerAssoc`;
+* the unitors $`𝟙 \otimes A \cong A` and $`A \otimes 𝟙 \cong A` are
+  {name}`ContinuousLinearEquiv.kroneckerLid` and {name}`ContinuousLinearEquiv.kroneckerRid`;
+* the braiding $`A \otimes D \cong D \otimes A` is the coordinate swap
+  {name}`ContinuousLinearEquiv.kroneckerComm`.
 
-Each of these coordinate isomorphisms intertwines the Kronecker products of the transition
-maps, so it defines an isomorphism of cores by `FiniteRankBundleCore.constIso`. The same
+Each of these coordinate isomorphisms intertwines the Kronecker products of the transition maps, so
+it defines an isomorphism of cores by
+{name (full := TauCeti.FiniteRankBundleCore.constIso)}`FiniteRankBundleCore.constIso`. The same
 intertwining relations, applied to the fibre maps of bundle morphisms, give naturality, and the
 coherence laws hold fibrewise as identities between coordinate permutations. Tensor powers are
-provided by the generic monoidal construction `TauCeti.tensorPow`, with rank computed by
-`FiniteRankBundleCore.rank_tensorPow`; when a transition map of a core is multiplication by a
-scalar, the corresponding transition map of its `m`th tensor power is multiplication by the `m`th
-power of that scalar (`FiniteRankBundleCore.coordChange_tensorPow_of_eq_smul_id`).
+provided by the generic monoidal construction {name}`TauCeti.tensorPow`, with rank computed by
+{forward (full := TauCeti.FiniteRankBundleCore.rank_tensorPow)}`FiniteRankBundleCore.rank_tensorPow`;
+when a transition map of a core is multiplication by a scalar, the corresponding transition map of
+its $`m`th tensor power is multiplication by the $`m`th power of that scalar
+({forward (full := TauCeti.FiniteRankBundleCore.coordChange_tensorPow_of_eq_smul_id)}`FiniteRankBundleCore.coordChange_tensorPow_of_eq_smul_id`).
 
-Together with the Whitney biproducts of `TauCeti.Topology.VectorBundle.FiniteRank.Biproduct`,
-this is the structure of a symmetric monoidal preadditive category with binary biproducts, which
-is what the commutative ring structure on split Grothendieck groups
-(`TauCeti.SplitK0.instCommRing`) consumes: the tensor product of cores descends to the product
-of classes, `[A] * [D] = [A ⊗ D]`, with the class of the trivial line bundle as unit. Pullback
-along a continuous map preserves tensor products, the tensor unit, and all coherence
-isomorphisms strictly, making `pullbackFunctor f` a braided monoidal functor. The base is
+Together with the Whitney biproducts of
+{module}`TauCeti.Topology.VectorBundle.FiniteRank.Biproduct`, this is the structure of a symmetric
+monoidal preadditive category with binary biproducts, which is what the commutative ring structure
+on split Grothendieck groups
+({name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Monoidal.Basic")}`TauCeti.SplitK0.instCommRing`)
+consumes: the tensor product of cores descends to the product of classes,
+$`[A] \cdot [D] = [A \otimes D]`, with the class of the trivial line bundle as unit. Pullback along
+a continuous map preserves tensor products, the tensor unit, and all coherence isomorphisms
+strictly, making $`\operatorname{pullbackFunctor}(f)` a braided monoidal functor. The base is
 arbitrary, and the scalar field need not be complete.
 
 For the tensor product of vector bundles and its transition functions see Milnor–Stasheff,
-*Characteristic Classes*, §3, and Atiyah, *K-Theory*, §1.2.
+_Characteristic Classes_, §3, and Atiyah, _K-Theory_, §1.2.
 -/
 
 public section
@@ -175,8 +185,8 @@ instance : MonoidalPreadditive (FiniteRankBundleCore 𝕜 B) where
   whiskerLeft_add _ _ := tensorHom_add _ _ _
   add_whiskerRight _ _ := add_tensorHom _ _ _
 
-/-- The braiding `A ⊗ D ≅ D ⊗ A` of cores, with the coordinate swap `kroneckerComm` as its
-constant coordinate matrix. -/
+/-- The braiding $`A \otimes D \cong D \otimes A` of cores, with the coordinate swap
+{name}`kroneckerComm` as its constant coordinate matrix. -/
 def tensorComm (A D : FiniteRankBundleCore 𝕜 B) : A ⊗ D ≅ D ⊗ A :=
   constIso (fun _ => (Set.inter_comm _ _).le) (kroneckerComm 𝕜 A.rank D.rank)
     fun _ _ _ _ _ => kroneckerComm_comp_kronecker _ _
@@ -190,7 +200,7 @@ def tensorComm (A D : FiniteRankBundleCore 𝕜 B) : A ⊗ D ≅ D ⊗ A :=
   rw [← kroneckerComm_symm]
   exact fiberMap_constIso_inv _ _ _ x
 
-/-- The braiding `tensorComm` makes the monoidal category of finite-rank cores symmetric. -/
+/-- The braiding {name}`tensorComm` makes the monoidal category of finite-rank cores symmetric. -/
 instance : SymmetricCategory (FiniteRankBundleCore 𝕜 B) where
   braiding := tensorComm
   braiding_naturality_right A _ _ g := hom_ext fun x => by
@@ -228,7 +238,7 @@ theorem braiding_def (A D : FiniteRankBundleCore 𝕜 B) :
     (β_ A D).inv.fiberMap x = (kroneckerComm 𝕜 D.rank A.rank).toContinuousLinearMap :=
   fiberMap_tensorComm_inv A D x
 
-/-- The `m`-th tensor power of a core of rank `r` has rank `r ^ m`. -/
+/-- The {lean}`m`-th tensor power of a core of rank $`r` has rank $`r^m`. -/
 @[simp] theorem rank_tensorPow (A : FiniteRankBundleCore 𝕜 B) :
     ∀ m : ℕ, (tensorPow A m).rank = A.rank ^ m
   | 0 => rfl
@@ -245,8 +255,8 @@ theorem baseSet_subset_baseSet_tensorPow (A : FiniteRankBundleCore 𝕜 B) (i : 
   | 0 => Set.subset_univ _
   | m + 1 => Set.subset_inter subset_rfl (baseSet_subset_baseSet_tensorPow A i m)
 
-/-- If a transition map of `A` is multiplication by `c`, the corresponding transition map of the
-`m`th tensor power of `A` is multiplication by `c ^ m`. -/
+/-- If a transition map of {lean}`A` is multiplication by {lean}`c`, the corresponding transition
+map of the {lean}`m`th tensor power of {lean}`A` is multiplication by $`c^m`. -/
 theorem coordChange_tensorPow_of_eq_smul_id (A : FiniteRankBundleCore 𝕜 B) {i j x : B} {c : 𝕜}
     (hc : A.core.coordChange i j x = c • ContinuousLinearMap.id 𝕜 (Fin A.rank → 𝕜)) :
     ∀ m : ℕ, (tensorPow A m).core.coordChange i j x =
@@ -278,9 +288,9 @@ variable {X : Type*} [TopologicalSpace X]
 @[simp] theorem pullback_tensorUnit (f : C(X, B)) :
     (𝟙_ (FiniteRankBundleCore 𝕜 B)).pullback f = 𝟙_ (FiniteRankBundleCore 𝕜 X) := (rfl)
 
-/-- Pulling back commutes with the monoidal tensor product `⊗ₘ` of bundle morphisms; stated on
-`MonoidalCategoryStruct.tensorHom` because `simp` does not unfold `⊗ₘ` to match
-`pullbackMap_tensorHom`. -/
+/-- Pulling back commutes with the monoidal tensor product {lean}`a ⊗ₘ b` of bundle morphisms;
+stated on {name}`MonoidalCategoryStruct.tensorHom` because {tactic}`simp` does not unfold
+{lean}`a ⊗ₘ b` to match {name}`pullbackMap_tensorHom`. -/
 @[simp] theorem pullbackMap_tensorHom_monoidal (a : A ⟶ A') (b : D ⟶ D') (f : C(X, B)) :
     pullbackMap (a ⊗ₘ b) f = pullbackMap a f ⊗ₘ pullbackMap b f :=
   pullbackMap_tensorHom a b f

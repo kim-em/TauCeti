@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Topology.VectorBundle.Associated.Basic
 public import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear operations on associated bundles
@@ -24,7 +27,7 @@ essential: changing a principal frame changes all three coordinates by the same 
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, §10.7.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, §10.7.
 -/
 
 public section
@@ -51,7 +54,7 @@ variable {𝕜 B G F₁ F₂ F₃ : Type*} [NontriviallyNormedField 𝕜]
 variable [SMulCommClass G 𝕜 F₁] [SMulCommClass G 𝕜 F₂] [SMulCommClass G 𝕜 F₃]
 
 /-- The bilinear operation on associated fibres induced by an equivariant continuous bilinear
-map. It is characterized in every principal frame by `bilinearMap_mk`. -/
+map. It is characterized in every principal frame by {forward}`bilinearMap_mk`. -/
 def bilinearMap (_hβ : ∀ (g : G) v w, β (g • v) (g • w) = g • β v w) (b : B) :
     AssociatedBundle G P F₁ b →L[𝕜]
       AssociatedBundle G P F₂ b →L[𝕜] AssociatedBundle G P F₃ b :=

@@ -8,57 +8,65 @@ module
 public import Mathlib.Topology.FiberBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Basic
 public import TauCeti.Analysis.Normed.Operator.IdempotentRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image bundle of a continuous family of projections
 
-Let `p : B → F →L[𝕜] F` be a continuous family of idempotent operators on a Banach space `F`.
-The ranges `(p x).range` form a subbundle of the trivial bundle `B × F`: this file gives
-their total space the topology of a subspace of `B × F`
-(`TauCeti.isEmbedding_totalSpace_range`) and shows that it is a topological vector bundle, with
-any model fibre `F'` that is isomorphic to every range (`TauCeti.rangeFiberBundle` and
-`TauCeti.rangeVectorBundle`). Complementary projections `p` and `1 - p` give complementary
-subbundles, whose direct sum is the trivial bundle (`TauCeti.rangeProdRangeOneSubHomeomorph`).
-These image bundles are the bundle side of the correspondence between vector bundles and
-projections used in topological K-theory: classically, over a compact Hausdorff base every
-finite-rank vector bundle is isomorphic to one of them, a fact not proved here.
+Let $`p` from $`B` to the continuous $`\Bbbk`-linear maps from $`F` to $`F` be a continuous family
+of idempotent operators on a Banach space $`F`. The ranges $`\operatorname{range}(p(x))` form a
+subbundle of the trivial bundle $`B \times F`: this file gives their total space the topology of a
+subspace of $`B \times F` ({forward}`TauCeti.isEmbedding_totalSpace_range`) and shows that it is a
+topological vector bundle, with any model fibre $`F'` that is isomorphic to every range
+({forward}`TauCeti.rangeFiberBundle` and {forward}`TauCeti.rangeVectorBundle`). Complementary
+projections $`p` and $`1 - p` give complementary subbundles, whose direct sum is the trivial bundle
+({forward}`TauCeti.rangeProdRangeOneSubHomeomorph`). These image bundles are the bundle side of the
+correspondence between vector bundles and projections used in topological K-theory: classically,
+over a compact Hausdorff base every finite-rank vector bundle is isomorphic to one of them, a fact
+not proved here.
 
-The local trivialization at `x₀` uses the intertwiner `U x = TauCeti.intertwiner (p x₀) (p x)`,
-that is `p x * p x₀ + (1 - p x) * (1 - p x₀)`, which equals `1` at `x₀`. Where `U x` is
-invertible, which is an open condition containing `x₀`, it carries the range of `p x₀`
-isomorphically onto the range of `p x` (`ContinuousLinearMap.IsIdempotentElem.rangeEquiv`), and
-this gives the trivialization (`TauCeti.rangeTrivialization`). The resulting local constancy of
-the rank of a continuous family of projections is `TauCeti.isLocallyConstant_finrank_range`, in
-`TauCeti/Analysis/Normed/Operator/IdempotentRange.lean`. No compactness, separation or
+The local trivialization at $`x_0` uses the intertwiner
+$`U(x) = \operatorname{intertwiner}(p(x_0), p(x))` ({name}`TauCeti.intertwiner`), that is
+$`p(x) \cdot p(x_0) + (1 - p(x)) \cdot (1 - p(x_0))`, which equals $`1` at $`x_0`. Where $`U(x)` is
+invertible, which is an open condition containing $`x_0`, it carries the range of $`p x_0`
+isomorphically onto the range of $`p(x)` ({name}`ContinuousLinearMap.IsIdempotentElem.rangeEquiv`),
+and this gives the trivialization ({forward}`TauCeti.rangeTrivialization`). The resulting local
+constancy of the rank of a continuous family of projections is
+{name}`TauCeti.isLocallyConstant_finrank_range`, in
+{module}`TauCeti.Analysis.Normed.Operator.IdempotentRange`. No compactness, separation or
 finite-dimensionality is assumed of the base or the fibres.
 
 ## Main definitions
 
-* `TauCeti.instTopologicalSpaceTotalSpaceRange`: the subspace topology on the total space of the
-  ranges of a family of operators.
-* `TauCeti.rangeTrivialization`: the local trivialization at `x₀` given by the intertwining
-  operator, read through an isomorphism of the model fibre with the range of `p x₀`.
-* `TauCeti.rangeFiberBundle`: the fibre bundle structure on the ranges of a continuous family of
-  projections.
-* `TauCeti.rangeProdRangeOneSubHomeomorph`: the direct sum of the ranges of `p` and `1 - p` is
-  homeomorphic to `B × F`, linearly on each fibre.
+* {forward}`TauCeti.instTopologicalSpaceTotalSpaceRange`: the subspace topology on the total space
+  of the ranges of a family of operators.
+* {forward}`TauCeti.rangeTrivialization`: the local trivialization at $`x_0` given by the
+  intertwining operator, read through an isomorphism of the model fibre with the range of $`p x_0`.
+* {forward}`TauCeti.rangeFiberBundle`: the fibre bundle structure on the ranges of a continuous
+  family of projections.
+* {forward}`TauCeti.rangeProdRangeOneSubHomeomorph`: the direct sum of the ranges of $`p` and
+  $`1 - p` is homeomorphic to $`B \times F`, linearly on each fibre.
 
 ## Main results
 
-* `TauCeti.rangeVectorBundle`: the ranges of a continuous family of projections form a
+* {forward}`TauCeti.rangeVectorBundle`: the ranges of a continuous family of projections form a
   topological vector bundle.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer, Chapter I, §4.6, for the
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer, Chapter I, §4.6, for the
   intertwining operator of a pair of projections.
-* M. F. Atiyah, *K-Theory*, Benjamin (1967), Chapter I, for sub-bundles of trivial bundles and
+* M. F. Atiyah, _K-Theory_, Benjamin (1967), Chapter I, for sub-bundles of trivial bundles and
   their complements.
-* The subspace topology, the chart and atlas, and the vector-bundle packaging follow the
-  subbundles of distributions in `TauCeti/Geometry/Manifold/Distribution/VectorBundle.lean`:
-  `TauCeti.instTopologicalSpaceTotalSpaceDistribution`,
-  `TauCeti.IsDistributionFrameOn.trivialization`, `TauCeti.IsContMDiffDistribution.fiberBundle`
-  and `TauCeti.IsContMDiffDistribution.vectorBundle`.
+* The subspace topology, the chart and atlas, and the vector-bundle packaging follow the subbundles
+  of distributions in {module -checked}`TauCeti.Geometry.Manifold.Distribution.VectorBundle`:
+  {name (scope := "TauCeti.Geometry.Manifold.Distribution.VectorBundle")}`TauCeti.instTopologicalSpaceTotalSpaceDistribution`,
+  {name (scope := "TauCeti.Geometry.Manifold.Distribution.VectorBundle")}`TauCeti.IsDistributionFrameOn.trivialization`,
+  {name (scope := "TauCeti.Geometry.Manifold.Distribution.VectorBundle")}`TauCeti.IsContMDiffDistribution.fiberBundle`
+  and
+  {name (scope := "TauCeti.Geometry.Manifold.Distribution.VectorBundle")}`TauCeti.IsContMDiffDistribution.vectorBundle`.
 -/
 
 public section
@@ -76,14 +84,15 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {B : Type*} [TopologicalS
 
 section Topology
 
-/-- The total space of the ranges of a family `p` of operators on `F`, the pairs `(x, v)` with
-`v ∈ (p x).range`, carries the topology of a subspace of `B × F`. The model-fibre
-parameter `F'` of `Bundle.TotalSpace` plays no role. -/
+/-- The total space of the ranges of a family {lean}`p` of operators on {lean}`F`, the pairs
+$`(x, v)` with $`v \in \operatorname{range}(p(x))`, carries the topology of a subspace of
+$`B \times F`. The model-fibre parameter {lean}`F'` of {name}`Bundle.TotalSpace` plays no role. -/
 instance instTopologicalSpaceTotalSpaceRange (F' : Type*) (p : B → F →L[𝕜] F) :
     TopologicalSpace (TotalSpace F' fun x ↦ (p x).range) :=
   .induced (fun v ↦ (v.proj, (v.snd : F))) inferInstance
 
-/-- The total space of the ranges of a family of operators on `F` is embedded in `B × F`. -/
+/-- The total space of the ranges of a family of operators on {lean}`F` is embedded in
+$`B \times F`. -/
 theorem isEmbedding_totalSpace_range (F' : Type*) (p : B → F →L[𝕜] F) :
     IsEmbedding fun v : TotalSpace F' (fun x ↦ (p x).range) ↦ (v.proj, (v.snd : F)) := by
   refine ⟨⟨rfl⟩, fun ⟨x, v⟩ ⟨y, w⟩ h ↦ ?_⟩
@@ -104,10 +113,11 @@ variable [CompleteSpace F] {p : B → F →L[𝕜] F}
 variable (hp : Continuous p) (hidem : ∀ x, IsIdempotentElem (p x)) (x₀ : B)
   (φ : F' ≃L[𝕜] (p x₀).range)
 
-/-- The local trivialization at `x₀` of the ranges of a continuous family `p` of projections.
-Over the open set where the intertwiner `U x = intertwiner (p x₀) (p x)` is invertible, a vector
-`w` in the range of `p x` is sent to `φ.symm (U x)⁻¹ w`, using an isomorphism `φ` of the model
-fibre with the range of `p x₀`. -/
+/-- The local trivialization at {lean}`x₀` of the ranges of a continuous family {lean}`p` of
+projections. Over the open set where the intertwiner
+$`U(x) = \operatorname{intertwiner}(p(x_0), p(x))` is invertible, a vector $`w` in the range of
+$`p(x)` is sent to $`\varphi^{-1}(U(x)^{-1}(w))`, using an isomorphism {lean}`φ` of the model fibre
+with the range of {lean}`p x₀`. -/
 noncomputable def rangeTrivialization :
     Trivialization F' (π F' fun x ↦ (p x).range) where
   toFun v := (v.proj, φ.symm ((p x₀).rangeRestrict
@@ -152,13 +162,13 @@ noncomputable def rangeTrivialization :
   target_eq := rfl
   proj_toFun _ _ := rfl
 
-/-- The trivialization at `x₀` is defined over a neighbourhood of `x₀`. -/
+/-- The trivialization at {lean}`x₀` is defined over a neighbourhood of {lean}`x₀`. -/
 theorem mem_baseSet_rangeTrivialization :
     x₀ ∈ (rangeTrivialization hp hidem x₀ φ).baseSet :=
   (hidem x₀).isUnit_intertwiner_self
 
-/-- A point lies in the base set of the trivialization at `x₀` exactly when the intertwiner
-`intertwiner (p x₀) (p x)` is invertible. -/
+/-- A point lies in the base set of the trivialization at {lean}`x₀` exactly when the intertwiner
+{lean}`intertwiner (p x₀) (p x)` is invertible. -/
 theorem mem_baseSet_rangeTrivialization_iff {x : B} :
     x ∈ (rangeTrivialization hp hidem x₀ φ).baseSet ↔ IsUnit (intertwiner (p x₀) (p x)) :=
   Iff.rfl
@@ -166,35 +176,36 @@ theorem mem_baseSet_rangeTrivialization_iff {x : B} :
 /- The two evaluation lemmas below are not `simp` lemmas, so that the evaluations at the base point
 `x₀` stay in simp normal form. -/
 
-/-- The trivialization at `x₀` sends a vector `w` of the range of `p x` to `φ.symm (U x)⁻¹ w`,
-where `U x = intertwiner (p x₀) (p x)`. -/
+/-- The trivialization at {lean}`x₀` sends a vector $`w` of the range of $`p(x)` to
+$`\varphi^{-1}(U(x)^{-1}(w))`, where $`U(x) = \operatorname{intertwiner}(p(x_0), p(x))`. -/
 theorem rangeTrivialization_apply (v : TotalSpace F' fun x ↦ (p x).range) :
     rangeTrivialization hp hidem x₀ φ v = (v.proj, φ.symm ((p x₀).rangeRestrict
       ((intertwiner (p x₀) (p v.proj))⁻¹ʳ v.snd))) :=
   (rfl)
 
-/-- The inverse of the trivialization at `x₀` sends `(x, v)` to `U x (φ v)` in the range of `p x`,
-where `U x = intertwiner (p x₀) (p x)`. -/
+/-- The inverse of the trivialization at {lean}`x₀` sends $`(x, v)` to $`U(x)(\varphi(v))` in the
+range of {lean}`p x`, where $`U(x) = \operatorname{intertwiner}(p(x_0), p(x))`. -/
 theorem rangeTrivialization_symm_apply (x : B) (v : F') :
     (rangeTrivialization hp hidem x₀ φ).toOpenPartialHomeomorph.symm (x, v) =
       ⟨x, (p x).rangeRestrict (intertwiner (p x₀) (p x) (φ v))⟩ :=
   (rfl)
 
-/-- At the base point `x₀`, the trivialization reads a vector of the range of `p x₀` through `φ`. -/
+/-- At the base point {lean}`x₀`, the trivialization reads a vector of the range of {lean}`p x₀`
+through {lean}`φ`. -/
 @[simp]
 theorem rangeTrivialization_apply_self (w : (p x₀).range) :
     rangeTrivialization hp hidem x₀ φ ⟨x₀, w⟩ = (x₀, φ.symm w) := by
   refine Prod.ext rfl (congrArg φ.symm (Subtype.ext ?_))
   simp [(hidem x₀).intertwiner_self, apply_coe_range (hidem x₀)]
 
-/-- At the base point `x₀`, the inverse of the trivialization is `φ`. -/
+/-- At the base point {lean}`x₀`, the inverse of the trivialization is {lean}`φ`. -/
 @[simp]
 theorem rangeTrivialization_symm_apply_self (v : F') :
     (rangeTrivialization hp hidem x₀ φ).toOpenPartialHomeomorph.symm (x₀, v) = ⟨x₀, φ v⟩ := by
   refine congrArg (TotalSpace.mk x₀) (Subtype.ext ?_)
   simp [(hidem x₀).intertwiner_self, apply_coe_range (hidem x₀)]
 
-/-- The trivialization at `x₀` is linear on every fibre. -/
+/-- The trivialization at {lean}`x₀` is linear on every fibre. -/
 instance isLinear_rangeTrivialization : (rangeTrivialization hp hidem x₀ φ).IsLinear 𝕜 where
   linear x _ := (φ.symm.toLinearMap ∘ₗ ((p x₀).rangeRestrict).toLinearMap ∘ₗ
     ((intertwiner (p x₀) (p x))⁻¹ʳ).toLinearMap ∘ₗ ((p x).range).subtype).isLinear
@@ -227,10 +238,10 @@ section FiberBundle
 
 variable [CompleteSpace F] {p : B → F →L[𝕜] F}
 
-/-- **The ranges of a continuous family of projections form a fibre bundle**, the topology of
-its total space being that of a subspace of `B × F`, with any model fibre `F'` isomorphic to all
-the ranges. The trivializations are those of `TauCeti.rangeTrivialization`. Use this definition
-as a local instance. -/
+/-- *The ranges of a continuous family of projections form a fibre bundle*, the topology of its
+total space being that of a subspace of $`B \times F`, with any model fibre {lean}`F'` isomorphic to
+all the ranges. The trivializations are those of {name}`TauCeti.rangeTrivialization`. Use this
+definition as a local instance. -/
 @[instance_reducible]
 noncomputable def rangeFiberBundle (hp : Continuous p) (hidem : ∀ x, IsIdempotentElem (p x))
     (hF' : ∀ x, Nonempty (F' ≃L[𝕜] (p x).range)) :
@@ -244,7 +255,7 @@ noncomputable def rangeFiberBundle (hp : Continuous p) (hidem : ∀ x, IsIdempot
   mem_baseSet_trivializationAt' x := mem_baseSet_rangeTrivialization hp hidem x _
   trivialization_mem_atlas' x := ⟨x, _, rfl⟩
 
-/-- The trivializations of `rangeFiberBundle` are the intertwiner trivializations. -/
+/-- The trivializations of {name}`rangeFiberBundle` are the intertwiner trivializations. -/
 theorem mem_trivializationAtlas_rangeFiberBundle_iff (hp : Continuous p)
     (hidem : ∀ x, IsIdempotentElem (p x)) (hF' : ∀ x, Nonempty (F' ≃L[𝕜] (p x).range))
     (e : Trivialization F' (π F' fun x ↦ (p x).range)) :
@@ -253,8 +264,8 @@ theorem mem_trivializationAtlas_rangeFiberBundle_iff (hp : Continuous p)
       ∃ (x₀ : B) (φ : F' ≃L[𝕜] (p x₀).range), rangeTrivialization hp hidem x₀ φ = e :=
   Iff.rfl
 
-/-- **The ranges of a continuous family of projections form a vector bundle**: with the subspace
-topology of `B × F`, the intertwiner trivializations are linear, with continuous coordinate
+/-- *The ranges of a continuous family of projections form a vector bundle*: with the subspace
+topology of $`B \times F`, the intertwiner trivializations are linear, with continuous coordinate
 changes. -/
 theorem rangeVectorBundle (hp : Continuous p) (hidem : ∀ x, IsIdempotentElem (p x))
     (hF' : ∀ x, Nonempty (F' ≃L[𝕜] (p x).range)) :
@@ -277,10 +288,11 @@ section Complement
 
 variable {p : B → F →L[𝕜] F}
 
-/-- **Complementary projections give complementary subbundles of the trivial bundle.** For a
-continuous family of projections `p`, adding the components is a homeomorphism from the total
-space of the direct sum of the ranges of `p x` and of `1 - p x` onto `B × F`, over the identity of
-`B` and linear on each fibre. The model-fibre parameters `F'` and `F''` play no role. -/
+/-- *Complementary projections give complementary subbundles of the trivial bundle.* For a
+continuous family of projections {lean}`p`, adding the components is a homeomorphism from the total
+space of the direct sum of the ranges of $`p(x)` and of $`1 - p(x)` onto $`B \times F`, over the
+identity of {lean}`B` and linear on each fibre. The model-fibre parameters {lean}`F'` and
+{lean}`F''` play no role. -/
 def rangeProdRangeOneSubHomeomorph (F' F'' : Type*) (hp : Continuous p)
     (hidem : ∀ x, IsIdempotentElem (p x)) :
     TotalSpace (F' × F'') ((fun x ↦ (p x).range) ×ᵇ fun x ↦ (1 - p x).range) ≃ₜ B × F where
@@ -328,7 +340,9 @@ theorem rangeProdRangeOneSubHomeomorph_apply
     rangeProdRangeOneSubHomeomorph F' F'' hp hidem v = (v.proj, (v.snd.1 : F) + v.snd.2) :=
   (rfl)
 
-/-- The inverse homeomorphism splits a vector of `F` by the projections `p x` and `1 - p x`. -/
+/-- The inverse homeomorphism splits a vector of {lean}`F` by the projections $`p(x)` and
+$`1 - p(x)`.
+-/
 theorem rangeProdRangeOneSubHomeomorph_symm_apply (q : B × F) :
     (rangeProdRangeOneSubHomeomorph F' F'' hp hidem).symm q =
       ⟨q.1, ((p q.1).rangeRestrict q.2, (1 - p q.1).rangeRestrict q.2)⟩ :=

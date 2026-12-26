@@ -6,41 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure-dimensional topological spaces
 
-A topological space is pure-dimensional of dimension `d` when every irreducible component has
-Krull dimension `d`. Empty spaces are pure-dimensional of every dimension, since they have no
+A topological space is pure-dimensional of dimension $`d` when every irreducible component has
+Krull dimension $`d`. Empty spaces are pure-dimensional of every dimension, since they have no
 irreducible components. Thus empty fibres automatically satisfy the pure-dimensional component
 condition in the definition of a morphism of pure relative dimension.
 
 The property is invariant under homeomorphisms. A discrete space is pure-dimensional of dimension
 zero: every irreducible component is nonempty and discrete, hence has Krull dimension zero.
 
-Pure dimension is local on spaces in which every nonempty open part `Z ∩ U` of an irreducible
-component `Z` has the Krull dimension of `Z`, such as schemes locally of finite type over a field:
+Pure dimension is local on spaces in which every nonempty open part $`Z \cap U` of an irreducible
+component $`Z` has the Krull dimension of $`Z`, such as schemes locally of finite type over a field:
 the irreducible components of an open subspace are the traces of the components of the whole
 space that meet it. Without that hypothesis this fails: the spectrum of a discrete valuation ring
 is irreducible of dimension one, while its generic point is an open subspace of dimension zero.
 
 ## Main declarations
 
-* `TauCeti.IsPureDimensional`: every irreducible component has the prescribed Krull dimension.
-* `TauCeti.isPureDimensional_iff`: the defining condition on irreducible components.
-* `TauCeti.IsPureDimensional.unique`: a nonempty space has at most one pure dimension.
-* `TauCeti.IsPureDimensional.homeomorph`: invariance under homeomorphisms.
-* `Homeomorph.isPureDimensional_iff`: a homeomorphism preserves pure dimension.
-* `TauCeti.isPureDimensional_zero_of_discreteTopology`: discrete spaces have pure dimension zero.
-* `TauCeti.IsPureDimensional.of_isOpenEmbedding` and
-  `TauCeti.isPureDimensional_iff_forall_of_isOpenEmbedding`: locality of pure dimension on spaces
-  whose irreducible components have all nonempty open parts of full dimension.
-* `TauCeti.IsPureDimensional.topologicalKrullDim_eq_of_isOpenEmbedding`: on such a space, an
-  irreducible component meeting an open subspace of pure dimension `d` has Krull dimension `d`.
-* `TauCeti.isPureDimensional_iff_topologicalKrullDim_eq`: an irreducible space is pure of
-  dimension `d` exactly when its Krull dimension is `d`.
-* `TauCeti.IsPureDimensional.of_isOpenEmbedding_of_irreducibleSpace`: on such a space, if it is
-  irreducible, one nonempty open subspace of pure dimension `d` forces pure dimension `d`.
+* {forward}`TauCeti.IsPureDimensional`: every irreducible component has the prescribed Krull
+  dimension.
+* {forward}`TauCeti.isPureDimensional_iff`: the defining condition on irreducible components.
+* {forward}`TauCeti.IsPureDimensional.unique`: a nonempty space has at most one pure dimension.
+* {forward}`TauCeti.IsPureDimensional.homeomorph`: invariance under homeomorphisms.
+* {forward}`Homeomorph.isPureDimensional_iff`: a homeomorphism preserves pure dimension.
+* {forward}`TauCeti.isPureDimensional_zero_of_discreteTopology`: discrete spaces have pure dimension
+  zero.
+* {forward}`TauCeti.IsPureDimensional.of_isOpenEmbedding` and
+  {forward}`TauCeti.isPureDimensional_iff_forall_of_isOpenEmbedding`: locality of pure dimension on
+  spaces whose irreducible components have all nonempty open parts of full dimension.
+* {forward}`TauCeti.IsPureDimensional.topologicalKrullDim_eq_of_isOpenEmbedding`: on such a space,
+  an irreducible component meeting an open subspace of pure dimension $`d` has Krull dimension $`d`.
+* {forward}`TauCeti.isPureDimensional_iff_topologicalKrullDim_eq`: an irreducible space is pure of
+  dimension $`d` exactly when its Krull dimension is $`d`.
+* {forward}`TauCeti.IsPureDimensional.of_isOpenEmbedding_of_irreducibleSpace`: on such a space, if
+  it is irreducible, one nonempty open subspace of pure dimension $`d` forces pure dimension $`d`.
 
 ## References
 
@@ -53,13 +58,13 @@ open Order Topology TopologicalSpace
 
 namespace TauCeti
 
-/-- A topological space is pure-dimensional of dimension `d` if every irreducible component has
-topological Krull dimension `d`. -/
+/-- A topological space is pure-dimensional of dimension {lean}`d` if every irreducible component
+has topological Krull dimension {lean}`d`. -/
 def IsPureDimensional (d : ℕ) (X : Type*) [TopologicalSpace X] : Prop :=
   ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = d
 
-/-- A space is pure-dimensional of dimension `d` exactly when each of its irreducible components
-has Krull dimension `d`. -/
+/-- A space is pure-dimensional of dimension {lean}`d` exactly when each of its irreducible
+components has Krull dimension {lean}`d`. -/
 theorem isPureDimensional_iff {d : ℕ} {X : Type*} [TopologicalSpace X] :
     IsPureDimensional d X ↔ ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = d :=
   Iff.rfl
@@ -121,8 +126,9 @@ namespace TauCeti
 
 variable {d : ℕ} {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Let `X` be a space in which every nonempty open part of an irreducible component has the
-Krull dimension of the component. If `X` is pure-dimensional, then so is every open subspace. -/
+/-- Let {lean}`X` be a space in which every nonempty open part of an irreducible component has the
+Krull dimension of the component. If {lean}`X` is pure-dimensional, then so is every open subspace.
+-/
 theorem IsPureDimensional.of_isOpenEmbedding (hX : IsPureDimensional d X)
     (hdim : ∀ Z ∈ irreducibleComponents X, ∀ U : Set X, IsOpen U → (Z ∩ U).Nonempty →
       topologicalKrullDim ↥(Z ∩ U) = topologicalKrullDim Z)
@@ -137,9 +143,10 @@ theorem IsPureDimensional.of_isOpenEmbedding (hX : IsPureDimensional d X)
   rw [hC.eq_of_le (preimage_mem_irreducibleComponents hZ he hne).1 (Set.image_subset_iff.mp hCZ),
     he.isEmbedding.topologicalKrullDim_preimage, hdim Z hZ _ he.isOpen_range hne, hX Z hZ]
 
-/-- Let `X` be a space in which every nonempty open part of an irreducible component has the
-Krull dimension of the component. If an open subspace of `X` is pure-dimensional of dimension `d`,
-then every irreducible component of `X` meeting it has Krull dimension `d`. -/
+/-- Let {lean}`X` be a space in which every nonempty open part of an irreducible component has the
+Krull dimension of the component. If an open subspace of {lean}`X` is pure-dimensional of dimension
+{lean}`d`, then every irreducible component of {lean}`X` meeting it has Krull dimension {lean}`d`.
+-/
 theorem IsPureDimensional.topologicalKrullDim_eq_of_isOpenEmbedding (hY : IsPureDimensional d Y)
     (hdim : ∀ Z ∈ irreducibleComponents X, ∀ U : Set X, IsOpen U → (Z ∩ U).Nonempty →
       topologicalKrullDim ↥(Z ∩ U) = topologicalKrullDim Z)
@@ -148,9 +155,9 @@ theorem IsPureDimensional.topologicalKrullDim_eq_of_isOpenEmbedding (hY : IsPure
   rw [← hdim Z hZ _ he.isOpen_range hne, ← he.isEmbedding.topologicalKrullDim_preimage,
     hY _ (preimage_mem_irreducibleComponents hZ he hne)]
 
-/-- Let `X` be a space in which every nonempty open part of an irreducible component has the
-Krull dimension of the component. Given open embeddings whose ranges cover `X`, the space `X` is
-pure-dimensional exactly when each of their domains is. -/
+/-- Let {lean}`X` be a space in which every nonempty open part of an irreducible component has the
+Krull dimension of the component. Given open embeddings whose ranges cover {lean}`X`, the space
+{lean}`X` is pure-dimensional exactly when each of their domains is. -/
 theorem isPureDimensional_iff_forall_of_isOpenEmbedding {ι : Type*} {Y : ι → Type*}
     [∀ i, TopologicalSpace (Y i)]
     (hdim : ∀ Z ∈ irreducibleComponents X, ∀ U : Set X, IsOpen U → (Z ∩ U).Nonempty →
@@ -164,16 +171,16 @@ theorem isPureDimensional_iff_forall_of_isOpenEmbedding {ι : Type*} {Y : ι →
   exact (hY i).topologicalKrullDim_eq_of_isOpenEmbedding hdim (he i) hZ ⟨x, hx, hi⟩
 
 omit [TopologicalSpace Y] in
-/-- An irreducible space is pure-dimensional of dimension `d` exactly when its Krull dimension
-is `d`. -/
+/-- An irreducible space is pure-dimensional of dimension {lean}`d` exactly when its Krull dimension
+is {lean}`d`. -/
 theorem isPureDimensional_iff_topologicalKrullDim_eq [IrreducibleSpace X] :
     IsPureDimensional d X ↔ topologicalKrullDim X = d := by
   simp only [isPureDimensional_iff, irreducibleComponents_eq_singleton, Set.mem_singleton_iff,
     forall_eq, (Homeomorph.Set.univ X).isHomeomorph.topologicalKrullDim_eq]
 
-/-- Let `X` be an irreducible space in which every nonempty open part of an irreducible component
-has the Krull dimension of the component. If a nonempty open subspace of `X` is pure-dimensional
-of dimension `d`, then so is `X`. -/
+/-- Let {lean}`X` be an irreducible space in which every nonempty open part of an irreducible
+component has the Krull dimension of the component. If a nonempty open subspace of {lean}`X` is
+pure-dimensional of dimension {lean}`d`, then so is {lean}`X`. -/
 theorem IsPureDimensional.of_isOpenEmbedding_of_irreducibleSpace [IrreducibleSpace X] [Nonempty Y]
     (hdim : ∀ Z ∈ irreducibleComponents X, ∀ U : Set X, IsOpen U → (Z ∩ U).Nonempty →
       topologicalKrullDim ↥(Z ∩ U) = topologicalKrullDim Z)

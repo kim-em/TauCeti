@@ -8,62 +8,70 @@ module
 public import TauCeti.Topology.VectorBundle.GrassmannBundle.Basic
 import TauCeti.Topology.VectorBundle.Hom
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of Grassmann bundles induced by fibrewise linear isometries
 
-Let `E → B` and `E' → B'` be real vector bundles whose fibres are real inner product spaces, with
-Grassmann bundles `G_k(E)` and `G_k(E')` (`TauCeti.grassmannBundle`), whose points are pairs
-`(x, P)` of a base point and an orthogonal projection of rank `k` of the fibre. A map `f : B → B'`
-covered by linear isometry equivalences `U_x : E_x ≃ₗᵢ[ℝ] E'_{f x}` induces the map
+Let $`E \to B` and $`E' \to B'` be real vector bundles whose fibres are real inner product spaces,
+with Grassmann bundles $`G_k(E)` and $`G_k(E')` ({name}`TauCeti.grassmannBundle`), whose points are
+pairs $`(x, P)` of a base point and an orthogonal projection of rank $`k` of the fibre. A map
+$`f : B \to B'` covered by linear isometry equivalences $`U_x` from $`E_x` to $`E'_{f(x)}` induces
+the map
 
-`(x, P) ↦ (f x, U_x P U_x⁻¹)`
+$`(x, P) \mapsto (f x, U_x P U_x^{-1})`
 
-of Grassmann bundles (`TauCeti.grassmannBundle.map`). Over each point it is the homeomorphism
-`LinearIsometryEquiv.grassmannianCongr` of the Grassmannians of the fibres
-(`TauCeti.grassmannBundle.map_fiberIncl`), and it is functorial: the identity covered by identities
-induces the identity (`TauCeti.grassmannBundle.map_id`), and composites induce composites
-(`TauCeti.grassmannBundle.map_comp`). It depends only on the values of `f` and of the `U_x`
-(`TauCeti.grassmannBundle.map_congr`), so mutually inverse maps of bundles induce mutually inverse
-maps (`TauCeti.grassmannBundle.map_comp_map_eq_id`).
+of Grassmann bundles ({forward}`TauCeti.grassmannBundle.map`). Over each point it is the
+homeomorphism {name}`LinearIsometryEquiv.grassmannianCongr` of the Grassmannians of the fibres
+({forward}`TauCeti.grassmannBundle.map_fiberIncl`), and it is functorial: the identity covered by
+identities induces the identity ({forward}`TauCeti.grassmannBundle.map_id`), and composites induce
+composites ({forward}`TauCeti.grassmannBundle.map_comp`). It depends only on the values of $`f` and
+of the $`U_x` ({forward}`TauCeti.grassmannBundle.map_congr`), so mutually inverse maps of bundles
+induce mutually inverse maps ({forward}`TauCeti.grassmannBundle.map_comp_map_eq_id`).
 
-When `f` is continuous and `U` is continuous in the coordinates of the bundles, that is,
-`x ↦ e'_{f x} ∘ U_x ∘ e_x⁻¹` is continuous at each point for the local trivializations `e`, `e'`
-there (`ContinuousLinearMap.inCoordinates`), the map is continuous
-(`TauCeti.grassmannBundle.continuous_map`): in coordinates it is the product
-`(e' U e⁻¹) (e P e⁻¹) (e U⁻¹ e'⁻¹)` of continuous families of operators, the inverses being
-continuous in coordinates because `U` is. Two mutually inverse such maps therefore give a
-homeomorphism `G_k(E) ≃ₜ G_k(E')` (`TauCeti.grassmannBundle.mapHomeomorphOfInverse`). When the
-map is continuous, `f` is an open embedding, `B'` is Hausdorff and `E` has finite rank and
-continuous fibre norm, the map is an open embedding (`TauCeti.grassmannBundle.isOpenEmbedding_map`):
-its image is the open set `π⁻¹(range f)` (`TauCeti.grassmannBundle.range_map`), and corestricted to
-it the map is a continuous bijection whose composite with the projection to `range f` is the proper
-projection `π` of `G_k(E)` followed by the homeomorphism `B ≃ₜ range f`, so it is proper, hence
-closed. When `f` is a homeomorphism the map alone is therefore a homeomorphism
-`G_k(E) ≃ₜ G_k(E')` (`TauCeti.grassmannBundle.mapHomeomorph`).
+When $`f` is continuous and $`U` is continuous in the coordinates of the bundles, that is,
+$`x \mapsto e'_{f x} \circ U_x \circ e_x^{-1}` is continuous at each point for the local
+trivializations $`e`, $`e'` there ({name}`ContinuousLinearMap.inCoordinates`), the map is continuous
+({forward}`TauCeti.grassmannBundle.continuous_map`): in coordinates it is the product
+$`(e' U e^{-1}) (e P e^{-1}) (e U^{-1} e'^{-1})` of continuous families of operators, the inverses
+being continuous in coordinates because $`U` is. Two mutually inverse such maps therefore give a
+homeomorphism $`G_k(E) \to G_k(E')` ({forward}`TauCeti.grassmannBundle.mapHomeomorphOfInverse`).
+When the map is continuous, $`f` is an open embedding, $`B'` is Hausdorff and $`E` has finite rank
+and continuous fibre norm, the map is an open embedding
+({forward}`TauCeti.grassmannBundle.isOpenEmbedding_map`): its image is the open set
+$`\pi^{-1}(\operatorname{range} f)` ({forward}`TauCeti.grassmannBundle.range_map`), and corestricted
+to it the map is a continuous bijection whose composite with the projection to
+$`\operatorname{range} f` is the proper projection $`\pi` of $`G_k(E)` followed by the homeomorphism
+$`B \to \operatorname{range} f`, so it is proper, hence closed. When $`f` is a homeomorphism the map
+alone is therefore a homeomorphism $`G_k(E) \to G_k(E')`
+({forward}`TauCeti.grassmannBundle.mapHomeomorph`).
 
-For the tangent bundles of Riemannian manifolds and an isometry `f`, `U_x` is the differential
-`df_x`, a linear isometry `T_xM ≃ₗᵢ[ℝ] T_{f x}M'`, and the map is
-`(x, P) ↦ (f(x), df_x P df_x⁻¹)`.
+For the tangent bundles of Riemannian manifolds and an isometry $`f`, $`U_x` is the differential
+$`df_x`, a linear isometry $`T_xM \to T_{f(x)}M'`, and the map is
+$`(x, P) \mapsto (f(x), df_x P df_x^{-1})`.
 
 ## Main declarations
 
-* `TauCeti.grassmannBundle.map`: the map `(x, P) ↦ (f x, U_x P U_x⁻¹)`.
-* `TauCeti.grassmannBundle.map_id`, `TauCeti.grassmannBundle.map_comp`: functoriality.
-* `TauCeti.grassmannBundle.map_congr`: the induced map depends only on the values of `f` and `U`.
-* `TauCeti.grassmannBundle.map_comp_map_eq_id`: mutually inverse maps of bundles induce mutually
-  inverse maps.
-* `TauCeti.grassmannBundle.continuous_map`: continuity.
-* `TauCeti.grassmannBundle.isOpenEmbedding_map`: the map induced by an open embedding of the bases
-  is an open embedding.
-* `TauCeti.grassmannBundle.mapHomeomorphOfInverse`: the homeomorphism induced by mutually inverse
-  maps of bundles that are continuous in coordinates.
-* `TauCeti.grassmannBundle.mapHomeomorph`: the homeomorphism induced by a homeomorphism of the
-  bases covered by fibrewise linear isometries.
+* {forward}`TauCeti.grassmannBundle.map`: the map $`(x, P) \mapsto (f x, U_x P U_x^{-1})`.
+* {forward}`TauCeti.grassmannBundle.map_id`, {forward}`TauCeti.grassmannBundle.map_comp`:
+  functoriality.
+* {forward}`TauCeti.grassmannBundle.map_congr`: the induced map depends only on the values of $`f`
+  and $`U`.
+* {forward}`TauCeti.grassmannBundle.map_comp_map_eq_id`: mutually inverse maps of bundles induce
+  mutually inverse maps.
+* {forward}`TauCeti.grassmannBundle.continuous_map`: continuity.
+* {forward}`TauCeti.grassmannBundle.isOpenEmbedding_map`: the map induced by an open embedding of
+  the bases is an open embedding.
+* {forward}`TauCeti.grassmannBundle.mapHomeomorphOfInverse`: the homeomorphism induced by mutually
+  inverse maps of bundles that are continuous in coordinates.
+* {forward}`TauCeti.grassmannBundle.mapHomeomorph`: the homeomorphism induced by a homeomorphism of
+  the bases covered by fibrewise linear isometries.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, Proceedings of the Centre for Mathematical
+* L. Simon, _Lectures on Geometric Measure Theory_, Proceedings of the Centre for Mathematical
   Analysis, Australian National University 3, 1983, §38.
 -/
 
@@ -87,8 +95,9 @@ variable {B B' B'' F F' F'' : Type*} {E : B → Type*} {E' : B' → Type*} {E'' 
   [∀ b, NormedAddCommGroup (E'' b)] [∀ b, InnerProductSpace ℝ (E'' b)]
   [∀ b, CompleteSpace (E'' b)] {k : ℕ}
 
-/-- The map of Grassmann bundles `(x, P) ↦ (f x, U_x P U_x⁻¹)` induced by a map `f : B → B'` of
-the bases covered by linear isometry equivalences `U_x : E_x ≃ₗᵢ[ℝ] E'_{f x}` of the fibres. -/
+/-- The map of Grassmann bundles $`(x, P) \mapsto (f x, U_x P U_x^{-1})` induced by a map
+$`f : B \to B'` of the bases covered by linear isometry equivalences $`U_x` from $`E_x` to
+$`E'_{f(x)}` of the fibres. -/
 def map (f : B → B') (U : ∀ x, E x ≃ₗᵢ[ℝ] E' (f x)) (p : grassmannBundle F E k) :
     grassmannBundle F' E' k :=
   ⟨⟨f p.val.proj, (U p.val.proj).conjStarAlgEquiv p.val.snd⟩,
@@ -103,7 +112,7 @@ theorem coe_map_apply (p : grassmannBundle F E k) :
       ⟨f p.val.proj, (U p.val.proj).conjStarAlgEquiv p.val.snd⟩ :=
   (rfl)
 
-/-- The induced map covers `f`. -/
+/-- The induced map covers {lean}`f`. -/
 @[simp]
 theorem proj_map (p : grassmannBundle F E k) :
     proj (map f U p : grassmannBundle F' E' k) = f (proj p) := by
@@ -116,7 +125,7 @@ theorem map_id :
       grassmannBundle F E k → grassmannBundle F E k) = id :=
   funext fun _ ↦ rfl
 
-/-- **Functoriality.** The map induced by a composite is the composite of the induced maps. -/
+/-- *Functoriality.* The map induced by a composite is the composite of the induced maps. -/
 theorem map_comp (g : B' → B'') (U' : ∀ y, E' y ≃ₗᵢ[ℝ] E'' (g y)) :
     (map (g ∘ f) (fun x ↦ (U x).trans (U' (f x))) :
       grassmannBundle F E k → grassmannBundle F'' E'' k) =
@@ -124,8 +133,8 @@ theorem map_comp (g : B' → B'') (U' : ∀ y, E' y ≃ₗᵢ[ℝ] E'' (g y)) :
   funext fun _ ↦ rfl
 
 variable {f U} in
-/-- **Congruence.** The induced map depends only on the values of `f` and of the fibre maps `U_x`,
-compared as maps into the total space of `E'`. -/
+/-- *Congruence.* The induced map depends only on the values of {lean}`f` and of the fibre maps
+$`U_x`, compared as maps into the total space of {lean}`E'`. -/
 theorem map_congr {f' : B → B'} {U' : ∀ x, E x ≃ₗᵢ[ℝ] E' (f' x)}
     (h : ∀ x v, (⟨f x, U x v⟩ : TotalSpace F' E') = ⟨f' x, U' x v⟩) :
     (map f U : grassmannBundle F E k → grassmannBundle F' E' k) = map f' U' := by
@@ -140,15 +149,15 @@ theorem map_congr {f' : B → B'} {U' : ∀ x, E x ≃ₗᵢ[ℝ] E' (f' x)}
   rfl
 
 variable {f U} in
-/-- The map induced by `(g, V)` is a left inverse of the map induced by `(f, U)` when `(g, V)`
-undoes `(f, U)` on the total space of `E`. -/
+/-- The map induced by $`(g, V)` is a left inverse of the map induced by $`(f, U)` when $`(g, V)`
+undoes $`(f, U)` on the total space of {lean}`E`. -/
 theorem map_comp_map_eq_id {g : B' → B} {V : ∀ y, E' y ≃ₗᵢ[ℝ] E (g y)}
     (h : ∀ x v, (⟨g (f x), V (f x) (U x v)⟩ : TotalSpace F E) = ⟨x, v⟩) :
     (map g V : grassmannBundle F' E' k → grassmannBundle F E k) ∘ map f U = id := by
   rw [← map_comp, ← map_id]
   exact map_congr h
 
-/-- The induced map is injective when `f` is. -/
+/-- The induced map is injective when {lean}`f` is. -/
 theorem map_injective (hf : Function.Injective f) :
     Function.Injective (map f U : grassmannBundle F E k → grassmannBundle F' E' k) := by
   rintro ⟨⟨x, P⟩, hP⟩ ⟨⟨y, Q⟩, hQ⟩ h
@@ -160,7 +169,7 @@ theorem map_injective (hf : Function.Injective f) :
   exact Subtype.ext (TotalSpace.ext rfl
     (heq_of_eq ((U x).conjStarAlgEquiv.injective (eq_of_heq (TotalSpace.mk.inj h').2))))
 
-/-- The image of the induced map is the part of `G_k(E')` over the image of `f`. -/
+/-- The image of the induced map is the part of $`G_k(E')` over the image of {lean}`f`. -/
 theorem range_map :
     range (map f U : grassmannBundle F E k → grassmannBundle F' E' k) = proj ⁻¹' range f := by
   refine Subset.antisymm (range_subset_iff.2 fun p ↦ ?_) ?_
@@ -175,7 +184,7 @@ theorem range_map :
   rw [coe_map_apply]
   exact TotalSpace.ext rfl (heq_of_eq ((U x).conjStarAlgEquiv.apply_symm_apply Q))
 
-/-- The induced map is surjective when `f` is. -/
+/-- The induced map is surjective when {lean}`f` is. -/
 theorem map_surjective (hf : Function.Surjective f) :
     Function.Surjective (map f U : grassmannBundle F E k → grassmannBundle F' E' k) := by
   rw [← range_eq_univ, range_map, hf.range_eq, preimage_univ]
@@ -193,8 +202,8 @@ variable {B B' F F' : Type*} {E : B → Type*} {E' : B' → Type*}
   [FiberBundle F E] [VectorBundle ℝ F E] [FiberBundle F' E'] [VectorBundle ℝ F' E'] {k : ℕ}
   {f : B → B'} {U : ∀ x, E x ≃ₗᵢ[ℝ] E' (f x)}
 
-/-- Over a point `b`, the induced map is the homeomorphism of Grassmannians given by conjugation
-by `U_b`. -/
+/-- Over a point {lean}`b`, the induced map is the homeomorphism of Grassmannians given by
+conjugation by $`U_b`. -/
 @[simp]
 theorem map_fiberIncl (b : B) (P : Euclidean.grassmannian ℝ (E b) k) :
     map f U (fiberIncl F E k b P) = fiberIncl F' E' k (f b) ((U b).grassmannianCongr k P) :=
@@ -202,8 +211,8 @@ theorem map_fiberIncl (b : B) (P : Euclidean.grassmannian ℝ (E b) k) :
     rw [coe_map_apply, coe_fiberIncl_apply, coe_fiberIncl_apply,
       LinearIsometryEquiv.coe_grassmannianCongr_apply])
 
-/-- **The induced map of Grassmann bundles is continuous** when `f` is continuous and the fibre
-maps `U_x` are continuous in the coordinates of the bundles near each point. -/
+/-- *The induced map of Grassmann bundles is continuous* when {lean}`f` is continuous and the fibre
+maps $`U_x` are continuous in the coordinates of the bundles near each point. -/
 theorem continuous_map (hf : Continuous f)
     (hU : ∀ x₀, ContinuousAt (fun x ↦ inCoordinates F E F' E' x₀ x (f x₀) (f x)
       ((U x).toContinuousLinearEquiv : E x →L[ℝ] E' (f x))) x₀) :
@@ -242,11 +251,12 @@ theorem continuous_map (hf : Continuous f)
   dsimp only
   rw [LinearIsometryEquiv.conjStarAlgEquiv_apply]
 
-/-- **The induced map of Grassmann bundles is an open embedding** when it is continuous, `f` is an
-open embedding, `B'` is Hausdorff and `E` has finite rank and continuous fibre norm. Corestricted
-to the open set `π⁻¹(range f)` it is a continuous bijection whose composite with the projection
-to `range f` is the proper projection of `G_k(E)` followed by the homeomorphism `B ≃ₜ range f`,
-so it is proper, hence closed, hence a homeomorphism onto `π⁻¹(range f)`. -/
+/-- *The induced map of Grassmann bundles is an open embedding* when it is continuous, {lean}`f` is
+an open embedding, {lean}`B'` is Hausdorff and {lean}`E` has finite rank and continuous fibre norm.
+Corestricted to the open set $`\pi^{-1}(\operatorname{range} f)` it is a continuous bijection whose
+composite with the projection to {lean}`range f` is the proper projection of $`G_k(E)` followed by
+the homeomorphism {lean}`B ≃ₜ range f`, so it is proper, hence closed, hence a homeomorphism onto
+$`\pi^{-1}(\operatorname{range} f)`. -/
 theorem isOpenEmbedding_map [T2Space B'] [FiniteDimensional ℝ F] [ContinuousFiberNorm F E]
     (hf : IsOpenEmbedding f)
     (hc : Continuous (map f U : grassmannBundle F E k → grassmannBundle F' E' k)) :
@@ -273,9 +283,9 @@ theorem isOpenEmbedding_map [T2Space B'] [FiniteDimensional ℝ F] [ContinuousFi
     ((Equiv.ofBijective c hbij).toHomeomorphOfContinuousClosed hcc hp.isClosedMap).isOpenEmbedding
 
 variable (k) in
-/-- **The homeomorphism of Grassmann bundles induced by a homeomorphism of the bases** covered by
+/-- *The homeomorphism of Grassmann bundles induced by a homeomorphism of the bases* covered by
 linear isometry equivalences of the fibres that are continuous in coordinates:
-`(x, P) ↦ (f x, U_x P U_x⁻¹)`. -/
+$`(x, P) \mapsto (f x, U_x P U_x^{-1})`. -/
 def mapHomeomorph [T2Space B'] [FiniteDimensional ℝ F] [ContinuousFiberNorm F E] (f : B ≃ₜ B')
     (U : ∀ x, E x ≃ₗᵢ[ℝ] E' (f x))
     (hU : ∀ x₀, ContinuousAt (fun x ↦ inCoordinates F E F' E' x₀ x (f x₀) (f x)
@@ -293,11 +303,12 @@ theorem coe_mapHomeomorph [T2Space B'] [FiniteDimensional ℝ F] [ContinuousFibe
   (rfl)
 
 variable (k) in
-/-- **The homeomorphism of Grassmann bundles induced by mutually inverse maps** `(f, U)` and
-`(g, V)` of bundles, covered by linear isometry equivalences of the fibres, when `f`, `g` are
-continuous and `U`, `V` are continuous in coordinates: `(x, P) ↦ (f x, U_x P U_x⁻¹)`, with inverse
-induced by `(g, V)`. Unlike `TauCeti.grassmannBundle.mapHomeomorph`, this needs no separation,
-finite rank or fibre-norm assumptions. -/
+/-- *The homeomorphism of Grassmann bundles induced by mutually inverse maps* $`(f, U)` and
+$`(g, V)` of bundles, covered by linear isometry equivalences of the fibres, when {lean}`f`,
+{lean}`g` are continuous and {lean}`U`, {lean}`V` are continuous in coordinates:
+$`(x, P) \mapsto (f x, U_x P U_x^{-1})`, with inverse induced by $`(g, V)`. Unlike
+{name}`TauCeti.grassmannBundle.mapHomeomorph`, this needs no separation, finite rank or fibre-norm
+assumptions. -/
 def mapHomeomorphOfInverse (f : B → B') (U : ∀ x, E x ≃ₗᵢ[ℝ] E' (f x)) (g : B' → B)
     (V : ∀ y, E' y ≃ₗᵢ[ℝ] E (g y))
     (hgf : ∀ x v, (⟨g (f x), V (f x) (U x v)⟩ : TotalSpace F E) = ⟨x, v⟩)

@@ -9,25 +9,29 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.UnitInterval
 public import TauCeti.Geometry.Sphere.Circle
 public import TauCeti.Topology.Homotopy.Cube.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard parametrization of the circle
 
-The loop `t ↦ (cos 2πt, sin 2πt)` parametrizes the unit circle `S¹ ⊆ ℝ²` once, counterclockwise,
-starting at `(1, 0)`. As a map from the interval `I¹`, it collapses the boundary of the interval to
-the point `(1, 0)` and is injective elsewhere, so it is a quotient map of `I¹` onto `S¹`.
+The loop $`t \mapsto (\cos 2\pi t, \sin 2\pi t)` parametrizes the unit circle
+$`S^1 \subseteq \mathbb{R}^2` once, counterclockwise, starting at $`(1, 0)`. As a map from the
+interval $`I^1`, it collapses the boundary of the interval to the point $`(1, 0)` and is injective
+elsewhere, so it is a quotient map of $`I^1` onto $`S^1`.
 
 ## Main declarations
 
-* `TauCeti.circleLoop`: the standard loop `I¹ → S¹`.
-* `TauCeti.circleLoop_eq_east_iff`, `TauCeti.circleLoop_surjective` and
-  `TauCeti.eq_or_of_circleLoop_eq`: it collapses exactly the boundary to `(1, 0)`, is surjective,
-  and is injective elsewhere.
-* `TauCeti.circleGenLoop`: the standard loop as a generalized loop at `(1, 0)`.
-* `TauCeti.sphereHomeomorphCircle_circleLoop`: identified with the complex unit circle, it is
-  `t ↦ exp(2πit)`.
-* `TauCeti.diskBoundaryTwoLoop`: the same counterclockwise parametrization as a loop of the
-  boundary circle `∂D²`, based at `(1, 0)`.
+* {forward}`TauCeti.circleLoop`: the standard loop $`I^1 \to S^1`.
+* {forward}`TauCeti.circleLoop_eq_east_iff`, {forward}`TauCeti.circleLoop_surjective` and
+  {forward}`TauCeti.eq_or_of_circleLoop_eq`: it collapses exactly the boundary to $`(1, 0)`, is
+  surjective, and is injective elsewhere.
+* {forward}`TauCeti.circleGenLoop`: the standard loop as a generalized loop at $`(1, 0)`.
+* {forward}`TauCeti.sphereHomeomorphCircle_circleLoop`: identified with the complex unit circle, it
+  is $`t \mapsto \exp(2\pi i t)`.
+* {forward}`TauCeti.diskBoundaryTwoLoop`: the same counterclockwise parametrization as a loop of the
+  boundary circle $`\partial D^2`, based at $`(1, 0)`.
 -/
 
 public section
@@ -39,7 +43,7 @@ open scoped unitInterval Topology.Homotopy
 
 namespace TauCeti
 
-/-- The standard loop `I¹ → S¹`, `t ↦ (cos 2πt, sin 2πt)`. -/
+/-- The standard loop $`I^1 \to S^1`, $`t \mapsto (\cos 2\pi t, \sin 2\pi t)`. -/
 def circleLoop : C(Fin 1 → I, Sphere1) where
   toFun t :=
     ⟨!₂[cos (2 * π * t 0), sin (2 * π * t 0)], by
@@ -56,7 +60,7 @@ def circleLoop : C(Fin 1 → I, Sphere1) where
     · simp only [Fin.mk_one]
       fun_prop
 
-/-- The first coordinate of the standard loop at `t` is `cos 2πt`. -/
+/-- The first coordinate of the standard loop at {lean}`t` is $`\cos 2\pi t`. -/
 @[simp]
 theorem circleLoop_apply_zero (t : Fin 1 → I) :
     (circleLoop t : EuclideanSpace ℝ (Fin 2)) 0 = cos (2 * π * t 0) := by
@@ -64,7 +68,7 @@ theorem circleLoop_apply_zero (t : Fin 1 → I) :
   -- unfolding the bundled map leaves exactly this coordinate formula
   rfl
 
-/-- The second coordinate of the standard loop at `t` is `sin 2πt`. -/
+/-- The second coordinate of the standard loop at {lean}`t` is $`\sin 2\pi t`. -/
 @[simp]
 theorem circleLoop_apply_one (t : Fin 1 → I) :
     (circleLoop t : EuclideanSpace ℝ (Fin 2)) 1 = sin (2 * π * t 0) := by
@@ -72,7 +76,7 @@ theorem circleLoop_apply_one (t : Fin 1 → I) :
   -- unfolding the bundled map leaves exactly this coordinate formula
   rfl
 
-/-- The standard loop sends a point of the interval to `(1, 0)` exactly when it is an end point. -/
+/-- The standard loop sends a point of the interval to $`(1, 0)` exactly when it is an end point. -/
 @[simp]
 theorem circleLoop_eq_east_iff (t : Fin 1 → I) :
     circleLoop t = Sphere1.east ↔ t ∈ Cube.boundary (Fin 1) := by
@@ -91,7 +95,8 @@ theorem circleLoop_eq_east_iff (t : Fin 1 → I) :
       ext i
       fin_cases i <;> simp [circleLoop_apply_zero, circleLoop_apply_one, Sphere1.coe_east, h]
 
-/-- The standard loop `t ↦ (cos 2πt, sin 2πt)` as a generalized loop `I¹ → S¹` at `(1, 0)`. -/
+/-- The standard loop $`t \mapsto (\cos 2\pi t, \sin 2\pi t)` as a generalized loop $`I^1 \to S^1`
+at $`(1, 0)`. -/
 def circleGenLoop : Ω^ (Fin 1) Sphere1 Sphere1.east :=
   ⟨circleLoop, fun t ht => (circleLoop_eq_east_iff t).2 ht⟩
 
@@ -128,8 +133,8 @@ theorem circleLoop_surjective : Function.Surjective circleLoop := by
   · simp only [Fin.zero_eta, circleLoop_apply_zero, hc]
   · simp only [Fin.mk_one, circleLoop_apply_one, hs]
 
-/-- Under the identification of `S¹ ⊆ ℝ²` with the complex unit circle, the standard loop is
-`t ↦ exp(2πit)`. -/
+/-- Under the identification of $`S^1 \subseteq \mathbb{R}^2` with the complex unit circle, the
+standard loop is $`t \mapsto \exp(2\pi i t)`. -/
 @[simp]
 theorem sphereHomeomorphCircle_circleLoop (t : Fin 1 → I) :
     EuclideanSpace.sphereHomeomorphCircle (circleLoop t) = Circle.exp (2 * π * t 0) := by
@@ -139,18 +144,18 @@ theorem sphereHomeomorphCircle_circleLoop (t : Fin 1 → I) :
   ext j
   fin_cases j <;> simp
 
-/-! ### The counterclockwise loop of `∂D²` -/
+/-! ### The counterclockwise loop of $`\partial D^2` -/
 
-/-- The point `(1, 0)` of the boundary circle `∂D²`. -/
+/-- The point $`(1, 0)` of the boundary circle $`\partial D^2`. -/
 def diskBoundaryTwoBase : TopCat.diskBoundary.{0} 2 :=
   ⟨EuclideanSpace.sphereHomeomorphCircle.symm 1⟩
 
-/-- The point `TauCeti.diskBoundaryTwoBase` is the point `1` of `Circle`. -/
+/-- The point {name}`TauCeti.diskBoundaryTwoBase` is the point $`1` of {name}`Circle`. -/
 theorem diskBoundaryTwoBase_down :
     diskBoundaryTwoBase.down = EuclideanSpace.sphereHomeomorphCircle.symm 1 :=
   (rfl)
 
-/-- The first coordinate of `TauCeti.diskBoundaryTwoBase` is `1`. -/
+/-- The first coordinate of {name}`TauCeti.diskBoundaryTwoBase` is $`1`. -/
 @[simp]
 theorem diskBoundaryTwoBase_apply_zero :
     (diskBoundaryTwoBase.down : EuclideanSpace ℝ (Fin 2)) 0 = 1 := by
@@ -158,7 +163,7 @@ theorem diskBoundaryTwoBase_apply_zero :
     Circle.coe_one, Complex.orthonormalBasisOneI_repr_apply]
   exact Complex.one_re
 
-/-- The second coordinate of `TauCeti.diskBoundaryTwoBase` is `0`. -/
+/-- The second coordinate of {name}`TauCeti.diskBoundaryTwoBase` is $`0`. -/
 @[simp]
 theorem diskBoundaryTwoBase_apply_one :
     (diskBoundaryTwoBase.down : EuclideanSpace ℝ (Fin 2)) 1 = 0 := by
@@ -166,9 +171,9 @@ theorem diskBoundaryTwoBase_apply_one :
     Circle.coe_one, Complex.orthonormalBasisOneI_repr_apply]
   exact Complex.one_im
 
-/-- The counterclockwise loop `t ↦ (cos 2πt, sin 2πt)` of the boundary circle `∂D²`, based at
-`(1, 0)`: the loop `t ↦ exp(2πit)` of `Circle` carried to `∂D²` by
-`TauCeti.EuclideanSpace.sphereHomeomorphCircle`. -/
+/-- The counterclockwise loop $`t \mapsto (\cos 2\pi t, \sin 2\pi t)` of the boundary circle
+$`\partial D^2`, based at $`(1, 0)`: the loop $`t \mapsto \exp(2\pi i t)` of {name}`Circle` carried
+to $`\partial D^2` by {name}`TauCeti.EuclideanSpace.sphereHomeomorphCircle`. -/
 def diskBoundaryTwoLoop : Path diskBoundaryTwoBase diskBoundaryTwoBase where
   toFun t := ⟨EuclideanSpace.sphereHomeomorphCircle.symm (Circle.exp (2 * π * t))⟩
   continuous_toFun := continuous_uliftUp.comp
@@ -180,14 +185,15 @@ def diskBoundaryTwoLoop : Path diskBoundaryTwoBase diskBoundaryTwoBase where
     rw [Set.Icc.coe_one, mul_one, Circle.exp_two_pi]
     rfl
 
-/-- The loop `TauCeti.diskBoundaryTwoLoop` at time `t` is the point of `∂D²` corresponding to
-`exp(2πit)`. -/
+/-- The loop {name}`TauCeti.diskBoundaryTwoLoop` at time {lean}`t` is the point of $`\partial D^2`
+corresponding to $`\exp(2\pi i t)`. -/
 theorem diskBoundaryTwoLoop_down_apply (t : I) :
     (diskBoundaryTwoLoop t).down =
       EuclideanSpace.sphereHomeomorphCircle.symm (Circle.exp (2 * π * t)) :=
   (rfl)
 
-/-- The first coordinate of `TauCeti.diskBoundaryTwoLoop` at time `t` is `cos 2πt`. -/
+/-- The first coordinate of {name}`TauCeti.diskBoundaryTwoLoop` at time {lean}`t` is $`\cos 2\pi t`.
+-/
 @[simp]
 theorem diskBoundaryTwoLoop_apply_zero (t : I) :
     ((diskBoundaryTwoLoop t).down : EuclideanSpace ℝ (Fin 2)) 0 = cos (2 * π * t) := by
@@ -195,7 +201,8 @@ theorem diskBoundaryTwoLoop_apply_zero (t : I) :
     Circle.coe_exp, Complex.orthonormalBasisOneI_repr_apply]
   exact Complex.exp_ofReal_mul_I_re _
 
-/-- The second coordinate of `TauCeti.diskBoundaryTwoLoop` at time `t` is `sin 2πt`. -/
+/-- The second coordinate of {name}`TauCeti.diskBoundaryTwoLoop` at time {lean}`t` is
+$`\sin 2\pi t`. -/
 @[simp]
 theorem diskBoundaryTwoLoop_apply_one (t : I) :
     ((diskBoundaryTwoLoop t).down : EuclideanSpace ℝ (Fin 2)) 1 = sin (2 * π * t) := by

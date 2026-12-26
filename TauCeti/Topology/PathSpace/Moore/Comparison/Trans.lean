@@ -15,26 +15,30 @@ set_option doc.verso true
 
 The comparison {name}`Path.toMoorePath` of
 {module}`TauCeti.Topology.PathSpace.Moore.Comparison.Basic` does not take the concatenation
-`p.trans q` of two paths on the unit interval to the concatenation of their Moore paths: the first
-runs through both paths at double speed in length one, the second runs through them at unit speed in
-length two. The two differ by a reparametrization, and this file records that they are homotopic
-through a homotopy that is continuous in the pair of paths and preserves the end points:
-`p.toMoorePath.trans q.toMoorePath` is `(p.trans q).toMoorePath.rescale 2`
+$`\operatorname{trans}(p, q)` of two paths on the unit interval to the concatenation of their Moore
+paths: the first runs through both paths at double speed in length one, the second runs through them
+at unit speed in length two. The two differ by a reparametrization, and this file records that they
+are homotopic through a homotopy that is continuous in the pair of paths and preserves the end
+points: {name}`TauCeti.MoorePath.trans` of {name}`Path.toMoorePath` of $`p` and of $`q` is
+$`\operatorname{rescale}(\operatorname{toMoorePath}(\operatorname{trans}(p, q)), 2)`
 ({forward}`Path.transMoorePath_eq_rescale`), and
 {name (full := TauCeti.MoorePath.rescale)}`MoorePath.rescale` from length $`1` to length $`2` is the
 homotopy ({forward}`Path.transMoorePathHomotopy`). This is the compatibility of the comparison with
 the concatenation actions of the loop spaces on the path spaces.
 
 For two composable Moore paths $`\gamma` and $`\delta` the comparison goes the other way: the
-concatenation on the unit interval of `γ.toPath` and `δ.toPath` is homotopic to the unit-interval
-path of `γ.trans δ`, continuously in the pair and through paths from `γ.source` to `δ.target`
-({forward}`TauCeti.MoorePath.toUnitPathTransHomotopy`), by reading `γ.trans δ` along a family
-{forward}`TauCeti.MoorePath.concatTime` of reparametrizations of the unit interval fixing both ends.
+concatenation on the unit interval of $`\operatorname{toPath}(\gamma)` and
+$`\operatorname{toPath}(\delta)` is homotopic to the unit-interval path of
+$`\operatorname{trans}(\gamma, \delta)`, continuously in the pair and through paths from
+$`\operatorname{source}(\gamma)` to $`\operatorname{target}(\delta)`
+({forward}`TauCeti.MoorePath.toUnitPathTransHomotopy`), by reading
+$`\operatorname{trans}(\gamma, \delta)` along a family {forward}`TauCeti.MoorePath.concatTime` of
+reparametrizations of the unit interval fixing both ends.
 
-For loops, this says that `Path.toMooreLoop : Path x x → MooreLoopSpace X x` is a monoid
-homomorphism up to homotopy ({forward}`Path.transMooreLoopHomotopy`), and, through the homotopy
-equivalence, so is {name (full := TauCeti.MooreLoopSpace.toPath)}`MooreLoopSpace.toPath` in the
-other direction
+For loops, this says that {name}`Path.toMooreLoop`, from {name}`Path` $`x` $`x` to
+{name}`TauCeti.MooreLoopSpace` $`X` $`x`, is a monoid homomorphism up to homotopy
+({forward}`Path.transMooreLoopHomotopy`), and, through the homotopy equivalence, so is
+{name (full := TauCeti.MooreLoopSpace.toPath)}`MooreLoopSpace.toPath` in the other direction
 ({forward (full := TauCeti.MooreLoopSpace.mulToPathHomotopy)}`MooreLoopSpace.mulToPathHomotopy`):
 the homotopy equivalence
 {name (full := TauCeti.MooreLoopSpace.homotopyEquivPath)}`MooreLoopSpace.homotopyEquivPath` is
@@ -42,17 +46,21 @@ multiplicative up to homotopy in both directions.
 
 ## Main results
 
-* {forward}`Path.transMoorePath_eq_rescale`: `p.toMoorePath.trans q.toMoorePath` is
-  `(p.trans q).toMoorePath` reparametrized to length two.
+* {forward}`Path.transMoorePath_eq_rescale`: {name}`TauCeti.MoorePath.trans` of
+  {name}`Path.toMoorePath` of $`p` and of $`q` is {name}`Path.toMoorePath` of {name}`Path.trans` of
+  $`p` and $`q` reparametrized to length two.
 * {forward}`Path.toUnitPath_trans_toMoorePath`: on the unit interval,
-  `p.toMoorePath.trans q.toMoorePath` is `p.trans q`.
-* {forward}`Path.transMoorePathHomotopy`: the homotopy from `(p.trans q).toMoorePath` to
-  `p.toMoorePath.trans q.toMoorePath`, continuous in $`(p, q)`, through paths from $`x` to $`z`
+  {name}`TauCeti.MoorePath.trans` of {name}`Path.toMoorePath` of $`p` and of $`q` is
+  {name}`Path.trans` of $`p` and $`q`.
+* {forward}`Path.transMoorePathHomotopy`: the homotopy from {name}`Path.toMoorePath` of
+  {name}`Path.trans` of $`p` and $`q` to {name}`TauCeti.MoorePath.trans` of {name}`Path.toMoorePath`
+  of $`p` and of $`q`, continuous in $`(p, q)`, through paths from $`x` to $`z`
   ({forward (full := Path.transMoorePathHomotopy_source)}`transMoorePathHomotopy_source`,
   {forward (full := Path.transMoorePathHomotopy_target)}`transMoorePathHomotopy_target`).
 * {forward}`TauCeti.MoorePath.toUnitPathTransHomotopy`: the homotopy from the concatenation on the
-  unit interval of `γ.toPath` and `δ.toPath` to `(γ.trans δ).toUnitPath`, continuous in the
-  composable pair $`(\gamma, \delta)`.
+  unit interval of $`\operatorname{toPath}(\gamma)` and $`\operatorname{toPath}(\delta)` to
+  $`\operatorname{toUnitPath}(\operatorname{trans}(\gamma, \delta))`, continuous in the composable
+  pair $`(\gamma, \delta)`.
 * {forward}`Path.transMooreLoopHomotopy`: {name}`Path.toMooreLoop` is multiplicative up to homotopy.
 * {forward}`Path.homotopic_mooreLoopTrans_comp_prodMap`: the same for families of loops.
 * {forward}`TauCeti.MooreLoopSpace.mulToPathHomotopy`:
@@ -140,10 +148,11 @@ theorem transMoorePath_apply (pq : Path x y × Path y z) :
     transMoorePath x y z pq = pq.1.toMoorePath.trans pq.2.toMoorePath (by simp) :=
   (rfl)
 
-/-- *The comparison with the unit interval is compatible with concatenation up to homotopy*:
-the homotopy from `(p.trans q).toMoorePath` to `p.toMoorePath.trans q.toMoorePath`, continuous in
-the pair $`(p, q)`, which reparametrizes the Moore path of `p.trans q` from length $`1` to length
-$`2`. -/
+/-- *The comparison with the unit interval is compatible with concatenation up to homotopy*: the
+homotopy from {name}`Path.toMoorePath` of {name}`Path.trans` of $`p` and $`q` to
+{name}`TauCeti.MoorePath.trans` of {name}`Path.toMoorePath` of $`p` and of $`q`, continuous in the
+pair $`(p, q)`, which reparametrizes the Moore path of $`\operatorname{trans}(p, q)` from length
+$`1` to length $`2`. -/
 def transMoorePathHomotopy (x y z : X) :
     ContinuousMap.Homotopy (moorePathTrans x y z) (transMoorePath x y z) where
   toFun p := (p.2.1.trans p.2.2).toMoorePath.rescale (1 + toNNReal p.1)
@@ -207,7 +216,8 @@ theorem mulMooreLoop_apply (pq : Path x x × Path x x) :
   (rfl)
 
 /-- *{name}`Path.toMooreLoop` is multiplicative up to homotopy*: the homotopy from
-`(p.trans q).toMooreLoop` to `p.toMooreLoop * q.toMooreLoop`, continuous in $`(p, q)`. -/
+{name}`Path.toMooreLoop` of {name}`Path.trans` of $`p` and $`q` to
+$`\operatorname{toMooreLoop}(p) * \operatorname{toMooreLoop}(q)`, continuous in $`(p, q)`. -/
 def transMooreLoopHomotopy (x : X) :
     ContinuousMap.Homotopy (mooreLoopTrans x) (mulMooreLoop x) where
   toFun p := ⟨transMoorePathHomotopy x x x p, transMoorePathHomotopy_source _ _,
@@ -227,8 +237,9 @@ theorem toMoorePath_transMooreLoopHomotopy (s : I) (pq : Path x x × Path x x) :
     (transMooreLoopHomotopy x (s, pq)).toMoorePath = transMoorePathHomotopy x x x (s, pq) :=
   (rfl)
 
-/-- For families of loops {lean}`f` and {lean}`g`, the Moore loops `(a, b) ↦ (f a).trans (g b)` are
-homotopic to the products `(a, b) ↦ f a * g b` of Moore loops. -/
+/-- For families of loops {lean}`f` and {lean}`g`, the Moore loops
+{lean}`fun ((a, b) : A × B) => (f a).trans (g b)` are homotopic to the products
+$`(a, b) \mapsto f(a) * g(b)` of Moore loops. -/
 theorem homotopic_mooreLoopTrans_comp_prodMap {A B : Type*} [TopologicalSpace A]
     [TopologicalSpace B] (f : C(A, Path x x)) (g : C(B, Path x x)) :
     ((mooreLoopTrans x).comp (f.prodMap g)).Homotopic ((mulMooreLoop x).comp (f.prodMap g)) :=
@@ -245,10 +256,10 @@ variable {X : Type*} [TopologicalSpace X]
 /-! ### Two composable Moore paths read on the unit interval -/
 
 /-- The time at which {forward}`MoorePath.toUnitPathTransHomotopy` at stage {lean}`τ` reads the
-concatenation `γ.trans δ` at $`s \in [0, 1]`, for $`\gamma` of length {lean}`L` and $`\delta` of
-length {lean}`M`. At $`\tau = 0` it runs through $`\gamma` on $`[0, 1/2]` and through $`\delta` on
-$`[1/2, 1]`, as the concatenation of paths on the unit interval does; at $`\tau = 1` it runs through
-`γ.trans δ` at constant speed. -/
+concatenation $`\operatorname{trans}(\gamma, \delta)` at $`s \in [0, 1]`, for $`\gamma` of length
+{lean}`L` and $`\delta` of length {lean}`M`. At $`\tau = 0` it runs through $`\gamma` on $`[0, 1/2]`
+and through $`\delta` on $`[1/2, 1]`, as the concatenation of paths on the unit interval does; at
+$`\tau = 1` it runs through $`\operatorname{trans}(\gamma, \delta)` at constant speed. -/
 def concatTime (τ s : I) (L M : ℝ≥0) : ℝ≥0 :=
   toNNReal (σ τ) * (L * min (2 * toNNReal s) 1 + M * (2 * toNNReal s - 1)) +
     toNNReal τ * ((L + M) * toNNReal s)
@@ -344,10 +355,11 @@ theorem trans_apply_concatTime_zero (γ δ : MoorePath X) (h : γ.target = δ.so
 
 /-- *Concatenation on the unit interval and concatenation of Moore paths agree up to homotopy*: for
 composable Moore paths $`\gamma` and $`\delta`, the homotopy from the concatenation on the unit
-interval of `γ.toPath` and `δ.toPath` to the unit-interval path of `γ.trans δ`, continuous in the
-pair. At each stage it reads `γ.trans δ` along a reparametrization {name}`concatTime` of the unit
-interval fixing both ends, so it runs through paths from `γ.source` to `δ.target`
-({forward}`toUnitPathTransHomotopy_apply_zero_right`,
+interval of $`\operatorname{toPath}(\gamma)` and $`\operatorname{toPath}(\delta)` to the
+unit-interval path of $`\operatorname{trans}(\gamma, \delta)`, continuous in the pair. At each stage
+it reads $`\operatorname{trans}(\gamma, \delta)` along a reparametrization {name}`concatTime` of the
+unit interval fixing both ends, so it runs through paths from $`\operatorname{source}(\gamma)` to
+$`\operatorname{target}(\delta)` ({forward}`toUnitPathTransHomotopy_apply_zero_right`,
 {forward}`toUnitPathTransHomotopy_apply_one_right`). -/
 def toUnitPathTransHomotopy :
     ContinuousMap.Homotopy (transToUnitPath (X := X)) toUnitPathTrans where
@@ -373,8 +385,8 @@ def toUnitPathTransHomotopy :
     rw [ContinuousMap.coe_mk, concatTime_one_left, toUnitPathTrans_apply, toUnitPath_apply,
       length_trans]
 
-/-- The path of {name}`toUnitPathTransHomotopy` at stage {lean}`τ` reads `γ.trans δ` at
-{lean}`concatTime τ s`. -/
+/-- The path of {name}`toUnitPathTransHomotopy` at stage {lean}`τ` reads
+$`\operatorname{trans}(\gamma, \delta)` at {lean}`concatTime τ s`. -/
 @[simp]
 theorem toUnitPathTransHomotopy_apply (τ : I)
     (q : {q : MoorePath X × MoorePath X // q.1.target = q.2.source}) (s : I) :
@@ -421,7 +433,8 @@ theorem mulToPath_apply (γδ : MooreLoopSpace X x × MooreLoopSpace X x) :
   (rfl)
 
 /-- *{name}`MooreLoopSpace.toPath` is multiplicative up to homotopy*: the homotopy from
-`γ.toPath.trans δ.toPath` to `(γ * δ).toPath`, continuous in $`(\gamma, \delta)`. It is
+$`\operatorname{trans}(\operatorname{toPath}(\gamma), \operatorname{toPath}(\delta))` to
+$`\operatorname{toPath}(\gamma * \delta)`, continuous in $`(\gamma, \delta)`. It is
 {name}`MoorePath.toUnitPathTransHomotopy` on the Moore paths of the two loops. Together with
 {name}`Path.transMooreLoopHomotopy`, the homotopy equivalence {name}`homotopyEquivPath` between the
 Moore loops and Mathlib's loops is multiplicative up to homotopy in both directions. -/

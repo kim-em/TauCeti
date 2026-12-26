@@ -9,50 +9,57 @@ public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 public import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Basic
 public import TauCeti.Topology.PathSpace.Moore.From
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moore-path replacement of a Hurewicz fibration
 
-When `p : E → B` is a Hurewicz fibration, the inclusion `E → E'`, `e ↦ (e, const)`, into its
-Moore-path replacement is a **fibre homotopy equivalence** over `B`
-(`TauCeti.MooreReplacement.fiberHomotopyEquiv`), and so the fibre `F` of `p` over `b` is homotopy
-equivalent to the fibre `F'` of the replacement
-(`TauCeti.MooreReplacement.fiberHomotopyEquivFiber`).
-So a map of Hurewicz fibrations covering a map of the bases, which restricts to a homotopy
-equivalence of the fibres, induces a homotopy equivalence of the fibres of the replacements
-(`TauCeti.MooreReplacement.Fiber.squareMapHomotopyEquiv`).
-The fibre homotopy equivalence identifies each fibre of `p` with the corresponding fibre of the
-replacement, `f ↦ (f, const)`, compatibly with the projections to `B`.  The hypothesis is the
-homotopy lifting property with respect to `E'` itself, so the universe of test spaces is that of
-`E'`.
+When $`p : E \to B` is a Hurewicz fibration, the inclusion $`E \to E'`,
+$`e \mapsto (e, \operatorname{const})`, into its Moore-path replacement is a *fibre homotopy
+equivalence* over $`B` ({forward}`TauCeti.MooreReplacement.fiberHomotopyEquiv`), and so the fibre
+$`F` of $`p` over $`b` is homotopy equivalent to the fibre $`F'` of the replacement
+({forward}`TauCeti.MooreReplacement.fiberHomotopyEquivFiber`). So a map of Hurewicz fibrations
+covering a map of the bases, which restricts to a homotopy equivalence of the fibres, induces a
+homotopy equivalence of the fibres of the replacements
+({forward}`TauCeti.MooreReplacement.Fiber.squareMapHomotopyEquiv`). The fibre homotopy equivalence
+identifies each fibre of $`p` with the corresponding fibre of the replacement,
+$`f \mapsto (f, \operatorname{const})`, compatibly with the projections to $`B`. The hypothesis is
+the homotopy lifting property with respect to $`E'` itself, so the universe of test spaces is that
+of $`E'`.
 
-The endpoint evaluation `P_{A→X} X → X` of the Moore paths starting in a subset `A` is the
-Moore-path replacement of the inclusion `A → X`, up to a homeomorphism over `X`
-(`TauCeti.MooreReplacement.homeomorphPathsFrom`), so it is a Hurewicz fibration
-(`TauCeti.MoorePath.isHurewiczFibration_target`); for `A = {b}` this is the end point of the based
-path space `P_b X` (`TauCeti.MoorePathFrom.isHurewiczFibration_endpoint`).
+The endpoint evaluation $`P_{A\to X} X \to X` of the Moore paths starting in a subset $`A` is the
+Moore-path replacement of the inclusion $`A \to X`, up to a homeomorphism over $`X`
+({forward}`TauCeti.MooreReplacement.homeomorphPathsFrom`), so it is a Hurewicz fibration
+({forward}`TauCeti.MoorePath.isHurewiczFibration_target`); for $`A = \{b\}` this is the end point of
+the based path space $`P_b X` ({forward}`TauCeti.MoorePathFrom.isHurewiczFibration_endpoint`).
 
 ## Main definitions
 
-* `TauCeti.MooreReplacement.homotopyInverse`: the homotopy inverse `E' → E` over `B`, for a
-  Hurewicz fibration.
-* `TauCeti.MooreReplacement.fiberHomotopyEquiv`: the fibre homotopy equivalence `E → E'`.
-* `TauCeti.MooreReplacement.homeomorphPathsFrom`: `P_{A→X} X` as the replacement of `A → X`.
+* {forward}`TauCeti.MooreReplacement.homotopyInverse`: the homotopy inverse $`E' \to E` over $`B`,
+  for a Hurewicz fibration.
+* {forward}`TauCeti.MooreReplacement.fiberHomotopyEquiv`: the fibre homotopy equivalence
+  $`E \to E'`.
+* {forward}`TauCeti.MooreReplacement.homeomorphPathsFrom`: $`P_{A\to X} X` as the replacement of
+  $`A \to X`.
 
 ## Main results
 
-* `TauCeti.MooreReplacement.fiberHomotopyEquivFiber`: `F ≃ₕ F'` for a Hurewicz fibration.
-* `TauCeti.MooreReplacement.Fiber.squareMapHomotopyEquiv`: a map of Hurewicz fibrations that is a
-  homotopy equivalence on the fibres induces a homotopy equivalence `F'_p ≃ₕ F'_{p'}` of the fibres
-  of the replacements.
-* `TauCeti.MoorePath.isHurewiczFibration_target`: the endpoint evaluation is a Hurewicz fibration.
-* `TauCeti.MoorePathFrom.isHurewiczFibration_endpoint`: so is the end point of `P_b X`.
+* {forward}`TauCeti.MooreReplacement.fiberHomotopyEquivFiber`: $`F \simeq_h F'` for a Hurewicz
+  fibration.
+* {forward}`TauCeti.MooreReplacement.Fiber.squareMapHomotopyEquiv`: a map of Hurewicz fibrations
+  that is a homotopy equivalence on the fibres induces a homotopy equivalence
+  $`F'_p \simeq_h F'_{p'}` of the fibres of the replacements.
+* {forward}`TauCeti.MoorePath.isHurewiczFibration_target`: the endpoint evaluation is a Hurewicz
+  fibration.
+* {forward}`TauCeti.MoorePathFrom.isHurewiczFibration_endpoint`: so is the end point of $`P_b X`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1 (after Dold and Kamps).
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter I.7.
 -/
 
 public noncomputable section
@@ -68,7 +75,8 @@ variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B]
 
 namespace MooreReplacement
 
-/-- The homotopy of `B` traced by the paths of the pairs: `(s, (e, γ)) ↦ γ (s · γ.length)`. -/
+/-- The homotopy of {lean}`B` traced by the paths of the pairs:
+$`(s, (e, \gamma)) \mapsto \gamma(s \cdot \operatorname{length}(\gamma))`. -/
 def pathHomotopy (p : C(E, B)) : C(I × MooreReplacement p, B) :=
   ⟨fun y ↦ y.2.path (toNNReal y.1 * y.2.path.length),
     (continuous_path.comp continuous_snd).moorePath_eval ((toNNReal_continuous.comp
@@ -84,13 +92,14 @@ theorem pathHomotopy_zero {p : C(E, B)} (x : MooreReplacement p) :
   rw [pathHomotopy_apply, toNNReal_zero, zero_mul, ← MoorePath.source_def, source_path,
     proj_apply]
 
-/-- For a Hurewicz fibration `p`, the homotopy traced by each pair `(e, γ)` lifts from `e`. -/
+/-- For a Hurewicz fibration {lean}`p`, the homotopy traced by each pair $`(e, \gamma)` lifts from
+$`e`. -/
 theorem exists_liftedHomotopy {p : C(E, B)} (hp : IsHurewiczFibration.{max u v} p) :
     ∃ G : C(I × MooreReplacement p, E), p ∘ G = pathHomotopy p ∧ ∀ x, G (0, x) = proj p x :=
   hp.hasHomotopyLiftingProperty (MooreReplacement p) (proj p) (pathHomotopy p) pathHomotopy_zero
 
-/-- For a Hurewicz fibration `p`, a lift from `e` of the homotopy `s ↦ γ (s · γ.length)` traced by
-each pair `(e, γ)`. -/
+/-- For a Hurewicz fibration {lean}`p`, a lift from $`e` of the homotopy
+$`s \mapsto \gamma(s \cdot \operatorname{length}(\gamma))` traced by each pair $`(e, \gamma)`. -/
 def liftedHomotopy {p : C(E, B)} (hp : IsHurewiczFibration.{max u v} p) :
     C(I × MooreReplacement p, E) :=
   (exists_liftedHomotopy hp).choose
@@ -104,8 +113,8 @@ theorem liftedHomotopy_zero {p : C(E, B)} (hp : IsHurewiczFibration.{max u v} p)
   ((exists_liftedHomotopy hp).choose_spec.2 x).trans
     (proj_apply x)
 
-/-- For a Hurewicz fibration `p`, the inverse `E' → E` over `B` of the inclusion: the end of the
-lift of the path of each pair. -/
+/-- For a Hurewicz fibration {lean}`p`, the inverse $`E' \to E` over {lean}`B` of the inclusion: the
+end of the lift of the path of each pair. -/
 def homotopyInverse {p : C(E, B)} (hp : IsHurewiczFibration.{max u v} p) :
     C(MooreReplacement p, E) :=
   (liftedHomotopy hp).comp ⟨fun x ↦ (1, x), by fun_prop⟩
@@ -125,8 +134,8 @@ theorem source_drop_pathHomotopy {p : C(E, B)} (hp : IsHurewiczFibration.{max u 
     (y.2.path.drop (toNNReal y.1 * y.2.path.length)).source = p (liftedHomotopy hp y) := by
   rw [MoorePath.source_drop, apply_liftedHomotopy, pathHomotopy_apply]
 
-/-- The vertical homotopy on `E` from the identity to `homotopyInverse ∘ incl`:
-`(s, e) ↦ G (s, (e, const))`. -/
+/-- The vertical homotopy on {lean}`E` from the identity to
+{lean}`(homotopyInverse hp).comp (incl p)`: $`(s, e) \mapsto G(s, (e, \operatorname{const}))`. -/
 def leftHomotopy {p : C(E, B)} (hp : IsHurewiczFibration.{max u v} p) :
     HomotopyWith (.id E) ((homotopyInverse hp).comp (incl p)) fun f ↦ p.comp f = p where
   toFun y := liftedHomotopy hp (y.1, incl p y.2)
@@ -137,8 +146,9 @@ def leftHomotopy {p : C(E, B)} (hp : IsHurewiczFibration.{max u v} p) :
   prop' s := ContinuousMap.ext fun e ↦ by
     simp [apply_liftedHomotopy, pathHomotopy_apply]
 
-/-- The vertical homotopy on `E'` from the identity to `incl ∘ homotopyInverse`:
-`(s, (e, γ)) ↦ (G (s, (e, γ)), γ|[s · γ.length, γ.length])`. -/
+/-- The vertical homotopy on $`E'` from the identity to {lean}`(incl p).comp (homotopyInverse hp)`:
+$`(s, (e, \gamma)) \mapsto (G(s, (e, \gamma)), \gamma|_{[s \cdot \operatorname{length}(\gamma), \operatorname{length}(\gamma)]})`.
+-/
 def rightHomotopy {p : C(E, B)} (hp : IsHurewiczFibration.{max u v} p) :
     HomotopyWith (.id (MooreReplacement p)) ((incl p).comp (homotopyInverse hp))
       fun f ↦ (endpoint p).comp f = endpoint p where
@@ -152,8 +162,8 @@ def rightHomotopy {p : C(E, B)} (hp : IsHurewiczFibration.{max u v} p) :
   map_one_left x := ext (by simp [homotopyInverse_apply]) (by simp)
   prop' s := ContinuousMap.ext fun x ↦ by simp
 
-/-- **The inclusion of a Hurewicz fibration into its Moore-path replacement is a fibre homotopy
-equivalence** over `B`, with inverse `homotopyInverse`. -/
+/-- *The inclusion of a Hurewicz fibration into its Moore-path replacement is a fibre homotopy
+equivalence* over {lean}`B`, with inverse {name}`homotopyInverse`. -/
 def fiberHomotopyEquiv {p : C(E, B)} (hp : IsHurewiczFibration.{max u v} p) :
     FiberHomotopyEquiv p (endpoint p) where
   toFun := incl p
@@ -173,8 +183,8 @@ theorem fiberHomotopyEquiv_invFun {p : C(E, B)} (hp : IsHurewiczFibration.{max u
     (fiberHomotopyEquiv hp).invFun = homotopyInverse hp :=
   (rfl)
 
-/-- For a Hurewicz fibration, the fibre over `b` is homotopy equivalent to the fibre `F'` of the
-Moore-path replacement, by `f ↦ (f, const)`. -/
+/-- For a Hurewicz fibration, the fibre over {lean}`b` is homotopy equivalent to the fibre $`F'` of
+the Moore-path replacement, by $`f \mapsto (f, \operatorname{const})`. -/
 def fiberHomotopyEquivFiber {p : C(E, B)} (hp : IsHurewiczFibration.{max u v} p) (b : B) :
     HomotopyEquiv {e // p e = b} (Fiber p b) :=
   ((fiberHomotopyEquiv hp).fiber b).trans (Fiber.homeomorphEndpointFiber p b).symm.toHomotopyEquiv
@@ -185,7 +195,8 @@ theorem val_fiberHomotopyEquivFiber_apply {p : C(E, B)} (hp : IsHurewiczFibratio
     Fiber.val_homeomorphEndpointFiber_symm_apply, FiberHomotopyEquiv.coe_fiber_apply,
     fiberHomotopyEquiv_toFun]
 
-/-- The homotopy equivalence `F ≃ₕ F'` is the inclusion `f ↦ (f, const)` of the fibre. -/
+/-- The homotopy equivalence $`F \simeq_h F'` is the inclusion
+$`f \mapsto (f, \operatorname{const})` of the fibre. -/
 @[simp]
 theorem fiberHomotopyEquivFiber_apply {p : C(E, B)} (hp : IsHurewiczFibration.{max u v} p) (b : B)
     (f : {e // p e = b}) : fiberHomotopyEquivFiber hp b f = MooreLiftingFunction.fiberIncl p b f :=
@@ -206,10 +217,10 @@ section SquareMap
 
 variable {E' : Type u} {B' : Type v} [TopologicalSpace E'] [TopologicalSpace B']
 
-/-- For Hurewicz fibrations `p` and `p'`, a commutative square `p' ∘ h = g ∘ p` whose top map `h`
-restricts to a homotopy equivalence `e` from the fibre of `p` over `b` to the fibre of `p'` over
-`b' = g b` induces a **homotopy equivalence of the fibres of the Moore-path replacements**, with
-forward map `Fiber.squareMap h g hsq hg`. -/
+/-- For Hurewicz fibrations {lean}`p` and {lean}`p'`, a commutative square $`p' \circ h = g \circ p`
+whose top map {lean}`h` restricts to a homotopy equivalence {lean}`e` from the fibre of {lean}`p`
+over {lean}`b` to the fibre of {lean}`p'` over {lean}`b' = g b` induces a *homotopy equivalence of
+the fibres of the Moore-path replacements*, with forward map {lean}`Fiber.squareMap h g hsq hg`. -/
 def Fiber.squareMapHomotopyEquiv {p : C(E, B)} {p' : C(E', B')}
     (hp : IsHurewiczFibration.{max u v} p) (hp' : IsHurewiczFibration.{max u v} p')
     (h : C(E, E')) (g : C(B, B'))
@@ -238,8 +249,8 @@ theorem Fiber.squareMapHomotopyEquiv_toFun {p : C(E, B)} {p' : C(E', B')}
     (Fiber.squareMapHomotopyEquiv hp hp' h g hsq hg e he).toFun = Fiber.squareMap h g hsq hg :=
   HomotopyEquiv.ofHomotopic_toFun _ _ _
 
-/-- The homotopy equivalence `Fiber.squareMapHomotopyEquiv` is the map of fibres
-`Fiber.squareMap`. -/
+/-- The homotopy equivalence {name}`Fiber.squareMapHomotopyEquiv` is the map of fibres
+{name}`Fiber.squareMap`. -/
 @[simp]
 theorem Fiber.coe_squareMapHomotopyEquiv {p : C(E, B)} {p' : C(E', B')}
     (hp : IsHurewiczFibration.{max u v} p) (hp' : IsHurewiczFibration.{max u v} p') (h : C(E, E'))
@@ -259,7 +270,8 @@ theorem source_path_mem {A : Set X} (x : MooreReplacement (ContinuousMap.subtype
   rw [source_path]
   exact x.point.property
 
-/-- The Moore paths starting in `A` are the Moore-path replacement of the inclusion `A → X`. -/
+/-- The Moore paths starting in {lean}`A` are the Moore-path replacement of the inclusion
+$`A \to X`. -/
 def homeomorphPathsFrom (A : Set X) :
     MooreReplacement (ContinuousMap.subtypeVal A) ≃ₜ {γ : MoorePath X // γ.source ∈ A} where
   toFun x := ⟨x.path, source_path_mem x⟩
@@ -282,8 +294,8 @@ theorem path_homeomorphPathsFrom_symm (A : Set X) (γ : {γ : MoorePath X // γ.
 
 end MooreReplacement
 
-/-- The **endpoint evaluation** `P_{A→X} X → X` of the Moore paths starting in a subset `A` is a
-Hurewicz fibration. -/
+/-- The *endpoint evaluation* $`P_{A\to X} X \to X` of the Moore paths starting in a subset
+{lean}`A` is a Hurewicz fibration. -/
 theorem MoorePath.isHurewiczFibration_target {X : Type u} [TopologicalSpace X] (A : Set X) :
     IsHurewiczFibration.{w} fun γ : {γ : MoorePath X // γ.source ∈ A} ↦ γ.val.target := by
   convert (MooreReplacement.isHurewiczFibration_endpoint.{w} _).comp_homeomorph
@@ -292,7 +304,8 @@ theorem MoorePath.isHurewiczFibration_target {X : Type u} [TopologicalSpace X] (
   rw [Function.comp_apply, MooreReplacement.endpoint_apply,
     MooreReplacement.path_homeomorphPathsFrom_symm]
 
-/-- The **end point** `P_b X → X` of the Moore paths starting at `b` is a Hurewicz fibration. -/
+/-- The *end point* $`P_b X \to X` of the Moore paths starting at {lean}`b` is a Hurewicz fibration.
+-/
 theorem MoorePathFrom.isHurewiczFibration_endpoint {X : Type u} [TopologicalSpace X] (b : X) :
     IsHurewiczFibration.{w} (MoorePathFrom.endpoint X b) := by
   have h : IsHurewiczFibration.{w} fun γ : MoorePathFrom X b ↦ γ.val.target :=

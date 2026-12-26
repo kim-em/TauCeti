@@ -13,19 +13,22 @@ public import TauCeti.Topology.Sets.Compacts
 import Mathlib.CategoryTheory.Abelian.DiagramLemmas.Four
 import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and cokernels of K-presheaves and the colimit axiom
 
-The third K-sheaf axiom asks that the value `F(K)` of a K-presheaf on a compact set `K` be the
-colimit of its values over the compact neighbourhoods of `K`
-(`TopCat.KPresheaf.coconeOfCompacts`). The colimit over the compact neighbourhoods of `K`, as a
-functor on K-presheaves, is `TopCat.KPresheaf.colimNhds`, and the comparison maps of the third
-K-sheaf axiom on the three terms of a short complex form the morphism of short complexes
-`TopCat.KPresheaf.colimNhdsHom`.
+The third K-sheaf axiom asks that the value $`F(K)` of a K-presheaf on a compact set $`K` be the
+colimit of its values over the compact neighbourhoods of $`K`
+({name}`TopCat.KPresheaf.coconeOfCompacts`). The colimit over the compact neighbourhoods of $`K`, as
+a functor on K-presheaves, is {forward}`TopCat.KPresheaf.colimNhds`, and the comparison maps of the
+third K-sheaf axiom on the three terms of a short complex form the morphism of short complexes
+{forward}`TopCat.KPresheaf.colimNhdsHom`.
 
 In an abelian category, kernels and cokernels in the functor category are computed objectwise, and
-the colimit over the compact neighbourhoods of `K`, which is filtered, is right exact; it is also
+the colimit over the compact neighbourhoods of $`K`, which is filtered, is right exact; it is also
 left exact when filtered colimits are exact. So the colimit axiom passes to cokernels of morphisms
 of K-presheaves, and, when filtered colimits are exact, to kernels.
 
@@ -35,23 +38,23 @@ along a morphism which is an isomorphism on stalks.
 
 ## Main definitions
 
-* `TopCat.KPresheaf.colimNhds`: the colimit over the compact neighbourhoods of `K`.
-* `TopCat.KPresheaf.colimNhdsHom`: the comparison maps from these colimits to the values at `K`,
-  on the three terms of a short complex.
+* {forward}`TopCat.KPresheaf.colimNhds`: the colimit over the compact neighbourhoods of $`K`.
+* {forward}`TopCat.KPresheaf.colimNhdsHom`: the comparison maps from these colimits to the values at
+  $`K`, on the three terms of a short complex.
 
 ## Main results
 
-* `TopCat.KPresheaf.isIso_colimit_desc_coconeOfCompacts_iff`: the colimit axiom at `K` holds
-  exactly when its comparison map is an isomorphism.
-* `TopCat.KPresheaf.nonempty_isColimit_coconeOfCompacts_iff_of_iso`: the colimit axiom is invariant
-  under isomorphisms of K-presheaves.
-* `TopCat.KPresheaf.preservesFiniteColimits_colimNhds`: the colimit over the compact
-  neighbourhoods of `K` is right exact.
-* `TopCat.KPresheaf.preservesFiniteLimits_colimNhds`: it is left exact when filtered colimits are
-  exact.
-* `TopCat.KPresheaf.nonempty_isColimit_coconeOfCompacts_kernel`: the kernel of a morphism of
-  K-presheaves satisfying the colimit axiom satisfies it, if filtered colimits are exact.
-* `TopCat.KPresheaf.nonempty_isColimit_coconeOfCompacts_cokernel`: so does the cokernel.
+* {forward}`TopCat.KPresheaf.isIso_colimit_desc_coconeOfCompacts_iff`: the colimit axiom at $`K`
+  holds exactly when its comparison map is an isomorphism.
+* {forward}`TopCat.KPresheaf.nonempty_isColimit_coconeOfCompacts_iff_of_iso`: the colimit axiom is
+  invariant under isomorphisms of K-presheaves.
+* {forward}`TopCat.KPresheaf.preservesFiniteColimits_colimNhds`: the colimit over the compact
+  neighbourhoods of $`K` is right exact.
+* {forward}`TopCat.KPresheaf.preservesFiniteLimits_colimNhds`: it is left exact when filtered
+  colimits are exact.
+* {forward}`TopCat.KPresheaf.nonempty_isColimit_coconeOfCompacts_kernel`: the kernel of a morphism
+  of K-presheaves satisfying the colimit axiom satisfies it, if filtered colimits are exact.
+* {forward}`TopCat.KPresheaf.nonempty_isColimit_coconeOfCompacts_cokernel`: so does the cokernel.
 
 ## References
 
@@ -68,7 +71,8 @@ universe w v u
 
 namespace TopCat.KPresheaf
 
-/-- The colimit axiom at `K` holds for a K-presheaf exactly when it holds for an isomorphic one. -/
+/-- The colimit axiom at {lean}`K` holds for a K-presheaf exactly when it holds for an isomorphic
+one. -/
 lemma nonempty_isColimit_coconeOfCompacts_iff_of_iso {X : TopCat.{w}} {C : Type u}
     [Category.{v} C] (K : Compacts X) {P Q : KPresheaf C X} (e : P ≅ Q) :
     Nonempty (IsColimit (P.coconeOfCompacts K)) ↔ Nonempty (IsColimit (Q.coconeOfCompacts K)) :=
@@ -82,15 +86,16 @@ section Comparison
 variable {X : TopCat.{w}} {C : Type u} [Category.{v} C] (K : Compacts X)
   [HasColimitsOfShape (K.compactNhds)ᵒᵖ C]
 
-/-- Restriction of a K-presheaf to the compact neighbourhoods of `K` followed by the colimit over
-them. The third K-sheaf axiom at `K` compares this colimit with the value at `K`
-(`TopCat.KPresheaf.colimNhdsHom`). -/
+/-- Restriction of a K-presheaf to the compact neighbourhoods of {lean}`K` followed by the colimit
+over them. The third K-sheaf axiom at {lean}`K` compares this colimit with the value at {lean}`K`
+({forward}`TopCat.KPresheaf.colimNhdsHom`). -/
 noncomputable abbrev colimNhds : KPresheaf C X ⥤ C :=
   (Functor.whiskeringLeft _ _ C).obj (Set.subtypeVal_monotone K.compactNhds).functor.op ⋙ colim
 
-/-- The comparison maps from the colimits over the compact neighbourhoods of `K` to the values
-at `K`, on the three terms of a short complex of K-presheaves. Each component is the map
-`colimit.desc _ (P.coconeOfCompacts K)` of the third K-sheaf axiom. -/
+/-- The comparison maps from the colimits over the compact neighbourhoods of {lean}`K` to the values
+at {lean}`K`, on the three terms of a short complex of K-presheaves. Each component is the map of
+the third K-sheaf axiom, for instance {lean}`colimit.desc _ (S.X₁.coconeOfCompacts K)` on the
+first term. -/
 -- `@[expose]` is mandated by the module system: the exported `simps` lemmas unfold the components.
 @[expose, simps]
 noncomputable def colimNhdsHom [Preadditive C] (S : ShortComplex (KPresheaf C X)) :
@@ -101,9 +106,9 @@ noncomputable def colimNhdsHom [Preadditive C] (S : ShortComplex (KPresheaf C X)
   comm₁₂ := colimit.hom_ext fun L ↦ by simp [coconeOfCompacts]
   comm₂₃ := colimit.hom_ext fun L ↦ by simp [coconeOfCompacts]
 
-/-- The third K-sheaf axiom holds at `K` exactly when its comparison map
-`colimit.desc _ (P.coconeOfCompacts K)`, a component of `TopCat.KPresheaf.colimNhdsHom`, is an
-isomorphism. -/
+/-- The third K-sheaf axiom holds at {lean}`K` exactly when its comparison map
+{lean}`colimit.desc _ (P.coconeOfCompacts K)`, a component of {name}`TopCat.KPresheaf.colimNhdsHom`,
+is an isomorphism. -/
 lemma isIso_colimit_desc_coconeOfCompacts_iff (P : KPresheaf C X) :
     IsIso (colimit.desc _ (P.coconeOfCompacts K)) ↔
       Nonempty (IsColimit (P.coconeOfCompacts K)) := by
@@ -118,21 +123,22 @@ variable {X : TopCat.{w}} {C : Type u} [Category.{v} C] [Abelian C]
   [T2Space X] [WeaklyLocallyCompactSpace X] [HasFilteredColimitsOfSize.{w, w} C]
   {F G : KPresheaf C X} (α : F ⟶ G) (K : Compacts X)
 
-/-- Restricting to the compact neighbourhoods of `K` and taking the colimit preserves finite
-limits, since the compact neighbourhoods of `K` form a filtered family. -/
+/-- Restricting to the compact neighbourhoods of {lean}`K` and taking the colimit preserves finite
+limits, since the compact neighbourhoods of {lean}`K` form a filtered family. -/
 instance preservesFiniteLimits_colimNhds [AB5OfSize.{w, w} C] :
     PreservesFiniteLimits (colimNhds (C := C) K) :=
   comp_preservesFiniteLimits _ _
 
-/-- Restricting to the compact neighbourhoods of `K` and taking the colimit preserves finite
+/-- Restricting to the compact neighbourhoods of {lean}`K` and taking the colimit preserves finite
 colimits. -/
 instance preservesFiniteColimits_colimNhds :
     PreservesFiniteColimits (colimNhds (C := C) K) :=
   comp_preservesFiniteColimits _ _
 
-/-- **The colimit axiom passes to kernels.** If `F(K)` is the colimit of the values of `F` over
-the compact neighbourhoods of `K`, and likewise for `G`, then the same holds for the kernel of a
-morphism `α : F ⟶ G`, in an abelian category with exact filtered colimits. -/
+/-- *The colimit axiom passes to kernels.* If $`F(K)` is the colimit of the values of {lean}`F` over
+the compact neighbourhoods of {lean}`K`, and likewise for {lean}`G`, then the same holds for the
+kernel of a morphism $`\alpha : F \longrightarrow G`, in an abelian category with exact filtered
+colimits. -/
 theorem nonempty_isColimit_coconeOfCompacts_kernel [AB5OfSize.{w, w} C]
     (hF : Nonempty (IsColimit (F.coconeOfCompacts K)))
     (hG : Nonempty (IsColimit (G.coconeOfCompacts K))) :
@@ -151,10 +157,10 @@ theorem nonempty_isColimit_coconeOfCompacts_kernel [AB5OfSize.{w, w} C]
   exact (isIso_colimit_desc_coconeOfCompacts_iff K _).1
     (isIso_of_mono_of_epi (colimNhdsHom K S).τ₁)
 
-/-- **The colimit axiom passes to cokernels.** If `F(K)` is the colimit of the values of `F` over
-the compact neighbourhoods of `K`, and likewise for `G`, then the same holds for the cokernel of a
-morphism `α : F ⟶ G`. Only the right exactness of filtered colimits is used, so no exactness
-axiom on filtered colimits in `C` is needed. -/
+/-- *The colimit axiom passes to cokernels.* If $`F(K)` is the colimit of the values of {lean}`F`
+over the compact neighbourhoods of {lean}`K`, and likewise for {lean}`G`, then the same holds for
+the cokernel of a morphism $`\alpha : F \longrightarrow G`. Only the right exactness of filtered
+colimits is used, so no exactness axiom on filtered colimits in {lean}`C` is needed. -/
 theorem nonempty_isColimit_coconeOfCompacts_cokernel
     (hF : Nonempty (IsColimit (F.coconeOfCompacts K)))
     (hG : Nonempty (IsColimit (G.coconeOfCompacts K))) :

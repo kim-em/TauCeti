@@ -9,59 +9,65 @@ public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.Compact
 
 import Mathlib.Topology.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kuratowski limits of sets
 
-Let `Z i` be subsets of a topological space `X`, indexed along a filter `l`. A set `Z₀` is their
-**Kuratowski limit** (`TauCeti.IsKuratowskiLimit`) when
+Let $`Z(i)` be subsets of a topological space $`X`, indexed along a filter $`l`. A set $`Z_0` is
+their *Kuratowski limit* ({forward}`TauCeti.IsKuratowskiLimit`) when
 
-* every neighbourhood of a point of `Z₀` eventually meets `Z i`, and
-* every point outside `Z₀` has a neighbourhood that `Z i` eventually misses.
+* every neighbourhood of a point of $`Z_0` eventually meets $`Z(i)`, and
+* every point outside $`Z_0` has a neighbourhood that $`Z(i)` eventually misses.
 
-So `Z₀` is at the same time the lower limit (the points every neighbourhood of which eventually
-meets the sets) and the upper limit (the points every neighbourhood of which frequently meets
-them) of the family; this is Painlevé–Kuratowski convergence. Along a nontrivial filter the limit
-is determined by the family (`TauCeti.IsKuratowskiLimit.mem_iff_eventually`,
-`TauCeti.IsKuratowskiLimit.mem_iff_frequently`, `TauCeti.IsKuratowskiLimit.unique`) and is
-closed (`TauCeti.IsKuratowskiLimit.isClosed`); the constant family `s` has limit `closure s`
-(`TauCeti.isKuratowskiLimit_const`).
+So $`Z_0` is at the same time the lower limit (the points every neighbourhood of which eventually
+meets the sets) and the upper limit (the points every neighbourhood of which frequently meets them)
+of the family; this is Painlevé–Kuratowski convergence. Along a nontrivial filter the limit is
+determined by the family ({forward}`TauCeti.IsKuratowskiLimit.mem_iff_eventually`,
+{forward}`TauCeti.IsKuratowskiLimit.mem_iff_frequently`,
+{forward}`TauCeti.IsKuratowskiLimit.unique`) and is closed
+({forward}`TauCeti.IsKuratowskiLimit.isClosed`); the constant family $`s` has limit
+$`\operatorname{closure}(s)` ({forward}`TauCeti.isKuratowskiLimit_const`).
 
 Unlike convergence in the Hausdorff distance, Kuratowski convergence is local, and it is the
 notion of convergence of the zero sets of a sequence of sections on a noncompact manifold:
 
-* **Compact separation.** A compact set disjoint from the limit has a neighbourhood that the sets
-  eventually miss (`TauCeti.IsKuratowskiLimit.exists_mem_nhdsSet_eventually_disjoint`).
-* **Limits of points.** If `y i ∈ Z i` eventually and `y i → x`, then `x ∈ Z₀`
-  (`TauCeti.IsKuratowskiLimit.mem_of_tendsto`).
-* **Sequential compactness.** In a second-countable space every sequence of sets has a
-  subsequence with a Kuratowski limit (`TauCeti.exists_strictMono_isKuratowskiLimit`). The proof
-  records, for each set `b` of a countable basis, whether `Z n` meets `b`; this is a point of the
-  compact metrizable space `b ↦ Bool`, and a convergent subsequence of these points decides, for
-  every `b`, whether the subsequence eventually meets `b` or eventually misses it.
+* *Compact separation.* A compact set disjoint from the limit has a neighbourhood that the sets
+  eventually miss ({forward}`TauCeti.IsKuratowskiLimit.exists_mem_nhdsSet_eventually_disjoint`).
+* *Limits of points.* If $`y i \in Z i` eventually and $`y i \to x`, then $`x \in Z_0`
+  ({forward}`TauCeti.IsKuratowskiLimit.mem_of_tendsto`).
+* *Sequential compactness.* In a second-countable space every sequence of sets has a subsequence
+  with a Kuratowski limit ({forward}`TauCeti.exists_strictMono_isKuratowskiLimit`). The proof
+  records, for each set $`b` of a countable basis, whether $`Z(n)` meets $`b`; this is a point of
+  the compact metrizable space $`b \mapsto \operatorname{Bool}`, and a convergent subsequence of
+  these points decides, for every $`b`, whether the subsequence eventually meets $`b` or eventually
+  misses it.
 
-In a metric space, Hausdorff convergence of closed sets implies Kuratowski convergence, and the
-two agree when the space is compact (`TauCeti.isKuratowskiLimit_iff_tendsto` in
-`TauCeti.Topology.MetricSpace.Closeds`).
+In a metric space, Hausdorff convergence of closed sets implies Kuratowski convergence, and the two
+agree when the space is compact
+({name (scope := "TauCeti.Topology.MetricSpace.Closeds")}`TauCeti.isKuratowskiLimit_iff_tendsto` in
+{module -checked}`TauCeti.Topology.MetricSpace.Closeds`).
 
 ## Main definitions
 
-* `TauCeti.IsKuratowskiLimit l Z Z₀`: the sets `Z i` converge to `Z₀` along `l` in the sense of
-  Kuratowski.
+* {forward}`TauCeti.IsKuratowskiLimit` $`l` $`Z` $`Z_0`: the sets $`Z(i)` converge to $`Z_0` along
+  $`l` in the sense of Kuratowski.
 
 ## Main results
 
-* `TauCeti.IsKuratowskiLimit.unique`, `TauCeti.IsKuratowskiLimit.isClosed`: along a nontrivial
-  filter the limit is unique and closed.
-* `TauCeti.IsKuratowskiLimit.exists_mem_nhdsSet_eventually_disjoint`: compact sets disjoint from
-  the limit are eventually separated from the sets by a neighbourhood.
-* `TauCeti.exists_strictMono_isKuratowskiLimit`: sequential compactness of the Kuratowski
+* {forward}`TauCeti.IsKuratowskiLimit.unique`, {forward}`TauCeti.IsKuratowskiLimit.isClosed`: along
+  a nontrivial filter the limit is unique and closed.
+* {forward}`TauCeti.IsKuratowskiLimit.exists_mem_nhdsSet_eventually_disjoint`: compact sets disjoint
+  from the limit are eventually separated from the sets by a neighbourhood.
+* {forward}`TauCeti.exists_strictMono_isKuratowskiLimit`: sequential compactness of the Kuratowski
   convergence in second-countable spaces.
 
 ## References
 
-* K. Kuratowski, *Topology*, Vol. I, Academic Press, 1966, §29.
-* G. Beer, *Topologies on Closed and Closed Convex Sets*, Kluwer, 1993, §5.2.
+* K. Kuratowski, _Topology_, Vol. I, Academic Press, 1966, §29.
+* G. Beer, _Topologies on Closed and Closed Convex Sets_, Kluwer, 1993, §5.2.
 -/
 
 public section
@@ -72,9 +78,9 @@ namespace TauCeti
 
 variable {X ι κ : Type*} [TopologicalSpace X]
 
-/-- The sets `Z i` **converge to `Z₀` along `l` in the sense of Kuratowski**: every neighbourhood
-of a point of `Z₀` eventually meets `Z i`, and every point outside `Z₀` has a neighbourhood that
-`Z i` eventually misses. -/
+/-- The sets $`Z(i)` *converge to {lean}`Z₀` along {lean}`l` in the sense of Kuratowski*: every
+neighbourhood of a point of {lean}`Z₀` eventually meets $`Z(i)`, and every point outside {lean}`Z₀`
+has a neighbourhood that $`Z(i)` eventually misses. -/
 @[mk_iff]
 structure IsKuratowskiLimit (l : Filter ι) (Z : ι → Set X) (Z₀ : Set X) : Prop where
   /-- Every neighbourhood of a point of the limit eventually meets the sets. -/
@@ -131,7 +137,7 @@ theorem isClosed [l.NeBot] (h : IsKuratowskiLimit l Z Z₀) : IsClosed Z₀ := b
     ((h.eventually_inter_nonempty y hyZ V (hV.mem_nhds hy)).and hZU).exists
   exact hi.ne_empty (Set.disjoint_iff_inter_eq_empty.1 (hi'.mono_right hVU))
 
-/-- **Compact separation from a Kuratowski limit.** A compact set `K` disjoint from the
+/-- *Compact separation from a Kuratowski limit.* A compact set {lean}`K` disjoint from the
 Kuratowski limit has a neighbourhood that the sets eventually miss. -/
 theorem exists_mem_nhdsSet_eventually_disjoint (h : IsKuratowskiLimit l Z Z₀) {K : Set X}
     (hK : IsCompact K) (hKZ : Disjoint K Z₀) :
@@ -146,8 +152,8 @@ theorem exists_mem_nhdsSet_eventually_disjoint (h : IsKuratowskiLimit l Z Z₀) 
   exact ⟨V, mem_nhdsWithin_of_mem_nhds (hV.mem_nhds hxV), V, hV.mem_nhdsSet.2 subset_rfl,
     hZU.mono fun i hi ↦ hi.mono_right hVU⟩
 
-/-- **Limits of points of the sets lie in the Kuratowski limit.** If eventually `y i ∈ Z i`, and
-`y i → x` along a nontrivial filter, then `x` lies in the Kuratowski limit. -/
+/-- *Limits of points of the sets lie in the Kuratowski limit.* If eventually $`y i \in Z i`, and
+$`y i \to x` along a nontrivial filter, then {lean}`x` lies in the Kuratowski limit. -/
 theorem mem_of_tendsto [l.NeBot] (h : IsKuratowskiLimit l Z Z₀) {y : ι → X} {x : X}
     (hy : ∀ᶠ i in l, y i ∈ Z i) (hyx : Tendsto y l (𝓝 x)) : x ∈ Z₀ := by
   by_contra hx
@@ -157,7 +163,8 @@ theorem mem_of_tendsto [l.NeBot] (h : IsKuratowskiLimit l Z Z₀) {y : ι → X}
 
 end IsKuratowskiLimit
 
-/-- The constant family `s` converges in the sense of Kuratowski to the closure of `s`. -/
+/-- The constant family {lean}`s` converges in the sense of Kuratowski to the closure of {lean}`s`.
+-/
 theorem isKuratowskiLimit_const (l : Filter ι) (s : Set X) :
     IsKuratowskiLimit l (fun _ ↦ s) (closure s) where
   eventually_inter_nonempty _ hx _ hU := Eventually.of_forall fun _ ↦
@@ -166,7 +173,7 @@ theorem isKuratowskiLimit_const (l : Filter ι) (s : Set X) :
     ⟨(closure s)ᶜ, isClosed_closure.isOpen_compl.mem_nhds hx,
       Eventually.of_forall fun _ ↦ Set.disjoint_compl_right_iff_subset.2 subset_closure⟩
 
-/-- **Sequential compactness of Kuratowski convergence.** In a second-countable space, every
+/-- *Sequential compactness of Kuratowski convergence.* In a second-countable space, every
 sequence of sets has a subsequence that converges in the sense of Kuratowski. -/
 theorem exists_strictMono_isKuratowskiLimit [SecondCountableTopology X] (Z : ℕ → Set X) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ Z₀ : Set X, IsKuratowskiLimit atTop (Z ∘ φ) Z₀ := by

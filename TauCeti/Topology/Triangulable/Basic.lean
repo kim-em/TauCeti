@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangulable topological spaces
@@ -19,12 +22,14 @@ topological spaces are triangulable.
 
 ## Main definitions
 
-* `IsTriangulable`: a space is homeomorphic to the realization of an abstract simplicial complex.
+* {forward (full := TauCeti.IsTriangulable)}`IsTriangulable`: a space is homeomorphic to the
+  realization of an abstract simplicial complex.
 
 ## Main results
 
-* `Homeomorph.isTriangulable_iff`: triangulability is invariant under homeomorphism.
-* `isTriangulable_of_discreteTopology`: every discrete space is triangulable.
+* {forward}`Homeomorph.isTriangulable_iff`: triangulability is invariant under homeomorphism.
+* {forward (full := TauCeti.isTriangulable_of_discreteTopology)}`isTriangulable_of_discreteTopology`:
+  every discrete space is triangulable.
 -/
 
 public section

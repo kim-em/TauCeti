@@ -9,63 +9,68 @@ public import TauCeti.Topology.Sheaves.Cech.FiniteFibers
 public import TauCeti.Topology.Sheaves.Cech.Invariants
 public import TauCeti.Topology.Sheaves.Cech.Equivariant
 public import TauCeti.Topology.Sheaves.Cech.Supports.Equivariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of a quotient by a finite group
 
-Let a group `Γ` act on a space `X` together with a presheaf `Q`, as a functor
-`E : SingleObj Γ ⥤ PresheafedSpace A`: each `g ∈ Γ` acts by a homeomorphism `g : X ⟶ X` and a
-coefficient morphism `Q ⟶ g_* Q`, compatibly with composition. This is a `Γ`-equivariant presheaf
-on `X`. Let `π : X ⟶ Y` be invariant, `g ≫ π = π` for every `g`, for instance the quotient map
-`X ⟶ X/Γ`. Then `Γ` acts in two places:
+Let a group $`\Gamma` act on a space $`X` together with a presheaf $`Q`, as a functor
+$`E : \operatorname{SingleObj}(\Gamma) \longrightarrow \operatorname{PresheafedSpace}(A)`: each
+$`g \in \Gamma` acts by a homeomorphism $`g : X \longrightarrow X` and a coefficient morphism
+$`Q \longrightarrow g_* Q`, compatibly with composition. This is a $`\Gamma`-equivariant presheaf on
+$`X`. Let $`\pi : X \longrightarrow Y` be invariant, $`g \gg \pi = \pi` for every $`g`, for instance
+the quotient map $`X \longrightarrow X/\Gamma`. Then $`\Gamma` acts in two places:
 
-* on the Čech cohomology `Hⁿ(X; Q)`, where `g` acts by pullback along `g⁻¹` with its coefficient
-  morphism (`TauCeti.Topology.cechCohomologyAction`, from
-  `TauCeti/Topology/Sheaves/Cech/Equivariant.lean`);
-* on the direct image `π_* Q`, where `g` acts on the sections `Q(π⁻¹ V)` over the invariant open
-  `π⁻¹ V` by the coefficient morphism of `g⁻¹` (`TauCeti.Topology.pushforwardAction`, from
-  `TauCeti/Topology/Sheaves/Equivariant.lean`).
+* on the Čech cohomology $`H^n(X; Q)`, where $`g` acts by pullback along $`g^{-1}` with its
+  coefficient morphism ({name}`TauCeti.Topology.cechCohomologyAction`, from
+  {module}`TauCeti.Topology.Sheaves.Cech.Equivariant`);
+* on the direct image $`\pi_* Q`, where $`g` acts on the sections $`Q(\pi^{-1} V)` over the
+  invariant open $`\pi^{-1} V` by the coefficient morphism of $`g^{-1}`
+  ({name}`TauCeti.Topology.pushforwardAction`, from {module}`TauCeti.Topology.Sheaves.Equivariant`).
 
-If `X` is Hausdorff, `π` is closed with finite fibres and `Q` is a sheaf, pullback along `π` is an
-isomorphism `Hⁿ(Y; π_* Q) ≅ Hⁿ(X; Q)` (Pardon, Lemma A.4.8,
-`TauCeti.Topology.cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers`). Pullback along any
-invariant map intertwines the two actions, so this is an isomorphism of `Γ`-objects
-(`TauCeti.Topology.pushforwardActionCompCechCohomologyIso`). These hypotheses hold
-for the quotient map of a finite group acting on a Hausdorff space. If moreover `Γ` is finite and
-its order is a unit of `k`, for a `k`-linear category of coefficients, the Čech cohomology of the
-invariants `(π_* Q)^Γ` commutes with taking invariants
-(`TauCeti.Topology.isIso_limit_post_cechCohomology`), and together
+If $`X` is Hausdorff, $`\pi` is closed with finite fibres and $`Q` is a sheaf, pullback along $`\pi`
+is an isomorphism $`H^n(Y; \pi_* Q) \cong H^n(X; Q)` (Pardon, Lemma A.4.8,
+{name}`TauCeti.Topology.cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers`). Pullback along
+any invariant map intertwines the two actions, so this is an isomorphism of $`\Gamma`-objects
+({forward}`TauCeti.Topology.pushforwardActionCompCechCohomologyIso`). These hypotheses hold for the
+quotient map of a finite group acting on a Hausdorff space. If moreover $`\Gamma` is finite and its
+order is a unit of $`k`, for a $`k`-linear category of coefficients, the Čech cohomology of the
+invariants $`(\pi_* Q)^\Gamma` commutes with taking invariants
+({name}`TauCeti.Topology.isIso_limit_post_cechCohomology`), and together
 
-`Hⁿ(Y; (π_* Q)^Γ) ≅ Hⁿ(Y; π_* Q)^Γ ≅ Hⁿ(X; Q)^Γ`
+$`H^n(Y; (\pi_* Q)^\Gamma) \cong H^n(Y; \pi_* Q)^\Gamma \cong H^n(X; Q)^\Gamma`
 
-(`TauCeti.Topology.cechCohomologyLimitPushforwardActionIso`). Its composite with the inclusion
-of the invariants of `Hⁿ(X; Q)` is pullback along `π` of the inclusion `(π_* Q)^Γ ⟶ π_* Q`
-(`TauCeti.Topology.cechCohomologyLimitPushforwardActionIso_hom_π`).
+({forward}`TauCeti.Topology.cechCohomologyLimitPushforwardActionIso`). Its composite with the
+inclusion of the invariants of $`H^n(X; Q)` is pullback along $`\pi` of the inclusion
+$`(\pi_* Q)^\Gamma \longrightarrow \pi_* Q`
+({forward}`TauCeti.Topology.cechCohomologyLimitPushforwardActionIso_hom_π`).
 
-The same holds with compact supports. If `X` and `Y` are Hausdorff and `π` is proper with finite
-fibres, then `Γ` acts on `Hⁿ_c(X; Q)` by pullback with compact supports
-(`TauCeti.Topology.compactSupportCechCohomologyAction`, from
-`TauCeti/Topology/Sheaves/Cech/Supports/Equivariant.lean`), the isomorphism
-`Hⁿ_c(Y; π_* Q) ≅ Hⁿ_c(X; Q)` of Pardon's Lemma A.4.8 with compact supports
-(`TauCeti.Topology.compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers`) is an
-isomorphism of `Γ`-objects
-(`TauCeti.Topology.pushforwardActionCompCompactSupportCechCohomologyIso`), and when `|Γ|` is a
-unit of `k`
+The same holds with compact supports. If $`X` and $`Y` are Hausdorff and $`\pi` is proper with
+finite fibres, then $`\Gamma` acts on $`H^n_c(X; Q)` by pullback with compact supports
+({name}`TauCeti.Topology.compactSupportCechCohomologyAction`, from
+{module}`TauCeti.Topology.Sheaves.Cech.Supports.Equivariant`), the isomorphism
+$`H^n_c(Y; \pi_* Q) \cong H^n_c(X; Q)` of Pardon's Lemma A.4.8 with compact supports
+({name}`TauCeti.Topology.compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers`) is
+an isomorphism of $`\Gamma`-objects
+({forward}`TauCeti.Topology.pushforwardActionCompCompactSupportCechCohomologyIso`), and when
+$`|\Gamma|` is a unit of $`k`
 
-`Hⁿ_c(Y; (π_* Q)^Γ) ≅ Hⁿ_c(Y; π_* Q)^Γ ≅ Hⁿ_c(X; Q)^Γ`
+$`H^n_c(Y; (\pi_* Q)^\Gamma) \cong H^n_c(Y; \pi_* Q)^\Gamma \cong H^n_c(X; Q)^\Gamma`
 
-(`TauCeti.Topology.compactSupportCechCohomologyLimitPushforwardActionIso`).
+({forward}`TauCeti.Topology.compactSupportCechCohomologyLimitPushforwardActionIso`).
 
-For a sheaf `F` on `X/Γ` and `Q = π^* F`, these are the second and third maps of Pardon's chain
-of isomorphisms
+For a sheaf $`F` on $`X/\Gamma` and $`Q = \pi^* F`, these are the second and third maps of Pardon's
+chain of isomorphisms
 
-`Hⁿ(X/Γ; F) ⟶ Hⁿ(X/Γ; (π_* π^* F)^Γ) ⟶ Hⁿ(X/Γ; π_* π^* F)^Γ ⟶ Hⁿ(X; π^* F)^Γ`,
+$`H^n(X/\Gamma; F) \longrightarrow H^n(X/\Gamma; (\pi_* \pi^* F)^\Gamma) \longrightarrow H^n(X/\Gamma; \pi_* \pi^* F)^\Gamma \longrightarrow H^n(X; \pi^* F)^\Gamma`,
 
 and of its version with compact supports.
 
-The canonical equivariant structure of `π^* F` and the first map are not treated here; the
-statements above hold for every equivariant sheaf, such as orientation sheaves on which `Γ` acts
-with a sign, which are not pulled back from the quotient.
+The canonical equivariant structure of $`\pi^* F` and the first map are not treated here; the
+statements above hold for every equivariant sheaf, such as orientation sheaves on which $`\Gamma`
+acts with a sign, which are not pulled back from the quotient.
 
 ## References
 
@@ -97,11 +102,12 @@ variable [Preadditive A] [HasProducts.{u} A] [CategoryWithHomology A] {Y : TopCa
   [T2Space (E.obj (SingleObj.star Γ)).carrier] (hf : IsClosedMap π)
   (hfin : ∀ y, (π ⁻¹' {y}).Finite) (hQ : (E.obj (SingleObj.star Γ)).presheaf.IsSheaf)
 
-/-- **The Čech cohomology of a direct image with its group action** (the third map of Pardon,
-Lemma A.4.9). For a closed map `π` with finite fibres from a Hausdorff space, invariant under the
-action `E` of `Γ` on `X` and a sheaf `Q`, the isomorphism `Hⁿ(Y; π_* Q) ≅ Hⁿ(X; Q)` of Pardon,
-Lemma A.4.8, is an isomorphism of `Γ`-objects: an isomorphism of functors on `SingleObj Γ`. In
-particular it identifies the invariants `Hⁿ(Y; π_* Q)^Γ ≅ Hⁿ(X; Q)^Γ` for all coefficients. -/
+/-- *The Čech cohomology of a direct image with its group action* (the third map of Pardon, Lemma
+A.4.9). For a closed map {lean}`π` with finite fibres from a Hausdorff space, invariant under the
+action {lean}`E` of {lean}`Γ` on $`X` and a sheaf $`Q`, the isomorphism
+$`H^n(Y; \pi_* Q) \cong H^n(X; Q)` of Pardon, Lemma A.4.8, is an isomorphism of {lean}`Γ`-objects:
+an isomorphism of functors on {lean}`SingleObj Γ`. In particular it identifies the invariants
+$`H^n(Y; \pi_* Q)^\Gamma \cong H^n(X; Q)^\Gamma` for all coefficients. -/
 def pushforwardActionCompCechCohomologyIso :
     pushforwardAction E π hπ ⋙ cechCohomology Y A n ≅ cechCohomologyAction E n :=
   NatIso.ofComponents
@@ -112,7 +118,8 @@ def pushforwardActionCompCechCohomologyIso :
       rw [Functor.comp_map, cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers_hom]
       exact cechCohomology_map_pushforwardAction_map_comp_cechCohomologyPullback E π hπ n g
 
-/-- The isomorphism `Hⁿ(Y; π_* Q) ≅ Hⁿ(X; Q)` of `Γ`-objects is pullback along `π`. -/
+/-- The isomorphism $`H^n(Y; \pi_* Q) \cong H^n(X; Q)` of {lean}`Γ`-objects is pullback along
+{lean}`π`. -/
 @[simp]
 theorem pushforwardActionCompCechCohomologyIso_hom_app (X : SingleObj Γ) :
     (pushforwardActionCompCechCohomologyIso E π hπ n hf hfin hQ).hom.app X =
@@ -126,12 +133,13 @@ section Invariants
 variable {k : Type*} [CommRing k] [Linear k A] [Fintype Γ] [HasLimitsOfShape (SingleObj Γ) A]
   (hΓ : IsUnit (Fintype.card Γ : k))
 
-/-- **Čech cohomology of a quotient by a finite group** (Pardon, Lemma A.4.9, for an equivariant
-sheaf). Let a finite group `Γ`, whose order is a unit of `k`, act on a Hausdorff space `X` and a
-sheaf `Q` with values in a `k`-linear category, and let `π : X ⟶ Y` be an invariant closed map with
-finite fibres, such as the quotient map `X ⟶ X/Γ`. Then the Čech cohomology of the invariants
-`(π_* Q)^Γ` of the direct image is the invariant part of the Čech cohomology of `Q`:
-`Hⁿ(Y; (π_* Q)^Γ) ≅ Hⁿ(Y; π_* Q)^Γ ≅ Hⁿ(X; Q)^Γ`. -/
+/-- *Čech cohomology of a quotient by a finite group* (Pardon, Lemma A.4.9, for an equivariant
+sheaf). Let a finite group {lean}`Γ`, whose order is a unit of {lean}`k`, act on a Hausdorff space
+$`X` and a sheaf $`Q` with values in a {lean}`k`-linear category, and let
+$`\pi : X \longrightarrow Y` be an invariant closed map with finite fibres, such as the quotient map
+$`X \longrightarrow X/\Gamma`. Then the Čech cohomology of the invariants $`(\pi_* Q)^\Gamma` of the
+direct image is the invariant part of the Čech cohomology of $`Q`:
+$`H^n(Y; (\pi_* Q)^\Gamma) \cong H^n(Y; \pi_* Q)^\Gamma \cong H^n(X; Q)^\Gamma`. -/
 def cechCohomologyLimitPushforwardActionIso :
     (cechCohomology Y A n).obj (limit (pushforwardAction E π hπ)) ≅
       limit (cechCohomologyAction E n) :=
@@ -139,8 +147,9 @@ def cechCohomologyLimitPushforwardActionIso :
   asIso (limit.post _ _) ≪≫
     HasLimit.isoOfNatIso (pushforwardActionCompCechCohomologyIso E π hπ n hf hfin hQ)
 
-/-- The isomorphism `Hⁿ(Y; (π_* Q)^Γ) ≅ Hⁿ(X; Q)^Γ`, followed by the inclusion of the invariants,
-is pullback along `π` with the inclusion `(π_* Q)^Γ ⟶ π_* Q` as coefficient morphism. -/
+/-- The isomorphism $`H^n(Y; (\pi_* Q)^\Gamma) \cong H^n(X; Q)^\Gamma`, followed by the inclusion of
+the invariants, is pullback along {lean}`π` with the inclusion
+$`(\pi_* Q)^\Gamma \longrightarrow \pi_* Q` as coefficient morphism. -/
 @[reassoc (attr := simp)]
 theorem cechCohomologyLimitPushforwardActionIso_hom_π (X : SingleObj Γ) :
     (cechCohomologyLimitPushforwardActionIso E π hπ n hf hfin hQ hΓ).hom ≫
@@ -162,11 +171,11 @@ variable [HasKernels A] [T2Space Y]
   [HasColimitsOfShape (Compacts (E.obj (SingleObj.star Γ)).carrier) A]
   [HasColimitsOfShape (Compacts Y) A] (hπp : IsProperMap π)
 
-/-- **The Čech cohomology with compact supports of a direct image with its group action** (the
-third map of Pardon, Lemma A.4.9, with compact supports). For a proper map `π` with finite fibres
-between Hausdorff spaces, invariant under the action `E` of `Γ` on `X` and a sheaf `Q`, the
-isomorphism `Hⁿ_c(Y; π_* Q) ≅ Hⁿ_c(X; Q)` of Pardon, Lemma A.4.8, is an isomorphism of
-`Γ`-objects. -/
+/-- *The Čech cohomology with compact supports of a direct image with its group action* (the third
+map of Pardon, Lemma A.4.9, with compact supports). For a proper map {lean}`π` with finite fibres
+between Hausdorff spaces, invariant under the action {lean}`E` of {lean}`Γ` on $`X` and a sheaf
+$`Q`, the isomorphism $`H^n_c(Y; \pi_* Q) \cong H^n_c(X; Q)` of Pardon, Lemma A.4.8, is an
+isomorphism of {lean}`Γ`-objects. -/
 def pushforwardActionCompCompactSupportCechCohomologyIso :
     pushforwardAction E π hπ ⋙ compactSupportCechCohomology Y A n ≅
       compactSupportCechCohomologyAction E n :=
@@ -180,7 +189,9 @@ def pushforwardActionCompCompactSupportCechCohomologyIso :
         compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers_hom]
       exact compactSupportCechCohomology_map_pushforwardAction_map_comp_pullback E π hπ n hπp g
 
-/-- The isomorphism `Hⁿ_c(Y; π_* Q) ≅ Hⁿ_c(X; Q)` of `Γ`-objects is pullback along `π`. -/
+/-- The isomorphism $`H^n_c(Y; \pi_* Q) \cong H^n_c(X; Q)` of {lean}`Γ`-objects is pullback along
+{lean}`π`.
+-/
 @[simp]
 theorem pushforwardActionCompCompactSupportCechCohomologyIso_hom_app (X : SingleObj Γ) :
     (pushforwardActionCompCompactSupportCechCohomologyIso E π hπ n hfin hQ hπp).hom.app X =
@@ -192,13 +203,14 @@ theorem pushforwardActionCompCompactSupportCechCohomologyIso_hom_app (X : Single
 variable {k : Type*} [CommRing k] [Linear k A] [Fintype Γ] [HasLimitsOfShape (SingleObj Γ) A]
   (hΓ : IsUnit (Fintype.card Γ : k))
 
-/-- **Čech cohomology with compact supports of a quotient by a finite group** (Pardon,
-Lemma A.4.9, with compact supports, for an equivariant sheaf). Let a finite group `Γ`, whose order
-is a unit of `k`, act on a Hausdorff space `X` and a sheaf `Q` with values in a `k`-linear
-category, and let `π : X ⟶ Y` be an invariant proper map with finite fibres to a Hausdorff space,
-such as the quotient map `X ⟶ X/Γ`. Then the Čech cohomology with compact supports of the
-invariants `(π_* Q)^Γ` of the direct image is the invariant part of that of `Q`:
-`Hⁿ_c(Y; (π_* Q)^Γ) ≅ Hⁿ_c(Y; π_* Q)^Γ ≅ Hⁿ_c(X; Q)^Γ`. -/
+/-- *Čech cohomology with compact supports of a quotient by a finite group* (Pardon, Lemma A.4.9,
+with compact supports, for an equivariant sheaf). Let a finite group {lean}`Γ`, whose order is a
+unit of {lean}`k`, act on a Hausdorff space $`X` and a sheaf $`Q` with values in a {lean}`k`-linear
+category, and let $`\pi : X \longrightarrow Y` be an invariant proper map with finite fibres to a
+Hausdorff space, such as the quotient map $`X \longrightarrow X/\Gamma`. Then the Čech cohomology
+with compact supports of the invariants $`(\pi_* Q)^\Gamma` of the direct image is the invariant
+part of that of $`Q`:
+$`H^n_c(Y; (\pi_* Q)^\Gamma) \cong H^n_c(Y; \pi_* Q)^\Gamma \cong H^n_c(X; Q)^\Gamma`. -/
 def compactSupportCechCohomologyLimitPushforwardActionIso :
     (compactSupportCechCohomology Y A n).obj (limit (pushforwardAction E π hπ)) ≅
       limit (compactSupportCechCohomologyAction E n) :=
@@ -206,9 +218,9 @@ def compactSupportCechCohomologyLimitPushforwardActionIso :
   asIso (limit.post _ _) ≪≫
     HasLimit.isoOfNatIso (pushforwardActionCompCompactSupportCechCohomologyIso E π hπ n hfin hQ hπp)
 
-/-- The isomorphism `Hⁿ_c(Y; (π_* Q)^Γ) ≅ Hⁿ_c(X; Q)^Γ`, followed by the inclusion of the
-invariants, is pullback with compact supports along `π` with the inclusion `(π_* Q)^Γ ⟶ π_* Q` as
-coefficient morphism. -/
+/-- The isomorphism $`H^n_c(Y; (\pi_* Q)^\Gamma) \cong H^n_c(X; Q)^\Gamma`, followed by the
+inclusion of the invariants, is pullback with compact supports along {lean}`π` with the inclusion
+$`(\pi_* Q)^\Gamma \longrightarrow \pi_* Q` as coefficient morphism. -/
 @[reassoc (attr := simp)]
 theorem compactSupportCechCohomologyLimitPushforwardActionIso_hom_π (X : SingleObj Γ) :
     (compactSupportCechCohomologyLimitPushforwardActionIso E π hπ n hfin hQ hπp hΓ).hom ≫

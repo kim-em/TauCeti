@@ -9,6 +9,9 @@ public import Mathlib.Topology.VectorBundle.Constructions
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import Mathlib.Topology.VectorBundle.Hom
 public import TauCeti.Analysis.Normed.Module.Alternating.Wedge.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition and paired wedges in alternating-bundle coordinates
@@ -18,26 +21,26 @@ into bundle coordinates wherever the intermediate trivialization is valid. This 
 allows regularity of pullbacks to be checked on fixed model fibres, without choosing norms
 on the original fibres.
 
-In degree one, the identification `ContinuousAlternatingMap.ofSubsingleton` of linear maps with
-alternating maps of one variable also commutes with passing into coordinates, with no base-set
-hypothesis. This compares regularity of degree-one forms with regularity of sections of the
-bundle of fibrewise linear maps.
+In degree one, the identification {name}`ContinuousAlternatingMap.ofSubsingleton` of linear maps
+with alternating maps of one variable also commutes with passing into coordinates, with no base-set
+hypothesis. This compares regularity of degree-one forms with regularity of sections of the bundle
+of fibrewise linear maps.
 
 On valid coefficient trivializations, the paired wedge of two fibrewise alternating maps is
 the paired wedge of their coordinates with the pairing expressed in coordinates
-(`ContinuousAlternatingMap.inCoordinates_pairedWedge`).
+({forward}`ContinuousAlternatingMap.inCoordinates_pairedWedge`).
 
-When the codomain is a fixed space, a fibre alternating map read in the trivialization at `x₀`
-is precomposed with the inverse, at its base point, of the trivialization of the domain bundle at
-`x₀` (`FiberBundle.trivializationAt_continuousAlternatingMap_apply_snd`). This holds everywhere,
-with no base-set hypothesis. On the base set, the inverse chart precomposes a model map with
-the forward trivialization of the domain
-(`FiberBundle.trivializationAt_continuousAlternatingMap_symm_apply`). The resulting fibre map
-has the original model map as its coordinates
-(`FiberBundle.compContinuousLinearMap_symm_continuousLinearEquivAt`).
+When the codomain is a fixed space, a fibre alternating map read in the trivialization at $`x_0` is
+precomposed with the inverse, at its base point, of the trivialization of the domain bundle at
+$`x_0` ({forward}`FiberBundle.trivializationAt_continuousAlternatingMap_apply_snd`). This holds
+everywhere, with no base-set hypothesis. On the base set, the inverse chart precomposes a model map
+with the forward trivialization of the domain
+({forward}`FiberBundle.trivializationAt_continuousAlternatingMap_symm_apply`). The resulting fibre
+map has the original model map as its coordinates
+({forward}`FiberBundle.compContinuousLinearMap_symm_continuousLinearEquivAt`).
 
-The coordinate maps are Mathlib's `ContinuousAlternatingMap.inCoordinates` and
-`ContinuousLinearMap.inCoordinates`.
+The coordinate maps are Mathlib's {name}`ContinuousAlternatingMap.inCoordinates` and
+{name}`ContinuousLinearMap.inCoordinates`.
 -/
 
 public section
@@ -140,9 +143,9 @@ variable {𝕜 ι B F₁ F : Type*} [NontriviallyNormedField 𝕜] [Fintype ι] 
   {V : B → Type*} [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)] [∀ x, TopologicalSpace (V x)]
   [TopologicalSpace (TotalSpace F₁ V)] [FiberBundle F₁ V] [VectorBundle 𝕜 F₁ V]
 
-/-- In the trivialization at `x₀` of the bundle of alternating maps from `V` to a fixed space `F`,
-a fibre map `ω` at `x` is precomposed with the inverse, at `x`, of the trivialization of `V` at
-`x₀`. -/
+/-- In the trivialization at {lean}`x₀` of the bundle of alternating maps from {lean}`V` to a fixed
+space {lean}`F`, a fibre map {lean}`ω` at {lean}`x` is precomposed with the inverse, at {lean}`x`,
+of the trivialization of {lean}`V` at {lean}`x₀`. -/
 @[simp]
 theorem trivializationAt_continuousAlternatingMap_apply_snd (x₀ : B) {x : B}
     (ω : V x [⋀^ι]→L[𝕜] F) :
@@ -164,9 +167,10 @@ theorem trivializationAt_continuousAlternatingMap_symm_apply (x₀ : B) {x : B}
   rw [Pretrivialization.continuousAlternatingMap_symm_apply' ⟨hx, by simp⟩]
   simp [Trivial.fiberBundle_trivializationAt']
 
-/-- In the trivialization at `x₀` of the bundle of alternating maps from `V` to a fixed space `F`,
-the inverse chart at `x` sends a model map `ψ` to the fibre map whose coordinates are `ψ`: its
-precomposition with the inverse, at `x`, of the trivialization of `V` at `x₀` is `ψ`. -/
+/-- In the trivialization at {lean}`x₀` of the bundle of alternating maps from {lean}`V` to a fixed
+space {lean}`F`, the inverse chart at {lean}`x` sends a model map {lean}`ψ` to the fibre map whose
+coordinates are {lean}`ψ`: its precomposition with the inverse, at {lean}`x`, of the trivialization
+of {lean}`V` at {lean}`x₀` is {lean}`ψ`. -/
 theorem compContinuousLinearMap_symm_continuousLinearEquivAt (x₀ : B) {x : B}
     (hx : x ∈ (trivializationAt (F₁ [⋀^ι]→L[𝕜] F) (fun x ↦ V x [⋀^ι]→L[𝕜] F) x₀).baseSet)
     (ψ : F₁ [⋀^ι]→L[𝕜] F) :

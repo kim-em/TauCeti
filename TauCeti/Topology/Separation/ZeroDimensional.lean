@@ -10,51 +10,56 @@ public import Mathlib.Topology.InductiveDimension.Classes
 
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous extension from a compact subset of a zero-dimensional space
 
-Let `X` be a zero-dimensional space — one with a basis of clopen sets, such as a profinite space —
-and let `Y` be a discrete space. This file proves that a continuous map into `Y` defined on a
-*compact* subset `s ⊆ X` extends to a continuous map on all of `X`, as soon as one of `s` and `Y`
-is nonempty; equivalently, that restriction `C(X, Y) → C(s, Y)` is surjective for every compact
-`s ⊆ X` when `Y` is nonempty.
+Let $`X` be a zero-dimensional space — one with a basis of clopen sets, such as a profinite space —
+and let $`Y` be a discrete space. This file proves that a continuous map into $`Y` defined on a
+_compact_ subset $`s \subseteq X` extends to a continuous map on all of $`X`, as soon as one of $`s`
+and $`Y` is nonempty; equivalently, that restriction $`C(X, Y) \to C(s, Y)` is surjective for every
+compact $`s \subseteq X` when $`Y` is nonempty.
 
 This is the zero-dimensional analogue of the Tietze extension theorem. Nothing can be averaged
-here, since `Y` is a bare discrete space; instead each point of `s` has a clopen neighbourhood on
-whose trace on `s` the map is constant, finitely many of these cover `s` by compactness, and the
+here, since $`Y` is a bare discrete space; instead each point of $`s` has a clopen neighbourhood on
+whose trace on $`s` the map is constant, finitely many of these cover $`s` by compactness, and the
 extension is glued from the constant values on these clopens.
 
 ## Main results
 
-* `TauCeti.exists_continuous_eqOn_range_subset_image`: for a nonempty compact `s`, a map
-  continuous on `s` extends to a continuous map on `X` whose range is still contained in the
-  image of `s`.
-* `TauCeti.exists_continuous_eqOn`: an ambient function continuous on an arbitrary compact `s`
-  agrees there with a continuous function on `X`, without a nonemptiness assumption.
-* `ContinuousMap.exists_restrict_eq_of_discrete` and
-  `ContinuousMap.restrict_surjective_of_discrete`: the bundled form, for a compact set.
-* `ContinuousMap.exists_extension_of_discrete`: the bundled form, for an embedding of a compact
-  space.
+* {forward}`TauCeti.exists_continuous_eqOn_range_subset_image`: for a nonempty compact $`s`, a map
+  continuous on $`s` extends to a continuous map on $`X` whose range is still contained in the
+  image of $`s`.
+* {forward}`TauCeti.exists_continuous_eqOn`: an ambient function continuous on an arbitrary compact
+  $`s` agrees there with a continuous function on $`X`, without a nonemptiness assumption.
+* {forward}`ContinuousMap.exists_restrict_eq_of_discrete` and
+  {forward}`ContinuousMap.restrict_surjective_of_discrete`: the bundled form, for a compact set.
+* {forward}`ContinuousMap.exists_extension_of_discrete`: the bundled form, for an embedding of a
+  compact space.
 
 ## Implementation notes
 
-The statements come both for a bare function together with `ContinuousOn` and for bundled
-`ContinuousMap`s. The unbundled form is the one continuous cochains are written in, and the bundled
-form mirrors Mathlib's Tietze API; it lives in the root `ContinuousMap` namespace, so that dot
-notation on a `C(s, Y)` reaches it, and carries an `_of_discrete` suffix to distinguish it from
-Mathlib's `TietzeExtension` form of the same statement.
+The statements come both for a bare function together with {name}`ContinuousOn` and for bundled
+{name}`ContinuousMap`s. The unbundled form is the one continuous cochains are written in, and the
+bundled form mirrors Mathlib's Tietze API; it lives in the root {name}`ContinuousMap` namespace, so
+that dot notation on a $`C(s, Y)` reaches it, and carries an {lit}`_of_discrete` suffix to
+distinguish it from Mathlib's {name (scope := "Mathlib.Topology.TietzeExtension")}`TietzeExtension`
+form of the same statement.
 
-The bundled forms need a nonemptiness hypothesis. If `s` is empty and `Y` is empty while `X` is not,
-there is a continuous map on `s` and none on `X`, so one of `s` and `Y` has to be assumed nonempty.
-In the unbundled form, the ambient function `f : X → Y` already rules out this obstruction.
+The bundled forms need a nonemptiness hypothesis. If $`s` is empty and $`Y` is empty while $`X` is
+not, there is a continuous map on $`s` and none on $`X`, so one of $`s` and $`Y` has to be assumed
+nonempty. In the unbundled form, the ambient function $`f : X \to Y` already rules out this
+obstruction.
 
-Zero-dimensionality of `X` is not decoration either. On the compact Hausdorff space
-`[0, 1] ⊆ ℝ` no map into a discrete space separates the two points of the compact subset
-`{0, 1}`, so a map taking two distinct values there has no continuous extension; this is spelled
-out as an example in `TauCeti/Topology/LocallyConstant/Preconnected.lean`, where the
-preconnectedness that drives it lives. Compactness of `s` is what makes finitely many clopens
-suffice, and discreteness of `Y` is what makes the map locally constant on `s`.
+Zero-dimensionality of $`X` is not decoration either. On the compact Hausdorff space
+$`[0, 1] \subseteq \mathbb{R}` no map into a discrete space separates the two points of the compact
+subset $`\{0, 1\}`, so a map taking two distinct values there has no continuous extension; this is
+spelled out as an example in {module -checked}`TauCeti.Topology.LocallyConstant.Preconnected`, where
+the preconnectedness that drives it lives. Compactness of $`s` is what makes finitely many clopens
+suffice, and discreteness of $`Y` is what makes the map locally constant on $`s`.
 -/
 
 public section
@@ -66,10 +71,10 @@ namespace TauCeti
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable [ZeroDimensionalSpace X] [DiscreteTopology Y] {s : Set X}
 
-/-- **Continuous extension from a compact subset of a zero-dimensional space.** A map continuous
-on a nonempty compact subset `s` of a zero-dimensional space, with values in a discrete space,
+/-- *Continuous extension from a compact subset of a zero-dimensional space.* A map continuous
+on a nonempty compact subset {lean}`s` of a zero-dimensional space, with values in a discrete space,
 extends to a continuous map on the whole space, and the extension can be chosen to take no value
-that is not already taken on `s`.
+that is not already taken on {lean}`s`.
 
 That last clause is what lets a consumer keep the extension inside a subgroup, a submodule, or any
 other set the original values lie in. -/
@@ -106,7 +111,7 @@ theorem exists_continuous_eqOn_range_subset_image {f : X → Y} (hs : IsCompact 
       · simpa [hxa] using mem_image_of_mem f a.property
       · simpa [hxa] using hgs (mem_range_self x)
 
-/-- **Continuous extension from a compact subset of a zero-dimensional space**, for an ambient
+/-- *Continuous extension from a compact subset of a zero-dimensional space*, for an ambient
 function continuous on an arbitrary compact subset. No nonemptiness hypothesis is needed. -/
 theorem exists_continuous_eqOn {f : X → Y} (hs : IsCompact s)
     (hf : ContinuousOn f s) : ∃ g : X → Y, Continuous g ∧ EqOn g f s := by
@@ -121,21 +126,22 @@ end TauCeti
 
 /-! ### The bundled form
 
-These live in the root `ContinuousMap` namespace, next to Mathlib's Tietze extension theorems and
-within reach of dot notation on a `C(s, Y)`. -/
+These live in the root {name}`ContinuousMap` namespace, next to Mathlib's Tietze extension theorems
+and within reach of dot notation on a $`C(s, Y)`. -/
 
 namespace ContinuousMap
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable [ZeroDimensionalSpace X] [DiscreteTopology Y] {s : Set X}
 
-/-- **Continuous extension from a compact subset of a zero-dimensional space**, bundled: a
+/-- *Continuous extension from a compact subset of a zero-dimensional space*, bundled: a
 continuous map on a compact subset of a zero-dimensional space, with values in a nonempty discrete
 space, is the restriction of a continuous map on the whole space.
 
-This is the zero-dimensional counterpart of Mathlib's `ContinuousMap.exists_restrict_eq`, whose
-`TietzeExtension` hypothesis on the target no discrete space with more than one point
-satisfies. -/
+This is the zero-dimensional counterpart of Mathlib's
+{name (scope := "Mathlib.Topology.TietzeExtension")}`ContinuousMap.exists_restrict_eq`, whose
+{name (scope := "Mathlib.Topology.TietzeExtension")}`TietzeExtension` hypothesis on the target no
+discrete space with more than one point satisfies. -/
 theorem exists_restrict_eq_of_discrete [Nonempty Y] (hs : IsCompact s) (f : C(s, Y)) :
     ∃ g : C(X, Y), g.restrict s = f := by
   classical
@@ -156,10 +162,11 @@ theorem restrict_surjective_of_discrete [Nonempty Y] (hs : IsCompact s) :
     Function.Surjective fun g : C(X, Y) ↦ g.restrict s :=
   fun f ↦ exists_restrict_eq_of_discrete hs f
 
-/-- **Continuous extension along an embedding of a compact space into a zero-dimensional space.**
+/-- *Continuous extension along an embedding of a compact space into a zero-dimensional space.*
 
 The statement and the deduction of this form from the subset form follow Mathlib's
-`ContinuousMap.exists_extension` in `Mathlib/Topology/TietzeExtension.lean`. -/
+{name (scope := "Mathlib.Topology.TietzeExtension")}`ContinuousMap.exists_extension` in
+{module -checked}`Mathlib.Topology.TietzeExtension`. -/
 theorem exists_extension_of_discrete [Nonempty Y] {Z : Type*} [TopologicalSpace Z] [CompactSpace Z]
     {e : Z → X} (he : IsEmbedding e) (f : C(Z, Y)) :
     ∃ g : C(X, Y), g.comp ⟨e, he.continuous⟩ = f := by

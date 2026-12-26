@@ -9,49 +9,57 @@ public import Mathlib.Topology.Algebra.Projectivization
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import TauCeti.Topology.QuaternionicProjectiveSpace.Charts
 public import TauCeti.Topology.QuaternionicProjectiveSpace.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternionic projective space as the projectivization of right lines
 
-The quaternionic coordinate space `ℍⁿ⁺¹ = Fin (n + 1) → ℍ` is a right `ℍ`-module, that is, a
-left module over the opposite ring `ℍᵐᵒᵖ`, with `op q • v = v q`. Its projectivization
-`ℙ ℍᵐᵒᵖ (Fin (n + 1) → ℍ)`, with Mathlib's quotient topology, is the space of right quaternionic
-lines `{v q | q ∈ ℍ}`: nonzero vectors `v` and `v q` define the same point. This file compares it
-with Tau Ceti's sphere-quotient model `TauCeti.QuaternionicProjectiveSpace n`, the unit sphere
-`S⁴ⁿ⁺³ ⊆ ℍⁿ⁺¹` modulo unit quaternions acting on the right.
+The quaternionic coordinate space $`\mathbb{H}^{n+1} = \operatorname{Fin}(n + 1) \to \mathbb{H}` is
+a right $`\mathbb{H}`-module, that is, a left module over the opposite ring $`\mathbb{H}^{mop}`,
+with $`op q \cdot v = v q`. Its projectivization
+$`\mathbb{P}_{\mathbb{H}^{mop}}(\operatorname{Fin}(n + 1) \to \mathbb{H})`, with Mathlib's quotient
+topology, is the space of right quaternionic lines $`\{v q \mid q \in \mathbb{H}\}`: nonzero vectors
+$`v` and $`v q` define the same point. This file compares it with Tau Ceti's sphere-quotient model
+{forward_lean}`TauCeti.QuaternionicProjectiveSpace n`, the unit sphere
+$`S^{4n+3} \subseteq \mathbb{H}^{n+1}` modulo unit quaternions acting on the right.
 
-Every right line meets the unit sphere in exactly one orbit of the unit quaternions, so the class
-of a unit vector `x` corresponds to its line `[x]`, and the line of a nonzero vector `v` to the
-class of `v / ‖v‖` (`TauCeti.QuaternionicProjectiveSpace.projectivizationHomeomorph`). Under this
-homeomorphism:
+Every right line meets the unit sphere in exactly one orbit of the unit quaternions, so the class of
+a unit vector $`x` corresponds to its line $`[x]`, and the line of a nonzero vector $`v` to the
+class of $`v / \|v\|` ({forward}`TauCeti.QuaternionicProjectiveSpace.projectivizationHomeomorph`).
+Under this homeomorphism:
 
 * the homogeneous-ratio charts are the right ratios of an arbitrary representative: the chart on
-  `v_k ≠ 0` sends the line of `v` to `(v_j v_k⁻¹)_(j ≠ k)`, a formula unchanged under
-  `v ↦ v q` since `(v_j q) (v_k q)⁻¹ = v_j v_k⁻¹`, and its inverse sends `z` to the line of the
-  representative with `k`-th coordinate `1` and remaining coordinates `z`
-  (`TauCeti.QuaternionicProjectiveSpace.projectivizationAffineChart`);
-* a quaternionic unitary matrix `A ∈ Sp(n + 1)` acts on lines by `[v] ↦ [A v]`, so the
-  homogeneous-space description `Sp(n + 1) / (Sp(1) × Sp(n)) ≃ₜ HPⁿ` sends the coset of `A` to
-  the line `[A e₀]` of the first column of `A`.
+  $`v_k \ne 0` sends the line of $`v` to $`(v_j v_k^{-1})_{j \ne k}`, a formula unchanged under
+  $`v \mapsto v q` since $`(v_j q) (v_k q)^{-1} = v_j v_k^{-1}`, and its inverse sends $`z` to the
+  line of the representative with $`k`-th coordinate $`1` and remaining coordinates $`z`
+  ({forward}`TauCeti.QuaternionicProjectiveSpace.projectivizationAffineChart`);
+* a quaternionic unitary matrix $`A \in \operatorname{Sp}(n + 1)` acts on lines by
+  $`[v] \mapsto [A v]`, so the homogeneous-space description
+  $`\operatorname{Sp}(n + 1) / (\operatorname{Sp}(1) \times \operatorname{Sp}(n)) \simeq_{t} HP^n`
+  sends the coset of $`A` to the line $`[A e_0]` of the first column of $`A`.
 
 ## Main declarations
 
-* `TauCeti.QuaternionicProjectiveSpace.projectivizationHomeomorph`: the homeomorphism
-  `HPⁿ ≃ₜ ℙ ℍᵐᵒᵖ (Fin (n + 1) → ℍ)`.
-* `TauCeti.QuaternionicProjectiveSpace.ratio_projectivizationHomeomorph_symm_mk`: the homogeneous
-  ratios are the right ratios `v_j v_k⁻¹` of any nonzero representative.
-* `TauCeti.QuaternionicProjectiveSpace.projectivizationAffineChart`: the homogeneous-ratio chart on
-  the projectivization, with `projectivizationAffineChart_mk` and
-  `projectivizationAffineChart_symm_apply`.
-* `TauCeti.QuaternionicProjectiveSpace.projectivizationHomeomorph_smul_symm_mk`: the action of
-  `Sp(n + 1)` on lines.
-* `TauCeti.QuaternionicProjectiveSpace.projectivizationHomeomorph_unitaryQuotientHomeomorph_mk`:
-  the coset of `A ∈ Sp(n + 1)` corresponds to the line `[A e₀]`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.projectivizationHomeomorph`: the homeomorphism
+  $`HP^n \simeq_{t} \mathbb{P}_{\mathbb{H}^{mop}}(\operatorname{Fin}(n + 1) \to \mathbb{H})`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.ratio_projectivizationHomeomorph_symm_mk`: the
+  homogeneous ratios are the right ratios $`v_j v_k^{-1}` of any nonzero representative.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.projectivizationAffineChart`: the homogeneous-ratio
+  chart on the projectivization, with
+  {forward (full := TauCeti.QuaternionicProjectiveSpace.projectivizationAffineChart_mk)}`projectivizationAffineChart_mk`
+  and
+  {forward (full := TauCeti.QuaternionicProjectiveSpace.projectivizationAffineChart_symm_apply)}`projectivizationAffineChart_symm_apply`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.projectivizationHomeomorph_smul_symm_mk`: the action
+  of $`\operatorname{Sp}(n + 1)` on lines.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.projectivizationHomeomorph_unitaryQuotientHomeomorph_mk`:
+  the coset of $`A \in \operatorname{Sp}(n + 1)` corresponds to the line $`[A e_0]`.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §7.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0, Example 0.6.
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §7.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0, Example 0.6.
 -/
 
 public section
@@ -67,7 +75,7 @@ namespace QuaternionicProjectiveSpace
 
 variable {n : ℕ}
 
-/-- The unit vector `v / ‖v‖` of a nonzero quaternionic coordinate vector. -/
+/-- The unit vector $`v / \|v\|` of a nonzero quaternionic coordinate vector. -/
 private def normalizeSphere :
     C({v : Fin (n + 1) → ℍ // v ≠ 0}, sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) :=
   normalizeToSphere (fun v : {v : Fin (n + 1) → ℍ // v ≠ 0} ↦ WithLp.toLp 2 v.val)
@@ -105,9 +113,9 @@ private theorem mk_normalizeSphere_eq (v w : {v : Fin (n + 1) → ℍ // v ≠ 0
   exact (mk_eq_mk_iff n _ _).2 ⟨⟨c, mem_sphere_zero_iff_norm.2 hc⟩, Subtype.ext hsmul⟩
 
 variable (n) in
-/-- **Quaternionic projective space is the projectivization of right lines**: the class of a
-unit vector `x ∈ S⁴ⁿ⁺³` corresponds to the right line `[x]` in `ℍⁿ⁺¹`, and the line of a nonzero
-vector `v` to the class of `v / ‖v‖`. -/
+/-- *Quaternionic projective space is the projectivization of right lines*: the class of a unit
+vector $`x \in S^{4n+3}` corresponds to the right line $`[x]` in $`\mathbb{H}^{n+1}`, and the line
+of a nonzero vector $`v` to the class of $`v / \|v\|`. -/
 def projectivizationHomeomorph : QuaternionicProjectiveSpace n ≃ₜ ℙ ℍᵐᵒᵖ (Fin (n + 1) → ℍ) where
   toFun := QuaternionicProjectiveSpace.lift n
     (fun x ↦ Projectivization.mk ℍᵐᵒᵖ (WithLp.ofLp (x : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ))
@@ -140,7 +148,7 @@ def projectivizationHomeomorph : QuaternionicProjectiveSpace n ≃ₜ ℙ ℍᵐ
   continuous_invFun :=
     Projectivization.continuous_iff.2 ((continuous_mk n).comp normalizeSphere.continuous)
 
-/-- The class of a unit vector `x` is the right line `[x]`. -/
+/-- The class of a unit vector {lean}`x` is the right line $`[x]`. -/
 @[simp]
 theorem projectivizationHomeomorph_mk (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) :
     projectivizationHomeomorph n (mk n x) =
@@ -148,16 +156,17 @@ theorem projectivizationHomeomorph_mk (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1
         ((WithLp.ofLp_eq_zero 2).not.2 (ne_zero_of_mem_unit_sphere x)) :=
   QuaternionicProjectiveSpace.lift_mk n _ _ x
 
-/-- The right line of a nonzero vector `v` is the class of the unit vector `v / ‖v‖`. -/
+/-- The right line of a nonzero vector {lean}`v` is the class of the unit vector $`v / \|v\|`. -/
 theorem projectivizationHomeomorph_symm_mk (v : Fin (n + 1) → ℍ) (hv : v ≠ 0) :
     (projectivizationHomeomorph n).symm (Projectivization.mk ℍᵐᵒᵖ v hv) =
       mk n ⟨NormedSpace.normalize (WithLp.toLp 2 v), mem_sphere_zero_iff_norm.2
         (NormedSpace.norm_normalize ((WithLp.toLp_eq_zero 2).not.2 hv))⟩ :=
   congrArg (mk n) (Subtype.ext (coe_normalizeSphere ⟨v, hv⟩))
 
-/-- **The homogeneous ratios are right ratios of representatives**: on the right line of a nonzero
-vector `v`, the homogeneous ratio `X_j X_k⁻¹` is `v_j v_k⁻¹`. The formula does not depend on the
-representative, since `(v_j q) (v_k q)⁻¹ = v_j v_k⁻¹` for every nonzero quaternion `q`. -/
+/-- *The homogeneous ratios are right ratios of representatives*: on the right line of a nonzero
+vector {lean}`v`, the homogeneous ratio $`X_j X_k^{-1}` is $`v_j v_k^{-1}`. The formula does not
+depend on the representative, since $`(v_j q) (v_k q)^{-1} = v_j v_k^{-1}` for every nonzero
+quaternion $`q`. -/
 @[simp]
 theorem ratio_projectivizationHomeomorph_symm_mk (k j : Fin (n + 1)) (v : Fin (n + 1) → ℍ)
     (hv : v ≠ 0) :
@@ -169,9 +178,9 @@ theorem ratio_projectivizationHomeomorph_symm_mk (k j : Fin (n + 1)) (v : Fin (n
     PiLp.smul_apply, smul_inv₀, smul_mul_assoc, mul_smul_comm, smul_smul,
     inv_inv, mul_inv_cancel₀ hn, one_smul]
 
-/-- **The affine parametrization has the representative with `k`-th coordinate one**: the point
-with chart coordinates `z` in the chart of `X_k ≠ 0` is the right line of the vector whose `k`-th
-coordinate is `1` and whose remaining coordinates are `z`. -/
+/-- *The affine parametrization has the representative with {lean}`k`-th coordinate one*: the point
+with chart coordinates {lean}`z` in the chart of $`X_k \ne 0` is the right line of the vector whose
+{lean}`k`-th coordinate is $`1` and whose remaining coordinates are {lean}`z`. -/
 @[simp]
 theorem projectivizationHomeomorph_affineParam (k : Fin (n + 1)) (z : Fin n → ℍ) :
     projectivizationHomeomorph n (affineParam k z) =
@@ -180,32 +189,33 @@ theorem projectivizationHomeomorph_affineParam (k : Fin (n + 1)) (z : Fin n → 
   rw [eq_comm, ← Homeomorph.symm_apply_eq]
   exact ((affineChart k).injOn (by simp) (by simp) (funext fun j ↦ by simp)).symm
 
-/-- **The homogeneous-ratio chart on the projectivization of right lines**: on the right lines
-`[v]` with `v_k ≠ 0` it is `[v] ↦ (v_j v_k⁻¹)_(j ≠ k)`
-(`TauCeti.QuaternionicProjectiveSpace.projectivizationAffineChart_mk`), and its inverse sends `z` to
-the line of the vector with `k`-th coordinate `1` and remaining coordinates `z`
-(`TauCeti.QuaternionicProjectiveSpace.projectivizationAffineChart_symm_apply`). It is the chart
-`TauCeti.QuaternionicProjectiveSpace.affineChart k` of the sphere-quotient model, transported along
-`TauCeti.QuaternionicProjectiveSpace.projectivizationHomeomorph`. -/
+/-- *The homogeneous-ratio chart on the projectivization of right lines*: on the right lines $`[v]`
+with $`v_k \ne 0` it is $`[v] \mapsto (v_j v_k^{-1})_{j \ne k}`
+({forward}`TauCeti.QuaternionicProjectiveSpace.projectivizationAffineChart_mk`), and its inverse
+sends $`z` to the line of the vector with {lean}`k`-th coordinate $`1` and remaining coordinates
+$`z` ({forward}`TauCeti.QuaternionicProjectiveSpace.projectivizationAffineChart_symm_apply`). It is
+the chart {lean}`TauCeti.QuaternionicProjectiveSpace.affineChart k` of the sphere-quotient model,
+transported along {name}`TauCeti.QuaternionicProjectiveSpace.projectivizationHomeomorph`. -/
 def projectivizationAffineChart (k : Fin (n + 1)) :
     OpenPartialHomeomorph (ℙ ℍᵐᵒᵖ (Fin (n + 1) → ℍ)) (Fin n → ℍ) :=
   (projectivizationHomeomorph n).symm.transOpenPartialHomeomorph (affineChart k)
 
-/-- The right line of `v` lies in the domain of the chart of `X_k ≠ 0` exactly when `v_k ≠ 0`. -/
+/-- The right line of {lean}`v` lies in the domain of the chart of $`X_k \ne 0` exactly when
+$`v_k \ne 0`. -/
 @[simp]
 theorem mk_mem_projectivizationAffineChart_source_iff (k : Fin (n + 1)) (v : Fin (n + 1) → ℍ)
     (hv : v ≠ 0) :
     Projectivization.mk ℍᵐᵒᵖ v hv ∈ (projectivizationAffineChart k).source ↔ v k ≠ 0 := by
   simp [projectivizationAffineChart]
 
-/-- The chart of `X_k ≠ 0` takes values in the whole quaternionic affine space. -/
+/-- The chart of $`X_k \ne 0` takes values in the whole quaternionic affine space. -/
 @[simp]
 theorem projectivizationAffineChart_target (k : Fin (n + 1)) :
     (projectivizationAffineChart k).target = univ := by
   simp [projectivizationAffineChart]
 
-/-- The chart of `X_k ≠ 0` sends the right line of `v` to the right ratios `v_j v_k⁻¹`, computed
-on any representative. -/
+/-- The chart of $`X_k \ne 0` sends the right line of {lean}`v` to the right ratios $`v_j v_k^{-1}`,
+computed on any representative. -/
 @[simp]
 theorem projectivizationAffineChart_mk (k : Fin (n + 1)) (v : Fin (n + 1) → ℍ) (hv : v ≠ 0)
     (j : Fin n) :
@@ -213,8 +223,8 @@ theorem projectivizationAffineChart_mk (k : Fin (n + 1)) (v : Fin (n + 1) → �
       v (k.succAbove j) * (v k)⁻¹ := by
   simp [projectivizationAffineChart]
 
-/-- The inverse of the chart of `X_k ≠ 0` sends `z` to the right line of the vector with `k`-th
-coordinate `1` and remaining coordinates `z`. -/
+/-- The inverse of the chart of $`X_k \ne 0` sends {lean}`z` to the right line of the vector with
+{lean}`k`-th coordinate $`1` and remaining coordinates {lean}`z`. -/
 @[simp]
 theorem projectivizationAffineChart_symm_apply (k : Fin (n + 1)) (z : Fin n → ℍ) :
     (projectivizationAffineChart k).symm z =
@@ -222,8 +232,9 @@ theorem projectivizationAffineChart_symm_apply (k : Fin (n + 1)) (z : Fin n → 
         (Function.ne_iff.2 ⟨k, by simp⟩) := by
   simp [projectivizationAffineChart]
 
-/-- **`Sp(n + 1)` acts on right lines through matrix multiplication**: a quaternionic unitary
-matrix `A` sends the right line of `v` to the right line of `A v`. -/
+/-- *$`\operatorname{Sp}(n + 1)` acts on right lines through matrix multiplication*: a quaternionic
+unitary matrix {lean}`A` sends the right line of {lean}`v` to the right line of {lean}`A.val *ᵥ v`.
+-/
 @[simp]
 theorem projectivizationHomeomorph_smul_symm_mk
     (A : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ)) (v : Fin (n + 1) → ℍ) (hv : v ≠ 0) :
@@ -241,16 +252,17 @@ theorem projectivizationHomeomorph_smul_symm_mk
   exact Quaternion.mul_coe_eq_smul _ _
 
 variable (n) in
-/-- The base point `[e₀]` of `HPⁿ` is the right line of the first standard basis vector. -/
+/-- The base point $`[e_0]` of $`HP^n` is the right line of the first standard basis vector. -/
 @[simp]
 theorem projectivizationHomeomorph_basePoint :
     projectivizationHomeomorph n (basePoint n) =
       Projectivization.mk ℍᵐᵒᵖ (Pi.single 0 (1 : ℍ)) (Pi.single_ne_zero_iff.2 one_ne_zero) := by
   rw [basePoint_def, projectivizationHomeomorph_mk]
 
-/-- **The homogeneous-space description on right lines**: the homeomorphism
-`Sp(n + 1) ⧸ (Sp(1) × Sp(n)) ≃ₜ HPⁿ`, followed by `projectivizationHomeomorph`, sends the coset of
-a quaternionic unitary matrix `A` to the right line `[A e₀]` spanned by its first column. -/
+/-- *The homogeneous-space description on right lines*: the homeomorphism
+$`\operatorname{Sp}(n + 1) / (\operatorname{Sp}(1) \times \operatorname{Sp}(n)) \simeq_{t} HP^n`,
+followed by {name}`projectivizationHomeomorph`, sends the coset of a quaternionic unitary matrix
+{lean}`A` to the right line $`[A e_0]` spanned by its first column. -/
 theorem projectivizationHomeomorph_unitaryQuotientHomeomorph_mk
     (A : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ)) :
     projectivizationHomeomorph n (unitaryQuotientHomeomorph n (QuotientGroup.mk A)) =

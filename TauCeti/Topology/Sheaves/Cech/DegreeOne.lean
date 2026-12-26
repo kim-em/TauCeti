@@ -18,49 +18,60 @@ import TauCeti.Topology.Sheaves.Cech.LocallyZero
 import TauCeti.Topology.Sheaves.Exact
 import TauCeti.Topology.Sheaves.Flasque.Basic
 import TauCeti.Topology.Sheaves.InjectiveImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of degree one Čech cohomology implies vanishing of sheaf cohomology
 
-Let `F` be a sheaf of abelian groups on a topological space `X` and `W` an open subset of `X`. If
-the Čech cohomology `ČH¹(W, F)` vanishes, in the cover-colimit sense of
-`TauCeti.Topology.cechCohomology` and for the restriction `V ↦ F(V)` of `F` to the subspace `W`,
-then so does the sheaf cohomology `H¹(W, F)`
-(`CategoryTheory.Sheaf.subsingleton_H'_one_of_isZero_cechCohomology`).
+Let $`F` be a sheaf of abelian groups on a topological space $`X` and $`W` an open subset of $`X`.
+If the Čech cohomology $`\check{H}^1(W, F)` vanishes, in the cover-colimit sense of
+{name}`TauCeti.Topology.cechCohomology` and for the restriction $`V \mapsto F(V)` of $`F` to the
+subspace $`W`, then so does the sheaf cohomology $`H^1(W, F)`
+({forward}`CategoryTheory.Sheaf.subsingleton_H'_one_of_isZero_cechCohomology`).
 
 This is the form in which Čech computations feed the comparison of the Čech cohomology of a cover
-with sheaf cohomology: the degree one Leray theorem asks for `H¹(U i, F) = 0` on the members `U i`
-of a cover, while acyclicity results for concrete sheaves, such as Forster's vanishing of `H¹` of
-the holomorphic structure sheaf on discs, are proved by Čech methods.
+with sheaf cohomology: the degree one Leray theorem asks for $`H^1(U i, F) = 0` on the members
+$`U(i)` of a cover, while acyclicity results for concrete sheaves, such as Forster's vanishing of
+$`H^1` of the holomorphic structure sheaf on discs, are proved by Čech methods.
 
-Embed `F` into the chosen injective sheaf `I`, with cokernel sheaf `Q`. Since `I` has no `H¹`, it
-suffices that every section `s` of `Q` over `W` lifts to `I` (`Sheaf.H'.subsingleton_X₁_one`). Let
-`G ⊆ Q` be the image presheaf of `I ⟶ Q` and `C = Q / G` the cokernel presheaf. The sequences of
-presheaves `0 ⟶ F ⟶ I ⟶ G ⟶ 0` and `0 ⟶ G ⟶ Q ⟶ C ⟶ 0` are exact on sections over every open, so
-their restrictions to `W` give long exact sequences of cover-colimit Čech cohomology
-(`TauCeti.CategoryTheory.cechCohomology_exact₂`, `cechCohomology_exact₃`).
+Embed $`F` into the chosen injective sheaf $`I`, with cokernel sheaf $`Q`. Since $`I` has no $`H^1`,
+it suffices that every section $`s` of $`Q` over $`W` lifts to $`I`
+({name (full := CategoryTheory.Sheaf.H'.subsingleton_X₁_one)}`Sheaf.H'.subsingleton_X₁_one`). Let
+$`G \subseteq Q` be the image presheaf of $`I \longrightarrow Q` and $`C = Q / G` the cokernel
+presheaf. The sequences of presheaves
+$`0 \longrightarrow F \longrightarrow I \longrightarrow G \longrightarrow 0` and
+$`0 \longrightarrow G \longrightarrow Q \longrightarrow C \longrightarrow 0` are exact on sections
+over every open, so their restrictions to $`W` give long exact sequences of cover-colimit Čech
+cohomology ({name}`TauCeti.CategoryTheory.cechCohomology_exact₂`,
+{name (full := TauCeti.CategoryTheory.cechCohomology_exact₃)}`cechCohomology_exact₃`).
 
-* From `ČH⁰(W, I) ⟶ ČH⁰(W, G) ⟶ ČH¹(W, F) = 0`, the first map is onto.
-* Every section of `Q` lifts to `I` near each point, so every section of `C` is locally zero, and
-  `ČH⁰(W, C) = 0` (`TauCeti.Topology.isZero_cechCohomology_zero_obj_of_locally_eq_zero`). From
-  `ČH⁰(W, G) ⟶ ČH⁰(W, Q) ⟶ ČH⁰(W, C) = 0`, the first map is onto.
+* From $`\check{H}^0(W, I) \longrightarrow \check{H}^0(W, G) \longrightarrow \check{H}^1(W, F) = 0`,
+  the first map is onto.
+* Every section of $`Q` lifts to $`I` near each point, so every section of $`C` is locally zero, and
+  $`\check{H}^0(W, C) = 0`
+  ({name}`TauCeti.Topology.isZero_cechCohomology_zero_obj_of_locally_eq_zero`). From
+  $`\check{H}^0(W, G) \longrightarrow \check{H}^0(W, Q) \longrightarrow \check{H}^0(W, C) = 0`, the
+  first map is onto.
 
-So `ČH⁰(W, I) ⟶ ČH⁰(W, Q)` is onto. As `I` and `Q` are sheaves, this map is `I(W) ⟶ Q(W)`
-(`TauCeti.Topology.cechCohomologyZeroIso_hom_naturality`).
+So $`\check{H}^0(W, I) \longrightarrow \check{H}^0(W, Q)` is onto. As $`I` and $`Q` are sheaves,
+this map is $`I(W) \longrightarrow Q(W)`
+({name}`TauCeti.Topology.cechCohomologyZeroIso_hom_naturality`).
 
 ## Main results
 
-* `CategoryTheory.Sheaf.subsingleton_H'_one_of_isZero_cechCohomology`: if the restriction of `F` to
-  an open `W` has vanishing degree one Čech cohomology, then `H¹(W, F) = 0`.
-* `CategoryTheory.Sheaf.subsingleton_H'_one_of_isZero_cechCohomology_moduleCat`: the same for a
-  sheaf of modules, whose Čech cohomology is computed with module coefficients and whose sheaf
+* {forward}`CategoryTheory.Sheaf.subsingleton_H'_one_of_isZero_cechCohomology`: if the restriction
+  of $`F` to an open $`W` has vanishing degree one Čech cohomology, then $`H^1(W, F) = 0`.
+* {forward}`CategoryTheory.Sheaf.subsingleton_H'_one_of_isZero_cechCohomology_moduleCat`: the same
+  for a sheaf of modules, whose Čech cohomology is computed with module coefficients and whose sheaf
   cohomology is that of its underlying sheaf of abelian groups.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §12, where `H¹` of a sheaf on a Riemann surface is defined as the Čech cohomology.
-* R. Hartshorne, *Algebraic Geometry*, Exercise III.4.4, where the degree one Čech cohomology of
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §12, where $`H^1` of a sheaf on a Riemann surface is defined as the Čech cohomology.
+* R. Hartshorne, _Algebraic Geometry_, Exercise III.4.4, where the degree one Čech cohomology of
   an arbitrary space is compared with sheaf cohomology by the same lifting argument.
 -/
 
@@ -76,19 +87,21 @@ namespace TauCeti.Topology
 
 variable {X : TopCat.{u}} (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
 
-/-- The sequence of presheaves `0 ⟶ G ⟶ Q ⟶ C ⟶ 0`, where `G` is the image presheaf of the map
-`I ⟶ Q` from the chosen injective sheaf containing `F` to its cokernel `Q`, and `C` is the
-cokernel presheaf of `G ⟶ Q`. -/
+/-- The sequence of presheaves
+$`0 \longrightarrow G \longrightarrow Q \longrightarrow C \longrightarrow 0`, where $`G` is the
+image presheaf of the map $`I \longrightarrow Q` from the chosen injective sheaf containing
+{lean}`F` to its cokernel $`Q`, and $`C` is the cokernel presheaf of $`G \longrightarrow Q`. -/
 private abbrev imageCokernelSequence : ShortComplex ((Opens X)ᵒᵖ ⥤ AddCommGrpCat.{u}) :=
   ShortComplex.cokernelSequence (image.ι (cokernel.π (Injective.ι F)).hom)
 
-/-- The sequence `0 ⟶ G ⟶ Q ⟶ C ⟶ 0` is exact on every open. -/
+/-- The sequence $`0 \longrightarrow G \longrightarrow Q \longrightarrow C \longrightarrow 0` is
+exact on every open. -/
 private lemma imageCokernelSequence_map_shortExact (V : (Opens X)ᵒᵖ) :
     ((imageCokernelSequence F).map ((evaluation _ AddCommGrpCat.{u}).obj V)).ShortExact :=
   (TauCeti.cokernelSequence_shortExact (image.ι (cokernel.π (Injective.ι F)).hom)).map_of_exact _
 
-/-- Every section of the cokernel presheaf `C = Q / G` is locally zero, because sections of `Q`
-lift locally to the injective sheaf `I`. -/
+/-- Every section of the cokernel presheaf $`C = Q / G` is locally zero, because sections of $`Q`
+lift locally to the injective sheaf $`I`. -/
 private lemma imageCokernelSequence_locally_eq_zero (W : Opens X)
     (s : (imageCokernelSequence F).X₃.obj (op W)) (x : X) (hx : x ∈ W) :
     ∃ (V : Opens X) (hVW : V ≤ W), x ∈ V ∧
@@ -117,7 +130,8 @@ private lemma imageCokernelSequence_locally_eq_zero (W : Opens X)
   exact (congrArg (fun y ↦ (imageCokernelSequence F).g.app (op V) y) ht).symm.trans hzero
 
 variable {F} in
-/-- The restriction of the cokernel presheaf `C = Q / G` to an open subspace `W` is locally zero. -/
+/-- The restriction of the cokernel presheaf $`C = Q / G` to an open subspace {lean}`W` is locally
+zero. -/
 private lemma restrict_imageCokernelSequence_locally_eq_zero (W : Opens X)
     (W' : Opens ((Opens.toTopCat X).obj W))
     (s : (imageCokernelSequence F).X₃.obj (op (W.isOpenEmbedding.isOpenMap.functor.obj W')))
@@ -137,9 +151,10 @@ private lemma restrict_imageCokernelSequence_locally_eq_zero (W : Opens X)
   rw [Functor.comp_map, Functor.op_map, Quiver.Hom.unop_op, this, op_comp, Functor.map_comp,
     ConcreteCategory.comp_apply, hV, map_zero]
 
-/-- If the restriction of `F` to an open `W` has vanishing degree one Čech cohomology, then every
-section over `W` of the cokernel `Q` of the chosen embedding of `F` into an injective sheaf lifts to
-that injective sheaf. The open `W` appears as the image of the top open of the subspace `W`. -/
+/-- If the restriction of {lean}`F` to an open {lean}`W` has vanishing degree one Čech cohomology,
+then every section over {lean}`W` of the cokernel $`Q` of the chosen embedding of {lean}`F` into an
+injective sheaf lifts to that injective sheaf. The open {lean}`W` appears as the image of the top
+open of the subspace {lean}`W`. -/
 private lemma surjective_app_functor_obj_top (W : Opens X)
     (h : IsZero ((cechCohomology ((Opens.toTopCat X).obj W) AddCommGrpCat.{u} 1).obj
       (W.isOpenEmbedding.isOpenMap.functor.op ⋙ F.obj))) :
@@ -201,10 +216,10 @@ open TauCeti TauCeti.Topology
 
 variable {X : TopCat.{u}} (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
 
-/-- **Čech `H¹` vanishing implies sheaf `H¹` vanishing.** Let `F` be a sheaf of abelian groups on
-`X` and `W` an open subset. If the restriction of `F` to the subspace `W` has vanishing degree one
-Čech cohomology, the colimit over the point-neighborhood covers of `W`, then the sheaf cohomology
-`H¹(W, F)` vanishes. -/
+/-- *Čech $`H^1` vanishing implies sheaf $`H^1` vanishing.* Let {lean}`F` be a sheaf of abelian
+groups on {lean}`X` and {lean}`W` an open subset. If the restriction of {lean}`F` to the subspace
+{lean}`W` has vanishing degree one Čech cohomology, the colimit over the point-neighborhood covers
+of {lean}`W`, then the sheaf cohomology $`H^1(W, F)` vanishes. -/
 theorem subsingleton_H'_one_of_isZero_cechCohomology (W : Opens X)
     (h : IsZero ((cechCohomology ((Opens.toTopCat X).obj W) AddCommGrpCat.{u} 1).obj
       (W.isOpenEmbedding.isOpenMap.functor.op ⋙ F.obj))) :
@@ -214,10 +229,10 @@ theorem subsingleton_H'_one_of_isZero_cechCohomology (W : Opens X)
     (surjective_app_functor_obj_top F W h)
     (subsingleton_H'_succ_of_isFlasque (Injective.under F) 0 _)
 
-/-- **Čech `H¹` vanishing implies sheaf `H¹` vanishing, for sheaves of modules.** Let `F` be a
-sheaf of `R`-modules on `X` and `W` an open subset. If the restriction of `F` to the subspace `W`
-has vanishing degree one Čech cohomology, then the sheaf cohomology `H¹(W, F)` of the underlying
-sheaf of abelian groups vanishes. -/
+/-- *Čech $`H^1` vanishing implies sheaf $`H^1` vanishing, for sheaves of modules.* Let {lean}`F` be
+a sheaf of {lean}`R`-modules on {lean}`X` and {lean}`W` an open subset. If the restriction of
+{lean}`F` to the subspace {lean}`W` has vanishing degree one Čech cohomology, then the sheaf
+cohomology $`H^1(W, F)` of the underlying sheaf of abelian groups vanishes. -/
 theorem subsingleton_H'_one_of_isZero_cechCohomology_moduleCat {R : Type u} [Ring R]
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) (W : Opens X)
     (h : IsZero ((cechCohomology ((Opens.toTopCat X).obj W) (ModuleCat.{u} R) 1).obj

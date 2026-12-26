@@ -11,51 +11,57 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Colimit
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Colimit
 public import TauCeti.Topology.Sheaves.CoverSystems
 import TauCeti.Topology.Sheaves.KSheaf.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of K-presheaves for finite compact covers
 
-Let `X` be a compact Hausdorff space. A *finite compact cover* of `X` is a finite indexed family of
-compact subsets whose union is `X` (`TauCeti.Topology.FiniteCompactCover`). Ordered towards finer
-covers, these form a small directed preorder: the pairwise intersections of two covers are a common
-refinement, because compact subsets of a Hausdorff space are closed under finite intersections.
+Let $`X` be a compact Hausdorff space. A _finite compact cover_ of $`X` is a finite indexed family
+of compact subsets whose union is $`X` ({name}`TauCeti.Topology.FiniteCompactCover`). Ordered
+towards finer covers, these form a small directed preorder: the pairwise intersections of two covers
+are a common refinement, because compact subsets of a Hausdorff space are closed under finite
+intersections.
 
-The compact subsets of `X` have finite products (intersections, with `X` as the empty product), so
-every K-presheaf `F` on `X` has a Čech complex for each finite compact cover. Following Pardon
-(Definition A.4.10), the compact-cover Čech cohomology of `F` is the colimit of the cohomology of
+The compact subsets of $`X` have finite products (intersections, with $`X` as the empty product), so
+every K-presheaf $`F` on $`X` has a Čech complex for each finite compact cover. Following Pardon
+(Definition A.4.10), the compact-cover Čech cohomology of $`F` is the colimit of the cohomology of
 these Čech complexes over the finite compact covers, and the compact-cover Čech hypercohomology of a
 complex of K-presheaves is the colimit of the cohomology of the total Čech complexes
-(`TauCeti.Topology.compactCoverCechCohomology`,
-`TauCeti.Topology.compactCoverCechHypercohomology`). The transition maps are induced by refinement
-maps and do not depend on their choice; for complexes this is the total Čech prism of
-`TauCeti.CategoryTheory.cechHypercohomology`. On the empty space both vanish, whatever the value of
-the K-presheaf on the empty compact set.
+({forward}`TauCeti.Topology.compactCoverCechCohomology`,
+{forward}`TauCeti.Topology.compactCoverCechHypercohomology`). The transition maps are induced by
+refinement maps and do not depend on their choice; for complexes this is the total Čech prism of
+{name}`TauCeti.CategoryTheory.cechHypercohomology`. On the empty space both vanish, whatever the
+value of the K-presheaf on the empty compact set.
 
-The first two K-sheaf axioms, that `F(∅)` is terminal and that `F` takes the square of
-`K₁ ∩ K₂ ⊆ K₁, K₂ ⊆ K₁ ∪ K₂` to a pullback square, already imply the sheaf condition for every
-finite compact cover of a compact set (`TopCat.KPresheaf.isSheafFor_ofArrows`). Hence the
-augmentation of the Čech complex of every finite compact cover is a quasi-isomorphism in degree
-`0`, and the degree `0` compact-cover Čech cohomology of `F` is `F(X)` (Pardon, Lemma A.4.15;
-`TopCat.KPresheaf.compactCoverCechCohomologyZeroIso`). No local compactness and no third K-sheaf
-axiom is used.
+The first two K-sheaf axioms, that $`F(\emptyset)` is terminal and that $`F` takes the square of
+$`K_1 \cap K_2 \subseteq K_1, K_2 \subseteq K_1 \cup K_2` to a pullback square, already imply the
+sheaf condition for every finite compact cover of a compact set
+({name}`TopCat.KPresheaf.isSheafFor_ofArrows`). Hence the augmentation of the Čech complex of every
+finite compact cover is a quasi-isomorphism in degree $`0`, and the degree $`0` compact-cover Čech
+cohomology of $`F` is $`F(X)` (Pardon, Lemma A.4.15;
+{forward}`TopCat.KPresheaf.compactCoverCechCohomologyZeroIso`). No local compactness and no third
+K-sheaf axiom is used.
 
 ## Main definitions
 
-* `TauCeti.Topology.compactCoverCechCohomology X A n`: degree `n` Čech cohomology of K-presheaves on
-  a compact Hausdorff space for finite compact covers.
-* `TauCeti.Topology.compactCoverCechHypercohomology X A n`: degree `n` Čech hypercohomology of
-  complexes of K-presheaves for finite compact covers (Pardon, Definition A.4.10).
-* `TopCat.KPresheaf.compactCoverCechCohomologyZeroIso`: `F(X) ≅ H⁰(X; F)` for a K-presheaf
-  satisfying the first two K-sheaf axioms (Pardon, Lemma A.4.15).
+* {forward}`TauCeti.Topology.compactCoverCechCohomology` applied to $`X`, $`A` and $`n`: degree $`n`
+  Čech cohomology of K-presheaves on a compact Hausdorff space for finite compact covers.
+* {forward}`TauCeti.Topology.compactCoverCechHypercohomology` applied to $`X`, $`A` and $`n`: degree
+  $`n` Čech hypercohomology of complexes of K-presheaves for finite compact covers (Pardon,
+  Definition A.4.10).
+* {forward}`TopCat.KPresheaf.compactCoverCechCohomologyZeroIso`: $`F(X) \cong H^0(X; F)` for a
+  K-presheaf satisfying the first two K-sheaf axioms (Pardon, Lemma A.4.15).
 
 ## Main results
 
-* `TopCat.KPresheaf.quasiIsoAt_cechAugmentation_zero`: for a K-presheaf satisfying the first two
-  K-sheaf axioms, the augmentation of the Čech complex of a finite compact cover is a
-  quasi-isomorphism in degree `0`.
-* `TauCeti.Topology.isZero_compactCoverCechCohomology_obj_of_isEmpty`,
-  `TauCeti.Topology.isZero_compactCoverCechHypercohomology_obj_of_isEmpty`: vanishing on the empty
-  space.
+* {forward}`TopCat.KPresheaf.quasiIsoAt_cechAugmentation_zero`: for a K-presheaf satisfying the
+  first two K-sheaf axioms, the augmentation of the Čech complex of a finite compact cover is a
+  quasi-isomorphism in degree $`0`.
+* {forward}`TauCeti.Topology.isZero_compactCoverCechCohomology_obj_of_isEmpty`,
+  {forward}`TauCeti.Topology.isZero_compactCoverCechHypercohomology_obj_of_isEmpty`: vanishing on
+  the empty space.
 
 ## References
 
@@ -82,17 +88,18 @@ variable (X : TopCat.{u}) [CompactSpace X] [T2Space X] (A : Type u') [Category.{
   [Preadditive A] [HasProducts.{u} A] [CategoryWithHomology A]
   [HasColimitsOfShape (FiniteCompactCover X) A]
 
-/-- The degree `n` Čech cohomology of K-presheaves on a compact Hausdorff space `X` with values in
-`A`: the colimit over the finite compact covers `U`, ordered by refinement, of the degree `n`
-cohomology of the Čech complexes `Č(U, F)`. The transition maps are induced by refinement maps
-(`TauCeti.CategoryTheory.cechCohomologyDiagram_map`). -/
+/-- The degree {lean}`n` Čech cohomology of K-presheaves on a compact Hausdorff space {lean}`X` with
+values in {lean}`A`: the colimit over the finite compact covers $`U`, ordered by refinement, of the
+degree {lean}`n` cohomology of the Čech complexes $`\check{C}(U, F)`. The transition maps are
+induced by refinement maps ({name}`TauCeti.CategoryTheory.cechCohomologyDiagram_map`). -/
 abbrev compactCoverCechCohomology (n : ℕ) : ((Compacts X)ᵒᵖ ⥤ A) ⥤ A :=
   TauCeti.CategoryTheory.cechCohomology A FiniteCompactCover.toFormalCoproduct
     (fun _ _ h ↦ h) n
 
-/-- **Compact-cover Čech cohomology vanishes on the empty space.** The only finite compact cover of
+/-- *Compact-cover Čech cohomology vanishes on the empty space.* The only finite compact cover of
 the empty space up to refinement is the empty family, whose Čech complex is zero, so the Čech
-cohomology of every K-presheaf vanishes in every degree, even if its value on `∅` is nonzero. -/
+cohomology of every K-presheaf vanishes in every degree, even if its value on $`\emptyset` is
+nonzero. -/
 theorem isZero_compactCoverCechCohomology_obj_of_isEmpty [IsEmpty X] (n : ℕ)
     (F : (Compacts X)ᵒᵖ ⥤ A) : IsZero ((compactCoverCechCohomology X A n).obj F) :=
   TauCeti.CategoryTheory.isZero_cechCohomology_obj _ _ n
@@ -101,17 +108,17 @@ theorem isZero_compactCoverCechCohomology_obj_of_isEmpty [IsEmpty X] (n : ℕ)
 
 variable [HasZeroObject A] [HasCoproducts.{0} A]
 
-/-- The degree `n` Čech hypercohomology of complexes of K-presheaves on a compact Hausdorff space
-`X` with values in `A` (Pardon, Definition A.4.10): the colimit over the finite compact covers,
-ordered by refinement, of the degree `n` cohomology of the total Čech complexes, with the
-direct-sum total and differential `δ + (-1)^p d`. The transition maps are independent of the
-refinement maps by the total Čech prism. -/
+/-- The degree {lean}`n` Čech hypercohomology of complexes of K-presheaves on a compact Hausdorff
+space {lean}`X` with values in {lean}`A` (Pardon, Definition A.4.10): the colimit over the finite
+compact covers, ordered by refinement, of the degree {lean}`n` cohomology of the total Čech
+complexes, with the direct-sum total and differential $`\delta + (-1)^p d`. The transition maps are
+independent of the refinement maps by the total Čech prism. -/
 abbrev compactCoverCechHypercohomology (n : ℤ) : ((Compacts X)ᵒᵖ ⥤ CochainComplex A ℤ) ⥤ A :=
   TauCeti.CategoryTheory.cechHypercohomology A FiniteCompactCover.toFormalCoproduct
     (fun _ _ h ↦ h) n
 
-/-- **Compact-cover Čech hypercohomology vanishes on the empty space**, for every complex of
-K-presheaves, even one whose value on `∅` is nonzero. -/
+/-- *Compact-cover Čech hypercohomology vanishes on the empty space*, for every complex of
+K-presheaves, even one whose value on $`\emptyset` is nonzero. -/
 theorem isZero_compactCoverCechHypercohomology_obj_of_isEmpty [IsEmpty X] (n : ℤ)
     (F : (Compacts X)ᵒᵖ ⥤ CochainComplex A ℤ) :
     IsZero ((compactCoverCechHypercohomology X A n).obj F) :=
@@ -141,8 +148,9 @@ variable [CompactSpace X] {A : Type u'} [Category.{v'} A] [Preadditive A] [HasPr
 include hF₀ hF
 
 /-- For a K-presheaf satisfying the first two K-sheaf axioms, the augmentation
-`F(X) ⟶ Č(U, F)` of the Čech complex of a finite compact cover `U` is a quasi-isomorphism in
-degree `0`: `0 ⟶ F(X) ⟶ Č⁰(U, F) ⟶ Č¹(U, F)` is exact. -/
+$`F(X) \to \check{C}(U, F)` of the Čech complex of a finite compact cover {lean}`U` is a
+quasi-isomorphism in degree $`0`: $`0 \to F(X) \to \check{C}^0(U, F) \to \check{C}^1(U, F)` is
+exact. -/
 theorem quasiIsoAt_cechAugmentation_zero (U : FiniteCompactCover X) :
     QuasiIsoAt (TauCeti.CategoryTheory.cechAugmentation U.compacts isTerminalTop F) 0 := by
   refine (TauCeti.CategoryTheory.quasiIsoAt_cechAugmentation_zero_iff _ _ F).2 fun E ↦ ?_
@@ -153,17 +161,17 @@ theorem quasiIsoAt_cechAugmentation_zero (U : FiniteCompactCover X) :
 
 variable [HasColimitsOfShape (FiniteCompactCover X) A]
 
-/-- **Pardon, Lemma A.4.15.** For a K-presheaf `F` on a compact Hausdorff space satisfying the
-first two K-sheaf axioms, the augmentations identify `F(X)` with the degree `0` compact-cover Čech
-cohomology `H⁰(X; F)`. -/
+/-- *Pardon, Lemma A.4.15.* For a K-presheaf {lean}`F` on a compact Hausdorff space satisfying the
+first two K-sheaf axioms, the augmentations identify $`F(X)` with the degree $`0` compact-cover Čech
+cohomology $`H^0(X; F)`. -/
 def compactCoverCechCohomologyZeroIso :
     F.obj (op ⊤) ≅ (compactCoverCechCohomology X A 0).obj F :=
   TauCeti.CategoryTheory.cechCohomologyZeroIso _ _ isTerminalTop F fun U ↦
     quasiIsoAt_cechAugmentation_zero F hF₀ hF U
 
-/-- The identification of `F(X)` with the degree `0` compact-cover Čech cohomology is the
-augmentation of the Čech complex of any finite compact cover `U`, followed by the structure map of
-the colimit at `U`. -/
+/-- The identification of $`F(X)` with the degree $`0` compact-cover Čech cohomology is the
+augmentation of the Čech complex of any finite compact cover {lean}`U`, followed by the structure
+map of the colimit at {lean}`U`. -/
 theorem compactCoverCechCohomologyZeroIso_hom (U : FiniteCompactCover X) :
     (compactCoverCechCohomologyZeroIso F hF₀ hF).hom =
       (HomologicalComplex.singleObjHomologySelfIso _ 0 _).inv ≫
@@ -174,7 +182,7 @@ theorem compactCoverCechCohomologyZeroIso_hom (U : FiniteCompactCover X) :
   TauCeti.CategoryTheory.cechCohomologyZeroIso_hom _ _ isTerminalTop F _ U
 
 omit hF₀ hF in
-/-- The identification of `F(X)` with the degree `0` compact-cover Čech cohomology is natural in
+/-- The identification of $`F(X)` with the degree $`0` compact-cover Čech cohomology is natural in
 the K-presheaf. -/
 @[reassoc]
 theorem compactCoverCechCohomologyZeroIso_hom_naturality {G : KPresheaf A X} (α : F ⟶ G)

@@ -16,55 +16,61 @@ public import TauCeti.Topology.PathSpace.Moore.Comparison.FreeLoop
 import TauCeti.Analysis.Calculus.MetricVariation
 import TauCeti.Analysis.Normed.Group.Quotient
 import TauCeti.Topology.EMetricSpace.BoundedVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-speed Moore loops do not form a closed subspace
 
-The duration of a Moore loop is continuous on the free Moore loop space `𝓛X`, but the loops
-parametrized at unit speed, the ones whose variation on every parameter subinterval `[x, y]` of
-`[0, duration]` is `y - x` (so that, in particular, their duration is their geometric length), do
-not form a closed subspace of `𝓛X`, even in the flat torus. This file proves this with the loops
+The duration of a Moore loop is continuous on the free Moore loop space $`\mathcal{L}X`, but the
+loops parametrized at unit speed, the ones whose variation on every parameter subinterval $`[x, y]`
+of $`[0, \operatorname{duration}]` is $`y - x` (so that, in particular, their duration is their
+geometric length), do not form a closed subspace of $`\mathcal{L}X`, even in the flat torus. This
+file proves this with the loops
 
-`γₙ(t) = i (1 - e^{2π i n t}) / (2π n) = (sin 2πnt, 1 - cos 2πnt) / (2πn)`
+$`\gamma_n(t) = i (1 - e^{2\pi i n t}) / (2\pi n) = (\sin 2\pi n t, 1 - \cos 2\pi n t) / (2\pi n)`
 
-of duration `1` (`TauCeti.unitSpeedCircle`): each runs `n` times, at unit speed, around a circle
-of radius `1 / (2πn)` through the origin. As `n → ∞` they converge uniformly to the constant loop
-at the origin of duration `1`, which is not parametrized at unit speed: its unit-speed
-representative is the constant loop of duration `0`. So a limit in `𝓛X` of unit-speed loops need
-not be parametrized at unit speed, and constructions that require the subspace of unit-speed loops
-to be closed in `𝓛X` are unavailable. In particular, for `L ≥ 1`, the loops of duration at most `L`
-do not retract continuously onto the unit-speed ones
-(`TauCeti.not_exists_retraction_setOf_hasUnitSpeedOn`): a retraction would fix the limit of the
-`γₙ` along with the `γₙ` themselves.
+of duration $`1` ({forward}`TauCeti.unitSpeedCircle`): each runs $`n` times, at unit speed, around a
+circle of radius $`1 / (2\pi n)` through the origin. As $`n \to \infty` they converge uniformly to
+the constant loop at the origin of duration $`1`, which is not parametrized at unit speed: its
+unit-speed representative is the constant loop of duration $`0`. So a limit in $`\mathcal{L}X` of
+unit-speed loops need not be parametrized at unit speed, and constructions that require the subspace
+of unit-speed loops to be closed in $`\mathcal{L}X` are unavailable. In particular, for $`L \ge 1`,
+the loops of duration at most $`L` do not retract continuously onto the unit-speed ones
+({forward}`TauCeti.not_exists_retraction_setOf_hasUnitSpeedOn`): a retraction would fix the limit of
+the $`\gamma_n` along with the $`\gamma_n` themselves.
 
-The flat torus is modelled as a quotient `ℂ ⧸ S`, with the quotient metric, by an additive
-subgroup `S` whose nonzero elements all have norm at least some `δ > 0`; this covers the square
-torus `ℂ ⧸ ℤ[i] = ℝ² ⧸ ℤ²`, with `δ = 1`, and the plane itself, with `S = ⊥`. Once its diameter
-`1 / (πn)` is at most `δ / 2`, the projection `ℂ → ℂ ⧸ S` preserves the distances between the
-points of `γₙ` (`QuotientAddGroup.dist_mk_eq_dist`), hence its variation
-(`eVariationOn.comp_eq_of_edist_eq`). So the projected loops `TauCeti.unitSpeedCircleLoop S n`
-still have unit speed on `[0, 1]`.
+The flat torus is modelled as a quotient $`\mathbb{C} / S`, with the quotient metric, by an additive
+subgroup $`S` whose nonzero elements all have norm at least some $`\delta > 0`; this covers the
+square torus $`\mathbb{C} / \mathbb{Z}[i] = \mathbb{R}^2 / \mathbb{Z}^2`, with $`\delta = 1`, and
+the plane itself, with $`S = \bot`. Once its diameter $`1 / (\pi n)` is at most $`\delta / 2`, the
+projection $`\mathbb{C} \to \mathbb{C} / S` preserves the distances between the points of
+$`\gamma_n` ({name}`QuotientAddGroup.dist_mk_eq_dist`), hence its variation
+({name}`eVariationOn.comp_eq_of_edist_eq`). So the projected loops
+{forward_lean}`TauCeti.unitSpeedCircleLoop S n` still have unit speed on $`[0, 1]`.
 
 ## Main definitions
 
-* `TauCeti.unitSpeedCircle n`: the curve `t ↦ i (1 - e^{2π i n t}) / (2π n)` in `ℂ`.
-* `TauCeti.unitSpeedCircleLoop S n`: its restriction to `[0, 1]`, as a free Moore loop of
-  duration `1` in `ℂ ⧸ S`.
+* {forward_lean}`TauCeti.unitSpeedCircle n`: the curve
+  $`t \mapsto i (1 - e^{2\pi i n t}) / (2\pi n)` in $`\mathbb{C}`.
+* {forward_lean}`TauCeti.unitSpeedCircleLoop S n`: its restriction to $`[0, 1]`, as a free Moore
+  loop of duration $`1` in $`\mathbb{C} / S`.
 
 ## Main results
 
-* `TauCeti.hasUnitSpeedOn_unitSpeedCircle`: for `n ≠ 0`, `γₙ` has unit speed.
-* `TauCeti.hasUnitSpeedOn_unitSpeedCircleLoop`: the loop `γₙ` in `ℂ ⧸ S` has unit speed on its
-  parameter interval `[0, 1]` once its diameter is at most `δ / 2`.
-* `TauCeti.tendsto_unitSpeedCircleLoop`: the loops `γₙ` converge in `𝓛(ℂ ⧸ S)` to the constant
-  loop of duration `1`.
-* `TauCeti.not_isClosed_setOf_hasUnitSpeedOn`: the free Moore loops in `ℂ ⧸ S` parametrized at
-  unit speed do not form a closed subset of `𝓛(ℂ ⧸ S)`, and
-  `TauCeti.not_isClosed_setOf_hasUnitSpeedOn_gaussianInt` is the case of the square flat torus
-  `ℂ ⧸ ℤ[i]`.
-* `TauCeti.not_exists_retraction_setOf_hasUnitSpeedOn`: for `L ≥ 1`, the free Moore loops in
-  `ℂ ⧸ S` of duration at most `L` do not retract continuously onto those parametrized at unit
-  speed.
+* {forward}`TauCeti.hasUnitSpeedOn_unitSpeedCircle`: for $`n \ne 0`, $`\gamma_n` has unit speed.
+* {forward}`TauCeti.hasUnitSpeedOn_unitSpeedCircleLoop`: the loop $`\gamma_n` in $`\mathbb{C} / S`
+  has unit speed on its parameter interval $`[0, 1]` once its diameter is at most $`\delta / 2`.
+* {forward}`TauCeti.tendsto_unitSpeedCircleLoop`: the loops $`\gamma_n` converge in
+  $`\mathcal{L}(\mathbb{C} / S)` to the constant loop of duration $`1`.
+* {forward}`TauCeti.not_isClosed_setOf_hasUnitSpeedOn`: the free Moore loops in $`\mathbb{C} / S`
+  parametrized at unit speed do not form a closed subset of $`\mathcal{L}(\mathbb{C} / S)`, and
+  {forward}`TauCeti.not_isClosed_setOf_hasUnitSpeedOn_gaussianInt` is the case of the square flat
+  torus $`\mathbb{C} / \mathbb{Z}[i]`.
+* {forward}`TauCeti.not_exists_retraction_setOf_hasUnitSpeedOn`: for $`L \ge 1`, the free Moore
+  loops in $`\mathbb{C} / S` of duration at most $`L` do not retract continuously onto those
+  parametrized at unit speed.
 
 ## References
 
@@ -85,10 +91,10 @@ namespace TauCeti
 
 /-! ### The curves -/
 
-/-- The curve `γₙ(t) = i (1 - e^{2π i n t}) / (2π n)` in `ℂ`, that is
-`(sin 2πnt, 1 - cos 2πnt) / (2πn)`: the circle of radius `r = 1 / (2πn)` centred at `r i`, at the
-angle `2πnt - π / 2`. For `n ≠ 0` it runs around this circle at unit speed, starting at the origin
-and returning to it at every integer time. -/
+/-- The curve $`\gamma_n(t) = i (1 - e^{2\pi i n t}) / (2\pi n)` in $`\mathbb{C}`, that is
+$`(\sin 2\pi n t, 1 - \cos 2\pi n t) / (2\pi n)`: the circle of radius $`r = 1 / (2\pi n)` centred
+at $`r i`, at the angle $`2\pi n t - \pi / 2`. For $`n \ne 0` it runs around this circle at unit
+speed, starting at the origin and returning to it at every integer time. -/
 def unitSpeedCircle (n : ℕ) (t : ℝ) : ℂ :=
   circleMap (↑(2 * Real.pi * n)⁻¹ * I) (2 * Real.pi * n)⁻¹ (2 * Real.pi * n * t - Real.pi / 2)
 
@@ -116,7 +122,7 @@ private theorem hasDerivAt_unitSpeedCircle (n : ℕ) (t : ℝ) :
   rw [mul_one] at h
   exact (hasDerivAt_circleMap _ _ _).scomp t h
 
-/-- The curve `γₙ` is smooth. -/
+/-- The curve $`\gamma_n` is smooth. -/
 theorem contDiff_unitSpeedCircle (n : ℕ) {k : WithTop ℕ∞} : ContDiff ℝ k (unitSpeedCircle n) :=
   (contDiff_circleMap _ _).comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
 
@@ -124,7 +130,7 @@ theorem contDiff_unitSpeedCircle (n : ℕ) {k : WithTop ℕ∞} : ContDiff ℝ k
 theorem continuous_unitSpeedCircle (n : ℕ) : Continuous (unitSpeedCircle n) :=
   (contDiff_unitSpeedCircle n (k := 0)).continuous
 
-/-- For `n ≠ 0`, the velocity of `γₙ` has norm `1`. -/
+/-- For $`n \ne 0`, the velocity of $`\gamma_n` has norm $`1`. -/
 theorem norm_deriv_unitSpeedCircle {n : ℕ} (hn : n ≠ 0) (t : ℝ) :
     ‖deriv (unitSpeedCircle n) t‖ = 1 := by
   have hpos : 0 < 2 * Real.pi * n := by
@@ -134,7 +140,8 @@ theorem norm_deriv_unitSpeedCircle {n : ℕ} (hn : n ≠ 0) (t : ℝ) :
     norm_circleMap_zero, norm_I, mul_one, Real.norm_of_nonneg hpos.le, abs_inv, abs_of_pos hpos,
     mul_inv_cancel₀ hpos.ne']
 
-/-- Any two points of `γₙ` are at distance at most `1 / (π n)`, the diameter of its circle. -/
+/-- Any two points of $`\gamma_n` are at distance at most $`1 / (\pi n)`, the diameter of its
+circle. -/
 theorem dist_unitSpeedCircle_le (n : ℕ) (s t : ℝ) :
     dist (unitSpeedCircle n s) (unitSpeedCircle n t) ≤ 1 / (Real.pi * n) := by
   have hR : (0 : ℝ) ≤ (2 * Real.pi * n)⁻¹ := by positivity
@@ -148,11 +155,11 @@ theorem dist_unitSpeedCircle_le (n : ℕ) (s t : ℝ) :
         rw [unitSpeedCircle, unitSpeedCircle, hs, ht]
         ring
 
-/-- `γₙ` stays within distance `1 / (π n)` of the origin. -/
+/-- $`\gamma_n` stays within distance $`1 / (\pi n)` of the origin. -/
 theorem norm_unitSpeedCircle_le (n : ℕ) (t : ℝ) : ‖unitSpeedCircle n t‖ ≤ 1 / (Real.pi * n) := by
   simpa using dist_unitSpeedCircle_le n t 0
 
-/-- The variation of `γₙ` on `[x, y]` is `y - x`. -/
+/-- The variation of $`\gamma_n` on $`[x, y]` is $`y - x`. -/
 theorem eVariationOn_unitSpeedCircle {n : ℕ} (hn : n ≠ 0) {x y : ℝ} (hxy : x ≤ y) :
     eVariationOn (unitSpeedCircle n) (Icc x y) = ENNReal.ofReal (y - x) := by
   rcases hxy.eq_or_lt with rfl | hxy
@@ -164,7 +171,7 @@ theorem eVariationOn_unitSpeedCircle {n : ℕ} (hn : n ≠ 0) {x y : ℝ} (hxy :
   rw [eVariationOn_eq_lintegral_enorm_derivWithin (contDiff_unitSpeedCircle n).contDiffOn,
     setLIntegral_congr_fun measurableSet_Icc h1, setLIntegral_one, Real.volume_Icc]
 
-/-- For `n ≠ 0`, `γₙ` has unit speed. -/
+/-- For $`n \ne 0`, $`\gamma_n` has unit speed. -/
 theorem hasUnitSpeedOn_unitSpeedCircle {n : ℕ} (hn : n ≠ 0) :
     HasUnitSpeedOn (unitSpeedCircle n) univ := by
   refine hasConstantSpeedOnWith_iff_ordered.2 fun x _ y _ hxy ↦ ?_
@@ -174,8 +181,9 @@ theorem hasUnitSpeedOn_unitSpeedCircle {n : ℕ} (hn : n ≠ 0) :
 
 variable {S : AddSubgroup ℂ}
 
-/-- The projection `ℂ → ℂ ⧸ S` preserves the distances between the points of `γₙ` when the nonzero
-elements of `S` have norm at least `δ` and the diameter `1 / (π n)` of `γₙ` is at most `δ / 2`. -/
+/-- The projection $`\mathbb{C} \to \mathbb{C} / S` preserves the distances between the points of
+$`\gamma_n` when the nonzero elements of {lean}`S` have norm at least {lean}`δ` and the diameter
+$`1 / (\pi n)` of $`\gamma_n` is at most $`\delta / 2`. -/
 theorem dist_mk_unitSpeedCircle {δ : ℝ} (hS : ∀ s ∈ S, s ≠ 0 → δ ≤ ‖s‖) {n : ℕ}
     (hn : 2 ≤ Real.pi * n * δ) (s t : ℝ) :
     dist (unitSpeedCircle n s : ℂ ⧸ S) (unitSpeedCircle n t) =
@@ -193,8 +201,8 @@ theorem dist_mk_unitSpeedCircle {δ : ℝ} (hS : ∀ s ∈ S, s ≠ 0 → δ ≤
         rw [mul_one_div, div_le_iff₀ hpos]
         linarith
 
-/-- For every `δ > 0`, eventually `2 ≤ π n δ`: the loops `γₙ` eventually have diameter at most
-`δ / 2`. -/
+/-- For every $`\delta > 0`, eventually $`2 \le \pi n \delta`: the loops $`\gamma_n` eventually have
+diameter at most $`\delta / 2`. -/
 private theorem eventually_two_le_pi_mul_mul {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ n : ℕ in atTop, 2 ≤ Real.pi * n * δ := by
   have h := (tendsto_natCast_atTop_atTop (R := ℝ)).const_mul_atTop (mul_pos Real.pi_pos hδ)
@@ -202,8 +210,8 @@ private theorem eventually_two_le_pi_mul_mul {δ : ℝ} (hδ : 0 < δ) :
   linarith
 
 variable (S) in
-/-- The loop `γₙ(t) = i (1 - e^{2π i n t}) / (2π n)`, `t ∈ [0, 1]`, as a free Moore loop of
-duration `1` in `ℂ ⧸ S`. -/
+/-- The loop $`\gamma_n(t) = i (1 - e^{2\pi i n t}) / (2\pi n)`, $`t \in [0, 1]`, as a free Moore
+loop of duration $`1` in $`\mathbb{C} / S`. -/
 def unitSpeedCircleLoop (n : ℕ) : MooreFreeLoopSpace (ℂ ⧸ S) :=
   MooreFreeLoopSpace.ofClosedUnitPath
     ⟨⟨fun t : unitInterval ↦ (unitSpeedCircle n t : ℂ ⧸ S), by fun_prop⟩, by simp⟩
@@ -225,8 +233,9 @@ theorem basepoint_unitSpeedCircleLoop (n : ℕ) : (unitSpeedCircleLoop S n).base
   rw [← MooreFreeLoopSpace.source_toMoorePath, MoorePath.source_def, unitSpeedCircleLoop_apply]
   simp
 
-/-- The loop `γₙ` in `ℂ ⧸ S` has unit speed on its parameter interval `[0, 1]` when the nonzero
-elements of `S` have norm at least `δ` and the diameter `1 / (π n)` of `γₙ` is at most `δ / 2`. -/
+/-- The loop $`\gamma_n` in $`\mathbb{C} / S` has unit speed on its parameter interval $`[0, 1]`
+when the nonzero elements of {lean}`S` have norm at least {lean}`δ` and the diameter $`1 / (\pi n)`
+of $`\gamma_n` is at most $`\delta / 2`. -/
 theorem hasUnitSpeedOn_unitSpeedCircleLoop {δ : ℝ} (hS : ∀ s ∈ S, s ≠ 0 → δ ≤ ‖s‖) {n : ℕ}
     (hn : 2 ≤ Real.pi * n * δ) :
     HasUnitSpeedOn (fun t : ℝ ↦ (unitSpeedCircleLoop S n).toMoorePath t.toNNReal) (Icc 0 1) := by
@@ -244,7 +253,8 @@ theorem hasUnitSpeedOn_unitSpeedCircleLoop {δ : ℝ} (hS : ∀ s ∈ S, s ≠ 0
     eVariationOn_unitSpeedCircle hn0 hxy, NNReal.coe_one, one_mul]
 
 variable (S) in
-/-- The loops `γₙ` converge in `𝓛(ℂ ⧸ S)` to the constant loop at the origin of duration `1`. -/
+/-- The loops $`\gamma_n` converge in $`\mathcal{L}(\mathbb{C} / S)` to the constant loop at the
+origin of duration $`1`. -/
 theorem tendsto_unitSpeedCircleLoop :
     Tendsto (unitSpeedCircleLoop S) atTop
       (𝓝 ⟨MoorePath.constOfLength (0 : ℂ ⧸ S) 1, by simp⟩) := by
@@ -271,10 +281,11 @@ theorem tendsto_unitSpeedCircleLoop :
         exact Real.one_le_pi_div_two.trans (by linarith [Real.pi_pos])
     _ < ε := by rwa [one_mul]
 
-/-- Let `S` be a subgroup of `ℂ` whose nonzero elements have norm at least `δ > 0`. The free Moore
-loops in the flat torus `ℂ ⧸ S` that are parametrized at unit speed do not form a closed subset of
-`𝓛(ℂ ⧸ S)`: the unit-speed loops `γₙ` converge to the constant loop of duration `1`, which is not
-parametrized at unit speed. -/
+/-- Let {lean}`S` be a subgroup of $`\mathbb{C}` whose nonzero elements have norm at least
+$`\delta > 0`. The free Moore loops in the flat torus $`\mathbb{C} / S` that are parametrized at
+unit speed do not form a closed subset of $`\mathcal{L}(\mathbb{C} / S)`: the unit-speed loops
+$`\gamma_n` converge to the constant loop of duration $`1`, which is not parametrized at unit speed.
+-/
 theorem not_isClosed_setOf_hasUnitSpeedOn {δ : ℝ} (hδ : 0 < δ)
     (hS : ∀ s ∈ S, s ≠ 0 → δ ≤ ‖s‖) :
     ¬ IsClosed {γ : MooreFreeLoopSpace (ℂ ⧸ S) |
@@ -290,12 +301,12 @@ theorem not_isClosed_setOf_hasUnitSpeedOn {δ : ℝ} (hδ : 0 < δ)
   rw [eVariationOn.constant_on (by simp [MoorePath.constOfLength_apply])] at h01
   simp at h01
 
-/-- **No retraction onto the unit-speed loops.** Let `S` be a subgroup of `ℂ` whose nonzero
-elements have norm at least `δ > 0`, and let `L ≥ 1`. No continuous self-map `r` of the free Moore
-loops in `ℂ ⧸ S` of duration at most `L` takes values in the loops parametrized at unit speed and
-fixes each of them: such an `r` would have to fix the unit-speed loops `γₙ` and hence, up to
-distance `0`, their limit, the constant loop of duration `1`, which is not parametrized at unit
-speed. -/
+/-- *No retraction onto the unit-speed loops.* Let {lean}`S` be a subgroup of $`\mathbb{C}` whose
+nonzero elements have norm at least $`\delta > 0`, and let $`L \ge 1`. No continuous self-map $`r`
+of the free Moore loops in $`\mathbb{C} / S` of duration at most {lean}`L` takes values in the loops
+parametrized at unit speed and fixes each of them: such an $`r` would have to fix the unit-speed
+loops $`\gamma_n` and hence, up to distance $`0`, their limit, the constant loop of duration $`1`,
+which is not parametrized at unit speed. -/
 theorem not_exists_retraction_setOf_hasUnitSpeedOn {δ : ℝ} (hδ : 0 < δ)
     (hS : ∀ s ∈ S, s ≠ 0 → δ ≤ ‖s‖) {L : ℝ≥0} (hL : 1 ≤ L) :
     ¬∃ r : C({γ : MooreFreeLoopSpace (ℂ ⧸ S) // γ.length ≤ L},
@@ -338,8 +349,9 @@ theorem not_exists_retraction_setOf_hasUnitSpeedOn {δ : ℝ} (hδ : 0 < δ)
     eVariationOn.constant_on (by simp)] at hvar
   simp at hvar
 
-/-- The free Moore loops in the square flat torus `ℂ ⧸ ℤ[i] = ℝ² ⧸ ℤ²` that are parametrized at unit
-speed do not form a closed subset of its free Moore loop space. -/
+/-- The free Moore loops in the square flat torus
+$`\mathbb{C} / \mathbb{Z}[i] = \mathbb{R}^2 / \mathbb{Z}^2` that are parametrized at unit speed do
+not form a closed subset of its free Moore loop space. -/
 theorem not_isClosed_setOf_hasUnitSpeedOn_gaussianInt :
     ¬ IsClosed {γ : MooreFreeLoopSpace
         (ℂ ⧸ (GaussianInt.toComplex : GaussianInt →+* ℂ).range.toAddSubgroup) |

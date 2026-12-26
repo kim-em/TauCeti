@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Topology.Sheaves.Functors
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intersecting with a fixed open
 
-For an open subset `U` of a topological space, `W ↦ W ⊓ U` is a functor on open subsets. For a
-sheaf `F`, the presheaf `W ↦ F(W ⊓ U)` is again a sheaf: it is the pushforward along the inclusion
-of `U` of the restriction of `F` to `U`, and both operations preserve sheaves
-(`TopCat.Sheaf.pushforward_sheaf_of_sheaf`, `TopCat.Presheaf.isSheaf_of_isOpenEmbedding`).
+For an open subset $`U` of a topological space, $`W \mapsto W \sqcap U` is a functor on open
+subsets. For a sheaf $`F`, the presheaf $`W \mapsto F(W \sqcap U)` is again a sheaf: it is the
+pushforward along the inclusion of $`U` of the restriction of $`F` to $`U`, and both operations
+preserve sheaves ({name}`TopCat.Sheaf.pushforward_sheaf_of_sheaf`,
+{name}`TopCat.Presheaf.isSheaf_of_isOpenEmbedding`).
 
 ## Main definitions
 
-* `TopologicalSpace.Opens.infFunctor U`: the functor `W ↦ W ⊓ U` on open subsets.
+* {forward}`TopologicalSpace.Opens.infFunctor` of $`U`: the functor $`W \mapsto W \sqcap U` on open
+  subsets.
 
 ## Main results
 
-* `TopCat.Presheaf.isSheaf_infFunctor_op_comp`: for a sheaf `F` and an open `U`, the presheaf
-  `W ↦ F(W ⊓ U)` is a sheaf.
+* {forward}`TopCat.Presheaf.isSheaf_infFunctor_op_comp`: for a sheaf $`F` and an open $`U`, the
+  presheaf $`W \mapsto F(W \sqcap U)` is a sheaf.
 -/
 
 public section
@@ -32,7 +37,7 @@ universe w v u
 
 open CategoryTheory TopologicalSpace
 
-/-- The functor `W ↦ W ⊓ U` on the open subsets of a topological space. -/
+/-- The functor $`W \mapsto W \sqcap U` on the open subsets of a topological space. -/
 abbrev TopologicalSpace.Opens.infFunctor {α : Type*} [TopologicalSpace α] (U : Opens α) :
     Opens α ⥤ Opens α :=
   Monotone.functor (f := (· ⊓ U)) fun _ _ h ↦ inf_le_inf_right U h
@@ -46,8 +51,9 @@ namespace TopCat.Presheaf
 
 variable {C : Type u} [Category.{v} C] {X : TopCat.{w}}
 
-/-- For a sheaf `F` and an open `U`, the presheaf `W ↦ F(W ⊓ U)` is a sheaf: it is the
-pushforward along the inclusion `U ⟶ X` of the restriction of `F` to `U`. -/
+/-- For a sheaf {lean}`F` and an open {lean}`U`, the presheaf $`W \mapsto F(W \sqcap U)` is a sheaf:
+it is the pushforward along the inclusion $`U \longrightarrow X` of the restriction of {lean}`F` to
+{lean}`U`. -/
 theorem isSheaf_infFunctor_op_comp {F : X.Presheaf C} (hF : F.IsSheaf) (U : Opens X) :
     IsSheaf ((Opens.infFunctor U).op ⋙ F) := by
   have h := U.isOpenEmbedding

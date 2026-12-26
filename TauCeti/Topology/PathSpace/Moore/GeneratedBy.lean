@@ -8,23 +8,24 @@ module
 public import TauCeti.Topology.PathSpace.Moore
 public import TauCeti.Topology.Convenient.GeneratedBy
 
+set_option doc.verso true
+
 /-!
 # Moore paths and loops under generation of the topology
 
-Write `k` for generation by a family of test spaces. The counit `kX → X` induces a
-homeomorphism `k(MoorePath (kX)) ≃ₜ k(MoorePath X)` and likewise for based Moore loops.
-Thus one can form these convenient path spaces before or after refining the target.
-The comparison preserves endpoints, duration and concatenation exactly.
+Write $`k` for generation by a family of test spaces. The counit $`kX \to X` induces a homeomorphism
+$`k(\operatorname{MoorePath}(kX)) \simeq_{t} k(\operatorname{MoorePath}(X))` and likewise for based
+Moore loops. Thus one can form these convenient path spaces before or after refining the target. The
+comparison preserves endpoints, duration and concatenation exactly.
 
-The time ray must be generated, as must its product with each test space. For compact
-Hausdorff tests these conditions follow from local compactness and Hausdorffness
-(import `TauCeti.Topology.Convenient.CompactlyGenerated`). No condition is imposed on
-`X`. In particular the lift of paths is only asserted to be continuous on families
-whose parameter space times the ray is generated. This includes the generated product
-used to parametrize pairs of loops.
+The time ray must be generated, as must its product with each test space. For compact Hausdorff
+tests these conditions follow from local compactness and Hausdorffness (import
+{module -checked}`TauCeti.Topology.Convenient.CompactlyGenerated`). No condition is imposed on $`X`.
+In particular the lift of paths is only asserted to be continuous on families whose parameter space
+times the ray is generated. This includes the generated product used to parametrize pairs of loops.
 
-The lift uses `ContinuousMap.toGeneratedBy` on the stopped paths of G. W. Whitehead,
-*Elements of Homotopy Theory*, Chapter III.
+The lift uses {name}`ContinuousMap.toGeneratedBy` on the stopped paths of G. W. Whitehead,
+_Elements of Homotopy Theory_, Chapter III.
 -/
 
 public noncomputable section

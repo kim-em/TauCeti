@@ -11,71 +11,73 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.VectorBundle.Hom
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the coordinates of a bundle homomorphism
 
-`ContinuousLinearMap.inCoordinates_eq_coordChangeL_comp` changes both preferred
-trivializations used to read a continuous semilinear map between vector-bundle fibres.
-The source and target bundles may have different bases. This formula permits regularity
-proved in coordinates centred at a point to be transported to fixed trivializations.
-The corresponding range-transport theorem identifies the subspaces in different
-charts, as required for quotient-bundle coordinate changes.
-`ContinuousLinearMap.inCoordinates_inverse` reads the inverse of a fibre map in coordinates
-as the inverse of its coordinate expression, which reduces smoothness of fibrewise inverses
-to smoothness of inversion of continuous linear maps.
-`ContinuousLinearMap.inCoordinates_eq_conjContinuousAlgEquiv` reads an endomorphism of a fibre
-in coordinates as its conjugate by the fibre equivalence of the trivialization, an algebra
-isomorphism, so that coordinate expressions of algebraic expressions in fibre endomorphisms are
-the same algebraic expressions in their coordinate expressions;
-`ContinuousLinearMap.hom_trivializationAt_apply_snd_eq_conjContinuousAlgEquiv` says the same of
-the preferred trivialization of Mathlib's Hom bundle `End(V)`.
-Since conjugation preserves invertibility, invertibility of `1 + A` is an open condition on the
-total space of `End(V)` (`ContinuousLinearMap.isOpen_setOf_isUnit_one_add_snd`).
-`ContinuousLinearMap.isInvertible_inCoordinates_iff` reads invertibility of a fibre map
-off its coordinate expression, and `ContinuousLinearMap.hasLeftInverse_inCoordinates_iff` reads
+{forward}`ContinuousLinearMap.inCoordinates_eq_coordChangeL_comp` changes both preferred
+trivializations used to read a continuous semilinear map between vector-bundle fibres. The source
+and target bundles may have different bases. This formula permits regularity proved in coordinates
+centred at a point to be transported to fixed trivializations. The corresponding range-transport
+theorem identifies the subspaces in different charts, as required for quotient-bundle coordinate
+changes. {forward}`ContinuousLinearMap.inCoordinates_inverse` reads the inverse of a fibre map in
+coordinates as the inverse of its coordinate expression, which reduces smoothness of fibrewise
+inverses to smoothness of inversion of continuous linear maps.
+{forward}`ContinuousLinearMap.inCoordinates_eq_conjContinuousAlgEquiv` reads an endomorphism of a
+fibre in coordinates as its conjugate by the fibre equivalence of the trivialization, an algebra
+isomorphism, so that coordinate expressions of algebraic expressions in fibre endomorphisms are the
+same algebraic expressions in their coordinate expressions;
+{forward}`ContinuousLinearMap.hom_trivializationAt_apply_snd_eq_conjContinuousAlgEquiv` says the
+same of the preferred trivialization of Mathlib's Hom bundle $`\operatorname{End}(V)`. Since
+conjugation preserves invertibility, invertibility of $`1 + A` is an open condition on the total
+space of $`\operatorname{End}(V)` ({forward}`ContinuousLinearMap.isOpen_setOf_isUnit_one_add_snd`).
+{forward}`ContinuousLinearMap.isInvertible_inCoordinates_iff` reads invertibility of a fibre map off
+its coordinate expression, and {forward}`ContinuousLinearMap.hasLeftInverse_inCoordinates_iff` reads
 split injectivity (a continuous linear left inverse) the same way.
-`ContinuousLinearMap.inCoordinates_comp` reads a composite
-of fibre maps as the composite of their coordinate expressions, and
-`ContinuousLinearMap.inCoordinates_id` and `ContinuousLinearMap.inCoordinates_smul` read the
-identity map and scalar multiples in a compatible target vector-bundle structure, and
-`ContinuousLinearMap.inCoordinates_finset_sum` and `ContinuousLinearMap.inCoordinates_finsum` read
-finite and finitely supported sums of fibre maps.
-`ContinuousLinearMap.continuousAt_inCoordinates_of_trivializationAt_apply` shows that fibre maps
-over a continuous base map which are the identity of the model fibre in the preferred
+{forward}`ContinuousLinearMap.inCoordinates_comp` reads a composite of fibre maps as the composite
+of their coordinate expressions, and {forward}`ContinuousLinearMap.inCoordinates_id` and
+{forward}`ContinuousLinearMap.inCoordinates_smul` read the identity map and scalar multiples in a
+compatible target vector-bundle structure, and
+{forward}`ContinuousLinearMap.inCoordinates_finset_sum` and
+{forward}`ContinuousLinearMap.inCoordinates_finsum` read finite and finitely supported sums of fibre
+maps. {forward}`ContinuousLinearMap.continuousAt_inCoordinates_of_trivializationAt_apply` shows that
+fibre maps over a continuous base map which are the identity of the model fibre in the preferred
 trivializations are continuous in coordinates.
-`ContinuousLinearMap.mem_ker_inCoordinates_iff`, `ContinuousLinearMap.mem_range_inCoordinates_iff`
-and `ContinuousLinearMap.finrank_range_inCoordinates` read the kernel, the range and the rank of
-a fibre map off its coordinate expression, and `ContinuousLinearMap.range_inCoordinates`
-identifies the coordinate range with the trivialized range.
-Among these `ContinuousLinearMap` statements, those about inverses, invertibility, left inverses,
-the identity and endomorphisms concern continuous linear maps; the rest hold for continuous
-semilinear fibre maps.
+{forward}`ContinuousLinearMap.mem_ker_inCoordinates_iff`,
+{forward}`ContinuousLinearMap.mem_range_inCoordinates_iff` and
+{forward}`ContinuousLinearMap.finrank_range_inCoordinates` read the kernel, the range and the rank
+of a fibre map off its coordinate expression, and {forward}`ContinuousLinearMap.range_inCoordinates`
+identifies the coordinate range with the trivialized range. Among these {name}`ContinuousLinearMap`
+statements, those about inverses, invertibility, left inverses, the identity and endomorphisms
+concern continuous linear maps; the rest hold for continuous semilinear fibre maps.
 
 Every core trivialization lies in the trivialization atlas
-(`VectorBundleCore.memTrivializationAtlas_localTriv`).
-`VectorBundleCore.localTriv_coordChangeL` and
-`VectorBundleCore.trivializationAt_coordChangeL` identify transitions between actual
+({forward}`VectorBundleCore.memTrivializationAtlas_localTriv`).
+{forward}`VectorBundleCore.localTriv_coordChangeL` and
+{forward}`VectorBundleCore.trivializationAt_coordChangeL` identify transitions between actual
 trivializations with their core coordinate-change maps,
-`VectorBundleCore.coordChange_self_eq_id` states the self-transition as an operator identity,
-`VectorBundleCore.coordChange_comp_coordChange_eq_id` states that the transitions between two
-charts are mutually inverse, and
-`VectorBundleCore.isInvertible_coordChange` and `VectorBundleCore.coordChange_bijective` record
-invertibility and bijectivity of core transition operators on chart overlaps.
-`VectorBundleCore.det_coordChangeL_localTriv_eq_det_coordChange` gives such a transition the
-determinant of the core transition, and for a core with model fibre the scalar field,
-`VectorBundleCore.det_coordChangeL_localTriv` computes it as the scalar transition function.
-The fibre instances `VectorBundleCore.isTopologicalAddGroupFiber` and
-`VectorBundleCore.continuousSMulFiber` make Mathlib's Hom bundle between two cores available.
-`VectorBundleCore.inChartCoordinates` expresses a fibre map between two cores in an arbitrary
-pair of source and target charts, not only the preferred charts of base points, and
-`VectorBundleCore.inChartCoordinates_comp` composes these expressions through any intermediate
-chart containing the base point.
-On the common domain of the two charts, `VectorBundleCore.inChartCoordinates_eq_localTriv_comp`
-reads the chart expression through the local trivializations of the two cores.
+{forward}`VectorBundleCore.coordChange_self_eq_id` states the self-transition as an operator
+identity, {forward}`VectorBundleCore.coordChange_comp_coordChange_eq_id` states that the transitions
+between two charts are mutually inverse, and {forward}`VectorBundleCore.isInvertible_coordChange`
+and {forward}`VectorBundleCore.coordChange_bijective` record invertibility and bijectivity of core
+transition operators on chart overlaps.
+{forward}`VectorBundleCore.det_coordChangeL_localTriv_eq_det_coordChange` gives such a transition
+the determinant of the core transition, and for a core with model fibre the scalar field,
+{forward}`VectorBundleCore.det_coordChangeL_localTriv` computes it as the scalar transition
+function. The fibre instances {forward}`VectorBundleCore.isTopologicalAddGroupFiber` and
+{forward}`VectorBundleCore.continuousSMulFiber` make Mathlib's Hom bundle between two cores
+available. {forward}`VectorBundleCore.inChartCoordinates` expresses a fibre map between two cores in
+an arbitrary pair of source and target charts, not only the preferred charts of base points, and
+{forward}`VectorBundleCore.inChartCoordinates_comp` composes these expressions through any
+intermediate chart containing the base point. On the common domain of the two charts,
+{forward}`VectorBundleCore.inChartCoordinates_eq_localTriv_comp` reads the chart expression through
+the local trivializations of the two cores.
 
-The construction follows Mathlib's `ContinuousLinearMap.inCoordinates` and
-`Bundle.Trivialization.comp_continuousLinearEquivAt_eq_coord_change`.
+The construction follows Mathlib's {name}`ContinuousLinearMap.inCoordinates` and
+{name}`Bundle.Trivialization.comp_continuousLinearEquivAt_eq_coord_change`.
 -/
 
 public section
@@ -112,31 +114,33 @@ instance instMemTrivializationAtlasLocalTriv (Z : VectorBundleCore 𝕜 B F κ) 
   ContinuousLinearMap.ext (Z.trivializationAt_coordChange_eq hx)
 
 /-- The transition from a chart to itself is the identity operator; the operator form of
-`VectorBundleCore.coordChange_self`. -/
+{name}`VectorBundleCore.coordChange_self`. -/
 theorem coordChange_self_eq_id (Z : VectorBundleCore 𝕜 B F κ) {i : κ} {x : B}
     (hx : x ∈ Z.baseSet i) : Z.coordChange i i x = ContinuousLinearMap.id 𝕜 F :=
   ContinuousLinearMap.ext (Z.coordChange_self i x hx)
 
-/-- The transition from chart `j` back to chart `i` undoes the transition from `i` to `j`. -/
+/-- The transition from chart {lean}`j` back to chart {lean}`i` undoes the transition from {lean}`i`
+to {lean}`j`. -/
 theorem coordChange_comp_coordChange_eq_id (Z : VectorBundleCore 𝕜 B F κ) {i j : κ} {x : B}
     (hi : x ∈ Z.baseSet i) (hj : x ∈ Z.baseSet j) :
     (Z.coordChange j i x).comp (Z.coordChange i j x) = ContinuousLinearMap.id 𝕜 F :=
   (Z.coordChange_linear_comp i j i x ⟨⟨hi, hj⟩, hi⟩).trans (Z.coordChange_self_eq_id hi)
 
-/-- Every transition operator of a `VectorBundleCore` on the overlap of two charts is invertible
-as a continuous linear map. -/
+/-- Every transition operator of a {name}`VectorBundleCore` on the overlap of two charts is
+invertible as a continuous linear map. -/
 theorem isInvertible_coordChange (Z : VectorBundleCore 𝕜 B F κ) {i j : κ} {x : B}
     (hi : x ∈ Z.baseSet i) (hj : x ∈ Z.baseSet j) : (Z.coordChange i j x).IsInvertible :=
   Z.localTriv_coordChangeL ⟨hi, hj⟩ ▸ ContinuousLinearMap.isInvertible_equiv
 
-/-- Every transition operator of a `VectorBundleCore` on the overlap of two charts is bijective. -/
+/-- Every transition operator of a {name}`VectorBundleCore` on the overlap of two charts is
+bijective. -/
 theorem coordChange_bijective (Z : VectorBundleCore 𝕜 B F κ) {i j : κ} {x : B}
     (hi : x ∈ Z.baseSet i) (hj : x ∈ Z.baseSet j) : Function.Bijective (Z.coordChange i j x) :=
   Z.localTriv_coordChangeL ⟨hi, hj⟩ ▸ ((Z.localTriv i).coordChangeL 𝕜 (Z.localTriv j) x).bijective
 
-/-- The coordinate change between the local trivializations `i` and `j` of a core with model
-fibre `𝕜`, as a linear equivalence of the model fibre, has determinant the scalar transition
-function `Z.coordChange i j x 1`. -/
+/-- The coordinate change between the local trivializations {lean}`i` and {lean}`j` of a core with
+model fibre {lean}`𝕜`, as a linear equivalence of the model fibre, has determinant the scalar
+transition function {lean}`Z.coordChange i j x 1`. -/
 theorem det_coordChangeL_localTriv (Z : VectorBundleCore 𝕜 B 𝕜 κ) {i j : κ} {x : B}
     (hi : x ∈ Z.baseSet i) (hj : x ∈ Z.baseSet j) :
     LinearMap.det (((Z.localTriv i).coordChangeL 𝕜 (Z.localTriv j) x).toLinearEquiv :
@@ -144,8 +148,9 @@ theorem det_coordChangeL_localTriv (Z : VectorBundleCore 𝕜 B 𝕜 κ) {i j : 
   rw [LinearMap.det_ring, LinearEquiv.coe_toLinearMap, ContinuousLinearEquiv.coe_toLinearEquiv]
   exact Z.localTriv_coordChange_eq i j ⟨hi, hj⟩ 1
 
-/-- The coordinate change between the local trivializations `i` and `j` of a core, as a linear
-equivalence of the model fibre, has the determinant of the core transition `Z.coordChange i j x`. -/
+/-- The coordinate change between the local trivializations {lean}`i` and {lean}`j` of a core, as a
+linear equivalence of the model fibre, has the determinant of the core transition
+{lean}`Z.coordChange i j x`. -/
 theorem det_coordChangeL_localTriv_eq_det_coordChange (Z : VectorBundleCore 𝕜 B F κ) {i j : κ}
     {x : B} (hi : x ∈ Z.baseSet i) (hj : x ∈ Z.baseSet j) :
     LinearMap.det (((Z.localTriv i).coordChangeL 𝕜 (Z.localTriv j) x).toLinearEquiv :
@@ -169,9 +174,9 @@ section inChartCoordinates
 variable {G H ι ν : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   [NormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- The expression of a fibre map `ϕ` over `x` in the source chart `i` and the target chart
-`j`. Unlike `ContinuousLinearMap.inCoordinates`, the charts need not be preferred charts of
-base points. -/
+/-- The expression of a fibre map {lean}`ϕ` over {lean}`x` in the source chart {lean}`i` and the
+target chart {lean}`j`. Unlike {name}`ContinuousLinearMap.inCoordinates`, the charts need not be
+preferred charts of base points. -/
 def inChartCoordinates (Z : VectorBundleCore 𝕜 B F ι) (W : VectorBundleCore 𝕜 B G κ)
     (i : ι) (j : κ) (x : B) (ϕ : F →L[𝕜] G) : F →L[𝕜] G :=
   (W.coordChange (W.indexAt x) j x).comp (ϕ.comp (Z.coordChange i (Z.indexAt x) x))
@@ -281,16 +286,16 @@ theorem map_range_inCoordinates_coordChangeL [RingHomSurjective σ] {x₀ x₁ x
   · exact LinearMap.range_eq_top.mpr
       ((trivializationAt F V x₁).coordChangeL 𝕜 (trivializationAt F V x₀) x).surjective
 
-/-- In a preferred trivialization whose base set contains `x`, the identity on `V x` reads as the
-identity on the model fibre `F`. -/
+/-- In a preferred trivialization whose base set contains {lean}`x`, the identity on {lean}`V x`
+reads as the identity on the model fibre {lean}`F`. -/
 theorem inCoordinates_id {x₀ x : B} (hx : x ∈ (trivializationAt F V x₀).baseSet) :
     inCoordinates F V F V x₀ x x₀ x (.id 𝕜 (V x)) = .id 𝕜 F := by
   ext v
   simp [inCoordinates_eq hx hx]
 
-/-- `inCoordinates` commutes with scalar multiplication by any `c : 𝕜''` from a compatible
-`VectorBundle 𝕜'' F' W` structure. Both sides vanish when `y` is outside the base set of the
-target trivialization. -/
+/-- {name}`inCoordinates` commutes with scalar multiplication by any $`c : \mathbb{k}''` from a
+compatible {lean}`VectorBundle 𝕜'' F' W` structure. Both sides vanish when {lean}`y` is outside the
+base set of the target trivialization. -/
 theorem inCoordinates_smul {𝕜'' : Type*} [NontriviallyNormedField 𝕜'']
     [NormedSpace 𝕜'' F'] [∀ y, Module 𝕜'' (W y)] [VectorBundle 𝕜'' F' W]
     [SMulCommClass 𝕜' 𝕜'' F'] {x₀ x : B} {y₀ y : B'}
@@ -413,7 +418,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 /-- The inverse of a continuous linear map between fibres reads as the inverse of its coordinate
 expression. No invertibility is assumed: both sides vanish when the map is not invertible, and
-also when `x` or `y` lies outside the base set of the respective trivialization. -/
+also when {lean}`x` or {lean}`y` lies outside the base set of the respective trivialization. -/
 theorem inCoordinates_inverse {x₀ x : B} {y₀ y : B'} (ϕ : V x →L[𝕜] W y) :
     inCoordinates F' W F V y₀ y x₀ x ϕ.inverse =
       (inCoordinates F V F' W x₀ x y₀ y ϕ).inverse := by
@@ -469,9 +474,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ x, TopologicalSpace (W x)] [TopologicalSpace (TotalSpace F W)]
   [FiberBundle F W] [VectorBundle 𝕜 F W]
 
-/-- A family of fibre maps `A x : V x →L[𝕜] W (f x)` over a base map `f` continuous at `x₀` that,
-near `x₀`, is the identity of the model fibre `F` in the coordinates of the trivializations at
-`x₀` and `f x₀`, is continuous in coordinates at `x₀`. -/
+/-- A family {lean}`A` of continuous linear fibre maps $`A(x) : V(x) \to W(f(x))` over a base map
+{lean}`f` continuous at {lean}`x₀` that, near {lean}`x₀`, is the identity of the model fibre
+{lean}`F` in the coordinates of the trivializations at {lean}`x₀` and {lean}`f x₀`, is continuous in
+coordinates at {lean}`x₀`. -/
 theorem continuousAt_inCoordinates_of_trivializationAt_apply {f : B → B'} {x₀ : B}
     (hf : ContinuousAt f x₀) {A : ∀ x, V x →L[𝕜] W (f x)}
     (hA : ∀ᶠ x in 𝓝 x₀, ∀ v,
@@ -501,18 +507,18 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ x, ContinuousConstSMul 𝕜 (V x)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle 𝕜 F V]
 
-/-- In a preferred trivialization whose base set contains `x`, reading an endomorphism of `V x`
-in coordinates is conjugation by the fibre equivalence of the trivialization, an algebra
-isomorphism `(V x →L[𝕜] V x) ≃A[𝕜] (F →L[𝕜] F)`. -/
+/-- In a preferred trivialization whose base set contains {lean}`x`, reading an endomorphism of
+{lean}`V x` in coordinates is conjugation by the fibre equivalence of the trivialization, an algebra
+isomorphism {lean}`(V x →L[𝕜] V x) ≃A[𝕜] (F →L[𝕜] F)`. -/
 theorem inCoordinates_eq_conjContinuousAlgEquiv {x₀ x : B}
     (hx : x ∈ (trivializationAt F V x₀).baseSet) (A : V x →L[𝕜] V x) :
     inCoordinates F V F V x₀ x x₀ x A =
       ((trivializationAt F V x₀).continuousLinearEquivAt 𝕜 x hx).conjContinuousAlgEquiv A := by
   simp only [inCoordinates_eq hx hx, ContinuousLinearEquiv.conjContinuousAlgEquiv_apply]
 
-/-- The preferred trivialization at `x₀` of the endomorphism bundle `End(V)` reads an endomorphism
-of `V x` as its conjugate by the fibre equivalence of the preferred trivialization of `V` at
-`x₀`. -/
+/-- The preferred trivialization at {lean}`x₀` of the endomorphism bundle $`\operatorname{End}(V)`
+reads an endomorphism of {lean}`V x` as its conjugate by the fibre equivalence of the preferred
+trivialization of {lean}`V` at {lean}`x₀`. -/
 theorem hom_trivializationAt_apply_snd_eq_conjContinuousAlgEquiv [∀ x, ContinuousSMul 𝕜 (V x)]
     {x₀ x : B} (hx : x ∈ (trivializationAt F V x₀).baseSet) (A : V x →L[𝕜] V x) :
     (trivializationAt (F →L[𝕜] F) (fun x ↦ V x →L[𝕜] V x) x₀ ⟨x, A⟩).2 =
@@ -520,9 +526,9 @@ theorem hom_trivializationAt_apply_snd_eq_conjContinuousAlgEquiv [∀ x, Continu
   rw [hom_trivializationAt_apply]
   exact inCoordinates_eq_conjContinuousAlgEquiv hx A
 
-/-- **Invertibility of `1 + A` is an open condition on the total space of `End(V)`.** In the
-trivialization at a point, an endomorphism `A` of a fibre is read as a conjugate `L A L⁻¹`, and
-`1 + L A L⁻¹` is invertible exactly when `1 + A` is. -/
+/-- *Invertibility of $`1 + A` is an open condition on the total space of $`\operatorname{End}(V)`.*
+In the trivialization at a point, an endomorphism $`A` of a fibre is read as a conjugate
+$`L A L^{-1}`, and $`1 + L A L^{-1}` is invertible exactly when $`1 + A` is. -/
 theorem isOpen_setOf_isUnit_one_add_snd [∀ x, ContinuousSMul 𝕜 (V x)] [CompleteSpace F] :
     IsOpen {v : TotalSpace (F →L[𝕜] F) (fun x : B ↦ V x →L[𝕜] V x) | IsUnit (1 + v.snd)} := by
   refine isOpen_iff_mem_nhds.mpr fun v hv ↦ ?_

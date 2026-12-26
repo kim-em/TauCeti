@@ -7,36 +7,41 @@ module
 
 public import Mathlib.Topology.UnitInterval
 public import Mathlib.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions and clipped subdivisions of intervals
 
-`unitInterval.Partition n` is a monotone sequence `0 = t₀ ≤ ⋯ ≤ tₙ = 1` in the unit interval.
-It indexes the segments of the tube neighbourhoods of paths in
-`TauCeti.Topology.Homotopy.TubeNeighborhood`.
+{forward_lean}`unitInterval.Partition n` is a monotone sequence $`0 = t_0 \le \cdots \le t_n = 1` in
+the unit interval. It indexes the segments of the tube neighbourhoods of paths in
+{module -checked}`TauCeti.Topology.Homotopy.TubeNeighborhood`.
 
-Mathlib's `Set.Icc.addNSMul` gives equally spaced subdivisions clipped at the right endpoint.
+Mathlib's {name}`Set.Icc.addNSMul` gives equally spaced subdivisions clipped at the right endpoint.
 We give its closed form and continuity in the step size. Step sizes tending to a positive limit
 along a filter reach the endpoint after a single number of steps, eventually along the filter;
 for positive step sizes continuous at a parameter, this number is valid throughout a
 neighbourhood, which permits locally finite compositions without a global positive lower bound.
 
-Finally, `unitInterval.abs_coe_le_one` and `Set.abs_projIcc_le` bound the absolute value of a
-point of the unit interval by `1`, and that of the projection onto a symmetric interval
-`[-a, a]` by `a`. These are the side conditions for scaling by a factor `b` with `|b| ≤ 1`.
-Similarly `unitInterval.abs_two_mul_sub_one_le_one` bounds `|2t - 1|` by `1`, for the
-reparametrisation `t ↦ 2t - 1` of the unit interval onto `[-1, 1]`.
+Finally, {forward}`unitInterval.abs_coe_le_one` and {forward}`Set.abs_projIcc_le` bound the absolute
+value of a point of the unit interval by $`1`, and that of the projection onto a symmetric interval
+$`[-a, a]` by $`a`. These are the side conditions for scaling by a factor $`b` with $`|b| \le 1`.
+Similarly {forward}`unitInterval.abs_two_mul_sub_one_le_one` bounds $`|2t - 1|` by $`1`, for the
+reparametrisation $`t \mapsto 2t - 1` of the unit interval onto $`[-1, 1]`.
 
-The subdivision of the unit interval into `r` equal arcs `[i/r, (i+1)/r]` is described by
-`unitInterval.arcPoint r i a`, the point `(i + a) / r` at parameter `a` of the `i`-th arc, and
-conversely by `unitInterval.arcIndex r s` and `unitInterval.arcParam r s`, the arc containing a
-point `s` and the position of `s` in it, the end point `1` being counted in the last arc.
+The subdivision of the unit interval into $`r` equal arcs $`[i/r, (i+1)/r]` is described by
+{forward_lean}`unitInterval.arcPoint r i a`, the point $`(i + a) / r` at parameter $`a` of the
+$`i`-th arc, and conversely by {forward_lean}`unitInterval.arcIndex r s` and
+{forward_lean}`unitInterval.arcParam r s`, the arc containing a point $`s` and the position of $`s`
+in it, the end point $`1` being counted in the last arc.
 
-`unitInterval.dyadicArcParam i` continuously rescales the dyadic arc
-`[1 / 2^(i+1), 1 / 2^i]` to the unit interval using `Set.projIcc`. It stays at the corresponding
-endpoint outside the arc, so the arc of index `i + 1` finishes before that of index `i` starts.
-`unitInterval.isOpenEmbedding_coe_Ioo` states that the inclusion `[0, 1] → ℝ` is an open embedding
-on `(0, 1)`, which charts the interior of the unit interval in `ℝ`.
+{forward_lean}`unitInterval.dyadicArcParam i` continuously rescales the dyadic arc
+$`[1 / 2^{i+1}, 1 / 2^i]` to the unit interval using {name}`Set.projIcc`. It stays at the
+corresponding endpoint outside the arc, so the arc of index $`i + 1` finishes before that of index
+$`i` starts. {forward}`unitInterval.isOpenEmbedding_coe_Ioo` states that the inclusion
+$`[0, 1] \to \mathbb{R}` is an open embedding on $`(0, 1)`, which charts the interior of the unit
+interval in $`\mathbb{R}`.
 -/
 
 -- Ported from https://github.com/leanprover-community/mathlib4/pull/44183.
@@ -45,22 +50,23 @@ public section
 
 namespace unitInterval
 
-/-- A partition `0 = t₀ ≤ ⋯ ≤ tₙ = 1` of the unit interval into `n` segments. -/
+/-- A partition $`0 = t_0 \le \cdots \le t_n = 1` of the unit interval into {lean}`n` segments. -/
 structure Partition (n : ℕ) where
   /-- The partition points. -/
   t : Fin (n + 1) → I
   /-- The partition points are monotone. -/
   mono : Monotone t
-  /-- The first partition point is `0`. -/
+  /-- The first partition point is $`0`. -/
   t_zero : t 0 = 0
-  /-- The last partition point is `1`. -/
+  /-- The last partition point is $`1`. -/
   t_last : t (Fin.last n) = 1
 
 namespace Partition
 
 attribute [simp] t_zero t_last
 
-/-- There is no partition into zero segments, since `t 0` would be both `0` and `1`. -/
+/-- There is no partition into zero segments, since {name (full := unitInterval.Partition.t)}`t`
+evaluated at $`0` would be both $`0` and $`1`. -/
 instance : IsEmpty (Partition 0) :=
   ⟨fun p ↦ zero_ne_one (p.t_zero.symm.trans p.t_last)⟩
 
@@ -75,16 +81,16 @@ end Partition
 theorem abs_coe_le_one (t : I) : |(t : ℝ)| ≤ 1 :=
   (abs_of_nonneg t.property.1).trans_le t.property.2
 
-/-- For a point `t` of the unit interval, `2t - 1` lies in `[-1, 1]`. -/
+/-- For a point {lean}`t` of the unit interval, $`2t - 1` lies in $`[-1, 1]`. -/
 theorem abs_two_mul_sub_one_le_one (t : I) : |2 * (t : ℝ) - 1| ≤ 1 :=
   abs_le.2 ⟨by linarith [t.property.1], by linarith [t.property.2]⟩
 
-/-- The parameter of `t` on the dyadic arc `[1 / 2^(i+1), 1 / 2^i]`, rescaled to
-`[0, 1]` and clipped at its endpoints. -/
+/-- The parameter of {lean}`t` on the dyadic arc $`[1 / 2^{i+1}, 1 / 2^i]`, rescaled to
+$`[0, 1]` and clipped at its endpoints. -/
 noncomputable def dyadicArcParam (i : ℕ) (t : I) : I :=
   Set.projIcc 0 1 zero_le_one ((2 : ℝ) ^ (i + 1) * (t : ℝ) - 1)
 
-/-- The dyadic arc parameter is the projection of the rescaled time onto `[0, 1]`. -/
+/-- The dyadic arc parameter is the projection of the rescaled time onto $`[0, 1]`. -/
 theorem dyadicArcParam_def (i : ℕ) (t : I) :
     dyadicArcParam i t = Set.projIcc 0 1 zero_le_one ((2 : ℝ) ^ (i + 1) * (t : ℝ) - 1) :=
   (rfl)
@@ -109,19 +115,19 @@ theorem dyadicArcParam_eq_one_iff {i : ℕ} {t : I} :
     pow_succ, mul_right_comm]
   constructor <;> intro h <;> linarith
 
-/-- At time `0` the parameter is at the start of every dyadic arc. -/
+/-- At time $`0` the parameter is at the start of every dyadic arc. -/
 @[simp]
 theorem dyadicArcParam_zero (i : ℕ) : dyadicArcParam i 0 = 0 :=
   dyadicArcParam_eq_zero_iff.mpr (by simp only [Set.Icc.coe_zero]; positivity)
 
-/-- At time `1` the parameter is at the end of every dyadic arc. -/
+/-- At time $`1` the parameter is at the end of every dyadic arc. -/
 @[simp]
 theorem dyadicArcParam_one (i : ℕ) : dyadicArcParam i 1 = 1 :=
   dyadicArcParam_eq_one_iff.mpr (by
     rw [Set.Icc.coe_one]
     exact inv_le_one_of_one_le₀ (one_le_pow₀ one_le_two))
 
-/-- Once the parameter on dyadic arc `i` is positive, arc `i + 1` has already finished. -/
+/-- Once the parameter on dyadic arc {lean}`i` is positive, arc $`i + 1` has already finished. -/
 theorem dyadicArcParam_succ_eq_one_of_pos {i : ℕ} {t : I} (h : 0 < (dyadicArcParam i t : ℝ)) :
     dyadicArcParam (i + 1) t = 1 := by
   have hn : dyadicArcParam i t ≠ 0 := fun he ↦ h.ne' (by rw [he, Set.Icc.coe_zero])
@@ -134,7 +140,7 @@ open Filter Set Topology
 
 namespace Set
 
-/-- The projection onto a symmetric interval `[-a, a]` has absolute value at most `a`. -/
+/-- The projection onto a symmetric interval $`[-a, a]` has absolute value at most {lean}`a`. -/
 theorem abs_projIcc_le {α : Type*} [AddCommGroup α] [LinearOrder α] [IsOrderedAddMonoid α]
     {a : α} (h : -a ≤ a) (x : α) : |(projIcc (-a) a h x : α)| ≤ a :=
   abs_le.2 (projIcc (-a) a h x).property
@@ -143,7 +149,7 @@ end Set
 
 namespace Set.Icc
 
-/-- With a nonnegative step, the lower clipping in `addNSMul` is redundant. -/
+/-- With a nonnegative step, the lower clipping in {name}`addNSMul` is redundant. -/
 @[simp]
 theorem coe_addNSMul {α : Type*} [AddCommGroup α] [LinearOrder α]
     [IsOrderedAddMonoid α] {a b δ : α} (h : a ≤ b) (hδ : 0 ≤ δ) (n : ℕ) :
@@ -179,12 +185,12 @@ theorem exists_eventually_addNSMul_eq_right {α X : Type*} [AddCommGroup α] [Li
 
 end Set.Icc
 
-/-! ### Equal subdivisions of the unit interval -/
+/-! ## Equal subdivisions of the unit interval -/
 
 namespace unitInterval
 
-/-- The point `(i + a) / r` of the unit interval: the point at parameter `a` of the `i`-th of the
-`r` equal arcs `[i/r, (i+1)/r]`. -/
+/-- The point $`(i + a) / r` of the unit interval: the point at parameter {lean}`a` of the
+{lean}`i`-th of the {lean}`r` equal arcs $`[i/r, (i+1)/r]`. -/
 noncomputable def arcPoint (r i : ℕ) (a : I) : I :=
   projIcc 0 1 zero_le_one ((i + a) / r)
 
@@ -199,7 +205,7 @@ theorem continuous_arcPoint (r i : ℕ) : Continuous (arcPoint r i) := by
   unfold arcPoint
   fun_prop
 
-/-- With no arcs, every arc point is `0`. -/
+/-- With no arcs, every arc point is $`0`. -/
 @[simp]
 theorem arcPoint_zero_left (i : ℕ) (a : I) : arcPoint 0 i a = 0 := by
   simp [arcPoint]
@@ -208,25 +214,26 @@ theorem arcPoint_zero_left (i : ℕ) (a : I) : arcPoint 0 i a = 0 := by
 theorem arcPoint_one (r i : ℕ) : arcPoint r i 1 = arcPoint r (i + 1) 0 := by
   simp [arcPoint]
 
-/-- The first arc starts at `0`. -/
+/-- The first arc starts at $`0`. -/
 @[simp]
 theorem arcPoint_zero_zero (r : ℕ) : arcPoint r 0 0 = 0 := by
   simp [arcPoint]
 
-/-- The start of the arc after the last of the `r` arcs is the end point `1`. -/
+/-- The start of the arc after the last of the {lean}`r` arcs is the end point $`1`. -/
 theorem arcPoint_self_zero {r : ℕ} (hr : 0 < r) : arcPoint r r 0 = 1 := by
   simp [arcPoint, hr.ne']
 
-/-- The index of the arc containing a point `s` of the unit interval, `⌊r s⌋`, except that the
-end point `1` belongs to the last arc. -/
+/-- The index of the arc containing a point {lean}`s` of the unit interval, $`\lfloor r s\rfloor`,
+except that the end point $`1` belongs to the last arc. -/
 noncomputable def arcIndex (r : ℕ) (s : I) : ℕ :=
   min ⌊(r : ℝ) * s⌋₊ (r - 1)
 
-/-- The position `r s - arcIndex r s` of `s` inside its arc, rescaled to the unit interval. -/
+/-- The position $`r(s) - \operatorname{arcIndex}(r, s)` of {lean}`s` inside its arc, rescaled to
+the unit interval. -/
 noncomputable def arcParam (r : ℕ) (s : I) : I :=
   projIcc 0 1 zero_le_one ((r : ℝ) * s - arcIndex r s)
 
-/-- With no arcs, every point is counted in the arc of index `0`. -/
+/-- With no arcs, every point is counted in the arc of index $`0`. -/
 @[simp]
 theorem arcIndex_zero_left (s : I) : arcIndex 0 s = 0 := by
   simp [arcIndex]
@@ -258,8 +265,8 @@ theorem arcPoint_arcIndex_arcParam {r : ℕ} (hr : 0 < r) (s : I) :
   ext
   rw [coe_arcPoint (arcIndex_lt hr s), coe_arcParam hr, add_sub_cancel, mul_div_cancel_left₀ _ hr']
 
-/-- A point of the `i`-th arc lies in the `i`-th arc, or it is the common end point of the `i`-th
-and the `(i+1)`-th arcs and is counted in the latter. -/
+/-- A point of the {lean}`i`-th arc lies in the {lean}`i`-th arc, or it is the common end point of
+the {lean}`i`-th and the $`(i+1)`-th arcs and is counted in the latter. -/
 theorem arcIndex_eq_or {r i : ℕ} (hi : i < r) {s : I} (h₀ : (i : ℝ) ≤ r * s)
     (h₁ : (r : ℝ) * s ≤ i + 1) :
     arcIndex r s = i ∨ arcIndex r s = i + 1 ∧ (r : ℝ) * s = i + 1 := by
@@ -278,7 +285,8 @@ theorem arcIndex_eq_or {r i : ℕ} (hi : i < r) {s : I} (h₀ : (i : ℝ) ≤ r 
       rw [arcIndex, h]
       omega
 
-/-- The point at a parameter `a < 1` of the `i`-th arc, `i < r`, lies in the `i`-th arc. -/
+/-- The point at a parameter $`a < 1` of the {lean}`i`-th arc, $`i < r`, lies in the {lean}`i`-th
+arc. -/
 theorem arcIndex_arcPoint {r i : ℕ} (hi : i < r) {a : I} (ha : a < 1) :
     arcIndex r (arcPoint r i a) = i := by
   have hr : (r : ℝ) ≠ 0 := by exact_mod_cast ((Nat.zero_le i).trans_lt hi).ne'
@@ -289,7 +297,8 @@ theorem arcIndex_arcPoint {r i : ℕ} (hi : i < r) {a : I} (ha : a < 1) :
   rw [arcIndex, coe_arcPoint hi, mul_div_cancel₀ _ hr, hfloor]
   omega
 
-/-- The point at a parameter `a < 1` of the `i`-th arc, `i < r`, is at parameter `a` in its arc. -/
+/-- The point at a parameter $`a < 1` of the {lean}`i`-th arc, $`i < r`, is at parameter {lean}`a`
+in its arc. -/
 theorem arcParam_arcPoint {r i : ℕ} (hi : i < r) {a : I} (ha : a < 1) :
     arcParam r (arcPoint r i a) = a := by
   have hr : (r : ℝ) ≠ 0 := by exact_mod_cast ((Nat.zero_le i).trans_lt hi).ne'
@@ -297,20 +306,20 @@ theorem arcParam_arcPoint {r i : ℕ} (hi : i < r) {a : I} (ha : a < 1) :
   rw [coe_arcParam ((Nat.zero_le i).trans_lt hi), arcIndex_arcPoint hi ha, coe_arcPoint hi,
     mul_div_cancel₀ _ hr, add_sub_cancel_left]
 
-/-- The end point `1` lies in the last arc. -/
+/-- The end point $`1` lies in the last arc. -/
 @[simp]
 theorem arcIndex_one (r : ℕ) : arcIndex r 1 = r - 1 := by
   rw [arcIndex, Icc.coe_one, mul_one, Nat.floor_natCast]
   omega
 
-/-- The end point `1` is at parameter `1` in the last arc. -/
+/-- The end point $`1` is at parameter $`1` in the last arc. -/
 theorem arcParam_one {r : ℕ} (hr : 0 < r) : arcParam r 1 = 1 := by
   ext
   rw [coe_arcParam hr, arcIndex_one]
   push_cast [Nat.cast_sub hr]
   ring
 
-/-- The inclusion `[0, 1] → ℝ` is an open embedding on `(0, 1)`. -/
+/-- The inclusion $`[0, 1] \to \mathbb{R}` is an open embedding on $`(0, 1)`. -/
 theorem isOpenEmbedding_coe_Ioo : IsOpenEmbedding fun s : Ioo (0 : I) 1 ↦ ((s : I) : ℝ) := by
   refine ⟨IsEmbedding.subtypeVal.comp IsEmbedding.subtypeVal, ?_⟩
   convert (isOpen_Ioo : IsOpen (Ioo (0 : ℝ) 1)) using 1

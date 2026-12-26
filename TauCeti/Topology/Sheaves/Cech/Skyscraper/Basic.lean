@@ -9,49 +9,54 @@ public import TauCeti.Topology.Sheaves.Cech.Colimit
 public import TauCeti.Topology.Sheaves.Skyscraper
 
 import TauCeti.CategoryTheory.Limits.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of skyscraper presheaves
 
-Let `M` be an object of a preadditive category `A` with a zero object, and let `M_p` be the
-skyscraper presheaf on a topological space `X` with value `M` at a point `p`: its sections over
-`V` are `M` if `p ∈ V` and `0` otherwise. This file shows that `M_p` has no Čech cohomology in
-positive degrees, and Čech cohomology `M` in degree `0`, both for every family of opens one of
-whose members contains `p`, and for the Čech cohomology of `X` defined as a colimit over covers.
-No separation axiom is assumed on `X`, and no cover need be finite.
+Let $`M` be an object of a preadditive category $`A` with a zero object, and let $`M_p` be the
+skyscraper presheaf on a topological space $`X` with value $`M` at a point $`p`: its sections over
+$`V` are $`M` if $`p \in V` and $`0` otherwise. This file shows that $`M_p` has no Čech cohomology
+in positive degrees, and Čech cohomology $`M` in degree $`0`, both for every family of opens one of
+whose members contains $`p`, and for the Čech cohomology of $`X` defined as a colimit over covers.
+No separation axiom is assumed on $`X`, and no cover need be finite.
 
-The proof is a direct computation, valid for arbitrary families of opens and for coefficients in
-any preadditive category with a zero object, products and homology. Given a family `U`, enlarge
-each member that contains `p` to all of `X`,
-obtaining a family `W`. A finite intersection of members of `U` contains `p` exactly when the
-corresponding intersection of members of `W` does, so the restriction maps of `M_p` from the
-intersections of `W` to those of `U` are isomorphisms, and the Čech complexes of `M_p` for `U` and
-for `W` are isomorphic. The family `W` has `X` itself as a member, so its augmented Čech complex
-is exact (`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_hom`).
+The proof is a direct computation, valid for arbitrary families of opens and for coefficients in any
+preadditive category with a zero object, products and homology. Given a family $`U`, enlarge each
+member that contains $`p` to all of $`X`, obtaining a family $`W`. A finite intersection of members
+of $`U` contains $`p` exactly when the corresponding intersection of members of $`W` does, so the
+restriction maps of $`M_p` from the intersections of $`W` to those of $`U` are isomorphisms, and the
+Čech complexes of $`M_p` for $`U` and for $`W` are isomorphic. The family $`W` has $`X` itself as a
+member, so its augmented Čech complex is exact
+({name}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_hom`).
 
-On a Riemann surface this is the vanishing `H¹(X, ℂ_p) = 0`, with `H⁰(X, ℂ_p) = ℂ`, that lets the
-long exact sequence of `0 ⟶ 𝒪_D ⟶ 𝒪_{D+p} ⟶ ℂ_p ⟶ 0` end in degree one.
+On a Riemann surface this is the vanishing $`H^1(X, \mathbb{C}_p) = 0`, with
+$`H^0(X, \mathbb{C}_p) = \mathbb{C}`, that lets the long exact sequence of
+$`0 \longrightarrow \mathcal{O}_D \longrightarrow \mathcal{O}_{D+p} \longrightarrow \mathbb{C}_p \longrightarrow 0`
+end in degree one.
 
 ## Main results
 
-* `TauCeti.Topology.quasiIso_cechAugmentation_skyscraperPresheaf`: for every family of opens one
-  of whose members contains `p`, the augmented Čech complex `0 ⟶ M ⟶ Č⁰(U, M_p) ⟶ Č¹(U, M_p) ⟶ ⋯`
-  is exact.
-* `TauCeti.Topology.isZero_homology_cechComplex_skyscraperPresheaf`: the Čech cohomology of `M_p`
-  for any family of opens vanishes in every positive degree. If no member contains `p`, the Čech
-  complex itself is zero.
-* `TauCeti.Topology.homologyZeroCechComplexSkyscraperPresheafIso`: its degree `0` Čech cohomology
-  for such a family is `M`.
-* `TauCeti.Topology.isZero_cechCohomology_skyscraperPresheaf`: the Čech cohomology of `M_p` on
-  `X` vanishes in every positive degree.
-* `TauCeti.Topology.cechCohomologyZeroSkyscraperPresheafIso`: the degree `0` Čech cohomology of
-  `M_p` on `X` is `M`, compatibly with the identifications for each cover
-  (`TauCeti.Topology.cechCohomologyι_app_cechCohomologyZeroSkyscraperPresheafIso_hom`).
+* {forward}`TauCeti.Topology.quasiIso_cechAugmentation_skyscraperPresheaf`: for every family of
+  opens one of whose members contains $`p`, the augmented Čech complex
+  $`0 \to M \to \check{C}^0(U, M_p) \to \check{C}^1(U, M_p) \to \cdots` is exact.
+* {forward}`TauCeti.Topology.isZero_homology_cechComplex_skyscraperPresheaf`: the Čech cohomology of
+  $`M_p` for any family of opens vanishes in every positive degree. If no member contains $`p`, the
+  Čech complex itself is zero.
+* {forward}`TauCeti.Topology.homologyZeroCechComplexSkyscraperPresheafIso`: its degree $`0` Čech
+  cohomology for such a family is $`M`.
+* {forward}`TauCeti.Topology.isZero_cechCohomology_skyscraperPresheaf`: the Čech cohomology of
+  $`M_p` on $`X` vanishes in every positive degree.
+* {forward}`TauCeti.Topology.cechCohomologyZeroSkyscraperPresheafIso`: the degree $`0` Čech
+  cohomology of $`M_p` on $`X` is $`M`, compatibly with the identifications for each cover
+  ({forward}`TauCeti.Topology.cechCohomologyι_app_cechCohomologyZeroSkyscraperPresheafIso_hom`).
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §16, where `H¹(X, ℂ_p) = 0` is used in the proof of the Riemann–Roch theorem.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §16, where $`H^1(X, \mathbb{C}_p) = 0` is used in the proof of the Riemann–Roch theorem.
 -/
 
 public section
@@ -74,9 +79,10 @@ variable [HasProducts.{w} A] [CategoryWithHomology A] {ι : Type w} (U : ι → 
 
 include h₀
 
-/-- **Skyscraper presheaves are Čech-acyclic.** For every family `U` of opens one of whose members
-contains `p₀`, the augmented Čech complex `0 ⟶ M ⟶ Č⁰(U, M_p₀) ⟶ Č¹(U, M_p₀) ⟶ ⋯` of the
-skyscraper presheaf with value `M` at `p₀` is exact. -/
+/-- *Skyscraper presheaves are Čech-acyclic.* For every family {lean}`U` of opens one of whose
+members contains {lean}`p₀`, the augmented Čech complex
+$`0 \to M \to \check{C}^0(U, M_{p_0}) \to \check{C}^1(U, M_{p_0}) \to \cdots` of the skyscraper
+presheaf with value {lean}`M` at {lean}`p₀` is exact. -/
 theorem quasiIso_cechAugmentation_skyscraperPresheaf :
     QuasiIso (cechAugmentation U isTerminalTop (skyscraperPresheaf p₀ M)) := by
   classical
@@ -102,9 +108,9 @@ theorem quasiIso_cechAugmentation_skyscraperPresheaf :
   infer_instance
 
 omit h₀ in
-/-- **The Čech cohomology of a skyscraper presheaf vanishes in positive degrees, for any family
-of opens.** If some member of the family contains the point, the augmented Čech complex is exact
-(`quasiIso_cechAugmentation_skyscraperPresheaf`); otherwise no finite intersection of members
+/-- *The Čech cohomology of a skyscraper presheaf vanishes in positive degrees, for any family
+of opens.* If some member of the family contains the point, the augmented Čech complex is exact
+({name}`quasiIso_cechAugmentation_skyscraperPresheaf`); otherwise no finite intersection of members
 contains the point, so the Čech complex is zero. -/
 theorem isZero_homology_cechComplex_skyscraperPresheaf (n : ℕ) :
     IsZero (((cechComplexFunctor U).obj (skyscraperPresheaf p₀ M)).homology (n + 1)) := by
@@ -122,9 +128,9 @@ theorem isZero_homology_cechComplex_skyscraperPresheaf (n : ℕ) :
       exact ((isZero_zero A).of_iso (hT.uniqueUpToIso HasZeroObject.zeroIsTerminal)).eq_of_tgt _ _
     exact ShortComplex.isZero_homology_of_isZero_X₂ _ hX
 
-/-- The degree `0` Čech cohomology of the skyscraper presheaf with value `M`, for a family of opens
-one of whose members contains the point, is `M`: the augmentation identifies it with the global
-sections. -/
+/-- The degree $`0` Čech cohomology of the skyscraper presheaf with value {lean}`M`, for a family of
+opens one of whose members contains the point, is {lean}`M`: the augmentation identifies it with the
+global sections. -/
 def homologyZeroCechComplexSkyscraperPresheafIso :
     ((cechComplexFunctor U).obj (skyscraperPresheaf p₀ M)).homology 0 ≅ M :=
   have := quasiIso_cechAugmentation_skyscraperPresheaf p₀ M U h₀
@@ -134,9 +140,9 @@ def homologyZeroCechComplexSkyscraperPresheafIso :
       ((skyscraperPresheaf p₀ M).obj (op ⊤)) ≪≫
       eqToIso (ite_eq_left (show p₀ ∈ (⊤ : Opens X) from trivial))
 
-/-- The inverse of the identification of the degree `0` Čech cohomology of a skyscraper presheaf
-with `M` is the augmentation, which sends a global section to its restrictions to the members of
-the family. -/
+/-- The inverse of the identification of the degree $`0` Čech cohomology of a skyscraper presheaf
+with {lean}`M` is the augmentation, which sends a global section to its restrictions to the members
+of the family. -/
 @[reassoc]
 theorem homologyZeroCechComplexSkyscraperPresheafIso_inv :
     (homologyZeroCechComplexSkyscraperPresheafIso p₀ M U h₀).inv =
@@ -154,15 +160,16 @@ section Colimit
 
 variable [HasProducts.{u} A] [CategoryWithHomology A] [HasColimitsOfShape (PointOpenCover X) A]
 
-/-- **The Čech cohomology of a skyscraper presheaf vanishes in positive degrees.** On any
-topological space, the Čech cohomology of the skyscraper presheaf with value `M` at a point
+/-- *The Čech cohomology of a skyscraper presheaf vanishes in positive degrees.* On any
+topological space, the Čech cohomology of the skyscraper presheaf with value {lean}`M` at a point
 vanishes in every positive degree. -/
 theorem isZero_cechCohomology_skyscraperPresheaf (n : ℕ) :
     IsZero ((cechCohomology X A (n + 1)).obj (skyscraperPresheaf p₀ M)) :=
   (IsZero.iff_id_eq_zero _).2 (cechCohomology_obj_hom_ext fun V ↦
     (isZero_homology_cechComplex_skyscraperPresheaf p₀ M V.opens n).eq_of_src _ _)
 
-/-- The degree `0` Čech cohomology of the skyscraper presheaf with value `M` at a point is `M`. -/
+/-- The degree $`0` Čech cohomology of the skyscraper presheaf with value {lean}`M` at a point is
+{lean}`M`. -/
 def cechCohomologyZeroSkyscraperPresheafIso :
     (cechCohomology X A 0).obj (skyscraperPresheaf p₀ M) ≅ M :=
   (TauCeti.CategoryTheory.cechCohomologyZeroIso PointOpenCover.toFormalCoproduct (fun _ _ h ↦ h)
@@ -195,9 +202,9 @@ theorem cechCohomologyZeroSkyscraperPresheafIso_eq {B : Type u'} [Category.{u} B
     rfl
   exact congrArg Iso.inv h
 
-/-- The identification of the degree `0` Čech cohomology of a skyscraper presheaf with `M`
-restricts, along the structure map of each point-neighborhood cover `V`, to the identification
-for `V`. -/
+/-- The identification of the degree $`0` Čech cohomology of a skyscraper presheaf with {lean}`M`
+restricts, along the structure map of each point-neighborhood cover {lean}`V`, to the identification
+for {lean}`V`. -/
 @[reassoc (attr := simp)]
 theorem cechCohomologyι_app_cechCohomologyZeroSkyscraperPresheafIso_hom (V : PointOpenCover X) :
     (cechCohomologyι PointOpenCover.toFormalCoproduct (fun _ _ h ↦ h) 0 V).app

@@ -8,43 +8,47 @@ module
 public import TauCeti.Topology.VectorBundle.Associated.EulerClass
 import TauCeti.LinearAlgebra.Basis.Diagonal
 import TauCeti.RepresentationTheory.Compact.Commutative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler classes of associated bundles through weight bases
 
-Let `P → B` be a principal `G`-bundle and let `G` act continuously and complex linearly on a
-complex space `V` of dimension `r + 1`. A *weight basis* of `V` is a basis `b₀, …, b_r` together
-with continuous characters `χ₀, …, χ_r : G → U(1)` such that `g • bⱼ = χⱼ(g) bⱼ`. Its coordinates
-identify `V` equivariantly with the diagonal representation `ℂ_{χ₀} × ⋯ × ℂ_{χ_r}`, so the
-product formula `TauCeti.PrincipalBundle.complexEulerClass_associatedBundle_pi_characterLine`
-transports to `V`:
+Let $`P \to B` be a principal $`G`-bundle and let $`G` act continuously and complex linearly on a
+complex space $`V` of dimension $`r + 1`. A _weight basis_ of $`V` is a basis $`b_0, \ldots, b_r`
+together with continuous characters $`\chi_0, \ldots, \chi_r : G \to U(1)` such that
+$`g \cdot b_j = \chi_j(g) b_j`. Its coordinates identify $`V` equivariantly with the diagonal
+representation $`\mathbb{C}_{\chi_0} \times \cdots \times \mathbb{C}_{\chi_r}`, so the product
+formula {name}`TauCeti.PrincipalBundle.complexEulerClass_associatedBundle_pi_characterLine`
+transports to $`V`:
 
-`e(P ×_G V) = c₁(P ×_{χ₀} ℂ) ⌣ ⋯ ⌣ c₁(P ×_{χ_r} ℂ)`
+$`e(P \times_G V) = c_1(P \times_{\chi_0} \mathbb{C}) \smile \cdots \smile c_1(P \times_{\chi_r} \mathbb{C})`
 
-(`TauCeti.PrincipalBundle.complexEulerClass_associatedBundle_eq_degreeTwoCupMultilinear_of_basis`).
+({forward}`TauCeti.PrincipalBundle.complexEulerClass_associatedBundle_eq_degreeTwoCupMultilinear_of_basis`).
 
-When `G` is a compact commutative group, every such representation has a weight basis
-(`Representation.exists_basis_apply_eq_smul_of_continuous`), so the Euler class of `P ×_G V` is
-always a cup product of first Chern classes of continuous characters of `G`
-(`TauCeti.PrincipalBundle.exists_complexEulerClass_associatedBundle_eq_degreeTwoCupMultilinear`).
+When $`G` is a compact commutative group, every such representation has a weight basis
+({name}`Representation.exists_basis_apply_eq_smul_of_continuous`), so the Euler class of
+$`P \times_G V` is always a cup product of first Chern classes of continuous characters of $`G`
+({forward}`TauCeti.PrincipalBundle.exists_complexEulerClass_associatedBundle_eq_degreeTwoCupMultilinear`).
 For a torus and the finite stages of its universal bundle, this is the computation of the
 equivariant Euler class of a representation as the product of its weights; see
-`TauCeti.Topology.ComplexProjectiveSpace.Hopf.Torus.EulerClass`.
+{module -checked}`TauCeti.Topology.ComplexProjectiveSpace.Hopf.Torus.EulerClass`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.complexEulerClass_associatedBundle_eq_degreeTwoCupMultilinear_of_basis`:
-  the Euler class of `P ×_G V` is the product of the first Chern classes of the characters of a
-  weight basis of `V`.
-* `TauCeti.PrincipalBundle.exists_complexEulerClass_associatedBundle_eq_degreeTwoCupMultilinear`:
-  for a compact commutative group, the Euler class of `P ×_G V` is a product of first Chern classes
-  of some continuous characters of `G`.
+* {forward}`TauCeti.PrincipalBundle.complexEulerClass_associatedBundle_eq_degreeTwoCupMultilinear_of_basis`:
+  the Euler class of $`P \times_G V` is the product of the first Chern classes of the characters of
+  a weight basis of $`V`.
+* {forward}`TauCeti.PrincipalBundle.exists_complexEulerClass_associatedBundle_eq_degreeTwoCupMultilinear`:
+  for a compact commutative group, the Euler class of $`P \times_G V` is a product of first Chern
+  classes of some continuous characters of $`G`.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The moment map and equivariant cohomology*, Topology 23 (1984), 1–28,
+* M. F. Atiyah and R. Bott, _The moment map and equivariant cohomology_, Topology 23 (1984), 1–28,
   §2 (equivariant Euler classes as products of weights).
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter II (representations of tori).
 -/
 
@@ -68,10 +72,12 @@ variable {G : Type} [Group G] [TopologicalSpace G]
   [FiberBundle G P] [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P]
   [DistribMulAction G V] [SMulCommClass G ℂ V] [ContinuousSMul G V]
 
-/-- **The Euler class of a representation with a weight basis.** Let `b₀, …, b_r` be a basis of a
-complex representation `V` of `G` and `χ₀, …, χ_r : G → U(1)` continuous characters with
-`g • bⱼ = χⱼ(g) bⱼ`. Then the bundle `P ×_G V` has Euler class
-`e(P ×_G V) = c₁(P ×_{χ₀} ℂ) ⌣ ⋯ ⌣ c₁(P ×_{χ_r} ℂ)`. -/
+/-- *The Euler class of a representation with a weight basis.* Let $`b_0, \ldots, b_r` be a basis of
+a complex representation {lean}`V` of {lean}`G` and $`\chi_0, \ldots, \chi_r : G \to U(1)`
+continuous characters with $`g \cdot b_j = \chi_j(g) b_j`. Then the bundle $`P \times_G V` has Euler
+class
+$`e(P \times_G V) = c_1(P \times_{\chi_0} \mathbb{C}) \smile \cdots \smile c_1(P \times_{\chi_r} \mathbb{C})`.
+-/
 theorem complexEulerClass_associatedBundle_eq_degreeTwoCupMultilinear_of_basis
     (b : Basis (Fin (r + 1)) ℂ V) (χ : Fin (r + 1) → G →ₜ* Circle)
     (hb : ∀ (g : G) j, g • b j = (χ j g : ℂ) • b j) (hV : finrank ℂ V = r + 1) :
@@ -101,11 +107,12 @@ variable {G : Type} [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G] [C
   [FiberBundle G P] [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P]
   [DistribMulAction G V] [SMulCommClass G ℂ V] [ContinuousSMul G V]
 
-/-- **The Euler class of a representation of a compact commutative group is a product of weights.**
-For a compact commutative group `G` acting continuously and complex linearly on `V` of complex
-dimension `r + 1`, there are continuous characters `χ₀, …, χ_r : G → U(1)` such that
-`e(P ×_G V) = c₁(P ×_{χ₀} ℂ) ⌣ ⋯ ⌣ c₁(P ×_{χ_r} ℂ)`. The proof takes for `χ` the characters of a
-weight basis of `V`. -/
+/-- *The Euler class of a representation of a compact commutative group is a product of weights.*
+For a compact commutative group {lean}`G` acting continuously and complex linearly on {lean}`V` of
+complex dimension $`r + 1`, there are continuous characters $`\chi_0, \ldots, \chi_r : G \to U(1)`
+such that
+$`e(P \times_G V) = c_1(P \times_{\chi_0} \mathbb{C}) \smile \cdots \smile c_1(P \times_{\chi_r} \mathbb{C})`.
+The proof takes for $`\chi` the characters of a weight basis of {lean}`V`. -/
 theorem exists_complexEulerClass_associatedBundle_eq_degreeTwoCupMultilinear
     (hV : finrank ℂ V = r + 1) :
     ∃ χ : Fin (r + 1) → G →ₜ* Circle,

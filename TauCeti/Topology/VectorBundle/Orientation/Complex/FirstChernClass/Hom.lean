@@ -10,6 +10,8 @@ public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
 public import TauCeti.Topology.VectorBundle.Hom
 import Mathlib.Analysis.Normed.Operator.Mul
 
+set_option doc.verso true
+
 /-!
 # First Chern classes and evaluation of line bundle homomorphisms
 
@@ -42,7 +44,7 @@ local notation "V" => (fun b ↦ E b →L[ℂ] G b)
 
 /-- For a continuous section of a complex line and a continuous Hom section into another complex
 line, disjoint closed sets containing the two zero sets give
-`c₁(G) = c₁(E) + c₁(Hom(E,G))`. -/
+$`c_1(G) = c_1(E) + c_1(\operatorname{Hom}(E,G))`. -/
 theorem firstChernClass_eq_add_firstChernClass_hom_of_disjoint
     (hn₁ : finrank ℂ F₁ = 1) (hn₂ : finrank ℂ F₂ = 1)
     {s : ∀ b, E b} {d : ∀ b, V b}

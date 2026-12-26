@@ -8,20 +8,23 @@ module
 public import Mathlib.Topology.VectorBundle.Basic
 import TauCeti.Topology.VectorBundle.Section
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise affine homeomorphisms of a topological vector bundle
 
-For a nonzero scalar `c` and a continuous section `σ` of a topological vector bundle `E → B`, the
-map `v ↦ c • v + σ` of the total space scales each fibre by `c` and then translates it by the
-value of `σ` at its base point. It is a homeomorphism covering the identity of `B`, with inverse
-`v ↦ c⁻¹ • (v - σ)` (`TauCeti.VectorBundle.affineHomeomorph`): both maps are continuous because
-fibrewise scalar multiplication, sums and differences of continuous maps into the total space
-are.
+For a nonzero scalar $`c` and a continuous section $`\sigma` of a topological vector bundle
+$`E \to B`, the map $`v \mapsto c \cdot v + \sigma` of the total space scales each fibre by $`c` and
+then translates it by the value of $`\sigma` at its base point. It is a homeomorphism covering the
+identity of $`B`, with inverse $`v \mapsto c^{-1} \cdot (v - \sigma)`
+({forward}`TauCeti.VectorBundle.affineHomeomorph`): both maps are continuous because fibrewise
+scalar multiplication, sums and differences of continuous maps into the total space are.
 
-For `c = 1` it is the translation by `σ`, of which
-`TauCeti.vectorBundleTranslateDiffeomorph` is the smooth form, and for `σ = 0` the fibrewise
-dilation by `c`.
+For $`c = 1` it is the translation by $`\sigma`, of which
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Translate")}`TauCeti.vectorBundleTranslateDiffeomorph`
+is the smooth form, and for $`\sigma = 0` the fibrewise dilation by $`c`.
 -/
 
 public section
@@ -35,10 +38,11 @@ variable {𝕜 B F : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
   [∀ x, AddCommGroup (E x)] [∀ x, Module 𝕜 (E x)] [∀ x, TopologicalSpace (E x)]
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle 𝕜 F E]
 
-/-- **The fibrewise affine homeomorphism** `v ↦ c • v + σ` of the total space of a topological
-vector bundle, for a nonzero scalar `c` and a continuous section `σ`: it scales each fibre by `c`
-and then translates it by the value of `σ` at its base point, covering the identity of the base.
-Its inverse is `v ↦ c⁻¹ • (v - σ)` (`TauCeti.VectorBundle.affineHomeomorph_symm_apply`). -/
+/-- *The fibrewise affine homeomorphism* $`v \mapsto c \cdot v + \sigma` of the total space of a
+topological vector bundle, for a nonzero scalar {lean}`c` and a continuous section {lean}`σ`: it
+scales each fibre by {lean}`c` and then translates it by the value of {lean}`σ` at its base point,
+covering the identity of the base. Its inverse is $`v \mapsto c^{-1} \cdot (v - \sigma)`
+({forward}`TauCeti.VectorBundle.affineHomeomorph_symm_apply`). -/
 def affineHomeomorph (c : 𝕜) (hc : c ≠ 0) (σ : ∀ b, E b)
     (hσ : Continuous fun b ↦ TotalSpace.mk' F b (σ b)) : TotalSpace F E ≃ₜ TotalSpace F E where
   toFun v := TotalSpace.mk' F v.proj (c • v.snd + σ v.proj)

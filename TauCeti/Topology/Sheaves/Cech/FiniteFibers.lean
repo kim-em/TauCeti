@@ -9,57 +9,63 @@ public import TauCeti.CategoryTheory.Limits.Shapes.Products.Fibers
 public import TauCeti.Topology.Sheaves.Cech.Splitting
 public import TauCeti.Topology.Sheaves.SheafCondition.EqualizerProducts
 import TauCeti.Topology.Sets.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of a direct image along a closed map with finite fibres
 
-Let `f : X ⟶ Y` be a closed map with finite fibres from a Hausdorff space, for instance a proper
-map with finite fibres (`IsProperMap.isClosedMap`), and let `Q` be a sheaf on `X`. Pullback along
-`f` (`TopCat.Hom.cechCohomologyPullback`) is then an isomorphism `Hⁿ(Y, f_* Q) ≅ Hⁿ(X, Q)` of
-open-cover Čech cohomology in every degree
-(`TopCat.Hom.isIso_cechCohomologyPullback_of_isClosedMap_of_finite_fibers`,
-`TauCeti.Topology.cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers`). This is the
+Let $`f : X \longrightarrow Y` be a closed map with finite fibres from a Hausdorff space, for
+instance a proper map with finite fibres
+({name (scope := "Mathlib.Topology.Maps.Proper.Basic")}`IsProperMap.isClosedMap`), and let $`Q` be a
+sheaf on $`X`. Pullback along $`f` ({name}`TopCat.Hom.cechCohomologyPullback`) is then an
+isomorphism $`H^n(Y, f_* Q) \cong H^n(X, Q)` of open-cover Čech cohomology in every degree
+({forward}`TopCat.Hom.isIso_cechCohomologyPullback_of_isClosedMap_of_finite_fibers`,
+{forward}`TauCeti.Topology.cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers`). This is the
 non-compactly-supported part of Pardon's Lemma A.4.8; for its compactly supported version see
-`TauCeti.Topology.compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers`
-(in `TauCeti.Topology.Sheaves.Cech.Supports.Pullback`). The quotient map of a finite group action
-is such a map, which is how Čech cohomology of a quotient is compared with the invariant
-cohomology upstairs.
+{name (scope := "TauCeti.Topology.Sheaves.Cech.Supports.Pullback")}`TauCeti.Topology.compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers`
+(in {module -checked}`TauCeti.Topology.Sheaves.Cech.Supports.Pullback`). The quotient map of a
+finite group action is such a map, which is how Čech cohomology of a quotient is compared with the
+invariant cohomology upstairs.
 
-The inverse-image cover `f⁻¹ U` of a cover `U` of `Y` need not refine a given cover `V` of `X`,
-since a member `f⁻¹(U y)` contains the whole fibre over `y`. It does so after splitting:
+The inverse-image cover $`f^{-1} U` of a cover $`U` of $`Y` need not refine a given cover $`V` of
+$`X`, since a member $`f^{-1}(U y)` contains the whole fibre over $`y`. It does so after splitting:
 
-* **Splitting a cover.** Given a point-neighborhood cover `V` of `X`, separate the finitely many
-  points `x` of each fibre `f⁻¹(y)` by pairwise disjoint open neighbourhoods `G y x ⊆ V x`. As `f`
-  is closed, `y` has an open neighbourhood `U y` whose inverse image lies in the union of the
-  `G y x`. The opens `f⁻¹(U y) ∩ G y x`, indexed by the pairs `(y, x)` with `f x = y`, refine `V`,
-  and over each `y` they are pairwise disjoint with union `f⁻¹(U y)`.
-* **Disjoint splittings do not change the Čech complex.** If a family `W` refines a family `U`
-  through a map whose members over each `U i` are pairwise disjoint and cover it, then for a sheaf
+* *Splitting a cover.* Given a point-neighborhood cover $`V` of $`X`, separate the finitely many
+  points $`x` of each fibre $`f^{-1}(y)` by pairwise disjoint open neighbourhoods
+  $`G y x \subseteq V x`. As $`f` is closed, $`y` has an open neighbourhood $`U y` whose inverse
+  image lies in the union of the $`G y x`. The opens $`f^{-1}(U y) \cap G y x`, indexed by the pairs
+  $`(y, x)` with $`f(x) = y`, refine $`V`, and over each $`y` they are pairwise disjoint with union
+  $`f^{-1}(U y)`.
+* *Disjoint splittings do not change the Čech complex.* If a family $`W` refines a family $`U`
+  through a map whose members over each $`U(i)` are pairwise disjoint and cover it, then for a sheaf
   the refinement map of Čech complexes is an isomorphism
-  (`TopCat.Sheaf.isIso_cechComplexMap_of_pairwise_disjoint`): every finite intersection of
-  members of `U` is the disjoint union of the corresponding intersections of members of `W`, so its
-  sections are their product (`TopCat.Sheaf.isIso_pi_lift_map_of_pairwise_disjoint`).
+  ({forward}`TopCat.Sheaf.isIso_cechComplexMap_of_pairwise_disjoint`): every finite intersection of
+  members of $`U` is the disjoint union of the corresponding intersections of members of $`W`, so
+  its sections are their product ({name}`TopCat.Sheaf.isIso_pi_lift_map_of_pairwise_disjoint`).
 
-So the pullback `Č(U, f_* Q) ≅ Č(f⁻¹ U, Q)` followed by such a refinement is an isomorphism of
-Čech complexes: a splitting in the sense of `TopCat.Hom.CechPullbackSplitting`. Splittings refining
-every cover of `X`, with covers refining every cover of `Y`, make pullback an isomorphism on Čech
-cohomology (`TopCat.Hom.isIso_cechCohomologyPullback_of_forall_exists_splitting`).
+So the pullback $`\check{C}(U, f_* Q) \cong \check{C}(f^{-1} U, Q)` followed by such a refinement is
+an isomorphism of Čech complexes: a splitting in the sense of
+{name}`TopCat.Hom.CechPullbackSplitting`. Splittings refining every cover of $`X`, with covers
+refining every cover of $`Y`, make pullback an isomorphism on Čech cohomology
+({name}`TopCat.Hom.isIso_cechCohomologyPullback_of_forall_exists_splitting`).
 
-Finiteness of the fibres and the Hausdorff property are used only to separate the points of a
-fibre. The sheaf condition cannot be dropped: for the fold map of two points onto one point and a
-presheaf with `Q(X) = Q(∅) = 0` but nonzero sections over each point, `Q` and `f_* Q` have
+Finiteness of the fibres and the Hausdorff property are used only to separate the points of a fibre.
+The sheaf condition cannot be dropped: for the fold map of two points onto one point and a presheaf
+with $`Q(X) = Q(\emptyset) = 0` but nonzero sections over each point, $`Q` and $`f_* Q` have
 different degree zero Čech cohomology.
 
 ## Main results
 
-* `TopCat.Sheaf.isIso_cechComplexMap_of_pairwise_disjoint`: a refinement which splits each
+* {forward}`TopCat.Sheaf.isIso_cechComplexMap_of_pairwise_disjoint`: a refinement which splits each
   member into pairwise disjoint pieces induces an isomorphism of Čech complexes of a sheaf.
-* `TopCat.Hom.isIso_cechCohomologyPullback_of_isClosedMap_of_finite_fibers`: for a closed map with
-  finite fibres from a Hausdorff space, a sheaf `Q` and an isomorphism `P ≅ f_* Q`, the pullback
-  `Hⁿ(Y, P) ⟶ Hⁿ(X, Q)` is an isomorphism.
-* `TauCeti.Topology.cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers`: the isomorphism
-  `Hⁿ(Y, f_* Q) ≅ Hⁿ(X, Q)`, natural in `Q`
-  (`TauCeti.Topology.cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers_naturality`).
+* {forward}`TopCat.Hom.isIso_cechCohomologyPullback_of_isClosedMap_of_finite_fibers`: for a closed
+  map with finite fibres from a Hausdorff space, a sheaf $`Q` and an isomorphism $`P \cong f_* Q`,
+  the pullback $`H^n(Y, P) \longrightarrow H^n(X, Q)` is an isomorphism.
+* {forward}`TauCeti.Topology.cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers`: the
+  isomorphism $`H^n(Y, f_* Q) \cong H^n(X, Q)`, natural in $`Q`
+  ({forward}`TauCeti.Topology.cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers_naturality`).
 
 ## References
 
@@ -83,10 +89,11 @@ variable {A : Type v} [Category.{w} A] [Preadditive A] [HasProducts.{u} A] {X Y 
 
 namespace TopCat.Sheaf
 
-/-- **Disjoint splittings induce isomorphisms of Čech complexes.** Let `φ` be a morphism from a
-family of opens `W` to a family `U` such that, over each `U i`, the members `W k` with
-`φ.f k = i` are pairwise disjoint and cover `U i`. Then for a sheaf `F` the map of Čech complexes
-`Č(U, F) ⟶ Č(W, F)` induced by `φ` is an isomorphism. -/
+/-- *Disjoint splittings induce isomorphisms of Čech complexes.* Let {lean}`φ` be a morphism from a
+family of opens {lean}`W` to a family {lean}`U` such that, over each $`U(i)`, the members $`W(k)`
+with {lean}`φ.f` sending $`k` to $`i` are pairwise disjoint and cover $`U(i)`. Then for a sheaf
+{lean}`F` the map of Čech complexes $`\check{C}(U, F) \longrightarrow \check{C}(W, F)` induced by
+{lean}`φ` is an isomorphism. -/
 theorem isIso_cechComplexMap_of_pairwise_disjoint (F : X.Sheaf A) {ι κ : Type u}
     {U : ι → Opens X} {W : κ → Opens X} (φ : FormalCoproduct.mk _ W ⟶ FormalCoproduct.mk _ U)
     (hdisj : ∀ k k', φ.f k = φ.f k' → k ≠ k' → Disjoint (W k) (W k'))
@@ -140,10 +147,10 @@ namespace TopCat.Hom
 
 variable {f : X ⟶ Y} {P : Y.Presheaf A} {Q : X.Presheaf A}
 
-/-- **Splittings exist.** If `f` is a closed map with finite fibres from a Hausdorff space, then
-for every open cover `T` of `X` and every point-neighborhood cover `U₀` of `Y` there is a
-splitting refining `T` whose cover of `Y` refines `U₀`: the inverse image of the cover of `Y`,
-split into pairwise disjoint pieces over each member. -/
+/-- *Splittings exist.* If {lean}`f` is a closed map with finite fibres from a Hausdorff space, then
+for every open cover {lean}`T` of {lean}`X` and every point-neighborhood cover {lean}`U₀` of
+{lean}`Y` there is a splitting refining {lean}`T` whose cover of {lean}`Y` refines {lean}`U₀`: the
+inverse image of the cover of {lean}`Y`, split into pairwise disjoint pieces over each member. -/
 private theorem exists_splitting_of_isClosedMap
     (α : P ⟶ (TopCat.Presheaf.pushforward A f).obj Q) [IsIso α] (hQ : Q.IsSheaf) [T2Space X]
     (hf : IsClosedMap f) (hfin : ∀ y, (f ⁻¹' {y}).Finite) {τ : Type u} (T : τ → Opens X)
@@ -192,11 +199,12 @@ private theorem exists_splitting_of_isClosedMap
     ⟨fun p ↦ p.2.val, fun p ↦ homOfLE (inf_le_right.trans inf_le_left)⟩ ≫ ψ, split,
     inferInstance⟩, ⟨PointOpenCover.homOfOpensLE (V := U) fun _ ↦ inf_le_left⟩⟩
 
-/-- **Pullback along a closed map with finite fibres is an isomorphism on Čech cohomology**
-(Pardon, Lemma A.4.8, without compact supports). Let `f : X ⟶ Y` be a closed map with finite
+/-- *Pullback along a closed map with finite fibres is an isomorphism on Čech cohomology* (Pardon,
+Lemma A.4.8, without compact supports). Let $`f : X \longrightarrow Y` be a closed map with finite
 fibres from a Hausdorff space, for instance a proper map with finite fibres
-(`IsProperMap.isClosedMap`), let `Q` be a sheaf on `X`, and let the coefficient morphism
-`P ⟶ f_* Q` be an isomorphism. Then pullback `Hⁿ(Y, P) ⟶ Hⁿ(X, Q)` is an isomorphism. -/
+({name (scope := "Mathlib.Topology.Maps.Proper.Basic")}`IsProperMap.isClosedMap`), let {lean}`Q` be
+a sheaf on {lean}`X`, and let the coefficient morphism $`P \longrightarrow f_* Q` be an isomorphism.
+Then pullback $`H^n(Y, P) \longrightarrow H^n(X, Q)` is an isomorphism. -/
 theorem isIso_cechCohomologyPullback_of_isClosedMap_of_finite_fibers [CategoryWithHomology A]
     [HasColimitsOfShape (PointOpenCover X) A] [HasColimitsOfShape (PointOpenCover Y) A] (n : ℕ)
     (α : P ⟶ (TopCat.Presheaf.pushforward A f).obj Q) [IsIso α] (hQ : Q.IsSheaf) [T2Space X]
@@ -214,10 +222,11 @@ variable [CategoryWithHomology A] [HasColimitsOfShape (PointOpenCover X) A]
   (hfin : ∀ y, (f ⁻¹' {y}).Finite) (n : ℕ) (Q : X.Sheaf A)
 
 include hf hfin in
-/-- **Čech cohomology of a direct image along a closed map with finite fibres** (Pardon,
-Lemma A.4.8, without compact supports). For a closed map `f` with finite fibres from a Hausdorff
-space, for instance a proper map with finite fibres, and a sheaf `Q` on `X`, the Čech cohomology
-of `f_* Q` on `Y` is the Čech cohomology of `Q` on `X`, by pullback along `f`. -/
+/-- *Čech cohomology of a direct image along a closed map with finite fibres* (Pardon, Lemma A.4.8,
+without compact supports). For a closed map {lean}`f` with finite fibres from a Hausdorff space, for
+instance a proper map with finite fibres, and a sheaf {lean}`Q` on {lean}`X`, the Čech cohomology of
+$`f_* Q` on {lean}`Y` is the Čech cohomology of {lean}`Q` on {lean}`X`, by pullback along {lean}`f`.
+-/
 def cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers :
     (cechCohomology Y A n).obj ((TopCat.Presheaf.pushforward A f).obj Q.obj) ≅
       (cechCohomology X A n).obj Q.obj :=
@@ -225,14 +234,14 @@ def cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers :
     (𝟙 ((TopCat.Presheaf.pushforward A f).obj Q.obj)) Q.property hf hfin
   asIso (TopCat.Hom.cechCohomologyPullback f n (𝟙 _))
 
-/-- The isomorphism `Hⁿ(Y, f_* Q) ≅ Hⁿ(X, Q)` is pullback along `f`. -/
+/-- The isomorphism $`H^n(Y, f_* Q) \cong H^n(X, Q)` is pullback along {lean}`f`. -/
 @[simp]
 theorem cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers_hom :
     (cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers hf hfin n Q).hom =
       TopCat.Hom.cechCohomologyPullback f n (𝟙 _) :=
   (rfl)
 
-/-- The isomorphism `Hⁿ(Y, f_* Q) ≅ Hⁿ(X, Q)` is natural in the sheaf `Q`. -/
+/-- The isomorphism $`H^n(Y, f_* Q) \cong H^n(X, Q)` is natural in the sheaf {lean}`Q`. -/
 @[reassoc]
 theorem cechCohomologyPushforwardIsoOfIsClosedMapOfFiniteFibers_naturality {Q' : X.Sheaf A}
     (γ : Q ⟶ Q') :

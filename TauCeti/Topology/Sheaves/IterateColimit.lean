@@ -8,30 +8,34 @@ module
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 public import Mathlib.Algebra.Category.Ring.Limits
 public import TauCeti.Algebra.Category.Ring.IterateColimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterate colimits of sheaves of rings over finite covers
 
-Let `F` be a presheaf of commutative rings on a topological space `X` and `φ : F ⟶ F` an
-endomorphism. Taking the iterate colimit `F(U) →φ F(U) →φ ⋯` (`RingHom.IterateColimit`) over
-every open `U` gives the presheaf `CategoryTheory.Functor.iterateColimit F φ`, the colimit of the
-sequence `F →φ F →φ ⋯` in presheaves.
+Let $`F` be a presheaf of commutative rings on a topological space $`X` and
+$`\varphi : F \longrightarrow F` an endomorphism. Taking the iterate colimit
+$`F(U) \to\varphi F(U) \to\varphi \cdots` ({name}`RingHom.IterateColimit`) over every open $`U`
+gives the presheaf $`\operatorname{iterateColimit}(F, \varphi)`, the colimit of the sequence
+$`F \to\varphi F \to\varphi \cdots` in presheaves.
 
-This presheaf is in general not a sheaf when `F` is: a section over a cover by infinitely many
-opens may need unboundedly many applications of `φ` to glue. Over a *finite* cover, however, only
-finitely many stages and finitely many identifications are involved, so when `F` is a sheaf the
-iterate colimit presheaf satisfies the sheaf condition for finite covers: sections agreeing on the
-members of a finite cover agree (`TopCat.Presheaf.iterateColimit_eq_of_locally_eq`), and
-compatible sections on the members of a finite cover glue
-(`TopCat.Presheaf.exists_iterateColimit_gluing`). On a scheme, whose affine opens are
+This presheaf is in general not a sheaf when $`F` is: a section over a cover by infinitely many
+opens may need unboundedly many applications of $`\varphi` to glue. Over a _finite_ cover, however,
+only finitely many stages and finitely many identifications are involved, so when $`F` is a sheaf
+the iterate colimit presheaf satisfies the sheaf condition for finite covers: sections agreeing on
+the members of a finite cover agree ({forward}`TopCat.Presheaf.iterateColimit_eq_of_locally_eq`),
+and compatible sections on the members of a finite cover glue
+({forward}`TopCat.Presheaf.exists_iterateColimit_gluing`). On a scheme, whose affine opens are
 quasi-compact, this shows that the iterate colimit presheaf is a sheaf on the affine opens.
 
 ## Main results
 
-* `TopCat.Presheaf.iterateColimit_eq_of_locally_eq`: sections of the iterate colimit presheaf of a
-  sheaf that agree on the members of a finite cover agree.
-* `TopCat.Presheaf.exists_iterateColimit_gluing`: compatible sections of the iterate colimit
-  presheaf of a sheaf on the members of a finite cover glue.
+* {forward}`TopCat.Presheaf.iterateColimit_eq_of_locally_eq`: sections of the iterate colimit
+  presheaf of a sheaf that agree on the members of a finite cover agree.
+* {forward}`TopCat.Presheaf.exists_iterateColimit_gluing`: compatible sections of the iterate
+  colimit presheaf of a sheaf on the members of a finite cover glue.
 -/
 
 public noncomputable section
@@ -52,8 +56,8 @@ include hF
 open RingHom.IterateColimit
 
 omit hF in
-/-- Restrictions that agree after `k` applications of `φ` agree after any `N ≥ k` applications of
-`φ` before restricting. -/
+/-- Restrictions that agree after {lean}`k` applications of {lean}`φ` agree after any $`N \ge k`
+applications of {lean}`φ` before restricting. -/
 private theorem map_iterate_eq_of_le {U U' V : (Opens X)ᵒᵖ} (i : U ⟶ V) (j : U' ⟶ V)
     {x : ToType (F.obj U)} {y : ToType (F.obj U')} {k N : ℕ} (hkN : k ≤ N)
     (h : (φ.app V).hom^[k] (F.map i x) = (φ.app V).hom^[k] (F.map j y)) :
@@ -62,8 +66,8 @@ private theorem map_iterate_eq_of_le {U U' V : (Opens X)ᵒᵖ} (i : U ⟶ V) (j
   rw [Functor.map_iterate_app, Functor.map_iterate_app, Nat.add_comm, Function.iterate_add_apply,
     Function.iterate_add_apply, h]
 
-/-- **Separation over finite covers.** Two sections of the iterate colimit presheaf of a sheaf
-`F` that agree on every member of a finite cover agree. -/
+/-- *Separation over finite covers.* Two sections of the iterate colimit presheaf of a sheaf
+{lean}`F` that agree on every member of a finite cover agree. -/
 theorem iterateColimit_eq_of_locally_eq {ι : Type*} [Finite ι] {U : ι → Opens X} {V : Opens X}
     (iUV : ∀ i, U i ⟶ V) (hcover : V ≤ iSup U)
     (s t : ToType ((Functor.iterateColimit F φ).obj (op V)))
@@ -82,9 +86,9 @@ theorem iterateColimit_eq_of_locally_eq {ι : Type*} [Finite ι] {U : ι → Ope
     TopCat.Sheaf.eq_of_locally_eq' ⟨F, hF⟩ U V iUV hcover _ _ fun i ↦
       map_iterate_eq_of_le _ _ (Finset.le_sup (f := k) (Finset.mem_univ i)) (hk i)⟩
 
-/-- **Gluing over finite covers.** Sections of the iterate colimit presheaf of a sheaf `F` on the
-members of a finite cover of `V` that agree on pairwise intersections glue to a section over
-`V`. -/
+/-- *Gluing over finite covers.* Sections of the iterate colimit presheaf of a sheaf {lean}`F` on
+the members of a finite cover of {lean}`V` that agree on pairwise intersections glue to a section
+over {lean}`V`. -/
 theorem exists_iterateColimit_gluing {ι : Type*} [Finite ι] {U : ι → Opens X} {V : Opens X}
     (iUV : ∀ i, U i ⟶ V) (hcover : V ≤ iSup U)
     (z : ∀ i, ToType ((Functor.iterateColimit F φ).obj (op (U i))))

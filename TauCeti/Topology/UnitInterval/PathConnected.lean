@@ -8,13 +8,16 @@ module
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.UnitInterval
 import Mathlib.Topology.Algebra.Module.LocallyConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path-connectedness and local path-connectedness of the unit interval
 
-The unit interval `I = [0, 1]` in `ℝ` is convex, hence locally path-connected
-(`unitInterval.instLocallyPathConnectedSpace`) and path-connected
-(`unitInterval.instPathConnectedSpace`).
+The unit interval $`I = [0, 1]` in $`\mathbb{R}` is convex, hence locally path-connected
+({forward}`unitInterval.instLocallyPathConnectedSpace`) and path-connected
+({forward}`unitInterval.instPathConnectedSpace`).
 -/
 
 public section
@@ -23,11 +26,11 @@ open Set
 
 namespace unitInterval
 
-/-- **The unit interval `I = [0, 1]` is locally path-connected.** -/
+/-- *The unit interval $`I = [0, 1]` is locally path-connected.* -/
 instance instLocallyPathConnectedSpace : LocallyPathConnectedSpace I :=
   Convex.locallyPathConnectedSpace ℝ (convex_Icc (0 : ℝ) 1)
 
-/-- **The unit interval `I = [0, 1]` is path-connected.** -/
+/-- *The unit interval $`I = [0, 1]` is path-connected.* -/
 instance instPathConnectedSpace : PathConnectedSpace I :=
   PathConnectedSpace.of_locallyPathConnectedSpace
 

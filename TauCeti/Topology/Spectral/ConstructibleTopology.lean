@@ -9,6 +9,9 @@ public import Mathlib.Topology.Connected.Separation
 public import Mathlib.Topology.Spectral.ConstructibleTopology
 public import Mathlib.Topology.Spectral.Prespectral
 import Mathlib.Topology.WithTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps, generic points and separation for the constructible topology
@@ -23,37 +26,38 @@ makes compact subsets of it closed.
 
 ## Main results
 
-* `IsOpen.isOpen_constructibleTopology`: an open subset of a prespectral space is open for
+* {forward}`IsOpen.isOpen_constructibleTopology`: an open subset of a prespectral space is open for
   the constructible topology.
-* `TauCeti.continuous_ofTopology_withConstructibleTopology`: the map from the constructible
+* {forward}`TauCeti.continuous_ofTopology_withConstructibleTopology`: the map from the constructible
   topology to the given topology of a prespectral space is continuous.
-* `TauCeti.compactSpace_constructibleTopology`: on a compact, quasi-sober, quasi-separated
+* {forward}`TauCeti.compactSpace_constructibleTopology`: on a compact, quasi-sober, quasi-separated
   prespectral space the constructible topology is compact.
-* `IsSpectralMap.continuous_constructibleTopology`: a spectral map is continuous for the
-  constructible topologies; `IsSpectralMap.continuous_withConstructibleTopology` is the same
-  statement for the induced map between the `WithConstructibleTopology` type synonyms.
-* `IsGenericPoint.mem_closure_constructibleTopology`: a generic point of the closure of a
+* {forward}`IsSpectralMap.continuous_constructibleTopology`: a spectral map is continuous for the
+  constructible topologies; {forward}`IsSpectralMap.continuous_withConstructibleTopology` is the
+  same statement for the induced map between the {name}`WithConstructibleTopology` type synonyms.
+* {forward}`IsGenericPoint.mem_closure_constructibleTopology`: a generic point of the closure of a
   subset lies in its constructible closure, in any topological space.
-* `TauCeti.isTopologicalBasis_constructibleTopology`: on a compact quasi-separated space the
-  constructible subsets form a basis of the constructible topology.
-* `TauCeti.isClopen_constructibleTopology_iff_isConstructible`: on a spectral space the clopen
-  subsets of the constructible topology are exactly the constructible subsets.
-* `PrespectralSpace.not_specializes_iff_exists_isOpen_isCompact`: `x` does not specialize to `y`
-  if and only if some quasi-compact open subset contains `y` but not `x`.
-* `IsCompact.eq_sInter_of_stableUnderGeneralization`: in a prespectral space, a quasi-compact
-  subset stable under generalization is the intersection of the quasi-compact opens containing it.
-* `IsCompact.isClopen_preimage_ofTopology_of_isOpen`: a quasi-compact open subset is clopen
-  in `WithConstructibleTopology X`.
-* `TauCeti.isClosed_setOfPred_specializes_withConstructibleTopology`: on a prespectral space the
-  specialization relation is closed in the square of the constructible topology.
-* `WithConstructibleTopology.instTotallySeparatedSpace`: the constructible topology of a T₀
+* {forward}`TauCeti.isTopologicalBasis_constructibleTopology`: on a compact quasi-separated space
+  the constructible subsets form a basis of the constructible topology.
+* {forward}`TauCeti.isClopen_constructibleTopology_iff_isConstructible`: on a spectral space the
+  clopen subsets of the constructible topology are exactly the constructible subsets.
+* {forward}`PrespectralSpace.not_specializes_iff_exists_isOpen_isCompact`: $`x` does not specialize
+  to $`y` if and only if some quasi-compact open subset contains $`y` but not $`x`.
+* {forward}`IsCompact.eq_sInter_of_stableUnderGeneralization`: in a prespectral space, a
+  quasi-compact subset stable under generalization is the intersection of the quasi-compact opens
+  containing it.
+* {forward}`IsCompact.isClopen_preimage_ofTopology_of_isOpen`: a quasi-compact open subset is clopen
+  in {name}`WithConstructibleTopology` of $`X`.
+* {forward}`TauCeti.isClosed_setOfPred_specializes_withConstructibleTopology`: on a prespectral
+  space the specialization relation is closed in the square of the constructible topology.
+* {forward}`WithConstructibleTopology.instTotallySeparatedSpace`: the constructible topology of a T₀
   prespectral space is totally separated, hence Hausdorff and totally disconnected. On a spectral
-  space it is also compact (`compactSpace_withConstructibleTopology`), so it is profinite.
+  space it is also compact ({name}`compactSpace_withConstructibleTopology`), so it is profinite.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §3.
-* P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343, §2 (the paragraph after
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §3.
+* P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343, §2 (the paragraph after
   Theorem 2.2).
 -/
 
@@ -84,8 +88,8 @@ theorem TauCeti.continuous_ofTopology_withConstructibleTopology [PrespectralSpac
 
 variable (X) in
 /-- On a compact, quasi-sober, quasi-separated prespectral space (for instance a spectral space) the
-constructible topology is compact. This is Mathlib's `compactSpace_withConstructibleTopology` for
-the topology itself rather than for the type synonym `WithConstructibleTopology X`. -/
+constructible topology is compact. This is Mathlib's {name}`compactSpace_withConstructibleTopology`
+for the topology itself rather than for the type synonym {lean}`WithConstructibleTopology X`. -/
 theorem TauCeti.compactSpace_constructibleTopology [CompactSpace X] [QuasiSober X]
     [PrespectralSpace X] [QuasiSeparatedSpace X] : @CompactSpace X (constructibleTopology X) :=
   @Function.Surjective.compactSpace _ _ _ (constructibleTopology X) _
@@ -103,7 +107,7 @@ theorem IsSpectralMap.continuous_constructibleTopology {f : X → Y} (hf : IsSpe
     rw [← Set.preimage_compl]
     exact hUcc.preimage_of_isOpen hf hUcl.isOpen_compl
 
-/-- A spectral map induces a continuous map between the `WithConstructibleTopology` type
+/-- A spectral map induces a continuous map between the {name}`WithConstructibleTopology` type
 synonyms. -/
 theorem IsSpectralMap.continuous_withConstructibleTopology {f : X → Y} (hf : IsSpectralMap f) :
     Continuous (WithTopology.toTopology (constructibleTopology Y) ∘ f ∘ WithTopology.ofTopology :
@@ -174,8 +178,8 @@ theorem TauCeti.isClopen_constructibleTopology_iff_isConstructible [CompactSpace
 
 /-! ### Separation of the constructible topology -/
 
-/-- In a prespectral space, `x` does not specialize to `y` if and only if some quasi-compact open
-subset contains `y` but not `x`. -/
+/-- In a prespectral space, {lean}`x` does not specialize to {lean}`y` if and only if some
+quasi-compact open subset contains {lean}`y` but not {lean}`x`. -/
 theorem PrespectralSpace.not_specializes_iff_exists_isOpen_isCompact [PrespectralSpace X]
     {x y : X} : ¬ x ⤳ y ↔ ∃ U : Set X, IsOpen U ∧ IsCompact U ∧ y ∈ U ∧ x ∉ U := by
   simp [PrespectralSpace.isTopologicalBasis.nhds_hasBasis.specializes_iff, and_assoc]
@@ -193,8 +197,8 @@ theorem IsCompact.eq_sInter_of_stableUnderGeneralization [PrespectralSpace X] {s
     isClosed_closure.isOpen_compl fun z hz hzx ↦ hxs (hg (specializes_iff_mem_closure.2 hzx) hz)
   exact hUx (mem_sInter.1 hx U ⟨hUo, hUc, hsU⟩) (subset_closure rfl)
 
-/-- The preimage in `WithConstructibleTopology X` of a quasi-compact open subset of `X` is
-clopen. -/
+/-- The preimage in {lean}`WithConstructibleTopology X` of a quasi-compact open subset of {lean}`X`
+is clopen. -/
 theorem IsCompact.isClopen_preimage_ofTopology_of_isOpen {s : Set X} (hs : IsCompact s)
     (ho : IsOpen s) :
     IsClopen (WithTopology.ofTopology ⁻¹' s : Set (WithConstructibleTopology X)) :=
@@ -202,9 +206,9 @@ theorem IsCompact.isClopen_preimage_ofTopology_of_isOpen {s : Set X} (hs : IsCom
     (hs.isClopen_constructibleTopology_of_isOpen ho) _ (WithTopology.continuous_ofTopology _)
 
 variable (X) in
-/-- On a prespectral space the specialization relation is closed in the square of the
-constructible topology: `x` specializes to `y` exactly when every quasi-compact open set containing
-`y` contains `x`, and quasi-compact open sets are clopen in the constructible topology. -/
+/-- On a prespectral space the specialization relation is closed in the square of the constructible
+topology: $`x` specializes to $`y` exactly when every quasi-compact open set containing $`y`
+contains $`x`, and quasi-compact open sets are clopen in the constructible topology. -/
 theorem TauCeti.isClosed_setOfPred_specializes_withConstructibleTopology [PrespectralSpace X] :
     IsClosed {p : WithConstructibleTopology X × WithConstructibleTopology X |
       p.1.ofTopology ⤳ p.2.ofTopology} := by
@@ -226,9 +230,9 @@ theorem TauCeti.isClosed_setOfPred_specializes_withConstructibleTopology [Prespe
   have hU' := hU.2.isClopen_preimage_ofTopology_of_isOpen hU.1
   exact (hU'.compl.isClosed.preimage continuous_snd).union (hU'.isClosed.preimage continuous_fst)
 
-/-- The constructible topology of a T₀ prespectral space is totally separated. Hence it is
-Hausdorff (`TotallySeparatedSpace.t2Space`) and totally disconnected; on a spectral space it is
-moreover compact (`compactSpace_withConstructibleTopology`), that is, profinite. -/
+/-- The constructible topology of a T₀ prespectral space is totally separated. Hence it is Hausdorff
+({name}`TotallySeparatedSpace.t2Space`) and totally disconnected; on a spectral space it is moreover
+compact ({name}`compactSpace_withConstructibleTopology`), that is, profinite. -/
 instance WithConstructibleTopology.instTotallySeparatedSpace [PrespectralSpace X] [T0Space X] :
     TotallySeparatedSpace (WithConstructibleTopology X) := by
   -- Distinct points are separated by a quasi-compact open subset, which is clopen for the

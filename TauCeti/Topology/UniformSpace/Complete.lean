@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Topology.UniformSpace.Cauchy
 public import Mathlib.Topology.UniformSpace.CompleteSeparated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of subsets and transfer between uniformities
 
 A closed subset of a complete subset of a uniform space is complete
-(`IsComplete.of_isClosed_subset`). A map uniformly continuous on a set, with values in a complete
-space, has a limit within the set at every point of its closure
-(`UniformContinuousOn.exists_tendsto_nhdsWithin`).
+({forward}`IsComplete.of_isClosed_subset`). A map uniformly continuous on a set, with values in a
+complete space, has a limit within the set at every point of its closure
+({forward}`UniformContinuousOn.exists_tendsto_nhdsWithin`).
 
 A continuous identity transfers limits of Cauchy sequences from a complete reference uniformity.
 A countable basis for the target uniformity allows this sequential criterion to imply completeness.
@@ -82,8 +85,8 @@ theorem IsComplete.of_isClosed_subset {α : Type*} [UniformSpace α] {s t : Set 
   exact ⟨y, hs.mem_of_tendsto hfy (Filter.le_principal_iff.1 hfs), hfy⟩
 
 open scoped Topology in
-/-- A map uniformly continuous on `s`, with values in a complete space, has a limit within `s` at
-every point of the closure of `s`. -/
+/-- A map uniformly continuous on {lean}`s`, with values in a complete space, has a limit within
+{lean}`s` at every point of the closure of {lean}`s`. -/
 theorem UniformContinuousOn.exists_tendsto_nhdsWithin {α β : Type*} [UniformSpace α]
     [UniformSpace β] [CompleteSpace β] {f : α → β} {s : Set α} (hf : UniformContinuousOn f s)
     {x : α} (hx : x ∈ closure s) : ∃ y, Filter.Tendsto f (𝓝[s] x) (𝓝 y) := by

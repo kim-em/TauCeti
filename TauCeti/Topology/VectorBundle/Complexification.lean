@@ -8,29 +8,39 @@ module
 public import Mathlib.Topology.VectorBundle.Constructions
 public import TauCeti.Topology.VectorBundle.Complex.SmulI
 public import TauCeti.Topology.Algebra.Module.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexification of topological real vector bundles
 
-For any real vector bundle `E : B → Type*` with model fibre `F` whose complexified fibres
-`ℂ ⊗[ℝ] E x` carry `TauCeti.IsComplexificationTopology (E x)` (supplied in scope
-`TauCeti.Complexification` by `TauCeti.complexificationTopology`), we build the complexified vector
-bundle `fun x ↦ ℂ ⊗[ℝ] E x` with Taylor-normed model fibre `TauCeti.Complexification F` (adapting
-`Mathlib.Topology.VectorBundle.Hom` by Heather Macbeth and Floris van Doorn), prove
-`TauCeti.continuousWithinAt_complexification_totalSpace_iff`, establish `inCoordinates` formulas and
-Hom-bundle continuity for `realPartCLM`, `imaginaryPartCLM`, `oneTmulCLM`, `ITmulCLM`,
-`tmulConjCLE`, `tmulConjCLM`, and `complexificationEquivProd`, and construct
-`TauCeti.tmulConjHomeomorph` and `TauCeti.complexificationTotalSpaceHomeomorphProd`.
+For any real vector bundle $`E : B \to \mathrm{Type}` with model fibre $`F` whose complexified
+fibres $`\mathbb{C} \otimes_{\mathbb{R}} E x` carry {name}`TauCeti.IsComplexificationTopology` for
+$`E(x)` (supplied in scope {name}`TauCeti.Complexification` by
+{name}`TauCeti.complexificationTopology`), we build the complexified vector bundle
+$`x \mapsto \mathbb{C} \otimes_{\mathbb{R}} E(x)` with Taylor-normed model fibre
+{forward_lean}`TauCeti.Complexification F` (adapting {module}`Mathlib.Topology.VectorBundle.Hom` by
+Heather Macbeth and Floris van Doorn), prove
+{forward}`TauCeti.continuousWithinAt_complexification_totalSpace_iff`, establish
+{name (full := ContinuousLinearMap.inCoordinates)}`inCoordinates` formulas and Hom-bundle continuity
+for {forward_lean (ns := TauCeti)}`realPartCLM`, {forward_lean (ns := TauCeti)}`imaginaryPartCLM`,
+{forward_lean (ns := TauCeti)}`oneTmulCLM`, {forward_lean (ns := TauCeti)}`ITmulCLM`,
+{forward_lean (ns := TauCeti)}`tmulConjCLE`, {forward_lean (ns := TauCeti)}`tmulConjCLM`, and
+{forward_lean (ns := TauCeti)}`complexificationEquivProd`, and construct
+{forward}`TauCeti.tmulConjHomeomorph` and
+{forward}`TauCeti.complexificationTotalSpaceHomeomorphProd`.
 
-General scalar restriction (`VectorBundle.restrictScalars`, `VectorBundle.ofLinear`) and
-multiplication by `Complex.I` on complex vector bundles (`VectorBundle.ofMapISmul`,
-`TauCeti.smulIHomeomorph`, `TauCeti.continuous_smulIEquiv_bundle`) live in
-`TauCeti.Topology.VectorBundle.RestrictScalars` and `TauCeti.Topology.VectorBundle.Complex.SmulI`.
+General scalar restriction ({name}`VectorBundle.restrictScalars`, {name}`VectorBundle.ofLinear`) and
+multiplication by {name}`Complex.I` on complex vector bundles ({name}`VectorBundle.ofMapISmul`,
+{name}`TauCeti.smulIHomeomorph`, {name}`TauCeti.continuous_smulIEquiv_bundle`) live in
+{module}`TauCeti.Topology.VectorBundle.RestrictScalars` and
+{module}`TauCeti.Topology.VectorBundle.Complex.SmulI`.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer (2005), §1.2 and §2.6.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer (2005), §1.2 and §2.6.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §10.
 -/
 
@@ -41,7 +51,8 @@ noncomputable section
 open Bundle FiberBundle Filter Set Topology
 open scoped TensorProduct
 
-/-! ### Pretrivializations of the complexified vector bundle `fun x ↦ ℂ ⊗[ℝ] E x` -/
+/-! ### Pretrivializations of the complexified vector bundle
+$`x \mapsto \mathbb{C} \otimes_{\mathbb{R}} E(x)` -/
 
 namespace Bundle.Pretrivialization
 
@@ -51,8 +62,9 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   {E : B → Type*} [∀ x, AddCommGroup (E x)] [∀ x, Module ℝ (E x)]
   [TopologicalSpace (TotalSpace F E)]
 
-/-- A real-linear trivialization `e` of `E` induces a pretrivialization of the complexified bundle
-`fun x ↦ ℂ ⊗[ℝ] E x` with model fibre `TauCeti.Complexification F`. -/
+/-- A real-linear trivialization {lean}`e` of {lean}`E` induces a pretrivialization of the
+complexified bundle {lean}`fun x ↦ ℂ ⊗[ℝ] E x` with model fibre {lean}`TauCeti.Complexification F`.
+-/
 def complexification (e : Trivialization F (π F E)) [e.IsLinear ℝ] :
     Pretrivialization (Complexification F) (π (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x) where
   toFun p := ⟨p.proj, ⟨e.linearMapAt ℝ p.proj (realPart (E p.proj) p.snd),
@@ -108,8 +120,8 @@ variable {B : Type*} [TopologicalSpace B] (F : Type*) [NormedAddCommGroup F] [No
   [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
   [VectorBundle ℝ F E] [∀ x, TopologicalSpace (ℂ ⊗[ℝ] E x)] [∀ x, IsComplexificationTopology (E x)]
 
-/-- The `VectorPrebundle` structure over `ℂ` on `fun x ↦ ℂ ⊗[ℝ] E x` with Taylor-normed model fibre
-`TauCeti.Complexification F`. -/
+/-- The {name}`VectorPrebundle` structure over $`\mathbb{C}` on {lean}`fun x ↦ ℂ ⊗[ℝ] E x` with
+Taylor-normed model fibre {lean}`TauCeti.Complexification F`. -/
 def complexificationVectorPrebundle :
     VectorPrebundle ℂ (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x where
   pretrivializationAtlas :=
@@ -147,22 +159,22 @@ theorem mem_pretrivializationAtlas_complexificationVectorPrebundle
       ∃ (e : Trivialization F (π F E)) (_ : MemTrivializationAtlas e),
         e' = Pretrivialization.complexification e := (Iff.rfl)
 
-/-- Topology on the total space of the complexification `fun x ↦ ℂ ⊗[ℝ] E x`. -/
+/-- Topology on the total space of the complexification {lean}`fun x ↦ ℂ ⊗[ℝ] E x`. -/
 instance instTopologicalSpaceTotalSpaceComplexification :
     TopologicalSpace (TotalSpace (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x) :=
   (complexificationVectorPrebundle F E).totalSpaceTopology
 
-/-- Fibre bundle structure on the complexification `fun x ↦ ℂ ⊗[ℝ] E x`. -/
+/-- Fibre bundle structure on the complexification {lean}`fun x ↦ ℂ ⊗[ℝ] E x`. -/
 instance instFiberBundleComplexification :
     FiberBundle (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x :=
   (complexificationVectorPrebundle F E).toFiberBundle
 
-/-- Complex vector bundle structure on the complexification `fun x ↦ ℂ ⊗[ℝ] E x`. -/
+/-- Complex vector bundle structure on the complexification {lean}`fun x ↦ ℂ ⊗[ℝ] E x`. -/
 instance instVectorBundleComplexComplexification :
     VectorBundle ℂ (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x :=
   (complexificationVectorPrebundle F E).toVectorBundle
 
-/-- Compatible real vector bundle structure on `fun x ↦ ℂ ⊗[ℝ] E x` sharing the same atlas. -/
+/-- Compatible real vector bundle structure on {lean}`fun x ↦ ℂ ⊗[ℝ] E x` sharing the same atlas. -/
 instance instVectorBundleRealComplexification :
     VectorBundle ℝ (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x :=
   VectorBundle.restrictScalars ℝ ℂ (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x
@@ -171,7 +183,8 @@ end VectorBundle
 
 end TauCeti
 
-/-! ### Induced trivializations and coordinate formulas for `fun x ↦ ℂ ⊗[ℝ] E x` -/
+/-! ### Induced trivializations and coordinate formulas for
+$`x \mapsto \mathbb{C} \otimes_{\mathbb{R}} E(x)` -/
 
 namespace Bundle.Trivialization
 
@@ -183,8 +196,8 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   [VectorBundle ℝ F E] [∀ x, TopologicalSpace (ℂ ⊗[ℝ] E x)] [∀ x, IsComplexificationTopology (E x)]
   (e : Trivialization F (π F E)) [he : MemTrivializationAtlas e]
 
-/-- The trivialization of `fun x ↦ ℂ ⊗[ℝ] E x` induced by an atlas trivialization `e` of `E`,
-with base set `e.baseSet`. -/
+/-- The trivialization of {lean}`fun x ↦ ℂ ⊗[ℝ] E x` induced by an atlas trivialization {lean}`e` of
+{lean}`E`, with base set {lean}`e.baseSet`. -/
 def complexification :
     Trivialization (Complexification F) (π (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x) :=
   VectorPrebundle.trivializationOfMemPretrivializationAtlas
@@ -214,16 +227,16 @@ theorem complexification_apply (p : TotalSpace (Complexification F) fun x ↦ �
     (p : TotalSpace (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x) :
     (e.complexification p).2.im = e.linearMapAt ℝ p.proj (imaginaryPart (E p.proj) p.snd) := (rfl)
 
-/-- In the complexified frame, the real part of the coordinates of a vector of `ℂ ⊗ Eₓ` is the
-coordinate of its real part. -/
+/-- In the complexified frame, the real part of the coordinates of a vector of
+$`\mathbb{C} \otimes E_x` is the coordinate of its real part. -/
 theorem re_continuousLinearMapAt_complexification {x : B} (hx : x ∈ e.baseSet)
     (w : ℂ ⊗[ℝ] E x) :
     (e.complexification.continuousLinearMapAt ℂ x w).re =
       e.continuousLinearMapAt ℝ x (realPart (E x) w) := by
   simp [Trivialization.continuousLinearMapAt_apply, hx]
 
-/-- In the complexified frame, the imaginary part of the coordinates of a vector of `ℂ ⊗ Eₓ` is
-the coordinate of its imaginary part. -/
+/-- In the complexified frame, the imaginary part of the coordinates of a vector of
+$`\mathbb{C} \otimes E_x` is the coordinate of its imaginary part. -/
 theorem im_continuousLinearMapAt_complexification {x : B} (hx : x ∈ e.baseSet)
     (w : ℂ ⊗[ℝ] E x) :
     (e.complexification.continuousLinearMapAt ℂ x w).im =
@@ -244,8 +257,8 @@ theorem complexification_symm_apply {b : B} (hb : b ∈ e.baseSet) (z : Complexi
     e.complexification.symm b z = 1 ⊗ₜ[ℝ] e.symm b z.re + Complex.I ⊗ₜ[ℝ] e.symm b z.im :=
   Pretrivialization.complexification_symm_apply hb z
 
-/-- The coordinates of a vector of `ℂ ⊗ E x` in the complexified frame `e.complexification` are the
-coordinates in `e` of its real and imaginary parts. -/
+/-- The coordinates of a vector of $`\mathbb{C} \otimes E x` in the complexified frame
+{lean}`e.complexification` are the coordinates in {lean}`e` of its real and imaginary parts. -/
 theorem continuousLinearMapAt_complexification (𝕜 : Type*) [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 (Complexification F)] [∀ y, Module 𝕜 (ℂ ⊗[ℝ] E y)]
     [VectorBundle 𝕜 (Complexification F) fun y ↦ ℂ ⊗[ℝ] E y] {x : B} (hx : x ∈ e.baseSet)
@@ -257,8 +270,9 @@ theorem continuousLinearMapAt_complexification (𝕜 : Type*) [NontriviallyNorme
     continuousLinearMapAt_apply_of_mem ℝ _ hx, continuousLinearMapAt_apply_of_mem ℝ _ hx]
   ext <;> simp [e.coe_linearMapAt_of_mem hx]
 
-/-- **Complexified frames read conjugation as conjugation of the model fibre.** In the frame
-`e.complexification`, the coordinates of `conj w` are the conjugates of those of `w`. -/
+/-- *Complexified frames read conjugation as conjugation of the model fibre.* In the frame
+{lean}`e.complexification`, the coordinates of $`\operatorname{conj}(w)` are the conjugates of those
+of {lean}`w`. -/
 @[simp]
 theorem continuousLinearMapAt_complexification_tmulConj (x : B) (w : ℂ ⊗[ℝ] E x) :
     e.complexification.continuousLinearMapAt ℂ x (tmulConj (E x) w) =
@@ -298,8 +312,9 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [No
   [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
   [VectorBundle ℝ F E] [∀ x, TopologicalSpace (ℂ ⊗[ℝ] E x)] [∀ x, IsComplexificationTopology (E x)]
 
-/-- A trivialization of `fun x ↦ ℂ ⊗[ℝ] E x` belongs to the trivialization atlas if and only if
-it is `e.complexification` for some atlas trivialization `e` of `E`. -/
+/-- A trivialization of {lean}`fun x ↦ ℂ ⊗[ℝ] E x` belongs to the trivialization atlas if and only
+if it is {name}`Bundle.Trivialization.complexification` of $`e` for some atlas trivialization $`e`
+of {lean}`E`. -/
 theorem mem_trivializationAtlas_complexification_iff
     {e' : Trivialization (Complexification F) (π (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x)} :
     MemTrivializationAtlas e' ↔
@@ -309,8 +324,8 @@ theorem mem_trivializationAtlas_complexification_iff
   · rintro ⟨⟨_, ⟨e, he, rfl⟩, rfl⟩⟩; exact ⟨e, he, rfl⟩
   · rintro ⟨e, he, rfl⟩; exact Trivialization.memTrivializationAtlas_complexification e (he := he)
 
-/-- The preferred trivialization of `fun x ↦ ℂ ⊗[ℝ] E x` at `x₀` is
-`(trivializationAt F E x₀).complexification`. -/
+/-- The preferred trivialization of {lean}`fun x ↦ ℂ ⊗[ℝ] E x` at {lean}`x₀` is
+{lean}`(trivializationAt F E x₀).complexification`. -/
 theorem trivializationAt_complexification (x₀ : B) :
     trivializationAt (Complexification F) (fun x ↦ ℂ ⊗[ℝ] E x) x₀ =
       (trivializationAt F E x₀).complexification := (rfl)
@@ -324,7 +339,8 @@ theorem trivializationAt_complexification (x₀ : B) :
     (trivializationAt (Complexification F) (fun x ↦ ℂ ⊗[ℝ] E x) x₀).target =
       (trivializationAt F E x₀).baseSet ×ˢ univ := (rfl)
 
-/-- Fibrewise inverse `symmL` of the preferred trivialization of `fun y ↦ ℂ ⊗[ℝ] E y` at `a`. -/
+/-- Fibrewise inverse {name (full := Bundle.Trivialization.symmL)}`symmL` of the preferred
+trivialization of {lean}`fun y ↦ ℂ ⊗[ℝ] E y` at {lean}`a`. -/
 theorem trivializationAt_complexification_symmL (𝕜 : Type*) [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 (Complexification F)] [∀ y, Module 𝕜 (ℂ ⊗[ℝ] E y)]
     [VectorBundle 𝕜 (Complexification F) fun y ↦ ℂ ⊗[ℝ] E y] {a x : B}
@@ -336,8 +352,8 @@ theorem trivializationAt_complexification_symmL (𝕜 : Type*) [NontriviallyNorm
   rw [(trivializationAt (Complexification F) (fun y ↦ ℂ ⊗[ℝ] E y) a).symmL_apply hx',
     trivializationAt_complexification, (trivializationAt F E a).complexification_symm_apply hx]
 
-/-- Fibrewise `continuousLinearMapAt` of the preferred trivialization of `fun y ↦ ℂ ⊗[ℝ] E y` at
-`a`. -/
+/-- Fibrewise {name (full := Bundle.Trivialization.continuousLinearMapAt)}`continuousLinearMapAt` of
+the preferred trivialization of {lean}`fun y ↦ ℂ ⊗[ℝ] E y` at {lean}`a`. -/
 theorem trivializationAt_complexification_continuousLinearMapAt (𝕜 : Type*)
     [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 (Complexification F)]
     [∀ y, Module 𝕜 (ℂ ⊗[ℝ] E y)] [VectorBundle 𝕜 (Complexification F) fun y ↦ ℂ ⊗[ℝ] E y]
@@ -352,9 +368,9 @@ theorem trivializationAt_complexification_continuousLinearMapAt (𝕜 : Type*)
 
 /-! #### Continuity characterization and total-space homeomorphisms -/
 
-/-- A map into the total space of `fun x ↦ ℂ ⊗[ℝ] E x` is continuous within `s` at `x₀` if and
-only if its fibrewise real and imaginary parts into `TotalSpace F E` are continuous within `s` at
-`x₀`. -/
+/-- A map into the total space of {lean}`fun x ↦ ℂ ⊗[ℝ] E x` is continuous within {lean}`s` at
+{lean}`x₀` if and only if its fibrewise real and imaginary parts into {lean}`TotalSpace F E` are
+continuous within {lean}`s` at {lean}`x₀`. -/
 theorem continuousWithinAt_complexification_totalSpace_iff {X : Type*} [TopologicalSpace X]
     {f : X → TotalSpace (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x} {s : Set X} {x₀ : X} :
     ContinuousWithinAt f s x₀ ↔
@@ -384,7 +400,7 @@ theorem continuousWithinAt_complexification_totalSpace_iff {X : Type*} [Topologi
       (congrFun (e₀.coe_linearMapAt_of_mem hx₀) (w x₀))⟩
   exact and_congr (hcongr _) (hcongr _)
 
-/-- Global version of `continuousWithinAt_complexification_totalSpace_iff`. -/
+/-- Global version of {name}`continuousWithinAt_complexification_totalSpace_iff`. -/
 theorem continuous_complexification_totalSpace_iff {X : Type*} [TopologicalSpace X]
     {f : X → TotalSpace (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x} :
     Continuous f ↔
@@ -394,8 +410,8 @@ theorem continuous_complexification_totalSpace_iff {X : Type*} [TopologicalSpace
   simp_rw [continuous_iff_continuousAt, ← continuousWithinAt_univ,
     continuousWithinAt_complexification_totalSpace_iff, forall_and]
 
-/-- A section `s : ∀ x, ℂ ⊗[ℝ] E x` is continuous if and only if its real and imaginary parts are
-continuous sections of `E`. -/
+/-- A section {lean}`s : ∀ x, ℂ ⊗[ℝ] E x` is continuous if and only if its real and imaginary parts
+are continuous sections of {lean}`E`. -/
 theorem continuous_complexification_section_iff {s : ∀ x, ℂ ⊗[ℝ] E x} :
     Continuous (fun x ↦ TotalSpace.mk' (Complexification F) x (s x)) ↔
       Continuous (fun x ↦ TotalSpace.mk' F x (realPart (E x) (s x))) ∧
@@ -403,8 +419,8 @@ theorem continuous_complexification_section_iff {s : ∀ x, ℂ ⊗[ℝ] E x} :
   continuous_complexification_totalSpace_iff
 
 variable (F E) in
-/-- Fibrewise conjugation `z ⊗ₜ v ↦ conj z ⊗ₜ v` as an involutive homeomorphism of the total space
-of `fun x ↦ ℂ ⊗[ℝ] E x`, with no finite-rank assumption. -/
+/-- Fibrewise conjugation $`z \otimes v \mapsto \operatorname{conj}(z) \otimes v` as an involutive
+homeomorphism of the total space of {lean}`fun x ↦ ℂ ⊗[ℝ] E x`, with no finite-rank assumption. -/
 def tmulConjHomeomorph :
     TotalSpace (Complexification F) (fun x ↦ ℂ ⊗[ℝ] E x) ≃ₜ
       TotalSpace (Complexification F) (fun x ↦ ℂ ⊗[ℝ] E x) :=
@@ -423,8 +439,9 @@ def tmulConjHomeomorph :
     continuous_toFun := hcont, continuous_invFun := hcont }
 
 variable (F E) in
-/-- The real/imaginary-part homeomorphism between the total space of `fun x ↦ ℂ ⊗[ℝ] E x` and the
-total space of the direct-sum bundle `E ×ᵇ E`, valid without any finite-rank assumption on `F`. -/
+/-- The real/imaginary-part homeomorphism between the total space of {lean}`fun x ↦ ℂ ⊗[ℝ] E x` and
+the total space of the direct-sum bundle {lean}`E ×ᵇ E`, valid without any finite-rank assumption on
+{lean}`F`. -/
 def complexificationTotalSpaceHomeomorphProd :
     TotalSpace (Complexification F) (fun x ↦ ℂ ⊗[ℝ] E x) ≃ₜ TotalSpace (F × F) (E ×ᵇ E) where
   toFun p := ⟨p.proj, complexificationEquivProd (E p.proj) p.snd⟩
@@ -464,7 +481,7 @@ theorem proj_complexificationTotalSpaceHomeomorphProd
 
 /-! #### Preferred-frame coordinate expressions and continuous Hom-bundle sections -/
 
-/-- Read in preferred frames, `realPartCLM (E x)` is `Complexification.reCLM F`. -/
+/-- Read in preferred frames, {lean}`realPartCLM (E x)` is {lean}`Complexification.reCLM F`. -/
 @[simp] theorem inCoordinates_realPartCLM (a : B) {x : B}
     (hx : x ∈ (trivializationAt F E a).baseSet) :
     ContinuousLinearMap.inCoordinates (Complexification F) (fun y ↦ ℂ ⊗[ℝ] E y) F E a x a x
@@ -473,7 +490,7 @@ theorem proj_complexificationTotalSpaceHomeomorphProd
     Trivialization.continuousLinearMapAt_apply_of_mem ℝ _ hx,
     (trivializationAt F E a).apply_mk_symm hx]
 
-/-- Read in preferred frames, `imaginaryPartCLM (E x)` is `Complexification.imCLM F`. -/
+/-- Read in preferred frames, {lean}`imaginaryPartCLM (E x)` is {lean}`Complexification.imCLM F`. -/
 @[simp] theorem inCoordinates_imaginaryPartCLM (a : B) {x : B}
     (hx : x ∈ (trivializationAt F E a).baseSet) :
     ContinuousLinearMap.inCoordinates (Complexification F) (fun y ↦ ℂ ⊗[ℝ] E y) F E a x a x
@@ -482,7 +499,8 @@ theorem proj_complexificationTotalSpaceHomeomorphProd
     Trivialization.continuousLinearMapAt_apply_of_mem ℝ _ hx,
     (trivializationAt F E a).apply_mk_symm hx]
 
-/-- In preferred frames, `oneTmulCLM (E x)` is `(Complexification.ofRealLI F).toCLM`. -/
+/-- In preferred frames, {lean}`oneTmulCLM (E x)` is
+{lean}`(Complexification.ofRealLI F).toContinuousLinearMap`. -/
 @[simp] theorem inCoordinates_oneTmulCLM (a : B) {x : B}
     (hx : x ∈ (trivializationAt F E a).baseSet) :
     ContinuousLinearMap.inCoordinates F E (Complexification F) (fun y ↦ ℂ ⊗[ℝ] E y) a x a x
@@ -491,7 +509,9 @@ theorem proj_complexificationTotalSpaceHomeomorphProd
     trivializationAt_complexification_continuousLinearMapAt ℝ hx,
     ((trivializationAt F E a).linear ℝ hx).map_zero, (trivializationAt F E a).apply_mk_symm hx]
 
-/-- Read in preferred frames, `ITmulCLM (E x)` is `v ↦ Complex.I • Complexification.ofReal v`. -/
+/-- Read in preferred frames, {lean}`ITmulCLM (E x)` is
+{lean}`fun v : F ↦ Complex.I • Complexification.ofReal v`.
+-/
 @[simp] theorem inCoordinates_ITmulCLM (a : B) {x : B}
     (hx : x ∈ (trivializationAt F E a).baseSet) :
     ContinuousLinearMap.inCoordinates F E (Complexification F) (fun y ↦ ℂ ⊗[ℝ] E y) a x a x
@@ -502,7 +522,7 @@ theorem proj_complexificationTotalSpaceHomeomorphProd
     trivializationAt_complexification_continuousLinearMapAt ℝ hx,
     ((trivializationAt F E a).linear ℝ hx).map_zero, (trivializationAt F E a).apply_mk_symm hx]
 
-/-- Read in preferred frames, `tmulConjCLE (E x)` is `Complexification.conjCLE F`. -/
+/-- Read in preferred frames, {lean}`tmulConjCLE (E x)` is {lean}`Complexification.conjCLE F`. -/
 @[simp] theorem inCoordinates_tmulConjCLE [∀ x, ContinuousNeg (E x)] (a : B) {x : B}
     (hx : x ∈ (trivializationAt F E a).baseSet) :
     ContinuousLinearMap.inCoordinates
@@ -514,7 +534,7 @@ theorem proj_complexificationTotalSpaceHomeomorphProd
     trivializationAt_complexification_continuousLinearMapAt ℂ hx,
     ((trivializationAt F E a).linear ℝ hx).map_neg, (trivializationAt F E a).apply_mk_symm hx]
 
-/-- Read in preferred frames, `tmulConjCLM (E x)` (viewed over `ℝ`) is constant. -/
+/-- Read in preferred frames, {lean}`tmulConjCLM (E x)` (viewed over $`\mathbb{R}`) is constant. -/
 @[simp] theorem inCoordinates_tmulConjCLM [∀ x, IsTopologicalAddGroup (E x)] (a : B) {x : B}
     (hx : x ∈ (trivializationAt F E a).baseSet) :
     ContinuousLinearMap.inCoordinates
@@ -528,7 +548,8 @@ theorem proj_complexificationTotalSpaceHomeomorphProd
     trivializationAt_complexification_continuousLinearMapAt ℝ hx,
     ((trivializationAt F E a).linear ℝ hx).map_neg, (trivializationAt F E a).apply_mk_symm hx]
 
-/-- In preferred frames, `complexificationEquivProd (E x)` is `Complexification.equivProd F`. -/
+/-- In preferred frames, {lean}`complexificationEquivProd (E x)` is
+{lean}`Complexification.equivProd F`. -/
 @[simp] theorem inCoordinates_complexificationEquivProd (a : B) {x : B}
     (hx : x ∈ (trivializationAt F E a).baseSet) :
     ContinuousLinearMap.inCoordinates
@@ -545,8 +566,8 @@ theorem proj_complexificationTotalSpaceHomeomorphProd
     complexificationEquivProd_apply, Trivialization.prod_apply' ℝ hx hx]
   ext <;> simp [(trivializationAt F E a).apply_mk_symm hx]
 
-/-- In preferred frames, `(complexificationEquivProd (E x)).symm` is
-`(Complexification.equivProd F).symm`. -/
+/-- In preferred frames, {lean}`(complexificationEquivProd (E x)).symm` is
+{lean}`(Complexification.equivProd F).symm`. -/
 @[simp] theorem inCoordinates_complexificationEquivProd_symm (a : B) {x : B}
     (hx : x ∈ (trivializationAt F E a).baseSet) :
     ContinuousLinearMap.inCoordinates
@@ -568,25 +589,27 @@ theorem proj_complexificationTotalSpaceHomeomorphProd
 
 variable [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℝ (E x)]
 
-/-- Fibrewise real part is a continuous section of `fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y`. -/
+/-- Fibrewise real part is a continuous section of {lean}`fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y`. -/
 theorem continuous_realPartCLM_bundle :
     Continuous (fun x ↦ TotalSpace.mk' (Complexification F →L[ℝ] F)
       (E := fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y) x (realPartCLM (E x))) :=
   continuous_hom_bundle_of_inCoordinates_eq_const fun a _ _ hx ↦ inCoordinates_realPartCLM a hx
 
-/-- Fibrewise imaginary part is a continuous section of `fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y`. -/
+/-- Fibrewise imaginary part is a continuous section of {lean}`fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y`. -/
 theorem continuous_imaginaryPartCLM_bundle :
     Continuous (fun x ↦ TotalSpace.mk' (Complexification F →L[ℝ] F)
       (E := fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y) x (imaginaryPartCLM (E x))) :=
   continuous_hom_bundle_of_inCoordinates_eq_const fun a _ _ hx ↦ inCoordinates_imaginaryPartCLM a hx
 
-/-- Real inclusion `v ↦ 1 ⊗ₜ v` is a continuous section of `fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y`. -/
+/-- Real inclusion $`v \mapsto 1 \otimes v` is a continuous section of
+{lean}`fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y`. -/
 theorem continuous_oneTmulCLM_bundle :
     Continuous (fun x ↦ TotalSpace.mk' (F →L[ℝ] Complexification F)
       (E := fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y) x (oneTmulCLM (E x))) :=
   continuous_hom_bundle_of_inCoordinates_eq_const fun a _ hx _ ↦ inCoordinates_oneTmulCLM a hx
 
-/-- Imaginary inclusion `v ↦ I ⊗ₜ v` is a continuous section of `fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y`. -/
+/-- Imaginary inclusion $`v \mapsto I \otimes v` is a continuous section of
+{lean}`fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y`. -/
 theorem continuous_ITmulCLM_bundle :
     Continuous (fun x ↦ TotalSpace.mk' (F →L[ℝ] Complexification F)
       (E := fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y) x (ITmulCLM (E x))) :=
@@ -606,7 +629,8 @@ theorem continuous_tmulConjCLM_bundle :
       (E := fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] ℂ ⊗[ℝ] E y) x (tmulConjCLM (E x))) :=
   continuous_hom_bundle_of_inCoordinates_eq_const fun a _ hx _ ↦ inCoordinates_tmulConjCLM a hx
 
-/-- `(realPart, imaginaryPart)` is a continuous section of `fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] (E ×ᵇ E) y`. -/
+/-- {lean}`(realPart, imaginaryPart)` is a continuous section of
+{lean}`fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] (E ×ᵇ E) y`. -/
 theorem continuous_complexificationEquivProd_bundle :
     Continuous (fun x ↦ TotalSpace.mk' (Complexification F →L[ℝ] F × F)
       (E := fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] (E ×ᵇ E) y) x
@@ -614,7 +638,8 @@ theorem continuous_complexificationEquivProd_bundle :
   continuous_hom_bundle_of_inCoordinates_eq_const
     fun a _ hx _ ↦ inCoordinates_complexificationEquivProd a hx
 
-/-- `(v, w) ↦ 1 ⊗ₜ v + I ⊗ₜ w` is a continuous section of `fun y ↦ (E ×ᵇ E) y →L[ℝ] ℂ ⊗[ℝ] E y`. -/
+/-- $`(v, w) \mapsto 1 \otimes v + I \otimes w` is a continuous section of
+{lean}`fun y ↦ (E ×ᵇ E) y →L[ℝ] ℂ ⊗[ℝ] E y`. -/
 theorem continuous_complexificationEquivProd_symm_bundle :
     Continuous (fun x ↦ TotalSpace.mk' ((F × F) →L[ℝ] Complexification F)
       (E := fun y ↦ (E ×ᵇ E) y →L[ℝ] ℂ ⊗[ℝ] E y) x

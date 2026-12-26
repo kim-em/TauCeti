@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Topology.VectorBundle.Core.Basic
 public import TauCeti.Topology.VectorBundle.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms in point-indexed bundle coordinates
 
-`pointIndexedCoreHomEquiv` identifies compatible chart operators of the point-indexed
-cores with continuous fibrewise linear maps between the original bundles. Its forward
-map conjugates preferred-coordinate operators by `pointIndexedCoreFiberEquiv`.
-The inverse recovers coordinates from an actual map of total spaces. Identity and
-composition are preserved, so this comparison supplies the morphism part of the small
-coordinate presentation, independently of the original fibre universes.
+{forward (full := TauCeti.pointIndexedCoreHomEquiv)}`pointIndexedCoreHomEquiv` identifies compatible
+chart operators of the point-indexed cores with continuous fibrewise linear maps between the
+original bundles. Its forward map conjugates preferred-coordinate operators by
+{forward_lean (ns := TauCeti)}`pointIndexedCoreFiberEquiv`. The inverse recovers coordinates from an
+actual map of total spaces. Identity and composition are preserved, so this comparison supplies the
+morphism part of the small coordinate presentation, independently of the original fibre universes.
 
 Only the source model must be finite-dimensional; the target model can be arbitrary.
 No separation, compactness or finite-cover assumption on the base is required.
 
-This combines the reconstruction `pointIndexedCoreHomeomorph` with
-`VectorBundleCore.CoordinateHom.fiberMapEquiv` and Mathlib's
-`ContinuousLinearEquiv.arrowCongrEquiv`.
+This combines the reconstruction {forward_lean (ns := TauCeti)}`pointIndexedCoreHomeomorph` with
+{name}`VectorBundleCore.CoordinateHom.fiberMapEquiv` and Mathlib's
+{name}`ContinuousLinearEquiv.arrowCongrEquiv`.
 -/
 
 public section

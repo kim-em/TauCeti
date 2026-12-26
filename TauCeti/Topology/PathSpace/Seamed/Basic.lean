@@ -9,57 +9,66 @@ public import Mathlib.Dynamics.FixedPoints.Basic
 public import TauCeti.Topology.MappingSpace.FreeLoop
 import TauCeti.Topology.Homotopy.GenLoop.Homeomorph
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seamed path spaces
 
-For a self-map `φ : X → X`, a `φ`-seamed path is a path `γ : [0, 1] → X` whose end is the image
-of its start under `φ`, `γ 1 = φ (γ 0)`. The `φ`-seamed paths, with the subspace topology of the
-compact-open topology on `C(I, X)`, form the space `TauCeti.SeamedPath φ`. It is the
-configuration space on which the Floer theory of a symplectomorphism is built, in place of the free
-loop space of Hamiltonian Floer theory: its constant paths are the fixed points of `φ`, and for
-`φ = id` it is the free loop space.
+For a self-map $`\varphi : X \to X`, a $`\varphi`-seamed path is a path $`\gamma : [0, 1] \to X`
+whose end is the image of its start under $`\varphi`, $`\gamma 1 = \varphi (\gamma 0)`. The
+$`\varphi`-seamed paths, with the subspace topology of the compact-open topology on $`C(I, X)`, form
+the space $`\operatorname{SeamedPath}(\varphi)`. It is the configuration space on which the Floer
+theory of a symplectomorphism is built, in place of the free loop space of Hamiltonian Floer theory:
+its constant paths are the fixed points of $`\varphi`, and for $`\varphi = id` it is the free loop
+space.
 
-When `φ` is a homeomorphism the `φ`-seamed paths are the sections of the mapping torus of `φ` over
-the circle (`TauCeti.SeamedPath.sectionHomeomorph`, in `TauCeti.Topology.MappingTorus.Section`).
+When $`\varphi` is a homeomorphism the $`\varphi`-seamed paths are the sections of the mapping torus
+of $`\varphi` over the circle
+({name (scope := "TauCeti.Topology.MappingTorus.Section")}`TauCeti.SeamedPath.sectionHomeomorph`, in
+{module -checked}`TauCeti.Topology.MappingTorus.Section`).
 
 ## Main definitions
 
-* `TauCeti.SeamedPath φ`: the paths `γ : C(I, X)` with `γ 1 = φ (γ 0)`.
-* `TauCeti.SeamedPath.ofPath`, `TauCeti.SeamedPath.toPath`: a path from `x` to `φ x` is a
-  `φ`-seamed path, and conversely.
-* `TauCeti.SeamedPath.const`: the constant path at a fixed point of `φ`.
-* `TauCeti.SeamedPath.continuousFamily`: the continuous family of seamed paths of a jointly
+* $`\operatorname{SeamedPath}(\varphi)`: the paths $`\gamma : C(I, X)` with
+  $`\gamma 1 = \varphi (\gamma 0)`.
+* {forward}`TauCeti.SeamedPath.ofPath`, {forward}`TauCeti.SeamedPath.toPath`: a path from $`x` to
+  $`\varphi x` is a $`\varphi`-seamed path, and conversely.
+* {forward}`TauCeti.SeamedPath.const`: the constant path at a fixed point of $`\varphi`.
+* {forward}`TauCeti.SeamedPath.continuousFamily`: the continuous family of seamed paths of a jointly
   continuous map with the seam relation.
-* `TauCeti.SeamedPath.ofContinuousFamily`: the path of seamed paths between two given seamed
-  paths of a jointly continuous map on the square with the seam relation.
-* `TauCeti.SeamedPath.sphereLoop`: the loop of seamed paths `t ↦ (s ↦ p (s, t))` at the constant
-  path traced by a sphere `p` at a fixed point of `φ`.
-* `TauCeti.SeamedPath.map`: the map of seamed path spaces induced by a map `g` intertwining two
-  seams, `g ∘ φ = ψ ∘ g`.
+* {forward}`TauCeti.SeamedPath.ofContinuousFamily`: the path of seamed paths between two given
+  seamed paths of a jointly continuous map on the square with the seam relation.
+* {forward}`TauCeti.SeamedPath.sphereLoop`: the loop of seamed paths
+  $`t \mapsto (s \mapsto p (s, t))` at the constant path traced by a sphere $`p` at a fixed point of
+  $`\varphi`.
+* {forward}`TauCeti.SeamedPath.map`: the map of seamed path spaces induced by a map $`g`
+  intertwining two seams, $`g \circ \varphi = \psi \circ g`.
 
 ## Main results
 
-* `TauCeti.SeamedPath.fixedPointsHomeomorph`: the constant `φ`-seamed paths are the fixed points
-  of `φ`.
-* `TauCeti.SeamedPath.isEmpty_constant_iff_fixedPoints_eq_empty`: there are no constant
-  `φ`-seamed paths exactly when `φ` has no fixed points.
-* `TauCeti.SeamedPath.idHomeomorph`: the `id`-seamed paths are the closed paths, that is, the free
-  loops.
-* `TauCeti.SeamedPath.reflFreeLoopHomeomorph`: the seamed paths of the identity homeomorphism
-  are the free loops, through `t ↦ exp (2πit)`.
-* `TauCeti.SeamedPath.symmHomeomorph`: reversing paths identifies the `φ`-seamed paths with the
-  `φ⁻¹`-seamed paths, for a homeomorphism `φ`.
-* `TauCeti.SeamedPath.homotopic_of_continuous_square`: a jointly continuous square of seamed paths
-  with fixed ends is a homotopy of paths of seamed paths.
-* `TauCeti.SeamedPath.exists_genLoop_apply_eq_of_apply_add`: a continuous seamed map
-  `u : ℝ × ℝ → X` periodic in its first variable traces a loop of seamed paths.
+* {forward}`TauCeti.SeamedPath.fixedPointsHomeomorph`: the constant $`\varphi`-seamed paths are the
+  fixed points of $`\varphi`.
+* {forward}`TauCeti.SeamedPath.isEmpty_constant_iff_fixedPoints_eq_empty`: there are no constant
+  $`\varphi`-seamed paths exactly when $`\varphi` has no fixed points.
+* {forward}`TauCeti.SeamedPath.idHomeomorph`: the {name}`id`-seamed paths are the closed paths, that
+  is, the free loops.
+* {forward}`TauCeti.SeamedPath.reflFreeLoopHomeomorph`: the seamed paths of the identity
+  homeomorphism are the free loops, through $`t \mapsto \exp(2\pi i t)`.
+* {forward}`TauCeti.SeamedPath.symmHomeomorph`: reversing paths identifies the $`\varphi`-seamed
+  paths with the $`\varphi^{-1}`-seamed paths, for a homeomorphism $`\varphi`.
+* {forward}`TauCeti.SeamedPath.homotopic_of_continuous_square`: a jointly continuous square of
+  seamed paths with fixed ends is a homotopy of paths of seamed paths.
+* {forward}`TauCeti.SeamedPath.exists_genLoop_apply_eq_of_apply_add`: a continuous seamed map
+  $`u : \mathbb{R} \times \mathbb{R} \to X` periodic in its first variable traces a loop of seamed
+  paths.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
-* S. Dostoglou and D. A. Salamon, *Self-dual instantons and holomorphic curves*, Ann. of Math. 139
+* S. Dostoglou and D. A. Salamon, _Self-dual instantons and holomorphic curves_, Ann. of Math. 139
   (1994), 581–640.
 -/
 
@@ -72,14 +81,15 @@ namespace TauCeti
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- The `φ`-seamed path space: the paths `γ : [0, 1] → X` whose end is the image of their start
-under `φ`, `γ 1 = φ (γ 0)`, with the subspace topology of the compact-open topology. -/
+/-- The {lean}`φ`-seamed path space: the paths $`\gamma : [0, 1] \to X` whose end is the image of
+their start under {lean}`φ`, $`\gamma 1 = \varphi (\gamma 0)`, with the subspace topology of the
+compact-open topology. -/
 abbrev SeamedPath (φ : X → X) : Type _ :=
   {γ : C(I, X) // γ 1 = φ (γ 0)}
 
 omit [TopologicalSpace X] in
-/-- Two curves satisfying the seam relation `g (t + 1) = φ (g t)` for an injective `φ` agree as soon
-as they agree on `[0, 1]`. -/
+/-- Two curves satisfying the seam relation $`g(t + 1) = \varphi(g(t))` for an injective {lean}`φ`
+agree as soon as they agree on $`[0, 1]`. -/
 theorem _root_.Function.Injective.eq_of_apply_add_one {φ : X → X} (hφ : Injective φ)
     {g₁ g₂ : ℝ → X} (h₁ : ∀ t, g₁ (t + 1) = φ (g₁ t)) (h₂ : ∀ t, g₂ (t + 1) = φ (g₂ t))
     (h : ∀ t : I, g₁ t = g₂ t) (t : ℝ) : g₁ t = g₂ t := by
@@ -102,7 +112,8 @@ namespace SeamedPath
 
 variable {φ : X → X}
 
-/-- The seam condition: the end of a `φ`-seamed path is the image of its start under `φ`. -/
+/-- The seam condition: the end of a {lean}`φ`-seamed path is the image of its start under
+{lean}`φ`. -/
 @[simp]
 theorem apply_one (γ : SeamedPath φ) : γ.val 1 = φ (γ.val 0) :=
   γ.property
@@ -114,7 +125,7 @@ theorem ext {γ δ : SeamedPath φ} (h : ∀ t, γ.val t = δ.val t) : γ = δ :
 
 /-! ### Seamed paths as paths -/
 
-/-- A path from `x` to `φ x` is a `φ`-seamed path. -/
+/-- A path from {lean}`x` to {lean}`φ x` is a {lean}`φ`-seamed path. -/
 def ofPath {x : X} (p : Path x (φ x)) : SeamedPath φ :=
   ⟨p.toContinuousMap, by simp⟩
 
@@ -125,7 +136,8 @@ theorem val_ofPath {x : X} (p : Path x (φ x)) : (ofPath p).val = p.toContinuous
 theorem ofPath_apply {x : X} (p : Path x (φ x)) (t : I) : (ofPath p).val t = p t :=
   (rfl)
 
-/-- A `φ`-seamed path, read as a path from its start to the image of its start under `φ`. -/
+/-- A {lean}`φ`-seamed path, read as a path from its start to the image of its start under
+{lean}`φ`. -/
 def toPath (γ : SeamedPath φ) : Path (γ.val 0) (φ (γ.val 0)) where
   toContinuousMap := γ.val
   source' := rfl
@@ -144,7 +156,7 @@ theorem ofPath_toPath (γ : SeamedPath φ) : ofPath γ.toPath = γ :=
 
 /-! ### Constant seamed paths and fixed points -/
 
-/-- The constant path at a fixed point of `φ` is `φ`-seamed. -/
+/-- The constant path at a fixed point of {lean}`φ` is {lean}`φ`-seamed. -/
 def const (x : X) (hx : IsFixedPt φ x) : SeamedPath φ :=
   ⟨ContinuousMap.const I x, hx.symm⟩
 
@@ -152,7 +164,7 @@ def const (x : X) (hx : IsFixedPt φ x) : SeamedPath φ :=
 theorem const_apply (x : X) (hx : IsFixedPt φ x) (t : I) : (const x hx).val t = x :=
   (rfl)
 
-/-- The start of a constant `φ`-seamed path is a fixed point of `φ`. -/
+/-- The start of a constant {lean}`φ`-seamed path is a fixed point of {lean}`φ`. -/
 theorem isFixedPt_apply_zero {γ : SeamedPath φ} (hγ : ∀ t, γ.val t = γ.val 0) :
     IsFixedPt φ (γ.val 0) :=
   ((apply_one γ).symm.trans (hγ 1) :)
@@ -165,8 +177,8 @@ theorem forall_apply_eq_apply_zero_iff {γ : SeamedPath φ} :
     rintro ⟨x, hx, rfl⟩ t
     rfl
 
-/-- **The constant `φ`-seamed paths are the fixed points of `φ`.** The constant path at a fixed
-point and the start of a constant seamed path are mutually inverse homeomorphisms. -/
+/-- *The constant {lean}`φ`-seamed paths are the fixed points of {lean}`φ`.* The constant path at a
+fixed point and the start of a constant seamed path are mutually inverse homeomorphisms. -/
 def fixedPointsHomeomorph (φ : X → X) :
     fixedPoints φ ≃ₜ {γ : SeamedPath φ // ∀ t, γ.val t = γ.val 0} where
   toFun x := ⟨const x.val x.property, fun _ ↦ rfl⟩
@@ -188,8 +200,8 @@ theorem fixedPointsHomeomorph_symm_apply (γ : {γ : SeamedPath φ // ∀ t, γ.
     ((fixedPointsHomeomorph φ).symm γ).val = γ.val.val 0 :=
   (rfl)
 
-/-- **No constant seamed paths.** There are no constant `φ`-seamed paths exactly when `φ` has no
-fixed points. -/
+/-- *No constant seamed paths.* There are no constant {lean}`φ`-seamed paths exactly when {lean}`φ`
+has no fixed points. -/
 theorem isEmpty_constant_iff_fixedPoints_eq_empty :
     IsEmpty {γ : SeamedPath φ // ∀ t, γ.val t = γ.val 0} ↔ fixedPoints φ = ∅ := by
   rw [← (fixedPointsHomeomorph φ).toEquiv.isEmpty_congr, Set.isEmpty_coe_sort]
@@ -197,9 +209,9 @@ theorem isEmpty_constant_iff_fixedPoints_eq_empty :
 /-! ### The identity seam: free loops -/
 
 variable (X) in
-/-- **The `id`-seamed paths are the free loops**: they are exactly the closed paths
-`TauCeti.ClosedUnitPath X`, which `TauCeti.circleMapHomeomorphClosedUnitPath` identifies with the
-maps from the circle. -/
+/-- *The {name}`id`-seamed paths are the free loops*: they are exactly the closed paths
+{lean}`TauCeti.ClosedUnitPath X`, which {name}`TauCeti.circleMapHomeomorphClosedUnitPath` identifies
+with the maps from the circle. -/
 def idHomeomorph : SeamedPath (id : X → X) ≃ₜ ClosedUnitPath X where
   toFun γ := ⟨γ.val, γ.property.symm⟩
   invFun γ := ⟨γ.val, γ.property.symm⟩
@@ -217,26 +229,29 @@ theorem coe_idHomeomorph_symm (γ : ClosedUnitPath X) : ((idHomeomorph X).symm �
   (rfl)
 
 variable (X) in
-/-- **The seamed paths of the identity are the free loops**: a seamed path `γ` of the identity of
-`X`, a path with `γ 1 = γ 0`, is the circle map `exp (2πit) ↦ γ t`. -/
+/-- *The seamed paths of the identity are the free loops*: a seamed path $`\gamma` of the identity
+of {lean}`X`, a path with $`\gamma 1 = \gamma 0`, is the circle map
+$`\exp(2\pi i t) \mapsto \gamma(t)`. -/
 noncomputable def reflFreeLoopHomeomorph : SeamedPath ⇑(Homeomorph.refl X) ≃ₜ C(Circle, X) :=
   Homeomorph.trans (X := SeamedPath ⇑(Homeomorph.refl X)) (idHomeomorph X)
     circleMapHomeomorphClosedUnitPath.symm
 
-/-- The free loop of a seamed path `γ` of the identity passes through `γ t` at `exp (2πit)`. -/
+/-- The free loop of a seamed path {lean}`γ` of the identity passes through $`\gamma t` at
+$`\exp(2\pi i t)`. -/
 @[simp]
 theorem reflFreeLoopHomeomorph_unitToCircle (γ : SeamedPath ⇑(Homeomorph.refl X)) (t : I) :
     reflFreeLoopHomeomorph X γ (unitToCircle t) = γ.val t := by
   have h := circleMapHomeomorphClosedUnitPath_symm_unitToCircle (idHomeomorph X γ) t
   exact h.trans (congrArg (fun p : C(I, X) ↦ p t) (coe_idHomeomorph γ))
 
-/-- The seamed path of a free loop `δ` of `X` passes through `δ (exp (2πit))` at `t`. -/
+/-- The seamed path of a free loop {lean}`δ` of {lean}`X` passes through $`\delta(\exp(2\pi i t))`
+at {lean}`t`. -/
 @[simp]
 theorem coe_reflFreeLoopHomeomorph_symm_apply (δ : C(Circle, X)) (t : I) :
     ((reflFreeLoopHomeomorph X).symm δ).val t = δ (unitToCircle t) := by
   rw [← reflFreeLoopHomeomorph_unitToCircle, Homeomorph.apply_symm_apply]
 
-/-- The free loop of the constant path at `x` is the constant loop at `x`. -/
+/-- The free loop of the constant path at {lean}`x` is the constant loop at {lean}`x`. -/
 @[simp]
 theorem reflFreeLoopHomeomorph_const (x : X) :
     reflFreeLoopHomeomorph X (const (φ := ⇑(Homeomorph.refl X)) x rfl) =
@@ -248,8 +263,8 @@ theorem reflFreeLoopHomeomorph_const (x : X) :
 
 /-! ### Continuous families -/
 
-/-- The continuous family of seamed paths `y ↦ F (y, ·)` of a jointly continuous map `F` with the
-seam relation `F (y, 1) = φ (F (y, 0))`. -/
+/-- The continuous family of seamed paths $`y \mapsto F (y, \cdot)` of a jointly continuous map
+{lean}`F` with the seam relation $`F (y, 1) = \varphi (F (y, 0))`. -/
 def continuousFamily {Y : Type*} [TopologicalSpace Y] (F : Y × I → X) (hF : Continuous F)
     (hseam : ∀ y, F (y, 1) = φ (F (y, 0))) : C(Y, SeamedPath φ) where
   toFun y := ⟨⟨fun t ↦ F (y, t), hF.comp (continuous_const.prodMk continuous_id)⟩, hseam y⟩
@@ -264,10 +279,10 @@ theorem continuousFamily_apply {Y : Type*} [TopologicalSpace Y] (F : Y × I → 
     (continuousFamily F hF hseam y).val t = F (y, t) :=
   (rfl)
 
-/-- The path `s ↦ F (s, ·)` from `γ` to `γ₀` in the space of `φ`-seamed paths given by a jointly
-continuous map `F` on `[0, 1] × [0, 1]` with the seam relation `F (s, 1) = φ (F (s, 0))`, which
-restricts to `γ` on `{0} × [0, 1]` and to `γ₀` on `{1} × [0, 1]`. This is the seamed form of
-`Path.ofContinuousFamily`. -/
+/-- The path $`s \mapsto F (s, \cdot)` from {lean}`γ` to {lean}`γ₀` in the space of {lean}`φ`-seamed
+paths given by a jointly continuous map {lean}`F` on $`[0, 1] \times [0, 1]` with the seam relation
+$`F (s, 1) = \varphi (F (s, 0))`, which restricts to {lean}`γ` on $`\{0\} \times [0, 1]` and to
+{lean}`γ₀` on $`\{1\} \times [0, 1]`. This is the seamed form of {name}`Path.ofContinuousFamily`. -/
 def ofContinuousFamily {γ γ₀ : SeamedPath φ} (F : I × I → X) (hF : Continuous F)
     (hseam : ∀ s, F (s, 1) = φ (F (s, 0))) (h₀ : ∀ t, F (0, t) = γ.val t)
     (h₁ : ∀ t, F (1, t) = γ₀.val t) : Path γ γ₀ where
@@ -282,10 +297,10 @@ theorem ofContinuousFamily_apply {γ γ₀ : SeamedPath φ} (F : I × I → X) (
     (ofContinuousFamily F hF hseam h₀ h₁ s).val t = F (s, t) :=
   (rfl)
 
-/-- **A square of seamed paths is a homotopy.** Two paths `p`, `q` of `φ`-seamed paths from `γ`
-to `γ₀` are homotopic when a jointly continuous family `K (a, s)` of `φ`-seamed paths joins them,
-with ends `γ` and `γ₀` for every `a`. This is the seamed form of
-`Path.homotopic_of_continuous_square`. -/
+/-- *A square of seamed paths is a homotopy.* Two paths {lean}`p`, {lean}`q` of {lean}`φ`-seamed
+paths from {lean}`γ` to {lean}`γ₀` are homotopic when a jointly continuous family $`K(a, s)` of
+{lean}`φ`-seamed paths joins them, with ends {lean}`γ` and {lean}`γ₀` for every $`a`. This is the
+seamed form of {name}`Path.homotopic_of_continuous_square`. -/
 theorem homotopic_of_continuous_square {γ γ₀ : SeamedPath φ} {p q : Path γ γ₀}
     (K : (I × I) × I → X) (hK : Continuous K) (hseam : ∀ x, K (x, 1) = φ (K (x, 0)))
     (hp : ∀ s t, K ((0, s), t) = (p s).val t) (hq : ∀ s t, K ((1, s), t) = (q s).val t)
@@ -300,9 +315,10 @@ theorem homotopic_of_continuous_square {γ γ₀ : SeamedPath φ} {p q : Path γ
 
 /-! ### The loop of seamed paths traced by a sphere -/
 
-/-- **The loop of seamed paths traced by a sphere at a fixed point.** A sphere `p`, a map of the
-square sending its boundary to a fixed point `x` of `φ`, traces the loop `t ↦ (s ↦ p (s, t))` of
-`φ`-seamed paths at the constant path at `x`: each path `s ↦ p (s, t)` starts and ends at `x`. -/
+/-- *The loop of seamed paths traced by a sphere at a fixed point.* A sphere {lean}`p`, a map of the
+square sending its boundary to a fixed point {lean}`x` of {lean}`φ`, traces the loop
+$`t \mapsto (s \mapsto p (s, t))` of {lean}`φ`-seamed paths at the constant path at {lean}`x`: each
+path $`s \mapsto p (s, t)` starts and ends at {lean}`x`. -/
 def sphereLoop {x : X} (hx : IsFixedPt φ x) (p : Ω^ (Fin 2) X x) :
     Ω^ (Fin 1) (SeamedPath φ) (const x hx) :=
   have hb (t : Fin 1 → I) {s : I} (hs : s = 0 ∨ s = 1) : p ![s, t 0] = x :=
@@ -320,10 +336,11 @@ theorem sphereLoop_apply {x : X} (hx : IsFixedPt φ x) (p : Ω^ (Fin 2) X x) (t 
 
 /-! ### The loop of seamed paths traced by a periodic map -/
 
-/-- **A seamed map periodic in `s` traces a loop of seamed paths.** If a continuous map
-`u : ℝ × ℝ → X` satisfies the seam relation `u (s, t + 1) = φ (u (s, t))` and is periodic in `s`
-with period `T`, then the seamed paths `u (T s, ·)`, `s ∈ [0, 1]`, form a loop of `φ`-seamed
-paths at the seamed path `u (0, ·)`. -/
+/-- *A seamed map periodic in $`s` traces a loop of seamed paths.* If a continuous map
+$`u : \mathbb{R} \times \mathbb{R} \to X` satisfies the seam relation
+$`u (s, t + 1) = \varphi (u (s, t))` and is periodic in $`s` with period {lean}`T`, then the seamed
+paths $`u(T s, \cdot)`, $`s \in [0, 1]`, form a loop of {lean}`φ`-seamed paths at the seamed path
+$`u (0, \cdot)`. -/
 theorem exists_genLoop_apply_eq_of_apply_add {γ : SeamedPath φ} {u : ℝ × ℝ → X}
     (hu : Continuous u) (hseam : ∀ s t, u (s, t + 1) = φ (u (s, t))) {T : ℝ}
     (hper : ∀ s t, u (s + T, t) = u (s, t)) (h₀ : ∀ t : I, u (0, t) = γ.val t) :
@@ -336,10 +353,11 @@ theorem exists_genLoop_apply_eq_of_apply_add {γ : SeamedPath φ} {u : ℝ × �
   · simpa using (hper 0 t).trans (h₀ t)
   · rw [GenLoop.genLoopEquivOfUnique_symm_apply, ofContinuousFamily_apply]
 
-/-- **A seamed map periodic in `s` traces a circle of seamed paths.** If a continuous map
-`u : ℝ × ℝ → X` satisfies the seam relation `u (s, t + 1) = φ (u (s, t))` and is periodic in `s`
-with period `T`, then `[r] ↦ u (T r, ·)` is a continuous map from the circle `ℝ / ℤ` to the space
-of `φ`-seamed paths. -/
+/-- *A seamed map periodic in $`s` traces a circle of seamed paths.* If a continuous map
+$`u : \mathbb{R} \times \mathbb{R} \to X` satisfies the seam relation
+$`u (s, t + 1) = \varphi (u (s, t))` and is periodic in $`s` with period {lean}`T`, then
+$`[r] \mapsto u(T r, \cdot)` is a continuous map from the circle $`\mathbb{R} / \mathbb{Z}` to the
+space of {lean}`φ`-seamed paths. -/
 theorem exists_unitAddCircle_apply_eq_of_apply_add {u : ℝ × ℝ → X} (hu : Continuous u)
     (hseam : ∀ s t, u (s, t + 1) = φ (u (s, t))) {T : ℝ}
     (hper : ∀ s t, u (s + T, t) = u (s, t)) :
@@ -355,8 +373,8 @@ theorem exists_unitAddCircle_apply_eq_of_apply_add {u : ℝ × ℝ → X} (hu : 
 
 /-! ### Functoriality -/
 
-/-- A map `g` intertwining the seams, `g ∘ φ = ψ ∘ g`, sends `φ`-seamed paths to `ψ`-seamed paths
-by composition. -/
+/-- A map {lean}`g` intertwining the seams, $`g \circ \varphi = \psi \circ g`, sends
+{lean}`φ`-seamed paths to {lean}`ψ`-seamed paths by composition. -/
 def map {ψ : Y → Y} (g : C(X, Y)) (hg : Semiconj g φ ψ) : C(SeamedPath φ, SeamedPath ψ) where
   toFun γ := ⟨g.comp γ.val, (congrArg g (apply_one γ)).trans (hg.eq _)⟩
   continuous_toFun :=
@@ -385,18 +403,18 @@ theorem map_const {ψ : Y → Y} (g : C(X, Y)) (hg : Semiconj g φ ψ) (x : X) (
 
 /-! ### Reversal -/
 
-/-- The reversal of a `φ`-seamed path is `φ⁻¹`-seamed. -/
+/-- The reversal of a {lean}`φ`-seamed path is $`\varphi^{-1}`-seamed. -/
 private theorem apply_symm_one_eq {φ : X ≃ₜ X} (γ : SeamedPath φ) :
     γ.val (σ 1) = φ.symm (γ.val (σ 0)) := by
   simp
 
-/-- The reversal of a `φ⁻¹`-seamed path is `φ`-seamed. -/
+/-- The reversal of a $`\varphi^{-1}`-seamed path is {lean}`φ`-seamed. -/
 private theorem apply_symm_one_eq_of_symm {φ : X ≃ₜ X} (γ : SeamedPath φ.symm) :
     γ.val (σ 1) = φ (γ.val (σ 0)) := by
   simp
 
-/-- **Reversal of seamed paths.** For a homeomorphism `φ`, reversing the time of a `φ`-seamed path
-gives a `φ⁻¹`-seamed path, and this is a homeomorphism. -/
+/-- *Reversal of seamed paths.* For a homeomorphism {lean}`φ`, reversing the time of a
+{lean}`φ`-seamed path gives a $`\varphi^{-1}`-seamed path, and this is a homeomorphism. -/
 def symmHomeomorph (φ : X ≃ₜ X) : SeamedPath φ ≃ₜ SeamedPath φ.symm where
   toFun γ := ⟨γ.val.comp ⟨σ, continuous_symm⟩, apply_symm_one_eq γ⟩
   invFun γ := ⟨γ.val.comp ⟨σ, continuous_symm⟩, apply_symm_one_eq_of_symm γ⟩

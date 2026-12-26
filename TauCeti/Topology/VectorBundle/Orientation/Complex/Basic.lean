@@ -8,68 +8,78 @@ module
 public import TauCeti.LinearAlgebra.Complex.Orientation
 public import TauCeti.Topology.VectorBundle.Orientation.Prod
 public import TauCeti.Topology.VectorBundle.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical orientation of a complex vector bundle
 
-A complex vector bundle `E → B` with finite-dimensional model fibre `F` is canonically oriented as
-a real vector bundle: every fibre `E b` carries the canonical real orientation
-`TauCeti.complexOrientation (E b)` of a complex vector space, the orientation of the real basis
-`(v₁, i v₁, …, v_r, i v_r)` for any complex basis `(v₁, …, v_r)`. A complex-linear trivialization
-reads each of these fibre orientations as the canonical orientation of `F`
-(`Bundle.Trivialization.mapOrientation_complexOrientation`), so they are constant in every
-trivialization of the atlas and form an orientation `TauCeti.VectorBundleOrientation.complex F E`
-of the underlying real bundle, indexed by `Fin (2 * finrank ℂ F)`.
+A complex vector bundle $`E \to B` with finite-dimensional model fibre $`F` is canonically oriented
+as a real vector bundle: every fibre $`E(b)` carries the canonical real orientation
+$`\operatorname{complexOrientation}(E(b))` of a complex vector space, the orientation of the real
+basis $`(v_1, i v_1, \ldots, v_r, i v_r)` for any complex basis $`(v_1, \ldots, v_r)`. A
+complex-linear trivialization reads each of these fibre orientations as the canonical orientation of
+$`F` ({forward}`Bundle.Trivialization.mapOrientation_complexOrientation`), so they are constant in
+every trivialization of the atlas and form an orientation
+{forward}`TauCeti.VectorBundleOrientation.complex` of the underlying real bundle, indexed by
+$`\operatorname{Fin}(2 \cdot \operatorname{finrank}_{\mathbb{C}}(F))`.
 
 The real structure of the fibres is an ambient one compatible with the complex structure
-(`IsScalarTower ℝ ℂ`), and the real vector bundle structure is the one obtained by restricting
-scalars (`VectorBundle.restrictScalars`); since a vector bundle structure is a proposition, every
-real vector bundle structure on `E` agrees with it.
+({lean}`IsScalarTower ℝ ℂ`), and the real vector bundle structure is the one obtained by restricting
+scalars ({name}`VectorBundle.restrictScalars`); since a vector bundle structure is a proposition,
+every real vector bundle structure on $`E` agrees with it.
 
 The canonical orientation is natural under pullback
-(`TauCeti.VectorBundleOrientation.pullback_complex`), is the constant canonical orientation on a
-trivial bundle (`TauCeti.VectorBundleOrientation.complex_trivial`), and on a direct sum it is the
-direct-sum orientation of the canonical orientations of the summands, up to the identification of
-index types `2 * r₁ + 2 * r₂ = 2 * (r₁ + r₂)` (`TauCeti.VectorBundleOrientation.prod_complex`).
-A complex-linear isomorphism of fibres, possibly of bundles with different model fibres, preserves
-the canonical orientations (`TauCeti.VectorBundleOrientation.map_complex`), while a conjugate-linear
-one multiplies them by `(-1) ^ n`, `n` the complex rank
-(`TauCeti.VectorBundleOrientation.map_restrictScalarsₛₗ_complex`).
+({forward}`TauCeti.VectorBundleOrientation.pullback_complex`), is the constant canonical orientation
+on a trivial bundle ({forward}`TauCeti.VectorBundleOrientation.complex_trivial`), and on a direct
+sum it is the direct-sum orientation of the canonical orientations of the summands, up to the
+identification of index types $`2 \cdot r_1 + 2 \cdot r_2 = 2 \cdot (r_1 + r_2)`
+({forward}`TauCeti.VectorBundleOrientation.prod_complex`). A complex-linear isomorphism of fibres,
+possibly of bundles with different model fibres, preserves the canonical orientations
+({forward}`TauCeti.VectorBundleOrientation.map_complex`), while a conjugate-linear one multiplies
+them by $`(-1)^n`, $`n` the complex rank
+({forward}`TauCeti.VectorBundleOrientation.map_restrictScalarsₛₗ_complex`).
 
 ## Main definitions
 
-* `TauCeti.VectorBundleOrientation.complex`: the canonical orientation of a complex vector bundle.
+* {forward}`TauCeti.VectorBundleOrientation.complex`: the canonical orientation of a complex vector
+  bundle.
 
 ## Main results
 
-* `Bundle.Trivialization.mapOrientation_complexOrientation`: a complex-linear trivialization reads
-  the canonical orientation of a fibre as the canonical orientation of the model fibre.
-* `TauCeti.VectorBundleOrientation.mapOrientation_complex` and
-  `TauCeti.VectorBundleOrientation.mapOrientation_reindex_complex`: a complex-linear
+* {forward}`Bundle.Trivialization.mapOrientation_complexOrientation`: a complex-linear
+  trivialization reads the canonical orientation of a fibre as the canonical orientation of the
+  model fibre.
+* {forward}`TauCeti.VectorBundleOrientation.mapOrientation_complex` and
+  {forward}`TauCeti.VectorBundleOrientation.mapOrientation_reindex_complex`: a complex-linear
   trivialization reads the canonical orientation, possibly reindexed, as that of the model fibre.
-* `TauCeti.VectorBundleOrientation.mapOrientation_reindex_complex_eq_orientation`: for a complex
-  line bundle with fibre `ℂ`, a complex-linear trivialization reads the canonical orientation,
-  indexed by `Fin 2`, as `Complex.orientation`; likewise every complex-linear isomorphism
-  `ℂ ≃ L b` carries `Complex.orientation` to it
-  (`TauCeti.VectorBundleOrientation.map_orientation_eq_reindex_complex`).
-* `TauCeti.VectorBundleOrientation.pullback_complex`: the canonical orientation of a pullback
-  bundle is the pullback of the canonical orientation.
-* `TauCeti.VectorBundleOrientation.complex_trivial`: the canonical orientation of the trivial
-  bundle `B × F` is the constant orientation `complexOrientation F`.
-* `TauCeti.VectorBundleOrientation.prod_complex`: the direct-sum orientation of the canonical
-  orientations is the canonical orientation of the direct sum;
-  `TauCeti.VectorBundleOrientation.reindex_prod_reindex_complex` is the same statement with the
-  index types recast to arbitrary `Fin m`, `Fin n` and `Fin k`.
-* `TauCeti.VectorBundleOrientation.map_complex`: a complex-linear isomorphism of fibres carries the
-  canonical orientation to the canonical orientation; `map_complex_same` is the simp form for
-  bundles with the same model fibre.
-* `TauCeti.VectorBundleOrientation.map_restrictScalarsₛₗ_complex`: a conjugate-linear isomorphism
-  of fibres multiplies the canonical orientation by `(-1) ^ n`, `n` the complex rank;
-  `map_restrictScalarsₛₗ_complex_same` is the simp form for bundles with the same model fibre.
+* {forward}`TauCeti.VectorBundleOrientation.mapOrientation_reindex_complex_eq_orientation`: for a
+  complex line bundle with fibre $`\mathbb{C}`, a complex-linear trivialization reads the canonical
+  orientation, indexed by {lean}`Fin 2`, as {name}`Complex.orientation`; likewise every
+  complex-linear isomorphism $`\mathbb{C} \simeq L b` carries {name}`Complex.orientation` to it
+  ({forward}`TauCeti.VectorBundleOrientation.map_orientation_eq_reindex_complex`).
+* {forward}`TauCeti.VectorBundleOrientation.pullback_complex`: the canonical orientation of a
+  pullback bundle is the pullback of the canonical orientation.
+* {forward}`TauCeti.VectorBundleOrientation.complex_trivial`: the canonical orientation of the
+  trivial bundle $`B \times F` is the constant orientation $`\operatorname{complexOrientation}(F)`.
+* {forward}`TauCeti.VectorBundleOrientation.prod_complex`: the direct-sum orientation of the
+  canonical orientations is the canonical orientation of the direct sum;
+  {forward}`TauCeti.VectorBundleOrientation.reindex_prod_reindex_complex` is the same statement with
+  the index types recast to arbitrary {forward_lean}`Fin m`, {forward_lean}`Fin n` and
+  {forward_lean}`Fin k`.
+* {forward}`TauCeti.VectorBundleOrientation.map_complex`: a complex-linear isomorphism of fibres
+  carries the canonical orientation to the canonical orientation;
+  {forward (full := TauCeti.VectorBundleOrientation.map_complex_same)}`map_complex_same` is the simp
+  form for bundles with the same model fibre.
+* {forward}`TauCeti.VectorBundleOrientation.map_restrictScalarsₛₗ_complex`: a conjugate-linear
+  isomorphism of fibres multiplies the canonical orientation by $`(-1)^n`, $`n` the complex rank;
+  {forward (full := TauCeti.VectorBundleOrientation.map_restrictScalarsₛₗ_complex_same)}`map_restrictScalarsₛₗ_complex_same`
+  is the simp form for bundles with the same model fibre.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 (the canonical orientation of a complex vector bundle).
 -/
 
@@ -88,7 +98,7 @@ variable {B : Type*} [TopologicalSpace B]
   [∀ b, Module ℝ (E b)] [∀ b, Module ℂ (E b)] [∀ b, IsScalarTower ℝ ℂ (E b)]
 
 /-- A complex-linear trivialization reads the canonical real orientation of a fibre as the canonical
-real orientation of the model fibre, after identifying the index types with `Fin n`. -/
+real orientation of the model fibre, after identifying the index types with {lean}`Fin n`. -/
 theorem mapOrientation_complexOrientation (e : Trivialization F (π F E)) [e.IsLinear ℂ]
     [e.IsLinear ℝ] {b : B} (hb : b ∈ e.baseSet) [FiniteDimensional ℂ (E b)] {n : ℕ}
     (hE : 2 * finrank ℂ (E b) = n) (hF : 2 * finrank ℂ F = n) :
@@ -115,9 +125,10 @@ variable {B : Type*} [TopologicalSpace B]
 
 local instance : VectorBundle ℝ F E := VectorBundle.restrictScalars ℝ ℂ F E
 
-/-- **The canonical orientation of a complex vector bundle**: every fibre `E b` of the underlying
-real bundle is oriented by its canonical real orientation `complexOrientation (E b)`, the
-orientation of `(v₁, i v₁, …, v_r, i v_r)` for any complex basis `(v₁, …, v_r)` of `E b`. -/
+/-- *The canonical orientation of a complex vector bundle*: every fibre $`E(b)` of the underlying
+real bundle is oriented by its canonical real orientation
+$`\operatorname{complexOrientation}(E(b))`, the orientation of $`(v_1, i v_1, \ldots, v_r, i v_r)`
+for any complex basis $`(v_1, \ldots, v_r)` of $`E(b)`. -/
 def complex : VectorBundleOrientation F E (Fin (2 * finrank ℂ F)) :=
   haveI : FiniteDimensional ℝ F := Module.Finite.trans ℂ F
   haveI := fun b ↦ VectorBundle.finiteDimensional ℂ F E b
@@ -149,17 +160,17 @@ theorem mapOrientation_complex (e : Trivialization F (π F E)) [e.IsLinear ℂ] 
   rw [complex_apply, Trivialization.mapOrientation_complexOrientation _ _ _ rfl, finCongr_refl,
     Orientation.reindex_refl, Equiv.refl_apply]
 
-/-- A complex-linear trivialization reads the canonical orientation, reindexed along `f`, as the
-canonical orientation of the model fibre reindexed along `f`. -/
+/-- A complex-linear trivialization reads the canonical orientation, reindexed along {lean}`f`, as
+the canonical orientation of the model fibre reindexed along {lean}`f`. -/
 theorem mapOrientation_reindex_complex {ι : Type*} (f : Fin (2 * finrank ℂ F) ≃ ι)
     (e : Trivialization F (π F E)) [e.IsLinear ℂ] [e.IsLinear ℝ] {b : B} (hb : b ∈ e.baseSet) :
     e.mapOrientation ι hb (reindex f (complex F E) b) =
       Orientation.reindex ℝ F f (complexOrientation F) := by
   rw [reindex_apply, Trivialization.mapOrientation_reindex, mapOrientation_complex]
 
-/-- **Naturality of the canonical orientation.** The canonical orientation of the pullback `f*E` of
-a complex vector bundle along a continuous map `f` is the pullback of the canonical orientation
-of `E`. -/
+/-- *Naturality of the canonical orientation.* The canonical orientation of the pullback $`f\cdot E`
+of a complex vector bundle along a continuous map {lean}`f` is the pullback of the canonical
+orientation of {lean}`E`. -/
 @[simp]
 theorem pullback_complex {B' : Type*} [TopologicalSpace B'] (f : C(B', B)) :
     (complex F E).pullback f = complex F ((⇑f) *ᵖ E) := by
@@ -170,8 +181,8 @@ theorem pullback_complex {B' : Type*} [TopologicalSpace B'] (f : C(B', B)) :
   -- canonical orientation.
   rfl
 
-/-- The canonical orientation of the trivial bundle `B × F` is the constant orientation given by
-the canonical orientation of `F`. -/
+/-- The canonical orientation of the trivial bundle $`B \times F` is the constant orientation given
+by the canonical orientation of {lean}`F`. -/
 @[simp]
 theorem complex_trivial : complex F (Bundle.Trivial B F) = trivial B (complexOrientation F) := by
   ext b
@@ -196,9 +207,9 @@ local instance instVectorBundleRealComplexFiberwiseSource : VectorBundle ℝ F E
 local instance instVectorBundleRealComplexFiberwiseTarget : VectorBundle ℝ F' E' :=
   VectorBundle.restrictScalars ℝ ℂ F' E'
 
-/-- A complex-linear isomorphism `E'_{b'} ≃ E_b` of fibres of complex vector bundles carries the
-canonical orientation of `E'_{b'}` to that of `E_b`, after identifying the index types
-`2 * dim F = 2 * dim F'` of the model fibres. -/
+/-- A complex-linear isomorphism $`E'_{b'} \simeq E_b` of fibres of complex vector bundles carries
+the canonical orientation of $`E'_{b'}` to that of $`E_b`, after identifying the index types
+$`2 \cdot \dim F = 2 \cdot \dim F'` of the model fibres. -/
 theorem map_complex {b' : B'} {b : B} (f : E' b' ≃ₗ[ℂ] E b) :
     Orientation.map _ (f.restrictScalars ℝ) (complex F' E' b') =
       Orientation.reindex ℝ (E b)
@@ -211,10 +222,10 @@ theorem map_complex {b' : B'} {b : B} (f : E' b' ≃ₗ[ℂ] E b) :
     ← Orientation.reindex_trans, ← Orientation.reindex_trans]
   exact congrArg (Orientation.reindex ℝ (E b) · _) (Equiv.ext fun _ ↦ by simp)
 
-/-- A conjugate-linear isomorphism `E'_{b'} ≃ E_b` of fibres of complex vector bundles carries the
-canonical orientation of `E'_{b'}` to `(-1) ^ n` times that of `E_b`, after identifying the index
-types `2 * dim F = 2 * dim F'` of the model fibres, where `n` is the complex dimension of the model
-fibre `F'` of `E'`. -/
+/-- A conjugate-linear isomorphism $`E'_{b'} \simeq E_b` of fibres of complex vector bundles carries
+the canonical orientation of $`E'_{b'}` to $`(-1)^n` times that of $`E_b`, after identifying the
+index types $`2 \cdot \dim F = 2 \cdot \dim F'` of the model fibres, where $`n` is the complex
+dimension of the model fibre {lean}`F'` of {lean}`E'`. -/
 theorem map_restrictScalarsₛₗ_complex {b' : B'} {b : B} (f : E' b' ≃ₛₗ[starRingEnd ℂ] E b) :
     Orientation.map _ (f.restrictScalarsₛₗ ℝ) (complex F' E' b') =
       (-1 : ℝˣ) ^ finrank ℂ F' •
@@ -232,8 +243,8 @@ theorem map_restrictScalarsₛₗ_complex {b' : B'} {b : B} (f : E' b' ≃ₛₗ
     ← Orientation.reindex_trans, ← Orientation.reindex_trans]
   exact congrArg (fun e ↦ _ • Orientation.reindex ℝ (E b) e _) (Equiv.ext fun _ ↦ by simp)
 
-/-- A complex-linear isomorphism `E'_{b'} ≃ E_b` of fibres of complex vector bundles with the same
-model fibre `F` carries the canonical orientation of `E'_{b'}` to that of `E_b`. -/
+/-- A complex-linear isomorphism $`E'_{b'} \simeq E_b` of fibres of complex vector bundles with the
+same model fibre {lean}`F` carries the canonical orientation of $`E'_{b'}` to that of $`E_b`. -/
 @[simp]
 theorem map_complex_same {E' : B' → Type*} [TopologicalSpace (TotalSpace F E')]
     [∀ b, AddCommGroup (E' b)] [∀ b, Module ℝ (E' b)] [∀ b, Module ℂ (E' b)]
@@ -242,9 +253,9 @@ theorem map_complex_same {E' : B' → Type*} [TopologicalSpace (TotalSpace F E')
     Orientation.map _ (f.restrictScalars ℝ) (complex F E' b') = complex F E b := by
   rw [map_complex (F := F), finCongr_refl, Orientation.reindex_refl, Equiv.refl_apply]
 
-/-- A conjugate-linear isomorphism `E'_{b'} ≃ E_b` of fibres of complex vector bundles with the same
-model fibre `F` carries the canonical orientation of `E'_{b'}` to `(-1) ^ n` times that of `E_b`,
-where `n` is the complex dimension of `F`. -/
+/-- A conjugate-linear isomorphism $`E'_{b'} \simeq E_b` of fibres of complex vector bundles with
+the same model fibre {lean}`F` carries the canonical orientation of $`E'_{b'}` to $`(-1)^n` times
+that of $`E_b`, where $`n` is the complex dimension of {lean}`F`. -/
 @[simp]
 theorem map_restrictScalarsₛₗ_complex_same {E' : B' → Type*} [TopologicalSpace (TotalSpace F E')]
     [∀ b, AddCommGroup (E' b)] [∀ b, Module ℝ (E' b)] [∀ b, Module ℂ (E' b)]
@@ -276,9 +287,9 @@ local instance : VectorBundle ℝ F₂ E₂ := VectorBundle.restrictScalars ℝ 
 local instance : FiniteDimensional ℝ F₁ := Module.Finite.trans ℂ F₁
 local instance : FiniteDimensional ℝ F₂ := Module.Finite.trans ℂ F₂
 
-/-- **The canonical orientation of a direct sum** of complex vector bundles is the direct-sum
-orientation of the canonical orientations of the summands, `E₁` before `E₂`, after identifying the
-index types through `2 * r₁ + 2 * r₂ = 2 * (r₁ + r₂)`. -/
+/-- *The canonical orientation of a direct sum* of complex vector bundles is the direct-sum
+orientation of the canonical orientations of the summands, {lean}`E₁` before {lean}`E₂`, after
+identifying the index types through $`2 \cdot r_1 + 2 \cdot r_2 = 2 \cdot (r_1 + r_2)`. -/
 theorem prod_complex (b : B) :
     prod (complex F₁ E₁) (complex F₂ E₂) finrank_real_eq_two_mul_finrank_complex
         finrank_real_eq_two_mul_finrank_complex b =
@@ -294,10 +305,11 @@ theorem prod_complex (b : B) :
     prod_complexOrientation, ← Orientation.reindex_trans, ← Orientation.reindex_trans]
   exact congrArg (Orientation.reindex ℝ _ · _) (Equiv.ext fun _ ↦ by simp)
 
-/-- **The canonical orientation of a direct sum, with recast index types.** The direct-sum
-orientation of the canonical orientations of `E₁` and `E₂`, each indexed by `Fin m` and `Fin n`
-along `2 * finrank ℂ F₁ = m` and `2 * finrank ℂ F₂ = n`, and recast to `Fin k` along
-`m + n = k`, is the canonical orientation of `E₁ ×ᵇ E₂` indexed by `Fin k`. -/
+/-- *The canonical orientation of a direct sum, with recast index types.* The direct-sum orientation
+of the canonical orientations of {lean}`E₁` and {lean}`E₂`, each indexed by {lean}`Fin m` and
+{lean}`Fin n` along {lean}`2 * finrank ℂ F₁ = m` and {lean}`2 * finrank ℂ F₂ = n`, and recast to
+{lean}`Fin k` along $`m + n = k`, is the canonical orientation of {lean}`E₁ ×ᵇ E₂` indexed by
+{lean}`Fin k`. -/
 theorem reindex_prod_reindex_complex {m n k : ℕ} (h₁ : 2 * finrank ℂ F₁ = m)
     (h₂ : 2 * finrank ℂ F₂ = n) (h : m + n = k) (h' : 2 * finrank ℂ (F₁ × F₂) = k)
     (hm : finrank ℝ F₁ = m) (hn : finrank ℝ F₂ = n) :
@@ -321,18 +333,19 @@ variable {B : Type*} [TopologicalSpace B] {L : B → Type*} [TopologicalSpace (T
 
 local instance : VectorBundle ℝ ℂ L := VectorBundle.restrictScalars ℝ ℂ ℂ L
 
-/-- **A trivialization reads the orientation of a complex line bundle as that of `ℂ`.** For a
-complex line bundle with model fibre `ℂ`, a complex-linear trivialization reads the canonical
-orientation, indexed by `Fin 2`, as the standard orientation `Complex.orientation`. -/
+/-- *A trivialization reads the orientation of a complex line bundle as that of $`\mathbb{C}`.* For
+a complex line bundle with model fibre $`\mathbb{C}`, a complex-linear trivialization reads the
+canonical orientation, indexed by {lean}`Fin 2`, as the standard orientation
+{name}`Complex.orientation`. -/
 theorem mapOrientation_reindex_complex_eq_orientation (h : 2 * finrank ℂ ℂ = 2)
     (e : Trivialization ℂ (π ℂ L)) [e.IsLinear ℂ] [e.IsLinear ℝ] {b : B} (hb : b ∈ e.baseSet) :
     e.mapOrientation (Fin 2) hb (reindex (finCongr h) (complex ℂ L) b) = Complex.orientation :=
   (mapOrientation_reindex_complex ℂ L _ e hb).trans reindex_complexOrientation_complex
 
-/-- **A complex frame reads the orientation of a complex line bundle as that of `ℂ`.** For a
-complex line bundle with model fibre `ℂ`, every complex-linear isomorphism `f : ℂ ≃ L b` carries the
-standard orientation `Complex.orientation` to the canonical orientation of the fibre, indexed by
-`Fin 2`. -/
+/-- *A complex frame reads the orientation of a complex line bundle as that of $`\mathbb{C}`.* For a
+complex line bundle with model fibre $`\mathbb{C}`, every complex-linear isomorphism
+{lean}`f : ℂ ≃ L b` carries the standard orientation {name}`Complex.orientation` to the canonical
+orientation of the fibre, indexed by {lean}`Fin 2`. -/
 theorem map_orientation_eq_reindex_complex (h : 2 * finrank ℂ ℂ = 2) {b : B}
     (f : ℂ ≃ₗ[ℂ] L b) :
     Complex.orientation.map (Fin 2) (f.restrictScalars ℝ) =

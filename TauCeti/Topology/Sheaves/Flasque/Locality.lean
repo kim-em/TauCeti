@@ -10,51 +10,56 @@ public import Mathlib.Topology.Sheaves.Flasque
 public import TauCeti.Topology.Sheaves.Functors
 public import TauCeti.Topology.Sheaves.Presheaf
 import Mathlib.Order.Zorn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flasqueness is a local property
 
 A sheaf of sets is flasque when all of its restriction maps are surjective. This file proves that
-this can be checked locally: if every point of `X` has an open neighbourhood `W` such that every
-restriction map `F(V) → F(U)` with `U ⊆ V ⊆ W` is surjective, then every restriction map of `F`
-is surjective.
+this can be checked locally: if every point of $`X` has an open neighbourhood $`W` such that every
+restriction map $`F(V) \to F(U)` with $`U \subseteq V \subseteq W` is surjective, then every
+restriction map of $`F` is surjective.
 
-The proof is the classical Zorn argument. Fix `U ⊆ V` and a section `s` over `U`, and order the
-extensions of `s` to opens between `U` and `V` by extension of domain. A chain of extensions glues
-to an upper bound, so there is a maximal extension `t` over some `O`. Given a point `x ∈ V`, choose
-a neighbourhood `W` as above; the restriction of `t` to `O ∩ V ∩ W` extends to `V ∩ W` because
-restrictions inside `W` are surjective, and the two sections glue to an extension over
-`O ∪ (V ∩ W)`. Maximality forces `x ∈ O`, hence `O = V`.
+The proof is the classical Zorn argument. Fix $`U \subseteq V` and a section $`s` over $`U`, and
+order the extensions of $`s` to opens between $`U` and $`V` by extension of domain. A chain of
+extensions glues to an upper bound, so there is a maximal extension $`t` over some $`O`. Given a
+point $`x \in V`, choose a neighbourhood $`W` as above; the restriction of $`t` to
+$`O \cap V \cap W` extends to $`V \cap W` because restrictions inside $`W` are surjective, and the
+two sections glue to an extension over $`O \cup (V \cap W)`. Maximality forces $`x \in O`, hence
+$`O = V`.
 
 The argument is carried out for presheaves of types satisfying the sheaf condition, and is then
 transported to sheaves valued in a concrete category whose forgetful functor preserves limits, such
-as sheaves of modules or of abelian groups. For such sheaves Mathlib's `TopCat.Sheaf.IsFlasque`
-asks that all restriction maps be epimorphisms; surjective restrictions are epimorphisms, so the
-locality statement yields flasqueness. If the forgetful functor moreover preserves epimorphisms,
-flasqueness is shown to be equivalent to flasqueness of the restrictions to the members of some
-open cover; since flasqueness is invariant under isomorphism, a sheaf which is locally isomorphic
-to flasque sheaves is then flasque.
+as sheaves of modules or of abelian groups. For such sheaves Mathlib's
+{name}`TopCat.Sheaf.IsFlasque` asks that all restriction maps be epimorphisms; surjective
+restrictions are epimorphisms, so the locality statement yields flasqueness. If the forgetful
+functor moreover preserves epimorphisms, flasqueness is shown to be equivalent to flasqueness of the
+restrictions to the members of some open cover; since flasqueness is invariant under isomorphism, a
+sheaf which is locally isomorphic to flasque sheaves is then flasque.
 
 ## Main declarations
 
-* `TopCat.Presheaf.IsFlasque.of_iso`: a presheaf isomorphic to a flasque presheaf is flasque;
-* `TopCat.Presheaf.IsSheaf.map_surjective_of_locally_flasque`: the locality statement for
+* {forward}`TopCat.Presheaf.IsFlasque.of_iso`: a presheaf isomorphic to a flasque presheaf is
+  flasque;
+* {forward}`TopCat.Presheaf.IsSheaf.map_surjective_of_locally_flasque`: the locality statement for
   sheaves of types;
-* `TopCat.Sheaf.map_surjective_of_locally_flasque`: the same statement for sheaves valued in a
-  concrete category;
-* `TopCat.Sheaf.isFlasque_of_locally_flasque`: local surjectivity of restrictions implies
+* {forward}`TopCat.Sheaf.map_surjective_of_locally_flasque`: the same statement for sheaves valued
+  in a concrete category;
+* {forward}`TopCat.Sheaf.isFlasque_of_locally_flasque`: local surjectivity of restrictions implies
   flasqueness;
-* `TopCat.Sheaf.isFlasque_iff_locally_isFlasque`: a sheaf is flasque if and only if every point
-  has an open neighbourhood on which its restriction is flasque;
-* `TopCat.Sheaf.isFlasque_of_locally_iso`: a sheaf which is locally isomorphic to flasque sheaves
-  is flasque.
-* `CategoryTheory.Sheaf.isFlasque`: flasque sheaves, as a class of objects closed under
+* {forward}`TopCat.Sheaf.isFlasque_iff_locally_isFlasque`: a sheaf is flasque if and only if every
+  point has an open neighbourhood on which its restriction is flasque;
+* {forward}`TopCat.Sheaf.isFlasque_of_locally_iso`: a sheaf which is locally isomorphic to flasque
+  sheaves is flasque.
+* {forward}`CategoryTheory.Sheaf.isFlasque`: flasque sheaves, as a class of objects closed under
   isomorphisms.
 
 ## References
 
-* R. Godement, *Topologie algébrique et théorie des faisceaux*, Chapitre II, §3.
-* G. E. Bredon, *Sheaf Theory*, Chapter II, §5.
+* R. Godement, _Topologie algébrique et théorie des faisceaux_, Chapitre II, §3.
+* G. E. Bredon, _Sheaf Theory_, Chapter II, §5.
 -/
 
 public section
@@ -171,7 +176,7 @@ instance isFlasque_sheafPullback_obj {Y : TopCat.{u}} {f : Y ⟶ X} (hf : IsOpen
     exact Presheaf.IsFlasque.epi (F := F.obj) _
 
 /-- Flasqueness of a sheaf is local: a sheaf is flasque if and only if every point has an open
-neighbourhood `W` such that the restriction of the sheaf to `W` is flasque. -/
+neighbourhood $`W` such that the restriction of the sheaf to $`W` is flasque. -/
 theorem isFlasque_iff_locally_isFlasque {FC : C → C → Type*} {CC : C → Type*}
     [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory C FC]
     [PreservesLimitsOfSize.{u, u} (CategoryTheory.forget C)]
@@ -198,8 +203,8 @@ theorem isFlasque_iff_locally_isFlasque {FC : C → C → Type*} {CC : C → Typ
     rwa [IsOpenEmbedding.sheafPullback_obj_obj_map] at this
   exact (CategoryTheory.epi_iff_surjective ((CategoryTheory.forget C).map _)).mp inferInstance
 
-/-- A sheaf is flasque if every point has an open neighbourhood `W` on which the sheaf is
-isomorphic to a flasque sheaf on `W`. -/
+/-- A sheaf is flasque if every point has an open neighbourhood $`W` on which the sheaf is
+isomorphic to a flasque sheaf on $`W`. -/
 theorem isFlasque_of_locally_iso {FC : C → C → Type*} {CC : C → Type*}
     [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory C FC]
     [PreservesLimitsOfSize.{u, u} (CategoryTheory.forget C)]
@@ -219,12 +224,12 @@ end TopCat
 
 namespace CategoryTheory.Sheaf
 
-/-- Flasque sheaves on `X` with values in `A`, as a class of objects. -/
+/-- Flasque sheaves on {lean}`X` with values in {lean}`A`, as a class of objects. -/
 def isFlasque (X : TopCat.{u}) (A : Type*) [Category* A] :
     ObjectProperty (Sheaf (Opens.grothendieckTopology X) A) :=
   fun G ↦ TopCat.Presheaf.IsFlasque G.obj
 
-/-- A sheaf satisfies `isFlasque` exactly when its underlying presheaf is flasque. -/
+/-- A sheaf satisfies {name}`isFlasque` exactly when its underlying presheaf is flasque. -/
 @[simp]
 lemma isFlasque_iff {X : TopCat.{u}} {A : Type*} [Category* A]
     {G : Sheaf (Opens.grothendieckTopology X) A} :

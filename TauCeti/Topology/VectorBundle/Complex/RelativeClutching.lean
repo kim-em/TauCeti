@@ -6,97 +6,106 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.VectorBundle.Complex.Clutching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative clutching number of a complex vector bundle over a square
 
-Let `E` be a complex vector bundle over a space `X`, with finite-dimensional model fibre `F`, and
-let `u : I² → X` be a map from the square. A **boundary frame** along `u` is a family of
-complex-linear isomorphisms `τ y : F ≃ E (u y)` that depends continuously on `y` along the boundary
-`∂I²` of the square; nothing is required of it inside. Such a `τ` is a trivialization of the
-pullback `u^* E` over the boundary circle, and the obstruction to extending it over the whole
-square is an integer, the **relative clutching number** `TauCeti.relativeClutchingNumber u τ`.
-This is the relative first Chern number `c₁^τ(u^* E)` of the pullback bundle over the disc, relative
-to the boundary trivialization `τ`, from which the index formulas for Cauchy–Riemann operators on
-surfaces with boundary or cylindrical ends are written.
+Let $`E` be a complex vector bundle over a space $`X`, with finite-dimensional model fibre $`F`, and
+let $`u : I^2 \to X` be a map from the square. A *boundary frame* along $`u` is a family of
+complex-linear isomorphisms $`\tau(y) : F \simeq E(u(y))` that depends continuously on $`y` along
+the boundary $`\partial I^2` of the square; nothing is required of it inside. Such a $`\tau` is a
+trivialization of the pullback $`u^* E` over the boundary circle, and the obstruction to extending
+it over the whole square is an integer, the *relative clutching number*
+{forward}`TauCeti.relativeClutchingNumber` of u and τ. This is the relative first Chern number
+$`c_1^\tau(u^* E)` of the pullback bundle over the disc, relative to the boundary trivialization
+$`\tau`, from which the index formulas for Cauchy–Riemann operators on surfaces with boundary or
+cylindrical ends are written.
 
-It is computed as follows. Along `u` the bundle has a frame `φ`, continuous on the whole square,
-because the square is contractible (`TauCeti.exists_continuous_frame`). On the boundary the
-transition `(φ y)⁻¹ ∘ τ y : F ≃ F` expresses the boundary frame `τ` in the frame `φ`, and the
-relative clutching number is the winding number of its determinant once counterclockwise around
-the boundary of the square: the degree `TauCeti.squareBoundaryDegree` of its normalized determinant
-`det / |det|`. It does not depend on the frame `φ`
-(`TauCeti.relativeClutchingNumber_eq_squareBoundaryDegree`), since two frames differ by a
-continuous family of automorphisms over the whole square, whose determinant has degree `0`.
+It is computed as follows. Along $`u` the bundle has a frame $`\varphi`, continuous on the whole
+square, because the square is contractible ({name}`TauCeti.exists_continuous_frame`). On the
+boundary the transition $`(\varphi y)^{-1} \circ \tau y : F \simeq F` expresses the boundary frame
+$`\tau` in the frame $`\varphi`, and the relative clutching number is the winding number of its
+determinant once counterclockwise around the boundary of the square: the degree
+{name}`TauCeti.squareBoundaryDegree` of its normalized determinant $`\det / |\det|`. It does not
+depend on the frame $`\varphi` ({forward}`TauCeti.relativeClutchingNumber_eq_squareBoundaryDegree`),
+since two frames differ by a continuous family of automorphisms over the whole square, whose
+determinant has degree $`0`.
 
 The relative clutching number has the laws of a relative first Chern number:
 
-* **extension:** it vanishes when `τ` extends to a frame continuous on the whole square
-  (`TauCeti.relativeClutchingNumber_eq_zero_of_continuous`);
-* **change of boundary frame:** replacing `τ` by `τ ∘ g` for a continuous family `g` of
-  automorphisms of `F` along the boundary adds the winding number of `det g`
-  (`TauCeti.relativeClutchingNumber_trans`); equivalently, replacing `τ` by another boundary frame
-  `τ'` adds the winding number of `det (τ⁻¹ τ')`
-  (`TauCeti.relativeClutchingNumber_eq_add_squareBoundaryDegree`);
-* **homotopy:** it is invariant under homotopies of the map and of the boundary frame together
-  (`TauCeti.relativeClutchingNumber_eq_of_homotopy`), and it only depends on the map and on the
-  values of the boundary frame in the total space (`TauCeti.relativeClutchingNumber_eq_of_eq`);
-* **reparametrization:** it does not change under a reparametrization `(s, t) ↦ (φ s, t)` of the
-  square with `φ 0 = 0` and `φ 1 = 1` (`TauCeti.relativeClutchingNumber_reparam`);
-* **subdivision:** cutting the square along the vertical segment `s = 1/2`, along which `τ` is also
-  continuous, writes it as the sum of the relative clutching numbers of the two halves
-  (`TauCeti.relativeClutchingNumber_eq_add`). This is the excision law: relative first Chern
-  numbers of pieces glued along a common boundary arc with a common frame add up.
+* *extension:* it vanishes when $`\tau` extends to a frame continuous on the whole square
+  ({forward}`TauCeti.relativeClutchingNumber_eq_zero_of_continuous`);
+* *change of boundary frame:* replacing $`\tau` by $`\tau \circ g` for a continuous family $`g` of
+  automorphisms of $`F` along the boundary adds the winding number of $`\det g`
+  ({forward}`TauCeti.relativeClutchingNumber_trans`); equivalently, replacing $`\tau` by another
+  boundary frame $`\tau'` adds the winding number of $`\det(\tau^{-1}(\tau'))`
+  ({forward}`TauCeti.relativeClutchingNumber_eq_add_squareBoundaryDegree`);
+* *homotopy:* it is invariant under homotopies of the map and of the boundary frame together
+  ({forward}`TauCeti.relativeClutchingNumber_eq_of_homotopy`), and it only depends on the map and on
+  the values of the boundary frame in the total space
+  ({forward}`TauCeti.relativeClutchingNumber_eq_of_eq`);
+* *reparametrization:* it does not change under a reparametrization $`(s, t) \mapsto (\varphi s, t)`
+  of the square with $`\varphi 0 = 0` and $`\varphi 1 = 1`
+  ({forward}`TauCeti.relativeClutchingNumber_reparam`);
+* *subdivision:* cutting the square along the vertical segment $`s = 1/2`, along which $`\tau` is
+  also continuous, writes it as the sum of the relative clutching numbers of the two halves
+  ({forward}`TauCeti.relativeClutchingNumber_eq_add`). This is the excision law: relative first
+  Chern numbers of pieces glued along a common boundary arc with a common frame add up.
 
-A bundle map carries boundary frames to boundary frames. If `Φ x : E x ≃ E' (f x)` is a family of
-complex-linear isomorphisms covering `f : X → Y`, continuous on total spaces, then `E'` along
-`f ∘ u` relative to the transported frame `Φ ∘ τ` has the same relative clutching number
-(`TauCeti.relativeClutchingNumber_map_of_continuousLinearEquiv`); if the `Φ x` are conjugate
-linear, the relative clutching number changes sign
-(`TauCeti.relativeClutchingNumber_map_of_conjugateLinear`), because conjugating an automorphism by
-a conjugate-linear isomorphism conjugates its determinant.
+A bundle map carries boundary frames to boundary frames. If $`\Phi(x) : E(x) \simeq E'(f(x))` is a
+family of complex-linear isomorphisms covering $`f : X \to Y`, continuous on total spaces, then
+$`E'` along $`f \circ u` relative to the transported frame $`\Phi \circ \tau` has the same relative
+clutching number ({forward}`TauCeti.relativeClutchingNumber_map_of_continuousLinearEquiv`); if the
+$`\Phi x` are conjugate linear, the relative clutching number changes sign
+({forward}`TauCeti.relativeClutchingNumber_map_of_conjugateLinear`), because conjugating an
+automorphism by a conjugate-linear isomorphism conjugates its determinant.
 
-Finally, it is the clutching number `TauCeti.clutchingNumber` of a sphere relative to a boundary
-frame. In a trivialization `e` of `E` defined over the image of the boundary, the relative clutching
-number is the difference of the degrees of the clutching functions of `φ` and `τ` read in `e`
-(`TauCeti.relativeClutchingNumber_eq_sub`). For a sphere `p : Ω^ (Fin 2) X x`, which sends the
-boundary to `x`, this gives `c₁(p^* E) = c₁^τ(p^* E) + deg_e(τ)`
-(`TauCeti.clutchingNumber_eq_relativeClutchingNumber_add`): the absolute number is recovered from
-the relative one by adding the winding of the boundary frame in the trivialization near the base
-point. When `τ` is the frame of the trivialization itself, the two numbers agree
-(`TauCeti.clutchingNumber_eq_relativeClutchingNumber`).
+Finally, it is the clutching number {name}`TauCeti.clutchingNumber` of a sphere relative to a
+boundary frame. In a trivialization $`e` of $`E` defined over the image of the boundary, the
+relative clutching number is the difference of the degrees of the clutching functions of $`\varphi`
+and $`\tau` read in $`e` ({forward}`TauCeti.relativeClutchingNumber_eq_sub`). For a sphere
+$`p : \Omega^{\operatorname{Fin} 2}(X, x)`, which sends the boundary to $`x`, this gives
+$`c_1(p^* E) = c_1^\tau(p^* E) + \deg_e(\tau)`
+({forward}`TauCeti.clutchingNumber_eq_relativeClutchingNumber_add`): the absolute number is
+recovered from the relative one by adding the winding of the boundary frame in the trivialization
+near the base point. When $`\tau` is the frame of the trivialization itself, the two numbers agree
+({forward}`TauCeti.clutchingNumber_eq_relativeClutchingNumber`).
 
 ## Main definitions
 
-* `TauCeti.relativeClutchingNumber u τ`: the relative clutching number of `E` along `u : I² → X`
-  relative to a boundary frame `τ`.
+* {forward}`TauCeti.relativeClutchingNumber` of u and τ: the relative clutching number of $`E` along
+  $`u : I^2 \to X` relative to a boundary frame $`\tau`.
 
 ## Main results
 
-* `TauCeti.relativeClutchingNumber_eq_squareBoundaryDegree`: it may be computed from any frame
-  along `u`.
-* `TauCeti.relativeClutchingNumber_congr`: it only depends on the boundary frame along the
+* {forward}`TauCeti.relativeClutchingNumber_eq_squareBoundaryDegree`: it may be computed from any
+  frame along $`u`.
+* {forward}`TauCeti.relativeClutchingNumber_congr`: it only depends on the boundary frame along the
   boundary.
-* `TauCeti.relativeClutchingNumber_eq_zero_of_continuous`: it vanishes for a boundary frame that
-  extends over the square.
-* `TauCeti.relativeClutchingNumber_trans`,
-  `TauCeti.relativeClutchingNumber_eq_add_squareBoundaryDegree`: change of boundary frame.
-* `TauCeti.relativeClutchingNumber_eq_of_homotopy`: homotopy invariance.
-* `TauCeti.relativeClutchingNumber_eq_add`: subdivision.
-* `TauCeti.relativeClutchingNumber_map_of_continuousLinearEquiv`,
-  `TauCeti.relativeClutchingNumber_map_of_conjugateLinear`: complex-linear bundle maps preserve
-  relative clutching numbers, and conjugate-linear ones reverse them.
-* `TauCeti.relativeClutchingNumber_eq_sub`: the relative clutching number in a trivialization.
-* `TauCeti.clutchingNumber_eq_relativeClutchingNumber_add` and
-  `TauCeti.clutchingNumber_eq_relativeClutchingNumber`: comparison with the clutching number of a
-  sphere.
+* {forward}`TauCeti.relativeClutchingNumber_eq_zero_of_continuous`: it vanishes for a boundary frame
+  that extends over the square.
+* {forward}`TauCeti.relativeClutchingNumber_trans`,
+  {forward}`TauCeti.relativeClutchingNumber_eq_add_squareBoundaryDegree`: change of boundary frame.
+* {forward}`TauCeti.relativeClutchingNumber_eq_of_homotopy`: homotopy invariance.
+* {forward}`TauCeti.relativeClutchingNumber_eq_add`: subdivision.
+* {forward}`TauCeti.relativeClutchingNumber_map_of_continuousLinearEquiv`,
+  {forward}`TauCeti.relativeClutchingNumber_map_of_conjugateLinear`: complex-linear bundle maps
+  preserve relative clutching numbers, and conjugate-linear ones reverse them.
+* {forward}`TauCeti.relativeClutchingNumber_eq_sub`: the relative clutching number in a
+  trivialization.
+* {forward}`TauCeti.clutchingNumber_eq_relativeClutchingNumber_add` and
+  {forward}`TauCeti.clutchingNumber_eq_relativeClutchingNumber`: comparison with the clutching
+  number of a sphere.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a surface by clutching, and its relative
   version for a trivialization over the boundary).
-* A. Hatcher, *Vector Bundles and K-Theory*, Section 1.2 (clutching functions).
+* A. Hatcher, _Vector Bundles and K-Theory_, Section 1.2 (clutching functions).
 -/
 
 public section
@@ -114,21 +123,23 @@ variable {X : Type*} [TopologicalSpace X]
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle ℂ F E]
   [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℂ (E x)]
 
-/-- The **relative clutching number** of `E` along a map `u : I² → X`, relative to a boundary frame
-`τ y : F ≃ E (u y)`: the degree around the boundary of the square of the normalized determinant of
-the transition `(φ y)⁻¹ ∘ τ y`, for a frame `φ` of `E` along `u`. It is the relative first Chern
-number of `u^* E` relative to the trivialization `τ` over the boundary, and does not depend on `φ`
-(`TauCeti.relativeClutchingNumber_eq_squareBoundaryDegree`). Only the values of `τ` on the boundary
-of the square matter (`TauCeti.relativeClutchingNumber_congr`), and the laws below assume that `τ`
-is continuous there. -/
+/-- The *relative clutching number* of {lean}`E` along a map $`u : I^2 \to X`, relative to a
+boundary frame $`\tau(y) : F \simeq E(u(y))`: the degree around the boundary of the square of the
+normalized determinant of the transition $`(\varphi y)^{-1} \circ \tau y`, for a frame $`\varphi` of
+{lean}`E` along {lean}`u`. It is the relative first Chern number of $`u^* E` relative to the
+trivialization {lean}`τ` over the boundary, and does not depend on $`\varphi`
+({forward}`TauCeti.relativeClutchingNumber_eq_squareBoundaryDegree`). Only the values of {lean}`τ`
+on the boundary of the square matter ({forward}`TauCeti.relativeClutchingNumber_congr`), and the
+laws below assume that {lean}`τ` is continuous there. -/
 def relativeClutchingNumber (u : C(Fin 2 → I, X)) (τ : ∀ y, F ≃L[ℂ] E (u y)) : ℤ :=
   squareBoundaryDegree fun y ↦ ((τ y).trans
     ((exists_continuous_frame (𝕜 := ℂ) (F := F) (E := E) (map_continuous u)).choose y).symm
     ).normalizedDet
 
-/-- **The relative clutching number from any frame.** The relative clutching number of `E` along
-`u` relative to `τ` is the degree around the boundary of the square of the normalized determinant
-of `(φ y)⁻¹ ∘ τ y`, for any continuous frame `φ` along `u`. -/
+/-- *The relative clutching number from any frame.* The relative clutching number of {lean}`E` along
+{lean}`u` relative to {lean}`τ` is the degree around the boundary of the square of the normalized
+determinant of $`(\varphi y)^{-1} \circ \tau y`, for any continuous frame {lean}`φ` along {lean}`u`.
+-/
 theorem relativeClutchingNumber_eq_squareBoundaryDegree (u : C(Fin 2 → I, X))
     (τ : ∀ y, F ≃L[ℂ] E (u y)) {φ : ∀ y, F ≃L[ℂ] E (u y)}
     (hφ : Continuous fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (u q.1) (φ q.1 q.2)) :
@@ -163,7 +174,7 @@ theorem relativeClutchingNumber_eq_of_eq {u' : C(Fin 2 → I, X)} (h : u' = u)
   exact relativeClutchingNumber_congr u' fun y hy ↦ ContinuousLinearEquiv.ext <| funext fun v ↦
     TotalSpace.mk_inj.1 (hτ y hy v)
 
-/-- **Extension.** If the boundary frame `τ` is continuous on the whole square, its relative
+/-- *Extension.* If the boundary frame {lean}`τ` is continuous on the whole square, its relative
 clutching number vanishes. -/
 theorem relativeClutchingNumber_eq_zero_of_continuous (u : C(Fin 2 → I, X))
     {τ : ∀ y, F ≃L[ℂ] E (u y)}
@@ -171,9 +182,9 @@ theorem relativeClutchingNumber_eq_zero_of_continuous (u : C(Fin 2 → I, X))
     relativeClutchingNumber u τ = 0 := by
   simp [relativeClutchingNumber_eq_squareBoundaryDegree u τ hτ]
 
-/-- **Change of boundary frame.** Replacing the boundary frame `τ` by `τ ∘ g`, for a family `g` of
-automorphisms of `F` continuous along the boundary of the square, adds the winding number of
-`det g` around the boundary. -/
+/-- *Change of boundary frame.* Replacing the boundary frame {lean}`τ` by $`\tau \circ g`, for a
+family {lean}`g` of automorphisms of {lean}`F` continuous along the boundary of the square, adds the
+winding number of $`\det g` around the boundary. -/
 theorem relativeClutchingNumber_trans (u : C(Fin 2 → I, X)) {τ : ∀ y, F ≃L[ℂ] E (u y)}
     (hτ : ContinuousOn (fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (u q.1) (τ q.1 q.2))
       (Cube.boundary (Fin 2) ×ˢ univ))
@@ -193,10 +204,10 @@ theorem relativeClutchingNumber_trans (u : C(Fin 2 → I, X)) {τ : ∀ y, F ≃
       (continuousOn_normalizedDet_trans_symm hφ.continuousOn hτ),
     add_comm]
 
-/-- **Change of boundary frame, between two frames.** For two boundary frames `τ` and `τ'` along
-`u`, both continuous along the boundary of the square, the relative clutching number relative to
-`τ'` is that relative to `τ` plus the winding number around the boundary of the normalized
-determinant of the transition `(τ y)⁻¹ ∘ τ' y`. -/
+/-- *Change of boundary frame, between two frames.* For two boundary frames {lean}`τ` and {lean}`τ'`
+along {lean}`u`, both continuous along the boundary of the square, the relative clutching number
+relative to {lean}`τ'` is that relative to {lean}`τ` plus the winding number around the boundary of
+the normalized determinant of the transition $`(\tau y)^{-1} \circ \tau' y`. -/
 theorem relativeClutchingNumber_eq_add_squareBoundaryDegree (u : C(Fin 2 → I, X))
     {τ τ' : ∀ y, F ≃L[ℂ] E (u y)}
     (hτ : ContinuousOn (fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (u q.1) (τ q.1 q.2))
@@ -216,9 +227,10 @@ theorem relativeClutchingNumber_eq_add_squareBoundaryDegree (u : C(Fin 2 → I, 
     squareBoundaryDegree_mul (continuousOn_normalizedDet_trans_symm hτ hτ')
       (continuousOn_normalizedDet_trans_symm hφ.continuousOn hτ), add_comm]
 
-/-- **Homotopy invariance.** Let `H : I × I² → X` be a homotopy and `T` a family of frames along
-`H` that is continuous over `I × ∂I²`. The relative clutching numbers of the two ends `H (0, ·)`
-and `H (1, ·)`, relative to the boundary frames `T (0, ·)` and `T (1, ·)`, are equal. -/
+/-- *Homotopy invariance.* Let $`H : I \times I^2 \to X` be a homotopy and {lean}`T` a family of
+frames along {lean}`H` that is continuous over $`I \times \partial I^2`. The relative clutching
+numbers of the two ends $`H (0, \cdot)` and $`H (1, \cdot)`, relative to the boundary frames
+$`T (0, \cdot)` and $`T (1, \cdot)`, are equal. -/
 theorem relativeClutchingNumber_eq_of_homotopy (H : C(I × (Fin 2 → I), X))
     {T : ∀ q, F ≃L[ℂ] E (H q)}
     (hT : ContinuousOn (fun q : (I × (Fin 2 → I)) × F ↦ TotalSpace.mk' F (H q.1) (T q.1 q.2))
@@ -236,11 +248,12 @@ theorem relativeClutchingNumber_eq_of_homotopy (H : C(I × (Fin 2 → I), X))
   exact squareBoundaryDegree_eq_of_homotopy
     (continuousOn_normalizedDet_trans_symm hΘ.continuousOn hT)
 
-/-- **Reparametrization.** Let `φ : I → I` be continuous with `φ 0 = 0` and `φ 1 = 1`, and let `u'`
-be the reparametrization `(s, t) ↦ u (φ s, t)` of a map `u` of the square. Relative to a boundary
-frame `τ'` along `u'` with the values of a boundary frame `τ` along `u` at the reparametrized
-points, the relative clutching number of `u'` is that of `u` relative to `τ`: the straight-line
-homotopy from `φ` to the identity moves the boundary of the square in itself. -/
+/-- *Reparametrization.* Let $`\varphi : I \to I` be continuous with {lean}`φ 0 = 0` and
+{lean}`φ 1 = 1`, and let {lean}`u'` be the reparametrization $`(s, t) \mapsto u(\varphi(s), t)` of a
+map {lean}`u` of the square. Relative to a boundary frame {lean}`τ'` along {lean}`u'` with the
+values of a boundary frame {lean}`τ` along {lean}`u` at the reparametrized points, the relative
+clutching number of {lean}`u'` is that of {lean}`u` relative to {lean}`τ`: the straight-line
+homotopy from {lean}`φ` to the identity moves the boundary of the square in itself. -/
 theorem relativeClutchingNumber_reparam {u u' : C(Fin 2 → I, X)} (φ : C(I, I))
     (hφ₀ : φ 0 = 0) (hφ₁ : φ 1 = 1) (hu' : ∀ y, u' y = u ![φ (y 0), y 1])
     {τ : ∀ y, F ≃L[ℂ] E (u y)} {τ' : ∀ y, F ≃L[ℂ] E (u' y)}
@@ -279,10 +292,11 @@ theorem relativeClutchingNumber_reparam {u u' : C(Fin 2 → I, X)} (φ : C(I, I)
   · rw [hτ' y hy]
     exact congrArg (fun y ↦ TotalSpace.mk' F (u y) (τ y v)) (hK₀ y).symm
 
-/-- **Subdivision.** If the boundary frame `τ` is also continuous along the vertical segment
-`s = 1/2`, the relative clutching number of `E` along `u` is the sum of those along the left and
-right halves of the square, `u ∘ cubeLeftHalf 0` and `u ∘ cubeRightHalf 0`, relative to the
-restrictions of `τ`. The common edge `s = 1/2` carries the same frame for both halves. -/
+/-- *Subdivision.* If the boundary frame {lean}`τ` is also continuous along the vertical segment
+$`s = 1/2`, the relative clutching number of {lean}`E` along {lean}`u` is the sum of those along the
+left and right halves of the square, {lean}`u ∘ cubeLeftHalf 0` and {lean}`u ∘ cubeRightHalf 0`,
+relative to the restrictions of {lean}`τ`. The common edge $`s = 1/2` carries the same frame for
+both halves. -/
 theorem relativeClutchingNumber_eq_add (u : C(Fin 2 → I, X)) {τ : ∀ y, F ≃L[ℂ] E (u y)}
     (hτ : ContinuousOn (fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (u q.1) (τ q.1 q.2))
       ((Cube.boundary (Fin 2) ∪ {y | (y 0 : ℝ) = 1 / 2}) ×ˢ univ)) :
@@ -303,10 +317,11 @@ theorem relativeClutchingNumber_eq_add (u : C(Fin 2 → I, X)) {τ : ∀ y, F �
   -- Both sides are the same transitions, composed with the two halves (`Function.comp_apply`).
   rfl
 
-/-- **The relative clutching number in a trivialization.** Let `e` be a trivialization of `E`
-whose base set contains the image of the boundary of the square under `u`. The relative clutching
-number of `E` along `u` relative to `τ` is the degree around the boundary of the clutching function
-of any continuous frame `φ` along `u`, read in `e`, minus that of the boundary frame `τ`. -/
+/-- *The relative clutching number in a trivialization.* Let {lean}`e` be a trivialization of
+{lean}`E` whose base set contains the image of the boundary of the square under {lean}`u`. The
+relative clutching number of {lean}`E` along {lean}`u` relative to {lean}`τ` is the degree around
+the boundary of the clutching function of any continuous frame {lean}`φ` along {lean}`u`, read in
+{lean}`e`, minus that of the boundary frame {lean}`τ`. -/
 theorem relativeClutchingNumber_eq_sub (u : C(Fin 2 → I, X)) {τ φ : ∀ y, F ≃L[ℂ] E (u y)}
     (hτ : ContinuousOn (fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (u q.1) (τ q.1 q.2))
       (Cube.boundary (Fin 2) ×ˢ univ))
@@ -328,10 +343,11 @@ theorem relativeClutchingNumber_eq_sub (u : C(Fin 2 → I, X)) {τ φ : ∀ y, F
     squareBoundaryDegree_inv, relativeClutchingNumber_eq_squareBoundaryDegree u τ hφ]
   ring
 
-/-- **Comparison with the clutching number of a sphere.** For a sphere `p` based at `x` and a
-boundary frame `τ` along `p`, the clutching number of `E` on `p` is the relative clutching number
-relative to `τ` plus the winding number around the boundary of the square of the clutching
-function of `τ` in any trivialization `e` of `E` near `x`. -/
+/-- *Comparison with the clutching number of a sphere.* For a sphere {lean}`p` based at {lean}`x`
+and a boundary frame {lean}`τ` along {lean}`p`, the clutching number of {lean}`E` on {lean}`p` is
+the relative clutching number relative to {lean}`τ` plus the winding number around the boundary of
+the square of the clutching function of {lean}`τ` in any trivialization {lean}`e` of {lean}`E` near
+{lean}`x`. -/
 theorem clutchingNumber_eq_relativeClutchingNumber_add {x : X} (p : Ω^ (Fin 2) X x)
     {τ : ∀ y, F ≃L[ℂ] E (p y)}
     (hτ : ContinuousOn (fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (p q.1) (τ q.1 q.2))
@@ -346,10 +362,10 @@ theorem clutchingNumber_eq_relativeClutchingNumber_add {x : X} (p : Ω^ (Fin 2) 
   -- The coercions `⇑p` and `⇑p.val` agree by definition (`GenLoop.coe_coe`).
   exact (sub_add_cancel _ _).symm
 
-/-- **The clutching number as a relative clutching number.** If the boundary frame `τ` along a
-sphere `p` based at `x` is the frame of a trivialization `e` of `E` near `x`, that is
-`e (τ y v) = (p y, v)` on the boundary of the square, then the clutching number of `E` on `p` is
-the relative clutching number relative to `τ`. -/
+/-- *The clutching number as a relative clutching number.* If the boundary frame {lean}`τ` along a
+sphere {lean}`p` based at {lean}`x` is the frame of a trivialization {lean}`e` of {lean}`E` near
+{lean}`x`, that is $`e(\tau(y, v)) = (p(y), v)` on the boundary of the square, then the clutching
+number of {lean}`E` on {lean}`p` is the relative clutching number relative to {lean}`τ`. -/
 theorem clutchingNumber_eq_relativeClutchingNumber {x : X} (p : Ω^ (Fin 2) X x)
     {τ : ∀ y, F ≃L[ℂ] E (p y)} (e : Trivialization F (π F E)) [e.IsLinear ℂ]
     (hx : x ∈ e.baseSet)
@@ -387,10 +403,12 @@ variable {Y : Type*} [TopologicalSpace Y]
   [∀ y, TopologicalSpace (E' y)] [TopologicalSpace (TotalSpace F' E')] [FiberBundle F' E']
   [VectorBundle ℂ F' E'] [∀ y, IsTopologicalAddGroup (E' y)] [∀ y, ContinuousSMul ℂ (E' y)]
 
-/-- **Complex-linear bundle maps preserve relative clutching numbers.** Let `Φ x : E x ≃ E' (f x)`
-be complex-linear isomorphisms covering a continuous map `f : X → Y`, continuous as a map of total
-spaces, and let `L : F ≃ F'` identify the model fibres. The relative clutching number of `E'` along
-`f ∘ u`, relative to the boundary frame `Φ ∘ τ ∘ L⁻¹`, is that of `E` along `u` relative to `τ`. -/
+/-- *Complex-linear bundle maps preserve relative clutching numbers.* Let
+$`\Phi(x) : E(x) \simeq E'(f(x))` be complex-linear isomorphisms covering a continuous map
+$`f : X \to Y`, continuous as a map of total spaces, and let $`L : F \simeq F'` identify the model
+fibres. The relative clutching number of {lean}`E'` along $`f \circ u`, relative to the boundary
+frame $`\Phi \circ \tau \circ L^{-1}`, is that of {lean}`E` along {lean}`u` relative to {lean}`τ`.
+-/
 theorem relativeClutchingNumber_map_of_continuousLinearEquiv (f : C(X, Y))
     (Φ : ∀ x, E x ≃L[ℂ] E' (f x))
     (hΦ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' (f v.proj) (Φ v.proj v.snd))
@@ -415,11 +433,12 @@ theorem relativeClutchingNumber_map_of_continuousLinearEquiv (f : C(X, Y))
   have hL := ContinuousLinearEquiv.normalizedDet_trans_trans_symm L.symm ((τ y).trans (φ y).symm)
   rwa [ContinuousLinearEquiv.symm_symm, ← h] at hL
 
-/-- **Conjugate-linear bundle maps reverse relative clutching numbers.** Let
-`Φ x : E x ≃ E' (f x)` be conjugate-linear isomorphisms covering a continuous map `f : X → Y`,
-continuous as a map of total spaces, and let `K : F ≃ F'` be a conjugate-linear isomorphism of the
-model fibres. The relative clutching number of `E'` along `f ∘ u`, relative to the boundary frame
-`Φ ∘ τ ∘ K⁻¹`, is the negative of that of `E` along `u` relative to `τ`. -/
+/-- *Conjugate-linear bundle maps reverse relative clutching numbers.* Let
+$`\Phi(x) : E(x) \simeq E'(f(x))` be conjugate-linear isomorphisms covering a continuous map
+$`f : X \to Y`, continuous as a map of total spaces, and let $`K : F \simeq F'` be a
+conjugate-linear isomorphism of the model fibres. The relative clutching number of {lean}`E'` along
+$`f \circ u`, relative to the boundary frame $`\Phi \circ \tau \circ K^{-1}`, is the negative of
+that of {lean}`E` along {lean}`u` relative to {lean}`τ`. -/
 theorem relativeClutchingNumber_map_of_conjugateLinear (f : C(X, Y))
     (Φ : ∀ x, E x ≃L⋆[ℂ] E' (f x))
     (hΦ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' (f v.proj) (Φ v.proj v.snd))

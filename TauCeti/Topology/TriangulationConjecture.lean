@@ -8,57 +8,62 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Manifold.ChartedSpace
 public import TauCeti.Topology.Triangulable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triangulation conjecture
 
-The **triangulation conjecture** in dimension `n` asserts that every closed topological
-`n`-manifold is homeomorphic to the geometric realization of an abstract simplicial complex.
-Here a closed topological `n`-manifold is a compact Hausdorff space carrying charts to
-`EuclideanSpace ℝ (Fin n)`; no smooth, PL, or other compatibility of the transition maps is
-imposed. Second countability is not assumed separately, since a compact space locally
+The *triangulation conjecture* in dimension $`n` asserts that every closed topological $`n`-manifold
+is homeomorphic to the geometric realization of an abstract simplicial complex. Here a closed
+topological $`n`-manifold is a compact Hausdorff space carrying charts to
+{forward_lean}`EuclideanSpace ℝ (Fin n)`; no smooth, PL, or other compatibility of the transition
+maps is imposed. Second countability is not assumed separately, since a compact space locally
 homeomorphic to Euclidean space is second countable
-(`ChartedSpace.secondCountable_of_sigmaCompact`). The Hausdorff hypothesis is essential: a
-realization is Hausdorff, so without it a compact non-Hausdorff locally Euclidean space would
-refute the conjecture for a trivial reason.
+({name}`ChartedSpace.secondCountable_of_sigmaCompact`). The Hausdorff hypothesis is essential: a
+realization is Hausdorff, so without it a compact non-Hausdorff locally Euclidean space would refute
+the conjecture for a trivial reason.
 
-The conclusion uses the general predicate `TauCeti.IsTriangulable`, which imposes no link
-condition on the triangulating complex. This is the form relevant to Manolescu's theorem:
-for every `n ≥ 5` there is a closed topological `n`-manifold admitting no triangulation at all,
-that is `∀ n, 5 ≤ n → ¬ TauCeti.TriangulationConjecture n`. The older Kirby–Siebenmann result
-instead gives the weaker conclusion that some manifolds admit no combinatorial triangulation;
-combinatorial triangulability (`TauCeti.IsCombinatoriallyTriangulable`) is itself the stronger
-notion because it imposes an additional link condition.
+The conclusion uses the general predicate {name}`TauCeti.IsTriangulable`, which imposes no link
+condition on the triangulating complex. This is the form relevant to Manolescu's theorem: for every
+$`n \ge 5` there is a closed topological $`n`-manifold admitting no triangulation at all, that is
+{lean}`∀ n, 5 ≤ n → ¬ TauCeti.TriangulationConjecture n`. The older Kirby–Siebenmann result instead
+gives the weaker conclusion that some manifolds admit no combinatorial triangulation; combinatorial
+triangulability ({forward}`TauCeti.IsCombinatoriallyTriangulable`) is itself the stronger notion
+because it imposes an additional link condition.
 
-The conjecture is stated, not proved. It holds in dimension zero, where every such space is
-discrete (`TauCeti.triangulationConjecture_zero`); it is also known in dimensions at most three
+The conjecture is stated, not proved. It holds in dimension zero, where every such space is discrete
+({forward}`TauCeti.triangulationConjecture_zero`); it is also known in dimensions at most three
 (Radó, Moise), fails in dimension four by the work of Freedman and Casson, and fails in every
 dimension at least five by Manolescu.
 
 ## Main definitions
 
-* `TauCeti.TriangulationConjecture`: every closed topological `n`-manifold is triangulable.
-* `TauCeti.ManolescuTheorem`: the non-triangulation statement in every dimension at least five.
+* {forward}`TauCeti.TriangulationConjecture`: every closed topological $`n`-manifold is
+  triangulable.
+* {forward}`TauCeti.ManolescuTheorem`: the non-triangulation statement in every dimension at least
+  five.
 
 ## Main results
 
-* `TauCeti.not_triangulationConjecture_iff`: a disproof is a closed topological manifold that is
-  not triangulable, the shape of Manolescu's theorem.
-* `TauCeti.manolescuTheorem_iff`: the theorem is equivalent to the existence of a
+* {forward}`TauCeti.not_triangulationConjecture_iff`: a disproof is a closed topological manifold
+  that is not triangulable, the shape of Manolescu's theorem.
+* {forward}`TauCeti.manolescuTheorem_iff`: the theorem is equivalent to the existence of a
   non-triangulable closed topological manifold in each dimension at least five.
-* `TauCeti.isTriangulable_of_chartedSpace_zero`: every space locally homeomorphic to `ℝ⁰` is
-  triangulable.
-* `TauCeti.triangulationConjecture_zero`: the conjecture holds in dimension zero.
+* {forward}`TauCeti.isTriangulable_of_chartedSpace_zero`: every space locally homeomorphic to
+  $`\mathbb{R}^0` is triangulable.
+* {forward}`TauCeti.triangulationConjecture_zero`: the conjecture holds in dimension zero.
 
 ## References
 
 * C. Manolescu, *Pin(2)-equivariant Seiberg-Witten Floer homology and the triangulation
   conjecture*, J. Amer. Math. Soc. 29 (2016), 147–176.
-* D. Galewski, R. Stern, *Classification of simplicial triangulations of topological manifolds*,
+* D. Galewski, R. Stern, _Classification of simplicial triangulations of topological manifolds_,
   Ann. of Math. 111 (1980), 1–34.
-* S. Akbulut, J. McCarthy, *Casson's invariant for oriented homology 3-spheres: an exposition*,
+* S. Akbulut, J. McCarthy, _Casson's invariant for oriented homology 3-spheres: an exposition_,
   Princeton University Press (1990).
-* E. E. Moise, *Geometric Topology in Dimensions 2 and 3*, Springer GTM 47 (1977).
+* E. E. Moise, _Geometric Topology in Dimensions 2 and 3_, Springer GTM 47 (1977).
 -/
 
 public section
@@ -69,11 +74,11 @@ namespace TauCeti
 
 universe u
 
-/-- The **triangulation conjecture** in dimension `n`: every compact Hausdorff space locally
-homeomorphic to `ℝⁿ` (a closed topological `n`-manifold) is homeomorphic to the geometric
-realization of an abstract simplicial complex.
+/-- The *triangulation conjecture* in dimension {lean}`n`: every compact Hausdorff space locally
+homeomorphic to $`\mathbb{R}^n` (a closed topological {lean}`n`-manifold) is homeomorphic to the
+geometric realization of an abstract simplicial complex.
 
-Manolescu proved that this fails for every `n ≥ 5`. -/
+Manolescu proved that this fails for every $`n \ge 5`. -/
 def TriangulationConjecture.{v} (n : ℕ) : Prop :=
   ∀ (M : Type v) [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M], IsTriangulable.{v} M
@@ -86,8 +91,8 @@ without asserting its proof here. -/
 def ManolescuTheorem.{w} : Prop :=
   ∀ n : ℕ, 5 ≤ n → ¬ TriangulationConjecture.{w} n
 
-/-- The triangulation conjecture fails in dimension `n` exactly when some closed topological
-`n`-manifold is not triangulable. This is the shape of Manolescu's theorem. -/
+/-- The triangulation conjecture fails in dimension {lean}`n` exactly when some closed topological
+{lean}`n`-manifold is not triangulable. This is the shape of Manolescu's theorem. -/
 @[simp]
 theorem not_triangulationConjecture_iff {n : ℕ} :
     ¬ TriangulationConjecture.{u} n ↔
@@ -125,7 +130,7 @@ theorem isTriangulable_of_chartedSpace_zero (M : Type u) [TopologicalSpace M]
   exact isTriangulable_of_discreteTopology M
 
 /-- The triangulation conjecture holds in dimension zero: a space locally homeomorphic to the
-one-point space `ℝ⁰` is discrete, hence triangulated by its points. -/
+one-point space $`\mathbb{R}^0` is discrete, hence triangulated by its points. -/
 @[simp]
 theorem triangulationConjecture_zero : TriangulationConjecture.{u} 0 := by
   intro M _ _ _ _

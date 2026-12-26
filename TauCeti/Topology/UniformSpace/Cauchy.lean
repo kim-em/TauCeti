@@ -6,14 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.UniformSpace.Cauchy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally bounded sets from Cauchy subsequences
 
-A subset `s` of a uniform space is totally bounded as soon as every sequence in `s` has a Cauchy
-subsequence (`TauCeti.totallyBounded_of_forall_exists_cauchySeq`). In a complete space this gives a
-sequential criterion for relative compactness in which the limits of the subsequences need not lie
-in `s`; compare `IsSeqCompact.totallyBounded`, which asks for subsequences converging in `s`.
+A subset $`s` of a uniform space is totally bounded as soon as every sequence in $`s` has a Cauchy
+subsequence ({forward}`TauCeti.totallyBounded_of_forall_exists_cauchySeq`). In a complete space this
+gives a sequential criterion for relative compactness in which the limits of the subsequences need
+not lie in $`s`; compare
+{name (scope := "Mathlib.Topology.Sequences")}`IsSeqCompact.totallyBounded`, which asks for
+subsequences converging in $`s`.
 -/
 
 public section

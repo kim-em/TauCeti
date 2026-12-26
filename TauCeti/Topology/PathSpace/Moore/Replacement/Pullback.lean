@@ -10,47 +10,57 @@ public import TauCeti.Topology.Constructions.Basic
 public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 public import TauCeti.Topology.PathSpace.Moore.Between.Equiv
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Append
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivializing the pullback of the Moore-path replacement along a family of paths
 
-Let `p : E → B` be a continuous map, `E' = {(e, γ) | γ starts at p e}` the total space of its
-Moore-path replacement, with end point map `E' → B`, and `F'_b` its fibre over `b`. The pullback
-of the end point map along `f : D → B` (`TauCeti.MooreReplacementPullback p f`, the fibre product
-`Function.Pullback f (endpoint p)`) consists of the pairs of a parameter `d ∈ D` and a point
-`(e, γ)` of `E'` with `γ` ending at `f d`. Its projections are `ContinuousMap.pullbackFst` and
-`ContinuousMap.pullbackSnd`, and a map of parameter spaces induces the map of pullbacks
-`ContinuousMap.mapPullbackFst`.
+Let $`p : E \to B` be a continuous map, $`E' = \{(e, \gamma) \mid \gamma \text{ starts at } p(e)\}`
+the total space of its Moore-path replacement, with end point map $`E' \to B`, and $`F'_b` its fibre
+over $`b`. The pullback of the end point map along $`f : D \to B`
+({forward}`TauCeti.MooreReplacementPullback` of $`p` and $`f`, the fibre product
+{name}`Function.Pullback` of $`f` and {name}`TauCeti.MooreReplacement.endpoint` of $`p`) consists of
+the pairs of a parameter $`d \in D` and a point $`(e, \gamma)` of $`E'` with $`\gamma` ending at
+$`f(d)`. Its projections are {name}`ContinuousMap.pullbackFst` and
+{name}`ContinuousMap.pullbackSnd`, and a map of parameter spaces induces the map of pullbacks
+{name}`ContinuousMap.mapPullbackFst`.
 
-A continuous family `τ` of Moore paths, `τ d` from `b` to `f d`, trivializes this pullback up to
-fibre homotopy over `D` (`TauCeti.MooreReplacementPullback.fiberHomotopyEquiv`):
+A continuous family $`\tau` of Moore paths, $`\tau d` from $`b` to $`f(d)`, trivializes this
+pullback up to fibre homotopy over $`D`
+({forward}`TauCeti.MooreReplacementPullback.fiberHomotopyEquiv`):
 
-`D × F'_b ≃ f^*E'`,  `(d, (e, γ)) ↦ (d, (e, γ ⋆ τ d))`,
+$`D \times F'_b \simeq f^*E'`,  $`(d, (e, \gamma)) \mapsto (d, (e, \gamma \star \tau(d)))`,
 
-with inverse appending the reversal of `τ d`. The two homotopies grow the retracing loops
-`τ d ⋆ (τ d)⁻¹`, acting on `F'_b` from behind, and `(τ d)⁻¹ ⋆ τ d`, appended to the paths of the
-pullback. The forward map is the append map `TauCeti.MooreReplacement.Fiber.appendFrom` along
-`τ d`. No fibration hypothesis on `p` is needed: the replacement is always a fibration.
+with inverse appending the reversal of $`\tau d`. The two homotopies grow the retracing loops
+$`\tau(d) \star \tau(d)^{-1}`, acting on $`F'_b` from behind, and $`\tau(d)^{-1} \star \tau(d)`,
+appended to the paths of the pullback. The forward map is the append map
+{name}`TauCeti.MooreReplacement.Fiber.appendFrom` along $`\tau d`. No fibration hypothesis on $`p`
+is needed: the replacement is always a fibration.
 
-For the inclusion of the point `b`, the total space `E'` is the space of Moore paths from `b`, the
-fibre `F'_b` is its space of Moore loops, and this is the trivialization
-`TauCeti.MoorePathPullback.fiberHomotopyEquiv` of the pulled-back based path fibration. Over a cube
-or the disk of a cell, the trivialization computes the relative homology of the pullback over the
-boundary from the homology of `F'_b`, which is the cell-by-cell input of the comparison between the
-homology of `B` with coefficients in the chains of `F'_b` and the homology of `E'`.
+For the inclusion of the point $`b`, the total space $`E'` is the space of Moore paths from $`b`,
+the fibre $`F'_b` is its space of Moore loops, and this is the trivialization
+{name (scope := "TauCeti.Topology.PathSpace.Moore.Pullback")}`TauCeti.MoorePathPullback.fiberHomotopyEquiv`
+of the pulled-back based path fibration. Over a cube or the disk of a cell, the trivialization
+computes the relative homology of the pullback over the boundary from the homology of $`F'_b`, which
+is the cell-by-cell input of the comparison between the homology of $`B` with coefficients in the
+chains of $`F'_b` and the homology of $`E'`.
 
 ## Main definitions
 
-* `TauCeti.MooreReplacementPullback p f`: the pullback of the end point map of the Moore-path
-  replacement of `p` along `f`.
-* `TauCeti.MooreReplacementPullback.trivializationMap`: `(d, x) ↦ (d, x ⋆ τ d)`.
-* `TauCeti.MooreReplacementPullback.trivializationInverse`: `(d, y) ↦ (d, y ⋆ (τ d)⁻¹)`.
-* `TauCeti.MooreReplacementPullback.fiberHomotopyEquiv`: the fibre homotopy equivalence over `D`
-  between `D × F'_b` and the pullback.
+* {forward}`TauCeti.MooreReplacementPullback` of $`p` and $`f`: the pullback of the end point map of
+  the Moore-path replacement of $`p` along $`f`.
+* {forward}`TauCeti.MooreReplacementPullback.trivializationMap`:
+  $`(d, x) \mapsto (d, x \star \tau(d))`.
+* {forward}`TauCeti.MooreReplacementPullback.trivializationInverse`:
+  $`(d, y) \mapsto (d, y \star \tau(d)^{-1})`.
+* {forward}`TauCeti.MooreReplacementPullback.fiberHomotopyEquiv`: the fibre homotopy equivalence
+  over $`D` between $`D \times F'_b` and the pullback.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapters I.7 and III.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapters I.7 and III.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1 and §7.2.
 -/
@@ -64,8 +74,9 @@ universe u v w
 
 namespace TauCeti
 
-/-- The pullback of the end point map of the Moore-path replacement of `p` along `f`: the pairs of
-a parameter `d` and a point `(e, γ)` of the replacement whose path ends at `f d`. -/
+/-- The pullback of the end point map of the Moore-path replacement of {lean}`p` along {lean}`f`:
+the pairs of a parameter $`d` and a point $`(e, \gamma)` of the replacement whose path ends at
+$`f(d)`. -/
 abbrev MooreReplacementPullback {E : Type u} {B : Type v} {D : Type w} [TopologicalSpace E]
     [TopologicalSpace B] [TopologicalSpace D] (p : C(E, B)) (f : C(D, B)) :=
   Function.Pullback ⇑f ⇑(MooreReplacement.endpoint p)
@@ -82,12 +93,12 @@ variable {E : Type u} {B : Type v} {D : Type w} [TopologicalSpace E] [Topologica
 theorem target_path_snd (y : MooreReplacementPullback p f) : y.snd.path.target = f y.fst :=
   (endpoint_apply y.snd).symm.trans y.property.symm
 
-/-- The chosen path `τ d`, as a Moore path from `b`. -/
+/-- The chosen path {lean}`τ d`, as a Moore path from {lean}`b`. -/
 private def pathFrom (τ : C(D, MoorePath B)) (h₀ : ∀ d, (τ d).source = b) (d : D) :
     MoorePathFrom B b :=
   ⟨τ d, h₀ d⟩
 
-/-- The chosen path `τ d`, as a Moore path from `b` to `f d`. -/
+/-- The chosen path {lean}`τ d`, as a Moore path from {lean}`b` to {lean}`f d`. -/
 private def pathBetween (τ : C(D, MoorePath B)) (h₀ : ∀ d, (τ d).source = b)
     (h₁ : ∀ d, (τ d).target = f d) (d : D) : MoorePathBetween B b (f d) :=
   ⟨τ d, h₀ d, h₁ d⟩
@@ -101,8 +112,8 @@ private theorem endpoint_appendFrom_pathFrom (τ : C(D, MoorePath B))
     endpoint p (x.appendFrom (pathFrom τ h₀ d)) = f d := by
   rw [Fiber.endpoint_appendFrom, pathFrom, MoorePathFrom.toMoorePath_mk, h₁]
 
-/-- **Append the chosen path**: a point `(e, γ)` of the fibre over `b` and a parameter `d` give the
-point `(e, γ ⋆ τ d)` of the pullback over `d`. -/
+/-- *Append the chosen path*: a point $`(e, \gamma)` of the fibre over {lean}`b` and a parameter
+$`d` give the point $`(e, \gamma \star \tau(d))` of the pullback over $`d`. -/
 def trivializationMap (τ : C(D, MoorePath B)) (h₀ : ∀ d, (τ d).source = b)
     (h₁ : ∀ d, (τ d).target = f d) : C(D × Fiber p b, MooreReplacementPullback p f) where
   toFun z :=
@@ -122,8 +133,8 @@ theorem fst_trivializationMap (z : D × Fiber p b) :
 theorem snd_trivializationMap (z : D × Fiber p b) :
     (trivializationMap τ h₀ h₁ z).snd = z.2.appendFrom ⟨τ z.1, h₀ z.1⟩ := (rfl)
 
-/-- **Append the reversed chosen path**: a point `(e, γ)` of the pullback over `d` gives the point
-`(e, γ ⋆ (τ d)⁻¹)` of the fibre over `b`, together with `d`. -/
+/-- *Append the reversed chosen path*: a point $`(e, \gamma)` of the pullback over $`d` gives the
+point $`(e, \gamma \star \tau(d)^{-1})` of the fibre over {lean}`b`, together with $`d`. -/
 def trivializationInverse (τ : C(D, MoorePath B)) (h₀ : ∀ d, (τ d).source = b)
     (h₁ : ∀ d, (τ d).target = f d) : C(MooreReplacementPullback p f, D × Fiber p b) where
   toFun y := (y.fst, Fiber.mk' (MooreReplacement.mk y.snd.point
@@ -149,8 +160,9 @@ theorem path_val_trivializationInverse_snd (y : MooreReplacementPullback p f) :
       y.snd.path.trans (τ y.fst).symm (by simp [h₁]) := by
   simp [trivializationInverse]
 
-/-- The homotopy on `D × F'_b` from the identity to the inverse after the forward map: the point
-`(e, γ)` over `d` is acted on by the growing retracing loop `τ d ⋆ (τ d)⁻¹`. -/
+/-- The homotopy on $`D \times F'_b` from the identity to the inverse after the forward map: the
+point $`(e, \gamma)` over $`d` is acted on by the growing retracing loop
+$`\tau(d) \star \tau(d)^{-1}`. -/
 def trivializationLeftHomotopy :
     HomotopyWith (.id (D × Fiber p b))
       ((trivializationInverse τ h₀ h₁).comp (trivializationMap τ h₀ h₁))
@@ -177,8 +189,9 @@ theorem trivializationLeftHomotopy_apply (s : I) (z : D × Fiber p b) :
       (z.1, z.2.act (MoorePathBetween.retrace ⟨τ z.1, h₀ z.1, h₁ z.1⟩
         (toNNReal s * (τ z.1).length))) := (rfl)
 
-/-- The homotopy on the pullback from the identity to the forward map after the inverse: the
-growing retracing loop `(τ d)⁻¹ ⋆ τ d` at `f d` is appended to the path of a point over `d`. -/
+/-- The homotopy on the pullback from the identity to the forward map after the inverse: the growing
+retracing loop $`\tau(d)^{-1} \star \tau(d)` at $`f(d)` is appended to the path of a point over
+$`d`. -/
 def trivializationRightHomotopy :
     HomotopyWith (.id (MooreReplacementPullback p f))
       ((trivializationMap τ h₀ h₁).comp (trivializationInverse τ h₀ h₁))
@@ -217,10 +230,10 @@ theorem snd_trivializationRightHomotopy (s : I) (y : MooreReplacementPullback p 
           (toNNReal s * (τ y.fst).length)).toMoorePath (by simp [h₁])) (by simp) :=
   Function.Pullback.snd_mk _ _
 
-/-- **The pullback of the Moore-path replacement along `f` is fibre homotopy trivial**, given a
-continuous family `τ` of Moore paths from `b` to the points `f d`: appending `τ d` is a fibre
-homotopy equivalence over `D` from `D × F'_b` to the pullback, with inverse appending the reversal
-of `τ d`. -/
+/-- *The pullback of the Moore-path replacement along {lean}`f` is fibre homotopy trivial*, given a
+continuous family {lean}`τ` of Moore paths from {lean}`b` to the points $`f(d)`: appending $`\tau d`
+is a fibre homotopy equivalence over {lean}`D` from $`D \times F'_b` to the pullback, with inverse
+appending the reversal of $`\tau d`. -/
 def fiberHomotopyEquiv :
     FiberHomotopyEquiv (ContinuousMap.fst : C(D × Fiber p b, D))
       (pullbackFst ⇑f ⇑(endpoint p)) where

@@ -9,6 +9,8 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.DoubleAlong
 public import TauCeti.Topology.VectorBundle.FiniteRank.ExteriorPower
 import TauCeti.Analysis.Normed.Operator.ExteriorPowerCoords.Conjugate
 
+set_option doc.verso true
+
 /-!
 # Exterior powers and determinants of doubled bundle cores
 
@@ -126,7 +128,7 @@ theorem fiberMap_exteriorPower_map_star {C C' : FiniteRankBundleCore ℂ X} (f :
     ((ContinuousLinearMap.IntrinsicStar.isSelfAdjoint_iff_map_star _).2 (h x hx))
 
 /-- The comparison intertwines the exterior power of a doubled map with the double of its
-exterior power. When `k` is the rank of both cores, this is the top-degree square for
+exterior power. When {lean}`k` is the rank of both cores, this is the top-degree square for
 maps that commute with conjugation along the gluing locus. -/
 @[reassoc]
 theorem exteriorPowerDoubleAlongIso_hom_naturality {C C' : FiniteRankBundleCore ℂ X}

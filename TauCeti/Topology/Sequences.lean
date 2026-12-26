@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors, Axel Delaval, Zhiyuan Zhang, Leheng Chen
 module
 
 public import Mathlib.Topology.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blow-up of a sequence of functions on a compact set
 
-Let `g k` take values in a directed preorder. If each function is bounded above on a
-sequentially compact set `C` and the values are strictly cofinal there
-(`∀ M, ∃ k, ∃ y ∈ C, M < g k y`), then there are a strictly increasing `φ` and points `z n ∈ C`
-converging to `z₀ ∈ C` with `g (φ n) (z n) → atTop`. The indices of large values cannot stay
-bounded, because finitely many functions have a common upper bound; sequential compactness
-then gives a convergent subsequence of points.
+Let $`g(k)` take values in a directed preorder. If each function is bounded above on a sequentially
+compact set $`C` and the values are strictly cofinal there
+($`\forall M, \exists k, \exists y \in C, M < g(k, y)`), then there are a strictly increasing
+$`\varphi` and points $`z n \in C` converging to $`z_0 \in C` with
+$`g(\varphi(n), z(n)) \to \infty`. The indices of large values cannot stay bounded, because finitely
+many functions have a common upper bound; sequential compactness then gives a convergent subsequence
+of points.
 
-No topology or arithmetic on the value space is used. Compactness of `C` suffices when its
+No topology or arithmetic on the value space is used. Compactness of $`C` suffices when its
 ambient space is first countable. Strict cofinality is stronger than failure of uniform
 boundedness for general preorders; they coincide for linear orders.
 
 This is how blow-up points are located in compactness arguments for sequences of maps, with
-`g k` the norm of the differential of the `k`-th map.
+$`g(k)` the norm of the differential of the $`k`-th map.
 
 ## Main results
 
-* `IsSeqCompact.exists_strictMono_tendsto_atTop`: sequentially compact blow-up extraction.
-* `IsCompact.exists_strictMono_tendsto_atTop`: on a compact set in a first-countable space,
+* {forward}`IsSeqCompact.exists_strictMono_tendsto_atTop`: sequentially compact blow-up extraction.
+* {forward}`IsCompact.exists_strictMono_tendsto_atTop`: on a compact set in a first-countable space,
   functions with values in a directed preorder, each bounded above and with strictly cofinal
   values on the set, blow up along a convergent sequence of points and a subsequence.
 
@@ -44,10 +48,10 @@ open Filter Set Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **Blow-up along a subsequence.** Let `g k` be functions each bounded above on a sequentially
-compact set `C`, with values in a directed preorder and strictly cofinal values on `C`.
-Then there are a strictly increasing `φ`, points `z n ∈ C` converging to some `z₀ ∈ C`, and
-`g (φ n) (z n) → ∞`. -/
+/-- *Blow-up along a subsequence.* Let $`g(k)` be functions each bounded above on a sequentially
+compact set {lean}`C`, with values in a directed preorder and strictly cofinal values on {lean}`C`.
+Then there are a strictly increasing $`\varphi`, points $`z n \in C` converging to some
+$`z_0 \in C`, and $`g(\varphi(n), z(n)) \to \infty`. -/
 theorem IsSeqCompact.exists_strictMono_tendsto_atTop
     {α : Type*} [Preorder α] [IsDirectedOrder α]
     {g : ℕ → X → α} {C : Set X}

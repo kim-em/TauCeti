@@ -10,71 +10,74 @@ import TauCeti.Topology.FiberBundle.Prod
 import TauCeti.Topology.VectorBundle.Determinant.Prod
 import TauCeti.Topology.VectorBundle.MayerVietoris.DirectedUnion
 import TauCeti.Topology.VectorBundle.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of the first Chern class
 
-Let `L₁` and `L₂` be complex line bundles over an arbitrary topological space `B`. Then
+Let $`L_1` and $`L_2` be complex line bundles over an arbitrary topological space $`B`. Then
 
-`c₁(L₁ ⊗ L₂) = c₁(L₁) + c₁(L₂)` in `H²(B; ℤ)`
+$`c_1(L_1 \otimes L_2) = c_1(L_1) + c_1(L_2)` in $`H^2(B; \mathbb{Z})`
 
-(`TauCeti.firstChernClass_tensorProduct_eq_add`), and consequently, for complex vector bundles
-`E₁` and `E₂` of any ranks over `B`, the Whitney sum formula
+({forward}`TauCeti.firstChernClass_tensorProduct_eq_add`), and consequently, for complex vector
+bundles $`E_1` and $`E_2` of any ranks over $`B`, the Whitney sum formula
 
-`c₁(E₁ ⊕ E₂) = c₁(E₁) + c₁(E₂)`
+$`c_1(E_1 \oplus E_2) = c_1(E_1) + c_1(E_2)`
 
-holds (`TauCeti.firstChernClass_prod_eq_add`). No hypothesis on `B` is needed: neither
+holds ({forward}`TauCeti.firstChernClass_prod_eq_add`). No hypothesis on $`B` is needed: neither
 paracompactness, nor a classifying map, nor a manifold structure. In particular it applies as it
-stands to the complex vector bundles `J.Fiber` of continuous complex structures on real bundles
-(`TauCeti.Bundle.ContinuousComplexStructure`), the form in which it enters the adjunction formula
+stands to the complex vector bundles $`\operatorname{Fiber}(J)` of continuous complex structures on real bundles
+({name (scope := "TauCeti.Topology.VectorBundle.Complex.Structure")}`TauCeti.Bundle.ContinuousComplexStructure`), the form in which it enters the adjunction formula
 for embedded pseudoholomorphic curves.
 
-**The tensor product.** Additivity is already known for lines with continuous sections whose zero
-sets are disjoint and closed (`TauCeti.firstChernClass_tensorProduct_eq_add_of_disjoint`). Such
-sections need not exist on `B`, but they do after pulling back to the nonzero vectors
-`E₀ = E ∖ 0` of the direct sum `E = L₁ ⊕ L₂`, along the restriction `π₀ : E₀ → B` of the
-projection. There `π₀^* L₁` and `π₀^* L₂` carry the tautological sections `(v, w) ↦ v` and
-`(v, w) ↦ w`, which have no common zero since `(v, w) ≠ 0`. Their zero sets are closed, because the
-zero sections of `L₁` and `L₂` are. By naturality of `c₁` under pullback
-(`TauCeti.firstChernClass_pullback`, `TauCeti.firstChernClass_tensorProduct_pullback`), additivity
-holds after applying `π₀^*`:
+*The tensor product.* Additivity is already known for lines with continuous sections whose zero sets
+are disjoint and closed ({name}`TauCeti.firstChernClass_tensorProduct_eq_add_of_disjoint`). Such
+sections need not exist on $`B`, but they do after pulling back to the nonzero vectors
+$`E_0 = E \setminus 0` of the direct sum $`E = L_1 \oplus L_2`, along the restriction
+$`\pi_0 : E_0 \to B` of the projection. There $`\pi_0^* L_1` and $`\pi_0^* L_2` carry the tautological
+sections $`(v, w) \mapsto v` and $`(v, w) \mapsto w`, which have no common zero since
+$`(v, w) \ne 0`. Their zero sets are closed, because the zero sections of $`L_1` and $`L_2` are. By
+naturality of $`c_1` under pullback ({name}`TauCeti.firstChernClass_pullback`,
+{name}`TauCeti.firstChernClass_tensorProduct_pullback`), additivity holds after applying $`\pi_0^*`:
 
-`π₀^* c₁(L₁ ⊗ L₂) = π₀^* (c₁(L₁) + c₁(L₂))`.
+$`\pi_0^* c_1(L_1 \otimes L_2) = \pi_0^* (c_1(L_1) + c_1(L_2))`.
 
-It remains to see that `π₀^* : H²(B) ⟶ H²(E₀)` is injective. This holds below the rank of any
-real vector bundle (`TauCeti.injective_singularCohomologyMap_zeroSectionComplProjHom`): in the exact
-sequence `H²(E, E₀) ⟶ H²(B) ⟶ H²(E₀)` of the Thom pair the relative group vanishes, and `E` has
-real rank four. No classifying space is used.
+It remains to see that $`\pi_0^* : H^2(B) \longrightarrow H^2(E_0)` is injective. This holds below the rank of any real
+vector bundle ({name}`TauCeti.injective_singularCohomologyMap_zeroSectionComplProjHom`): in the
+exact sequence $`H^2(E, E_0) \longrightarrow H^2(B) \longrightarrow H^2(E_0)` of the Thom pair the
+relative group vanishes, and $`E` has real rank four. No classifying space is used.
 
-**The Whitney sum formula.** The first Chern class of a complex vector bundle is that of its
-determinant line (`TauCeti.firstChernClass_detBundle`), and the determinant line of a direct sum
-is the tensor product of the determinant lines, `det (E₁ ⊕ E₂) ≃ det E₁ ⊗ det E₂`
-(`TauCeti.DetBundle.prodEquiv`, continuous on total spaces by
-`TauCeti.DetBundle.continuous_prodEquiv`). So the Whitney sum formula is the additivity above for
-the lines `det E₁` and `det E₂`.
+*The Whitney sum formula.* The first Chern class of a complex vector bundle is that of its
+determinant line ({name}`TauCeti.firstChernClass_detBundle`), and the determinant line of a direct
+sum is the tensor product of the determinant lines,
+$`\det (E_1 \oplus E_2) \simeq \det E_1 \otimes \det E_2` ({name}`TauCeti.DetBundle.prodEquiv`,
+continuous on total spaces by {name}`TauCeti.DetBundle.continuous_prodEquiv`). So the Whitney sum
+formula is the additivity above for the lines $`\det E_1` and $`\det E_2`.
 
-These are the identities by which the first Chern classes of the bundles built from line bundles
-by tensor products and direct sums are computed, such as the determinant line `K⁻¹ ⊗ E ⊗ E` of a
-`Spinᶜ` structure twisted by a line `E`, or the line `K ⊗ E⁻¹` of its charge conjugate.
-In particular, for lines `E` over a space `X` and `U` over `B`, a continuous map `g : B → X` and a
-line `D ≃ g^* E ⊗ U`, `c₁(D) = g^* c₁(E) + c₁(U)`
-(`TauCeti.firstChernClass_eq_singularCohomologyMap_add`).
+These are the identities by which the first Chern classes of the bundles built from line bundles by
+tensor products and direct sums are computed, such as the determinant line
+$`K^{-1} \otimes E \otimes E` of a $`\mathrm{Spin}^c` structure twisted by a line $`E`, or the line
+$`K \otimes E^{-1}` of its charge conjugate. In particular, for lines $`E` over a space $`X` and
+$`U` over $`B`, a continuous map $`g : B \to X` and a line $`D \simeq g^* E \otimes U`,
+$`c_1(D) = g^* c_1(E) + c_1(U)` ({forward}`TauCeti.firstChernClass_eq_singularCohomologyMap_add`).
 
 ## Main results
 
-* `TauCeti.firstChernClass_tensorProduct_eq_add`: `c₁(L₁ ⊗ L₂) = c₁(L₁) + c₁(L₂)` for complex line
-  bundles over any base.
-* `TauCeti.firstChernClass_prod_eq_add`: `c₁(E₁ ⊕ E₂) = c₁(E₁) + c₁(E₂)` for complex vector
-  bundles over any base.
-* `TauCeti.firstChernClass_eq_singularCohomologyMap_add`: `c₁(D) = g^* c₁(E) + c₁(U)` for a line
-  `D ≃ g^* E ⊗ U` twisted by the pullback of a line `E` along a continuous map `g`.
+* {forward}`TauCeti.firstChernClass_tensorProduct_eq_add`:
+  $`c_1(L_1 \otimes L_2) = c_1(L_1) + c_1(L_2)` for complex line bundles over any base.
+* {forward}`TauCeti.firstChernClass_prod_eq_add`: $`c_1(E_1 \oplus E_2) = c_1(E_1) + c_1(E_2)` for
+  complex vector bundles over any base.
+* {forward}`TauCeti.firstChernClass_eq_singularCohomologyMap_add`: $`c_1(D) = g^* c_1(E) + c_1(U)` for a
+  line $`D \simeq g^* E \otimes U` twisted by the pullback of a line $`E` along a continuous map $`g`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
-  Princeton (1974), §12 (the exact sequence of the pair `(E, E₀)`) and §14 (the Whitney product
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
+  Princeton (1974), §12 (the exact sequence of the pair $`(E, E_0)`) and §14 (the Whitney product
   formula for Chern classes).
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §20 (the first Chern class of a tensor product of line bundles).
 -/
 
@@ -97,9 +100,10 @@ variable {B : Type} [TopologicalSpace B]
   [∀ x, TopologicalSpace (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)] [FiberBundle F₂ E₂]
   [VectorBundle ℂ F₂ E₂]
 
-/-- On the nonzero vectors `E₀` of `E₁ ⊕ E₂`, the pullbacks of the lines `E₁` and `E₂` along the
-projection `π₀ : E₀ → B` have the tautological sections `(v, w) ↦ v` and `(v, w) ↦ w`, whose zero
-sets are closed and disjoint, so `c₁` of their tensor product is additive. -/
+/-- On the nonzero vectors $`E_0` of $`E_1 \oplus E_2`, the pullbacks of the lines {lean}`E₁` and
+{lean}`E₂` along the projection $`\pi_0 : E_0 \to B` have the tautological sections
+$`(v, w) \mapsto v` and $`(v, w) \mapsto w`, whose zero sets are closed and disjoint, so $`c_1` of
+their tensor product is additive. -/
 private lemma firstChernClass_tensorProduct_pullback_zeroSectionComplProj_eq_add
     (hF₁ : finrank ℂ F₁ = 1) (hF₂ : finrank ℂ F₂ = 1)
     [∀ v, TopologicalSpace ((⇑(zeroSectionComplProj (F₁ × F₂) (E₁ ×ᵇ E₂)) *ᵖ E₁) v ⊗[ℂ]
@@ -144,8 +148,9 @@ private lemma firstChernClass_tensorProduct_pullback_zeroSectionComplProj_eq_add
   exact firstChernClass_tensorProduct_eq_add_of_disjoint hF₁ hF₂ hZ₁ hZ₂ hZ hs₁ (fun _ h ↦ h) hs₂
     (fun _ h ↦ h)
 
-/-- **Additivity of the first Chern class of a tensor product of lines.** For complex line
-bundles `E₁` and `E₂` over any topological space, `c₁(E₁ ⊗ E₂) = c₁(E₁) + c₁(E₂)`. -/
+/-- *Additivity of the first Chern class of a tensor product of lines.* For complex line bundles
+{lean}`E₁` and {lean}`E₂` over any topological space, $`c_1(E_1 \otimes E_2) = c_1(E_1) + c_1(E_2)`.
+-/
 theorem firstChernClass_tensorProduct_eq_add
     [∀ x, TopologicalSpace (E₁ x ⊗[ℂ] E₂ x)] [∀ x, IsModuleTopology ℂ (E₁ x ⊗[ℂ] E₂ x)]
     (hF₁ : finrank ℂ F₁ = 1) (hF₂ : finrank ℂ F₂ = 1) :
@@ -174,8 +179,8 @@ theorem firstChernClass_tensorProduct_eq_add
     (k := ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) (ModuleCat.of ℤ (ULift.{0} ℤ)) hrank ?_
   rwa [hp]
 
-/-- **The Whitney sum formula for the first Chern class.** For complex vector bundles `E₁` and
-`E₂` of any ranks over any topological space, `c₁(E₁ ⊕ E₂) = c₁(E₁) + c₁(E₂)`. -/
+/-- *The Whitney sum formula for the first Chern class.* For complex vector bundles {lean}`E₁` and
+{lean}`E₂` of any ranks over any topological space, $`c_1(E_1 \oplus E_2) = c_1(E_1) + c_1(E_2)`. -/
 theorem firstChernClass_prod_eq_add :
     firstChernClass (F₁ × F₂) (E₁ ×ᵇ E₂) = firstChernClass F₁ E₁ + firstChernClass F₂ E₂ := by
   -- The tensor product of the determinant lines carries the topology of a complex line.
@@ -205,10 +210,10 @@ variable {X : Type} [TopologicalSpace X]
   {g : C(B, X)} [∀ b, TopologicalSpace ((⇑g *ᵖ E) b ⊗[ℂ] U b)]
   [∀ b, IsModuleTopology ℂ ((⇑g *ᵖ E) b ⊗[ℂ] U b)] {φ : ∀ b, D b ≃L[ℂ] (⇑g *ᵖ E) b ⊗[ℂ] U b}
 
-/-- **The first Chern class of a line twisted by a pulled-back line.** For complex line bundles
-`E` over `X` and `U` over `B`, a continuous map `g : B → X`, and a fibrewise complex-linear
-isomorphism `φ b : D b ≃ E (g b) ⊗ U b`, continuous on total spaces,
-`c₁(D) = g^* c₁(E) + c₁(U)`. -/
+/-- *The first Chern class of a line twisted by a pulled-back line.* For complex line bundles
+{lean}`E` over {lean}`X` and {lean}`U` over {lean}`B`, a continuous map $`g : B \to X`, and a
+fibrewise complex-linear isomorphism $`\varphi(b) : D(b) \simeq E(g(b)) \otimes U(b)`, continuous on total spaces,
+$`c_1(D) = g^* c_1(E) + c_1(U)`. -/
 theorem firstChernClass_eq_singularCohomologyMap_add (hF₁ : finrank ℂ F₁ = 1)
     (hF₂ : finrank ℂ F₂ = 1)
     (hφ : Continuous fun v : TotalSpace F D ↦ TotalSpace.mk' (ProjectiveTensor ℂ F₁ F₂)

@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.VectorBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point-indexed coordinate cores of vector bundles
 
-A vector bundle with model fibre `F` determines a `VectorBundleCore` whose charts
-are indexed by the base itself. Its preferred chart at `b` is the original
-preferred trivialization at `b`. Only open subsets of the base and continuous
-linear maps between copies of `F` are stored: the universe of the original
+A vector bundle with model fibre $`F` determines a {name}`VectorBundleCore` whose charts
+are indexed by the base itself. Its preferred chart at $`b` is the original
+preferred trivialization at $`b`. Only open subsets of the base and continuous
+linear maps between copies of $`F` are stored: the universe of the original
 fibres does not occur in the type of the core.
 
-`pointIndexedCoreHomeomorph` identifies the reconstructed total space with the
-original total space, over the identity of the base. On each fibre it is the
-continuous linear equivalence `pointIndexedCoreFiberEquiv`. Thus passing to
-coordinate data loses neither the topology nor the linear bundle structure.
-Applied on each locally constant rank stratum with model `Fin n → 𝕜`, this is
-the reconstruction step in a small coordinate presentation of finite-rank bundles.
-No compactness, separation, or finite-dimensionality assumption is needed.
+{forward (full := TauCeti.pointIndexedCoreHomeomorph)}`pointIndexedCoreHomeomorph` identifies the
+reconstructed total space with the original total space, over the identity of the base. On each
+fibre it is the continuous linear equivalence
+{forward (full := TauCeti.pointIndexedCoreFiberEquiv)}`pointIndexedCoreFiberEquiv`. Thus passing to
+coordinate data loses neither the topology nor the linear bundle structure. Applied on each locally
+constant rank stratum with model {forward_lean}`Fin n → 𝕜`, this is the reconstruction step in a
+small coordinate presentation of finite-rank bundles. No compactness, separation, or
+finite-dimensionality assumption is needed.
 
-The construction uses Mathlib's `Bundle.Trivialization.coordChangeL` and
-`VectorBundleCore` gluing construction. For any core, `VectorBundleCore.mk_eq_mk_iff` compares
-points of its total space by base point and vector in the model fibre.
+The construction uses Mathlib's {name}`Bundle.Trivialization.coordChangeL` and
+{name}`VectorBundleCore` gluing construction. For any core, {forward}`VectorBundleCore.mk_eq_mk_iff`
+compares points of its total space by base point and vector in the model fibre.
 -/
 
 public section
@@ -45,8 +49,8 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜]
   [FiberBundle F E] [VectorBundle 𝕜 F E]
 
 /-- Coordinate data indexed by base points, with the chart at each point selected
-by the original bundle's `trivializationAt`. The stored data are independent of
-the universe of `E`. -/
+by the original bundle's {name}`trivializationAt`. The stored data are independent of
+the universe of {lean}`E`. -/
 noncomputable def pointIndexedCore : VectorBundleCore 𝕜 B F B where
   baseSet b := (trivializationAt F E b).baseSet
   isOpen_baseSet b := (trivializationAt F E b).open_baseSet
@@ -72,11 +76,12 @@ noncomputable def pointIndexedCore : VectorBundleCore 𝕜 B F B where
 @[simp] theorem pointIndexedCore_indexAt (b : B) :
     (pointIndexedCore 𝕜 F E).indexAt b = b := (rfl)
 
-/-- The core's preferred local trivialization at `b` is its chart indexed by `b`. -/
+/-- The core's preferred local trivialization at {lean}`b` is its chart indexed by {lean}`b`. -/
 @[simp] theorem pointIndexedCore_localTrivAt (b : B) :
     (pointIndexedCore 𝕜 F E).localTrivAt b = (pointIndexedCore 𝕜 F E).localTriv b := (rfl)
 
-/-- The reconstructed bundle's preferred trivialization at `b` is the core chart at `b`. -/
+/-- The reconstructed bundle's preferred trivialization at {lean}`b` is the core chart at {lean}`b`.
+-/
 @[simp] theorem pointIndexedCore_trivializationAt (b : B) :
     trivializationAt F (pointIndexedCore 𝕜 F E).Fiber b =
       (pointIndexedCore 𝕜 F E).localTriv b := (rfl)
@@ -86,8 +91,8 @@ noncomputable def pointIndexedCore : VectorBundleCore 𝕜 B F B where
       ((trivializationAt F E b).coordChangeL 𝕜 (trivializationAt F E c) x : F →L[𝕜] F) :=
   (rfl)
 
-/-- The reconstructed fibre at `b` is identified linearly and continuously with
-the original fibre by the inverse of the preferred chart at `b`. -/
+/-- The reconstructed fibre at {lean}`b` is identified linearly and continuously with
+the original fibre by the inverse of the preferred chart at {lean}`b`. -/
 noncomputable def pointIndexedCoreFiberEquiv (b : B) :
     (pointIndexedCore 𝕜 F E).Fiber b ≃L[𝕜] E b :=
   (VectorBundle.continuousLinearEquivAt 𝕜 F E b).symm
@@ -157,7 +162,7 @@ private theorem continuous_pointIndexedCoreTotalEquiv_symm :
 
 /-- Reconstruction of a point-indexed coordinate core is homeomorphic to the
 original bundle. The homeomorphism covers the identity and is continuous linear
-on each fibre, via `pointIndexedCoreFiberEquiv`. -/
+on each fibre, via {name}`pointIndexedCoreFiberEquiv`. -/
 noncomputable def pointIndexedCoreHomeomorph :
     (pointIndexedCore 𝕜 F E).TotalSpace ≃ₜ TotalSpace F E where
   toEquiv := pointIndexedCoreTotalEquiv 𝕜 F E
@@ -189,7 +194,7 @@ variable {𝕜 B F ι : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace 
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- Points of the total space of a vector bundle core agree exactly when their base points and
-their vectors in the model fibre do. Unlike `Bundle.TotalSpace.mk_inj`, the base points may
+their vectors in the model fibre do. Unlike {name}`Bundle.TotalSpace.mk_inj`, the base points may
 differ, since every fibre of a core is the model fibre. -/
 theorem mk_eq_mk_iff (Z : VectorBundleCore 𝕜 B F ι) {x y : B} {v w : F} :
     (⟨x, v⟩ : Z.TotalSpace) = ⟨y, w⟩ ↔ x = y ∧ v = w := by

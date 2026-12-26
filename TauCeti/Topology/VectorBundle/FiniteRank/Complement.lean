@@ -9,36 +9,47 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Biproduct
 public import TauCeti.Topology.VectorBundle.Complement
 public import TauCeti.Topology.VectorBundle.TrivialEmbedding
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements of finite-rank bundle cores in trivial cores
 
-Let `j : A ⟶ trivial 𝕜 B N` be a bundle map of real or complex finite-rank cores which is
-injective on every fibre. Read `Fin N → 𝕜` as `EuclideanSpace 𝕜 (Fin N)`, with its standard inner
-product. The orthogonal complements of the images of the fibres of `A` form a vector bundle, and
-`orthogonal j hj` is the core of rank `N - A.rank` presenting it. Its inclusion
-`orthogonalInclusion j hj` into the trivial core is injective on every fibre, with fibrewise
-image exactly the orthogonal complement of the image of `j`
-(`mem_range_fiberMap_orthogonalInclusion_iff`). Together with `j` it identifies the trivial core
-with the Whitney sum:
+Let $`j : A \longrightarrow \operatorname{trivial}(\Bbbk, B, N)` be a bundle map of real or complex
+finite-rank cores which is injective on every fibre. Read {forward_lean}`Fin N → 𝕜` as
+{forward_lean}`EuclideanSpace 𝕜 (Fin N)`, with its standard inner product. The orthogonal
+complements of the images of the fibres of $`A` form a vector bundle, and
+$`\operatorname{orthogonal}(j, hj)` is the core of rank $`N - \operatorname{rank}(A)` presenting it.
+Its inclusion
+{forward (full := TauCeti.FiniteRankBundleCore.orthogonalInclusion)}`orthogonalInclusion` of $`j`
+and $`hj` into the trivial core is injective on every fibre, with fibrewise image exactly the
+orthogonal complement of the image of $`j`
+({forward (full := TauCeti.FiniteRankBundleCore.mem_range_fiberMap_orthogonalInclusion_iff)}`mem_range_fiberMap_orthogonalInclusion_iff`).
+Together with $`j` it identifies the trivial core with the Whitney sum:
 
-* `orthogonalIso j hj : A ⊞ orthogonal j hj ≅ trivial 𝕜 B N`, whose underlying morphism is
-  `biprod.desc j (orthogonalInclusion j hj)`.
+* $`\operatorname{orthogonalIso}(j, hj) : A \boxplus \operatorname{orthogonal}(j, hj) \cong \operatorname{trivial}(\Bbbk, B, N)`,
+  whose underlying morphism is {name (full := CategoryTheory.Limits.biprod.desc)}`biprod.desc` of
+  $`j` and {forward (full := TauCeti.FiniteRankBundleCore.orthogonalInclusion)}`orthogonalInclusion`
+  of $`j` and $`hj`.
 
 Over a compact normal base, in particular a compact Hausdorff base, every core admits such a
-fibrewise injective map into a trivial core (`exists_injective_hom_trivial`). Hence every real or
-complex finite-rank core over such a base is a direct summand of a trivial core
-(`exists_biprod_iso_trivial`). This is what lets a class in the Grothendieck group of bundles
-over a compact base be written as a bundle minus a trivial bundle.
+fibrewise injective map into a trivial core
+({forward (full := TauCeti.FiniteRankBundleCore.exists_injective_hom_trivial)}`exists_injective_hom_trivial`).
+Hence every real or complex finite-rank core over such a base is a direct summand of a trivial core
+({forward (full := TauCeti.FiniteRankBundleCore.exists_biprod_iso_trivial)}`exists_biprod_iso_trivial`).
+This is what lets a class in the Grothendieck group of bundles over a compact base be written as a
+bundle minus a trivial bundle.
 
-The complementary bundle is the one constructed in `TauCeti.Topology.VectorBundle.Complement`
-from the continuous orthogonal range projections, presented as a core by `ofBundle`; the
-embedding over a compact base is `TauCeti.exists_continuous_injective_fin_of_compactSpace`.
+The complementary bundle is the one constructed in
+{module}`TauCeti.Topology.VectorBundle.Complement` from the continuous orthogonal range projections,
+presented as a core by {forward_lean (ns := TauCeti.FiniteRankBundleCore)}`ofBundle`; the embedding
+over a compact base is {name}`TauCeti.exists_continuous_injective_fin_of_compactSpace`.
 
 ## References
 
-* A. Hatcher, *Vector Bundles and K-Theory*, Proposition 1.4.
-* M. F. Atiyah, *K-Theory*, Chapter I, §1.4.
+* A. Hatcher, _Vector Bundles and K-Theory_, Proposition 1.4.
+* M. F. Atiyah, _K-Theory_, Chapter I, §1.4.
 -/
 
 public section
@@ -64,7 +75,7 @@ section Orthogonal
 variable {𝕜 B : Type*} [RCLike 𝕜] [TopologicalSpace B] {A : FiniteRankBundleCore 𝕜 B} {N : ℕ}
   (j : A ⟶ trivial 𝕜 B N) (hj : ∀ x, Injective (j.fiberMap x))
 
-/-- The fibre maps of `j`, read in Euclidean space. -/
+/-- The fibre maps of {lean}`j`, read in Euclidean space. -/
 private noncomputable def euclideanMap (x : B) :
     A.core.Fiber x →L[𝕜] EuclideanSpace 𝕜 (Fin N) :=
   ((EuclideanSpace.equiv (Fin N) 𝕜).symm : (Fin N → 𝕜) →L[𝕜] EuclideanSpace 𝕜 (Fin N)).comp
@@ -82,7 +93,7 @@ include hj in
 private theorem euclideanMap_injective (x : B) : Injective (euclideanMap j x) :=
   (EuclideanSpace.equiv (Fin N) 𝕜).symm.injective.comp (hj x)
 
-/-- The orthogonal complements of the fibrewise images of `j`. -/
+/-- The orthogonal complements of the fibrewise images of {lean}`j`. -/
 private abbrev OrthogonalFiber (x : B) : Type _ :=
   (bundleComplementProjection (F := Fin A.rank → 𝕜) (euclideanMap j) x).range
 
@@ -90,8 +101,9 @@ private abbrev OrthogonalFiber (x : B) : Type _ :=
 private noncomputable abbrev orthogonalRank : ℕ :=
   Module.finrank 𝕜 (EuclideanSpace 𝕜 (Fin N)) - Module.finrank 𝕜 (Fin A.rank → 𝕜)
 
-/-- The orthogonal complement of the image of a fibrewise injective bundle map `j` into a trivial
-core, for the standard inner product on `Fin N → 𝕜` (that of `EuclideanSpace 𝕜 (Fin N)`). -/
+/-- The orthogonal complement of the image of a fibrewise injective bundle map {lean}`j` into a
+trivial core, for the standard inner product on {lean}`Fin N → 𝕜` (that of
+{lean}`EuclideanSpace 𝕜 (Fin N)`). -/
 noncomputable def orthogonal : FiniteRankBundleCore 𝕜 B :=
   letI := bundleComplementFiberBundle (euclideanMap j) (continuous_euclideanMap j)
     (euclideanMap_injective j hj)
@@ -102,7 +114,8 @@ noncomputable def orthogonal : FiniteRankBundleCore 𝕜 B :=
 @[simp] theorem rank_orthogonal : (orthogonal j hj).rank = N - A.rank := by
   simp [orthogonal, orthogonalRank]
 
-/-- The fibres of `orthogonal j hj` are the orthogonal complements of the images of `j`. -/
+/-- The fibres of {lean}`orthogonal j hj` are the orthogonal complements of the images of {lean}`j`.
+-/
 private noncomputable def orthogonalFiberEquiv (x : B) :
     (Fin (orthogonal j hj).rank → 𝕜) ≃L[𝕜] OrthogonalFiber j x :=
   letI := bundleComplementFiberBundle (euclideanMap j) (continuous_euclideanMap j)
@@ -126,13 +139,13 @@ private theorem continuous_orthogonalFiberEquiv :
     congrArg (fun q : TotalSpace _ (OrthogonalFiber j) ↦ (q.snd : EuclideanSpace 𝕜 (Fin N)))
       (pointIndexedCoreHomeomorph_apply 𝕜 _ _ p)
 
-/-- The fibre maps of the inclusion of the orthogonal complement into `Fin N → 𝕜`. -/
+/-- The fibre maps of the inclusion of the orthogonal complement into {lean}`Fin N → 𝕜`. -/
 private noncomputable def orthogonalFiberMap (x : B) :
     (Fin (orthogonal j hj).rank → 𝕜) →L[𝕜] (Fin N → 𝕜) :=
   (EuclideanSpace.equiv (Fin N) 𝕜 : EuclideanSpace 𝕜 (Fin N) →L[𝕜] (Fin N → 𝕜)).comp
     ((Submodule.subtypeL _).comp (orthogonalFiberEquiv j hj x : _ →L[𝕜] OrthogonalFiber j x))
 
-/-- The inclusion of the orthogonal complement of the image of `j` into the trivial core. -/
+/-- The inclusion of the orthogonal complement of the image of {lean}`j` into the trivial core. -/
 noncomputable def orthogonalInclusion : orthogonal j hj ⟶ trivial 𝕜 B N :=
   toTrivial (orthogonalFiberMap j hj)
     (((EuclideanSpace.equiv (Fin N) 𝕜).continuous.comp
@@ -143,8 +156,8 @@ private theorem fiberMap_orthogonalInclusion (x : B) (v : Fin (orthogonal j hj).
       EuclideanSpace.equiv (Fin N) 𝕜 (orthogonalFiberEquiv j hj x v : EuclideanSpace 𝕜 (Fin N)) :=
   congrArg (fun f ↦ f v) (fiberMap_toTrivial (orthogonalFiberMap j hj) _ x)
 
-/-- `j` and the inclusion of the orthogonal complement of its image together form an isomorphism
-from the Whitney sum to the trivial core. -/
+/-- {lean}`j` and the inclusion of the orthogonal complement of its image together form an
+isomorphism from the Whitney sum to the trivial core. -/
 theorem isIso_biprod_desc_orthogonalInclusion :
     IsIso (biprod.desc j (orthogonalInclusion j hj)) := by
   -- On each fibre, the map sends `v` to `j (fst v) + ι (snd v)`. Read in Euclidean space this is
@@ -191,8 +204,8 @@ theorem isIso_biprod_desc_orthogonalInclusion :
     rw [map_add, hl a, hr, fiberMap_orthogonalInclusion, ContinuousLinearEquiv.apply_symm_apply]
     exact (hP a c).symm.trans ((congrArg e hac).trans (e.apply_symm_apply w))
 
-/-- The trivial core of rank `N` is the Whitney sum of `A` and the orthogonal complement of the
-image of a fibrewise injective bundle map `j : A ⟶ trivial 𝕜 B N`. -/
+/-- The trivial core of rank {lean}`N` is the Whitney sum of {lean}`A` and the orthogonal complement
+of the image of a fibrewise injective bundle map {lean}`j : A ⟶ trivial 𝕜 B N`. -/
 noncomputable def orthogonalIso : A ⊞ orthogonal j hj ≅ trivial 𝕜 B N :=
   haveI := isIso_biprod_desc_orthogonalInclusion j hj
   asIso (biprod.desc j (orthogonalInclusion j hj))
@@ -208,8 +221,8 @@ theorem fiberMap_orthogonalInclusion_injective (x : B) :
   exact (orthogonalFiberEquiv j hj x).injective
     (Subtype.ext ((EuclideanSpace.equiv (Fin N) 𝕜).injective h))
 
-/-- The fibrewise image of the inclusion of `orthogonal j hj` is the orthogonal complement of the
-image of `j`, for the inner product of `EuclideanSpace 𝕜 (Fin N)`. -/
+/-- The fibrewise image of the inclusion of {lean}`orthogonal j hj` is the orthogonal complement of
+the image of {lean}`j`, for the inner product of {lean}`EuclideanSpace 𝕜 (Fin N)`. -/
 theorem mem_range_fiberMap_orthogonalInclusion_iff (x : B) (w : Fin (trivial 𝕜 B N).rank → 𝕜) :
     w ∈ ((orthogonalInclusion j hj).fiberMap x).range ↔
       ∀ v : Fin A.rank → 𝕜, ⟪(EuclideanSpace.equiv (Fin N) 𝕜).symm (j.fiberMap x v),

@@ -7,53 +7,59 @@ module
 
 public import TauCeti.Topology.VectorBundle.MayerVietoris.DirectedUnion
 public import TauCeti.AlgebraicTopology.Singular.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms out of the rank-degree homology of a Thom pair from morphisms out of the fibres
 
-Let `E → B` be a real vector bundle of rank `r` with Thom pair `(E, E₀)`, `E₀` the complement of
-the zero section. Every fibre pair `(E_b, E_b ∖ {0})` maps into `(E, E₀)`, and the images of
-`Hᵣ(E_b, E_b ∖ {0})` generate `Hᵣ(E, E₀)` (`TauCeti.singularHomology_thomPair_hom_ext`). This file
-proves the matching existence statement: `Hᵣ(E, E₀)` is glued from the fibre groups along the
-local trivializations. A family of morphisms `g b : Hᵣ(E_b, E_b ∖ {0}) ⟶ T` extends to a morphism
-`Hᵣ(E, E₀) ⟶ T`, necessarily unique, as soon as it is constant along paths when read in the
-trivializations of the atlas: for the trivialization `e` at any point and points `x`, `y` joined
-by a path in its base set, `g x` and `g y` agree after the identifications
-`(F, F ∖ {0}) ≅ (E_x, E_x ∖ {0})` and `(F, F ∖ {0}) ≅ (E_y, E_y ∖ {0})` given by `e`
-(`TauCeti.existsUnique_singularHomology_thomPair_fac`).
+Let $`E \to B` be a real vector bundle of rank $`r` with Thom pair $`(E, E_0)`, $`E_0` the
+complement of the zero section. Every fibre pair $`(E_b, E_b \setminus \{0\})` maps into
+$`(E, E_0)`, and the images of $`H_r(E_b, E_b \setminus \{0\})` generate $`H_r(E, E_0)`
+({name}`TauCeti.singularHomology_thomPair_hom_ext`). This file proves the matching existence
+statement: $`H_r(E, E_0)` is glued from the fibre groups along the local trivializations. A family
+of morphisms $`g(b) : H_r(E_b, E_b \setminus \{0\}) \longrightarrow T` extends to a morphism
+$`H_r(E, E_0) \longrightarrow T`, necessarily unique, as soon as it is constant along paths when
+read in the trivializations of the atlas: for the trivialization $`e` at any point and points $`x`,
+$`y` joined by a path in its base set, $`g(x)` and $`g(y)` agree after the identifications
+$`(F, F \setminus \{0\}) \cong (E_x, E_x \setminus \{0\})` and
+$`(F, F \setminus \{0\}) \cong (E_y, E_y \setminus \{0\})` given by $`e`
+({forward}`TauCeti.existsUnique_singularHomology_thomPair_fac`).
 
-No orientation of the bundle and no condition on the base is needed, and the coefficients lie in
-any abelian category with exact filtered colimits. This is the existence half of a presentation of
-`Hᵣ(E, E₀)` as a colimit of the fibre groups; it identifies the rank-degree homology of the Thom
+No orientation of the bundle and no condition on the base is needed, and the coefficients lie in any
+abelian category with exact filtered colimits. This is the existence half of a presentation of
+$`H_r(E, E_0)` as a colimit of the fibre groups; it identifies the rank-degree homology of the Thom
 pair with the zeroth homology of the base twisted by the orientation local system
-(`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyIsoTwistedHomology₀`).
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Orientation.LocalSystem")}`TauCeti.VectorBundleOrientationCover.thomPairSingularHomologyIsoTwistedHomology₀`).
 
 ## The proof
 
-Over a subset `W` of the base set of a trivialization `e`, the trivialization identifies
-`Hᵣ(E|_W, E₀|_W)` with `Hᵣ(W × F, W × (F ∖ {0})) ≅ H₀(W)`, and a morphism out of `H₀(W)` is given
-by morphisms out of the coefficients at the points of `W` that are constant along paths in `W`
-(`TauCeti.singularHomology₀Desc`). Over the union of two open sets `U` and `V` the morphisms over
-`U` and over `V` glue by the Mayer–Vietoris sequence of the Thom pairs
-(`TauCeti.exists_singularHomology_thomPairOver_union_desc`), which ends in degree `r` because the
-homology over `U ∩ V` vanishes below the rank, and they agree over `U ∩ V` because morphisms there
-are determined on the fibres. By induction this gives the morphism over every finite union of
-trivializing open sets. The homology of the Thom pair is the filtered colimit of its homology over
-these finite unions (`TauCeti.isColimitMapCoconeSingularHomologyThomPairFiniteTrivializingUnion`),
-and the morphisms over the finite unions are compatible, since each is determined on the fibres.
+Over a subset $`W` of the base set of a trivialization $`e`, the trivialization identifies
+$`H_r(E|_W, E_0|_W)` with $`H_r(W \times F, W \times (F \setminus \{0\})) \cong H_0(W)`, and a
+morphism out of $`H_0(W)` is given by morphisms out of the coefficients at the points of $`W` that
+are constant along paths in $`W` ({name}`TauCeti.singularHomology₀Desc`). Over the union of two open
+sets $`U` and $`V` the morphisms over $`U` and over $`V` glue by the Mayer–Vietoris sequence of the
+Thom pairs ({name}`TauCeti.exists_singularHomology_thomPairOver_union_desc`), which ends in degree
+$`r` because the homology over $`U \cap V` vanishes below the rank, and they agree over $`U \cap V`
+because morphisms there are determined on the fibres. By induction this gives the morphism over
+every finite union of trivializing open sets. The homology of the Thom pair is the filtered colimit
+of its homology over these finite unions
+({name}`TauCeti.isColimitMapCoconeSingularHomologyThomPairFiniteTrivializingUnion`), and the
+morphisms over the finite unions are compatible, since each is determined on the fibres.
 
 ## Main results
 
-* `TauCeti.existsUnique_singularHomology_thomPair_fac`: a family of morphisms out of the fibre
-  groups `Hᵣ(E_b, E_b ∖ {0})` that is constant along paths in the trivializations of the atlas
-  factors uniquely through `Hᵣ(E, E₀)`.
+* {forward}`TauCeti.existsUnique_singularHomology_thomPair_fac`: a family of morphisms out of the
+  fibre groups $`H_r(E_b, E_b \setminus \{0\})` that is constant along paths in the trivializations
+  of the atlas factors uniquely through $`H_r(E, E_0)`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, Lemma 10.3 and the proof of Theorem 10.4 (the induction over finite unions
   of trivializing open sets and the passage to a directed union).
-* A. Hatcher, *Algebraic Topology*, Section 4.D, Theorem 4D.10 and its proof.
+* A. Hatcher, _Algebraic Topology_, Section 4.D, Theorem 4D.10 and its proof.
 -/
 
 public noncomputable section
@@ -75,13 +81,13 @@ variable {R} {T : C}
   (g : ∀ b, (TopPair.ofSubset (X := TopCat.of (E b)) ({0}ᶜ : Set (E b))).singularHomology R
     (finrank ℝ F) ⟶ T)
 
-/-- The fibre morphisms `g` factor through the Thom pair over `W`. -/
+/-- The fibre morphisms {lean}`g` factor through the Thom pair over {lean}`W`. -/
 private def FactorsOver (W : Set B) : Prop :=
   ∃ Φ : (thomPairOver F E W).singularHomology R (finrank ℝ F) ⟶ T, ∀ x (hx : x ∈ W),
     TopPair.singularHomologyMap (fiberThomPairOverMap F E hx) R (finrank ℝ F) ≫ Φ = g x
 
-/-- The fibre morphisms `g`, read in the trivialization at `z`, agree at points joined by a path
-in its base set. -/
+/-- The fibre morphisms {lean}`g`, read in the trivialization at {lean}`z`, agree at points joined
+by a path in its base set. -/
 private def CompatibleAt (z : B) : Prop :=
   ∀ ⦃x y : B⦄ (hx : x ∈ (trivializationAt F E z).baseSet)
     (hy : y ∈ (trivializationAt F E z).baseSet), JoinedIn (trivializationAt F E z).baseSet x y →
@@ -90,8 +96,8 @@ private def CompatibleAt (z : B) : Prop :=
       TopPair.singularHomologyMap ((trivializationAt F E z).continuousLinearEquivAt ℝ y
         hy).complZeroPairIso.inv R (finrank ℝ F) ≫ g y
 
-/-- **Over a trivializing set**: if `g` is compatible in the trivialization at `z`, it factors
-through the Thom pair over any subset of its base set. -/
+/-- *Over a trivializing set*: if {lean}`g` is compatible in the trivialization at {lean}`z`, it
+factors through the Thom pair over any subset of its base set. -/
 private theorem factorsOver_of_subset {z : B} (hg : CompatibleAt g z) {W : Set B}
     (hW : W ⊆ (trivializationAt F E z).baseSet) : FactorsOver g W := by
   set e := trivializationAt F E z
@@ -130,9 +136,9 @@ private theorem factorsOver_empty : FactorsOver g (∅ : Set B) :=
   ⟨0, fun _ hx ↦ hx.elim⟩
 
 omit [FiniteDimensional ℝ F] [∀ b, Module ℝ (E b)] [VectorBundle ℝ F E] in
-/-- **The Mayer–Vietoris step**: if `g` factors over the open sets `U` and `V`, morphisms out of the
-homology over `U ∩ V` are determined on the fibres, and that homology vanishes in degree `r - 1`,
-then `g` factors over `U ∪ V`. -/
+/-- *The Mayer–Vietoris step*: if {lean}`g` factors over the open sets {lean}`U` and {lean}`V`,
+morphisms out of the homology over $`U \cap V` are determined on the fibres, and that homology
+vanishes in degree $`r - 1`, then {lean}`g` factors over $`U \cup V`. -/
 private theorem factorsOver_union {U V : Set B} (hU : IsOpen U) (hV : IsOpen V)
     (hgU : FactorsOver g U) (hgV : FactorsOver g V)
     (hext : ∀ φ φ' : (thomPairOver F E (U ∩ V)).singularHomology R (finrank ℝ F) ⟶ T,
@@ -157,7 +163,7 @@ private theorem factorsOver_union {U V : Set B} (hU : IsOpen U) (hV : IsOpen V)
   · rw [← fiberThomPairOverMap_comp_thomPairOverMap F E subset_union_right hx,
       TopPair.singularHomologyMap_comp, Category.assoc, hΦV', hΦV]
 
-/-- **Finite unions of trivializing open sets**: if `g` is compatible in the trivializations of
+/-- *Finite unions of trivializing open sets*: if {lean}`g` is compatible in the trivializations of
 the atlas, it factors over every finite union of open sets each lying in the base set of one of
 them. -/
 private theorem factorsOver_biUnion (hg : ∀ z, CompatibleAt g z) {ι : Type*} (s : Finset ι)
@@ -182,7 +188,7 @@ private theorem factorsOver_biUnion (hg : ∀ z, CompatibleAt g z) {ι : Type*} 
       fun m hm ↦ (trivializationAt F E z).isZero_singularHomology_thomPairOver
         (inter_subset_left.trans hz) R (by omega)
 
-/-- Over a finite union of the chosen trivializing open sets, `g` factors uniquely. -/
+/-- Over a finite union of the chosen trivializing open sets, {lean}`g` factors uniquely. -/
 private theorem existsUnique_factorsOver_finiteTrivializingUnion (hg : ∀ z, CompatibleAt g z)
     (s : Finset B) :
     ∃! Φ : (thomPairOver F E (⋃ b ∈ s, (trivializationAt F E b).baseSet)).singularHomology R
@@ -198,14 +204,16 @@ private theorem existsUnique_factorsOver_finiteTrivializingUnion (hg : ∀ z, Co
 
 variable [HasFilteredColimitsOfSize.{w, w} C] [AB5OfSize.{w, w} C]
 
-/-- **Morphisms out of the rank-degree homology of the Thom pair from morphisms out of the
-fibres.** Let `E → B` be a real vector bundle of rank `r` and `g b : Hᵣ(E_b, E_b ∖ {0}) ⟶ T`
-morphisms out of the fibre groups. Suppose that for the trivialization `e` of the atlas at any
-point and any two points `x` and `y` joined by a path in its base set, `g x` and `g y` agree after
-the identifications of `Hᵣ(F, F ∖ {0})` with `Hᵣ(E_x, E_x ∖ {0})` and with `Hᵣ(E_y, E_y ∖ {0})`
-given by `e`. Then there is a unique morphism `Hᵣ(E, E₀) ⟶ T` whose composite with the inclusion
-of each fibre pair is `g b`. The base is arbitrary, the bundle need not be orientable, and the
-coefficients lie in an abelian category with exact filtered colimits. -/
+/-- *Morphisms out of the rank-degree homology of the Thom pair from morphisms out of the fibres.*
+Let $`E \to B` be a real vector bundle of rank $`r` and
+$`g(b) : H_r(E_b, E_b \setminus \{0\}) \longrightarrow T` morphisms out of the fibre groups. Suppose
+that for the trivialization $`e` of the atlas at any point and any two points $`x` and $`y` joined
+by a path in its base set, $`g(x)` and $`g(y)` agree after the identifications of
+$`H_r(F, F \setminus \{0\})` with $`H_r(E_x, E_x \setminus \{0\})` and with
+$`H_r(E_y, E_y \setminus \{0\})` given by $`e`. Then there is a unique morphism
+$`H_r(E, E_0) \longrightarrow T` whose composite with the inclusion of each fibre pair is $`g(b)`.
+The base is arbitrary, the bundle need not be orientable, and the coefficients lie in an abelian
+category with exact filtered colimits. -/
 theorem existsUnique_singularHomology_thomPair_fac
     (hg : ∀ (z : B) ⦃x y : B⦄ (hx : x ∈ (trivializationAt F E z).baseSet)
       (hy : y ∈ (trivializationAt F E z).baseSet), JoinedIn (trivializationAt F E z).baseSet x y →

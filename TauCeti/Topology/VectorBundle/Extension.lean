@@ -11,33 +11,36 @@ public import TauCeti.Topology.VectorBundle.Hom
 
 import TauCeti.Topology.FiberBundle.Extension
 import TauCeti.Topology.VectorBundle.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending sections and bundle maps from closed subsets
 
-Let `E` be a vector bundle over a normal paracompact base `B` whose model fibre has the Tietze
+Let $`E` be a vector bundle over a normal paracompact base $`B` whose model fibre has the Tietze
 extension property, for instance a finite-dimensional real or complex normed space. A section of
-`E` which is continuous on a closed subset `s` of `B` agrees on `s` with a continuous section
-defined on all of `B` (`TauCeti.exists_continuous_section_extension`). In each trivialization the
-coordinates of the section are extended by the Tietze extension theorem, and these local
-extensions are glued with a partition of unity subordinate to the trivializations.
-If the fibre norm is continuous on the total space, the extension can preserve a uniform norm
-bound on `s` (`TauCeti.exists_continuous_section_extension_norm_le`).
+$`E` which is continuous on a closed subset $`s` of $`B` agrees on $`s` with a continuous section
+defined on all of $`B` ({forward}`TauCeti.exists_continuous_section_extension`). In each
+trivialization the coordinates of the section are extended by the Tietze extension theorem, and
+these local extensions are glued with a partition of unity subordinate to the trivializations. If
+the fibre norm is continuous on the total space, the extension can preserve a uniform norm bound on
+$`s` ({forward}`TauCeti.exists_continuous_section_extension_norm_le`).
 
 Applied to Mathlib's Hom bundle, this extends a fibrewise continuous linear map between finite-rank
 real or complex vector bundles from a closed subset to the whole base. If the given map is
-invertible at every point of `s`, the extension is invertible on an open neighbourhood of `s`
-(`TauCeti.exists_continuous_clm_bundle_extension_isInvertible`), because invertibility is an open
-condition along a continuous Hom-bundle section
-(`Continuous.isOpen_setOf_clm_bundle_isInvertible`). This is the classical statement that an
+invertible at every point of $`s`, the extension is invertible on an open neighbourhood of $`s`
+({forward}`TauCeti.exists_continuous_clm_bundle_extension_isInvertible`), because invertibility is
+an open condition along a continuous Hom-bundle section
+({name}`Continuous.isOpen_setOf_clm_bundle_isInvertible`). This is the classical statement that an
 isomorphism of vector bundles over a closed subset extends to an isomorphism over a neighbourhood,
 which underlies clutching constructions and relative K-theory. If the fibre operator norm is
 continuous, radial retraction preserves a given uniform norm bound on the extension
-(`TauCeti.exists_continuous_clm_bundle_extension_isInvertible_norm_le`).
+({forward}`TauCeti.exists_continuous_clm_bundle_extension_isInvertible_norm_le`).
 
 ## References
 
-* M. F. Atiyah, *K-theory*, §1.4, where the compact Hausdorff case is proved by the same
+* M. F. Atiyah, _K-theory_, §1.4, where the compact Hausdorff case is proved by the same
   extend-locally-and-glue argument.
 -/
 
@@ -60,9 +63,9 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [FiberBundle F E] [VectorBundle 𝕜 F E]
 
 include 𝕜 in
-/-- **Tietze extension for sections of a vector bundle.** Over a normal paracompact base, a
+/-- *Tietze extension for sections of a vector bundle.* Over a normal paracompact base, a
 section which is continuous on a closed set agrees there with a continuous global section,
-provided the model fibre has the Tietze extension property. The scalar field `𝕜` of the
+provided the model fibre has the Tietze extension property. The scalar field {lean}`𝕜` of the
 bundle is explicit: it does not occur in the statement. -/
 theorem exists_continuous_section_extension {s : Set B} (hs : IsClosed s) {σ : ∀ x, E x}
     (hσ : ContinuousOn (fun x ↦ TotalSpace.mk' F x (σ x)) s) :
@@ -138,11 +141,11 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
   [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
-/-- **Extending a bundle isomorphism from a closed subset.** Over a normal paracompact base, let
-`ϕ` be a fibrewise continuous linear map between real or complex vector bundles of finite rank,
-continuous as a Hom-bundle section on a closed set `s` and invertible at every point of `s`. Then
-`ϕ` agrees on `s` with a continuous Hom-bundle section on the whole base which is invertible on an
-open neighbourhood of `s`. -/
+/-- *Extending a bundle isomorphism from a closed subset.* Over a normal paracompact base, let
+{lean}`ϕ` be a fibrewise continuous linear map between real or complex vector bundles of finite
+rank, continuous as a Hom-bundle section on a closed set {lean}`s` and invertible at every point of
+{lean}`s`. Then {lean}`ϕ` agrees on {lean}`s` with a continuous Hom-bundle section on the whole base
+which is invertible on an open neighbourhood of {lean}`s`. -/
 theorem exists_continuous_clm_bundle_extension_isInvertible {s : Set B} (hs : IsClosed s)
     {ϕ : ∀ x, E₁ x →L[𝕜] E₂ x}
     (hϕ : ContinuousOn (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂)
@@ -167,8 +170,8 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle 𝕜 F E]
 
 include 𝕜 in
-/-- Over a normal paracompact base, a section continuous on a closed set `s` and bounded there
-in norm by `R` extends to a continuous section with the same bound, provided the model fibre
+/-- Over a normal paracompact base, a section continuous on a closed set {lean}`s` and bounded there
+in norm by {lean}`R` extends to a continuous section with the same bound, provided the model fibre
 has the Tietze extension property and the fibre norm is continuous on the total space. -/
 theorem exists_continuous_section_extension_norm_le {s : Set B} (hs : IsClosed s)
     (hnorm : Continuous (fun z : TotalSpace F E ↦ ‖z.snd‖)) {σ : ∀ x, E x}
@@ -201,10 +204,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
-/-- A Hom-bundle section `ϕ` that is continuous, invertible and of operator norm at most `R`
-on a closed set `s` extends to a continuous section of operator norm at most `R` everywhere
-that is invertible on an open neighbourhood of `s`, provided the model Hom space has the
-Tietze extension property and the fibre operator norm is continuous on the total space. -/
+/-- A Hom-bundle section {lean}`ϕ` that is continuous, invertible and of operator norm at most
+{lean}`R` on a closed set {lean}`s` extends to a continuous section of operator norm at most
+{lean}`R` everywhere that is invertible on an open neighbourhood of {lean}`s`, provided the model
+Hom space has the Tietze extension property and the fibre operator norm is continuous on the total
+space. -/
 theorem exists_continuous_clm_bundle_extension_isInvertible_norm_le {s : Set B} (hs : IsClosed s)
     (hnorm : Continuous (fun z : TotalSpace (F₁ →L[𝕜] F₂) (fun x ↦ E₁ x →L[𝕜] E₂ x) ↦ ‖z.snd‖))
     {ϕ : ∀ x, E₁ x →L[𝕜] E₂ x}

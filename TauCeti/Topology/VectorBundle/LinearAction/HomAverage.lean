@@ -11,63 +11,72 @@ public import Mathlib.Topology.VectorBundle.Hom
 public import TauCeti.Topology.VectorBundle.LinearAction
 
 import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Haar averages of bundle maps between `G`-vector bundles
+# Haar averages of bundle maps between $`G`-vector bundles
 
-Let a group `G` act on two vector bundles `E₁ → M` and `E₂ → M` by linear isomorphisms of the
-fibres covering one action on `M` (`TauCeti.LinearBundleAction`). An element `g` moves a bundle map
-`s`, a family of continuous linear maps `s y : E₁ y → E₂ y`, to the bundle map
-`y ↦ Φ₂ g y ∘ s (g⁻¹ • y) ∘ (Φ₁ g y)⁻¹`, and `s` is *equivariant* when every `g` fixes it, that is
-`s y (Φ₁ g y w) = Φ₂ g y (s (g⁻¹ • y) w)`. For a finite measure `μ` on `G`, the average of `s` is
+Let a group $`G` act on two vector bundles $`E_1 \to M` and $`E_2 \to M` by linear isomorphisms of
+the fibres covering one action on $`M` ({name}`TauCeti.LinearBundleAction`). An element $`g` moves a
+bundle map $`s`, a family of continuous linear maps $`s y : E_1 y \to E_2 y`, to the bundle map
+$`y \mapsto \Phi_2 g y \circ s (g^{-1} \cdot y) \circ (\Phi_1 g y)^{-1}`, and $`s` is _equivariant_
+when every $`g` fixes it, that is $`s(y)(\Phi_1(g, y)(w)) = \Phi_2(g, y)(s(g^{-1} \cdot y)(w))`. For
+a finite measure $`\mu` on $`G`, the average of $`s` is
 
-`s_G y = ∫ Φ₂ g y ∘ s (g⁻¹ • y) ∘ (Φ₁ g y)⁻¹ dμ(g)` (`TauCeti.LinearBundleAction.averageHom`).
+$`s_G(y) = \int \Phi_2(g, y) \circ s(g^{-1} \cdot y) \circ (\Phi_1(g, y))^{-1} \, d\mu(g)`
+({forward}`TauCeti.LinearBundleAction.averageHom`).
 
-When `G` is a compact topological group, the bundles have finite rank and `s` is continuous as a
-section of the bundle of homomorphisms, so is `s_G`
-(`TauCeti.LinearBundleAction.continuous_averageHom`). For a left-invariant `μ`, such as Haar
-measure, `s_G` is equivariant (`TauCeti.LinearBundleAction.averageHom_equivariant`); for a
-probability measure, averaging fixes equivariant bundle maps
-(`TauCeti.LinearBundleAction.averageHom_of_forall`), and it commutes with composition by
-equivariant bundle maps on either side (`TauCeti.LinearBundleAction.comp_averageHom` and
-`TauCeti.LinearBundleAction.averageHom_comp`). Over a single point, with normalized Haar
+When $`G` is a compact topological group, the bundles have finite rank and $`s` is continuous as a
+section of the bundle of homomorphisms, so is $`s_G`
+({forward}`TauCeti.LinearBundleAction.continuous_averageHom`). For a left-invariant $`\mu`, such as
+Haar measure, $`s_G` is equivariant ({forward}`TauCeti.LinearBundleAction.averageHom_equivariant`);
+for a probability measure, averaging fixes equivariant bundle maps
+({forward}`TauCeti.LinearBundleAction.averageHom_of_forall`), and it commutes with composition by
+equivariant bundle maps on either side ({forward}`TauCeti.LinearBundleAction.comp_averageHom` and
+{forward}`TauCeti.LinearBundleAction.averageHom_comp`). Over a single point, with normalized Haar
 measure, this is the averaging of operators between two representations,
-`ContRepresentation.averageOperator`; here the operators vary with the base point.
+{name (scope := "TauCeti.RepresentationTheory.Compact.Intertwiner.Basic")}`ContRepresentation.averageOperator`;
+here the operators vary with the base point.
 
 Since averaging respects composition with equivariant maps and fixes the identity, it turns
 one-sided inverses of an equivariant bundle map into equivariant one-sided inverses; this gives the
-equivariant splitting of exact sequences of `G`-vector bundles in
-`TauCeti.Topology.VectorBundle.LinearAction.Splitting`.
+equivariant splitting of exact sequences of $`G`-vector bundles in
+{module -checked}`TauCeti.Topology.VectorBundle.LinearAction.Splitting`.
 
 Continuity is checked in charts, as for the Haar average of a metric in
-`TauCeti.Topology.VectorBundle.Riemannian.HaarAverage`: read in trivializations of `E₁` and `E₂`,
-each matrix entry of the averaged map is a parametric integral, over the compact group, of a
-function continuous jointly in the base point and the group element.
+{module -checked}`TauCeti.Topology.VectorBundle.Riemannian.HaarAverage`: read in trivializations of
+$`E_1` and $`E_2`, each matrix entry of the averaged map is a parametric integral, over the compact
+group, of a function continuous jointly in the base point and the group element.
 
 ## Main definitions
 
-* `TauCeti.LinearBundleAction.averageHom`: the `μ`-average of a bundle map between two `G`-vector
-  bundles.
+* {forward}`TauCeti.LinearBundleAction.averageHom`: the $`\mu`-average of a bundle map between two
+  $`G`-vector bundles.
 
 ## Main results
 
-* `TauCeti.LinearBundleAction.averageHom_def`: the averaged map is the integral of the moved maps.
-* `TauCeti.LinearBundleAction.integrable_comp_symm`,
-  `TauCeti.LinearBundleAction.integrable_apply_comp_symm`: the moved maps of a continuous bundle
-  map are integrable, as operators and vector by vector.
-* `TauCeti.LinearBundleAction.averageHom_apply`: the averaged map is the integral of the moved
-  maps, vector by vector.
-* `TauCeti.LinearBundleAction.continuous_averageHom`: the average of a continuous bundle map is
-  continuous.
-* `TauCeti.LinearBundleAction.averageHom_equivariant`: the average is equivariant.
-* `TauCeti.LinearBundleAction.averageHom_of_forall`: averaging fixes equivariant bundle maps.
-* `TauCeti.LinearBundleAction.comp_averageHom`, `TauCeti.LinearBundleAction.averageHom_comp`:
-  averaging commutes with composition by equivariant bundle maps.
+* {forward}`TauCeti.LinearBundleAction.averageHom_def`: the averaged map is the integral of the
+  moved maps.
+* {forward}`TauCeti.LinearBundleAction.integrable_comp_symm`,
+  {forward}`TauCeti.LinearBundleAction.integrable_apply_comp_symm`: the moved maps of a continuous
+  bundle map are integrable, as operators and vector by vector.
+* {forward}`TauCeti.LinearBundleAction.averageHom_apply`: the averaged map is the integral of the
+  moved maps, vector by vector.
+* {forward}`TauCeti.LinearBundleAction.continuous_averageHom`: the average of a continuous bundle
+  map is continuous.
+* {forward}`TauCeti.LinearBundleAction.averageHom_equivariant`: the average is equivariant.
+* {forward}`TauCeti.LinearBundleAction.averageHom_of_forall`: averaging fixes equivariant bundle
+  maps.
+* {forward}`TauCeti.LinearBundleAction.comp_averageHom`,
+  {forward}`TauCeti.LinearBundleAction.averageHom_comp`: averaging commutes with composition by
+  equivariant bundle maps.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1 (averaging over a compact
-  group acting on `G`-vector bundles).
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1 (averaging over a compact
+  group acting on $`G`-vector bundles).
 -/
 
 public section
@@ -98,28 +107,30 @@ variable {𝕜 M F₀ F₁ F₂ F₃ : Type*} [RCLike 𝕜] [TopologicalSpace M]
   (Φ₀ : LinearBundleAction 𝕜 F₀ E₀ G) (Φ₁ : LinearBundleAction 𝕜 F₁ E₁ G)
   (Φ₂ : LinearBundleAction 𝕜 F₂ E₂ G) (Φ₃ : LinearBundleAction 𝕜 F₃ E₃ G) (μ : Measure G)
 
-/-- **The Haar average of a bundle map.** For linear actions `Φ₁` and `Φ₂` of a group `G` on vector
-bundles `E₁` and `E₂` over `M` and a measure `μ` on `G`, the average of a family of continuous
-linear maps `s y : E₁ y → E₂ y` is `y ↦ ∫ Φ₂ g y ∘ s (g⁻¹ • y) ∘ (Φ₁ g y)⁻¹ dμ(g)`. For a continuous
-bundle map between bundles of finite rank and a finite measure on a compact group it is continuous
-(`TauCeti.LinearBundleAction.continuous_averageHom`), and for a left-invariant measure it is
-equivariant (`TauCeti.LinearBundleAction.averageHom_equivariant`). -/
+/-- *The Haar average of a bundle map.* For linear actions {lean}`Φ₁` and {lean}`Φ₂` of a group
+{lean}`G` on vector bundles {lean}`E₁` and {lean}`E₂` over {lean}`M` and a measure {lean}`μ` on
+{lean}`G`, the average of a family of continuous linear maps {lean}`s y : E₁ y → E₂ y` is
+$`y \mapsto \int \Phi_2(g, y) \circ s(g^{-1} \cdot y) \circ (\Phi_1(g, y))^{-1} \, d\mu(g)`. For a
+continuous bundle map between bundles of finite rank and a finite measure on a compact group it is
+continuous ({forward}`TauCeti.LinearBundleAction.continuous_averageHom`), and for a left-invariant
+measure it is equivariant ({forward}`TauCeti.LinearBundleAction.averageHom_equivariant`). -/
 def averageHom (s : ∀ y, E₁ y →L[𝕜] E₂ y) (y : M) : E₁ y →L[𝕜] E₂ y :=
   ∫ g, (Φ₂ g y : E₂ (g⁻¹ • y) →L[𝕜] E₂ y).comp
     ((s (g⁻¹ • y)).comp ((Φ₁ g y).symm : E₁ y →L[𝕜] E₁ (g⁻¹ • y))) ∂μ
 
 omit [TopologicalSpace M] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [NormedAddCommGroup F₂]
   [NormedSpace 𝕜 F₂] in
-/-- The averaged bundle map at `y` is the integral of the moved maps, with no assumption on `s` or
-`μ`. -/
+/-- The averaged bundle map at {lean}`y` is the integral of the moved maps, with no assumption on
+{lean}`s` or {lean}`μ`. -/
 theorem averageHom_def (s : ∀ y, E₁ y →L[𝕜] E₂ y) (y : M) :
     Φ₁.averageHom Φ₂ μ s y = ∫ g, (Φ₂ g y : E₂ (g⁻¹ • y) →L[𝕜] E₂ y).comp
       ((s (g⁻¹ • y)).comp ((Φ₁ g y).symm : E₁ y →L[𝕜] E₁ (g⁻¹ • y))) ∂μ :=
   (rfl)
 
 omit [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] in
-/-- **Averaging fixes equivariant bundle maps.** If `s y (Φ₁ g y w) = Φ₂ g y (s (g⁻¹ • y) w)` for
-all `g`, then averaging `s` with a probability measure gives back `s`. No continuity is needed. -/
+/-- *Averaging fixes equivariant bundle maps.* If
+$`s(y)(\Phi_1(g, y)(w)) = \Phi_2(g, y)(s(g^{-1} \cdot y)(w))` for all $`g`, then averaging {lean}`s`
+with a probability measure gives back {lean}`s`. No continuity is needed. -/
 theorem averageHom_of_forall [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂] [FiniteDimensional 𝕜 F₂]
     [IsProbabilityMeasure μ] {s : ∀ y, E₁ y →L[𝕜] E₂ y}
     (hs : ∀ (g : G) (y : M) (w : E₁ (g⁻¹ • y)), s y (Φ₁ g y w) = Φ₂ g y (s (g⁻¹ • y) w)) :
@@ -138,8 +149,8 @@ variable [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁] [FiberBundle F₂
   [FiniteDimensional 𝕜 F₁]
 
 omit [MeasurableSpace G] [∀ x, NormedSpace ℝ (E₂ x)] in
-/-- A continuous bundle map moved by `g`, applied to a vector `v`, depends continuously on the
-pair `(g, v)`, as a point of the total space. -/
+/-- A continuous bundle map moved by $`g`, applied to a vector $`v`, depends continuously on the
+pair $`(g, v)`, as a point of the total space. -/
 theorem continuous_totalSpaceMk_apply_comp_symm [ContinuousInv G] {s : ∀ y, E₁ y →L[𝕜] E₂ y}
     (hs : Continuous fun y ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun y ↦ E₁ y →L[𝕜] E₂ y) y (s y)) :
     Continuous fun q : G × TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ q.2.proj
@@ -155,8 +166,8 @@ theorem continuous_totalSpaceMk_apply_comp_symm [ContinuousInv G] {s : ∀ y, E�
 variable [CompactSpace G] [OpensMeasurableSpace G] [IsFiniteMeasure μ]
 
 omit [∀ x, NormedSpace ℝ (E₂ x)] in
-/-- A continuous bundle map moved by `g` is integrable in `g`, as a family of operators on one
-fibre: it depends continuously on `g`, and `G` is compact. -/
+/-- A continuous bundle map moved by $`g` is integrable in $`g`, as a family of operators on one
+fibre: it depends continuously on $`g`, and {lean}`G` is compact. -/
 theorem integrable_comp_symm [ContinuousInv G] {s : ∀ y, E₁ y →L[𝕜] E₂ y}
     (hs : Continuous fun y ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun y ↦ E₁ y →L[𝕜] E₂ y) y (s y))
     (y : M) :
@@ -171,7 +182,7 @@ theorem integrable_comp_symm [ContinuousInv G] {s : ∀ y, E₁ y →L[𝕜] E�
     (continuous_id.prodMk (continuous_const (y := TotalSpace.mk' F₁ y v)))
 
 omit [∀ x, NormedSpace ℝ (E₂ x)] in
-/-- A continuous bundle map moved by `g`, applied to a vector `v`, is integrable in `g`. -/
+/-- A continuous bundle map moved by $`g`, applied to a vector {lean}`v`, is integrable in $`g`. -/
 theorem integrable_apply_comp_symm [ContinuousInv G] {s : ∀ y, E₁ y →L[𝕜] E₂ y}
     (hs : Continuous fun y ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun y ↦ E₁ y →L[𝕜] E₂ y) y (s y))
     (y : M) (v : E₁ y) :
@@ -185,9 +196,9 @@ theorem averageHom_apply [ContinuousInv G] {s : ∀ y, E₁ y →L[𝕜] E₂ y}
     Φ₁.averageHom Φ₂ μ s y v = ∫ g, Φ₂ g y (s (g⁻¹ • y) ((Φ₁ g y).symm v)) ∂μ :=
   ContinuousLinearMap.integral_apply (integrable_comp_symm Φ₁ Φ₂ μ hs y) v
 
-/-- **The average is equivariant.** For a left-invariant finite measure `μ` on a compact group, the
-average of a continuous bundle map `s` satisfies
-`s_G y (Φ₁ k y w) = Φ₂ k y (s_G (k⁻¹ • y) w)` for every `k`. -/
+/-- *The average is equivariant.* For a left-invariant finite measure {lean}`μ` on a compact group,
+the average of a continuous bundle map {lean}`s` satisfies
+$`s_G(y)(\Phi_1(k, y)(w)) = \Phi_2(k, y)(s_G(k^{-1} \cdot y)(w))` for every {lean}`k`. -/
 theorem averageHom_equivariant [MeasurableMul G] [μ.IsMulLeftInvariant] [ContinuousInv G]
     {s : ∀ y, E₁ y →L[𝕜] E₂ y}
     (hs : Continuous fun y ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun y ↦ E₁ y →L[𝕜] E₂ y) y (s y))
@@ -203,9 +214,9 @@ theorem averageHom_equivariant [MeasurableMul G] [μ.IsMulLeftInvariant] [Contin
   have h₂ := congrArg (fun q : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ q.proj (s q.proj q.snd)) h₁
   exact Φ₂.apply_mul_of_totalSpaceMk_eq k g y h₂
 
-/-- **Averaging commutes with composition by an equivariant map on the right.** If `i : E₀ → E₁` is
-a continuous equivariant bundle map, then the average of `s`, precomposed with `i`, is the average
-of `s ∘ i`. -/
+/-- *Averaging commutes with composition by an equivariant map on the right.* If $`i : E_0 \to E_1`
+is a continuous equivariant bundle map, then the average of {lean}`s`, precomposed with {lean}`i`,
+is the average of $`s \circ i`. -/
 theorem averageHom_comp [FiberBundle F₀ E₀] [VectorBundle 𝕜 F₀ E₀] [FiniteDimensional 𝕜 F₀]
     [ContinuousInv G] {s : ∀ y, E₁ y →L[𝕜] E₂ y} {i : ∀ y, E₀ y →L[𝕜] E₁ y}
     (hs : Continuous fun y ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun y ↦ E₁ y →L[𝕜] E₂ y) y (s y))
@@ -224,7 +235,7 @@ theorem averageHom_comp [FiberBundle F₀ E₀] [VectorBundle 𝕜 F₀ E₀] [F
 
 variable [FiniteDimensional 𝕜 F₂]
 
-/-- **The average of a continuous bundle map is continuous.** For a finite measure on a compact
+/-- *The average of a continuous bundle map is continuous.* For a finite measure on a compact
 topological group and bundles of finite rank, the average of a bundle map which is continuous as a
 section of the bundle of homomorphisms is again continuous. -/
 theorem continuous_averageHom [NormedSpace ℝ F₂] [ContinuousInv G] {s : ∀ y, E₁ y →L[𝕜] E₂ y}
@@ -269,9 +280,9 @@ theorem continuous_averageHom [NormedSpace ℝ F₂] [ContinuousInv G] {s : ∀ 
   rw [Trivialization.continuousLinearMapAt_apply, e₂.coe_linearMapAt_of_mem hy.2,
     e₁.symmL_apply hy.1]
 
-/-- **Averaging commutes with composition by an equivariant map on the left.** If `p : E₂ → E₃` is
-a continuous equivariant bundle map, then `p` composed with the average of `s` is the average of
-`p` composed with `s`. -/
+/-- *Averaging commutes with composition by an equivariant map on the left.* If $`p : E_2 \to E_3`
+is a continuous equivariant bundle map, then {lean}`p` composed with the average of {lean}`s` is the
+average of {lean}`p` composed with {lean}`s`. -/
 theorem comp_averageHom [FiberBundle F₃ E₃] [VectorBundle 𝕜 F₃ E₃] [FiniteDimensional 𝕜 F₃]
     [ContinuousInv G] {s : ∀ y, E₁ y →L[𝕜] E₂ y} {p : ∀ y, E₂ y →L[𝕜] E₃ y}
     (hs : Continuous fun y ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun y ↦ E₁ y →L[𝕜] E₂ y) y (s y))

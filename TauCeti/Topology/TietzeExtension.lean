@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.TietzeExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tietze extension with prescribed constant values
 
-Let `e : X₁ → X` be a closed embedding into a normal space and let `s` and `t` be disjoint closed
-subsets of `X`. A continuous function `f` on `X₁` with values in a space satisfying the Tietze
-extension property, equal to `a` on `e ⁻¹' s` and to `b` on `e ⁻¹' t`, extends along `e` to a
-continuous function on `X` equal to `a` on all of `s` and to `b` on all of `t`
-(`ContinuousMap.exists_extension_eqOn_const`). For `X₁` empty this is Urysohn's lemma.
+Let $`e : X_1 \to X` be a closed embedding into a normal space and let $`s` and $`t` be disjoint
+closed subsets of $`X`. A continuous function $`f` on $`X_1` with values in a space satisfying the
+Tietze extension property, equal to $`a` on {forward_lean}`e ⁻¹' s` and to $`b` on
+{forward_lean}`e ⁻¹' t`, extends along $`e` to a continuous function on $`X` equal to $`a` on all of
+$`s` and to $`b` on all of $`t` ({forward}`ContinuousMap.exists_extension_eqOn_const`). For $`X_1`
+empty this is Urysohn's lemma.
 
 This relative form of Urysohn's lemma is what proves normality of spaces built by attaching:
 a separating function on the old space is extended over the attached space while it separates the
 traces of two closed sets there.
 
-Restating the Tietze extension theorem itself, restriction along a closed embedding `e : C(X₁, X)`
+Restating the Tietze extension theorem itself, restriction along a closed embedding $`e : C(X_1, X)`
 into a normal space is surjective on continuous maps into a Tietze extension space
-(`ContinuousMap.surjective_comp_of_isClosedEmbedding`), and, for a topological algebra with the
-Tietze extension property, the algebra map `ContinuousMap.compRightAlgHom R A e` is surjective
-(`ContinuousMap.surjective_compRightAlgHom_of_isClosedEmbedding`).
+({forward}`ContinuousMap.surjective_comp_of_isClosedEmbedding`), and, for a topological algebra with
+the Tietze extension property, the algebra map {name}`ContinuousMap.compRightAlgHom` (for $`R`, $`A`
+and $`e`) is surjective ({forward}`ContinuousMap.surjective_compRightAlgHom_of_isClosedEmbedding`).
 
 ## References
 
-* J. R. Munkres, *Topology*, 2nd ed., Prentice Hall (2000), §35, Theorem 35.1.
+* J. R. Munkres, _Topology_, 2nd ed., Prentice Hall (2000), §35, Theorem 35.1.
 -/
 
 public section
@@ -42,10 +46,10 @@ universe u₁ u v
 variable {X₁ : Type u₁} [TopologicalSpace X₁] {X : Type u} [TopologicalSpace X] [NormalSpace X]
   {Y : Type v} [TopologicalSpace Y] [TietzeExtension.{u, v} Y] {e : X₁ → X}
 
-/-- **Tietze extension with prescribed values.** Let `e` be a closed embedding into a normal
-space and let `s` and `t` be disjoint closed sets. A continuous function `f` equal to `a` on
-`e ⁻¹' s` and to `b` on `e ⁻¹' t` extends along `e` to a continuous function equal to `a` on `s`
-and to `b` on `t`. -/
+/-- *Tietze extension with prescribed values.* Let {lean}`e` be a closed embedding into a normal
+space and let {lean}`s` and {lean}`t` be disjoint closed sets. A continuous function {lean}`f` equal
+to {lean}`a` on {lean}`e ⁻¹' s` and to {lean}`b` on {lean}`e ⁻¹' t` extends along {lean}`e` to a
+continuous function equal to {lean}`a` on {lean}`s` and to {lean}`b` on {lean}`t`. -/
 theorem exists_extension_eqOn_const (he : Topology.IsClosedEmbedding e) (f : C(X₁, Y))
     {s t : Set X} (hs : IsClosed s) (ht : IsClosed t) (hst : Disjoint s t) {a b : Y}
     (hfs : EqOn f (fun _ ↦ a) (e ⁻¹' s)) (hft : EqOn f (fun _ ↦ b) (e ⁻¹' t)) :
@@ -85,8 +89,8 @@ theorem surjective_comp_of_isClosedEmbedding {e : C(X₁, X)} (he : Topology.IsC
   fun f ↦ (f.exists_extension he).imp fun g hg ↦ by ext x; exact congr($hg x)
 
 /-- Restriction along a closed embedding into a normal space is a surjective algebra map on
-functions with values in a topological algebra with the Tietze extension property, such as `ℝ`
-or `ℂ` (`ContinuousMap.surjective_comp_of_isClosedEmbedding`). -/
+functions with values in a topological algebra with the Tietze extension property, such as
+$`\mathbb{R}` or $`\mathbb{C}` ({name}`ContinuousMap.surjective_comp_of_isClosedEmbedding`). -/
 theorem surjective_compRightAlgHom_of_isClosedEmbedding (R : Type*) {A : Type v} [CommSemiring R]
     [Semiring A] [Algebra R A] [TopologicalSpace A] [IsTopologicalSemiring A]
     [TietzeExtension.{u, v} A] {e : C(X₁, X)} (he : Topology.IsClosedEmbedding e) :

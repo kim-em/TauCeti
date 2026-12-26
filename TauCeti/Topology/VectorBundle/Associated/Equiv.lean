@@ -8,44 +8,49 @@ module
 public import TauCeti.Topology.FiberBundle.Associated.Principal
 public import TauCeti.Topology.FiberBundle.Principal.Equiv
 public import TauCeti.Topology.VectorBundle.Associated.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associated bundles of equivalent principal bundles
 
-An equivalence `ψ : P ≃ Q` of principal `G`-bundles over the same base
-(`TauCeti.PrincipalBundle.Equiv`) identifies the bundles associated to `P` and `Q` by the same
-continuous linear action of `G` on a model space `F`: the map `[p, v] ↦ [ψ p, v]` is well defined
-because `ψ` is equivariant, and it is a fibrewise continuous linear equivalence
-`P ×_G F ≃ Q ×_G F` (`TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv`), continuous
-on total spaces (`TauCeti.PrincipalBundle.Equiv.continuous_associatedContinuousLinearEquiv`). It is
-functorial: the identity of `P` induces the identity, inverses induce inverses and composites
+An equivalence $`\psi : P \simeq Q` of principal $`G`-bundles over the same base
+({name}`TauCeti.PrincipalBundle.Equiv`) identifies the bundles associated to $`P` and $`Q` by the
+same continuous linear action of $`G` on a model space $`F`: the map $`[p, v] \mapsto [\psi p, v]`
+is well defined because $`\psi` is equivariant, and it is a fibrewise continuous linear equivalence
+$`P \times_G F \simeq Q \times_G F`
+({forward}`TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv`), continuous on total
+spaces ({forward}`TauCeti.PrincipalBundle.Equiv.continuous_associatedContinuousLinearEquiv`). It is
+functorial: the identity of $`P` induces the identity, inverses induce inverses and composites
 induce composites. For an isometric action it preserves the fibre norms
-(`TauCeti.PrincipalBundle.Equiv.norm_associatedContinuousLinearEquiv`) and, on real or Hermitian
-inner product spaces, the fibre inner products
-(`TauCeti.PrincipalBundle.Equiv.inner_associatedContinuousLinearEquiv`).
+({forward}`TauCeti.PrincipalBundle.Equiv.norm_associatedContinuousLinearEquiv`) and, on real or
+Hermitian inner product spaces, the fibre inner products
+({forward}`TauCeti.PrincipalBundle.Equiv.inner_associatedContinuousLinearEquiv`).
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv`: the fibrewise continuous
-  linear equivalence `P ×_G F ≃ Q ×_G F` induced by an equivalence `P ≃ Q`.
+* {forward}`TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv`: the fibrewise continuous
+  linear equivalence $`P \times_G F \simeq Q \times_G F` induced by an equivalence $`P \simeq Q`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.Equiv.coe_associatedContinuousLinearEquiv`: as a bijection it is
-  `TauCeti.AssociatedBundle.equivOfEquivariant` along the identity of `G`.
-* `TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv_mk`: `[p, v] ↦ [ψ p, v]`.
-* `TauCeti.PrincipalBundle.Equiv.continuous_associatedContinuousLinearEquiv`: it is continuous on
-  total spaces.
-* `TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv_refl`,
-  `TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv_symm`,
-  `TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv_trans`: functoriality.
-* `TauCeti.PrincipalBundle.Equiv.norm_associatedContinuousLinearEquiv`,
-  `TauCeti.PrincipalBundle.Equiv.inner_associatedContinuousLinearEquiv`: for an isometric action
-  it preserves norms and inner products.
+* {forward}`TauCeti.PrincipalBundle.Equiv.coe_associatedContinuousLinearEquiv`: as a bijection it is
+  {name}`TauCeti.AssociatedBundle.equivOfEquivariant` along the identity of $`G`.
+* {forward}`TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv_mk`:
+  $`[p, v] \mapsto [\psi p, v]`.
+* {forward}`TauCeti.PrincipalBundle.Equiv.continuous_associatedContinuousLinearEquiv`: it is
+  continuous on total spaces.
+* {forward}`TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv_refl`,
+  {forward}`TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv_symm`,
+  {forward}`TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv_trans`: functoriality.
+* {forward}`TauCeti.PrincipalBundle.Equiv.norm_associatedContinuousLinearEquiv`,
+  {forward}`TauCeti.PrincipalBundle.Equiv.inner_associatedContinuousLinearEquiv`: for an isometric
+  action it preserves norms and inner products.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, volume I, Chapter I, §5.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, volume I, Chapter I, §5.
 -/
 
 public noncomputable section
@@ -67,8 +72,9 @@ variable {𝕜 B G F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [DistribMulAction G F] [SMulCommClass G 𝕜 F]
   [ContinuousSMul G F]
 
-/-- In the frames `p` and `ψ p`, the bijection `TauCeti.AssociatedBundle.equivOfEquivariant` along
-`ψ` is the identity of the model `F`. -/
+/-- In the frames {lean}`p` and $`\psi p`, the bijection
+{name}`TauCeti.AssociatedBundle.equivOfEquivariant` along {lean}`ψ` is the identity of the model
+{lean}`F`. -/
 private theorem equivOfEquivariant_eq (ψ : Equiv G P Q) {b : B} (p : P b)
     (z : AssociatedBundle G P F b) :
     AssociatedBundle.equivOfEquivariant (MonoidHom.id G) (fun b ↦ ψ.toEquiv b)
@@ -80,14 +86,15 @@ private theorem equivOfEquivariant_eq (ψ : Equiv G P Q) {b : B} (p : P b)
     AssociatedBundle.mkContinuousLinearEquiv_apply, AssociatedBundle.equivOfEquivariant_mk]
 
 variable (𝕜 F) in
-/-- **The associated bundles of equivalent principal bundles are equivalent**: an equivalence
-`ψ : P ≃ Q` of principal `G`-bundles induces the fibrewise continuous linear equivalence
-`P ×_G F ≃ Q ×_G F`, `[p, v] ↦ [ψ p, v]`
-(`TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv_mk`), for a continuous linear
-action of `G` on `F`. As a bijection it is `TauCeti.AssociatedBundle.equivOfEquivariant` along the
-identity of `G` (`TauCeti.PrincipalBundle.Equiv.coe_associatedContinuousLinearEquiv`); here it is
+/-- *The associated bundles of equivalent principal bundles are equivalent*: an equivalence
+$`\psi : P \simeq Q` of principal {lean}`G`-bundles induces the fibrewise continuous linear
+equivalence $`P \times_G F \simeq Q \times_G F`, $`[p, v] \mapsto [\psi p, v]`
+({forward}`TauCeti.PrincipalBundle.Equiv.associatedContinuousLinearEquiv_mk`), for a continuous
+linear action of {lean}`G` on {lean}`F`. As a bijection it is
+{name}`TauCeti.AssociatedBundle.equivOfEquivariant` along the identity of {lean}`G`
+({forward}`TauCeti.PrincipalBundle.Equiv.coe_associatedContinuousLinearEquiv`); here it is
 continuous linear. For an isometric action it preserves norms
-(`TauCeti.PrincipalBundle.Equiv.norm_associatedContinuousLinearEquiv`). -/
+({forward}`TauCeti.PrincipalBundle.Equiv.norm_associatedContinuousLinearEquiv`). -/
 def associatedContinuousLinearEquiv (ψ : Equiv G P Q) (b : B) :
     AssociatedBundle G P F b ≃L[𝕜] AssociatedBundle G Q F b :=
   have := nonempty_fiber_of_nonempty G P b
@@ -117,16 +124,16 @@ def associatedContinuousLinearEquiv (ψ : Equiv G P Q) (b : B) :
         ContinuousLinearEquiv.symm_apply_apply,
         ContinuousLinearEquiv.apply_symm_apply] }
 
-/-- As a bijection, the induced equivalence is `TauCeti.AssociatedBundle.equivOfEquivariant` along
-the identity of `G`. -/
+/-- As a bijection, the induced equivalence is {name}`TauCeti.AssociatedBundle.equivOfEquivariant`
+along the identity of {lean}`G`. -/
 theorem coe_associatedContinuousLinearEquiv (ψ : Equiv G P Q) (b : B) :
     ⇑(ψ.associatedContinuousLinearEquiv 𝕜 F b) =
       AssociatedBundle.equivOfEquivariant (MonoidHom.id G) (fun b ↦ ψ.toEquiv b)
         (fun b p g ↦ ψ.map_smul b p g) (fun _ _ ↦ rfl) b :=
   (rfl)
 
-/-- **The induced equivalence in a frame**: `[p, v] ↦ [ψ p, v]` for every point `p` of the fibre
-of `P` over `b`. -/
+/-- *The induced equivalence in a frame*: $`[p, v] \mapsto [\psi p, v]` for every point {lean}`p` of
+the fibre of {lean}`P` over {lean}`b`. -/
 @[simp]
 theorem associatedContinuousLinearEquiv_mk (ψ : Equiv G P Q) {b : B} (p : P b) (v : F) :
     ψ.associatedContinuousLinearEquiv 𝕜 F b (AssociatedBundle.mk G p v) =
@@ -134,7 +141,7 @@ theorem associatedContinuousLinearEquiv_mk (ψ : Equiv G P Q) {b : B} (p : P b) 
   AssociatedBundle.equivOfEquivariant_mk (MonoidHom.id G) (fun b ↦ ψ.toEquiv b)
     (fun b p g ↦ ψ.map_smul b p g) (fun _ _ ↦ rfl) p v
 
-/-- **The inverse of the induced equivalence in a frame**: `[ψ p, v] ↦ [p, v]`. -/
+/-- *The inverse of the induced equivalence in a frame*: $`[\psi p, v] \mapsto [p, v]`. -/
 @[simp]
 theorem associatedContinuousLinearEquiv_symm_mk (ψ : Equiv G P Q) {b : B} (p : P b) (v : F) :
     (ψ.associatedContinuousLinearEquiv 𝕜 F b).symm (AssociatedBundle.mk G (ψ.toEquiv b p) v) =
@@ -177,8 +184,8 @@ theorem associatedContinuousLinearEquiv_trans (ψ : Equiv G P Q) (ψ' : Equiv G 
     associatedContinuousLinearEquiv_mk, associatedContinuousLinearEquiv_mk, trans_toEquiv,
     _root_.Equiv.trans_apply]
 
-/-- **The induced equivalence is continuous** on total spaces: the total space of `P ×_G F` is the
-quotient of `P × F`, on which the map is `(p, v) ↦ [ψ p, v]`. -/
+/-- *The induced equivalence is continuous* on total spaces: the total space of $`P \times_G F` is
+the quotient of $`P \times F`, on which the map is $`(p, v) \mapsto [\psi p, v]`. -/
 theorem continuous_associatedContinuousLinearEquiv (ψ : Equiv G P Q) :
     Continuous fun v : TotalSpace F (AssociatedBundle G P F) ↦
       TotalSpace.mk' F v.proj (ψ.associatedContinuousLinearEquiv 𝕜 F v.proj v.snd) := by
@@ -190,18 +197,18 @@ theorem continuous_associatedContinuousLinearEquiv (ψ : Equiv G P Q) :
   refine hc.congr fun y ↦ ?_
   exact (congrArg (TotalSpace.mk _) (associatedContinuousLinearEquiv_mk ψ y.1.snd y.2)).symm
 
-/-- **The induced equivalence preserves norms** for an isometric action of `G` on `F`: in a frame
-both `[p, v]` and `[ψ p, v]` have norm `‖v‖`. -/
+/-- *The induced equivalence preserves norms* for an isometric action of {lean}`G` on {lean}`F`: in
+a frame both $`[p, v]` and $`[\psi p, v]` have norm $`\|v\|`. -/
 @[simp]
 theorem norm_associatedContinuousLinearEquiv [IsIsometricSMul G F] (ψ : Equiv G P Q) {b : B}
     (v : AssociatedBundle G P F b) : ‖ψ.associatedContinuousLinearEquiv 𝕜 F b v‖ = ‖v‖ := by
   obtain ⟨p, v, rfl⟩ := AssociatedBundle.exists_mk v
   rw [associatedContinuousLinearEquiv_mk, AssociatedBundle.norm_mk, AssociatedBundle.norm_mk]
 
-/-- **The induced equivalence preserves inner products** for an isometric action of `G` on a real
-or Hermitian inner product space `F`: in a frame `p`, both pairs of classes have the inner product
-of their model vectors. For a unitary action the induced equivalence is thus a fibrewise unitary
-isomorphism. -/
+/-- *The induced equivalence preserves inner products* for an isometric action of {lean}`G` on a
+real or Hermitian inner product space {lean}`F`: in a frame $`p`, both pairs of classes have the
+inner product of their model vectors. For a unitary action the induced equivalence is thus a
+fibrewise unitary isomorphism. -/
 @[simp]
 theorem inner_associatedContinuousLinearEquiv {𝕜' : Type*} [RCLike 𝕜'] [InnerProductSpace 𝕜' F]
     [SMulCommClass G 𝕜' F] [IsIsometricSMul G F] (ψ : Equiv G P Q) {b : B}

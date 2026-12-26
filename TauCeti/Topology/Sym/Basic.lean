@@ -14,51 +14,56 @@ public import TauCeti.Data.Sym.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric power of a topological space
 
-The `n`-th symmetric power `Sym α n` of a type is the type of unordered `n`-tuples of points of
-`α`. It is the quotient of the space `Fin n → α` of ordered tuples by the permutation action, and
-this file gives it the corresponding quotient topology, together with the API that a quotient
-topology is used through: the quotient map is continuous, and a map out of `Sym α n` is continuous
-exactly when its composition with the quotient map is.
+The $`n`-th symmetric power $`\operatorname{Sym} \alpha n` of a type is the type of unordered
+$`n`-tuples of points of $`\alpha`. It is the quotient of the space {forward_lean}`Fin n → α` of
+ordered tuples by the permutation action, and this file gives it the corresponding quotient
+topology, together with the API that a quotient topology is used through: the quotient map is
+continuous, and a map out of $`\operatorname{Sym} \alpha n` is continuous exactly when its
+composition with the quotient map is.
 
-The quotient map is `Sym.ofFn` of `TauCeti/Data/Sym/Basic.lean`, which reads an ordered
-tuple as an unordered one; the `Fin n → α` form is the one that carries a product topology, so it
-is what the quotient topology is defined against. Its surjectivity and the description
-`Sym.ofFn_eq_ofFn_iff` of its fibres as the orbits of the permutation action are the two
-facts about it used below.
+The quotient map is {name}`Sym.ofFn` of {module}`TauCeti.Data.Sym.Basic`, which reads an ordered
+tuple as an unordered one; the {forward_lean}`Fin n → α` form is the one that carries a product
+topology, so it is what the quotient topology is defined against. Its surjectivity and the
+description {name}`Sym.ofFn_eq_ofFn_iff` of its fibres as the orbits of the permutation action are
+the two facts about it used below.
 
 ## Main declarations
 
-* `Sym.preimage_image_ofFn`: the saturation of a set of ordered tuples under `ofFn` is the
-  union of its reindexings.
-* `Sym.instTopologicalSpace`: the quotient topology on `Sym α n`, coinduced along `ofFn`.
-* `Sym.isQuotientMap_ofFn`, `Sym.continuous_ofFn` and
-  `Sym.continuous_iff_comp_ofFn`: the resulting quotient-map API.
-* `Sym.isOpenMap_ofFn`, `Sym.isClosedMap_ofFn` and
-  `Sym.isOpenQuotientMap_ofFn`: the quotient map is open and closed, the permutation group
+* {forward}`Sym.preimage_image_ofFn`: the saturation of a set of ordered tuples under
+  {forward_lean (ns := Sym)}`ofFn` is the union of its reindexings.
+* {forward}`Sym.instTopologicalSpace`: the quotient topology on $`\operatorname{Sym} \alpha n`,
+  coinduced along {forward_lean (ns := Sym)}`ofFn`.
+* {forward}`Sym.isQuotientMap_ofFn`, {forward}`Sym.continuous_ofFn` and
+  {forward}`Sym.continuous_iff_comp_ofFn`: the resulting quotient-map API.
+* {forward}`Sym.isOpenMap_ofFn`, {forward}`Sym.isClosedMap_ofFn` and
+  {forward}`Sym.isOpenQuotientMap_ofFn`: the quotient map is open and closed, the permutation group
   being finite.
-* `Sym.frequently_ofFn_eq_ofFn_and_ne`: in a space without isolated points, the quotient map is
-  not injective near a tuple with two equal points.
-* `Sym.continuous_map`, `Sym.isOpenMap_map` and
-  `Sym.isOpenEmbedding_map`: the `n`-th symmetric power of a continuous, open, or open
+* {forward}`Sym.frequently_ofFn_eq_ofFn_and_ne`: in a space without isolated points, the quotient
+  map is not injective near a tuple with two equal points.
+* {forward}`Sym.continuous_map`, {forward}`Sym.isOpenMap_map` and
+  {forward}`Sym.isOpenEmbedding_map`: the $`n`-th symmetric power of a continuous, open, or open
   embedding map is again one; in particular the symmetric power of an open subspace is an open
   subspace of the symmetric power.
-* `Sym.isOpen_setOf_forall_mem`: the tuples with all their points in an open set form an
+* {forward}`Sym.isOpen_setOf_forall_mem`: the tuples with all their points in an open set form an
   open set.
-* `Sym.continuous_append` and `Sym.isOpenMap_append`: concatenation of symmetric
+* {forward}`Sym.continuous_append` and {forward}`Sym.isOpenMap_append`: concatenation of symmetric
   powers is continuous and open.
-* `Sym.continuous_sum_map`: the sum of a continuous function over the points of an unordered
-  tuple, counted with multiplicity, is continuous.
-* `Sym.instCompactSpace` and `Sym.instT2Space`: the symmetric power of a compact
+* {forward}`Sym.continuous_sum_map`: the sum of a continuous function over the points of an
+  unordered tuple, counted with multiplicity, is continuous.
+* {forward}`Sym.instCompactSpace` and {forward}`Sym.instT2Space`: the symmetric power of a compact
   space is compact, and that of a Hausdorff space is Hausdorff.
 
-The symmetric power `Sym^g(Σ)` of a surface must be a space before it can be given a complex
-structure; this file supplies the underlying topology, and
-`TauCeti/Analysis/Polynomial/SymmetricPower.lean` identifies it, over an algebraically closed
-normed field, with affine space through the elementary symmetric functions.
+The symmetric power $`\operatorname{Sym}^g(\Sigma)` of a surface must be a space before it can be
+given a complex structure; this file supplies the underlying topology, and
+{module -checked}`TauCeti.Analysis.Polynomial.SymmetricPower` identifies it, over an algebraically
+closed normed field, with affine space through the elementary symmetric functions.
 -/
 
 public section
@@ -71,7 +76,8 @@ variable {α β : Type*} {m n : ℕ}
 
 /-! ### The fibres of the quotient map -/
 
-/-- The saturation of a set of ordered tuples under `Sym.ofFn` is the union of its reindexings. -/
+/-- The saturation of a set of ordered tuples under {name}`Sym.ofFn` is the union of its
+reindexings. -/
 theorem preimage_image_ofFn (s : Set (Fin n → α)) :
     ofFn ⁻¹' (ofFn '' s) = ⋃ σ : Equiv.Perm (Fin n), (· ∘ σ) ⁻¹' s := by
   ext g
@@ -87,9 +93,9 @@ theorem preimage_image_ofFn (s : Set (Fin n → α)) :
 
 variable [TopologicalSpace α] [TopologicalSpace β]
 
-/-- The `n`-th symmetric power of a topological space carries the quotient topology of the
-permutation action on ordered `n`-tuples, presented as the topology coinduced along
-`Sym.ofFn`. -/
+/-- The {lean}`n`-th symmetric power of a topological space carries the quotient topology of the
+permutation action on ordered {lean}`n`-tuples, presented as the topology coinduced along
+{name}`Sym.ofFn`. -/
 instance instTopologicalSpace : TopologicalSpace (Sym α n) :=
   .coinduced ofFn inferInstance
 
@@ -98,13 +104,14 @@ instance instTopologicalSpace : TopologicalSpace (Sym α n) :=
 theorem continuous_ofFn : Continuous (ofFn : (Fin n → α) → Sym α n) :=
   continuous_coinduced_rng
 
-/-- The diagonal map, sending a point to the unordered tuple of `n` copies of it, is continuous. -/
+/-- The diagonal map, sending a point to the unordered tuple of {lean}`n` copies of it, is
+continuous. -/
 @[continuity, fun_prop]
 theorem continuous_replicate : Continuous (fun a : α => replicate n a) := by
   simp_rw [← ofFn_const]
   exact continuous_ofFn.comp (continuous_pi fun _ => continuous_id)
 
-/-- `Sym.ofFn` presents `Sym α n` as a topological quotient of `Fin n → α`. -/
+/-- {name}`Sym.ofFn` presents {lean}`Sym α n` as a topological quotient of {lean}`Fin n → α`. -/
 theorem isQuotientMap_ofFn : IsQuotientMap (ofFn : (Fin n → α) → Sym α n) :=
   ⟨⟨rfl⟩, ofFn_surjective⟩
 
@@ -120,7 +127,7 @@ theorem isOpenMap_ofFn : IsOpenMap (ofFn : (Fin n → α) → Sym α n) := fun s
   exact isOpen_iUnion fun σ => hs.preimage (Pi.continuous_precomp σ)
 
 /-- The quotient map onto the symmetric power is closed: the saturation of a closed set is the
-union of its reindexings, a *finite* union of closed sets. -/
+union of its reindexings, a _finite_ union of closed sets. -/
 theorem isClosedMap_ofFn : IsClosedMap (ofFn : (Fin n → α) → Sym α n) := fun s hs => by
   rw [← isQuotientMap_ofFn.isCoinducing.isClosed_preimage, preimage_image_ofFn]
   exact isClosed_iUnion_of_finite fun σ => hs.preimage (Pi.continuous_precomp σ)
@@ -130,10 +137,10 @@ theorem isOpenQuotientMap_ofFn : IsOpenQuotientMap (ofFn : (Fin n → α) → Sy
   .of_isOpenMap_isQuotientMap isOpenMap_ofFn isQuotientMap_ofFn
 
 open Filter Function in
-/-- In a space without isolated points, such as a manifold, if two points of a tuple `p` coincide,
-then the quotient map onto the symmetric power is not injective on any neighbourhood of `p`:
-arbitrarily close to `p` there are two different tuples with the same underlying unordered tuple,
-obtained by moving one of the two coinciding points and then exchanging them. -/
+/-- In a space without isolated points, such as a manifold, if two points of a tuple {lean}`p`
+coincide, then the quotient map onto the symmetric power is not injective on any neighbourhood of
+{lean}`p`: arbitrarily close to {lean}`p` there are two different tuples with the same underlying
+unordered tuple, obtained by moving one of the two coinciding points and then exchanging them. -/
 theorem frequently_ofFn_eq_ofFn_and_ne [PerfectSpace α] {p : Fin n → α} {i j : Fin n}
     (hij : i ≠ j) (hp : p i = p j) :
     ∃ᶠ w : (Fin n → α) × (Fin n → α) in 𝓝 (p, p), Sym.ofFn w.1 = Sym.ofFn w.2 ∧ w.1 ≠ w.2 := by
@@ -172,8 +179,8 @@ theorem isOpenMap_map {f : α → β} (hf : IsOpenMap f) :
   rw [isOpenQuotientMap_ofFn.isOpenMap_iff, map_comp_ofFn]
   exact isOpenMap_ofFn.comp (IsOpenMap.piMap (fun _ => hf) (by simp))
 
-/-- The symmetric power of an open embedding is an open embedding: the `n`-th symmetric power of
-an open subspace is an open subspace of the `n`-th symmetric power. -/
+/-- The symmetric power of an open embedding is an open embedding: the {lean}`n`-th symmetric power
+of an open subspace is an open subspace of the {lean}`n`-th symmetric power. -/
 theorem isOpenEmbedding_map {f : α → β} (hf : IsOpenEmbedding f) :
     IsOpenEmbedding (Sym.map f : Sym α n → Sym β n) :=
   .of_continuous_injective_isOpenMap (continuous_map hf.continuous)
@@ -188,8 +195,8 @@ theorem isOpen_setOf_forall_mem {V : Set α} (hV : IsOpen V) :
   rw [Set.mem_ofPred_eq, mem_range_map, Subtype.range_coe]
 
 omit [TopologicalSpace α] in
-/-- Concatenation of unordered tuples read on ordered ones: it is presented by `Fin.append`, as an
-equality of maps out of pairs of ordered tuples. -/
+/-- Concatenation of unordered tuples read on ordered ones: it is presented by {name}`Fin.append`,
+as an equality of maps out of pairs of ordered tuples. -/
 private theorem append_comp_prodMap_ofFn :
     (fun p : Sym α n × Sym α m => p.1.append p.2) ∘ Prod.map ofFn ofFn =
       ofFn ∘ fun q : (Fin n → α) × (Fin m → α) => Fin.append q.1 q.2 := by
@@ -220,7 +227,7 @@ theorem isOpenMap_append :
 
 /-- Summing a continuous function over the points of an unordered tuple, counted with
 multiplicity, is continuous on the symmetric power: read on ordered tuples it is
-`f ↦ ∑ i, g (f i)`. -/
+{lean}`fun f : Fin n → α => ∑ i, g (f i)`. -/
 @[continuity, fun_prop]
 theorem continuous_sum_map {M : Type*} [AddCommMonoid M] [TopologicalSpace M] [ContinuousAdd M]
     {g : α → M} (hg : Continuous g) :
@@ -235,8 +242,8 @@ theorem continuous_sum_map {M : Type*} [AddCommMonoid M] [TopologicalSpace M] [C
 
 /-! ### The first symmetric power -/
 
-/-- **The first symmetric power of a space is the space itself**: `Sym.oneEquiv`, sending a
-point to the singleton, is a homeomorphism `α ≃ₜ Sym α 1`. -/
+/-- *The first symmetric power of a space is the space itself*: {name}`Sym.oneEquiv`, sending a
+point to the singleton, is a homeomorphism {lean}`α ≃ₜ Sym α 1`. -/
 def oneHomeomorph : α ≃ₜ Sym α 1 where
   toEquiv := oneEquiv
   continuous_toFun := (continuous_ofFn.comp (continuous_pi fun _ => continuous_id)).congr
@@ -264,9 +271,9 @@ instance instCompactSpace [CompactSpace α] : CompactSpace (Sym α n) :=
     rw [← Set.image_univ_of_surjective (ofFn_surjective (α := α) (n := n))]
     exact isCompact_univ.image continuous_ofFn⟩
 
-/-- The symmetric power of a Hausdorff space is Hausdorff: `ofFn` is an open quotient map, and the
-relation it induces is the finite union, over permutations, of the graphs of the reindexing maps,
-hence closed. -/
+/-- The symmetric power of a Hausdorff space is Hausdorff: {name}`ofFn` is an open quotient map, and
+the relation it induces is the finite union, over permutations, of the graphs of the reindexing
+maps, hence closed. -/
 instance instT2Space [T2Space α] : T2Space (Sym α n) := by
   rw [t2Space_iff_of_isOpenQuotientMap isOpenQuotientMap_ofFn]
   have hrel : {q : (Fin n → α) × (Fin n → α) | ofFn q.1 = ofFn q.2} =

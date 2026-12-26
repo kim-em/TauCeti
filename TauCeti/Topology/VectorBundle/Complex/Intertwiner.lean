@@ -8,50 +8,61 @@ module
 public import TauCeti.LinearAlgebra.Complex.LinearPart
 public import TauCeti.Topology.VectorBundle.Complex.Clutching
 public import TauCeti.Topology.VectorBundle.Complex.Structure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing two complex structures on a real vector bundle
 
-Let `J` and `K` be continuous complex structures on a real vector bundle `V`. The complex-linear
-part of the identity of `V b`, from the complex structure `J b` to `K b`, is
+Let $`J` and $`K` be continuous complex structures on a real vector bundle $`V`. The complex-linear
+part of the identity of $`V(b)`, from the complex structure $`J(b)` to $`K(b)`, is
 
-`T b = (1 - K b ∘ J b) / 2`
+$`T b = (1 - K b \circ J b) / 2`
 
-(`TauCeti.Bundle.ContinuousComplexStructure.intertwiner`). It intertwines the two structures,
-`K b ∘ T b = T b ∘ J b`, and depends continuously on `b`. So wherever it is invertible it is a
-complex-linear isomorphism `J.Fiber b ≃ K.Fiber b`
-(`TauCeti.Bundle.ContinuousComplexStructure.intertwinerEquiv`), and when it is invertible
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.intertwiner`). It intertwines the two
+structures, $`K b \circ T b = T b \circ J b`, and depends continuously on $`b`. So wherever it is
+invertible it is a complex-linear isomorphism
+$`\operatorname{Fiber}(J, b) \simeq \operatorname{Fiber}(K, b)`
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.intertwinerEquiv`), and when it is invertible
 everywhere these isomorphisms form an isomorphism of complex vector bundles. Isomorphic complex
 vector bundles have the same clutching numbers
-(`TauCeti.clutchingNumberHom_eq_of_continuousLinearEquiv`), so `J.Fiber` and `K.Fiber` then have
-the same clutching number homomorphism on `π₂`
-(`TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_eq_of_isUnit_intertwiner`), whatever
-model fibres are used for them.
+({name}`TauCeti.clutchingNumberHom_eq_of_continuousLinearEquiv`), so
+{name (scope := "TauCeti.Topology.VectorBundle.Complex.Structure")}`TauCeti.Bundle.ContinuousComplexStructure.Fiber`
+of $`J` and
+{name (scope := "TauCeti.Topology.VectorBundle.Complex.Structure")}`TauCeti.Bundle.ContinuousComplexStructure.Fiber`
+of $`K` then have the same clutching number homomorphism on $`\pi_2`
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_eq_of_isUnit_intertwiner`),
+whatever model fibres are used for them.
 
-The intertwiner is invertible when `J b` and `K b` are tamed by a common symplectic form, since
-then `1 - K b ∘ J b` is injective; this is how the first Chern number of a symplectic manifold
-is seen not to depend on the choice of tame almost complex structure. With `J = K` the intertwiner
-is the identity, which shows that the clutching number of a single complex structure does not
-depend on the model fibre (`TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_model_eq`).
+The intertwiner is invertible when $`J(b)` and $`K(b)` are tamed by a common symplectic form, since
+then $`1 - K b \circ J b` is injective; this is how the first Chern number of a symplectic manifold
+is seen not to depend on the choice of tame almost complex structure. With $`J = K` the intertwiner
+is the identity, which shows that the clutching number of a single complex structure does not depend
+on the model fibre
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_model_eq`).
 
 ## Main definitions
 
-* `TauCeti.Bundle.ContinuousComplexStructure.intertwiner J K b`: the operator
-  `(1 - K b ∘ J b) / 2` on `V b`.
-* `TauCeti.Bundle.ContinuousComplexStructure.intertwinerEquiv J K b h`: the intertwiner, when it
-  is invertible, as a complex-linear isomorphism `J.Fiber b ≃ K.Fiber b`.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.intertwiner` applied to $`J`, $`K` and $`b`:
+  the operator $`(1 - K b \circ J b) / 2` on $`V(b)`.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.intertwinerEquiv` applied to $`J`, $`K`, $`b`
+  and $`h`: the intertwiner, when it is invertible, as a complex-linear isomorphism
+  $`\operatorname{Fiber}(J, b) \simeq \operatorname{Fiber}(K, b)`.
 
 ## Main results
 
-* `TauCeti.Bundle.ContinuousComplexStructure.apply_intertwiner`: `K b (T b v) = T b (J b v)`.
-* `TauCeti.Bundle.ContinuousComplexStructure.continuous_intertwiner`: the intertwiner is
-  continuous on the total space of `V`.
-* `TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_eq_of_isUnit_intertwiner`: if the
-  intertwiner is invertible everywhere, `J` and `K` have the same clutching number homomorphism.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.apply_intertwiner`:
+  $`K(b)(T(b)(v)) = T(b)(J(b)(v))`.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.continuous_intertwiner`: the intertwiner is
+  continuous on the total space of $`V`.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_eq_of_isUnit_intertwiner`:
+  if the intertwiner is invertible everywhere, $`J` and $`K` have the same clutching number
+  homomorphism.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford (2017),
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford (2017),
   Section 2.6 (the space of tame complex structures and the first Chern class).
 -/
 
@@ -70,8 +81,9 @@ variable {B : Type*} [TopologicalSpace B]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   (J K : ContinuousComplexStructure F V)
 
-/-- The **intertwiner** of two complex structures `J` and `K` at `b`: the complex-linear part
-`(1 - K b ∘ J b) / 2` of the identity of `V b`, from the complex structure `J b` to `K b`. -/
+/-- The *intertwiner* of two complex structures {lean}`J` and {lean}`K` at {lean}`b`: the
+complex-linear part $`(1 - K b \circ J b) / 2` of the identity of {lean}`V b`, from the complex
+structure {lean}`J b` to {lean}`K b`. -/
 def intertwiner (b : B) : V b →L[ℝ] V b :=
   (2⁻¹ : ℝ) • (1 - K b * J b)
 
@@ -79,8 +91,8 @@ theorem intertwiner_apply (b : B) (v : V b) :
     J.intertwiner K b v = (2⁻¹ : ℝ) • (v - K b (J b v)) :=
   (rfl)
 
-/-- As a linear map, the intertwiner is the complex-linear part of the identity of `V b`, from
-the complex structure `J b` to `K b`. -/
+/-- As a linear map, the intertwiner is the complex-linear part of the identity of {lean}`V b`, from
+the complex structure {lean}`J b` to {lean}`K b`. -/
 theorem coe_intertwiner (b : B) :
     (J.intertwiner K b : V b →ₗ[ℝ] V b) =
       TauCeti.complexLinearPart (J b : V b →ₗ[ℝ] V b) (K b) LinearMap.id :=
@@ -93,19 +105,19 @@ theorem intertwiner_self (b : B) : J.intertwiner J b = 1 := by
   simp only [intertwiner_apply, apply_apply, sub_neg_eq_add, one_apply_eq_self]
   module
 
-/-- The intertwiner is invertible exactly when `1 - K b ∘ J b` is. -/
+/-- The intertwiner is invertible exactly when $`1 - K b \circ J b` is. -/
 theorem isUnit_intertwiner_iff (b : B) :
     IsUnit (J.intertwiner K b) ↔ IsUnit (1 - K b * J b) :=
   isUnit_smul_iff (Units.mk0 (2⁻¹ : ℝ) (by norm_num)) (1 - K b * J b)
 
-/-- **The intertwiner intertwines.** `K b ∘ T b = T b ∘ J b`. -/
+/-- *The intertwiner intertwines.* $`K b \circ T b = T b \circ J b`. -/
 theorem apply_intertwiner (b : B) (v : V b) :
     K b (J.intertwiner K b v) = J.intertwiner K b (J b v) := by
   simp only [intertwiner_apply, map_smul, map_sub, map_neg, apply_apply, sub_neg_eq_add]
   module
 
 /-- The intertwiner, at a point where it is invertible, as a complex-linear isomorphism from the
-fibre of `J.Fiber` to that of `K.Fiber`. -/
+fibre of {lean}`J.Fiber` to that of {lean}`K.Fiber`. -/
 def intertwinerEquiv (b : B) (h : IsUnit (J.intertwiner K b)) : J.Fiber b ≃L[ℂ] K.Fiber b :=
   -- The real isomorphism `J.Fiber b ≃ V b ≃ V b ≃ K.Fiber b`, which is complex linear.
   let R : J.Fiber b ≃L[ℝ] K.Fiber b := (J.fiberEquiv b).trans
@@ -127,7 +139,7 @@ theorem fiberEquiv_intertwinerEquiv (b : B) (h : IsUnit (J.intertwiner K b)) (v 
     K.fiberEquiv b (J.intertwinerEquiv K b h v) = J.intertwiner K b (J.fiberEquiv b v) := by
   simp [intertwinerEquiv, ContinuousLinearEquiv.unitsEquiv_apply]
 
-/-- The intertwiner is continuous on the total space of `V`. -/
+/-- The intertwiner is continuous on the total space of {lean}`V`. -/
 theorem continuous_intertwiner :
     Continuous fun p : TotalSpace F V ↦
       TotalSpace.mk' F p.proj (J.intertwiner K p.proj p.snd) := by
@@ -159,9 +171,10 @@ variable (G G' : Type*) [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimens
   [NormedAddCommGroup G'] [NormedSpace ℂ G'] [FiniteDimensional ℂ G'] [FiniteDimensional ℝ F]
   [Fact (finrank ℝ F = 2 * finrank ℂ G)] [Fact (finrank ℝ F = 2 * finrank ℂ G')]
 
-/-- **Clutching numbers of two complex structures.** If the intertwiner of `J` and `K` is
-invertible at every point, then the complex vector bundles `J.Fiber` and `K.Fiber` have the same
-clutching number homomorphism `π₂(B, x) → ℤ`, for any choice of model fibres `G` and `G'`. -/
+/-- *Clutching numbers of two complex structures.* If the intertwiner of {lean}`J` and {lean}`K` is
+invertible at every point, then the complex vector bundles {lean}`J.Fiber` and {lean}`K.Fiber` have
+the same clutching number homomorphism $`\pi_2(B, x) \to \mathbb{Z}`, for any choice of model fibres
+{lean}`G` and {lean}`G'`. -/
 theorem clutchingNumberHom_eq_of_isUnit_intertwiner (h : ∀ b, IsUnit (J.intertwiner K b))
     (x : B) : clutchingNumberHom G' K.Fiber x = clutchingNumberHom G J.Fiber x := by
   refine clutchingNumberHom_eq_of_continuousLinearEquiv (F := G) (F' := G') (E := J.Fiber)

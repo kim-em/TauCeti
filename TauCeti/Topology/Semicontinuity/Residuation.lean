@@ -8,12 +8,14 @@ module
 public import TauCeti.Data.EReal.Quantale
 public import TauCeti.Topology.Instances.EReal
 
+set_option doc.verso true
+
 /-!
 # Semicontinuity of extended real additive residuation
 
-The largest `b` satisfying `a + b ≤ c` is upper semicontinuous in the pair `(a, c)`.
+The largest $`b` satisfying $`a + b \le c` is upper semicontinuous in the pair $`(a, c)`.
 This includes the two corners where both entries are the same infinity. At these corners
-the residual is `⊤` but the residual along the finite diagonal is zero, so lower
+the residual is {lean}`(⊤ : EReal)` but the residual along the finite diagonal is zero, so lower
 semicontinuity needs additional hypotheses. Away from the corners the residual is
 ordinary extended subtraction.
 -/

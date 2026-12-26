@@ -11,66 +11,72 @@ public import TauCeti.Topology.Homotopy.SerreFibration.Exact
 public import TauCeti.Topology.QuaternionicProjectiveSpace.Hopf.Basic
 import TauCeti.AlgebraicTopology.NotSimplyConnected
 import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exact homotopy sequence of the quaternionic Hopf fibration `S³ → S⁴ⁿ⁺³ → HPⁿ`
+# The exact homotopy sequence of the quaternionic Hopf fibration $`S^3 \to S^{4n+3} \to HP^n`
 
-The quaternionic Hopf fibration `S⁴ⁿ⁺³ → HPⁿ`, `v ↦ [v]`, is a Serre fibration whose fibre over
-`[v]` is the unit quaternions `S³`, through `q ↦ v q`
-(`TauCeti.QuaternionicProjectiveSpace.mk_mem_serreFibrations`,
-`TauCeti.QuaternionicProjectiveSpace.hopfFiberHomeomorph`). This file reads off its exact
-homotopy sequence, with the fibre replaced by `S³` and the fibre inclusion by the orbit map
-`q ↦ v q`:
+The quaternionic Hopf fibration $`S^{4n+3} \to HP^n`, $`v \mapsto [v]`, is a Serre fibration whose
+fibre over $`[v]` is the unit quaternions $`S^3`, through $`q \mapsto v q`
+({name}`TauCeti.QuaternionicProjectiveSpace.mk_mem_serreFibrations`,
+{name}`TauCeti.QuaternionicProjectiveSpace.hopfFiberHomeomorph`). This file reads off its exact
+homotopy sequence, with the fibre replaced by $`S^3` and the fibre inclusion by the orbit map
+$`q \mapsto v q`:
 
-`⋯ → π_{k+1}(S⁴ⁿ⁺³) → π_{k+1}(HPⁿ) → π_k(S³) → π_k(S⁴ⁿ⁺³) → π_k(HPⁿ) → ⋯`,
+$`\cdots \to \pi_{k+1}(S^{4n+3}) \to \pi_{k+1}(HP^n) \to \pi_k(S^3) \to \pi_k(S^{4n+3}) \to \pi_k(HP^n) \to \cdots`,
 
-with boundary map `TauCeti.QuaternionicProjectiveSpace.hopfBoundary`. The sphere `S⁴ⁿ⁺³` is
-`(4n + 2)`-connected (`TauCeti.subsingleton_homotopyGroup_sphere_piLp_quaternion`), so the
-sequence gives:
+with boundary map {forward}`TauCeti.QuaternionicProjectiveSpace.hopfBoundary`. The sphere
+$`S^{4n+3}` is $`(4n + 2)`-connected
+({name}`TauCeti.subsingleton_homotopyGroup_sphere_piLp_quaternion`), so the sequence gives:
 
-* `HPⁿ` is `3`-connected: `π_k(HPⁿ)` vanishes for `k ≤ 3`
-  (`TauCeti.QuaternionicProjectiveSpace.subsingleton_homotopyGroup`), since `S³` is `2`-connected
-  (`TauCeti.subsingleton_homotopyGroup_sphere_quaternion`); in particular `HPⁿ` is simply
-  connected (`TauCeti.QuaternionicProjectiveSpace.instSimplyConnectedSpace`);
-* for `1 ≤ k ≤ 4n + 1` the boundary map `π_{k+1}(HPⁿ) → π_k(S³)` is an isomorphism
-  (`TauCeti.QuaternionicProjectiveSpace.hopfBoundaryMulEquiv`). For `n ≥ 1` and `k = 3` this is
-  `π₄(HPⁿ) ≅ π₃(S³)`.
+* $`HP^n` is $`3`-connected: $`\pi_k(HP^n)` vanishes for $`k \le 3`
+  ({forward}`TauCeti.QuaternionicProjectiveSpace.subsingleton_homotopyGroup`), since $`S^3` is
+  $`2`-connected ({name}`TauCeti.subsingleton_homotopyGroup_sphere_quaternion`); in particular
+  $`HP^n` is simply connected
+  ({forward}`TauCeti.QuaternionicProjectiveSpace.instSimplyConnectedSpace`);
+* for $`1 \le k \le 4n + 1` the boundary map $`\pi_{k+1}(HP^n) \to \pi_k(S^3)` is an isomorphism
+  ({forward}`TauCeti.QuaternionicProjectiveSpace.hopfBoundaryMulEquiv`). For $`n \ge 1` and $`k = 3`
+  this is $`\pi_4(HP^n) \cong \pi_3(S^3)`.
 
-The degree-four specialization `π₄(HPⁿ) ≅ π₃(S³)` fails for `HP⁰`, a point, which is why the
-range of `k` depends on `n`.
+The degree-four specialization $`\pi_4(HP^n) \cong \pi_3(S^3)` fails for $`HP^0`, a point, which is
+why the range of $`k` depends on $`n`.
 
-The layout follows the exact sequence of the sphere bundle `SO(n) → SO(1 + n) → Sⁿ` in
-`TauCeti/Topology/Grassmannian/SphereBundle/Exact.lean`.
+The layout follows the exact sequence of the sphere bundle
+$`\operatorname{SO}(n) \to \operatorname{SO}(1 + n) \to S^n` in
+{module -checked}`TauCeti.Topology.Grassmannian.SphereBundle.Exact`.
 
-Homotopy groups are indexed as in `TauCeti.TopCat.fibrationBoundary`: `π_k` is modelled on the
-cube `I^N` for a finite type `N` of cardinality `k`, and `π_{k+1}` on `I^(Option N)`. The groups
-of the sphere and of `HPⁿ` are based at a unit vector `v` and at its class `[v]`; in `S³` the base
-point is `1`.
+Homotopy groups are indexed as in {name}`TauCeti.TopCat.fibrationBoundary`: $`\pi_k` is modelled on
+the cube $`I^N` for a finite type $`N` of cardinality $`k`, and $`\pi_{k+1}` on
+$`I^{\operatorname{Option}(N)}`. The groups of the sphere and of $`HP^n` are based at a unit vector
+$`v` and at its class $`[v]`; in $`S^3` the base point is $`1`.
 
 ## Main definitions
 
-* `TauCeti.QuaternionicProjectiveSpace.hopfBoundary`: the boundary map
-  `π_{k+1}(HPⁿ, [v]) → π_k(S³, 1)`.
-* `TauCeti.QuaternionicProjectiveSpace.hopfBoundaryHom`: for `k ≥ 1`, the boundary map as a group
-  homomorphism.
-* `TauCeti.QuaternionicProjectiveSpace.hopfBoundaryMulEquiv`: for `1 ≤ k ≤ 4n + 1`, the boundary
-  map as an isomorphism `π_{k+1}(HPⁿ, [v]) ≃* π_k(S³, 1)`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.hopfBoundary`: the boundary map
+  $`\pi_{k+1}(HP^n, [v]) \to \pi_k(S^3, 1)`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.hopfBoundaryHom`: for $`k \ge 1`, the boundary map
+  as a group homomorphism.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.hopfBoundaryMulEquiv`: for $`1 \le k \le 4n + 1`,
+  the boundary map as an isomorphism $`\pi_{k+1}(HP^n, [v]) \simeq_{*} \pi_k(S^3, 1)` of groups.
 
 ## Main results
 
-* `TauCeti.QuaternionicProjectiveSpace.mem_range_homotopyGroupMap_mk_iff`: exactness at
-  `π_{k+1}(HPⁿ)`.
-* `TauCeti.QuaternionicProjectiveSpace.mem_range_hopfBoundary_iff`: exactness at `π_k(S³)`.
-* `TauCeti.QuaternionicProjectiveSpace.mem_range_homotopyGroupMap_op_smul_iff`: exactness at
-  `π_k(S⁴ⁿ⁺³)`.
-* `TauCeti.QuaternionicProjectiveSpace.subsingleton_homotopyGroup`: `π_k(HPⁿ)` vanishes for
-  `1 ≤ k ≤ 3`.
-* `TauCeti.QuaternionicProjectiveSpace.bijective_hopfBoundary`: for `1 ≤ k ≤ 4n + 1`, the boundary
-  map is bijective.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.mem_range_homotopyGroupMap_mk_iff`: exactness at
+  $`\pi_{k+1}(HP^n)`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.mem_range_hopfBoundary_iff`: exactness at
+  $`\pi_k(S^3)`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.mem_range_homotopyGroupMap_op_smul_iff`: exactness
+  at $`\pi_k(S^{4n+3})`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.subsingleton_homotopyGroup`: $`\pi_k(HP^n)` vanishes
+  for $`1 \le k \le 3`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.bijective_hopfBoundary`: for $`1 \le k \le 4n + 1`,
+  the boundary map is bijective.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4.41 and the Hopf bundles of §4.2.
 -/
 
@@ -87,36 +93,36 @@ variable {n : ℕ} (v : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) {N : 
 
 /-! ### The fibre -/
 
-/-- The unit vector `v`, as the base point of the fibre of the Hopf fibration over `[v]`. -/
+/-- The unit vector {lean}`v`, as the base point of the fibre of the Hopf fibration over $`[v]`. -/
 private abbrev fiberPoint : (hopfHom n).fiber (mk n v) :=
   ⟨v, rfl⟩
 
-/-- The identification of the fibre over `[v]` with `S³` sends `v` to `1`. -/
+/-- The identification of the fibre over $`[v]` with $`S^3` sends {lean}`v` to $`1`. -/
 private theorem hopfFiberHomeomorph_symm_fiberPoint :
     (hopfFiberHomeomorph v).symm (fiberPoint v) = 1 :=
   (hopfFiberHomeomorph v).symm_apply_eq.2 (hopfFiberHomeomorph_one v).symm
 
 variable (N) in
-/-- The identification `π_N(F, v) ≃ π_N(S³, 1)` of the homotopy groups of the fibre `F` of the
-Hopf fibration over `[v]` with those of the unit quaternions. -/
+/-- The identification $`\pi_N(F, v) \simeq \pi_N(S^3, 1)` of the homotopy groups of the fibre $`F`
+of the Hopf fibration over $`[v]` with those of the unit quaternions. -/
 private def fiberEquiv :
     HomotopyGroup N ((hopfHom n).fiber (mk n v)) (fiberPoint v) ≃
       HomotopyGroup N (sphere (0 : ℍ) 1) 1 :=
   HomotopyGroup.homeomorphEquivOfEq (hopfFiberHomeomorph v).symm
     (hopfFiberHomeomorph_symm_fiberPoint v)
 
-/-- `fiberEquiv` preserves the class of the constant generalized loop. -/
+/-- {name}`fiberEquiv` preserves the class of the constant generalized loop. -/
 private theorem fiberEquiv_mk_const :
     fiberEquiv v N ⟦GenLoop.const⟧ = (⟦GenLoop.const⟧ : HomotopyGroup N (sphere (0 : ℍ) 1) 1) :=
   congrArg _ (GenLoop.map_const _ _)
 
-/-- The orbit map `q ↦ v q` of the unit quaternions on `v`, the fibre inclusion of the Hopf
-fibration over `[v]` read in `S³`. -/
+/-- The orbit map $`q \mapsto v q` of the unit quaternions on {lean}`v`, the fibre inclusion of the
+Hopf fibration over $`[v]` read in $`S^3`. -/
 private abbrev orbitMap : C(sphere (0 : ℍ) 1, sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) :=
   ⟨fun q ↦ op q • v, continuous_op.smul continuous_const⟩
 
-/-- The inverse of `fiberEquiv` followed by the fibre inclusion is the map induced by the orbit
-map `q ↦ v q`. -/
+/-- The inverse of {name}`fiberEquiv` followed by the fibre inclusion is the map induced by the
+orbit map $`q \mapsto v q`. -/
 private theorem map_fiberι_fiberEquiv_symm (c : HomotopyGroup N (sphere (0 : ℍ) 1) 1) :
     HomotopyGroup.map ((hopfHom n).fiberι _).hom
         (TopCat.Hom.fiberι_apply (hopfHom n) _ (fiberPoint v)) ((fiberEquiv v N).symm c) =
@@ -129,10 +135,10 @@ private theorem map_fiberι_fiberEquiv_symm (c : HomotopyGroup N (sphere (0 : �
 /-! ### The boundary map -/
 
 variable (N) in
-/-- The **boundary map** `π_{k+1}(HPⁿ, [v]) → π_k(S³, 1)` of the quaternionic Hopf fibration,
-where `k` is the cardinality of `N`. It is the boundary map of the Serre fibration
-`S⁴ⁿ⁺³ → HPⁿ` (`TauCeti.TopCat.fibrationBoundary`), read in the unit quaternions through the
-identification `q ↦ v q` of `S³` with the fibre over `[v]`. -/
+/-- The *boundary map* $`\pi_{k+1}(HP^n, [v]) \to \pi_k(S^3, 1)` of the quaternionic Hopf fibration,
+where $`k` is the cardinality of {lean}`N`. It is the boundary map of the Serre fibration
+$`S^{4n+3} \to HP^n` ({name}`TauCeti.TopCat.fibrationBoundary`), read in the unit quaternions
+through the identification $`q \mapsto v q` of $`S^3` with the fibre over $`[v]`. -/
 def hopfBoundary [Finite N] :
     HomotopyGroup (Option N) (QuaternionicProjectiveSpace n) (mk n v) →
       HomotopyGroup N (sphere (0 : ℍ) 1) 1 :=
@@ -141,8 +147,8 @@ def hopfBoundary [Finite N] :
 variable [Finite N]
 
 /-- The boundary map of the Hopf fibration is the boundary map of the Serre fibration
-`S⁴ⁿ⁺³ → HPⁿ`, read in `S³` through the identification
-`TauCeti.QuaternionicProjectiveSpace.hopfFiberHomeomorph` of the unit quaternions with the
+$`S^{4n+3} \to HP^n`, read in $`S^3` through the identification
+{name}`TauCeti.QuaternionicProjectiveSpace.hopfFiberHomeomorph` of the unit quaternions with the
 fibre. -/
 theorem hopfBoundary_apply (a : HomotopyGroup (Option N) (QuaternionicProjectiveSpace n) (mk n v)) :
     hopfBoundary v N a =
@@ -160,7 +166,7 @@ theorem hopfBoundary_const :
       ⟦GenLoop.const⟧ :=
   (congrArg (fiberEquiv v N) (TopCat.fibrationBoundary_const _)).trans (fiberEquiv_mk_const v)
 
-/-- For `k ≥ 1`, the boundary map of the Hopf fibration is multiplicative. -/
+/-- For $`k \ge 1`, the boundary map of the Hopf fibration is multiplicative. -/
 theorem hopfBoundary_mul [DecidableEq N] [Nonempty N]
     (a a' : HomotopyGroup (Option N) (QuaternionicProjectiveSpace n) (mk n v)) :
     hopfBoundary v N (a * a') = hopfBoundary v N a * hopfBoundary v N a' := by
@@ -172,8 +178,8 @@ theorem hopfBoundary_mul [DecidableEq N] [Nonempty N]
   exact HomotopyGroup.map_mul _ _ _ _
 
 variable (N) in
-/-- For `k ≥ 1`, the boundary map `π_{k+1}(HPⁿ, [v]) → π_k(S³, 1)` of the Hopf fibration as a
-group homomorphism. -/
+/-- For $`k \ge 1`, the boundary map $`\pi_{k+1}(HP^n, [v]) \to \pi_k(S^3, 1)` of the Hopf fibration
+as a group homomorphism. -/
 def hopfBoundaryHom [DecidableEq N] [Nonempty N] :
     HomotopyGroup (Option N) (QuaternionicProjectiveSpace n) (mk n v) →*
       HomotopyGroup N (sphere (0 : ℍ) 1) 1 :=
@@ -186,8 +192,8 @@ theorem coe_hopfBoundaryHom [DecidableEq N] [Nonempty N] :
 
 /-! ### Exactness -/
 
-/-- **Exactness at `π_{k+1}(HPⁿ)`.** A class of `π_{k+1}(HPⁿ, [v])` comes from `S⁴ⁿ⁺³` exactly
-when its boundary in `π_k(S³)` is trivial. -/
+/-- *Exactness at $`\pi_{k+1}(HP^n)`.* A class of $`\pi_{k+1}(HP^n, [v])` comes from $`S^{4n+3}`
+exactly when its boundary in $`\pi_k(S^3)` is trivial. -/
 theorem mem_range_homotopyGroupMap_mk_iff
     {a : HomotopyGroup (Option N) (QuaternionicProjectiveSpace n) (mk n v)} :
     a ∈ range (HomotopyGroup.map (x := v) ⟨mk n, continuous_mk n⟩ rfl) ↔
@@ -195,8 +201,8 @@ theorem mem_range_homotopyGroupMap_mk_iff
   (TopCat.mem_range_homotopyGroupMap_iff_fibrationBoundary_eq (e := fiberPoint v) _).trans
     ((fiberEquiv v N).injective.eq_iff' (fiberEquiv_mk_const v)).symm
 
-/-- **Exactness at `π_k(S³)`.** A class of `π_k(S³, 1)` is a boundary exactly when it becomes
-trivial in `π_k(S⁴ⁿ⁺³, v)` under the orbit map `q ↦ v q`. -/
+/-- *Exactness at $`\pi_k(S^3)`.* A class of $`\pi_k(S^3, 1)` is a boundary exactly when it becomes
+trivial in $`\pi_k(S^{4n+3}, v)` under the orbit map $`q \mapsto v q`. -/
 theorem mem_range_hopfBoundary_iff {c : HomotopyGroup N (sphere (0 : ℍ) 1) 1} :
     c ∈ range (hopfBoundary v N) ↔
       HomotopyGroup.map ⟨fun q : sphere (0 : ℍ) 1 ↦ op q • v, continuous_op.smul continuous_const⟩
@@ -205,8 +211,8 @@ theorem mem_range_hopfBoundary_iff {c : HomotopyGroup N (sphere (0 : ℍ) 1) 1} 
   rw [hopfBoundary, range_comp, mem_image_equiv, ← map_fiberι_fiberEquiv_symm]
   exact TopCat.mem_range_fibrationBoundary_iff _
 
-/-- **Exactness at `π_k(S⁴ⁿ⁺³)`.** A class of `π_k(S⁴ⁿ⁺³, v)` comes from `S³` under the orbit map
-`q ↦ v q` exactly when it becomes trivial in `π_k(HPⁿ, [v])`. -/
+/-- *Exactness at $`\pi_k(S^{4n+3})`.* A class of $`\pi_k(S^{4n+3}, v)` comes from $`S^3` under the
+orbit map $`q \mapsto v q` exactly when it becomes trivial in $`\pi_k(HP^n, [v])`. -/
 theorem mem_range_homotopyGroupMap_op_smul_iff
     {d : HomotopyGroup N (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) v} :
     d ∈ range (HomotopyGroup.map (N := N) (x := 1)
@@ -222,11 +228,12 @@ theorem mem_range_homotopyGroupMap_op_smul_iff
   rw [h]
   exact TopCat.mem_range_homotopyGroupMap_fiberι_iff (mk_mem_serreFibrations n)
 
-/-! ### Homotopy groups of `HPⁿ` -/
+/-! ### Homotopy groups of $`HP^n` -/
 
-/-- **`HPⁿ` is `3`-connected**: `π_k(HPⁿ)` vanishes for `1 ≤ k ≤ 3`, at every base point. For
-`n ≥ 1` every class lifts to `S⁴ⁿ⁺³`, because its boundary lies in a vanishing homotopy group of
-`S³`, and the homotopy groups of `S⁴ⁿ⁺³` vanish in these degrees; `HP⁰` is a point. -/
+/-- *$`HP^n` is $`3`-connected*: $`\pi_k(HP^n)` vanishes for $`1 \le k \le 3`, at every base point.
+For $`n \ge 1` every class lifts to $`S^{4n+3}`, because its boundary lies in a vanishing homotopy
+group of $`S^3`, and the homotopy groups of $`S^{4n+3}` vanish in these degrees; $`HP^0` is a point.
+-/
 theorem subsingleton_homotopyGroup (hN : Nat.card N < 3) (p : QuaternionicProjectiveSpace n) :
     Subsingleton (HomotopyGroup (Option N) (QuaternionicProjectiveSpace n) p) := by
   -- `HP⁰` is a point; for `n ≥ 1` the sphere `S⁴ⁿ⁺³` is `3`-connected.
@@ -244,7 +251,7 @@ theorem subsingleton_homotopyGroup (hN : Nat.card N < 3) (p : QuaternionicProjec
     exact (HomotopyGroup.map_mk _ _ _).trans (congrArg _ (GenLoop.map_const _ _))
   exact ⟨fun a a' ↦ (h a).trans (h a').symm⟩
 
-/-- **`HPⁿ` is simply connected.** -/
+/-- *$`HP^n` is simply connected.* -/
 instance instSimplyConnectedSpace : SimplyConnectedSpace (QuaternionicProjectiveSpace n) :=
   simplyConnectedSpace_iff_forall_subsingleton_fundamentalGroup.2
     ⟨inferInstance, fun p ↦
@@ -252,8 +259,8 @@ instance instSimplyConnectedSpace : SimplyConnectedSpace (QuaternionicProjective
       (homotopyGroupEquivFundamentalGroupOfUnique (Option (Fin 0))).subsingleton_congr.1
         inferInstance⟩
 
-/-- **The boundary map `π_{k+1}(HPⁿ) → π_k(S³)` is bijective for `1 ≤ k ≤ 4n + 1`.** In
-particular `π₄(HPⁿ) ≅ π₃(S³)` for `n ≥ 1`. -/
+/-- *The boundary map $`\pi_{k+1}(HP^n) \to \pi_k(S^3)` is bijective for $`1 \le k \le 4n + 1`.* In
+particular $`\pi_4(HP^n) \cong \pi_3(S^3)` for $`n \ge 1`. -/
 theorem bijective_hopfBoundary [Nonempty N] (hN : Nat.card N < 4 * n + 2) :
     Function.Bijective (hopfBoundary v N) := by
   classical
@@ -268,8 +275,9 @@ theorem bijective_hopfBoundary [Nonempty N] (hN : Nat.card N < 4 * n + 2) :
     have := subsingleton_homotopyGroup_sphere_piLp_quaternion (N := N) (by simp; omega) v
     exact (mem_range_hopfBoundary_iff v).2 (Subsingleton.elim _ _)
 
-/-- For `1 ≤ k ≤ 4n + 1`, the boundary map of the Hopf fibration as an isomorphism
-`π_{k+1}(HPⁿ, [v]) ≃* π_k(S³, 1)`. For `n ≥ 1` and `k = 3` this is `π₄(HPⁿ) ≅ π₃(S³)`. -/
+/-- For $`1 \le k \le 4n + 1`, the boundary map of the Hopf fibration as an isomorphism
+$`\pi_{k+1}(HP^n, [v]) \simeq_{*} \pi_k(S^3, 1)` of groups. For $`n \ge 1` and $`k = 3` this is
+$`\pi_4(HP^n) \cong \pi_3(S^3)`. -/
 def hopfBoundaryMulEquiv [DecidableEq N] [Nonempty N] (hN : Nat.card N < 4 * n + 2) :
     HomotopyGroup (Option N) (QuaternionicProjectiveSpace n) (mk n v) ≃*
       HomotopyGroup N (sphere (0 : ℍ) 1) 1 :=

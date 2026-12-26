@@ -11,6 +11,9 @@ public import Mathlib.Topology.Sheaves.Abelian
 public import Mathlib.Topology.Sheaves.Points
 public import TauCeti.Topology.JacobsonSpace
 public import TauCeti.Topology.Sheaves.Stalks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaves on Jacobson spaces are detected at closed points
@@ -19,47 +22,48 @@ On a Jacobson space every nonempty locally closed subset contains a closed point
 property that holds at a point holds on a neighbourhood of it, stalkwise statements about
 (pre)sheaves valued in a concrete category, whose forgetful functor preserves filtered colimits,
 propagate from the closed points to all points. This file proves the closed-point versions of the
-stalkwise criteria of Mathlib's `Mathlib.Topology.Sheaves.Stalks` and
-`Mathlib.Topology.Sheaves.Abelian`.
+stalkwise criteria of Mathlib's {module}`Mathlib.Topology.Sheaves.Stalks` and
+{module}`Mathlib.Topology.Sheaves.Abelian`.
 
-For presheaves, on an open set `U` of a Jacobson space:
+For presheaves, on an open set $`U` of a Jacobson space:
 
-* `TopCat.Presheaf.germ_eq_of_closedPoints`: two sections over `U` with the same germs at the
-  closed points of `U` have the same germs at every point of `U`;
-* `TopCat.Presheaf.isZero_stalk_of_closedPoints`: if the stalks vanish at the closed points of
-  `U`, they vanish at every point of `U`;
-* `TopCat.Presheaf.stalkFunctor_map_injective_of_closedPoints`: if a morphism is injective on the
-  stalks at the closed points of `U`, it is injective on the stalks at every point of `U`.
+* {forward}`TopCat.Presheaf.germ_eq_of_closedPoints`: two sections over $`U` with the same germs at
+  the closed points of $`U` have the same germs at every point of $`U`;
+* {forward}`TopCat.Presheaf.isZero_stalk_of_closedPoints`: if the stalks vanish at the closed points
+  of $`U`, they vanish at every point of $`U`;
+* {forward}`TopCat.Presheaf.stalkFunctor_map_injective_of_closedPoints`: if a morphism is injective
+  on the stalks at the closed points of $`U`, it is injective on the stalks at every point of $`U`.
 
 For sheaves:
 
-* `Opens.isConservativeFamilyOfPoints_closedPoints`: the points of the site of open sets given by
-  the closed points form a conservative family of points, in the sense of Mathlib's
-  `CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints`;
-* `TopCat.Presheaf.section_ext_closedPoints`: sections are determined by their germs at closed
-  points;
-* `TopCat.Presheaf.app_bijective_of_stalkFunctor_map_bijective_closedPoints` and
-  `TopCat.Presheaf.isIso_iff_stalkFunctor_map_iso_closedPoints`: a morphism of sheaves is an
-  isomorphism if and only if its stalk maps at the closed points are;
-* `TopCat.Sheaf.isZero_iff_forall_isZero_stalk_closedPoints`: a sheaf vanishes if and only if its
-  stalks at the closed points do;
-* `TopCat.Sheaf.exact_iff_stalkFunctor_map_exact_closedPoints`: a short complex of sheaves valued
-  in a concrete abelian category is exact if and only if it is exact on the stalks at the closed
-  points;
-* `TopCat.Sheaf.acyclic_iff_isZero_stalk_homology_closedPoints`: a complex of such sheaves is
-  acyclic if and only if its cohomology sheaves vanish at the closed points.
+* {forward}`Opens.isConservativeFamilyOfPoints_closedPoints`: the points of the site of open sets
+  given by the closed points form a conservative family of points, in the sense of Mathlib's
+  {name}`CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints`;
+* {forward}`TopCat.Presheaf.section_ext_closedPoints`: sections are determined by their germs at
+  closed points;
+* {forward}`TopCat.Presheaf.app_bijective_of_stalkFunctor_map_bijective_closedPoints` and
+  {forward}`TopCat.Presheaf.isIso_iff_stalkFunctor_map_iso_closedPoints`: a morphism of sheaves is
+  an isomorphism if and only if its stalk maps at the closed points are;
+* {forward}`TopCat.Sheaf.isZero_iff_forall_isZero_stalk_closedPoints`: a sheaf vanishes if and only
+  if its stalks at the closed points do;
+* {forward}`TopCat.Sheaf.exact_iff_stalkFunctor_map_exact_closedPoints`: a short complex of sheaves
+  valued in a concrete abelian category is exact if and only if it is exact on the stalks at the
+  closed points;
+* {forward}`TopCat.Sheaf.acyclic_iff_isZero_stalk_homology_closedPoints`: a complex of such sheaves
+  is acyclic if and only if its cohomology sheaves vanish at the closed points.
 
-The hypothesis that the space is Jacobson cannot be dropped. On the Sierpiński space with open
-point `η` and closed point `s`, the extension by zero of a nonzero module from `{η}` is a nonzero
-sheaf whose stalk at the only closed point `s` vanishes.
+The hypothesis that the space is Jacobson cannot be dropped. On the Sierpiński space with open point
+$`\eta` and closed point $`s`, the extension by zero of a nonzero module from $`\{\eta\}` is a
+nonzero sheaf whose stalk at the only closed point $`s` vanishes.
 
 These criteria detect the vanishing of complexes of sheaves on Jacobson spaces such as
 Zariski–Riemann spaces of valuation rings of a field, or the underlying spaces of proper perfectoid
-spaces over `Spa(C, O_C)`, where only the closed points are accessible to a direct computation.
+spaces over $`\operatorname{Spa}(C, O_C)`, where only the closed points are accessible to a direct
+computation.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, proof of Proposition 25.4.
+* P. Scholze, _Étale cohomology of diamonds_, proof of Proposition 25.4.
 * [Stacks Project, Tag 005T](https://stacks.math.columbia.edu/tag/005T) for Jacobson spaces.
 -/
 
@@ -98,8 +102,8 @@ variable {C : Type*} [Category.{u} C] [HasColimits C] {FC : C → C → Type*} {
 
 section Presheaf
 
-/-- On a Jacobson space, two sections over `U` whose germs agree at the closed points of `U` have
-the same germ at every point of `U`. -/
+/-- On a Jacobson space, two sections over {lean}`U` whose germs agree at the closed points of
+{lean}`U` have the same germ at every point of {lean}`U`. -/
 theorem germ_eq_of_closedPoints (P : X.Presheaf C) {U : Opens X} {s t : ToType (P.obj (op U))}
     (h : ∀ (y : X) (hy : y ∈ U), y ∈ closedPoints X → P.germ U y hy s = P.germ U y hy t)
     {x : X} (hx : x ∈ U) : P.germ U x hx s = P.germ U x hx t := by
@@ -108,7 +112,7 @@ theorem germ_eq_of_closedPoints (P : X.Presheaf C) {U : Opens X} {s t : ToType (
   exact hst
 
 /-- On a Jacobson space, if the stalks of a presheaf vanish at the closed points of an open set
-`U`, they vanish at every point of `U`. -/
+{lean}`U`, they vanish at every point of {lean}`U`. -/
 theorem isZero_stalk_of_closedPoints [HasZeroMorphisms C]
     [PreservesLimit (Functor.empty.{0} C) (forget C)] (P : X.Presheaf C) {U : Opens X}
     (h : ∀ y ∈ U, y ∈ closedPoints X → IsZero (P.stalk y)) {x : X} (hx : x ∈ U) :
@@ -122,7 +126,7 @@ theorem isZero_stalk_of_closedPoints [HasZeroMorphisms C]
     (fun y hy hyc ↦ (h y (hVU (hWV hy)) hyc).elim _ _) hxW
 
 /-- On a Jacobson space, if a morphism of presheaves is injective on the stalks at the closed
-points of an open set `U`, it is injective on the stalks at every point of `U`. -/
+points of an open set {lean}`U`, it is injective on the stalks at every point of {lean}`U`. -/
 theorem stalkFunctor_map_injective_of_closedPoints {F G : X.Presheaf C} (f : F ⟶ G)
     {U : Opens X}
     (h : ∀ y ∈ U, y ∈ closedPoints X → Function.Injective ((stalkFunctor C y).map f))
@@ -147,7 +151,7 @@ section Sheaf
 
 variable [HasLimits C] [PreservesLimits (forget C)] [(forget C).ReflectsIsomorphisms]
 
-/-- **Sections of a sheaf on a Jacobson space are determined by their germs at closed points.** -/
+/-- *Sections of a sheaf on a Jacobson space are determined by their germs at closed points.* -/
 theorem section_ext_closedPoints (F : Sheaf C X) (U : Opens X) (s t : ToType (F.obj.obj (op U)))
     (h : ∀ (x : X) (hx : x ∈ U), x ∈ closedPoints X →
       F.presheaf.germ U x hx s = F.presheaf.germ U x hx t) :
@@ -155,7 +159,7 @@ theorem section_ext_closedPoints (F : Sheaf C X) (U : Opens X) (s t : ToType (F.
   section_ext F U s t fun _ hx ↦ F.presheaf.germ_eq_of_closedPoints h hx
 
 /-- On a Jacobson space, a morphism from a sheaf which is injective on the stalks at the closed
-points of `U` is injective on sections over `U`. -/
+points of {lean}`U` is injective on sections over {lean}`U`. -/
 theorem app_injective_of_stalkFunctor_map_injective_closedPoints {F : Sheaf C X}
     {G : Presheaf C X} (f : F.obj ⟶ G) (U : Opens X)
     (h : ∀ x ∈ U, x ∈ closedPoints X → Function.Injective ((stalkFunctor C x).map f)) :
@@ -164,7 +168,7 @@ theorem app_injective_of_stalkFunctor_map_injective_closedPoints {F : Sheaf C X}
     stalkFunctor_map_injective_of_closedPoints f h hx
 
 /-- On a Jacobson space, a morphism of sheaves which is bijective on the stalks at the closed
-points of `U` is surjective on sections over `U`. -/
+points of {lean}`U` is surjective on sections over {lean}`U`. -/
 theorem app_surjective_of_stalkFunctor_map_bijective_closedPoints {F G : Sheaf C X} (f : F ⟶ G)
     (U : Opens X)
     (h : ∀ x ∈ U, x ∈ closedPoints X → Function.Bijective ((stalkFunctor C x).map f.hom)) :
@@ -189,7 +193,7 @@ theorem app_surjective_of_stalkFunctor_map_bijective_closedPoints {F G : Sheaf C
   rw [← ConcreteCategory.comp_apply, f.hom.naturality, ConcreteCategory.comp_apply, heq]
 
 /-- On a Jacobson space, a morphism of sheaves which is bijective on the stalks at the closed
-points of `U` is bijective on sections over `U`. -/
+points of {lean}`U` is bijective on sections over {lean}`U`. -/
 theorem app_bijective_of_stalkFunctor_map_bijective_closedPoints {F G : Sheaf C X} (f : F ⟶ G)
     (U : Opens X)
     (h : ∀ x ∈ U, x ∈ closedPoints X → Function.Bijective ((stalkFunctor C x).map f.hom)) :
@@ -199,8 +203,8 @@ theorem app_bijective_of_stalkFunctor_map_bijective_closedPoints {F G : Sheaf C 
     app_surjective_of_stalkFunctor_map_bijective_closedPoints f U h⟩
 
 include instCC in
-/-- **A morphism of sheaves on a Jacobson space is an isomorphism if and only if its stalk maps at
-the closed points are.** -/
+/-- *A morphism of sheaves on a Jacobson space is an isomorphism if and only if its stalk maps at
+the closed points are.* -/
 theorem isIso_iff_stalkFunctor_map_iso_closedPoints {F G : Sheaf C X} (f : F ⟶ G) :
     IsIso f ↔ ∀ x ∈ closedPoints X, IsIso ((stalkFunctor C x).map f.hom) := by
   refine ⟨fun hf x _ ↦ (isIso_iff_stalkFunctor_map_iso f).1 hf x, fun h ↦ ?_⟩
@@ -225,7 +229,7 @@ variable {C : Type*} [Category.{u} C] [HasColimits C] {FC : C → C → Type*} {
   [∀ A B, FunLike (FC A B) (CC A) (CC B)] [instCC : ConcreteCategory.{u} C FC]
   [PreservesFilteredColimits (CategoryTheory.forget C)] {X : TopCat.{u}} [JacobsonSpace X]
 
-/-- **A sheaf on a Jacobson space vanishes if and only if its stalks at the closed points do.**
+/-- *A sheaf on a Jacobson space vanishes if and only if its stalks at the closed points do.*
 The coefficient category is a concrete category with zero morphisms whose forgetful functor
 preserves limits and filtered colimits. -/
 theorem isZero_iff_forall_isZero_stalk_closedPoints [HasZeroMorphisms C]
@@ -238,8 +242,8 @@ theorem isZero_iff_forall_isZero_stalk_closedPoints [HasZeroMorphisms C]
 variable [HasLimits C] [PreservesLimits (CategoryTheory.forget C)] [Abelian C]
 
 include instCC in
-/-- **Exactness of a short complex of sheaves on a Jacobson space can be checked on the stalks at
-the closed points.** The sheaves are valued in a concrete abelian category whose forgetful functor
+/-- *Exactness of a short complex of sheaves on a Jacobson space can be checked on the stalks at
+the closed points.* The sheaves are valued in a concrete abelian category whose forgetful functor
 preserves limits and filtered colimits. -/
 theorem exact_iff_stalkFunctor_map_exact_closedPoints (S : ShortComplex (Sheaf C X)) :
     S.Exact ↔ ∀ x ∈ closedPoints X, (S.map (forget C X ⋙ stalkFunctor C x)).Exact := by
@@ -250,16 +254,16 @@ theorem exact_iff_stalkFunctor_map_exact_closedPoints (S : ShortComplex (Sheaf C
     (ShortComplex.mapHomologyIso S (forget C X ⋙ stalkFunctor C x)).symm
 
 include instCC in
-/-- A complex of sheaves on a Jacobson space is exact in degree `i` if and only if its `i`-th
-homology sheaf vanishes at the closed points. -/
+/-- A complex of sheaves on a Jacobson space is exact in degree {lean}`i` if and only if its
+{lean}`i`-th homology sheaf vanishes at the closed points. -/
 theorem exactAt_iff_isZero_stalk_homology_closedPoints {ι : Type*} {c : ComplexShape ι}
     (K : HomologicalComplex (Sheaf C X) c) (i : ι) :
     K.ExactAt i ↔ ∀ x ∈ closedPoints X, IsZero ((K.homology i).presheaf.stalk x) := by
   rw [HomologicalComplex.exactAt_iff_isZero_homology, isZero_iff_forall_isZero_stalk_closedPoints]
 
 include instCC in
-/-- **A complex of sheaves on a Jacobson space is acyclic if and only if its homology sheaves
-vanish at the closed points.** -/
+/-- *A complex of sheaves on a Jacobson space is acyclic if and only if its homology sheaves
+vanish at the closed points.* -/
 theorem acyclic_iff_isZero_stalk_homology_closedPoints {ι : Type*} {c : ComplexShape ι}
     (K : HomologicalComplex (Sheaf C X) c) :
     K.Acyclic ↔ ∀ i, ∀ x ∈ closedPoints X, IsZero ((K.homology i).presheaf.stalk x) :=

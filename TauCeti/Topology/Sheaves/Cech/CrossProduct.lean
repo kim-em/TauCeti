@@ -7,57 +7,69 @@ module
 
 public import TauCeti.Topology.Sheaves.Cech.Cup
 public import Mathlib.Topology.Category.TopCat.Limits.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology with constant coefficients: pullback and the cross product
 
-For a topological space `X` and a commutative ring `R`, the Čech cohomology `H^n(X; R)` with
-constant coefficients is the Čech cohomology `TauCeti.Topology.cechCohomology` of the sheaf `R_X`
-of locally constant `R`-valued functions (`TauCeti.Topology.constCechCohomology`). A continuous map
-`f : X ⟶ Y` pulls classes back, `f^* : H^n(Y; R) ⟶ H^n(X; R)`, through the morphism `R_Y ⟶ f_* R_X`
-that composes a locally constant function with `f` (`TopCat.Hom.constCechPullback`). Pullback is
-contravariantly functorial, `(𝟙 X)^* = 𝟙` and `(f ≫ g)^* = g^* ≫ f^*`
-(`TopCat.Hom.constCechPullback_id`, `TopCat.Hom.constCechPullback_comp`,
-`TopCat.Hom.constCechPullback_comp_apply`), and a homomorphism of
-graded algebras for the cup product (`TopCat.Hom.constCechPullback_cechCohomologyCup`,
-`TopCat.Hom.constCechPullback_cechCohomologyOne`).
+For a topological space $`X` and a commutative ring $`R`, the Čech cohomology $`H^n(X; R)` with
+constant coefficients is the Čech cohomology {name}`TauCeti.Topology.cechCohomology` of the sheaf
+$`R_X` of locally constant $`R`-valued functions ({forward}`TauCeti.Topology.constCechCohomology`).
+A continuous map $`f : X \longrightarrow Y` pulls classes back,
+$`f^* : H^n(Y; R) \longrightarrow H^n(X; R)`, through the morphism $`R_Y \longrightarrow f_* R_X`
+that composes a locally constant function with $`f` ({forward}`TopCat.Hom.constCechPullback`).
+Pullback is contravariantly functorial, $`(\mathbb{1}_X)^* = \mathbb{1}` and
+$`(f \gg g)^* = g^* \gg f^*` ({forward}`TopCat.Hom.constCechPullback_id`,
+{forward}`TopCat.Hom.constCechPullback_comp`, {forward}`TopCat.Hom.constCechPullback_comp_apply`),
+and a homomorphism of graded algebras for the cup product
+({forward}`TopCat.Hom.constCechPullback_cechCohomologyCup`,
+{forward}`TopCat.Hom.constCechPullback_cechCohomologyOne`).
 
-The *cross product* of classes `a ∈ H^p(X₁; R)` and `b ∈ H^q(X₂; R)` is
+The _cross product_ of classes $`a \in H^p(X_1; R)` and $`b \in H^q(X_2; R)` is
 
-`a × b = pr₁^* a ⌣ pr₂^* b ∈ H^(p+q)(X₁ × X₂; R)`
+$`a \times b = \operatorname{pr}_1^* a \smile \operatorname{pr}_2^* b \in H^{p+q}(X_1 \times X_2; R)`
 
-(`TauCeti.Topology.cechCohomologyCross`), an `R`-bilinear map. It satisfies the following laws.
+({forward}`TauCeti.Topology.cechCohomologyCross`), an $`R`-bilinear map. It satisfies the following
+laws.
 
-* **Naturality.** `(f₁ × f₂)^* (a × b) = f₁^* a × f₂^* b` for continuous maps `f₁ : Z₁ ⟶ X₁` and
-  `f₂ : Z₂ ⟶ X₂` (`TauCeti.Topology.constCechPullback_prodMap_cechCohomologyCross`).
-* **The cup product is the diagonal pullback.** For classes `a`, `b` on one space `X` and the
-  diagonal `Δ : X ⟶ X × X`, `Δ^* (a × b) = a ⌣ b`
-  (`TauCeti.Topology.constCechPullback_diag_cechCohomologyCross`).
-* **Unit.** `a × 1 = pr₁^* a` and `1 × b = pr₂^* b`
-  (`TauCeti.Topology.cechCohomologyCross_cechCohomologyOne`,
-  `TauCeti.Topology.cechCohomologyOne_cechCohomologyCross`).
-* **Cup products.** `(a × b) ⌣ (c × d) = (-1) ^ (q r) (a ⌣ c) × (b ⌣ d)` for `b` of degree `q`
-  and `c` of degree `r` (`TauCeti.Topology.cechCohomologyCup_cechCohomologyCross`).
-* **Exchange of the factors.** For the factor exchange `τ : X₁ × X₂ ⟶ X₂ × X₁`,
-  `τ^* (b × a) = (-1) ^ (p q) a × b`
-  (`TauCeti.Topology.constCechPullback_prodSwap_cechCohomologyCross`).
+* *Naturality.* $`(f_1 \times f_2)^* (a \times b) = f_1^* a \times f_2^* b` for continuous maps
+  $`f_1 : Z_1 \longrightarrow X_1` and $`f_2 : Z_2 \longrightarrow X_2`
+  ({forward}`TauCeti.Topology.constCechPullback_prodMap_cechCohomologyCross`).
+* *The cup product is the diagonal pullback.* For classes $`a`, $`b` on one space $`X` and the
+  diagonal $`\Delta : X \longrightarrow X \times X`, $`\Delta^* (a \times b) = a \smile b`
+  ({forward}`TauCeti.Topology.constCechPullback_diag_cechCohomologyCross`).
+* *Unit.* $`a \times 1 = \operatorname{pr}_1^* a` and $`1 \times b = \operatorname{pr}_2^* b`
+  ({forward}`TauCeti.Topology.cechCohomologyCross_cechCohomologyOne`,
+  {forward}`TauCeti.Topology.cechCohomologyOne_cechCohomologyCross`).
+* *Cup products.* $`(a \times b) \smile (c \times d) = (-1)^{q r} (a \smile c) \times (b \smile d)`
+  for $`b` of degree $`q` and $`c` of degree $`r`
+  ({forward}`TauCeti.Topology.cechCohomologyCup_cechCohomologyCross`).
+* *Exchange of the factors.* For the factor exchange
+  $`\tau : X_1 \times X_2 \longrightarrow X_2 \times X_1`,
+  $`\tau^* (b \times a) = (-1)^{p q} a \times b`
+  ({forward}`TauCeti.Topology.constCechPullback_prodSwap_cechCohomologyCross`).
 
 These hold for arbitrary topological spaces: no separation, compactness or comparison with singular
 cohomology is used.
 
 ## Main definitions
 
-* `TauCeti.Topology.constCechCohomology X R n`: the Čech cohomology `H^n(X; R)` with constant
-  coefficients.
-* `TopCat.Hom.constCechPullback f R n`: pullback along a continuous map.
-* `TauCeti.Topology.cechCohomologyCross R p q n h`: the cross product.
+* {forward}`TauCeti.Topology.constCechCohomology` applied to $`X`, $`R` and $`n`: the Čech
+  cohomology $`H^n(X; R)` with constant coefficients.
+* {forward}`TopCat.Hom.constCechPullback` applied to $`f`, $`R` and $`n`: pullback along a
+  continuous map.
+* {forward}`TauCeti.Topology.cechCohomologyCross` applied to $`R`, $`p`, $`q`, $`n` and $`h`: the
+  cross product.
 
 ## References
 
 * The Stacks Project, Cohomology of Sheaves, Section 20.25 (tag 01FP), for the cup product on Čech
   cohomology.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.2, for the cross
-  product `a × b = p₁^* a ⌣ p₂^* b` and the identity `a ⌣ b = Δ^* (a × b)`.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.2, for the cross
+  product $`a \times b = p_1^* a \smile p_2^* b` and the identity
+  $`a \smile b = \Delta^* (a \times b)`.
 -/
 
 public section
@@ -72,8 +84,9 @@ universe u
 
 namespace TauCeti.Topology
 
-/-- The Čech cohomology `H^n(X; R)` of `X` with constant coefficients in a commutative ring `R`:
-the Čech cohomology of the sheaf of locally constant `R`-valued functions, as an `R`-module. -/
+/-- The Čech cohomology $`H^n(X; R)` of {lean}`X` with constant coefficients in a commutative ring
+{lean}`R`: the Čech cohomology of the sheaf of locally constant {lean}`R`-valued functions, as an
+{lean}`R`-module. -/
 abbrev constCechCohomology (X : TopCat.{u}) (R : Type u) [CommRing R] (n : ℕ) : ModuleCat.{u} R :=
   (cechCohomology X (ModuleCat.{u} R) n).obj
     (TopCat.locallyConstantAlgCatPresheaf X R ⋙ forget₂ (AlgCat.{u} R) (ModuleCat.{u} R))
@@ -86,29 +99,30 @@ namespace TopCat.Hom
 
 variable {X Y Z : TopCat.{u}} (f : X ⟶ Y) (R : Type u) [CommRing R]
 
-/-- Pullback `f^* : H^n(Y; R) ⟶ H^n(X; R)` along a continuous map `f : X ⟶ Y` on Čech cohomology
-with constant coefficients, induced by composing locally constant functions with `f`. -/
+/-- Pullback $`f^* : H^n(Y; R) \longrightarrow H^n(X; R)` along a continuous map
+$`f : X \longrightarrow Y` on Čech cohomology with constant coefficients, induced by composing
+locally constant functions with {lean}`f`. -/
 def constCechPullback (n : ℕ) : constCechCohomology Y R n ⟶ constCechCohomology X R n :=
   cechCohomologyPullback f n
     (Functor.whiskerRight (f.locallyConstantAlgCatComap R)
       (forget₂ (AlgCat.{u} R) (ModuleCat.{u} R)))
 
 /-- The pullback with constant coefficients is the general pullback on Čech cohomology for the
-morphism `R_Y ⟶ f_* R_X` composing locally constant functions with `f`. -/
+morphism $`R_Y \longrightarrow f_* R_X` composing locally constant functions with {lean}`f`. -/
 theorem constCechPullback_eq (n : ℕ) :
     f.constCechPullback R n = cechCohomologyPullback f n
       (Functor.whiskerRight (f.locallyConstantAlgCatComap R)
         (forget₂ (AlgCat.{u} R) (ModuleCat.{u} R))) :=
   (rfl)
 
-/-- **Pullback along the identity** is the identity. -/
+/-- *Pullback along the identity* is the identity. -/
 @[simp]
 theorem constCechPullback_id (n : ℕ) : constCechPullback (𝟙 X) R n = 𝟙 _ := by
   rw [constCechPullback_eq, locallyConstantAlgCatComap_id]
   exact cechCohomologyPullback_id n _
 
-/-- **Pullback along a composite** is the composite of the pullbacks:
-`(f ≫ g)^* = g^* ≫ f^*`. -/
+/-- *Pullback along a composite* is the composite of the pullbacks:
+$`(f \gg g)^* = g^* \gg f^*`. -/
 theorem constCechPullback_comp (g : Y ⟶ Z) (n : ℕ) :
     constCechPullback (f ≫ g) R n = g.constCechPullback R n ≫ f.constCechPullback R n := by
   rw [constCechPullback_eq, constCechPullback_eq, constCechPullback_eq,
@@ -116,14 +130,15 @@ theorem constCechPullback_comp (g : Y ⟶ Z) (n : ℕ) :
   refine congrArg (cechCohomologyPullback (f ≫ g) n) (NatTrans.ext (funext fun U ↦ ?_))
   simp
 
-/-- **Pullback along a composite**, on elements: `(f ≫ g)^* x = f^* (g^* x)`. -/
+/-- *Pullback along a composite*, on elements: $`(f \gg g)^* x = f^* (g^* x)`. -/
 @[simp]
 theorem constCechPullback_comp_apply (g : Y ⟶ Z) (n : ℕ) (x : constCechCohomology Z R n) :
     (constCechPullback (f ≫ g) R n).hom x =
       (f.constCechPullback R n).hom ((g.constCechPullback R n).hom x) := by
   rw [constCechPullback_comp, ModuleCat.comp_apply]
 
-/-- Pullback with constant coefficients preserves cup products: `f^* (x ⌣ y) = f^* x ⌣ f^* y`. -/
+/-- Pullback with constant coefficients preserves cup products:
+$`f^* (x \smile y) = f^* x \smile f^* y`. -/
 @[simp]
 theorem constCechPullback_cechCohomologyCup {p q n : ℕ} (h : p + q = n)
     (x : constCechCohomology Y R p) (y : constCechCohomology Y R q) :
@@ -135,7 +150,7 @@ theorem constCechPullback_cechCohomologyCup {p q n : ℕ} (h : p + q = n)
         ((f.constCechPullback R p).hom x) ((f.constCechPullback R q).hom y) :=
   cechCohomologyPullback_cechCohomologyCup f _ h x y
 
-/-- Pullback with constant coefficients preserves the unit class: `f^* 1 = 1`. -/
+/-- Pullback with constant coefficients preserves the unit class: $`f^* 1 = 1`. -/
 @[simp]
 theorem constCechPullback_cechCohomologyOne :
     (f.constCechPullback R 0).hom
@@ -155,8 +170,10 @@ variable (R : Type u) [CommRing R]
 
 variable {X₁ X₂ Z₁ Z₂ : TopCat.{u}}
 
-/-- The **cross product** `a × b = pr₁^* a ⌣ pr₂^* b ∈ H^n(X₁ × X₂; R)` of classes
-`a ∈ H^p(X₁; R)` and `b ∈ H^q(X₂; R)`, for `p + q = n`, as an `R`-bilinear map. -/
+/-- The *cross product*
+$`a \times b = \operatorname{pr}_1^* a \smile \operatorname{pr}_2^* b \in H^n(X_1 \times X_2; R)` of
+classes $`a \in H^p(X_1; R)` and $`b \in H^q(X_2; R)`, for $`p + q = n`, as an {lean}`R`-bilinear
+map. -/
 def cechCohomologyCross (p q n : ℕ) (h : p + q = n) :
     constCechCohomology X₁ R p →ₗ[R] constCechCohomology X₂ R q →ₗ[R]
       constCechCohomology (TopCat.of (X₁ × X₂)) R n :=
@@ -174,8 +191,8 @@ theorem cechCohomologyCross_apply {p q n : ℕ} (h : p + q = n) (a : constCechCo
         ((TopCat.prodSnd.constCechPullback R q).hom b) :=
   (rfl)
 
-/-- **Naturality of the cross product.** For continuous maps `f₁ : Z₁ ⟶ X₁` and `f₂ : Z₂ ⟶ X₂`,
-`(f₁ × f₂)^* (a × b) = f₁^* a × f₂^* b`. -/
+/-- *Naturality of the cross product.* For continuous maps $`f_1 : Z_1 \longrightarrow X_1` and
+$`f_2 : Z_2 \longrightarrow X_2`, $`(f_1 \times f_2)^* (a \times b) = f_1^* a \times f_2^* b`. -/
 @[simp]
 theorem constCechPullback_prodMap_cechCohomologyCross (f₁ : Z₁ ⟶ X₁) (f₂ : Z₂ ⟶ X₂) {p q n : ℕ}
     (h : p + q = n) (a : constCechCohomology X₁ R p) (b : constCechCohomology X₂ R q) :
@@ -189,8 +206,9 @@ theorem constCechPullback_prodMap_cechCohomologyCross (f₁ : Z₁ ⟶ X₁) (f�
     ← constCechPullback_comp_apply, ← constCechPullback_comp_apply, h₁, h₂,
     constCechPullback_comp_apply, constCechPullback_comp_apply]
 
-/-- **The cup product is the diagonal pullback of the cross product.** For classes `a` and `b` on
-one space `X` and the diagonal `Δ : X ⟶ X × X`, `Δ^* (a × b) = a ⌣ b`. -/
+/-- *The cup product is the diagonal pullback of the cross product.* For classes {lean}`a` and
+{lean}`b` on one space {lean}`X` and the diagonal $`\Delta : X \longrightarrow X \times X`,
+$`\Delta^* (a \times b) = a \smile b`. -/
 @[simp]
 theorem constCechPullback_diag_cechCohomologyCross {X : TopCat.{u}} {p q n : ℕ} (h : p + q = n)
     (a : constCechCohomology X R p) (b : constCechCohomology X R q) :
@@ -206,7 +224,7 @@ theorem constCechPullback_diag_cechCohomologyCross {X : TopCat.{u}} {p q n : ℕ
     ← constCechPullback_comp_apply, ← constCechPullback_comp_apply, h₁, h₂, constCechPullback_id,
     constCechPullback_id, ModuleCat.id_apply, ModuleCat.id_apply]
 
-/-- **The unit is a right unit for the cross product.** `a × 1 = pr₁^* a`. -/
+/-- *The unit is a right unit for the cross product.* $`a \times 1 = \operatorname{pr}_1^* a`. -/
 @[simp]
 theorem cechCohomologyCross_cechCohomologyOne {p : ℕ} (a : constCechCohomology X₁ R p) :
     cechCohomologyCross R p 0 p (add_zero p) a
@@ -216,7 +234,7 @@ theorem cechCohomologyCross_cechCohomologyOne {p : ℕ} (a : constCechCohomology
   rw [cechCohomologyCross_apply, constCechPullback_cechCohomologyOne]
   exact cechCohomologyCup_cechCohomologyOne _ _ _ _
 
-/-- **The unit is a left unit for the cross product.** `1 × b = pr₂^* b`. -/
+/-- *The unit is a left unit for the cross product.* $`1 \times b = \operatorname{pr}_2^* b`. -/
 @[simp]
 theorem cechCohomologyOne_cechCohomologyCross {q : ℕ} (b : constCechCohomology X₂ R q) :
     cechCohomologyCross R 0 q q (zero_add q)
@@ -226,9 +244,9 @@ theorem cechCohomologyOne_cechCohomologyCross {q : ℕ} (b : constCechCohomology
   rw [cechCohomologyCross_apply, constCechPullback_cechCohomologyOne]
   exact cechCohomologyOne_cechCohomologyCup _ _ _ _
 
-/-- **Cup products of cross products.** For `a ∈ H^p(X₁; R)`, `b ∈ H^q(X₂; R)`,
-`c ∈ H^r(X₁; R)` and `d ∈ H^s(X₂; R)`,
-`(a × b) ⌣ (c × d) = (-1) ^ (q r) (a ⌣ c) × (b ⌣ d)`. -/
+/-- *Cup products of cross products.* For $`a \in H^p(X_1; R)`, $`b \in H^q(X_2; R)`,
+$`c \in H^r(X_1; R)` and $`d \in H^s(X_2; R)`,
+$`(a \times b) \smile (c \times d) = (-1)^{q r} (a \smile c) \times (b \smile d)`. -/
 theorem cechCohomologyCup_cechCohomologyCross {p q r s m k i j n : ℕ} (h₁ : p + q = m)
     (h₂ : r + s = k) (h₃ : m + k = n) (h₄ : p + r = i) (h₅ : q + s = j) (h₆ : i + j = n)
     (a : constCechCohomology X₁ R p) (b : constCechCohomology X₂ R q)
@@ -258,8 +276,9 @@ theorem cechCohomologyCup_cechCohomologyCross {p q r s m k i j n : ℕ} (h₁ : 
     ← cechCohomologyCup_assoc _ _ _ h₄ h₆ (by omega : r + j = q + k) (by omega : p + (q + k) = n),
     mul_comm r q]
 
-/-- **Exchange of the factors.** For the factor exchange `τ : X₁ × X₂ ⟶ X₂ × X₁` and classes
-`a ∈ H^p(X₁; R)`, `b ∈ H^q(X₂; R)`, `τ^* (b × a) = (-1) ^ (p q) a × b`. -/
+/-- *Exchange of the factors.* For the factor exchange
+$`\tau : X_1 \times X_2 \longrightarrow X_2 \times X_1` and classes $`a \in H^p(X_1; R)`,
+$`b \in H^q(X_2; R)`, $`\tau^* (b \times a) = (-1)^{p q} a \times b`. -/
 theorem constCechPullback_prodSwap_cechCohomologyCross {p q n : ℕ} (h : p + q = n)
     (h' : q + p = n) (a : constCechCohomology X₁ R p) (b : constCechCohomology X₂ R q) :
     ((TopCat.ofHom ContinuousMap.prodSwap :

@@ -6,40 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Semicontinuity.Hemicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed graphs and upper hemicontinuity
 
-A correspondence `φ : α → Set β` has the graph `{p : α × β | p.2 ∈ φ p.1}`. This file relates
-closedness of this graph to upper hemicontinuity of `φ` (Mathlib's `UpperHemicontinuous`, in its
+A correspondence $`\varphi : \alpha \to \operatorname{Set}(\beta)` has the graph
+$`\{p \in \alpha \times \beta \mid p_2 \in \varphi(p_1)\}`. This file relates closedness of this
+graph to upper hemicontinuity of $`\varphi` (Mathlib's {name}`UpperHemicontinuous`, in its
 topological form, under which empty values are allowed).
 
-* `TauCeti.upperHemicontinuousAt_of_isClosed_graph`: a correspondence with a closed graph whose
-  values near `x` lie in a fixed compact set is upper hemicontinuous at `x`.
-* `TauCeti.upperHemicontinuous_of_isClosed_graph`: into a compact space, a correspondence with a
-  closed graph is upper hemicontinuous.
-* `UpperHemicontinuous.isClosed_graph`: into a regular space, an upper hemicontinuous
+* {forward}`TauCeti.upperHemicontinuousAt_of_isClosed_graph`: a correspondence with a closed graph
+  whose values near $`x` lie in a fixed compact set is upper hemicontinuous at $`x`.
+* {forward}`TauCeti.upperHemicontinuous_of_isClosed_graph`: into a compact space, a correspondence
+  with a closed graph is upper hemicontinuous.
+* {forward}`UpperHemicontinuous.isClosed_graph`: into a regular space, an upper hemicontinuous
   correspondence with closed values has a closed graph.
-* `TauCeti.isClosed_graph_iff_upperHemicontinuous`: the **closed graph theorem for
-  correspondences**. Into a compact regular space, in particular into a compact Hausdorff space,
+* {forward}`TauCeti.isClosed_graph_iff_upperHemicontinuous`: the *closed graph theorem for
+  correspondences*. Into a compact regular space, in particular into a compact Hausdorff space,
   a correspondence has a closed graph if and only if it is upper hemicontinuous with closed
   values.
 
-These are the set-valued analogues of Mathlib's `continuous_of_isClosed_graph` and
-`continuous_iff_isClosed_graph`. They let a closed-graph hypothesis, which is how the
-hypothesis of Kakutani's fixed-point theorem is usually stated, be read as upper
-hemicontinuity, which is how Berge's maximum theorem produces it.
+These are the set-valued analogues of Mathlib's
+{name (scope := "Mathlib.Topology.Maps.Proper.Basic")}`continuous_of_isClosed_graph` and
+{name (scope := "Mathlib.Topology.Maps.Proper.Basic")}`continuous_iff_isClosed_graph`. They let a
+closed-graph hypothesis, which is how the hypothesis of Kakutani's fixed-point theorem is usually
+stated, be read as upper hemicontinuity, which is how Berge's maximum theorem produces it.
 
-Both directions need a hypothesis on `β`. Without compactness a closed graph does not give upper
-hemicontinuity: on `ℝ`, the correspondence `φ 0 = {0}`, `φ x = {1 / x}` for `x ≠ 0` has a closed
-graph, but no `φ x` with `0 < |x| < 1` lies in the open set `(-1, 1) ⊇ φ 0`. Without regularity
-the converse fails: in `ℕ` with the cofinite topology, which is compact and `T1` but not
-Hausdorff, the correspondence `1 / n ↦ {n}`, `0 ↦ {0}` on `{0} ∪ {1 / n | n ≥ 1} ⊆ ℝ` is upper
-hemicontinuous with finite, hence closed, values, while `(1 / n, n) → (0, 1)` and `1 ∉ φ 0`.
+Both directions need a hypothesis on $`\beta`. Without compactness a closed graph does not give
+upper hemicontinuity: on $`\mathbb{R}`, the correspondence $`\varphi(0) = \{0\}`,
+$`\varphi(x) = \{1 / x\}` for $`x \ne 0` has a closed graph, but no $`\varphi x` with $`0 < |x| < 1`
+lies in the open set $`(-1, 1) \supseteq \varphi 0`. Without regularity the converse fails: in
+$`\mathbb{N}` with the cofinite topology, which is compact and $`T_1` but not Hausdorff, the
+correspondence $`1 / n \mapsto \{n\}`, $`0 \mapsto \{0\}` on
+{forward_lean}`{0} ∪ {1 / n | n ≥ 1} ⊆ ℝ` is upper hemicontinuous with finite, hence closed, values,
+while $`(1 / n, n) \to (0, 1)` and $`1 \notin \varphi 0`.
 
 ## References
 
-* Kim C. Border, *Introduction to Correspondences*, lecture notes, Caltech, 2016: Proposition 19
+* Kim C. Border, _Introduction to Correspondences_, lecture notes, Caltech, 2016: Proposition 19
   and Corollary 22, stated there for metric spaces, and Example 18.
 -/
 
@@ -65,7 +72,8 @@ theorem upperHemicontinuousAt_of_isClosed_graph {K : Set β} {x : α}
   exact hUV (mk_mem_prod hx'U (hKV ⟨hx'K hy, hyG⟩)) hy
 
 /-- Into a compact space, a correspondence with a closed graph is upper hemicontinuous. This is the
-set-valued analogue of `continuous_of_isClosed_graph`. -/
+set-valued analogue of
+{name (scope := "Mathlib.Topology.Maps.Proper.Basic")}`continuous_of_isClosed_graph`. -/
 theorem upperHemicontinuous_of_isClosed_graph [CompactSpace β]
     (hφ : IsClosed {p : α × β | p.2 ∈ φ p.1}) : UpperHemicontinuous φ :=
   fun _ ↦ upperHemicontinuousAt_of_isClosed_graph hφ isCompact_univ
@@ -83,10 +91,10 @@ theorem UpperHemicontinuous.isClosed_graph [RegularSpace β] (hφ : UpperHemicon
 
 namespace TauCeti
 
-/-- **Closed graph theorem for correspondences.** Into a compact regular space, in particular
+/-- *Closed graph theorem for correspondences.* Into a compact regular space, in particular
 into a compact Hausdorff space, a correspondence has a closed graph if and only if it is upper
 hemicontinuous and all its values are closed. This is the set-valued analogue of
-`continuous_iff_isClosed_graph`. -/
+{name (scope := "Mathlib.Topology.Maps.Proper.Basic")}`continuous_iff_isClosed_graph`. -/
 theorem isClosed_graph_iff_upperHemicontinuous [CompactSpace β] [RegularSpace β] :
     IsClosed {p : α × β | p.2 ∈ φ p.1} ↔ UpperHemicontinuous φ ∧ ∀ x, IsClosed (φ x) :=
   ⟨fun h ↦ ⟨upperHemicontinuous_of_isClosed_graph h, fun x ↦ h.preimage (.prodMk_right x)⟩,

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.UniformSpace.Completion
 public import Mathlib.Topology.UniformSpace.CompleteSeparated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighbourhoods, fibres and range of the map to the separated completion
@@ -15,21 +18,23 @@ The neighbourhood filter of a point of a uniform space is countably generated ex
 neighbourhood filter of its image in the separated completion is. Nothing is assumed of the space
 beyond its uniformity — no separation, no completeness, no algebraic structure.
 
-`TauCeti.Topology.Algebra.GroupCompletion` specialises this to the zero of a uniform
-space with a zero, which is the form typeclass resolution consumes.
+{module -checked}`TauCeti.Topology.Algebra.GroupCompletion` specialises this to the zero of a
+uniform space with a zero, which is the form typeclass resolution consumes.
 
-Two points of a uniform space have the same image in the separated completion exactly when they
-are inseparable. Mathlib's `UniformSpace.Completion.coe_inj` is the case of a `T0Space`, where
-inseparable points are equal; without separation the canonical map identifies precisely the
-points that the separation quotient identifies. Consequently, completing a subsingleton space
-yields a subsingleton, and completing a nontrivial `T0Space` yields a nontrivial space.
+Two points of a uniform space have the same image in the separated completion exactly when they are
+inseparable. Mathlib's {name}`UniformSpace.Completion.coe_inj` is the case of a {name}`T0Space`,
+where inseparable points are equal; without separation the canonical map identifies precisely the
+points that the separation quotient identifies. Consequently, completing a subsingleton space yields
+a subsingleton, and completing a nontrivial {name}`T0Space` yields a nontrivial space.
 
 ## Main results
 
-* `UniformSpace.Completion.isCountablyGenerated_nhds_coe_iff`.
-* `UniformSpace.Completion.coe_eq_coe_iff_inseparable`.
-* `UniformSpace.Completion.instSubsingleton`, `UniformSpace.Completion.instNontrivial`.
-* `TauCeti.range_coe_completion_eq_univ`: a complete uniform space maps onto its completion.
+* {forward}`UniformSpace.Completion.isCountablyGenerated_nhds_coe_iff`.
+* {forward}`UniformSpace.Completion.coe_eq_coe_iff_inseparable`.
+* {forward}`UniformSpace.Completion.instSubsingleton`,
+  {forward}`UniformSpace.Completion.instNontrivial`.
+* {forward}`TauCeti.range_coe_completion_eq_univ`: a complete uniform space maps onto its
+  completion.
 -/
 
 public section
@@ -39,7 +44,7 @@ open scoped Topology
 
 namespace UniformSpace.Completion
 
-/-- **Countable generation of `𝓝 x` is detected in the separated completion**: the neighbourhood
+/-- *Countable generation of {lean}`𝓝 x` is detected in the separated completion*: the neighbourhood
 filter of a point is countably generated exactly when that of its image in the separated completion
 is. -/
 @[simp]
@@ -61,7 +66,7 @@ instance instSubsingleton {α : Type*} [UniformSpace α] [Subsingleton α] :
   ⟨fun u v ↦ Completion.induction_on₂ u v (isClosed_eq continuous_fst continuous_snd)
     fun a b ↦ congrArg _ (Subsingleton.elim a b)⟩
 
-/-- The separated completion of a nontrivial `T0Space` uniform space is nontrivial. -/
+/-- The separated completion of a nontrivial {name}`T0Space` uniform space is nontrivial. -/
 instance instNontrivial {α : Type*} [UniformSpace α] [T0Space α] [Nontrivial α] :
     Nontrivial (Completion α) :=
   let ⟨a, b, hab⟩ := exists_pair_ne α; ⟨a, b, coe_inj.not.2 hab⟩

@@ -13,55 +13,72 @@ public import Mathlib.Topology.Sets.Compacts
 public import Mathlib.Topology.Sets.OpenCover
 public import Mathlib.Topology.ShrinkingLemma
 public import TauCeti.Topology.Maps.IsInducing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small cofinal systems of open and compact covers
 
-Point-neighborhood covers of a space `X : Type u` form a `u`-small system: their index type
-is `X` itself. Every `u`-small open cover admits a refinement of this form, and pointwise
-intersection supplies common refinements. On a compact space, the `u`-small system of covers
-indexed by `ULift (Fin n)` is also cofinal. Compactness alone suffices; no separation axiom
-is needed. A point-neighborhood cover whose neighborhoods are pointwise smaller refines the other
-with the identity on indices (`PointOpenCover.homOfOpensLE`).
+Point-neighborhood covers of a space $`X : \operatorname{Type} u` form a $`u`-small system: their
+index type is $`X` itself. Every $`u`-small open cover admits a refinement of this form, and
+pointwise intersection supplies common refinements. On a compact space, the $`u`-small system of
+covers indexed by {forward_lean}`ULift (Fin n)` is also cofinal. Compactness alone suffices; no
+separation axiom is needed. A point-neighborhood cover whose neighborhoods are pointwise smaller
+refines the other with the identity on indices
+({forward (full := TauCeti.Topology.PointOpenCover.homOfOpensLE)}`PointOpenCover.homOfOpensLE`).
 
-On a normal space, for a locally finite open cover `U`, for instance a finite one, and a choice of
-a neighborhood `N x` of each point `x`, there is a point-neighborhood cover `W` with
-`W x ⊆ U (r x) ∩ N x` whose overlaps are controlled by `U`: `x ∈ U (r z)` whenever `W x` meets
-`W z`. This is the shrinking argument used to kill Čech cochains of locally zero presheaves by
-refinement.
+On a normal space, for a locally finite open cover $`U`, for instance a finite one, and a choice of
+a neighborhood $`N(x)` of each point $`x`, there is a point-neighborhood cover $`W` with
+$`W(x) \subseteq U(r(x)) \cap N(x)` whose overlaps are controlled by $`U`: $`x \in U(r(z))` whenever
+$`W(x)` meets $`W(z)`. This is the shrinking argument used to kill Čech cochains of locally zero
+presheaves by refinement.
 
-Both systems are preorders ordered towards finer covers. The relation remembers only the
-existence of a refinement, whereas an actual refinement is a native `FormalCoproduct` morphism.
-Consequently these preorders are filtered, hence connected, categories, without asserting
-filteredness of the category of actual refinement functions. They provide small indexing
-categories for colimits of cover-dependent invariants whose transition maps are independent of
-refinement functions.
-Finite covers retain repeated members and include the empty cover of the empty space.
+Both systems are preorders ordered towards finer covers. The relation remembers only the existence
+of a refinement, whereas an actual refinement is a native
+{name (full := CategoryTheory.Limits.FormalCoproduct)}`FormalCoproduct` morphism. Consequently these
+preorders are filtered, hence connected, categories, without asserting filteredness of the category
+of actual refinement functions. They provide small indexing categories for colimits of
+cover-dependent invariants whose transition maps are independent of refinement functions. Finite
+covers retain repeated members and include the empty cover of the empty space.
 
-Finite indexed covers by compact sets (`FiniteCompactCover X`) form the analogous refinement
-preorder for K-presheaves. Pairwise intersections give common refinements on a Hausdorff space,
-where compact sets are closed under finite intersections, and the single set `X` is a cover of a
-compact space. On a compact Hausdorff space every finite open cover shrinks to a finite compact
-cover with the same indices (`FiniteOpenCover.exists_compacts_subset`), and a choice of one is
-`FiniteOpenCover.shrink`, whose members lie in those of the open cover
-(`FiniteOpenCover.shrink_compacts_subset`). If a finite open cover `W'` refines `W` along `φ`,
-there is a finite compact cover `L` indexed like `W` with `W.shrink i ≤ L i ⊆ W.opens i` and
-`W'.shrink j ≤ L (φ j)` (`FiniteOpenCover.exists_compacts_shrink_le`).
+Finite indexed covers by compact sets
+({forward (full := TauCeti.Topology.FiniteCompactCover)}`FiniteCompactCover` of $`X`) form the
+analogous refinement preorder for K-presheaves. Pairwise intersections give common refinements on a
+Hausdorff space, where compact sets are closed under finite intersections, and the single set $`X`
+is a cover of a compact space. On a compact Hausdorff space every finite open cover shrinks to a
+finite compact cover with the same indices
+({forward (full := TauCeti.Topology.FiniteOpenCover.exists_compacts_subset)}`FiniteOpenCover.exists_compacts_subset`),
+and a choice of one is
+{forward (full := TauCeti.Topology.FiniteOpenCover.shrink)}`FiniteOpenCover.shrink`, whose members
+lie in those of the open cover
+({forward (full := TauCeti.Topology.FiniteOpenCover.shrink_compacts_subset)}`FiniteOpenCover.shrink_compacts_subset`).
+If a finite open cover $`W'` refines $`W` along $`\varphi`, there is a finite compact cover $`L`
+indexed like $`W` with $`\operatorname{shrink}(W)(i) \le L(i) \subseteq \operatorname{opens}(W)(i)`
+and $`\operatorname{shrink}(W')(j) \le L(\varphi(j))`
+({forward (full := TauCeti.Topology.FiniteOpenCover.exists_compacts_shrink_le)}`FiniteOpenCover.exists_compacts_shrink_le`).
 
-The subtype `finiteRangePointCover X` consists of point-neighborhood covers with finitely many
-distinct opens. It is nonempty and directed on every space. On compact spaces,
-`PointOpenCover.exists_finiteRange_refinement` gives a finite-range refinement of every point
-cover, and the inclusion `finiteRangePointCover.inclusion` is final.
+The subtype {forward (full := TauCeti.Topology.finiteRangePointCover)}`finiteRangePointCover` of
+$`X` consists of point-neighborhood covers with finitely many distinct opens. It is nonempty and
+directed on every space. On compact spaces,
+{forward (full := TauCeti.Topology.PointOpenCover.exists_finiteRange_refinement)}`PointOpenCover.exists_finiteRange_refinement`
+gives a finite-range refinement of every point cover, and the inclusion
+{forward (full := TauCeti.Topology.finiteRangePointCover.inclusion)}`finiteRangePointCover.inclusion`
+is final.
 
 Homeomorphisms transport point-neighborhood covers and actual refinements
-(`PointOpenCover.mapHomeomorph`, `PointOpenCover.mapHomeomorphHom`) and identify the refinement
-preorders (`Homeomorph.pointOpenCoverOrderIso`) and categories
-(`Homeomorph.pointOpenCoverEquivalence`). For a homeomorphism `h` in `TopCat`, the original cover
-refines the preimage along `h` of its transported cover (`Homeomorph.cechPullbackRefinement`).
-An inducing map `f : X → Y` with closed range extends point covers of a nonempty `X` to point
-covers of `Y` (`PointOpenCover.extend`), assigning to each point the extension
-`f V ∪ (range f)ᶜ` of an open `V` of `X` (`Topology.IsInducing.extendOpens`); the inverse image
-of the extended cover refines the original cover (`PointOpenCover.extendRefinement`).
+({forward (full := TauCeti.Topology.PointOpenCover.mapHomeomorph)}`PointOpenCover.mapHomeomorph`,
+{forward (full := TauCeti.Topology.PointOpenCover.mapHomeomorphHom)}`PointOpenCover.mapHomeomorphHom`)
+and identify the refinement preorders ({forward}`Homeomorph.pointOpenCoverOrderIso`) and categories
+({forward}`Homeomorph.pointOpenCoverEquivalence`). For a homeomorphism $`h` in {name}`TopCat`, the
+original cover refines the preimage along $`h` of its transported cover
+({forward}`Homeomorph.cechPullbackRefinement`). An inducing map $`f : X \to Y` with closed range
+extends point covers of a nonempty $`X` to point covers of $`Y`
+({forward (full := TauCeti.Topology.PointOpenCover.extend)}`PointOpenCover.extend`), assigning to
+each point the extension $`f(V) \cup (\operatorname{range} f)^{c}` of an open $`V` of $`X`
+({name}`Topology.IsInducing.extendOpens`); the inverse image of the extended cover refines the
+original cover
+({forward (full := TauCeti.Topology.PointOpenCover.extendRefinement)}`PointOpenCover.extendRefinement`).
 
 The cover-refinement description follows the Stacks Project, Cohomology of Sheaves, §20.15
 (tag 09UY). Finite cofinality is the compactness argument of J. Pardon, arXiv:1309.2370v6,
@@ -116,13 +133,13 @@ def inter (U V : PointOpenCover X) : PointOpenCover X where
 theorem inter_opens (U V : PointOpenCover X) (x : X) :
     (U.inter V).opens x = U.opens x ⊓ V.opens x := (rfl)
 
-/-- The refinement of a point-neighborhood cover `W` by a point-neighborhood cover `V` with
-`V x ≤ W x` at every point `x`, with the identity as its map of indices. -/
+/-- The refinement of a point-neighborhood cover {lean}`W` by a point-neighborhood cover {lean}`V`
+with $`V x \le W x` at every point $`x`, with the identity as its map of indices. -/
 def homOfOpensLE {V W : PointOpenCover X} (h : ∀ x, V.opens x ≤ W.opens x) :
     V.toFormalCoproduct ⟶ W.toFormalCoproduct :=
   ⟨id, fun x ↦ homOfLE (h x)⟩
 
-/-- The refinement `homOfOpensLE h` keeps every index. -/
+/-- The refinement {lean}`homOfOpensLE h` keeps every index. -/
 @[simp]
 theorem homOfOpensLE_f {V W : PointOpenCover X} (h : ∀ x, V.opens x ≤ W.opens x) :
     (homOfOpensLE h).f = id :=
@@ -157,11 +174,12 @@ theorem exists_refinement {ι : Type u} (U : ι → Opens X) (hU : IsOpenCover U
   choose a ha using hU.exists_mem
   exact ⟨⟨fun x ↦ U (a x), ha⟩, ⟨⟨a, fun _ ↦ 𝟙 _⟩⟩⟩
 
-/-- **Point-neighborhood refinements with controlled overlaps.** On a normal space, for a locally
-finite open cover `U`, for instance a finite one, and a neighborhood `N x` of each point `x`,
-there is a point-neighborhood cover `W`, with `W x ⊆ U (r x)` and `W x ⊆ N x`, such that
-`x ∈ U (r z)` whenever `W x` and `W z` meet. Thus a nonempty intersection `W x₀ ∩ ⋯ ∩ W xₙ` lies
-in `W x₀`, whose point `x₀` lies in each `U (r xₖ)`. -/
+/-- *Point-neighborhood refinements with controlled overlaps.* On a normal space, for a locally
+finite open cover {lean}`U`, for instance a finite one, and a neighborhood $`N(x)` of each point
+$`x`, there is a point-neighborhood cover $`W`, with $`W(x) \subseteq U(r(x))` and
+$`W x \subseteq N x`, such that $`x \in U(r(z))` whenever $`W(x)` and $`W(z)` meet. Thus a nonempty
+intersection $`W x_0 \cap \cdots \cap W x_n` lies in $`W x_0`, whose point $`x_0` lies in each
+$`U(r(x_k))`. -/
 theorem exists_refinement_mem_of_mem_of_mem [NormalSpace X] {ι : Type*}
     (U : ι → Opens X) (hU : IsOpenCover U) (hUf : LocallyFinite fun i ↦ (U i : Set X))
     {N : X → Set X} (hN : ∀ x, N x ∈ 𝓝 x) :
@@ -283,7 +301,7 @@ theorem mapHomeomorphHom_f (U : PointOpenCover X) (h : X ≃ₜ Y) {V : PointOpe
 -- Mathlib's changeFunctor retains the order equivalence and gives its functor the literal
 -- cover-transport object function, so diagrams reindexed along it need no dependent casts.
 /-- A homeomorphism identifies the refinement categories of point-neighborhood covers, with no
-universe restriction. Its functor transports each cover by `PointOpenCover.mapHomeomorph`. -/
+universe restriction. Its functor transports each cover by {name}`PointOpenCover.mapHomeomorph`. -/
 @[expose]
 def _root_.Homeomorph.pointOpenCoverEquivalence (h : X ≃ₜ Y) :
     PointOpenCover X ≌ PointOpenCover Y :=
@@ -329,10 +347,11 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {f 
 
 namespace PointOpenCover
 
-/-- Extend a point-neighborhood cover `V` of a nonempty space `X` along an inducing map `f` with
-closed range: the point `y` is assigned the extension (`Topology.IsInducing.extendOpens`) of the
-open of `V` at `invFun f y`. This is a preimage of `y` when there is one, and otherwise an arbitrary
-point of `X`; then `y` lies in the complement of the range. -/
+/-- Extend a point-neighborhood cover {lean}`V` of a nonempty space {lean}`X` along an inducing map
+{lean}`f` with closed range: the point $`y` is assigned the extension
+({name}`Topology.IsInducing.extendOpens`) of the open of {lean}`V` at
+$`\operatorname{invFun}(f, y)`. This is a preimage of $`y` when there is one, and otherwise an
+arbitrary point of {lean}`X`; then $`y` lies in the complement of the range. -/
 noncomputable def extend [Nonempty X] (V : PointOpenCover X) (hf : IsInducing f)
     (hr : IsClosed (Set.range f)) : PointOpenCover Y where
   opens y := hf.extendOpens hr (V.opens (Function.invFun f y))
@@ -341,20 +360,21 @@ noncomputable def extend [Nonempty X] (V : PointOpenCover X) (hf : IsInducing f)
     · exact (hf.mem_extendOpens hr).2 (Or.inl ⟨_, V.mem_opens _, Function.invFun_eq hy⟩)
     · exact (hf.mem_extendOpens hr).2 (Or.inr hy)
 
-/-- The open assigned to `y` by the extended cover. -/
+/-- The open assigned to {lean}`y` by the extended cover. -/
 @[simp]
 theorem extend_opens [Nonempty X] (V : PointOpenCover X) (hf : IsInducing f)
     (hr : IsClosed (Set.range f)) (y : Y) :
     (V.extend hf hr).opens y = hf.extendOpens hr (V.opens (Function.invFun f y)) := (rfl)
 
-/-- The inverse image of the extension of `V` along `f` refines `V` through `invFun f`. -/
+/-- The inverse image of the extension of {lean}`V` along {lean}`f` refines {lean}`V` through
+{lean}`Function.invFun f`. -/
 noncomputable def extendRefinement {X Y : TopCat.{u}} {f : X ⟶ Y} [Nonempty X]
     (V : PointOpenCover X) (hf : IsInducing f) (hr : IsClosed (Set.range f)) :
     FormalCoproduct.mk Y (fun y ↦ (Opens.map f).obj ((V.extend hf hr).opens y)) ⟶
       V.toFormalCoproduct :=
   ⟨Function.invFun f, fun _ ↦ homOfLE (Opens.ext (hf.preimage_extendOpens hr _)).le⟩
 
-/-- The refinement of the extension reads a point `y` at `invFun f y`. -/
+/-- The refinement of the extension reads a point $`y` at $`\operatorname{invFun}(f, y)`. -/
 @[simp]
 theorem extendRefinement_f {X Y : TopCat.{u}} {f : X ⟶ Y} [Nonempty X] (V : PointOpenCover X)
     (hf : IsInducing f) (hr : IsClosed (Set.range f)) :
@@ -364,7 +384,7 @@ end PointOpenCover
 
 end Extend
 
-/-- A finite indexed open cover. The lifted index type lives in the universe of `X`, so the
+/-- A finite indexed open cover. The lifted index type lives in the universe of {lean}`X`, so the
 collection of all these covers is small in that same universe. Repetitions are allowed. -/
 @[ext]
 structure FiniteOpenCover (X : Type u) [TopologicalSpace X] where
@@ -397,8 +417,9 @@ theorem le_iff (U V : FiniteOpenCover X) :
 instance : Inhabited (FiniteOpenCover X) :=
   ⟨⟨1, fun _ ↦ ⊤, by simp [IsOpenCover]⟩⟩
 
-/-- Any cover with a finite index type can be enumerated by a lifted `Fin n`, preserving the
-entire indexed family up to a native formal-coproduct isomorphism. -/
+/-- Any cover with a finite index type can be enumerated by a lifted
+{forward_lean (ns := TauCeti.Topology)}`Fin n`, preserving the entire indexed family up to a native
+formal-coproduct isomorphism. -/
 theorem exists_iso {ι : Type u} [Finite ι] (U : ι → Opens X) (hU : IsOpenCover U) :
     ∃ V : FiniteOpenCover X,
       Nonempty (V.toFormalCoproduct ≅ FormalCoproduct.mk ι U) := by
@@ -410,8 +431,8 @@ theorem exists_iso {ι : Type u} [Finite ι] (U : ι → Opens X) (hU : IsOpenCo
     ⟨Fintype.card ι, fun i ↦ U (e i), e.iSup_comp.trans hU.iSup_eq_top⟩
   exact ⟨V, ⟨FormalCoproduct.isoOfComponents e (fun _ ↦ Iso.refl _)⟩⟩
 
-/-- The members of a finite indexed cover isomorphic to a family `W` are members of `W`: the
-member at `i` is the member of `W` at the image of `i`. -/
+/-- The members of a finite indexed cover isomorphic to a family {lean}`W` are members of {lean}`W`:
+the member at {lean}`i` is the member of {lean}`W` at the image of {lean}`i`. -/
 theorem opens_eq_of_iso {ν : Type u} {W : ν → Opens X} {T : FiniteOpenCover X}
     (e : T.toFormalCoproduct ≅ FormalCoproduct.mk ν W) (i : ULift.{u} (Fin T.n)) :
     T.opens i = W (e.hom.f i) := by
@@ -461,9 +482,9 @@ theorem le_empty [IsEmpty X] (U : FiniteOpenCover X) : U ≤ empty :=
 
 end FiniteOpenCover
 
-/-- A finite indexed cover of `X` by compact sets. The lifted index type lives in the universe of
-`X`, so the collection of all these covers is small in that same universe. Repetitions and empty
-members are allowed. A space with such a cover is compact. -/
+/-- A finite indexed cover of {lean}`X` by compact sets. The lifted index type lives in the universe
+of {lean}`X`, so the collection of all these covers is small in that same universe. Repetitions and
+empty members are allowed. A space with such a cover is compact. -/
 @[ext]
 structure FiniteCompactCover (X : Type u) [TopologicalSpace X] where
   /-- The number of indexed members, possibly zero. -/
@@ -492,8 +513,9 @@ instance : Preorder (FiniteCompactCover X) where
 theorem le_iff (U V : FiniteCompactCover X) :
     U ≤ V ↔ Nonempty (V.toFormalCoproduct ⟶ U.toFormalCoproduct) := Iff.rfl
 
-/-- Any finite family of compact sets covering `X` can be enumerated by a lifted `Fin n`, preserving
-the entire indexed family up to a native formal-coproduct isomorphism. -/
+/-- Any finite family of compact sets covering {lean}`X` can be enumerated by a lifted
+{forward_lean (ns := TauCeti.Topology)}`Fin n`, preserving the entire indexed family up to a native
+formal-coproduct isomorphism. -/
 theorem exists_iso {ι : Type u} [Finite ι] (K : ι → Compacts X)
     (hK : ⋃ i, (K i : Set X) = Set.univ) :
     ∃ V : FiniteCompactCover X, Nonempty (V.toFormalCoproduct ≅ FormalCoproduct.mk ι K) := by
@@ -505,7 +527,7 @@ theorem exists_iso {ι : Type u} [Finite ι] (K : ι → Compacts X)
   rw [← hK]
   exact e.surjective.iUnion_comp (fun i ↦ (K i : Set X))
 
-/-- The cover of a compact space by the single compact set `X`. -/
+/-- The cover of a compact space by the single compact set {lean}`X`. -/
 instance [CompactSpace X] : Inhabited (FiniteCompactCover X) :=
   ⟨⟨1, fun _ ↦ ⊤, by simp only [Compacts.coe_top]; exact Set.iUnion_const _⟩⟩
 
@@ -542,8 +564,8 @@ theorem le_empty [IsEmpty X] (U : FiniteCompactCover X) : U ≤ empty :=
 
 end FiniteCompactCover
 
-/-- **Shrinking a finite open cover to a compact cover.** On a compact Hausdorff space, every finite
-open cover `W` has compact members `K i ⊆ W i` that still cover the space. -/
+/-- *Shrinking a finite open cover to a compact cover.* On a compact Hausdorff space, every finite
+open cover {lean}`W` has compact members $`K i \subseteq W i` that still cover the space. -/
 theorem FiniteOpenCover.exists_compacts_subset {X : Type u} [TopologicalSpace X] [CompactSpace X]
     [T2Space X] (W : FiniteOpenCover X) : ∃ K : ULift.{u} (Fin W.n) → Compacts X,
       (∀ i, (K i : Set X) ⊆ W.opens i) ∧ ⋃ i, (K i : Set X) = Set.univ := by
@@ -552,25 +574,27 @@ theorem FiniteOpenCover.exists_compacts_subset {X : Type u} [TopologicalSpace X]
   exact ⟨fun i ↦ ⟨closure (v i), isClosed_closure.isCompact⟩, hvW,
     Set.univ_subset_iff.1 (hv ▸ Set.iUnion_mono fun i ↦ subset_closure)⟩
 
-/-- A shrinking of a finite open cover `W` of a compact Hausdorff space: a finite compact cover with
-the same indices whose members lie in the members of `W`
-(`TauCeti.Topology.FiniteOpenCover.exists_compacts_subset`). It is an abbreviation so that its
-indices are visibly those of `W`, as the Čech complexes compared along it require. -/
+/-- A shrinking of a finite open cover {lean}`W` of a compact Hausdorff space: a finite compact
+cover with the same indices whose members lie in the members of {lean}`W`
+({name}`TauCeti.Topology.FiniteOpenCover.exists_compacts_subset`). It is an abbreviation so that its
+indices are visibly those of {lean}`W`, as the Čech complexes compared along it require. -/
 noncomputable abbrev FiniteOpenCover.shrink {X : Type u} [TopologicalSpace X] [CompactSpace X]
     [T2Space X] (W : FiniteOpenCover X) : FiniteCompactCover X :=
   ⟨W.n, W.exists_compacts_subset.choose, W.exists_compacts_subset.choose_spec.2⟩
 
-/-- The members of the shrinking of a finite open cover `W` lie in the corresponding members of
-`W`. -/
+/-- The members of the shrinking of a finite open cover {lean}`W` lie in the corresponding members
+of {lean}`W`. -/
 theorem FiniteOpenCover.shrink_compacts_subset {X : Type u} [TopologicalSpace X] [CompactSpace X]
     [T2Space X] (W : FiniteOpenCover X) (i : ULift.{u} (Fin W.n)) :
     (W.shrink.compacts i : Set X) ⊆ W.opens i :=
   W.exists_compacts_subset.choose_spec.1 i
 
-/-- **Enlarging a shrinking along a refinement.** If the finite open cover `W'` refines `W` along
-`φ`, there is a family `L` of compact sets indexed like `W` that covers the space, with
-`W.shrink.compacts i ≤ L i ⊆ W.opens i` for every `i` and `W'.shrink.compacts j ≤ L (φ.f j)` for
-every `j`. -/
+/-- *Enlarging a shrinking along a refinement.* If the finite open cover {lean}`W'` refines
+{lean}`W` along {lean}`φ`, there is a family $`L` of compact sets indexed like {lean}`W` that covers
+the space, with
+$`\operatorname{compacts}(\operatorname{shrink}(W))(i) \le L(i) \subseteq \operatorname{opens}(W)(i)`
+for every $`i` and $`\operatorname{compacts}(\operatorname{shrink}(W'))(j) \le L(\varphi(j))` for
+every $`j`. -/
 theorem FiniteOpenCover.exists_compacts_shrink_le {X : Type u} [TopologicalSpace X]
     [CompactSpace X] [T2Space X] {W W' : FiniteOpenCover X}
     (φ : W'.toFormalCoproduct ⟶ W.toFormalCoproduct) :

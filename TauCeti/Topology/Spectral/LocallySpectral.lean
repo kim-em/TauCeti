@@ -8,14 +8,17 @@ module
 public import TauCeti.Topology.Spectral.SpectralMap
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.Spectral.Limits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally spectral spaces and maps
 
-A topological space is locally spectral when every point has a spectral open neighbourhood. A
-map between locally spectral spaces is locally spectral when its restriction between any pair of
-spectral open subspaces is a spectral map. This is the relative notion of spectral map used in
-adic geometry; unlike Mathlib's `IsSpectralMap`, it does not require inverse images of all compact
+A topological space is locally spectral when every point has a spectral open neighbourhood. A map
+between locally spectral spaces is locally spectral when its restriction between any pair of
+spectral open subspaces is a spectral map. This is the relative notion of spectral map used in adic
+geometry; unlike Mathlib's {name}`IsSpectralMap`, it does not require inverse images of all compact
 opens to be compact globally.
 
 The main comparison identifies locally spectral spaces that are compact and quasiseparated with
@@ -26,30 +29,32 @@ spectral maps compose through a locally spectral middle space.
 
 ## Main definitions
 
-* `TauCeti.IsLocallySpectralSpace`: a space covered by spectral open subspaces.
-* `TauCeti.IsLocallySpectralMap`: a continuous map whose restrictions between spectral opens are
-  spectral.
+* {forward}`TauCeti.IsLocallySpectralSpace`: a space covered by spectral open subspaces.
+* {forward}`TauCeti.IsLocallySpectralMap`: a continuous map whose restrictions between spectral
+  opens are spectral.
 
 ## Main results
 
-* `TauCeti.spectralSpace_iff_isLocallySpectralSpace`: the global-to-local comparison for spaces.
-* `TauCeti.isLocallySpectralMap_iff_isSpectralMap`: the global-to-local comparison for maps
+* {forward}`TauCeti.spectralSpace_iff_isLocallySpectralSpace`: the global-to-local comparison for
+  spaces.
+* {forward}`TauCeti.isLocallySpectralMap_iff_isSpectralMap`: the global-to-local comparison for maps
   between spectral spaces.
-* `TauCeti.IsLocallySpectralSpace.isTopologicalBasis`: the spectral open subsets of a locally
-  spectral space form a basis.
-* `Topology.IsOpenEmbedding.isLocallySpectralSpace`: open subspaces of locally spectral spaces are
+* {forward}`TauCeti.IsLocallySpectralSpace.isTopologicalBasis`: the spectral open subsets of a
+  locally spectral space form a basis.
+* {forward}`Topology.IsOpenEmbedding.isLocallySpectralSpace`: open subspaces of locally spectral
+  spaces are locally spectral.
+* {forward}`TauCeti.IsLocallySpectralSpace.prod`: binary products of locally spectral spaces are
   locally spectral.
-* `TauCeti.IsLocallySpectralSpace.prod`: binary products of locally spectral spaces are locally
-  spectral.
-* `TauCeti.IsLocallySpectralMap.of_forall_exists`: local spectrality of a map tested on one cover.
-* `TauCeti.IsLocallySpectralMap.comp`, `Homeomorph.isLocallySpectralMap_comp`,
-  `Homeomorph.isLocallySpectralMap_comp_iff`: composition through a locally spectral middle space,
-  and precomposition with a homeomorphism without any hypothesis on the intermediate space.
+* {forward}`TauCeti.IsLocallySpectralMap.of_forall_exists`: local spectrality of a map tested on one
+  cover.
+* {forward}`TauCeti.IsLocallySpectralMap.comp`, {forward}`Homeomorph.isLocallySpectralMap_comp`,
+  {forward}`Homeomorph.isLocallySpectralMap_comp_iff`: composition through a locally spectral middle
+  space, and precomposition with a homeomorphism without any hypothesis on the intermediate space.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, §2, Definition 2.1.
-* K. Kedlaya and R. Liu, *Relative p-adic Hodge theory: Foundations*, §8.1.
+* P. Scholze, _Étale cohomology of diamonds_, §2, Definition 2.1.
+* K. Kedlaya and R. Liu, _Relative p-adic Hodge theory: Foundations_, §8.1.
 -/
 
 public section
@@ -62,7 +67,7 @@ universe u v
 
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- A topological space is **locally spectral** if every point has a spectral open
+/-- A topological space is *locally spectral* if every point has a spectral open
 neighbourhood. -/
 def IsLocallySpectralSpace (X : Type*) [TopologicalSpace X] : Prop :=
   ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ SpectralSpace U
@@ -163,7 +168,7 @@ theorem IsLocallySpectralSpace.prod (hX : IsLocallySpectralSpace X)
   obtain ⟨V, hVo, hyV, hVs⟩ := hY y
   exact ⟨U ×ˢ V, hUo.prod hVo, ⟨hxU, hyV⟩, spectralSpace_set_prod⟩
 
-/-- A map is **locally spectral** if it is continuous and every restriction between spectral open
+/-- A map is *locally spectral* if it is continuous and every restriction between spectral open
 subspaces is a spectral map. This is a relative condition: no global compactness is imposed on
 the inverse image of a compact open. -/
 def IsLocallySpectralMap (f : X → Y) : Prop :=
@@ -255,7 +260,7 @@ theorem isLocallySpectralMap_iff_isSpectralMap [SpectralSpace X] [SpectralSpace 
     IsLocallySpectralMap f ↔ IsSpectralMap f :=
   ⟨IsLocallySpectralMap.isSpectralMap, IsSpectralMap.isLocallySpectralMap⟩
 
-/-- **Local spectrality can be tested on a single cover.** A map is locally spectral as soon as
+/-- *Local spectrality can be tested on a single cover.* A map is locally spectral as soon as
 every point of the source lies in a quasiseparated open subset that maps spectrally into an open
 subset of the target. Continuity of the map is a consequence. -/
 theorem IsLocallySpectralMap.of_forall_exists {f : X → Y}
@@ -294,7 +299,7 @@ theorem IsLocallySpectralMap.of_forall_exists {f : X → Y}
     U' _ (hU'sub.trans (inter_subset_right.trans inter_subset_left)) hU'o hU'c inter_subset_left
     ((hUo x).inter ((hKo.inter hWo).preimage hf)) hpre
 
-/-- **Composition of locally spectral maps.** The composite of two locally spectral maps is locally
+/-- *Composition of locally spectral maps.* The composite of two locally spectral maps is locally
 spectral provided the middle space is locally spectral. Without that hypothesis the middle space
 may have too few spectral open subsets for the relative condition to say anything. -/
 theorem IsLocallySpectralMap.comp {Z : Type*} [TopologicalSpace Z] {g : Y → Z} {f : X → Y}

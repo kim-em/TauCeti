@@ -15,20 +15,20 @@ set_option doc.verso true
 
 For a map $`f : I^{\iota} \to X` from a cube, the image under $`f` of the straight segment from the
 corner $`0` to a point $`d` of the cube, $`t \mapsto f (t \cdot d)`, is a Moore path of length one
-from `f 0` to `f d` ({forward}`TauCeti.MoorePath.cornerPaths`). These paths depend continuously on
-$`d`, so they form a continuous family of Moore paths from the single point `f 0` to all the points
-of $`f`. Along such a family, the pullback along $`f` of a path fibration is fibre homotopy trivial,
-with the fibre over `f 0` as fibre.
+from $`f(0)` to $`f(d)` ({forward}`TauCeti.MoorePath.cornerPaths`). These paths depend continuously
+on $`d`, so they form a continuous family of Moore paths from the single point $`f(0)` to all the
+points of $`f`. Along such a family, the pullback along $`f` of a path fibration is fibre homotopy
+trivial, with the fibre over $`f(0)` as fibre.
 
 ## Main definitions
 
-* `TauCeti.MoorePath.cornerPaths f`: the family of Moore paths
+* {forward}`TauCeti.MoorePath.cornerPaths` $`f`: the family of Moore paths
   $`d \mapsto (t \mapsto f (t \cdot d))`.
 
 ## Main results
 
-* {forward}`TauCeti.MoorePath.cornerPaths_apply_toNNReal`: the path `cornerPaths f d` is
-  $`t \mapsto f (t \cdot d)`.
+* {forward}`TauCeti.MoorePath.cornerPaths_apply_toNNReal`: the path
+  {forward}`TauCeti.MoorePath.cornerPaths` applied to $`f` and $`d` is $`t \mapsto f (t \cdot d)`.
 -/
 
 public noncomputable section
@@ -43,7 +43,7 @@ variable {ι X : Type*} [TopologicalSpace X]
 
 /-- The images under $`f : I^{\iota} \to X` of the straight segments from the corner $`0` of the
 cube to its points: the Moore path of length one $`t \mapsto f (t \cdot d)` from {lean}`f 0` to
-`f d`, for each point $`d`. -/
+$`f(d)`, for each point $`d`. -/
 def cornerPaths (f : C(ι → I, X)) : C(ι → I, MoorePath X) :=
   let H : C((ι → I) × I, X) := f.comp ⟨fun z i ↦ z.2 * z.1 i, continuous_pi fun i ↦
     ((continuous_subtypeVal.comp continuous_snd).mul

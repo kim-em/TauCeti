@@ -9,44 +9,52 @@ public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import TauCeti.Algebra.Homology.Ext.AcyclicResolution
 public import TauCeti.Algebra.Homology.Single.Kernel
 public import TauCeti.Topology.Sheaves.Cech.LongExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flasque resolutions compute Čech cohomology on compact normal spaces
 
-Let `X` be a compact normal space and `0 ⟶ F ⟶ K⁰ ⟶ K¹ ⟶ ⋯` a resolution of a sheaf of
-modules `F` by flasque sheaves. Write `Hⁿ(X, -)` for the cover-colimit Čech cohomology
-`TauCeti.Topology.cechCohomology`, `Γ` for global sections and `Zⁿ` for the cycles of `K` in
-degree `n`. The resolution splits into the short exact sequences `0 ⟶ F ⟶ K⁰ ⟶ Z¹ ⟶ 0` and
-`0 ⟶ Zⁿ ⟶ Kⁿ ⟶ Zⁿ⁺¹ ⟶ 0`. Composing the connecting maps of their long exact Čech sequences gives
-the iterated connecting map `Hᵏ(X, Zⁿ⁺¹) ⟶ Hᵏ⁺ⁿ⁺¹(X, F)` (`TauCeti.Topology.resolutionCechδ`).
-As flasque sheaves have no higher Čech cohomology, it is an isomorphism for `k ≥ 1`, and for
-`k = 0` it is onto with kernel the image of `H⁰(X, Kⁿ)`. In degree `0` Čech cohomology is the
-module of global sections, so `Hⁿ⁺¹(X, F)` is the cokernel of `Γ(Kⁿ) ⟶ Γ(Zⁿ⁺¹)`, which is the
-cohomology of the complex of global sections `Γ(K)` in degree `n + 1`. Hence
-`Hⁿ(X, F) ≅ Hⁿ(Γ(K))` (`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque`), naturally in
-morphisms of resolutions (`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_hom_naturality`).
+Let $`X` be a compact normal space and
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` a resolution
+of a sheaf of modules $`F` by flasque sheaves. Write $`H^n(X, -)` for the cover-colimit Čech
+cohomology {name}`TauCeti.Topology.cechCohomology`, $`\Gamma` for global sections and $`Z^n` for the
+cycles of $`K` in degree $`n`. The resolution splits into the short exact sequences
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow Z^1 \longrightarrow 0` and
+$`0 \longrightarrow Z^n \longrightarrow K^n \longrightarrow Z^{n+1} \longrightarrow 0`. Composing
+the connecting maps of their long exact Čech sequences gives the iterated connecting map
+$`H^k(X, Z^{n+1}) \longrightarrow H^{k+n+1}(X, F)` ({forward}`TauCeti.Topology.resolutionCechδ`). As
+flasque sheaves have no higher Čech cohomology, it is an isomorphism for $`k \ge 1`, and for
+$`k = 0` it is onto with kernel the image of $`H^0(X, K^n)`. In degree $`0` Čech cohomology is the
+module of global sections, so $`H^{n+1}(X, F)` is the cokernel of
+$`\Gamma(K^n) \longrightarrow \Gamma(Z^{n+1})`, which is the cohomology of the complex of global
+sections $`\Gamma(K)` in degree $`n + 1`. Hence $`H^n(X, F) \cong H^n(\Gamma(K))`
+({forward}`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque`), naturally in morphisms of resolutions
+({forward}`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_hom_naturality`).
 
-Combined with `CategoryTheory.Sheaf.rightDerivedΓObjIsoOfIsFlasque`, this identifies the
-cover-colimit Čech cohomology of a sheaf of modules on a compact normal space, for instance a
-compact Hausdorff space, with the right derived functors of global sections.
+Combined with
+{name (scope := "TauCeti.Topology.Sheaves.Flasque.Resolution")}`CategoryTheory.Sheaf.rightDerivedΓObjIsoOfIsFlasque`,
+this identifies the cover-colimit Čech cohomology of a sheaf of modules on a compact normal space,
+for instance a compact Hausdorff space, with the right derived functors of global sections.
 
 ## Main definitions
 
-* `TauCeti.Topology.resolutionCechδ`: the iterated connecting map
-  `Hᵏ(X, Zⁿ⁺¹) ⟶ Hᵏ⁺ⁿ⁺¹(X, F)` of a resolution.
-* `TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque`: `Hⁿ(X, F) ≅ Hⁿ(Γ(K))` for a flasque
-  resolution `K` of `F`.
+* {forward}`TauCeti.Topology.resolutionCechδ`: the iterated connecting map
+  $`H^k(X, Z^{n+1}) \longrightarrow H^{k+n+1}(X, F)` of a resolution.
+* {forward}`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque`: $`H^n(X, F) \cong H^n(\Gamma(K))` for
+  a flasque resolution $`K` of $`F`.
 
 ## Main results
 
-* `TauCeti.Topology.isIso_resolutionCechδ`: the iterated connecting map is an isomorphism in
-  positive source degree.
-* `TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_succ_hom`: in degree `n + 1` the comparison
-  sends the image of a global section of `Zⁿ⁺¹` under the iterated connecting map to the
-  cohomology class of that section; `TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_zero_hom` is
-  the degree `0` statement.
-* `TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_hom_naturality`: the comparison is natural
-  in morphisms of resolutions.
+* {forward}`TauCeti.Topology.isIso_resolutionCechδ`: the iterated connecting map is an isomorphism
+  in positive source degree.
+* {forward}`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_succ_hom`: in degree $`n + 1` the
+  comparison sends the image of a global section of $`Z^{n+1}` under the iterated connecting map to
+  the cohomology class of that section;
+  {forward}`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_zero_hom` is the degree $`0` statement.
+* {forward}`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_hom_naturality`: the comparison is
+  natural in morphisms of resolutions.
 
 ## References
 
@@ -74,7 +82,8 @@ variable {X : TopCat.{u}} {R : Type u} [Ring R]
 private instance : Mono (CochainComplex.fromSingle₀Equiv K F ι).val :=
   inferInstanceAs (Mono (ι.f 0))
 
-/-- The short exact sequence `0 ⟶ F ⟶ K⁰ ⟶ Z¹ ⟶ 0` of a resolution. -/
+/-- The short exact sequence
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow Z^1 \longrightarrow 0` of a resolution. -/
 private lemma shortExact_zero :
     (ShortComplex.mk (CochainComplex.fromSingle₀Equiv K F ι).val (K.toCycles 0 1)
       (K.comp_toCycles_eq_zero 1 _ (CochainComplex.fromSingle₀Equiv K F ι).property)).ShortExact :=
@@ -84,13 +93,15 @@ private lemma shortExact_zero :
     (fun j ↦ CochainComplex.exactAt_succ_of_quasiIsoAt ι j)
 
 include ι in
-/-- The short exact sequence `0 ⟶ Zⁿ⁺¹ ⟶ Kⁿ⁺¹ ⟶ Zⁿ⁺² ⟶ 0` of a resolution. -/
+/-- The short exact sequence
+$`0 \longrightarrow Z^{n+1} \longrightarrow K^{n+1} \longrightarrow Z^{n+2} \longrightarrow 0` of a
+resolution. -/
 private lemma shortExact_succ (n : ℕ) :
     (ShortComplex.mk (K.iCycles (n + 1)) (K.toCycles (n + 1) (n + 2))
       (K.iCycles_toCycles _ _)).ShortExact :=
   K.shortExact_resolution_succ (fun j ↦ CochainComplex.exactAt_succ_of_quasiIsoAt ι j) n
 
-/-- The cycles of `Γ(K)` in degree `n + 1` are the global sections of `Zⁿ⁺¹`. -/
+/-- The cycles of $`\Gamma(K)` in degree $`n + 1` are the global sections of $`Z^{n+1}`. -/
 private def isLimitSucc (n : ℕ) :
     IsLimit (KernelFork.ofι ((Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).map
       (K.iCycles (n + 1))) (by simp [← Functor.map_comp]) :
@@ -106,7 +117,8 @@ private lemma isLimitSucc_lift (n : ℕ) :
     rw [Fork.IsLimit.lift_ι]
     simp [← Functor.map_comp])
 
-/-- The global sections of `F` are the kernel of `Γ(K⁰) ⟶ Γ(K¹)`. -/
+/-- The global sections of {lean}`F` are the kernel of $`\Gamma(K^0) \longrightarrow \Gamma(K^1)`.
+-/
 private def isLimitZero :
     IsLimit (KernelFork.ofι ((Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).map
       (CochainComplex.fromSingle₀Equiv K F ι).val)
@@ -128,7 +140,8 @@ private lemma isLimitZero_lift_comp :
         (sectionsIsoCechZero F).hom = 0 := by
   rw [isLimitZero_lift, zero_comp]
 
-/-- The left homology data of `0 ⟶ Γ(K⁰) ⟶ Γ(K¹)` with cycles `Γ(F)` and homology `H⁰(X, F)`. -/
+/-- The left homology data of $`0 \longrightarrow \Gamma(K^0) \longrightarrow \Gamma(K^1)` with
+cycles $`\Gamma(F)` and homology $`H^0(X, F)`. -/
 private abbrev leftHomologyDataZero :
     ((((Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).mapHomologicalComplex _).obj
       K).sc' 0 0 1).LeftHomologyData where
@@ -167,11 +180,16 @@ private lemma leftHomologyDataZero_cyclesIso_inv :
 variable [CompactSpace X] [NormalSpace X]
 
 include ι in
-/-- The iterated connecting map `Hᵏ(X, Zⁿ⁺¹) ⟶ Hᵐ(X, F)`, `m = k + n + 1`, of a resolution
-`ι : F[0] ⟶ K` with cycles `Zʲ`: the composite of the connecting maps of the long exact Čech
-sequences of `0 ⟶ Zⁿ ⟶ Kⁿ ⟶ Zⁿ⁺¹ ⟶ 0`, …, `0 ⟶ Z¹ ⟶ K¹ ⟶ Z² ⟶ 0` and
-`0 ⟶ F ⟶ K⁰ ⟶ Z¹ ⟶ 0` for `n ≥ 1`, and the connecting map of `0 ⟶ F ⟶ K⁰ ⟶ Z¹ ⟶ 0` alone for
-`n = 0` (`TauCeti.Topology.resolutionCechδ_zero` and `TauCeti.Topology.resolutionCechδ_succ`). -/
+/-- The iterated connecting map $`H^k(X, Z^{n+1}) \longrightarrow H^m(X, F)`, $`m = k + n + 1`, of a
+resolution $`\iota : F[0] \longrightarrow K` with cycles $`Z^j`: the composite of the connecting
+maps of the long exact Čech sequences of
+$`0 \longrightarrow Z^n \longrightarrow K^n \longrightarrow Z^{n+1} \longrightarrow 0`, …,
+$`0 \longrightarrow Z^1 \longrightarrow K^1 \longrightarrow Z^2 \longrightarrow 0` and
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow Z^1 \longrightarrow 0` for $`n \ge 1`, and
+the connecting map of
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow Z^1 \longrightarrow 0` alone for $`n = 0`
+({forward}`TauCeti.Topology.resolutionCechδ_zero` and
+{forward}`TauCeti.Topology.resolutionCechδ_succ`). -/
 def resolutionCechδ : (n : ℕ) → {k m : ℕ} → k + n + 1 = m →
     ((cechCohomology X (ModuleCat.{u} R) k).obj (K.cycles (n + 1)).obj ⟶
       (cechCohomology X (ModuleCat.{u} R) m).obj F.obj)
@@ -179,7 +197,8 @@ def resolutionCechδ : (n : ℕ) → {k m : ℕ} → k + n + 1 = m →
   | n + 1, k, _, h => (shortExact_succ ι n).cechCohomologyδ k ≫
       resolutionCechδ n (k := k + 1) (by omega)
 
-/-- For `n = 0` the iterated connecting map is the connecting map of `0 ⟶ F ⟶ K⁰ ⟶ Z¹ ⟶ 0`. -/
+/-- For $`n = 0` the iterated connecting map is the connecting map of
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow Z^1 \longrightarrow 0`. -/
 lemma resolutionCechδ_zero (k : ℕ)
     (hS : (ShortComplex.mk (CochainComplex.fromSingle₀Equiv K F ι).val (K.toCycles 0 1)
       (K.comp_toCycles_eq_zero 1 _ (CochainComplex.fromSingle₀Equiv K F ι).property)).ShortExact) :
@@ -187,7 +206,7 @@ lemma resolutionCechδ_zero (k : ℕ)
   rw [resolutionCechδ]
 
 /-- The iterated connecting map starts with the connecting map of
-`0 ⟶ Zⁿ⁺¹ ⟶ Kⁿ⁺¹ ⟶ Zⁿ⁺² ⟶ 0`. -/
+$`0 \longrightarrow Z^{n+1} \longrightarrow K^{n+1} \longrightarrow Z^{n+2} \longrightarrow 0`. -/
 lemma resolutionCechδ_succ (n : ℕ) {k m : ℕ} (h : k + (n + 1) + 1 = m)
     (hS : (ShortComplex.mk (K.iCycles (n + 1)) (K.toCycles (n + 1) (n + 2))
       (K.iCycles_toCycles _ _)).ShortExact) :
@@ -195,7 +214,8 @@ lemma resolutionCechδ_succ (n : ℕ) {k m : ℕ} (h : k + (n + 1) + 1 = m)
       hS.cechCohomologyδ k ≫ resolutionCechδ ι n (k := k + 1) (by omega) := by
   rw [resolutionCechδ]
 
-/-- The composite `H⁰(X, Kⁿ) ⟶ H⁰(X, Zⁿ⁺¹) ⟶ Hⁿ⁺¹(X, F)` vanishes. -/
+/-- The composite $`H^0(X, K^n) \longrightarrow H^0(X, Z^{n+1}) \longrightarrow H^{n+1}(X, F)`
+vanishes. -/
 @[reassoc (attr := simp)]
 theorem cechCohomology_map_toCycles_comp_resolutionCechδ (n : ℕ) {m : ℕ} (h : 0 + n + 1 = m) :
     (cechCohomology X (ModuleCat.{u} R) 0).map (K.toCycles n (n + 1)).hom ≫
@@ -218,8 +238,8 @@ private lemma isLimitSucc_lift_comp (n : ℕ) :
 variable (hK : ∀ n, TopCat.Presheaf.IsFlasque (K.X n).obj)
 include hK
 
-/-- **Dimension shifting along a flasque resolution.** The iterated connecting map
-`Hᵏ⁺¹(X, Zⁿ⁺¹) ⟶ Hᵏ⁺ⁿ⁺²(X, F)` of a flasque resolution is an isomorphism. -/
+/-- *Dimension shifting along a flasque resolution.* The iterated connecting map
+$`H^{k+1}(X, Z^{n+1}) \longrightarrow H^{k+n+2}(X, F)` of a flasque resolution is an isomorphism. -/
 theorem isIso_resolutionCechδ (n : ℕ) {k m : ℕ} (h : k + 1 + n + 1 = m) :
     IsIso (resolutionCechδ ι n h) := by
   induction n generalizing k m with
@@ -234,7 +254,8 @@ theorem isIso_resolutionCechδ (n : ℕ) {k m : ℕ} (h : k + 1 + n + 1 = m) :
     rw [resolutionCechδ_succ ι n h (shortExact_succ ι n)]
     infer_instance
 
-/-- The iterated connecting map `H⁰(X, Zⁿ⁺¹) ⟶ Hⁿ⁺¹(X, F)` of a flasque resolution is onto. -/
+/-- The iterated connecting map $`H^0(X, Z^{n+1}) \longrightarrow H^{n+1}(X, F)` of a flasque
+resolution is onto. -/
 theorem epi_resolutionCechδ (n : ℕ) {m : ℕ} (h : 0 + n + 1 = m) :
     Epi (resolutionCechδ ι n h) := by
   cases n with
@@ -249,8 +270,8 @@ theorem epi_resolutionCechδ (n : ℕ) {m : ℕ} (h : 0 + n + 1 = m) :
     rw [resolutionCechδ_succ ι n h (shortExact_succ ι n)]
     infer_instance
 
-/-- The kernel of the iterated connecting map `H⁰(X, Zⁿ⁺¹) ⟶ Hⁿ⁺¹(X, F)` of a flasque resolution
-is the image of `H⁰(X, Kⁿ)`. -/
+/-- The kernel of the iterated connecting map $`H^0(X, Z^{n+1}) \longrightarrow H^{n+1}(X, F)` of a
+flasque resolution is the image of $`H^0(X, K^n)`. -/
 theorem exact_resolutionCechδ (n : ℕ) {m : ℕ} (h : 0 + n + 1 = m) :
     (ShortComplex.mk _ _ (cechCohomology_map_toCycles_comp_resolutionCechδ ι n h)).Exact := by
   cases n with
@@ -266,8 +287,10 @@ theorem exact_resolutionCechδ (n : ℕ) {m : ℕ} (h : 0 + n + 1 = m) :
     exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ).1
       ((shortExact_succ ι n).cechCohomology_exact₃ 0)
 
-/-- The left homology data of `Γ(Kⁿ) ⟶ Γ(Kⁿ⁺¹) ⟶ Γ(Kⁿ⁺²)` with cycles `Γ(Zⁿ⁺¹)` and homology
-`Hⁿ⁺¹(X, F)`, the projection being the iterated connecting map. -/
+/-- The left homology data of
+$`\Gamma(K^n) \longrightarrow \Gamma(K^{n+1}) \longrightarrow \Gamma(K^{n+2})` with cycles
+$`\Gamma(Z^{n+1})` and homology $`H^{n+1}(X, F)`, the projection being the iterated connecting map.
+-/
 private abbrev leftHomologyDataSucc (n : ℕ) :
     ((((Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).mapHomologicalComplex _).obj
       K).sc' n (n + 1) (n + 2)).LeftHomologyData where
@@ -288,13 +311,13 @@ private abbrev leftHomologyDataSucc (n : ℕ) :
       exact (ShortComplex.exact_iff_of_iso e).2 (exact_resolutionCechδ ι hK n (by omega))
     exact hex.gIsCokernel
 
-/-- **Flasque resolutions compute Čech cohomology on compact normal spaces.** For a flasque
-resolution `ι : F[0] ⟶ K` of a sheaf of modules `F` on a compact normal space `X`, the
-cover-colimit Čech cohomology `Hⁿ(X, F)` is the cohomology of the complex of global sections
-`Γ(K)`. In positive degrees the comparison is described by the iterated connecting map
-(`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_succ_hom`), and in degree `0` by the
-identification of `H⁰(X, F)` with the global sections of `F`
-(`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_zero_hom`). -/
+/-- *Flasque resolutions compute Čech cohomology on compact normal spaces.* For a flasque resolution
+$`\iota : F[0] \longrightarrow K` of a sheaf of modules {lean}`F` on a compact normal space
+{lean}`X`, the cover-colimit Čech cohomology $`H^n(X, F)` is the cohomology of the complex of global
+sections $`\Gamma(K)`. In positive degrees the comparison is described by the iterated connecting
+map ({forward}`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_succ_hom`), and in degree $`0` by
+the identification of $`H^0(X, F)` with the global sections of {lean}`F`
+({forward}`TauCeti.Topology.cechCohomologyObjIsoOfIsFlasque_zero_hom`). -/
 def cechCohomologyObjIsoOfIsFlasque : (n : ℕ) →
     ((cechCohomology X (ModuleCat.{u} R) n).obj F.obj ≅
       (((Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).mapHomologicalComplex _).obj
@@ -326,9 +349,9 @@ private lemma leftHomologyDataSucc_cyclesIso_inv (n : ℕ) :
     HomologicalComplex.cyclesIsoSc'_inv_iCycles,
     ShortComplex.LeftHomologyData.cyclesIso_inv_comp_iCycles, HomologicalComplex.liftCycles_i]
 
-/-- In degree `n + 1`, the comparison `cechCohomologyObjIsoOfIsFlasque` sends the image of a
-global section of `Zⁿ⁺¹` under the iterated connecting map to the cohomology class of that section
-in `Γ(K)`. -/
+/-- In degree $`n + 1`, the comparison {name}`cechCohomologyObjIsoOfIsFlasque` sends the image of a
+global section of $`Z^{n+1}` under the iterated connecting map to the cohomology class of that
+section in $`\Gamma(K)`. -/
 theorem cechCohomologyObjIsoOfIsFlasque_succ_hom (n : ℕ) :
     (Sheaf.ΓNatIsoSheafSections _ _ isTerminalTop).hom.app (K.cycles (n + 1)) ≫
       (cechCohomologyZeroIso (K.cycles (n + 1))).hom ≫
@@ -343,8 +366,9 @@ theorem cechCohomologyObjIsoOfIsFlasque_succ_hom (n : ℕ) :
     leftHomologyDataSucc_π_comp_homologyIso_inv_assoc, HomologicalComplex.π_homologyIsoSc'_inv,
     ← leftHomologyDataSucc_cyclesIso_inv ι hK n, Category.assoc]
 
-/-- In degree `0`, the comparison `cechCohomologyObjIsoOfIsFlasque` sends the image in
-`H⁰(X, F)` of a global section of `F` to the cohomology class of its image in `Γ(K⁰)`. -/
+/-- In degree $`0`, the comparison {name}`cechCohomologyObjIsoOfIsFlasque` sends the image in
+$`H^0(X, F)` of a global section of {lean}`F` to the cohomology class of its image in
+$`\Gamma(K^0)`. -/
 theorem cechCohomologyObjIsoOfIsFlasque_zero_hom :
     (Sheaf.ΓNatIsoSheafSections _ _ isTerminalTop).hom.app F ≫ (cechCohomologyZeroIso F).hom ≫
         (cechCohomologyObjIsoOfIsFlasque ι hK 0).hom =
@@ -369,9 +393,9 @@ variable {G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)}
 omit hK
 
 include hφ in
-/-- **Naturality of the iterated connecting map** in morphisms of resolutions: for a morphism
-`φ : K ⟶ L` of resolutions over `f : F ⟶ G`, the iterated connecting maps commute with the maps
-induced by `f` and by `φ` on cycles. -/
+/-- *Naturality of the iterated connecting map* in morphisms of resolutions: for a morphism
+$`\varphi : K \longrightarrow L` of resolutions over $`f : F \longrightarrow G`, the iterated
+connecting maps commute with the maps induced by {lean}`f` and by {lean}`φ` on cycles. -/
 @[reassoc]
 theorem resolutionCechδ_naturality (n : ℕ) {k m : ℕ} (h : k + n + 1 = m) :
     resolutionCechδ ι n h ≫ (cechCohomology X (ModuleCat.{u} R) m).map f.hom =
@@ -396,9 +420,11 @@ theorem resolutionCechδ_naturality (n : ℕ) {k m : ℕ} (h : k + n + 1 = m) :
         comm₂₃ := (HomologicalComplex.toCycles_cyclesMap φ (n + 1) (n + 2)).symm } k _
 
 include hK hφ in
-/-- **Naturality of the comparison** `Hⁿ(X, F) ≅ Hⁿ(Γ(K))` in morphisms of flasque resolutions:
-for a morphism `φ : K ⟶ L` of resolutions over `f : F ⟶ G`, the comparison intertwines the map
-`Hⁿ(X, F) ⟶ Hⁿ(X, G)` induced by `f` with the map induced by `Γ(φ)` in cohomology. -/
+/-- *Naturality of the comparison* $`H^n(X, F) \cong H^n(\Gamma(K))` in morphisms of flasque
+resolutions: for a morphism $`\varphi : K \longrightarrow L` of resolutions over
+$`f : F \longrightarrow G`, the comparison intertwines the map
+$`H^n(X, F) \longrightarrow H^n(X, G)` induced by {lean}`f` with the map induced by
+$`\Gamma(\varphi)` in cohomology. -/
 @[reassoc]
 theorem cechCohomologyObjIsoOfIsFlasque_hom_naturality
     (hL : ∀ n, TopCat.Presheaf.IsFlasque (L.X n).obj) (n : ℕ) :

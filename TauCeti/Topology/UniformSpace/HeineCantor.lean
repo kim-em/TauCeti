@@ -7,33 +7,40 @@ module
 
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform convergence of jointly continuous families on compact sets
 
-Mathlib's `Continuous.tendstoUniformly` says that a jointly continuous family `Φ : α → β → γ`
-tends uniformly to `Φ q` as the parameter tends to `q`, when `α` is weakly locally compact and `β`
-is compact. On a compact subset `k` of `β`, no hypothesis on the parameter space is needed:
-`Continuous.tendstoUniformlyOn_of_tendsto` follows from the transverse uniform continuity
-`IsCompact.mem_uniformity_of_prod`. This applies, for instance, to parameters in an infinite
-product such as `ℕ → ℂ`, which is not locally compact.
+Mathlib's {name}`Continuous.tendstoUniformly` says that a jointly continuous family
+$`\Phi : \alpha \to \beta \to \gamma` tends uniformly to $`\Phi q` as the parameter tends to $`q`,
+when $`\alpha` is weakly locally compact and $`\beta` is compact. On a compact subset $`k` of
+$`\beta`, no hypothesis on the parameter space is needed:
+{forward}`Continuous.tendstoUniformlyOn_of_tendsto` follows from the transverse uniform continuity
+{name}`IsCompact.mem_uniformity_of_prod`. This applies, for instance, to parameters in an infinite
+product such as $`\mathbb{N} \to \mathbb{C}`, which is not locally compact.
 
-Joint continuity is only needed along the limiting fibre: if `Φ` is jointly continuous at every
-point of `{q} × k`, then `Φ p` tends to `Φ q` uniformly on `k` as `p` tends to `q`
-(`IsCompact.tendstoUniformlyOn_of_continuousAt`). Nothing is assumed about `Φ` at other parameters.
+Joint continuity is only needed along the limiting fibre: if $`\Phi` is jointly continuous at every
+point of $`\{q\} \times k`, then $`\Phi p` tends to $`\Phi q` uniformly on $`k` as $`p` tends to
+$`q` ({forward}`IsCompact.tendstoUniformlyOn_of_continuousAt`). Nothing is assumed about $`\Phi` at
+other parameters.
 
-In metric form, a function `f` of `(p, y)` that is continuous at the points `(p, x p)` of a graph
-over a compact set `K` is uniformly continuous there: `f (p, y)` is close to `f (p, x p)` whenever
-`p ∈ K` and `y` is close to `x p`, uniformly in `p` (`IsCompact.exists_pos_forall_dist_lt`).
+In metric form, a function $`f` of $`(p, y)` that is continuous at the points $`(p, x(p))` of a
+graph over a compact set $`K` is uniformly continuous there: $`f(p, y)` is close to $`f(p, x(p))`
+whenever $`p \in K` and $`y` is close to $`x(p)`, uniformly in $`p`
+({forward}`IsCompact.exists_pos_forall_dist_lt`).
 
 ## Main results
 
-* `Continuous.tendstoUniformlyOn_of_tendsto`: uniform convergence on compact sets along any
+* {forward}`Continuous.tendstoUniformlyOn_of_tendsto`: uniform convergence on compact sets along any
   convergent parameter family, for a jointly continuous family.
-* `IsCompact.tendstoUniformlyOn_of_continuousAt`: uniform convergence on a compact set as the
-  parameter tends to `q`, for a family jointly continuous at every point of the fibre over `q`.
-* `IsCompact.exists_pos_forall_dist_lt`: uniform continuity in the fibre direction at a graph over
-  a compact set.
+* {forward}`IsCompact.tendstoUniformlyOn_of_continuousAt`: uniform convergence on a compact set as
+  the parameter tends to $`q`, for a family jointly continuous at every point of the fibre over
+  $`q`.
+* {forward}`IsCompact.exists_pos_forall_dist_lt`: uniform continuity in the fibre direction at a
+  graph over a compact set.
 -/
 
 public section
@@ -42,8 +49,8 @@ open Filter Set Topology Uniformity
 
 namespace Continuous
 
-/-- A jointly continuous family `Φ` converges uniformly on a compact set `k` to `Φ q` along any
-parameter family `p` tending to `q`. -/
+/-- A jointly continuous family {lean}`Φ` converges uniformly on a compact set {lean}`k` to
+{lean}`Φ q` along any parameter family {lean}`p` tending to {lean}`q`. -/
 theorem tendstoUniformlyOn_of_tendsto {α β γ ι : Type*} [TopologicalSpace α]
     [TopologicalSpace β] [UniformSpace γ] {Φ : α → β → γ} (hΦ : Continuous (Function.uncurry Φ))
     {k : Set β} (hk : IsCompact k) {L : Filter ι} {p : ι → α} {q : α} (hp : Tendsto p L (𝓝 q)) :
@@ -59,8 +66,9 @@ end Continuous
 
 namespace IsCompact
 
-/-- A family `Φ` converges uniformly on a compact set `k` to `Φ q` as the parameter tends to `q`,
-as soon as it is jointly continuous at every point of `{q} × k`. -/
+/-- A family {lean}`Φ` converges uniformly on a compact set {lean}`k` to {lean}`Φ q` as the
+parameter tends to {lean}`q`, as soon as it is jointly continuous at every point of
+$`\{q\} \times k`. -/
 theorem tendstoUniformlyOn_of_continuousAt {α β γ : Type*} [TopologicalSpace α]
     [TopologicalSpace β] [UniformSpace γ] {Φ : α → β → γ} {k : Set β} (hk : IsCompact k) {q : α}
     (hΦ : ∀ x ∈ k, ContinuousAt (Function.uncurry Φ) (q, x)) :
@@ -74,10 +82,10 @@ theorem tendstoUniformlyOn_of_continuousAt {α β γ : Type*} [TopologicalSpace 
   filter_upwards [hq (mem_nhds_left _ hv), hΦ x hx (mem_nhds_left _ hv)] with z h₁ h₂
   exact hvu (SetRel.prodMk_mem_comp (hvsymm h₁) h₂)
 
-/-- **Uniform continuity at a graph over a compact set.** Let `x` be continuous on a compact set
-`K`, and let `f` be continuous at every point `(p, x p)` with `p ∈ K`. For every `ε > 0` there is
-`δ > 0` such that `f (p, y)` is within `ε` of `f (p, x p)` for every `p ∈ K` and every `y` within
-`δ` of `x p`. -/
+/-- *Uniform continuity at a graph over a compact set.* Let {lean}`x` be continuous on a compact set
+{lean}`K`, and let {lean}`f` be continuous at every point $`(p, x(p))` with $`p \in K`. For every
+$`\varepsilon > 0` there is $`\delta > 0` such that $`f(p, y)` is within {lean}`ε` of $`f(p, x(p))`
+for every $`p \in K` and every $`y` within $`\delta` of $`x(p)`. -/
 theorem exists_pos_forall_dist_lt {α β γ : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
     [PseudoMetricSpace γ] {K : Set α} (hK : IsCompact K) {x : α → β} (hx : ContinuousOn x K)
     {f : α × β → γ} (hf : ∀ p ∈ K, ContinuousAt f (p, x p)) {ε : ℝ} (hε : 0 < ε) :

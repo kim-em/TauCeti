@@ -8,32 +8,38 @@ module
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import TauCeti.Order.Category.BddDistLat
 public import TauCeti.Topology.Spectral.StoneDuality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of a filtered colimit of lattices
 
-The spectrum `TauCeti.LatticeSpectrum L` of a bounded distributive lattice is contravariantly
-functorial in `L`, by pulling prime filters back along bounded lattice homomorphisms
-(`TauCeti.LatticeSpectrum.topCatFunctor`, `TauCeti.LatticeSpectrum.spectralSpaceCatFunctor`).
-This file shows that it turns filtered colimits of lattices into limits of spaces.
+The spectrum {name}`TauCeti.LatticeSpectrum` $`L` of a bounded distributive lattice is
+contravariantly functorial in $`L`, by pulling prime filters back along bounded lattice
+homomorphisms ({name}`TauCeti.LatticeSpectrum.topCatFunctor`,
+{name}`TauCeti.LatticeSpectrum.spectralSpaceCatFunctor`). This file shows that it turns filtered
+colimits of lattices into limits of spaces.
 
-Let `c` be a cocone over a filtered diagram `F` of bounded distributive lattices whose underlying
+Let $`c` be a cocone over a filtered diagram $`F` of bounded distributive lattices whose underlying
 cocone of types is a colimit, so that every element of the cone point comes from some stage and
 two elements of a stage are identified in the cone point exactly when they are identified at a
 later stage. Then:
 
 * a prime filter of the cone point is determined by its pullbacks to the stages
-  (`TauCeti.LatticeSpectrum.ext_of_comap_eq`), since every element comes from some stage;
+  ({forward}`TauCeti.LatticeSpectrum.ext_of_comap_eq`), since every element comes from some stage;
 * a compatible family of prime filters of the stages glues to a prime filter of the cone point
-  (`TauCeti.LatticeSpectrum.glue`, `TauCeti.LatticeSpectrum.comap_glue`), since the cocone is a
-  colimit of bounded distributive lattices (`BddDistLat.isColimitOfIsColimitForget`);
+  ({forward}`TauCeti.LatticeSpectrum.glue`, {forward}`TauCeti.LatticeSpectrum.comap_glue`), since
+  the cocone is a colimit of bounded distributive lattices
+  ({name}`BddDistLat.isColimitOfIsColimitForget`);
 * every basic open subset of the spectrum of the cone point is the inverse image of a basic open
   subset of the spectrum of some stage, so the topology of the spectrum of the cone point is
   induced by its maps to the spectra of the stages.
 
 Hence the spectra of the stages, with the pullback maps, have the spectrum of the cone point as
-their limit, both as topological spaces (`TauCeti.LatticeSpectrum.isLimitTopCatFunctorMapCone`) and
-as spectral spaces (`TauCeti.LatticeSpectrum.isLimitSpectralSpaceCatFunctorMapCone`). This is the
+their limit, both as topological spaces
+({forward}`TauCeti.LatticeSpectrum.isLimitTopCatFunctorMapCone`) and as spectral spaces
+({forward}`TauCeti.LatticeSpectrum.isLimitSpectralSpaceCatFunctorMapCone`). This is the
 lattice-theoretic input for the fact that a spectral space defined through its lattice of
 quasi-compact open subsets commutes with filtered colimits of those lattices. In particular, it is
 the lattice-theoretic and topological half of Lemma 7.2.9 of Rodríguez Camargo's notes, which says
@@ -41,9 +47,9 @@ that the solid spectrum (Definition 7.2.7 there) commutes with filtered colimits
 
 ## References
 
-* M. Hochster, *Prime ideal structure in commutative rings*, Trans. Amer. Math. Soc. 142 (1969).
-* M. Dickmann, N. Schwartz, M. Tressl, *Spectral Spaces*, Cambridge University Press (2019).
-* J. E. Rodríguez Camargo, *Notes on Solid Geometry*, arXiv:2603.03012 (2026), Definition 7.2.7
+* M. Hochster, _Prime ideal structure in commutative rings_, Trans. Amer. Math. Soc. 142 (1969).
+* M. Dickmann, N. Schwartz, M. Tressl, _Spectral Spaces_, Cambridge University Press (2019).
+* J. E. Rodríguez Camargo, _Notes on Solid Geometry_, arXiv:2603.03012 (2026), Definition 7.2.7
   and Lemma 7.2.9.
 -/
 
@@ -74,7 +80,7 @@ variable [IsFilteredOrEmpty J] (p : ∀ j, LatticeSpectrum (F.obj j))
 
 include hp in
 /-- A compatible family of prime filters of the stages, as a cocone of bounded lattice
-homomorphisms to `Bool`, lifted to the universe of the diagram. -/
+homomorphisms to {name}`Bool`, lifted to the universe of the diagram. -/
 private def boolCocone : Cocone F where
   pt := BddDistLat.of (ULift.{u} Bool)
   ι :=
@@ -88,15 +94,16 @@ private def boolCocone : Cocone F where
         simp [h] }
 
 /-- The prime filter of the colimit of a filtered diagram of bounded distributive lattices glued
-from a compatible family `p` of prime filters of the stages: an element coming from the stage `j`
-lies in it exactly when it comes from an element of `p j` (`TauCeti.LatticeSpectrum.comap_glue`). -/
+from a compatible family {lean}`p` of prime filters of the stages: an element coming from the stage
+$`j` lies in it exactly when it comes from an element of {lean}`p` $`j`
+({forward}`TauCeti.LatticeSpectrum.comap_glue`). -/
 noncomputable def glue : LatticeSpectrum c.pt where
   toHom := (ULift.orderIso : ULift.{u} Bool ≃o Bool).toBoundedLatticeHom.comp
     ((BddDistLat.isColimitOfIsColimitForget hc).desc (boolCocone p hp)).hom
 
-/-- The glued prime filter takes the value of `p j` on the elements coming from the stage `j`.
-The codomain of `c.ι.app j` is written as `c.pt`, the simp normal form of
-`(Functor.const J).obj c.pt`. -/
+/-- The glued prime filter takes the value of {lean}`p j` on the elements coming from the stage
+{lean}`j`. The codomain of {lean}`c.ι.app j` is written as {lean}`c.pt`, the simp normal form of
+{lean}`(Functor.const J).obj c.pt`. -/
 @[simp]
 theorem toHom_glue_ι_app {j : J} (a : F.obj j) :
     (glue hc p hp).toHom (ConcreteCategory.hom (X := F.obj j) (Y := c.pt) (c.ι.app j) a) =
@@ -116,8 +123,8 @@ theorem comap_glue (j : J) :
   ext a
   rw [toHom_comap, BoundedLatticeHom.comp_apply, toHom_glue_ι_app]
 
-/-- An element coming from the stage `j` lies in the glued prime filter exactly when it comes from
-an element of the prime filter at the stage `j`. -/
+/-- An element coming from the stage {lean}`j` lies in the glued prime filter exactly when it comes
+from an element of the prime filter at the stage {lean}`j`. -/
 theorem glue_mem_basicOpen_iff {j : J} {a : F.obj j} :
     glue hc p hp ∈ basicOpen (c.ι.app j a) ↔ p j ∈ basicOpen a := by
   rw [mem_basicOpen, mem_basicOpen, toHom_glue_ι_app]
@@ -131,14 +138,14 @@ private noncomputable abbrev glueMap {X : Type*} (π : ∀ j, X → LatticeSpect
     X → LatticeSpectrum c.pt :=
   fun x ↦ glue hc (fun j ↦ π j x) (fun _ _ f ↦ hπ f x)
 
-/-- The map glued from `π` has leg `π j` at the stage `j`. -/
+/-- The map glued from {lean}`π` has leg {lean}`π j` at the stage {lean}`j`. -/
 private lemma comap_glueMap {X : Type*} (π : ∀ j, X → LatticeSpectrum (F.obj j))
     (hπ : ∀ ⦃i j : J⦄ (f : i ⟶ j) (x : X), comap (F.map f).hom (π j x) = π i x) (j : J) (x : X) :
     comap (c.ι.app j).hom (glueMap hc π hπ x) = π j x :=
   comap_glue hc _ _ j
 
-/-- A map into the spectrum of the colimit whose leg at every stage `j` is `π j` is the map glued
-from `π`. -/
+/-- A map into the spectrum of the colimit whose leg at every stage $`j` is $`\pi j` is the map
+glued from {lean}`π`. -/
 private lemma glueMap_unique {X : Type*} (π : ∀ j, X → LatticeSpectrum (F.obj j))
     (hπ : ∀ ⦃i j : J⦄ (f : i ⟶ j) (x : X), comap (F.map f).hom (π j x) = π i x)
     {m : X → LatticeSpectrum c.pt} (hm : ∀ j x, comap (c.ι.app j).hom (m x) = π j x) :

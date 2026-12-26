@@ -6,39 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.TietzeExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Retractions from a cut-open presentation
 
 This file formalizes the Tietze-extension and quotient-descent part of the construction of a
-retraction of a surface onto its boundary circle. The surface is cut open along a proper arc;
-the resulting space `Y` carries a quotient map `q : Y → X` gluing the two banks of the cut, and
-its boundary `B` contains both banks and the cut-open original boundary.
+retraction of a surface onto its boundary circle. The surface is cut open along a proper arc; the
+resulting space $`Y` carries a quotient map $`q : Y \to X` gluing the two banks of the cut, and its
+boundary {forward (full := TauCeti.CutOpenData.B)}`B` contains both banks and the cut-open original
+boundary.
 
-`TauCeti.CutOpenData X Y Z` collects the data of such a cut-open presentation with coordinate
-space `Z`: a distinguished subset `boundary` of `X` (the intended original boundary), maps
-`theta : C(B, Z)` and `gamma : C(Z, boundary)` recording the cut-open boundary coordinate and its
-parametrization of the boundary, and the conditions that `q` is a quotient map, is injective off
-`B`, no fibre meets both `B` and its complement, every point of `boundary` is hit by the boundary
-part of `B`, the boundary parametrization agrees with `q` over `boundary`, and it is constant on
-fibres of `q` inside `B`.
+{forward}`TauCeti.CutOpenData` $`X`, $`Y`, $`Z` collects the data of such a cut-open presentation
+with coordinate space $`Z`: a distinguished subset
+{forward (full := TauCeti.CutOpenData.boundary)}`boundary` of $`X` (the intended original boundary),
+maps {forward (full := TauCeti.CutOpenData.theta)}`theta` $`: C(B, Z)` and
+{forward (full := TauCeti.CutOpenData.gamma)}`gamma` $`: C(Z, \operatorname{boundary})` recording
+the cut-open boundary coordinate and its parametrization of the boundary, and the conditions that
+{forward (full := TauCeti.CutOpenData.q)}`q` is a quotient map, is injective off
+{forward (full := TauCeti.CutOpenData.B)}`B`, no fibre meets both
+{forward (full := TauCeti.CutOpenData.B)}`B` and its complement, every point of
+{forward (full := TauCeti.CutOpenData.boundary)}`boundary` is hit by the boundary part of
+{forward (full := TauCeti.CutOpenData.B)}`B`, the boundary parametrization agrees with
+{forward (full := TauCeti.CutOpenData.q)}`q` over
+{forward (full := TauCeti.CutOpenData.boundary)}`boundary`, and it is constant on fibres of
+{forward (full := TauCeti.CutOpenData.q)}`q` inside {forward (full := TauCeti.CutOpenData.B)}`B`.
 
-If `Y` is normal and `Z` is a Tietze extension space, Tietze extension of `theta` along the
-closed set `B` and descent along the quotient `q` produce a continuous retraction of `X` onto
-`boundary`.
+If $`Y` is normal and $`Z` is a Tietze extension space, Tietze extension of
+{forward (full := TauCeti.CutOpenData.theta)}`theta` along the closed set
+{forward (full := TauCeti.CutOpenData.B)}`B` and descent along the quotient
+{forward (full := TauCeti.CutOpenData.q)}`q` produce a continuous retraction of $`X` onto
+{forward (full := TauCeti.CutOpenData.boundary)}`boundary`.
 
-The target `boundary` is an arbitrary distinguished subset; closedness is not assumed by the
-interface or the theorem and is supplied only in the intended Hausdorff-surface application.
+The target {forward (full := TauCeti.CutOpenData.boundary)}`boundary` is an arbitrary distinguished
+subset; closedness is not assumed by the interface or the theorem and is supplied only in the
+intended Hausdorff-surface application.
 
 ## Main results
 
-* `TauCeti.CutOpenData.exists_retraction`: for a normal cut space `Y` and a Tietze extension space
-  `Z`, a cut-open presentation gives a continuous retraction of `X` onto `boundary`, fixing
-  `boundary` pointwise.
+* {forward}`TauCeti.CutOpenData.exists_retraction`: for a normal cut space $`Y` and a Tietze
+  extension space $`Z`, a cut-open presentation gives a continuous retraction of $`X` onto
+  {forward (full := TauCeti.CutOpenData.boundary)}`boundary`, fixing
+  {forward (full := TauCeti.CutOpenData.boundary)}`boundary` pointwise.
 
 ## References
 
-* C. Anghel and R. Stan, *Uniformization of Riemann surfaces revisited*,
+* C. Anghel and R. Stan, _Uniformization of Riemann surfaces revisited_,
   arXiv:2008.12189v2, §6 (Theorem 12). Their exhaustion proof cuts the surface along a proper
   ray and uses a Tietze extension on the cut-open surface to construct a retraction onto a
   compact core; this file formalizes the Tietze-extension and quotient-descent part of that
@@ -55,22 +70,30 @@ universe u v w
 
 namespace TauCeti
 
-/-- A cut-open presentation of a space `X` along a distinguished subset `boundary`, with cut
-space `Y` and coordinate space `Z`.
+/-- A cut-open presentation of a space {lean}`X` along a distinguished subset
+{forward (full := TauCeti.CutOpenData.boundary)}`boundary`, with cut space {lean}`Y` and coordinate
+space {lean}`Z`.
 
-`Y` is intended to be the result of cutting `X` along a proper arc, `q : Y → X` the quotient
-map gluing the two banks of the cut, `B` the boundary of `Y` (the two banks together with the
-cut-open original boundary), and `boundary` the original boundary. The map `theta : B → Z`
-records the cut-open boundary coordinate, and `gamma : Z → boundary` parametrizes the boundary.
-The coordinate space is arbitrary here; the theorem only needs it to be a Tietze extension
-space.
+{lean}`Y` is intended to be the result of cutting {lean}`X` along a proper arc, $`q : Y \to X` the
+quotient map gluing the two banks of the cut, {forward (full := TauCeti.CutOpenData.B)}`B` the
+boundary of {lean}`Y` (the two banks together with the cut-open original boundary), and
+{forward (full := TauCeti.CutOpenData.boundary)}`boundary` the original boundary. The map
+{forward (full := TauCeti.CutOpenData.theta)}`theta` $`: B \to Z` records the cut-open boundary
+coordinate, and {forward (full := TauCeti.CutOpenData.gamma)}`gamma`
+$`: Z \to \operatorname{boundary}` parametrizes the boundary. The coordinate space is arbitrary
+here; the theorem only needs it to be a Tietze extension space.
 
-The conditions on `B` say that no fibre of `q` meets both `B` and its complement, and that `q`
-is injective off `B`. Thus every fibre with at least two points is contained in `B` and is
-identified by the boundary map. The compatibility conditions say that the boundary map agrees
-with `q` over `boundary` and that it is constant on fibres of `q` inside `B`.
+The conditions on {forward (full := TauCeti.CutOpenData.B)}`B` say that no fibre of
+{forward (full := TauCeti.CutOpenData.q)}`q` meets both {forward (full := TauCeti.CutOpenData.B)}`B`
+and its complement, and that {forward (full := TauCeti.CutOpenData.q)}`q` is injective off
+{forward (full := TauCeti.CutOpenData.B)}`B`. Thus every fibre with at least two points is contained
+in {forward (full := TauCeti.CutOpenData.B)}`B` and is identified by the boundary map. The
+compatibility conditions say that the boundary map agrees with
+{forward (full := TauCeti.CutOpenData.q)}`q` over
+{forward (full := TauCeti.CutOpenData.boundary)}`boundary` and that it is constant on fibres of
+{forward (full := TauCeti.CutOpenData.q)}`q` inside {forward (full := TauCeti.CutOpenData.B)}`B`.
 
-This is the interface consumed by `TauCeti.CutOpenData.exists_retraction`; constructing the
+This is the interface consumed by {forward}`TauCeti.CutOpenData.exists_retraction`; constructing the
 cut space and the quotient map from a proper embedded arc is a separate topological task. -/
 structure CutOpenData (X : Type u) (Y : Type v) (Z : Type w)
     [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] where
@@ -84,7 +107,8 @@ structure CutOpenData (X : Type u) (Y : Type v) (Z : Type w)
   isClosed_B : IsClosed B
   /-- The original boundary, the target of the retraction. -/
   boundary : Set X
-  /-- Every point in `q '' B` has all of its preimages in `B`. -/
+  /-- Every point in $`q '' B` has all of its preimages in
+  {name (full := TauCeti.CutOpenData.B)}`B`. -/
   preimage_image_B_subset : (q : Y → X) ⁻¹' ((q : Y → X) '' B) ⊆ B
   /-- The gluing map is injective away from the boundary of the cut space. -/
   injOn_compl_B : Set.InjOn (q : Y → X) Bᶜ
@@ -97,7 +121,8 @@ structure CutOpenData (X : Type u) (Y : Type v) (Z : Type w)
   /-- Over the original boundary, the boundary parameter agrees with the gluing map. -/
   compatible_boundary : ∀ b : B, (q : Y → X) b ∈ boundary →
     (gamma (theta b) : X) = (q : Y → X) b
-  /-- The parametrized boundary map is constant on the fibres of the gluing map inside `B`. -/
+  /-- The parametrized boundary map is constant on the fibres of the gluing map inside
+  {name (full := TauCeti.CutOpenData.B)}`B`. -/
   factorsThrough_q :
     Function.FactorsThrough (fun b : B => gamma (theta b)) (fun b : B => (q : Y → X) b)
 
@@ -143,8 +168,8 @@ private theorem factorsThrough_extension (P : CutOpenData X Y Z)
     have hEq : y₁ = y₂ := P.injOn_compl_B (by simpa using hB₁) (by simpa using hB₂) hq
     rw [hEq]
 
-/-- **A cut-open presentation with a normal cut space and a Tietze extension coordinate space
-retracts onto the original boundary.** Tietze extension of the boundary coordinate along the
+/-- *A cut-open presentation with a normal cut space and a Tietze extension coordinate space
+retracts onto the original boundary.* Tietze extension of the boundary coordinate along the
 closed boundary of the cut space, composed with the boundary parametrization, is constant on the
 fibres of the gluing quotient and therefore descends to a continuous retraction of the original
 space onto its boundary, fixing the boundary pointwise. -/

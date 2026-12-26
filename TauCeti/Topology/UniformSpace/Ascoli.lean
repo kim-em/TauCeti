@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.UniformSpace.Ascoli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise convergence and total boundedness for equicontinuous families
 
-Mathlib's `EquicontinuousOn.tendsto_uniformOnFun_iff_pi'` identifies, for families equicontinuous
-on compact sets, uniform convergence on those sets with pointwise convergence on their union.
-`EquicontinuousOn.tendstoUniformlyOn_of_tendsto` states the direction used in practice for a
-single compact set, in terms of `TendstoUniformlyOn`. Combined with
-`LipschitzWith.uniformEquicontinuous`, it shows that equi-Lipschitz functions converging pointwise
-converge uniformly on compact sets.
+Mathlib's {name}`EquicontinuousOn.tendsto_uniformOnFun_iff_pi'` identifies, for families
+equicontinuous on compact sets, uniform convergence on those sets with pointwise convergence on
+their union. {forward}`EquicontinuousOn.tendstoUniformlyOn_of_tendsto` states the direction used in
+practice for a single compact set, in terms of {name}`TendstoUniformlyOn`. Combined with
+{name (scope := "Mathlib.Topology.MetricSpace.UniformConvergence")}`LipschitzWith.uniformEquicontinuous`,
+it shows that equi-Lipschitz functions converging pointwise converge uniformly on compact sets.
 
-`EquicontinuousWithinAt.totallyBounded_range_eval` spreads total boundedness of the values of a
-family from a set of points `D` to any point of the closure of `D` at which the family is
-equicontinuous within `D`. It is the pointwise step of the Arzelà–Ascoli theorem with a dense set
+{forward}`EquicontinuousWithinAt.totallyBounded_range_eval` spreads total boundedness of the values
+of a family from a set of points $`D` to any point of the closure of $`D` at which the family is
+equicontinuous within $`D`. It is the pointwise step of the Arzelà–Ascoli theorem with a dense set
 of points.
 -/
 
@@ -29,8 +32,8 @@ open Filter Set Topology
 
 namespace EquicontinuousOn
 
-/-- A family equicontinuous on a compact set `K` and converging pointwise on `K` converges
-uniformly on `K`. -/
+/-- A family equicontinuous on a compact set {lean}`K` and converging pointwise on {lean}`K`
+converges uniformly on {lean}`K`. -/
 theorem tendstoUniformlyOn_of_tendsto {ι X α : Type*}
     [TopologicalSpace X] [UniformSpace α] {F : ι → X → α} {K : Set X}
     (hF : EquicontinuousOn F K) (hK : IsCompact K) {L : Filter ι} {f : X → α}
@@ -45,8 +48,8 @@ end EquicontinuousOn
 
 namespace EquicontinuousWithinAt
 
-/-- Equicontinuity within `D` at a point `x` of the closure of `D` spreads total boundedness of
-the values from the points of `D` to `x`. -/
+/-- Equicontinuity within {lean}`D` at a point {lean}`x` of the closure of {lean}`D` spreads total
+boundedness of the values from the points of {lean}`D` to {lean}`x`. -/
 theorem totallyBounded_range_eval {ι X Y : Type*}
     [TopologicalSpace X] [UniformSpace Y] {F : ι → X → Y} {D : Set X} {x : X}
     (hF : EquicontinuousWithinAt F D x) (hx : x ∈ closure D)

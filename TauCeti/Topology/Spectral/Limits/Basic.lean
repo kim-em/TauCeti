@@ -9,6 +9,8 @@ public import TauCeti.Topology.Spectral.PatchCriterion
 public import TauCeti.Topology.Spectral.ProConstructible
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 
+set_option doc.verso true
+
 /-!
 # Limits of spectral spaces
 
@@ -19,14 +21,14 @@ diagram of spectral spaces with spectral transition maps is spectral as well. It
 projections are spectral. These results apply to arbitrary small diagrams, including cofiltered
 inverse systems and the empty diagram.
 
-The product proof uses `TauCeti.spectralSpace_of_isClopen_generateFrom`: finite cylinders of
+The product proof uses {name}`TauCeti.spectralSpace_of_isClopen_generateFrom`: finite cylinders of
 compact opens are clopen for the compact product of the constructible topologies. Compatibility
 is expressed by agreement on compact opens, avoiding any Hausdorff assumption on the original
-spaces. The limit is Mathlib's `TopCat.limitCone`, with its ordinary subspace topology.
+spaces. The limit is Mathlib's {name}`TopCat.limitCone`, with its ordinary subspace topology.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, §2, Lemma 2.11 (spectral inverse limits).
+* P. Scholze, _Étale cohomology of diamonds_, §2, Lemma 2.11 (spectral inverse limits).
 -/
 
 public section
@@ -73,7 +75,7 @@ instance spectralSpace_prod {X Y : Type*} [tX : TopologicalSpace X] [tY : Topolo
     (hUc.isClopen_constructibleTopology_of_isOpen hUo)
     (hVc.isClopen_constructibleTopology_of_isOpen hVo)
 
-/-- The product `U ×ˢ V` of two spectral subspaces is spectral. -/
+/-- The product {lean}`U ×ˢ V` of two spectral subspaces is spectral. -/
 theorem spectralSpace_set_prod {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {U : Set X} {V : Set Y} [SpectralSpace U] [SpectralSpace V] :
     SpectralSpace (U ×ˢ V : Set (X × Y)) := by

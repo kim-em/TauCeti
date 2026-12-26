@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Sets.Closeds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Membership in the complement of a closed set
 
-A point lies in the open complement `TopologicalSpace.Closeds.compl s` of a closed set `s` exactly
-when it does not lie in `s` (`TopologicalSpace.Closeds.mem_compl`), and taking complements reverses
-inclusion (`TopologicalSpace.Closeds.compl_anti`).
+A point lies in the open complement {name}`TopologicalSpace.Closeds.compl` $`s` of a closed set $`s`
+exactly when it does not lie in $`s` ({forward}`TopologicalSpace.Closeds.mem_compl`), and taking
+complements reverses inclusion ({forward}`TopologicalSpace.Closeds.compl_anti`).
 -/
 
 public section

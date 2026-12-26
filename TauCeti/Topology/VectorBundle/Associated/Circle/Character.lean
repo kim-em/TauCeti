@@ -9,90 +9,105 @@ public import TauCeti.Topology.VectorBundle.Associated.Circle.FirstChernClass
 public import TauCeti.Topology.VectorBundle.Associated.Extension
 import TauCeti.Topology.VectorBundle.Associated.Pullback
 import TauCeti.Topology.VectorBundle.Orientation.Complex.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern classes of the lines of characters
 
-Let `P → B` be a principal `G`-bundle for a topological group `G`, and let `χ : G → U(1)` be a
-continuous character. The group `G` acts on `ℂ` through `χ`, by `g • w = χ(g) w`; this is the
-model `TauCeti.CharacterLine χ`, and the associated bundle
+Let $`P \to B` be a principal $`G`-bundle for a topological group $`G`, and let $`\chi : G \to U(1)`
+be a continuous character. The group $`G` acts on $`\mathbb{C}` through $`\chi`, by
+$`g \cdot w = \chi(g) w`; this is the model {forward}`TauCeti.CharacterLine` of χ, and the
+associated bundle
 
-`P ×_χ ℂ = AssociatedBundle G P (CharacterLine χ)`
+$`P \times_\chi \mathbb{C}` = {forward_lean (ns := TauCeti)}`AssociatedBundle G P (CharacterLine χ)`
 
-is a complex line bundle over `B`. Its first Chern class is
-`TauCeti.PrincipalBundle.characterFirstChernClass P χ ∈ H²(B; ℤ)`. For instance, when `G` is a torus
-and `P` is a finite stage `ETₙ → BTₙ` of the universal torus bundle, `P ×_χ ℂ` is the line over
-`BTₙ` given by `χ`, the Borel construction of the weight line `ℂ_χ` over a point. Whether its
-Euler class is `+` or `-` the corresponding sum of coordinate classes depends on the convention
-for the action of the torus on `ETₙ`; nothing in this file depends on that convention. For the
-finite models `(S²ⁿ⁺¹)^ι → (CPⁿ)^ι` of Tau Ceti these classes are computed in
-`TauCeti.Topology.ComplexProjectiveSpace.Hopf.Torus.Character`.
+is a complex line bundle over $`B`. Its first Chern class is the element
+{forward}`TauCeti.PrincipalBundle.characterFirstChernClass` of $`P` and $`\chi` in
+$`H^2(B; \mathbb{Z})`. For instance, when $`G` is a
+torus and $`P` is a finite stage $`ET_n \to BT_n` of the universal torus bundle,
+$`P \times_\chi \mathbb{C}` is the line over $`BT_n` given by $`\chi`, the Borel construction of the
+weight line $`\mathbb{C}_{\chi}` over a point. Whether its Euler class is $`+` or $`-` the
+corresponding sum of coordinate classes depends on the convention for the action of the torus on
+$`ET_n`; nothing in this file depends on that convention. For the finite models
+$`(S^{2n+1})^\iota \to (\mathrm{CP}^n)^\iota` of Tau Ceti these classes are computed in
+{module -checked}`TauCeti.Topology.ComplexProjectiveSpace.Hopf.Torus.Character`.
 
 This file shows that the first Chern class of the line of a character is additive in the
 character:
 
-`c₁(P ×_{χ ψ} ℂ) = c₁(P ×_χ ℂ) + c₁(P ×_ψ ℂ)`
+$`c_1(P \times_{\chi \psi} \mathbb{C}) = c_1(P \times_\chi \mathbb{C}) + c_1(P \times_\psi \mathbb{C})`
 
-(`TauCeti.PrincipalBundle.characterFirstChernClass_mul`). So `χ ↦ c₁(P ×_χ ℂ)` is a homomorphism
-from the character group `G →ₜ* U(1)`, written additively, to `H²(B; ℤ)`
-(`TauCeti.PrincipalBundle.characterFirstChernClassHom`). In particular the trivial character has
-a line of first Chern class zero, the inverse character has the negative class, and the `k`-th
-power of a character has `k` times its class
-(`TauCeti.PrincipalBundle.characterFirstChernClass_zpow`).
+({forward}`TauCeti.PrincipalBundle.characterFirstChernClass_mul`). So
+$`\chi \mapsto c_1(P \times_\chi \mathbb{C})` is a homomorphism from the character group of
+continuous homomorphisms from $`G` to $`U(1)`, written additively, to $`H^2(B; \mathbb{Z})`
+({forward}`TauCeti.PrincipalBundle.characterFirstChernClassHom`). In particular the trivial
+character has a line of first Chern class zero, the inverse character has the negative class, and
+the $`k`-th power of a character has $`k` times its class
+({forward}`TauCeti.PrincipalBundle.characterFirstChernClass_zpow`).
 
-**The proof.** The line `P ×_χ ℂ` is the line `(P ×_χ U(1)) ×_{U(1)} ℂ` of the principal
-`U(1)`-bundle obtained by extending the structure group along `χ`
-(`TauCeti.PrincipalBundle.characterFirstChernClass_eq_extend`). The extension `P ×_{χ ψ} U(1)` is
-the tensor product `(P ×_χ U(1)) ⊗ (P ×_ψ U(1))`
-(`TauCeti.PrincipalBundle.Extend.mulPrincipalEquivTensor`). The first
-Chern class of a tensor product of circle bundles is the sum of their classes
-(`TauCeti.PrincipalBundle.lineFirstChernClass_tensor`). Equivalent principal `U(1)`-bundles have
-isomorphic lines, hence equal first Chern classes
-(`TauCeti.PrincipalBundle.Equiv.lineFirstChernClass_eq`).
+*The proof.* The line $`P \times_\chi \mathbb{C}` is the line
+$`(P \times_\chi U(1)) \times_{U(1)} \mathbb{C}` of the principal $`U(1)`-bundle obtained by
+extending the structure group along $`\chi`
+({forward}`TauCeti.PrincipalBundle.characterFirstChernClass_eq_extend`). The extension
+$`P \times_{\chi \psi} U(1)` is the tensor product
+$`(P \times_\chi U(1)) \otimes (P \times_\psi U(1))`
+({name}`TauCeti.PrincipalBundle.Extend.mulPrincipalEquivTensor`). The first Chern class of a tensor
+product of circle bundles is the sum of their classes
+({name}`TauCeti.PrincipalBundle.lineFirstChernClass_tensor`). Equivalent principal $`U(1)`-bundles
+have isomorphic lines, hence equal first Chern classes
+({name}`TauCeti.PrincipalBundle.Equiv.lineFirstChernClass_eq`).
 
-For a principal `U(1)`-bundle `P`, the identity character gives back the line of `P`
-(`TauCeti.PrincipalBundle.characterFirstChernClass_id`), so the line of weight `k`, the character
-`z ↦ zᵏ`, has first Chern class `k c₁(P ×_{U(1)} ℂ)`
-(`TauCeti.PrincipalBundle.characterFirstChernClass_id_zpow`).
+For a principal $`U(1)`-bundle $`P`, the identity character gives back the line of $`P`
+({forward}`TauCeti.PrincipalBundle.characterFirstChernClass_id`), so the line of weight $`k`, the
+character $`z \mapsto z^k`, has first Chern class $`k \, c_1(P \times_{U(1)} \mathbb{C})`
+({forward}`TauCeti.PrincipalBundle.characterFirstChernClass_id_zpow`).
 
-**Naturality.** The class of the line of a character is natural under pullback,
-`c₁(f^* P ×_χ ℂ) = f^* c₁(P ×_χ ℂ)` (`TauCeti.PrincipalBundle.characterFirstChernClass_pullback`).
-A continuous fibrewise map `φ : P → Q` to a principal `H`-bundle over the same base with
-`φ (p · g) = φ p · ρ g`, for a continuous homomorphism `ρ : G → H`, identifies `P ×_ρ H` with `Q`.
-So the line of `ψ ∘ ρ` on `P` and the line of `ψ` on `Q` have the same class
-(`TauCeti.PrincipalBundle.characterFirstChernClass_comp_of_equivariant`). When `Q` is a principal
-`U(1)`-bundle, the line of `ρ` on `P` has the class of the line `Q ×_{U(1)} ℂ`
-(`TauCeti.PrincipalBundle.characterFirstChernClass_eq_of_equivariant`).
+*Naturality.* The class of the line of a character is natural under pullback,
+$`c_1(f^* P \times_\chi \mathbb{C}) = f^* c_1(P \times_\chi \mathbb{C})`
+({forward}`TauCeti.PrincipalBundle.characterFirstChernClass_pullback`). A continuous fibrewise map
+$`\varphi : P \to Q` to a principal $`H`-bundle over the same base with
+$`\varphi (p \cdot g) = \varphi p \cdot \rho g`, for a continuous homomorphism $`\rho : G \to H`,
+identifies $`P \times_\rho H` with $`Q`. So the line of $`\psi \circ \rho` on $`P` and the line of
+$`\psi` on $`Q` have the same class
+({forward}`TauCeti.PrincipalBundle.characterFirstChernClass_comp_of_equivariant`). When $`Q` is a
+principal $`U(1)`-bundle, the line of $`\rho` on $`P` has the class of the line
+$`Q \times_{U(1)} \mathbb{C}`
+({forward}`TauCeti.PrincipalBundle.characterFirstChernClass_eq_of_equivariant`).
 
 ## Main definitions
 
-* `TauCeti.CharacterLine χ`: the line `ℂ` on which `G` acts through the character `χ`.
-* `TauCeti.PrincipalBundle.characterFirstChernClass P χ`: the first Chern class of `P ×_χ ℂ`.
-* `TauCeti.PrincipalBundle.characterFirstChernClassHom P`: the homomorphism
-  `χ ↦ c₁(P ×_χ ℂ)` from the additive character group.
+* {forward}`TauCeti.CharacterLine` of χ: the line $`\mathbb{C}` on which $`G` acts through the
+  character $`\chi`.
+* {forward}`TauCeti.PrincipalBundle.characterFirstChernClass` applied to P and χ: the first Chern
+  class of $`P \times_\chi \mathbb{C}`.
+* {forward}`TauCeti.PrincipalBundle.characterFirstChernClassHom` applied to P: the homomorphism
+  $`\chi \mapsto c_1(P \times_\chi \mathbb{C})` from the additive character group.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.characterFirstChernClass_eq_extend`: the line of `χ` is the line of the
-  extension of `P` along `χ`.
-* `TauCeti.PrincipalBundle.characterFirstChernClass_mul`: `c₁` is additive in the character.
-* `TauCeti.PrincipalBundle.characterFirstChernClass_zpow`: the line of `χ ^ k` has first Chern
-  class `k c₁(P ×_χ ℂ)`.
-* `TauCeti.PrincipalBundle.characterFirstChernClass_prod`: the product of finitely many characters
-  has the line of the sum of their classes.
-* `TauCeti.PrincipalBundle.characterFirstChernClass_id_zpow`: the line of weight `k` of a principal
-  `U(1)`-bundle has `k` times the first Chern class of its line.
-* `TauCeti.PrincipalBundle.characterFirstChernClass_pullback`: the class of the line of a character
-  is natural under pullback.
-* `TauCeti.PrincipalBundle.characterFirstChernClass_comp_of_equivariant`,
-  `TauCeti.PrincipalBundle.characterFirstChernClass_eq_of_equivariant`: lines of characters along
-  equivariant maps of principal bundles.
+* {forward}`TauCeti.PrincipalBundle.characterFirstChernClass_eq_extend`: the line of $`\chi` is the
+  line of the extension of $`P` along $`\chi`.
+* {forward}`TauCeti.PrincipalBundle.characterFirstChernClass_mul`: $`c_1` is additive in the
+  character.
+* {forward}`TauCeti.PrincipalBundle.characterFirstChernClass_zpow`: the line of $`\chi^k` has first
+  Chern class $`k \, c_1(P \times_\chi \mathbb{C})`.
+* {forward}`TauCeti.PrincipalBundle.characterFirstChernClass_prod`: the product of finitely many
+  characters has the line of the sum of their classes.
+* {forward}`TauCeti.PrincipalBundle.characterFirstChernClass_id_zpow`: the line of weight $`k` of a
+  principal $`U(1)`-bundle has $`k` times the first Chern class of its line.
+* {forward}`TauCeti.PrincipalBundle.characterFirstChernClass_pullback`: the class of the line of a
+  character is natural under pullback.
+* {forward}`TauCeti.PrincipalBundle.characterFirstChernClass_comp_of_equivariant`,
+  {forward}`TauCeti.PrincipalBundle.characterFirstChernClass_eq_of_equivariant`: lines of characters
+  along equivariant maps of principal bundles.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
   Chapter 17, §3 (the first Chern class of line bundles and tensor products).
-* M. F. Atiyah and R. Bott, *The moment map and equivariant cohomology*, Topology 23 (1984), 1–28,
+* M. F. Atiyah and R. Bott, _The moment map and equivariant cohomology_, Topology 23 (1984), 1–28,
   §2 (equivariant Euler classes of weight lines).
 -/
 
@@ -106,9 +121,9 @@ namespace TauCeti
 
 variable {G : Type} [Group G] [TopologicalSpace G]
 
-/-- The **line of a character**: the complex line `ℂ`, on which a topological group `G` acts
-through a continuous character `χ : G →ₜ* U(1)`, by `g • w = χ(g) w`
-(`TauCeti.CharacterLine.toComplex_smul`). -/
+/-- The *line of a character*: the complex line $`\mathbb{C}`, on which a topological group
+{lean}`G` acts through a continuous character $`\chi : G \to U(1)`, by $`g \cdot w = \chi(g) w`
+({forward}`TauCeti.CharacterLine.toComplex_smul`). -/
 def CharacterLine (_χ : G →ₜ* Circle) : Type := ℂ
 
 namespace CharacterLine
@@ -130,12 +145,12 @@ instance instIsScalarTower : IsScalarTower ℝ ℂ (CharacterLine χ) :=
 instance instFiniteDimensional : FiniteDimensional ℂ (CharacterLine χ) :=
   inferInstanceAs (FiniteDimensional ℂ ℂ)
 
-/-- `G` acts on the line of `χ` through `χ`. -/
+/-- {lean}`G` acts on the line of {lean}`χ` through {lean}`χ`. -/
 instance instDistribMulAction : DistribMulAction G (CharacterLine χ) :=
   DistribMulAction.compHom (CharacterLine χ) (Circle.coeHom.comp (χ : G →* Circle))
 
 variable {χ} in
-/-- `g` acts on the line of `χ` as the scalar `χ g`. -/
+/-- {lean}`g` acts on the line of {lean}`χ` as the scalar {lean}`χ g`. -/
 theorem smul_def (g : G) (w : CharacterLine χ) : g • w = (χ g : ℂ) • w :=
   (rfl)
 
@@ -148,11 +163,11 @@ instance instContinuousSMul : ContinuousSMul G (CharacterLine χ) where
     exact (continuous_subtypeVal.comp ((map_continuous χ).comp continuous_fst)).smul
       continuous_snd
 
-/-- The line of `χ` as `ℂ`. -/
+/-- The line of {lean}`χ` as $`\mathbb{C}`. -/
 def toComplex : CharacterLine χ ≃L[ℂ] ℂ := ContinuousLinearEquiv.refl ℂ ℂ
 
 variable {χ} in
-/-- `g` acts on the line of `χ` by multiplication by `χ g`. -/
+/-- {lean}`g` acts on the line of {lean}`χ` by multiplication by {lean}`χ g`. -/
 @[simp]
 theorem toComplex_smul (g : G) (w : CharacterLine χ) :
     toComplex χ (g • w) = χ g • toComplex χ w := by
@@ -171,9 +186,10 @@ variable {B : Type} [TopologicalSpace B]
 variable (P : B → Type) [TopologicalSpace (TotalSpace G P)] [∀ b, TopologicalSpace (P b)]
   [FiberBundle G P] [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P]
 
-/-- The **first Chern class of the line of a character**: for a principal `G`-bundle `P → B` and a
-continuous character `χ : G →ₜ* U(1)`, the class `c₁(P ×_χ ℂ) ∈ H²(B; ℤ)` of the complex line
-bundle associated to `P` by the action of `G` on `ℂ` through `χ`. -/
+/-- The *first Chern class of the line of a character*: for a principal {lean}`G`-bundle $`P \to B`
+and a continuous character $`\chi : G \to U(1)`, the class
+$`c_1(P \times_\chi \mathbb{C}) \in H^2(B; \mathbb{Z})` of the complex line bundle associated to
+{lean}`P` by the action of {lean}`G` on $`\mathbb{C}` through {lean}`χ`. -/
 def characterFirstChernClass (χ : G →ₜ* Circle) :
     (TopCat.of B).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) 2 :=
@@ -187,9 +203,9 @@ theorem characterFirstChernClass_def (χ : G →ₜ* Circle) :
         (CharacterLine.finrank_eq_one χ) :=
   (rfl)
 
-/-- **The line of a character is the line of the extension along it**: `P ×_χ ℂ` is isomorphic to
-the line `(P ×_χ U(1)) ×_{U(1)} ℂ`, by `[p, w] ↦ [[p, 1], w]`, so the two have the same first
-Chern class. -/
+/-- *The line of a character is the line of the extension along it*: $`P \times_\chi \mathbb{C}` is
+isomorphic to the line $`(P \times_\chi U(1)) \times_{U(1)} \mathbb{C}`, by
+$`[p, w] \mapsto [[p, 1], w]`, so the two have the same first Chern class. -/
 theorem characterFirstChernClass_eq_extend (χ : G →ₜ* Circle) :
     characterFirstChernClass P χ =
       lineFirstChernClass ℂ
@@ -200,8 +216,9 @@ theorem characterFirstChernClass_eq_extend (χ : G →ₜ* Circle) :
     (Extend.continuous_associatedEquivOfEquivariant (P := P) (χ : G →* Circle) (map_continuous χ)
       (CharacterLine.toComplex χ) CharacterLine.toComplex_smul)
 
-/-- **The first Chern class of the line of a character is additive in the character**:
-`c₁(P ×_{χ ψ} ℂ) = c₁(P ×_χ ℂ) + c₁(P ×_ψ ℂ)`. -/
+/-- *The first Chern class of the line of a character is additive in the character*:
+$`c_1(P \times_{\chi \psi} \mathbb{C}) = c_1(P \times_\chi \mathbb{C}) + c_1(P \times_\psi \mathbb{C})`.
+-/
 @[simp]
 theorem characterFirstChernClass_mul (χ ψ : G →ₜ* Circle) :
     characterFirstChernClass P (χ * ψ) =
@@ -210,16 +227,16 @@ theorem characterFirstChernClass_mul (χ ψ : G →ₜ* Circle) :
     characterFirstChernClass_eq_extend, ← lineFirstChernClass_tensor]
   exact (Extend.mulPrincipalEquivTensor P χ ψ).lineFirstChernClass_eq
 
-/-- **The trivial character has a line of first Chern class zero.** -/
+/-- *The trivial character has a line of first Chern class zero.* -/
 @[simp]
 theorem characterFirstChernClass_one : characterFirstChernClass P (1 : G →ₜ* Circle) = 0 := by
   have h := characterFirstChernClass_mul P (1 : G →ₜ* Circle) 1
   rw [mul_one] at h
   exact left_eq_add.1 h
 
-/-- The **first Chern class of the line of a character**, as a homomorphism
-`χ ↦ c₁(P ×_χ ℂ)` from the group of continuous characters `G →ₜ* U(1)`, written additively, to
-`H²(B; ℤ)`. -/
+/-- The *first Chern class of the line of a character*, as a homomorphism
+$`\chi \mapsto c_1(P \times_\chi \mathbb{C})` from the group of continuous characters of continuous
+homomorphisms from $`G` to $`U(1)`, written additively, to $`H^2(B; \mathbb{Z})`. -/
 def characterFirstChernClassHom :
     Additive (G →ₜ* Circle) →+
       (TopCat.of B).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
@@ -239,13 +256,13 @@ theorem characterFirstChernClass_inv (χ : G →ₜ* Circle) :
     characterFirstChernClass P χ⁻¹ = -characterFirstChernClass P χ :=
   map_neg (characterFirstChernClassHom P) (Additive.ofMul χ)
 
-/-- The `k`-th power of a character has a line of `k` times its first Chern class. -/
+/-- The {lean}`k`-th power of a character has a line of {lean}`k` times its first Chern class. -/
 @[simp]
 theorem characterFirstChernClass_zpow (χ : G →ₜ* Circle) (k : ℤ) :
     characterFirstChernClass P (χ ^ k) = k • characterFirstChernClass P χ :=
   map_zsmul (characterFirstChernClassHom P) k (Additive.ofMul χ)
 
-/-- The `n`-th power of a character has a line of `n` times its first Chern class. -/
+/-- The {lean}`n`-th power of a character has a line of {lean}`n` times its first Chern class. -/
 @[simp]
 theorem characterFirstChernClass_pow (χ : G →ₜ* Circle) (n : ℕ) :
     characterFirstChernClass P (χ ^ n) = n • characterFirstChernClass P χ :=
@@ -270,8 +287,8 @@ section Circle
 variable (Q : B → Type) [TopologicalSpace (TotalSpace Circle Q)] [∀ b, TopologicalSpace (Q b)]
   [FiberBundle Circle Q] [∀ b, MulAction Circleᵐᵒᵖ (Q b)] [PrincipalBundle Circle Q]
 
-/-- **The identity character of a principal `U(1)`-bundle gives back its line**: the line of the
-identity character of `U(1)` has the first Chern class of `Q ×_{U(1)} ℂ`. -/
+/-- *The identity character of a principal $`U(1)`-bundle gives back its line*: the line of the
+identity character of $`U(1)` has the first Chern class of $`Q \times_{U(1)} \mathbb{C}`. -/
 @[simp]
 theorem characterFirstChernClass_id :
     characterFirstChernClass Q (ContinuousMonoidHom.id Circle) =
@@ -283,8 +300,9 @@ theorem characterFirstChernClass_id :
     (fun _ _ _ ↦ by rw [MonoidHom.coe_ofClass, ContinuousMonoidHom.coe_id, id_eq])
     (continuous_id.congr fun _ ↦ rfl)).lineFirstChernClass_eq
 
-/-- **The line of weight `k` of a principal `U(1)`-bundle**, associated by the character
-`z ↦ zᵏ`, has `k` times the first Chern class of the line `Q ×_{U(1)} ℂ`. -/
+/-- *The line of weight {lean}`k` of a principal $`U(1)`-bundle*, associated by the character
+$`z \mapsto z^k`, has {lean}`k` times the first Chern class of the line
+$`Q \times_{U(1)} \mathbb{C}`. -/
 theorem characterFirstChernClass_id_zpow (k : ℤ) :
     characterFirstChernClass Q (ContinuousMonoidHom.id Circle ^ k) =
       k • lineFirstChernClass ℂ (AssociatedBundle Circle Q ℂ) (finrank_self ℂ) := by
@@ -294,11 +312,13 @@ end Circle
 
 section Naturality
 
-/-- **Lines of characters along an equivariant map.** Let `ρ : G → H` be a continuous homomorphism
-of topological groups, let `Q` be a principal `H`-bundle over the same base as `P`, and let
-`φ : P → Q` be a continuous fibrewise map with `φ (p · g) = φ p · ρ g`. Then for every character
-`ψ` of `H`, the line of `ψ ∘ ρ` on `P` and the line of `ψ` on `Q` have the same first Chern class,
-`c₁(P ×_{ψ ∘ ρ} ℂ) = c₁(Q ×_ψ ℂ)`: the map `φ` identifies `P ×_ρ H` with `Q`. -/
+/-- *Lines of characters along an equivariant map.* Let $`\rho : G \to H` be a continuous
+homomorphism of topological groups, let {lean}`Q` be a principal {lean}`H`-bundle over the same base
+as {lean}`P`, and let $`\varphi : P \to Q` be a continuous fibrewise map with
+$`\varphi (p \cdot g) = \varphi p \cdot \rho g`. Then for every character {lean}`ψ` of {lean}`H`,
+the line of $`\psi \circ \rho` on {lean}`P` and the line of {lean}`ψ` on {lean}`Q` have the same
+first Chern class, $`c_1(P \times_{\psi \circ \rho} \mathbb{C}) = c_1(Q \times_\psi \mathbb{C})`:
+the map {lean}`φ` identifies $`P \times_\rho H` with {lean}`Q`. -/
 theorem characterFirstChernClass_comp_of_equivariant {H : Type} [Group H] [TopologicalSpace H]
     [IsTopologicalGroup H] (Q : B → Type) [TopologicalSpace (TotalSpace H Q)]
     [∀ b, TopologicalSpace (Q b)] [FiberBundle H Q] [∀ b, MulAction Hᵐᵒᵖ (Q b)]
@@ -312,10 +332,11 @@ theorem characterFirstChernClass_comp_of_equivariant {H : Type} [Group H] [Topol
       (map_continuous ρ) φ hφ hφc).extend (ψ : H →* Circle)
         (map_continuous ψ))).lineFirstChernClass_eq
 
-/-- **The line of a character along an equivariant map to a circle bundle.** If `φ : P → Q` is a
-continuous fibrewise map to a principal `U(1)`-bundle `Q` with `φ (p · g) = φ p · ρ g` for a
-continuous character `ρ` of `G`, then the line of `ρ` on `P` has the first Chern class of the line
-`Q ×_{U(1)} ℂ`. -/
+/-- *The line of a character along an equivariant map to a circle bundle.* If $`\varphi : P \to Q`
+is a continuous fibrewise map to a principal $`U(1)`-bundle {lean}`Q` with
+$`\varphi (p \cdot g) = \varphi p \cdot \rho g` for a continuous character {lean}`ρ` of {lean}`G`,
+then the line of {lean}`ρ` on {lean}`P` has the first Chern class of the line
+$`Q \times_{U(1)} \mathbb{C}`. -/
 theorem characterFirstChernClass_eq_of_equivariant (Q : B → Type)
     [TopologicalSpace (TotalSpace Circle Q)] [∀ b, TopologicalSpace (Q b)] [FiberBundle Circle Q]
     [∀ b, MulAction Circleᵐᵒᵖ (Q b)] [PrincipalBundle Circle Q] (ρ : G →ₜ* Circle)
@@ -327,8 +348,8 @@ theorem characterFirstChernClass_eq_of_equivariant (Q : B → Type)
   exact (Extend.principalEquivOfEquivariant (ρ : G →* Circle) (map_continuous ρ) φ hφ
     hφc).lineFirstChernClass_eq
 
-/-- **Naturality of the line of a character**: for a continuous map `f : B' → B`, the line of `χ`
-on the pullback `f^* P` has first Chern class `f^* c₁(P ×_χ ℂ)`. -/
+/-- *Naturality of the line of a character*: for a continuous map $`f : B' \to B`, the line of
+{lean}`χ` on the pullback $`f^* P` has first Chern class $`f^* c_1(P \times_\chi \mathbb{C})`. -/
 theorem characterFirstChernClass_pullback [∀ b, Nonempty (P b)] {B' : Type} [TopologicalSpace B']
     (f : C(B', B)) (χ : G →ₜ* Circle) :
     characterFirstChernClass ((f : B' → B) *ᵖ P) χ =

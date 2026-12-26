@@ -11,84 +11,93 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Basic
 public import TauCeti.Topology.Sheaves.Flasque.ConstantSheaf
 import TauCeti.CategoryTheory.Sites.ConstantSheaf
 import TauCeti.Topology.Sheaves.SheafCondition.Sites
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant sections over the intersections of Čech tuples
 
-Let `U : ι → Opens X` be an indexed family of opens of a topological space `X`. In degree `n`, the
-Čech complex of a presheaf `P` for `U` (`CategoryTheory.cechComplexFunctor`) has one factor
-`P(U (i 0) × ⋯ × U (i n))` for every ordered tuple `i : Fin (n + 1) → ι`, repetitions included,
-where the categorical product of opens is their intersection. For the constant sheaf `A_X` with
-value `A`, the sections of locally constant `A`-valued functions, each factor receives the
-*constant section* map
+Let $`U : \iota \to \operatorname{Opens}(X)` be an indexed family of opens of a topological space
+$`X`. In degree $`n`, the Čech complex of a presheaf $`P` for $`U`
+({name}`CategoryTheory.cechComplexFunctor`) has one factor
+$`P(U(i(0)) \times \cdots \times U(i(n)))` for every ordered tuple
+$`i : \operatorname{Fin}(n + 1) \to \iota`, repetitions included, where the categorical product of
+opens is their intersection. For the constant sheaf $`A_X` with value $`A`, the sections of locally
+constant $`A`-valued functions, each factor receives the _constant section_ map
 
-`A ⟶ A_X(U (i 0) × ⋯ × U (i n))`
+$`A \longrightarrow A_X(U(i(0)) \times \cdots \times U(i(n)))`
 
-(`TauCeti.Topology.cechTupleConstantSection`): the unit of the adjunction between the constant
-sheaf functor and global sections (`CategoryTheory.constantSheafAdj`), followed by restriction
-from `X` to the tuple intersection. It is the canonical map from `A` to the sheafification of the
-constant presheaf (`TauCeti.Topology.cechTupleConstantSection_eq`), so it commutes with every
-restriction map between tuple intersections, such as the face maps of the Čech complex and the
-maps induced by refinements (`TauCeti.Topology.cechTupleConstantSection_comp_map`, elementwise
-`TauCeti.Topology.cechTupleConstantSection_map_apply`).
+({forward}`TauCeti.Topology.cechTupleConstantSection`): the unit of the adjunction between the
+constant sheaf functor and global sections ({name}`CategoryTheory.constantSheafAdj`), followed by
+restriction from $`X` to the tuple intersection. It is the canonical map from $`A` to the
+sheafification of the constant presheaf ({forward}`TauCeti.Topology.cechTupleConstantSection_eq`),
+so it commutes with every restriction map between tuple intersections, such as the face maps of the
+Čech complex and the maps induced by refinements
+({forward}`TauCeti.Topology.cechTupleConstantSection_comp_map`, elementwise
+{forward}`TauCeti.Topology.cechTupleConstantSection_map_apply`).
 
 When the tuple intersection is preconnected, a locally constant function on it is constant, so the
-constant section map is a bijection exactly when the intersection is nonempty, for `A` with two
-distinct elements (`TauCeti.Topology.cechTupleConstantSection_bijective_iff`). Over the empty
-intersection the sections form a single point: the zero module for sheaves of modules.
+constant section map is a bijection exactly when the intersection is nonempty, for $`A` with two
+distinct elements ({forward}`TauCeti.Topology.cechTupleConstantSection_bijective_iff`). Over the
+empty intersection the sections form a single point: the zero module for sheaves of modules.
 
-**Coordinates.** For a module `A` over a ring `R`, such as `ℤ` or `ℝ` over itself, these maps
-assemble into the *coordinate* description of the Čech complex of the constant sheaf of modules
-`A_X`. A function `c` from ordered `(n + 1)`-tuples of indices to `A` gives the Čech cochain whose
-factor at a tuple `a` is the constant section `c a`
-(`TauCeti.Topology.cechConstantCochain`). Since constant sections commute with restriction, the
-native alternating-coface differential becomes the familiar formula
+*Coordinates.* For a module $`A` over a ring $`R`, such as $`\mathbb{Z}` or $`\mathbb{R}` over
+itself, these maps assemble into the _coordinate_ description of the Čech complex of the constant
+sheaf of modules $`A_X`. A function $`c` from ordered $`(n + 1)`-tuples of indices to $`A` gives the
+Čech cochain whose factor at a tuple $`a` is the constant section $`c(a)`
+({forward}`TauCeti.Topology.cechConstantCochain`). Since constant sections commute with restriction,
+the native alternating-coface differential becomes the familiar formula
 
-`(δ c) k = ∑ m, (-1) ^ m • c (k ∘ m.succAbove)`, for instance `(δ c) (i, j) = c j - c i`,
+$`(\delta c)(k) = \sum_m (-1)^m \cdot c(k \circ \operatorname{succAbove}(m))`, for instance
+$`(\delta c) (i, j) = c j - c i`,
 
-at every tuple `k`, repeated indices and empty intersections included
-(`TauCeti.Topology.cechComplexFunctor_obj_d_cechConstantCochain`). A coordinate function gives
-the zero cochain exactly when it vanishes on the tuples with nonempty intersection
-(`TauCeti.Topology.cechConstantCochain_eq_zero_iff`), since the constant section over an empty
-intersection lands in the zero module; so two coordinate functions give the same cochain exactly
-when they agree there (`TauCeti.Topology.cechConstantCochain_eq_iff`). When every tuple
-intersection is preconnected, as for a good cover
-(`TauCeti.SmoothGoodCover.isPreconnected_pi_openSet`), every cochain has coordinates
-(`TauCeti.Topology.cechConstantCochain_surjective`). So the Čech cochains of degree `n` are exactly
-the `A`-valued functions on ordered tuples vanishing on the tuples with empty intersection
-(`TauCeti.Topology.cechCoordinateCochains`, `TauCeti.Topology.cechConstantCochainEquiv`), and in
-these coordinates the differential is the formula above at the tuples with nonempty intersection
-(`TauCeti.Topology.cechConstantCochainEquiv_symm_d_apply`). On a disconnected intersection the
-sections are locally constant functions with several values, and these coordinates would not
+at every tuple $`k`, repeated indices and empty intersections included
+({forward}`TauCeti.Topology.cechComplexFunctor_obj_d_cechConstantCochain`). A coordinate function
+gives the zero cochain exactly when it vanishes on the tuples with nonempty intersection
+({forward}`TauCeti.Topology.cechConstantCochain_eq_zero_iff`), since the constant section over an
+empty intersection lands in the zero module; so two coordinate functions give the same cochain
+exactly when they agree there ({forward}`TauCeti.Topology.cechConstantCochain_eq_iff`). When every
+tuple intersection is preconnected, as for a good cover
+({name (scope := "TauCeti.Geometry.Manifold.SmoothGoodCover.ConstantSheaf")}`TauCeti.SmoothGoodCover.isPreconnected_pi_openSet`),
+every cochain has coordinates ({forward}`TauCeti.Topology.cechConstantCochain_surjective`). So the
+Čech cochains of degree $`n` are exactly the $`A`-valued functions on ordered tuples vanishing on
+the tuples with empty intersection ({forward}`TauCeti.Topology.cechCoordinateCochains`,
+{forward}`TauCeti.Topology.cechConstantCochainEquiv`), and in these coordinates the differential is
+the formula above at the tuples with nonempty intersection
+({forward}`TauCeti.Topology.cechConstantCochainEquiv_symm_d_apply`). On a disconnected intersection
+the sections are locally constant functions with several values, and these coordinates would not
 suffice.
 
 ## Main declarations
 
-* `TauCeti.Topology.cechTupleConstantSection`: the constant section map over the intersection of
-  a tuple.
-* `TauCeti.Topology.cechTupleConstantSection_eq`: it is the sheafification map of the constant
-  presheaf.
-* `TauCeti.Topology.cechTupleConstantSection_comp_map`: it commutes with restriction; its
-  elementwise form is `TauCeti.Topology.cechTupleConstantSection_map_apply`.
-* `TauCeti.Topology.cechTupleConstantSection_bijective_iff`: over a preconnected tuple
+* {forward}`TauCeti.Topology.cechTupleConstantSection`: the constant section map over the
+  intersection of a tuple.
+* {forward}`TauCeti.Topology.cechTupleConstantSection_eq`: it is the sheafification map of the
+  constant presheaf.
+* {forward}`TauCeti.Topology.cechTupleConstantSection_comp_map`: it commutes with restriction; its
+  elementwise form is {forward}`TauCeti.Topology.cechTupleConstantSection_map_apply`.
+* {forward}`TauCeti.Topology.cechTupleConstantSection_bijective_iff`: over a preconnected tuple
   intersection it is bijective exactly when the intersection is nonempty.
-* `TauCeti.Topology.cechConstantCochain`: the Čech cochain of a constant sheaf of modules with
-  prescribed coordinates.
-* `TauCeti.Topology.cechComplexFunctor_obj_d_cechConstantCochain`: the Čech differential in these
-  coordinates is the alternating sum over the faces of a tuple.
-* `TauCeti.Topology.cechComplexMap_f_cechConstantCochain`: a refinement of families acts on these
-  coordinates by reindexing tuples.
-* `TauCeti.Topology.cechConstantCochain_eq_zero_iff`, `TauCeti.Topology.cechConstantCochain_eq_iff`,
-  `TauCeti.Topology.cechConstantCochain_surjective`: the kernel, equality of coordinate cochains,
-  and surjectivity for preconnected tuple intersections.
-* `TauCeti.Topology.cechConstantCochainEquiv`: for preconnected tuple intersections, the Čech
-  cochains are the coordinate functions vanishing on the tuples with empty intersection
-  (`TauCeti.Topology.cechCoordinateCochains`).
-* `TauCeti.Topology.cechConstantCochainEquiv_symm_d_apply`: the differential in these coordinates.
+* {forward}`TauCeti.Topology.cechConstantCochain`: the Čech cochain of a constant sheaf of modules
+  with prescribed coordinates.
+* {forward}`TauCeti.Topology.cechComplexFunctor_obj_d_cechConstantCochain`: the Čech differential in
+  these coordinates is the alternating sum over the faces of a tuple.
+* {forward}`TauCeti.Topology.cechComplexMap_f_cechConstantCochain`: a refinement of families acts on
+  these coordinates by reindexing tuples.
+* {forward}`TauCeti.Topology.cechConstantCochain_eq_zero_iff`,
+  {forward}`TauCeti.Topology.cechConstantCochain_eq_iff`,
+  {forward}`TauCeti.Topology.cechConstantCochain_surjective`: the kernel, equality of coordinate
+  cochains, and surjectivity for preconnected tuple intersections.
+* {forward}`TauCeti.Topology.cechConstantCochainEquiv`: for preconnected tuple intersections, the
+  Čech cochains are the coordinate functions vanishing on the tuples with empty intersection
+  ({forward}`TauCeti.Topology.cechCoordinateCochains`).
+* {forward}`TauCeti.Topology.cechConstantCochainEquiv_symm_d_apply`: the differential in these
+  coordinates.
 
 ## References
 
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Springer GTM 82 (1982), §8 and
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Springer GTM 82 (1982), §8 and
   §10 (the Čech complex of a good cover with constant coefficients).
 * The Stacks Project, tag 01ED (the Čech complex of a presheaf on an ordered-tuple index).
 -/
@@ -110,10 +119,10 @@ section ConstantSection
 variable {X : TopCat.{u}} {D : Type*} [Category* D]
   [HasWeakSheafify (Opens.grothendieckTopology X) D]
 
-/-- The constant section map `A ⟶ A_X(U (i 0) × ⋯ × U (i n))` of the constant sheaf `A_X` over the
-intersection of the members of a tuple `i` of indices of a family of opens `U`: the unit of the
-adjunction between the constant sheaf functor and global sections, followed by restriction from
-`X` to the tuple intersection. -/
+/-- The constant section map $`A \longrightarrow A_X(U(i(0)) \times \cdots \times U(i(n)))` of the
+constant sheaf $`A_X` over the intersection of the members of a tuple {lean}`i` of indices of a
+family of opens {lean}`U`: the unit of the adjunction between the constant sheaf functor and global
+sections, followed by restriction from {lean}`X` to the tuple intersection. -/
 def cechTupleConstantSection {ι : Type*} (U : ι → Opens X) (A : D) {n : ℕ}
     (i : Fin (n + 1) → ι) :
     A ⟶ ((constantSheaf (Opens.grothendieckTopology X) D).obj A).obj.obj
@@ -146,8 +155,9 @@ theorem cechTupleConstantSection_comp_map {ι κ : Type*} (U : ι → Opens X) (
 variable {FD : D → D → Type*} {CD : D → Type*} [∀ X Y, FunLike (FD X Y) (CD X) (CD Y)]
   [ConcreteCategory D FD]
 
-/-- The elementwise form of `cechTupleConstantSection_comp_map`: restricting the constant section
-of `a : A` over one tuple intersection to a smaller one gives the constant section of `a` there. -/
+/-- The elementwise form of {name}`cechTupleConstantSection_comp_map`: restricting the constant
+section of $`a : A` over one tuple intersection to a smaller one gives the constant section of
+{lean}`a` there. -/
 @[simp]
 theorem cechTupleConstantSection_map_apply {ι κ : Type*} (U : ι → Opens X) (V : κ → Opens X)
     (A : D) {m n : ℕ} (i : Fin (m + 1) → ι) (k : Fin (n + 1) → κ)
@@ -160,8 +170,8 @@ theorem cechTupleConstantSection_map_apply {ι κ : Type*} (U : ι → Opens X) 
 variable [(Opens.grothendieckTopology X).WEqualsLocallyBijective D]
   [(Opens.grothendieckTopology X).HasSheafCompose (forget D)]
 
-/-- Over a preconnected tuple intersection, and for `A` with two distinct elements, the constant
-section map is bijective exactly when the intersection is nonempty. -/
+/-- Over a preconnected tuple intersection, and for {lean}`A` with two distinct elements, the
+constant section map is bijective exactly when the intersection is nonempty. -/
 theorem cechTupleConstantSection_bijective_iff {ι : Type*} (U : ι → Opens X) (A : D)
     [Nontrivial (ToType A)] {n : ℕ} (i : Fin (n + 1) → ι)
     (hU : IsPreconnected ((∏ᶜ fun j ↦ U (i j) : Opens X) : Set X)) :
@@ -181,9 +191,9 @@ open TauCeti.CategoryTheory
 variable {X : TopCat.{u}} {R : Type u} [Ring R] {ι : Type u} (U : ι → Opens X)
   (A : ModuleCat.{u} R)
 
-/-- The Čech cochain of the constant sheaf `A_X` of modules for a family of opens `U` with
-prescribed coordinates: its factor at a tuple `a` is the constant section `c a` over the
-intersection of the members indexed by `a`. -/
+/-- The Čech cochain of the constant sheaf $`A_X` of modules for a family of opens {lean}`U` with
+prescribed coordinates: its factor at a tuple $`a` is the constant section $`c(a)` over the
+intersection of the members indexed by $`a`. -/
 def cechConstantCochain (n : ℕ) :
     ((Fin (n + 1) → ι) → A) →ₗ[R] ((cechComplexFunctor U).obj
       ((constantSheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)).obj A).obj).X n :=
@@ -193,8 +203,8 @@ def cechConstantCochain (n : ℕ) :
     (cechXIso U
       ((constantSheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)).obj A).obj n).inv).hom
 
-/-- The factor at a tuple `a` of the Čech cochain with coordinates `c` is the constant section
-`c a`, as a morphism of modules. -/
+/-- The factor at a tuple {lean}`a` of the Čech cochain with coordinates $`c` is the constant
+section $`c(a)`, as a morphism of modules. -/
 @[reassoc]
 theorem ofHom_cechConstantCochain_comp_cechXIso_hom_π {n : ℕ} (a : Fin (n + 1) → ι) :
     ModuleCat.ofHom (cechConstantCochain U A n) ≫
@@ -205,8 +215,8 @@ theorem ofHom_cechConstantCochain_comp_cechXIso_hom_π {n : ℕ} (a : Fin (n + 1
   rw [cechConstantCochain, ModuleCat.ofHom_hom, Category.assoc, Iso.inv_hom_id_assoc,
     Pi.lift_comp_π]
 
-/-- The factor at a tuple `a` of the Čech cochain with coordinates `c` is the constant section
-`c a`. -/
+/-- The factor at a tuple {lean}`a` of the Čech cochain with coordinates {lean}`c` is the constant
+section {lean}`c a`. -/
 @[simp]
 theorem cechXIso_hom_π_cechConstantCochain {n : ℕ} (c : (Fin (n + 1) → ι) → A)
     (a : Fin (n + 1) → ι) :
@@ -217,8 +227,8 @@ theorem cechXIso_hom_π_cechConstantCochain {n : ℕ} (c : (Fin (n + 1) → ι) 
   congr($(ofHom_cechConstantCochain_comp_cechXIso_hom_π U A a).hom c)
 
 /-- The Čech differential of the constant sheaf in coordinates is the alternating sum
-`(δ c) k = ∑ m, (-1) ^ m • c (k ∘ m.succAbove)`, at every tuple `k`, repeated indices and empty
-intersections included. -/
+$`(\delta c)(k) = \sum_m (-1)^m \cdot c(k \circ \operatorname{succAbove}(m))`, at every tuple $`k`,
+repeated indices and empty intersections included. -/
 @[simp]
 theorem cechComplexFunctor_obj_d_cechConstantCochain {n : ℕ} (c : (Fin (n + 1) → ι) → A) :
     (((cechComplexFunctor U).obj
@@ -246,8 +256,8 @@ theorem cechComplexFunctor_obj_d_cechConstantCochain {n : ℕ} (c : (Fin (n + 1)
   simp [δ]
 
 /-- Refinements act on coordinates by reindexing: the map of Čech complexes of the constant sheaf
-induced by a morphism `φ` from a family `V` to the family `U` sends the cochain with coordinates
-`c` to the cochain with coordinates `a ↦ c (φ.f ∘ a)`. -/
+induced by a morphism {lean}`φ` from a family {lean}`V` to the family {lean}`U` sends the cochain
+with coordinates {lean}`c` to the cochain with coordinates {lean}`fun a ↦ c (φ.f ∘ a)`. -/
 @[simp]
 theorem cechComplexMap_f_cechConstantCochain {κ : Type u} {V : κ → Opens X}
     (φ : FormalCoproduct.mk _ V ⟶ FormalCoproduct.mk _ U) {n : ℕ} (c : (Fin (n + 1) → ι) → A) :
@@ -297,7 +307,7 @@ theorem cechConstantCochain_eq_iff {n : ℕ} {c d : (Fin (n + 1) → ι) → A} 
   simp only [Pi.sub_apply, sub_eq_zero]
 
 /-- When every tuple intersection of the family is preconnected, as for a good cover, every Čech
-cochain of the constant sheaf in degree `n` comes from coordinates. -/
+cochain of the constant sheaf in degree {lean}`n` comes from coordinates. -/
 theorem cechConstantCochain_surjective {n : ℕ}
     (hU : ∀ a : Fin (n + 1) → ι, IsPreconnected ((∏ᶜ fun j ↦ U (a j) : Opens X) : Set X)) :
     Function.Surjective (cechConstantCochain U A n) := by
@@ -316,16 +326,16 @@ theorem cechConstantCochain_surjective {n : ℕ}
   exact ⟨c, cechComplexFunctor_obj_X_ext U _ fun a ↦
     (cechXIso_hom_π_cechConstantCochain U A c a).trans (hc a)⟩
 
-/-- The `A`-valued functions on ordered `(n + 1)`-tuples of indices that vanish on every tuple whose
-intersection is empty: the coordinate form of the degree `n` Čech cochains of the constant sheaf
-`A_X` for a family whose tuple intersections are preconnected. -/
+/-- The {lean}`A`-valued functions on ordered $`(n + 1)`-tuples of indices that vanish on every
+tuple whose intersection is empty: the coordinate form of the degree {lean}`n` Čech cochains of the
+constant sheaf $`A_X` for a family whose tuple intersections are preconnected. -/
 def cechCoordinateCochains (n : ℕ) : Submodule R ((Fin (n + 1) → ι) → A) where
   carrier := {c | ∀ a, ((∏ᶜ fun j ↦ U (a j) : Opens X) : Set X) = ∅ → c a = 0}
   add_mem' hc hd a ha := by rw [Pi.add_apply, hc a ha, hd a ha, add_zero]
   zero_mem' _ _ := rfl
   smul_mem' r c hc a ha := by rw [Pi.smul_apply, hc a ha, smul_zero]
 
-/-- A coordinate function lies in `cechCoordinateCochains` when it vanishes on the tuples with
+/-- A coordinate function lies in {name}`cechCoordinateCochains` when it vanishes on the tuples with
 empty intersection. -/
 @[simp]
 theorem mem_cechCoordinateCochains {n : ℕ} {c : (Fin (n + 1) → ι) → A} :
@@ -333,9 +343,10 @@ theorem mem_cechCoordinateCochains {n : ℕ} {c : (Fin (n + 1) → ι) → A} :
       ∀ a : Fin (n + 1) → ι, ((∏ᶜ fun j ↦ U (a j) : Opens X) : Set X) = ∅ → c a = 0 :=
   Iff.rfl
 
-/-- For a family whose tuple intersections are preconnected, such as a good cover, the degree `n`
-Čech cochains of the constant sheaf `A_X` are the `A`-valued functions on ordered tuples vanishing
-on the tuples with empty intersection: the factor at a tuple `a` is the constant section `c a`. -/
+/-- For a family whose tuple intersections are preconnected, such as a good cover, the degree
+{lean}`n` Čech cochains of the constant sheaf $`A_X` are the {lean}`A`-valued functions on ordered
+tuples vanishing on the tuples with empty intersection: the factor at a tuple $`a` is the constant
+section $`c(a)`. -/
 def cechConstantCochainEquiv {n : ℕ}
     (hU : ∀ a : Fin (n + 1) → ι, IsPreconnected ((∏ᶜ fun j ↦ U (a j) : Opens X) : Set X)) :
     cechCoordinateCochains U A n ≃ₗ[R]
@@ -353,7 +364,8 @@ def cechConstantCochainEquiv {n : ℕ}
         fun a ha ↦ by simp [ha]⟩, ?_⟩
       exact (cechConstantCochain_eq_iff U A).2 fun a ha ↦ by simp [ha]⟩
 
-/-- `cechConstantCochainEquiv` sends coordinates to the Čech cochain with these coordinates. -/
+/-- {name}`cechConstantCochainEquiv` sends coordinates to the Čech cochain with these coordinates.
+-/
 @[simp]
 theorem cechConstantCochainEquiv_apply {n : ℕ}
     (hU : ∀ a : Fin (n + 1) → ι, IsPreconnected ((∏ᶜ fun j ↦ U (a j) : Opens X) : Set X))
@@ -361,8 +373,8 @@ theorem cechConstantCochainEquiv_apply {n : ℕ}
     cechConstantCochainEquiv U A hU c = cechConstantCochain U A n c :=
   (rfl)
 
-/-- The coordinate of a Čech cochain of the constant sheaf at a tuple `a` is the value whose
-constant section is the factor of the cochain at `a`. -/
+/-- The coordinate of a Čech cochain of the constant sheaf at a tuple {lean}`a` is the value whose
+constant section is the factor of the cochain at {lean}`a`. -/
 theorem cechTupleConstantSection_cechConstantCochainEquiv_symm_apply {n : ℕ}
     (hU : ∀ a : Fin (n + 1) → ι, IsPreconnected ((∏ᶜ fun j ↦ U (a j) : Opens X) : Set X))
     (x : ((cechComplexFunctor U).obj
@@ -376,8 +388,8 @@ theorem cechTupleConstantSection_cechConstantCochainEquiv_symm_apply {n : ℕ}
   conv_rhs => rw [← (cechConstantCochainEquiv U A hU).apply_symm_apply x]
   rw [cechConstantCochainEquiv_apply, cechXIso_hom_π_cechConstantCochain]
 
-/-- The coordinates that `cechConstantCochainEquiv` gives to the Čech cochain with coordinates `c`
-agree with `c` at every tuple with nonempty intersection. -/
+/-- The coordinates that {name}`cechConstantCochainEquiv` gives to the Čech cochain with coordinates
+{lean}`c` agree with {lean}`c` at every tuple with nonempty intersection. -/
 theorem cechConstantCochainEquiv_symm_cechConstantCochain_apply {n : ℕ}
     (hU : ∀ a : Fin (n + 1) → ι, IsPreconnected ((∏ᶜ fun j ↦ U (a j) : Opens X) : Set X))
     (c : (Fin (n + 1) → ι) → A) {k : Fin (n + 1) → ι}
@@ -388,9 +400,10 @@ theorem cechConstantCochainEquiv_symm_cechConstantCochain_apply {n : ℕ}
   rw [cechConstantCochainEquiv_apply] at h
   exact (cechConstantCochain_eq_iff U A).1 h k hk
 
-/-- Through the coordinates of `cechConstantCochainEquiv`, the native Čech differential of the
-constant sheaf is the alternating sum `(δ c) k = ∑ m, (-1) ^ m • c (k ∘ m.succAbove)` at every tuple
-`k` with nonempty intersection, repeated indices included; at the other tuples the coordinates
+/-- Through the coordinates of {name}`cechConstantCochainEquiv`, the native Čech differential of the
+constant sheaf is the alternating sum
+$`(\delta c)(k) = \sum_m (-1)^m \cdot c(k \circ \operatorname{succAbove}(m))` at every tuple
+{lean}`k` with nonempty intersection, repeated indices included; at the other tuples the coordinates
 vanish by definition. -/
 theorem cechConstantCochainEquiv_symm_d_apply {n : ℕ}
     (hU : ∀ a : Fin (n + 1) → ι, IsPreconnected ((∏ᶜ fun j ↦ U (a j) : Opens X) : Set X))

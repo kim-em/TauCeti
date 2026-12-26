@@ -11,28 +11,32 @@ public import TauCeti.Topology.EMetricSpace.Lipschitz
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Topology.Instances.Real.Lemmas
 import TauCeti.Topology.EMetricSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform convergence through a terminal time
 
-Uniform convergence on the rectangles `[a, c] × V` for `a < c < b` extends to `[a, b] × V`
-under eventual common time-Lipschitz bounds and left-continuity of the limit at `b`. The rectangle
-theorem requires no topology on `V` and no compactness. The compact-set theorem derives its
-rectangles from compact interior convergence, allowing a separate final interval and bound for
-each compact spatial set. Both statements preserve the original filter and allow pseudoemetric
-targets, including infinite distances.
+Uniform convergence on the rectangles $`[a, c] \times V` for $`a < c < b` extends to
+$`[a, b] \times V` under eventual common time-Lipschitz bounds and left-continuity of the limit at
+$`b`. The rectangle theorem requires no topology on $`V` and no compactness. The compact-set theorem
+derives its rectangles from compact interior convergence, allowing a separate final interval and
+bound for each compact spatial set. Both statements preserve the original filter and allow
+pseudoemetric targets, including infinite distances.
 
-A common time-Lipschitz bound `L` on a parameter set upgrades pointwise left limits at `T` to
-uniform convergence (`TauCeti.tendstoUniformlyOn_nhdsLT_of_lipschitzOnWith`), using the endpoint
-estimate `L * edist s T` from `TauCeti.Topology.EMetricSpace.Lipschitz`.
+A common time-Lipschitz bound $`L` on a parameter set upgrades pointwise left limits at $`T` to
+uniform convergence ({forward}`TauCeti.tendstoUniformlyOn_nhdsLT_of_lipschitzOnWith`), using the
+endpoint estimate $`L \cdot \operatorname{edist}(s, T)` from
+{module}`TauCeti.Topology.EMetricSpace.Lipschitz`.
 
 The native metric consumer is in
-`TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Terminal`: it extends the actual coordinate
-metric jets and obtains convergence in the native chart `C^k` topology.
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Terminal`: it extends the actual
+coordinate metric jets and obtains convergence in the native chart $`C^k` topology.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 9.64.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 9.64.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

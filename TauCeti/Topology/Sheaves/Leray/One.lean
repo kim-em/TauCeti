@@ -11,32 +11,43 @@ import Mathlib.Algebra.Category.Grp.AB
 import TauCeti.Algebra.Homology.Ext.Basic
 import TauCeti.Algebra.Homology.ShortComplex.Injective
 import TauCeti.CategoryTheory.Limits.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leray comparison in degree one
 
-For an open cover, vanishing of `H¹(Uᵢ,F)` on the individual members suffices to compare
-Čech `H¹` with sheaf `H¹`. Acyclicity of finite intersections in positive degrees is not needed.
+For an open cover, vanishing of $`H^1(U_i,F)` on the individual members suffices to compare
+Čech $`H^1` with sheaf $`H^1`. Acyclicity of finite intersections in positive degrees is not needed.
 
-Embed `F` into an injective sheaf `I` with quotient `Q`. The Čech sequence is left exact in every
-degree, and the map `Č⁰(I) → Č⁰(Q)` is onto by the memberwise vanishing. Its complex cokernel `R`
-therefore embeds into `Č(Q)` and agrees in degree zero. Consequently `H⁰(R) ≅ H⁰(Q)`, and the
-long exact sequence for `0 → Č(F) → Č(I) → R → 0` identifies both degree-one groups as the
-cokernel of the same global-sections map.
+Embed $`F` into an injective sheaf $`I` with quotient $`Q`. The Čech sequence is left exact in every
+degree, and the map $`\check{C}^0(I) \to \check{C}^0(Q)` is onto by the memberwise vanishing. Its
+complex cokernel $`R` therefore embeds into $`\check{C}(Q)` and agrees in degree zero. Consequently
+$`H^0(R) \cong H^0(Q)`, and the long exact sequence for
+$`0 \to \check{C}(F) \to \check{C}(I) \to R \to 0` identifies both degree-one groups as the cokernel
+of the same global-sections map.
 
 ## Main results
 
-* `homologyCechComplexIsoHOne`: the comparison assuming memberwise `H¹` vanishing.
-* `homologyCechComplexIsoH_one_eq_homologyCechComplexIsoHOne`: agreement with all-degree Leray.
-* `homologyMap_comp_homologyCechComplexIsoHOne_hom`: naturality in the coefficient sheaf.
-* `homologyMap_cechComplexMap_comp_homologyCechComplexIsoHOne_hom`: refinement compatibility.
-* `isIso_homologyMap_cechComplexMap_one`: refinement maps between such covers are isomorphisms.
+* {forward (full := TauCeti.Topology.homologyCechComplexIsoHOne)}`homologyCechComplexIsoHOne`: the
+  comparison assuming memberwise $`H^1` vanishing.
+* {forward (full := TauCeti.Topology.homologyCechComplexIsoH_one_eq_homologyCechComplexIsoHOne)}`homologyCechComplexIsoH_one_eq_homologyCechComplexIsoHOne`:
+  agreement with all-degree Leray.
+* {forward (full := TauCeti.Topology.homologyMap_comp_homologyCechComplexIsoHOne_hom)}`homologyMap_comp_homologyCechComplexIsoHOne_hom`:
+  naturality in the coefficient sheaf.
+* {forward (full := TauCeti.Topology.homologyMap_cechComplexMap_comp_homologyCechComplexIsoHOne_hom)}`homologyMap_cechComplexMap_comp_homologyCechComplexIsoHOne_hom`:
+  refinement compatibility.
+* {forward (full := TauCeti.Topology.isIso_homologyMap_cechComplexMap_one)}`isIso_homologyMap_cechComplexMap_one`:
+  refinement maps between such covers are isomorphisms.
 
-The existing `cechComplexHomologyMap_eq` makes these maps independent of the refinement morphism.
+The existing
+{name (full := TauCeti.CategoryTheory.cechComplexHomologyMap_eq)}`cechComplexHomologyMap_eq` makes
+these maps independent of the refinement morphism.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, degree-one Leray comparison.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, degree-one Leray comparison.
 -/
 
 public section
@@ -50,7 +61,7 @@ namespace TauCeti.Topology
 
 variable {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
 
-/-- The actual complex cokernel, used in place of `Č(Q)`. -/
+/-- The actual complex cokernel, used in place of $`\check{C}(Q)`. -/
 private abbrev lerayOneCokerSeq
     (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
   ShortComplex.cokernelSequence (cechInjectiveCokernelSequence U F).f
@@ -66,7 +77,7 @@ private instance lerayOneCokerToQuotient_mono
     Mono (lerayOneCokerToQuotient U F) :=
   (cechInjectiveCokernelSequence_exact U F).mono_cokernelDesc
 
-/-- Memberwise `H¹` vanishing makes the degree-zero map onto. -/
+/-- Memberwise $`H^1` vanishing makes the degree-zero map onto. -/
 private lemma epi_lerayOneSeq_g_zero
     (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
     (hF : ∀ i, Subsingleton (F.H' 1 (U i))) : Epi ((cechInjectiveCokernelSequence U F).g.f 0) := by
@@ -117,7 +128,7 @@ private lemma isIso_lerayOneCokerToQuotient_zero
     infer_instance
   exact isIso_of_mono_of_epi _
 
-/-- The zero cohomology of the complex cokernel is the global sections of `Q`. -/
+/-- The zero cohomology of the complex cokernel is the global sections of $`Q`. -/
 private def lerayOneZeroIso (hU : ⨆ i, U i = ⊤)
     (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
     (hF : ∀ i, Subsingleton (F.H' 1 (U i))) :
@@ -153,8 +164,8 @@ private lemma epi_lerayOneCokerSeq_δ
   (cokernelSequence_shortExact (cechInjectiveCokernelSequence U F).f).epi_δ 0 1 _
     (exactAt_cechComplexFunctor_obj_obj_of_injective U (Injective.under F) 0).isZero_homology
 
-/-- **Degree-one Leray comparison.** Vanishing of `H¹(Uᵢ,F)` on the members of an open
-cover suffices for `H¹(U,F) ≅ H¹(X,F)`; no acyclicity of intersections is assumed. -/
+/-- *Degree-one Leray comparison.* Vanishing of $`H^1(U_i,F)` on the members of an open
+cover suffices for $`H^1(U,F) \cong H^1(X,F)`; no acyclicity of intersections is assumed. -/
 def homologyCechComplexIsoHOne (hU : ⨆ i, U i = ⊤)
     (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
     (hF : ∀ i, Subsingleton (F.H' 1 (U i))) :
@@ -406,7 +417,7 @@ theorem homologyMap_cechComplexMap_comp_homologyCechComplexIsoHOne_hom
     cechInjectiveCokernelSequenceRefinement_τ₃, ShortComplex.id_τ₁, ShortComplex.id_τ₃,
         _root_.CategoryTheory.Sheaf.H.ofHom_map_id, Category.comp_id] using h
 
-/-- A refinement between memberwise `H¹`-acyclic covers induces an isomorphism on `H¹`. -/
+/-- A refinement between memberwise $`H^1`-acyclic covers induces an isomorphism on $`H^1`. -/
 theorem isIso_homologyMap_cechComplexMap_one
     (hU : ⨆ i, U i = ⊤) (hV : ⨆ i, V i = ⊤)
     (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})

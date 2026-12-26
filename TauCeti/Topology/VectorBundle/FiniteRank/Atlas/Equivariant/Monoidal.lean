@@ -9,75 +9,87 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Equivariant.Basic
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Monoidal
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Pullback
 public import Mathlib.CategoryTheory.Monoidal.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric monoidal category of equivariant variable-rank vector bundles
 
-Let a monoid `G` carrying a topology act continuously on a topological space `X`. The tensor
-product of two `G`-vector bundles over `X` carries the diagonal action
-`g • (v ⊗ w) = g • v ⊗ g • w`, the Kronecker product of the two actions on every fibre
-(`TauCeti.FiniteRankAtlas.LinearAction.tensor`). With the trivial line bundle `X × 𝕜` and the
-trivial action as unit, this makes the category `TauCeti.EquivariantFiniteRankAtlas 𝕜 G X` of
-`G`-vector bundles a symmetric monoidal category, in which the tensor product of equivariant bundle
-maps is additive in each variable. The forgetful functor to `TauCeti.FiniteRankAtlas 𝕜 X` is
-strictly monoidal and braided: the tensor products, the unit and the associator, unitors and
-braiding of `G`-vector bundles are those of the underlying bundles, all of which are equivariant.
+Let a monoid $`G` carrying a topology act continuously on a topological space $`X`. The tensor
+product of two $`G`-vector bundles over $`X` carries the diagonal action
+$`g \cdot (v \otimes w) = g \cdot v \otimes g \cdot w`, the Kronecker product of the two actions on
+every fibre ({forward}`TauCeti.FiniteRankAtlas.LinearAction.tensor`). With the trivial line bundle
+$`X \times \mathbb{k}` and the trivial action as unit, this makes the category
+{name}`TauCeti.EquivariantFiniteRankAtlas` 𝕜 G X of $`G`-vector bundles a symmetric monoidal
+category, in which the tensor product of equivariant bundle maps is additive in each variable. The
+forgetful functor to {name}`TauCeti.FiniteRankAtlas` 𝕜 X is strictly monoidal and braided: the
+tensor products, the unit and the associator, unitors and braiding of $`G`-vector bundles are those
+of the underlying bundles, all of which are equivariant.
 
 Together with the Whitney-sum biproducts, this gives the split Grothendieck group
-`TauCeti.SplitK0 (TauCeti.EquivariantFiniteRankAtlas 𝕜 G X)` a commutative ring structure
-(`TauCeti.SplitK0.instCommRing`), as `TauCeti.FiniteRankAtlas.instMonoidalCategory` does for
-`TauCeti.FiniteRankAtlas 𝕜 X`.
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Split")}`TauCeti.SplitK0`
+of {name}`TauCeti.EquivariantFiniteRankAtlas` 𝕜 G X a commutative ring structure
+({name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Monoidal.Basic")}`TauCeti.SplitK0.instCommRing`),
+as {name}`TauCeti.FiniteRankAtlas.instMonoidalCategory` does for {name}`TauCeti.FiniteRankAtlas` 𝕜
+X.
 
 ## The argument
 
 The fibre maps of the diagonal action are Kronecker products of the fibre maps of the two actions,
 so the unit and multiplication laws follow from the mixed-product law
-`ContinuousLinearMap.kronecker_comp_kronecker`. Joint continuity in the group element and the point
-of the total space is reduced to continuity of a bundle map over `G × X`: the fibre maps
-`act g x : A.Fiber x → A.Fiber (g • x)` of an action are the fibre maps of a bundle map from the
-pullback of `A` along the projection `(g, x) ↦ x` to its pullback along the action map
-`(g, x) ↦ g • x` (`TauCeti.FiniteRankAtlas.LinearAction.toPullbackHom`), and conversely a bundle
-map of this shape gives a jointly continuous family of fibre maps
-(`TauCeti.FiniteRankAtlas.LinearAction.continuous_of_pullbackHom`). The diagonal action is then the
-tensor product of two such bundle maps over `G × X`, conjugated by the comparison
-`TauCeti.FiniteRankAtlas.pullbackTensorIso` of the pullback of a tensor product with the tensor
-product of the pullbacks.
+{name}`ContinuousLinearMap.kronecker_comp_kronecker`. Joint continuity in the group element and the
+point of the total space is reduced to continuity of a bundle map over $`G \times X`: the fibre maps
+$`\operatorname{act}(g, x) : \operatorname{Fiber}_A(x) \to \operatorname{Fiber}_A(g \cdot x)` of an
+action are the fibre maps of a bundle map from the pullback of $`A` along the projection
+$`(g, x) \mapsto x` to its pullback along the action map $`(g, x) \mapsto g \cdot x`
+({forward}`TauCeti.FiniteRankAtlas.LinearAction.toPullbackHom`), and conversely a bundle map of this
+shape gives a jointly continuous family of fibre maps
+({forward}`TauCeti.FiniteRankAtlas.LinearAction.continuous_of_pullbackHom`). The diagonal action is
+then the tensor product of two such bundle maps over $`G \times X`, conjugated by the comparison
+{name}`TauCeti.FiniteRankAtlas.pullbackTensorIso` of the pullback of a tensor product with the
+tensor product of the pullbacks.
 
-The structure isomorphisms of `TauCeti.FiniteRankAtlas.instMonoidalCategory` are the coordinate
-isomorphisms `ContinuousLinearEquiv.kroneckerAssoc`, `kroneckerLid`, `kroneckerRid` and
-`kroneckerComm` on every fibre, which intertwine Kronecker products, so they are equivariant. The
-coherence laws are then inherited along the faithful forgetful functor
-(`CategoryTheory.Monoidal.induced`, `CategoryTheory.BraidedCategory.ofFaithful`).
+The structure isomorphisms of {name}`TauCeti.FiniteRankAtlas.instMonoidalCategory` are the
+coordinate isomorphisms {name}`ContinuousLinearEquiv.kroneckerAssoc`,
+{name (full := ContinuousLinearEquiv.kroneckerLid)}`kroneckerLid`,
+{name (full := ContinuousLinearEquiv.kroneckerRid)}`kroneckerRid` and
+{name (full := ContinuousLinearEquiv.kroneckerComm)}`kroneckerComm` on every fibre, which intertwine
+Kronecker products, so they are equivariant. The coherence laws are then inherited along the
+faithful forgetful functor ({name}`CategoryTheory.Monoidal.induced`,
+{name}`CategoryTheory.BraidedCategory.ofFaithful`).
 
 ## Main definitions
 
-* `TauCeti.FiniteRankAtlas.LinearAction.toPullbackHom`: an action as a bundle map over `G × X`.
-* `TauCeti.FiniteRankAtlas.LinearAction.tensor`: the diagonal action on a tensor product.
-* `TauCeti.EquivariantFiniteRankAtlas.tensor`: the tensor product of two `G`-vector bundles, and
-  `TauCeti.EquivariantFiniteRankAtlas.tensorComm`, the braiding.
-* `TauCeti.EquivariantFiniteRankAtlas.inducingFunctorData`: the forgetful functor preserves the
-  monoidal data on the nose.
+* {forward}`TauCeti.FiniteRankAtlas.LinearAction.toPullbackHom`: an action as a bundle map over
+  $`G \times X`.
+* {forward}`TauCeti.FiniteRankAtlas.LinearAction.tensor`: the diagonal action on a tensor product.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.tensor`: the tensor product of two $`G`-vector
+  bundles, and {forward}`TauCeti.EquivariantFiniteRankAtlas.tensorComm`, the braiding.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.inducingFunctorData`: the forgetful functor preserves
+  the monoidal data on the nose.
 
 ## Main results
 
-* `TauCeti.FiniteRankAtlas.LinearAction.continuous_of_pullbackHom`: fibre maps forming a bundle
-  map over `G × X` are jointly continuous on the total space.
-* `TauCeti.FiniteRankAtlas.LinearAction.fiberMap_tensorHom_tensor_act`: tensor products of
+* {forward}`TauCeti.FiniteRankAtlas.LinearAction.continuous_of_pullbackHom`: fibre maps forming a
+  bundle map over $`G \times X` are jointly continuous on the total space.
+* {forward}`TauCeti.FiniteRankAtlas.LinearAction.fiberMap_tensorHom_tensor_act`: tensor products of
   equivariant bundle maps are equivariant.
-* `TauCeti.EquivariantFiniteRankAtlas.instMonoidalCategory`,
-  `TauCeti.EquivariantFiniteRankAtlas.instSymmetricCategory` and
-  `TauCeti.EquivariantFiniteRankAtlas.instMonoidalPreadditive`: the symmetric monoidal preadditive
-  structure on `G`-vector bundles.
-* `TauCeti.EquivariantFiniteRankAtlas.instMonoidalForget` and
-  `TauCeti.EquivariantFiniteRankAtlas.instBraidedForget`: forgetting the action is a braided
-  monoidal functor, with identity comparison maps (`TauCeti.EquivariantFiniteRankAtlas.forget_μ`,
-  `TauCeti.EquivariantFiniteRankAtlas.forget_ε`).
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.instMonoidalCategory`,
+  {forward}`TauCeti.EquivariantFiniteRankAtlas.instSymmetricCategory` and
+  {forward}`TauCeti.EquivariantFiniteRankAtlas.instMonoidalPreadditive`: the symmetric monoidal
+  preadditive structure on $`G`-vector bundles.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.instMonoidalForget` and
+  {forward}`TauCeti.EquivariantFiniteRankAtlas.instBraidedForget`: forgetting the action is a
+  braided monoidal functor, with identity comparison maps
+  ({forward}`TauCeti.EquivariantFiniteRankAtlas.forget_μ`,
+  {forward}`TauCeti.EquivariantFiniteRankAtlas.forget_ε`).
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1 and §2, for the tensor product
-  of `G`-vector bundles and the ring `K_G(X)`.
-* M. F. Atiyah, *K-Theory*, W. A. Benjamin (1967), §1.6.
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1 and §2, for the tensor product
+  of $`G`-vector bundles and the ring $`K_G(X)`.
+* M. F. Atiyah, _K-Theory_, W. A. Benjamin (1967), §1.6.
 -/
 
 public section
@@ -99,10 +111,10 @@ section PullbackHom
 
 variable [ContinuousSMul G X]
 
-/-- **An action as a bundle map over `G × X`.** The fibre maps `act g x` of an action form a bundle
-map over `G × X` from the pullback of `A` along the projection `(g, x) ↦ x` to its pullback along
-the action map `(g, x) ↦ g • x`: over `(g, x)` both fibres are fibres of `A`, over `x` and over
-`g • x`. -/
+/-- *An action as a bundle map over $`G \times X`.* The fibre maps $`\operatorname{act}(g, x)` of an
+action form a bundle map over $`G \times X` from the pullback of {lean}`A` along the projection
+$`(g, x) \mapsto x` to its pullback along the action map $`(g, x) \mapsto g \cdot x`: over $`(g, x)`
+both fibres are fibres of {lean}`A`, over $`x` and over $`g \cdot x`. -/
 def toPullbackHom (α : A.LinearAction G) :
     A.pullback (ContinuousMap.snd : C(G × X, X)) ⟶
       A.pullback ⟨fun q : G × X ↦ q.1 • q.2, ContinuousSMul.continuous_smul⟩ where
@@ -116,17 +128,17 @@ def toPullbackHom (α : A.LinearAction G) :
     -- Both sides are `⟨g • x, α.act g x v⟩` once the action map is applied to `(g, x)`.
     rfl
 
-/-- Over `(g, x)`, the bundle map of an action is the action of `g` on the fibre over `x`. -/
+/-- Over $`(g, x)`, the bundle map of an action is the action of $`g` on the fibre over $`x`. -/
 @[simp]
 theorem fiberCLM_toPullbackHom (α : A.LinearAction G) (q : G × X) :
     α.toPullbackHom.fiberCLM q = α.actCLM q.1 q.2 :=
   ContinuousLinearMap.ext fun v ↦ (Hom.fiberCLM_apply _ q v).trans (actCLM_apply α q.1 q.2 v).symm
 
-/-- **Joint continuity from a bundle map over `G × X`.** If linear maps
-`a g x : A.Fiber x → A.Fiber (g • x)` are the fibre maps of a bundle map over `G × X` from the
-pullback of `A` along the projection to its pullback along the action map, then
-`(g, v) ↦ a g v` is jointly continuous on `G × TotalSpace`. This is the converse of
-`TauCeti.FiniteRankAtlas.LinearAction.toPullbackHom`. -/
+/-- *Joint continuity from a bundle map over $`G \times X`.* If linear maps
+{lean}`fun g x => (a g x : A.Fiber x →ₗ[𝕜] A.Fiber (g • x))` are the fibre maps of a bundle map over
+$`G \times X` from the pullback of {lean}`A` along the projection to its pullback along the action
+map, then $`(g, v) \mapsto a g v` is jointly continuous on {lean}`G × TotalSpace Unit A.Fiber`. This
+is the converse of {name}`TauCeti.FiniteRankAtlas.LinearAction.toPullbackHom`. -/
 theorem continuous_of_pullbackHom (a : ∀ g x, A.Fiber x →ₗ[𝕜] A.Fiber (g • x))
     (F : A.pullback (ContinuousMap.snd : C(G × X, X)) ⟶
       A.pullback ⟨fun q : G × X ↦ q.1 • q.2, ContinuousSMul.continuous_smul⟩)
@@ -169,9 +181,9 @@ private theorem mk_kronecker_congr {z y y' : X} (h : y = y')
   obtain rfl : k = k' := ContinuousLinearMap.ext fun d ↦ TotalSpace.mk_inj.1 (hk d)
   rfl
 
-/-- **The diagonal action on a tensor product.** Two actions of `G` on atlases `A` and `D` give the
-action `g • (v ⊗ w) = g • v ⊗ g • w` on `tensor A D`, the Kronecker product of the two actions on
-every fibre. -/
+/-- *The diagonal action on a tensor product.* Two actions of {lean}`G` on atlases {lean}`A` and
+{lean}`D` give the action $`g \cdot (v \otimes w) = g \cdot v \otimes g \cdot w` on
+{lean}`FiniteRankAtlas.tensor A D`, the Kronecker product of the two actions on every fibre. -/
 noncomputable def tensor (α : A.LinearAction G) (β : D.LinearAction G) :
     (FiniteRankAtlas.tensor A D).LinearAction G where
   act g x := ((α.actCLM g x).kronecker (β.actCLM g x)).toLinearMap
@@ -217,7 +229,7 @@ theorem tensor_act (α : A.LinearAction G) (β : D.LinearAction G) (g : G) (x : 
 
 end Tensor
 
-/-- **Tensor products of equivariant bundle maps are equivariant.** -/
+/-- *Tensor products of equivariant bundle maps are equivariant.* -/
 theorem fiberMap_tensorHom_tensor_act {A' D' : FiniteRankAtlas 𝕜 X} {α : A.LinearAction G}
     {α' : A'.LinearAction G} {β : D.LinearAction G} {β' : D'.LinearAction G} {f : A ⟶ A'}
     {k : D ⟶ D'} (hf : ∀ g x v, f.fiberMap (g • x) (α.act g x v) = α'.act g x (f.fiberMap x v))
@@ -239,7 +251,7 @@ open ContinuousLinearMap FiniteRankAtlas.LinearAction
 variable {𝕜 : Type v} [NontriviallyNormedField 𝕜] {G : Type w} [Monoid G] [TopologicalSpace G]
   {X : Type u} [TopologicalSpace X] [MulAction G X]
 
-/-- The tensor product of two `G`-vector bundles, with the diagonal action. -/
+/-- The tensor product of two {lean}`G`-vector bundles, with the diagonal action. -/
 -- Expose the underlying bundle so that tensor products of equivariant bundle maps, defined below on
 -- the underlying bundles, have the right source and target.
 @[expose]
@@ -250,9 +262,9 @@ noncomputable def tensor (A D : EquivariantFiniteRankAtlas 𝕜 G X) :
 
 variable [ContinuousSMul G X]
 
-/-- The tensor product of `G`-vector bundles, with the trivial line bundle and the trivial action as
-unit. The tensor products of equivariant bundle maps, the associator and the unitors are those of
-the underlying bundles, which are equivariant. -/
+/-- The tensor product of {lean}`G`-vector bundles, with the trivial line bundle and the trivial
+action as unit. The tensor products of equivariant bundle maps, the associator and the unitors are
+those of the underlying bundles, which are equivariant. -/
 noncomputable instance instMonoidalCategoryStruct :
     MonoidalCategoryStruct (EquivariantFiniteRankAtlas 𝕜 G X) where
   tensorObj := tensor
@@ -280,32 +292,32 @@ noncomputable instance instMonoidalCategoryStruct :
 
 variable {A A' D D' C : EquivariantFiniteRankAtlas 𝕜 G X}
 
-/-- The monoidal tensor product of `G`-vector bundles is
-`TauCeti.EquivariantFiniteRankAtlas.tensor`. -/
+/-- The monoidal tensor product of {lean}`G`-vector bundles is
+{name}`TauCeti.EquivariantFiniteRankAtlas.tensor`. -/
 theorem tensorObj_def (A D : EquivariantFiniteRankAtlas 𝕜 G X) : A ⊗ D = tensor A D := (rfl)
 
-/-- The underlying bundle of a tensor product of `G`-vector bundles is the tensor product of the
-underlying bundles. -/
+/-- The underlying bundle of a tensor product of {lean}`G`-vector bundles is the tensor product of
+the underlying bundles. -/
 @[simp]
 theorem tensorObj_toFiniteRankAtlas (A D : EquivariantFiniteRankAtlas 𝕜 G X) :
     (A ⊗ D).toFiniteRankAtlas = A.toFiniteRankAtlas ⊗ D.toFiniteRankAtlas := (rfl)
 
-/-- The action on a tensor product of `G`-vector bundles is the diagonal action. -/
+/-- The action on a tensor product of {lean}`G`-vector bundles is the diagonal action. -/
 -- Not `@[simp]`: after this rewrite the implicit atlas is still `(A ⊗ D).toFiniteRankAtlas`, so
 -- neither `actCLM_tensor` nor `tensor_act` matches at reducible transparency, and simp would block
 -- `actCLM_tensorObj` and `act_tensorObj`.
 theorem tensorObj_action (A D : EquivariantFiniteRankAtlas 𝕜 G X) :
     (A ⊗ D).action = A.action.tensor D.action := (rfl)
 
-/-- On every fibre, the action on a tensor product of `G`-vector bundles is the Kronecker product
-of the two actions. -/
+/-- On every fibre, the action on a tensor product of {lean}`G`-vector bundles is the Kronecker
+product of the two actions. -/
 @[simp]
 theorem actCLM_tensorObj (A D : EquivariantFiniteRankAtlas 𝕜 G X) (g : G) (x : X) :
     (A ⊗ D).action.actCLM g x = (A.action.actCLM g x).kronecker (D.action.actCLM g x) :=
   actCLM_tensor _ _ g x
 
-/-- The action on a tensor product of `G`-vector bundles applies the Kronecker product of the two
-actions. -/
+/-- The action on a tensor product of {lean}`G`-vector bundles applies the Kronecker product of the
+two actions. -/
 @[simp]
 theorem act_tensorObj (A D : EquivariantFiniteRankAtlas 𝕜 G X) (g : G) (x : X)
     (v : (A ⊗ D).Fiber x) :
@@ -327,51 +339,51 @@ theorem actCLM_tensorUnit (g : G) (x : X) :
 @[simp]
 theorem tensorHom_hom (f : A ⟶ A') (k : D ⟶ D') : (f ⊗ₘ k).hom = f.hom ⊗ₘ k.hom := (rfl)
 
-/-- Whiskering of `G`-vector bundles is whiskering of the underlying bundles. -/
+/-- Whiskering of {lean}`G`-vector bundles is whiskering of the underlying bundles. -/
 @[simp]
 theorem whiskerLeft_hom (A : EquivariantFiniteRankAtlas 𝕜 G X) (k : D ⟶ D') :
     (A ◁ k).hom = A.toFiniteRankAtlas ◁ k.hom := (rfl)
 
-/-- Whiskering of `G`-vector bundles is whiskering of the underlying bundles. -/
+/-- Whiskering of {lean}`G`-vector bundles is whiskering of the underlying bundles. -/
 @[simp]
 theorem whiskerRight_hom (f : A ⟶ A') (D : EquivariantFiniteRankAtlas 𝕜 G X) :
     (f ▷ D).hom = f.hom ▷ D.toFiniteRankAtlas := (rfl)
 
-/-- The associator of `G`-vector bundles is the associator of the underlying bundles. -/
+/-- The associator of {lean}`G`-vector bundles is the associator of the underlying bundles. -/
 @[simp]
 theorem associator_hom_hom (A D C : EquivariantFiniteRankAtlas 𝕜 G X) :
     (α_ A D C).hom.hom = (α_ A.toFiniteRankAtlas D.toFiniteRankAtlas C.toFiniteRankAtlas).hom :=
   isoMk_hom_hom (G := G) _ _
 
-/-- The inverse associator of `G`-vector bundles is that of the underlying bundles. -/
+/-- The inverse associator of {lean}`G`-vector bundles is that of the underlying bundles. -/
 @[simp]
 theorem associator_inv_hom (A D C : EquivariantFiniteRankAtlas 𝕜 G X) :
     (α_ A D C).inv.hom = (α_ A.toFiniteRankAtlas D.toFiniteRankAtlas C.toFiniteRankAtlas).inv :=
   isoMk_inv_hom (G := G) _ _
 
-/-- The left unitor of `G`-vector bundles is the left unitor of the underlying bundles. -/
+/-- The left unitor of {lean}`G`-vector bundles is the left unitor of the underlying bundles. -/
 @[simp]
 theorem leftUnitor_hom_hom (A : EquivariantFiniteRankAtlas 𝕜 G X) :
     (λ_ A).hom.hom = (λ_ A.toFiniteRankAtlas).hom := isoMk_hom_hom _ _
 
-/-- The inverse left unitor of `G`-vector bundles is that of the underlying bundles. -/
+/-- The inverse left unitor of {lean}`G`-vector bundles is that of the underlying bundles. -/
 @[simp]
 theorem leftUnitor_inv_hom (A : EquivariantFiniteRankAtlas 𝕜 G X) :
     (λ_ A).inv.hom = (λ_ A.toFiniteRankAtlas).inv := isoMk_inv_hom _ _
 
-/-- The right unitor of `G`-vector bundles is the right unitor of the underlying bundles. -/
+/-- The right unitor of {lean}`G`-vector bundles is the right unitor of the underlying bundles. -/
 @[simp]
 theorem rightUnitor_hom_hom (A : EquivariantFiniteRankAtlas 𝕜 G X) :
     (ρ_ A).hom.hom = (ρ_ A.toFiniteRankAtlas).hom := isoMk_hom_hom _ _
 
-/-- The inverse right unitor of `G`-vector bundles is that of the underlying bundles. -/
+/-- The inverse right unitor of {lean}`G`-vector bundles is that of the underlying bundles. -/
 @[simp]
 theorem rightUnitor_inv_hom (A : EquivariantFiniteRankAtlas 𝕜 G X) :
     (ρ_ A).inv.hom = (ρ_ A.toFiniteRankAtlas).inv := isoMk_inv_hom _ _
 
 variable (𝕜 G X) in
 /-- The forgetful functor preserves tensor products, the unit and the structure isomorphisms on the
-nose, so the monoidal structure of `G`-vector bundles is induced from that of bundles. -/
+nose, so the monoidal structure of {lean}`G`-vector bundles is induced from that of bundles. -/
 noncomputable def inducingFunctorData : Monoidal.InducingFunctorData (forget 𝕜 G X) where
   -- In the laws below the identity comparisons have objects written through `forget`, which agree
   -- with the underlying bundles only after unfolding it, so `simp` cannot cancel them; each law
@@ -400,8 +412,8 @@ noncomputable def inducingFunctorData : Monoidal.InducingFunctorData (forget �
       (𝟙 A.toFiniteRankAtlas ⊗ₘ 𝟙 (𝟙_ (FiniteRankAtlas 𝕜 X)))) ≫ (ρ_ A.toFiniteRankAtlas).hom
     simp only [id_tensorHom_id, Category.id_comp]
 
-/-- `G`-vector bundles form a monoidal category under the tensor product with the diagonal action.
-The coherence laws are those of the underlying bundles. -/
+/-- {lean}`G`-vector bundles form a monoidal category under the tensor product with the diagonal
+action. The coherence laws are those of the underlying bundles. -/
 noncomputable instance instMonoidalCategory : MonoidalCategory (EquivariantFiniteRankAtlas 𝕜 G X) :=
   Monoidal.induced (forget 𝕜 G X) (inducingFunctorData 𝕜 G X)
 
@@ -431,44 +443,44 @@ theorem forget_δ (A D : EquivariantFiniteRankAtlas 𝕜 G X) :
 instance instMonoidalPreadditive : MonoidalPreadditive (EquivariantFiniteRankAtlas 𝕜 G X) :=
   monoidalPreadditive_of_faithful (forget 𝕜 G X)
 
-/-- The braiding `A ⊗ D ≅ D ⊗ A` of `G`-vector bundles, the braiding of the underlying bundles,
-which swaps the Kronecker coordinates on every fibre and is equivariant. -/
+/-- The braiding $`A \otimes D \cong D \otimes A` of {lean}`G`-vector bundles, the braiding of the
+underlying bundles, which swaps the Kronecker coordinates on every fibre and is equivariant. -/
 noncomputable def tensorComm (A D : EquivariantFiniteRankAtlas 𝕜 G X) : A ⊗ D ≅ D ⊗ A :=
   isoMk (β_ A.toFiniteRankAtlas D.toFiniteRankAtlas) <|
     fiberMap_act_of_fiberCLM_eq (FiniteRankAtlas.fiberCLM_tensorComm_hom _ _) fun _ _ ↦ by
       rw [actCLM_tensorObj, actCLM_tensorObj]
       exact kroneckerComm_comp_kronecker _ _
 
-/-- The braiding of `G`-vector bundles is the braiding of the underlying bundles. -/
+/-- The braiding of {lean}`G`-vector bundles is the braiding of the underlying bundles. -/
 @[simp]
 theorem tensorComm_hom_hom (A D : EquivariantFiniteRankAtlas 𝕜 G X) :
     (tensorComm A D).hom.hom = (β_ A.toFiniteRankAtlas D.toFiniteRankAtlas).hom :=
   isoMk_hom_hom _ _
 
-/-- The inverse braiding of `G`-vector bundles is that of the underlying bundles. -/
+/-- The inverse braiding of {lean}`G`-vector bundles is that of the underlying bundles. -/
 @[simp]
 theorem tensorComm_inv_hom (A D : EquivariantFiniteRankAtlas 𝕜 G X) :
     (tensorComm A D).inv.hom = (β_ A.toFiniteRankAtlas D.toFiniteRankAtlas).inv :=
   isoMk_inv_hom _ _
 
-/-- The braiding `tensorComm` of `G`-vector bundles, inherited from the underlying bundles along the
-faithful forgetful functor. -/
+/-- The braiding {name}`tensorComm` of {lean}`G`-vector bundles, inherited from the underlying
+bundles along the faithful forgetful functor. -/
 noncomputable instance instBraidedCategory : BraidedCategory (EquivariantFiniteRankAtlas 𝕜 G X) :=
   .ofFaithful (forget 𝕜 G X) tensorComm fun A D ↦ by
     rw [forget_μ, forget_μ, forget_map, tensorComm_hom_hom]
     exact (Category.id_comp _).trans (Category.comp_id _).symm
 
-/-- The braiding of `G`-vector bundles is `tensorComm`. -/
+/-- The braiding of {lean}`G`-vector bundles is {name}`tensorComm`. -/
 theorem braiding_eq_tensorComm (A D : EquivariantFiniteRankAtlas 𝕜 G X) :
     β_ A D = tensorComm A D := (rfl)
 
-/-- The braiding of `G`-vector bundles is the braiding of the underlying bundles. -/
+/-- The braiding of {lean}`G`-vector bundles is the braiding of the underlying bundles. -/
 @[simp]
 theorem braiding_hom_hom (A D : EquivariantFiniteRankAtlas 𝕜 G X) :
     (β_ A D).hom.hom = (β_ A.toFiniteRankAtlas D.toFiniteRankAtlas).hom :=
   tensorComm_hom_hom A D
 
-/-- The inverse braiding of `G`-vector bundles is that of the underlying bundles. -/
+/-- The inverse braiding of {lean}`G`-vector bundles is that of the underlying bundles. -/
 @[simp]
 theorem braiding_inv_hom (A D : EquivariantFiniteRankAtlas 𝕜 G X) :
     (β_ A D).inv.hom = (β_ A.toFiniteRankAtlas D.toFiniteRankAtlas).inv :=
@@ -480,8 +492,8 @@ noncomputable instance instBraidedForget : (forget 𝕜 G X).Braided where
     rw [forget_μ, forget_μ, forget_map, braiding_eq_tensorComm, tensorComm_hom_hom]
     exact (Category.id_comp _).trans (Category.comp_id _).symm
 
-/-- `G`-vector bundles form a symmetric monoidal category: the braiding is symmetric because it is
-on the underlying bundles. -/
+/-- {lean}`G`-vector bundles form a symmetric monoidal category: the braiding is symmetric because
+it is on the underlying bundles. -/
 noncomputable instance instSymmetricCategory :
     SymmetricCategory (EquivariantFiniteRankAtlas 𝕜 G X) :=
   .ofFaithful (forget 𝕜 G X)

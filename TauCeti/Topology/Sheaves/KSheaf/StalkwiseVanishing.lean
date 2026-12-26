@@ -14,53 +14,60 @@ public import TauCeti.Topology.Sheaves.KSheaf.Module
 public import TauCeti.Topology.Sheaves.KSheaf.Pullback
 public import TauCeti.Topology.Sheaves.KSheaf.ToPresheaf
 public import TauCeti.Topology.Sets.Compacts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of the cohomology of homotopy K-sheaves on stalks
 
-The cohomology of a K-presheaf `F` of cochain complexes on a space `X` is *locally bounded below*
-(`TopCat.KPresheaf.LocallyBoundedBelow`) if every point has a neighbourhood `U` and an integer `N`
-such that `H^i(F(K)) = 0` for all compact `K ⊆ U` and all `i ≤ N`. This condition is preserved by
-pullback along continuous maps (`TopCat.KPresheaf.LocallyBoundedBelow.pullback`) and by mapping
-cones (`TopCat.KPresheaf.LocallyBoundedBelow.mappingConeFunctor`, by
-`CochainComplex.exactAt_mappingCone`). For homotopy K-sheaves of complexes of modules on a locally
-compact Hausdorff space, it lets vanishing of the cohomology of the stalks `F({x})` pass to every
-compact set. This rests on two facts about homotopy K-sheaves.
+The cohomology of a K-presheaf $`F` of cochain complexes on a space $`X` is _locally bounded below_
+({forward}`TopCat.KPresheaf.LocallyBoundedBelow`) if every point has a neighbourhood $`U` and an
+integer $`N` such that $`H^i(F(K)) = 0` for all compact $`K \subseteq U` and all $`i \le N`. This
+condition is preserved by pullback along continuous maps
+({forward}`TopCat.KPresheaf.LocallyBoundedBelow.pullback`) and by mapping cones
+({forward}`TopCat.KPresheaf.LocallyBoundedBelow.mappingConeFunctor`, by
+{name}`CochainComplex.exactAt_mappingCone`). For homotopy K-sheaves of complexes of modules on a
+locally compact Hausdorff space, it lets vanishing of the cohomology of the stalks $`F(\{x\})` pass
+to every compact set. This rests on two facts about homotopy K-sheaves.
 
-* **Stalkwise vanishing propagates up one degree**
-  (`TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton`). Let `W ⊆ X` be a
-  set such that `H^i(F(K)) = 0` for all compact `K ⊆ W`. If the stalks `H^(i + 1)(F({x}))` vanish
-  for `x ∈ W`, then `H^(i + 1)(F(K)) = 0` for all compact `K ⊆ W`. A class on `K` extends to a
-  compact neighbourhood of `K`, and near each point of `K` it then vanishes, because cohomology
-  commutes with the colimit over compact neighbourhoods
-  (`TopCat.KPresheaf.exists_mem_nhds_map_inf_eq_zero`, for any K-presheaf of modules which vanishes
-  at `∅` and whose values are colimits over compact neighbourhoods). Finitely many of these
-  neighbourhoods cover `K`, and by the Mayer–Vietoris axiom and the vanishing in degree `i` a
-  class on a union of two compact sets in `W` is determined by its restrictions to them. The same
-  argument shows that a K-sheaf of modules with zero stalks is zero
-  (`TopCat.KPresheaf.IsKSheaf.isZero_obj_of_forall_isZero_singleton`).
-* **Vanishing below a degree is local**
-  (`TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_mem_nhds`): if every point has a
-  neighbourhood on whose compact subsets the cohomology vanishes in degrees `≤ n`, then it vanishes
-  in degrees `≤ n` on every compact set. A compact set is a finite union of compact sets inside
-  such neighbourhoods, and the Mayer–Vietoris axiom glues the vanishing.
+* *Stalkwise vanishing propagates up one degree*
+  ({forward}`TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton`). Let
+  $`W \subseteq X` be a set such that $`H^i(F(K)) = 0` for all compact $`K \subseteq W`. If the
+  stalks $`H^{i + 1}(F(\{x\}))` vanish for $`x \in W`, then $`H^{i + 1}(F(K)) = 0` for all compact
+  $`K \subseteq W`. A class on $`K` extends to a compact neighbourhood of $`K`, and near each point
+  of $`K` it then vanishes, because cohomology commutes with the colimit over compact neighbourhoods
+  ({name}`TopCat.KPresheaf.exists_mem_nhds_map_inf_eq_zero`, for any K-presheaf of modules which
+  vanishes at $`\emptyset` and whose values are colimits over compact neighbourhoods). Finitely many
+  of these neighbourhoods cover $`K`, and by the Mayer–Vietoris axiom and the vanishing in degree
+  $`i` a class on a union of two compact sets in $`W` is determined by its restrictions to them. The
+  same argument shows that a K-sheaf of modules with zero stalks is zero
+  ({forward}`TopCat.KPresheaf.IsKSheaf.isZero_obj_of_forall_isZero_singleton`).
+* *Vanishing below a degree is local*
+  ({name}`TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_mem_nhds`): if every point has a
+  neighbourhood on whose compact subsets the cohomology vanishes in degrees $`\le n`, then it
+  vanishes in degrees $`\le n` on every compact set. A compact set is a finite union of compact sets
+  inside such neighbourhoods, and the Mayer–Vietoris axiom glues the vanishing.
 
 Together they show that a homotopy K-sheaf whose cohomology is locally bounded below, and whose
-stalks have no cohomology in degrees `≤ n`, has no cohomology in degrees `≤ n` on any compact set
-(`TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton_of_le`): the first fact,
-applied near a point from its local lower bound `N` up to degree `n`, gives vanishing near every
-point, and the second makes it global. In particular such a homotopy K-sheaf with acyclic stalks is
-acyclic (`TopCat.KPresheaf.IsHomotopyKSheaf.acyclic_of_forall_acyclic_singleton`).
+stalks have no cohomology in degrees $`\le n`, has no cohomology in degrees $`\le n` on any compact
+set ({forward}`TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton_of_le`): the
+first fact, applied near a point from its local lower bound $`N` up to degree $`n`, gives vanishing
+near every point, and the second makes it global. In particular such a homotopy K-sheaf with acyclic
+stalks is acyclic
+({forward}`TopCat.KPresheaf.IsHomotopyKSheaf.acyclic_of_forall_acyclic_singleton`).
 
-The same colimit argument shows that, for a closed set `Z`, vanishing of the cohomology on the
-compact sets inside `Z` and on those disjoint from `Z` implies vanishing on every compact set
-(`TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_subset_or_disjoint`): a class on `K`
-vanishes near `K ∩ Z`, say on `K ∩ M` for a compact neighbourhood `M` of `K ∩ Z`, and on the part
-of `K` outside the interior of `M`, which misses `Z`, so it vanishes by the Mayer–Vietoris axiom.
+The same colimit argument shows that, for a closed set $`Z`, vanishing of the cohomology on the
+compact sets inside $`Z` and on those disjoint from $`Z` implies vanishing on every compact set
+({forward}`TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_subset_or_disjoint`): a class on $`K`
+vanishes near $`K \cap Z`, say on $`K \cap M` for a compact neighbourhood $`M` of $`K \cap Z`, and
+on the part of $`K` outside the interior of $`M`, which misses $`Z`, so it vanishes by the
+Mayer–Vietoris axiom.
 
-These results are used for pure homotopy K-sheaves (`TopCat.KPresheaf.IsPure`, Pardon,
-Lemmas A.5.3 and A.5.5) and for the stalkwise criterion for quasi-isomorphisms (Pardon,
-Corollary A.4.19).
+These results are used for pure homotopy K-sheaves
+({name (scope := "TauCeti.Topology.Sheaves.KSheaf.Pure.Basic")}`TopCat.KPresheaf.IsPure`, Pardon,
+Lemmas A.5.3 and A.5.5) and for the stalkwise criterion for quasi-isomorphisms (Pardon, Corollary
+A.4.19).
 
 The stalkwise argument chases elements through filtered colimits, so it is stated for modules over
 a ring rather than in an arbitrary abelian category: in a general Grothendieck abelian category an
@@ -68,25 +75,25 @@ object mapping to zero in a filtered colimit need not already map to zero at som
 
 ## Main definitions
 
-* `TopCat.KPresheaf.LocallyBoundedBelow`: K-presheaves of cochain complexes with locally bounded
-  below cohomology.
+* {forward}`TopCat.KPresheaf.LocallyBoundedBelow`: K-presheaves of cochain complexes with locally
+  bounded below cohomology.
 
 ## Main results
 
-* `TopCat.KPresheaf.LocallyBoundedBelow.pullback`: pullback along a continuous map preserves
-  locally bounded below cohomology.
-* `TopCat.KPresheaf.LocallyBoundedBelow.mappingConeFunctor`: the mapping cone of a morphism of
-  K-presheaves with locally bounded below cohomology has locally bounded below cohomology.
-* `TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton`: stalkwise vanishing
-  propagates one degree up.
-* `TopCat.KPresheaf.IsKSheaf.isZero_obj_of_forall_isZero_singleton`: a K-sheaf of modules with
-  zero stalks is zero.
-* `TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton_of_le`,
-  `TopCat.KPresheaf.IsHomotopyKSheaf.acyclic_of_forall_acyclic_singleton`: for locally bounded below
-  cohomology, vanishing on the stalks up to a degree, or in all degrees, implies vanishing on every
-  compact set.
-* `TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_subset_or_disjoint`: vanishing of
-  cohomology on the compact sets inside a closed set `Z` and on those disjoint from `Z` implies
+* {forward}`TopCat.KPresheaf.LocallyBoundedBelow.pullback`: pullback along a continuous map
+  preserves locally bounded below cohomology.
+* {forward}`TopCat.KPresheaf.LocallyBoundedBelow.mappingConeFunctor`: the mapping cone of a morphism
+  of K-presheaves with locally bounded below cohomology has locally bounded below cohomology.
+* {forward}`TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton`: stalkwise
+  vanishing propagates one degree up.
+* {forward}`TopCat.KPresheaf.IsKSheaf.isZero_obj_of_forall_isZero_singleton`: a K-sheaf of modules
+  with zero stalks is zero.
+* {forward}`TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton_of_le`,
+  {forward}`TopCat.KPresheaf.IsHomotopyKSheaf.acyclic_of_forall_acyclic_singleton`: for locally
+  bounded below cohomology, vanishing on the stalks up to a degree, or in all degrees, implies
+  vanishing on every compact set.
+* {forward}`TopCat.KPresheaf.IsHomotopyKSheaf.exactAt_of_forall_subset_or_disjoint`: vanishing of
+  cohomology on the compact sets inside a closed set $`Z` and on those disjoint from $`Z` implies
   vanishing on all compact sets.
 
 ## References
@@ -109,33 +116,33 @@ section Abelian
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {F : KPresheaf (CochainComplex C ℤ) X}
 
-/-- The cohomology of a K-presheaf `F` of cochain complexes is *locally bounded below* if every
-point has a neighbourhood `U` and an integer `N` such that the cohomology of `F(K)` vanishes in
-degrees `≤ N` for every compact `K ⊆ U`. -/
+/-- The cohomology of a K-presheaf {lean}`F` of cochain complexes is _locally bounded below_ if
+every point has a neighbourhood $`U` and an integer $`N` such that the cohomology of $`F(K)`
+vanishes in degrees $`\le N` for every compact $`K \subseteq U`. -/
 def LocallyBoundedBelow (F : KPresheaf (CochainComplex C ℤ) X) : Prop :=
   ∀ x : X, ∃ U ∈ 𝓝 x, ∃ N : ℤ, ∀ K : Compacts X, (K : Set X) ⊆ U → ∀ i ≤ N,
     (F.obj (op K)).ExactAt i
 
 omit [T2Space X] in
-/-- Unfolding characterisation of `TopCat.KPresheaf.LocallyBoundedBelow`. -/
+/-- Unfolding characterisation of {name}`TopCat.KPresheaf.LocallyBoundedBelow`. -/
 theorem locallyBoundedBelow_iff : F.LocallyBoundedBelow ↔
     ∀ x : X, ∃ U ∈ 𝓝 x, ∃ N : ℤ, ∀ K : Compacts X, (K : Set X) ⊆ U → ∀ i ≤ N,
       (F.obj (op K)).ExactAt i :=
   Iff.rfl
 
 omit [T2Space X] in
-/-- If the cohomology of `F` is locally bounded below, then every point `x` has a neighbourhood
-`U` and an integer `N` such that the cohomology of `F(K)` vanishes in degrees `≤ N` for every
-compact `K ⊆ U`. -/
+/-- If the cohomology of {lean}`F` is locally bounded below, then every point {lean}`x` has a
+neighbourhood $`U` and an integer $`N` such that the cohomology of $`F(K)` vanishes in degrees
+$`\le N` for every compact $`K \subseteq U`. -/
 theorem LocallyBoundedBelow.exists_mem_nhds (hF : F.LocallyBoundedBelow) (x : X) :
     ∃ U ∈ 𝓝 x, ∃ N : ℤ, ∀ K : Compacts X, (K : Set X) ⊆ U → ∀ i ≤ N,
       (F.obj (op K)).ExactAt i :=
   hF x
 
 omit [T2Space X] in
-/-- Locally bounded below cohomology is preserved by pullback along a continuous map: the
-preimage of a neighbourhood of `f x` on which the cohomology of `F` vanishes below `N` is a
-neighbourhood of `x` on which the cohomology of the pullback vanishes below `N`. -/
+/-- Locally bounded below cohomology is preserved by pullback along a continuous map: the preimage
+of a neighbourhood of {lean}`f x` on which the cohomology of {lean}`F` vanishes below $`N` is a
+neighbourhood of {lean}`x` on which the cohomology of the pullback vanishes below $`N`. -/
 theorem LocallyBoundedBelow.pullback {Y : TopCat.{w}} (f : X ⟶ Y)
     {F : KPresheaf (CochainComplex C ℤ) Y} (hF : F.LocallyBoundedBelow) :
     ((KPresheaf.pullback f).obj F).LocallyBoundedBelow := by
@@ -146,9 +153,10 @@ theorem LocallyBoundedBelow.pullback {Y : TopCat.{w}} (f : X ⟶ Y)
       hN _ (by simpa [Compacts.coe_map] using hK) i hi⟩
 
 omit [T2Space X] in
-/-- The mapping cone `K ↦ cone (τ_K)` of a morphism `τ : F ⟶ G` of K-presheaves of cochain
-complexes whose cohomology is locally bounded below has locally bounded below cohomology: near a
-point, it vanishes below the lower bounds of `F` and `G`, the one of `F` lowered by one. -/
+/-- The mapping cone $`K \mapsto \operatorname{cone}(\tau_K)` of a morphism
+$`\tau : F \longrightarrow G` of K-presheaves of cochain complexes whose cohomology is locally
+bounded below has locally bounded below cohomology: near a point, it vanishes below the lower bounds
+of {lean}`F` and {lean}`G`, the one of {lean}`F` lowered by one. -/
 theorem LocallyBoundedBelow.mappingConeFunctor {F G : KPresheaf (CochainComplex C ℤ) X}
     (τ : F ⟶ G) (hF : F.LocallyBoundedBelow) (hG : G.LocallyBoundedBelow) :
     LocallyBoundedBelow (NatTrans.mappingConeFunctor τ) := by
@@ -166,16 +174,16 @@ section Module
 
 variable {R : Type w} [Ring R]
 
-/-- The restrictions of `G` form a pullback square on every bicartesian square of compact sets
-whose union lies in `W`. -/
+/-- The restrictions of {lean}`G` form a pullback square on every bicartesian square of compact sets
+whose union lies in {lean}`W`. -/
 private def IsPullbackOn (G : KPresheaf (ModuleCat.{w} R) X) (W : Set X) : Prop :=
   ∀ ⦃K₁ K₂ K₃ K₄ : Compacts X⦄ (h : Lattice.BicartSq K₁ K₂ K₃ K₄), (K₄ : Set X) ⊆ W →
     IsPullback (G.map (opHomOfLE h.le₂₄)) (G.map (opHomOfLE h.le₃₄)) (G.map (opHomOfLE h.le₁₂))
       (G.map (opHomOfLE h.le₁₃))
 
-/-- A class on a compact set `K ⊆ W` vanishes if its restrictions to the pieces `K ∩ L a` of a
-finite cover vanish, provided restrictions to two compact sets form a pullback square on their
-union inside `W`. -/
+/-- A class on a compact set $`K \subseteq W` vanishes if its restrictions to the pieces
+$`K \cap L a` of a finite cover vanish, provided restrictions to two compact sets form a pullback
+square on their union inside {lean}`W`. -/
 private theorem eq_zero_of_forall_map_inf_eq_zero (G : KPresheaf (ModuleCat.{w} R) X)
     {W : Set X} (hbot : IsZero (G.obj (op ⊥)))
     (hpb : IsPullbackOn G W)
@@ -212,9 +220,10 @@ private theorem eq_zero_of_forall_map_inf_eq_zero (G : KPresheaf (ModuleCat.{w} 
 
 variable [WeaklyLocallyCompactSpace X]
 
-/-- A K-presheaf of modules vanishes on the compact subsets of `W` if it vanishes at `∅`, its
-values are colimits over compact neighbourhoods, its stalks at the points of `W` vanish, and
-restrictions to two compact sets form a pullback square on their union inside `W`. -/
+/-- A K-presheaf of modules vanishes on the compact subsets of {lean}`W` if it vanishes at
+$`\emptyset`, its values are colimits over compact neighbourhoods, its stalks at the points of
+{lean}`W` vanish, and restrictions to two compact sets form a pullback square on their union inside
+{lean}`W`. -/
 private theorem isZero_obj_of_forall_isZero_singleton_aux (G : KPresheaf (ModuleCat.{w} R) X)
     {W : Set X} (hbot : IsZero (G.obj (op ⊥)))
     (hpb : IsPullbackOn G W)
@@ -228,7 +237,7 @@ private theorem isZero_obj_of_forall_isZero_singleton_aux (G : KPresheaf (Module
   obtain ⟨t, ht, hKt⟩ := K.isCompact.elim_nhds_subcover (fun p ↦ M p) hM
   exact eq_zero_of_forall_map_inf_eq_zero G hbot hpb M t K hKW hKt x fun p hp ↦ hMx p (ht p hp)
 
-/-- A K-sheaf of modules on a locally compact Hausdorff space whose stalks `G({x})` all vanish is
+/-- A K-sheaf of modules on a locally compact Hausdorff space whose stalks $`G(\{x\})` all vanish is
 zero. -/
 theorem IsKSheaf.isZero_obj_of_forall_isZero_singleton {G : KPresheaf (ModuleCat.{w} R) X}
     (hG : G.IsKSheaf) (h : ∀ x : X, IsZero (G.obj (op {x}))) (K : Compacts X) :
@@ -237,10 +246,11 @@ theorem IsKSheaf.isZero_obj_of_forall_isZero_singleton {G : KPresheaf (ModuleCat
     hG.nonempty_isTerminal.some.isZero (fun _ _ _ _ h' _ ↦ hG.isPullback h')
     hG.nonempty_isColimit_coconeOfCompacts (fun x _ ↦ h x) K (Set.subset_univ _)
 
-/-- In a homotopy K-sheaf of complexes of modules on a locally compact Hausdorff space, let `W` be
-a set such that the cohomology of `F(K)` vanishes in degree `i` for every compact `K ⊆ W`. If the
-cohomology of the stalks `F({x})` vanishes in degree `i + 1` at every point of `W`, then the
-cohomology of `F(K)` vanishes in degree `i + 1` for every compact `K ⊆ W`. -/
+/-- In a homotopy K-sheaf of complexes of modules on a locally compact Hausdorff space, let
+{lean}`W` be a set such that the cohomology of $`F(K)` vanishes in degree {lean}`i` for every
+compact $`K \subseteq W`. If the cohomology of the stalks $`F(\{x\})` vanishes in degree $`i + 1` at
+every point of {lean}`W`, then the cohomology of $`F(K)` vanishes in degree $`i + 1` for every
+compact $`K \subseteq W`. -/
 theorem IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton
     {F : KPresheaf (CochainComplex (ModuleCat.{w} R) ℤ) X} (hF : F.IsHomotopyKSheaf) {W : Set X}
     {i j : ℤ} (hij : i + 1 = j) (hi : ∀ K : Compacts X, (K : Set X) ⊆ W → (F.obj (op K)).ExactAt i)
@@ -256,11 +266,12 @@ theorem IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton
   · obtain ⟨_, hc, _⟩ := hF.exists_isColimit_quasiIso_desc K
     exact F.nonempty_isColimit_coconeOfCompacts_homology K hc j
 
-/-- **Stalkwise vanishing up to a degree.** Let `F` be a homotopy K-sheaf of complexes of modules
-on a locally compact Hausdorff space whose cohomology is locally bounded below: every point has a
-neighbourhood `U` and an integer `N` such that the cohomology of `F(K)` vanishes in degrees `≤ N`
-for every compact `K ⊆ U`. If the cohomology of every stalk `F({x})` vanishes in degrees `≤ n`,
-then the cohomology of `F(K)` vanishes in degrees `≤ n` for every compact `K`. -/
+/-- *Stalkwise vanishing up to a degree.* Let {lean}`F` be a homotopy K-sheaf of complexes of
+modules on a locally compact Hausdorff space whose cohomology is locally bounded below: every point
+has a neighbourhood $`U` and an integer $`N` such that the cohomology of $`F(K)` vanishes in degrees
+$`\le N` for every compact $`K \subseteq U`. If the cohomology of every stalk $`F(\{x\})` vanishes
+in degrees $`\le n`, then the cohomology of $`F(K)` vanishes in degrees $`\le n` for every compact
+{lean}`K`. -/
 theorem IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton_of_le
     {F : KPresheaf (CochainComplex (ModuleCat.{w} R) ℤ) X} (hF : F.IsHomotopyKSheaf)
     (hlb : F.LocallyBoundedBelow)
@@ -283,8 +294,8 @@ theorem IsHomotopyKSheaf.exactAt_of_forall_exactAt_singleton_of_le
           (fun x _ ↦ hn x i hin) K hK
   exact step (i' - N).toNat i' (by omega) hi' K' hK'
 
-/-- **Acyclic stalks.** A homotopy K-sheaf of complexes of modules on a locally compact Hausdorff
-space whose cohomology is locally bounded below, and whose stalks `F({x})` are all acyclic, is
+/-- *Acyclic stalks.* A homotopy K-sheaf of complexes of modules on a locally compact Hausdorff
+space whose cohomology is locally bounded below, and whose stalks $`F(\{x\})` are all acyclic, is
 acyclic on every compact set. -/
 theorem IsHomotopyKSheaf.acyclic_of_forall_acyclic_singleton
     {F : KPresheaf (CochainComplex (ModuleCat.{w} R) ℤ) X} (hF : F.IsHomotopyKSheaf)
@@ -292,10 +303,10 @@ theorem IsHomotopyKSheaf.acyclic_of_forall_acyclic_singleton
     (h : ∀ x : X, (F.obj (op {x})).Acyclic) (K : Compacts X) : (F.obj (op K)).Acyclic :=
   fun i ↦ hF.exactAt_of_forall_exactAt_singleton_of_le hlb (n := i) (fun x j _ ↦ h x j) K le_rfl
 
-/-- In a homotopy K-sheaf of complexes of modules on a locally compact Hausdorff space, let `Z` be
-a closed set. If the cohomology of `F(K)` vanishes in degrees `≤ n` for every compact `K` inside
-`Z` and for every compact `K` disjoint from `Z`, then it vanishes in degrees `≤ n` for every
-compact `K`. -/
+/-- In a homotopy K-sheaf of complexes of modules on a locally compact Hausdorff space, let
+{lean}`Z` be a closed set. If the cohomology of $`F(K)` vanishes in degrees $`\le n` for every
+compact {lean}`K` inside {lean}`Z` and for every compact {lean}`K` disjoint from {lean}`Z`, then it
+vanishes in degrees $`\le n` for every compact {lean}`K`. -/
 theorem IsHomotopyKSheaf.exactAt_of_forall_subset_or_disjoint
     {F : KPresheaf (CochainComplex (ModuleCat.{w} R) ℤ) X} (hF : F.IsHomotopyKSheaf) {Z : Set X}
     (hZ : IsClosed Z) {n : ℤ}

@@ -11,102 +11,110 @@ import TauCeti.Topology.ContinuousOn.Extension
 import TauCeti.Geometry.Manifold.Boundary.Invariance
 import TauCeti.Geometry.Manifold.Boundary.Model
 import TauCeti.Geometry.Manifold.IsManifold.Interior.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of the strata of a cell-like stratification
 
-In a cell-like stratification `σ : X → S` with dimension function `dim` (`TauCeti.IsCellLike`,
-Pardon, Definition 6.1.2), every closed stratum `X^≤s` is a topological manifold of dimension
-`dim s` whose boundary is the union `X^<s` of the strata below `s`. This file derives, by
-invariance of domain, how the dimensions of the strata containing a point compare, and what the
-boundary of a closed stratum looks like near a point of a stratum of codimension one in it. These
-are the local facts about compactified moduli spaces with corners that the incidences of their
-codimension-one faces rest on.
+In a cell-like stratification $`\sigma : X \to S` with dimension function $`\dim`
+({name}`TauCeti.IsCellLike`, Pardon, Definition 6.1.2), every closed stratum $`X^{\le s}` is a
+topological manifold of dimension $`\dim s` whose boundary is the union {forward_lean}`X^<s` of the
+strata below $`s`. This file derives, by invariance of domain, how the dimensions of the strata
+containing a point compare, and what the boundary of a closed stratum looks like near a point of a
+stratum of codimension one in it. These are the local facts about compactified moduli spaces with
+corners that the incidences of their codimension-one faces rest on.
 
-The statements come from two facts about a manifold with boundary `(Y₂, B₂)` of dimension `n₂` in
-a space `X` (`TauCeti.IsManifoldBoundaryPair`), when the interior `Y₁ \ B₁` of a manifold with
-boundary `(Y₁, B₁)` of dimension `n₁` lies in the boundary `B₂` and `x ∈ Y₁ \ B₁`.
+The statements come from two facts about a manifold with boundary $`(Y_2, B_2)` of dimension $`n_2`
+in a space $`X` ({name}`TauCeti.IsManifoldBoundaryPair`), when the interior $`Y_1 \setminus B_1` of
+a manifold with boundary $`(Y_1, B_1)` of dimension $`n_1` lies in the boundary $`B_2` and
+$`x \in Y_1 \setminus B_1`.
 
-* **Dimension.** Then `n₁ < n₂`
-  (`TauCeti.IsManifoldBoundaryPair.lt_of_diff_subset`): near `x` the boundary `B₂` is read by a
-  boundary chart of `(Y₂, B₂)` as an open subset of the hyperplane `ℝ^(n₂ - 1)`
-  (`TauCeti.IsManifoldBoundaryPair.exists_isOpen_continuousOn_injOn_of_mem`), while a continuous
-  injection from a nonempty open subset of `ℝ^n₁` into `Y₁ \ B₁` passes through `x`
-  (`TauCeti.IsManifoldBoundaryPair.exists_isOpen_continuousOn_injOn_mapsTo`), read through a chart
-  whose source misses `B₁`
-  (`TauCeti.IsManifoldBoundaryPair.exists_openPartialHomeomorph_of_notMem`; a boundary chart at `x`
-  restricts to one on the open half `0 < x₀`), and a continuous
-  injection of a nonempty open subset of `ℝ^n₁` into `ℝ^(n₂ - 1)` forces `n₁ ≤ n₂ - 1`
-  (`IsOpen.finrank_le_of_continuousOn_of_injOn`).
-* **Codimension one.** If moreover `n₁ + 1 = n₂`, the image in the hyperplane of the open subset
-  of `ℝ^n₁` under this continuous injection is open, by invariance of domain, so near `x` every
-  point of `B₂` lies in `Y₁ \ B₁`
-  (`TauCeti.IsManifoldBoundaryPair.exists_isOpen_inter_subset_diff`).
+* *Dimension.* Then $`n_1 < n_2` ({forward}`TauCeti.IsManifoldBoundaryPair.lt_of_diff_subset`): near
+  $`x` the boundary $`B_2` is read by a boundary chart of $`(Y_2, B_2)` as an open subset of the
+  hyperplane $`\mathbb{R}^{n_2 - 1}`
+  ({forward}`TauCeti.IsManifoldBoundaryPair.exists_isOpen_continuousOn_injOn_of_mem`), while a
+  continuous injection from a nonempty open subset of $`\mathbb{R}^n_1` into $`Y_1 \setminus B_1`
+  passes through $`x`
+  ({forward}`TauCeti.IsManifoldBoundaryPair.exists_isOpen_continuousOn_injOn_mapsTo`), read through
+  a chart whose source misses $`B_1`
+  ({forward}`TauCeti.IsManifoldBoundaryPair.exists_openPartialHomeomorph_of_notMem`; a boundary
+  chart at $`x` restricts to one on the open half $`0 < x_0`), and a continuous injection of a
+  nonempty open subset of $`\mathbb{R}^n_1` into $`\mathbb{R}^{n_2 - 1}` forces $`n_1 \le n_2 - 1`
+  ({name}`IsOpen.finrank_le_of_continuousOn_of_injOn`).
+* *Codimension one.* If moreover $`n_1 + 1 = n_2`, the image in the hyperplane of the open subset of
+  $`\mathbb{R}^n_1` under this continuous injection is open, by invariance of domain, so near $`x`
+  every point of $`B_2` lies in $`Y_1 \setminus B_1`
+  ({forward}`TauCeti.IsManifoldBoundaryPair.exists_isOpen_inter_subset_diff`).
 
-For a cell-like stratification, on a part `U` of `X` (`TauCeti.IsCellLikeOn`), the interior of the
-closed stratum of `s = σ x` lies in the boundary `X^<t` of the closed stratum of every `t > s`.
-Hence:
+For a cell-like stratification, on a part $`U` of $`X` ({name}`TauCeti.IsCellLikeOn`), the interior
+of the closed stratum of $`s = \sigma x` lies in the boundary {forward_lean}`X^<t` of the closed
+stratum of every $`t > s`. Hence:
 
-* **Strict monotonicity.** The dimension increases strictly along the strata above a point:
-  `σ x < t` implies `dim (σ x) < dim t` (`TauCeti.IsCellLikeOn.dim_lt_of_lt`), and so
-  `σ x ≤ t` implies `dim (σ x) ≤ dim t` (`TauCeti.IsCellLikeOn.dim_le_of_le`). This sharpens
-  `TauCeti.IsCellLikeOn.one_le_of_lt`.
-* **Top dimension.** A point of the closed stratum of `t` whose own stratum has dimension at least
-  `dim t` lies in the open stratum `X^t` (`TauCeti.IsCellLikeOn.eq_of_le_of_dim_le`). So, on a
-  closed stratum, the points of the open stratum are exactly those whose stratum has the top
-  dimension.
-* **Codimension one.** If `σ x < t` and `dim t = dim (σ x) + 1`, then near `x` the boundary `X^<t`
-  of the closed stratum of `t` is the stratum of `x`
-  (`TauCeti.IsCellLikeOn.exists_isOpen_inter_subset_of_dim_eq_add_one`): no stratum below `t`
-  other than `σ x` comes close to `x`. In a boundary chart of `X^≤t` at `x`, the stratum of `x` is
-  therefore open in the hyperplane; this is the local structure along which a codimension-one face
-  is incident to the strata above it.
+* *Strict monotonicity.* The dimension increases strictly along the strata above a point:
+  $`\sigma x < t` implies $`\dim(\sigma(x)) < \dim t`
+  ({forward}`TauCeti.IsCellLikeOn.dim_lt_of_lt`), and so $`\sigma x \le t` implies
+  $`\dim(\sigma(x)) \le \dim t` ({forward}`TauCeti.IsCellLikeOn.dim_le_of_le`). This sharpens
+  {name}`TauCeti.IsCellLikeOn.one_le_of_lt`.
+* *Top dimension.* A point of the closed stratum of $`t` whose own stratum has dimension at least
+  $`\dim t` lies in the open stratum $`X^t` ({forward}`TauCeti.IsCellLikeOn.eq_of_le_of_dim_le`).
+  So, on a closed stratum, the points of the open stratum are exactly those whose stratum has the
+  top dimension.
+* *Codimension one.* If $`\sigma x < t` and $`\dim t = \dim(\sigma(x)) + 1`, then near $`x` the
+  boundary {forward_lean}`X^<t` of the closed stratum of $`t` is the stratum of $`x`
+  ({forward}`TauCeti.IsCellLikeOn.exists_isOpen_inter_subset_of_dim_eq_add_one`): no stratum below
+  $`t` other than $`\sigma x` comes close to $`x`. In a boundary chart of $`X^{\le t}` at $`x`, the
+  stratum of $`x` is therefore open in the hyperplane; this is the local structure along which a
+  codimension-one face is incident to the strata above it.
 
 The same statements hold for a cell-like stratification of the whole space
-(`TauCeti.IsCellLike.dim_lt_of_lt` and its companions).
+({forward}`TauCeti.IsCellLike.dim_lt_of_lt` and its companions).
 
 ## Inside a manifold with boundary
 
-When the part `U` carrying the cell-like stratification is itself a manifold with boundary
-`(U, B)` of dimension `n`, as the regular locus of a thickening of an implicit atlas is, the
+When the part $`U` carrying the cell-like stratification is itself a manifold with boundary
+$`(U, B)` of dimension $`n`, as the regular locus of a thickening of an implicit atlas is, the
 remaining local consequences of Pardon's Lemma 6.1.5 hold.
 
-* **Top strata.** Every stratum above a point of `U` has dimension at most `n`
-  (`TauCeti.IsCellLikeOn.dim_le_of_isManifoldBoundaryPair`). The stratum of `x ∈ U` has dimension
-  `n` exactly when it is a neighbourhood of `x` in `U`
-  (`TauCeti.IsCellLikeOn.dim_eq_iff_preimage_singleton_mem_nhdsWithin`), so the strata of
-  dimension `n` are open in `U` (`TauCeti.IsCellLikeOn.isOpen_domRestrict_preimage_singleton`);
-  they miss the boundary `B` (`TauCeti.IsCellLikeOn.notMem_of_dim_eq`).
-* **Codimension-one faces.** For a stratification by a finite poset, a point `x` of a stratum of
-  dimension `n - 1` lies only below strata of dimension `n`
-  (`TauCeti.IsCellLikeOn.dim_eq_of_lt`): below exactly one if `x ∈ B`
-  (`TauCeti.IsCellLikeOn.ncard_Ioi_eq_one`), and below exactly two if `x ∉ B`
-  (`TauCeti.IsCellLikeOn.ncard_Ioi_eq_two`). These are the one incident top side of a physical
-  boundary face and the two incident top sides of an interior codimension-one face. Two strata
-  above such a point `x` force `x ∉ B`, and their closed strata together form a neighbourhood of
-  `x` in `U`, two half-spaces glued along the stratum of `x`
-  (`TauCeti.IsCellLikeOn.notMem_and_union_mem_nhdsWithin`).
+* *Top strata.* Every stratum above a point of $`U` has dimension at most $`n`
+  ({forward}`TauCeti.IsCellLikeOn.dim_le_of_isManifoldBoundaryPair`). The stratum of $`x \in U` has
+  dimension $`n` exactly when it is a neighbourhood of $`x` in $`U`
+  ({forward}`TauCeti.IsCellLikeOn.dim_eq_iff_preimage_singleton_mem_nhdsWithin`), so the strata of
+  dimension $`n` are open in $`U`
+  ({forward}`TauCeti.IsCellLikeOn.isOpen_domRestrict_preimage_singleton`); they miss the boundary
+  $`B` ({forward}`TauCeti.IsCellLikeOn.notMem_of_dim_eq`).
+* *Codimension-one faces.* For a stratification by a finite poset, a point $`x` of a stratum of
+  dimension $`n - 1` lies only below strata of dimension $`n`
+  ({forward}`TauCeti.IsCellLikeOn.dim_eq_of_lt`): below exactly one if $`x \in B`
+  ({forward}`TauCeti.IsCellLikeOn.ncard_Ioi_eq_one`), and below exactly two if $`x \notin B`
+  ({forward}`TauCeti.IsCellLikeOn.ncard_Ioi_eq_two`). These are the one incident top side of a
+  physical boundary face and the two incident top sides of an interior codimension-one face. Two
+  strata above such a point $`x` force $`x \notin B`, and their closed strata together form a
+  neighbourhood of $`x` in $`U`, two half-spaces glued along the stratum of $`x`
+  ({forward}`TauCeti.IsCellLikeOn.notMem_and_union_mem_nhdsWithin`).
 
-They rest on four facts about manifolds with boundary in `X`, all from invariance of domain. The
-interior `Y \ B` of a manifold with boundary is dense in it
-(`TauCeti.IsManifoldBoundaryPair.inter_diff_nonempty`). A manifold with boundary that is a
+They rest on four facts about manifolds with boundary in $`X`, all from invariance of domain. The
+interior $`Y \setminus B` of a manifold with boundary is dense in it
+({forward}`TauCeti.IsManifoldBoundaryPair.inter_diff_nonempty`). A manifold with boundary that is a
 neighbourhood of a point in another one has at least its dimension
-(`TauCeti.IsManifoldBoundaryPair.le_of_mem_nhdsWithin`). Near an interior point of `Y₁`, a
-manifold `Y₂` of the same dimension containing `Y₁` has no boundary point, and `Y₁ \ B₁` is a
-neighbourhood of the point in `Y₂`
-(`TauCeti.IsManifoldBoundaryPair.notMem_and_diff_mem_nhdsWithin`). Let `(Y₁, B₁)`, `(Y₂, B₂)` and
-`(Y, B)` all have dimension `n`, with `Y₁` and `Y₂` having disjoint interiors. If `x ∈ B₁`,
-`B₁ = B₂` near `x`, and `Y₁ ∪ Y₂` lies in `Y` near `x`, then `Y₁ ∪ Y₂` is a neighbourhood of `x` in
-`Y` and `x ∉ B` (`TauCeti.IsManifoldBoundaryPair.notMem_and_union_mem_nhdsWithin`): the inverses of
-boundary charts of `Y₁` and `Y₂` glue along the common boundary to a continuous injection of an
-open subset of `ℝ^(n - 1) × ℝ` through `x`.
+({forward}`TauCeti.IsManifoldBoundaryPair.le_of_mem_nhdsWithin`). Near an interior point of $`Y_1`,
+a manifold $`Y_2` of the same dimension containing $`Y_1` has no boundary point, and
+$`Y_1 \setminus B_1` is a neighbourhood of the point in $`Y_2`
+({forward}`TauCeti.IsManifoldBoundaryPair.notMem_and_diff_mem_nhdsWithin`). Let $`(Y_1, B_1)`,
+$`(Y_2, B_2)` and $`(Y, B)` all have dimension $`n`, with $`Y_1` and $`Y_2` having disjoint
+interiors. If $`x \in B_1`, $`B_1 = B_2` near $`x`, and $`Y_1 \cup Y_2` lies in $`Y` near $`x`, then
+$`Y_1 \cup Y_2` is a neighbourhood of $`x` in $`Y` and $`x \notin B`
+({forward}`TauCeti.IsManifoldBoundaryPair.notMem_and_union_mem_nhdsWithin`): the inverses of
+boundary charts of $`Y_1` and $`Y_2` glue along the common boundary to a continuous injection of an
+open subset of $`\mathbb{R}^{n - 1} \times \mathbb{R}` through $`x`.
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), 779–1034, Section 6.1, Definition 6.1.2 and
   Lemma 6.1.5, on cell-like stratifications and their local structure.
-* A. Hatcher, *Algebraic Topology*, Theorem 2B.3 (invariance of domain).
+* A. Hatcher, _Algebraic Topology_, Theorem 2B.3 (invariance of domain).
 -/
 
 public section
@@ -122,9 +130,9 @@ namespace IsManifoldBoundaryPair
 
 variable {Y B Y₁ B₁ Y₂ B₂ : Set X} {n n₁ n₂ : ℤ}
 
-/-- **Interior charts at interior points.** A point `x ∈ Y \ B` of a manifold with boundary
-`(Y, B)` of dimension `n` lies in the source of a chart of `Y` with values in `ℝⁿ` whose source
-misses `B`. -/
+/-- *Interior charts at interior points.* A point {lean}`x ∈ Y \ B` of a manifold with boundary
+$`(Y, B)` of dimension {lean}`n` lies in the source of a chart of {lean}`Y` with values in
+$`\mathbb{R}^n` whose source misses {lean}`B`. -/
 theorem exists_openPartialHomeomorph_of_notMem (h : IsManifoldBoundaryPair Y B n) {x : X}
     (hx : x ∈ Y) (hxB : x ∉ B) :
     ∃ m : ℕ, (m : ℤ) = n ∧ ∃ e : OpenPartialHomeomorph Y (EuclideanSpace ℝ (Fin m)),
@@ -141,10 +149,11 @@ theorem exists_openPartialHomeomorph_of_notMem (h : IsManifoldBoundaryPair Y B n
   · obtain ⟨hz, h0⟩ := (hsrc z).1 hz
     exact h0.ne' ((heB z hz).1 hzB)
 
-/-- **Continuous injections from open subsets of `ℝⁿ` through interior points.** Let `(Y, B)` be a
-manifold with boundary of dimension `n` and `x ∈ Y \ B`. Inside every open neighbourhood `O` of `x`
-lies the image of an open subset `V` of `ℝⁿ` under a continuous injection avoiding `B`: a map `φ`,
-continuous and injective on `V`, sending `V` into `(Y ∩ O) \ B` and a point of `V` to `x`. -/
+/-- *Continuous injections from open subsets of $`\mathbb{R}^n` through interior points.* Let
+$`(Y, B)` be a manifold with boundary of dimension {lean}`n` and {lean}`x ∈ Y \ B`. Inside every
+open neighbourhood {lean}`O` of {lean}`x` lies the image of an open subset $`V` of $`\mathbb{R}^n`
+under a continuous injection avoiding {lean}`B`: a map $`\varphi`, continuous and injective on $`V`,
+sending $`V` into {lean}`(Y ∩ O) \ B` and a point of $`V` to {lean}`x`. -/
 theorem exists_isOpen_continuousOn_injOn_mapsTo (h : IsManifoldBoundaryPair Y B n) {x : X}
     (hx : x ∈ Y) (hxB : x ∉ B) {O : Set X} (hO : IsOpen O) (hxO : x ∈ O) :
     ∃ m : ℕ, (m : ℤ) = n ∧ ∃ V : Set (EuclideanSpace ℝ (Fin m)), IsOpen V ∧
@@ -165,10 +174,10 @@ theorem exists_isOpen_continuousOn_injOn_mapsTo (h : IsManifoldBoundaryPair Y B 
     exact ⟨⟨a.property, ha.2⟩, heB a ha.1⟩
   · simp [e.left_inv hxe]
 
-/-- **Boundary coordinates.** Let `(Y, B)` be a manifold with boundary of dimension `n` and
-`x ∈ B`. Then `n = m + 1` for a natural number `m`, and on some open neighbourhood `O` of `x` there
-are coordinates `G : X → ℝᵐ` continuous on `O ∩ Y` and injective on `O ∩ B`: the coordinates of a
-boundary chart at `x` along the hyperplane `x₀ = 0`. -/
+/-- *Boundary coordinates.* Let $`(Y, B)` be a manifold with boundary of dimension {lean}`n` and
+$`x \in B`. Then $`n = m + 1` for a natural number $`m`, and on some open neighbourhood $`O` of
+{lean}`x` there are coordinates $`G : X \to \mathbb{R}^m` continuous on $`O \cap Y` and injective on
+$`O \cap B`: the coordinates of a boundary chart at {lean}`x` along the hyperplane $`x_0 = 0`. -/
 theorem exists_isOpen_continuousOn_injOn_of_mem (h : IsManifoldBoundaryPair Y B n) {x : X}
     (hxB : x ∈ B) :
     ∃ m : ℕ, (m + 1 : ℤ) = n ∧ ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
@@ -196,10 +205,12 @@ theorem exists_isOpen_continuousOn_injOn_of_mem (h : IsManifoldBoundaryPair Y B 
   rw [← (hφ y (h.subset hy.2)).1, ← (hφ z (h.subset hz.2)).1] at heq
   exact hφinj e.injOn ⟨hy.1, h.subset hy.2⟩ ⟨hz.1, h.subset hz.2⟩ heq
 
-/-- Let `(Y₁, B₁)` and `(Y₂, B₂)` be manifolds with boundary of dimensions `n₁` and `n₂` whose
-interior `Y₁ \ B₁` lies in the boundary `B₂`, and let `x ∈ Y₁ \ B₁`. Near `x` the boundary
-coordinates `G` of `(Y₂, B₂)` along the hyperplane `ℝ^(n₂ - 1)` read a continuous injection `φ` from
-an open subset `V` of `ℝ^n₁` into `Y₁ \ B₁` through `x` as a continuous injection `G ∘ φ`. -/
+/-- Let $`(Y_1, B_1)` and $`(Y_2, B_2)` be manifolds with boundary of dimensions {lean}`n₁` and
+{lean}`n₂` whose interior {lean}`Y₁ \ B₁` lies in the boundary {lean}`B₂`, and let
+{lean}`x ∈ Y₁ \ B₁`. Near {lean}`x` the boundary coordinates $`G` of $`(Y_2, B_2)` along the
+hyperplane $`\mathbb{R}^{n_2 - 1}` read a continuous injection $`\varphi` from an open subset $`V`
+of $`\mathbb{R}^n_1` into {lean}`Y₁ \ B₁` through {lean}`x` as a continuous injection
+$`G \circ \varphi`. -/
 private theorem exists_continuousOn_injOn_comp (h₁ : IsManifoldBoundaryPair Y₁ B₁ n₁)
     (h₂ : IsManifoldBoundaryPair Y₂ B₂ n₂) (hsub : Y₁ \ B₁ ⊆ B₂) {x : X} (hx : x ∈ Y₁)
     (hxB : x ∉ B₁) :
@@ -217,9 +228,9 @@ private theorem exists_continuousOn_injOn_comp (h₁ : IsManifoldBoundaryPair Y�
     fun v hv ↦ ⟨(hφV hv).1.1, (hφV hv).2⟩, hmaps, hxV,
     hGc.comp hφc fun v hv ↦ ⟨(hmaps hv).1, h₂.subset (hmaps hv).2⟩, hGinj.comp hφinj hmaps⟩
 
-/-- **A manifold inside a boundary has smaller dimension.** Let `(Y₁, B₁)` and `(Y₂, B₂)` be
-manifolds with boundary of dimensions `n₁` and `n₂` whose interior `Y₁ \ B₁` lies in the boundary
-`B₂`. If `Y₁ \ B₁` is nonempty, then `n₁ < n₂`. -/
+/-- *A manifold inside a boundary has smaller dimension.* Let $`(Y_1, B_1)` and $`(Y_2, B_2)` be
+manifolds with boundary of dimensions {lean}`n₁` and {lean}`n₂` whose interior {lean}`Y₁ \ B₁` lies
+in the boundary {lean}`B₂`. If {lean}`Y₁ \ B₁` is nonempty, then $`n_1 < n_2`. -/
 theorem lt_of_diff_subset (h₁ : IsManifoldBoundaryPair Y₁ B₁ n₁)
     (h₂ : IsManifoldBoundaryPair Y₂ B₂ n₂) (hsub : Y₁ \ B₁ ⊆ B₂) {x : X} (hx : x ∈ Y₁)
     (hxB : x ∉ B₁) : n₁ < n₂ := by
@@ -230,10 +241,11 @@ theorem lt_of_diff_subset (h₁ : IsManifoldBoundaryPair Y₁ B₁ n₁)
   simp only [finrank_euclideanSpace_fin] at hle
   omega
 
-/-- **A manifold of one dimension less inside a boundary is open in it.** Let `(Y₁, B₁)` and
-`(Y₂, B₂)` be manifolds with boundary of dimensions `n₁` and `n₁ + 1` whose interior `Y₁ \ B₁`
-lies in the boundary `B₂`, and let `x ∈ Y₁ \ B₁`. Then near `x` every point of `B₂` lies in
-`Y₁ \ B₁`: some open neighbourhood `O` of `x` has `O ∩ B₂ ⊆ Y₁ \ B₁`. -/
+/-- *A manifold of one dimension less inside a boundary is open in it.* Let $`(Y_1, B_1)` and
+$`(Y_2, B_2)` be manifolds with boundary of dimensions {lean}`n₁` and $`n_1 + 1` whose interior
+{lean}`Y₁ \ B₁` lies in the boundary {lean}`B₂`, and let {lean}`x ∈ Y₁ \ B₁`. Then near {lean}`x`
+every point of {lean}`B₂` lies in {lean}`Y₁ \ B₁`: some open neighbourhood $`O` of {lean}`x` has
+$`O \cap B_2 \subseteq Y_1 \setminus B_1`. -/
 theorem exists_isOpen_inter_subset_diff (h₁ : IsManifoldBoundaryPair Y₁ B₁ n₁)
     (h₂ : IsManifoldBoundaryPair Y₂ B₂ n₂) (hsub : Y₁ \ B₁ ⊆ B₂) {x : X} (hx : x ∈ Y₁)
     (hxB : x ∉ B₁) (hn : n₁ + 1 = n₂) : ∃ O : Set X, IsOpen O ∧ x ∈ O ∧ O ∩ B₂ ⊆ Y₁ \ B₁ := by
@@ -250,8 +262,8 @@ theorem exists_isOpen_inter_subset_diff (h₁ : IsManifoldBoundaryPair Y₁ B₁
 
 /-! ### Invariance of domain inside a manifold with boundary -/
 
-/-- **Interior points are dense.** Every open neighbourhood `O` of a point of a manifold with
-boundary `(Y, B)` contains a point of `Y \ B`. -/
+/-- *Interior points are dense.* Every open neighbourhood {lean}`O` of a point of a manifold with
+boundary $`(Y, B)` contains a point of {lean}`Y \ B`. -/
 theorem inter_diff_nonempty (h : IsManifoldBoundaryPair Y B n) {x : X} (hx : x ∈ Y) {O : Set X}
     (hO : IsOpen O) (hxO : x ∈ O) : ((O ∩ Y) \ B).Nonempty := by
   by_cases hxB : x ∉ B
@@ -270,10 +282,11 @@ theorem inter_diff_nonempty (h : IsManifoldBoundaryPair Y B n) {x : X} (hx : x �
   refine ⟨e.symm p, ⟨hpO, (e.symm p).property⟩, fun hpB ↦ hp ?_⟩
   simpa [e.right_inv hpt] using (heB _ (e.map_target hpt)).1 hpB
 
-/-- Charts of a manifold with boundary `(Y, B)` of dimension `n`, read on `X`: near every point of
-`Y` there are coordinates `G : X → ℝⁿ`, continuous and injective on `O ∩ Y` for an open set `O`,
-sending the points of `B` to non-interior points of the image of `O ∩ Y`. A boundary chart reads
-`O ∩ Y` in the half-space and `B` in its boundary hyperplane. -/
+/-- Charts of a manifold with boundary $`(Y, B)` of dimension {lean}`n`, read on {lean}`X`: near
+every point of {lean}`Y` there are coordinates $`G : X \to \mathbb{R}^n`, continuous and injective
+on $`O \cap Y` for an open set $`O`, sending the points of {lean}`B` to non-interior points of the
+image of $`O \cap Y`. A boundary chart reads $`O \cap Y` in the half-space and {lean}`B` in its
+boundary hyperplane. -/
 private theorem exists_isOpen_continuousOn_injOn_notMem_interior
     (h : IsManifoldBoundaryPair Y B n) {x : X} (hx : x ∈ Y) :
     ∃ m : ℕ, (m : ℤ) = n ∧ ∃ O : Set X, IsOpen O ∧ x ∈ O ∧
@@ -301,10 +314,11 @@ private theorem exists_isOpen_continuousOn_injOn_notMem_interior
       rw [(hφ y hy).1] at hpos
       exact hpos.ne' ((heB _ ((hφ y hy).2.2 hyO)).1 hyB)
 
-/-- **Invariance of domain into a chart.** Let `G` be coordinates of `(Y, B)` on `O ∩ Y` as in
-`exists_isOpen_continuousOn_injOn_notMem_interior`, and let `φ` be a continuous injection of an
-open subset `V` of a real normed space of the same dimension into `O ∩ Y`. Then `φ` sends `V`
-off `B`, onto a neighbourhood in `Y` of each of its points. -/
+/-- *Invariance of domain into a chart.* Let {lean}`G` be coordinates of $`(Y, B)` on $`O \cap Y` as
+in {name}`exists_isOpen_continuousOn_injOn_notMem_interior`, and let {lean}`φ` be a continuous
+injection of an open subset {lean}`V` of a real normed space of the same dimension into $`O \cap Y`.
+Then {lean}`φ` sends {lean}`V` off {lean}`B`, onto a neighbourhood in {lean}`Y` of each of its
+points. -/
 private theorem notMem_and_image_mem_nhdsWithin {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {m : ℕ} (hF : finrank ℝ F = m) {O : Set X} (hO : IsOpen O)
     {G : X → EuclideanSpace ℝ (Fin m)} (hGc : ContinuousOn G (O ∩ Y)) (hGinj : InjOn G (O ∩ Y))
@@ -325,10 +339,11 @@ private theorem notMem_and_image_mem_nhdsWithin {F : Type*} [NormedAddCommGroup 
     exact image_mono hφV.image_subset
   exact ⟨fun hB ↦ hGB _ ⟨(hφV hv).1, hB⟩ (interior_maximal hWsub hW ⟨v, hv, rfl⟩), hnhds⟩
 
-/-- Let `(Y₁, B₁)` and `(Y₂, B₂)` be manifolds with boundary of dimensions `n₁` and `n₂`, and let
-`x ∈ Y₁ \ B₁` be a point near which `Y₁` lies in `Y₂`. Then a continuous injection `φ` from an open
-subset `V` of `ℝ^n₁` into `Y₁ \ B₁` through `x` lands in the domain `O₂ ∩ Y₂` of coordinates `G` of
-`(Y₂, B₂)` as in `exists_isOpen_continuousOn_injOn_notMem_interior`. -/
+/-- Let $`(Y_1, B_1)` and $`(Y_2, B_2)` be manifolds with boundary of dimensions {lean}`n₁` and
+{lean}`n₂`, and let {lean}`x ∈ Y₁ \ B₁` be a point near which {lean}`Y₁` lies in {lean}`Y₂`. Then a
+continuous injection $`\varphi` from an open subset $`V` of $`\mathbb{R}^n_1` into {lean}`Y₁ \ B₁`
+through {lean}`x` lands in the domain $`O_2 \cap Y_2` of coordinates $`G` of $`(Y_2, B_2)` as in
+{name}`exists_isOpen_continuousOn_injOn_notMem_interior`. -/
 private theorem exists_continuousOn_injOn_mapsTo_inter (h₁ : IsManifoldBoundaryPair Y₁ B₁ n₁)
     (h₂ : IsManifoldBoundaryPair Y₂ B₂ n₂) {x : X} (hx : x ∈ Y₁) (hxB : x ∉ B₁)
     (hY : Y₂ ∈ 𝓝[Y₁] x) :
@@ -347,9 +362,9 @@ private theorem exists_continuousOn_injOn_mapsTo_inter (h₁ : IsManifoldBoundar
     fun w hw ↦ ⟨(hφV hw).1.1, (hφV hw).2⟩,
     fun w hw ↦ ⟨(hφV hw).1.2.2, hOY ⟨(hφV hw).1.2.1, (hφV hw).1.1⟩⟩, hxV⟩
 
-/-- **Invariance of dimension for manifolds with boundary.** Let `(Y₁, B₁)` and `(Y₂, B₂)` be
-manifolds with boundary of dimensions `n₁` and `n₂`. If `Y₂` is a neighbourhood in `Y₁` of a point
-of `Y₁`, then `n₁ ≤ n₂`. -/
+/-- *Invariance of dimension for manifolds with boundary.* Let $`(Y_1, B_1)` and $`(Y_2, B_2)` be
+manifolds with boundary of dimensions {lean}`n₁` and {lean}`n₂`. If {lean}`Y₂` is a neighbourhood in
+{lean}`Y₁` of a point of {lean}`Y₁`, then $`n_1 \le n_2`. -/
 theorem le_of_mem_nhdsWithin (h₁ : IsManifoldBoundaryPair Y₁ B₁ n₁)
     (h₂ : IsManifoldBoundaryPair Y₂ B₂ n₂) {x : X} (hx : x ∈ Y₁) (hY : Y₂ ∈ 𝓝[Y₁] x) :
     n₁ ≤ n₂ := by
@@ -364,10 +379,10 @@ theorem le_of_mem_nhdsWithin (h₁ : IsManifoldBoundaryPair Y₁ B₁ n₁)
   simp only [finrank_euclideanSpace_fin] at hle
   exact_mod_cast hle
 
-/-- **Interior points of a manifold of the same dimension.** Let `(Y₁, B₁)` and `(Y₂, B₂)` be
-manifolds with boundary of the same dimension `n`, and let `x ∈ Y₁ \ B₁` be a point near which `Y₁`
-lies in `Y₂`. Then `x` is not a boundary point of `Y₂`, and `Y₁ \ B₁` is a neighbourhood of `x` in
-`Y₂`. -/
+/-- *Interior points of a manifold of the same dimension.* Let $`(Y_1, B_1)` and $`(Y_2, B_2)` be
+manifolds with boundary of the same dimension {lean}`n`, and let {lean}`x ∈ Y₁ \ B₁` be a point near
+which {lean}`Y₁` lies in {lean}`Y₂`. Then {lean}`x` is not a boundary point of {lean}`Y₂`, and
+{lean}`Y₁ \ B₁` is a neighbourhood of {lean}`x` in {lean}`Y₂`. -/
 theorem notMem_and_diff_mem_nhdsWithin (h₁ : IsManifoldBoundaryPair Y₁ B₁ n)
     (h₂ : IsManifoldBoundaryPair Y₂ B₂ n) {x : X} (hx : x ∈ Y₁) (hxB : x ∉ B₁)
     (hY : Y₂ ∈ 𝓝[Y₁] x) : x ∉ B₂ ∧ Y₁ \ B₁ ∈ 𝓝[Y₂] x := by
@@ -378,11 +393,18 @@ theorem notMem_and_diff_mem_nhdsWithin (h₁ : IsManifoldBoundaryPair Y₁ B₁ 
     hGinj hGB hV hφc hφinj hmaps hv
   exact ⟨hB, Filter.mem_of_superset hnhds hφV.image_subset⟩
 
-/-- Coordinates of a boundary chart of a manifold with boundary `(Y, B)`, split into the hyperplane
-`ℝᵐ` and the normal line: maps `inv : ℝᵐ × ℝ → X` and `coord : X → ℝᵐ × ℝ`, continuous on an open
-set `dom` of `ℝᵐ × ℝ` and on `nbhd ∩ Y` for an open set `nbhd` of `X`, inverse to each other between
-`dom ∩ {a ≥ 0}` and `nbhd ∩ Y`, and reading `B` as the points of normal coordinate `0`. On `a < 0`
-the map `inv` folds the normal coordinate to `0`, so that `dom` is open in `ℝᵐ × ℝ`. -/
+/-- Coordinates of a boundary chart of a manifold with boundary $`(Y, B)`, split into the hyperplane
+$`\mathbb{R}^m` and the normal line: maps
+$`\operatorname{inv} : \mathbb{R}^m \times \mathbb{R} \to X` and
+$`\operatorname{coord} : X \to \mathbb{R}^m \times \mathbb{R}`, continuous on an open set
+{forward}`TauCeti.IsManifoldBoundaryPair.BoundaryCoord.dom` of $`\mathbb{R}^m \times \mathbb{R}` and
+on $`\operatorname{nbhd} \cap Y` for an open set
+{forward}`TauCeti.IsManifoldBoundaryPair.BoundaryCoord.nbhd` of {lean}`X`, inverse to each other
+between $`\operatorname{dom} \cap \{a \ge 0\}` and $`\operatorname{nbhd} \cap Y`, and reading
+{lean}`B` as the points of normal coordinate $`0`. On $`a < 0` the map
+{forward}`TauCeti.IsManifoldBoundaryPair.BoundaryCoord.inv` folds the normal coordinate to $`0`, so
+that {forward}`TauCeti.IsManifoldBoundaryPair.BoundaryCoord.dom` is open in
+$`\mathbb{R}^m \times \mathbb{R}`. -/
 private structure BoundaryCoord (Y B : Set X) (m : ℕ) where
   nbhd : Set X
   isOpen_nbhd : IsOpen nbhd
@@ -397,8 +419,8 @@ private structure BoundaryCoord (Y B : Set X) (m : ℕ) where
   inv_coord : ∀ y ∈ nbhd ∩ Y, coord y ∈ dom ∧ inv (coord y) = y
   mem_iff : ∀ y ∈ nbhd ∩ Y, (y ∈ B ↔ (coord y).2 = 0)
 
-/-- Every boundary point of a manifold with boundary `(Y, B)` of dimension `n` has boundary
-coordinates, with `n = m + 1`. -/
+/-- Every boundary point of a manifold with boundary $`(Y, B)` of dimension {lean}`n` has boundary
+coordinates, with $`n = m + 1`. -/
 private theorem exists_boundaryCoord (h : IsManifoldBoundaryPair Y B n) {x : X} (hx : x ∈ B) :
     ∃ m : ℕ, (m + 1 : ℤ) = n ∧ ∃ c : BoundaryCoord Y B m, x ∈ c.nbhd := by
   have hxY := h.subset hx
@@ -453,19 +475,20 @@ namespace BoundaryCoord
 
 variable {m : ℕ}
 
-/-- The boundary coordinates, in the chart `c₂`, of the boundary point of `c₁` with boundary
-coordinates `u`. -/
+/-- The boundary coordinates, in the chart {lean}`c₂`, of the boundary point of {lean}`c₁` with
+boundary coordinates {lean}`u`. -/
 private def transition (c₁ : BoundaryCoord Y₁ B₁ m) (c₂ : BoundaryCoord Y₂ B₂ m)
     (u : EuclideanSpace ℝ (Fin m)) : EuclideanSpace ℝ (Fin m) :=
   (c₂.coord (c₁.inv (u, 0))).1
 
-/-- The boundary coordinates `u` of `c₁` whose boundary point lies in `O` and in the chart `c₂`. -/
+/-- The boundary coordinates $`u` of {lean}`c₁` whose boundary point lies in {lean}`O` and in the
+chart {lean}`c₂`. -/
 private def transitionDomain (c₁ : BoundaryCoord Y₁ B₁ m) (c₂ : BoundaryCoord Y₂ B₂ m)
     (O : Set X) : Set (EuclideanSpace ℝ (Fin m)) :=
   {u | (u, (0 : ℝ)) ∈ c₁.dom} ∩ (fun u ↦ c₁.inv (u, 0)) ⁻¹' (O ∩ c₂.nbhd)
 
-/-- The reflection `(u, a) ↦ (k u, -a)` of the coordinates of `c₁` into those of `c₂`, for the
-transition `k` along the common boundary. -/
+/-- The reflection $`(u, a) \mapsto (k u, -a)` of the coordinates of {lean}`c₁` into those of
+{lean}`c₂`, for the transition $`k` along the common boundary. -/
 private def reflect (c₁ : BoundaryCoord Y₁ B₁ m) (c₂ : BoundaryCoord Y₂ B₂ m)
     (p : EuclideanSpace ℝ (Fin m) × ℝ) : EuclideanSpace ℝ (Fin m) × ℝ :=
   (c₁.transition c₂ p.1, -p.2)
@@ -475,8 +498,9 @@ private def glueDomain (c₁ : BoundaryCoord Y₁ B₁ m) (c₂ : BoundaryCoord 
     Set (EuclideanSpace ℝ (Fin m) × ℝ) :=
   Prod.fst ⁻¹' c₁.transitionDomain c₂ O ∩ c₁.dom ∩ c₁.reflect c₂ ⁻¹' c₂.dom
 
-/-- Membership in the transition domain: the boundary coordinates `u` lie in the domain of `c₁`,
-and the boundary point of `c₁` they give lies in `O` and in the chart `c₂`. -/
+/-- Membership in the transition domain: the boundary coordinates {lean}`u` lie in the domain of
+{lean}`c₁`, and the boundary point of {lean}`c₁` they give lies in {lean}`O` and in the chart
+{lean}`c₂`. -/
 private theorem mem_transitionDomain {c₁ : BoundaryCoord Y₁ B₁ m}
     {c₂ : BoundaryCoord Y₂ B₂ m} {O : Set X} {u : EuclideanSpace ℝ (Fin m)} :
     u ∈ c₁.transitionDomain c₂ O ↔
@@ -489,7 +513,7 @@ private theorem mk_zero_mem_dom {c₁ : BoundaryCoord Y₁ B₁ m}
   (mem_transitionDomain.1 hu).1
 
 /-- Membership in the glue domain: the hyperplane coordinates lie in the transition domain, the
-point lies in the domain of `c₁`, and its reflection in the domain of `c₂`. -/
+point lies in the domain of {lean}`c₁`, and its reflection in the domain of {lean}`c₂`. -/
 private theorem mem_glueDomain {c₁ : BoundaryCoord Y₁ B₁ m}
     {c₂ : BoundaryCoord Y₂ B₂ m} {O : Set X} {p : EuclideanSpace ℝ (Fin m) × ℝ} :
     p ∈ c₁.glueDomain c₂ O ↔
@@ -511,13 +535,16 @@ private theorem reflect_mem_dom {c₁ : BoundaryCoord Y₁ B₁ m}
     (hp : p ∈ c₁.glueDomain c₂ O) : c₁.reflect c₂ p ∈ c₂.dom :=
   (mem_glueDomain.1 hp).2.2
 
-/-- The glued map: `c₁.inv` on `a ≥ 0`, and `c₂.inv` through the reflection on `a < 0`. -/
+/-- The glued map: $`\operatorname{inv}` of $`c_1` on $`a \ge 0`, and $`\operatorname{inv}` of
+$`c_2` through the reflection on $`a < 0`. -/
 private noncomputable def glue (c₁ : BoundaryCoord Y₁ B₁ m) (c₂ : BoundaryCoord Y₂ B₂ m)
     (p : EuclideanSpace ℝ (Fin m) × ℝ) : X :=
   if 0 ≤ p.2 then c₁.inv p else c₂.inv (c₁.reflect c₂ p)
 
-/-- On an open set `O` where `B₁ = B₂`, the boundary point of `c₁` with boundary coordinates
-`u` lies in `B₁` and in the chart `c₂`, which reads it at `(k u, 0)`. -/
+/-- On an open set {lean}`O` where $`B_1 = B_2`, the boundary point of {lean}`c₁` with boundary
+coordinates {lean}`u` lies in {lean}`B₁` and in the chart {lean}`c₂`, which reads it at
+$`(k(u), 0)`.
+-/
 private theorem inv_transition {c₁ : BoundaryCoord Y₁ B₁ m}
     {c₂ : BoundaryCoord Y₂ B₂ m} {O : Set X} (h₂ : B₂ ⊆ Y₂) (hOB : ∀ y ∈ O, y ∈ B₁ ↔ y ∈ B₂)
     {u : EuclideanSpace ℝ (Fin m)} (hu : u ∈ c₁.transitionDomain c₂ O) :
@@ -573,9 +600,9 @@ private theorem continuousOn_glue (c₁ : BoundaryCoord Y₁ B₁ m)
   simp only [reflect, neg_zero]
   exact (inv_transition h₂ hOB (fst_mem_transitionDomain hp.1)).2.2.2.symm
 
-/-- The glued map is injective: each piece is the inverse of a chart, the two pieces agree along
-the common boundary, and otherwise the first takes values in `Y₁ \ B₁` or in `B₁ = B₂`, the second
-in `Y₂ \ B₂`. -/
+/-- The glued map is injective: each piece is the inverse of a chart, the two pieces agree along the
+common boundary, and otherwise the first takes values in {lean}`Y₁ \ B₁` or in $`B_1 = B_2`, the
+second in {lean}`Y₂ \ B₂`. -/
 private theorem injOn_glue (c₁ : BoundaryCoord Y₁ B₁ m)
     {c₂ : BoundaryCoord Y₂ B₂ m} {O : Set X} (h₂ : B₂ ⊆ Y₂) (hOB : ∀ y ∈ O, y ∈ B₁ ↔ y ∈ B₂)
     (hdisj : Disjoint (Y₁ \ B₁) (Y₂ \ B₂)) : InjOn (c₁.glue c₂) (c₁.glueDomain c₂ O) := by
@@ -626,11 +653,12 @@ private theorem injOn_glue (c₁ : BoundaryCoord Y₁ B₁ m)
 
 end BoundaryCoord
 
-/-- **Gluing two half-spaces along their common boundary.** Let `(Y₁, B₁)` and `(Y₂, B₂)` be
-manifolds with boundary of dimension `n` with disjoint interiors, and let `x ∈ B₁` be a point near
-which `B₁ = B₂`. Then a continuous injection `F` from an open subset of `ℝ^(n - 1) × ℝ` into
-`Y₁ ∪ Y₂` passes through `x`: on `a ≥ 0` it is the inverse of a boundary chart of `Y₁`, and on
-`a < 0` that of a boundary chart of `Y₂`, matched along the common boundary. -/
+/-- *Gluing two half-spaces along their common boundary.* Let $`(Y_1, B_1)` and $`(Y_2, B_2)` be
+manifolds with boundary of dimension {lean}`n` with disjoint interiors, and let $`x \in B_1` be a
+point near which $`B_1 = B_2`. Then a continuous injection $`F` from an open subset of
+$`\mathbb{R}^{n - 1} \times \mathbb{R}` into $`Y_1 \cup Y_2` passes through {lean}`x`: on $`a \ge 0`
+it is the inverse of a boundary chart of {lean}`Y₁`, and on $`a < 0` that of a boundary chart of
+{lean}`Y₂`, matched along the common boundary. -/
 private theorem exists_continuousOn_injOn_mapsTo_union (h₁ : IsManifoldBoundaryPair Y₁ B₁ n)
     (h₂ : IsManifoldBoundaryPair Y₂ B₂ n) (hdisj : Disjoint (Y₁ \ B₁) (Y₂ \ B₂)) {x : X}
     (hx : x ∈ B₁) (hB : B₁ =ᶠ[𝓝 x] B₂) :
@@ -671,10 +699,11 @@ private theorem exists_continuousOn_injOn_mapsTo_union (h₁ : IsManifoldBoundar
   · simp only [BoundaryCoord.glue, hx0, le_refl, ite_true]
     exact (c₁.inv_coord x hxY₁).2
 
-/-- **Two manifolds glued along a common boundary.** Let `(Y₁, B₁)`, `(Y₂, B₂)` and `(Y, B)` be
-manifolds with boundary of the same dimension `n`, where `Y₁` and `Y₂` have disjoint interiors
-`Y₁ \ B₁` and `Y₂ \ B₂`, and let `x ∈ B₁` be a point near which `B₁ = B₂` and `Y₁ ∪ Y₂` lies in
-`Y`. Then `x` is not a boundary point of `Y`, and `Y₁ ∪ Y₂` is a neighbourhood of `x` in `Y`. -/
+/-- *Two manifolds glued along a common boundary.* Let $`(Y_1, B_1)`, $`(Y_2, B_2)` and $`(Y, B)` be
+manifolds with boundary of the same dimension {lean}`n`, where {lean}`Y₁` and {lean}`Y₂` have
+disjoint interiors {lean}`Y₁ \ B₁` and {lean}`Y₂ \ B₂`, and let $`x \in B_1` be a point near which
+$`B_1 = B_2` and $`Y_1 \cup Y_2` lies in {lean}`Y`. Then {lean}`x` is not a boundary point of
+{lean}`Y`, and $`Y_1 \cup Y_2` is a neighbourhood of {lean}`x` in {lean}`Y`. -/
 theorem notMem_and_union_mem_nhdsWithin (h : IsManifoldBoundaryPair Y B n)
     (h₁ : IsManifoldBoundaryPair Y₁ B₁ n) (h₂ : IsManifoldBoundaryPair Y₂ B₂ n)
     (hdisj : Disjoint (Y₁ \ B₁) (Y₂ \ B₂)) {x : X} (hx : x ∈ B₁) (hB : B₁ =ᶠ[𝓝 x] B₂)
@@ -706,14 +735,14 @@ section Preorder
 variable [Preorder S]
 
 omit [TopologicalSpace X] in
-/-- The interior of the closed stratum of `s` lies in the boundary of the closed stratum of every
-`t > s`. -/
+/-- The interior of the closed stratum of {lean}`s` lies in the boundary of the closed stratum of
+every $`t > s`. -/
 private theorem diff_subset_of_lt {s : S} (hst : s < t) :
     (U ∩ σ ⁻¹' Iic s) \ (U ∩ σ ⁻¹' Iio s) ⊆ U ∩ σ ⁻¹' Iio t :=
   fun _ hy ↦ ⟨hy.1.1, lt_of_le_of_lt hy.1.2 hst⟩
 
-/-- **The dimension increases strictly along the strata above a point.** In a cell-like
-stratification on `U`, if `x ∈ U` and `σ x < t` then `dim (σ x) < dim t`. -/
+/-- *The dimension increases strictly along the strata above a point.* In a cell-like
+stratification on {lean}`U`, if $`x \in U` and {lean}`σ x < t` then {lean}`dim (σ x) < dim t`. -/
 theorem dim_lt_of_lt (h : IsCellLikeOn σ U dim) (hx : x ∈ U) (ht : σ x < t) :
     dim (σ x) < dim t :=
   (isCellLikeOn_iff.1 h (σ x)).lt_of_diff_subset (isCellLikeOn_iff.1 h t) (diff_subset_of_lt ht)
@@ -726,29 +755,31 @@ section PartialOrder
 variable [PartialOrder S]
 
 omit [TopologicalSpace X] in
-/-- A point of the closed stratum of `s` off its boundary lies in the open stratum of `s`. -/
+/-- A point of the closed stratum of {lean}`s` off its boundary lies in the open stratum of
+{lean}`s`. -/
 private theorem eq_of_mem_diff {s : S} {y : X} (hy : y ∈ (U ∩ σ ⁻¹' Iic s) \ (U ∩ σ ⁻¹' Iio s)) :
     σ y = s :=
   (mem_Iic.1 hy.1.2).eq_of_not_lt fun hlt ↦ hy.2 ⟨hy.1.1, hlt⟩
 
-/-- In a cell-like stratification on `U`, if `x ∈ U` and `σ x ≤ t` then `dim (σ x) ≤ dim t`. -/
+/-- In a cell-like stratification on {lean}`U`, if $`x \in U` and {lean}`σ x ≤ t` then
+{lean}`dim (σ x) ≤ dim t`. -/
 theorem dim_le_of_le (h : IsCellLikeOn σ U dim) (hx : x ∈ U) (ht : σ x ≤ t) :
     dim (σ x) ≤ dim t := by
   rcases ht.lt_or_eq with ht | rfl
   · exact (h.dim_lt_of_lt hx ht).le
   · exact le_rfl
 
-/-- **Points of top dimension lie in the open stratum.** In a cell-like stratification on `U`, a
-point `x ∈ U` of the closed stratum of `t` whose stratum has dimension at least `dim t` lies in the
-open stratum of `t`. -/
+/-- *Points of top dimension lie in the open stratum.* In a cell-like stratification on {lean}`U`, a
+point $`x \in U` of the closed stratum of {lean}`t` whose stratum has dimension at least
+{lean}`dim t` lies in the open stratum of {lean}`t`. -/
 theorem eq_of_le_of_dim_le (h : IsCellLikeOn σ U dim) (hx : x ∈ U) (ht : σ x ≤ t)
     (hdim : dim t ≤ dim (σ x)) : σ x = t :=
   ht.eq_of_not_lt fun hlt ↦ (h.dim_lt_of_lt hx hlt).not_ge hdim
 
-/-- **Codimension-one strata fill the boundary locally.** In a cell-like stratification on `U`, let
-`x ∈ U` with `σ x < t` and `dim t = dim (σ x) + 1`. Then near `x` the boundary `U ∩ X^<t` of the
-closed stratum of `t` is the stratum of `x`: some open neighbourhood `O` of `x` has
-`O ∩ U ∩ X^<t ⊆ σ⁻¹{σ x}`. -/
+/-- *Codimension-one strata fill the boundary locally.* In a cell-like stratification on {lean}`U`,
+let $`x \in U` with {lean}`σ x < t` and {lean}`dim t = dim (σ x) + 1`. Then near {lean}`x` the
+boundary $`U \cap X^{<t}` of the closed stratum of {lean}`t` is the stratum of {lean}`x`: some open
+neighbourhood $`O` of {lean}`x` has $`O \cap U \cap X^{<t} \subseteq \sigma^{-1}\{\sigma(x)\}`. -/
 theorem exists_isOpen_inter_subset_of_dim_eq_add_one (h : IsCellLikeOn σ U dim) (hx : x ∈ U)
     (ht : σ x < t) (hdim : dim t = dim (σ x) + 1) :
     ∃ O : Set X, IsOpen O ∧ x ∈ O ∧ O ∩ (U ∩ σ ⁻¹' Iio t) ⊆ σ ⁻¹' {σ x} := by
@@ -766,24 +797,24 @@ section Ambient
 
 variable {B : Set X} {n : ℤ}
 
-/-- In a cell-like stratification on a manifold with boundary `(U, B)` of dimension `n`, every
-stratum above a point of `U` has dimension at most `n`. -/
+/-- In a cell-like stratification on a manifold with boundary $`(U, B)` of dimension {lean}`n`,
+every stratum above a point of {lean}`U` has dimension at most {lean}`n`. -/
 theorem dim_le_of_isManifoldBoundaryPair [Preorder S] (h : IsCellLikeOn σ U dim)
     (hU : IsManifoldBoundaryPair U B n) (hx : x ∈ U) (ht : σ x ≤ t) : dim t ≤ n :=
   (isCellLikeOn_iff.1 h t).le_of_mem_nhdsWithin hU ⟨hx, ht⟩
     (Filter.mem_of_superset self_mem_nhdsWithin inter_subset_left)
 
-/-- In a cell-like stratification on a manifold with boundary `(U, B)` of dimension `n`, a stratum
-of dimension `n - 1` lies only below strata of dimension `n`. -/
+/-- In a cell-like stratification on a manifold with boundary $`(U, B)` of dimension {lean}`n`, a
+stratum of dimension $`n - 1` lies only below strata of dimension {lean}`n`. -/
 theorem dim_eq_of_lt [Preorder S] (h : IsCellLikeOn σ U dim) (hU : IsManifoldBoundaryPair U B n)
     (hx : x ∈ U) (hdim : dim (σ x) + 1 = n) (ht : σ x < t) : dim t = n :=
   le_antisymm (h.dim_le_of_isManifoldBoundaryPair hU hx ht.le)
     (hdim ▸ h.dim_lt_of_lt hx ht)
 
-/-- In a cell-like stratification on a manifold with boundary `(U, B)` of dimension `n`, let the
-stratum of `x ∈ U` have dimension `n`. Then its closed stratum is a manifold of dimension `n` in `U`
-with `x` interior to it: `x ∉ B`, and the points of `U` in the stratum of `x` form a neighbourhood
-of `x` in `U`. -/
+/-- In a cell-like stratification on a manifold with boundary $`(U, B)` of dimension {lean}`n`, let
+the stratum of $`x \in U` have dimension {lean}`n`. Then its closed stratum is a manifold of
+dimension {lean}`n` in {lean}`U` with {lean}`x` interior to it: $`x \notin B`, and the points of
+{lean}`U` in the stratum of {lean}`x` form a neighbourhood of {lean}`x` in {lean}`U`. -/
 private theorem notMem_and_diff_mem_nhdsWithin_of_dim_eq [Preorder S] (h : IsCellLikeOn σ U dim)
     (hU : IsManifoldBoundaryPair U B n) (hx : x ∈ U) (hdim : dim (σ x) = n) :
     x ∉ B ∧ (U ∩ σ ⁻¹' Iic (σ x)) \ (U ∩ σ ⁻¹' Iio (σ x)) ∈ 𝓝[U] x :=
@@ -791,17 +822,18 @@ private theorem notMem_and_diff_mem_nhdsWithin_of_dim_eq [Preorder S] (h : IsCel
     (fun hx' ↦ lt_irrefl _ hx'.2)
     (Filter.mem_of_superset self_mem_nhdsWithin inter_subset_left)
 
-/-- **Top strata miss the boundary.** In a cell-like stratification on a manifold with boundary
-`(U, B)` of dimension `n`, a point of `U` whose stratum has dimension `n` does not lie in `B`. -/
+/-- *Top strata miss the boundary.* In a cell-like stratification on a manifold with boundary
+$`(U, B)` of dimension {lean}`n`, a point of {lean}`U` whose stratum has dimension {lean}`n` does
+not lie in {lean}`B`. -/
 theorem notMem_of_dim_eq [Preorder S] (h : IsCellLikeOn σ U dim) (hU : IsManifoldBoundaryPair U B n)
     (hx : x ∈ U) (hdim : dim (σ x) = n) : x ∉ B :=
   (h.notMem_and_diff_mem_nhdsWithin_of_dim_eq hU hx hdim).1
 
 variable [PartialOrder S]
 
-/-- **Top strata are the open strata.** In a cell-like stratification on a manifold with boundary
-`(U, B)` of dimension `n`, the stratum of `x ∈ U` has dimension `n` exactly when it is a
-neighbourhood of `x` in `U`. -/
+/-- *Top strata are the open strata.* In a cell-like stratification on a manifold with boundary
+$`(U, B)` of dimension {lean}`n`, the stratum of $`x \in U` has dimension {lean}`n` exactly when it
+is a neighbourhood of {lean}`x` in {lean}`U`. -/
 theorem dim_eq_iff_preimage_singleton_mem_nhdsWithin (h : IsCellLikeOn σ U dim)
     (hU : IsManifoldBoundaryPair U B n) (hx : x ∈ U) :
     dim (σ x) = n ↔ σ ⁻¹' {σ x} ∈ 𝓝[U] x := by
@@ -812,8 +844,8 @@ theorem dim_eq_iff_preimage_singleton_mem_nhdsWithin (h : IsCellLikeOn σ U dim)
   exact Filter.mem_of_superset (h.notMem_and_diff_mem_nhdsWithin_of_dim_eq hU hx hdim).2
     fun _ hy ↦ eq_of_mem_diff hy
 
-/-- **Top strata are open.** In a cell-like stratification on a manifold with boundary `(U, B)` of
-dimension `n`, every stratum of dimension `n` is open in `U`. -/
+/-- *Top strata are open.* In a cell-like stratification on a manifold with boundary $`(U, B)` of
+dimension {lean}`n`, every stratum of dimension {lean}`n` is open in {lean}`U`. -/
 theorem isOpen_domRestrict_preimage_singleton (h : IsCellLikeOn σ U dim)
     (hU : IsManifoldBoundaryPair U B n) {s : S} (hs : dim s = n) :
     IsOpen (U.domRestrict σ ⁻¹' {s}) := by
@@ -825,10 +857,11 @@ theorem isOpen_domRestrict_preimage_singleton (h : IsCellLikeOn σ U dim)
     fun y hy ↦ ⟨⟨y, hy.1⟩, ?_, rfl⟩
   simpa [hzs] using hy.2
 
-/-- In a cell-like stratification on a manifold with boundary `(U, B)` of dimension `n`, let `x`
-lie in a stratum of dimension `n - 1` below two distinct strata `s₁` and `s₂`. Then `x ∉ B`, and
-the closed strata of `s₁` and `s₂` together form a neighbourhood of `x` in `U`: they are two
-half-spaces glued along the stratum of `x`. -/
+/-- In a cell-like stratification on a manifold with boundary $`(U, B)` of dimension {lean}`n`, let
+{lean}`x` lie in a stratum of dimension $`n - 1` below two distinct strata {lean}`s₁` and
+{lean}`s₂`. Then $`x \notin B`, and the closed strata of {lean}`s₁` and {lean}`s₂` together form a
+neighbourhood of {lean}`x` in {lean}`U`: they are two half-spaces glued along the stratum of
+{lean}`x`. -/
 theorem notMem_and_union_mem_nhdsWithin (h : IsCellLikeOn σ U dim)
     (hU : IsManifoldBoundaryPair U B n) (hx : x ∈ U) (hdim : dim (σ x) + 1 = n) {s₁ s₂ : S}
     (h₁ : σ x < s₁) (h₂ : σ x < s₂) (hne : s₁ ≠ s₂) :
@@ -857,8 +890,8 @@ theorem notMem_and_union_mem_nhdsWithin (h : IsCellLikeOn σ U dim)
     rw [mem_preimage, mem_Iio, mem_singleton_iff.1 (hsub₂ ⟨hy.2, hyB⟩)]
     exact h₁
 
-/-- In a cell-like stratification on a manifold with boundary `(U, B)` of dimension `n`, a point
-of a stratum of dimension `n - 1` lies below at most two strata. -/
+/-- In a cell-like stratification on a manifold with boundary $`(U, B)` of dimension {lean}`n`, a
+point of a stratum of dimension $`n - 1` lies below at most two strata. -/
 private theorem eq_or_eq_of_lt (h : IsCellLikeOn σ U dim) (hU : IsManifoldBoundaryPair U B n)
     (hx : x ∈ U) (hdim : dim (σ x) + 1 = n) {s₁ s₂ s₃ : S} (h₁ : σ x < s₁) (h₂ : σ x < s₂)
     (h₃ : σ x < s₃) (hne : s₁ ≠ s₂) : s₃ = s₁ ∨ s₃ = s₂ := by
@@ -876,9 +909,9 @@ private theorem eq_or_eq_of_lt (h : IsCellLikeOn σ U dim) (hU : IsManifoldBound
 
 variable [Finite S]
 
-/-- In a cell-like stratification by a finite poset on a manifold with boundary `(U, B)` of
-dimension `n`, a point of a stratum of dimension `n - 1` lies below some stratum: its own closed
-stratum, of smaller dimension, is not a neighbourhood of it in `U`. -/
+/-- In a cell-like stratification by a finite poset on a manifold with boundary $`(U, B)` of
+dimension {lean}`n`, a point of a stratum of dimension $`n - 1` lies below some stratum: its own
+closed stratum, of smaller dimension, is not a neighbourhood of it in {lean}`U`. -/
 private theorem exists_lt_of_dim_add_one_eq (h : IsCellLikeOn σ U dim) (hσ : IsStratification σ)
     (hU : IsManifoldBoundaryPair U B n) (hx : x ∈ U) (hdim : dim (σ x) + 1 = n) :
     ∃ s, σ x < s := by
@@ -888,9 +921,10 @@ private theorem exists_lt_of_dim_add_one_eq (h : IsCellLikeOn σ U dim) (hσ : I
     omega
   exact ⟨s, hs⟩
 
-/-- **One incident top stratum at a boundary face** (Pardon, Lemma 6.1.5). In a cell-like
-stratification `σ` by a finite poset on a manifold with boundary `(U, B)` of dimension `n`, a point
-`x ∈ B` whose stratum has dimension `n - 1` lies below exactly one stratum. -/
+/-- *One incident top stratum at a boundary face* (Pardon, Lemma 6.1.5). In a cell-like
+stratification {lean}`σ` by a finite poset on a manifold with boundary $`(U, B)` of dimension
+{lean}`n`, a point $`x \in B` whose stratum has dimension $`n - 1` lies below exactly one stratum.
+-/
 theorem ncard_Ioi_eq_one (h : IsCellLikeOn σ U dim) (hσ : IsStratification σ)
     (hU : IsManifoldBoundaryPair U B n) (hxB : x ∈ B) (hdim : dim (σ x) + 1 = n) :
     (Ioi (σ x)).ncard = 1 := by
@@ -902,9 +936,10 @@ theorem ncard_Ioi_eq_one (h : IsCellLikeOn σ U dim) (hσ : IsStratification σ)
   rw [mem_singleton_iff.1 hr]
   exact hs
 
-/-- **Two incident top strata at an interior face** (Pardon, Lemma 6.1.5). In a cell-like
-stratification `σ` by a finite poset on a manifold with boundary `(U, B)` of dimension `n`, a point
-`x ∈ U \ B` whose stratum has dimension `n - 1` lies below exactly two strata. -/
+/-- *Two incident top strata at an interior face* (Pardon, Lemma 6.1.5). In a cell-like
+stratification {lean}`σ` by a finite poset on a manifold with boundary $`(U, B)` of dimension
+{lean}`n`, a point {lean}`x ∈ U \ B` whose stratum has dimension $`n - 1` lies below exactly two
+strata. -/
 theorem ncard_Ioi_eq_two (h : IsCellLikeOn σ U dim) (hσ : IsStratification σ)
     (hU : IsManifoldBoundaryPair U B n) (hx : x ∈ U) (hxB : x ∉ B) (hdim : dim (σ x) + 1 = n) :
     (Ioi (σ x)).ncard = 2 := by
@@ -934,28 +969,28 @@ namespace IsCellLike
 
 variable {S : Type*} {σ : X → S} {dim : S → ℤ} {t : S}
 
-/-- **The dimension increases strictly along the strata above a point.** In a cell-like
-stratification, `σ x < t` implies `dim (σ x) < dim t`. -/
+/-- *The dimension increases strictly along the strata above a point.* In a cell-like
+stratification, {lean}`σ x < t` implies {lean}`dim (σ x) < dim t`. -/
 theorem dim_lt_of_lt [Preorder S] (h : IsCellLike σ dim) {x : X} (ht : σ x < t) :
     dim (σ x) < dim t :=
   h.isCellLikeOn_univ.dim_lt_of_lt (mem_univ x) ht
 
 variable [PartialOrder S]
 
-/-- In a cell-like stratification, `σ x ≤ t` implies `dim (σ x) ≤ dim t`. -/
+/-- In a cell-like stratification, {lean}`σ x ≤ t` implies {lean}`dim (σ x) ≤ dim t`. -/
 theorem dim_le_of_le (h : IsCellLike σ dim) {x : X} (ht : σ x ≤ t) : dim (σ x) ≤ dim t :=
   h.isCellLikeOn_univ.dim_le_of_le (mem_univ x) ht
 
-/-- **Points of top dimension lie in the open stratum.** In a cell-like stratification, a point
-`x` of the closed stratum of `t` whose stratum has dimension at least `dim t` lies in the open
-stratum of `t`. -/
+/-- *Points of top dimension lie in the open stratum.* In a cell-like stratification, a point
+{lean}`x` of the closed stratum of {lean}`t` whose stratum has dimension at least {lean}`dim t` lies
+in the open stratum of {lean}`t`. -/
 theorem eq_of_le_of_dim_le (h : IsCellLike σ dim) {x : X} (ht : σ x ≤ t)
     (hdim : dim t ≤ dim (σ x)) : σ x = t :=
   h.isCellLikeOn_univ.eq_of_le_of_dim_le (mem_univ x) ht hdim
 
-/-- **Codimension-one strata fill the boundary locally.** In a cell-like stratification, if
-`σ x < t` and `dim t = dim (σ x) + 1`, then some open neighbourhood `O` of `x` has
-`O ∩ X^<t ⊆ σ⁻¹{σ x}`. -/
+/-- *Codimension-one strata fill the boundary locally.* In a cell-like stratification, if
+{lean}`σ x < t` and {lean}`dim t = dim (σ x) + 1`, then some open neighbourhood $`O` of {lean}`x`
+has $`O \cap X^{<t} \subseteq \sigma^{-1}\{\sigma(x)\}`. -/
 theorem exists_isOpen_inter_subset_of_dim_eq_add_one (h : IsCellLike σ dim) {x : X}
     (ht : σ x < t) (hdim : dim t = dim (σ x) + 1) :
     ∃ O : Set X, IsOpen O ∧ x ∈ O ∧ O ∩ σ ⁻¹' Iio t ⊆ σ ⁻¹' {σ x} := by

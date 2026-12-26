@@ -10,6 +10,9 @@ import TauCeti.Topology.FiberBundle.Pullback
 public import TauCeti.LinearAlgebra.ExteriorPower.Conjugate
 public import TauCeti.Topology.VectorBundle.Conjugate
 public import TauCeti.Topology.VectorBundle.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a conjugate bundle
@@ -22,26 +25,40 @@ including an empty base. Rank zero is included.
 
 ## Main constructions
 
-* `conjugateLinearEquiv` and `conjugateEquiv` are the native fibre comparisons, with the exterior
-  generator formula `conjugateLinearEquiv_ιMulti`.
-* `conjugateModelEquiv` records the change between independently chosen model bases. Its nonzero
-  coefficient `conjugateModelCoefficient` is retained in `chartCoord_conjugateLinearEquiv`.
-* `conjugateHomeomorph` is continuous on the whole native total space, with forward, inverse and
-  projection formulas.
-* `conjugateLinearEquiv_naturality` is the square for every linear fibre map between equal-rank
-  model presentations in independent universes, with their degree casts explicit. The corollary
-  `conjugateLinearEquiv_bundleIso_naturality` states it for fibrewise isomorphisms through the
-  determinant transport `congrModelEquiv`.
-* The fibre comparisons commute with determinant pullback (`conjugateLinearEquiv_pullback`,
-  `conjugateEquiv_pullback`). The source side uses the canonical `pullbackHomeomorph` directly;
-  `conjugateTargetPullbackHomeomorph` conjugates that comparison on the target side.
-  The full square is `conjugateHomeomorph_pullback`.
-* `doubleConjugateLinearEquiv` is defined directly by the exterior functor on the canonical
-  double-conjugation cancellation. Its native total-space form `doubleConjugateHomeomorph` agrees
-  with applying the conjugation comparison twice (`conjugateHomeomorph_double`).
+* {forward (full := TauCeti.DetBundle.conjugateLinearEquiv)}`conjugateLinearEquiv` and
+  {forward (full := TauCeti.DetBundle.conjugateEquiv)}`conjugateEquiv` are the native fibre
+  comparisons, with the exterior generator formula
+  {forward (full := TauCeti.DetBundle.conjugateLinearEquiv_ιMulti)}`conjugateLinearEquiv_ιMulti`.
+* {forward (full := TauCeti.DetBundle.conjugateModelEquiv)}`conjugateModelEquiv` records the change
+  between independently chosen model bases. Its nonzero coefficient
+  {forward (full := TauCeti.DetBundle.conjugateModelCoefficient)}`conjugateModelCoefficient` is
+  retained in
+  {forward (full := TauCeti.DetBundle.chartCoord_conjugateLinearEquiv)}`chartCoord_conjugateLinearEquiv`.
+* {forward (full := TauCeti.DetBundle.conjugateHomeomorph)}`conjugateHomeomorph` is continuous on
+  the whole native total space, with forward, inverse and projection formulas.
+* {forward (full := TauCeti.DetBundle.conjugateLinearEquiv_naturality)}`conjugateLinearEquiv_naturality`
+  is the square for every linear fibre map between equal-rank model presentations in independent
+  universes, with their degree casts explicit. The corollary
+  {forward (full := TauCeti.DetBundle.conjugateLinearEquiv_bundleIso_naturality)}`conjugateLinearEquiv_bundleIso_naturality`
+  states it for fibrewise isomorphisms through the determinant transport
+  {name (full := TauCeti.DetBundle.congrModelEquiv)}`congrModelEquiv`.
+* The fibre comparisons commute with determinant pullback
+  ({forward (full := TauCeti.DetBundle.conjugateLinearEquiv_pullback)}`conjugateLinearEquiv_pullback`,
+  {forward (full := TauCeti.DetBundle.conjugateEquiv_pullback)}`conjugateEquiv_pullback`). The
+  source side uses the canonical
+  {name (full := TauCeti.DetBundle.pullbackHomeomorph)}`pullbackHomeomorph` directly;
+  {forward (full := TauCeti.DetBundle.conjugateTargetPullbackHomeomorph)}`conjugateTargetPullbackHomeomorph`
+  conjugates that comparison on the target side. The full square is
+  {forward (full := TauCeti.DetBundle.conjugateHomeomorph_pullback)}`conjugateHomeomorph_pullback`.
+* {forward (full := TauCeti.DetBundle.doubleConjugateLinearEquiv)}`doubleConjugateLinearEquiv` is
+  defined directly by the exterior functor on the canonical double-conjugation cancellation. Its
+  native total-space form
+  {forward (full := TauCeti.DetBundle.doubleConjugateHomeomorph)}`doubleConjugateHomeomorph` agrees
+  with applying the conjugation comparison twice
+  ({forward (full := TauCeti.DetBundle.conjugateHomeomorph_double)}`conjugateHomeomorph_double`).
 
 Model bases may be chosen independently. The pure all-degree comparison is owned by
-`TauCeti.LinearAlgebra.ExteriorPower.Conjugate`.
+{module}`TauCeti.LinearAlgebra.ExteriorPower.Conjugate`.
 
 -/
 
@@ -161,7 +178,7 @@ theorem conjugateLinearEquiv_naturality {G : Type*} [NormedAddCommGroup G] [Norm
     LinearEquiv.symm_apply_apply, ofConj_toConj] using hn'
 
 /-- Naturality for fibrewise isomorphisms between independently presented finite-dimensional
-models, through the determinant transport `congrModelEquiv`. No inhabited or nonempty base is
+models, through the determinant transport {name}`congrModelEquiv`. No inhabited or nonempty base is
 assumed; the models and fibres may lie in independent universes. -/
 theorem conjugateLinearEquiv_bundleIso_naturality {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ F] [FiniteDimensional ℂ G]
@@ -206,8 +223,8 @@ theorem conjugateLinearEquiv_bundleIso_naturality {G : Type*}
   rw [hS, hT]
   exact conjugateLinearEquiv_naturality h x (e x).toLinearEquiv.toLinearMap v
 
-/-- The native determinant transport induced by cancelling two conjugations on the original
-fibre. It is defined directly by the exterior functor, independently of `conjugateLinearEquiv`. -/
+/-- The native determinant transport induced by cancelling two conjugations on the original fibre.
+It is defined directly by the exterior functor, independently of {name}`conjugateLinearEquiv`. -/
 def doubleConjugateLinearEquiv (x : B) :
     DetBundle ℂ (Conjugate (Conjugate F)) (ConjugateBundle (ConjugateBundle E)) x ≃ₗ[ℂ]
       DetBundle ℂ F E x :=
@@ -354,7 +371,7 @@ section Model
 variable [FiniteDimensional ℂ F]
 
 /-- The comparison in scalar model coordinates. Both determinant coordinates use their actual
-independently chosen model bases, so this equivalence need not send `1` to `toConj 1`. -/
+independently chosen model bases, so this equivalence need not send $`1` to {lean}`toConj 1`. -/
 def conjugateModelEquiv : ℂ ≃ₗ[ℂ] Conjugate ℂ :=
   (modelCoord (Conjugate F)).symm ≪≫ₗ
     (linearEquiv ℂ (Conjugate F) (ConjugateBundle (fun _ : Unit => F)) ()).symm ≪≫ₗ
@@ -544,7 +561,7 @@ def doubleConjugateHomeomorph :
   rw [doubleConjugateHomeomorph, bundleHomeomorph_symm_apply]
 
 /-- Applying determinant conjugation twice agrees with the determinant of the canonical
-cancellation of two conjugations on `E`, as an equality of native total-space maps. -/
+cancellation of two conjugations on {lean}`E`, as an equality of native total-space maps. -/
 theorem conjugateHomeomorph_double :
     (conjugateHomeomorph (F := Conjugate F) (E := ConjugateBundle E)).trans
       (((ConjugateBundle.toConjHomeomorph ℂ

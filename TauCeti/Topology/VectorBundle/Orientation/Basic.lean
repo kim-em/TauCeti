@@ -12,71 +12,75 @@ public import TauCeti.LinearAlgebra.Orientation.Basic
 import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Analysis.Normed.Module.Orientation
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of real vector bundles
 
-An orientation of a real vector bundle `E → B` with finite-dimensional model fibre `F` is a choice
-of an orientation of every fibre `E b` that varies continuously with `b`. Continuity is read in
-local trivializations: a linear trivialization `e` identifies the fibre over each point of its base
-set with `F`, so it reads a family of fibre orientations as a family of orientations of the single
-space `F` (`Bundle.Trivialization.mapOrientation`), and the family is continuous when these
-readings are locally constant.
+An orientation of a real vector bundle $`E \to B` with finite-dimensional model fibre $`F` is a
+choice of an orientation of every fibre $`E(b)` that varies continuously with $`b`. Continuity is
+read in local trivializations: a linear trivialization $`e` identifies the fibre over each point of
+its base set with $`F`, so it reads a family of fibre orientations as a family of orientations of
+the single space $`F` ({forward}`Bundle.Trivialization.mapOrientation`), and the family is
+continuous when these readings are locally constant.
 
-A `TauCeti.VectorBundleOrientation F E ι` asks for this in the preferred trivialization at every
-point. When `ι` has cardinality the rank of the bundle, the coordinate changes between arbitrary
-linear trivializations have continuous, nowhere-vanishing determinants, so local constancy in one
-linear trivialization implies it in every other
-(`Bundle.Trivialization.eventually_mapOrientation_eq_of_eventually`): in particular, an orientation
-is locally constant in every trivialization of the atlas
-(`TauCeti.VectorBundleOrientation.eventually_mapOrientation_eq`), and conversely it suffices to
-check local constancy in any chosen trivializations of the atlas
-(`TauCeti.VectorBundleOrientation.ofEventually`).
+A {forward}`TauCeti.VectorBundleOrientation` asks for this in the preferred trivialization at every
+point. When $`\iota` has cardinality the rank of the bundle, the coordinate changes between
+arbitrary linear trivializations have continuous, nowhere-vanishing determinants, so local constancy
+in one linear trivialization implies it in every other
+({forward}`Bundle.Trivialization.eventually_mapOrientation_eq_of_eventually`): in particular, an
+orientation is locally constant in every trivialization of the atlas
+({forward}`TauCeti.VectorBundleOrientation.eventually_mapOrientation_eq`), and conversely it
+suffices to check local constancy in any chosen trivializations of the atlas
+({forward}`TauCeti.VectorBundleOrientation.ofEventually`).
 
-An orientation of a plane bundle (`ι = Fin 2`) is the data on which the Euler class of the bundle
-in `H²(B; ℤ)` depends, the opposite orientation giving the opposite class. Over a preconnected
-base an orientation is determined by its value at a single point: two orientations either agree
-or are opposite (`TauCeti.VectorBundleOrientation.eq_or_eq_neg`). The trivial bundle `B × F`
-carries the constant orientations (`TauCeti.VectorBundleOrientation.trivial`), and over a
-preconnected base these are all of its orientations
-(`TauCeti.VectorBundleOrientation.eq_trivial`).
+An orientation of a plane bundle ({forward_lean}`ι = Fin 2`) is the data on which the Euler class of
+the bundle in $`H^2(B; \mathbb{Z})` depends, the opposite orientation giving the opposite class.
+Over a preconnected base an orientation is determined by its value at a single point: two
+orientations either agree or are opposite ({forward}`TauCeti.VectorBundleOrientation.eq_or_eq_neg`).
+The trivial bundle $`B \times F` carries the constant orientations
+({forward}`TauCeti.VectorBundleOrientation.trivial`), and over a preconnected base these are all of
+its orientations ({forward}`TauCeti.VectorBundleOrientation.eq_trivial`).
 
 ## Main definitions
 
-* `Bundle.Trivialization.mapOrientation`: an orientation of a fibre, read in a trivialization as
-  an orientation of the model fibre.
-* `TauCeti.VectorBundleOrientation F E ι`: an orientation of the vector bundle `E`.
-* `TauCeti.VectorBundleOrientation.ofEventually`: an orientation from local constancy in chosen
-  trivializations of the atlas.
-* `TauCeti.VectorBundleOrientation.trivial`: the constant orientations of a trivial bundle.
-* `TauCeti.VectorBundleOrientation.pullback`: the pullback of an orientation along a continuous
-  map of bases.
-* `TauCeti.VectorBundleOrientation.reindex`: an orientation reindexed along an equivalence of
-  index types.
-* `TauCeti.VectorBundleOrientation.positive`: the positive orientation of a bundle oriented by an
-  empty index type, such as a bundle of rank zero.
+* {forward}`Bundle.Trivialization.mapOrientation`: an orientation of a fibre, read in a
+  trivialization as an orientation of the model fibre.
+* {forward}`TauCeti.VectorBundleOrientation`: an orientation of the vector bundle $`E`.
+* {forward}`TauCeti.VectorBundleOrientation.ofEventually`: an orientation from local constancy in
+  chosen trivializations of the atlas.
+* {forward}`TauCeti.VectorBundleOrientation.trivial`: the constant orientations of a trivial bundle.
+* {forward}`TauCeti.VectorBundleOrientation.pullback`: the pullback of an orientation along a
+  continuous map of bases.
+* {forward}`TauCeti.VectorBundleOrientation.reindex`: an orientation reindexed along an equivalence
+  of index types.
+* {forward}`TauCeti.VectorBundleOrientation.positive`: the positive orientation of a bundle oriented
+  by an empty index type, such as a bundle of rank zero.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.eventually_mapOrientation_eq`: an orientation is locally
+* {forward}`TauCeti.VectorBundleOrientation.eventually_mapOrientation_eq`: an orientation is locally
   constant when read in any trivialization of the atlas.
-* `TauCeti.VectorBundleOrientation.mapOrientation_eq_of_isPreconnected`: on a preconnected part of
-  the base set of such a trivialization, it reads as a single orientation of the model fibre.
-* `TauCeti.VectorBundleOrientation.isEmpty_of_det_coordChangeL_pos_of_neg`: a bundle with two
-  such trivializations over preconnected sets, whose coordinate change has positive determinant at
-  one common point and negative determinant at another, is not orientable.
-* `TauCeti.VectorBundleOrientation.eq_or_eq_neg`: over a preconnected base, two orientations of
-  a bundle are equal or opposite.
-* `TauCeti.VectorBundleOrientation.eq_trivial`: over a preconnected base, every orientation of a
-  trivial bundle is constant.
-* `TauCeti.VectorBundleOrientation.isClopen_setOf_eq_positiveOrientation`: an orientation indexed
-  by an empty type is positive or negative at every point
-  (`TauCeti.VectorBundleOrientation.eq_positiveOrientation_or_eq_neg`), and positive on a clopen
-  set.
+* {forward}`TauCeti.VectorBundleOrientation.mapOrientation_eq_of_isPreconnected`: on a preconnected
+  part of the base set of such a trivialization, it reads as a single orientation of the model
+  fibre.
+* {forward}`TauCeti.VectorBundleOrientation.isEmpty_of_det_coordChangeL_pos_of_neg`: a bundle with
+  two such trivializations over preconnected sets, whose coordinate change has positive determinant
+  at one common point and negative determinant at another, is not orientable.
+* {forward}`TauCeti.VectorBundleOrientation.eq_or_eq_neg`: over a preconnected base, two
+  orientations of a bundle are equal or opposite.
+* {forward}`TauCeti.VectorBundleOrientation.eq_trivial`: over a preconnected base, every orientation
+  of a trivial bundle is constant.
+* {forward}`TauCeti.VectorBundleOrientation.isClopen_setOf_eq_positiveOrientation`: an orientation
+  indexed by an empty type is positive or negative at every point
+  ({forward}`TauCeti.VectorBundleOrientation.eq_positiveOrientation_or_eq_neg`), and positive on a
+  clopen set.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9 (oriented vector bundles and the Euler class).
 -/
 
@@ -94,9 +98,9 @@ variable {B : Type*} [TopologicalSpace B]
 
 namespace Bundle.Trivialization
 
-/-- An orientation of the fibre over a point `b` of the base set of a linear trivialization `e`,
-read as an orientation of the model fibre: its transport along the linear equivalence `E b ≃ F`
-given by `e`. -/
+/-- An orientation of the fibre over a point {lean}`b` of the base set of a linear trivialization
+{lean}`e`, read as an orientation of the model fibre: its transport along the linear equivalence
+{lean}`E b ≃ F` given by {lean}`e`. -/
 def mapOrientation (e : Trivialization F (π F E)) [e.IsLinear ℝ] {b : B} (hb : b ∈ e.baseSet) :
     Orientation ℝ (E b) ι ≃ Orientation ℝ F ι :=
   Orientation.map ι (e.linearEquivAt ℝ b hb)
@@ -134,7 +138,7 @@ theorem mapOrientation_symm_neg (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     (e.mapOrientation ι hb).symm (-o) = -(e.mapOrientation ι hb).symm o := by
   rw [Equiv.symm_apply_eq, mapOrientation_neg, Equiv.apply_symm_apply]
 
-/-- A trivialization reading `o` as `-ω` reads `-o` as `ω`. -/
+/-- A trivialization reading {lean}`o` as $`-\omega` reads $`-o` as {lean}`ω`. -/
 theorem mapOrientation_symm_eq_neg_of_eq_neg (e : Trivialization F (π F E)) [e.IsLinear ℝ] {b : B}
     (hb : b ∈ e.baseSet) {o : Orientation ℝ (E b) ι} {ω : Orientation ℝ F ι}
     (h : e.mapOrientation ι hb o = -ω) :
@@ -198,9 +202,9 @@ section AddCommGroup
 variable {E' : B → Type*} [TopologicalSpace (TotalSpace F E')] [∀ b, AddCommGroup (E' b)]
   [∀ b, Module ℝ (E' b)]
 
-/-- Reading an orientation of a fibre in a linear trivialization `e` gives the orientation of a
-basis `β` of the model fibre exactly when the orientation is that of the basis of the fibre carried
-from `β` by `e`. -/
+/-- Reading an orientation of a fibre in a linear trivialization {lean}`e` gives the orientation of
+a basis {lean}`β` of the model fibre exactly when the orientation is that of the basis of the fibre
+carried from {lean}`β` by {lean}`e`. -/
 theorem mapOrientation_eq_orientation_iff [Fintype ι] [DecidableEq ι]
     (e : Trivialization F (π F E')) [e.IsLinear ℝ] {b : B} (hb : b ∈ e.baseSet)
     (β : Basis ι ℝ F) (o : Orientation ℝ (E' b) ι) :
@@ -209,8 +213,8 @@ theorem mapOrientation_eq_orientation_iff [Fintype ι] [DecidableEq ι]
   rw [mapOrientation_apply, Basis.orientation_map, ← Orientation.map_symm]
   exact (Equiv.eq_symm_apply _).symm
 
-/-- A linear trivialization carries the orientation of the one-vector basis `(v)` of a fibre of a
-line bundle to the orientation of the one-vector basis `(e v)` of the model fibre. -/
+/-- A linear trivialization carries the orientation of the one-vector basis $`(v)` of a fibre of a
+line bundle to the orientation of the one-vector basis {lean}`(e v)` of the model fibre. -/
 theorem mapOrientation_orientation_basisSingleton [Unique ι] [Fintype ι] [DecidableEq ι]
     (e : Trivialization F (π F E')) [e.IsLinear ℝ] {b : B} (hb : b ∈ e.baseSet)
     (hE : finrank ℝ (E' b) = 1) (hF : finrank ℝ F = 1) {v : E' b} (hv : v ≠ 0)
@@ -226,9 +230,9 @@ end AddCommGroup
 
 variable [Fintype ι]
 
-/-- The fibre orientations read as a fixed orientation `o` of the model fibre in one linear
-trivialization `e` are locally constant when read in any other linear trivialization `e'`, provided
-`ι` has cardinality the rank of the bundle. -/
+/-- The fibre orientations read as a fixed orientation {lean}`o` of the model fibre in one linear
+trivialization {lean}`e` are locally constant when read in any other linear trivialization
+{lean}`e'`, provided {lean}`ι` has cardinality the rank of the bundle. -/
 theorem eventually_mapOrientation_symm_eq (hι : Fintype.card ι = finrank ℝ F)
     (e e' : Trivialization F (π F E)) [e.IsLinear ℝ] [e'.IsLinear ℝ]
     {b : B} (hb : b ∈ e.baseSet) (hb' : b ∈ e'.baseSet) (o : Orientation ℝ F ι) :
@@ -244,9 +248,9 @@ theorem eventually_mapOrientation_symm_eq (hι : Fintype.card ι = finrank ℝ F
     mapOrientation_eq_map_coordChangeL e e' hb hb', Equiv.apply_symm_apply]
   exact hx (e.coordChangeL ℝ e' x) rfl
 
-/-- If a family of fibre orientations is locally constant near `b` when read in one linear
-trivialization, then it is locally constant near `b` when read in any other, provided `ι` has
-cardinality the rank of the bundle: the coordinate change has continuous nonvanishing
+/-- If a family of fibre orientations is locally constant near {lean}`b` when read in one linear
+trivialization, then it is locally constant near {lean}`b` when read in any other, provided
+{lean}`ι` has cardinality the rank of the bundle: the coordinate change has continuous nonvanishing
 determinant, whose sign is therefore locally constant. -/
 theorem eventually_mapOrientation_eq_of_eventually (hι : Fintype.card ι = finrank ℝ F)
     (e e' : Trivialization F (π F E)) [e.IsLinear ℝ] [e'.IsLinear ℝ]
@@ -268,11 +272,11 @@ namespace TauCeti
 
 variable (F E) [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- An orientation of the real vector bundle `E` with model fibre `F`, indexed by `ι`: an
-orientation of every fibre, such that near each point `b` the orientations of the fibres, read in
-the preferred trivialization at `b`, all agree with that of the fibre over `b`. This is meaningful
-when `ι` has cardinality the rank of the bundle; it is the condition that the fibre orientations
-vary continuously with the base point. -/
+/-- An orientation of the real vector bundle {lean}`E` with model fibre {lean}`F`, indexed by
+{lean}`ι`: an orientation of every fibre, such that near each point $`b` the orientations of the
+fibres, read in the preferred trivialization at $`b`, all agree with that of the fibre over $`b`.
+This is meaningful when {lean}`ι` has cardinality the rank of the bundle; it is the condition that
+the fibre orientations vary continuously with the base point. -/
 structure VectorBundleOrientation where
   /-- The orientation of the fibre over each point. -/
   toFun : ∀ b, Orientation ℝ (E b) ι
@@ -324,7 +328,7 @@ theorem ne_neg [Nonempty B] (o : VectorBundleOrientation F E ι) : o ≠ -o := f
   Module.Ray.ne_neg_self (o (Classical.arbitrary B)) congr($h (Classical.arbitrary B))
 
 variable (B) in
-/-- The constant orientation `o` of the fibres of the trivial bundle `B × F`. -/
+/-- The constant orientation {lean}`o` of the fibres of the trivial bundle $`B \times F`. -/
 def trivial (o : Orientation ℝ F ι) : VectorBundleOrientation F (Bundle.Trivial B F) ι where
   toFun _ := o
   eventually_mapOrientation_eq' b := Eventually.of_forall fun x hx ↦ by
@@ -344,8 +348,8 @@ theorem neg_trivial (o : Orientation ℝ F ι) : -trivial B o = trivial B (-o) :
   ext fun _ ↦ (rfl)
 
 variable (B) in
-/-- The trivialization of the trivial bundle `B × F` reads every orientation of a fibre as the same
-orientation of `F`. -/
+/-- The trivialization of the trivial bundle $`B \times F` reads every orientation of a fibre as the
+same orientation of {lean}`F`. -/
 @[simp]
 theorem _root_.Bundle.Trivial.mapOrientation_trivialization {b : B}
     (hb : b ∈ (Bundle.Trivial.trivialization B F).baseSet) (o : Orientation ℝ F ι) :
@@ -359,8 +363,9 @@ section Pullback
 
 variable {B' : Type*} [TopologicalSpace B'] (f : C(B', B))
 
-/-- **The pullback of an orientation** along a continuous map `f : B' → B`: the orientation of the
-pullback bundle `f*E` whose fibre over `b'` is oriented as the fibre of `E` over `f b'`. -/
+/-- *The pullback of an orientation* along a continuous map $`f : B' \to B`: the orientation of the
+pullback bundle $`f\cdot E` whose fibre over $`b'` is oriented as the fibre of {lean}`E` over
+$`f(b')`. -/
 def pullback (o : VectorBundleOrientation F E ι) : VectorBundleOrientation F ((⇑f) *ᵖ E) ι where
   toFun b' := o (f b')
   eventually_mapOrientation_eq' b' := by
@@ -385,8 +390,8 @@ section Reindex
 
 variable {ι' ι'' : Type*}
 
-/-- **Reindexing an orientation** along an equivalence `ι ≃ ι'` of index types: the orientation of
-every fibre is reindexed by `Orientation.reindex`. -/
+/-- *Reindexing an orientation* along an equivalence $`\iota \simeq \iota'` of index types: the
+orientation of every fibre is reindexed by {name}`Orientation.reindex`. -/
 def reindex (f : ι ≃ ι') : VectorBundleOrientation F E ι ≃ VectorBundleOrientation F E ι' where
   toFun o := ⟨fun b ↦ Orientation.reindex ℝ (E b) f (o b), fun b ↦
     (o.eventually_mapOrientation_eq' b).mono fun _ hx hx' ↦ by
@@ -461,9 +466,9 @@ section Positive
 variable [IsEmpty ι]
 
 variable (F E ι) in
-/-- **The positive orientation** of a bundle oriented by an empty index type: every fibre carries
-its positive orientation `positiveOrientation`, the orientation of its empty basis. For a bundle of
-rank zero this is the canonical orientation. -/
+/-- *The positive orientation* of a bundle oriented by an empty index type: every fibre carries its
+positive orientation {name}`positiveOrientation`, the orientation of its empty basis. For a bundle
+of rank zero this is the canonical orientation. -/
 def positive : VectorBundleOrientation F E ι where
   toFun _ := positiveOrientation
   eventually_mapOrientation_eq' _ := Filter.Eventually.of_forall fun _ _ ↦ by
@@ -497,7 +502,7 @@ theorem eq_positiveOrientation_or_eq_neg (o : VectorBundleOrientation F E ι) (b
   · rw [h, Trivialization.mapOrientation_neg, Trivialization.mapOrientation_apply, hpos]
 
 /-- An orientation indexed by an empty type is positive on a clopen set of the base, and negative,
-`-positiveOrientation`, on its complement. -/
+the negation of {name}`positiveOrientation`, on its complement. -/
 theorem isClopen_setOf_eq_positiveOrientation (o : VectorBundleOrientation F E ι) :
     IsClopen {b | o b = positiveOrientation} := by
   refine ⟨?_, o.isOpen_setOf_eq (positive F E ι)⟩
@@ -536,11 +541,12 @@ theorem mapOrientation_eq_of_isPreconnected (hι : Fintype.card ι = finrank ℝ
         (o.eventually_mapOrientation_eq hι e (hse z.property))).mono fun w hw ↦ hw (hse w.property)
   exact hlc.apply_eq_of_preconnectedSpace ⟨x, hx⟩ ⟨y, hy⟩
 
-/-- **A criterion for non-orientability.** If two trivializations `e` and `e'` of the atlas are
-defined over preconnected sets `s` and `s'` that both contain points `x` and `y`, and the
-coordinate change from `e` to `e'` has positive determinant at `x` but negative determinant at
-`y`, then the bundle has no orientation: each chart reads an orientation as a single orientation
-of the model fibre, and these two readings would have to agree at `x` and be opposite at `y`. -/
+/-- *A criterion for non-orientability.* If two trivializations {lean}`e` and {lean}`e'` of the
+atlas are defined over preconnected sets {lean}`s` and {lean}`s'` that both contain points {lean}`x`
+and {lean}`y`, and the coordinate change from {lean}`e` to {lean}`e'` has positive determinant at
+{lean}`x` but negative determinant at {lean}`y`, then the bundle has no orientation: each chart
+reads an orientation as a single orientation of the model fibre, and these two readings would have
+to agree at {lean}`x` and be opposite at {lean}`y`. -/
 theorem isEmpty_of_det_coordChangeL_pos_of_neg [FiniteDimensional ℝ F]
     (hι : Fintype.card ι = finrank ℝ F) (e e' : Trivialization F (π F E))
     [MemTrivializationAtlas e] [MemTrivializationAtlas e'] {s s' : Set B} (hs : IsPreconnected s)
@@ -559,7 +565,7 @@ theorem isEmpty_of_det_coordChangeL_pos_of_neg [FiniteDimensional ℝ F]
   exact Module.Ray.ne_neg_self _ h'
 
 /-- An orientation of the bundle from fibre orientations that are locally constant near each
-point `b` when read in some trivialization `e b` of the atlas whose base set contains `b`. -/
+point $`b` when read in some trivialization $`e(b)` of the atlas whose base set contains $`b`. -/
 def ofEventually (hι : Fintype.card ι = finrank ℝ F) (o : ∀ b, Orientation ℝ (E b) ι)
     (e : B → Trivialization F (π F E)) [∀ b, MemTrivializationAtlas (e b)]
     (he : ∀ b, b ∈ (e b).baseSet)
@@ -577,8 +583,8 @@ theorem coe_ofEventually (hι : Fintype.card ι = finrank ℝ F) (o : ∀ b, Ori
     (he : ∀ b, b ∈ (e b).baseSet) (ho) : ⇑(ofEventually hι o e he ho) = o :=
   (rfl)
 
-/-- Over a preconnected base, two orientations of a bundle of rank `card ι` either agree or are
-opposite. -/
+/-- Over a preconnected base, two orientations of a bundle of rank $`\operatorname{card} \iota`
+either agree or are opposite. -/
 theorem eq_or_eq_neg [PreconnectedSpace B] (hι : Fintype.card ι = finrank ℝ F)
     (o o' : VectorBundleOrientation F E ι) : o = o' ∨ o = -o' := by
   -- Read in a trivialization, the fibre orientations are orientations of `F`, whose rank is

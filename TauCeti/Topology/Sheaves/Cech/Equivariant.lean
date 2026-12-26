@@ -8,21 +8,26 @@ module
 public import TauCeti.Topology.Sheaves.Cech.Functoriality
 public import TauCeti.Topology.Sheaves.Equivariant
 import TauCeti.Geometry.RingedSpace.PresheafedSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of equivariant presheaves
 
-Let a group `Γ` act on a space `X` together with a presheaf `Q`, as a functor
-`E : SingleObj Γ ⥤ PresheafedSpace A`: each `g ∈ Γ` acts by a homeomorphism `g : X ⟶ X` and a
-coefficient morphism `Q ⟶ g_* Q`, compatibly with composition. This is a `Γ`-equivariant presheaf
-on `X`. Then `Γ` acts on the Čech cohomology `Hⁿ(X; Q)`, where `g` acts by pullback along `g⁻¹`
-with its coefficient morphism (`TauCeti.Topology.cechCohomologyAction`).
+Let a group $`\Gamma` act on a space $`X` together with a presheaf $`Q`, as a functor
+$`E` from {name}`CategoryTheory.SingleObj` of $`\Gamma` to
+{name}`AlgebraicGeometry.PresheafedSpace` over $`A`: each $`g \in \Gamma` acts by a
+homeomorphism $`g : X \longrightarrow X` and a coefficient morphism $`Q \longrightarrow g_* Q`,
+compatibly with composition. This is a $`\Gamma`-equivariant presheaf on $`X`. Then $`\Gamma` acts
+on the Čech cohomology $`H^n(X; Q)`, where $`g` acts by pullback along $`g^{-1}` with its
+coefficient morphism ({forward}`TauCeti.Topology.cechCohomologyAction`).
 
-For a map `π : X ⟶ Y` that is invariant, `g ≫ π = π` for every `g`, pullback
-`Hⁿ(Y; π_* Q) ⟶ Hⁿ(X; Q)` along `π` intertwines this action with the action of `Γ` on the direct
-image `π_* Q` (`TauCeti.Topology.pushforwardAction`, from
-`TauCeti/Topology/Sheaves/Equivariant.lean`):
-`TauCeti.Topology.cechCohomology_map_pushforwardAction_map_comp_cechCohomologyPullback`.
+For a map $`\pi : X \longrightarrow Y` that is invariant, $`g \gg \pi = \pi` for every $`g`,
+pullback $`H^n(Y; \pi_* Q) \longrightarrow H^n(X; Q)` along $`\pi` intertwines this action with the
+action of $`\Gamma` on the direct image $`\pi_* Q` ({name}`TauCeti.Topology.pushforwardAction`, from
+{module}`TauCeti.Topology.Sheaves.Equivariant`):
+{forward}`TauCeti.Topology.cechCohomology_map_pushforwardAction_map_comp_cechCohomologyPullback`.
 -/
 
 public section
@@ -43,10 +48,10 @@ section Action
 variable [Preadditive A] [HasProducts.{u} A] [CategoryWithHomology A]
   [HasColimitsOfShape (PointOpenCover (E.obj (SingleObj.star Γ)).carrier) A] (n : ℕ)
 
-/-- **The action of a group on the Čech cohomology of an equivariant presheaf.** An action
-`E : SingleObj Γ ⥤ PresheafedSpace A` of a group `Γ` on a space `X` with a presheaf `Q` consists
-of homeomorphisms `g : X ⟶ X` with coefficient morphisms `Q ⟶ g_* Q`; then `g` acts on
-`Hⁿ(X; Q)` by pullback along `g⁻¹`. -/
+/-- *The action of a group on the Čech cohomology of an equivariant presheaf.* An action
+{lean}`E : SingleObj Γ ⥤ PresheafedSpace A` of a group {lean}`Γ` on a space $`X` with a presheaf
+$`Q` consists of homeomorphisms $`g : X \longrightarrow X` with coefficient morphisms
+$`Q \longrightarrow g_* Q`; then $`g` acts on $`H^n(X; Q)` by pullback along $`g^{-1}`. -/
 @[expose, simps]
 def cechCohomologyAction : SingleObj Γ ⥤ A where
   obj _ := (cechCohomology (E.obj (SingleObj.star Γ)).carrier A n).obj
@@ -81,8 +86,10 @@ variable [Preadditive A] [HasProducts.{u} A] [CategoryWithHomology A] {Y : TopCa
   [HasColimitsOfShape (PointOpenCover (E.obj (SingleObj.star Γ)).carrier) A]
   [HasColimitsOfShape (PointOpenCover Y) A] (n : ℕ)
 
-/-- **Pullback along an invariant map is equivariant.** Pullback `Hⁿ(Y; π_* Q) ⟶ Hⁿ(X; Q)` along
-`π` intertwines the action of `Γ` on `π_* Q` with its action on `Hⁿ(X; Q)` by pullback. -/
+/-- *Pullback along an invariant map is equivariant.* Pullback
+$`H^n(Y; \pi_* Q) \longrightarrow H^n(X; Q)` along {lean}`π` intertwines the action of {lean}`Γ` on
+$`\pi_* Q` with its action on $`H^n(X; Q)` by pullback.
+-/
 @[reassoc]
 theorem cechCohomology_map_pushforwardAction_map_comp_cechCohomologyPullback
     (g : SingleObj.star Γ ⟶ SingleObj.star Γ) :

@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Homotopy
 public import TauCeti.Topology.PathSpace.Moore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaling durations contracts the Moore loops of a point
 
-The Moore loop space of a point is the half-line `[0, ∞)` of durations
-(`TauCeti.MooreLoopSpace.lengthHomeomorph`): every loop is the constant loop of its duration
-(`TauCeti.MooreLoopSpace.constOfLength_length`). Scaling durations, `(t, γ) ↦ const_{t L(γ)}`,
-contracts it through monoid endomorphisms (`TauCeti.MooreLoopSpace.durationScaling`), since
-durations add under concatenation.
+The Moore loop space of a point is the half-line $`[0, \infty)` of durations
+({name}`TauCeti.MooreLoopSpace.lengthHomeomorph`): every loop is the constant loop of its duration
+({name}`TauCeti.MooreLoopSpace.constOfLength_length`). Scaling durations,
+$`(t, \gamma) \mapsto \operatorname{const}_{t L(\gamma)}`, contracts it through monoid endomorphisms
+({forward}`TauCeti.MooreLoopSpace.durationScaling`), since durations add under concatenation.
 
 ## Main definitions
 
-* `TauCeti.MooreLoopSpace.durationScaling`: the contraction of the Moore loops of a point by
-  scaling durations, a homotopy through monoid homomorphisms.
+* {forward}`TauCeti.MooreLoopSpace.durationScaling`: the contraction of the Moore loops of a point
+  by scaling durations, a homotopy through monoid homomorphisms.
 -/
 
 public section
@@ -33,10 +36,10 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X] [Subsingleton X] (x : X)
 
-/-- **Scaling durations contracts the Moore loops of a point through monoid endomorphisms**: the
-homotopy `(t, γ) ↦ const_{t L(γ)}`, sending a loop to the constant loop of `t` times its duration,
-from the trivial homomorphism at `t = 0` to the identity at `t = 1`. Each time slice is a monoid
-homomorphism, since durations add under concatenation. -/
+/-- *Scaling durations contracts the Moore loops of a point through monoid endomorphisms*: the
+homotopy $`(t, \gamma) \mapsto \operatorname{const}_{t L(\gamma)}`, sending a loop to the constant
+loop of $`t` times its duration, from the trivial homomorphism at $`t = 0` to the identity at
+$`t = 1`. Each time slice is a monoid homomorphism, since durations add under concatenation. -/
 def durationScaling :
     MonoidHomotopy (1 : MooreLoopSpace X x →ₜ* MooreLoopSpace X x) (ContinuousMonoidHom.id _) where
   toFun q := constOfLength x (unitInterval.toNNReal q.1 * q.2.length)
@@ -47,7 +50,8 @@ def durationScaling :
   map_one_left γ := by simp
   prop' t := ⟨by simp, fun γ δ ↦ by simp [mul_add, constOfLength_add]⟩
 
-/-- The scaling homotopy sends `(t, γ)` to the constant loop of `t` times the duration of `γ`. -/
+/-- The scaling homotopy sends $`(t, \gamma)` to the constant loop of $`t` times the duration of
+$`\gamma`. -/
 @[simp]
 theorem durationScaling_apply (q : unitInterval × MooreLoopSpace X x) :
     durationScaling x q = constOfLength x (unitInterval.toNNReal q.1 * q.2.length) :=

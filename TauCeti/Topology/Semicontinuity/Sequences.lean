@@ -11,37 +11,46 @@ import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import TauCeti.Topology.Order.IsLUB
 import TauCeti.Topology.Semicontinuity.ENat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential lower semicontinuity
 
-A function `f : X → β` from a topological space to a preordered type is *sequentially lower
-semicontinuous* within `s` at `x` (`TauCeti.SeqLowerSemicontinuousWithinAt f s x`) if for every
-sequence `u : ℕ → X` in `s` converging to `x` and every strict lower bound `y < f x`, eventually
-`y < f (u n)`. As with `LowerSemicontinuousWithinAt`, the definition requires no topology or
-completeness on `β`; specialized variants (`SeqLowerSemicontinuousAt`, `SeqLowerSemicontinuousOn`,
-`SeqLowerSemicontinuous`) restrict to the ambient space or to every point of `s`.
+A function $`f : X \to \beta` from a topological space to a preordered type is *sequentially lower
+semicontinuous* within $`s` at $`x` ({forward}`TauCeti.SeqLowerSemicontinuousWithinAt` applied to
+$`f`, $`s` and $`x`) if for every sequence $`u : \mathbb{N} \to X` in $`s` converging to $`x` and
+every strict lower bound $`y < f(x)`, eventually $`y < f(u(n))`. As with
+{name}`LowerSemicontinuousWithinAt`, the definition requires no topology or completeness on
+$`\beta`; specialized variants
+({forward (full := TauCeti.SeqLowerSemicontinuousAt)}`SeqLowerSemicontinuousAt`,
+{forward (full := TauCeti.SeqLowerSemicontinuousOn)}`SeqLowerSemicontinuousOn`,
+{forward (full := TauCeti.SeqLowerSemicontinuous)}`SeqLowerSemicontinuous`) restrict to the ambient
+space or to every point of $`s`.
 
 Every lower semicontinuous function is sequentially lower semicontinuous. For any preordered
 codomain, sequential lower semicontinuity is equivalent to sequential closedness of all complements
-`(f ⁻¹' Ioi y)ᶜ` (without any countability hypothesis on `β`, via subsequence extraction), and on a
-sequential space it agrees with topological lower semicontinuity. When `β` is a linear order,
-`(f ⁻¹' Ioi b)ᶜ` simplifies to the sublevel set `f ⁻¹' Iic b`.
+$`(f^{-1}(\operatorname{Ioi}(y)))^{c}` (without any countability hypothesis on $`\beta`, via
+subsequence extraction), and on a sequential space it agrees with topological lower semicontinuity.
+When $`\beta` is a linear order, $`(f^{-1}(\operatorname{Ioi}(b)))^{c}` simplifies to the sublevel
+set $`f^{-1}(\operatorname{Iic}(b))`.
 
-When `β` is a complete linear order, sequential lower semicontinuity is equivalent to the lower
-limit inequality `f x ≤ liminf (f ∘ u) atTop` along convergent sequences; for `ℝ`-valued functions
-the same holds after coercion to `EReal`, accommodating sequences unbounded above, while sequences
-with a finite limit `f (u n) → r` satisfy `f x ≤ r`. Finally, on a nonempty sequentially compact
-set, a sequentially lower semicontinuous function taking values in a first-countable conditionally
-complete linear order attains its minimum whenever bounded below (and automatically when `atBot` is
-countably generated, as for `ℝ`).
+When $`\beta` is a complete linear order, sequential lower semicontinuity is equivalent to the lower
+limit inequality $`f(x) \le \operatorname{liminf}(f \circ u, \operatorname{atTop})` along convergent
+sequences; for $`\mathbb{R}`-valued functions the same holds after coercion to {name}`EReal`,
+accommodating sequences unbounded above, while sequences with a finite limit $`f(u(n)) \to r`
+satisfy $`f x \le r`. Finally, on a nonempty sequentially compact set, a sequentially lower
+semicontinuous function taking values in a first-countable conditionally complete linear order
+attains its minimum whenever bounded below (and automatically when {name}`Filter.atBot` is countably
+generated, as for $`\mathbb{R}`).
 
-A sequence is minimizing for `f` on a set `t` when its values are eventually below every number
-exceeding a value of `f` on `t`; for real values this holds when they converge to the infimum of
-`f` on `t`, or tend to `-∞`, and minimizing sequences of points of a nonempty `t` always exist
-(`TauCeti.exists_seq_forall_gt_eventually_lt`). For any linearly ordered codomain, a limit in `s`
-of a minimizing sequence of points of `s` minimizes a function sequentially lower semicontinuous
-on `s` (`TauCeti.SeqLowerSemicontinuousOn.isMinOn_of_tendsto`).
+A sequence is minimizing for $`f` on a set $`t` when its values are eventually below every number
+exceeding a value of $`f` on $`t`; for real values this holds when they converge to the infimum of
+$`f` on $`t`, or tend to $`-\infty`, and minimizing sequences of points of a nonempty $`t` always
+exist ({forward}`TauCeti.exists_seq_forall_gt_eventually_lt`). For any linearly ordered codomain, a
+limit in $`s` of a minimizing sequence of points of $`s` minimizes a function sequentially lower
+semicontinuous on $`s` ({forward}`TauCeti.SeqLowerSemicontinuousOn.isMinOn_of_tendsto`).
 -/
 
 public section
@@ -55,91 +64,94 @@ section Preorder
 variable {X Y β : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Preorder β]
   {f g : X → β} {s t : Set X} {x : X}
 
-/-- `f : X → β` is sequentially lower semicontinuous within `s` at `x` if every sequence in `s`
-converging to `x` eventually exceeds any strict lower bound `y < f x`. -/
+/-- $`f : X \to \beta` is sequentially lower semicontinuous within {lean}`s` at {lean}`x` if every
+sequence in {lean}`s` converging to {lean}`x` eventually exceeds any strict lower bound $`y < f(x)`.
+-/
 def SeqLowerSemicontinuousWithinAt (f : X → β) (s : Set X) (x : X) : Prop :=
   ∀ ⦃u : ℕ → X⦄, (∀ n, u n ∈ s) → Tendsto u atTop (𝓝 x) → ∀ y < f x, ∀ᶠ n in atTop, y < f (u n)
 
-/-- `f : X → β` is sequentially lower semicontinuous at `x` if every sequence converging to `x`
-eventually exceeds any strict lower bound `y < f x`. -/
+/-- $`f : X \to \beta` is sequentially lower semicontinuous at {lean}`x` if every sequence
+converging to {lean}`x` eventually exceeds any strict lower bound $`y < f(x)`. -/
 def SeqLowerSemicontinuousAt (f : X → β) (x : X) : Prop :=
   ∀ ⦃u : ℕ → X⦄, Tendsto u atTop (𝓝 x) → ∀ y < f x, ∀ᶠ n in atTop, y < f (u n)
 
-/-- `f : X → β` is sequentially lower semicontinuous on `s` if it is sequentially lower
-semicontinuous within `s` at every point of `s`. -/
+/-- $`f : X \to \beta` is sequentially lower semicontinuous on {lean}`s` if it is sequentially lower
+semicontinuous within {lean}`s` at every point of {lean}`s`. -/
 def SeqLowerSemicontinuousOn (f : X → β) (s : Set X) : Prop :=
   ∀ x ∈ s, SeqLowerSemicontinuousWithinAt f s x
 
-/-- `f : X → β` is sequentially lower semicontinuous if it is sequentially lower semicontinuous at
-every point. -/
+/-- $`f : X \to \beta` is sequentially lower semicontinuous if it is sequentially lower
+semicontinuous at every point. -/
 def SeqLowerSemicontinuous (f : X → β) : Prop :=
   ∀ x, SeqLowerSemicontinuousAt f x
 
-/-- Unfolded characterization of `SeqLowerSemicontinuousWithinAt`. -/
+/-- Unfolded characterization of {name}`SeqLowerSemicontinuousWithinAt`. -/
 theorem seqLowerSemicontinuousWithinAt_iff :
     SeqLowerSemicontinuousWithinAt f s x ↔
       ∀ ⦃u : ℕ → X⦄, (∀ n, u n ∈ s) → Tendsto u atTop (𝓝 x) →
         ∀ y < f x, ∀ᶠ n in atTop, y < f (u n) :=
   Iff.rfl
 
-/-- Unfolded characterization of `SeqLowerSemicontinuousAt`. -/
+/-- Unfolded characterization of {name}`SeqLowerSemicontinuousAt`. -/
 theorem seqLowerSemicontinuousAt_iff :
     SeqLowerSemicontinuousAt f x ↔
       ∀ ⦃u : ℕ → X⦄, Tendsto u atTop (𝓝 x) → ∀ y < f x, ∀ᶠ n in atTop, y < f (u n) :=
   Iff.rfl
 
-/-- Unfolded characterization of `SeqLowerSemicontinuousOn`. -/
+/-- Unfolded characterization of {name}`SeqLowerSemicontinuousOn`. -/
 theorem seqLowerSemicontinuousOn_iff :
     SeqLowerSemicontinuousOn f s ↔ ∀ x ∈ s, SeqLowerSemicontinuousWithinAt f s x :=
   Iff.rfl
 
-/-- Unfolded characterization of `SeqLowerSemicontinuous`. -/
+/-- Unfolded characterization of {name}`SeqLowerSemicontinuous`. -/
 theorem seqLowerSemicontinuous_iff :
     SeqLowerSemicontinuous f ↔ ∀ x, SeqLowerSemicontinuousAt f x :=
   Iff.rfl
 
-/-- Along a sequence in `s` converging to `x`, a function sequentially lower semicontinuous within
-`s` at `x` eventually exceeds any strict lower bound `y < f x`. -/
+/-- Along a sequence in {lean}`s` converging to {lean}`x`, a function sequentially lower
+semicontinuous within {lean}`s` at {lean}`x` eventually exceeds any strict lower bound
+{lean}`y < f x`. -/
 theorem SeqLowerSemicontinuousWithinAt.eventually_lt (hf : SeqLowerSemicontinuousWithinAt f s x)
     {u : ℕ → X} (hu : ∀ n, u n ∈ s) (hlim : Tendsto u atTop (𝓝 x)) {y : β} (hy : y < f x) :
     ∀ᶠ n in atTop, y < f (u n) :=
   hf hu hlim y hy
 
-/-- Along a sequence converging to `x`, a function sequentially lower semicontinuous at `x`
-eventually exceeds any strict lower bound `y < f x`. -/
+/-- Along a sequence converging to {lean}`x`, a function sequentially lower semicontinuous at
+{lean}`x` eventually exceeds any strict lower bound {lean}`y < f x`. -/
 theorem SeqLowerSemicontinuousAt.eventually_lt (hf : SeqLowerSemicontinuousAt f x)
     {u : ℕ → X} (hlim : Tendsto u atTop (𝓝 x)) {y : β} (hy : y < f x) :
     ∀ᶠ n in atTop, y < f (u n) :=
   hf hlim y hy
 
-/-- Along a sequence in `s` converging to `x ∈ s`, a function sequentially lower semicontinuous on
-`s` eventually exceeds any strict lower bound `y < f x`. -/
+/-- Along a sequence in {lean}`s` converging to $`x \in s`, a function sequentially lower
+semicontinuous on {lean}`s` eventually exceeds any strict lower bound {lean}`y < f x`. -/
 theorem SeqLowerSemicontinuousOn.eventually_lt (hf : SeqLowerSemicontinuousOn f s)
     (hx : x ∈ s) {u : ℕ → X} (hu : ∀ n, u n ∈ s) (hlim : Tendsto u atTop (𝓝 x))
     {y : β} (hy : y < f x) : ∀ᶠ n in atTop, y < f (u n) :=
   hf x hx hu hlim y hy
 
-/-- Along a sequence converging to `x`, a sequentially lower semicontinuous function eventually
-exceeds any strict lower bound `y < f x`. -/
+/-- Along a sequence converging to {lean}`x`, a sequentially lower semicontinuous function
+eventually exceeds any strict lower bound {lean}`y < f x`. -/
 theorem SeqLowerSemicontinuous.eventually_lt (hf : SeqLowerSemicontinuous f)
     {u : ℕ → X} (hlim : Tendsto u atTop (𝓝 x)) {y : β} (hy : y < f x) :
     ∀ᶠ n in atTop, y < f (u n) :=
   hf x hlim y hy
 
-/-- Sequential lower semicontinuity within `univ` is sequential lower semicontinuity at a point. -/
+/-- Sequential lower semicontinuity within {name}`univ` is sequential lower semicontinuity at a
+point. -/
 @[simp]
 theorem seqLowerSemicontinuousWithinAt_univ_iff :
     SeqLowerSemicontinuousWithinAt f univ x ↔ SeqLowerSemicontinuousAt f x := by
   simp [SeqLowerSemicontinuousWithinAt, SeqLowerSemicontinuousAt]
 
-/-- Sequential lower semicontinuity on `univ` is global sequential lower semicontinuity. -/
+/-- Sequential lower semicontinuity on {name}`univ` is global sequential lower semicontinuity. -/
 @[simp]
 theorem seqLowerSemicontinuousOn_univ_iff :
     SeqLowerSemicontinuousOn f univ ↔ SeqLowerSemicontinuous f := by
   simp [SeqLowerSemicontinuousOn, SeqLowerSemicontinuous]
 
-/-- Sequential lower semicontinuity on `s` is equivalent to sequential lower semicontinuity of the
-restriction `s.domRestrict f` on the subtype `s`. -/
+/-- Sequential lower semicontinuity on {lean}`s` is equivalent to sequential lower semicontinuity of
+the restriction {lean}`s.domRestrict f` on the subtype {lean}`s`. -/
 @[simp]
 theorem seqLowerSemicontinuous_restrict_iff :
     SeqLowerSemicontinuous (s.domRestrict f) ↔ SeqLowerSemicontinuousOn f s := by
@@ -159,26 +171,27 @@ theorem SeqLowerSemicontinuousWithinAt.mono (hf : SeqLowerSemicontinuousWithinAt
     (hts : t ⊆ s) : SeqLowerSemicontinuousWithinAt f t x :=
   fun _ hu ↦ hf fun n ↦ hts (hu n)
 
-/-- Sequential lower semicontinuity at `x` implies sequential lower semicontinuity within any set
-at `x`. -/
+/-- Sequential lower semicontinuity at {lean}`x` implies sequential lower semicontinuity within any
+set at {lean}`x`. -/
 theorem SeqLowerSemicontinuousAt.seqLowerSemicontinuousWithinAt
     (hf : SeqLowerSemicontinuousAt f x) (s : Set X) :
     SeqLowerSemicontinuousWithinAt f s x :=
   fun _ _ hlim ↦ hf hlim
 
-/-- Sequential lower semicontinuity on `s` gives sequential lower semicontinuity within `s` at each
-point of `s`. -/
+/-- Sequential lower semicontinuity on {lean}`s` gives sequential lower semicontinuity within
+{lean}`s` at each point of {lean}`s`. -/
 theorem SeqLowerSemicontinuousOn.seqLowerSemicontinuousWithinAt
     (hf : SeqLowerSemicontinuousOn f s) (hx : x ∈ s) :
     SeqLowerSemicontinuousWithinAt f s x :=
   hf x hx
 
-/-- Sequential lower semicontinuity on `s` is inherited by subsets of `s`. -/
+/-- Sequential lower semicontinuity on {lean}`s` is inherited by subsets of {lean}`s`. -/
 theorem SeqLowerSemicontinuousOn.mono (hf : SeqLowerSemicontinuousOn f s) (hts : t ⊆ s) :
     SeqLowerSemicontinuousOn f t :=
   fun x hx ↦ (hf x (hts hx)).mono hts
 
-/-- Sequential lower semicontinuity on `s` depends only on the values of `f` on `s`. -/
+/-- Sequential lower semicontinuity on {lean}`s` depends only on the values of {lean}`f` on
+{lean}`s`. -/
 theorem seqLowerSemicontinuousOn_congr (hfg : EqOn f g s) :
     SeqLowerSemicontinuousOn f s ↔ SeqLowerSemicontinuousOn g s := by
   refine ⟨fun hf x hx u hu hlim y hy ↦ ?_, fun hg x hx u hu hlim y hy ↦ ?_⟩
@@ -223,23 +236,24 @@ theorem seqLowerSemicontinuous_const {b : β} :
     SeqLowerSemicontinuous (fun _ : X ↦ b) :=
   fun _ ↦ seqLowerSemicontinuousAt_const
 
-/-- Precomposing a sequentially lower semicontinuous function within `s` at `g y` with a map
-continuous within `t` at `y` mapping `t` into `s` preserves sequential lower semicontinuity. -/
+/-- Precomposing a sequentially lower semicontinuous function within {lean}`s` at $`g(y)` with a map
+continuous within {lean}`t` at {lean}`y` mapping {lean}`t` into {lean}`s` preserves sequential lower
+semicontinuity. -/
 theorem SeqLowerSemicontinuousWithinAt.comp {g : Y → X} {t : Set Y} {y : Y}
     (hf : SeqLowerSemicontinuousWithinAt f s (g y)) (hg : ContinuousWithinAt g t y)
     (hgt : MapsTo g t s) : SeqLowerSemicontinuousWithinAt (f ∘ g) t y :=
   fun _ hu hlim ↦ hf (fun n ↦ hgt (hu n))
     (hg.tendsto.comp (tendsto_nhdsWithin_iff.2 ⟨hlim, Eventually.of_forall hu⟩))
 
-/-- Precomposing a sequentially lower semicontinuous function at `g y` with a map continuous at `y`
-preserves sequential lower semicontinuity. -/
+/-- Precomposing a sequentially lower semicontinuous function at $`g(y)` with a map continuous at
+{lean}`y` preserves sequential lower semicontinuity. -/
 theorem SeqLowerSemicontinuousAt.comp {g : Y → X} {y : Y}
     (hf : SeqLowerSemicontinuousAt f (g y)) (hg : ContinuousAt g y) :
     SeqLowerSemicontinuousAt (f ∘ g) y :=
   fun _ hlim ↦ hf (hg.tendsto.comp hlim)
 
-/-- Precomposing a sequentially lower semicontinuous function on `s` with a map continuous on `t`
-mapping `t` into `s` preserves sequential lower semicontinuity. -/
+/-- Precomposing a sequentially lower semicontinuous function on {lean}`s` with a map continuous on
+{lean}`t` mapping {lean}`t` into {lean}`s` preserves sequential lower semicontinuity. -/
 theorem SeqLowerSemicontinuousOn.comp {g : Y → X} {t : Set Y}
     (hf : SeqLowerSemicontinuousOn f s) (hg : ContinuousOn g t) (hgt : MapsTo g t s) :
     SeqLowerSemicontinuousOn (f ∘ g) t :=
@@ -251,22 +265,23 @@ theorem SeqLowerSemicontinuous.comp {g : Y → X} (hf : SeqLowerSemicontinuous f
     (hg : Continuous g) : SeqLowerSemicontinuous (f ∘ g) :=
   fun y ↦ (hf (g y)).comp hg.continuousAt
 
-/-- Precomposing a sequentially lower semicontinuous function within `s` at `g y` with a
-sequentially continuous map mapping `t` into `s` preserves sequential lower semicontinuity. -/
+/-- Precomposing a sequentially lower semicontinuous function within {lean}`s` at $`g(y)` with a
+sequentially continuous map mapping {lean}`t` into {lean}`s` preserves sequential lower
+semicontinuity. -/
 theorem SeqLowerSemicontinuousWithinAt.comp_seqContinuous {g : Y → X} {t : Set Y} {y : Y}
     (hf : SeqLowerSemicontinuousWithinAt f s (g y)) (hg : SeqContinuous g) (hgt : MapsTo g t s) :
     SeqLowerSemicontinuousWithinAt (f ∘ g) t y :=
   fun _ hu hlim ↦ hf (fun n ↦ hgt (hu n)) (hg hlim)
 
-/-- Precomposing a sequentially lower semicontinuous function at `g y` with a sequentially
+/-- Precomposing a sequentially lower semicontinuous function at $`g(y)` with a sequentially
 continuous map preserves sequential lower semicontinuity. -/
 theorem SeqLowerSemicontinuousAt.comp_seqContinuous {g : Y → X} {y : Y}
     (hf : SeqLowerSemicontinuousAt f (g y)) (hg : SeqContinuous g) :
     SeqLowerSemicontinuousAt (f ∘ g) y :=
   fun _ hlim ↦ hf (hg hlim)
 
-/-- Precomposing a sequentially lower semicontinuous function on `s` with a sequentially continuous
-map mapping `t` into `s` preserves sequential lower semicontinuity. -/
+/-- Precomposing a sequentially lower semicontinuous function on {lean}`s` with a sequentially
+continuous map mapping {lean}`t` into {lean}`s` preserves sequential lower semicontinuity. -/
 theorem SeqLowerSemicontinuousOn.comp_seqContinuous {g : Y → X} {t : Set Y}
     (hf : SeqLowerSemicontinuousOn f s) (hg : SeqContinuous g) (hgt : MapsTo g t s) :
     SeqLowerSemicontinuousOn (f ∘ g) t :=
@@ -278,19 +293,19 @@ theorem SeqLowerSemicontinuous.comp_seqContinuous {g : Y → X} (hf : SeqLowerSe
     (hg : SeqContinuous g) : SeqLowerSemicontinuous (f ∘ g) :=
   fun _ _ hlim ↦ hf _ (hg hlim)
 
-/-- Lower semicontinuity within `s` at `x` implies sequential lower semicontinuity within `s`
-at `x`. -/
+/-- Lower semicontinuity within {lean}`s` at {lean}`x` implies sequential lower semicontinuity
+within {lean}`s` at {lean}`x`. -/
 theorem _root_.LowerSemicontinuousWithinAt.seqLowerSemicontinuousWithinAt
     (hf : LowerSemicontinuousWithinAt f s x) : SeqLowerSemicontinuousWithinAt f s x :=
   fun _ hu hlim y hy ↦
     (tendsto_nhdsWithin_iff.2 ⟨hlim, Eventually.of_forall hu⟩).eventually (hf y hy)
 
-/-- Lower semicontinuity at `x` implies sequential lower semicontinuity at `x`. -/
+/-- Lower semicontinuity at {lean}`x` implies sequential lower semicontinuity at {lean}`x`. -/
 theorem _root_.LowerSemicontinuousAt.seqLowerSemicontinuousAt
     (hf : LowerSemicontinuousAt f x) : SeqLowerSemicontinuousAt f x :=
   fun _ hlim y hy ↦ hlim.eventually (hf y hy)
 
-/-- Lower semicontinuity on `s` implies sequential lower semicontinuity on `s`. -/
+/-- Lower semicontinuity on {lean}`s` implies sequential lower semicontinuity on {lean}`s`. -/
 theorem _root_.LowerSemicontinuousOn.seqLowerSemicontinuousOn
     (hf : LowerSemicontinuousOn f s) : SeqLowerSemicontinuousOn f s :=
   fun _ hx ↦ (hf.lowerSemicontinuousWithinAt hx).seqLowerSemicontinuousWithinAt
@@ -300,8 +315,8 @@ theorem _root_.LowerSemicontinuous.seqLowerSemicontinuous
     (hf : LowerSemicontinuous f) : SeqLowerSemicontinuous f :=
   fun x ↦ (hf.lowerSemicontinuousAt x).seqLowerSemicontinuousAt
 
-/-- Sequential lower semicontinuity is equivalent to sequential closedness of `(f ⁻¹' Ioi y)ᶜ`
-for every `y : β`. -/
+/-- Sequential lower semicontinuity is equivalent to sequential closedness of
+$`(f^{-1}(\operatorname{Ioi}(y)))^{c}` for every $`y : \beta`. -/
 theorem seqLowerSemicontinuous_iff_isSeqClosed_compl_preimage :
     SeqLowerSemicontinuous f ↔ ∀ y, IsSeqClosed (f ⁻¹' Ioi y)ᶜ := by
   refine ⟨fun hf y u z hu hlim hy ↦ ?_, fun h z u hlim y hy ↦ ?_⟩
@@ -312,7 +327,8 @@ theorem seqLowerSemicontinuous_iff_isSeqClosed_compl_preimage :
     obtain ⟨φ, hφ, hφy⟩ := extraction_of_frequently_atTop hnot
     exact h y hφy (hlim.comp hφ.tendsto_atTop) hy
 
-/-- For a sequentially lower semicontinuous function, `(f ⁻¹' Ioi y)ᶜ` is sequentially closed. -/
+/-- For a sequentially lower semicontinuous function, {lean}`(f ⁻¹' Ioi y)ᶜ` is sequentially closed.
+-/
 theorem SeqLowerSemicontinuous.isSeqClosed_compl_preimage (hf : SeqLowerSemicontinuous f)
     (y : β) : IsSeqClosed (f ⁻¹' Ioi y)ᶜ :=
   seqLowerSemicontinuous_iff_isSeqClosed_compl_preimage.1 hf y
@@ -329,15 +345,15 @@ theorem SeqLowerSemicontinuous.lowerSemicontinuous [SequentialSpace X]
     (hf : SeqLowerSemicontinuous f) : LowerSemicontinuous f :=
   seqLowerSemicontinuous_iff_lowerSemicontinuous.1 hf
 
-/-- When the subtype `s` is a sequential space, sequential lower semicontinuity on `s` is
-equivalent to topological lower semicontinuity on `s`. -/
+/-- When the subtype {lean}`s` is a sequential space, sequential lower semicontinuity on {lean}`s`
+is equivalent to topological lower semicontinuity on {lean}`s`. -/
 theorem seqLowerSemicontinuousOn_iff_lowerSemicontinuousOn [SequentialSpace s] :
     SeqLowerSemicontinuousOn f s ↔ LowerSemicontinuousOn f s := by
   rw [← seqLowerSemicontinuous_restrict_iff, ← lowerSemicontinuous_restrict_iff,
     seqLowerSemicontinuous_iff_lowerSemicontinuous]
 
-/-- When the subtype `s` is a sequential space, a sequentially lower semicontinuous function on `s`
-is lower semicontinuous on `s`. -/
+/-- When the subtype {lean}`s` is a sequential space, a sequentially lower semicontinuous function
+on {lean}`s` is lower semicontinuous on {lean}`s`. -/
 theorem SeqLowerSemicontinuousOn.lowerSemicontinuousOn [SequentialSpace s]
     (hf : SeqLowerSemicontinuousOn f s) : LowerSemicontinuousOn f s :=
   seqLowerSemicontinuousOn_iff_lowerSemicontinuousOn.1 hf
@@ -355,7 +371,7 @@ theorem _root_.SeqContinuous.seqLowerSemicontinuous [TopologicalSpace β] [Close
   fun _ _ hlim _ hy ↦ (hf hlim).eventually (eventually_gt_nhds hy)
 
 /-- For a linearly ordered codomain, sequential lower semicontinuity is equivalent to sequential
-closedness of all sublevels `f ⁻¹' Iic b`. -/
+closedness of all sublevels $`f^{-1}(\operatorname{Iic}(b))`. -/
 theorem seqLowerSemicontinuous_iff_isSeqClosed_preimage :
     SeqLowerSemicontinuous f ↔ ∀ b, IsSeqClosed (f ⁻¹' Iic b) := by
   simp only [seqLowerSemicontinuous_iff_isSeqClosed_compl_preimage, ← preimage_compl, compl_Ioi]
@@ -365,15 +381,16 @@ theorem SeqLowerSemicontinuous.isSeqClosed_preimage (hf : SeqLowerSemicontinuous
     IsSeqClosed (f ⁻¹' Iic b) :=
   seqLowerSemicontinuous_iff_isSeqClosed_preimage.1 hf b
 
-/-- Sequential lower semicontinuity on `s` is equivalent to sequential closedness of each sublevel
-in the subtype `s`. -/
+/-- Sequential lower semicontinuity on {lean}`s` is equivalent to sequential closedness of each
+sublevel in the subtype {lean}`s`. -/
 theorem seqLowerSemicontinuousOn_iff_isSeqClosed_subtype :
     SeqLowerSemicontinuousOn f s ↔ ∀ b, IsSeqClosed (((↑) : s → X) ⁻¹' (f ⁻¹' Iic b)) := by
   rw [← seqLowerSemicontinuous_restrict_iff, seqLowerSemicontinuous_iff_isSeqClosed_preimage]
   rfl
 
-/-- On a sequentially closed set `s`, sequential lower semicontinuity of `f` on `s` is equivalent
-to sequential closedness of every relative sublevel `{x ∈ s | f x ≤ b}` in the ambient space. -/
+/-- On a sequentially closed set {lean}`s`, sequential lower semicontinuity of {lean}`f` on
+{lean}`s` is equivalent to sequential closedness of every relative sublevel
+$`\{x \in s \mid f(x) \le b\}` in the ambient space. -/
 theorem _root_.IsSeqClosed.seqLowerSemicontinuousOn_iff_isSeqClosed_sublevel (hs : IsSeqClosed s) :
     SeqLowerSemicontinuousOn f s ↔ ∀ b, IsSeqClosed {x ∈ s | f x ≤ b} := by
   rw [seqLowerSemicontinuousOn_iff_isSeqClosed_subtype]
@@ -385,8 +402,8 @@ theorem _root_.IsSeqClosed.seqLowerSemicontinuousOn_iff_isSeqClosed_sublevel (hs
     exact hb (fun n ↦ (hu n).2) hv
   · exact (hb (fun n ↦ ⟨(v n).property, hv n⟩) ((continuous_subtypeVal.tendsto _).comp hlim)).2
 
-/-- On a sequentially closed set `s`, each relative sublevel `{x ∈ s | f x ≤ b}` of a sequentially
-lower semicontinuous function is sequentially closed. -/
+/-- On a sequentially closed set {lean}`s`, each relative sublevel {lean}`{x ∈ s | f x ≤ b}` of a
+sequentially lower semicontinuous function is sequentially closed. -/
 theorem SeqLowerSemicontinuousOn.isSeqClosed_sublevel (hf : SeqLowerSemicontinuousOn f s)
     (hs : IsSeqClosed s) (b : β) : IsSeqClosed {x ∈ s | f x ≤ b} :=
   (hs.seqLowerSemicontinuousOn_iff_isSeqClosed_sublevel.1 hf) b
@@ -401,8 +418,10 @@ section CompleteLinearOrder
 
 variable {β : Type*} [CompleteLinearOrder β] {f : X → β}
 
-/-- For a complete linear order, sequential lower semicontinuity within `s` at `x` is equivalent to
-the `liminf` inequality `f x ≤ liminf (f ∘ u) atTop` along sequences in `s` converging to `x`. -/
+/-- For a complete linear order, sequential lower semicontinuity within {lean}`s` at {lean}`x` is
+equivalent to the {name}`liminf` inequality
+$`f(x) \le \operatorname{liminf}(f \circ u, \operatorname{atTop})` along sequences in {lean}`s`
+converging to {lean}`x`. -/
 theorem seqLowerSemicontinuousWithinAt_iff_le_liminf :
     SeqLowerSemicontinuousWithinAt f s x ↔
       ∀ ⦃u : ℕ → X⦄, (∀ n, u n ∈ s) → Tendsto u atTop (𝓝 x) → f x ≤ liminf (f ∘ u) atTop := by
@@ -412,8 +431,9 @@ theorem seqLowerSemicontinuousWithinAt_iff_le_liminf :
 
 alias ⟨SeqLowerSemicontinuousWithinAt.le_liminf, _⟩ := seqLowerSemicontinuousWithinAt_iff_le_liminf
 
-/-- For a complete linear order, sequential lower semicontinuity at `x` is equivalent to
-`f x ≤ liminf (f ∘ u) atTop` along sequences converging to `x`. -/
+/-- For a complete linear order, sequential lower semicontinuity at {lean}`x` is equivalent to
+$`f(x) \le \operatorname{liminf}(f \circ u, \operatorname{atTop})` along sequences converging to
+{lean}`x`. -/
 theorem seqLowerSemicontinuousAt_iff_le_liminf :
     SeqLowerSemicontinuousAt f x ↔
       ∀ ⦃u : ℕ → X⦄, Tendsto u atTop (𝓝 x) → f x ≤ liminf (f ∘ u) atTop := by
@@ -422,8 +442,9 @@ theorem seqLowerSemicontinuousAt_iff_le_liminf :
 
 alias ⟨SeqLowerSemicontinuousAt.le_liminf, _⟩ := seqLowerSemicontinuousAt_iff_le_liminf
 
-/-- For a complete linear order, sequential lower semicontinuity on `s` is equivalent to
-`f x ≤ liminf (f ∘ u) atTop` for all `x ∈ s` and sequences in `s` converging to `x`. -/
+/-- For a complete linear order, sequential lower semicontinuity on {lean}`s` is equivalent to
+$`f(x) \le \operatorname{liminf}(f \circ u, \operatorname{atTop})` for all $`x \in s` and sequences
+in {lean}`s` converging to $`x`. -/
 theorem seqLowerSemicontinuousOn_iff_le_liminf :
     SeqLowerSemicontinuousOn f s ↔
       ∀ x ∈ s, ∀ ⦃u : ℕ → X⦄, (∀ n, u n ∈ s) → Tendsto u atTop (𝓝 x) →
@@ -433,7 +454,8 @@ theorem seqLowerSemicontinuousOn_iff_le_liminf :
 alias ⟨SeqLowerSemicontinuousOn.le_liminf, _⟩ := seqLowerSemicontinuousOn_iff_le_liminf
 
 /-- For a complete linear order, sequential lower semicontinuity is equivalent to
-`f x ≤ liminf (f ∘ u) atTop` along all convergent sequences. -/
+$`f(x) \le \operatorname{liminf}(f \circ u, \operatorname{atTop})` along all convergent sequences.
+-/
 theorem seqLowerSemicontinuous_iff_le_liminf :
     SeqLowerSemicontinuous f ↔
       ∀ x, ∀ ⦃u : ℕ → X⦄, Tendsto u atTop (𝓝 x) → f x ≤ liminf (f ∘ u) atTop := by
@@ -447,9 +469,10 @@ section RealEReal
 
 variable {f : X → ℝ}
 
-/-- For a real-valued function, sequential lower semicontinuity within `s` at `x` is equivalent to
-the `EReal`-valued `liminf` inequality `(f x : EReal) ≤ liminf (fun n ↦ (f (u n) : EReal)) atTop`
-along sequences in `s` converging to `x`, including sequences unbounded above. -/
+/-- For a real-valued function, sequential lower semicontinuity within {lean}`s` at {lean}`x` is
+equivalent to the {name}`EReal`-valued {name}`liminf` inequality
+$`(f(x) : \operatorname{EReal}) \le \operatorname{liminf}(n \mapsto (f(u(n)) : \operatorname{EReal}), \operatorname{atTop})`
+along sequences in {lean}`s` converging to {lean}`x`, including sequences unbounded above. -/
 theorem seqLowerSemicontinuousWithinAt_real_iff_le_liminf_ereal :
     SeqLowerSemicontinuousWithinAt f s x ↔
       ∀ ⦃u : ℕ → X⦄, (∀ n, u n ∈ s) → Tendsto u atTop (𝓝 x) →
@@ -461,8 +484,8 @@ theorem seqLowerSemicontinuousWithinAt_real_iff_le_liminf_ereal :
 alias ⟨SeqLowerSemicontinuousWithinAt.coe_ereal_le_liminf, _⟩ :=
   seqLowerSemicontinuousWithinAt_real_iff_le_liminf_ereal
 
-/-- For a real-valued function, sequential lower semicontinuity at `x` is equivalent to the
-`EReal`-valued `liminf` inequality along every sequence converging to `x`. -/
+/-- For a real-valued function, sequential lower semicontinuity at {lean}`x` is equivalent to the
+{name}`EReal`-valued {name}`liminf` inequality along every sequence converging to {lean}`x`. -/
 theorem seqLowerSemicontinuousAt_real_iff_le_liminf_ereal :
     SeqLowerSemicontinuousAt f x ↔
       ∀ ⦃u : ℕ → X⦄, Tendsto u atTop (𝓝 x) →
@@ -474,8 +497,9 @@ theorem seqLowerSemicontinuousAt_real_iff_le_liminf_ereal :
 alias ⟨SeqLowerSemicontinuousAt.coe_ereal_le_liminf, _⟩ :=
   seqLowerSemicontinuousAt_real_iff_le_liminf_ereal
 
-/-- For a real-valued function, sequential lower semicontinuity on `s` is equivalent to the
-`EReal`-valued `liminf` inequality along every sequence in `s` converging to a point of `s`. -/
+/-- For a real-valued function, sequential lower semicontinuity on {lean}`s` is equivalent to the
+{name}`EReal`-valued {name}`liminf` inequality along every sequence in {lean}`s` converging to a
+point of {lean}`s`. -/
 theorem seqLowerSemicontinuousOn_real_iff_le_liminf_ereal :
     SeqLowerSemicontinuousOn f s ↔
       ∀ x ∈ s, ∀ ⦃u : ℕ → X⦄, (∀ n, u n ∈ s) → Tendsto u atTop (𝓝 x) →
@@ -486,7 +510,7 @@ alias ⟨SeqLowerSemicontinuousOn.coe_ereal_le_liminf, _⟩ :=
   seqLowerSemicontinuousOn_real_iff_le_liminf_ereal
 
 /-- For a real-valued function, sequential lower semicontinuity is equivalent to the
-`EReal`-valued `liminf` inequality along all convergent sequences. -/
+{name}`EReal`-valued {name}`liminf` inequality along all convergent sequences. -/
 theorem seqLowerSemicontinuous_real_iff_le_liminf_ereal :
     SeqLowerSemicontinuous f ↔
       ∀ x, ∀ ⦃u : ℕ → X⦄, Tendsto u atTop (𝓝 x) →
@@ -504,8 +528,8 @@ section AlgebraAndLimits
 
 variable {X : Type*} [TopologicalSpace X] {s : Set X} {x : X}
 
-/-- Along a sequence in `s` converging to `x` whose values under `f` converge to `r`, sequential
-lower semicontinuity within `s` at `x` gives `f x ≤ r`. -/
+/-- Along a sequence in {lean}`s` converging to {lean}`x` whose values under {lean}`f` converge to
+{lean}`r`, sequential lower semicontinuity within {lean}`s` at {lean}`x` gives {lean}`f x ≤ r`. -/
 theorem SeqLowerSemicontinuousWithinAt.le_of_tendsto {β : Type*} [LinearOrder β]
     [TopologicalSpace β] [ClosedIciTopology β] {f : X → β}
     (hf : SeqLowerSemicontinuousWithinAt f s x) {u : ℕ → X} {r : β}
@@ -516,8 +540,8 @@ theorem SeqLowerSemicontinuousWithinAt.le_of_tendsto {β : Type*} [LinearOrder �
   obtain ⟨n, hn₁, hn₂⟩ := ((hflim.eventually (eventually_lt_nhds hy')).and (hf hu hlim z hz)).exists
   exact (hdisj _ hn₁ _ hn₂).false
 
-/-- Along a sequence converging to `x` whose values under `f` converge to `r`, sequential lower
-semicontinuity at `x` gives `f x ≤ r`. -/
+/-- Along a sequence converging to {lean}`x` whose values under {lean}`f` converge to {lean}`r`,
+sequential lower semicontinuity at {lean}`x` gives {lean}`f x ≤ r`. -/
 theorem SeqLowerSemicontinuousAt.le_of_tendsto {β : Type*} [LinearOrder β]
     [TopologicalSpace β] [ClosedIciTopology β] {f : X → β}
     (hf : SeqLowerSemicontinuousAt f x) {u : ℕ → X} {r : β}
@@ -525,8 +549,8 @@ theorem SeqLowerSemicontinuousAt.le_of_tendsto {β : Type*} [LinearOrder β]
     f x ≤ r :=
   (hf.seqLowerSemicontinuousWithinAt univ).le_of_tendsto (fun _ ↦ mem_univ _) hlim hflim
 
-/-- Along a sequence in `s` converging to `x ∈ s` whose values under `f` converge to `r`,
-sequential lower semicontinuity on `s` gives `f x ≤ r`. -/
+/-- Along a sequence in {lean}`s` converging to $`x \in s` whose values under {lean}`f` converge to
+{lean}`r`, sequential lower semicontinuity on {lean}`s` gives {lean}`f x ≤ r`. -/
 theorem SeqLowerSemicontinuousOn.le_of_tendsto {β : Type*} [LinearOrder β]
     [TopologicalSpace β] [ClosedIciTopology β] {f : X → β}
     (hf : SeqLowerSemicontinuousOn f s) (hx : x ∈ s) {u : ℕ → X} {r : β}
@@ -534,8 +558,8 @@ theorem SeqLowerSemicontinuousOn.le_of_tendsto {β : Type*} [LinearOrder β]
     (hflim : Tendsto (fun n ↦ f (u n)) atTop (𝓝 r)) : f x ≤ r :=
   (hf x hx).le_of_tendsto hu hlim hflim
 
-/-- Along a sequence converging to `x` whose values under `f` converge to `r`, sequential lower
-semicontinuity gives `f x ≤ r`. -/
+/-- Along a sequence converging to {lean}`x` whose values under {lean}`f` converge to {lean}`r`,
+sequential lower semicontinuity gives {lean}`f x ≤ r`. -/
 theorem SeqLowerSemicontinuous.le_of_tendsto {β : Type*} [LinearOrder β]
     [TopologicalSpace β] [ClosedIciTopology β] {f : X → β}
     (hf : SeqLowerSemicontinuous f) {u : ℕ → X} {r : β}
@@ -543,8 +567,8 @@ theorem SeqLowerSemicontinuous.le_of_tendsto {β : Type*} [LinearOrder β]
     f x ≤ r :=
   (hf x).le_of_tendsto hlim hflim
 
-/-- Postcomposing with a monotone function continuous at `f x` preserves sequential lower
-semicontinuity within `s` at `x`. -/
+/-- Postcomposing with a monotone function continuous at {lean}`f x` preserves sequential lower
+semicontinuity within {lean}`s` at {lean}`x`. -/
 theorem _root_.ContinuousAt.comp_seqLowerSemicontinuousWithinAt {γ δ : Type*}
     [LinearOrder γ] [TopologicalSpace γ] [OrderTopology γ]
     [LinearOrder δ] [TopologicalSpace δ] [OrderTopology δ]
@@ -559,8 +583,8 @@ theorem _root_.ContinuousAt.comp_seqLowerSemicontinuousWithinAt {γ δ : Type*}
   simpa only [F, ENat.recTopCoe_top, ENat.recTopCoe_natCast, Function.comp_apply] using
     ENat.lowerSemicontinuousAt_top_iff.1 (hgF.comp_lowerSemicontinuousAt hF hmono)
 
-/-- Postcomposing with a monotone function continuous at `f x` preserves sequential lower
-semicontinuity at `x`. -/
+/-- Postcomposing with a monotone function continuous at {lean}`f x` preserves sequential lower
+semicontinuity at {lean}`x`. -/
 theorem _root_.ContinuousAt.comp_seqLowerSemicontinuousAt {γ δ : Type*}
     [LinearOrder γ] [TopologicalSpace γ] [OrderTopology γ]
     [LinearOrder δ] [TopologicalSpace δ] [OrderTopology δ]
@@ -571,7 +595,7 @@ theorem _root_.ContinuousAt.comp_seqLowerSemicontinuousAt {γ δ : Type*}
   exact hg.comp_seqLowerSemicontinuousWithinAt hf hmono
 
 /-- Postcomposing with a monotone continuous function preserves sequential lower semicontinuity
-on `s`. -/
+on {lean}`s`. -/
 theorem _root_.Continuous.comp_seqLowerSemicontinuousOn {γ δ : Type*}
     [LinearOrder γ] [TopologicalSpace γ] [OrderTopology γ]
     [LinearOrder δ] [TopologicalSpace δ] [OrderTopology δ]
@@ -589,8 +613,8 @@ theorem _root_.Continuous.comp_seqLowerSemicontinuous {γ δ : Type*}
     SeqLowerSemicontinuous (g ∘ f) :=
   fun x ↦ hg.continuousAt.comp_seqLowerSemicontinuousAt (hf x) hmono
 
-/-- The sum of two sequentially lower semicontinuous functions within `s` at `x` is sequentially
-lower semicontinuous, assuming continuity of addition at `(f x, g x)`. -/
+/-- The sum of two sequentially lower semicontinuous functions within {lean}`s` at {lean}`x` is
+sequentially lower semicontinuous, assuming continuity of addition at {lean}`(f x, g x)`. -/
 theorem SeqLowerSemicontinuousWithinAt.add' {γ : Type*} [AddCommMonoid γ] [LinearOrder γ]
     [IsOrderedAddMonoid γ] [TopologicalSpace γ] [OrderTopology γ] {f g : X → γ}
     (hf : SeqLowerSemicontinuousWithinAt f s x) (hg : SeqLowerSemicontinuousWithinAt g s x)
@@ -604,8 +628,8 @@ theorem SeqLowerSemicontinuousWithinAt.add' {γ : Type*} [AddCommMonoid γ] [Lin
   simpa only [F, G, ENat.recTopCoe_top, ENat.recTopCoe_natCast, Function.comp_apply] using
     ENat.lowerSemicontinuousAt_top_iff.1 (hF.add' hG hcont)
 
-/-- The sum of two sequentially lower semicontinuous functions at `x` is sequentially lower
-semicontinuous, assuming continuity of addition at `(f x, g x)`. -/
+/-- The sum of two sequentially lower semicontinuous functions at {lean}`x` is sequentially lower
+semicontinuous, assuming continuity of addition at {lean}`(f x, g x)`. -/
 theorem SeqLowerSemicontinuousAt.add' {γ : Type*} [AddCommMonoid γ] [LinearOrder γ]
     [IsOrderedAddMonoid γ] [TopologicalSpace γ] [OrderTopology γ] {f g : X → γ}
     (hf : SeqLowerSemicontinuousAt f x) (hg : SeqLowerSemicontinuousAt g x)
@@ -614,8 +638,8 @@ theorem SeqLowerSemicontinuousAt.add' {γ : Type*} [AddCommMonoid γ] [LinearOrd
   rw [← seqLowerSemicontinuousWithinAt_univ_iff] at hf hg ⊢
   exact hf.add' hg hcont
 
-/-- The sum of two sequentially lower semicontinuous functions on `s` is sequentially lower
-semicontinuous on `s`, assuming pointwise continuity of addition on `s`. -/
+/-- The sum of two sequentially lower semicontinuous functions on {lean}`s` is sequentially lower
+semicontinuous on {lean}`s`, assuming pointwise continuity of addition on {lean}`s`. -/
 theorem SeqLowerSemicontinuousOn.add' {γ : Type*} [AddCommMonoid γ] [LinearOrder γ]
     [IsOrderedAddMonoid γ] [TopologicalSpace γ] [OrderTopology γ] {f g : X → γ}
     (hf : SeqLowerSemicontinuousOn f s) (hg : SeqLowerSemicontinuousOn g s)
@@ -632,15 +656,15 @@ theorem SeqLowerSemicontinuous.add' {γ : Type*} [AddCommMonoid γ] [LinearOrder
     SeqLowerSemicontinuous (fun z ↦ f z + g z) :=
   fun x ↦ (hf x).add' (hg x) (hcont x)
 
-/-- The sum of two sequentially lower semicontinuous functions within `s` at `x` is sequentially
-lower semicontinuous when addition is continuous. -/
+/-- The sum of two sequentially lower semicontinuous functions within {lean}`s` at {lean}`x` is
+sequentially lower semicontinuous when addition is continuous. -/
 theorem SeqLowerSemicontinuousWithinAt.add {γ : Type*} [AddCommMonoid γ] [LinearOrder γ]
     [IsOrderedAddMonoid γ] [TopologicalSpace γ] [OrderTopology γ] [ContinuousAdd γ] {f g : X → γ}
     (hf : SeqLowerSemicontinuousWithinAt f s x) (hg : SeqLowerSemicontinuousWithinAt g s x) :
     SeqLowerSemicontinuousWithinAt (fun z ↦ f z + g z) s x :=
   hf.add' hg continuous_add.continuousAt
 
-/-- The sum of two sequentially lower semicontinuous functions at `x` is sequentially lower
+/-- The sum of two sequentially lower semicontinuous functions at {lean}`x` is sequentially lower
 semicontinuous when addition is continuous. -/
 theorem SeqLowerSemicontinuousAt.add {γ : Type*} [AddCommMonoid γ] [LinearOrder γ]
     [IsOrderedAddMonoid γ] [TopologicalSpace γ] [OrderTopology γ] [ContinuousAdd γ] {f g : X → γ}
@@ -648,8 +672,8 @@ theorem SeqLowerSemicontinuousAt.add {γ : Type*} [AddCommMonoid γ] [LinearOrde
     SeqLowerSemicontinuousAt (fun z ↦ f z + g z) x :=
   hf.add' hg continuous_add.continuousAt
 
-/-- The sum of two sequentially lower semicontinuous functions on `s` is sequentially lower
-semicontinuous on `s`. -/
+/-- The sum of two sequentially lower semicontinuous functions on {lean}`s` is sequentially lower
+semicontinuous on {lean}`s`. -/
 theorem SeqLowerSemicontinuousOn.add {γ : Type*} [AddCommMonoid γ] [LinearOrder γ]
     [IsOrderedAddMonoid γ] [TopologicalSpace γ] [OrderTopology γ] [ContinuousAdd γ] {f g : X → γ}
     (hf : SeqLowerSemicontinuousOn f s) (hg : SeqLowerSemicontinuousOn g s) :
@@ -666,9 +690,9 @@ theorem SeqLowerSemicontinuous.add {γ : Type*} [AddCommMonoid γ] [LinearOrder 
 
 end AlgebraAndLimits
 
-/-- Along a sequence in `s` whose images under an equivalence `e : X ≃ Y` converge to `e x` with
-`x ∈ s` and whose values under `f` converge to `r`, sequential lower semicontinuity of `f ∘ e.symm`
-on `e '' s` gives `f x ≤ r`. -/
+/-- Along a sequence in {lean}`s` whose images under an equivalence $`e : X \simeq Y` converge to
+{lean}`e x` with $`x \in s` and whose values under {lean}`f` converge to {lean}`r`, sequential lower
+semicontinuity of {lean}`f ∘ e.symm` on $`e '' s` gives {lean}`f x ≤ r`. -/
 theorem _root_.Equiv.le_of_seqLowerSemicontinuousOn_image {X Y β : Type*} [TopologicalSpace Y]
     [LinearOrder β] [TopologicalSpace β] [ClosedIciTopology β] (e : X ≃ Y) {f : X → β}
     {s : Set X} (hf : SeqLowerSemicontinuousOn (fun y ↦ f (e.symm y)) (e '' s))
@@ -684,7 +708,7 @@ section SeqCompact
 variable {X β : Type*} [TopologicalSpace X] {f : X → β} {s : Set X}
 
 /-- A sequentially lower semicontinuous function into a nonempty linear order with countably
-generated `atBot` is bounded below on every sequentially compact set. -/
+generated {name}`atBot` is bounded below on every sequentially compact set. -/
 theorem SeqLowerSemicontinuousOn.bddBelow_of_isSeqCompact [LinearOrder β] [Nonempty β]
     [(atBot : Filter β).IsCountablyGenerated] (hs : IsSeqCompact s)
     (hf : SeqLowerSemicontinuousOn f s) : BddBelow (f '' s) := by
@@ -717,8 +741,8 @@ theorem SeqLowerSemicontinuousOn.exists_isMinOn_of_isSeqCompact_of_bddBelow
     (csInf_le hbdd (mem_image_of_mem f hx))
 
 /-- On a nonempty sequentially compact set, a sequentially lower semicontinuous function into a
-first-countable conditionally complete linear order with countably generated `atBot` attains its
-minimum without a separate lower-bound assumption. -/
+first-countable conditionally complete linear order with countably generated {name}`atBot` attains
+its minimum without a separate lower-bound assumption. -/
 theorem SeqLowerSemicontinuousOn.exists_isMinOn_of_isSeqCompact
     [ConditionallyCompleteLinearOrder β] [TopologicalSpace β] [OrderTopology β]
     [FirstCountableTopology β] [(atBot : Filter β).IsCountablyGenerated]
@@ -734,9 +758,9 @@ section MinimizingSequence
 variable {X β : Type*} [TopologicalSpace X] [LinearOrder β] {f : X → β} {s : Set X} {x : X}
   {u : ℕ → X}
 
-/-- If the values of a sequentially lower semicontinuous function along a sequence in `s`
-converging to `x ∈ s` are eventually below every number exceeding `b`, that is, if their upper
-limit is at most `b`, then `f x ≤ b`. -/
+/-- If the values of a sequentially lower semicontinuous function along a sequence in {lean}`s`
+converging to $`x \in s` are eventually below every number exceeding {lean}`b`, that is, if their
+upper limit is at most {lean}`b`, then {lean}`f x ≤ b`. -/
 theorem SeqLowerSemicontinuousOn.le_of_forall_gt_eventually_lt
     (hf : SeqLowerSemicontinuousOn f s) (hx : x ∈ s) (hu : ∀ n, u n ∈ s)
     (hlim : Tendsto u atTop (𝓝 x)) {b : β} (hb : ∀ c > b, ∀ᶠ n in atTop, f (u n) < c) :
@@ -748,9 +772,10 @@ theorem SeqLowerSemicontinuousOn.le_of_forall_gt_eventually_lt
   obtain ⟨m, hm⟩ := ((hf x hx hu hlim _ hnx).and (hb _ hbn)).exists
   exact lt_asymm hm.1 hm.2
 
-/-- **Limits of minimizing sequences are minimizers.** If a sequence in `s` converges to a point
-`x ∈ s` and is minimizing for `f` on `t`, that is, its values are eventually below every number
-exceeding a value of `f` on `t`, then `x` minimizes `f` on `t`. -/
+/-- *Limits of minimizing sequences are minimizers.* If a sequence in {lean}`s` converges to a point
+$`x \in s` and is minimizing for {lean}`f` on {lean}`t`, that is, its values are eventually below
+every number exceeding a value of {lean}`f` on {lean}`t`, then {lean}`x` minimizes {lean}`f` on
+{lean}`t`. -/
 theorem SeqLowerSemicontinuousOn.isMinOn_of_tendsto (hf : SeqLowerSemicontinuousOn f s)
     (hx : x ∈ s) (hu : ∀ n, u n ∈ s) (hlim : Tendsto u atTop (𝓝 x)) {t : Set X}
     (hmin : ∀ v ∈ t, ∀ c > f v, ∀ᶠ n in atTop, f (u n) < c) : IsMinOn f t x :=

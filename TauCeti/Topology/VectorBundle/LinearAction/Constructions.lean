@@ -10,41 +10,48 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import TauCeti.Topology.VectorBundle.FiberCast
 public import TauCeti.Topology.VectorBundle.LinearAction
 public import TauCeti.Topology.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Trivial bundles, Whitney sums and pullbacks of `G`-vector bundles
+# Trivial bundles, Whitney sums and pullbacks of $`G`-vector bundles
 
-This file constructs the basic `G`-vector bundles of equivariant K-theory, as actions
-`TauCeti.LinearBundleAction` of a group `G` on vector bundles by fibrewise linear isomorphisms
-covering an action on the base:
+This file constructs the basic $`G`-vector bundles of equivariant K-theory, as actions
+{name}`TauCeti.LinearBundleAction` of a group $`G` on vector bundles by fibrewise linear
+isomorphisms covering an action on the base:
 
-* the trivial bundle `M × V` with `g • (x, v) = (g • x, ρ g v)`, for a continuous representation
-  `ρ` of `G` on `V` whose action map `G × V → V` is jointly continuous;
-* the Whitney sum `E₁ ×ᵇ E₂` of two `G`-vector bundles, on which `g` acts componentwise;
-* the pullback `f *ᵖ E` of a `G`-vector bundle along an equivariant map `f : N → M`, on which `g`
-  maps the fibre `E (f (g⁻¹ • x))` to `E (f x)` through the fibre `E (g⁻¹ • f x)`.
+* the trivial bundle $`M \times V` with $`g \cdot (x, v) = (g \cdot x, \rho g v)`, for a continuous
+  representation $`\rho` of $`G` on $`V` whose action map $`G \times V \to V` is jointly continuous;
+* the Whitney sum $`E_1 \times^{\mathrm{b}} E_2` of two $`G`-vector bundles, on which $`g` acts
+  componentwise;
+* the pullback {forward_lean}`f *ᵖ E` of a $`G`-vector bundle along an equivariant map
+  $`f : N \to M`, on which $`g` maps the fibre $`E (f (g^{-1} \cdot x))` to $`E(f(x))` through the
+  fibre $`E(g^{-1} \cdot f(x))`.
 
 Each construction comes with the formula for its fibre maps. The continuity of the action on total
-spaces, required by `TauCeti.LinearBundleAction`, is proved for each: for the trivial bundle from
-the joint continuity of `ρ`, for the Whitney sum from the continuity of both summands, and for the
-pullback from the continuity of the action on `E` and of the action of `G` on `N` (the map `f`
-itself need not be continuous for this).
+spaces, required by {name}`TauCeti.LinearBundleAction`, is proved for each: for the trivial bundle
+from the joint continuity of $`\rho`, for the Whitney sum from the continuity of both summands, and
+for the pullback from the continuity of the action on $`E` and of the action of $`G` on $`N` (the
+map $`f` itself need not be continuous for this).
 
 ## Main definitions
 
-* `TauCeti.LinearBundleAction.trivial`: the action on a trivial bundle through a continuous
+* {forward}`TauCeti.LinearBundleAction.trivial`: the action on a trivial bundle through a continuous
   representation on the fibre.
-* `TauCeti.LinearBundleAction.prod`: the componentwise action on a Whitney sum.
-* `TauCeti.LinearBundleAction.pullback`: the action on the pullback along an equivariant map.
+* {forward}`TauCeti.LinearBundleAction.prod`: the componentwise action on a Whitney sum.
+* {forward}`TauCeti.LinearBundleAction.pullback`: the action on the pullback along an equivariant
+  map.
 
 ## Main results
 
-* `TauCeti.LinearBundleAction.trivial_apply`, `TauCeti.LinearBundleAction.prod_apply`,
-  `TauCeti.LinearBundleAction.pullback_apply`: the fibre maps of the three constructions.
+* {forward}`TauCeti.LinearBundleAction.trivial_apply`,
+  {forward}`TauCeti.LinearBundleAction.prod_apply`,
+  {forward}`TauCeti.LinearBundleAction.pullback_apply`: the fibre maps of the three constructions.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1 (`G`-vector bundles, their
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1 ($`G`-vector bundles, their
   sums and induced bundles).
 -/
 
@@ -66,9 +73,10 @@ section Trivial
 variable [TopologicalSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 variable (M) in
-/-- **The trivial `G`-vector bundle of a representation.** A continuous representation `ρ` of `G`
-on `F` whose action map `(g, v) ↦ ρ g v` is jointly continuous, together with a continuous action
-of `G` on `M`, gives the action `g • (x, v) = (g • x, ρ g v)` on the trivial bundle `M × F`. -/
+/-- *The trivial {lean}`G`-vector bundle of a representation.* A continuous representation {lean}`ρ`
+of {lean}`G` on {lean}`F` whose action map $`(g, v) \mapsto \rho g v` is jointly continuous,
+together with a continuous action of {lean}`G` on {lean}`M`, gives the action
+$`g \cdot (x, v) = (g \cdot x, \rho g v)` on the trivial bundle $`M \times F`. -/
 def trivial [ContinuousInv G] [ContinuousSMul G M] (ρ : ContRepresentation 𝕜 G F)
     (hρ : Continuous fun p : G × F ↦ ρ p.1 p.2) : LinearBundleAction 𝕜 F (Trivial M F) G where
   -- `ρ g` and `ρ g⁻¹` are inverse to each other, by `ContRepresentation.apply_inv_apply` at `g`
@@ -92,13 +100,13 @@ def trivial [ContinuousInv G] [ContinuousSMul G M] (ρ : ContRepresentation 𝕜
 variable [ContinuousInv G] [ContinuousSMul G M] (ρ : ContRepresentation 𝕜 G F)
   (hρ : Continuous fun p : G × F ↦ ρ p.1 p.2)
 
-/-- The fibre maps of the trivial `G`-vector bundle are those of the representation. -/
+/-- The fibre maps of the trivial {lean}`G`-vector bundle are those of the representation. -/
 @[simp]
 theorem trivial_apply (g : G) (y : M) (v : F) : trivial M ρ hρ g y v = ρ g v :=
   (rfl)
 
-/-- The inverse fibre maps of the trivial `G`-vector bundle are those of the representation at the
-inverse element. -/
+/-- The inverse fibre maps of the trivial {lean}`G`-vector bundle are those of the representation at
+the inverse element. -/
 @[simp]
 theorem trivial_symm_apply (g : G) (y : M) (v : F) : (trivial M ρ hρ g y).symm v = ρ g⁻¹ v :=
   (rfl)
@@ -114,9 +122,9 @@ variable {F₁ F₂ : Type*} {E₁ E₂ : M → Type*}
   [∀ x, TopologicalSpace (E₂ x)]
   (Φ₁ : LinearBundleAction 𝕜 F₁ E₁ G) (Φ₂ : LinearBundleAction 𝕜 F₂ E₂ G)
 
-/-- **The Whitney sum of `G`-vector bundles.** Actions of `G` on `E₁` and `E₂` covering the same
-action on the base give the componentwise action `g • (v, w) = (g • v, g • w)` on the Whitney sum
-`E₁ ×ᵇ E₂`. -/
+/-- *The Whitney sum of {lean}`G`-vector bundles.* Actions of {lean}`G` on {lean}`E₁` and {lean}`E₂`
+covering the same action on the base give the componentwise action
+$`g \cdot (v, w) = (g \cdot v, g \cdot w)` on the Whitney sum {lean}`E₁ ×ᵇ E₂`. -/
 def prod : LinearBundleAction 𝕜 (F₁ × F₂) (E₁ ×ᵇ E₂) G where
   toFun g y := (Φ₁ g y).prodCongr (Φ₂ g y)
   map_one' s y := Prod.ext (Φ₁.map_one (fun x ↦ (s x).1) y) (Φ₂.map_one (fun x ↦ (s x).2) y)
@@ -150,8 +158,8 @@ variable {N F : Type*} [MulAction G N] {E : M → Type*}
   [∀ x, Module 𝕜 (E x)] [∀ x, TopologicalSpace (E x)] (Φ : LinearBundleAction 𝕜 F E G)
   {f : N → M} (hf : ∀ (g : G) (x : N), f (g • x) = g • f x)
 
-/-! The laws of the pullback action, stated in the fibres of `E` rather than of `f *ᵖ E`, where
-the fibre maps of `Φ` can be rewritten. -/
+/-! The laws of the pullback action, stated in the fibres of $`E` rather than of
+{forward_lean}`f *ᵖ E`, where the fibre maps of $`\Phi` can be rewritten. -/
 
 private theorem pullback_map_one (s : ∀ x, E (f x)) (y : N) :
     Φ 1 (f y) (fiberCast (R := 𝕜) (hf 1⁻¹ y) (s (1⁻¹ • y))) = s y := by
@@ -183,11 +191,11 @@ private theorem pullback_map_mul (g h : G) (s : ∀ x, E (f x)) (y : N) :
     ContinuousLinearEquiv.symm_apply_apply, mk_fiberCast, mk_fiberCast]
   exact congrArg (fun z ↦ TotalSpace.mk' F (f z) (s z)) (by rw [mul_inv_rev, mul_smul])
 
-/-- **The pullback of a `G`-vector bundle along an equivariant map.** An action of `G` on `E → M`
-and a map `f : N → M` intertwining the action of `G` on `N`, which is continuous, with the action on
-`M` give an action on the pullback `f *ᵖ E`: the element `g` maps the fibre `E (f (g⁻¹ • x))` to
-`E (f x)` by identifying it with the fibre `E (g⁻¹ • f x)` and applying the fibre map of `g` on
-`E`. -/
+/-- *The pullback of a {lean}`G`-vector bundle along an equivariant map.* An action of {lean}`G` on
+$`E \to M` and a map $`f : N \to M` intertwining the action of {lean}`G` on {lean}`N`, which is
+continuous, with the action on {lean}`M` give an action on the pullback {lean}`f *ᵖ E`: the element
+$`g` maps the fibre $`E (f (g^{-1} \cdot x))` to $`E(f(x))` by identifying it with the fibre
+$`E(g^{-1} \cdot f(x))` and applying the fibre map of $`g` on {lean}`E`. -/
 def pullback [TopologicalSpace N] [ContinuousInv G] [ContinuousSMul G N] :
     LinearBundleAction 𝕜 F (f *ᵖ E) G where
   toFun g x := (fiberCast (E := E) (hf g⁻¹ x)).trans (Φ g (f x))
@@ -211,15 +219,15 @@ def pullback [TopologicalSpace N] [ContinuousInv G] [ContinuousSMul G N] :
 
 variable [TopologicalSpace N] [ContinuousInv G] [ContinuousSMul G N]
 
-/-- The pullback action is the action on `E` after identifying the fibres over `f (g⁻¹ • x)` and
-`g⁻¹ • f x`. -/
+/-- The pullback action is the action on {lean}`E` after identifying the fibres over
+{lean}`f (g⁻¹ • x)` and {lean}`g⁻¹ • f x`. -/
 @[simp]
 theorem pullback_apply (g : G) (x : N) (v : E (f (g⁻¹ • x))) :
     Φ.pullback hf g x v = Φ g (f x) (fiberCast (R := 𝕜) (hf g⁻¹ x) v) :=
   (rfl)
 
-/-- The inverse fibre maps of the pullback action are those of the action on `E`, followed by the
-identification of the fibres over `g⁻¹ • f x` and `f (g⁻¹ • x)`. -/
+/-- The inverse fibre maps of the pullback action are those of the action on {lean}`E`, followed by
+the identification of the fibres over {lean}`g⁻¹ • f x` and {lean}`f (g⁻¹ • x)`. -/
 @[simp]
 theorem pullback_symm_apply (g : G) (x : N) (v : E (f x)) :
     (Φ.pullback hf g x).symm v =

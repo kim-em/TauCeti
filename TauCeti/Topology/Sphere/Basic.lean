@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean unit spheres
 
-`TauCeti.unitSphere` is the subtype of Mathlib’s `Metric.sphere` of radius one in real
-`EuclideanSpace`, with the inherited subspace topology.
+{forward}`TauCeti.unitSphere` is the subtype of Mathlib’s {name}`Metric.sphere` of radius one in
+real {name}`EuclideanSpace`, with the inherited subspace topology.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The unit `s`-sphere in real Euclidean space of dimension `s + 1`. -/
+/-- The unit {lean}`s`-sphere in real Euclidean space of dimension $`s + 1`. -/
 noncomputable abbrev unitSphere (s : ℕ) : Type :=
   ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (s + 1))) 1)
 

@@ -9,50 +9,54 @@ public import TauCeti.Topology.VectorBundle.LinearAction.HomAverage
 public import TauCeti.Topology.VectorBundle.Splitting
 
 import TauCeti.RepresentationTheory.Compact.Haar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Equivariant splitting of exact sequences of `G`-vector bundles
+# Equivariant splitting of exact sequences of $`G`-vector bundles
 
-Let a compact topological group `G` act on vector bundles of finite rank over a normal paracompact
-space `M`, by linear isomorphisms of the fibres covering one action on `M`
-(`TauCeti.LinearBundleAction`). A bundle map `p : E₂ → E₃` is *equivariant* when
-`p y (Φ₂ g y u) = Φ₃ g y (p (g⁻¹ • y) u)` for all `g`. This file shows that one-sided inverses of
-continuous equivariant bundle maps can be chosen continuous and equivariant:
+Let a compact topological group $`G` act on vector bundles of finite rank over a normal paracompact
+space $`M`, by linear isomorphisms of the fibres covering one action on $`M`
+({name}`TauCeti.LinearBundleAction`). A bundle map $`p : E_2 \to E_3` is _equivariant_ when
+$`p_y(\Phi_2(g, y, u)) = \Phi_3(g, y, p_{g^{-1} \cdot y}(u))` for all $`g`. This file shows that
+one-sided inverses of continuous equivariant bundle maps can be chosen continuous and equivariant:
 
-* a fibrewise surjective `p : E₂ → E₃` has a continuous equivariant right inverse
-  (`TauCeti.LinearBundleAction.exists_equivariant_continuous_clm_bundle_rightInverse`);
-* a fibrewise injective `i : E₁ → E₂` has a continuous equivariant left inverse
-  (`TauCeti.LinearBundleAction.exists_equivariant_continuous_clm_bundle_leftInverse`).
+* a fibrewise surjective $`p : E_2 \to E_3` has a continuous equivariant right inverse
+  ({forward}`TauCeti.LinearBundleAction.exists_equivariant_continuous_clm_bundle_rightInverse`);
+* a fibrewise injective $`i : E_1 \to E_2` has a continuous equivariant left inverse
+  ({forward}`TauCeti.LinearBundleAction.exists_equivariant_continuous_clm_bundle_leftInverse`).
 
-Consequently a short exact sequence `0 → E₁ → E₂ → E₃ → 0` of continuous bundle maps, with `p`
-equivariant, splits equivariantly: `p` has a continuous equivariant right inverse `s`, and
-`(v, w) ↦ i v + s w` is a homeomorphism from the Whitney sum `E₁ ×ᵇ E₃` onto `E₂`, linear on
-fibres (`TauCeti.LinearBundleAction.exists_bundleHomeomorph_prod_of_exact_of_equivariant`).
-When `i` is equivariant as well, this homeomorphism carries the actions on the two summands to the
-action on `E₂`, because `i` and `s` both commute with the actions.
+Consequently a short exact sequence $`0 \to E_1 \to E_2 \to E_3 \to 0` of continuous bundle maps,
+with $`p` equivariant, splits equivariantly: $`p` has a continuous equivariant right inverse $`s`,
+and $`(v, w) \mapsto i v + s w` is a homeomorphism from the Whitney sum $`E_1 \times^b E_3` onto
+$`E_2`, linear on fibres
+({forward}`TauCeti.LinearBundleAction.exists_bundleHomeomorph_prod_of_exact_of_equivariant`). When
+$`i` is equivariant as well, this homeomorphism carries the actions on the two summands to the
+action on $`E_2`, because $`i` and $`s` both commute with the actions.
 
 The proof averages a continuous one-sided inverse, which exists over a normal paracompact base
-(`Continuous.exists_continuous_clm_bundle_rightInverse`), over the normalized Haar measure of `G`
-(`TauCeti.LinearBundleAction.averageHom`). The average is continuous and equivariant, and since
-averaging respects composition with the equivariant map `p` and fixes the identity, it is still a
-right inverse of `p`. The scalars are `ℝ` or `ℂ`, or any `RCLike` field acting on fibres which are
-also real normed spaces.
+({name}`Continuous.exists_continuous_clm_bundle_rightInverse`), over the normalized Haar measure of
+$`G` ({name}`TauCeti.LinearBundleAction.averageHom`). The average is continuous and equivariant, and
+since averaging respects composition with the equivariant map $`p` and fixes the identity, it is
+still a right inverse of $`p`. The scalars are $`\mathbb{R}` or $`\mathbb{C}`, or any {name}`RCLike`
+field acting on fibres which are also real normed spaces.
 
 ## Main results
 
-* `TauCeti.LinearBundleAction.exists_equivariant_continuous_clm_bundle_rightInverse`: continuous
-  equivariant right inverses of fibrewise surjective equivariant bundle maps.
-* `TauCeti.LinearBundleAction.exists_equivariant_continuous_clm_bundle_leftInverse`: continuous
-  equivariant left inverses of fibrewise injective equivariant bundle maps.
-* `TauCeti.LinearBundleAction.exists_bundleHomeomorph_prod_of_exact_of_equivariant`: every short
-  exact sequence of `G`-vector bundles of finite rank over a normal paracompact base splits
+* {forward}`TauCeti.LinearBundleAction.exists_equivariant_continuous_clm_bundle_rightInverse`:
+  continuous equivariant right inverses of fibrewise surjective equivariant bundle maps.
+* {forward}`TauCeti.LinearBundleAction.exists_equivariant_continuous_clm_bundle_leftInverse`:
+  continuous equivariant left inverses of fibrewise injective equivariant bundle maps.
+* {forward}`TauCeti.LinearBundleAction.exists_bundleHomeomorph_prod_of_exact_of_equivariant`: every
+  short exact sequence of $`G`-vector bundles of finite rank over a normal paracompact base splits
   equivariantly.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1 (`G`-vector bundles over a
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1 ($`G`-vector bundles over a
   compact group and averaging over it).
-* M. F. Atiyah, *K-theory*, Benjamin, 1967, §1.6.
+* M. F. Atiyah, _K-theory_, Benjamin, 1967, §1.6.
 -/
 
 public section
@@ -80,10 +84,10 @@ variable {𝕜 M F₁ F₂ F₃ : Type*} [RCLike 𝕜] [TopologicalSpace M] [Nor
   {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [MulAction G M]
 
-/-- **Equivariant right inverses.** Let a compact group `G` act on vector bundles `E₂` and `E₃` of
-finite rank over a normal paracompact space. A continuous equivariant bundle map `p : E₂ → E₃`
-which is surjective on every fibre has a right inverse `s : E₃ → E₂` which is again continuous and
-equivariant. -/
+/-- *Equivariant right inverses.* Let a compact group {lean}`G` act on vector bundles {lean}`E₂` and
+{lean}`E₃` of finite rank over a normal paracompact space. A continuous equivariant bundle map
+$`p : E_2 \to E_3` which is surjective on every fibre has a right inverse $`s : E_3 \to E_2` which
+is again continuous and equivariant. -/
 theorem exists_equivariant_continuous_clm_bundle_rightInverse [NormedSpace ℝ F₂]
     [∀ x, NormedSpace ℝ (E₂ x)] [∀ x, NormedSpace ℝ (E₃ x)]
     (Φ₂ : LinearBundleAction 𝕜 F₂ E₂ G) (Φ₃ : LinearBundleAction 𝕜 F₃ E₃ G)
@@ -108,10 +112,10 @@ theorem exists_equivariant_continuous_clm_bundle_rightInverse [NormedSpace ℝ F
   rw [Φ₃.comp_averageHom Φ₂ Φ₃ _ hs₀ hp hpΦ, funext hps₀,
     Φ₃.averageHom_of_forall Φ₃ _ fun _ _ _ ↦ rfl]
 
-/-- **Equivariant left inverses.** Let a compact group `G` act on vector bundles `E₁` and `E₂` of
-finite rank over a normal paracompact space. A continuous equivariant bundle map `i : E₁ → E₂`
-which is injective on every fibre has a left inverse `t : E₂ → E₁` which is again continuous and
-equivariant. -/
+/-- *Equivariant left inverses.* Let a compact group {lean}`G` act on vector bundles {lean}`E₁` and
+{lean}`E₂` of finite rank over a normal paracompact space. A continuous equivariant bundle map
+$`i : E_1 \to E_2` which is injective on every fibre has a left inverse $`t : E_2 \to E_1` which is
+again continuous and equivariant. -/
 theorem exists_equivariant_continuous_clm_bundle_leftInverse [NormedSpace ℝ F₁]
     [∀ x, NormedSpace ℝ (E₁ x)]
     (Φ₁ : LinearBundleAction 𝕜 F₁ E₁ G) (Φ₂ : LinearBundleAction 𝕜 F₂ E₂ G)
@@ -136,12 +140,12 @@ theorem exists_equivariant_continuous_clm_bundle_leftInverse [NormedSpace ℝ F�
   rw [averageHom_comp Φ₁ Φ₂ Φ₁ _ ht₀ hi hiΦ, funext ht₀i,
     Φ₁.averageHom_of_forall Φ₁ _ fun _ _ _ ↦ rfl]
 
-/-- **Exact sequences of `G`-vector bundles split equivariantly.** Let a compact group `G` act on
-vector bundles `E₁`, `E₂`, `E₃` of finite rank over a normal paracompact space, and let
-`0 → E₁ → E₂ → E₃ → 0` be a fibrewise exact sequence of continuous bundle maps `i` and `p`, with
-`p` equivariant. Then `p` has a continuous equivariant right inverse `s`, and
-`(v, w) ↦ i v + s w` is a homeomorphism from the Whitney sum `E₁ ×ᵇ E₃` onto `E₂`, linear on
-fibres. -/
+/-- *Exact sequences of {lean}`G`-vector bundles split equivariantly.* Let a compact group {lean}`G`
+act on vector bundles {lean}`E₁`, {lean}`E₂`, {lean}`E₃` of finite rank over a normal paracompact
+space, and let $`0 \to E_1 \to E_2 \to E_3 \to 0` be a fibrewise exact sequence of continuous bundle
+maps {lean}`i` and {lean}`p`, with {lean}`p` equivariant. Then {lean}`p` has a continuous
+equivariant right inverse $`s`, and $`(v, w) \mapsto i v + s w` is a homeomorphism from the Whitney
+sum {lean}`E₁ ×ᵇ E₃` onto {lean}`E₂`, linear on fibres. -/
 theorem exists_bundleHomeomorph_prod_of_exact_of_equivariant [NormedSpace ℝ F₂]
     [∀ x, NormedSpace ℝ (E₂ x)] [∀ x, NormedSpace ℝ (E₃ x)]
     (Φ₂ : LinearBundleAction 𝕜 F₂ E₂ G) (Φ₃ : LinearBundleAction 𝕜 F₃ E₃ G)

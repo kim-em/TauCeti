@@ -9,6 +9,9 @@ public import Mathlib.Topology.Sheaves.Presheaf
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 import TauCeti.CategoryTheory.Thin
 import TauCeti.Order.CompleteBooleanAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible families and binary gluing of presheaf sections
@@ -19,20 +22,20 @@ functor preserves pullbacks, that agree on the intersection of their domains glu
 section over the union.
 
 Since the category of opens is thin, the restriction maps themselves obey the identities of
-`TauCeti/CategoryTheory/Thin.lean` (`CategoryTheory.Functor.map_comp_map_eq`,
-`CategoryTheory.Functor.map_eq_id`, `CategoryTheory.Functor.map_map_apply`, ...), which hold for
-any functor out of a thin category.
+{module}`TauCeti.CategoryTheory.Thin` ({name}`CategoryTheory.Functor.map_comp_map_eq`,
+{name}`CategoryTheory.Functor.map_eq_id`, {name}`CategoryTheory.Functor.map_map_apply`, ...), which
+hold for any functor out of a thin category.
 
 ## Main results
 
-* `TopCat.Presheaf.isCompatible_of_forall_exists_map_eq`: a family of sections, any two of which are
-  restrictions of a common section, is compatible.
-* `TopCat.Presheaf.IsSheaf.existsUnique_gluing_sup`: two sections of a sheaf that agree on the
-  intersection of their domains glue to a unique section over the union.
-* `TopCat.Presheaf.IsSheaf.eq_of_locally_eq_inf`: two sections of a sheaf over `U' ≤ ⨆ k, U k`
-  that agree on each `U' ⊓ U k` are equal.
-* `TopCat.Presheaf.map_homOfLE_injective_of_eq`: restriction along an inclusion of equal opens is
-  injective.
+* {forward}`TopCat.Presheaf.isCompatible_of_forall_exists_map_eq`: a family of sections, any two of
+  which are restrictions of a common section, is compatible.
+* {forward}`TopCat.Presheaf.IsSheaf.existsUnique_gluing_sup`: two sections of a sheaf that agree on
+  the intersection of their domains glue to a unique section over the union.
+* {forward}`TopCat.Presheaf.IsSheaf.eq_of_locally_eq_inf`: two sections of a sheaf over
+  $`U' \le \bigsqcup_k U(k)` that agree on each $`U' \sqcap U k` are equal.
+* {forward}`TopCat.Presheaf.map_homOfLE_injective_of_eq`: restriction along an inclusion of equal
+  opens is injective.
 -/
 
 public section
@@ -58,8 +61,9 @@ theorem isCompatible_of_forall_exists_map_eq {FC : C → C → Type*} {CC : C �
   rw [← hi, ← hj]
   exact F.map_map_apply_eq_map_map_apply _ _ _ _ t
 
-/-- Two sections of a sheaf over `U` and `V` that agree on `U ⊓ V` glue to a unique section over
-`U ⊔ V`, for a sheaf valued in a concrete category whose forgetful functor preserves pullbacks. -/
+/-- Two sections of a sheaf over {lean}`U` and {lean}`V` that agree on $`U \sqcap V` glue to a
+unique section over $`U \sqcup V`, for a sheaf valued in a concrete category whose forgetful functor
+preserves pullbacks. -/
 theorem IsSheaf.existsUnique_gluing_sup {FC : C → C → Type*} {CC : C → Type*}
     [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory C FC]
     [PreservesLimitsOfShape WalkingCospan (forget C)] {F : Presheaf C T} (hF : F.IsSheaf)
@@ -72,9 +76,9 @@ theorem IsSheaf.existsUnique_gluing_sup {FC : C → C → Type*} {CC : C → Typ
   exact ⟨s, hs, fun s' hs' ↦
     Types.ext_of_isPullback hP (hs'.1.trans hs.1.symm) (hs'.2.trans hs.2.symm)⟩
 
-/-- Two sections of a sheaf over an open `U' ≤ ⨆ k, U k` that agree on each `U' ⊓ U k` are equal.
-This is `TopCat.Sheaf.eq_of_locally_eq'` for the cover of `U'` by its intersections with the
-`U k`. -/
+/-- Two sections of a sheaf over an open {lean}`U' ≤ ⨆ k, U k` that agree on each $`U' \sqcap U k`
+are equal. This is {name}`TopCat.Sheaf.eq_of_locally_eq'` for the cover of {lean}`U'` by its
+intersections with the $`U(k)`. -/
 theorem IsSheaf.eq_of_locally_eq_inf {FC : C → C → Type*} {CC : C → Type*}
     [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory C FC] [HasLimitsOfSize.{w, w} C]
     [(forget C).ReflectsIsomorphisms] [PreservesLimitsOfSize.{w, w} (forget C)]

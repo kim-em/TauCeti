@@ -10,43 +10,48 @@ public import TauCeti.Analysis.Normed.Module.Ball.Action
 public import TauCeti.Analysis.Quaternion.Basic
 public import TauCeti.Topology.Algebra.ProperAction.Basic
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternionic projective space as a quotient of a sphere
 
-Quaternionic projective `n`-space `HPⁿ` is modelled as the quotient of the unit sphere `S⁴ⁿ⁺³`
-of the quaternionic coordinate space `ℍⁿ⁺¹ = PiLp 2 (fun _ : Fin (n + 1) ↦ ℍ)` by right
-multiplication by the unit quaternions `S³ ⊆ ℍ`: two unit vectors define the same point exactly
-when one is a right multiple of the other by a unit quaternion
-(`TauCeti.QuaternionicProjectiveSpace.mk_eq_mk_iff`). Every right quaternionic line through the
-origin meets the unit sphere in exactly one such orbit, so this models the space of quaternionic
-lines in `ℍⁿ⁺¹`. Scalars act on the right so that quaternionic matrices, acting on the left, act
-on `HPⁿ`.
+Quaternionic projective $`n`-space $`HP^n` is modelled as the quotient of the unit sphere
+$`S^{4n+3}` of the quaternionic coordinate space $`\mathbb{H}^{n+1}` =
+{forward_lean (ns := TauCeti)}`PiLp 2 (fun _ : Fin (n + 1) ↦ ℍ)` by right multiplication by the unit
+quaternions $`S^3 \subseteq \mathbb{H}`: two unit vectors define the same point exactly when one is
+a right multiple of the other by a unit quaternion
+({forward}`TauCeti.QuaternionicProjectiveSpace.mk_eq_mk_iff`). Every right quaternionic line through
+the origin meets the unit sphere in exactly one such orbit, so this models the space of quaternionic
+lines in $`\mathbb{H}^{n+1}`. Scalars act on the right so that quaternionic matrices, acting on the
+left, act on $`HP^n`.
 
 The unit quaternions form a compact group, so their action on the sphere is proper
-(`TauCeti.properSMul_of_compactSpace`) and the quotient is Hausdorff. It is compact and path
+({name}`TauCeti.properSMul_of_compactSpace`) and the quotient is Hausdorff. It is compact and path
 connected as a continuous image of the sphere, and the projection is an open quotient map.
 
 ## Main declarations
 
-* `TauCeti.QuaternionicProjectiveSpace`: quaternionic projective `n`-space as a quotient of
-  `S⁴ⁿ⁺³` by the unit quaternions.
-* `TauCeti.QuaternionicProjectiveSpace.mk`: the projection from the unit sphere.
-* `TauCeti.QuaternionicProjectiveSpace.lift`: functions on the sphere invariant under right
-  multiplication by unit quaternions descend to `HPⁿ`.
-* `TauCeti.QuaternionicProjectiveSpace.mk_eq_mk_iff`: two unit vectors define the same point
-  exactly when they differ by a unit quaternion on the right.
-* `TauCeti.QuaternionicProjectiveSpace.isOpenQuotientMap_mk`: the projection is an open quotient
-  map.
-* `TauCeti.QuaternionicProjectiveSpace.instT2Space`, `instCompactSpace`,
-  `instPathConnectedSpace`: `HPⁿ` is a compact, path-connected Hausdorff space.
+* {forward}`TauCeti.QuaternionicProjectiveSpace`: quaternionic projective $`n`-space as a quotient
+  of $`S^{4n+3}` by the unit quaternions.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.mk`: the projection from the unit sphere.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.lift`: functions on the sphere invariant under right
+  multiplication by unit quaternions descend to $`HP^n`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.mk_eq_mk_iff`: two unit vectors define the same
+  point exactly when they differ by a unit quaternion on the right.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.isOpenQuotientMap_mk`: the projection is an open
+  quotient map.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.instT2Space`, {name}`instCompactSpace`,
+  {forward (full := TauCeti.QuaternionicProjectiveSpace.instPathConnectedSpace)}`instPathConnectedSpace`:
+  $`HP^n` is a compact, path-connected Hausdorff space.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, Example 0.6.
 * The quotient model and its API follow Tau Ceti's complex projective space in
-  `TauCeti/Topology/ComplexProjectiveSpace/Basic.lean`.
+  {module -checked}`TauCeti.Topology.ComplexProjectiveSpace.Basic`.
 -/
 
 public section
@@ -58,8 +63,8 @@ open scoped RightActions Quaternion
 
 noncomputable section
 
-/-- Quaternionic projective `n`-space, modelled as the orbit quotient of the unit sphere of
-`PiLp 2 (fun _ : Fin (n + 1) ↦ ℍ)` under right multiplication by unit quaternions. -/
+/-- Quaternionic projective {lean}`n`-space, modelled as the orbit quotient of the unit sphere of
+{lean}`PiLp 2 (fun _ : Fin (n + 1) ↦ ℍ)` under right multiplication by unit quaternions. -/
 def QuaternionicProjectiveSpace (n : ℕ) : Type :=
   Quotient (MulAction.orbitRel (sphere (0 : ℍ) 1)ᵐᵒᵖ
     (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1))
@@ -134,8 +139,8 @@ protected theorem lift_mk {α : Sort*} (f : sphere (0 : PiLp 2 fun _ : Fin (n + 
     QuaternionicProjectiveSpace.lift n f h (mk n x) = f x :=
   (rfl)
 
-/-- `HP⁰` is a point: two unit vectors `v`, `w` of `ℍ¹` differ by the unit quaternion
-`w₀⁻¹ v₀` on the right. -/
+/-- $`HP^0` is a point: two unit vectors $`v`, $`w` of $`\mathbb{H}^1` differ by the unit quaternion
+$`w_0^{-1} v_0` on the right. -/
 instance instSubsingletonZero : Subsingleton (QuaternionicProjectiveSpace 0) := by
   refine ⟨fun p p' ↦ ?_⟩
   induction p using QuaternionicProjectiveSpace.inductionOn with | h v => ?_
@@ -173,7 +178,7 @@ instance instNonempty : Nonempty (QuaternionicProjectiveSpace n) :=
   ⟨mk n ⟨WithLp.toLp 2 (Pi.single 0 1), by simp⟩⟩
 
 /-- Quaternionic projective space is path connected, as a continuous image of the unit sphere of
-the real vector space underlying `ℍⁿ⁺¹`, of real dimension `4n + 4 > 1`. -/
+the real vector space underlying $`\mathbb{H}^{n+1}`, of real dimension $`4n + 4 > 1`. -/
 instance instPathConnectedSpace : PathConnectedSpace (QuaternionicProjectiveSpace n) := by
   have hrank : 1 < Module.rank ℝ (PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) := by
     rw [← Module.finrank_eq_rank, finrank_piLp_quaternion, Fintype.card_fin]

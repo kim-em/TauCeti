@@ -14,6 +14,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Category.Grp.Limits
 import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
 import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing sections of sheaves
@@ -21,21 +24,24 @@ import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 This file provides general gluing lemmas for sections of sheaves:
 
 1. Two-open gluing along a commutative square of sheaf morphisms valued in a concrete category with
-   zero morphisms (`TopCat.Sheaf.app_apply_eq_of_le_sup`): if `π₁ ≫ ζ = φ ≫ π₂`, `W ≤ U ⊔ V`,
-   both `φ` and `ζ` vanish on `V`, and a section `g` over `W` lifts `z|_U` along `π₁` after
-   restriction to `U`, then `π₂(φ(g)) = ζ(z)` over `W`.
-2. Locally finite sums of sections of an abelian sheaf (`TopCat.Sheaf.exists_gluing_finset_sum`):
-   given a family of sections `a i` of an abelian sheaf `G` over an open subset `U` such that each
-   `a i` vanishes on all opens inside an open `V i`, and an open cover `N k ≤ U` of `U` on each
-   member of which only finitely many `i ∈ S k` fail to satisfy `N k ≤ V i`, the finite sums
-   `∑ i ∈ S k, a i|_{N k}` are compatible on overlaps and glue to a section of `G` over `U`.
+   zero morphisms ({forward}`TopCat.Sheaf.app_apply_eq_of_le_sup`): if
+   $`\pi_1 \gg \zeta = \varphi \gg \pi_2`, $`W \le U \sqcup V`, both $`\varphi` and $`\zeta` vanish
+   on $`V`, and a section $`g` over $`W` lifts $`z|_U` along $`\pi_1` after restriction to $`U`,
+   then $`\pi_2(\varphi(g)) = \zeta(z)` over $`W`.
+2. Locally finite sums of sections of an abelian sheaf
+   ({forward}`TopCat.Sheaf.exists_gluing_finset_sum`): given a family of sections $`a(i)` of an
+   abelian sheaf $`G` over an open subset $`U` such that each $`a(i)` vanishes on all opens inside
+   an open $`V(i)`, and an open cover $`N k \le U` of $`U` on each member of which only finitely
+   many $`i \in S k` fail to satisfy $`N k \le V i`, the finite sums
+   $`\sum_{i \in S(k)} a(i)|_{N(k)}` are compatible on overlaps and glue to a section of $`G` over
+   $`U`.
 
 ## Main results
 
-* `TopCat.Sheaf.app_apply_eq_of_le_sup`: two-open gluing of an intertwining equality `π₂(φ(g)) =
-  ζ(z)` when `φ` and `ζ` vanish on the second open.
-* `TopCat.Sheaf.exists_gluing_finset_sum`: gluing of locally finite sums of sections of an abelian
-  sheaf over an open subset `U`.
+* {forward}`TopCat.Sheaf.app_apply_eq_of_le_sup`: two-open gluing of an intertwining equality
+  $`\pi_2(\varphi(g)) = \zeta(z)` when $`\varphi` and $`\zeta` vanish on the second open.
+* {forward}`TopCat.Sheaf.exists_gluing_finset_sum`: gluing of locally finite sums of sections of an
+  abelian sheaf over an open subset $`U`.
 -/
 
 public noncomputable section
@@ -46,10 +52,11 @@ universe u
 
 namespace TopCat.Sheaf
 
-/-- If `π₁ ≫ ζ = φ ≫ π₂` is a commutative square of sheaf morphisms valued in a concrete category
-with zero morphisms, `U` and `V` are open subsets of `W` covering `W` (`W ≤ U ⊔ V`), both `φ` and
-`ζ` vanish on `V`, and a section `g` of `G₁` over `W` lifts `z|_U` along `π₁` after restriction to
-`U`, then `π₂(φ(g)) = ζ(z)` over `W`. -/
+/-- If $`\pi_1 \gg \zeta = \varphi \gg \pi_2` is a commutative square of sheaf morphisms valued in a
+concrete category with zero morphisms, {lean}`U` and {lean}`V` are open subsets of {lean}`W`
+covering {lean}`W` ($`W \le U \sqcup V`), both {lean}`φ` and {lean}`ζ` vanish on {lean}`V`, and a
+section {lean}`g` of {lean}`G₁` over {lean}`W` lifts $`z|_U` along {lean}`π₁` after restriction to
+{lean}`U`, then $`\pi_2(\varphi(g)) = \zeta(z)` over {lean}`W`. -/
 theorem app_apply_eq_of_le_sup {C : Type*} [Category* C] {FC : C → C → Type*} {CC : C → Type*}
     [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory C FC]
     [HasZeroMorphisms C] [HasLimitsOfSize.{u, u} C]
@@ -89,9 +96,11 @@ theorem app_apply_eq_of_le_sup {C : Type*} [Category* C] {FC : C → C → Type*
   · simp only [← NatTrans.naturality_apply]
     exact hzeroV _ _
 
-/-- Gluing a locally finite sum of sections of an abelian sheaf `G` over `U`: if each `a i`
-vanishes on opens inside `V i`, and `N` covers `U` with `N k ≤ V i` for all `i ∉ S k`, then the
-finite sums `∑ i ∈ S k, a i|_{N k}` glue to a section `b` over `U`. -/
+/-- Gluing a locally finite sum of sections of an abelian sheaf {lean}`G` over {lean}`U`: if each
+$`a(i)` vanishes on opens inside $`V(i)`, and {lean}`N` covers {lean}`U` with $`N k \le V i` for all
+$`i \notin S k`, then the finite sums $`\sum_{i \in S(k)} a(i)|_{N(k)}` glue to a section $`b` over
+{lean}`U`.
+-/
 theorem exists_gluing_finset_sum {X : TopCat.{u}} (G : X.Sheaf AddCommGrpCat.{u}) {U : Opens X}
     {ι κ : Type*} (V : ι → Opens X) (a : ι → G.obj.obj (op U))
     (ha : ∀ i ⦃W : Opens X⦄ (hWU : W ≤ U), W ≤ V i → G.obj.map (homOfLE hWU).op (a i) = 0)

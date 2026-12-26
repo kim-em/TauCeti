@@ -14,44 +14,50 @@ import Mathlib.Analysis.Normed.Module.Connected
 import TauCeti.AlgebraicTopology.Singular.JordanBrouwer
 import TauCeti.Analysis.InnerProductSpace.Hemisphere
 import TauCeti.Geometry.Manifold.LocallyFlat.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapsing the outside of a bicollar onto two poles
 
-Let `σ : Sᵐ⁻¹ → Sᵐ` be an embedding of the unit sphere of a real normed space `E` of dimension
-`m ≥ 2` into the unit sphere of a real inner product space `F` of dimension `m + 1`, and let
-`b : Sᵐ⁻¹ × ℝ → Sᵐ` be a bicollar of `σ` (`TauCeti.IsBicollar`). Fix a pole `p ∈ Sᵐ` and a
-homeomorphism `e` of `Sᵐ⁻¹` with the equator `Sᵐ ∩ (ℝ ∙ p)ᗮ`. This file constructs a continuous
-surjection `g : Sᵐ → Sᵐ` which is the latitude map
+Let $`\sigma : S^{m-1} \to S^m` be an embedding of the unit sphere of a real normed space $`E` of
+dimension $`m \ge 2` into the unit sphere of a real inner product space $`F` of dimension $`m + 1`,
+and let $`b : S^{m-1} \times \mathbb{R} \to S^m` be a bicollar of $`\sigma`
+({name}`TauCeti.IsBicollar`). Fix a pole $`p \in S^m` and a homeomorphism $`e` of $`S^{m-1}` with
+the equator $`S^m \cap (\mathbb{R} \cdot p)^\perp`. This file constructs a continuous surjection
+$`g : S^m \to S^m` which is the latitude map
 
-`g (b (x, t)) = √(1 - t²) • e x + t • p`
+$`g (b (x, t)) = \sqrt{1 - t^2} \cdot e x + t \cdot p`
 
-on the closed collar `b (Sᵐ⁻¹ × [-1, 1])`, sends one of the two closed pieces of `Sᵐ` outside the
-open collar `b (Sᵐ⁻¹ × (-1, 1))` to `p` and the other to `-p`, and is injective elsewhere
-(`TauCeti.IsBicollar.exists_collapse`). Thus the only fibres of `g` with more than one point are
-the two outer pieces `g⁻¹(p)` and `g⁻¹(-p)`, and `g` sends the image of `σ` onto the equator.
+on the closed collar $`b (S^{m-1} \times [-1, 1])`, sends one of the two closed pieces of $`S^m`
+outside the open collar $`b (S^{m-1} \times (-1, 1))` to $`p` and the other to $`-p`, and is
+injective elsewhere ({forward}`TauCeti.IsBicollar.exists_collapse`). Thus the only fibres of $`g`
+with more than one point are the two outer pieces $`g^{-1}(p)` and $`g^{-1}(-p)`, and $`g` sends the
+image of $`\sigma` onto the equator.
 
 This is the map with which M. Brown proves the generalized Schoenflies theorem: once the two outer
 pieces are known to be cellular, collapsing them identifies the closure of each complementary
-domain of the image of `σ` with a closed hemisphere, hence with a closed ball.
+domain of the image of $`\sigma` with a closed hemisphere, hence with a closed ball.
 
-The outside of the open collar splits into two pieces because the image of `σ` separates `Sᵐ`, by
-the Jordan–Brouwer separation theorem (`TauCeti.not_isPreconnected_compl_range_sphere`), and for
-`m ≥ 2` the two sides of the bicollar are connected, so they lie on opposite sides of this
-separation (`TauCeti.IsBicollar.exists_isOpen_compl_range_eq_union`). The dimension hypothesis
-cannot be dropped: for `m = 1` the image of `σ` is two points of the circle, and if the positive
-side of the collar at one point and the negative side at the other lie in the same complementary
-arc, no such map exists, since `⟪g y, p⟫` would be a continuous function without zeros on that arc
-taking both signs.
+The outside of the open collar splits into two pieces because the image of $`\sigma` separates
+$`S^m`, by the Jordan–Brouwer separation theorem
+({name}`TauCeti.not_isPreconnected_compl_range_sphere`), and for $`m \ge 2` the two sides of the
+bicollar are connected, so they lie on opposite sides of this separation
+({name}`TauCeti.IsBicollar.exists_isOpen_compl_range_eq_union`). The dimension hypothesis cannot be
+dropped: for $`m = 1` the image of $`\sigma` is two points of the circle, and if the positive side
+of the collar at one point and the negative side at the other lie in the same complementary arc, no
+such map exists, since $`\langle g(y), p \rangle` would be a continuous function without zeros on
+that arc taking both signs.
 
 ## Main results
 
-* `TauCeti.IsBicollar.exists_collapse`: the collapse of the outside of a bicollar of `Sᵐ⁻¹` in
-  `Sᵐ` onto the two poles.
+* {forward}`TauCeti.IsBicollar.exists_collapse`: the collapse of the outside of a bicollar of
+  $`S^{m-1}` in $`S^m` onto the two poles.
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76, proof of Theorem 5.
 -/
 
@@ -69,8 +75,8 @@ variable {E : Type*} [NormedAddCommGroup E] [Nonempty (sphere (0 : E) 1)]
   (hb : IsBicollar σ b) (e : sphere (0 : E) 1 ≃ₜ sphere (0 : (ℝ ∙ (p : F))ᗮ) 1)
   (A : Set (sphere (0 : F) 1))
 
-/-- The collapse map: the latitude map (`TauCeti.latitude`) read through the bicollar `b` on its
-image, and the pole `p` on `A` and `-p` elsewhere off that image. -/
+/-- The collapse map: the latitude map ({name}`TauCeti.latitude`) read through the bicollar
+{lean}`b` on its image, and the pole {lean}`p` on {lean}`A` and $`-p` elsewhere off that image. -/
 private noncomputable def collapse (y : sphere (0 : F) 1) : sphere (0 : F) 1 := by
   classical
   exact if y ∈ range b then
@@ -92,7 +98,7 @@ variable {p hb e A} {B : Set (sphere (0 : F) 1)} (hAB : Disjoint A B)
   (hpos : MapsTo b (univ ×ˢ Ioi 0) A) (hneg : MapsTo b (univ ×ˢ Iio 0) B)
 
 include hAB hneg in
-/-- Off the closed collar, the collapse map is `p` on the positive side. -/
+/-- Off the closed collar, the collapse map is {lean}`p` on the positive side. -/
 private theorem collapse_of_mem_left {y : sphere (0 : F) 1} (hyA : y ∈ A)
     (hyC : y ∉ b '' (univ ×ˢ Icc (-1) 1)) : collapse p hb e A y = p := by
   by_cases hy : y ∈ range b
@@ -107,7 +113,7 @@ private theorem collapse_of_mem_left {y : sphere (0 : F) 1} (hyA : y ∈ A)
   · simp only [collapse, hy, hyA, ↓reduceIte]
 
 include hAB hpos in
-/-- Off the closed collar, the collapse map is `-p` on the negative side. -/
+/-- Off the closed collar, the collapse map is $`-p` on the negative side. -/
 private theorem collapse_of_mem_right {y : sphere (0 : F) 1} (hyB : y ∈ B)
     (hyC : y ∉ b '' (univ ×ˢ Icc (-1) 1)) : collapse p hb e A y = -p := by
   have hyA : y ∉ A := disjoint_right.1 hAB hyB
@@ -123,8 +129,8 @@ private theorem collapse_of_mem_right {y : sphere (0 : F) 1} (hyB : y ∈ B)
   · simp only [collapse, hy, hyA, ↓reduceIte]
 
 include hAB hpos hneg in
-/-- The collapse map is continuous when `A` and `B` are open and separate the image of `σ`, with
-the positive side of `b` in `A` and its negative side in `B`. -/
+/-- The collapse map is continuous when {lean}`A` and {lean}`B` are open and separate the image of
+{lean}`σ`, with the positive side of {lean}`b` in {lean}`A` and its negative side in {lean}`B`. -/
 private theorem continuous_collapse [CompactSpace (sphere (0 : E) 1)] (hA : IsOpen A)
     (hB : IsOpen B) (hcompl : (range σ)ᶜ = A ∪ B) : Continuous (collapse p hb e A) := by
   have hC : IsClosed (b '' (univ ×ˢ Icc (-1) 1)) :=
@@ -162,7 +168,7 @@ private theorem preimage_collapse_pair :
   · simp only [mem_preimage, collapse_mem_pair p hb e A hy, mem_compl_iff, true_iff]
     exact fun h ↦ hy (image_subset_range _ _ h)
 
-/-- The points sent to the equator are those of the image of `σ`. -/
+/-- The points sent to the equator are those of the image of {lean}`σ`. -/
 private theorem inner_collapse_eq_zero_iff (y : sphere (0 : F) 1) :
     ⟪(collapse p hb e A y : F), (p : F)⟫ = 0 ↔ y ∈ range σ := by
   by_cases hy : y ∈ range b
@@ -195,18 +201,20 @@ private theorem surjective_collapse : Surjective (collapse p hb e A) := by
 
 omit [Nonempty (sphere (0 : E) 1)] in
 include hb in
-/-- **Brown's collapse of the outside of a bicollar.** Let `b` be a bicollar of a map `σ` from the
-unit sphere `Sᵐ⁻¹` of a real normed space of dimension `m ≥ 2` into the unit sphere `Sᵐ` of a real
-inner product space of dimension `m + 1`. Fix a pole `p ∈ Sᵐ` and a homeomorphism `e` of `Sᵐ⁻¹`
-with the equator orthogonal to `p`. Then there is a continuous surjection `g : Sᵐ → Sᵐ` such that
+/-- *Brown's collapse of the outside of a bicollar.* Let {lean}`b` be a bicollar of a map {lean}`σ`
+from the unit sphere $`S^{m-1}` of a real normed space of dimension $`m \ge 2` into the unit sphere
+$`S^m` of a real inner product space of dimension $`m + 1`. Fix a pole $`p \in S^m` and a
+homeomorphism {lean}`e` of $`S^{m-1}` with the equator orthogonal to {lean}`p`. Then there is a
+continuous surjection $`g : S^m \to S^m` such that
 
-* on the closed collar, `g (b (x, t)) = √(1 - t²) • e x + t • p` for `t ∈ [-1, 1]`;
-* the points sent to the poles `p` and `-p` are exactly those outside the open collar
-  `b (Sᵐ⁻¹ × (-1, 1))`;
-* the points sent to the equator are exactly those of the image of `σ`;
-* `g` is injective off the preimage of the two poles.
+* on the closed collar, $`g (b (x, t)) = \sqrt{1 - t^2} \cdot e x + t \cdot p` for $`t \in [-1, 1]`;
+* the points sent to the poles {lean}`p` and $`-p` are exactly those outside the open collar
+  $`b (S^{m-1} \times (-1, 1))`;
+* the points sent to the equator are exactly those of the image of {lean}`σ`;
+* $`g` is injective off the preimage of the two poles.
 
-So the two fibres `g⁻¹(p)` and `g⁻¹(-p)` are the only fibres of `g` with more than one point. -/
+So the two fibres $`g^{-1}(p)` and $`g^{-1}(-p)` are the only fibres of $`g` with more than one
+point. -/
 theorem IsBicollar.exists_collapse [NormedSpace ℝ E] (hEF : finrank ℝ F = finrank ℝ E + 1)
     (hE : 1 < finrank ℝ E) :
     ∃ g : C(sphere (0 : F) 1, sphere (0 : F) 1), Surjective g ∧

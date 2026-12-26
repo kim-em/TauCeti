@@ -11,66 +11,75 @@ public import TauCeti.Topology.PathComponent
 public import TauCeti.Topology.PathSpace.Seamed.Basic
 import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.HomotopyEquiv
 import TauCeti.Topology.Homotopy.Homotopic.With
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path components of seamed path spaces
 
-For a continuous self-map `φ` of a space `X`, the `φ`-seamed paths `γ : [0, 1] → X`, with
-`γ 1 = φ (γ 0)`, form the space `TauCeti.SeamedPath φ`. A path in this space is a homotopy of
-paths whose end is kept equal to the image of its start under `φ`. This file shows that, when `X`
-is semilocally simply connected and locally path-connected, as every manifold is, the path
-components of `SeamedPath φ` are open, hence clopen
-(`TauCeti.SeamedPath.isClopen_pathComponent`). So the set of seamed paths in a given component is
-locally constant along any continuous family of seamed paths. For `φ = id` these components are
-the free homotopy classes of loops, and the statement is the seamed analogue of
-`TauCeti.isClopen_setOf_homotopic_refl`.
+For a continuous self-map $`\varphi` of a space $`X`, the $`\varphi`-seamed paths
+$`\gamma : [0, 1] \to X`, with $`\gamma 1 = \varphi (\gamma 0)`, form the space
+$`\operatorname{SeamedPath}(\varphi)`. A path in this space is a homotopy of paths whose end is kept
+equal to the image of its start under $`\varphi`. This file shows that, when $`X` is semilocally
+simply connected and locally path-connected, as every manifold is, the path components of
+$`\operatorname{SeamedPath}(\varphi)` are open, hence clopen
+({forward}`TauCeti.SeamedPath.isClopen_pathComponent`). So the set of seamed paths in a given
+component is locally constant along any continuous family of seamed paths. For $`\varphi = id`
+these components are the free homotopy classes of loops, and the statement is the seamed analogue of
+{name}`TauCeti.isClopen_setOf_homotopic_refl`.
 
 Two moves join seamed paths.
 
-* A homotopy of paths from `x` to `φ x` relative to the endpoints keeps the seam
-  (`TauCeti.SeamedPath.joined_ofPath_of_homotopic`).
-* The start point can slide along a path `c` from `x` to `x'`, the end sliding along its image
-  `φ ∘ c`: the seamed path `p` is joined to `c⁻¹ · p · (φ ∘ c)`
-  (`TauCeti.SeamedPath.joined_ofPath_trans_trans`), through the seamed paths that first run back
-  along `c` from `c s` to `x`, then along `p`, and then along `φ ∘ c` from `φ x` to `φ (c s)`.
+* A homotopy of paths from $`x` to $`\varphi x` relative to the endpoints keeps the seam
+  ({forward}`TauCeti.SeamedPath.joined_ofPath_of_homotopic`).
+* The start point can slide along a path $`c` from $`x` to $`x'`, the end sliding along its image
+  $`\varphi \circ c`: the seamed path $`p` is joined to $`c^{-1} \cdot p \cdot (\varphi \circ c)`
+  ({forward}`TauCeti.SeamedPath.joined_ofPath_trans_trans`), through the seamed paths that first run
+  back along $`c` from $`c(s)` to $`x`, then along $`p`, and then along $`\varphi \circ c` from
+  $`\varphi x` to $`\varphi(c(s))`.
 
-A seamed path `γ` close to `γ₀` lies in a tube around `γ₀` and starts close to the start `a` of
-`γ₀`. Slide the start of `γ₀` along a short path `c` from `a` to the start of `γ`, inside the first
-vertex set of the tube and inside the preimage under `φ` of its last vertex set. Then
-`c⁻¹ · γ₀ · (φ ∘ c)` and `γ` have the same endpoints, and they are homotopic by the conjugation of
-paths in a common tube (`Path.IsInTube.trans_homotopic_trans`). So every seamed path close to `γ₀`
-is joined to it (`TauCeti.SeamedPath.eventually_joined`).
+A seamed path $`\gamma` close to $`\gamma_0` lies in a tube around $`\gamma_0` and starts close to
+the start $`a` of $`\gamma_0`. Slide the start of $`\gamma_0` along a short path $`c` from $`a` to
+the start of $`\gamma`, inside the first vertex set of the tube and inside the preimage under
+$`\varphi` of its last vertex set. Then $`c^{-1} \cdot \gamma_0 \cdot (\varphi \circ c)` and
+$`\gamma` have the same endpoints, and they are homotopic by the conjugation of paths in a common
+tube ({name}`Path.IsInTube.trans_homotopic_trans`). So every seamed path close to $`\gamma_0` is
+joined to it ({forward}`TauCeti.SeamedPath.eventually_joined`).
 
-For the identity of a path-connected space `Y`, the seamed paths are the free loops, and the path
-component of the constant path at `y` is the space `𝓛₀Y` of contractible free loops
-(`TauCeti.SeamedPath.constReflPathComponentHomeomorph`). It inherits local path-connectedness and
-semilocal simple connectivity from `𝓛₀Y`.
+For the identity of a path-connected space $`Y`, the seamed paths are the free loops, and the path
+component of the constant path at $`y` is the space $`\mathcal{L}_0Y` of contractible free loops
+({forward}`TauCeti.SeamedPath.constReflPathComponentHomeomorph`). It inherits local
+path-connectedness and semilocal simple connectivity from $`\mathcal{L}_0Y`.
 
-A sphere `p` at a fixed point `x` of `φ` traces a loop of seamed paths at the constant path at `x`
-(`TauCeti.SeamedPath.sphereLoop`). It stays in the path component of the constant path, and
-`TauCeti.SeamedPath.sphereLoopClass` is its class in the fundamental group of that component.
+A sphere $`p` at a fixed point $`x` of $`\varphi` traces a loop of seamed paths at the constant path
+at $`x` ({name}`TauCeti.SeamedPath.sphereLoop`). It stays in the path component of the constant
+path, and {forward}`TauCeti.SeamedPath.sphereLoopClass` is its class in the fundamental group of
+that component.
 
 ## Main definitions
 
-* `TauCeti.SeamedPath.sphereLoopClass`: the loop of seamed paths traced by a sphere, in the
+* {forward}`TauCeti.SeamedPath.sphereLoopClass`: the loop of seamed paths traced by a sphere, in the
   fundamental group of the path component of the constant path.
-* `TauCeti.SeamedPath.constReflPathComponentHomeomorph`: the constant-loop sector of the identity
-  is the space of contractible free loops.
+* {forward}`TauCeti.SeamedPath.constReflPathComponentHomeomorph`: the constant-loop sector of the
+  identity is the space of contractible free loops.
 
 ## Main results
 
-* `TauCeti.SeamedPath.joined_ofPath_of_homotopic`: homotopic paths from `x` to `φ x` are joined
-  as seamed paths.
-* `TauCeti.SeamedPath.joined_ofPath_trans_trans`: sliding the start point of a seamed path along a
-  path stays in its path component.
-* `TauCeti.SeamedPath.eventually_joined`: seamed paths close to a given one are joined to it.
-* `TauCeti.SeamedPath.isClopen_pathComponent`: the path components of `SeamedPath φ` are clopen.
-* `TauCeti.SeamedPath.map_subtypeVal_sphereLoopClass`: the inclusion of the path component sends
-  `sphereLoopClass hx p` to the class of the loop traced by `p`.
+* {forward}`TauCeti.SeamedPath.joined_ofPath_of_homotopic`: homotopic paths from $`x` to
+  $`\varphi x` are joined as seamed paths.
+* {forward}`TauCeti.SeamedPath.joined_ofPath_trans_trans`: sliding the start point of a seamed path
+  along a path stays in its path component.
+* {forward}`TauCeti.SeamedPath.eventually_joined`: seamed paths close to a given one are joined to
+  it.
+* {forward}`TauCeti.SeamedPath.isClopen_pathComponent`: the path components of
+  $`\operatorname{SeamedPath}(\varphi)` are clopen.
+* {forward}`TauCeti.SeamedPath.map_subtypeVal_sphereLoopClass`: the inclusion of the path component
+  sends $`\operatorname{sphereLoopClass}(hx, p)` to the class of the loop traced by $`p`.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
 -/
 
@@ -85,8 +94,8 @@ namespace SeamedPath
 
 variable {X : Type*} [TopologicalSpace X] {φ : X → X}
 
-/-- **Homotopic paths are joined seamed paths.** A homotopy relative to the endpoints between two
-paths from `x` to `φ x` is a path of `φ`-seamed paths. -/
+/-- *Homotopic paths are joined seamed paths.* A homotopy relative to the endpoints between two
+paths from {lean}`x` to {lean}`φ x` is a path of {lean}`φ`-seamed paths. -/
 theorem joined_ofPath_of_homotopic {x : X} {p q : Path x (φ x)} (h : p.Homotopic q) :
     Joined (ofPath p) (ofPath q) := by
   obtain ⟨F⟩ := h
@@ -94,12 +103,13 @@ theorem joined_ofPath_of_homotopic {x : X} {p q : Path x (φ x)} (h : p.Homotopi
   rw [val_ofPath, val_ofPath]
   exact ⟨⟨F.toHomotopy, fun t ↦ by simp⟩⟩
 
-/-- **Sliding the start point of a seamed path.** For continuous `φ`, a path `p` from `x` to `φ x`
-and a path `c` from `x` to `x'`, the `φ`-seamed paths `p` and `c⁻¹ · p · (φ ∘ c)` are joined. The
-path between them runs through the seamed paths `(c|[0, s])⁻¹ · p · (φ ∘ c|[0, s])`. -/
+/-- *Sliding the start point of a seamed path.* For continuous {lean}`φ`, a path {lean}`p` from
+{lean}`x` to {lean}`φ x` and a path {lean}`c` from {lean}`x` to {lean}`x'`, the {lean}`φ`-seamed
+paths {lean}`p` and $`c^{-1} \cdot p \cdot (\varphi \circ c)` are joined. The path between them runs
+through the seamed paths $`(c|[0, s])^{-1} \cdot p \cdot (\varphi \circ c|[0, s])`. -/
 theorem joined_ofPath_trans_trans (hφ : Continuous φ) {x x' : X} (c : Path x x')
     (p : Path x (φ x)) : Joined (ofPath p) (ofPath ((c.symm.trans p).trans (c.map hφ))) := by
-  -- The seamed paths that run back along `c` from `c s` to `x`, along `p`, and along `φ ∘ c`.
+  -- The seamed paths that run back along `c` from $`c(s)` to `x`, along `p`, and along `φ ∘ c`.
   let p' : Path (c 0) (φ (c 0)) := p.cast c.source (by rw [c.source])
   let slide : ∀ s : I, Path (c s) (φ (c s)) := fun s ↦
     ((c.subpath 0 s).symm.trans p').trans ((c.subpath 0 s).map hφ)
@@ -130,19 +140,20 @@ theorem joined_ofPath_trans_trans (hφ : Continuous φ) {x x' : X} (c : Path x x
        source' := rfl
        target' := rfl }⟩
 
-/-- **The loop of seamed paths traced by a sphere**, in the fundamental group of the path
-component `C` of the constant path at a fixed point `x` of `φ`. A sphere `p` at `x` traces the
-loop `t ↦ (s ↦ p (s, t))` of `φ`-seamed paths at the constant path at `x`
-(`TauCeti.SeamedPath.sphereLoop`). It stays in `C`, and this is its class in `π₁(C)`, which acts on
-the universal cover of `C` by recapping by `p`. For `φ = id` the seamed paths are the free loops. -/
+/-- *The loop of seamed paths traced by a sphere*, in the fundamental group of the path component
+$`C` of the constant path at a fixed point {lean}`x` of {lean}`φ`. A sphere {lean}`p` at {lean}`x`
+traces the loop $`t \mapsto (s \mapsto p (s, t))` of {lean}`φ`-seamed paths at the constant path at
+{lean}`x` ({name}`TauCeti.SeamedPath.sphereLoop`). It stays in $`C`, and this is its class in
+$`\pi_1(C)`, which acts on the universal cover of $`C` by recapping by {lean}`p`. For
+$`\varphi = id` the seamed paths are the free loops. -/
 noncomputable def sphereLoopClass {x : X} (hx : Function.IsFixedPt φ x) (p : Ω^ (Fin 2) X x) :
     FundamentalGroup (pathComponent (const x hx)) (pathComponentSelf _) :=
   HomotopyGroup.pi1MulEquivFundamentalGroup
     ((HomotopyGroup.subtypeValMulEquivOfPathComponentSubset
       (x' := const x hx) subset_rfl rfl).symm ⟦sphereLoop hx p⟧)
 
-/-- The inclusion of the path component of the constant path sends `sphereLoopClass hx p` to the
-class of the loop of seamed paths traced by `p`. -/
+/-- The inclusion of the path component of the constant path sends {lean}`sphereLoopClass hx p` to
+the class of the loop of seamed paths traced by {lean}`p`. -/
 theorem map_subtypeVal_sphereLoopClass {x : X} (hx : Function.IsFixedPt φ x)
     (p : Ω^ (Fin 2) X x) :
     (HomotopyGroup.map (⟨Subtype.val, continuous_subtypeVal⟩ :
@@ -158,9 +169,9 @@ section SemilocallySimplyConnected
 
 variable [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X]
 
-/-- **Nearby seamed paths are joined.** In a semilocally simply connected, locally path-connected
-space, every `φ`-seamed path close enough to `γ₀` in the compact-open topology is joined to `γ₀`
-in `SeamedPath φ`. -/
+/-- *Nearby seamed paths are joined.* In a semilocally simply connected, locally path-connected
+space, every {lean}`φ`-seamed path close enough to {lean}`γ₀` in the compact-open topology is joined
+to {lean}`γ₀` in {lean}`SeamedPath φ`. -/
 theorem eventually_joined (hφ : Continuous φ) (γ₀ : SeamedPath φ) :
     ∀ᶠ γ in 𝓝 γ₀, Joined γ γ₀ := by
   obtain ⟨n, part, T, hT⟩ := γ₀.toPath.exists_isInTube_of_semilocallySimplyConnectedOn
@@ -198,15 +209,15 @@ theorem eventually_joined (hφ : Continuous φ) (γ₀ : SeamedPath φ) :
   rw [ofPath_toPath, ofPath_toPath] at h
   exact h.symm
 
-/-- **The path components of a seamed path space are open.** -/
+/-- *The path components of a seamed path space are open.* -/
 theorem isOpen_pathComponent (hφ : Continuous φ) (γ : SeamedPath φ) :
     IsOpen (pathComponent γ) :=
   isOpen_iff_mem_nhds.mpr fun _ hγ' ↦
     (eventually_joined hφ _).mono fun _ h ↦ (mem_pathComponent_iff.mp hγ').trans h.symm
 
-/-- **The path components of a seamed path space are clopen.** In a semilocally simply connected,
+/-- *The path components of a seamed path space are clopen.* In a semilocally simply connected,
 locally path-connected space, for instance a manifold, the path components of the space of
-`φ`-seamed paths of a continuous map `φ` are open and closed. -/
+{lean}`φ`-seamed paths of a continuous map {lean}`φ` are open and closed. -/
 theorem isClopen_pathComponent (hφ : Continuous φ) (γ : SeamedPath φ) :
     IsClopen (pathComponent γ) := by
   refine ⟨isOpen_compl_iff.mp <| isOpen_iff_mem_nhds.mpr fun γ' hγ' ↦ ?_,
@@ -215,16 +226,17 @@ theorem isClopen_pathComponent (hφ : Continuous φ) (γ : SeamedPath φ) :
 
 end SemilocallySimplyConnected
 
-/-! ### The constant-loop sector of the identity -/
+/-! # The constant-loop sector of the identity -/
 
 section ConstRefl
 
 variable {Y : Type*} [TopologicalSpace Y] [PathConnectedSpace Y] (y : Y)
 
-/-- **The constant-loop sector of the identity is the space of contractible free loops.** On a
-path-connected space `Y`, the seamed paths of the identity are the free loops
-(`TauCeti.SeamedPath.reflFreeLoopHomeomorph`), and the path component of the constant path at `y`
-is the space `𝓛₀Y` of contractible free loops (`TauCeti.contractibleLoops_eq_pathComponent`). -/
+/-- *The constant-loop sector of the identity is the space of contractible free loops.* On a
+path-connected space {lean}`Y`, the seamed paths of the identity are the free loops
+({name}`TauCeti.SeamedPath.reflFreeLoopHomeomorph`), and the path component of the constant path at
+{lean}`y` is the space $`\mathcal{L}_0Y` of contractible free loops
+({name}`TauCeti.contractibleLoops_eq_pathComponent`). -/
 noncomputable def constReflPathComponentHomeomorph :
     pathComponent (const (φ := ⇑(Homeomorph.refl Y)) y rfl) ≃ₜ contractibleLoops Y :=
   (reflFreeLoopHomeomorph Y).sets <| by
@@ -246,7 +258,7 @@ theorem coe_constReflPathComponentHomeomorph_symm_apply (δ : contractibleLoops 
       (reflFreeLoopHomeomorph Y).symm δ :=
   (rfl)
 
-/-- The constant path at `y` goes to the constant loop at `y`. -/
+/-- The constant path at {lean}`y` goes to the constant loop at {lean}`y`. -/
 @[simp]
 theorem constReflPathComponentHomeomorph_pathComponentSelf :
     constReflPathComponentHomeomorph y (pathComponentSelf _) = constContractibleLoop y :=

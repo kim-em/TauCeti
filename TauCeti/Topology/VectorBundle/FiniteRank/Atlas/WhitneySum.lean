@@ -7,30 +7,40 @@ module
 
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Biproduct
 public import Mathlib.Topology.FiberBundle.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Whitney sums of variable-rank bundle atlases as fibrewise products
 
-`TauCeti.FiniteRankAtlas.whitneySum A D` (in
-`TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Biproduct`) is the Whitney sum of two
-variable-rank atlases, with rank `A.rank + D.rank : LocallyConstant X ℕ`.
+{name}`TauCeti.FiniteRankAtlas.whitneySum` $`A` $`D` (in
+{module}`TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Biproduct`) is the Whitney sum of two
+variable-rank atlases, with rank $`\operatorname{rank}(A) + \operatorname{rank}(D)`, a locally
+constant function from $`X` to $`\mathbb{N}`.
 
-`whitneySumTotalSpaceHomeomorph` identifies `TotalSpace Unit (whitneySum A D).Fiber` with the
-fibrewise-product `Bundle.TotalSpace` `TotalSpace (Unit × Unit) (A.Fiber ×ᵇ D.Fiber)` equipped with
-`FiberBundle.Prod.topologicalSpace`, over the identity of `X` and by `whitneySumFiberEquiv`
-(`TauCeti.splitCoords`) on every fibre. This yields the two-component continuity characterization
-`continuous_whitneySum_iff`. No compactness, separation, nonemptiness, bounded-rank, or
-scalar-completeness hypothesis is required.
+{forward (full := TauCeti.FiniteRankAtlas.whitneySumTotalSpaceHomeomorph)}`whitneySumTotalSpaceHomeomorph`
+identifies {name}`Bundle.TotalSpace` over {name}`Unit` of the fibres
+{name}`TauCeti.FiniteRankAtlas.Fiber` of {name}`TauCeti.FiniteRankAtlas.whitneySum` $`A` $`D` with
+the fibrewise-product {name}`Bundle.TotalSpace`
+$`\operatorname{TotalSpace}(\operatorname{Unit} \times \operatorname{Unit}, \operatorname{Fiber}(A) \times^b \operatorname{Fiber}(D))`
+equipped with {name}`FiberBundle.Prod.topologicalSpace`, over the identity of $`X` and by
+{forward (full := TauCeti.FiniteRankAtlas.whitneySumFiberEquiv)}`whitneySumFiberEquiv`
+({name}`TauCeti.splitCoords`) on every fibre. This yields the two-component continuity
+characterization
+{forward (full := TauCeti.FiniteRankAtlas.continuous_whitneySum_iff)}`continuous_whitneySum_iff`. No
+compactness, separation, nonemptiness, bounded-rank, or scalar-completeness hypothesis is required.
 
-The fibrewise-product (`×ᵇ`) comparison parallels the constant-rank development for
-`TauCeti.FiniteRankBundleCore` in `TauCeti.Topology.VectorBundle.FiniteRank.Biproduct`, lifting
-coordinate splitting along `TauCeti.splitCoords` and Mathlib's `FiberBundle.Prod.topologicalSpace`
-to variable-rank atlases.
+The fibrewise-product ($`\times^b`) comparison parallels the constant-rank development for
+{name}`TauCeti.FiniteRankBundleCore` in
+{module}`TauCeti.Topology.VectorBundle.FiniteRank.Biproduct`, lifting coordinate splitting along
+{name}`TauCeti.splitCoords` and Mathlib's {name}`FiberBundle.Prod.topologicalSpace` to variable-rank
+atlases.
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, §1.1–1.2.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, §3.
+* M. F. Atiyah, _K-Theory_, §1.1–1.2.
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, §3.
 -/
 
 public section
@@ -44,8 +54,8 @@ universe u v
 variable {𝕜 : Type v} [NontriviallyNormedField 𝕜]
   {X : Type u} [TopologicalSpace X]
 
-/-- The continuous linear equivalence splitting each coordinate fibre of `whitneySum A D` into the
-product of the fibres of `A` and `D`. -/
+/-- The continuous linear equivalence splitting each coordinate fibre of {lean}`whitneySum A D` into
+the product of the fibres of {lean}`A` and {lean}`D`. -/
 def whitneySumFiberEquiv (A D : FiniteRankAtlas 𝕜 X) (x : X) :
     (whitneySum A D).Fiber x ≃L[𝕜] (A.Fiber ×ᵇ D.Fiber) x :=
   splitCoords (𝕜 := 𝕜) (A.rank x) (D.rank x)
@@ -59,10 +69,10 @@ theorem whitneySumFiberEquiv_symm_apply (A D : FiniteRankAtlas 𝕜 X) (x : X)
     (whitneySumFiberEquiv A D x).symm w =
       (splitCoords (𝕜 := 𝕜) (A.rank x) (D.rank x)).symm w := (rfl)
 
-/-- The reconstructed total space `TotalSpace Unit (whitneySum A D).Fiber` is homeomorphic to the
-fibrewise-product total space `TotalSpace (Unit × Unit) (A.Fiber ×ᵇ D.Fiber)` equipped with
-`FiberBundle.Prod.topologicalSpace`, over the identity of `X` and by `whitneySumFiberEquiv` on each
-fibre. -/
+/-- The reconstructed total space {lean}`TotalSpace Unit (whitneySum A D).Fiber` is homeomorphic to
+the fibrewise-product total space {lean}`TotalSpace (Unit × Unit) (A.Fiber ×ᵇ D.Fiber)` equipped
+with {name}`FiberBundle.Prod.topologicalSpace`, over the identity of {lean}`X` and by
+{name}`whitneySumFiberEquiv` on each fibre. -/
 def whitneySumTotalSpaceHomeomorph (A D : FiniteRankAtlas 𝕜 X) :
     TotalSpace Unit (whitneySum A D).Fiber ≃ₜ
       TotalSpace (Unit × Unit) (A.Fiber ×ᵇ D.Fiber) where
@@ -101,9 +111,9 @@ def whitneySumTotalSpaceHomeomorph (A D : FiniteRankAtlas 𝕜 X) :
     (whitneySumTotalSpaceHomeomorph A D).symm p =
       ⟨p.proj, (whitneySumFiberEquiv A D p.proj).symm p.snd⟩ := (rfl)
 
-/-- A map into `TotalSpace Unit (whitneySum A D).Fiber` is continuous if and only if its two
-coordinate-block projections into `TotalSpace Unit A.Fiber` and `TotalSpace Unit D.Fiber` are
-continuous. -/
+/-- A map into {lean}`TotalSpace Unit (whitneySum A D).Fiber` is continuous if and only if its two
+coordinate-block projections into {lean}`TotalSpace Unit A.Fiber` and
+{lean}`TotalSpace Unit D.Fiber` are continuous. -/
 theorem continuous_whitneySum_iff {Y : Type*} [TopologicalSpace Y] {A D : FiniteRankAtlas 𝕜 X}
     {f : Y → TotalSpace Unit (whitneySum A D).Fiber} :
     Continuous f ↔

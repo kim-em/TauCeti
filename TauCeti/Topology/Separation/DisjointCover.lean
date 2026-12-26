@@ -10,24 +10,27 @@ public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Sets.OpenCover
 
 import Mathlib.Topology.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable clopen partitions refining an open cover
 
 Every open cover of a Lindelöf zero-dimensional space is refined by a partition into countably many
-clopen sets. Such a partition is recorded as a continuous map `c` to `ℕ`, whose fibres
-`c ⁻¹' {n}` are the pieces. This is the countable counterpart of Mathlib's
-`TopologicalSpace.IsOpenCover.exists_finite_nonempty_disjoint_clopen_cover`, which gives a finite
-partition for a compact zero-dimensional space.
+clopen sets. Such a partition is recorded as a continuous map $`c` to $`\mathbb{N}`, whose fibres
+{forward_lean}`c ⁻¹' {n}` are the pieces. This is the countable counterpart of Mathlib's
+{name (scope := "Mathlib.Topology.Separation.DisjointCover")}`TopologicalSpace.IsOpenCover.exists_finite_nonempty_disjoint_clopen_cover`,
+which gives a finite partition for a compact zero-dimensional space.
 
 Each point has a clopen neighbourhood inside a member of the cover, countably many of these cover
 the space, and sending a point to the index of the first one containing it is the required map.
 
 ## Main results
 
-* `TopologicalSpace.IsOpenCover.exists_continuous_nat_subordinate`: an open cover of a Lindelöf
-  zero-dimensional space has a continuous map to `ℕ` each of whose fibres lies in a member of the
-  cover.
+* {forward}`TopologicalSpace.IsOpenCover.exists_continuous_nat_subordinate`: an open cover of a
+  Lindelöf zero-dimensional space has a continuous map to $`\mathbb{N}` each of whose fibres lies in
+  a member of the cover.
 -/
 
 public section
@@ -36,9 +39,10 @@ open Set
 
 namespace TopologicalSpace.IsOpenCover
 
-/-- **Countable clopen partitions refining an open cover.** For an open cover `U` of a Lindelöf
-zero-dimensional space there is a continuous map `c` to `ℕ`, that is a partition into countably
-many clopen sets `c ⁻¹' {n}`, such that the fibre of `c` through each point lies in some `U i`. -/
+/-- *Countable clopen partitions refining an open cover.* For an open cover {lean}`U` of a Lindelöf
+zero-dimensional space there is a continuous map $`c` to $`\mathbb{N}`, that is a partition into
+countably many clopen sets {forward_lean}`c ⁻¹' {n}`, such that the fibre of $`c` through each point
+lies in some $`U(i)`. -/
 theorem exists_continuous_nat_subordinate {ι X : Type*} [TopologicalSpace X] [LindelofSpace X]
     [ZeroDimensionalSpace X] {U : ι → Opens X} (hU : IsOpenCover U) :
     ∃ c : X → ℕ, Continuous c ∧ ∀ x, ∃ i, c ⁻¹' {c x} ⊆ U i := by

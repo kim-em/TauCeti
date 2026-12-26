@@ -11,56 +11,66 @@ import Mathlib.CategoryTheory.Limits.Types.Filtered
 import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 import TauCeti.Topology.Sets.Compacts
 import TauCeti.Topology.Sheaves.KSheaf.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaves and K-sheaves
 
-On a locally compact Hausdorff space `X`, sheaves on the open sets of `X` and K-sheaves, presheaves
-on the compact subsets of `X` satisfying Mathlib's `TopCat.KPresheaf.IsKSheaf`, are the same thing
-(Pardon, Lemma A.1.8). The passage from a presheaf `P` to the K-presheaf of its germs along compact
-sets is `TopCat.Presheaf.toKPresheaf`, and the passage from a K-presheaf `F` to the presheaf of
-compatible families of its values on compact sets is `TopCat.KPresheaf.toPresheaf`. This file
-compares the two composites with the identity.
+On a locally compact Hausdorff space $`X`, sheaves on the open sets of $`X` and K-sheaves,
+presheaves on the compact subsets of $`X` satisfying Mathlib's {name}`TopCat.KPresheaf.IsKSheaf`,
+are the same thing (Pardon, Lemma A.1.8). The passage from a presheaf $`P` to the K-presheaf of its
+germs along compact sets is {name}`TopCat.Presheaf.toKPresheaf`, and the passage from a K-presheaf
+$`F` to the presheaf of compatible families of its values on compact sets is
+{name}`TopCat.KPresheaf.toPresheaf`. This file compares the two composites with the identity.
 
-* The *counit* `TopCat.KPresheaf.toPresheafCounit F : F.toPresheaf.toKPresheaf ⟶ F` sends the germ
-  along `K` of a section over an open set `U ⊇ K` to the component of that section on `K`.
-* The *unit* `TopCat.Presheaf.toKPresheafUnit P : P ⟶ P.toKPresheaf.toPresheaf` sends a section over
-  `U` to the family of its germs along the compact subsets of `U`.
+* The _counit_ {forward}`TopCat.KPresheaf.toPresheafCounit` $`F`, a morphism to $`F` from
+  {name}`TopCat.Presheaf.toKPresheaf` of {name}`TopCat.KPresheaf.toPresheaf` of $`F` sends the germ
+  along $`K` of a section over an open set $`U \supseteq K` to the component of that section on
+  $`K`.
+* The _unit_ {forward}`TopCat.Presheaf.toKPresheafUnit` $`P`, a morphism from $`P` to
+  {name}`TopCat.KPresheaf.toPresheaf` of {name}`TopCat.Presheaf.toKPresheaf` of $`P` sends a section
+  over $`U` to the family of its germs along the compact subsets of $`U`.
 
 Both are natural, for presheaves and K-presheaves with values in any category with the relevant
 limits and colimits. For values in types:
 
 * on a locally compact Hausdorff space the counit of a K-sheaf is an isomorphism
-  (`TopCat.KPresheaf.IsKSheaf.isIso_toPresheafCounit_types`). A germ along `K` is determined by
-  its components on the compact neighbourhoods of `K`, and conversely every element of `F(K)` is
-  the restriction of an element of `F(L)` for a compact neighbourhood `L` of `K`, by the third
-  K-sheaf axiom;
+  ({forward}`TopCat.KPresheaf.IsKSheaf.isIso_toPresheafCounit_types`). A germ along $`K` is
+  determined by its components on the compact neighbourhoods of $`K`, and conversely every element
+  of $`F(K)` is the restriction of an element of $`F(L)` for a compact neighbourhood $`L` of $`K`,
+  by the third K-sheaf axiom;
 * on a locally compact Hausdorff space the unit of a sheaf is an isomorphism
-  (`TopCat.Presheaf.IsSheaf.isIso_toKPresheafUnit_types`). A family of germs along the compact
-  subsets of `U` is represented near each point by a section over the interior of a compact
+  ({forward}`TopCat.Presheaf.IsSheaf.isIso_toKPresheafUnit_types`). A family of germs along the
+  compact subsets of $`U` is represented near each point by a section over the interior of a compact
   neighbourhood, these sections glue, and the glued section has the given germs by locality of the
   K-sheaf of germs on compact sets.
 
-Up to the comparison isomorphisms of `toKPresheaf` and `toPresheaf` with a functor `G` preserving
-limits and filtered colimits, the image under `G` of the counit of `F` is the counit of `F ⋙ G`
-(`TopCat.KPresheaf.map_toPresheafCounit_app`), and likewise for the unit
-(`TopCat.Presheaf.map_toKPresheafUnit_app`). Applied to the forgetful functor of a concrete category
-whose forgetful functor reflects isomorphisms and preserves limits and filtered colimits, such as
-modules over a ring, this extends both statements to sheaves and K-sheaves with values there
-(`TopCat.KPresheaf.IsKSheaf.isIso_toPresheafCounit`,
-`TopCat.Presheaf.IsSheaf.isIso_toKPresheafUnit`). Together with the facts that the K-presheaf of a
-sheaf is a K-sheaf (`TopCat.Presheaf.IsSheaf.isKSheaf_toKPresheaf`) and the presheaf of a K-sheaf
-is a sheaf (`TopCat.KPresheaf.IsKSheaf.isSheaf_toPresheaf`), this gives the equivalence of
-categories `TopCat.sheafEquivKSheaf C X : Sheaf C X ≌ KSheaf C X`. Its unit and counit are
-`toKPresheafUnit` and `toPresheafCounit` themselves, which satisfy the triangle identity
-`TopCat.Presheaf.toKPresheafFunctorMap_toKPresheafUnit_comp_toPresheafCounit`.
+Up to the comparison isomorphisms of {name}`TopCat.Presheaf.toKPresheaf` and
+{name}`TopCat.KPresheaf.toPresheaf` with a functor $`G` preserving limits and filtered colimits, the
+image under $`G` of the counit of $`F` is the counit of $`F \ggg G`
+({forward}`TopCat.KPresheaf.map_toPresheafCounit_app`), and likewise for the unit
+({forward}`TopCat.Presheaf.map_toKPresheafUnit_app`). Applied to the forgetful functor of a concrete
+category whose forgetful functor reflects isomorphisms and preserves limits and filtered colimits,
+such as modules over a ring, this extends both statements to sheaves and K-sheaves with values there
+({forward}`TopCat.KPresheaf.IsKSheaf.isIso_toPresheafCounit`,
+{forward}`TopCat.Presheaf.IsSheaf.isIso_toKPresheafUnit`). Together with the facts that the
+K-presheaf of a sheaf is a K-sheaf ({name}`TopCat.Presheaf.IsSheaf.isKSheaf_toKPresheaf`) and the
+presheaf of a K-sheaf is a sheaf ({name}`TopCat.KPresheaf.IsKSheaf.isSheaf_toPresheaf`), this gives
+the equivalence of categories {forward}`TopCat.sheafEquivKSheaf` $`C` $`X`, an equivalence between
+{name}`TopCat.Sheaf` $`C` $`X` and {name}`TopCat.KSheaf` $`C` $`X`. Its unit and counit are
+{forward (full := TopCat.Presheaf.toKPresheafUnit)}`toKPresheafUnit` and
+{forward (full := TopCat.KPresheaf.toPresheafCounit)}`toPresheafCounit` themselves, which satisfy
+the triangle identity
+{forward}`TopCat.Presheaf.toKPresheafFunctorMap_toKPresheafUnit_comp_toPresheafCounit`.
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), Appendix A.1, Definitions A.1.4 and A.1.6
   and Lemma A.1.8.
-* J. Lurie, *Higher Topos Theory*, Section 7.3.4, Theorem 7.3.4.9.
+* J. Lurie, _Higher Topos Theory_, Section 7.3.4, Theorem 7.3.4.9.
 -/
 
 public section
@@ -76,7 +86,7 @@ variable {C : Type u} [Category.{v} C] {X : TopCat.{w}} [HasLimitsOfSize.{w, w} 
 
 namespace KPresheaf
 
-/-- The component on a compact set `K` of the counit `F.toPresheafCounit`. -/
+/-- The component on a compact set {lean}`K` of the counit {lean}`F.toPresheafCounit`. -/
 private noncomputable def toPresheafCounitApp (F : KPresheaf C X) (K : Compacts X) :
     F.toPresheaf.toKPresheaf.obj (op K) ⟶ F.obj (op K) :=
   (F.toPresheaf.isColimitToKPresheafObjCocone K).desc
@@ -86,9 +96,9 @@ private noncomputable def toPresheafCounitApp (F : KPresheaf C X) (K : Compacts 
           naturality _ V i := (F.toPresheaf_map_kRestrict i.unop.le.hom K
             V.unop.property).trans (Category.comp_id _).symm } }
 
-/-- The counit of the passages between presheaves and K-presheaves: on a compact set `K`, it sends
-the germ along `K` of a section of `F.toPresheaf` over an open set `U ⊇ K` to the component of that
-section on `K`. -/
+/-- The counit of the passages between presheaves and K-presheaves: on a compact set $`K`, it sends
+the germ along $`K` of a section of {lean}`F.toPresheaf` over an open set $`U \supseteq K` to the
+component of that section on $`K`. -/
 noncomputable def toPresheafCounit (F : KPresheaf C X) : F.toPresheaf.toKPresheaf ⟶ F where
   app K := F.toPresheafCounitApp K.unop
   naturality := by
@@ -99,7 +109,8 @@ noncomputable def toPresheafCounit (F : KPresheaf C X) : F.toPresheaf.toKPreshea
       (F.toPresheaf.isColimitToKPresheafObjCocone M).fac _ (op ⟨U, hM⟩)
     rw [Presheaf.kGerm_toKPresheaf_map_assoc, h, ← Category.assoc, h, kRestrict_map]
 
-/-- `F.toPresheafCounit` sends the germ along `K` of a section to its component on `K`. -/
+/-- {lean}`F.toPresheafCounit` sends the germ along {lean}`K` of a section to its component on
+{lean}`K`. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem kGerm_toPresheafCounit_app (F : KPresheaf C X) (K : Compacts X) (U : Opens X)
     (h : (K : Set X) ⊆ U) :
@@ -120,7 +131,7 @@ end KPresheaf
 
 namespace Presheaf
 
-/-- The component on an open set `U` of the unit `P.toKPresheafUnit`. -/
+/-- The component on an open set {lean}`U` of the unit {lean}`P.toKPresheafUnit`. -/
 private noncomputable def toKPresheafUnitApp (P : Presheaf C X) (U : Opens X) :
     P.obj (op U) ⟶ P.toKPresheaf.toPresheaf.obj (op U) :=
   (P.toKPresheaf.isLimitKRestrictCone U).lift
@@ -130,8 +141,8 @@ private noncomputable def toKPresheafUnitApp (P : Presheaf C X) (U : Opens X) :
           naturality K _ i := (Category.id_comp _).trans
             (P.kGerm_toKPresheaf_map i.unop.le.hom.op U K.unop.property).symm } }
 
-/-- The unit of the passages between presheaves and K-presheaves: on an open set `U`, it sends a
-section of `P` over `U` to the family of its germs along the compact subsets of `U`. -/
+/-- The unit of the passages between presheaves and K-presheaves: on an open set $`U`, it sends a
+section of {lean}`P` over $`U` to the family of its germs along the compact subsets of $`U`. -/
 noncomputable def toKPresheafUnit (P : Presheaf C X) : P ⟶ P.toKPresheaf.toPresheaf where
   app U := P.toKPresheafUnitApp U.unop
   naturality := by
@@ -144,7 +155,7 @@ noncomputable def toKPresheafUnit (P : Presheaf C X) : P ⟶ P.toKPresheaf.toPre
       Quiver.Hom.unop_op, KPresheaf.toPresheaf_map_kRestrict, h]
     exact P.kGerm_res K i.unop hK
 
-/-- `P.toKPresheafUnit` sends a section to the family of its germs. -/
+/-- {lean}`P.toKPresheafUnit` sends a section to the family of its germs. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem toKPresheafUnit_app_kRestrict (P : Presheaf C X) (U : Opens X) (K : Compacts X)
     (h : (K : Set X) ⊆ U) :
@@ -162,8 +173,8 @@ theorem toKPresheafUnit_naturality {P Q : Presheaf C X} (φ : P ⟶ Q) :
     toKPresheafUnit_app_kRestrict_assoc, toKPresheafFunctorMap_app, kGerm_toKPresheafFunctorMapApp,
     toKPresheafUnit_app_kRestrict]
 
-/-- The triangle identity: the K-presheaf of the unit of `P`, followed by the counit of
-`P.toKPresheaf`, is the identity. -/
+/-- The triangle identity: the K-presheaf of the unit of {lean}`P`, followed by the counit of
+{lean}`P.toKPresheaf`, is the identity. -/
 @[reassoc (attr := simp)]
 theorem toKPresheafFunctorMap_toKPresheafUnit_comp_toPresheafCounit (P : Presheaf C X) :
     toKPresheafFunctorMap P.toKPresheafUnit ≫ P.toKPresheaf.toPresheafCounit = 𝟙 _ := by
@@ -179,8 +190,8 @@ section Functor
 variable {D : Type*} [Category* D] [HasLimitsOfSize.{w, w} D] [HasColimitsOfSize.{w, w} D]
   (G : C ⥤ D) [PreservesLimitsOfSize.{w, w} G] [PreservesFilteredColimitsOfSize.{w, w} G]
 
-/-- Up to the comparison isomorphisms, the image under `G` of the counit of `F` is the counit of
-`F ⋙ G`. -/
+/-- Up to the comparison isomorphisms, the image under {lean}`G` of the counit of {lean}`F` is the
+counit of {lean}`F ⋙ G`. -/
 theorem KPresheaf.map_toPresheafCounit_app (F : KPresheaf C X) (K : Compacts X) :
     G.map (F.toPresheafCounit.app (op K)) =
       (F.toPresheaf.toKPresheafCompIso G).hom.app (op K) ≫
@@ -192,8 +203,8 @@ theorem KPresheaf.map_toPresheafCounit_app (F : KPresheaf C X) (K : Compacts X) 
       Presheaf.kGerm_toKPresheafFunctorMapApp_assoc,
       KPresheaf.kGerm_toPresheafCounit_app, KPresheaf.toPresheafCompIso_hom_app_kRestrict]
 
-/-- Up to the comparison isomorphisms, the image under `G` of the unit of `P` is the unit of
-`P ⋙ G`. -/
+/-- Up to the comparison isomorphisms, the image under {lean}`G` of the unit of {lean}`P` is the
+unit of {lean}`P ⋙ G`. -/
 theorem Presheaf.map_toKPresheafUnit_app (P : Presheaf C X) (U : Opens X) :
     G.map (P.toKPresheafUnit.app (op U)) ≫ (P.toKPresheaf.toPresheafCompIso G).hom.app (op U) ≫
         (KPresheaf.toPresheafFunctorMap (P.toKPresheafCompIso G).hom).app (op U) =
@@ -216,8 +227,8 @@ namespace KPresheaf
 variable {F : KPresheaf (Type w) X}
 
 omit [LocallyCompactSpace X] in
-/-- Every element of the value on `K` of a K-sheaf of types is the component on `K` of a section of
-its presheaf over an open neighbourhood of `K`. -/
+/-- Every element of the value on {lean}`K` of a K-sheaf of types is the component on {lean}`K` of a
+section of its presheaf over an open neighbourhood of {lean}`K`. -/
 private theorem surjective_toPresheafCounit_app (hF : F.IsKSheaf) (K : Compacts X) :
     Function.Surjective (F.toPresheafCounit.app (op K)) := by
   intro x
@@ -229,8 +240,8 @@ private theorem surjective_toPresheafCounit_app (hF : F.IsKSheaf) (K : Compacts 
   · exact map_opHomOfLE_comp_map_opHomOfLE_apply F _ h z
   · rw [kGerm_toPresheafCounit_app_apply, kRestrict_toPresheafMk, coconeOfCompacts_ι_app]
 
-/-- Two germs along `K` of sections of the presheaf of a K-sheaf of types with the same component on
-`K` are equal. -/
+/-- Two germs along {lean}`K` of sections of the presheaf of a K-sheaf of types with the same
+component on {lean}`K` are equal. -/
 private theorem injective_toPresheafCounit_app (hF : F.IsKSheaf) (K : Compacts X) :
     Function.Injective (F.toPresheafCounit.app (op K)) := by
   intro a b hab
@@ -271,8 +282,8 @@ private theorem injective_toPresheafCounit_app (hF : F.IsKSheaf) (K : Compacts X
     ← F.kRestrict_map_apply U (opHomOfLE (show N ≤ M.val from hN.trans hWM)) (hML.trans hLU),
     ← F.kRestrict_map_apply V (opHomOfLE (show N ≤ M.val from hN.trans hWM)) (hML.trans hLV), hst]
 
-/-- On a locally compact Hausdorff space, the counit `F.toPresheaf.toKPresheaf ⟶ F` of a K-sheaf of
-types is an isomorphism. -/
+/-- On a locally compact Hausdorff space, the counit {lean}`F.toPresheaf.toKPresheaf ⟶ F` of a
+K-sheaf of types is an isomorphism. -/
 theorem IsKSheaf.isIso_toPresheafCounit_types (hF : F.IsKSheaf) : IsIso F.toPresheafCounit := by
   rw [NatTrans.isIso_iff_isIso_app]
   rintro ⟨K⟩
@@ -301,7 +312,8 @@ private theorem injective_toKPresheafUnit_app (hP : P.IsSheaf) (U : Opens X) :
   · rw [hW x, Subsingleton.elim (iW' x) (iW x)]
 
 /-- On a locally compact space, every family of germs of a sheaf of types along the compact subsets
-of an open set `U`, compatible under restriction, is the family of germs of a section over `U`. -/
+of an open set {lean}`U`, compatible under restriction, is the family of germs of a section over
+{lean}`U`. -/
 private theorem surjective_toKPresheafUnit_app (hP : P.IsSheaf) (U : Opens X) :
     Function.Surjective (P.toKPresheafUnit.app (op U)) := by
   intro σ
@@ -352,8 +364,8 @@ private theorem surjective_toKPresheafUnit_app (hP : P.IsSheaf) (U : Opens X) :
       (hKU x),
     ← hs x, kGerm_toKPresheaf_map_apply]
 
-/-- On a locally compact Hausdorff space, the unit `P ⟶ P.toKPresheaf.toPresheaf` of a sheaf of
-types is an isomorphism. -/
+/-- On a locally compact Hausdorff space, the unit {lean}`P ⟶ P.toKPresheaf.toPresheaf` of a sheaf
+of types is an isomorphism. -/
 theorem IsSheaf.isIso_toKPresheafUnit_types (hP : P.IsSheaf) : IsIso P.toKPresheafUnit := by
   rw [NatTrans.isIso_iff_isIso_app]
   rintro ⟨U⟩
@@ -368,9 +380,9 @@ section ConcreteCategory
 
 variable [T2Space X] [LocallyCompactSpace X]
 
-/-- On a locally compact Hausdorff space, the counit `F.toPresheaf.toKPresheaf ⟶ F` of a K-sheaf is
-an isomorphism, for K-sheaves with values in a concrete category whose forgetful functor reflects
-isomorphisms and preserves limits and filtered colimits, such as modules over a ring. -/
+/-- On a locally compact Hausdorff space, the counit {lean}`F.toPresheaf.toKPresheaf ⟶ F` of a
+K-sheaf is an isomorphism, for K-sheaves with values in a concrete category whose forgetful functor
+reflects isomorphisms and preserves limits and filtered colimits, such as modules over a ring. -/
 theorem KPresheaf.IsKSheaf.isIso_toPresheafCounit
     {FC : C → C → Type*} {CC : C → Type w} [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)]
     [ConcreteCategory C FC] [(forget C).ReflectsIsomorphisms]
@@ -387,8 +399,8 @@ theorem KPresheaf.IsKSheaf.isIso_toPresheafCounit
     infer_instance
   exact isIso_of_reflects_iso _ (forget C)
 
-/-- On a locally compact Hausdorff space, the unit `P ⟶ P.toKPresheaf.toPresheaf` of a sheaf is an
-isomorphism, for sheaves with values in a concrete category whose forgetful functor reflects
+/-- On a locally compact Hausdorff space, the unit {lean}`P ⟶ P.toKPresheaf.toPresheaf` of a sheaf
+is an isomorphism, for sheaves with values in a concrete category whose forgetful functor reflects
 isomorphisms and preserves limits and filtered colimits, such as modules over a ring. -/
 theorem Presheaf.IsSheaf.isIso_toKPresheafUnit
     {FC : C → C → Type*} {CC : C → Type w} [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)]
@@ -411,12 +423,12 @@ theorem Presheaf.IsSheaf.isIso_toKPresheafUnit
   exact isIso_of_reflects_iso _ (forget C)
 
 variable (C X) in
-/-- **Sheaves are K-sheaves** (Pardon, Lemma A.1.8). On a locally compact Hausdorff space, taking
+/-- *Sheaves are K-sheaves* (Pardon, Lemma A.1.8). On a locally compact Hausdorff space, taking
 germs along compact sets is an equivalence from sheaves to K-sheaves, with inverse the presheaf of
 compatible families of values on compact sets. The values are in a concrete category whose
 forgetful functor reflects isomorphisms and preserves limits and filtered colimits, such as types or
-modules over a ring. The unit and counit are `Presheaf.toKPresheafUnit` and
-`KPresheaf.toPresheafCounit`. -/
+modules over a ring. The unit and counit are {name}`Presheaf.toKPresheafUnit` and
+{name}`KPresheaf.toPresheafCounit`. -/
 @[expose, simps! functor_obj_obj functor_map_hom inverse_obj_obj inverse_map_hom
   unitIso_hom_app_hom unitIso_inv_app_hom counitIso_hom_app_hom counitIso_inv_app_hom]
 noncomputable def sheafEquivKSheaf

@@ -9,33 +9,37 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Sequences
 
 import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential closedness under equivalences and sequential compactness
 
-For any bijection `e : X ≃ Y` into a topological space `Y`, sequential closedness of an image
-`e '' s` translates directly to closure of `s` under sequences whose images under `e` converge
-(`Equiv.isSeqClosed_image_iff`), without requiring a topology on `X`. In a Hausdorff space, every
-sequentially compact set is sequentially closed (`IsSeqCompact.isSeqClosed`).
+For any bijection $`e : X \simeq Y` into a topological space $`Y`, sequential closedness of an image
+$`e '' s` translates directly to closure of $`s` under sequences whose images under $`e` converge
+({forward}`Equiv.isSeqClosed_image_iff`), without requiring a topology on $`X`. In a Hausdorff
+space, every sequentially compact set is sequentially closed ({forward}`IsSeqCompact.isSeqClosed`).
 
 A sequence of maps with values in a compact subset of a first-countable space at every point of a
 countable set has a subsequence converging at every point of that set
-(`Set.Countable.exists_strictMono_forall_tendsto`), by Tychonoff's theorem for the countable
-product, which is first countable; this is the diagonal argument.
+({forward}`Set.Countable.exists_strictMono_forall_tendsto`), by Tychonoff's theorem for the
+countable product, which is first countable; this is the diagonal argument.
 
 A sequence bounded below in a first-countable linear order whose closed intervals are compact, such
-as `ℝ`, either tends to infinity or has a convergent subsequence
-(`TauCeti.tendsto_atTop_or_exists_tendsto_subseq`), and finitely many such sequences have a common
-subsequence along which each of them converges or tends to infinity
-(`TauCeti.exists_subseq_forall_tendsto_or_tendsto_atTop`).
+as $`\mathbb{R}`, either tends to infinity or has a convergent subsequence
+({forward}`TauCeti.tendsto_atTop_or_exists_tendsto_subseq`), and finitely many such sequences have a
+common subsequence along which each of them converges or tends to infinity
+({forward}`TauCeti.exists_subseq_forall_tendsto_or_tendsto_atTop`).
 -/
 
 public section
 
 open Filter Set Topology
 
-/-- Sequential closedness of `e '' s` under an equivalence `e : X ≃ Y` into a topological space
-`Y` is equivalent to closure of `s` under limits of sequences whose images under `e` converge. -/
+/-- Sequential closedness of $`e '' s` under an equivalence $`e : X \simeq Y` into a topological
+space {lean}`Y` is equivalent to closure of {lean}`s` under limits of sequences whose images under
+{lean}`e` converge. -/
 theorem Equiv.isSeqClosed_image_iff {X Y : Type*} [TopologicalSpace Y] (e : X ≃ Y) {s : Set X} :
     IsSeqClosed (e '' s) ↔
       ∀ ⦃u : ℕ → X⦄ ⦃v : X⦄, (∀ n, u n ∈ s) →
@@ -53,9 +57,9 @@ protected theorem IsSeqCompact.isSeqClosed {X : Type*} [TopologicalSpace X] [T2S
   obtain ⟨w, hw, σ, hσ, hlim'⟩ := hs hu
   exact tendsto_nhds_unique (hlim.comp hσ.tendsto_atTop) hlim' ▸ hw
 
-/-- **Diagonal extraction.** If the maps `g n : α → X` take values in a compact set `K` of a
-first-countable space at every point of a countable set `S`, then a subsequence of `g n`
-converges at every point of `S`, to a limit in `K`. -/
+/-- *Diagonal extraction.* If the maps $`g n : \alpha \to X` take values in a compact set {lean}`K`
+of a first-countable space at every point of a countable set {lean}`S`, then a subsequence of
+$`g(n)` converges at every point of {lean}`S`, to a limit in {lean}`K`. -/
 theorem Set.Countable.exists_strictMono_forall_tendsto {α X : Type*} [TopologicalSpace X]
     [FirstCountableTopology X] {S : Set α} (hS : S.Countable) {K : Set X} (hK : IsCompact K)
     {g : ℕ → α → X} (hg : ∀ n, ∀ x ∈ S, g n x ∈ K) :
@@ -68,7 +72,7 @@ theorem Set.Countable.exists_strictMono_forall_tendsto {α X : Type*} [Topologic
 namespace TauCeti
 
 /-- A sequence bounded below in a first-countable linear order whose closed intervals are compact,
-such as `ℝ`, either tends to infinity or has a convergent subsequence. -/
+such as $`\mathbb{R}`, either tends to infinity or has a convergent subsequence. -/
 theorem tendsto_atTop_or_exists_tendsto_subseq {α : Type*} [LinearOrder α] [TopologicalSpace α]
     [CompactIccSpace α] [FirstCountableTopology α] {x : ℕ → α} (hx : BddBelow (range x)) :
     Tendsto x atTop atTop ∨ ∃ a, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (x ∘ φ) atTop (𝓝 a) := by
@@ -82,8 +86,8 @@ theorem tendsto_atTop_or_exists_tendsto_subseq {α : Type*} [LinearOrder α] [To
   exact ⟨a, φ, hφ, ha⟩
 
 /-- Finitely many sequences, each bounded below in a first-countable linear order whose closed
-intervals are compact, such as `ℝ`, have a common subsequence along which each of them converges or
-tends to infinity. -/
+intervals are compact, such as $`\mathbb{R}`, have a common subsequence along which each of them
+converges or tends to infinity. -/
 theorem exists_subseq_forall_tendsto_or_tendsto_atTop {ι α : Type*} [Finite ι] [LinearOrder α]
     [TopologicalSpace α] [CompactIccSpace α] [FirstCountableTopology α] {x : ι → ℕ → α}
     (hx : ∀ i, BddBelow (range (x i))) :

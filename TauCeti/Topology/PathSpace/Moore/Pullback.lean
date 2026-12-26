@@ -10,35 +10,40 @@ public import TauCeti.Topology.PathSpace.Moore.From
 public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 public import Mathlib.Analysis.Convex.PathConnected
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant trivialization of a pulled-back Moore path fibration
 
-`MoorePathPullback f b` is the pullback along `f : D → X` of the endpoint map on
-Moore paths starting at `b`. A continuous family of paths `τ d` from `b` to `f d`
-gives an explicit fibre homotopy equivalence with `D × Ω_b X`. The forward map
-appends `τ d` to a loop; the inverse appends its reversal. Both maps and both
-inverse homotopies commute strictly with left concatenation by loops at `b`.
-All topologies are the raw compact-open Moore topologies, with duration retained.
+{forward}`TauCeti.MoorePathPullback` of $`f` and $`b` is the pullback along $`f : D \to X` of the
+endpoint map on Moore paths starting at $`b`. A continuous family of paths $`\tau d` from $`b` to
+$`f(d)` gives an explicit fibre homotopy equivalence with $`D \times \Omega_b X`. The forward map
+appends $`\tau d` to a loop; the inverse appends its reversal. Both maps and both inverse homotopies
+commute strictly with left concatenation by loops at $`b`. All topologies are the raw compact-open
+Moore topologies, with duration retained.
 
-For a map on a star-convex set, `radialPaths` supplies this family by following
-a chosen path to the centre and then the image of a radial segment. In particular
-this applies to characteristic disks. The equivariant comparison is the local
-path-fibration input for constructing a cellular free resolution over loop chains.
-It is a homotopy trivialization, not a homeomorphism or a strict inverse assertion.
+For a map on a star-convex set,
+{forward (full := TauCeti.MoorePathPullback.radialPaths)}`radialPaths` supplies this family by
+following a chosen path to the centre and then the image of a radial segment. In particular this
+applies to characteristic disks. The equivariant comparison is the local path-fibration input for
+constructing a cellular free resolution over loop chains. It is a homotopy trivialization, not a
+homeomorphism or a strict inverse assertion.
 
-A map `g : D' → D` of parameter spaces induces a loop-equivariant map `paramMap g` from the
-pullback along `f ∘ g` to the pullback along `f`, an open embedding when `g` is one. For a
-disjoint union of disks, it includes the pullback over a single disk into the pullback over all
-of them.
+A map $`g : D' \to D` of parameter spaces induces a loop-equivariant map
+{forward}`TauCeti.MoorePathPullback.paramMap` applied to $`g` from the pullback along $`f \circ g`
+to the pullback along $`f`, an open embedding when $`g` is one. For a disjoint union of disks, it
+includes the pullback over a single disk into the pullback over all of them.
 
-The construction uses the retracing loops of `MoorePathBetween.retrace`,
-with endpoints varying continuously with the parameter.
+The construction uses the retracing loops of
+{name (full := TauCeti.MoorePathBetween.retrace)}`MoorePathBetween.retrace`, with endpoints varying
+continuously with the parameter.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter III.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter III.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential
   graded coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1.
 -/
@@ -50,7 +55,7 @@ open unitInterval ContinuousMap
 
 namespace TauCeti
 
-/-- The pullback of the endpoint map on Moore paths starting at `b` along `f`. -/
+/-- The pullback of the endpoint map on Moore paths starting at {lean}`b` along {lean}`f`. -/
 abbrev MoorePathPullback {D X : Type*} [TopologicalSpace D] [TopologicalSpace X]
     (f : C(D, X)) (b : X) :=
   {z : D × MoorePathFrom X b // z.2.toMoorePath.target = f z.1}
@@ -63,7 +68,7 @@ variable {D X : Type*} [TopologicalSpace D] [TopologicalSpace X]
 /-- The parameter in the base of the pullback. -/
 def point (x : MoorePathPullback f b) : D := x.val.1
 
-/-- The path from `b` to the image of the parameter. -/
+/-- The path from {lean}`b` to the image of the parameter. -/
 def path (x : MoorePathPullback f b) : MoorePath X := x.val.2.toMoorePath
 
 /-- Projection to the based path space underlying the pullback. -/
@@ -103,7 +108,7 @@ theorem continuous_point : Continuous (point : MoorePathPullback f b → D) :=
 theorem continuous_path : Continuous (path : MoorePathPullback f b → MoorePath X) :=
   MoorePathFrom.continuous_toMoorePath.comp toMoorePathFrom.continuous
 
-/-- The end point of the underlying path from `b` is the image of the parameter. -/
+/-- The end point of the underlying path from {lean}`b` is the image of the parameter. -/
 @[simp]
 theorem endpoint_toMoorePathFrom (x : MoorePathPullback f b) :
     MoorePathFrom.endpoint X b (toMoorePathFrom x) = f x.point := by
@@ -186,9 +191,9 @@ section ParamMap
 
 variable {D' : Type*} [TopologicalSpace D'] (g : C(D', D))
 
-/-- The map of pulled-back path spaces induced by a map `g : D' → D` of parameter spaces: a path
-from `b` to `f (g d')` lies over `d'` in the pullback along `f ∘ g`, and over `g d'` in the
-pullback along `f`. -/
+/-- The map of pulled-back path spaces induced by a map $`g : D' \to D` of parameter spaces: a path
+from {lean}`b` to $`f(g(d'))` lies over $`d'` in the pullback along $`f \circ g`, and over $`g(d')`
+in the pullback along {lean}`f`. -/
 def paramMap : C(MoorePathPullback (f.comp g) b, MoorePathPullback f b) :=
   ⟨fun x ↦ ⟨(g x.point, x.val.2), x.property⟩,
     ((g.continuous.comp continuous_point).prodMk toMoorePathFrom.continuous).subtype_mk _⟩
@@ -210,7 +215,7 @@ theorem toMoorePathFrom_paramMap (x : MoorePathPullback (f.comp g) b) :
 theorem paramMap_leftAct (ω : MooreLoopSpace X b) (x : MoorePathPullback (f.comp g) b) :
     paramMap g (leftAct ω x) = leftAct ω (paramMap g x) := (rfl)
 
-/-- The paths over the image of `g` are exactly the image of the map induced by `g`. -/
+/-- The paths over the image of {lean}`g` are exactly the image of the map induced by {lean}`g`. -/
 theorem range_paramMap : Set.range (paramMap (b := b) (f := f) g) = point ⁻¹' Set.range g := by
   refine Set.Subset.antisymm ?_ fun x ⟨d', hd'⟩ ↦
     ⟨⟨(d', x.val.2), x.property.trans (congrArg f hd'.symm)⟩, ?_⟩
@@ -265,7 +270,8 @@ theorem trivializationInverse_smul (ω : MooreLoopSpace X b) (x : MoorePathPullb
     path_leftAct, MooreLoopSpace.toMoorePath_mul]
   exact MoorePath.trans_assoc ..
 
-/-- The inverse homotopy on the trivial product grows the retracing suffix `τ d ⋆ (τ d)⁻¹`. -/
+/-- The inverse homotopy on the trivial product grows the retracing suffix
+$`\tau(d) \star (\tau(d))^{-1}`. -/
 def trivializationLeftHomotopy :
     HomotopyWith (.id (D × MooreLoopSpace X b))
       ((trivializationInverse τ h₀ h₁).comp (trivializationMap τ h₀ h₁))
@@ -297,7 +303,7 @@ theorem trivializationLeftHomotopy_apply (s : I) (d : D) (ω : MooreLoopSpace X 
       (d, ω * MoorePathBetween.retrace ⟨τ d, h₀ d, h₁ d⟩
         (toNNReal s * (τ d).length)) := (rfl)
 
-/-- The inverse homotopy on the pullback grows the suffix `(τ d)⁻¹ ⋆ τ d`. -/
+/-- The inverse homotopy on the pullback grows the suffix $`(\tau(d))^{-1} \star \tau(d)`. -/
 def trivializationRightHomotopy :
     HomotopyWith (.id (MoorePathPullback f b))
       ((trivializationMap τ h₀ h₁).comp (trivializationInverse τ h₀ h₁))
@@ -350,11 +356,12 @@ theorem trivializationRightHomotopy_smul (s : I) (ω : MooreLoopSpace X b)
   simp only [path_trivializationRightHomotopy, smul_eq_leftAct, point_leftAct, path_leftAct]
   exact MoorePath.trans_assoc ..
 
-/-- A continuous choice of paths gives a fibre homotopy trivialization of the pulled-back
-based path fibration, assembled from `trivializationMap`, `trivializationInverse`,
-`trivializationLeftHomotopy` and `trivializationRightHomotopy`. Their equivariance is proved in
-`trivializationMap_mul`, `trivializationInverse_smul`, `trivializationLeftHomotopy_mul` and
-`trivializationRightHomotopy_smul`; the returned structure records only existence of homotopies. -/
+/-- A continuous choice of paths gives a fibre homotopy trivialization of the pulled-back based path
+fibration, assembled from {name}`trivializationMap`, {name}`trivializationInverse`,
+{name}`trivializationLeftHomotopy` and {name}`trivializationRightHomotopy`. Their equivariance is
+proved in {name}`trivializationMap_mul`, {name}`trivializationInverse_smul`,
+{name}`trivializationLeftHomotopy_mul` and {name}`trivializationRightHomotopy_smul`; the returned
+structure records only existence of homotopies. -/
 def fiberHomotopyEquiv :
     FiberHomotopyEquiv (ContinuousMap.fst : C(D × MooreLoopSpace X b, D)) (proj f b) where
   toFun := trivializationMap τ h₀ h₁
@@ -413,11 +420,11 @@ theorem radialPaths_apply_length_add (v : S) (t : I) :
         hS.segment_subset v.property (lineMap_mem_segment ℝ c v.val t.property)⟩ := by
   simp [radialPaths, MoorePath.trans_apply_length_add, MoorePath.ofUnitPath_apply]
 
-/-- The fibre homotopy trivialization `fiberHomotopyEquiv` applied to `radialPaths`.
+/-- The fibre homotopy trivialization {name}`fiberHomotopyEquiv` applied to {name}`radialPaths`.
 In particular this constructs the comparison over every characteristic disk. Equivariance of
-the underlying maps and homotopies is given by `trivializationMap_mul`,
-`trivializationInverse_smul`, `trivializationLeftHomotopy_mul` and
-`trivializationRightHomotopy_smul`, rather than stored in the returned structure. -/
+the underlying maps and homotopies is given by {name}`trivializationMap_mul`,
+{name}`trivializationInverse_smul`, {name}`trivializationLeftHomotopy_mul` and
+{name}`trivializationRightHomotopy_smul`, rather than stored in the returned structure. -/
 def radialFiberHomotopyEquiv :
     FiberHomotopyEquiv (ContinuousMap.fst : C(S × MooreLoopSpace X b, S)) (proj χ b) :=
   fiberHomotopyEquiv (radialPaths hS hc χ γ) (source_radialPaths hS hc χ γ)

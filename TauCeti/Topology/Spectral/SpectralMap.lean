@@ -10,54 +10,58 @@ public import Mathlib.Topology.Constructible
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Spectral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A basis criterion for spectral maps, and transport of spectrality along an embedding
 
 Utilities for spectral spaces and maps. A continuous map is spectral as soon as the preimage
-of every member of some topological **basis** of the target is compact; and a set contained in the
+of every member of some topological *basis* of the target is compact; and a set contained in the
 range of an embedding is spectral exactly when its preimage is.
 
 The basis criterion first. Spectrality asks for compact preimages of all compact open sets; the
-reduction to a basis is the observation that a compact open set is a *finite* union of basis
+reduction to a basis is the observation that a compact open set is a _finite_ union of basis
 elements — cover it by the basis members it contains and extract a finite subcover — and a finite
 union of compact preimages is compact.
 
-Nothing is assumed of the basis members themselves, not even compactness: only their preimages
-enter the argument. In the intended applications the basis members are the distinguished
-quasi-compact opens of a spectral space (Wedhorn's family `R` for `Spv (A, I)`), whose preimages
+Nothing is assumed of the basis members themselves, not even compactness: only their preimages enter
+the argument. In the intended applications the basis members are the distinguished quasi-compact
+opens of a spectral space (Wedhorn's family $`R` for $`\operatorname{Spv}(A, I)`), whose preimages
 are computed by hand.
 
-Mathlib's `IsSpectralMap` API provides constructors from identities, compositions and embeddings,
-but no criterion that tests spectrality on a basis; this supplies the missing entry point.
+Mathlib's {name}`IsSpectralMap` API provides constructors from identities, compositions and
+embeddings, but no criterion that tests spectrality on a basis; this supplies the missing entry
+point.
 
 ## Main results
 
-* `TauCeti.isSpectralMap_of_isTopologicalBasis` : a continuous map whose preimages of basis
+* {forward}`TauCeti.isSpectralMap_of_isTopologicalBasis` : a continuous map whose preimages of basis
   members are compact is a spectral map.
-* `Set.MapsTo.isSpectralMap_restrict_iff`: spectrality of a restriction expressed in terms of
-  subsets of the ambient spaces.
-* `IsSpectralMap.isSpectralMap_restrict_range`: a map that is spectral after conjugation by two
-  embeddings restricts to a spectral map between their ranges.
-* `TauCeti.isSpectralMap_eval`: a coordinate projection is spectral when every other factor
+* {forward}`Set.MapsTo.isSpectralMap_restrict_iff`: spectrality of a restriction expressed in terms
+  of subsets of the ambient spaces.
+* {forward}`IsSpectralMap.isSpectralMap_restrict_range`: a map that is spectral after conjugation by
+  two embeddings restricts to a spectral map between their ranges.
+* {forward}`TauCeti.isSpectralMap_eval`: a coordinate projection is spectral when every other factor
   is quasi-compact.
-* `TauCeti.isSpectralMap_prodMk_right`, `TauCeti.isSpectralMap_prodMk_left`: pairing with a fixed
-  point gives a spectral map into a product.
-* `Topology.IsEmbedding.spectralSpace_preimage_iff` : a subset of the range of an embedding is
-  spectral if and only if its preimage is — the transport step of any "prove it on a subspace"
+* {forward}`TauCeti.isSpectralMap_prodMk_right`, {forward}`TauCeti.isSpectralMap_prodMk_left`:
+  pairing with a fixed point gives a spectral map into a product.
+* {forward}`Topology.IsEmbedding.spectralSpace_preimage_iff` : a subset of the range of an embedding
+  is spectral if and only if its preimage is — the transport step of any "prove it on a subspace"
   argument.
-* `IsOpen.exists_spectralSpace_subset_inter`: compact spectral open neighbourhoods inside a
+* {forward}`IsOpen.exists_spectralSpace_subset_inter`: compact spectral open neighbourhoods inside a
   spectral open subset.
-* `TauCeti.spectralSpace_prop`: the Sierpiński space `Prop` is spectral.
-* `Topology.IsOpenEmbedding.isSpectralMap` : an open embedding from a compact space into a
+* {forward}`TauCeti.spectralSpace_prop`: the Sierpiński space {lean}`Prop` is spectral.
+* {forward}`Topology.IsOpenEmbedding.isSpectralMap` : an open embedding from a compact space into a
   quasiseparated space is spectral.
-* `TauCeti.spectralSpace_univ` : the full subspace of a spectral space is spectral.
-* `IsSpectralMap.isConstructible_preimage` : constructible sets pull back along spectral maps
-  from quasiseparated spaces to compact spaces.
+* {forward}`TauCeti.spectralSpace_univ` : the full subspace of a spectral space is spectral.
+* {forward}`IsSpectralMap.isConstructible_preimage` : constructible sets pull back along spectral
+  maps from quasiseparated spaces to compact spaces.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1 — Lemma 7.5(2) is the intended consumer of the
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1 — Lemma 7.5(2) is the intended consumer of the
   basis criterion, and Corollary 7.12 and Theorem 7.35 of the transport lemma.
 -/
 
@@ -78,7 +82,7 @@ theorem _root_.IsSpectralMap.isConstructible_preimage [QuasiSeparatedSpace X] [C
     (hf.isCompact_preimage_of_isOpen hUo hUc.isCompact).isRetrocompact
       (hUo.preimage hf.continuous)
 
-/-- **A basis criterion for spectral maps.** A continuous map is spectral as soon as the preimage
+/-- *A basis criterion for spectral maps.* A continuous map is spectral as soon as the preimage
 of every member of a topological basis of the target is compact: a compact open set is a finite
 union of basis members, and a finite union of compact preimages is compact.
 
@@ -100,7 +104,8 @@ theorem isSpectralMap_of_isTopologicalBasis {f : X → Y} {B : Set (Set Y)}
   exact t.isCompact_biUnion fun b _ ↦ hpre b (hSB b.property)
 
 /-- Spectrality of the restriction of a map between subspaces is tested on compact open subsets of
-the ambient target: every compact open subset of `V` must pull back to a compact subset of `U`. -/
+the ambient target: every compact open subset of {lean}`V` must pull back to a compact subset of
+{lean}`U`. -/
 theorem _root_.Set.MapsTo.isSpectralMap_restrict_iff {f : X → Y} {U : Set X} {V : Set Y}
     (hUV : MapsTo f U V) (hf : ContinuousOn f U) (hV : IsOpen V) :
     IsSpectralMap (hUV.restrict f U V) ↔
@@ -120,10 +125,10 @@ theorem _root_.Set.MapsTo.isSpectralMap_restrict_iff {f : X → Y} {U : Set X} {
     exact h _ (Subtype.coe_image_subset V s) (hV.isOpenMap_subtypeVal s hso)
       (hsc.image continuous_subtypeVal)
 
-/-- **Spectral restriction along a commuting square of embeddings.** If `f ∘ i = j ∘ g` for
-embeddings `i : P → X` and `j : Q → Y` and a spectral map `g : P → Q`, then the restriction of `f`
-from the range of `i` to the range of `j` is spectral: it is `g` conjugated by the homeomorphisms
-of `P` and `Q` onto these ranges. -/
+/-- *Spectral restriction along a commuting square of embeddings.* If $`f \circ i = j \circ g` for
+embeddings $`i : P \to X` and $`j : Q \to Y` and a spectral map $`g : P \to Q`, then the restriction
+of {lean}`f` from the range of {lean}`i` to the range of {lean}`j` is spectral: it is {lean}`g`
+conjugated by the homeomorphisms of {lean}`P` and {lean}`Q` onto these ranges. -/
 theorem _root_.IsSpectralMap.isSpectralMap_restrict_range {P Q : Type*} [TopologicalSpace P]
     [TopologicalSpace Q] {f : X → Y} {i : P → X} {j : Q → Y} {g : P → Q} (hg : IsSpectralMap g)
     (hi : IsEmbedding i) (hj : IsEmbedding j) (h : f ∘ i = j ∘ g)
@@ -138,9 +143,9 @@ theorem _root_.IsSpectralMap.isSpectralMap_restrict_range {P Q : Type*} [Topolog
   exact hj.toHomeomorph.isProperMap.isSpectralMap.comp
     (hg.comp hi.toHomeomorph.symm.isProperMap.isSpectralMap)
 
-/-- Evaluation at a coordinate `i` is a spectral map as soon as every *other* factor is
-quasi-compact: the preimage of a quasi-compact open is a box with that set in the `i`-th slot and
-the whole space elsewhere, so only those other slots need a compactness hypothesis. -/
+/-- Evaluation at a coordinate {lean}`i` is a spectral map as soon as every _other_ factor is
+quasi-compact: the preimage of a quasi-compact open is a box with that set in the {lean}`i`-th slot
+and the whole space elsewhere, so only those other slots need a compactness hypothesis. -/
 theorem isSpectralMap_eval {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)] (i : ι)
     (hZ : ∀ j, j ≠ i → IsCompact (univ : Set (Z j))) :
     IsSpectralMap (fun f : ∀ i, Z i ↦ f i) where
@@ -154,7 +159,7 @@ theorem isSpectralMap_eval {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSp
     · rw [Function.update_of_ne hj]
       exact hZ j hj
 
-/-- Pairing on the left with a fixed point `x : X` gives a spectral map `Y → X × Y`. -/
+/-- Pairing on the left with a fixed point $`x : X` gives a spectral map $`Y \to X \times Y`. -/
 theorem isSpectralMap_prodMk_right (x : X) :
     IsSpectralMap (fun y : Y ↦ (x, y)) where
   toContinuous := .prodMk_right x
@@ -169,17 +174,17 @@ theorem isSpectralMap_prodMk_right (x : X) :
     rw [heq]
     exact (hUc.inter_right (isClosed_closure.prod isClosed_univ)).image continuous_snd
 
-/-- Pairing on the right with a fixed point `y : Y` gives a spectral map `X → X × Y`. -/
+/-- Pairing on the right with a fixed point $`y : Y` gives a spectral map $`X \to X \times Y`. -/
 theorem isSpectralMap_prodMk_left (y : Y) :
     IsSpectralMap (fun x : X ↦ (x, y)) :=
   (Homeomorph.prodComm Y X).isProperMap.isSpectralMap.comp (isSpectralMap_prodMk_right y)
 
-/-- **Spectrality transports along an embedding.** A subset of the target contained in the range
+/-- *Spectrality transports along an embedding.* A subset of the target contained in the range
 of an embedding is spectral if and only if its preimage is: the embedding restricts to a
 homeomorphism between the two.
 
 This is the shape every "prove it on a subspace and carry it back" spectrality argument takes.
-It is worth stating separately because the *reason* one works on the subspace is usually that the
+It is worth stating separately because the _reason_ one works on the subspace is usually that the
 inclusion is not a spectral map, which makes the general preservation theorems unavailable along
 it; this lemma supplies the homeomorphism route instead. -/
 theorem _root_.Topology.IsEmbedding.spectralSpace_preimage_iff {f : X → Y} (hf : IsEmbedding f)
@@ -193,8 +198,8 @@ theorem _root_.Topology.IsEmbedding.spectralSpace_preimage_iff {f : X → Y} (hf
   · have : CompactSpace (f ⁻¹' S) := e.symm.compactSpace
     exact e.isOpenEmbedding.spectralSpace
 
-/-- Inside a spectral open subset `V`, every point of an open set `O` has a compact spectral open
-neighbourhood contained in `V ∩ O`. -/
+/-- Inside a spectral open subset {lean}`V`, every point of an open set {lean}`O` has a compact
+spectral open neighbourhood contained in $`V \cap O`. -/
 theorem _root_.IsOpen.exists_spectralSpace_subset_inter {V O : Set X} (hVo : IsOpen V)
     (hVs : SpectralSpace V) (hOo : IsOpen O) {x : X} (hxV : x ∈ V) (hxO : x ∈ O) :
     ∃ W ⊆ V ∩ O, IsOpen W ∧ x ∈ W ∧ IsCompact W ∧ SpectralSpace W := by
@@ -211,7 +216,7 @@ theorem _root_.IsOpen.exists_spectralSpace_subset_inter {V O : Set X} (hVo : IsO
     have : CompactSpace W' := isCompact_iff_compactSpace.mp hW'c
     exact hW'o.isOpenEmbedding_subtypeVal.spectralSpace
 
-/-- The Sierpiński space `Prop` is spectral. -/
+/-- The Sierpiński space {lean}`Prop` is spectral. -/
 theorem spectralSpace_prop : SpectralSpace Prop := by
   have hF {p : Prop} (hp : p ∉ ({True} : Set Prop)) : p = False :=
     eq_false fun h ↦ hp (eq_true h)

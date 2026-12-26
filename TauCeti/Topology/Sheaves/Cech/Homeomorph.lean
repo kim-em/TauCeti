@@ -15,14 +15,18 @@ public import TauCeti.Topology.Sheaves.Cech.Colimit
 public import TauCeti.Topology.Sheaves.Cech.Functoriality
 public import TauCeti.Topology.Sheaves.Cech.LongExactSequence
 public import TauCeti.Topology.Sheaves.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology under a homeomorphism
 
 Homeomorphisms transport point-neighborhood covers and Čech cohomology across base universes.
-`cechComplexIso` gives tuple-complex hom and inverse component laws and is compatible with
-augmentation and actual refinements. `cechCohomologyIso` preserves cover-colimit cohomology,
-cover insertion, degree-zero global sections and connecting maps, and its inverse is
+{forward (full := Homeomorph.cechComplexIso)}`cechComplexIso` gives tuple-complex hom and inverse
+component laws and is compatible with augmentation and actual refinements.
+{forward (full := Homeomorph.cechCohomologyIso)}`cechCohomologyIso` preserves cover-colimit
+cohomology, cover insertion, degree-zero global sections and connecting maps, and its inverse is
 continuous-map pullback in the same base universe. Both satisfy refl/trans laws.
 -/
 
@@ -120,7 +124,7 @@ private lemma cechComplexIso_hom_app_f_commSq (n : ℕ) (a : Fin (n + 1) → Y) 
     simp only [cechTupleComparison, piComparison, op_comp, Functor.map_comp]
   exact ⟨hr.trans (Category.assoc _ _ _).symm⟩
 
-/-- The tuple-reading square holds for any original tuple equal to `h.symm ∘ a`, with
+/-- The tuple-reading square holds for any original tuple equal to {lean}`h.symm ∘ a`, with
 transport along that equality appended to the product restriction. -/
 theorem cechComplexIso_hom_app_f_commSq_of_eq (n : ℕ) (a : Fin (n + 1) → Y)
     (b : Fin (n + 1) → X) (q : b = h.symm.toEquiv ∘ a) :
@@ -780,7 +784,7 @@ variable {A : Type a₁} [Category.{b₁} A] [Preadditive A]
   [HasProducts.{u₁} A] [HasProducts.{u₂} A] [HasProducts.{u₃} A]
 
 omit [HasProducts.{u₂} A] [HasProducts.{u₃} A] in
-/-- The component at `P` of identity transport, followed by the cover equality and the unit
+/-- The component at {lean}`P` of identity transport, followed by the cover equality and the unit
 identification of the precomposed presheaf, is the identity. -/
 private lemma cechComplexIso_refl_hom_app_comp (U : PointOpenCover X)
     (P : (Opens X)ᵒᵖ ⥤ A) :

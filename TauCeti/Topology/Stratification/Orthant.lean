@@ -9,36 +9,43 @@ public import TauCeti.Topology.Stratification.CellLike
 import Mathlib.Topology.Homeomorph.Lemmas
 import TauCeti.Algebra.Notation.Support
 import TauCeti.Geometry.Manifold.Boundary.Collar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The corner stratification of the orthant
 
-The orthant `ℝ≥0^ι = ι → ℝ≥0`, for a finite type `ι`, is the local model of a corner: near a
-configuration broken `k` times, a compactified moduli space of Floer trajectories or of
-pseudoholomorphic curves looks like a neighbourhood of `0` in `ℝ≥0^k` times a manifold, each
-coordinate of `ℝ≥0^k` being a gluing parameter that vanishes on the corresponding broken stratum.
-Its faces are indexed by the subsets `s ⊆ ι`: the face of `s` is the set of points whose
-coordinates vanish off `s`, a copy of `ℝ≥0^s`, and a point lies in the relative interior of the
-face of its set of positive coordinates. This file shows that this face stratification is
-cell-like (Pardon, Example 6.1.4).
+The orthant $`\mathbb{R}\ge0^{\iota} = \iota \to \mathbb{R}\ge0`, for a finite type $`\iota`, is the
+local model of a corner: near a configuration broken $`k` times, a compactified moduli space of
+Floer trajectories or of pseudoholomorphic curves looks like a neighbourhood of $`0` in
+$`\mathbb{R}\ge0^k` times a manifold, each coordinate of $`\mathbb{R}\ge0^k` being a gluing
+parameter that vanishes on the corresponding broken stratum. Its faces are indexed by the subsets
+$`s \subseteq \iota`: the face of $`s` is the set of points whose coordinates vanish off $`s`, a
+copy of $`\mathbb{R}\ge0^s`, and a point lies in the relative interior of the face of its set of
+positive coordinates. This file shows that this face stratification is cell-like (Pardon, Example
+6.1.4).
 
-* **The half-line.** `ℝ≥0` is a topological manifold of dimension `1` with boundary `{0}`
-  (`TauCeti.isManifoldBoundaryPair_univ_nnreal`), read as the half-space `EuclideanHalfSpace 1`
-  (`TauCeti.euclideanHalfSpaceOneHomeomorphNNReal`).
-* **The orthant.** `ℝ≥0^ι` is a topological manifold of dimension `#ι` whose boundary is the set of
-  points with a vanishing coordinate (`TauCeti.isManifoldBoundaryPair_univ_pi_nnreal`). For
-  `ι = Fin (m + 1)` this is the product of the half-line with `ℝ≥0^m`, splitting off the first
-  coordinate, and products of manifolds with boundary are manifolds with boundary, their corners
-  being smoothed into half-spaces (`TauCeti.IsManifoldBoundaryPair.prod`).
-* **The stratification.** The stratum of a point `x` is its support `Function.support x`, the set
-  `{i | 0 < x i}` of its positive coordinates, ordered by inclusion. The closed stratum of `s` is
-  the face `{x | x i = 0 for i ∉ s}` (`Function.preimage_support_Iic`), and the support of `x` lies
-  strictly in `s` exactly when `x` lies on the face of `s` with a vanishing coordinate in `s`
-  (`Function.preimage_support_Iio`).
-* **Cell-likeness.** For finite `ι` the stratification is cell-like for the dimension `s ↦ #s`
-  (`TauCeti.isCellLike_support_pi_nnreal`): splitting the coordinates into those in `s` and the
-  others identifies the face of `s` with `ℝ≥0^s × {0}`, and its points with a vanishing coordinate
-  in `s` with the boundary of `ℝ≥0^s` times `{0}`.
+* *The half-line.* $`\mathbb{R}\ge0` is a topological manifold of dimension $`1` with boundary
+  $`\{0\}` ({forward}`TauCeti.isManifoldBoundaryPair_univ_nnreal`), read as the half-space
+  {lean}`EuclideanHalfSpace 1` ({name}`TauCeti.euclideanHalfSpaceOneHomeomorphNNReal`).
+* *The orthant.* $`\mathbb{R}\ge0^{\iota}` is a topological manifold of dimension $`\#\iota` whose
+  boundary is the set of points with a vanishing coordinate
+  ({forward}`TauCeti.isManifoldBoundaryPair_univ_pi_nnreal`). For {forward_lean}`ι = Fin (m + 1)`
+  this is the product of the half-line with $`\mathbb{R}\ge0^m`, splitting off the first coordinate,
+  and products of manifolds with boundary are manifolds with boundary, their corners being smoothed
+  into half-spaces ({name}`TauCeti.IsManifoldBoundaryPair.prod`).
+* *The stratification.* The stratum of a point $`x` is its support {name}`Function.support` of $`x`,
+  the set $`\{i \mid 0 < x_i\}` of its positive coordinates, ordered by inclusion. The closed
+  stratum of $`s` is the face $`\{x \mid x_i = 0 \text{ for } i \notin s\}`
+  ({name}`Function.preimage_support_Iic`), and the support of $`x` lies strictly in $`s` exactly
+  when $`x` lies on the face of $`s` with a vanishing coordinate in $`s`
+  ({name}`Function.preimage_support_Iio`).
+* *Cell-likeness.* For finite $`\iota` the stratification is cell-like for the dimension
+  $`s \mapsto \#s` ({forward}`TauCeti.isCellLike_support_pi_nnreal`): splitting the coordinates into
+  those in $`s` and the others identifies the face of $`s` with $`\mathbb{R}\ge0^s \times \{0\}`,
+  and its points with a vanishing coordinate in $`s` with the boundary of $`\mathbb{R}\ge0^s` times
+  $`\{0\}`.
 
 ## References
 
@@ -56,10 +63,10 @@ namespace TauCeti
 
 /-! ### The orthant as a manifold with boundary -/
 
-/-- **The half-line is a manifold with boundary.** `ℝ≥0` is a topological manifold of dimension `1`
-with boundary the point `0`: it is the half-space `EuclideanHalfSpace 1`, through its only
-coordinate (`TauCeti.euclideanHalfSpaceOneHomeomorphNNReal`), which carries `0` to the boundary
-hyperplane. -/
+/-- *The half-line is a manifold with boundary.* $`\mathbb{R}\ge0` is a topological manifold of
+dimension $`1` with boundary the point $`0`: it is the half-space {lean}`EuclideanHalfSpace 1`,
+through its only coordinate ({name}`TauCeti.euclideanHalfSpaceOneHomeomorphNNReal`), which carries
+$`0` to the boundary hyperplane. -/
 theorem isManifoldBoundaryPair_univ_nnreal :
     IsManifoldBoundaryPair (univ : Set ℝ≥0) {0} 1 := by
   -- `ℝ≥0` is the one-dimensional half-space, through its only coordinate.
@@ -68,9 +75,9 @@ theorem isManifoldBoundaryPair_univ_nnreal :
       euclideanHalfSpaceOneHomeomorphNNReal.symm.toOpenPartialHomeomorph, by simp,
     fun z _ ↦ by simp⟩⟩
 
-/-- **The orthant is a manifold with boundary.** For a finite type `κ`, the orthant `κ → ℝ≥0` is a
-topological manifold of dimension `#κ` whose boundary is the set of points with a vanishing
-coordinate. -/
+/-- *The orthant is a manifold with boundary.* For a finite type {lean}`κ`, the orthant
+$`\kappa \to \mathbb{R}\ge0` is a topological manifold of dimension $`\#\kappa` whose boundary is
+the set of points with a vanishing coordinate. -/
 theorem isManifoldBoundaryPair_univ_pi_nnreal (κ : Type*) [Finite κ] :
     IsManifoldBoundaryPair (univ : Set (κ → ℝ≥0)) {x | ∃ i, x i = 0} (Nat.card κ) := by
   -- First `κ = Fin m`, by induction on `m`.
@@ -104,10 +111,11 @@ theorem isManifoldBoundaryPair_univ_pi_nnreal (κ : Type*) [Finite κ] :
 
 variable {ι : Type*}
 
-/-- **The face stratification of the orthant is cell-like** (Pardon, Example 6.1.4). For a finite
-type `ι`, the stratification of the orthant `ι → ℝ≥0` by its sets of positive coordinates, ordered
-by inclusion, is cell-like for the dimension `s ↦ #s`: the face of `s` is a topological manifold of
-dimension `#s` whose boundary is the union of the faces of the proper subsets of `s`. -/
+/-- *The face stratification of the orthant is cell-like* (Pardon, Example 6.1.4). For a finite type
+{lean}`ι`, the stratification of the orthant $`\iota \to \mathbb{R}\ge0` by its sets of positive
+coordinates, ordered by inclusion, is cell-like for the dimension $`s \mapsto \#s`: the face of $`s`
+is a topological manifold of dimension $`\#s` whose boundary is the union of the faces of the proper
+subsets of $`s`. -/
 theorem isCellLike_support_pi_nnreal [Finite ι] :
     IsCellLike (Function.support : (ι → ℝ≥0) → Set ι) fun s ↦ (s.ncard : ℤ) := by
   refine isCellLike_iff.2 ⟨isStratification_iff.2 fun s ↦ ?_, isCellLikeOn_iff.2 fun s ↦ ?_⟩

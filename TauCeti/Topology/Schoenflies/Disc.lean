@@ -12,50 +12,55 @@ import TauCeti.Topology.CellularSet.InverseSet.Sphere
 import TauCeti.Topology.Circle.Schoenflies
 import TauCeti.Topology.Schoenflies.Collapse
 import TauCeti.Topology.Schoenflies.Hemisphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's generalized Schoenflies theorem
 
-Let `σ : Sᵐ⁻¹ → Sᵐ` be a map from the unit sphere of a real normed space `E` of dimension `m` into
-the unit sphere of a real normed space of dimension `m + 1`, with a bicollar
-`b : Sᵐ⁻¹ × ℝ → Sᵐ` (`TauCeti.IsBicollar`), and write `Σ` for the image of `σ`. By the
-Jordan–Brouwer separation theorem `Sᵐ ∖ Σ` has exactly two connected components. This file proves
-that the closure of each of them is a closed disc: it is homeomorphic to the closed unit ball of
-`E` by a homeomorphism which inverts `σ` on `Σ` and carries exactly `Σ` onto the boundary sphere
-(`TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`).
+Let $`\sigma : S^{m-1} \to S^m` be a map from the unit sphere of a real normed space $`E` of
+dimension $`m` into the unit sphere of a real normed space of dimension $`m + 1`, with a bicollar
+$`b : S^{m-1} \times \mathbb{R} \to S^m` ({name}`TauCeti.IsBicollar`), and write $`\Sigma` for the
+image of $`\sigma`. By the Jordan–Brouwer separation theorem $`S^m \setminus \Sigma` has exactly two
+connected components. This file proves that the closure of each of them is a closed disc: it is
+homeomorphic to the closed unit ball of $`E` by a homeomorphism which inverts $`\sigma` on $`\Sigma`
+and carries exactly $`\Sigma` onto the boundary sphere
+({forward}`TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`).
 
-The bicollar cannot be dropped: the Alexander horned sphere in `S³` has a complementary domain whose
-closure is not a disc, and it has no bicollar.
+The bicollar cannot be dropped: the Alexander horned sphere in $`S^3` has a complementary domain
+whose closure is not a disc, and it has no bicollar.
 
-For `m ≥ 2` the proof is M. Brown's, after identifying `Sᵐ` with the unit sphere of a Euclidean
-space (`TauCeti.sphereHomeomorphOfFinrankEq`). His collapse map `g : Sᵐ → Sᵐ`
-(`TauCeti.IsBicollar.exists_collapse`) is the latitude map on the closed collar and sends the two
-pieces of `Sᵐ` outside the open collar to the poles `p` and `-p`; these two fibres are its only
-inverse sets, so both are cellular by Brown's theorem on two inverse sets
-(`TauCeti.isCellularSet_preimage_singleton_of_injOn`). The function `φ = ⟪g ·, p⟫` vanishes exactly
-on `Σ`, so the two complementary domains are `{φ > 0}` and `{φ < 0}` and their closures are the
-preimages under `g` of the two closed hemispheres (`TauCeti.IsBicollar.closure_setOf_pos`).
-Collapsing the cellular fibre over the pole identifies such a preimage with the closed hemisphere,
-hence with a ball (`TauCeti.IsCellularSet.exists_homeomorph_preimage_hemisphere`). The other
-complementary domain is treated in the same way with the collar coordinate reversed.
+For $`m \ge 2` the proof is M. Brown's, after identifying $`S^m` with the unit sphere of a Euclidean
+space ({name}`TauCeti.sphereHomeomorphOfFinrankEq`). His collapse map $`g : S^m \to S^m`
+({name}`TauCeti.IsBicollar.exists_collapse`) is the latitude map on the closed collar and sends the
+two pieces of $`S^m` outside the open collar to the poles $`p` and $`-p`; these two fibres are its
+only inverse sets, so both are cellular by Brown's theorem on two inverse sets
+({name}`TauCeti.isCellularSet_preimage_singleton_of_injOn`). The function
+$`\varphi = \langle g(\cdot), p \rangle` vanishes exactly on $`\Sigma`, so the two complementary
+domains are $`\{\varphi > 0\}` and $`\{\varphi < 0\}` and their closures are the preimages under
+$`g` of the two closed hemispheres ({name}`TauCeti.IsBicollar.closure_setOf_pos`). Collapsing the
+cellular fibre over the pole identifies such a preimage with the closed hemisphere, hence with a
+ball ({name}`TauCeti.IsCellularSet.exists_homeomorph_preimage_hemisphere`). The other complementary
+domain is treated in the same way with the collar coordinate reversed.
 
-For `m = 1` the bicollar plays no role: `Σ` is a pair of points of the circle, and the two closed
-arcs between them are the closures of its two complementary domains
-(`TauCeti.exists_homeomorph_closure_connectedComponentIn_compl_range_of_finrank_eq_one`). For
-`m = 0` the sphere `Σ` is empty, and each complementary domain is a single point of `S⁰`.
+For $`m = 1` the bicollar plays no role: $`\Sigma` is a pair of points of the circle, and the two
+closed arcs between them are the closures of its two complementary domains
+({name}`TauCeti.exists_homeomorph_closure_connectedComponentIn_compl_range_of_finrank_eq_one`). For
+$`m = 0` the sphere $`\Sigma` is empty, and each complementary domain is a single point of $`S^0`.
 
 ## Main results
 
-* `TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`: **Brown's
-  generalized Schoenflies theorem**: the closure of each complementary domain of a bicollared
-  sphere `Σ` in `Sᵐ` is homeomorphic to the closed unit ball of `E`, with `Σ` going to the boundary
-  sphere.
-* `TauCeti.IsBicollar.exists_isClosedEmbedding_closedBall`: closed-ball extension form of Brown's
-  generalized Schoenflies theorem on either side of `Σ`.
+* {forward}`TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`: *Brown's
+  generalized Schoenflies theorem*: the closure of each complementary domain of a bicollared sphere
+  $`\Sigma` in $`S^m` is homeomorphic to the closed unit ball of $`E`, with $`\Sigma` going to the
+  boundary sphere.
+* {forward}`TauCeti.IsBicollar.exists_isClosedEmbedding_closedBall`: closed-ball extension form of
+  Brown's generalized Schoenflies theorem on either side of $`\Sigma`.
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76, Theorem 5.
 -/
 
@@ -78,11 +83,12 @@ variable [InnerProductSpace ℝ F] {σ : sphere (0 : E) 1 → sphere (0 : F) 1}
 variable (hb : IsBicollar σ b) (hEF : finrank ℝ F = finrank ℝ E + 1) (hE : 1 < finrank ℝ E)
 include hb hEF hE
 
-/-- **One side of Brown's theorem.** There is a continuous function `φ` on `Sᵐ` vanishing exactly
-on the image of `σ` and equal to the collar coordinate `t` at `b (x, t)` for `t ∈ [-1, 1]`, such
-that the closure of the complementary domain of each point where `φ` is positive is a disc, by a
-homeomorphism inverting `σ` and carrying exactly the image of `σ` to the boundary sphere. Here
-`φ = ⟪g ·, p⟫` for Brown's collapse map `g`. -/
+/-- *One side of Brown's theorem.* There is a continuous function $`\varphi` on $`S^m` vanishing
+exactly on the image of {lean}`σ` and equal to the collar coordinate $`t` at $`b(x, t)` for
+$`t \in [-1, 1]`, such that the closure of the complementary domain of each point where $`\varphi`
+is positive is a disc, by a homeomorphism inverting {lean}`σ` and carrying exactly the image of
+{lean}`σ` to the boundary sphere. Here $`\varphi = \langle g(\cdot), p \rangle` for Brown's collapse
+map $`g`. -/
 private theorem exists_homeomorph_closure_of_pos :
     ∃ φ : sphere (0 : F) 1 → ℝ, Continuous φ ∧ (∀ y, φ y = 0 ↔ y ∈ range σ) ∧
       (∀ x, ∀ t ∈ Icc (-1 : ℝ) 1, φ (b (x, t)) = t) ∧
@@ -157,7 +163,7 @@ private theorem exists_homeomorph_closure_of_pos :
     simp only [← hu, B, Homeomorph.symm_apply_apply, coe_closedBallHomeomorphOfFinrankEq_apply,
       ContinuousLinearEquiv.norm_unitBallHomeomorph_eq_one_iff]
 
-/-- Brown's generalized Schoenflies theorem in dimension `m ≥ 2`. -/
+/-- Brown's generalized Schoenflies theorem in dimension $`m \ge 2`. -/
 private theorem exists_homeomorph_closure_connectedComponentIn_compl_range_of_one_lt
     {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
     ∃ h : closure (connectedComponentIn (range σ)ᶜ y) ≃ₜ closedBall (0 : E) 1,
@@ -194,13 +200,14 @@ end InnerProductSpace
 variable [NormedSpace ℝ F] {σ : sphere (0 : E) 1 → sphere (0 : F) 1}
   {b : sphere (0 : E) 1 × ℝ → sphere (0 : F) 1}
 
-/-- **Brown's generalized Schoenflies theorem.** Let `σ` be a map from the unit sphere `Sᵐ⁻¹` of a
-real normed space `E` of dimension `m` into the unit sphere `Sᵐ` of a real normed space of dimension
-`m + 1`, with a bicollar `b`. Then the closure of the connected component of each point `y ∉ Σ` in
-the complement of the image `Σ` of `σ` is homeomorphic to the closed unit ball of `E`, by a
-homeomorphism which inverts `σ` on `Σ` and sends exactly the points of `Σ` to the boundary sphere.
-For `m = 1` the bicollar is not needed: see
-`TauCeti.exists_homeomorph_closure_connectedComponentIn_compl_range_of_finrank_eq_one`. -/
+/-- *Brown's generalized Schoenflies theorem.* Let {lean}`σ` be a map from the unit sphere
+$`S^{m-1}` of a real normed space {lean}`E` of dimension $`m` into the unit sphere $`S^m` of a real
+normed space of dimension $`m + 1`, with a bicollar {lean}`b`. Then the closure of the connected
+component of each point $`y \notin \Sigma` in the complement of the image $`\Sigma` of {lean}`σ` is
+homeomorphic to the closed unit ball of {lean}`E`, by a homeomorphism which inverts {lean}`σ` on
+$`\Sigma` and sends exactly the points of $`\Sigma` to the boundary sphere. For $`m = 1` the
+bicollar is not needed: see
+{name}`TauCeti.exists_homeomorph_closure_connectedComponentIn_compl_range_of_finrank_eq_one`. -/
 theorem exists_homeomorph_closure_connectedComponentIn_compl_range
     (hb : IsBicollar σ b) (hEF : finrank ℝ F = finrank ℝ E + 1)
     {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
@@ -240,10 +247,11 @@ theorem exists_homeomorph_closure_connectedComponentIn_compl_range
     · rw [Homeomorph.subtype_apply_coe, hzx, comp_apply]
     · rw [Homeomorph.subtype_apply_coe, range_comp, e.injective.mem_set_image]
 
-/-- **Closed-ball extension form of Brown's generalized Schoenflies theorem (`m ≥ 0`).** For each
-complementary point `y ∉ range σ`, `σ` extends to a closed embedding
-`g : closedBall (0 : E) 1 → S(F)` whose image is `closure (connectedComponentIn (range σ)ᶜ y)` and
-which carries `ball (0 : E) 1` onto `connectedComponentIn (range σ)ᶜ y`. -/
+/-- *Closed-ball extension form of Brown's generalized Schoenflies theorem ($`m \ge 0`).* For each
+complementary point {lean}`y ∉ range σ`, {lean}`σ` extends to a closed embedding
+$`g : \operatorname{closedBall}(0 : E, 1) \to S(F)` whose image is
+{lean}`closure (connectedComponentIn (range σ)ᶜ y)` and which carries {lean}`ball (0 : E) 1` onto
+{lean}`connectedComponentIn (range σ)ᶜ y`. -/
 theorem exists_isClosedEmbedding_closedBall (hb : IsBicollar σ b)
     (hEF : finrank ℝ F = finrank ℝ E + 1) {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
     ∃ g : closedBall (0 : E) 1 → sphere (0 : F) 1, IsClosedEmbedding g ∧

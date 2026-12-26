@@ -8,37 +8,42 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Cylinder
 public import TauCeti.Topology.VectorBundle.Complex.TorusClutching
 import TauCeti.Topology.VectorBundle.FiberCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frames over a square glued from two maps
 
-Let `u` and `u'` be maps of the plane into a space `X` that agree on the line `s = 0`. Gluing `u`
-run backwards to `u'` along this line gives the map of the unit square
-`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`, which is `u` run backwards for `s ≤ 1/2`
-and `u'` for `s ≥ 1/2`: the sphere glued from two caps of a loop, or the torus glued from two
-cylinders from a loop to a reference loop.
+Let $`u` and $`u'` be maps of the plane into a space $`X` that agree on the line $`s = 0`. Gluing
+$`u` run backwards to $`u'` along this line gives the map of the unit square
+{forward_lean (ns := TauCeti)}`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`, which is $`u`
+run backwards for $`s \le 1/2` and $`u'` for $`s \ge 1/2`: the sphere glued from two caps of a loop,
+or the torus glued from two cylinders from a loop to a reference loop.
 
-Let `E` be a complex vector bundle over `X`, and let `φ` and `φ'` be continuous frames of `E` along
-`u` and `u'` which differ along the line `s = 0` by automorphisms `k t` of the model fibre,
-`φ (0, t) = φ' (0, t) ∘ k t`. Then `φ` on the half `s ≤ 1/2` and `φ' ∘ k` on the half `s ≥ 1/2`
-form a continuous frame along the glued square (`TauCeti.exists_frame_rectangleTrans`).
+Let $`E` be a complex vector bundle over $`X`, and let $`\varphi` and $`\varphi'` be continuous
+frames of $`E` along $`u` and $`u'` which differ along the line $`s = 0` by automorphisms $`k(t)` of
+the model fibre, $`\varphi (0, t) = \varphi' (0, t) \circ k t`. Then $`\varphi` on the half
+$`s \le 1/2` and $`\varphi' \circ k` on the half $`s \ge 1/2` form a continuous frame along the
+glued square ({forward}`TauCeti.exists_frame_rectangleTrans`).
 
-When `u` and `u'` are cylinders, with frames periodic on their loops and equal along the edge
-`s = 1`, the glued square is a map of the torus and this frame takes the same values on its top and
-bottom edges and differs across its vertical edges by `k`. So the torus clutching number of the
-glued torus is minus the winding of `det k`
-(`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_rectangleTrans`), which computes the first Chern
-number of the torus glued from two cylinders from frames over the cylinders.
+When $`u` and $`u'` are cylinders, with frames periodic on their loops and equal along the edge
+$`s = 1`, the glued square is a map of the torus and this frame takes the same values on its top and
+bottom edges and differs across its vertical edges by $`k`. So the torus clutching number of the
+glued torus is minus the winding of $`\det k`
+({forward}`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_rectangleTrans`), which computes the first
+Chern number of the torus glued from two cylinders from frames over the cylinders.
 
 ## Main results
 
-* `TauCeti.exists_frame_rectangleTrans`: the frame along the square glued from two maps.
-* `TauCeti.torusClutchingNumber_mul_two_pi_eq_of_rectangleTrans`: the clutching number of the torus
-  glued from two cylinders is minus the winding of the change of frame along their common loop.
+* {forward}`TauCeti.exists_frame_rectangleTrans`: the frame along the square glued from two maps.
+* {forward}`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_rectangleTrans`: the clutching number of
+  the torus glued from two cylinders is minus the winding of the change of frame along their common
+  loop.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a closed surface by clutching).
 -/
 
@@ -58,12 +63,13 @@ variable {X : Type*} [TopologicalSpace X]
 
 omit [TopologicalSpace X] [FiniteDimensional ℂ F] [FiberBundle F E] [VectorBundle ℂ F E]
   [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℂ (E x)] in
-/-- **The frame of a square glued from two maps.** Let `u` and `u'` be maps of the plane that
-agree on the line `s = 0`, and `p` the map of the unit square
-`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`, `u` run backwards followed by `u'`, such as
-the sphere glued from two caps or the torus glued from two cylinders. For continuous frames `φ` and
-`φ'` along `u` and `u'` with `φ (0, t) = φ' (0, t) ∘ k t`, there is a continuous frame along `p`
-that is `φ` on the half `s ≤ 1/2` and `φ' ∘ k` on the half `s ≥ 1/2`. -/
+/-- *The frame of a square glued from two maps.* Let {lean}`u` and {lean}`u'` be maps of the plane
+that agree on the line $`s = 0`, and {lean}`p` the map of the unit square
+{lean}`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`, {lean}`u` run backwards followed by
+{lean}`u'`, such as the sphere glued from two caps or the torus glued from two cylinders. For
+continuous frames {lean}`φ` and {lean}`φ'` along {lean}`u` and {lean}`u'` with
+$`\varphi (0, t) = \varphi' (0, t) \circ k t`, there is a continuous frame along {lean}`p` that is
+{lean}`φ` on the half $`s \le 1/2` and $`\varphi' \circ k` on the half $`s \ge 1/2`. -/
 theorem exists_frame_rectangleTrans {u u' : ℝ × ℝ → X}
     (hseam : ∀ t, u (0, t) = u' (0, t)) {p : (Fin 2 → unitInterval) → X}
     (hp : ∀ y, p y = rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u' ((y 0 : ℝ), (y 1 : ℝ)))
@@ -126,15 +132,16 @@ theorem exists_frame_rectangleTrans {u u' : ℝ × ℝ → X}
   rw [ha, hb]
   exact hφk (q.1 1) q.2
 
-/-- **The clutching number of the torus glued from two cylinders.** Let `u` and `u'` be maps of the
-plane that agree on the line `s = 0`, and let `w` be the map of the unit square
-`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`, `u` run backwards followed by `u'`. Let `φ`
-and `φ'` be continuous frames of `E` along `u` and `u'` that are periodic on the loops of the
-cylinders, `φ (s, 1) = φ (s, 0)` for `s ∈ [0, 1]`, and agree along the edge `s = 1`,
-`φ (1, t) = φ' (1, t)` for `t ∈ [0, 1]`; then `w` is a map of the torus. Let `k` be a family of
-automorphisms of `F` with `φ (0, t) = φ' (0, t) ∘ k t` along the edge `s = 0`. Then for every
-continuous lift `θ` of the normalized determinant of `k` through `Circle.exp`, `2π` times the
-torus clutching number of `w` is `θ 0 - θ 1`. -/
+/-- *The clutching number of the torus glued from two cylinders.* Let {lean}`u` and {lean}`u'` be
+maps of the plane that agree on the line $`s = 0`, and let {lean}`w` be the map of the unit square
+{lean}`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`, {lean}`u` run backwards followed by
+{lean}`u'`. Let {lean}`φ` and {lean}`φ'` be continuous frames of {lean}`E` along {lean}`u` and
+{lean}`u'` that are periodic on the loops of the cylinders, $`\varphi (s, 1) = \varphi (s, 0)` for
+$`s \in [0, 1]`, and agree along the edge $`s = 1`, $`\varphi (1, t) = \varphi' (1, t)` for
+$`t \in [0, 1]`; then {lean}`w` is a map of the torus. Let {lean}`k` be a family of automorphisms of
+{lean}`F` with $`\varphi (0, t) = \varphi' (0, t) \circ k t` along the edge $`s = 0`. Then for every
+continuous lift {lean}`θ` of the normalized determinant of {lean}`k` through {name}`Circle.exp`,
+$`2\pi` times the torus clutching number of {lean}`w` is {lean}`θ 0 - θ 1`. -/
 theorem torusClutchingNumber_mul_two_pi_eq_of_rectangleTrans {u u' : ℝ × ℝ → X}
     (hseam : ∀ t, u (0, t) = u' (0, t)) {w : C(Fin 2 → unitInterval, X)}
     (hw : ∀ y, w y = rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u' ((y 0 : ℝ), (y 1 : ℝ)))

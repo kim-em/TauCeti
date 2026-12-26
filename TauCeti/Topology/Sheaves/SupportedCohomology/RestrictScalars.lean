@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Sites.CoefficientEquivalence
 public import TauCeti.CategoryTheory.Sites.Preadditive
 public import TauCeti.CategoryTheory.Abelian.RightDerived
 
+set_option doc.verso true
+
 /-!
 # Scalar change for supported sections
 
@@ -24,9 +26,9 @@ preserves injective objects. The supported-section comparisons therefore extend 
 derived functors, both sheaf-valued and module-valued. In particular the derived construction
 is independent of replacing the scalar ring by an isomorphic coefficient model.
 
-The derived comparisons use `CategoryTheory.Functor.rightDerivedCompIso`; the equivalence of
-sheaf categories is `CategoryTheory.Equivalence.sheafCongrRight` applied to Mathlib's
-`ModuleCat.restrictScalarsEquivalenceOfRingEquiv`.
+The derived comparisons use {name}`CategoryTheory.Functor.rightDerivedCompIso`; the equivalence of
+sheaf categories is {name}`CategoryTheory.Equivalence.sheafCongrRight` applied to Mathlib's
+{name}`ModuleCat.restrictScalarsEquivalenceOfRingEquiv`.
 -/
 
 public section

@@ -8,50 +8,55 @@ module
 public import TauCeti.Topology.VectorBundle.Orientation.Basic
 public import TauCeti.Topology.VectorBundle.Hom
 import TauCeti.Analysis.Normed.Module.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting orientations along fibrewise isomorphisms
 
-Let `E' → B'` and `E → B` be real vector bundles with model fibres `F'` and `F`, let `g : B' → B`
-be a continuous map, and let `φ b' : E'_{b'} ≃ E_{g b'}` be a family of continuous linear
-equivalences whose total-space map `v ↦ (g (π v), φ (π v) v)` is continuous. An orientation `o` of
-`E` then transports to the orientation `φ^* o` of `E'` that orients the fibre over `b'` as the
-pull-back of `o (g b')` along `φ b'` (`TauCeti.VectorBundleOrientation.comap`): it is the unique
-family of fibre orientations that `φ` carries to `o`
-(`TauCeti.VectorBundleOrientation.map_comap_apply`,
-`TauCeti.VectorBundleOrientation.eq_comap_iff`).
+Let $`E' \to B'` and $`E \to B` be real vector bundles with model fibres $`F'` and $`F`, let
+$`g : B' \to B` be a continuous map, and let $`\varphi b' : E'_{b'} \simeq E_{g b'}` be a family of
+continuous linear equivalences whose total-space map $`v \mapsto (g(\pi(v)), \varphi(\pi(v))(v))` is
+continuous. An orientation $`o` of $`E` then transports to the orientation $`\varphi^* o` of $`E'`
+that orients the fibre over $`b'` as the pull-back of $`o(g(b'))` along $`\varphi b'`
+({forward}`TauCeti.VectorBundleOrientation.comap`): it is the unique family of fibre orientations
+that $`\varphi` carries to $`o` ({forward}`TauCeti.VectorBundleOrientation.map_comap_apply`,
+{forward}`TauCeti.VectorBundleOrientation.eq_comap_iff`).
 
-These fibre orientations vary continuously because, read in linear trivializations of `E'` and
-`E`, the fibrewise isomorphism is a continuous family of linear maps `F' → F`
-(`TauCeti.continuousOn_continuousLinearMapAt_comp_symmL`), and near a base point such a family
+These fibre orientations vary continuously because, read in linear trivializations of $`E'` and
+$`E`, the fibrewise isomorphism is a continuous family of linear maps $`F' \to F`
+({name}`TauCeti.continuousOn_continuousLinearMapAt_comp_symmL`), and near a base point such a family
 transports orientations as its value at that point does
-(`Orientation.eventually_map_eq_map_of_continuousAt`). So near `b'`, `φ` carries the orientations
-that a trivialization of `E'` reads alike to orientations that a trivialization of `E` reads alike
-(`TauCeti.VectorBundleOrientation.eventually_mapOrientation_map_eq`).
+({name}`Orientation.eventually_map_eq_map_of_continuousAt`). So near $`b'`, $`\varphi` carries the
+orientations that a trivialization of $`E'` reads alike to orientations that a trivialization of
+$`E` reads alike ({forward}`TauCeti.VectorBundleOrientation.eventually_mapOrientation_map_eq`).
 
-Transport along the identity is the identity (`TauCeti.VectorBundleOrientation.comap_id`), along
-a composite it is the composite of the transports (`TauCeti.VectorBundleOrientation.comap_comp`),
-and it commutes with reindexing (`TauCeti.VectorBundleOrientation.comap_reindex`).
+Transport along the identity is the identity ({forward}`TauCeti.VectorBundleOrientation.comap_id`),
+along a composite it is the composite of the transports
+({forward}`TauCeti.VectorBundleOrientation.comap_comp`), and it commutes with reindexing
+({forward}`TauCeti.VectorBundleOrientation.comap_reindex`).
 
 The pullback of an orientation along a continuous map of bases
-(`TauCeti.VectorBundleOrientation.pullback`) is the case where `E'` is the pullback bundle and
-every `φ b'` is the identity (`TauCeti.VectorBundleOrientation.comap_refl_eq_pullback`). The Thom
-and Euler classes of transported orientations are computed in
-`TauCeti.Topology.VectorBundle.Orientation.FiberwiseEquiv`.
+({name}`TauCeti.VectorBundleOrientation.pullback`) is the case where $`E'` is the pullback bundle
+and every $`\varphi b'` is the identity
+({forward}`TauCeti.VectorBundleOrientation.comap_refl_eq_pullback`). The Thom and Euler classes of
+transported orientations are computed in
+{module -checked}`TauCeti.Topology.VectorBundle.Orientation.FiberwiseEquiv`.
 
 ## Main definitions
 
-* `TauCeti.VectorBundleOrientation.comap`: the transport of an orientation along a fibrewise
-  isomorphism of vector bundles.
+* {forward}`TauCeti.VectorBundleOrientation.comap`: the transport of an orientation along a
+  fibrewise isomorphism of vector bundles.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.eventually_mapOrientation_map_eq`: read in trivializations, a
-  fibrewise isomorphism transports orientations locally constantly.
+* {forward}`TauCeti.VectorBundleOrientation.eventually_mapOrientation_map_eq`: read in
+  trivializations, a fibrewise isomorphism transports orientations locally constantly.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9 (oriented vector bundles and orientation-preserving bundle maps).
 -/
 
@@ -77,14 +82,16 @@ variable {B : Type*} [TopologicalSpace B]
 namespace VectorBundleOrientation
 
 omit [VectorBundle ℝ F E] [VectorBundle ℝ F' E'] in
-/-- **A fibrewise isomorphism transports orientations locally constantly in trivializations.**
-Let `e'` and `e` be linear trivializations of `E'` and `E`, with `b'` in the base set of `e'` and
-`g b'` in that of `e`, and let `o'` be an orientation of `E'_{b'}`. Near `b'`, every orientation of
-a fibre `E'_x` that `e'` reads as it reads `o'` is carried by `φ x` to an orientation that `e` reads
-as it reads the image of `o'` under `φ b'`. Read in `e'` and `e`, `φ` is a continuous family of
-linear isomorphisms `F' → F` (`TauCeti.continuousOn_continuousLinearMapAt_comp_symmL`), and such a
-family transports orientations near a point as its value at that point does
-(`Orientation.eventually_map_eq_map_of_continuousAt`). -/
+/-- *A fibrewise isomorphism transports orientations locally constantly in trivializations.* Let
+{lean}`e'` and {lean}`e` be linear trivializations of {lean}`E'` and {lean}`E`, with {lean}`b'` in
+the base set of {lean}`e'` and {lean}`g b'` in that of {lean}`e`, and let {lean}`o'` be an
+orientation of $`E'_{b'}`. Near {lean}`b'`, every orientation of a fibre $`E'_x` that {lean}`e'`
+reads as it reads {lean}`o'` is carried by $`\varphi x` to an orientation that {lean}`e` reads as it
+reads the image of {lean}`o'` under {lean}`φ b'`. Read in {lean}`e'` and {lean}`e`, {lean}`φ` is a
+continuous family of linear isomorphisms $`F' \to F`
+({name}`TauCeti.continuousOn_continuousLinearMapAt_comp_symmL`), and such a family transports
+orientations near a point as its value at that point does
+({name}`Orientation.eventually_map_eq_map_of_continuousAt`). -/
 theorem eventually_mapOrientation_map_eq (hι : Fintype.card ι = finrank ℝ F')
     (hφ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (g v.proj) (φ v.proj v.snd))
     (e : Trivialization F (π F E)) [e.IsLinear ℝ] (e' : Trivialization F' (π F' E'))
@@ -127,8 +134,9 @@ theorem eventually_mapOrientation_map_eq (hι : Fintype.card ι = finrank ℝ F'
   filter_upwards [hS] with x hxS hx' hx o ho
   rw [hT x hx' hx, ho, hxS _ (hL x hx' hx), ← hT b' hb' hb]
 
-/-- Near a point `b'`, the fibre orientations obtained by pulling back `o` along `φ` are locally
-constant when read in the preferred trivialization of `E'` at `b'`. -/
+/-- Near a point {lean}`b'`, the fibre orientations obtained by pulling back {lean}`o` along
+{lean}`φ` are locally constant when read in the preferred trivialization of {lean}`E'` at
+{lean}`b'`. -/
 private theorem eventually_mapOrientation_comap (hι : Fintype.card ι = finrank ℝ F')
     (o : VectorBundleOrientation F E ι)
     (hφ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (g v.proj) (φ v.proj v.snd))
@@ -165,10 +173,10 @@ private theorem eventually_mapOrientation_comap (hι : Fintype.card ι = finrank
   rw [hneg, hmap, Trivialization.mapOrientation_neg] at h'
   exact Module.Ray.ne_neg_self _ (h'.symm.trans (congrArg Neg.neg (hxo hxU)))
 
-/-- **The transport of an orientation along a fibrewise isomorphism.** For a fibrewise isomorphism
-`φ b' : E'_{b'} ≃ E_{g b'}` over a continuous map `g : B' → B`, with continuous total-space map,
-the orientation of `E'` orienting the fibre over `b'` as the pull-back of `o (g b')` along `φ b'`.
-This needs `ι` to have cardinality the rank of `E'`. -/
+/-- *The transport of an orientation along a fibrewise isomorphism.* For a fibrewise isomorphism
+$`\varphi b' : E'_{b'} \simeq E_{g b'}` over a continuous map $`g : B' \to B`, with continuous
+total-space map, the orientation of {lean}`E'` orienting the fibre over $`b'` as the pull-back of
+$`o(g(b'))` along $`\varphi b'`. This needs {lean}`ι` to have cardinality the rank of {lean}`E'`. -/
 def comap (hι : Fintype.card ι = finrank ℝ F') (o : VectorBundleOrientation F E ι)
     (hφ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (g v.proj) (φ v.proj v.snd)) :
     VectorBundleOrientation F' E' ι where
@@ -182,15 +190,15 @@ theorem comap_apply (b' : B') :
     o.comap hι hφ b' = Orientation.map ι (φ b').symm.toLinearEquiv (o (g b')) :=
   (rfl)
 
-/-- The fibrewise isomorphism `φ` carries the transported orientation to the original one. -/
+/-- The fibrewise isomorphism {lean}`φ` carries the transported orientation to the original one. -/
 @[simp]
 theorem map_comap_apply (b' : B') :
     Orientation.map ι (φ b').toLinearEquiv (o.comap hι hφ b') = o (g b') := by
   rw [comap_apply, ContinuousLinearEquiv.toLinearEquiv_symm, ← Orientation.map_symm,
     Equiv.apply_symm_apply]
 
-/-- The transported orientation is the only orientation that the fibrewise isomorphism `φ` carries
-to `o`. -/
+/-- The transported orientation is the only orientation that the fibrewise isomorphism {lean}`φ`
+carries to {lean}`o`. -/
 theorem eq_comap_iff (o' : VectorBundleOrientation F' E' ι) :
     o' = o.comap hι hφ ↔ ∀ b', Orientation.map ι (φ b').toLinearEquiv (o' b') = o (g b') := by
   refine ⟨fun h b' ↦ h ▸ map_comap_apply hι o hφ b', fun h ↦ ext fun b' ↦ ?_⟩
@@ -237,8 +245,8 @@ theorem comap_id :
   ext fun b ↦ (comap_apply _ o _ b).trans
     (DFunLike.congr_fun (Orientation.map_refl (R := ℝ) (M := E b) ι) (o b))
 
-/-- The pullback of an orientation along a continuous map `g` of bases is its transport along the
-identity fibre maps `(g^* E)_{b'} = E_{g b'}` of the pullback bundle. -/
+/-- The pullback of an orientation along a continuous map {lean}`g` of bases is its transport along
+the identity fibre maps $`(g^* E)_{b'} = E_{g b'}` of the pullback bundle. -/
 theorem comap_refl_eq_pullback :
     o.comap (E' := (⇑g) *ᵖ E) (φ := fun b' ↦ ContinuousLinearEquiv.refl ℝ (E (g b'))) hι
       (Pullback.continuous_lift F E g) = o.pullback g :=

@@ -14,66 +14,71 @@ public import TauCeti.CategoryTheory.Limits.Lattice
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Refinement
 public import TauCeti.Topology.Sheaves.Cech.Colimit
 import Mathlib.Algebra.Category.Grp.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of locally zero presheaves
 
-Let `P` be a presheaf of modules on a paracompact normal space `X` (for instance a paracompact
-Hausdorff space, such as a compact Hausdorff space) such that `P(∅) = 0` and every section of `P`
-is locally zero: a section over `W` restricts to zero on some neighborhood of each point of `W`.
-This holds when the sheafification of `P` vanishes. Then the Čech cohomology of `P` vanishes in
-every degree.
+Let $`P` be a presheaf of modules on a paracompact normal space $`X` (for instance a paracompact
+Hausdorff space, such as a compact Hausdorff space) such that $`P(\emptyset) = 0` and every section
+of $`P` is locally zero: a section over $`W` restricts to zero on some neighborhood of each point of
+$`W`. This holds when the sheafification of $`P` vanishes. Then the Čech cohomology of $`P` vanishes
+in every degree.
 
 In fact every Čech cochain of every open cover, cocycle or not, is killed by a refinement
-(`TauCeti.Topology.exists_cechComplexMap_f_eq_zero_of_locally_eq_zero`). Shrink the cover to a
-locally finite open cover `V i ⊆ U i`, which paracompactness provides. Each point `x` lies in only
-finitely many `V i`, so it has a neighborhood on which every component of the cochain, at a tuple
-of indices whose members `V i` all contain `x`, restricts to zero. On a normal space there is a
-point-neighborhood refinement by such neighborhoods `W x ⊆ V (r x)` for which `x ∈ V (r z)` whenever
-`W x` meets `W z` (`TauCeti.Topology.PointOpenCover.exists_refinement_mem_of_mem_of_mem`). If
-`W x₀ ∩ ⋯ ∩ W xₙ` is nonempty, then `x₀` lies in every `V (r xₖ)`, so the component at
-`(r x₀, …, r xₙ)` vanishes on `W x₀`, which contains the intersection. If the intersection is
-empty, the restricted component lies in `P(∅) = 0`.
+({forward}`TauCeti.Topology.exists_cechComplexMap_f_eq_zero_of_locally_eq_zero`). Shrink the cover
+to a locally finite open cover $`V i \subseteq U i`, which paracompactness provides. Each point $`x`
+lies in only finitely many $`V i`, so it has a neighborhood on which every component of the cochain,
+at a tuple of indices whose members $`V i` all contain $`x`, restricts to zero. On a normal space
+there is a point-neighborhood refinement by such neighborhoods $`W x \subseteq V (r x)` for which
+$`x \in V (r z)` whenever $`W x` meets $`W z`
+({name}`TauCeti.Topology.PointOpenCover.exists_refinement_mem_of_mem_of_mem`). If
+$`W x_0 \cap \cdots \cap W x_n` is nonempty, then $`x_0` lies in every $`V (r x_k)`, so the
+component at $`(r x_0, \ldots, r x_n)` vanishes on $`W x_0`, which contains the intersection. If the
+intersection is empty, the restricted component lies in $`P(\emptyset) = 0`.
 
-The hypothesis `P(∅) = 0` cannot be dropped: on a two-point discrete space, the presheaf with
-`P(∅) = ℤ` and all other values zero has zero sheafification but nonzero degree `1` Čech
-cohomology. These vanishing results are the input for comparing the Čech cohomology of a presheaf
-with that of its sheafification.
+The hypothesis $`P(\emptyset) = 0` cannot be dropped: on a two-point discrete space, the presheaf
+with $`P(\emptyset) = \mathbb{Z}` and all other values zero has zero sheafification but nonzero
+degree $`1` Čech cohomology. These vanishing results are the input for comparing the Čech cohomology
+of a presheaf with that of its sheafification.
 
-The same argument applies when the sections are only locally zero at the points of a set `Z`:
-the refined cochain then vanishes on the members of the refinement at the points of `Z`
-(`TauCeti.Topology.exists_cechComplexMap_f_map_eq_zero_of_locally_eq_zero_on`). This is the input
-for shrinking the supports of Čech classes away from the points where the stalks vanish
-(`TauCeti.Topology.Sheaves.Cech.Supports.Shrinking`).
+The same argument applies when the sections are only locally zero at the points of a set $`Z`: the
+refined cochain then vanishes on the members of the refinement at the points of $`Z`
+({forward}`TauCeti.Topology.exists_cechComplexMap_f_map_eq_zero_of_locally_eq_zero_on`). This is the
+input for shrinking the supports of Čech classes away from the points where the stalks vanish
+({module -checked}`TauCeti.Topology.Sheaves.Cech.Supports.Shrinking`).
 
-In degree `0` no hypothesis on `X` or on `P(∅)` is needed, since a degree `0` cochain has one
-component for each member of the cover, and each member of a point-neighborhood cover contains its
-point: shrinking every member to a neighborhood of its point on which the component vanishes kills
-the cochain. This is proved for presheaves of abelian groups, the coefficients of sheaf cohomology.
+In degree $`0` no hypothesis on $`X` or on $`P(\emptyset)` is needed, since a degree $`0` cochain
+has one component for each member of the cover, and each member of a point-neighborhood cover
+contains its point: shrinking every member to a neighborhood of its point on which the component
+vanishes kills the cochain. This is proved for presheaves of abelian groups, the coefficients of
+sheaf cohomology.
 
 ## Main results
 
-* `TauCeti.Topology.exists_cechComplexMap_f_map_eq_zero_of_locally_eq_zero_on`: every Čech cochain
-  of a presheaf locally zero at the points of a set `Z`, with `P(∅) = 0`, for any small open cover
-  of a paracompact normal space, restricts to zero, after some point-neighborhood refinement, on
-  the members of the refinement at the points of `Z`.
-* `TauCeti.Topology.exists_cechComplexMap_f_eq_zero_of_locally_eq_zero`: every Čech cochain of a
-  locally zero presheaf with `P(∅) = 0`, for any small open cover of a paracompact normal space, is
-  killed by some point-neighborhood refinement.
-* `TauCeti.Topology.isZero_cechCohomology_obj_of_locally_eq_zero`: such a presheaf has zero Čech
-  cohomology in every degree.
-* `TauCeti.Topology.isZero_cechCohomology_obj_of_isZero_sheafify`: a presheaf of modules with
-  `P(∅) = 0` and zero sheafification has zero Čech cohomology in every degree.
-* `TauCeti.Topology.exists_cechComplexMap_f_zero_eq_zero_of_locally_eq_zero` and
-  `TauCeti.Topology.isZero_cechCohomology_zero_obj_of_locally_eq_zero`: on an arbitrary space, a
-  locally zero presheaf of abelian groups has its degree `0` cochains killed by refinements, and
-  zero degree `0` Čech cohomology.
+* {forward}`TauCeti.Topology.exists_cechComplexMap_f_map_eq_zero_of_locally_eq_zero_on`: every Čech
+  cochain of a presheaf locally zero at the points of a set $`Z`, with $`P(\emptyset) = 0`, for any
+  small open cover of a paracompact normal space, restricts to zero, after some point-neighborhood
+  refinement, on the members of the refinement at the points of $`Z`.
+* {forward}`TauCeti.Topology.exists_cechComplexMap_f_eq_zero_of_locally_eq_zero`: every Čech cochain
+  of a locally zero presheaf with $`P(\emptyset) = 0`, for any small open cover of a paracompact
+  normal space, is killed by some point-neighborhood refinement.
+* {forward}`TauCeti.Topology.isZero_cechCohomology_obj_of_locally_eq_zero`: such a presheaf has zero
+  Čech cohomology in every degree.
+* {forward}`TauCeti.Topology.isZero_cechCohomology_obj_of_isZero_sheafify`: a presheaf of modules
+  with $`P(\emptyset) = 0` and zero sheafification has zero Čech cohomology in every degree.
+* {forward}`TauCeti.Topology.exists_cechComplexMap_f_zero_eq_zero_of_locally_eq_zero` and
+  {forward}`TauCeti.Topology.isZero_cechCohomology_zero_obj_of_locally_eq_zero`: on an arbitrary
+  space, a locally zero presheaf of abelian groups has its degree $`0` cochains killed by
+  refinements, and zero degree $`0` Čech cohomology.
 
 ## References
 
 * The Stacks Project, Cohomology of Sheaves, the shrinking argument in the proof of
   Lemma 20.16.2 (tag 09V2).
-* R. Godement, *Topologie algébrique et théorie des faisceaux*, Hermann, 1958, Chapter II, §5.10,
+* R. Godement, _Topologie algébrique et théorie des faisceaux_, Hermann, 1958, Chapter II, §5.10,
   for the shrinking argument on paracompact spaces.
 -/
 
@@ -92,15 +97,16 @@ section Paracompact
 variable {X : TopCat.{u}} [ParacompactSpace X] [NormalSpace X] {R : Type u} [Ring R]
   (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R)
 
-/-- **Cochains of a presheaf locally zero at the points of a set die near that set after
-refinement.** Let `P` be a presheaf of modules on a paracompact normal space with `P(∅) = 0`, and
-`Z` a set of points such that every section of `P` restricts to zero on a neighborhood of each point
-of `Z` in its domain. Then every degree `n` Čech cochain of `P` for a small open cover `U` has a
-point-neighborhood refinement `V` along which each of its components, at a tuple `b` of points,
-restricts to zero on the intersection of its domain with the member `V z` of every point `z ∈ Z`.
+/-- *Cochains of a presheaf locally zero at the points of a set die near that set after refinement.*
+Let {lean}`P` be a presheaf of modules on a paracompact normal space with $`P(\emptyset) = 0`, and
+{lean}`Z` a set of points such that every section of {lean}`P` restricts to zero on a neighborhood
+of each point of {lean}`Z` in its domain. Then every degree {lean}`n` Čech cochain of {lean}`P` for
+a small open cover {lean}`U` has a point-neighborhood refinement $`V` along which each of its
+components, at a tuple $`b` of points, restricts to zero on the intersection of its domain with the
+member $`V z` of every point $`z \in Z`.
 
-For `Z` the whole space the components vanish themselves
-(`TauCeti.Topology.exists_cechComplexMap_f_eq_zero_of_locally_eq_zero`). -/
+For {lean}`Z` the whole space the components vanish themselves
+({forward}`TauCeti.Topology.exists_cechComplexMap_f_eq_zero_of_locally_eq_zero`). -/
 theorem exists_cechComplexMap_f_map_eq_zero_of_locally_eq_zero_on (h₀ : IsZero (P.obj (op ⊥)))
     (Z : Set X) (hP : ∀ (W : Opens X) (s : P.obj (op W)) (x : X), x ∈ W → x ∈ Z →
       ∃ (V : Opens X) (hVW : V ≤ W), x ∈ V ∧ P.map (homOfLE hVW).op s = 0)
@@ -173,10 +179,11 @@ theorem exists_cechComplexMap_f_map_eq_zero_of_locally_eq_zero_on (h₀ : IsZero
         eq_bot_iff.2 fun y hy ↦ (hT ⟨y, hy⟩).elim]
     exact (ModuleCat.subsingleton_of_isZero this).elim _ _
 
-/-- **Cochains of a locally zero presheaf die after refinement.** Let `P` be a presheaf of modules
-on a paracompact normal space with `P(∅) = 0`, every section of which restricts to zero on a
-neighborhood of each point of its domain. Then every degree `n` Čech cochain of `P` for a small
-open cover `U` is sent to zero by the map induced by some point-neighborhood refinement of `U`. -/
+/-- *Cochains of a locally zero presheaf die after refinement.* Let {lean}`P` be a presheaf of
+modules on a paracompact normal space with $`P(\emptyset) = 0`, every section of which restricts to
+zero on a neighborhood of each point of its domain. Then every degree {lean}`n` Čech cochain of
+{lean}`P` for a small open cover {lean}`U` is sent to zero by the map induced by some
+point-neighborhood refinement of {lean}`U`. -/
 theorem exists_cechComplexMap_f_eq_zero_of_locally_eq_zero (h₀ : IsZero (P.obj (op ⊥)))
     (hP : ∀ (W : Opens X) (s : P.obj (op W)) (x : X), x ∈ W →
       ∃ (V : Opens X) (hVW : V ≤ W), x ∈ V ∧ P.map (homOfLE hVW).op s = 0)
@@ -208,9 +215,9 @@ theorem exists_cechComplexMap_f_eq_zero_of_locally_eq_zero (h₀ : IsZero (P.obj
   -- the component is the projection at `b` only up to unfolding, which `exact` accepts
   exact key _ (hc b (b 0) trivial)
 
-/-- **Locally zero presheaves have no Čech cohomology.** On a paracompact normal space, a presheaf
-of modules with `P(∅) = 0`, every section of which restricts to zero on a neighborhood of each point
-of its domain, has zero Čech cohomology in every degree. -/
+/-- *Locally zero presheaves have no Čech cohomology.* On a paracompact normal space, a presheaf of
+modules with $`P(\emptyset) = 0`, every section of which restricts to zero on a neighborhood of each
+point of its domain, has zero Čech cohomology in every degree. -/
 theorem isZero_cechCohomology_obj_of_locally_eq_zero (h₀ : IsZero (P.obj (op ⊥)))
     (hP : ∀ (W : Opens X) (s : P.obj (op W)) (x : X), x ∈ W →
       ∃ (V : Opens X) (hVW : V ≤ W), x ∈ V ∧ P.map (homOfLE hVW).op s = 0) (n : ℕ) :
@@ -221,10 +228,11 @@ theorem isZero_cechCohomology_obj_of_locally_eq_zero (h₀ : IsZero (P.obj (op �
     exists_cechComplexMap_f_eq_zero_of_locally_eq_zero P h₀ hP U.opens U.isOpenCover n c
   exact ⟨V, ⟨φ⟩, φ, hc⟩
 
-/-- **Presheaves with zero sheafification have no Čech cohomology.** On a paracompact normal space,
-for instance a compact or a paracompact Hausdorff space, a presheaf of modules `P` with
-`P(∅) = 0` whose sheafification vanishes has zero Čech cohomology in every degree. The hypothesis
-`P(∅) = 0` is needed: the Čech complex of a cover sees the values of `P` on empty intersections. -/
+/-- *Presheaves with zero sheafification have no Čech cohomology.* On a paracompact normal space,
+for instance a compact or a paracompact Hausdorff space, a presheaf of modules {lean}`P` with
+$`P(\emptyset) = 0` whose sheafification vanishes has zero Čech cohomology in every degree. The
+hypothesis $`P(\emptyset) = 0` is needed: the Čech complex of a cover sees the values of {lean}`P`
+on empty intersections. -/
 theorem isZero_cechCohomology_obj_of_isZero_sheafify
     [HasWeakSheafify (Opens.grothendieckTopology X) (ModuleCat.{u} R)]
     [(Opens.grothendieckTopology X).WEqualsLocallyBijective (ModuleCat.{u} R)]
@@ -245,11 +253,11 @@ section DegreeZero
 
 variable {X : TopCat.{u}}
 
-/-- **Degree `0` cochains of a locally zero presheaf die after refinement.** Let `P` be a presheaf
-of abelian groups on any topological space, every section of which restricts to zero on a
-neighborhood of each point of its domain. Then every degree `0` Čech cochain of `P` for a
-point-neighborhood cover `U` is sent to zero by the map induced by some point-neighborhood
-refinement of `U`. -/
+/-- *Degree $`0` cochains of a locally zero presheaf die after refinement.* Let {lean}`P` be a
+presheaf of abelian groups on any topological space, every section of which restricts to zero on a
+neighborhood of each point of its domain. Then every degree $`0` Čech cochain of {lean}`P` for a
+point-neighborhood cover {lean}`U` is sent to zero by the map induced by some point-neighborhood
+refinement of {lean}`U`. -/
 theorem exists_cechComplexMap_f_zero_eq_zero_of_locally_eq_zero
     (P : (Opens X)ᵒᵖ ⥤ AddCommGrpCat.{u})
     (hP : ∀ (W : Opens X) (s : P.obj (op W)) (x : X), x ∈ W →
@@ -279,11 +287,11 @@ theorem exists_cechComplexMap_f_zero_eq_zero_of_locally_eq_zero
   rw [this, op_comp, P.map_comp]
   exact (congrArg (P.map _).hom (hO x)).trans (map_zero _)
 
-/-- **Locally zero presheaves have no degree `0` Čech cohomology.** On any topological space, a
-presheaf of abelian groups every section of which restricts to zero on a neighborhood of each
-point of its domain has zero degree `0` Čech cohomology. Unlike the results above, neither
-paracompactness nor a condition on `P(∅)` is needed: degree `0` cochains only see the members of a
-cover, each of which contains its point. -/
+/-- *Locally zero presheaves have no degree $`0` Čech cohomology.* On any topological space, a
+presheaf of abelian groups every section of which restricts to zero on a neighborhood of each point
+of its domain has zero degree $`0` Čech cohomology. Unlike the results above, neither
+paracompactness nor a condition on $`P(\emptyset)` is needed: degree $`0` cochains only see the
+members of a cover, each of which contains its point. -/
 theorem isZero_cechCohomology_zero_obj_of_locally_eq_zero (P : (Opens X)ᵒᵖ ⥤ AddCommGrpCat.{u})
     (hP : ∀ (W : Opens X) (s : P.obj (op W)) (x : X), x ∈ W →
       ∃ (V : Opens X) (hVW : V ≤ W), x ∈ V ∧ P.map (homOfLE hVW).op s = 0) :

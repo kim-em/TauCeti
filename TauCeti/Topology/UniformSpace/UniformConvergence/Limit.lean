@@ -7,16 +7,18 @@ module
 
 public import Mathlib.Topology.UniformSpace.Equicontinuity
 
+set_option doc.verso true
+
 /-!
 # Functions with a prescribed limit form a closed subspace
 
-For any filter `l` on the domain `α` and any continuous assignment `g` of a prospective limit
-to each function, the functions `f` tending to `g f` along `l` form a closed subset of the space
-`α →ᵤ β` of functions with the topology of uniform convergence. Taking `g` constant, the
-functions tending to a fixed value form a closed subset.
+For any filter $`l` on the domain $`\alpha` and any continuous assignment $`g` of a prospective
+limit to each function, the functions $`f` tending to $`g(f)` along $`l` form a closed subset of the
+space $`\alpha \to_{u} \beta` of functions with the topology of uniform convergence. Taking $`g`
+constant, the functions tending to a fixed value form a closed subset.
 
-This is Mathlib's `Equicontinuous.isClosed_setOfPred_tendsto` applied to the evaluation maps
-`f ↦ f a`, which form an equicontinuous family on `α →ᵤ β`.
+This is Mathlib's {name}`Equicontinuous.isClosed_setOfPred_tendsto` applied to the evaluation maps
+$`f \mapsto f a`, which form an equicontinuous family on $`\alpha \to_{u} \beta`.
 -/
 
 public section
@@ -27,9 +29,9 @@ namespace UniformFun
 
 variable {α β : Type*} [UniformSpace β] {l : Filter α} {g : (α →ᵤ β) → β}
 
-/-- For a continuous `g : (α →ᵤ β) → β`, the functions `f` tending to `g f` along a filter form
-a closed subset for uniform convergence. In particular (`g` constant) so do the functions with a
-prescribed limit. No separation or completeness assumption on the codomain is needed. -/
+/-- For a continuous {lean}`g : (α →ᵤ β) → β`, the functions $`f` tending to $`g(f)` along a filter
+form a closed subset for uniform convergence. In particular ({lean}`g` constant) so do the functions
+with a prescribed limit. No separation or completeness assumption on the codomain is needed. -/
 theorem isClosed_setOfPred_tendsto (hg : Continuous g) :
     IsClosed {f : α →ᵤ β | Tendsto (toFun f) l (𝓝 (g f))} := by
   -- The evaluation maps are equicontinuous: by `equicontinuous_iff_continuous` this says that

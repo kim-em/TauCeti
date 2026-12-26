@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Density.Topology
 public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # The density line of a real vector bundle
 
@@ -22,7 +24,7 @@ linear maps, using the intrinsic pointwise topology of the density fibres.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16, Densities.
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16, Densities.
 -/
 
 public section
@@ -41,7 +43,7 @@ namespace Bundle.Trivialization
 variable (e e' : Trivialization F (π F V)) [e.IsLinear ℝ] [e'.IsLinear ℝ]
 
 open scoped Classical in
-/-- Evaluation in the frame of `e`, before the density total space receives its topology. -/
+/-- Evaluation in the frame of {lean}`e`, before the density total space receives its topology. -/
 def densityPretrivialization :
     Pretrivialization ℝ (π ℝ (fun x ↦ TauCeti.Density (V x) (Module.finrank ℝ F))) where
   toFun p := ⟨p.proj, p.snd (fun i ↦ e.symm p.proj (Module.finBasis ℝ F i))⟩

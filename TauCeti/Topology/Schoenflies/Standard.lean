@@ -8,40 +8,42 @@ module
 public import TauCeti.Topology.Schoenflies.Disc
 public import TauCeti.Analysis.InnerProductSpace.Hemisphere
 import TauCeti.Analysis.Normed.Module.Ball.Radial.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous Schoenflies straightening
 
-A bicollared `Sᵐ⁻¹` in `Sᵐ`, in any dimension `m ≥ 0`, can be carried to the equator by one ambient
-homeomorphism (`TauCeti.IsBicollar.exists_homeomorph_sphere_eq_equatorInclusion`), sending the
-closure of a chosen complementary domain onto the closed hemisphere around a pole `p`. The source
-is the unit sphere of a real normed space `E`, and the ambient sphere is that of a real inner
-product space `F` with `dim F = dim E + 1`. The boundary identification with the equator is
-prescribed by a homeomorphism from the source sphere to the unit sphere of the orthogonal
-complement of `p`, followed by `TauCeti.equatorInclusion`.
+A bicollared $`S^{m-1}` in $`S^m`, in any dimension $`m \ge 0`, can be carried to the equator by one
+ambient homeomorphism ({forward}`TauCeti.IsBicollar.exists_homeomorph_sphere_eq_equatorInclusion`),
+sending the closure of a chosen complementary domain onto the closed hemisphere around a pole $`p`.
+The source is the unit sphere of a real normed space $`E`, and the ambient sphere is that of a real
+inner product space $`F` with $`\dim F = \dim E + 1`. The boundary identification with the equator
+is prescribed by a homeomorphism from the source sphere to the unit sphere of the orthogonal
+complement of $`p`, followed by {name}`TauCeti.equatorInclusion`.
 
-For `m ≥ 2`, the positive and negative sides of the bicollar lie in the two complementary domains,
-so the same ambient homeomorphism carries the closures of the positive-side and negative-side
-complementary domains onto the closed hemispheres around `p` and `-p`
-(`TauCeti.IsBicollar.exists_homeomorph_eq_equatorInclusion`). This simultaneous conclusion
+For $`m \ge 2`, the positive and negative sides of the bicollar lie in the two complementary
+domains, so the same ambient homeomorphism carries the closures of the positive-side and
+negative-side complementary domains onto the closed hemispheres around $`p` and $`-p`
+({forward}`TauCeti.IsBicollar.exists_homeomorph_eq_equatorInclusion`). This simultaneous conclusion
 identifies the embedded sphere and its two sides as one standard pair, rather than identifying each
 complementary closure with a ball separately as in
-`TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`.
-For abstract pairs of discs, see
-`TauCeti.exists_homeomorph_sphere_of_union_closedBall_orthogonal`.
+{name}`TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`. For abstract
+pairs of discs, see {name}`TauCeti.exists_homeomorph_sphere_of_union_closedBall_orthogonal`.
 
 ## Main results
 
-* `TauCeti.IsBicollar.exists_homeomorph_sphere_eq_equatorInclusion`: ambient equatorial
-  straightening in every dimension `m ≥ 0`, sending a chosen complementary closure onto the closed
-  positive hemisphere.
-* `TauCeti.IsBicollar.exists_homeomorph_eq_equatorInclusion`: for `m ≥ 2`, simultaneous ambient
-  straightening sending the positive and negative bicollar-side complementary closures onto the
-  closed hemispheres around `p` and `-p`.
+* {forward}`TauCeti.IsBicollar.exists_homeomorph_sphere_eq_equatorInclusion`: ambient equatorial
+  straightening in every dimension $`m \ge 0`, sending a chosen complementary closure onto the
+  closed positive hemisphere.
+* {forward}`TauCeti.IsBicollar.exists_homeomorph_eq_equatorInclusion`: for $`m \ge 2`, simultaneous
+  ambient straightening sending the positive and negative bicollar-side complementary closures onto
+  the closed hemispheres around $`p` and $`-p`.
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66
   (1960), 74–76, Theorem 5.
 -/
 
@@ -57,12 +59,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {σ : sphere (0 : E) 1 → sphere (0 : F) 1}
   {b : sphere (0 : E) 1 × ℝ → sphere (0 : F) 1}
 
-/-- **Ambient equatorial straightening in all dimensions (`m ≥ 0`).** In a real inner product space
-`F` with `finrank ℝ F = finrank ℝ E + 1`, for any pole `p : sphere (0 : F) 1`, any homeomorphism
-`e : S(E) ≃ₜ S((ℝ ∙ p)ᗮ)`, and any chosen exterior point `y ∉ range σ`, there is an ambient
-homeomorphism `h : S(F) ≃ₜ S(F)` straightening `σ` to `equatorInclusion (p : F) ∘ e` and carrying
-`closure (connectedComponentIn (range σ)ᶜ y)` onto the closed hemisphere `{z | 0 ≤ ⟪z, p⟫}` (and
-the opposite complementary domain onto `{z | ⟪z, p⟫ < 0}`). -/
+/-- *Ambient equatorial straightening in all dimensions ($`m \ge 0`).* In a real inner product space
+{lean}`F` with {lean}`finrank ℝ F = finrank ℝ E + 1`, for any pole {lean}`p : sphere (0 : F) 1`, any
+homeomorphism $`e : S(E) \simeq_{\mathrm{t}} S((\mathbb{R} \cdot p)^{\perp})`, and any chosen
+exterior point {lean}`y ∉ range σ`, there is an ambient homeomorphism
+$`h : S(F) \simeq_{\mathrm{t}} S(F)` straightening {lean}`σ` to {lean}`equatorInclusion (p : F) ∘ e`
+and carrying {lean}`closure (connectedComponentIn (range σ)ᶜ y)` onto the closed hemisphere
+{lean}`{z : F | 0 ≤ ⟪z, (p : F)⟫}` (and the opposite complementary domain onto
+{lean}`{z : F | ⟪z, (p : F)⟫ < 0}`). -/
 theorem exists_homeomorph_sphere_eq_equatorInclusion
     (hb : IsBicollar σ b) (hEF : finrank ℝ F = finrank ℝ E + 1)
     (p : sphere (0 : F) 1) (e : sphere (0 : E) 1 ≃ₜ sphere (0 : (ℝ ∙ (p : F))ᗮ) 1)
@@ -111,11 +115,11 @@ theorem exists_homeomorph_sphere_eq_equatorInclusion
   simp [Homeomorph.trans_apply, coe_hemisphereHomeomorph_symm_apply,
     coe_equatorInclusion_apply, he, norm_eq_of_mem_sphere]
 
-/-- **Simultaneous Schoenflies theorem.** A bicollared `Sᵐ⁻¹` in `Sᵐ`, for `m ≥ 2`, admits
-an ambient homeomorphism carrying the closures of the complementary domains containing the
-positive and negative sides of the bicollar onto the closed hemispheres around `p` and `-p`.
-Its boundary values satisfy `h (σ x) = equatorInclusion (p : F) (e x)` for the prescribed
-homeomorphism `e` of unit spheres. The same hemisphere characterizations hold at every point
+/-- *Simultaneous Schoenflies theorem.* A bicollared $`S^{m-1}` in $`S^m`, for $`m \ge 2`, admits an
+ambient homeomorphism carrying the closures of the complementary domains containing the positive and
+negative sides of the bicollar onto the closed hemispheres around {lean}`p` and $`-p`. Its boundary
+values satisfy $`h(\sigma(x)) = \operatorname{equatorInclusion}(p : F, e(x))` for the prescribed
+homeomorphism {lean}`e` of unit spheres. The same hemisphere characterizations hold at every point
 of each side of the bicollar. -/
 theorem exists_homeomorph_eq_equatorInclusion
     (hb : IsBicollar σ b) (hEF : finrank ℝ F = finrank ℝ E + 1)

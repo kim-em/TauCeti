@@ -7,25 +7,30 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.ParacompactHomotopyCat
 public import TauCeti.Topology.VectorBundle.FiniteRank.HomotopyInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rank-`k` vector bundles as a functor on the homotopy category
+# Rank-$`k` vector bundles as a functor on the homotopy category
 
-For a nontrivially normed field `𝕜` that is a complete normed `ℝ`-algebra, sending a paracompact
-Hausdorff space `X` to the set `FiniteRankBundleCore.RankClass 𝕜 X k` of isomorphism classes of
-rank-`k` vector-bundle cores over `X`, with pullback of classes, is a functor
-`TauCeti.rankClassFunctor 𝕜 k : HoParaᵒᵖ ⥤ Type _` on the homotopy category
-`TauCeti.ParacompactHomotopyCat`: homotopic maps pull back isomorphic cores
-(`TauCeti.FiniteRankBundleCore.pullbackRankClass_eq_of_homotopic`).
+For a nontrivially normed field $`\mathbb{k}` that is a complete normed $`\mathbb{R}`-algebra,
+sending a paracompact Hausdorff space $`X` to the set
+{name}`TauCeti.FiniteRankBundleCore.RankClass` of $`\mathbb{k}`, $`X` and $`k` of isomorphism
+classes of rank-$`k` vector-bundle cores over $`X`, with pullback of classes, is a functor
+$`\operatorname{rankClassFunctor}(\mathbb{k}, k) : \mathrm{HoPara}^{\mathrm{op}} \to \mathrm{Type}`
+on the homotopy category {name}`TauCeti.ParacompactHomotopyCat`: homotopic maps pull back isomorphic
+cores ({name}`TauCeti.FiniteRankBundleCore.pullbackRankClass_eq_of_homotopic`).
 
 ## Main definitions
 
-* `TauCeti.rankClassFunctor`: rank-`k` vector bundles as a functor on `HoParaᵒᵖ`.
+* {forward}`TauCeti.rankClassFunctor`: rank-$`k` vector bundles as a functor on
+  $`\mathrm{HoPara}^{\mathrm{op}}`.
 
 ## Main results
 
-* `TauCeti.rankClassFunctor_obj`, `TauCeti.rankClassFunctor_map_homMk`: the functor sends `X` to
-  its rank-`k` classes and the class of `f` to pullback along `f`.
+* {forward}`TauCeti.rankClassFunctor_obj`, {forward}`TauCeti.rankClassFunctor_map_homMk`: the
+  functor sends $`X` to its rank-$`k` classes and the class of $`f` to pullback along $`f`.
 -/
 
 public section
@@ -40,8 +45,8 @@ open FiniteRankBundleCore
 
 variable (𝕜 : Type v) [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] [CompleteSpace 𝕜] (k : ℕ)
 
-/-- Pullback of isomorphism classes of rank-`k` cores, as a contravariant functor on paracompact
-Hausdorff spaces into types, before passing to homotopy classes. -/
+/-- Pullback of isomorphism classes of rank-{lean}`k` cores, as a contravariant functor on
+paracompact Hausdorff spaces into types, before passing to homotopy classes. -/
 -- Public and exposed because the exposed `rankClassFunctor` is built from it.
 @[expose] def rankClassFunctorAux : isParacompactT2.{u}.FullSubcategory ⥤ (Type (max u v))ᵒᵖ where
   obj X := op (RankClass 𝕜 X.obj k)
@@ -55,9 +60,9 @@ Hausdorff spaces into types, before passing to homotopy classes. -/
     ext c
     exact (pullbackRankClass_comp f.hom.hom g.hom.hom k c).symm
 
-/-- **Rank-`k` vector bundles on the homotopy category.** `X ↦ Vect_k(X)`, the isomorphism
-classes of rank-`k` vector-bundle cores over `X`, with pullback of classes; homotopic maps pull
-back isomorphic cores. -/
+/-- *Rank-{lean}`k` vector bundles on the homotopy category.* $`X \mapsto \operatorname{Vect}_k(X)`,
+the isomorphism classes of rank-{lean}`k` vector-bundle cores over $`X`, with pullback of classes;
+homotopic maps pull back isomorphic cores. -/
 -- Exposed because the statement of `rankClassFunctor_map_homMk` types its argument through
 -- `rankClassFunctor_obj`, which holds by unfolding.
 @[expose] def rankClassFunctor : ParacompactHomotopyCat.{u}ᵒᵖ ⥤ Type (max u v) :=
@@ -66,12 +71,13 @@ back isomorphic cores. -/
     Quiver.Hom.unop_inj (congrArg TypeCat.ofHom
       (pullbackRankClass_eq_of_homotopic (paracompactHomotopicRel_iff.1 h) k))).leftOp
 
-/-- `rankClassFunctor` sends `X` to the rank-`k` classes over `X`. -/
+/-- {name}`rankClassFunctor` sends {lean}`X` to the rank-{lean}`k` classes over {lean}`X`. -/
 theorem rankClassFunctor_obj (X : ParacompactHomotopyCat.{u}) :
     (rankClassFunctor 𝕜 k).obj (op X) = RankClass 𝕜 X.as.obj k :=
   (rfl)
 
-/-- `rankClassFunctor` acts on the class of `f` by pulling back rank-`k` classes along `f`. -/
+/-- {name}`rankClassFunctor` acts on the class of {lean}`f` by pulling back rank-{lean}`k` classes
+along {lean}`f`. -/
 @[simp]
 theorem rankClassFunctor_map_homMk {X Y : ParacompactHomotopyCat.{u}} (f : C(X.as.obj, Y.as.obj))
     (c : RankClass 𝕜 Y.as.obj k) :

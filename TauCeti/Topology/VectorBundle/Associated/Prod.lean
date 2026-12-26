@@ -8,38 +8,43 @@ module
 public import TauCeti.Topology.VectorBundle.Associated.Basic
 public import TauCeti.Topology.FiberBundle.Associated.Prod
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of associated vector bundles
 
-Let `P → B` be a principal `G`-bundle and let `G` act continuously and linearly on two normed
-spaces `F₁` and `F₂`. The bundle associated with the direct sum `F₁ × F₂` of the two
+Let $`P \to B` be a principal $`G`-bundle and let $`G` act continuously and linearly on two normed
+spaces $`F_1` and $`F_2`. The bundle associated with the direct sum $`F_1 \times F_2` of the two
 representations is the direct sum of the two associated vector bundles:
 
-`P ×_G (F₁ × F₂) ≅ (P ×_G F₁) ⊕ (P ×_G F₂)`, `[p, (v, w)] ↦ ([p, v], [p, w])`.
+$`P \times_G (F_1 \times F_2) \cong (P \times_G F_1) \oplus (P \times_G F_2)`,
+$`[p, (v, w)] \mapsto ([p, v], [p, w])`.
 
 The underlying fibre bijections and the homeomorphism of total spaces are
-`TauCeti.AssociatedBundle.prodEquiv` and `TauCeti.AssociatedBundle.prodHomeomorph`. This file
-records that the fibre maps are continuous linear equivalences
-(`TauCeti.AssociatedBundle.prodContinuousLinearEquiv`), so that the comparison is an isomorphism of
-vector bundles. Linear invariants of vector bundles, such as Euler classes, of the bundle associated
-with a direct sum of representations can then be computed from the summands.
+{name}`TauCeti.AssociatedBundle.prodEquiv` and {name}`TauCeti.AssociatedBundle.prodHomeomorph`. This
+file records that the fibre maps are continuous linear equivalences
+({forward}`TauCeti.AssociatedBundle.prodContinuousLinearEquiv`), so that the comparison is an
+isomorphism of vector bundles. Linear invariants of vector bundles, such as Euler classes, of the
+bundle associated with a direct sum of representations can then be computed from the summands.
 
 ## Main definitions
 
-* `TauCeti.AssociatedBundle.prodContinuousLinearEquiv`: the fibrewise continuous linear
-  equivalence `P ×_G (F₁ × F₂) ≃ (P ×_G F₁) × (P ×_G F₂)`.
+* {forward}`TauCeti.AssociatedBundle.prodContinuousLinearEquiv`: the fibrewise continuous linear
+  equivalence $`P \times_G (F_1 \times F_2) \simeq (P \times_G F_1) \times (P \times_G F_2)`.
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.prodContinuousLinearEquiv_mk`: `[p, (v, w)] ↦ ([p, v], [p, w])` in
-  every principal frame `p`.
-* `TauCeti.AssociatedBundle.continuous_prodContinuousLinearEquiv`: the fibre maps are continuous
-  on total spaces, into the fibrewise direct sum `(P ×_G F₁) ×ᵇ (P ×_G F₂)`.
+* {forward}`TauCeti.AssociatedBundle.prodContinuousLinearEquiv_mk`:
+  $`[p, (v, w)] \mapsto ([p, v], [p, w])` in every principal frame $`p`.
+* {forward}`TauCeti.AssociatedBundle.continuous_prodContinuousLinearEquiv`: the fibre maps are
+  continuous on total spaces, into the fibrewise direct sum
+  $`(P \times_G F_1) \times^{\mathrm{b}} (P \times_G F_2)`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_,
   Springer, 1993, §10.7.
 -/
 
@@ -61,11 +66,13 @@ variable {𝕜 B G F₁ F₂ : Type*} [NontriviallyNormedField 𝕜]
   [DistribMulAction G F₂] [SMulCommClass G 𝕜 F₂] [ContinuousSMul G F₂]
 
 variable (𝕜) in
-/-- **The bundle associated with a direct sum is the direct sum of the associated bundles**: the
-fibrewise continuous linear equivalence `P ×_G (F₁ × F₂) ≃ (P ×_G F₁) × (P ×_G F₂)`, which reads
-`[p, (v, w)] ↦ ([p, v], [p, w])` in every principal frame `p`
-(`TauCeti.AssociatedBundle.prodContinuousLinearEquiv_mk`). Its underlying bijection is
-`TauCeti.AssociatedBundle.prodEquiv` (`TauCeti.AssociatedBundle.coe_prodContinuousLinearEquiv`). -/
+/-- *The bundle associated with a direct sum is the direct sum of the associated bundles*: the
+fibrewise continuous linear equivalence
+$`P \times_G (F_1 \times F_2) \simeq (P \times_G F_1) \times (P \times_G F_2)`, which reads
+$`[p, (v, w)] \mapsto ([p, v], [p, w])` in every principal frame $`p`
+({forward}`TauCeti.AssociatedBundle.prodContinuousLinearEquiv_mk`). Its underlying bijection is
+{name}`TauCeti.AssociatedBundle.prodEquiv`
+({forward}`TauCeti.AssociatedBundle.coe_prodContinuousLinearEquiv`). -/
 def prodContinuousLinearEquiv (b : B) :
     AssociatedBundle G P (F₁ × F₂) b ≃L[𝕜]
       AssociatedBundle G P F₁ b × AssociatedBundle G P F₂ b :=
@@ -75,8 +82,8 @@ def prodContinuousLinearEquiv (b : B) :
     ((mkContinuousLinearEquiv 𝕜 G (F := F₁) p).prodCongr
       (mkContinuousLinearEquiv 𝕜 G (F := F₂) p))
 
-/-- **The direct-sum comparison in a frame**: `[p, (v, w)] ↦ ([p, v], [p, w])` for every point `p`
-of the principal fibre. -/
+/-- *The direct-sum comparison in a frame*: $`[p, (v, w)] \mapsto ([p, v], [p, w])` for every point
+{lean}`p` of the principal fibre. -/
 @[simp]
 theorem prodContinuousLinearEquiv_mk {b : B} (p : P b) (v : F₁) (w : F₂) :
     prodContinuousLinearEquiv 𝕜 b (mk G p (v, w)) = (mk G p v, mk G p w) := by
@@ -86,21 +93,21 @@ theorem prodContinuousLinearEquiv_mk {b : B} (p : P b) (v : F₁) (w : F₂) :
     ← mk_smul, ← mk_smul, PrincipalBundle.smul_division]
 
 /-- The fibre maps of the direct-sum comparison are the bijections
-`TauCeti.AssociatedBundle.prodEquiv`. -/
+{name}`TauCeti.AssociatedBundle.prodEquiv`. -/
 theorem coe_prodContinuousLinearEquiv (b : B) :
     ⇑(prodContinuousLinearEquiv 𝕜 (G := G) (P := P) (F₁ := F₁) (F₂ := F₂) b) = prodEquiv b :=
   funext fun x ↦ by
     obtain ⟨p, ⟨v, w⟩, rfl⟩ := exists_mk x
     rw [prodContinuousLinearEquiv_mk, prodEquiv_mk]
 
-/-- **The inverse direct-sum comparison in a frame**: `([p, v], [p, w]) ↦ [p, (v, w)]`. -/
+/-- *The inverse direct-sum comparison in a frame*: $`([p, v], [p, w]) \mapsto [p, (v, w)]`. -/
 @[simp]
 theorem prodContinuousLinearEquiv_symm_mk {b : B} (p : P b) (v : F₁) (w : F₂) :
     (prodContinuousLinearEquiv 𝕜 b).symm (mk G p v, mk G p w) = mk G p (v, w) := by
   rw [ContinuousLinearEquiv.symm_apply_eq, prodContinuousLinearEquiv_mk]
 
-/-- **The direct-sum comparison is continuous** on total spaces: it is the homeomorphism
-`TauCeti.AssociatedBundle.prodHomeomorph` onto the fibrewise direct sum. -/
+/-- *The direct-sum comparison is continuous* on total spaces: it is the homeomorphism
+{name}`TauCeti.AssociatedBundle.prodHomeomorph` onto the fibrewise direct sum. -/
 theorem continuous_prodContinuousLinearEquiv :
     Continuous fun v : TotalSpace (F₁ × F₂) (AssociatedBundle G P (F₁ × F₂)) ↦
       TotalSpace.mk' (F₁ × F₂) (E := AssociatedBundle G P F₁ ×ᵇ AssociatedBundle G P F₂)
@@ -109,7 +116,7 @@ theorem continuous_prodContinuousLinearEquiv :
     rw [coe_prodContinuousLinearEquiv]
     exact prodHomeomorph_apply v.snd
 
-/-- **The inverse direct-sum comparison is continuous** on total spaces. -/
+/-- *The inverse direct-sum comparison is continuous* on total spaces. -/
 theorem continuous_prodContinuousLinearEquiv_symm :
     Continuous fun v : TotalSpace (F₁ × F₂) (AssociatedBundle G P F₁ ×ᵇ AssociatedBundle G P F₂) ↦
       TotalSpace.mk' (F₁ × F₂) (E := AssociatedBundle G P (F₁ × F₂))

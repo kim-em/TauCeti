@@ -11,53 +11,58 @@ import TauCeti.Data.SignType.Basic
 import TauCeti.Topology.Algebra.Module.Determinant
 import TauCeti.Topology.VectorBundle.Coordinates
 import TauCeti.Topology.VectorBundle.Orientation.Atlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector bundles over the circle clutched by a linear automorphism
 
-For a continuous linear automorphism `A` of a real normed space `F`, the vector bundle
-`TauCeti.circleClutchingCore A` over the unit circle is glued from the trivial bundles with fibre
-`F` over the two charts of the Möbius line bundle, the circle minus `1` (index `false`) and the
-circle minus `-1` (index `true`). The charts overlap in the open upper and lower half-circles; the
-transition from the chart `false` to the chart `true` is the identity on the upper half-circle and
-`A` on the lower one. This is the bundle over a closed orbit whose fibre comes back to itself
-through `A` after one turn, the shape of the normal bundles of the critical circles of a
-Morse–Bott function on a mapping torus.
+For a continuous linear automorphism $`A` of a real normed space $`F`, the vector bundle
+{forward}`TauCeti.circleClutchingCore` of $`A` over the unit circle is glued from the trivial
+bundles with fibre $`F` over the two charts of the Möbius line bundle, the circle minus $`1`
+(index {name}`false`) and the circle minus $`-1` (index {name}`true`). The charts overlap in the
+open upper and lower half-circles; the transition from the chart {name}`false` to the chart
+{name}`true` is the identity on the upper half-circle and $`A` on the lower one. This is the bundle
+over a closed orbit whose fibre comes back to itself through $`A` after one turn, the shape of the
+normal bundles of the critical circles of a Morse–Bott function on a mapping torus.
 
-Its orientation local system is read off from `A`:
+Its orientation local system is read off from $`A`:
 
-* The bundle is orientable exactly when `det A > 0`
-  (`TauCeti.nonempty_vectorBundleOrientation_circleClutchingCore_iff`): an orientation reads as a
-  single orientation of `F` in each chart, and these must agree on the upper half-circle and
-  differ by `A` on the lower one.
-* Hence the orientation character of the circle, the sign of transport once around it, is the
-  sign of `det A` (`TauCeti.coe_freeLoopOrientationCharacter_circleClutchingCore_id`). Read
-  through the two charts, transport around a loop from the upper to the lower half-circle and
-  back applies `A`, and the general computation of transport in trivializations gives the same
-  sign (`TauCeti.coe_orientationCharacter_circleClutchingCore_fromPath_trans`).
+* The bundle is orientable exactly when $`\det A > 0`
+  ({forward}`TauCeti.nonempty_vectorBundleOrientation_circleClutchingCore_iff`): an orientation
+  reads as a single orientation of $`F` in each chart, and these must agree on the upper half-circle
+  and differ by $`A` on the lower one.
+* Hence the orientation character of the circle, the sign of transport once around it, is the sign
+  of $`\det A` ({forward}`TauCeti.coe_freeLoopOrientationCharacter_circleClutchingCore_id`). Read
+  through the two charts, transport around a loop from the upper to the lower half-circle and back
+  applies $`A`, and the general computation of transport in trivializations gives the same sign
+  ({forward}`TauCeti.coe_orientationCharacter_circleClutchingCore_fromPath_trans`).
 
-The sign of `det A`, not the sign of any larger transition, is what the bundle sees. For
-`A = diag(1, -1)` on `ℝ²` the character is `-1`, while for `A = diag(1, -1, -1)` on `ℝ³`, which
-adds a line bundle of transition `-1`, it is `1`. On `F = ℝ` the Möbius line bundle
-(`TauCeti.moebiusCore`) has the transitions of the clutching by `-1`, and it is not orientable
-(`TauCeti.isEmpty_vectorBundleOrientation_moebiusCore`).
+The sign of $`\det A`, not the sign of any larger transition, is what the bundle sees. For
+$`A = \operatorname{diag}(1, -1)` on $`\mathbb{R}^2` the character is $`-1`, while for
+$`A = \operatorname{diag}(1, -1, -1)` on $`\mathbb{R}^3`, which adds a line bundle of transition
+$`-1`, it is $`1`. On $`F = \mathbb{R}` the Möbius line bundle ({name}`TauCeti.moebiusCore`) has the
+transitions of the clutching by $`-1`, and it is not orientable
+({name}`TauCeti.isEmpty_vectorBundleOrientation_moebiusCore`).
 
 ## Main definitions
 
-* `TauCeti.circleClutchingCore A`: the vector bundle over the circle clutched by `A`.
+* {forward}`TauCeti.circleClutchingCore` of $`A`: the vector bundle over the circle clutched by
+  $`A`.
 
 ## Main results
 
-* `TauCeti.nonempty_vectorBundleOrientation_circleClutchingCore_iff`: the bundle is orientable
-  exactly when `det A > 0`.
-* `TauCeti.coe_freeLoopOrientationCharacter_circleClutchingCore_id`: its orientation character
-  around the circle is the sign of `det A`.
-* `TauCeti.coe_orientationCharacter_circleClutchingCore_fromPath_trans`: the same for a based
-  loop through the two charts.
+* {forward}`TauCeti.nonempty_vectorBundleOrientation_circleClutchingCore_iff`: the bundle is
+  orientable exactly when $`\det A > 0`.
+* {forward}`TauCeti.coe_freeLoopOrientationCharacter_circleClutchingCore_id`: its orientation
+  character around the circle is the sign of $`\det A`.
+* {forward}`TauCeti.coe_orientationCharacter_circleClutchingCore_fromPath_trans`: the same for a
+  based loop through the two charts.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §2 and §12.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.2 (orientation local systems of Morse–Bott negative
@@ -75,10 +80,11 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The **vector bundle over the circle clutched by `A`**, glued from the trivial bundles with
-fibre `F` over the circle minus `1` (chart `false`) and minus `-1` (chart `true`). The transition
-from the chart `false` to the chart `true` is the identity on the upper half-circle and `A` on the
-lower one; the reverse transition is the identity and `A⁻¹`. -/
+/-- The *vector bundle over the circle clutched by {lean}`A`*, glued from the trivial bundles with
+fibre {lean}`F` over the circle minus $`1` (chart {name}`false`) and minus $`-1` (chart
+{name}`true`). The transition from the chart {name}`false` to the chart {name}`true` is the identity
+on the upper half-circle and {lean}`A` on the lower one; the reverse transition is the identity and
+$`A^{-1}`. -/
 def circleClutchingCore (A : F ≃L[ℝ] F) : VectorBundleCore ℝ Circle F Bool where
   baseSet := moebiusBaseSet
   isOpen_baseSet i := by simpa only [moebiusCore_baseSet] using moebiusCore.isOpen_baseSet i
@@ -111,15 +117,16 @@ theorem circleClutchingCore_baseSet (i : Bool) :
     (circleClutchingCore A).baseSet i = moebiusBaseSet i :=
   (rfl)
 
-/-- The base set of the local trivialization `i` of the clutched bundle is
-`TauCeti.moebiusBaseSet i`. -/
+/-- The base set of the local trivialization {lean}`i` of the clutched bundle is
+{lean}`TauCeti.moebiusBaseSet i`. -/
 @[simp]
 theorem circleClutchingCore_localTriv_baseSet (i : Bool) :
     ((circleClutchingCore A).localTriv i).baseSet = moebiusBaseSet i :=
   (rfl)
 
 /-- The transitions of the clutched bundle: the identity from a chart to itself and on the upper
-half-circle, and otherwise `A` from the chart `false` to the chart `true` and `A⁻¹` back. -/
+half-circle, and otherwise {lean}`A` from the chart {name}`false` to the chart {name}`true` and
+$`A^{-1}` back. -/
 @[simp]
 theorem circleClutchingCore_coordChange (i j : Bool) (z : Circle) :
     (circleClutchingCore A).coordChange i j z =
@@ -132,14 +139,14 @@ theorem circleClutchingCore_coordChange_of_pos (i j : Bool) {z : Circle} (hz : 0
     (circleClutchingCore A).coordChange i j z = ContinuousLinearMap.id ℝ F := by
   simp [hz]
 
-/-- On the lower half-circle the transition of the clutched bundle from the chart `false` to the
-chart `true` is `A`. -/
+/-- On the lower half-circle the transition of the clutched bundle from the chart {name}`false` to
+the chart {name}`true` is {lean}`A`. -/
 theorem circleClutchingCore_coordChange_false_true_of_neg {z : Circle} (hz : (z : ℂ).im < 0) :
     (circleClutchingCore A).coordChange false true z = A := by
   simp [hz.not_gt]
 
-/-- On the lower half-circle the transition of the clutched bundle from the chart `true` to the
-chart `false` is `A⁻¹`. -/
+/-- On the lower half-circle the transition of the clutched bundle from the chart {name}`true` to
+the chart {name}`false` is $`A^{-1}`. -/
 theorem circleClutchingCore_coordChange_true_false_of_neg {z : Circle} (hz : (z : ℂ).im < 0) :
     (circleClutchingCore A).coordChange true false z = A.symm := by
   simp [hz.not_gt]
@@ -147,7 +154,7 @@ theorem circleClutchingCore_coordChange_true_false_of_neg {z : Circle} (hz : (z 
 variable [FiniteDimensional ℝ F] {ι : Type*} [Fintype ι] (hι : Fintype.card ι = finrank ℝ F)
 
 include hι in
-/-- **The clutched bundle is orientable exactly when `det A > 0`.** -/
+/-- *The clutched bundle is orientable exactly when $`\det A > 0`.* -/
 theorem nonempty_vectorBundleOrientation_circleClutchingCore_iff :
     Nonempty (VectorBundleOrientation F (circleClutchingCore A).Fiber ι) ↔
       0 < (A : F →L[ℝ] F).det := by
@@ -187,9 +194,9 @@ theorem nonempty_vectorBundleOrientation_circleClutchingCore_iff :
     · obtain ⟨hij, him⟩ := not_or.1 hz
       cases i <;> cases j <;> simp [Z, him, ContinuousLinearEquiv.det_coe_symm, h] at hij ⊢
 
-/-- **The orientation character of the clutched bundle around the circle is the sign of
-`det A`.** Transport once around the circle preserves orientations of the fibres exactly when
-`det A > 0`, and reverses them exactly when `det A < 0`. -/
+/-- *The orientation character of the clutched bundle around the circle is the sign of
+$`\det A`.* Transport once around the circle preserves orientations of the fibres exactly when
+$`\det A > 0`, and reverses them exactly when $`\det A < 0`. -/
 theorem coe_freeLoopOrientationCharacter_circleClutchingCore_id :
     (VectorBundleOrientationCover.freeLoopOrientationCharacter F (circleClutchingCore A).Fiber hι
       (ContinuousMap.id Circle) : ℤ) = SignType.sign (A : F →L[ℝ] F).det := by
@@ -203,10 +210,10 @@ theorem coe_freeLoopOrientationCharacter_circleClutchingCore_id :
     exact ⟨fun ⟨s, hs⟩ ↦ ⟨s, s.continuous, hs⟩, fun ⟨s, hs, hs'⟩ ↦ ⟨⟨s, hs⟩, hs'⟩⟩
   exact (coe_units_eq_sign_iff A.det_coe_ne_zero).2 key
 
-/-- **Transport around the circle through the two charts is `A`.** For a loop at a point `p` of
-the upper half-circle that runs along a path `γ` in the circle minus `1` to a point `q` of the
-lower half-circle and back along a path `γ'` in the circle minus `-1`, the orientation character
-is the sign of `det A`. -/
+/-- *Transport around the circle through the two charts is {lean}`A`.* For a loop at a point
+{lean}`p` of the upper half-circle that runs along a path {lean}`γ` in the circle minus $`1` to a
+point {lean}`q` of the lower half-circle and back along a path {lean}`γ'` in the circle minus $`-1`,
+the orientation character is the sign of $`\det A`. -/
 theorem coe_orientationCharacter_circleClutchingCore_fromPath_trans {p q : Circle}
     (hp : 0 < (p : ℂ).im) (hq : (q : ℂ).im < 0) (γ : Path p q) (γ' : Path q p)
     (hγ : ∀ t, γ t ∈ moebiusBaseSet false) (hγ' : ∀ t, γ' t ∈ moebiusBaseSet true) :
@@ -226,7 +233,7 @@ theorem coe_orientationCharacter_circleClutchingCore_fromPath_trans {p q : Circl
     Z.det_coordChangeL_localTriv_eq_det_coordChange (mem_moebiusBaseSet_of_im_ne_zero hq.ne false)
       (mem_moebiusBaseSet_of_im_ne_zero hq.ne true), hp, hq.not_gt]
 
-/-- The **rank-two clutching by `diag(1, -1)`** is not orientable: its orientation character is
+/-- The *rank-two clutching by `diag(1, -1)`* is not orientable: its orientation character is
 `-1`. -/
 example :
     (VectorBundleOrientationCover.freeLoopOrientationCharacter (Fin 2 → ℝ)
@@ -236,7 +243,7 @@ example :
   rw [coe_freeLoopOrientationCharacter_circleClutchingCore_id]
   simp [ContinuousLinearMap.det, Matrix.det_mulVecLin, Fin.prod_univ_succ]
 
-/-- The **rank-three clutching by `diag(1, -1, -1)`** is orientable: its orientation character is
+/-- The *rank-three clutching by `diag(1, -1, -1)`* is orientable: its orientation character is
 `1`. -/
 example :
     (VectorBundleOrientationCover.freeLoopOrientationCharacter (Fin 3 → ℝ)

@@ -8,57 +8,62 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Slant
 public import TauCeti.CategoryTheory.Linear.Int
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slant products of first Chern classes on a product
 
-Let `D` be a complex vector bundle over a product `X × Y`. The slant products of its first Chern
-class `c₁(D) ∈ H²(X × Y; ℤ)` by the homology classes of `X` are the classes
-`c₁(D) / x ∈ H^q(Y; ℤ)`, `x ∈ Hₚ(X)`, `p + q = 2`: the slant by the class `[x₀]` of a point has
-degree two, the slant by a loop degree one. For a universal line bundle over `X` times a parameter
-space, such as a moduli space of solutions of an equation on `X`, these are the point and loop
-classes of the parameter space.
+Let $`D` be a complex vector bundle over a product $`X \times Y`. The slant products of its first
+Chern class `c₁(D) ∈ H²(X × Y; ℤ)` by the homology classes of $`X` are the classes
+`c₁(D) / x ∈ H^q(Y; ℤ)`, $`x \in H_p(X)`, $`p + q = 2`: the slant by the class $`[x_0]` of a point
+has degree two, the slant by a loop degree one. For a universal line bundle over $`X` times a
+parameter space, such as a moduli space of solutions of an equation on $`X`, these are the point and
+loop classes of the parameter space.
 
 This file computes these slant products.
 
-* **A line twisted by a pulled-back line.** If `D ≃ g^* E ⊗ U` for lines `E` over `X`, `U` over
-  `B` and a continuous map `g : B → X`, then `c₁(D) = g^* c₁(E) + c₁(U)`
-  (`TauCeti.firstChernClass_eq_singularCohomologyMap_add`). On `B = X × Y` with `g` the first
-  projection, the class `pr₁^* c₁(E)` contributes nothing to the slant products of degree `q ≠ 0`,
-  so `c₁(D) / x = c₁(U) / x` for every class `x` of degree `0` or `1`
-  (`TauCeti.singularSlant_firstChernClass_eq_of_fiberwise_pullback_fst_tensorProduct`). Twisting a
-  universal line by a fixed line `E` over `X` changes neither its point class nor its loop classes,
-  with no factor of two or division by a multiplicity; by contrast `c₁(U ⊗ U) = 2 c₁(U)` doubles
-  them.
-* **Points.** The slant product of `c₁(D)` by the class of a point `x₀` of `X` is the first Chern
-  class of the restriction of `D` to the slice `{x₀} × Y`, the pullback of `D` along
-  `y ↦ (x₀, y)` (`TauCeti.singularSlant_singularHomology₀Section_firstChernClass`).
-* **Naturality.** For continuous maps `f : X' → X` and `g : Y' → Y`,
+* *A line twisted by a pulled-back line.* If `D ≃ g^* E ⊗ U` for lines $`E` over $`X`, $`U` over
+  $`B` and a continuous map $`g : B \to X`, then `c₁(D) = g^* c₁(E) + c₁(U)`
+  ({name}`TauCeti.firstChernClass_eq_singularCohomologyMap_add`). On $`B = X \times Y` with $`g` the
+  first projection, the class `pr₁^* c₁(E)` contributes nothing to the slant products of degree
+  $`q \ne 0`, so $`c_1(D) / x = c_1(U) / x` for every class $`x` of degree $`0` or $`1`
+  ({forward}`TauCeti.singularSlant_firstChernClass_eq_of_fiberwise_pullback_fst_tensorProduct`).
+  Twisting a universal line by a fixed line $`E` over $`X` changes neither its point class nor its
+  loop classes, with no factor of two or division by a multiplicity; by contrast
+  $`c_1(U \otimes U) = 2 c_1(U)` doubles them.
+* *Points.* The slant product of $`c_1(D)` by the class of a point $`x_0` of $`X` is the first Chern
+  class of the restriction of $`D` to the slice `{x₀} × Y`, the pullback of $`D` along
+  $`y \mapsto (x_0, y)` ({forward}`TauCeti.singularSlant_singularHomology₀Section_firstChernClass`).
+* *Naturality.* For continuous maps $`f : X' \to X` and $`g : Y' \to Y`,
   `c₁((f × g)^* D) / x = g^* (c₁(D) / f_* x)`
-  (`TauCeti.singularSlant_firstChernClass_pullback_prodMap`): the slant products of a family pulled
-  back along a change of parameter space are pulled back.
+  ({forward}`TauCeti.singularSlant_firstChernClass_pullback_prodMap`): the slant products of a
+  family pulled back along a change of parameter space are pulled back.
 
-Slant products are stated over an arbitrary commutative ring and so, for `ℤ`, are taken with the
-`ℤ`-linear structure `ModuleCat.instLinear` of a category of modules, while first Chern classes
-carry the structure `Linear.preadditiveIntLinear` of a preadditive category. The first Chern
-classes are carried to the former by `eqToHom` along the uniqueness of the `ℤ`-linear structure
-(`CategoryTheory.Linear.subsingletonInt`), which commutes with the maps induced by continuous maps
-(`TopCat.singularCohomologyMap_comp_eqToHom`).
+Slant products are stated over an arbitrary commutative ring and so, for $`\mathbb{Z}`, are taken
+with the $`\mathbb{Z}`-linear structure {name}`ModuleCat.instLinear` of a category of modules, while
+first Chern classes carry the structure
+{name (full := CategoryTheory.Linear.preadditiveIntLinear)}`Linear.preadditiveIntLinear` of a
+preadditive category. The first Chern classes are carried to the former by `eqToHom` along the
+uniqueness of the $`\mathbb{Z}`-linear structure ({name}`CategoryTheory.Linear.subsingletonInt`),
+which commutes with the maps induced by continuous maps
+({name}`TopCat.singularCohomologyMap_comp_eqToHom`).
 
 ## Main results
 
-* `TauCeti.singularSlant_firstChernClass_eq_of_fiberwise_pullback_fst_tensorProduct`:
-  `c₁(D) / x = c₁(U) / x` for `D ≃ pr₁^* E ⊗ U` and `x` of degree `0` or `1`.
-* `TauCeti.singularSlant_singularHomology₀Section_firstChernClass`: `c₁(D) / [x₀]` is the first
-  Chern class of the restriction of `D` to `{x₀} × Y`.
-* `TauCeti.singularSlant_firstChernClass_pullback_prodMap`: naturality in both factors.
+* {forward}`TauCeti.singularSlant_firstChernClass_eq_of_fiberwise_pullback_fst_tensorProduct`:
+  $`c_1(D) / x = c_1(U) / x` for `D ≃ pr₁^* E ⊗ U` and $`x` of degree $`0` or $`1`.
+* {forward}`TauCeti.singularSlant_singularHomology₀Section_firstChernClass`: $`c_1(D) / [x_0]` is
+  the first Chern class of the restriction of $`D` to `{x₀} × Y`.
+* {forward}`TauCeti.singularSlant_firstChernClass_pullback_prodMap`: naturality in both factors.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6 (the slant product).
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6 (the slant product).
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §20 (the first Chern class of a tensor product of line bundles).
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609 (the universal line bundles of vortex and Seiberg–Witten moduli spaces).
 -/
 
@@ -99,12 +104,13 @@ variable {E : X → Type} [∀ x, AddCommGroup (E x)] [∀ x, Module ℂ (E x)]
   [∀ p, IsModuleTopology ℂ ((⇑(ContinuousMap.fst : C(X × Y, X)) *ᵖ E) p ⊗[ℂ] U p)]
   {φ : ∀ p, D p ≃L[ℂ] (⇑(ContinuousMap.fst : C(X × Y, X)) *ᵖ E) p ⊗[ℂ] U p}
 
-/-- **Twisting by a line pulled back from the first factor does not change the slant products of
-degree zero and one.** For complex line bundles `E` over `X` and `U` over `X × Y`, and a fibrewise
-complex-linear isomorphism `φ p : D p ≃ E p.1 ⊗ U p`, continuous on total spaces, the slant
-products of `c₁(D)` and `c₁(U)` by every homology class `x ∈ Hₚ(X; R)` with `p + q = 2` and
-`q ≠ 0` agree: `c₁(D) / x = c₁(U) / x`. For the class of a point (`p = 0`) these are classes of
-degree two on `Y`, for a loop (`p = 1`) classes of degree one. -/
+/-- *Twisting by a line pulled back from the first factor does not change the slant products of
+degree zero and one.* For complex line bundles {lean}`E` over {lean}`X` and {lean}`U` over
+$`X \times Y`, and a fibrewise complex-linear isomorphism `φ p : D p ≃ E p.1 ⊗ U p`, continuous on
+total spaces, the slant products of $`c_1(D)` and $`c_1(U)` by every homology class `x ∈ Hₚ(X; R)`
+with $`p + q = 2` and $`q \ne 0` agree: $`c_1(D) / x = c_1(U) / x`. For the class of a point
+($`p = 0`) these are classes of degree two on {lean}`Y`, for a loop ($`p = 1`) classes of degree
+one. -/
 theorem singularSlant_firstChernClass_eq_of_fiberwise_pullback_fst_tensorProduct
     (hF₁ : finrank ℂ F₁ = 1) (hF₂ : finrank ℂ F₂ = 1)
     (hφ : Continuous fun v : TotalSpace F D ↦ TotalSpace.mk' (ProjectiveTensor ℂ F₁ F₂)
@@ -139,11 +145,11 @@ theorem singularSlant_firstChernClass_eq_of_fiberwise_pullback_fst_tensorProduct
 
 end Twist
 
-/-- **The slant product of `c₁(D)` by a point is the first Chern class of the slice.** For a
-complex vector bundle `D` over `X × Y` and the class `[x₀] ∈ H₀(X; R)` of a point `x₀` with
-coefficient `r`, along a coefficient map `u` with `u (r ⊗ s) = s`, the slant product
-`c₁(D) / [x₀]` is the first Chern class of the restriction of `D` to the slice `{x₀} × Y`, its
-pullback along `y ↦ (x₀, y)`. -/
+/-- *The slant product of $`c_1(D)` by a point is the first Chern class of the slice.* For a complex
+vector bundle {lean}`D` over $`X \times Y` and the class `[x₀] ∈ H₀(X; R)` of a point {lean}`x₀`
+with coefficient {lean}`r`, along a coefficient map {lean}`u` with $`u (r \otimes s) = s`, the slant
+product $`c_1(D) / [x_0]` is the first Chern class of the restriction of {lean}`D` to the slice
+`{x₀} × Y`, its pullback along $`y \mapsto (x_0, y)`. -/
 theorem singularSlant_singularHomology₀Section_firstChernClass
     (u : R ⊗ ModuleCat.of ℤ (ULift.{0} ℤ) ⟶ ModuleCat.of ℤ (ULift.{0} ℤ)) (x₀ : X) (r : R)
     (hu : ∀ s, u (r ⊗ₜ s) = s) :
@@ -167,10 +173,10 @@ theorem singularSlant_singularHomology₀Section_firstChernClass
     (CartesianMonoidalCategory.lift (TopCat.ofHom (ContinuousMap.const (TopCat.of Y) x₀))
       (𝟙 (TopCat.of Y))) 2 (firstChernClass F D)).symm
 
-/-- **Naturality of the slant products of `c₁`.** For a complex vector bundle `D` over `X × Y`,
-continuous maps `f : X' → X` and `g : Y' → Y`, and `x ∈ Hₚ(X'; R)`,
+/-- *Naturality of the slant products of $`c_1`.* For a complex vector bundle {lean}`D` over
+$`X \times Y`, continuous maps $`f : X' \to X` and $`g : Y' \to Y`, and `x ∈ Hₚ(X'; R)`,
 `c₁((f × g)^* D) / x = g^* (c₁(D) / f_* x)`. In particular the slant products of a family pulled
-back along a change `g` of parameter space are the pullbacks of those of the family. -/
+back along a change {lean}`g` of parameter space are the pullbacks of those of the family. -/
 theorem singularSlant_firstChernClass_pullback_prodMap
     {X' Y' : Type} [TopologicalSpace X'] [TopologicalSpace Y'] (f : C(X', X)) (g : C(Y', Y))
     (u : R ⊗ S ⟶ ModuleCat.of ℤ (ULift.{0} ℤ)) {p q : ℕ} (h : p + q = 2)

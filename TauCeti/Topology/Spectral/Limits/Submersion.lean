@@ -10,44 +10,51 @@ public import TauCeti.Topology.Spectral.Limits.Descent
 public import TauCeti.Topology.Spectral.Limits.Detection
 public import TauCeti.Topology.Spectral.Limits.Maps
 public import TauCeti.Topology.Spectral.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cofiltered limits of spectral submersions
 
-Let `η : F ⟶ G` be a natural transformation between cofiltered diagrams of spectral spaces with
-spectral transition maps. If every component `η j` is a spectral submersion, then so is the induced
-map `lim F → lim G` of limits. Spectral submersions are therefore stable under cofiltered limits,
-which is what lets them be used for presentations of spectral spaces by limits.
+Let $`\eta : F \longrightarrow G` be a natural transformation between cofiltered diagrams of
+spectral spaces with spectral transition maps. If every component $`\eta j` is a spectral
+submersion, then so is the induced map $`\lim F \to \lim G` of limits. Spectral submersions are
+therefore stable under cofiltered limits, which is what lets them be used for presentations of
+spectral spaces by limits.
 
 The proof works with arbitrary limiting cones and proceeds by compactness of the constructible
 topology, in three steps.
 
 * The limit map is spectral because each of its coordinates is.
 * It is surjective: its image is pro-constructible, so a point outside it has a constructible
-  neighbourhood missing the image. That neighbourhood comes from a constructible set `W` at some
-  stage `j`, and the constructible set `η j ⁻¹' W` misses the image of the limit of `F`. It
-  therefore misses the image of a later stage `k`, which contradicts the surjectivity of `η k`.
-* It detects quasi-compact openness: if the preimage of `U` is quasi-compact open, then `U` is
-  constructible, so `U` comes from a constructible set `W` at some stage and its preimage comes
-  from a quasi-compact open `V` at some stage. The constructible sets `V` and `η k ⁻¹' W` have the
-  same preimage in the limit, so they agree at some later stage, where `η` is a spectral
-  submersion. Hence `W` is open there, and so is `U`.
+  neighbourhood missing the image. That neighbourhood comes from a constructible set $`W` at some
+  stage $`j`, and the constructible set $`(\eta j)^{-1}(W)` misses the image of the limit of $`F`.
+  It therefore misses the image of a later stage $`k`, which contradicts the surjectivity of
+  $`\eta k`.
+* It detects quasi-compact openness: if the preimage of $`U` is quasi-compact open, then $`U` is
+  constructible, so $`U` comes from a constructible set $`W` at some stage and its preimage comes
+  from a quasi-compact open $`V` at some stage. The constructible sets $`V` and $`(\eta k)^{-1}(W)`
+  have the same preimage in the limit, so they agree at some later stage, where $`\eta` is a
+  spectral submersion. Hence $`W` is open there, and so is $`U`.
 
-The ordinary quotient-map property is not preserved by cofiltered limits ([Arc] Remark 2.18), so
-the conclusion cannot be strengthened to `Topology.IsQuotientMap`.
+The ordinary quotient-map property is not preserved by cofiltered limits (\[Arc\] Remark 2.18), so
+the conclusion cannot be strengthened to {name}`Topology.IsQuotientMap`.
 
 ## Main results
 
-* `TopCat.isSpectralSubmersion_isLimitMap` — the map `hd.map c η` between limiting cones induced
-  by a levelwise spectral submersion `η` is a spectral submersion;
-  `TopCat.isSpectralSubmersion_limMap` is the same statement for `CategoryTheory.Limits.limMap η`.
-* `TopCat.isSpectralMap_isLimitMap`, `TopCat.isLimitMap_surjective` — the induced map is spectral
-  when `η` is levelwise spectral, and, for cofiltered diagrams, surjective when `η` is levelwise
-  surjective and spectral.
+* {forward}`TopCat.isSpectralSubmersion_isLimitMap` — the map
+  {name}`CategoryTheory.Limits.IsLimit.map` applied to hd, c and η between limiting cones induced by
+  a levelwise spectral submersion $`\eta` is a spectral submersion;
+  {forward}`TopCat.isSpectralSubmersion_limMap` is the same statement for
+  {name}`CategoryTheory.Limits.limMap` η.
+* {forward}`TopCat.isSpectralMap_isLimitMap`, {forward}`TopCat.isLimitMap_surjective` — the induced
+  map is spectral when $`\eta` is levelwise spectral, and, for cofiltered diagrams, surjective when
+  $`\eta` is levelwise surjective and spectral.
 
 ## References
 
-* [Arc] B. Bhatt, A. Mathew, *The arc-topology*, Forum Math. Pi 9 (2021), §2, Lemma 2.17 and
+* \[Arc\] B. Bhatt, A. Mathew, _The arc-topology_, Forum Math. Pi 9 (2021), §2, Lemma 2.17 and
   Remark 2.18.
 -/
 
@@ -70,9 +77,9 @@ variable {J : Type v} [Category.{w} J]
 
 include hF hG hc
 
-/-- The map `hd.map c η` between limits of diagrams of spectral spaces with spectral transition
-maps, induced by a natural transformation `η` with spectral components, is spectral. No
-filteredness is needed. -/
+/-- The map {lean}`hd.map c η` between limits of diagrams of spectral spaces with spectral
+transition maps, induced by a natural transformation {lean}`η` with spectral components, is
+spectral. No filteredness is needed. -/
 theorem isSpectralMap_isLimitMap (hη : ∀ j, IsSpectralMap (η.app j)) :
     IsSpectralMap (hd.map c η) := by
   have := spectralSpace_of_isLimit F hF c hc
@@ -97,9 +104,9 @@ variable (c : Cone F) (hc : IsLimit c) {d : Cone G} (hd : IsLimit d)
 include hF hG hc
 
 /-- A cofiltered limit of surjective spectral maps between spectral spaces with spectral
-transition maps is surjective: if the components of `η` are surjective spectral maps, then the
-induced map `hd.map c η` of limits is surjective. It is also spectral by
-`isSpectralMap_isLimitMap`. -/
+transition maps is surjective: if the components of {lean}`η` are surjective spectral maps, then the
+induced map {lean}`hd.map c η` of limits is surjective. It is also spectral by
+{name}`isSpectralMap_isLimitMap`. -/
 theorem isLimitMap_surjective (hη : ∀ j, IsSpectralMap (η.app j))
     (hη' : ∀ j, Function.Surjective (η.app j)) : Function.Surjective (hd.map c η) := by
   have := spectralSpace_of_isLimit F hF c hc
@@ -132,10 +139,10 @@ theorem isLimitMap_surjective (hη : ∀ j, IsSpectralMap (η.app j))
 
 include hη
 
-/-- **Cofiltered limits of spectral submersions.** Let `η : F ⟶ G` be a natural transformation
-between cofiltered diagrams of spectral spaces with spectral transition maps, each of whose
-components is a spectral submersion. Then the induced map `hd.map c η` from a limit of `F` to a
-limit of `G` is a spectral submersion. -/
+/-- *Cofiltered limits of spectral submersions.* Let $`\eta : F \longrightarrow G` be a natural
+transformation between cofiltered diagrams of spectral spaces with spectral transition maps, each of
+whose components is a spectral submersion. Then the induced map {lean}`hd.map c η` from a limit of
+{lean}`F` to a limit of {lean}`G` is a spectral submersion. -/
 theorem isSpectralSubmersion_isLimitMap : TauCeti.IsSpectralSubmersion (hd.map c η) := by
   have := spectralSpace_of_isLimit F hF c hc
   have := spectralSpace_of_isLimit G hG d hd
@@ -182,10 +189,10 @@ end Compatible
 
 include hF hG hη
 
-/-- **Cofiltered limits of spectral submersions** ([Arc] Lemma 2.17). Let `η : F ⟶ G` be a
-natural transformation between cofiltered diagrams of spectral spaces with spectral transition
-maps. If every component `η j` is a spectral submersion, then so is the induced map
-`limMap η : limit F ⟶ limit G`. -/
+/-- *Cofiltered limits of spectral submersions* (\[Arc\] Lemma 2.17). Let
+$`\eta : F \longrightarrow G` be a natural transformation between cofiltered diagrams of spectral
+spaces with spectral transition maps. If every component $`\eta j` is a spectral submersion, then so
+is the induced map {lean}`limMap η : limit F ⟶ limit G`. -/
 theorem isSpectralSubmersion_limMap : TauCeti.IsSpectralSubmersion (limMap η) :=
   isSpectralSubmersion_isLimitMap F G η hF hG hη _ (limit.isLimit F) (limit.isLimit G)
 

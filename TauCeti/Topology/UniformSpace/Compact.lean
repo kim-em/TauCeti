@@ -12,49 +12,53 @@ import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Topology.UniformSpace.Separation
 import Mathlib.Topology.UniformSpace.Compact
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact sets in uniform spaces: separating maps, disjoint images and near retractions
 
 A continuous injection of a compact uniform space into a Hausdorff uniform space is uniformly
-inducing (`Continuous.isUniformInducing_of_injective`).
+inducing ({forward}`Continuous.isUniformInducing_of_injective`).
 
 ## Finite subfamilies of separating maps
 
-If continuous maps `f i : X → Y` from a compact uniform space separate points through a closed
-set `V` (`∀ i, (f i x, f i y) ∈ V` implies `x = y`), then for every entourage `W` there is a
-finite set `F` of indices such that `∀ i ∈ F, (f i x, f i y) ∈ V` already implies `(x, y) ∈ W`
-(`TauCeti.exists_finset_forall_mem_of_isClosed`). The closed sets
-`{(x, y) | (f i x, f i y) ∈ V}` meet the compact complement of the interior of `W` in the empty
-set, so finitely many of them already do.
+If continuous maps $`f i : X \to Y` from a compact uniform space separate points through a closed
+set $`V` ($`\forall i,\ (f(i, x), f(i, y)) \in V` implies $`x = y`), then for every entourage $`W`
+there is a finite set $`F` of indices such that $`\forall i \in F,\ (f(i, x), f(i, y)) \in V`
+already implies $`(x, y) \in W` ({forward}`TauCeti.exists_finset_forall_mem_of_isClosed`). The
+closed sets $`\{(x, y) \mid (f(i, x), f(i, y)) \in V\}` meet the compact complement of the interior
+of $`W` in the empty set, so finitely many of them already do.
 
 ## Disjoint images of compact sets
 
-Finitely many pairwise disjoint compact closed sets `F i` have an entourage `U` whose images
-`U.image (F i)` are pairwise disjoint (`TauCeti.exists_mem_uniformity_disjoint_image`), by
-intersecting the entourages that Mathlib's `Disjoint.exists_uniform_thickening` gives for each pair.
+Finitely many pairwise disjoint compact closed sets $`F(i)` have an entourage $`U` whose images
+{name}`SetRel.image` of $`F(i)` under $`U` are pairwise disjoint
+({forward}`TauCeti.exists_mem_uniformity_disjoint_image`), by intersecting the entourages that
+Mathlib's {name}`Disjoint.exists_uniform_thickening` gives for each pair.
 
 ## Near retractions onto compact sets
 
-Let `S` be a compact subset of a uniform space `X`, and assign to every point `s ∈ S` a
-neighbourhood `G s`. There are a neighbourhood `U` of `S` and a map `r : X → X` sending `U` into
-`S`, not necessarily continuous, which is close to the identity relative to the sets `G s`: every
-point of `U` has a neighbourhood `V` such that `V` and the image under `r` of `V ∩ U` lie in a
-single set `G s` (`IsCompact.exists_mem_nhdsSet_mapsTo_forall_exists_nhds`). Such maps compare
-cochains on a neighbourhood of `S` with cochains on `S` itself, for instance in the continuity of
-Alexander–Spanier cohomology for compact subsets.
+Let $`S` be a compact subset of a uniform space $`X`, and assign to every point $`s \in S` a
+neighbourhood $`G(s)`. There are a neighbourhood $`U` of $`S` and a map $`r : X \to X` sending $`U`
+into $`S`, not necessarily continuous, which is close to the identity relative to the sets $`G(s)`:
+every point of $`U` has a neighbourhood $`V` such that $`V` and the image under $`r` of $`V \cap U`
+lie in a single set $`G(s)` ({forward}`IsCompact.exists_mem_nhdsSet_mapsTo_forall_exists_nhds`).
+Such maps compare cochains on a neighbourhood of $`S` with cochains on $`S` itself, for instance in
+the continuity of Alexander–Spanier cohomology for compact subsets.
 
-If `X = A ∪ B` is covered by two closed sets with compact intersection, there is a map
-`ρ : X → X` close to the identity in the same sense at every point of `X`, which sends `A` into
-`A`, `B` into `B`, and the points near any point of `A` (of `B`) into `A` (into `B`)
-(`IsCompact.exists_mapsTo_mapsTo_forall_exists_nhds`). This is what excision for closed covers in
-Alexander–Spanier cohomology uses.
+If $`X = A \cup B` is covered by two closed sets with compact intersection, there is a map
+$`\rho : X \to X` close to the identity in the same sense at every point of $`X`, which sends $`A`
+into $`A`, $`B` into $`B`, and the points near any point of $`A` (of $`B`) into $`A` (into $`B`)
+({forward}`IsCompact.exists_mapsTo_mapsTo_forall_exists_nhds`). This is what excision for closed
+covers in Alexander–Spanier cohomology uses.
 
 ## Neighbourhoods of the diagonal of a compact space
 
 On a compact R₁ space the neighbourhoods of the diagonal are the entourages of the uniformity
-`uniformSpaceOfCompactR1`, so every one contains the composite `D₁ ○ D₁` of a smaller one
-(`TauCeti.exists_mem_nhdsSet_diagonal_comp_subset`).
+{name}`uniformSpaceOfCompactR1`, so every one contains the composite $`D_1 \circ D_1` of a smaller
+one ({forward}`TauCeti.exists_mem_nhdsSet_diagonal_comp_subset`).
 -/
 
 public section
@@ -82,8 +86,8 @@ open scoped Uniformity
 
 variable {X : Type*} [UniformSpace X]
 
-/-- Finitely many pairwise disjoint compact closed sets `F i` in a uniform space have an entourage
-whose images of the `F i` are pairwise disjoint. -/
+/-- Finitely many pairwise disjoint compact closed sets $`F(i)` in a uniform space have an entourage
+whose images of the $`F(i)` are pairwise disjoint. -/
 theorem exists_mem_uniformity_disjoint_image {ι : Type*} [Finite ι] {F : ι → Set X}
     (hK : ∀ i, IsCompact (F i)) (hF : ∀ i, IsClosed (F i))
     (hdisj : Pairwise (Disjoint on F)) :
@@ -106,9 +110,10 @@ theorem exists_mem_uniformity_disjoint_image {ι : Type*} [Finite ι] {F : ι �
 
 variable [CompactSpace X]
 
-/-- **Finite windows.** On a compact uniform space, if continuous maps `f i` into a topological
-space `Y` separate points through a closed set `V`, then for every entourage `W` a finite set `F`
-of indices suffices: `(f i x, f i y) ∈ V` for every `i ∈ F` implies `(x, y) ∈ W`. -/
+/-- *Finite windows.* On a compact uniform space, if continuous maps $`f(i)` into a topological
+space {lean}`Y` separate points through a closed set {lean}`V`, then for every entourage {lean}`W` a
+finite set $`F` of indices suffices: $`(f i x, f i y) \in V` for every $`i \in F` implies
+$`(x, y) \in W`. -/
 theorem exists_finset_forall_mem_of_isClosed {ι Y : Type*} [TopologicalSpace Y] {f : ι → X → Y}
     (hf : ∀ i, Continuous (f i)) {V : Set (Y × Y)} (hV : IsClosed V)
     (hsep : ∀ x y, (∀ i, (f i x, f i y) ∈ V) → x = y) {W : Set (X × X)} (hW : W ∈ 𝓤 X) :
@@ -128,13 +133,13 @@ end TauCeti
 
 open Topology
 
-/-- **Near retractions onto a compact set.** Let `S` be a compact subset of a uniform space and
-assign to every `s ∈ S` a neighbourhood `G s` of `s`. There are a neighbourhood `U` of `S` and a
-map `r : X → X` sending `U` into `S` such that every point of `U` has a neighbourhood `V` for which
-`V` and `r '' (V ∩ U)` lie in a single set `G s`.
+/-- *Near retractions onto a compact set.* Let {lean}`S` be a compact subset of a uniform space and
+assign to every $`s \in S` a neighbourhood $`G(s)` of $`s`. There are a neighbourhood $`U` of
+{lean}`S` and a map $`r : X \to X` sending $`U` into {lean}`S` such that every point of $`U` has a
+neighbourhood $`V` for which $`V` and $`r '' (V \cap U)` lie in a single set $`G(s)`.
 
-The map `r` sends each point of `U` to a point of `S` that is close to it; it is not continuous in
-general. -/
+The map $`r` sends each point of $`U` to a point of {lean}`S` that is close to it; it is not
+continuous in general. -/
 theorem IsCompact.exists_mem_nhdsSet_mapsTo_forall_exists_nhds {X : Type*} [UniformSpace X]
     {S : Set X} (hS : IsCompact S) {G : S → Set X} (hG : ∀ s : S, G s ∈ 𝓝 (s : X)) :
     ∃ U ∈ 𝓝ˢ S, ∃ r : X → X, Set.MapsTo r U S ∧
@@ -164,11 +169,12 @@ theorem IsCompact.exists_mem_nhdsSet_mapsTo_forall_exists_nhds {X : Type*} [Unif
     · exact hE3 (refl_mem_uniformity hE) (SetRel.symm E hx) (SetRel.symm E hyE)
     · exact hE3 (hr x hx.2).2 (SetRel.symm E hx.1) (SetRel.symm E hyE)
 
-/-- **Near retractions for a closed cover.** Let `X = A ∪ B` be a uniform space covered by two
-closed sets whose intersection is compact, and assign to every point `p` a neighbourhood `G p`.
-There is a map `ρ : X → X`, not necessarily continuous, sending `A` into `A` and `B` into `B`, such
-that every point `x` has a neighbourhood `V` for which `V` and `ρ '' V` lie in a single set `G p`,
-where `p` lies in `A` and `ρ '' V` lies in `A` if `x ∈ A`, and likewise for `B`. -/
+/-- *Near retractions for a closed cover.* Let $`X = A \cup B` be a uniform space covered by two
+closed sets whose intersection is compact, and assign to every point $`p` a neighbourhood $`G(p)`.
+There is a map $`\rho : X \to X`, not necessarily continuous, sending {lean}`A` into {lean}`A` and
+{lean}`B` into {lean}`B`, such that every point $`x` has a neighbourhood $`V` for which $`V` and
+$`\rho '' V` lie in a single set $`G(p)`, where $`p` lies in {lean}`A` and $`\rho '' V` lies in
+{lean}`A` if $`x \in A`, and likewise for {lean}`B`. -/
 theorem IsCompact.exists_mapsTo_mapsTo_forall_exists_nhds {X : Type*} [UniformSpace X]
     {A B : Set X} (hC : IsCompact (A ∩ B)) (hA : IsClosed A) (hB : IsClosed B)
     (hAB : A ∪ B = Set.univ) {G : X → Set X} (hG : ∀ x, G x ∈ 𝓝 x) :
@@ -227,9 +233,9 @@ theorem IsCompact.exists_mapsTo_mapsTo_forall_exists_nhds {X : Type*} [UniformSp
 
 namespace TauCeti
 
-/-- On a compact R₁ space, every neighbourhood `D` of the diagonal contains the composite `D₁ ○ D₁`
-of a smaller one: the neighbourhoods of the diagonal are the entourages of
-`uniformSpaceOfCompactR1`. -/
+/-- On a compact R₁ space, every neighbourhood {lean}`D` of the diagonal contains the composite
+$`D_1 \circ D_1` of a smaller one: the neighbourhoods of the diagonal are the entourages of
+{name}`uniformSpaceOfCompactR1`. -/
 theorem exists_mem_nhdsSet_diagonal_comp_subset {X : Type*} [TopologicalSpace X] [CompactSpace X]
     [R1Space X] {D : SetRel X X} (hD : D ∈ 𝓝ˢ (Set.diagonal X)) :
     ∃ D₁ ∈ 𝓝ˢ (Set.diagonal X), SetRel.comp D₁ D₁ ⊆ D := by

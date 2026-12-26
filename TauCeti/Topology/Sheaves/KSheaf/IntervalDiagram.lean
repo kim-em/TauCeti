@@ -10,63 +10,70 @@ public import TauCeti.Algebra.Homology.OrderedCech.IntervalDiagram.ExactAt
 public import TauCeti.Topology.Sheaves.KSheaf.Pure.Basic
 public import TauCeti.Topology.Sheaves.KSheaf.Total
 import Mathlib.Data.Fintype.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totals of interval diagrams of homotopy K-sheaves
 
-Let `S` be a finite partially ordered set and `F` a K-presheaf on `X` of interval diagrams on `S`
-of chain complexes: for each compact set `K` an interval diagram `F(K)`, whose value `F(K)[s, t]`
-on an interval `s ≤ t` is a chain complex, restricting functorially in `K`. Its flag total
-`K ↦ Tot F(K)` (`TauCeti.IntervalDiagram.totalFunctor`) is the finite homotopy colimit that glues
-the local virtual complexes of an implicit atlas into its virtual cochain complex. Read in cochain
-degrees `N - •` through the embedding `n ↦ N - n` (`ComplexShape.embeddingUpIntLE N`), as the
-relative chains of an atlas are, it is a K-presheaf of cochain complexes.
+Let $`S` be a finite partially ordered set and $`F` a K-presheaf on $`X` of interval diagrams on
+$`S` of chain complexes: for each compact set $`K` an interval diagram $`F(K)`, whose value
+$`F(K)[s, t]` on an interval $`s \le t` is a chain complex, restricting functorially in $`K`. Its
+flag total $`K \mapsto \operatorname{Tot} F(K)` ({name}`TauCeti.IntervalDiagram.totalFunctor`) is
+the finite homotopy colimit that glues the local virtual complexes of an implicit atlas into its
+virtual cochain complex. Read in cochain degrees $`N - \cdot` through the embedding
+$`n \mapsto N - n` ({forward_lean}`ComplexShape.embeddingUpIntLE N`), as the relative chains of an
+atlas are, it is a K-presheaf of cochain complexes.
 
-**Pardon's Lemma A.8.1**
-(`TopCat.KPresheaf.isHomotopyKSheaf_comp_intervalDiagramTotalFunctor_comp_extendFunctor`): if every
-value `K ↦ F(K)[s, t]`, read in cochain degrees `M - •`, is a homotopy K-sheaf for every `M`, then
-so is the total, read in cochain degrees `N - •`. The flag total of `F(K)` is the total complex of
-its flag complex, a first-quadrant bicomplex whose column `p` is the coproduct of the
-`F(K)[s₀, sₚ]` over the flags `s₀ < ⋯ < sₚ` (`TauCeti.IntervalDiagram.isColimitFlagComplexCofan`).
-Flipping it (`TauCeti.IntervalDiagram.totalFunctorIsoFlip`), the columns become the rows, there
-are finitely many of them since `S` is finite, and each is a finite coproduct of homotopy
-K-sheaves (`TopCat.KPresheaf.isHomotopyKSheaf_of_isColimit_cofan`). The total of a first-quadrant
+*Pardon's Lemma A.8.1*
+({forward}`TopCat.KPresheaf.isHomotopyKSheaf_comp_intervalDiagramTotalFunctor_comp_extendFunctor`):
+if every value $`K \mapsto F(K)[s, t]`, read in cochain degrees $`M - \cdot`, is a homotopy K-sheaf
+for every $`M`, then so is the total, read in cochain degrees $`N - \cdot`. The flag total of
+$`F(K)` is the total complex of its flag complex, a first-quadrant bicomplex whose column $`p` is
+the coproduct of the $`F(K)[s_0, s_p]` over the flags $`s_0 < \cdots < s_p`
+({name}`TauCeti.IntervalDiagram.isColimitFlagComplexCofan`). Flipping it
+({name}`TauCeti.IntervalDiagram.totalFunctorIsoFlip`), the columns become the rows, there are
+finitely many of them since $`S` is finite, and each is a finite coproduct of homotopy K-sheaves
+({name}`TopCat.KPresheaf.isHomotopyKSheaf_of_isColimit_cofan`). The total of a first-quadrant
 bicomplex with finitely many rows of homotopy K-sheaves is a homotopy K-sheaf
-(`TopCat.KPresheaf.isHomotopyKSheaf_comp_homologicalComplex₂TotalFunctor_comp_extendFunctor`).
+({name}`TopCat.KPresheaf.isHomotopyKSheaf_comp_homologicalComplex₂TotalFunctor_comp_extendFunctor`).
 
-The flag length `p` lowers the cochain degree by `p`, so the row `p` is read in cochain degrees
-`N - p - •`; this is why the hypothesis is asked for every reading `M - •` of the values. Reading
-a K-presheaf of chain complexes in other cochain degrees is a shift, so it is a homotopy K-sheaf in
-one reading exactly when it is in every other
-(`TopCat.KPresheaf.isHomotopyKSheaf_comp_extendFunctor_embeddingUpIntLE_iff`).
+The flag length $`p` lowers the cochain degree by $`p`, so the row $`p` is read in cochain degrees
+$`N - p - \cdot`; this is why the hypothesis is asked for every reading $`M - \cdot` of the values.
+Reading a K-presheaf of chain complexes in other cochain degrees is a shift, so it is a homotopy
+K-sheaf in one reading exactly when it is in every other
+({name}`TopCat.KPresheaf.isHomotopyKSheaf_comp_extendFunctor_embeddingUpIntLE_iff`).
 
-**Interval diagrams of K-presheaves of cochain complexes.** An interval diagram `D` on `S` of
-K-presheaves of cochain complexes, read in the chain degrees `N - •`, is such a K-presheaf of
-interval diagrams (`TopCat.KPresheaf.intervalDiagramRestriction`), and its flag total, extended back
-to cochain degrees, is a K-presheaf of cochain complexes
-(`TopCat.KPresheaf.intervalDiagramTotal`), functorial in `D`
-(`TopCat.KPresheaf.intervalDiagramTotalMap`). If the values of `D` are homotopy K-sheaves
-concentrated in the cochain degrees `≤ N`, the total is a homotopy K-sheaf
-(`TopCat.KPresheaf.isHomotopyKSheaf_intervalDiagramTotal`): restricting a value to the chain degrees
-and extending back is then its stupid truncation, an isomorphism, so Lemma A.8.1 applies.
+*Interval diagrams of K-presheaves of cochain complexes.* An interval diagram $`D` on $`S` of
+K-presheaves of cochain complexes, read in the chain degrees $`N - \cdot`, is such a K-presheaf of
+interval diagrams ({forward}`TopCat.KPresheaf.intervalDiagramRestriction`), and its flag total,
+extended back to cochain degrees, is a K-presheaf of cochain complexes
+({forward}`TopCat.KPresheaf.intervalDiagramTotal`), functorial in $`D`
+({forward}`TopCat.KPresheaf.intervalDiagramTotalMap`). If the values of $`D` are homotopy K-sheaves
+concentrated in the cochain degrees $`\le N`, the total is a homotopy K-sheaf
+({forward}`TopCat.KPresheaf.isHomotopyKSheaf_intervalDiagramTotal`): restricting a value to the
+chain degrees and extending back is then its stupid truncation, an isomorphism, so Lemma A.8.1
+applies.
 
-**Purity of the total.** If the values `K ↦ F(K)[s, t]`, read in cochain degrees `N - •`, are
-pure homotopy K-sheaves (`TopCat.KPresheaf.IsPure`), then so is the total, read in the same
-degrees, exactly when the cohomology of its stalks `Tot F({x})` vanishes in negative degrees
-(`TopCat.KPresheaf.isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_iff`). The other
-conditions of purity always pass to the total: since a flag lowers the cochain degree, the stalk
-cohomology of the total vanishes in positive degrees with that of the values, and the local lower
-bounds of the finitely many values give a local lower bound for the total, lowered by the length of
-the longest flag (`TauCeti.IntervalDiagram.exactAt_extend_total`). The vanishing in negative
-degrees is not automatic: for the diagram on `{0 < 1}` whose three values are one pure homotopy
-K-sheaf `G`, with zero arrows between distinct intervals, the stalk cohomology of the total in
-degree `-1` at `x` is that of `G({x})` in degree `0`. In Pardon's pure gluing (Lemma A.8.2) it
-comes from the shape of the open cover over which the diagram is glued.
+*Purity of the total.* If the values $`K \mapsto F(K)[s, t]`, read in cochain degrees $`N - \cdot`,
+are pure homotopy K-sheaves ({name}`TopCat.KPresheaf.IsPure`), then so is the total, read in the
+same degrees, exactly when the cohomology of its stalks $`\operatorname{Tot} F(\{x\})` vanishes in
+negative degrees
+({forward}`TopCat.KPresheaf.isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_iff`). The
+other conditions of purity always pass to the total: since a flag lowers the cochain degree, the
+stalk cohomology of the total vanishes in positive degrees with that of the values, and the local
+lower bounds of the finitely many values give a local lower bound for the total, lowered by the
+length of the longest flag ({name}`TauCeti.IntervalDiagram.exactAt_extend_total`). The vanishing in
+negative degrees is not automatic: for the diagram on $`\{0 < 1\}` whose three values are one pure
+homotopy K-sheaf $`G`, with zero arrows between distinct intervals, the stalk cohomology of the
+total in degree $`-1` at $`x` is that of $`G(\{x\})` in degree $`0`. In Pardon's pure gluing (Lemma
+A.8.2) it comes from the shape of the open cover over which the diagram is glued.
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
-  pseudo-holomorphic curves*, Geom. Topol. **20** (2016), 779–1034, Appendix A.7 (interval
+  pseudo-holomorphic curves*, Geom. Topol. *20* (2016), 779–1034, Appendix A.7 (interval
   diagrams, Definition A.7.2), Appendix A.5 (pure homotopy K-sheaves, Definition A.5.1) and
   Appendix A.8 (Lemmas A.8.1 and A.8.2).
 -/
@@ -88,14 +95,15 @@ variable {X : TopCat.{w}} {C : Type u} [Category.{v} C] [Preadditive C] {S : Typ
 -- The body is exposed so that the values and maps are definitionally the restricted values and
 -- arrows of `D`: the statements of `intervalDiagramRestriction_obj_obj` and its companions
 -- typecheck only then.
-/-- An interval diagram `D` of K-presheaves of cochain complexes, read in the chain degrees `N - •`
-(`ComplexShape.embeddingUpIntLE N`), as a K-presheaf of interval diagrams of chain complexes: its
-value on a compact set `K` is the interval diagram `I ↦ D[I](K)` restricted to these degrees. -/
+/-- An interval diagram {lean}`D` of K-presheaves of cochain complexes, read in the chain degrees
+$`N - \cdot` ({lean}`ComplexShape.embeddingUpIntLE N`), as a K-presheaf of interval diagrams of
+chain complexes: its value on a compact set $`K` is the interval diagram $`I \mapsto D[I](K)`
+restricted to these degrees. -/
 @[expose]
 def intervalDiagramRestriction : KPresheaf (IntervalDiagram S (ChainComplex C ℕ)) X :=
   (D ⋙ (Functor.whiskeringRight _ _ _).obj ((embeddingUpIntLE N).restrictionFunctor C)).flip
 
-/-- The value of the diagram of `K` on an interval `I` is `D[I](K)` in chain degrees. -/
+/-- The value of the diagram of {lean}`K` on an interval $`I` is $`D[I](K)` in chain degrees. -/
 @[simp]
 theorem intervalDiagramRestriction_obj_obj (K : (Compacts X)ᵒᵖ)
     (x : (NonemptyInterval S)ᵒᵖ) :
@@ -103,14 +111,16 @@ theorem intervalDiagramRestriction_obj_obj (K : (Compacts X)ᵒᵖ)
       ((D.obj x).obj K).restriction (embeddingUpIntLE N) :=
   (rfl)
 
-/-- The arrows of the diagram of `K` are the arrows of `D` at `K`, in chain degrees. -/
+/-- The arrows of the diagram of {lean}`K` are the arrows of {lean}`D` at {lean}`K`, in chain
+degrees. -/
 theorem intervalDiagramRestriction_obj_map (K : (Compacts X)ᵒᵖ)
     {x y : (NonemptyInterval S)ᵒᵖ} (f : x ⟶ y) :
     ((intervalDiagramRestriction D N).obj K).map f =
       HomologicalComplex.restrictionMap ((D.map f).app K) (embeddingUpIntLE N) :=
   (rfl)
 
-/-- For `K ⊆ L`, the map of diagrams from `L` to `K` is the restriction of every value of `D`. -/
+/-- For $`K \subseteq L`, the map of diagrams from {lean}`L` to {lean}`K` is the restriction of
+every value of {lean}`D`. -/
 theorem intervalDiagramRestriction_map_app {K L : (Compacts X)ᵒᵖ} (h : K ⟶ L)
     (x : (NonemptyInterval S)ᵒᵖ) :
     ((intervalDiagramRestriction D N).map h).app x =
@@ -120,13 +130,13 @@ theorem intervalDiagramRestriction_map_app {K L : (Compacts X)ᵒᵖ} (h : K ⟶
 variable {D} {D' : IntervalDiagram S (KPresheaf (CochainComplex C ℤ) X)} (f : D ⟶ D')
 
 /-- A map of interval diagrams of K-presheaves of cochain complexes, read in the chain degrees
-`N - •`. -/
+$`N - \cdot`. -/
 def intervalDiagramRestrictionMap :
     intervalDiagramRestriction D N ⟶ intervalDiagramRestriction D' N :=
   (flipFunctor _ _ _).map (Functor.whiskerRight f _)
 
-/-- The component of the map in chain degrees at a compact set `K` and an interval `I` is the
-component of `f` in chain degrees. -/
+/-- The component of the map in chain degrees at a compact set {lean}`K` and an interval $`I` is the
+component of {lean}`f` in chain degrees. -/
 @[simp]
 theorem intervalDiagramRestrictionMap_app_app (K : (Compacts X)ᵒᵖ) (x : (NonemptyInterval S)ᵒᵖ) :
     ((intervalDiagramRestrictionMap N f).app K).app x =
@@ -134,7 +144,7 @@ theorem intervalDiagramRestrictionMap_app_app (K : (Compacts X)ᵒᵖ) (x : (Non
   (rfl)
 
 variable (D) in
-/-- Reading the identity of `D` in chain degrees gives the identity. -/
+/-- Reading the identity of {lean}`D` in chain degrees gives the identity. -/
 @[simp]
 theorem intervalDiagramRestrictionMap_id :
     intervalDiagramRestrictionMap N (𝟙 D) = 𝟙 (intervalDiagramRestriction D N) :=
@@ -157,25 +167,25 @@ variable (D) [HasZeroObject C] [HasFiniteCoproducts C] [HasCoproducts.{w'} C]
 
 -- The body is exposed so that the values and restrictions are definitionally the extended totals
 -- (`intervalDiagramTotal_obj`, `intervalDiagramTotal_map`).
-/-- **The flag total of an interval diagram of K-presheaves of cochain complexes**, formed in the
-chain degrees `N - •`: the K-presheaf whose value on a compact set `K` is the flag total
-(`TauCeti.IntervalDiagram.total`) of the diagram `I ↦ D[I](K)` restricted to these degrees,
-extended back to the cochain degrees `q ∈ ℤ`. A flag of length `p` lowers the cochain degree
-by `p`. -/
+/-- *The flag total of an interval diagram of K-presheaves of cochain complexes*, formed in the
+chain degrees $`N - \cdot`: the K-presheaf whose value on a compact set $`K` is the flag total
+({name}`TauCeti.IntervalDiagram.total`) of the diagram $`I \mapsto D[I](K)` restricted to these
+degrees, extended back to the cochain degrees $`q \in \mathbb{Z}`. A flag of length $`p` lowers the
+cochain degree by $`p`. -/
 @[expose]
 noncomputable def intervalDiagramTotal : KPresheaf (CochainComplex C ℤ) X :=
   intervalDiagramRestriction D N ⋙ IntervalDiagram.totalFunctor S C ⋙
     (embeddingUpIntLE N).extendFunctor C
 
-/-- The value of the total on a compact set `K` is the total of the diagram of `K` in chain degrees,
-extended to cochain degrees. -/
+/-- The value of the total on a compact set {lean}`K` is the total of the diagram of {lean}`K` in
+chain degrees, extended to cochain degrees. -/
 @[simp]
 theorem intervalDiagramTotal_obj (K : (Compacts X)ᵒᵖ) :
     (intervalDiagramTotal D N).obj K =
       ((intervalDiagramRestriction D N).obj K).total.extend (embeddingUpIntLE N) :=
   (rfl)
 
-/-- The restrictions of the total are induced by the restrictions of the values of `D`. -/
+/-- The restrictions of the total are induced by the restrictions of the values of {lean}`D`. -/
 theorem intervalDiagramTotal_map {K L : (Compacts X)ᵒᵖ} (h : K ⟶ L) :
     (intervalDiagramTotal D N).map h =
       HomologicalComplex.extendMap
@@ -184,14 +194,14 @@ theorem intervalDiagramTotal_map {K L : (Compacts X)ᵒᵖ} (h : K ⟶ L) :
 
 variable {D}
 
-/-- **The map of flag totals** induced by a map `f` of interval diagrams of K-presheaves of cochain
-complexes. -/
+/-- *The map of flag totals* induced by a map {lean}`f` of interval diagrams of K-presheaves of
+cochain complexes. -/
 noncomputable def intervalDiagramTotalMap : intervalDiagramTotal D N ⟶ intervalDiagramTotal D' N :=
   Functor.whiskerRight (intervalDiagramRestrictionMap N f)
     (IntervalDiagram.totalFunctor S C ⋙ (embeddingUpIntLE N).extendFunctor C)
 
-/-- On a compact set `K`, the map of flag totals is the map of extended totals induced by the
-components of `f` at `K`. -/
+/-- On a compact set {lean}`K`, the map of flag totals is the map of extended totals induced by the
+components of {lean}`f` at {lean}`K`. -/
 theorem intervalDiagramTotalMap_app (K : (Compacts X)ᵒᵖ) :
     (intervalDiagramTotalMap N f).app K =
       HomologicalComplex.extendMap
@@ -200,7 +210,7 @@ theorem intervalDiagramTotalMap_app (K : (Compacts X)ᵒᵖ) :
   (rfl)
 
 variable (D) in
-/-- The map of flag totals induced by the identity of `D` is the identity. -/
+/-- The map of flag totals induced by the identity of {lean}`D` is the identity. -/
 @[simp]
 theorem intervalDiagramTotalMap_id :
     intervalDiagramTotalMap N (𝟙 D) = 𝟙 (intervalDiagramTotal D N) := by
@@ -221,8 +231,8 @@ theorem intervalDiagramTotalMap_comp
   -- definition.
   rfl
 
-/-- The map of flag totals is an isomorphism on a compact set `K` when every component of `f` at
-`K` is. -/
+/-- The map of flag totals is an isomorphism on a compact set {lean}`K` when every component of
+{lean}`f` at {lean}`K` is. -/
 theorem isIso_intervalDiagramTotalMap_app (K : (Compacts X)ᵒᵖ)
     (hf : ∀ x, IsIso ((f.app x).app K)) : IsIso ((intervalDiagramTotalMap N f).app K) := by
   have (x : (NonemptyInterval S)ᵒᵖ) : IsIso (((intervalDiagramRestrictionMap N f).app K).app x) :=
@@ -241,8 +251,9 @@ variable (F : KPresheaf (IntervalDiagram S (ChainComplex C ℕ)) X)
 
 omit [T2Space X] [HasFilteredColimitsOfSize.{w, w} C] [AB5OfSize.{w, w} C]
   [WeaklyLocallyCompactSpace X] in
-/-- The row `q` of the flipped flag bicomplexes of `F`, read in cochain degrees `M - •`, as the
-cofan of the values `K ↦ F(K)[s₀, s_q]` over the flags `s₀ < ⋯ < s_q`. -/
+/-- The row {lean}`q` of the flipped flag bicomplexes of {lean}`F`, read in cochain degrees
+$`M - \cdot`, as the cofan of the values $`K \mapsto F(K)[s_0, s_q]` over the flags
+$`s_0 < \cdots < s_q`. -/
 private noncomputable def flagRowCofan (q : ℕ) (M : ℤ) :
     Cofan fun s : {s : Finset (LinearExtension S) // IsFlag s ∧ #s = q + 1} ↦
       F ⋙ (evaluation _ _).obj (op (flagInterval s.property.1)) ⋙
@@ -264,8 +275,8 @@ private noncomputable def flagRowCofan (q : ℕ) (M : ℤ) :
 
 omit [T2Space X] [HasFilteredColimitsOfSize.{w, w} C] [AB5OfSize.{w, w} C]
   [WeaklyLocallyCompactSpace X] in
-/-- The row `q` of the flipped flag bicomplexes of `F` is the coproduct of the values of `F` over
-the flags with `q + 1` vertices, at every compact set, so as a K-presheaf. -/
+/-- The row {lean}`q` of the flipped flag bicomplexes of {lean}`F` is the coproduct of the values of
+{lean}`F` over the flags with $`q + 1` vertices, at every compact set, so as a K-presheaf. -/
 private noncomputable def isColimitFlagRowCofan (q : ℕ) (M : ℤ) :
     IsColimit (flagRowCofan F q M) :=
   evaluationJointlyReflectsColimits _ fun K ↦ (isColimitMapCoconeCofanMkEquiv _ _ _).symm <|
@@ -273,11 +284,13 @@ private noncomputable def isColimitFlagRowCofan (q : ℕ) (M : ℤ) :
       isColimitOfPreserves ((embeddingUpIntLE M).extendFunctor C)
         ((F.obj K).isColimitFlagComplexCofan q)
 
-/-- **The total of an interval diagram of homotopy K-sheaves is a homotopy K-sheaf** (Pardon,
-Lemma A.8.1). Let `S` be a finite partially ordered set and `F` a K-presheaf of interval diagrams
-on `S` of chain complexes. If for every interval `I` of `S` and every integer `M` the values
-`K ↦ F(K)[I]`, read in cochain degrees `M - •`, form a homotopy K-sheaf, then the flag totals
-`K ↦ Tot F(K)`, read in cochain degrees `N - •`, form a homotopy K-sheaf. -/
+/-- *The total of an interval diagram of homotopy K-sheaves is a homotopy K-sheaf* (Pardon, Lemma
+A.8.1). Let {lean}`S` be a finite partially ordered set and {lean}`F` a K-presheaf of interval
+diagrams on {lean}`S` of chain complexes. If for every interval $`I` of {lean}`S` and every integer
+$`M` the values $`K \mapsto F(K)[I]`, read in cochain degrees $`M - \cdot`, form a homotopy K-sheaf,
+then the flag totals $`K \mapsto \operatorname{Tot} F(K)`, read in cochain degrees $`N - \cdot`,
+form a homotopy K-sheaf.
+-/
 theorem isHomotopyKSheaf_comp_intervalDiagramTotalFunctor_comp_extendFunctor [Finite S]
     (hF : ∀ (I : NonemptyInterval S) (M : ℤ), IsHomotopyKSheaf
       (F ⋙ (evaluation _ _).obj (op I) ⋙ (embeddingUpIntLE M).extendFunctor C))
@@ -297,18 +310,19 @@ theorem isHomotopyKSheaf_comp_intervalDiagramTotalFunctor_comp_extendFunctor [Fi
   · exact isHomotopyKSheaf_of_isColimit_cofan (isColimitFlagRowCofan F q (N - q)) fun s ↦
       hF _ _
 
-/-- **The total of an interval diagram of pure homotopy K-sheaves is pure exactly when its stalks
-have no cohomology in negative degrees.** Let `S` be a finite partially ordered set and `F` a
-K-presheaf of interval diagrams on `S` of chain complexes such that, for every interval `I` of `S`,
-the values `K ↦ F(K)[I]`, read in cochain degrees `N - •`, form a pure homotopy K-sheaf. Then the
-flag totals `K ↦ Tot F(K)`, read in cochain degrees `N - •`, form a pure homotopy K-sheaf if and
-only if the cohomology of every stalk `Tot F({x})` vanishes in negative degrees.
+/-- *The total of an interval diagram of pure homotopy K-sheaves is pure exactly when its stalks
+have no cohomology in negative degrees.* Let {lean}`S` be a finite partially ordered set and
+{lean}`F` a K-presheaf of interval diagrams on {lean}`S` of chain complexes such that, for every
+interval $`I` of {lean}`S`, the values $`K \mapsto F(K)[I]`, read in cochain degrees $`N - \cdot`,
+form a pure homotopy K-sheaf. Then the flag totals $`K \mapsto \operatorname{Tot} F(K)`, read in
+cochain degrees $`N - \cdot`, form a pure homotopy K-sheaf if and only if the cohomology of every
+stalk $`\operatorname{Tot} F(\{x\})` vanishes in negative degrees.
 
 The other conditions of purity hold for the total in any case. It is a homotopy K-sheaf by
-Pardon's Lemma A.8.1. A flag with `p + 1` vertices lowers the cochain degree by `p`, so the stalk
+Pardon's Lemma A.8.1. A flag with $`p + 1` vertices lowers the cochain degree by $`p`, so the stalk
 cohomology of the total vanishes in positive degrees with that of the values, and the local lower
 bounds of the finitely many values give one for the total, lowered by the length of the longest
-flag (`TauCeti.IntervalDiagram.exactAt_extend_total`). -/
+flag ({name}`TauCeti.IntervalDiagram.exactAt_extend_total`). -/
 theorem isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_iff [Finite S] {N : ℤ}
     (hF : ∀ I : NonemptyInterval S,
       IsPure (F ⋙ (evaluation _ _).obj (op I) ⋙ (embeddingUpIntLE N).extendFunctor C)) :
@@ -342,12 +356,12 @@ theorem isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_iff [Finite S
     have := hM₀ (flagInterval hs)
     omega
 
-/-- **The flag total of an interval diagram of homotopy K-sheaves concentrated in degrees `≤ N` is
-a homotopy K-sheaf** (Pardon, Lemma A.8.1). Let `S` be a finite partially ordered set and `D` an
-interval diagram on `S` of K-presheaves of cochain complexes whose values are homotopy K-sheaves
-concentrated in the cochain degrees `≤ N`. Then the flag total of `D`, formed in the chain degrees
-`N - •`, is a homotopy K-sheaf: restricting a value to these degrees and extending back is its
-stupid truncation, which is an isomorphism. -/
+/-- *The flag total of an interval diagram of homotopy K-sheaves concentrated in degrees $`\le N` is
+a homotopy K-sheaf* (Pardon, Lemma A.8.1). Let {lean}`S` be a finite partially ordered set and
+{lean}`D` an interval diagram on {lean}`S` of K-presheaves of cochain complexes whose values are
+homotopy K-sheaves concentrated in the cochain degrees $`\le N`. Then the flag total of {lean}`D`,
+formed in the chain degrees $`N - \cdot`, is a homotopy K-sheaf: restricting a value to these
+degrees and extending back is its stupid truncation, which is an isomorphism. -/
 theorem isHomotopyKSheaf_intervalDiagramTotal [Finite S]
     (D : IntervalDiagram S (KPresheaf (CochainComplex C ℤ) X)) (N : ℤ)
     (hD : ∀ I, (D.obj I).IsHomotopyKSheaf) (hN : ∀ I K, ((D.obj I).obj K).IsStrictlyLE N) :

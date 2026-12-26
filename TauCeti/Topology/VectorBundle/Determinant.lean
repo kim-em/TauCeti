@@ -15,86 +15,96 @@ public import TauCeti.Topology.VectorBundle.Hom
 public import TauCeti.Topology.VectorBundle.Pullback
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.Topology.VectorBundle.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line bundle of a vector bundle
 
-Let `E → B` be a vector bundle over a complete nontrivially normed field `𝕜`, with
-finite-dimensional model fibre `F` of dimension `r`, presented by Mathlib's `FiberBundle` and
-`VectorBundle` classes. Its **determinant line** `det E = ⋀ʳ E` is the family
-`TauCeti.DetBundle 𝕜 F E` whose fibre over `x` is the top exterior power `⋀ʳ (E x)`, with the
-topology of a finite-dimensional vector space. It is a vector bundle with model fibre `𝕜`
-(`TauCeti.DetBundle.vectorBundle`) whose fibres are lines (`TauCeti.DetBundle.finrank_eq_one`):
+Let $`E \to B` be a vector bundle over a complete nontrivially normed field $`\mathbb{k}`, with
+finite-dimensional model fibre $`F` of dimension $`r`, presented by Mathlib's {name}`FiberBundle`
+and {name}`VectorBundle` classes. Its *determinant line* $`\det E = \bigwedge^r E` is the family
+{forward}`TauCeti.DetBundle` of $`\mathbb{k}`, $`F` and $`E`, whose fibre over $`x` is the top
+exterior power $`\bigwedge^r (E(x))`, with the topology of a finite-dimensional vector space. It
+is a vector bundle with model fibre $`\mathbb{k}` ({forward}`TauCeti.DetBundle.vectorBundle`)
+whose fibres are lines ({forward}`TauCeti.DetBundle.finrank_eq_one`):
 
-* every trivialization `e` of `E` in its atlas induces a trivialization
-  `TauCeti.DetBundle.trivialization e` of `det E` over the same base set, which reads
-  `v₁ ∧ ⋯ ∧ vᵣ` over `x` as the determinant of `(e v₁, …, e vᵣ)` in the fixed basis
-  `Module.finBasis 𝕜 F` of the model fibre (`TauCeti.DetBundle.chartCoord_ιMulti`), and every
-  trivialization in the atlas of `det E` arises this way
-  (`TauCeti.DetBundle.exists_eq_trivialization_of_memTrivializationAtlas`);
-* its coordinate changes are the determinants of the coordinate changes of `E`
-  (`TauCeti.DetBundle.coordChangeL_trivialization`).
+* every trivialization $`e` of $`E` in its atlas induces a trivialization
+  {forward}`TauCeti.DetBundle.trivialization` applied to $`e` of $`\det E` over the same base set,
+  which reads $`v_1 \land \cdots \land v_r` over $`x` as the determinant of
+  $`(e v_1, \ldots, e v_r)` in the fixed basis {name}`Module.finBasis` of $`F` over $`\mathbb{k}`
+  ({forward}`TauCeti.DetBundle.chartCoord_ιMulti`), and every trivialization in the atlas of
+  $`\det E` arises this way
+  ({forward}`TauCeti.DetBundle.exists_eq_trivialization_of_memTrivializationAtlas`);
+* its coordinate changes are the determinants of the coordinate changes of $`E`
+  ({forward}`TauCeti.DetBundle.coordChangeL_trivialization`).
 
-For `𝕜 = ℂ`, the determinant bundle is a complex line bundle.
+For $`\mathbb{k} = \mathbb{C}`, the determinant bundle is a complex line bundle.
 
 The construction is natural:
 
-* a continuous fibrewise linear isomorphism `e` between two vector bundles with model fibre `F`
-  induces the isomorphism of determinant lines `TauCeti.DetBundle.congrHomeomorph e`, given on
-  each fibre by `LinearEquiv.exteriorPower`, functorially (`TauCeti.DetBundle.congrEquiv_refl`,
-  `TauCeti.DetBundle.congrEquiv_trans`, `TauCeti.DetBundle.congrEquiv_symm`);
+* a continuous fibrewise linear isomorphism $`e` between two vector bundles with model fibre $`F`
+  induces the isomorphism of determinant lines {forward}`TauCeti.DetBundle.congrHomeomorph` applied
+  to $`e`, given on each fibre by {name}`LinearEquiv.exteriorPower`, functorially
+  ({forward}`TauCeti.DetBundle.congrEquiv_refl`, {forward}`TauCeti.DetBundle.congrEquiv_trans`,
+  {forward}`TauCeti.DetBundle.congrEquiv_symm`);
 * arbitrary fibrewise families of continuous linear equivalences between independent model
-  presentations induce the fibrewise determinant transport `TauCeti.DetBundle.congrModelEquiv`.
-  No continuity of the family in the base is assumed or asserted;
-* for a continuous map `f : B' → B`, the pullback of `det E` is the determinant line of the
-  pullback of `E`, by the map induced by the identity of the fibres of `E`
-  (`TauCeti.DetBundle.pullbackHomeomorph`).
+  presentations induce the fibrewise determinant transport
+  {forward}`TauCeti.DetBundle.congrModelEquiv`. No continuity of the family in the base is assumed
+  or asserted;
+* for a continuous map $`f : B' \to B`, the pullback of $`\det E` is the determinant line of the
+  pullback of $`E`, by the map induced by the identity of the fibres of $`E`
+  ({forward}`TauCeti.DetBundle.pullbackHomeomorph`).
 
-When `E` is itself a line, its determinant line is `E`: the fibre `⋀¹ (E x)` is `E x`
-(`TauCeti.DetBundle.lineEquiv`, from `exteriorPower.oneEquiv`), and these identifications form a
-homeomorphism of total spaces (`TauCeti.DetBundle.lineHomeomorph`), which carries continuous
-sections and fibrewise isomorphisms of lines to their determinant lines
-(`TauCeti.DetBundle.continuous_lineEquiv_symm_section`,
-`TauCeti.DetBundle.continuousOn_lineEquiv_conj`). Continuous sections
-`s₁, …, sᵣ` of `E` have a continuous wedge `x ↦ s₁(x) ∧ ⋯ ∧ sᵣ(x)`, a section of `det E`
-(`TauCeti.DetBundle.continuous_ιMulti`), which vanishes nowhere when the `sᵢ` form a frame
-(`exteriorPower.ιMulti_ne_zero_iff`).
+When $`E` is itself a line, its determinant line is $`E`: the fibre $`\bigwedge^1 (E(x))` is $`E(x)`
+({forward}`TauCeti.DetBundle.lineEquiv`, from {name}`exteriorPower.oneEquiv`), and these
+identifications form a homeomorphism of total spaces ({forward}`TauCeti.DetBundle.lineHomeomorph`),
+which carries continuous sections and fibrewise isomorphisms of lines to their determinant lines
+({forward}`TauCeti.DetBundle.continuous_lineEquiv_symm_section`,
+{forward}`TauCeti.DetBundle.continuousOn_lineEquiv_conj`). Continuous sections $`s_1, \ldots, s_r`
+of $`E` have a continuous wedge $`x \mapsto s_1(x) \land \cdots \land s_r(x)`, a section of
+$`\det E` ({forward}`TauCeti.DetBundle.continuous_ιMulti`), which vanishes nowhere when the $`s_i`
+form a frame ({name}`exteriorPower.ιMulti_ne_zero_iff`).
 
-For a bundle with model fibre `Fin n → 𝕜`, the determinant line agrees with the determinant line
-`TauCeti.FiniteRankBundleCore.det` of its point-indexed coordinate core
-`TauCeti.FiniteRankBundleCore.ofBundle 𝕜 n E`: the total space of the reconstructed core is
-homeomorphic to that of `det E`, linearly on each fibre
-(`TauCeti.DetBundle.ofBundleDetHomeomorph`). In the preferred trivializations at every point
-this identification is the fixed coordinate `FiniteRankBundleCore.detCoord` of the rank-one model
-fibre (`TauCeti.DetBundle.trivializationAt_ofBundleDetFiberEquiv`).
+For a bundle with model fibre {forward_lean}`Fin n → 𝕜`, the determinant line agrees with the
+determinant line {name}`TauCeti.FiniteRankBundleCore.det` of its point-indexed coordinate core
+{name}`TauCeti.FiniteRankBundleCore.ofBundle` of $`E` (with $`n` and $`\mathbb{k}`): the total
+space of the reconstructed core is homeomorphic to that of $`\det E`, linearly on each fibre
+({forward}`TauCeti.DetBundle.ofBundleDetHomeomorph`). In the preferred trivializations at every
+point this identification is the fixed coordinate
+{name (full := TauCeti.FiniteRankBundleCore.detCoord)}`FiniteRankBundleCore.detCoord` of the
+rank-one model fibre ({forward}`TauCeti.DetBundle.trivializationAt_ofBundleDetFiberEquiv`).
 
 ## Main definitions
 
-* `TauCeti.DetBundle 𝕜 F E`: the determinant lines of the fibres of `E`.
-* `TauCeti.DetBundle.chartCoord`: the coordinate on a fibre of `det E` induced by a linear
-  trivialization of `E`.
-* `TauCeti.DetBundle.trivialization`: the trivialization of `det E` induced by a trivialization
-  of `E`.
-* `TauCeti.DetBundle.congrHomeomorph`: the isomorphism of determinant lines induced by an
+* {forward}`TauCeti.DetBundle` of $`\mathbb{k}`, $`F` and $`E`: the determinant lines of the
+  fibres of $`E`.
+* {forward}`TauCeti.DetBundle.chartCoord`: the coordinate on a fibre of $`\det E` induced by a
+  linear trivialization of $`E`.
+* {forward}`TauCeti.DetBundle.trivialization`: the trivialization of $`\det E` induced by a
+  trivialization of $`E`.
+* {forward}`TauCeti.DetBundle.congrHomeomorph`: the isomorphism of determinant lines induced by an
   isomorphism of vector bundles.
-* `TauCeti.DetBundle.pullbackHomeomorph`: the pullback of `det E` is `det (f *ᵖ E)`.
-* `TauCeti.DetBundle.lineEquiv`, `TauCeti.DetBundle.lineHomeomorph`: the determinant line of a
-  line bundle `L` is `L`.
-* `TauCeti.DetBundle.ofBundleDetHomeomorph`: comparison with `FiniteRankBundleCore.det`.
-* `TauCeti.DetBundle.fiberDetLineEquiv`: identification with the intrinsic top exterior power
-  indexed by the actual fibre rank.
-* `TauCeti.DetBundle.congrModelEquiv`: fibrewise transport between independent model presentations,
-  without a continuity hypothesis in the base.
-* `TauCeti.DetBundle.congrModelHomeomorph`: for a continuous family, the induced homeomorphism of
-  determinant total spaces.
-* `TauCeti.DetBundle.zeroEquiv`: the canonical scalar coordinate of the degree-zero exterior power
-  when the model has rank zero.
+* {forward}`TauCeti.DetBundle.pullbackHomeomorph`: the pullback of $`\det E` is $`\det(f^{*} E)`.
+* {forward}`TauCeti.DetBundle.lineEquiv`, {forward}`TauCeti.DetBundle.lineHomeomorph`: the
+  determinant line of a line bundle $`L` is $`L`.
+* {forward}`TauCeti.DetBundle.ofBundleDetHomeomorph`: comparison with
+  {name (full := TauCeti.FiniteRankBundleCore.det)}`FiniteRankBundleCore.det`.
+* {forward}`TauCeti.DetBundle.fiberDetLineEquiv`: identification with the intrinsic top exterior
+  power indexed by the actual fibre rank.
+* {forward}`TauCeti.DetBundle.congrModelEquiv`: fibrewise transport between independent model
+  presentations, without a continuity hypothesis in the base.
+* {forward}`TauCeti.DetBundle.congrModelHomeomorph`: for a continuous family, the induced
+  homeomorphism of determinant total spaces.
+* {forward}`TauCeti.DetBundle.zeroEquiv`: the canonical scalar coordinate of the degree-zero
+  exterior power when the model has rank zero.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §3 and §14.
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.1.
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.1.
 -/
 
 public section
@@ -105,11 +115,12 @@ open Bundle Set Topology Module
 
 namespace TauCeti
 
-/-- The **determinant line** of a vector bundle `E` whose model fibre `F` has dimension `r`: over
-`x`, the top exterior power `⋀ʳ (E x)` of the fibre, with the topology of a finite-dimensional
-vector space. It is a vector bundle (`TauCeti.DetBundle.vectorBundle`) whose trivializations are
-induced from those of `E` with model `F`. Use `TauCeti.DetBundle.linearEquiv` to pass to the
-exterior power of the fibre itself. -/
+/-- The *determinant line* of a vector bundle {lean}`E` whose model fibre {lean}`F` has dimension
+$`r`: over {lean}`x`, the top exterior power $`\bigwedge^r (E(x))` of the fibre, with the topology
+of a finite-dimensional vector space. It is a vector bundle
+({forward}`TauCeti.DetBundle.vectorBundle`) whose trivializations are induced from those of
+{lean}`E` with model {lean}`F`. Use {forward}`TauCeti.DetBundle.linearEquiv` to pass to the exterior
+power of the fibre itself. -/
 @[expose]
 def DetBundle (𝕜 : Type*) [CommRing 𝕜] {B : Type*} (F : Type*) [AddCommGroup F] [Module 𝕜 F]
     (E : B → Type*) [∀ x, AddCommGroup (E x)] [∀ x, Module 𝕜 (E x)] (x : B) : Type _ :=
@@ -137,7 +148,8 @@ instance : IsTopologicalAddGroup (DetBundle 𝕜 F E x) :=
   IsModuleTopology.isTopologicalAddGroup 𝕜 _
 
 variable (𝕜 F E x) in
-/-- The fibre of `TauCeti.DetBundle 𝕜 F E` over `x` is the top exterior power of `E x`. -/
+/-- The fibre of {lean}`TauCeti.DetBundle 𝕜 F E` over {lean}`x` is the top exterior power of
+{lean}`E x`. -/
 @[expose]
 def linearEquiv : DetBundle 𝕜 F E x ≃ₗ[𝕜] ⋀[𝕜]^(finrank 𝕜 F) (E x) :=
   LinearEquiv.refl 𝕜 _
@@ -154,14 +166,15 @@ section Chart
 variable [TopologicalSpace B] [TopologicalSpace (TotalSpace F E)] [FiniteDimensional 𝕜 F]
 
 variable (F) in
-/-- The fixed identification of the determinant line of the model fibre with `𝕜`, given by the
-basis `Module.finBasis 𝕜 F`. -/
+/-- The fixed identification of the determinant line of the model fibre with {lean}`𝕜`, given by the
+basis {lean}`Module.finBasis 𝕜 F`. -/
 abbrev modelCoord : detLine 𝕜 F ≃ₗ[𝕜] 𝕜 :=
   (Module.finBasis 𝕜 F).exteriorPowerTopEquiv
 
-/-- The coordinate on the fibre of `det E` over `x` induced by a linear trivialization `e` of
-`E`: the isomorphism `⋀ʳ (E x) ≃ ⋀ʳ F` induced by `e` on the fibre, followed by the fixed
-coordinate `TauCeti.DetBundle.modelCoord` of the determinant line of the model fibre. -/
+/-- The coordinate on the fibre of $`\det E` over {lean}`x` induced by a linear trivialization
+{lean}`e` of {lean}`E`: the isomorphism $`\bigwedge^r (E(x)) \simeq \bigwedge^r F` induced by
+{lean}`e` on the fibre, followed by the fixed coordinate {name}`TauCeti.DetBundle.modelCoord` of the
+determinant line of the model fibre. -/
 def chartCoord (e : Trivialization F (π F E)) [e.IsLinear 𝕜] (hx : x ∈ e.baseSet) :
     DetBundle 𝕜 F E x ≃ₗ[𝕜] 𝕜 :=
   linearEquiv 𝕜 F E x ≪≫ₗ (e.linearEquivAt 𝕜 x hx).exteriorPower (finrank 𝕜 F) ≪≫ₗ modelCoord F
@@ -187,8 +200,8 @@ theorem chartCoord_symm_apply (e : Trivialization F (π F E)) [e.IsLinear 𝕜]
       (((e.linearEquivAt 𝕜 x hx).exteriorPower (finrank 𝕜 F)).symm ((modelCoord F).symm c)) := by
   rw [chartCoord_def, LinearEquiv.symm_trans_apply, LinearEquiv.symm_trans_apply]
 
-/-- A chart coordinate reads `v₁ ∧ ⋯ ∧ vᵣ` as the determinant of `(e v₁, …, e vᵣ)` in the basis
-`Module.finBasis 𝕜 F`. -/
+/-- A chart coordinate reads $`v_1 \land \cdots \land v_r` as the determinant of
+$`(e v_1, \ldots, e v_r)` in the basis {lean}`Module.finBasis 𝕜 F`. -/
 theorem chartCoord_ιMulti (e : Trivialization F (π F E)) [e.IsLinear 𝕜] (hx : x ∈ e.baseSet)
     (v : Fin (finrank 𝕜 F) → E x) :
     chartCoord e hx ((linearEquiv 𝕜 F E x).symm (exteriorPower.ιMulti 𝕜 _ v)) =
@@ -197,8 +210,9 @@ theorem chartCoord_ιMulti (e : Trivialization F (π F E)) [e.IsLinear 𝕜] (hx
     LinearEquiv.exteriorPower_apply_ιMulti, Module.Basis.exteriorPowerTopEquiv_apply_ιMulti]
   congr 1
 
-/-- **The transitions of the determinant line.** Passing from the chart coordinate of `e` to that
-of `e'` multiplies by the determinant of the coordinate change of `E` from `e` to `e'`. -/
+/-- *The transitions of the determinant line.* Passing from the chart coordinate of {lean}`e` to
+that of {lean}`e'` multiplies by the determinant of the coordinate change of {lean}`E` from
+{lean}`e` to {lean}`e'`. -/
 theorem chartCoord_chartCoord_symm (e e' : Trivialization F (π F E)) [e.IsLinear 𝕜]
     [e'.IsLinear 𝕜] (hx : x ∈ e.baseSet) (hx' : x ∈ e'.baseSet) (c : 𝕜) :
     chartCoord e' hx' ((chartCoord e hx).symm c) =
@@ -224,9 +238,9 @@ theorem isInducing_chartCoord (e : Trivialization F (π F E)) [e.IsLinear 𝕜]
     (IsModuleTopology.continuous_of_linearMap (chartCoord e hx).symm.toLinearMap)).isInducing
 
 open scoped Classical in
-/-- **The pretrivialization of `det E` induced by a linear trivialization `e` of `E`.** Over the
-base set of `e`, it reads the determinant line in the chart coordinate
-`TauCeti.DetBundle.chartCoord e`. -/
+/-- *The pretrivialization of $`\det E` induced by a linear trivialization {lean}`e` of {lean}`E`.*
+Over the base set of {lean}`e`, it reads the determinant line in the chart coordinate
+{name}`TauCeti.DetBundle.chartCoord` applied to {lean}`e`. -/
 def pretrivialization (e : Trivialization F (π F E)) [e.IsLinear 𝕜] :
     Pretrivialization 𝕜 (π 𝕜 (DetBundle 𝕜 F E)) where
   toFun p := ⟨p.proj, if h : p.proj ∈ e.baseSet then chartCoord e h p.snd else 0⟩
@@ -291,7 +305,7 @@ variable [TopologicalSpace B] [CompleteSpace 𝕜]
   [FiberBundle F E] [VectorBundle 𝕜 F E]
 
 /-- The transition between two induced pretrivializations is multiplication by the determinant of
-the coordinate change of `E`, a continuous function on the overlap of their base sets. -/
+the coordinate change of {lean}`E`, a continuous function on the overlap of their base sets. -/
 private theorem exists_continuousOn_coordChange (e e' : Trivialization F (π F E))
     [MemTrivializationAtlas e] [MemTrivializationAtlas e'] :
     ∃ g : B → 𝕜 →L[𝕜] 𝕜,
@@ -308,9 +322,9 @@ private theorem exists_continuousOn_coordChange (e e' : Trivialization F (π F E
   rfl
 
 variable (𝕜 F E) in
-/-- **The determinant line as a vector prebundle.** Its atlas consists of the pretrivializations
-`TauCeti.DetBundle.pretrivialization e` induced by the trivializations `e` in the atlas of `E`;
-their transitions are the determinants of those of `E`. -/
+/-- *The determinant line as a vector prebundle.* Its atlas consists of the pretrivializations
+{name}`TauCeti.DetBundle.pretrivialization` applied to $`e` induced by the trivializations $`e` in
+the atlas of {lean}`E`; their transitions are the determinants of those of {lean}`E`. -/
 def vectorPrebundle : VectorPrebundle 𝕜 𝕜 (DetBundle 𝕜 F E) where
   pretrivializationAtlas :=
     {e' | ∃ (e : Trivialization F (π F E)) (_ : MemTrivializationAtlas e),
@@ -332,7 +346,7 @@ def vectorPrebundle : VectorPrebundle 𝕜 𝕜 (DetBundle 𝕜 F E) where
     exact pretrivialization_apply_mk _ _ v
 
 /-- The atlas of the determinant prebundle consists of the pretrivializations induced by the
-trivializations in the atlas of `E`. -/
+trivializations in the atlas of {lean}`E`. -/
 theorem mem_pretrivializationAtlas_vectorPrebundle
     {e' : Pretrivialization 𝕜 (π 𝕜 (DetBundle 𝕜 F E))} :
     e' ∈ (vectorPrebundle 𝕜 F E).pretrivializationAtlas ↔
@@ -341,21 +355,21 @@ theorem mem_pretrivializationAtlas_vectorPrebundle
   Iff.rfl
 
 /-- The topology of the determinant line bundle, for which the trivializations induced from those
-of `E` are local trivializations. -/
+of {lean}`E` are local trivializations. -/
 instance topologicalSpaceTotalSpace : TopologicalSpace (TotalSpace 𝕜 (DetBundle 𝕜 F E)) :=
   (vectorPrebundle 𝕜 F E).totalSpaceTopology
 
-/-- The determinant lines of the fibres of `E` form a fibre bundle. -/
+/-- The determinant lines of the fibres of {lean}`E` form a fibre bundle. -/
 instance fiberBundle : FiberBundle 𝕜 (DetBundle 𝕜 F E) :=
   (vectorPrebundle 𝕜 F E).toFiberBundle
 
-/-- **The determinant line bundle.** The determinant lines of the fibres of a vector bundle with
+/-- *The determinant line bundle.* The determinant lines of the fibres of a vector bundle with
 finite-dimensional model fibre form a vector bundle of rank one. -/
 instance vectorBundle : VectorBundle 𝕜 𝕜 (DetBundle 𝕜 F E) :=
   (vectorPrebundle 𝕜 F E).toVectorBundle
 
-/-- The trivialization of the determinant line induced by a trivialization `e` in the atlas of
-`E`. -/
+/-- The trivialization of the determinant line induced by a trivialization {lean}`e` in the atlas of
+{lean}`E`. -/
 def trivialization (e : Trivialization F (π F E)) [MemTrivializationAtlas e] :
     Trivialization 𝕜 (π 𝕜 (DetBundle 𝕜 F E)) :=
   (vectorPrebundle 𝕜 F E).trivializationOfMemPretrivializationAtlas (e := pretrivialization e)
@@ -369,14 +383,15 @@ instance (e : Trivialization F (π F E)) [MemTrivializationAtlas e] :
 theorem trivialization_baseSet (e : Trivialization F (π F E)) [MemTrivializationAtlas e] :
     (trivialization (𝕜 := 𝕜) e).baseSet = e.baseSet := (rfl)
 
-/-- The trivialization of the determinant line induced by `e` is the induced pretrivialization. -/
+/-- The trivialization of the determinant line induced by {lean}`e` is the induced
+pretrivialization. -/
 @[simp]
 theorem trivialization_toPretrivialization (e : Trivialization F (π F E))
     [MemTrivializationAtlas e] :
     (trivialization (𝕜 := 𝕜) e).toPretrivialization = pretrivialization e := (rfl)
 
 /-- The atlas of the determinant line consists of the trivializations induced from the atlas of
-`E`. -/
+{lean}`E`. -/
 theorem exists_eq_trivialization_of_memTrivializationAtlas
     {t : Trivialization 𝕜 (π 𝕜 (DetBundle 𝕜 F E))} (ht : MemTrivializationAtlas t) :
     ∃ (e : Trivialization F (π F E)) (_ : MemTrivializationAtlas e), t = trivialization e := by
@@ -385,8 +400,8 @@ theorem exists_eq_trivialization_of_memTrivializationAtlas
   exact ⟨e, he, Trivialization.toPretrivialization_injective
     (trivialization_toPretrivialization e).symm⟩
 
-/-- The preferred trivialization of the determinant line at `x` is induced by the preferred
-trivialization of `E` at `x`. -/
+/-- The preferred trivialization of the determinant line at {lean}`x` is induced by the preferred
+trivialization of {lean}`E` at {lean}`x`. -/
 theorem trivializationAt_eq (x : B) :
     trivializationAt 𝕜 (DetBundle 𝕜 F E) x = trivialization (trivializationAt F E x) := (rfl)
 
@@ -404,14 +419,15 @@ theorem trivialization_symm_apply (e : Trivialization F (π F E)) [MemTrivializa
     (trivialization e).symm x c = (chartCoord e h).symm c :=
   pretrivialization_symm_apply e h c
 
-/-- The base set of the preferred trivialization of the determinant line at `a` is that of the
-preferred trivialization of `E` at `a`. -/
+/-- The base set of the preferred trivialization of the determinant line at {lean}`a` is that of the
+preferred trivialization of {lean}`E` at {lean}`a`. -/
 @[simp]
 theorem trivializationAt_baseSet (a : B) :
     (trivializationAt 𝕜 (DetBundle 𝕜 F E) a).baseSet = (trivializationAt F E a).baseSet := (rfl)
 
-/-- Over its base set, the preferred trivialization of the determinant line at `a` reads the
-determinant line in the chart coordinate of the preferred trivialization of `E` at `a`. -/
+/-- Over its base set, the preferred trivialization of the determinant line at {lean}`a` reads the
+determinant line in the chart coordinate of the preferred trivialization of {lean}`E` at {lean}`a`.
+-/
 theorem trivializationAt_apply_mk {a : B} (hx : x ∈ (trivializationAt F E a).baseSet)
     (v : DetBundle 𝕜 F E x) :
     trivializationAt 𝕜 (DetBundle 𝕜 F E) a ⟨x, v⟩ = (x, chartCoord _ hx v) :=
@@ -425,8 +441,8 @@ theorem finrank_eq_one (x : B) : finrank 𝕜 (DetBundle 𝕜 F E x) = 1 :=
   (chartCoord (trivializationAt F E x) (mem_baseSet_trivializationAt F E x)).finrank_eq.trans
     (finrank_self 𝕜)
 
-/-- **The coordinate changes of the determinant line are the determinants of the coordinate
-changes of `E`.** -/
+/-- *The coordinate changes of the determinant line are the determinants of the coordinate
+changes of {lean}`E`.* -/
 theorem coordChangeL_trivialization (e e' : Trivialization F (π F E)) [MemTrivializationAtlas e]
     [MemTrivializationAtlas e'] (hx : x ∈ e.baseSet ∩ e'.baseSet) (c : 𝕜) :
     (trivialization e).coordChangeL 𝕜 (trivialization e') x c =
@@ -447,16 +463,17 @@ variable [∀ x, TopologicalSpace (E x)]
   {E'' : B → Type*} [∀ x, AddCommGroup (E'' x)] [∀ x, Module 𝕜 (E'' x)]
   [∀ x, TopologicalSpace (E'' x)]
 
-/-- The isomorphism of determinant lines over `x` induced by a family of linear isomorphisms
-`e x : E x ≃ E' x` between bundles with the same model fibre: it sends `v₁ ∧ ⋯ ∧ vᵣ` to
-`e v₁ ∧ ⋯ ∧ e vᵣ` (`LinearEquiv.exteriorPower`). -/
+/-- The isomorphism of determinant lines over {lean}`x` induced by a family of linear isomorphisms
+{lean}`e x : E x ≃ E' x` between bundles with the same model fibre: it sends
+$`v_1 \land \cdots \land v_r` to $`e v_1 \land \cdots \land e v_r`
+({name}`LinearEquiv.exteriorPower`). -/
 def congrEquiv (e : ∀ x, E x ≃L[𝕜] E' x) (x : B) :
     DetBundle 𝕜 F E x ≃L[𝕜] DetBundle 𝕜 F E' x :=
   (linearEquiv 𝕜 F E x ≪≫ₗ (e x).toLinearEquiv.exteriorPower (finrank 𝕜 F) ≪≫ₗ
     (linearEquiv 𝕜 F E' x).symm).toContinuousLinearEquivOfIsModuleTopology
 
-/-- On the exterior power of the fibre, `TauCeti.DetBundle.congrEquiv` is
-`LinearEquiv.exteriorPower`. -/
+/-- On the exterior power of the fibre, {name}`TauCeti.DetBundle.congrEquiv` is
+{name}`LinearEquiv.exteriorPower`. -/
 theorem congrEquiv_apply (e : ∀ x, E x ≃L[𝕜] E' x) (x : B) (v : DetBundle 𝕜 F E x) :
     congrEquiv e x v = (linearEquiv 𝕜 F E' x).symm
       ((e x).toLinearEquiv.exteriorPower (finrank 𝕜 F) (linearEquiv 𝕜 F E x v)) := by
@@ -484,8 +501,8 @@ theorem congrEquiv_trans (e : ∀ x, E x ≃L[𝕜] E' x) (e' : ∀ x, E' x ≃L
   rw [LinearEquiv.trans_apply, linearEquiv_apply, linearEquiv_symm_apply]
   rw [linearEquiv_symm_apply, LinearEquiv.apply_symm_apply]
 
-/-- The inverse of the isomorphism of determinant lines induced by `e` is induced by the inverse
-of `e`. -/
+/-- The inverse of the isomorphism of determinant lines induced by {lean}`e` is induced by the
+inverse of {lean}`e`. -/
 theorem congrEquiv_symm (e : ∀ x, E x ≃L[𝕜] E' x) (x : B) :
     (congrEquiv (F := F) e x).symm = congrEquiv (fun x ↦ (e x).symm) x := by
   ext v
@@ -502,12 +519,13 @@ section Pullback
 
 variable {B' : Type*}
 
-/-- The fibre of `f *ᵖ E` over `y` is the fibre of `E` over `f y`. -/
+/-- The fibre of {lean}`f *ᵖ E` over {lean}`y` is the fibre of {lean}`E` over {lean}`f y`. -/
 private def pullbackFiberEquiv (f : B' → B) (y : B') : E (f y) ≃ₗ[𝕜] ((f *ᵖ E) y) :=
   LinearEquiv.refl 𝕜 _
 
-/-- The isomorphism of determinant lines induced by the identity of the fibre of `E` over `f y`,
-from the fibre of the pullback of `det E` over `y` to the fibre of `det (f *ᵖ E)` over `y`. -/
+/-- The isomorphism of determinant lines induced by the identity of the fibre of {lean}`E` over
+{lean}`f y`, from the fibre of the pullback of $`\det E` over {lean}`y` to the fibre of
+$`\det(f^{*} E)` over {lean}`y`. -/
 def pullbackEquiv (f : B' → B) (y : B') :
     (f *ᵖ (DetBundle 𝕜 F E)) y ≃L[𝕜] DetBundle 𝕜 F (f *ᵖ E) y :=
   (ContinuousLinearEquiv.refl 𝕜 (DetBundle 𝕜 F E (f y))).trans
@@ -539,8 +557,8 @@ theorem coe_linearEquiv_pullbackEquiv (f : B' → B) (y : B')
   erw [LinearEquiv.exteriorPower_refl (R := 𝕜) (M := E (f y)) (finrank 𝕜 F)]
   rfl
 
-/-- Canonical determinant pullback sends an exterior generator of the fibre of `det E` over
-`f y` to the same exterior generator of the fibre of `det (f *ᵖ E)` over `y`. -/
+/-- Canonical determinant pullback sends an exterior generator of the fibre of $`\det E` over
+{lean}`f y` to the same exterior generator of the fibre of $`\det(f^{*} E)` over {lean}`y`. -/
 theorem pullbackEquiv_ιMulti (f : B' → B) (y : B') (a : Fin (finrank 𝕜 F) → E (f y)) :
     pullbackEquiv (𝕜 := 𝕜) (F := F) (E := E) f y
         ((linearEquiv 𝕜 F E (f y)).symm (exteriorPower.ιMulti 𝕜 _ a)) =
@@ -554,8 +572,8 @@ variable [TopologicalSpace B] [FiniteDimensional 𝕜 F]
   [TopologicalSpace (TotalSpace F E)]
   [TopologicalSpace B'] {K : Type*} [FunLike K B' B] [ContinuousMapClass K B' B]
 
-/-- The chart coordinate of a pulled-back trivialization reads the fibre of `det (f *ᵖ E)` as the
-chart coordinate of the original trivialization reads the fibre of `det E` at the image point. -/
+/-- The chart coordinate of a pulled-back trivialization reads the fibre of $`\det(f^{*} E)` as the
+chart coordinate of the original trivialization reads the fibre of $`\det E` at the image point. -/
 theorem chartCoord_pullbackEquiv (e : Trivialization F (π F E)) [e.IsLinear 𝕜] (f : K) {y : B'}
     (hy : y ∈ (e.pullback f).baseSet) (v : ((f : B' → B) *ᵖ (DetBundle 𝕜 F E)) y) :
     chartCoord (e.pullback f) hy (pullbackEquiv (f : B' → B) y v) =
@@ -587,9 +605,9 @@ theorem chartCoord_pullbackEquiv (e : Trivialization F (π F E)) [e.IsLinear �
 variable [CompleteSpace 𝕜] [∀ x, TopologicalSpace (E x)] [FiberBundle F E] [VectorBundle 𝕜 F E]
   (f : K)
 
-/-- In the preferred trivializations at `a`, the identification
-`TauCeti.DetBundle.pullbackEquiv` of the pullback of `det E` with `det (f *ᵖ E)` is the identity
-of `𝕜`. -/
+/-- In the preferred trivializations at {lean}`a`, the identification
+{name}`TauCeti.DetBundle.pullbackEquiv` of the pullback of $`\det E` with $`\det(f^{*} E)` is the
+identity of {lean}`𝕜`. -/
 theorem trivializationAt_pullbackEquiv_snd {a y : B'}
     (hy : y ∈ (trivializationAt F ((f : B' → B) *ᵖ E) a).baseSet)
     (v : ((f : B' → B) *ᵖ (DetBundle 𝕜 F E)) y) :
@@ -604,10 +622,10 @@ theorem trivializationAt_pullbackEquiv_snd {a y : B'}
   rw [chartCoord_pullbackEquiv]
   exact (congrArg Prod.snd (trivializationAt_apply_mk _ v)).symm
 
-/-- **Pullback of the determinant line.** For a continuous map `f : B' → B`, the pullback of the
-determinant line of `E` is the determinant line of the pullback `f *ᵖ E`: their total spaces are
-homeomorphic by `TauCeti.DetBundle.pullbackEquiv` on each fibre, the map of determinant lines
-induced by the identity of the fibres of `E`. -/
+/-- *Pullback of the determinant line.* For a continuous map $`f : B' \to B`, the pullback of the
+determinant line of {lean}`E` is the determinant line of the pullback {lean}`f *ᵖ E`: their total
+spaces are homeomorphic by {name}`TauCeti.DetBundle.pullbackEquiv` on each fibre, the map of
+determinant lines induced by the identity of the fibres of {lean}`E`. -/
 def pullbackHomeomorph :
     TotalSpace 𝕜 ((f : B' → B) *ᵖ (DetBundle 𝕜 F E)) ≃ₜ
       TotalSpace 𝕜 (DetBundle 𝕜 F ((f : B' → B) *ᵖ E)) :=
@@ -641,7 +659,7 @@ end Pullback
 section Line
 
 /-- Over a line, the top exterior power of a fibre is its first exterior power, which is the fibre
-itself (`exteriorPower.oneEquiv`). -/
+itself ({name}`exteriorPower.oneEquiv`). -/
 private def lineLinearEquiv (hF : finrank 𝕜 F = 1) (x : B) : DetBundle 𝕜 F E x ≃ₗ[𝕜] E x :=
   linearEquiv 𝕜 F E x ≪≫ₗ LinearEquiv.ofEq _ _ (by rw [hF]) ≪≫ₗ exteriorPower.oneEquiv 𝕜 (E x)
 
@@ -649,8 +667,9 @@ variable [TopologicalSpace B] [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
   [∀ x, TopologicalSpace (E x)] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E]
   [VectorBundle 𝕜 F E]
 
-/-- **The determinant line of a line is the line itself.** For a vector bundle `L` whose model
-fibre is a line, the fibre `⋀¹ L_x` of `det L` over `x` is `L_x`, by `exteriorPower.oneEquiv`. -/
+/-- *The determinant line of a line is the line itself.* For a vector bundle $`L` whose model fibre
+is a line, the fibre $`\bigwedge^1 L_x` of $`\det L` over {lean}`x` is $`L_x`, by
+{name}`exteriorPower.oneEquiv`. -/
 def lineEquiv (hF : finrank 𝕜 F = 1) (x : B) : DetBundle 𝕜 F E x ≃L[𝕜] E x :=
   let e := (trivializationAt F E x).continuousLinearEquivAt 𝕜 x
     (mem_baseSet_trivializationAt F E x)
@@ -663,7 +682,8 @@ def lineEquiv (hF : finrank 𝕜 F = 1) (x : B) : DetBundle 𝕜 F E x ≃L[𝕜
       (e.symm.toLinearEquiv.trans (lineLinearEquiv hF x).symm).toLinearMap).comp
         e.continuous).congr fun v ↦ congrArg (lineLinearEquiv hF x).symm (e.symm_apply_apply v) }
 
-/-- The inverse of `TauCeti.DetBundle.lineEquiv` sends `v` to `v`, read in `⋀¹ L_x`. -/
+/-- The inverse of {name}`TauCeti.DetBundle.lineEquiv` sends {lean}`v` to {lean}`v`, read in
+$`\bigwedge^1 L_x`. -/
 @[simp]
 theorem lineEquiv_symm_apply (hF : finrank 𝕜 F = 1) (v : E x) :
     (lineEquiv hF x).symm v = (linearEquiv 𝕜 F E x).symm (exteriorPower.ιMulti 𝕜 _ fun _ ↦ v) := by
@@ -678,8 +698,8 @@ theorem lineEquiv_symm_apply (hF : finrank 𝕜 F = 1) (v : E x) :
   apply (lineLinearEquiv hF x).injective
   simp only [LinearEquiv.apply_symm_apply, lineLinearEquiv, LinearEquiv.trans_apply, key hF]
 
-/-- `TauCeti.DetBundle.lineEquiv` sends the wedge of a family `v` with a single member to that
-member `v i`. -/
+/-- {name}`TauCeti.DetBundle.lineEquiv` sends the wedge of a family {lean}`v` with a single member
+to that member {lean}`v i`. -/
 theorem lineEquiv_ιMulti (hF : finrank 𝕜 F = 1) (v : Fin (finrank 𝕜 F) → E x)
     (i : Fin (finrank 𝕜 F)) :
     lineEquiv hF x ((linearEquiv 𝕜 F E x).symm (exteriorPower.ιMulti 𝕜 _ v)) = v i := by
@@ -687,9 +707,9 @@ theorem lineEquiv_ιMulti (hF : finrank 𝕜 F = 1) (v : Fin (finrank 𝕜 F) �
   have hv : v = fun _ ↦ v i := funext fun _ ↦ congrArg v (Subsingleton.elim _ _)
   conv_lhs => rw [hv, ← lineEquiv_symm_apply hF, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- In a linear trivialization `e` of a line bundle, the isomorphism `det L ≃ L` sends a vector
-with chart coordinate `c` in `det L` to the vector with coordinate `c • b` in `L`, where `b` is the
-single vector of the basis `Module.finBasis 𝕜 F` of the model fibre. -/
+/-- In a linear trivialization {lean}`e` of a line bundle, the isomorphism $`\det L \simeq L` sends
+a vector with chart coordinate $`c` in $`\det L` to the vector with coordinate $`c \cdot b` in $`L`,
+where $`b` is the single vector of the basis {lean}`Module.finBasis 𝕜 F` of the model fibre. -/
 theorem snd_apply_lineEquiv (hF : finrank 𝕜 F = 1) (e : Trivialization F (π F E))
     [e.IsLinear 𝕜] (hx : x ∈ e.baseSet) (v : DetBundle 𝕜 F E x) (i : Fin (finrank 𝕜 F)) :
     (e ⟨x, lineEquiv hF x v⟩).2 = chartCoord e hx v • Module.finBasis 𝕜 F i := by
@@ -699,7 +719,7 @@ theorem snd_apply_lineEquiv (hF : finrank 𝕜 F = 1) (e : Trivialization F (π 
   rw [ContinuousLinearEquiv.apply_symm_apply, lineEquiv_symm_apply, chartCoord_ιMulti]
   exact ((Module.finBasis 𝕜 F).det_unique_smul fun _ ↦ (e ⟨x, w⟩).2).symm
 
-/-- The isomorphism `det L ≃ L` is continuous on total spaces. -/
+/-- The isomorphism $`\det L \simeq L` is continuous on total spaces. -/
 theorem continuous_lineEquiv (hF : finrank 𝕜 F = 1) :
     Continuous fun p : TotalSpace 𝕜 (DetBundle 𝕜 F E) ↦
       TotalSpace.mk' F p.proj (lineEquiv hF p.proj p.snd) := by
@@ -715,8 +735,8 @@ theorem continuous_lineEquiv (hF : finrank 𝕜 F = 1) :
   rw [snd_apply_lineEquiv hF _ hy _ default, trivializationAt_eq,
     trivialization_apply_mk _ hy]
 
-/-- **The determinant line bundle of a line bundle is the line bundle itself**: the total spaces
-of `det L` and `L` are homeomorphic by `TauCeti.DetBundle.lineEquiv` on each fibre. -/
+/-- *The determinant line bundle of a line bundle is the line bundle itself*: the total spaces
+of $`\det L` and $`L` are homeomorphic by {name}`TauCeti.DetBundle.lineEquiv` on each fibre. -/
 def lineHomeomorph (hF : finrank 𝕜 F = 1) : TotalSpace 𝕜 (DetBundle 𝕜 F E) ≃ₜ TotalSpace F E :=
   bundleHomeomorph (lineEquiv hF) (continuous_lineEquiv hF)
 
@@ -730,7 +750,7 @@ theorem lineHomeomorph_symm_apply (hF : finrank 𝕜 F = 1) (p : TotalSpace F E)
     (lineHomeomorph hF).symm p = ⟨p.proj, (lineEquiv hF p.proj).symm p.snd⟩ :=
   bundleHomeomorph_symm_apply _ _ p
 
-/-- A continuous section of a line `L`, read on its determinant line through `det L ≃ L`, is
+/-- A continuous section of a line $`L`, read on its determinant line through $`\det L \simeq L`, is
 continuous. -/
 theorem continuous_lineEquiv_symm_section (hF : finrank 𝕜 F = 1) {s : ∀ x, E x}
     (hs : Continuous fun x ↦ TotalSpace.mk' F x (s x)) :
@@ -738,8 +758,9 @@ theorem continuous_lineEquiv_symm_section (hF : finrank 𝕜 F = 1) {s : ∀ x, 
       TotalSpace.mk' 𝕜 (E := DetBundle 𝕜 F E) x ((lineEquiv hF x).symm (s x)) :=
   ((lineHomeomorph hF).symm.continuous.comp hs).congr fun _ ↦ lineHomeomorph_symm_apply hF _
 
-/-- A fibrewise linear isomorphism `L ≃ L'` of lines, continuous on the total space over a set
-`Z`, read on the determinant lines through `det L ≃ L` and `det L' ≃ L'`, is continuous there. -/
+/-- A fibrewise linear isomorphism $`L \simeq L'` of lines, continuous on the total space over a set
+{lean}`Z`, read on the determinant lines through $`\det L \simeq L` and $`\det L' \simeq L'`, is
+continuous there. -/
 theorem continuousOn_lineEquiv_conj {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
     [FiniteDimensional 𝕜 F'] {E' : B → Type*} [∀ x, AddCommGroup (E' x)]
     [∀ x, Module 𝕜 (E' x)] [∀ x, TopologicalSpace (E' x)] [TopologicalSpace (TotalSpace F' E')]
@@ -767,9 +788,10 @@ variable [TopologicalSpace B] [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
   [∀ x, TopologicalSpace (E x)] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E]
   [VectorBundle 𝕜 F E]
 
-/-- **The wedge of continuous families of vectors is continuous.** For a continuous map
-`f : Y → B` and continuous families `y ↦ sᵢ(y) ∈ E (f y)`, `r = finrank 𝕜 F`, the family
-`y ↦ s₁(y) ∧ ⋯ ∧ sᵣ(y)` in the determinant line of `E` is continuous. -/
+/-- *The wedge of continuous families of vectors is continuous.* For a continuous map $`f : Y \to B`
+and continuous families $`y \mapsto s_i(y) \in E(f(y))`,
+$`r = \operatorname{finrank}(\mathbb{k}, F)`, the family
+$`y \mapsto s_1(y) \land \cdots \land s_r(y)` in the determinant line of {lean}`E` is continuous. -/
 theorem continuous_totalSpaceMk_ιMulti {Y : Type*} [TopologicalSpace Y] {f : Y → B}
     (hf : Continuous f) {s : Fin (finrank 𝕜 F) → ∀ y, E (f y)}
     (hs : ∀ i, Continuous fun y ↦ TotalSpace.mk' F (f y) (s i y)) :
@@ -793,9 +815,9 @@ theorem continuous_totalSpaceMk_ιMulti {Y : Type*} [TopologicalSpace Y] {f : Y 
   simpa only [Function.comp_def, Module.Basis.continuousDet_apply] using
     (Module.finBasis 𝕜 F).continuousDet.coe_continuous.continuousAt.comp hcoord
 
-/-- **The wedge of continuous sections is a continuous section of the determinant line.** For
-continuous sections `s₁, …, sᵣ` of `E`, `r = finrank 𝕜 F`, the section `x ↦ s₁(x) ∧ ⋯ ∧ sᵣ(x)` of
-`det E` is continuous. -/
+/-- *The wedge of continuous sections is a continuous section of the determinant line.* For
+continuous sections $`s_1, \ldots, s_r` of {lean}`E`, $`r = \operatorname{finrank}(\mathbb{k}, F)`,
+the section $`x \mapsto s_1(x) \land \cdots \land s_r(x)` of $`\det E` is continuous. -/
 theorem continuous_ιMulti {s : Fin (finrank 𝕜 F) → ∀ x, E x}
     (hs : ∀ i, Continuous fun x ↦ TotalSpace.mk' F x (s i x)) :
     Continuous fun x ↦ TotalSpace.mk' 𝕜 x
@@ -814,8 +836,9 @@ variable [TopologicalSpace B] [CompleteSpace 𝕜] {n : ℕ} [∀ x, Topological
 
 omit [CompleteSpace 𝕜] in
 variable (E) in
-/-- The fibre of the reconstructed determinant core of `FiniteRankBundleCore.ofBundle 𝕜 n E` over
-`x` is identified with the fibre of `det E` through the preferred chart coordinate at `x`. -/
+/-- The fibre of the reconstructed determinant core of {lean}`FiniteRankBundleCore.ofBundle 𝕜 n E`
+over {lean}`x` is identified with the fibre of $`\det E` through the preferred chart coordinate at
+{lean}`x`. -/
 def ofBundleDetFiberEquiv (x : B) :
     (FiniteRankBundleCore.ofBundle 𝕜 n E).det.core.Fiber x ≃L[𝕜] DetBundle 𝕜 (Fin n → 𝕜) E x :=
   (FiniteRankBundleCore.ofBundle 𝕜 n E).detCoord.trans
@@ -823,9 +846,9 @@ def ofBundleDetFiberEquiv (x : B) :
       (mem_baseSet_trivializationAt (Fin n → 𝕜) E x)).symm.toContinuousLinearEquivOfIsModuleTopology
 
 omit [CompleteSpace 𝕜] in
-/-- `TauCeti.DetBundle.ofBundleDetFiberEquiv` reads the single coordinate
-`FiniteRankBundleCore.detCoord` of a vector of the core fibre as a vector of `det E` through the
-preferred chart coordinate at `x`. -/
+/-- {name}`TauCeti.DetBundle.ofBundleDetFiberEquiv` reads the single coordinate
+{name}`FiniteRankBundleCore.detCoord` of a vector of the core fibre as a vector of $`\det E` through
+the preferred chart coordinate at {lean}`x`. -/
 @[simp]
 theorem ofBundleDetFiberEquiv_apply (x : B)
     (v : (FiniteRankBundleCore.ofBundle 𝕜 n E).det.core.Fiber x) :
@@ -840,9 +863,9 @@ theorem ofBundleDetFiberEquiv_apply (x : B)
   rw [LinearEquiv.coe_toContinuousLinearEquivOfIsModuleTopology]
 
 omit [CompleteSpace 𝕜] in
-/-- The inverse of `TauCeti.DetBundle.ofBundleDetFiberEquiv` reads a vector of `det E` in the
-preferred chart coordinate at `x` and places it as the single coordinate
-`FiniteRankBundleCore.detCoord` of the core fibre. -/
+/-- The inverse of {name}`TauCeti.DetBundle.ofBundleDetFiberEquiv` reads a vector of $`\det E` in
+the preferred chart coordinate at {lean}`x` and places it as the single coordinate
+{name}`FiniteRankBundleCore.detCoord` of the core fibre. -/
 @[simp]
 theorem ofBundleDetFiberEquiv_symm_apply (x : B) (w : DetBundle 𝕜 (Fin n → 𝕜) E x) :
     (ofBundleDetFiberEquiv (𝕜 := 𝕜) (n := n) E x).symm w =
@@ -853,10 +876,10 @@ theorem ofBundleDetFiberEquiv_symm_apply (x : B) (w : DetBundle 𝕜 (Fin n → 
     ((ofBundleDetFiberEquiv_apply x _).trans ?_).symm
   rw [ContinuousLinearEquiv.apply_symm_apply, LinearEquiv.symm_apply_apply]
 
-/-- **The comparison with the determinant of finite-rank cores in charts.** In the preferred
-trivializations at any point `a`, the fibrewise identification
-`TauCeti.DetBundle.ofBundleDetFiberEquiv` reads as the fixed coordinate
-`FiniteRankBundleCore.detCoord` of the rank-one model fibre. -/
+/-- *The comparison with the determinant of finite-rank cores in charts.* In the preferred
+trivializations at any point {lean}`a`, the fibrewise identification
+{name}`TauCeti.DetBundle.ofBundleDetFiberEquiv` reads as the fixed coordinate
+{name}`FiniteRankBundleCore.detCoord` of the rank-one model fibre. -/
 theorem trivializationAt_ofBundleDetFiberEquiv {a x : B}
     (hx : x ∈ (trivializationAt (Fin n → 𝕜) E a).baseSet)
     (v : (FiniteRankBundleCore.ofBundle 𝕜 n E).det.core.Fiber x) :
@@ -874,10 +897,11 @@ theorem trivializationAt_ofBundleDetFiberEquiv {a x : B}
     ofBundleDetFiberEquiv_apply, chartCoord_chartCoord_symm]
 
 variable (E) in
-/-- **Comparison with the determinant of finite-rank cores.** For a bundle `E` with model fibre
-`Fin n → 𝕜`, the reconstruction of the determinant line `FiniteRankBundleCore.det` of its
-point-indexed core `FiniteRankBundleCore.ofBundle 𝕜 n E` is homeomorphic to the determinant line
-bundle of `E`, by `TauCeti.DetBundle.ofBundleDetFiberEquiv` on each fibre. -/
+/-- *Comparison with the determinant of finite-rank cores.* For a bundle {lean}`E` with model fibre
+{lean}`Fin n → 𝕜`, the reconstruction of the determinant line {name}`FiniteRankBundleCore.det` of
+its point-indexed core {lean}`FiniteRankBundleCore.ofBundle 𝕜 n E` is homeomorphic to the
+determinant line bundle of {lean}`E`, by {name}`TauCeti.DetBundle.ofBundleDetFiberEquiv` on each
+fibre. -/
 def ofBundleDetHomeomorph :
     (FiniteRankBundleCore.ofBundle 𝕜 n E).det.core.TotalSpace ≃ₜ
       TotalSpace 𝕜 (DetBundle 𝕜 (Fin n → 𝕜) E) :=
@@ -979,8 +1003,9 @@ theorem coe_congrModelEquiv (e : ∀ x, E₁ x ≃L[K] E' x) (x : B) (a : DetBun
     (fiberDetLineEquiv_congrModelEquiv (F₁ := F₁) (F' := F') e x a)
   simpa only [coe_fiberDetLineEquiv, LinearEquiv.coe_detLineCongr] using h
 
-/-- On a decomposable vector `v₁ ∧ ⋯ ∧ vᵣ`, the transport between model presentations is
-`e v₁ ∧ ⋯ ∧ e vᵣ`, reindexed along the equality `h` of the model ranks. -/
+/-- On a decomposable vector $`v_1 \land \cdots \land v_r`, the transport between model
+presentations is $`e v_1 \land \cdots \land e v_r`, reindexed along the equality {lean}`h` of the
+model ranks. -/
 theorem congrModelEquiv_ιMulti (e : ∀ x, E₁ x ≃L[K] E' x) (x : B)
     (h : finrank K F₁ = finrank K F') (v : Fin (finrank K F₁) → E₁ x) :
     congrModelEquiv (F₁ := F₁) (F' := F') e x
@@ -995,10 +1020,11 @@ theorem congrModelEquiv_ιMulti (e : ∀ x, E₁ x ≃L[K] E' x) (x : B)
   rw [ExteriorAlgebra.ιMulti_apply, ExteriorAlgebra.ιMulti_apply, List.ofFn_congr h]
   simp
 
-/-- **The transport between model presentations in coordinates.** Read in the chart coordinates of
-linear trivializations `t` of `E₁` and `t'` of `E'`, the transport `congrModelEquiv e` is
-multiplication by the determinant `ContinuousLinearMap.coordDet` of the coordinate expression
-`t' ∘ e ∘ t⁻¹` of `e`, whose columns are reindexed along the equality `h` of the model ranks. -/
+/-- *The transport between model presentations in coordinates.* Read in the chart coordinates of
+linear trivializations {lean}`t` of {lean}`E₁` and {lean}`t'` of {lean}`E'`, the transport
+{name}`TauCeti.DetBundle.congrModelEquiv` applied to {lean}`e` is multiplication by the determinant
+{name}`ContinuousLinearMap.coordDet` of the coordinate expression $`t' \circ e \circ t^{-1}` of
+{lean}`e`, whose columns are reindexed along the equality {lean}`h` of the model ranks. -/
 theorem chartCoord_congrModelEquiv (e : ∀ x, E₁ x ≃L[K] E' x) (h : finrank K F₁ = finrank K F')
     (t : Trivialization F₁ (π F₁ E₁)) [t.IsLinear K] (t' : Trivialization F' (π F' E'))
     [t'.IsLinear K] {x : B} (hx : x ∈ t.baseSet) (hx' : x ∈ t'.baseSet)
@@ -1030,9 +1056,9 @@ variable [CompleteSpace K]
   [∀ x, TopologicalSpace (E' x)] [TopologicalSpace (TotalSpace F' E')]
   [FiberBundle F' E'] [VectorBundle K F' E']
 
-/-- Read in the preferred charts at `a`, the transport between model presentations is
-multiplication by a scalar that depends continuously on the base point near `a`: the determinant,
-in the bases `Module.finBasis`, of the coordinate expression of `e`. -/
+/-- Read in the preferred charts at {lean}`a`, the transport between model presentations is
+multiplication by a scalar that depends continuously on the base point near {lean}`a`: the
+determinant, in the bases {name}`Module.finBasis`, of the coordinate expression of {lean}`e`. -/
 private theorem continuousAt_chartCoord_congrModelEquiv (e : ∀ x, E₁ x ≃L[K] E' x)
     (he : Continuous (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F' p.proj (e p.proj p.snd)))
     (a : B) :
@@ -1057,11 +1083,12 @@ private theorem continuousAt_chartCoord_congrModelEquiv (e : ∀ x, E₁ x ≃L[
     fun x hx hx' c ↦ ?_⟩
   rw [chartCoord_congrModelEquiv e hr t t' hx hx', LinearEquiv.apply_symm_apply]
 
-/-- **Functoriality of the determinant line across model presentations.** A continuous fibrewise
-linear isomorphism `e` between vector bundles with finite-dimensional model fibres `F₁` and `F'`,
-not necessarily the same, induces a homeomorphism of the total spaces of their determinant lines,
-which is `TauCeti.DetBundle.congrModelEquiv e` on each fibre. For `F' = F₁` this is
-`TauCeti.DetBundle.congrHomeomorph` (`TauCeti.DetBundle.congrModelEquiv_eq_congrEquiv`). -/
+/-- *Functoriality of the determinant line across model presentations.* A continuous fibrewise
+linear isomorphism {lean}`e` between vector bundles with finite-dimensional model fibres {lean}`F₁`
+and {lean}`F'`, not necessarily the same, induces a homeomorphism of the total spaces of their
+determinant lines, which is {name}`TauCeti.DetBundle.congrModelEquiv` applied to {lean}`e` on each
+fibre. For $`F' = F_1` this is {forward}`TauCeti.DetBundle.congrHomeomorph`
+({forward}`TauCeti.DetBundle.congrModelEquiv_eq_congrEquiv`). -/
 def congrModelHomeomorph (e : ∀ x, E₁ x ≃L[K] E' x)
     (he : Continuous (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F' p.proj (e p.proj p.snd))) :
     TotalSpace K (DetBundle K F₁ E₁) ≃ₜ TotalSpace K (DetBundle K F' E') :=
@@ -1116,10 +1143,10 @@ theorem congrModelEquiv_eq_congrEquiv (e : ∀ x, E₁ x ≃L[K] E₁' x) (x : B
 end SameModel
 
 variable (K F₁ E₁) in
-/-- When the model `F₁` has rank zero, each determinant fibre is the degree-zero exterior power
-of the fibre, and this is its canonical scalar coordinate (the coefficient of the empty exterior
-product). Only the model rank is assumed: without a vector-bundle identification the fibre itself
-may have positive dimension. No basis is chosen. -/
+/-- When the model {lean}`F₁` has rank zero, each determinant fibre is the degree-zero exterior
+power of the fibre, and this is its canonical scalar coordinate (the coefficient of the empty
+exterior product). Only the model rank is assumed: without a vector-bundle identification the fibre
+itself may have positive dimension. No basis is chosen. -/
 def zeroEquiv (h : finrank K F₁ = 0) (x : B) : DetBundle K F₁ E₁ x ≃L[K] K :=
   LinearEquiv.toContinuousLinearEquivOfIsModuleTopology
     ((linearEquiv K F₁ E₁ x).trans
@@ -1129,9 +1156,9 @@ def zeroEquiv (h : finrank K F₁ = 0) (x : B) : DetBundle K F₁ E₁ x ≃L[K]
 omit [FiniteDimensional K F₁] [VectorBundle K F₁ E₁]
   [TopologicalSpace B] [∀ x, TopologicalSpace (E₁ x)]
   [TopologicalSpace (TotalSpace F₁ E₁)] [FiberBundle F₁ E₁] in
-/-- When the model `F₁` has rank zero, the image of a determinant vector, a degree-zero exterior
-vector, in the fibre exterior algebra is the scalar `zeroEquiv` coordinate times the empty
-product `1`. -/
+/-- When the model {lean}`F₁` has rank zero, the image of a determinant vector, a degree-zero
+exterior vector, in the fibre exterior algebra is the scalar {name}`zeroEquiv` coordinate times the
+empty product $`1`. -/
 theorem coe_linearEquiv_zeroEquiv (h : finrank K F₁ = 0) (x : B)
     (a : DetBundle K F₁ E₁ x) :
     (linearEquiv K F₁ E₁ x a : ExteriorAlgebra K (E₁ x)) =
@@ -1143,7 +1170,7 @@ theorem coe_linearEquiv_zeroEquiv (h : finrank K F₁ = 0) (x : B)
 
 omit [FiniteDimensional K F₁] in
 /-- For an actual vector bundle, the model-degree-zero scalar coordinate is the intrinsic
-rank-zero determinant coordinate. The weaker definition `zeroEquiv` itself needs no
+rank-zero determinant coordinate. The weaker definition {name}`zeroEquiv` itself needs no
 fibre-rank identification or bundle topology hypotheses. -/
 theorem zeroEquiv_eq_detLineEquivOfFinrankEqZero (h : finrank K F₁ = 0) (x : B) :
     zeroEquiv K F₁ E₁ h x =
@@ -1184,11 +1211,10 @@ variable [TopologicalSpace B] [CompleteSpace 𝕜]
   [∀ x, TopologicalSpace (E' x)] [TopologicalSpace (TotalSpace F E')] [FiberBundle F E']
   [VectorBundle 𝕜 F E']
 
-/-- **Functoriality of the determinant line in bundle isomorphisms.** A continuous fibrewise
-linear isomorphism `e` between vector bundles with the same finite-dimensional model fibre `F`
-induces a
-homeomorphism of the total spaces of their determinant lines, which is
-`TauCeti.DetBundle.congrEquiv e` on each fibre. -/
+/-- *Functoriality of the determinant line in bundle isomorphisms.* A continuous fibrewise linear
+isomorphism {lean}`e` between vector bundles with the same finite-dimensional model fibre {lean}`F`
+induces a homeomorphism of the total spaces of their determinant lines, which is
+{name}`TauCeti.DetBundle.congrEquiv` applied to {lean}`e` on each fibre. -/
 def congrHomeomorph (e : ∀ x, E x ≃L[𝕜] E' x)
     (he : Continuous (fun p : TotalSpace F E ↦ TotalSpace.mk' F p.proj (e p.proj p.snd))) :
     TotalSpace 𝕜 (DetBundle 𝕜 F E) ≃ₜ TotalSpace 𝕜 (DetBundle 𝕜 F E') :=

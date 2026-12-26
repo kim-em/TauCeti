@@ -7,34 +7,41 @@ module
 
 public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Topology.PathSpace.Moore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncating and dropping the start of Moore paths
 
-For a Moore path `γ` and a time `s`, the **truncation** `γ.truncate s` is the initial piece of `γ`
-up to time `s`: it has length `min s γ.length` and is stopped from time `s` on.  The **drop**
-`γ.drop s` is the remaining piece, `t ↦ γ (s + t)`, of length `γ.length - s`.  The two pieces
-concatenate back to `γ` (`MoorePath.truncate_trans_drop`), with no reparametrization, and both
-depend continuously on the path and the time (`Continuous.moorePath_truncate`,
-`Continuous.moorePath_drop`).
+For a Moore path $`\gamma` and a time $`s`, the *truncation* $`\operatorname{truncate}(\gamma, s)`
+is the initial piece of $`\gamma` up to time $`s`: it has length
+$`\min(s, \operatorname{length}(\gamma))` and is stopped from time $`s` on. The *drop*
+$`\operatorname{drop}(\gamma, s)` is the remaining piece, $`t \mapsto \gamma (s + t)`, of length
+$`\operatorname{length}(\gamma) - s`. The two pieces concatenate back to $`\gamma`
+({forward (full := TauCeti.MoorePath.truncate_trans_drop)}`MoorePath.truncate_trans_drop`), with no
+reparametrization, and both depend continuously on the path and the time
+({forward}`Continuous.moorePath_truncate`, {forward}`Continuous.moorePath_drop`).
 
 These are the pieces from which the lifting function of a Moore-path replacement and the
 shrinking homotopies of the fibre are built.
 
 ## Main definitions
 
-* `TauCeti.MoorePath.truncate γ s`: the initial piece of `γ` up to time `s`.
-* `TauCeti.MoorePath.drop γ s`: the piece of `γ` from time `s` on.
+* {forward}`TauCeti.MoorePath.truncate`: the initial piece of a Moore path $`\gamma` up to time
+  $`s`.
+* {forward}`TauCeti.MoorePath.drop`: the piece of a Moore path $`\gamma` from time $`s` on.
 
 ## Main results
 
-* `TauCeti.MoorePath.truncate_trans_drop`: `γ.truncate s` followed by `γ.drop s` is `γ`.
-* `TauCeti.MoorePath.truncate_trans_of_le`, `TauCeti.MoorePath.truncate_trans_length_add`: the
-  truncations of a concatenation.
-* `TauCeti.MoorePath.drop_trans_of_le`, `TauCeti.MoorePath.drop_trans_length_add`: the pieces of a
-  concatenation from a time on.
-* `TauCeti.MoorePath.truncateFromHomotopy`: truncation deforms the Moore paths starting in a set
-  `A` onto the constant paths at their sources.
+* {forward}`TauCeti.MoorePath.truncate_trans_drop`: $`\operatorname{truncate}(\gamma, s)` followed
+  by $`\operatorname{drop}(\gamma, s)` is $`\gamma`.
+* {forward}`TauCeti.MoorePath.truncate_trans_of_le`,
+  {forward}`TauCeti.MoorePath.truncate_trans_length_add`: the truncations of a concatenation.
+* {forward}`TauCeti.MoorePath.drop_trans_of_le`, {forward}`TauCeti.MoorePath.drop_trans_length_add`:
+  the pieces of a concatenation from a time on.
+* {forward}`TauCeti.MoorePath.truncateFromHomotopy`: truncation deforms the Moore paths starting in
+  a set $`A` onto the constant paths at their sources.
 -/
 
 public section
@@ -49,8 +56,8 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-! ### Truncation -/
 
-/-- The **truncation** of a Moore path at time `s`: the path `t ↦ γ (min t s)`, of length
-`min s γ.length`. -/
+/-- The *truncation* of a Moore path at time {lean}`s`: the path {lean}`fun t => γ (min t s)`, of
+length {lean}`min s γ.length`. -/
 def truncate (γ : MoorePath X) (s : ℝ≥0) : MoorePath X where
   toFun t := γ (min t s)
   continuous_toFun := γ.continuous.comp (continuous_id.min continuous_const)
@@ -118,8 +125,8 @@ theorem _root_.Continuous.moorePath_retrace {f : Y → MoorePath X} {g : Y → �
   have h := hf.moorePath_truncate hg
   exact h.moorePath_trans h.moorePath_symm _
 
-/-- At a turning time `s` before the end of `γ`, the path `γ.truncate s` followed by its reversal
-is at `γ s`. -/
+/-- At a turning time {lean}`s` before the end of {lean}`γ`, the path {lean}`γ.truncate s` followed
+by its reversal is at {lean}`γ s`. -/
 theorem truncate_trans_symm_apply_self (γ : MoorePath X) {s : ℝ≥0} (hs : s ≤ γ.length) :
     ((γ.truncate s).trans (γ.truncate s).symm (by simp)) s = γ s := by
   rw [trans_apply_of_le _ _ _ (by simp [hs]), truncate_apply, min_self]
@@ -145,7 +152,8 @@ theorem truncate_trans_length_add (γ δ : MoorePath X) (h : γ.target = δ.sour
 
 /-! ### Dropping an initial piece -/
 
-/-- The Moore path `γ` from time `s` on: the path `t ↦ γ (s + t)`, of length `γ.length - s`. -/
+/-- The Moore path {lean}`γ` from time {lean}`s` on: the path $`t \mapsto \gamma (s + t)`, of length
+{lean}`γ.length - s`. -/
 def drop (γ : MoorePath X) (s : ℝ≥0) : MoorePath X where
   toFun t := γ (s + t)
   continuous_toFun := γ.continuous.comp (continuous_const.add continuous_id)
@@ -221,7 +229,8 @@ theorem drop_trans_length_add (γ δ : MoorePath X) (h : γ.target = δ.source) 
   ext (by simp [add_tsub_add_eq_tsub_left]) fun t ↦ by
     rw [drop_apply, drop_apply, add_assoc, trans_apply_length_add]
 
-/-- A Moore path is the concatenation of its truncation at `s` with its piece from `s` on. -/
+/-- A Moore path is the concatenation of its truncation at {lean}`s` with its piece from {lean}`s`
+on. -/
 theorem truncate_trans_drop (γ : MoorePath X) (s : ℝ≥0) :
     (γ.truncate s).trans (γ.drop s) (by rw [target_truncate, source_drop]) = γ := by
   refine ext ?_ fun t ↦ ?_
@@ -240,10 +249,10 @@ theorem truncate_trans_drop (γ : MoorePath X) (s : ℝ≥0) :
 
 /-! ### Paths starting in a set -/
 
-/-- **Truncation deforms the Moore paths starting in `A` onto their sources.** At time `t` a
-path `γ` is truncated at `t * length γ`. This is a homotopy from the constant paths of length zero
-at the sources to the identity of `P_{A→X} X`, so the source map `P_{A→X} X → A` is a homotopy
-equivalence with homotopy inverse the constant paths. -/
+/-- *Truncation deforms the Moore paths starting in {lean}`A` onto their sources.* At time $`t` a
+path $`\gamma` is truncated at $`t \cdot \operatorname{length}(\gamma)`. This is a homotopy from the
+constant paths of length zero at the sources to the identity of $`P_{A\to X} X`, so the source map
+$`P_{A\to X} X \to A` is a homotopy equivalence with homotopy inverse the constant paths. -/
 def truncateFromHomotopy (A : Set X) :
     ((constantBetween A Set.univ).comp (sourceFrom A)).Homotopy
       (ContinuousMap.id (pathsBetween A Set.univ)) where

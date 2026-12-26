@@ -8,46 +8,84 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Monoidal
 public import TauCeti.Topology.VectorBundle.FiniteRank.Dual
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hom bundles and closed monoidal structure for finite-rank bundle cores
 
-For two point-indexed cores `A` and `D` of ranks `m` and `n`, `FiniteRankBundleCore.hom A D` is the
-core of rank `m * n` whose chart at `i` is `A.core.baseSet i ∩ D.core.baseSet i` and whose
-transition from chart `i` to chart `j` is operator conjugation
-`ContinuousLinearMap.homCoordConj (A.core.coordChange j i x) (D.core.coordChange i j x)` in the
-column coordinates of `ContinuousLinearEquiv.finProdCLM`.
+For two point-indexed cores $`A` and $`D` of ranks $`m` and $`n`,
+{forward (full := TauCeti.FiniteRankBundleCore.hom)}`FiniteRankBundleCore.hom` of $`A` and $`D` is
+the core of rank $`m \cdot n` whose chart at $`i` is the intersection of the base sets
+({name}`VectorBundleCore.baseSet`) at $`i` of the cores of $`A` and $`D`, and whose transition from
+chart $`i` to chart $`j` at $`x` is the operator conjugation
+{name}`ContinuousLinearMap.homCoordConj` of the coordinate change
+({name}`VectorBundleCore.coordChange`) of $`A` from $`j` to $`i` and that of $`D` from $`i` to $`j`,
+in the column coordinates of {name}`ContinuousLinearEquiv.finProdCLM`.
 
 Without assuming completeness of the scalar field:
 
-* `homMap` acts contravariantly in the source and covariantly in the target, preserves
-  isomorphisms, and gives the additive covariant functor `homRightFunctor`;
-* in charts, `homMap f g` is the operator conjugation of the chart operators of `f` and `g`
-  (`inChartCoordinates_homMap`);
-* `homEv` and `homCurry` are mutually inverse (`whiskerLeft_homCurry_homEv`,
-  `homCurry_whiskerLeft_homEv`), currying is natural in the target (`homCurry_comp`), and they
-  exhibit `homRightFunctor A` as right adjoint to `tensorLeft A`, making
-  `FiniteRankBundleCore 𝕜 B` a `MonoidalClosed` category whose internal Hom `(ihom A).obj D` is
-  definitionally `hom A D` and whose precomposition `(MonoidalClosed.pre f).app D` is
-  `homMap f (𝟙 D)`, and `homEv` is dinatural (`whiskerLeft_homMap_homEv`);
-* `homRightFunctor A` and `MonoidalClosed.internalHom.flip.obj D` are additive, so internal Hom
-  distributes over Whitney sums in both variables, naturally in all arguments
-  (`homWhitneySumRightIso`, `homWhitneySumLeftIso`);
-* `homTotalSpaceHomeomorph` identifies the reconstructed total space of `hom A D` with Mathlib's
-  Hom bundle `TotalSpace ((Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜)) (fun x ↦ A.core.Fiber x →L[𝕜]
-  D.core.Fiber x)` over the identity of the base, via `homFiberEquiv` on every fibre, naturally in
-  both arguments (`homTotalSpaceHomeomorph_naturality`);
-* pullback along a continuous base map commutes strictly with `hom`, `homMap`, evaluation, and
-  coevaluation (`pullback_hom`, `pullbackMap_homMap`, `pullbackMap_homEv`,
-  `pullbackMap_ihom_coev_app`).
+* {forward (full := TauCeti.FiniteRankBundleCore.homMap)}`homMap` acts contravariantly in the source
+  and covariantly in the target, preserves isomorphisms, and gives the additive covariant functor
+  {forward (full := TauCeti.FiniteRankBundleCore.homRightFunctor)}`homRightFunctor`;
+* in charts, {forward (full := TauCeti.FiniteRankBundleCore.homMap)}`homMap` of $`f` and $`g` is the
+  operator conjugation of the chart operators of $`f` and $`g`
+  ({forward (full := TauCeti.FiniteRankBundleCore.inChartCoordinates_homMap)}`inChartCoordinates_homMap`);
+* {forward (full := TauCeti.FiniteRankBundleCore.homEv)}`homEv` and
+  {forward (full := TauCeti.FiniteRankBundleCore.homCurry)}`homCurry` are mutually inverse
+  ({forward (full := TauCeti.FiniteRankBundleCore.whiskerLeft_homCurry_homEv)}`whiskerLeft_homCurry_homEv`,
+  {forward (full := TauCeti.FiniteRankBundleCore.homCurry_whiskerLeft_homEv)}`homCurry_whiskerLeft_homEv`),
+  currying is natural in the target
+  ({forward (full := TauCeti.FiniteRankBundleCore.homCurry_comp)}`homCurry_comp`), and they exhibit
+  {forward (full := TauCeti.FiniteRankBundleCore.homRightFunctor)}`homRightFunctor` of $`A` as right
+  adjoint to $`\operatorname{tensorLeft}(A)`, making
+  $`\operatorname{FiniteRankBundleCore}(\mathbb{k}, B)` a
+  {name (full := CategoryTheory.MonoidalClosed)}`MonoidalClosed` category whose internal Hom
+  $`\operatorname{ihom}(A)(D)` is definitionally $`\operatorname{hom}(A, D)` and whose
+  precomposition {name (full := CategoryTheory.MonoidalClosed.pre)}`MonoidalClosed.pre` of $`f`,
+  with component {name (full := CategoryTheory.NatTrans.app)}`app` at $`D` is
+  {forward (full := TauCeti.FiniteRankBundleCore.homMap)}`homMap` of $`f` and the identity of
+  $`D`, and
+  {forward (full := TauCeti.FiniteRankBundleCore.homEv)}`homEv` is dinatural
+  ({forward (full := TauCeti.FiniteRankBundleCore.whiskerLeft_homMap_homEv)}`whiskerLeft_homMap_homEv`);
+* {forward (full := TauCeti.FiniteRankBundleCore.homRightFunctor)}`homRightFunctor` of $`A` and the
+  flipped internal Hom functor {name}`CategoryTheory.MonoidalClosed.internalHom` applied to $`D` are
+  additive, so internal Hom distributes over Whitney sums in both variables, naturally in all
+  arguments
+  ({forward (full := TauCeti.FiniteRankBundleCore.homWhitneySumRightIso)}`homWhitneySumRightIso`,
+  {forward (full := TauCeti.FiniteRankBundleCore.homWhitneySumLeftIso)}`homWhitneySumLeftIso`);
+* {forward (full := TauCeti.FiniteRankBundleCore.homTotalSpaceHomeomorph)}`homTotalSpaceHomeomorph`
+  identifies the reconstructed total space of $`\operatorname{hom}(A, D)` with Mathlib's Hom bundle
+  the total space ({name}`Bundle.TotalSpace`) with model fibre the continuous $`\mathbb{k}`-linear
+  maps from $`\operatorname{Fin}(\operatorname{rank} A) \to \mathbb{k}` to
+  $`\operatorname{Fin}(\operatorname{rank} D) \to \mathbb{k}` and fibre at $`x` the continuous
+  $`\mathbb{k}`-linear maps from the fibre ({name}`VectorBundleCore.Fiber`) of $`A` at $`x` to the
+  fibre of $`D` at $`x` over the identity of the base, via
+  {forward (full := TauCeti.FiniteRankBundleCore.homFiberEquiv)}`homFiberEquiv` on every fibre,
+  naturally in both arguments
+  ({forward (full := TauCeti.FiniteRankBundleCore.homTotalSpaceHomeomorph_naturality)}`homTotalSpaceHomeomorph_naturality`);
+* pullback along a continuous base map commutes strictly with
+  {forward (full := TauCeti.FiniteRankBundleCore.hom)}`hom`,
+  {forward (full := TauCeti.FiniteRankBundleCore.homMap)}`homMap`, evaluation, and coevaluation
+  ({forward (full := TauCeti.FiniteRankBundleCore.pullback_hom)}`pullback_hom`,
+  {forward (full := TauCeti.FiniteRankBundleCore.pullbackMap_homMap)}`pullbackMap_homMap`,
+  {forward (full := TauCeti.FiniteRankBundleCore.pullbackMap_homEv)}`pullbackMap_homEv`,
+  {forward (full := TauCeti.FiniteRankBundleCore.pullbackMap_ihom_coev_app)}`pullbackMap_ihom_coev_app`).
 
-When `𝕜` is complete, so `FiniteRankBundleCore.dual` is available, `A.dual ⊗ D` and `hom A D` have
-identical coordinate data (`dual_tensor_eq_hom`), giving the natural isomorphism
-`dualTensorIsoHom : A.dual ⊗ D ≅ hom A D` with identity fibre maps, and
-`homUnitIsoDual : hom A (𝟙_ _) ≅ A.dual` via the right Kronecker unitor.
+When $`\mathbb{k}` is complete, so
+{name (full := TauCeti.FiniteRankBundleCore.dual)}`FiniteRankBundleCore.dual` is available,
+{name (full := TauCeti.FiniteRankBundleCore.dual)}`dual` of $`A` tensored with $`D` and
+$`\operatorname{hom}(A, D)` have identical coordinate data
+({forward (full := TauCeti.FiniteRankBundleCore.dual_tensor_eq_hom)}`dual_tensor_eq_hom`), giving
+the natural isomorphism
+{forward (full := TauCeti.FiniteRankBundleCore.dualTensorIsoHom)}`dualTensorIsoHom` from
+$`\operatorname{dual}(A) \otimes D` to $`\operatorname{hom}(A, D)` with identity fibre maps, and
+$`\operatorname{homUnitIsoDual} : \operatorname{hom}(A, \mathbb{1}) \cong \operatorname{dual}(A)`
+via the right Kronecker unitor.
 
-For the Hom bundle and its identification with `E* ⊗ F` see Milnor–Stasheff,
-*Characteristic Classes*, §3, and Atiyah, *K-Theory*, §1.2.
+For the Hom bundle and its identification with $`E^* \otimes F` see Milnor–Stasheff,
+_Characteristic Classes_, §3, and Atiyah, _K-Theory_, §1.2.
 -/
 
 public section
@@ -62,10 +100,11 @@ section
 
 variable {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
 
-/-! ### The Hom core and bifunctoriality -/
+/-! ## The Hom core and bifunctoriality -/
 
 /-- The internal Hom of two point-indexed cores, with intersected charts and operator-conjugation
-transitions `homCoordConj (A.core.coordChange j i x) (D.core.coordChange i j x)`. -/
+transitions
+{lean}`fun i j x : B ↦ homCoordConj (A.core.coordChange j i x) (D.core.coordChange i j x)`. -/
 -- Expose the rank projection so the dependent fibre model reduces to `Fin (A.rank * D.rank) → 𝕜`.
 @[expose]
 noncomputable def hom (A D : FiniteRankBundleCore 𝕜 B) : FiniteRankBundleCore 𝕜 B where
@@ -116,8 +155,8 @@ noncomputable def hom (A D : FiniteRankBundleCore 𝕜 B) : FiniteRankBundleCore
 
 variable {A A' A'' D D' D'' C C' : FiniteRankBundleCore 𝕜 B}
 
-/-- Action of a contravariant source map `f : A' ⟶ A` and a covariant target map `g : D ⟶ D'` on
-Hom cores, given in charts by `homCoordConj`. -/
+/-- Action of a contravariant source map $`f : A' \longrightarrow A` and a covariant target map
+$`g : D \longrightarrow D'` on Hom cores, given in charts by {name}`homCoordConj`. -/
 noncomputable def homMap (f : A' ⟶ A) (g : D ⟶ D') : hom A D ⟶ hom A' D' where
   operator i j :=
     ⟨fun x ↦ (f.operator j i ⟨x.val, x.property.2.1, x.property.1.1⟩).homCoordConj
@@ -141,8 +180,8 @@ theorem operator_homMap (f : A' ⟶ A) (g : D ⟶ D') (i j : B)
       (f.operator j i ⟨x.val, x.property.2.1, x.property.1.1⟩).homCoordConj
         (g.operator i j ⟨x.val, x.property.1.2, x.property.2.2⟩) := (rfl)
 
-/-- On every fibre, `homMap f g` conjugates operators by `f.fiberMap x` on the right and
-`g.fiberMap x` on the left. -/
+/-- On every fibre, {lean}`homMap f g` conjugates operators by {lean}`f.fiberMap x` on the right and
+{lean}`g.fiberMap x` on the left. -/
 @[simp] theorem fiberMap_homMap (f : A' ⟶ A) (g : D ⟶ D') (x : B) :
     (homMap f g).fiberMap x = (f.fiberMap x).homCoordConj (g.fiberMap x) :=
   (CoordinateHom.fiberMap_def _ x).trans <|
@@ -150,8 +189,8 @@ theorem operator_homMap (f : A' ⟶ A) (g : D ⟶ D') (i j : B)
       (hom A' D').mem_baseSet_self x⟩).trans <| by
         rw [operator_self, operator_self]
 
-/-- In charts, `homMap f g` is the operator conjugation of the reversed chart operator of `f` and
-the chart operator of `g`. -/
+/-- In charts, {lean}`homMap f g` is the operator conjugation of the reversed chart operator of
+{lean}`f` and the chart operator of {lean}`g`. -/
 theorem inChartCoordinates_homMap (f : A' ⟶ A) (g : D ⟶ D') {i j x : B}
     (hx : x ∈ (hom A D).core.baseSet i ∩ (hom A' D').core.baseSet j) :
     (hom A D).core.inChartCoordinates (hom A' D').core i j x ((homMap f g).fiberMap x) =
@@ -205,11 +244,11 @@ theorem inChartCoordinates_homMap (f : A' ⟶ A) (g : D ⟶ D') {i j x : B}
     homMap f (-g) = -homMap f g :=
   eq_neg_of_add_eq_zero_left <| by rw [← homMap_add, neg_add_cancel, homMap_zero]
 
-/-- `homMap` preserves bundle isomorphisms in both arguments. -/
+/-- {name}`homMap` preserves bundle isomorphisms in both arguments. -/
 instance (f : A' ⟶ A) (g : D ⟶ D') [IsIso f] [IsIso g] : IsIso (homMap f g) :=
   ⟨homMap (inv f) (inv g), by simp, by simp⟩
 
-/-- Covariant Hom functor `hom A -` for fixed source `A`. -/
+/-- Covariant Hom functor $`\hom A -` for fixed source {lean}`A`. -/
 -- Expose the object and morphism maps, which consumers read off as `hom` and `homMap`.
 @[expose, simps]
 noncomputable def homRightFunctor (A : FiniteRankBundleCore 𝕜 B) :
@@ -224,7 +263,8 @@ instance (A : FiniteRankBundleCore 𝕜 B) : (homRightFunctor A).Additive where
 
 /-! ### Tensor-Hom adjunction and closed monoidal structure -/
 
-/-- Evaluation bundle morphism `A ⊗ hom A D ⟶ D`, given on every fibre by `kroneckerHomEv`. -/
+/-- Evaluation bundle morphism {lean}`A ⊗ hom A D ⟶ D`, given on every fibre by
+{name}`kroneckerHomEv`. -/
 noncomputable def homEv (A D : FiniteRankBundleCore 𝕜 B) : A ⊗ hom A D ⟶ D :=
   constHom (fun _ _ hx ↦ hx.2.2) (kroneckerHomEv 𝕜 A.rank D.rank) fun i j x hi hj ↦
     kroneckerHomEv_comp_kronecker_homCoordConj
@@ -234,8 +274,9 @@ noncomputable def homEv (A D : FiniteRankBundleCore 𝕜 B) : A ⊗ hom A D ⟶ 
     (homEv A D).fiberMap x = kroneckerHomEv 𝕜 A.rank D.rank :=
   fiberMap_constHom _ _ _ x
 
-/-- Dinaturality of `homEv`: precomposing in `hom A D` with `f : A' ⟶ A` and postcomposing with
-`g : D ⟶ D'` agrees with applying `f` on the first tensor factor and `g` on the output. -/
+/-- Dinaturality of {name}`homEv`: precomposing in {lean}`hom A D` with $`f : A' \longrightarrow A`
+and postcomposing with $`g : D \longrightarrow D'` agrees with applying {lean}`f` on the first
+tensor factor and {lean}`g` on the output. -/
 @[reassoc]
 theorem whiskerLeft_homMap_homEv (f : A' ⟶ A) (g : D ⟶ D') :
     A' ◁ homMap f g ≫ homEv A' D' = f ▷ hom A D ≫ homEv A D ≫ g :=
@@ -282,7 +323,8 @@ private theorem continuous_homCurry_section (f : A ⊗ C ⟶ D) :
           (f.fiberMap y.val)).trans
       hin.symm
 
-/-- Currying of a bundle map `A ⊗ C ⟶ D` to a bundle map `C ⟶ hom A D`. -/
+/-- Currying of a bundle map $`A \otimes C \longrightarrow D` to a bundle map {lean}`C ⟶ hom A D`.
+-/
 noncomputable def homCurry (f : A ⊗ C ⟶ D) : C ⟶ hom A D :=
   CoordinateHom.ofContinuous
     (fun x ↦ kroneckerCurry 𝕜 A.rank C.rank D.rank (f.fiberMap x))
@@ -292,7 +334,8 @@ noncomputable def homCurry (f : A ⊗ C ⟶ D) : C ⟶ hom A D :=
     (homCurry f).fiberMap x = kroneckerCurry 𝕜 A.rank C.rank D.rank (f.fiberMap x) :=
   congrFun (CoordinateHom.fiberMap_ofContinuous _ _) x
 
-/-- Equivalence `(A ⊗ X ⟶ Y) ≃ (X ⟶ hom A Y)` given by `homCurry` and evaluation `homEv`. -/
+/-- Equivalence {lean}`(A ⊗ X ⟶ Y) ≃ (X ⟶ hom A Y)` given by {name}`homCurry` and evaluation
+{name}`homEv`. -/
 noncomputable def homCurryEquiv (A X Y : FiniteRankBundleCore 𝕜 B) :
     (A ⊗ X ⟶ Y) ≃ (X ⟶ hom A Y) where
   toFun := homCurry
@@ -323,8 +366,8 @@ theorem whiskerLeft_homCurry_homEv (f : A ⊗ C ⟶ D) : A ◁ homCurry f ≫ ho
 theorem homCurry_whiskerLeft_homEv (g : C ⟶ hom A D) : homCurry (A ◁ g ≫ homEv A D) = g :=
   (homCurryEquiv A C D).apply_symm_apply g
 
-/-- Currying is natural in the target: postcomposing with `k` before currying is postcomposing
-with `homMap (𝟙 A) k` after it. -/
+/-- Currying is natural in the target: postcomposing with {lean}`k` before currying is postcomposing
+with {lean}`homMap (𝟙 A) k` after it. -/
 @[reassoc]
 theorem homCurry_comp (f : A ⊗ C ⟶ D) (k : D ⟶ D') :
     homCurry (f ≫ k) = homCurry f ≫ homMap (𝟙 A) k :=
@@ -338,7 +381,7 @@ theorem homCurry_comp (f : A ⊗ C ⟶ D) (k : D ⟶ D') :
     rw [id_kronecker_id, ContinuousLinearMap.comp_id] at h'
     exact h'
 
-/-- Adjunction `tensorLeft A ⊣ homRightFunctor A` for finite-rank bundle cores. -/
+/-- Adjunction {lean}`tensorLeft A ⊣ homRightFunctor A` for finite-rank bundle cores. -/
 noncomputable def homAdjunction (A : FiniteRankBundleCore 𝕜 B) :
     tensorLeft A ⊣ homRightFunctor A :=
   Adjunction.mkOfHomEquiv
@@ -400,7 +443,7 @@ theorem ihom_coev_app (A C : FiniteRankBundleCore 𝕜 B) :
     (ihom.coev A).app C = homCurry (𝟙 (A ⊗ C)) :=
   (MonoidalClosed.curry_id_eq_coev A C).symm.trans (monoidalClosed_curry_eq (𝟙 (A ⊗ C)))
 
-/-- Precomposition in the monoidal closed structure agrees with `homMap f (𝟙 D)`. -/
+/-- Precomposition in the monoidal closed structure agrees with {lean}`homMap f (𝟙 D)`. -/
 theorem monoidalClosed_pre_app (f : A' ⟶ A) (D : FiniteRankBundleCore 𝕜 B) :
     (MonoidalClosed.pre f).app D = homMap f (𝟙 D) := by
   apply MonoidalClosed.uncurry_injective
@@ -464,8 +507,8 @@ theorem monoidalClosed_pre_app (f : A' ⟶ A) (D : FiniteRankBundleCore 𝕜 B) 
   exact (fiberMap_homMap f (𝟙 D) x).trans
     (congrArg (f.fiberMap x).homCoordConj (fiberMap_id D x))
 
-/-- Read through `finProdCLM`, the fibre map of `MonoidalClosed.curry f` sends `(c, u)` to
-`f.fiberMap x` applied to the pure tensor `u ⊗ c`. -/
+/-- Read through {name}`finProdCLM`, the fibre map of {lean}`MonoidalClosed.curry f` sends $`(c, u)`
+to {lean}`f.fiberMap x` applied to the pure tensor $`u \otimes c`. -/
 theorem finProdCLM_fiberMap_monoidalClosed_curry_apply (f : A ⊗ C ⟶ D) (x : B)
     (c : Fin C.rank → 𝕜) (u : Fin A.rank → 𝕜) :
     finProdCLM 𝕜 A.rank D.rank ((MonoidalClosed.curry f).fiberMap x c) u =
@@ -473,8 +516,8 @@ theorem finProdCLM_fiberMap_monoidalClosed_curry_apply (f : A ⊗ C ⟶ D) (x : 
   rw [fiberMap_monoidalClosed_curry]
   exact finProdCLM_kroneckerCurry_apply (f.fiberMap x) c u
 
-/-- Read through `finProdCLM`, the internal identity `MonoidalClosed.id A` scales the identity
-operator on each fibre. -/
+/-- Read through {name}`finProdCLM`, the internal identity {lean}`MonoidalClosed.id A` scales the
+identity operator on each fibre. -/
 @[simp] theorem finProdCLM_fiberMap_monoidalClosed_id (A : FiniteRankBundleCore 𝕜 B) (x : B)
     (c : Fin 1 → 𝕜) :
     finProdCLM 𝕜 A.rank A.rank ((MonoidalClosed.id A).fiberMap x c) =
@@ -487,8 +530,8 @@ operator on each fibre. -/
     (fun k : Fin (A.rank * 1) ↦ u (finProdFinEquiv.symm k).1 * c (finProdFinEquiv.symm k).2)
       j).trans (by simp [mul_comm])
 
-/-- Read through `finProdCLM`, internal composition `MonoidalClosed.comp A D C` composes operators
-on pure-tensor coordinate vectors. -/
+/-- Read through {name}`finProdCLM`, internal composition {lean}`MonoidalClosed.comp A D C` composes
+operators on pure-tensor coordinate vectors. -/
 theorem finProdCLM_fiberMap_monoidalClosed_comp (A D C : FiniteRankBundleCore 𝕜 B) (x : B)
     (f : Fin (A.rank * D.rank) → 𝕜) (g : Fin (D.rank * C.rank) → 𝕜) (u : Fin A.rank → 𝕜) :
     finProdCLM 𝕜 A.rank C.rank (((MonoidalClosed.comp A D C).fiberMap x)
@@ -548,7 +591,8 @@ instance (D : FiniteRankBundleCore 𝕜 B) :
       monoidalClosed_pre_app, unop_add]
     exact add_homMap f₁.unop f₂.unop (𝟙 D)
 
-/-- The image of `whitneyBicone D₁ D₂` under the additive functor `homRightFunctor A`. -/
+/-- The image of {lean}`whitneyBicone D₁ D₂` under the additive functor {lean}`homRightFunctor A`.
+-/
 -- Expose the point projection so the types of the four legs reduce to the Hom Whitney sum.
 @[expose]
 noncomputable def homWhitneyRightBicone (A D₁ D₂ : FiniteRankBundleCore 𝕜 B) :
@@ -570,7 +614,8 @@ noncomputable def homWhitneyRightBicone (A D₁ D₂ : FiniteRankBundleCore 𝕜
 @[simp] theorem homWhitneyRightBicone_inr (A D₁ D₂ : FiniteRankBundleCore 𝕜 B) :
     (homWhitneyRightBicone A D₁ D₂).inr = homMap (𝟙 A) (whitneyInr D₁ D₂) := (rfl)
 
-/-- `homWhitneyRightBicone` is a binary bilimit because `homRightFunctor A` is additive. -/
+/-- {name}`homWhitneyRightBicone` is a binary bilimit because {lean}`homRightFunctor A` is additive.
+-/
 noncomputable def homWhitneyRightBiconeIsBilimit (A D₁ D₂ : FiniteRankBundleCore 𝕜 B) :
     (homWhitneyRightBicone A D₁ D₂).IsBilimit :=
   have := preservesBinaryBiproduct_of_preservesBiproduct (homRightFunctor A) D₁ D₂
@@ -594,8 +639,8 @@ theorem homWhitneySumRightIso_hom_whitneySnd (A D₁ D₂ : FiniteRankBundleCore
       homMap (𝟙 A) (whitneySnd D₁ D₂) :=
   IsLimit.conePointUniqueUpToIso_hom_comp _ _ (Discrete.mk WalkingPair.right)
 
-/-- The image of `(whitneyBicone A₁ A₂).op` under the additive contravariant internal Hom functor
-`MonoidalClosed.internalHom.flip.obj D`. -/
+/-- The image of {lean}`(whitneyBicone A₁ A₂).op` under the additive contravariant internal Hom
+functor {lean}`MonoidalClosed.internalHom.flip.obj D`. -/
 -- Expose the point projection so the types of the four legs reduce to the Hom Whitney sum.
 @[expose]
 noncomputable def homWhitneyLeftBicone (A₁ A₂ D : FiniteRankBundleCore 𝕜 B) :
@@ -629,8 +674,8 @@ noncomputable def homWhitneyLeftBicone (A₁ A₂ D : FiniteRankBundleCore 𝕜 
     whitneyBicone_snd, Functor.flip_obj_map, MonoidalClosed.internalHom_map]
   exact monoidalClosed_pre_app (whitneySnd A₁ A₂) D
 
-/-- `homWhitneyLeftBicone` is a binary bilimit because `MonoidalClosed.internalHom.flip.obj D` is
-additive. -/
+/-- {name}`homWhitneyLeftBicone` is a binary bilimit because
+{lean}`MonoidalClosed.internalHom.flip.obj D` is additive. -/
 noncomputable def homWhitneyLeftBiconeIsBilimit (A₁ A₂ D : FiniteRankBundleCore 𝕜 B) :
     (homWhitneyLeftBicone A₁ A₂ D).IsBilimit :=
   have := preservesBinaryBiproduct_of_preservesBiproduct
@@ -658,7 +703,7 @@ theorem homWhitneySumLeftIso_hom_whitneySnd (A₁ A₂ D : FiniteRankBundleCore 
   (IsLimit.conePointUniqueUpToIso_hom_comp _ _ (Discrete.mk WalkingPair.right)).trans
     (homWhitneyLeftBicone_snd A₁ A₂ D)
 
-/-- Naturality of `homWhitneySumRightIso` in the source and both target summands. -/
+/-- Naturality of {name}`homWhitneySumRightIso` in the source and both target summands. -/
 @[reassoc]
 theorem homMap_whitneyMap_homWhitneySumRightIso_hom {D₁ D₂ D₁' D₂' : FiniteRankBundleCore 𝕜 B}
     (f : A' ⟶ A) (g₁ : D₁ ⟶ D₁') (g₂ : D₂ ⟶ D₂') :
@@ -666,7 +711,7 @@ theorem homMap_whitneyMap_homWhitneySumRightIso_hom {D₁ D₂ D₁' D₂' : Fin
       (homWhitneySumRightIso A D₁ D₂).hom ≫ whitneyMap (homMap f g₁) (homMap f g₂) :=
   whitneySum_hom_ext (by simp) (by simp)
 
-/-- Naturality of `homWhitneySumLeftIso` in both source summands and the target. -/
+/-- Naturality of {name}`homWhitneySumLeftIso` in both source summands and the target. -/
 @[reassoc]
 theorem homMap_whitneyMap_homWhitneySumLeftIso_hom {A₁ A₂ A₁' A₂' : FiniteRankBundleCore 𝕜 B}
     (f₁ : A₁' ⟶ A₁) (f₂ : A₂' ⟶ A₂) (g : D ⟶ D') :
@@ -678,8 +723,8 @@ end WhitneySum
 
 /-! ### Identification with Mathlib's Hom bundle -/
 
-/-- Fibrewise identification of `(hom A D).core.Fiber x` with continuous linear maps between the
-fibres of `A` and `D`, given by `ContinuousLinearEquiv.finProdCLM`. -/
+/-- Fibrewise identification of {lean}`(hom A D).core.Fiber x` with continuous linear maps between
+the fibres of {lean}`A` and {lean}`D`, given by {name}`ContinuousLinearEquiv.finProdCLM`. -/
 noncomputable def homFiberEquiv (A D : FiniteRankBundleCore 𝕜 B) (x : B) :
     (hom A D).core.Fiber x ≃L[𝕜] (A.core.Fiber x →L[𝕜] D.core.Fiber x) :=
   finProdCLM 𝕜 A.rank D.rank
@@ -694,8 +739,9 @@ noncomputable def homFiberEquiv (A D : FiniteRankBundleCore 𝕜 B) (x : B) :
     (homFiberEquiv A D x).symm T (finProdFinEquiv (i, j)) = T (Pi.single i 1) j :=
   finProdCLM_symm_apply T i j
 
-/-- In frames at `a` containing `x`, reading `homFiberEquiv A D x v` via `inCoordinates` recovers
-the coordinates of `v` in `(hom A D).core.localTriv a` via `finProdCLM`. -/
+/-- In frames at {lean}`a` containing {lean}`x`, reading {lean}`homFiberEquiv A D x v` via
+{name}`inCoordinates` recovers the coordinates of {lean}`v` in {lean}`(hom A D).core.localTriv a`
+via {name}`finProdCLM`. -/
 theorem homFiberEquiv_inCoordinates (A D : FiniteRankBundleCore 𝕜 B) (a x : B)
     (hxA : x ∈ A.core.baseSet a) (hxD : x ∈ D.core.baseSet a) (v : (hom A D).core.Fiber x) :
     ContinuousLinearMap.inCoordinates (Fin A.rank → 𝕜) A.core.Fiber
@@ -720,9 +766,9 @@ private theorem localTriv_homFiberEquiv_symm (A D : FiniteRankBundleCore 𝕜 B)
   rw [ContinuousLinearEquiv.apply_symm_apply, ← homFiberEquiv_inCoordinates A D i q.proj hqA hqD,
     ContinuousLinearEquiv.apply_symm_apply, hom_trivializationAt_apply]
 
-/-- The reconstructed total space of `hom A D` is homeomorphic to Mathlib's Hom bundle between
-`A.core.Fiber` and `D.core.Fiber` over the identity of the base, without assuming completeness of
-the scalar field. -/
+/-- The reconstructed total space of {lean}`hom A D` is homeomorphic to Mathlib's Hom bundle between
+{lean}`A.core.Fiber` and {lean}`D.core.Fiber` over the identity of the base, without assuming
+completeness of the scalar field. -/
 noncomputable def homTotalSpaceHomeomorph (A D : FiniteRankBundleCore 𝕜 B) :
     (hom A D).core.TotalSpace ≃ₜ
       TotalSpace ((Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜))
@@ -772,8 +818,8 @@ noncomputable def homTotalSpaceHomeomorph (A D : FiniteRankBundleCore 𝕜 B) :
       (fun x ↦ A.core.Fiber x →L[𝕜] D.core.Fiber x)) :
     (homTotalSpaceHomeomorph A D).symm p = ⟨p.proj, (homFiberEquiv A D p.proj).symm p.snd⟩ := (rfl)
 
-/-- Under `homFiberEquiv`, `homMap f g` acts by precomposing with `f.fiberMap x` and postcomposing
-with `g.fiberMap x`. -/
+/-- Under {name}`homFiberEquiv`, {lean}`homMap f g` acts by precomposing with {lean}`f.fiberMap x`
+and postcomposing with {lean}`g.fiberMap x`. -/
 theorem homFiberEquiv_fiberMap_homMap (f : A' ⟶ A) (g : D ⟶ D') (x : B)
     (v : Fin (A.rank * D.rank) → 𝕜) :
     homFiberEquiv A' D' x ((homMap f g).fiberMap x v) =
@@ -781,8 +827,9 @@ theorem homFiberEquiv_fiberMap_homMap (f : A' ⟶ A) (g : D ⟶ D') (x : B)
   rw [fiberMap_homMap]
   exact finProdCLM_homCoordConj (f.fiberMap x) (g.fiberMap x) v
 
-/-- `homTotalSpaceHomeomorph` intertwines `homMap f g` on the internal Hom core with precomposition
-by `f.fiberMap` and postcomposition by `g.fiberMap` on Mathlib's Hom bundle. -/
+/-- {name}`homTotalSpaceHomeomorph` intertwines {lean}`homMap f g` on the internal Hom core with
+precomposition by {lean}`f.fiberMap` and postcomposition by {lean}`g.fiberMap` on Mathlib's Hom
+bundle. -/
 theorem homTotalSpaceHomeomorph_naturality (f : A' ⟶ A) (g : D ⟶ D')
     (p : (hom A D).core.TotalSpace) :
     homTotalSpaceHomeomorph A' D' ((homMap f g).totalSpaceMap p) =
@@ -799,7 +846,8 @@ section CompleteSpace
 
 variable [CompleteSpace 𝕜]
 
-/-- Over a complete scalar field, `A.dual ⊗ D` and `hom A D` have identical coordinate data. -/
+/-- Over a complete scalar field, {lean}`A.dual ⊗ D` and {lean}`hom A D` have identical coordinate
+data. -/
 theorem dual_tensor_eq_hom (A D : FiniteRankBundleCore 𝕜 B) :
     A.dual ⊗ D = hom A D := by
   dsimp only [MonoidalCategoryStruct.tensorObj, tensor, dual, hom]
@@ -807,8 +855,8 @@ theorem dual_tensor_eq_hom (A D : FiniteRankBundleCore 𝕜 B) :
   funext i j x
   exact piTranspose_kronecker_eq_homCoordConj _ _
 
-/-- Over a complete scalar field, `A.dual ⊗ D` is isomorphic to `hom A D` by the identity
-coordinate equivalence on every fibre. -/
+/-- Over a complete scalar field, {lean}`A.dual ⊗ D` is isomorphic to {lean}`hom A D` by the
+identity coordinate equivalence on every fibre. -/
 noncomputable def dualTensorIsoHom (A D : FiniteRankBundleCore 𝕜 B) :
     A.dual ⊗ D ≅ hom A D :=
   constIso (fun _ ↦ subset_rfl) (ContinuousLinearEquiv.refl 𝕜 (Fin (A.rank * D.rank) → 𝕜))
@@ -831,7 +879,8 @@ noncomputable def dualTensorIsoHom (A D : FiniteRankBundleCore 𝕜 B) :
       ContinuousLinearMap.id 𝕜 (Fin (A.rank * D.rank) → 𝕜) :=
   fiberMap_constIso_inv _ _ _ x
 
-/-- Naturality of `dualTensorIsoHom` with respect to `dualMap f ⊗ₘ g` and `homMap f g`. -/
+/-- Naturality of {name}`dualTensorIsoHom` with respect to {lean}`dualMap f ⊗ₘ g` and
+{lean}`homMap f g`. -/
 @[reassoc (attr := simp)]
 theorem dualTensorIsoHom_naturality (f : A' ⟶ A) (g : D ⟶ D') :
     (dualMap f ⊗ₘ g) ≫ (dualTensorIsoHom A' D').hom =
@@ -842,8 +891,8 @@ theorem dualTensorIsoHom_naturality (f : A' ⟶ A) (g : D ⟶ D') :
     exact (ContinuousLinearMap.id_comp _).trans <|
       (piTranspose_kronecker_eq_homCoordConj _ _).trans (ContinuousLinearMap.comp_id _).symm
 
-/-- Internal Hom into the monoidal unit `𝟙_ _` is isomorphic to the dual core `A.dual`, via the
-right Kronecker unitor `kroneckerRid`. -/
+/-- Internal Hom into the monoidal unit {lean}`𝟙_ (FiniteRankBundleCore 𝕜 B)` is isomorphic to the
+dual core {lean}`A.dual`, via the right Kronecker unitor {name}`kroneckerRid`. -/
 noncomputable def homUnitIsoDual (A : FiniteRankBundleCore 𝕜 B) :
     hom A (𝟙_ (FiniteRankBundleCore 𝕜 B)) ≅ A.dual :=
   constIso (fun _ ↦ (Set.inter_univ _).le) (kroneckerRid 𝕜 A.rank) fun i j x _ _ ↦ by
@@ -862,7 +911,8 @@ noncomputable def homUnitIsoDual (A : FiniteRankBundleCore 𝕜 B) :
     (homUnitIsoDual A).inv.fiberMap x = (kroneckerRid 𝕜 A.rank).symm.toContinuousLinearMap :=
   fiberMap_constIso_inv _ _ _ x
 
-/-- Naturality of `homUnitIsoDual` with respect to `homMap f (𝟙 _)` and `dualMap f`. -/
+/-- Naturality of {name}`homUnitIsoDual` with respect to {lean}`homMap f (𝟙 _)` and
+{lean}`dualMap f`. -/
 @[reassoc (attr := simp)]
 theorem homUnitIsoDual_naturality (f : A' ⟶ A) :
     homMap f (𝟙 (𝟙_ (FiniteRankBundleCore 𝕜 B))) ≫ (homUnitIsoDual A').hom =
@@ -886,7 +936,7 @@ variable {𝕜 X Y : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace X] 
 @[simp] theorem pullback_hom (A D : FiniteRankBundleCore 𝕜 Y) (f : C(X, Y)) :
     (hom A D).pullback f = hom (A.pullback f) (D.pullback f) := (rfl)
 
-/-- Pulling back commutes with `homMap`. -/
+/-- Pulling back commutes with {name}`homMap`. -/
 @[simp] theorem pullbackMap_homMap {A A' D D' : FiniteRankBundleCore 𝕜 Y}
     (a : A' ⟶ A) (b : D ⟶ D') (f : C(X, Y)) :
     pullbackMap (homMap a b) f = homMap (pullbackMap a f) (pullbackMap b f) :=
@@ -895,13 +945,13 @@ variable {𝕜 X Y : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace X] 
       rw [← fiberMap_pullbackMap a f x, ← fiberMap_pullbackMap b f x]
       exact (fiberMap_homMap (pullbackMap a f) (pullbackMap b f) x).symm
 
-/-- Pulling back commutes with the evaluation morphism `homEv`. -/
+/-- Pulling back commutes with the evaluation morphism {name}`homEv`. -/
 @[simp] theorem pullbackMap_homEv (A D : FiniteRankBundleCore 𝕜 Y) (f : C(X, Y)) :
     pullbackMap (homEv A D) f = homEv (A.pullback f) (D.pullback f) :=
   hom_ext fun x ↦ (fiberMap_pullbackMap (homEv A D) f x).trans <|
     (fiberMap_homEv A D (f x)).trans (fiberMap_homEv (A.pullback f) (D.pullback f) x).symm
 
-/-- Pulling back commutes with the coevaluation morphism `(ihom.coev A).app D`. -/
+/-- Pulling back commutes with the coevaluation morphism {lean}`(ihom.coev A).app D`. -/
 @[simp] theorem pullbackMap_ihom_coev_app (A D : FiniteRankBundleCore 𝕜 Y) (f : C(X, Y)) :
     pullbackMap ((ihom.coev A).app D) f = (ihom.coev (A.pullback f)).app (D.pullback f) :=
   hom_ext fun x ↦ (fiberMap_pullbackMap ((ihom.coev A).app D) f x).trans <|

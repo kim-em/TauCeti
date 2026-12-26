@@ -8,15 +8,17 @@ module
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Sets.VietorisTopology
 
+set_option doc.verso true
+
 /-!
 # Translates of nonempty compact sets hitting a closed set
 
-For a continuous action, the pairs `(g, K)` whose translated compact set `g • K` hits a
+For a continuous action, the pairs $`(g, K)` whose translated compact set $`g \cdot K` hits a
 closed set form a closed set in the product with the Vietoris topology. This supplies the
 topological input for measurable hitting events in germ-grain models.
 
-The hitting-set statements are adapted from B. Braams, `lean-MSSS`,
-`MSSS/StochasticGeometry/RandomClosedSets.lean` (<https://github.com/bjbraams/lean-MSSS>),
+The hitting-set statements are adapted from B. Braams, lean-MSSS,
+MSSS/StochasticGeometry/RandomClosedSets.lean ({url}`https://github.com/bjbraams/lean-MSSS`),
 where the grains are closed sets with the Fell topology.
 -/
 
@@ -29,11 +31,12 @@ namespace TauCeti
 
 variable {M α : Type*} [TopologicalSpace M] [TopologicalSpace α]
 
-/-- For a continuous action of `M` on `α` and a closed set `F` of `α`, the pairs `(g, K)` of an
-element of `M` and a nonempty compact set of `α` for which `g • K` hits `F` form a closed set. -/
-@[to_additive /-- For a continuous additive action of `M` on `α` and a closed set `F` of `α`, the
-pairs `(g, K)` of an element of `M` and a nonempty compact set of `α` for which the translate
-`g +ᵥ K` hits `F` form a closed set. -/]
+/-- For a continuous action of {lean}`M` on {lean}`α` and a closed set {lean}`F` of {lean}`α`, the
+pairs $`(g, K)` of an element of {lean}`M` and a nonempty compact set of {lean}`α` for which
+$`g \cdot K` hits {lean}`F` form a closed set. -/
+@[to_additive /-- For a continuous additive action of {lean}`M` on {lean}`α` and a closed set
+{lean}`F` of {lean}`α`, the pairs $`(g, K)` of an element of {lean}`M` and a nonempty compact set of
+{lean}`α` for which the translate $`g +_v K` hits {lean}`F` form a closed set. -/]
 theorem isClosed_setOf_smul_inter_nonempty [SMul M α] [ContinuousSMul M α] {F : Set α}
     (hF : IsClosed F) :
     IsClosed {p : M × NonemptyCompacts α | ((p.1 • (p.2 : Set α)) ∩ F).Nonempty} := by

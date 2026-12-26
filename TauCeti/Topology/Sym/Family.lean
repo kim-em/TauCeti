@@ -9,37 +9,43 @@ public import TauCeti.Data.Sym.Family
 public import TauCeti.Topology.PiCurry
 public import TauCeti.Topology.Sym.Basic
 import TauCeti.Data.Fin.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric power is locally a product, along a family
 
-This file presents `Sym α n` locally as a product over a finite family `U : ι → Set α` of pairwise
-disjoint open sets, and then produces one family for all tuples supported in a prescribed finite
-set. The points of that set have pairwise disjoint open neighbourhoods, as small as one likes,
-and each tuple is their concatenation with its multiplicities as the degrees. Unused points
-contribute degree-zero factors. A tuple and the result of adjoining a point can therefore use
-the same neighbourhoods even when that point was absent from the original tuple.
+This file presents $`\operatorname{Sym} \alpha n` locally as a product over a finite family
+$`U : \iota \to \operatorname{Set}(\alpha)` of pairwise disjoint open sets, and then produces one
+family for all tuples supported in a prescribed finite set. The points of that set have pairwise
+disjoint open neighbourhoods, as small as one likes, and each tuple is their concatenation with its
+multiplicities as the degrees. Unused points contribute degree-zero factors. A tuple and the result
+of adjoining a point can therefore use the same neighbourhoods even when that point was absent from
+the original tuple.
 
 Together these two statements are what charts the symmetric power of a surface. A tuple with
-distinct points `z₁, …, z_k` of multiplicities `n₁, …, n_k` has a neighbourhood in `Sym^n(Σ)`
-homeomorphic to `Sym^{n₁}(U₁) × ⋯ × Sym^{n_k}(U_k)` for disjoint coordinate discs `U_j ∋ z_j`, and
-each factor is an open subspace of affine space by
-`Sym.isOpenEmbedding_coeffEquiv_comp_map`. These local products give `Sym^g(Σ)` its
-complex structure, after Ozsváth--Szabó
-([arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1); the charted structure itself is
-in `TauCeti/Geometry/Manifold/SymmetricPower.lean`.
+distinct points $`z_1, \ldots, z_k` of multiplicities $`n_1, \ldots, n_k` has a neighbourhood in
+$`\operatorname{Sym}^n(\Sigma)` homeomorphic to
+$`\operatorname{Sym}^{n_1}(U_1) \times \cdots \times \operatorname{Sym}^{n_k}(U_k)` for disjoint
+coordinate discs $`U_j \ni z_j`, and each factor is an open subspace of affine space by
+{name (scope := "TauCeti.Analysis.Polynomial.SymmetricPower")}`Sym.isOpenEmbedding_coeffEquiv_comp_map`.
+These local products give $`\operatorname{Sym}^g(\Sigma)` its complex structure, after
+Ozsváth--Szabó ([arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1); the charted
+structure itself is in {module -checked}`TauCeti.Geometry.Manifold.SymmetricPower`.
 
-The open-embedding proof reduces to ordered tuples: `Sym.ofFn` is an open quotient map on
-each member of the family, hence so is the product of those maps, and read on ordered tuples the
-concatenation is the regrouping of `n` entries along a bijection `(Σ i, Fin (m i)) ≃ Fin n`, which
-is a homeomorphism followed by the (open) inclusions of the members of the family.
+The open-embedding proof reduces to ordered tuples: {name}`Sym.ofFn` is an open quotient map on each
+member of the family, hence so is the product of those maps, and read on ordered tuples the
+concatenation is the regrouping of $`n` entries along a bijection
+$`(\Sigma_i \operatorname{Fin}(m(i))) \simeq \operatorname{Fin}(n)`, which is a homeomorphism
+followed by the (open) inclusions of the members of the family.
 
 ## Main declarations
 
-* `Sym.isOpenEmbedding_sumSubtype`: for a pairwise disjoint family of open sets,
+* {forward}`Sym.isOpenEmbedding_sumSubtype`: for a pairwise disjoint family of open sets,
   concatenation identifies the product of the symmetric powers of the members with an open
-  subspace of `Sym α n`.
-* `Finset.exists_mem_range_sumSubtype_of_t2`: in a Hausdorff space, one disjoint family of
+  subspace of $`\operatorname{Sym} \alpha n`.
+* {forward}`Finset.exists_mem_range_sumSubtype_of_t2`: in a Hausdorff space, one disjoint family of
   arbitrarily small neighbourhoods works for every unordered tuple supported in the finite set;
   the degrees are its point multiplicities, including zero at unused points.
 -/
@@ -105,10 +111,10 @@ theorem isOpenMap_sumSubtype (hU : ∀ i, IsOpen (U i)) (hn : ∑ i, m i = n) :
   rw [isOpenQuotientMap_piMap_ofFn.isOpenMap_iff, sumSubtype_comp_piMap_ofFn hn e]
   exact isOpenMap_ofFn.comp (isOpenMap_regroup hU e)
 
-/-- **The symmetric power is locally a product.** For a pairwise disjoint family of open sets,
-concatenation identifies the product of the symmetric powers of its members with an open subspace
-of `Sym α n`, namely the unordered tuples supported in the union of the family with exactly `m i`
-of their points in `U i` (`Sym.mem_range_sumSubtype`). -/
+/-- *The symmetric power is locally a product.* For a pairwise disjoint family of open sets,
+concatenation identifies the product of the symmetric powers of its members with an open subspace of
+{lean}`Sym α n`, namely the unordered tuples supported in the union of the family with exactly
+$`m(i)` of their points in $`U(i)` ({name}`Sym.mem_range_sumSubtype`). -/
 theorem isOpenEmbedding_sumSubtype (hU : ∀ i, IsOpen (U i))
     (h : Pairwise (Function.onFun Disjoint U)) (hn : ∑ i, m i = n) :
     IsOpenEmbedding (sumSubtype U m hn) :=

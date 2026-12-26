@@ -10,30 +10,34 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.CompactSupport.Relative
 public import TauCeti.Topology.VectorBundle.MayerVietoris.Twisted
 public import TauCeti.Topology.VectorBundle.ZeroSection
 import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted homology of the Thom pair over finite trivializing unions
 
-Let `E → B` be a fibre bundle whose fibres have a zero, with Thom pair `(E, E₀)`, `E₀` the
-complement of the zero section, and let `L` be a local coefficient system on the total space. Every
+Let $`E \to B` be a fibre bundle whose fibres have a zero, with Thom pair $`(E, E_0)`, $`E_0` the
+complement of the zero section, and let $`L` be a local coefficient system on the total space. Every
 compact subset of the total space projects into finitely many of the chosen trivializing open sets
-(`IsCompact.exists_finset_subset_preimage_biUnion_baseSet`). So the relative homology `Hₖ(E, E₀; L)`
-with coefficients in `L` is the filtered colimit, over finite sets `s` of base points, of the
-relative homology of the Thom pairs `(E|_W, E₀|_W)` over the unions `W` of the trivializing sets at
-the points of `s` (`TauCeti.isColimitThomPairFiniteTrivializingUnionTwistedHomologyCocone`), with
-`L` restricted to each.
+({name}`IsCompact.exists_finset_subset_preimage_biUnion_baseSet`). So the relative homology
+$`H_k(E, E_0; L)` with coefficients in $`L` is the filtered colimit, over finite sets $`s` of base
+points, of the relative homology of the Thom pairs $`(E|_W, E_0|_W)` over the unions $`W` of the
+trivializing sets at the points of $`s`
+({forward}`TauCeti.isColimitThomPairFiniteTrivializingUnionTwistedHomologyCocone`), with $`L`
+restricted to each.
 
 This is the local-coefficient form of the constant-coefficient colimit presentation
-`TauCeti.isColimitMapCoconeSingularHomologyThomPairFiniteTrivializingUnion`: the passage from
-finite unions of trivializing sets to an arbitrary base in Milnor and Stasheff's proof of the Thom
-isomorphism, for homology with local coefficients.
+{name (scope := "TauCeti.Topology.VectorBundle.MayerVietoris.DirectedUnion")}`TauCeti.isColimitMapCoconeSingularHomologyThomPairFiniteTrivializingUnion`:
+the passage from finite unions of trivializing sets to an arbitrary base in Milnor and Stasheff's
+proof of the Thom isomorphism, for homology with local coefficients.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, the proof of Theorem 10.4 (finite trivializing unions and directed unions
   of chains).
-* A. Hatcher, *Algebraic Topology*, Section 3.H (homology with local coefficients).
+* A. Hatcher, _Algebraic Topology_, Section 3.H (homology with local coefficients).
 -/
 
 public noncomputable section
@@ -50,9 +54,9 @@ variable {B : Type w} {F : Type*} {E : B → Type w}
   [TopologicalSpace (TotalSpace F E)] [∀ b, Zero (E b)]
   {R : Type u} [Ring R] (L : LocalCoefficientSystem.{u, w, max w w'} R (TopCat.of (TotalSpace F E)))
 
-/-- Comparing `TauCeti.thomPairOverTwistedHomologyMap` with
-`TopPair.restrictPreimagePairTwistedChainComplexMap` in homology along the equality of coefficient
-systems. -/
+/-- Comparing {name}`TauCeti.thomPairOverTwistedHomologyMap` with
+{name}`TopPair.restrictPreimagePairTwistedChainComplexMap` in homology along the equality of
+coefficient systems. -/
 @[reassoc]
 theorem thomPairOverTwistedHomologyMap_comp_eqToHom {W W' : Set B} (h : W ⊆ W') (n : ℕ) :
     thomPairOverTwistedHomologyMap L h n ≫
@@ -68,8 +72,8 @@ theorem thomPairOverTwistedHomologyMap_comp_eqToHom {W W' : Set B} (h : W ⊆ W'
   exact TopPair.subsetPairTwistedHomologyMap_comp_eqToHom (X := TopCat.of (TotalSpace F E))
     (zeroSectionCompl F E) L (π F E) h n
 
-/-- The twisted homology of the Thom pair over `Set.univ`, as a pair of subsets of the total space,
-is isomorphic to the twisted homology of the Thom pair `(E, E₀)`. -/
+/-- The twisted homology of the Thom pair over {name}`Set.univ`, as a pair of subsets of the total
+space, is isomorphic to the twisted homology of the Thom pair $`(E, E_0)`. -/
 def thomPairOverTwistedHomologyUnivIso (n : ℕ) :
     thomPairOverTwistedHomology L univ n ≅ (thomPair F E).twistedHomology L n :=
   have := TopCat.isIso_restrictPreimagePairMap (X := TopCat.of (TotalSpace F E)) (π F E)
@@ -83,8 +87,8 @@ def thomPairOverTwistedHomologyUnivIso (n : ℕ) :
     asIso (TopPair.twistedHomologyMap (TopCat.restrictPreimagePairMap
       (X := TopCat.of (TotalSpace F E)) (π F E) (zeroSectionCompl F E) univ) L n)
 
-/-- The forward morphism of `TauCeti.thomPairOverTwistedHomologyUnivIso` is the coefficient
-transport followed by the homology map of `TopCat.restrictPreimagePairMap`. -/
+/-- The forward morphism of {name}`TauCeti.thomPairOverTwistedHomologyUnivIso` is the coefficient
+transport followed by the homology map of {name}`TopCat.restrictPreimagePairMap`. -/
 @[simp]
 theorem thomPairOverTwistedHomologyUnivIso_hom (n : ℕ) :
     (thomPairOverTwistedHomologyUnivIso L n).hom =
@@ -97,8 +101,9 @@ theorem thomPairOverTwistedHomologyUnivIso_hom (n : ℕ) :
   -- `erw`: `(thomPairOver F E univ).fst` matches `TopCat.of ↥(π F E ⁻¹' univ)` after unfolding.
   erw [TopPair.twistedHomologyCoefficientIso_hom, eqToIso.hom]
 
-/-- Restriction from `W` to `Set.univ`, followed by `TauCeti.thomPairOverTwistedHomologyUnivIso`,
-is the inclusion of the pair over `W` into `(E, E₀)` up to coefficient transport. -/
+/-- Restriction from {lean}`W` to {name}`Set.univ`, followed by
+{name}`TauCeti.thomPairOverTwistedHomologyUnivIso`, is the inclusion of the pair over {lean}`W` into
+$`(E, E_0)` up to coefficient transport. -/
 @[reassoc]
 theorem thomPairOverTwistedHomologyMap_subset_univ_comp_thomPairOverTwistedHomologyUnivIso_hom
     (W : Set B) (n : ℕ) :
@@ -125,10 +130,10 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w} [TopologicalSpace F]
   {R : Type u} [Ring R] (L : LocalCoefficientSystem.{u, w, max w w'} R (TopCat.of (TotalSpace F E)))
   (k : ℕ)
 
-/-- **Twisted homology of the Thom pair over finite trivializing unions.** For a local coefficient
-system `L` on the total space, `Hₖ(E, E₀; L)` is the filtered colimit of the groups
-`Hₖ(E|_W, E₀|_W; L)` over the unions `W` of the trivializing sets at the points of finite subsets
-of the base, with `L` restricted to each. -/
+/-- *Twisted homology of the Thom pair over finite trivializing unions.* For a local coefficient
+system {lean}`L` on the total space, $`H_k(E, E_0; L)` is the filtered colimit of the groups
+$`H_k(E|_W, E_0|_W; L)` over the unions $`W` of the trivializing sets at the points of finite
+subsets of the base, with {lean}`L` restricted to each. -/
 def isColimitThomPairFiniteTrivializingUnionTwistedHomologyCocone :
     Limits.IsColimit (TopPair.restrictPreimagePairTwistedHomologyCocone (zeroSectionCompl F E) L
       (π F E) (S := fun s : Finset B ↦ ⋃ b ∈ s, (trivializationAt F E b).baseSet)

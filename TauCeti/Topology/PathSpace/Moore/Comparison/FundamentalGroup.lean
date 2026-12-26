@@ -176,7 +176,7 @@ theorem fundamentalGroupHom_map (f : C(X, Y)) (hf : f x = y) (γ : MooreLoopSpac
 /-- *Characters of Moore loops are natural under maps.* For a family {lean}`χ` of homomorphisms out
 of the fundamental groups of {lean}`Y` and a map $`f : X \to Y`, the value of {lean}`χ` on a Moore
 loop {lean}`α` with the same underlying Moore path as the image of a loop {lean}`β` at {lean}`x` is
-the value at {lean}`β` of the pulled-back character `χ (f x) ∘ f_*`. -/
+the value at {lean}`β` of the pulled-back character $`\chi(f(x)) \circ f_*`. -/
 theorem apply_fundamentalGroupHom_congr_map {G : Type*} [MulOneClass G]
     (χ : ∀ y : Y, FundamentalGroup Y y →* G) (f : C(X, Y)) {α : MooreLoopSpace Y y}
     {β : MooreLoopSpace X x}

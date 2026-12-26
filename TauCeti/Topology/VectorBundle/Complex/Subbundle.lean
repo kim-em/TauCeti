@@ -8,33 +8,38 @@ module
 public import TauCeti.Topology.VectorBundle.Complex.Structure
 public import TauCeti.Topology.VectorBundle.Subbundle
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex structures on invariant subbundles
 
-Let `J` be a continuous complex structure on a real vector bundle `E`
-(`TauCeti.Bundle.ContinuousComplexStructure`), and let `V` be a family of subspaces of the fibres
-of `E` with continuous local frames near every point (`TauCeti.HasLocalSubbundleFrames`), so that
-`V`, with the topology of a subspace of the total space of `E`, is a topological vector bundle. If
-`J` maps every `V x` into itself, its restrictions to the `V x` form a continuous complex structure
-on `V` (`TauCeti.HasLocalSubbundleFrames.subbundleComplexStructure`): on the total space of `V`,
-a subspace of that of `E`, the restricted map of total spaces is the restriction of that of `J`.
-Through its complex orientation (`TauCeti.Bundle.ContinuousComplexStructure.orientation`) such a
-subbundle is oriented, which is how the negative normal bundles of Morse–Bott functions with
-`J`-invariant Hessians are oriented.
+Let $`J` be a continuous complex structure on a real vector bundle $`E`
+({name}`TauCeti.Bundle.ContinuousComplexStructure`), and let $`V` be a family of subspaces of the
+fibres of $`E` with continuous local frames near every point
+({name}`TauCeti.HasLocalSubbundleFrames`), so that $`V`, with the topology of a subspace of the
+total space of $`E`, is a topological vector bundle. If $`J` maps every $`V(x)` into itself, its
+restrictions to the $`V(x)` form a continuous complex structure on $`V`
+({forward}`TauCeti.HasLocalSubbundleFrames.subbundleComplexStructure`): on the total space of $`V`,
+a subspace of that of $`E`, the restricted map of total spaces is the restriction of that of $`J`.
+Through its complex orientation
+({name (scope := "TauCeti.Topology.VectorBundle.Complex.Orientation")}`TauCeti.Bundle.ContinuousComplexStructure.orientation`)
+such a subbundle is oriented, which is how the negative normal bundles of Morse–Bott functions with
+$`J`-invariant Hessians are oriented.
 
 The counterpart for smooth local frames, with a smooth complex structure, is
-`TauCeti.HasLocalContMDiffSubbundleFrames.subbundleComplexStructure`.
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Subbundle")}`TauCeti.HasLocalContMDiffSubbundleFrames.subbundleComplexStructure`.
 
 ## Main definitions
 
-* `TauCeti.HasLocalSubbundleFrames.subbundleComplexStructure`: the complex structure of an
+* {forward}`TauCeti.HasLocalSubbundleFrames.subbundleComplexStructure`: the complex structure of an
   invariant subbundle.
 
 ## Main results
 
-* `TauCeti.HasLocalSubbundleFrames.subbundleComplexStructure_coe_apply`: it acts by `J` on the
-  underlying vectors.
+* {forward}`TauCeti.HasLocalSubbundleFrames.subbundleComplexStructure_coe_apply`: it acts by $`J` on
+  the underlying vectors.
 -/
 
 public section
@@ -54,9 +59,9 @@ variable {B : Type*} [TopologicalSpace B]
   (hV : HasLocalSubbundleFrames F ι V) (J : TauCeti.Bundle.ContinuousComplexStructure F E)
   (hInv : ∀ x v, v ∈ V x → J x v ∈ V x)
 
-/-- **The complex structure of an invariant subbundle.** If a continuous complex structure `J` on
-`E` maps every fibre of a subbundle `V` with continuous local frames into itself, its restrictions
-to the fibres of `V` form a continuous complex structure on `V`. -/
+/-- *The complex structure of an invariant subbundle.* If a continuous complex structure {lean}`J`
+on {lean}`E` maps every fibre of a subbundle {lean}`V` with continuous local frames into itself, its
+restrictions to the fibres of {lean}`V` form a continuous complex structure on {lean}`V`. -/
 def subbundleComplexStructure :
     letI := subbundleTopology F (F' := ι → ℝ) V
     letI := hV.fiberBundle
@@ -71,7 +76,7 @@ def subbundleComplexStructure :
         (isEmbedding_totalSpace_subbundle F (ι → ℝ) V).continuous)
     fun x v ↦ Subtype.ext (J.apply_apply x v)
 
-/-- The complex structure of an invariant subbundle acts by `J` on the underlying vectors. -/
+/-- The complex structure of an invariant subbundle acts by {lean}`J` on the underlying vectors. -/
 @[simp]
 theorem subbundleComplexStructure_coe_apply (x : B) (v : V x) :
     letI := subbundleTopology F (F' := ι → ℝ) V

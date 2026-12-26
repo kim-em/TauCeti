@@ -9,34 +9,38 @@ public import Mathlib.Algebra.Category.ModuleCat.AB
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
 public import TauCeti.Topology.Sheaves.Cech.Cofinal
 public import TauCeti.Topology.Sheaves.Flasque.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flasque sheaves of modules have no higher Čech cohomology on compact spaces
 
-Let `R` be a ring and `F` a flasque sheaf of `R`-modules on a topological space `X`. For every
-finite open cover `U` of `X` the augmented Čech complex `0 ⟶ F(X) ⟶ Č⁰(U, F) ⟶ Č¹(U, F) ⟶ ⋯` is
-exact. This is `TopCat.Sheaf.quasiIso_cechAugmentation_of_isFlasque` for the underlying flasque
-sheaf of abelian groups, transported along the forgetful functor, which commutes with Čech
-complexes (`TauCeti.CategoryTheory.cechComplexFunctorMapIso`) and detects exactness.
+Let $`R` be a ring and $`F` a flasque sheaf of $`R`-modules on a topological space $`X`. For every
+finite open cover $`U` of $`X` the augmented Čech complex
+$`0 \to F(X) \to \check{C}^0(U, F) \to \check{C}^1(U, F) \to \cdots` is exact. This is
+{name}`TopCat.Sheaf.quasiIso_cechAugmentation_of_isFlasque` for the underlying flasque sheaf of
+abelian groups, transported along the forgetful functor, which commutes with Čech complexes
+({name}`TauCeti.CategoryTheory.cechComplexFunctorMapIso`) and detects exactness.
 
 On a compact space the finite covers are cofinal among all open covers
-(`TauCeti.Topology.finiteCechCohomologyIso`), so the cover-colimit Čech cohomology of `F` vanishes
-in every positive degree. No separation axiom is assumed. Together with the long exact sequence of
-Čech cohomology, this makes flasque sheaves available for dimension shifting in the comparison of
-Čech cohomology with derived-functor cohomology on compact Hausdorff spaces.
+({name}`TauCeti.Topology.finiteCechCohomologyIso`), so the cover-colimit Čech cohomology of $`F`
+vanishes in every positive degree. No separation axiom is assumed. Together with the long exact
+sequence of Čech cohomology, this makes flasque sheaves available for dimension shifting in the
+comparison of Čech cohomology with derived-functor cohomology on compact Hausdorff spaces.
 
 ## Main results
 
-* `TopCat.Sheaf.quasiIso_cechAugmentation_of_isFlasque_moduleCat`: a flasque sheaf of modules has
-  an exact augmented Čech complex for every finite open cover.
-* `TauCeti.Topology.isZero_homology_cechComplex_succ_of_isFlasque`: a flasque sheaf of modules
-  has no Čech cohomology in positive degrees for a finite open cover.
-* `TauCeti.Topology.isZero_cechCohomology_succ_of_isFlasque`: on a compact space, a flasque sheaf
-  of modules has zero Čech cohomology in every positive degree.
+* {forward}`TopCat.Sheaf.quasiIso_cechAugmentation_of_isFlasque_moduleCat`: a flasque sheaf of
+  modules has an exact augmented Čech complex for every finite open cover.
+* {forward}`TauCeti.Topology.isZero_homology_cechComplex_succ_of_isFlasque`: a flasque sheaf of
+  modules has no Čech cohomology in positive degrees for a finite open cover.
+* {forward}`TauCeti.Topology.isZero_cechCohomology_succ_of_isFlasque`: on a compact space, a flasque
+  sheaf of modules has zero Čech cohomology in every positive degree.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition III.4.3.
+* R. Hartshorne, _Algebraic Geometry_, Proposition III.4.3.
 * The Stacks Project, Cohomology of Sheaves, Lemma 20.11.4 (tag 01EW), and §20.15 (tag 09UY).
 -/
 
@@ -54,7 +58,7 @@ variable {X : TopCat.{u}} {R : Type u} [Ring R] (F : X.Sheaf (ModuleCat.{u} R))
   [F.presheaf.IsFlasque]
 
 /-- A flasque sheaf of modules has an exact augmented Čech complex for every finite open cover:
-`0 ⟶ F(X) ⟶ Č⁰(U, F) ⟶ Č¹(U, F) ⟶ ⋯` is exact. -/
+$`0 \to F(X) \to \check{C}^0(U, F) \to \check{C}^1(U, F) \to \cdots` is exact. -/
 theorem quasiIso_cechAugmentation_of_isFlasque_moduleCat {ι : Type u} [Finite ι]
     (U : ι → Opens X) (hU : ⨆ i, U i = ⊤) :
     QuasiIso (cechAugmentation U isTerminalTop F.presheaf) := by
@@ -77,7 +81,7 @@ namespace TauCeti.Topology
 variable {X : TopCat.{u}} {R : Type u} [Ring R]
 
 /-- A flasque sheaf of modules has no Čech cohomology in positive degrees for a finite open cover
-`U` of `X`. -/
+{lean}`U` of {lean}`X`. -/
 theorem isZero_homology_cechComplex_succ_of_isFlasque {ι : Type u} [Finite ι] (U : ι → Opens X)
     (hU : ⨆ i, U i = ⊤) (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))
     [TopCat.Presheaf.IsFlasque F.obj] (n : ℕ) :
@@ -87,9 +91,9 @@ theorem isZero_homology_cechComplex_succ_of_isFlasque {ι : Type u} [Finite ι] 
 
 variable [CompactSpace X]
 
-/-- **Flasque sheaves have no higher Čech cohomology on a compact space.** On a compact space `X`,
-the cover-colimit Čech cohomology of a flasque sheaf of modules vanishes in every positive degree.
-No separation axiom is assumed. -/
+/-- *Flasque sheaves have no higher Čech cohomology on a compact space.* On a compact space
+{lean}`X`, the cover-colimit Čech cohomology of a flasque sheaf of modules vanishes in every
+positive degree. No separation axiom is assumed. -/
 theorem isZero_cechCohomology_succ_of_isFlasque
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))
     [TopCat.Presheaf.IsFlasque F.obj] (n : ℕ) :

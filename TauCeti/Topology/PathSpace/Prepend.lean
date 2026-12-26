@@ -10,44 +10,53 @@ public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.Homotopy.HSpaces
 public import Mathlib.Topology.Homotopy.Product
 public import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prepending a path to the paths of the unit interval
 
-For a fixed path `α` from `x` to `y`, concatenation `γ ↦ α.trans γ` is a continuous map
-`Path.prepend α z` from the compact-open space of paths from `y` to `z` to that of paths from
-`x` to `z`. Up to homotopy of maps between path spaces, prepending is associative, unital and
-depends only on the path-homotopy class of `α`, each homotopy being continuous in the path `γ`.
-Consequently prepending `α` is a homotopy equivalence `Path.prependHomotopyEquiv`, with homotopy
-inverse prepending the reversed path `α.symm`. Taking `z = y` identifies the loop space `Ω X y`
-with the space of paths from `x` to `y`, after choosing `α`. No such identification is canonical:
-it depends on the chosen path.
+For a fixed path $`\alpha` from $`x` to $`y`, concatenation $`\gamma \mapsto \alpha \cdot \gamma`
+(with {name}`Path.trans`) is a continuous map, {forward}`Path.prepend` applied to $`\alpha` and
+$`z`, from the compact-open space of paths from $`y` to $`z` to that of paths from $`x` to $`z`.
+Up to homotopy of maps between path spaces, prepending is associative, unital and depends only on
+the path-homotopy class of $`\alpha`, each homotopy being continuous in the path $`\gamma`.
+Consequently prepending $`\alpha` is a homotopy equivalence {forward}`Path.prependHomotopyEquiv`,
+with homotopy inverse prepending the reversed path $`\alpha^{-1}` ({name}`Path.symm`). Taking
+$`z = y` identifies the loop space $`\Omega X y` with the space of paths from $`x` to $`y`, after
+choosing $`\alpha`. No such identification is canonical: it depends on the chosen path.
 
-This is the unit-interval counterpart of `TauCeti.MoorePathBetween.prependHomotopyEquiv` for
-Moore paths. Unlike the Moore model, concatenation on the unit interval is associative and
+The Moore-path homotopy equivalence counterpart to this file is
+{name (scope := "TauCeti.Topology.PathSpace.Moore.Between.Equiv")}`TauCeti.MoorePathBetween.prependHomotopyEquiv`
+
+Unlike the Moore model, concatenation on the unit interval is associative and
 unital only up to reparametrization, so the homotopies here are reparametrizations
-(`Path.reparamHomotopy`) and Serre's delay homotopy `Path.delayReflLeft`.
+({forward}`Path.reparamHomotopy`) and Serre's delay homotopy {name}`Path.delayReflLeft`.
 
 ## Main definitions
 
-* `Path.prepend α z`: the continuous map `γ ↦ α.trans γ`.
-* `Path.reparamHomotopy`, `Path.reparamHomotopy_continuous_family`: the straight-line homotopy from
-  the identity of a path space to a reparametrization, and its continuity for path families with
-  varying endpoints.
-* `Path.transAssocHomotopy`: the associativity homotopy of concatenation, continuous in the
+* {forward}`Path.prepend` applied to $`\alpha` and $`z`: the continuous map sending $`\gamma` to
+  {name}`Path.trans` of $`\alpha` and $`\gamma`.
+* {forward}`Path.reparamHomotopy`, {forward}`Path.reparamHomotopy_continuous_family`: the
+  straight-line homotopy from the identity of a path space to a reparametrization, and its
+  continuity for path families with varying endpoints.
+* {forward}`Path.transAssocHomotopy`: the associativity homotopy of concatenation, continuous in the
   three paths.
-* `Path.Homotopic.cast_map_reparam`: reparametrizing every loop of a loop of loops does not change
-  its homotopy class.
-* `Path.Homotopic.Quotient.cast_map_trans_prod_refl` and
-  `Path.Homotopic.Quotient.cast_map_trans_refl_prod`: concatenating every loop of a loop of loops
-  with the constant loop does not change its class.
-* `Path.prependHomotopyEquiv α z`: `Path y z ≃ₕ Path x z`, with inverse prepending `α.symm`.
-* `Path.joined_prependHomotopyEquiv_refl`: prepending `α` to the constant path lands in the path
-  component of `α`.
+* {forward}`Path.Homotopic.cast_map_reparam`: reparametrizing every loop of a loop of loops does not
+  change its homotopy class.
+* {forward}`Path.Homotopic.Quotient.cast_map_trans_prod_refl` and
+  {forward}`Path.Homotopic.Quotient.cast_map_trans_refl_prod`: concatenating every loop of a loop of
+  loops with the constant loop does not change its class.
+* {forward}`Path.prependHomotopyEquiv` applied to $`\alpha` and $`z`:
+  $`\operatorname{Path}(y, z) \simeq_h \operatorname{Path}(x, z)`, with inverse prepending
+  {name}`Path.symm` of $`\alpha`.
+* {forward}`Path.joined_prependHomotopyEquiv_refl`: prepending $`\alpha` to the constant path lands
+  in the path component of $`\alpha`.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter III.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter III.
 -/
 
 public noncomputable section
@@ -66,33 +75,33 @@ theorem delayReflLeft_continuous_family {A : Type*} [TopologicalSpace A]
   -- the endpoints vary, where continuity in a single fixed native path space does not apply.
   hγ.comp (by fun_prop : Continuous fun q : A × I ↦ (q.1, σ (qRight (σ q.2, s q.1))))
 
-/-- Serre's right delay of a path evaluates the path at the reparametrization `qRight`. -/
+/-- Serre's right delay of a path evaluates the path at the reparametrization {name}`qRight`. -/
 theorem delayReflRight_apply (θ : I) (γ : Path x y) (t : I) :
     delayReflRight θ γ t = γ (qRight (t, θ)) :=
   rfl
 
 /-- Serre's left delay of a path evaluates the path at the reflected reparametrization
-`qRight`. -/
+{name}`qRight`. -/
 theorem delayReflLeft_apply (θ : I) (γ : Path x y) (t : I) :
     delayReflLeft θ γ t = γ (σ (qRight (σ t, θ))) :=
   rfl
 
-/-- The product of the H-space structure of the loop space `Path x x` is concatenation. -/
+/-- The product of the H-space structure of the loop space {lean}`Path x x` is concatenation. -/
 @[simp]
 theorem hmul_eq_trans (γ₁ γ₂ : Path x x) : HSpace.hmul (γ₁, γ₂) = γ₁.trans γ₂ :=
   (rfl)
 
-/-! ### Reparametrizing the paths of a path space -/
+/-! # Reparametrizing the paths of a path space -/
 
-/-- Reparametrizing by a fixed endpoint-preserving map `f : I → I` is continuous on the
+/-- Reparametrizing by a fixed endpoint-preserving map $`f : I \to I` is continuous on the
 compact-open space of paths. -/
 @[fun_prop]
 theorem continuous_reparam {f : I → I} (hf : Continuous f) (hf₀ : f 0 = 0) (hf₁ : f 1 = 1) :
     Continuous fun γ : Path x y ↦ γ.reparam f hf hf₀ hf₁ :=
   continuous_uncurry_iff.mp <| continuous_fst.eval (hf.comp continuous_snd)
 
-/-- The straight-line homotopy `Path.Homotopy.reparam` from a path to its reparametrization by
-`f` evaluates the path at the convex combination `(1 - s) t + s f(t)`. -/
+/-- The straight-line homotopy {name}`Path.Homotopy.reparam` from a path to its reparametrization by
+{lean}`f` evaluates the path at the convex combination $`(1 - s) t + s f(t)`. -/
 theorem Homotopy.reparam_apply (γ : Path x y) {f : I → I} (hf : Continuous f) (hf₀ : f 0 = 0)
     (hf₁ : f 1 = 1) (q : I × I) :
     Homotopy.reparam γ f hf hf₀ hf₁ q = γ.extend (σ q.1 * q.2 + q.1 * f q.2) := by
@@ -102,8 +111,9 @@ theorem Homotopy.reparam_apply (γ : Path x y) {f : I → I} (hf : Continuous f)
   rw [extend_apply _ h]
   rfl
 
-/-- The straight-line homotopy from the identity of the path space to reparametrization by `f`,
-evaluating `Path.Homotopy.reparam γ f` at each time. It is continuous in the path. -/
+/-- The straight-line homotopy from the identity of the path space to reparametrization by
+{lean}`f`, evaluating {name}`Path.Homotopy.reparam` of the path and {lean}`f` at each time. It
+is continuous in the path. -/
 def reparamHomotopy (f : I → I) (hf : Continuous f) (hf₀ : f 0 = 0) (hf₁ : f 1 = 1) :
     ContinuousMap.Homotopy (ContinuousMap.id (Path x y))
       ⟨fun γ ↦ γ.reparam f hf hf₀ hf₁, by fun_prop⟩ where
@@ -119,8 +129,8 @@ theorem reparamHomotopy_apply (f : I → I) (hf : Continuous f) (hf₀ : f 0 = 0
     reparamHomotopy f hf hf₀ hf₁ (s, γ) = (Homotopy.reparam γ f hf hf₀ hf₁).eval s := (rfl)
 
 /-- Reparametrizing a continuously varying family of paths with varying endpoints by a fixed
-endpoint-preserving map `f : I → I` varies continuously with a continuous homotopy parameter
-`s : A → I`. -/
+endpoint-preserving map $`f : I \to I` varies continuously with a continuous homotopy parameter
+$`s : A \to I`. -/
 theorem reparamHomotopy_continuous_family {A : Type*} [TopologicalSpace A]
     {a b : A → X} (γ : ∀ q, Path (a q) (b q)) (hγ : Continuous ↿γ)
     {s : A → I} (hs : Continuous s)
@@ -142,8 +152,9 @@ theorem Homotopy.reparam_refl_eval (f : I → I) (hf : Continuous f) (hf₀ : f 
   ext
   rfl
 
-/-- The reparametrization of `[0, 1]` taking `γ₁ ⬝ (γ₂ ⬝ γ₃)` to `(γ₁ ⬝ γ₂) ⬝ γ₃`
-(`Path.Homotopy.trans_assoc_reparam`), as a map of the unit interval. -/
+/-- The reparametrization of $`[0, 1]` taking $`\gamma_1 \cdot (\gamma_2 \cdot \gamma_3)` to
+$`(\gamma_1 \cdot \gamma_2) \cdot \gamma_3` ({name}`Path.Homotopy.trans_assoc_reparam`), as a map of
+the unit interval. -/
 def transAssocReparam (t : I) : I :=
   ⟨Homotopy.transAssocReparamAux t, Homotopy.transAssocReparamAux_mem_I t⟩
 
@@ -164,11 +175,11 @@ theorem transAssocReparam_zero : transAssocReparam 0 = 0 :=
 theorem transAssocReparam_one : transAssocReparam 1 = 1 :=
   Subtype.ext Homotopy.transAssocReparamAux_one
 
-/-- **The associativity homotopy of concatenation.** The straight-line homotopy, continuous in
-the three paths, from `γ₁ ⬝ (γ₂ ⬝ γ₃)` to `(γ₁ ⬝ γ₂) ⬝ γ₃`: the second is the first
-reparametrized by a map of `[0, 1]` that does not depend on the paths
-(`Path.Homotopy.trans_assoc_reparam`), and the homotopy moves along the segments to this
-reparametrization (`Path.reparamHomotopy`). -/
+/-- *The associativity homotopy of concatenation.* The straight-line homotopy, continuous in the
+three paths, from $`\gamma_1 \cdot (\gamma_2 \cdot \gamma_3)` to
+$`(\gamma_1 \cdot \gamma_2) \cdot \gamma_3`: the second is the first reparametrized by a map of
+$`[0, 1]` that does not depend on the paths ({name}`Path.Homotopy.trans_assoc_reparam`), and the
+homotopy moves along the segments to this reparametrization ({name}`Path.reparamHomotopy`). -/
 def transAssocHomotopy (w x y z : X) :
     ContinuousMap.Homotopy
       (⟨fun γ : Path w x × Path x y × Path y z => γ.1.trans (γ.2.1.trans γ.2.2),
@@ -189,9 +200,9 @@ theorem transAssocHomotopy_apply (s : I) (γ : Path w x × Path x y × Path y z)
         transAssocReparam_one (s, γ.1.trans (γ.2.1.trans γ.2.2)) :=
   (rfl)
 
-/-- Reparametrizing every loop of a loop `L` at the constant loop in `Ω X x` by the same map `f`
-does not change the homotopy class of `L`: `reparamHomotopy` acts on all loops at once and fixes
-the constant loop. -/
+/-- Reparametrizing every loop of a loop {lean}`L` at the constant loop in $`\Omega X x` by the same
+map {lean}`f` does not change the homotopy class of {lean}`L`: {name}`reparamHomotopy` acts on all
+loops at once and fixes the constant loop. -/
 theorem Homotopic.cast_map_reparam (L : Path (Path.refl x) (Path.refl x)) {f : I → I}
     (hf : Continuous f) (hf₀ : f 0 = 0) (hf₁ : f 1 = 1) :
     ((L.map (continuous_reparam hf hf₀ hf₁)).cast (refl_reparam hf hf₀ hf₁).symm
@@ -210,8 +221,8 @@ theorem Homotopic.cast_map_reparam (L : Path (Path.refl x) (Path.refl x)) {f : I
         Homotopy.reparam_refl_eval f hf hf₀ hf₁ r
       rcases hs with rfl | rfl <;> simpa [-reparamHomotopy_apply] using h }⟩
 
-/-- Concatenating every loop of a loop of loops `L` at the constant loop with the constant loop
-does not change its homotopy class. -/
+/-- Concatenating every loop of a loop of loops {lean}`L` at the constant loop with the constant
+loop does not change its homotopy class. -/
 @[simp]
 theorem Homotopic.Quotient.cast_map_trans_prod_refl
     (L : Homotopic.Quotient (Path.refl x) (Path.refl x)) :
@@ -231,8 +242,8 @@ theorem Homotopic.Quotient.cast_map_trans_prod_refl
     ext s : 2
     exact Homotopy.trans_refl_reparam (L s)
 
-/-- Concatenating the constant loop with every loop of a loop of loops `L` at the constant loop
-does not change its homotopy class. -/
+/-- Concatenating the constant loop with every loop of a loop of loops {lean}`L` at the constant
+loop does not change its homotopy class. -/
 @[simp]
 theorem Homotopic.Quotient.cast_map_trans_refl_prod
     (L : Homotopic.Quotient (Path.refl x) (Path.refl x)) :
@@ -250,17 +261,17 @@ theorem Homotopic.Quotient.cast_map_trans_refl_prod
     ext s : 2
     exact refl_trans_eq_reparam (L s)
 
-/-! ### Prepending a path -/
+/-! # Prepending a path -/
 
-/-- Prepending a fixed path `α` from `x` to `y`, as a continuous map from the paths from `y` to
-`z` to the paths from `x` to `z`. -/
+/-- Prepending a fixed path {lean}`α` from {lean}`x` to {lean}`y`, as a continuous map from the
+paths from {lean}`y` to {lean}`z` to the paths from {lean}`x` to {lean}`z`. -/
 def prepend (α : Path x y) (z : X) : C(Path y z, Path x z) :=
   ⟨α.trans, by fun_prop⟩
 
 @[simp]
 theorem prepend_apply (α : Path x y) (γ : Path y z) : prepend α z γ = α.trans γ := (rfl)
 
-/-- Prepending `q` and then `p` is homotopic to prepending `p.trans q`. -/
+/-- Prepending {lean}`q` and then {lean}`p` is homotopic to prepending {lean}`p.trans q`. -/
 theorem homotopic_prepend_comp_prepend (p : Path w x) (q : Path x y) (z : X) :
     ((prepend p z).comp (prepend q z)).Homotopic (prepend (p.trans q) z) :=
   ⟨((transAssocHomotopy w x y z).compContinuousMap ⟨fun γ ↦ (p, q, γ), by fun_prop⟩).cast
@@ -303,8 +314,8 @@ theorem prependHomotopyEquiv_apply (α : Path x y) (γ : Path y z) :
 theorem prependHomotopyEquiv_symm_apply (α : Path x y) (γ : Path x z) :
     (prependHomotopyEquiv α z).symm γ = α.symm.trans γ := (rfl)
 
-/-- Prepending `α` to the constant path gives a path joined to `α` in the path space, through
-the reparametrization of `α.trans (refl y)` back to `α`. -/
+/-- Prepending {lean}`α` to the constant path gives a path joined to {lean}`α` in the path space,
+through the reparametrization of {lean}`α.trans (refl y)` back to {lean}`α`. -/
 theorem joined_prependHomotopyEquiv_refl (α : Path x y) :
     Joined (prependHomotopyEquiv α y (refl y)) α := by
   rw [prependHomotopyEquiv_apply, Homotopy.trans_refl_reparam]

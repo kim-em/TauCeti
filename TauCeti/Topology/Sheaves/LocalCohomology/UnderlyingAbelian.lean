@@ -9,33 +9,35 @@ public import TauCeti.Topology.Sheaves.LocalCohomology.Basic
 public import TauCeti.Topology.Sheaves.LocalCohomology.Module
 public import TauCeti.Topology.Sheaves.SupportedCohomology.UnderlyingAbelian
 import TauCeti.Topology.Sheaves.Stalks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local cohomology sheaves of modules and of the underlying abelian sheaf
 
-Let `F` be a sheaf of `R`-modules on a topological space `X` and `S` a closed subset. The
-cohomology `H_Sⁿ(W, F)` with supports in `S`, computed with module coefficients, agrees with the
-cohomology with supports of the underlying abelian sheaf of `F`, compatibly with restriction
-(`CategoryTheory.Sheaf.supportedModuleHPresheafForgetIso`).
+Let $`F` be a sheaf of $`R`-modules on a topological space $`X` and $`S` a closed subset. The
+cohomology $`H_S^n(W, F)` with supports in $`S`, computed with module coefficients, agrees with the
+cohomology with supports of the underlying abelian sheaf of $`F`, compatibly with restriction
+({name}`CategoryTheory.Sheaf.supportedModuleHPresheafForgetIso`).
 
 Sheafification commutes with forgetting module structures, by Mathlib's
-`CategoryTheory.sheafComposeNatIso`. Thus the presheaf comparison induces an isomorphism
-`CategoryTheory.Sheaf.supportedModuleHSheafForgetIso` between the underlying abelian sheaf of
-`𝓗_Sⁿ(F)` and the local cohomology sheaf of the underlying abelian sheaf of `F`.
-The comparison is characterized on supported cohomology classes by its compatibility with
-the sheafification unit. It commutes with Yoneda postcomposition, hence with morphisms of
-coefficients and connecting morphisms, and agrees in degree zero with the identity on
-supported sections.
+{name}`CategoryTheory.sheafComposeNatIso`. Thus the presheaf comparison induces an isomorphism
+{forward}`CategoryTheory.Sheaf.supportedModuleHSheafForgetIso` between the underlying abelian sheaf
+of $`\mathcal{H}_S^n(F)` and the local cohomology sheaf of the underlying abelian sheaf of $`F`. The
+comparison is characterized on supported cohomology classes by its compatibility with the
+sheafification unit. It commutes with Yoneda postcomposition, hence with morphisms of coefficients
+and connecting morphisms, and agrees in degree zero with the identity on supported sections.
 
-As a consequence, `𝓗_Sⁿ(F)` vanishes if and only if its abelian-coefficient counterpart does
-(`CategoryTheory.Sheaf.isZero_supportedHSheaf_iff_isZero_supportedModuleHSheaf`). This lets
-vanishing hypotheses pass between module coefficients and the abelian-group API of
-`TauCeti.Topology.Sheaves.LocalCohomology.Basic`.
+As a consequence, $`\mathcal{H}_S^n(F)` vanishes if and only if its abelian-coefficient counterpart
+does ({forward}`CategoryTheory.Sheaf.isZero_supportedHSheaf_iff_isZero_supportedModuleHSheaf`). This
+lets vanishing hypotheses pass between module coefficients and the abelian-group API of
+{module}`TauCeti.Topology.Sheaves.LocalCohomology.Basic`.
 
 ## References
 
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
-* M. Kashiwara and P. Schapira, *Sheaves on Manifolds*, §2.6.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
+* M. Kashiwara and P. Schapira, _Sheaves on Manifolds_, §2.6.
 -/
 
 public section
@@ -178,8 +180,9 @@ lemma supportedModuleHSheafForgetIso_hom_zero :
   erw [coe_supportedModuleHPresheafZeroIso_hom_app_apply]
   exact F.coe_supportedHZeroEquiv_supportedModuleHForgetAddEquiv S W.unop x
 
-/-- The local cohomology sheaf `𝓗_Sⁿ` of the underlying abelian sheaf of `F` vanishes if and only
-if the local cohomology sheaf `𝓗_Sⁿ(F)` of `R`-modules does. -/
+/-- The local cohomology sheaf $`\mathcal{H}_S^n` of the underlying abelian sheaf of {lean}`F`
+vanishes if and only if the local cohomology sheaf $`\mathcal{H}_S^n(F)` of {lean}`R`-modules does.
+-/
 theorem isZero_supportedHSheaf_iff_isZero_supportedModuleHSheaf {n : ℕ} :
     IsZero (((sheafCompose _ (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})).obj F).supportedHSheaf
       S n) ↔ IsZero (F.supportedModuleHSheaf S n) := by

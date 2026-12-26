@@ -6,37 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Currying and regrouping a tuple, topologically
 
 A family of spaces indexed by a sigma type has the same sections as the curried family: the
-equivalence `Equiv.piCurry` is a homeomorphism for the product topologies. Composing it with a
+equivalence {name}`Equiv.piCurry` is a homeomorphism for the product topologies. Composing it with a
 bijection between the sigma index and another index presents a tuple as a family of tuples.
 
-Mathlib has `Homeomorph.piCurry` for a *product* index `X × Y`; the sigma-indexed version below is
-what a varying family of index types needs.
+Mathlib has {name}`Homeomorph.piCurry` for a _product_ index $`X \times Y`; the sigma-indexed
+version below is what a varying family of index types needs.
 
-Similarly, a family indexed by `Option ι` splits off its `none` component: the equivalence
-`Equiv.piOptionEquivProd` is a homeomorphism. For cubes this identifies `I^(Option N)` with
-`I × I^N`, a cube with one distinguished extra direction.
+Similarly, a family indexed by {forward_lean}`Option ι` splits off its {name}`none` component: the
+equivalence {name}`Equiv.piOptionEquivProd` is a homeomorphism. For cubes this identifies
+$`I^{\operatorname{Option}(N)}` with $`I \times I^N`, a cube with one distinguished extra direction.
 
 ## Main declarations
 
-* `TauCeti.piCurryHomeomorph`: `Equiv.piCurry` as a homeomorphism.
-* `TauCeti.piSigmaHomeomorph`: uncurry a dependent family of families and reindex it along an
-  equivalence from its sigma index.
-* `TauCeti.piSigmaConstHomeomorph`: along an explicit equivalence from a sigma index, a
+* {forward}`TauCeti.piCurryHomeomorph`: {name}`Equiv.piCurry` as a homeomorphism.
+* {forward}`TauCeti.piSigmaHomeomorph`: uncurry a dependent family of families and reindex it along
+  an equivalence from its sigma index.
+* {forward}`TauCeti.piSigmaConstHomeomorph`: along an explicit equivalence from a sigma index, a
   homeomorphism between a family of tuples and a tuple in a fixed space.
-* `TauCeti.piOptionEquivProdHomeomorph`: `Equiv.piOptionEquivProd` as a homeomorphism, with
-  `TauCeti.update_piOptionEquivProdHomeomorph_symm_some` for changing a `some` component.
+* {forward}`TauCeti.piOptionEquivProdHomeomorph`: {name}`Equiv.piOptionEquivProd` as a
+  homeomorphism, with {forward}`TauCeti.update_piOptionEquivProdHomeomorph_symm_some` for changing a
+  {name}`some` component.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Currying a sigma-indexed family of spaces**, as a homeomorphism. -/
+/-- *Currying a sigma-indexed family of spaces*, as a homeomorphism. -/
 def piCurryHomeomorph {ι : Type*} {κ : ι → Type*} (Y : ∀ i, κ i → Type*)
     [∀ i j, TopologicalSpace (Y i j)] : (∀ p : Σ i, κ i, Y p.1 p.2) ≃ₜ (∀ i j, Y i j) where
   toEquiv := Equiv.piCurry Y
@@ -56,8 +60,10 @@ theorem piCurryHomeomorph_symm_apply {ι : Type*} {κ : ι → Type*} (Y : ∀ i
     (piCurryHomeomorph Y).symm f p = f p.1 p.2 :=
   (rfl)
 
-/-- **Regrouping a dependent family.** Uncurry a family `f : ∀ i j, Y i j` of families to the
-sigma index `Σ i, κ i`, then reindex it along an explicit equivalence `e : (Σ i, κ i) ≃ ι'`. -/
+/-- *Regrouping a dependent family.* Uncurry a family $`f : \forall i\, j,\ Y(i, j)` of families to
+the sigma index {lean}`Σ i, κ i`, then reindex it along an explicit equivalence
+{lean}`e : (Σ i, κ i) ≃ ι'`.
+-/
 def piSigmaHomeomorph {ι : Type*} {κ : ι → Type*} (Y : ∀ i, κ i → Type*)
     [∀ i j, TopologicalSpace (Y i j)] {ι' : Type*} (e : (Σ i, κ i) ≃ ι') :
     (∀ i j, Y i j) ≃ₜ (∀ j : ι', Y (e.symm j).1 (e.symm j).2) :=
@@ -78,8 +84,8 @@ theorem piSigmaHomeomorph_symm_apply {ι : Type*} {κ : ι → Type*} (Y : ∀ i
     (piSigmaHomeomorph Y e).symm f (e.symm j).1 (e.symm j).2 = f j :=
   congrFun ((piSigmaHomeomorph Y e).apply_symm_apply f) j
 
-/-- **Regrouping a tuple in a fixed space.** An explicit bijection from a sigma type to another
-index type identifies a family of tuples of points of `Y` with one tuple of points of `Y`. -/
+/-- *Regrouping a tuple in a fixed space.* An explicit bijection from a sigma type to another index
+type identifies a family of tuples of points of {lean}`Y` with one tuple of points of {lean}`Y`. -/
 def piSigmaConstHomeomorph (Y : Type*) [TopologicalSpace Y] {ι : Type*} {κ : ι → Type*}
     {ι' : Type*} (e : (Σ i, κ i) ≃ ι') : (∀ i, κ i → Y) ≃ₜ (ι' → Y) :=
   piSigmaHomeomorph (fun (_ : ι) (_ : κ _) => Y) e
@@ -97,9 +103,9 @@ theorem piSigmaConstHomeomorph_symm_apply (Y : Type*) [TopologicalSpace Y] {ι :
   have h := congrFun ((piSigmaConstHomeomorph Y e).apply_symm_apply f) (e ⟨i, j⟩)
   rwa [piSigmaConstHomeomorph_apply, e.symm_apply_apply] at h
 
-/-- **Splitting off the `none` component.** A family indexed by `Option ι` is its `none`
-component together with the family of its `some` components: `Equiv.piOptionEquivProd` as a
-homeomorphism. -/
+/-- *Splitting off the {name}`none` component.* A family indexed by {lean}`Option ι` is its
+{name}`none` component together with the family of its {name}`some` components:
+{name}`Equiv.piOptionEquivProd` as a homeomorphism. -/
 def piOptionEquivProdHomeomorph {ι : Type*} (Y : Option ι → Type*)
     [∀ i, TopologicalSpace (Y i)] : (∀ i, Y i) ≃ₜ Y none × ∀ i : ι, Y (some i) where
   toEquiv := Equiv.piOptionEquivProd
@@ -128,8 +134,8 @@ theorem piOptionEquivProdHomeomorph_symm_apply_some {ι : Type*} (Y : Option ι 
     (piOptionEquivProdHomeomorph Y).symm x (some i) = x.2 i :=
   (rfl)
 
-/-- Changing a `some` component commutes with reassembling a family indexed by `Option ι` from its
-`none` component and its `some` components. -/
+/-- Changing a {name}`some` component commutes with reassembling a family indexed by
+{lean}`Option ι` from its {name}`none` component and its {name}`some` components. -/
 theorem update_piOptionEquivProdHomeomorph_symm_some {ι : Type*} [DecidableEq ι]
     (Y : Option ι → Type*) [∀ i, TopologicalSpace (Y i)] (x : Y none × ∀ i : ι, Y (some i))
     (j : ι) (v : Y (some j)) :

@@ -9,26 +9,30 @@ public import TauCeti.Topology.Sheaves.SupportedCohomology.Sections
 public import TauCeti.CategoryTheory.Abelian.Injective.Ext
 public import TauCeti.CategoryTheory.Abelian.RightDerived
 
+set_option doc.verso true
+
 /-!
 # Derived supported sections and supported Ext groups
 
-For a closed subset `S` and an open `W`, the supported-section functor
-`F ↦ Γ_S(W,F)` is represented by the relative free module sheaf `Q_S(W)`.
+For a closed subset $`S` and an open $`W`, the supported-section functor
+$`F \mapsto \Gamma_S(W,F)` is represented by the relative free module sheaf $`Q_S(W)`.
 Right deriving this representation identifies its native right derived functors
-with the existing supported cohomology groups `Extⁿ(Q_S(W),F)`, naturally in `F`.
+with the existing supported cohomology groups $`\operatorname{Ext}^n(Q_S(W),F)`, naturally in $`F`.
 Thus supported Ext groups and derived supported sections are two computations of
 the same functor, rather than unrelated cohomology carriers. The comparison also
 commutes with restriction to smaller opens: right deriving supported-section
-restriction gives the existing restriction in `supportedModuleHPresheaf`.
+restriction gives the existing restriction in {name}`CategoryTheory.Sheaf.supportedModuleHPresheaf`.
 
-The construction uses `Closeds.supportedFreeModuleSheafHomEquiv` for the
-representation, `NatIso.rightDerived` for its transport, and
-`CategoryTheory.rightDerivedLinearCoyonedaIsoExt` for the injective-resolution
-computation of Ext. No flasqueness hypothesis on the coefficient sheaf is needed.
+The construction uses
+{name (full := TopologicalSpace.Closeds.supportedFreeModuleSheafHomEquiv)}`Closeds.supportedFreeModuleSheafHomEquiv`
+for the representation, {name (full := CategoryTheory.NatIso.rightDerived)}`NatIso.rightDerived` for
+its transport, and {name}`CategoryTheory.rightDerivedLinearCoyonedaIsoExt` for the
+injective-resolution computation of Ext. No flasqueness hypothesis on the coefficient sheaf is
+needed.
 
 ## References
 
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
 -/
 
 public section
@@ -43,8 +47,8 @@ variable {X : TopCat.{u}} {R : Type u} [CommRing R] (S : Closeds X) (W : Opens X
 
 noncomputable section
 
-/-- The relative free module sheaf `Q_S(W)` represents sections on `W` supported in `S`,
-naturally in the coefficient sheaf. -/
+/-- The relative free module sheaf $`Q_S(W)` represents sections on {lean}`W` supported in
+{lean}`S`, naturally in the coefficient sheaf. -/
 def supportedSubmoduleSectionsRepresentableIso :
     (linearCoyoneda R _).obj (op ((S.supportedFreeModuleSheafFunctor R).obj W)) ≅
       supportedSubmoduleSectionsFunctor (R := R) S W :=
@@ -61,7 +65,7 @@ def supportedSubmoduleSectionsRepresentableIso :
       exact (S.coe_supportedFreeModuleSheafHomEquiv_comp R W g f).trans
         (coe_supportedSubmoduleFunctor_map_hom_app_apply S f (op W) _).symm
 
-/-- The representing isomorphism sends a morphism out of `Q_S(W)` to its supported section. -/
+/-- The representing isomorphism sends a morphism out of $`Q_S(W)` to its supported section. -/
 -- Rewrite before functor evaluation simplifies the bundled section object.
 @[simp↓]
 lemma supportedSubmoduleSectionsRepresentableIso_hom_app_apply
@@ -82,7 +86,7 @@ lemma supportedSubmoduleSectionsRepresentableIso_inv_app_apply
       (S.supportedFreeModuleSheafHomEquiv R W F).symm s :=
   (rfl)
 
-/-- The representation of supported sections by `Q_S(W)` respects restriction of opens. -/
+/-- The representation of supported sections by $`Q_S(W)` respects restriction of opens. -/
 @[reassoc]
 lemma supportedSubmoduleSectionsRepresentableIso_hom_restrict {W' : Opens X} (i : W' ⟶ W) :
     (linearCoyoneda R _).map ((S.supportedFreeModuleSheafFunctor R).map i).op ≫
@@ -106,7 +110,7 @@ lemma supportedSubmoduleSectionsRepresentableIso_hom_restrict {W' : Opens X} (i 
   exact S.coe_supportedFreeModuleSheafHomEquiv_map_comp R i F g
 
 /-- Right derived supported sections are the supported Ext groups, naturally in the
-coefficient sheaf. The target evaluates the existing supported cohomology presheaf on `W`. -/
+coefficient sheaf. The target evaluates the existing supported cohomology presheaf on {lean}`W`. -/
 def rightDerivedSupportedSubmoduleSectionsIso (n : ℕ) :
     (supportedSubmoduleSectionsFunctor (R := R) S W).rightDerived n ≅
       supportedModuleHPresheafFunctor (R := R) S n ⋙

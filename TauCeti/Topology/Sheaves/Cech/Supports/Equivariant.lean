@@ -8,23 +8,29 @@ module
 public import TauCeti.Topology.Sheaves.Cech.Supports.Pullback
 public import TauCeti.Topology.Sheaves.Cech.Equivariant
 import TauCeti.Geometry.RingedSpace.PresheafedSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology with compact supports of equivariant presheaves
 
-Let a group `Γ` act on a Hausdorff space `X` together with a presheaf `Q`, as a functor
-`E : SingleObj Γ ⥤ PresheafedSpace A`: each `g ∈ Γ` acts by a homeomorphism `g : X ⟶ X` and a
-coefficient morphism `Q ⟶ g_* Q`, compatibly with composition. A homeomorphism is a proper map, so
-`Γ` acts on the Čech cohomology with compact supports `Hⁿ_c(X; Q)`, where `g` acts by the pullback
-with compact supports along `g⁻¹` with its coefficient morphism
-(`TauCeti.Topology.compactSupportCechCohomologyAction`). This is the compactly supported
-counterpart of `TauCeti.Topology.cechCohomologyAction`, and forgetting the supports intertwines
-the two actions (`TauCeti.Topology.compactSupportCechCohomologyAction_map_comp_toCech`).
+Let a group $`\Gamma` act on a Hausdorff space $`X` together with a presheaf $`Q`, as a functor
+$`E` from {name}`CategoryTheory.SingleObj` $`\Gamma` to
+{name}`AlgebraicGeometry.PresheafedSpace` $`A`: each $`g \in \Gamma` acts by a homeomorphism
+$`g : X \longrightarrow X` and a coefficient morphism $`Q \longrightarrow g_* Q`, compatibly with
+composition. A homeomorphism is a proper map, so $`\Gamma` acts on the Čech cohomology with compact
+supports $`H^n_c(X; Q)`, where $`g` acts by the pullback with compact supports along $`g^{-1}` with
+its coefficient morphism ({forward}`TauCeti.Topology.compactSupportCechCohomologyAction`). This is
+the compactly supported counterpart of {name}`TauCeti.Topology.cechCohomologyAction`, and forgetting
+the supports intertwines the two actions
+({forward}`TauCeti.Topology.compactSupportCechCohomologyAction_map_comp_toCech`).
 
-For a proper map `π : X ⟶ Y` that is invariant, `g ≫ π = π` for every `g`, the pullback with
-compact supports `Hⁿ_c(Y; π_* Q) ⟶ Hⁿ_c(X; Q)` along `π` intertwines this action with the action of
-`Γ` on the direct image `π_* Q` (`TauCeti.Topology.pushforwardAction`):
-`TauCeti.Topology.compactSupportCechCohomology_map_pushforwardAction_map_comp_pullback`.
+For a proper map $`\pi : X \longrightarrow Y` that is invariant, $`g \gg \pi = \pi` for every $`g`,
+the pullback with compact supports $`H^n_c(Y; \pi_* Q) \longrightarrow H^n_c(X; Q)` along $`\pi`
+intertwines this action with the action of $`\Gamma` on the direct image $`\pi_* Q`
+({name}`TauCeti.Topology.pushforwardAction`):
+{forward}`TauCeti.Topology.compactSupportCechCohomology_map_pushforwardAction_map_comp_pullback`.
 
 ## References
 
@@ -58,11 +64,11 @@ variable [Preadditive A] [HasKernels A] [HasProducts.{u} A] [CategoryWithHomolog
   [T2Space (E.obj (SingleObj.star Γ)).carrier]
   [HasColimitsOfShape (Compacts (E.obj (SingleObj.star Γ)).carrier) A] (n : ℕ)
 
-/-- **The action of a group on the Čech cohomology with compact supports of an equivariant
-presheaf.** An action `E : SingleObj Γ ⥤ PresheafedSpace A` of a group `Γ` on a Hausdorff space `X`
-with a presheaf `Q` consists of homeomorphisms `g : X ⟶ X` with coefficient morphisms
-`Q ⟶ g_* Q`; then `g` acts on `Hⁿ_c(X; Q)` by the pullback with compact supports along the proper
-map `g⁻¹`. -/
+/-- *The action of a group on the Čech cohomology with compact supports of an equivariant presheaf.*
+An action {lean}`E : SingleObj Γ ⥤ PresheafedSpace A` of a group {lean}`Γ` on a Hausdorff space $`X`
+with a presheaf $`Q` consists of homeomorphisms $`g : X \longrightarrow X` with coefficient
+morphisms $`Q \longrightarrow g_* Q`; then $`g` acts on $`H^n_c(X; Q)` by the pullback with compact
+supports along the proper map $`g^{-1}`. -/
 @[expose, simps]
 def compactSupportCechCohomologyAction : SingleObj Γ ⥤ A where
   obj _ := (compactSupportCechCohomology (E.obj (SingleObj.star Γ)).carrier A n).obj
@@ -100,8 +106,8 @@ def compactSupportCechCohomologyAction : SingleObj Γ ⥤ A where
     exact congrArg (fun c ↦ TopCat.Hom.compactSupportCechCohomologyPullback _ n c _)
       (PresheafedSpace.comp_c_eq_comp_pushforwardComp_inv _ _)
 
-/-- **Forgetting the compact supports is equivariant.** The map `Hⁿ_c(X; Q) ⟶ Hⁿ(X; Q)` intertwines
-the actions of `Γ` by pullback. -/
+/-- *Forgetting the compact supports is equivariant.* The map
+$`H^n_c(X; Q) \longrightarrow H^n(X; Q)` intertwines the actions of {lean}`Γ` by pullback. -/
 @[reassoc]
 theorem compactSupportCechCohomologyAction_map_comp_toCech
     (g : SingleObj.star Γ ⟶ SingleObj.star Γ) :
@@ -124,9 +130,9 @@ variable [Preadditive A] [HasKernels A] [HasProducts.{u} A] [CategoryWithHomolog
   [T2Space Y] [HasColimitsOfShape (Compacts (E.obj (SingleObj.star Γ)).carrier) A]
   [HasColimitsOfShape (Compacts Y) A] (n : ℕ) (hπp : IsProperMap π)
 
-/-- **Pullback with compact supports along an invariant proper map is equivariant.** Pullback
-`Hⁿ_c(Y; π_* Q) ⟶ Hⁿ_c(X; Q)` along `π` intertwines the action of `Γ` on `π_* Q` with its action
-on `Hⁿ_c(X; Q)` by pullback. -/
+/-- *Pullback with compact supports along an invariant proper map is equivariant.* Pullback
+$`H^n_c(Y; \pi_* Q) \longrightarrow H^n_c(X; Q)` along {lean}`π` intertwines the action of {lean}`Γ`
+on $`\pi_* Q` with its action on $`H^n_c(X; Q)` by pullback. -/
 @[reassoc]
 theorem compactSupportCechCohomology_map_pushforwardAction_map_comp_pullback
     (g : SingleObj.star Γ ⟶ SingleObj.star Γ) :

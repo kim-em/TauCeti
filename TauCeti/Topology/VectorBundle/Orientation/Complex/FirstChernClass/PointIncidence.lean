@@ -10,70 +10,75 @@ public import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
 public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.Whitney.Pi
 public import TauCeti.Topology.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point incidence and the cup powers of the point class
 
-Let `D` be a complex line bundle over `X × Y`, such as a universal line over a space `X` times a
-parameter space `Y` of solutions of an equation on `X`. For a point `x ∈ X` write `D_x` for the
-restriction of `D` to the slice `{x} × Y`, its pullback along `y ↦ (x, y)`. Its first Chern class
-`μ = c₁(D_x) ∈ H²(Y; ℤ)` is the slant product `c₁(D) / [x]`
-(`TauCeti.singularSlant_singularHomology₀Section_firstChernClass`), the point class of `Y`; along a
-path from `x` to `x'` the slices are homotopic, so `μ` depends only on the path component of `x`
-(`TauCeti.firstChernClass_pullback_prodMk_const_eq_of_joined`).
+Let $`D` be a complex line bundle over $`X \times Y`, such as a universal line over a space $`X`
+times a parameter space $`Y` of solutions of an equation on $`X`. For a point $`x \in X` write
+$`D_x` for the restriction of $`D` to the slice `{x} × Y`, its pullback along $`y \mapsto (x, y)`.
+Its first Chern class `μ = c₁(D_x) ∈ H²(Y; ℤ)` is the slant product $`c_1(D) / [x]`
+(`TauCeti.singularSlant_singularHomology₀Section_firstChernClass`), the point class of $`Y`; along a
+path from $`x` to $`x'` the slices are homotopic, so $`\mu` depends only on the path component of
+$`x` ({forward}`TauCeti.firstChernClass_pullback_prodMk_const_eq_of_joined`).
 
-Fix points `x₀, …, x_r` of `X`. A section `α` of `D` restricts to sections `α(xⱼ, ·)` of the lines
-`D_{xⱼ}`, and the parameters `y` with `α(xⱼ, y) = 0` for every `j` are those whose section passes
-through all the points. These are the zeros of one section of the **point-incidence bundle**
-`D_{x₀} ⊕ ⋯ ⊕ D_{x_r}` over `Y`, the direct sum `fun y ↦ ∀ j, D (xⱼ, y)` of the restrictions. Its
-Euler class is the product of their first Chern classes
-(`TauCeti.complexEulerClass_pi_of_finrank_eq_one`), so, when the points lie in the path component
-of `x`,
+Fix points $`x_0, \ldots, x_r` of $`X`. A section $`\alpha` of $`D` restricts to sections
+$`\alpha(x_j, \cdot)` of the lines $`D_{x_j}`, and the parameters $`y` with $`\alpha(x_j, y) = 0`
+for every $`j` are those whose section passes through all the points. These are the zeros of one
+section of the *point-incidence bundle* $`D_{x_0} \oplus \cdots \oplus D_{x_r}` over $`Y`, the
+direct sum `fun y ↦ ∀ j, D (xⱼ, y)` of the restrictions. Its Euler class is the product of their
+first Chern classes ({name}`TauCeti.complexEulerClass_pi_of_finrank_eq_one`), so, when the points
+lie in the path component of $`x`,
 
 `e(D_{x₀} ⊕ ⋯ ⊕ D_{x_r}) = μ ⌣ ⋯ ⌣ μ = μ^(r + 1)`
 
-(`TauCeti.complexEulerClass_pi_pullback_prodMk_const_eq_degreeTwoCupMultilinear`), with no factor
-from the number of points or their order. Consequently the cup power `μ^(r + 1)` is supported on the
-incidence locus `Z = {y | α(xⱼ, y) = 0 for all j}`: it is the image of a class of
+({forward}`TauCeti.complexEulerClass_pi_pullback_prodMk_const_eq_degreeTwoCupMultilinear`), with no
+factor from the number of points or their order. Consequently the cup power $`\mu^{r + 1}` is
+supported on the incidence locus `Z = {y | α(xⱼ, y) = 0 for all j}`: it is the image of a class of
 `H^(2r + 2)(Y, Y ∖ Z; ℤ)`
-(`TauCeti.degreeTwoCupMultilinear_firstChernClass_mem_range_singularCohomologyπ`), the pull-back
-of the Thom class along the incidence section. In particular `μ^(r + 1) = 0` when no parameter
-has its section vanishing at all the points
-(`TauCeti.degreeTwoCupMultilinear_firstChernClass_eq_zero_of_forall_exists_ne_zero`). For a
-universal line over a moduli space `Y`, this places the point insertion `μ^(r + 1)` on the solutions
-whose section vanishes at the `r + 1` points. When `Y` is a compact oriented manifold of dimension
-`2r + 2` and only finitely many parameters have their section vanishing at all the points, the
-point insertion `⟨μ^(r + 1), [Y]⟩` is the sum over these parameters of the local indices of the
-incidence section, for the complex orientation of `D_{x₀} ⊕ ⋯ ⊕ D_{x_r}`
-(`TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sectionIndex`).
+({forward}`TauCeti.degreeTwoCupMultilinear_firstChernClass_mem_range_singularCohomologyπ`), the
+pull-back of the Thom class along the incidence section. In particular $`\mu^{r + 1} = 0` when no
+parameter has its section vanishing at all the points
+({forward}`TauCeti.degreeTwoCupMultilinear_firstChernClass_eq_zero_of_forall_exists_ne_zero`). For a
+universal line over a moduli space $`Y`, this places the point insertion $`\mu^{r + 1}` on the
+solutions whose section vanishes at the $`r + 1` points. When $`Y` is a compact oriented manifold of
+dimension $`2r + 2` and only finitely many parameters have their section vanishing at all the
+points, the point insertion $`\langle\mu^{r + 1}, [Y]\rangle` is the sum over these parameters of
+the local indices of the incidence section, for the complex orientation of
+$`D_{x_0} \oplus \cdots \oplus D_{x_r}`
+({forward}`TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sectionIndex`).
 Reading these indices as signs of linearizations at transverse zeros, which turns the point
 insertion into a count of solutions, is done in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.PointIncidence`.
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.PointIncidence`.
 
-The cup powers are the iterated products `TopCat.degreeTwoCupMultilinear` in the coefficients
-`ULift ℤ` of Euler classes; as for the Whitney product formula, `X`, `Y`, the fibres of `D` and its
-model fibre lie in the lowest universe.
+The cup powers are the iterated products {name}`TopCat.degreeTwoCupMultilinear` in the coefficients
+{lean}`ULift ℤ` of Euler classes; as for the Whitney product formula, $`X`, $`Y`, the fibres of $`D`
+and its model fibre lie in the lowest universe.
 
 ## Main results
 
-* `TauCeti.firstChernClass_pullback_prodMk_const_eq_of_joined`: the first Chern classes of the
-  restrictions of `D` to the slices through two points joined by a path agree.
-* `TauCeti.complexEulerClass_pi_pullback_prodMk_const_eq_degreeTwoCupMultilinear`: the
-  point-incidence bundle of points in the path component of `x₀` has Euler class `μ^(r + 1)`.
-* `TauCeti.degreeTwoCupMultilinear_firstChernClass_mem_range_singularCohomologyπ`: `μ^(r + 1)` is
-  the image of a relative class supported on the incidence locus of a section of `D`.
-* `TauCeti.degreeTwoCupMultilinear_firstChernClass_eq_zero_of_forall_exists_ne_zero`: `μ^(r + 1)`
-  vanishes when the incidence locus is empty.
-* `TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sectionIndex`: on a
-  compact oriented manifold of dimension `2r + 2`, `⟨μ^(r + 1), [Y]⟩` is the sum of the local
-  indices of the incidence section at its finitely many zeros.
+* {forward}`TauCeti.firstChernClass_pullback_prodMk_const_eq_of_joined`: the first Chern classes of
+  the restrictions of $`D` to the slices through two points joined by a path agree.
+* {forward}`TauCeti.complexEulerClass_pi_pullback_prodMk_const_eq_degreeTwoCupMultilinear`: the
+  point-incidence bundle of points in the path component of $`x_0` has Euler class $`\mu^{r + 1}`.
+* {forward}`TauCeti.degreeTwoCupMultilinear_firstChernClass_mem_range_singularCohomologyπ`:
+  $`\mu^{r + 1}` is the image of a relative class supported on the incidence locus of a section of
+  $`D`.
+* {forward}`TauCeti.degreeTwoCupMultilinear_firstChernClass_eq_zero_of_forall_exists_ne_zero`:
+  $`\mu^{r + 1}` vanishes when the incidence locus is empty.
+* {forward}`TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sectionIndex`:
+  on a compact oriented manifold of dimension $`2r + 2`, $`\langle\mu^{r + 1}, [Y]\rangle` is the
+  sum of the local indices of the incidence section at its finitely many zeros.
 
 ## References
 
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609 (the universal line bundles of vortex and Seiberg–Witten moduli spaces and the point
   constraints).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §§9, 14 (the Euler class of a sum of lines and its zero locus).
 -/
 
@@ -90,8 +95,8 @@ section IncidenceSection
 variable {X Y F : Type} [TopologicalSpace X] [TopologicalSpace Y] {D : X × Y → Type}
   [TopologicalSpace (TotalSpace F D)]
 
-/-- The incidence section `y ↦ (α(x₀, y), …, α(x_r, y))` of the point-incidence bundle defined by a
-continuous section `α` of `D` is continuous. -/
+/-- The incidence section $`y \mapsto (\alpha(x_0, y), \ldots, \alpha(x_r, y))` of the
+point-incidence bundle defined by a continuous section {lean}`α` of {lean}`D` is continuous. -/
 theorem continuous_totalSpaceMk_pi_pullback_prodMk_const {r : ℕ} {xs : Fin (r + 1) → X}
     {α : ∀ p, D p} (hα : Continuous fun p ↦ TotalSpace.mk' F p (α p)) :
     Continuous fun y ↦ TotalSpace.mk' (Fin (r + 1) → F)
@@ -111,10 +116,10 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   [FiberBundle F D] [VectorBundle ℂ F D]
 
 omit [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F] [∀ p, Module ℝ (D p)] [∀ p, IsScalarTower ℝ ℂ (D p)] in
-/-- **The point class does not depend on the point within a path component.** For a complex vector
-bundle `D` over `X × Y` and points `x, x'` of `X` joined by a path, the restrictions of `D` to the
-slices `{x} × Y` and `{x'} × Y`, its pullbacks along `y ↦ (x, y)` and `y ↦ (x', y)`, have the same
-first Chern class. -/
+/-- *The point class does not depend on the point within a path component.* For a complex vector
+bundle {lean}`D` over $`X \times Y` and points $`x, x'` of {lean}`X` joined by a path, the
+restrictions of {lean}`D` to the slices `{x} × Y` and `{x'} × Y`, its pullbacks along
+$`y \mapsto (x, y)` and $`y \mapsto (x', y)`, have the same first Chern class. -/
 theorem firstChernClass_pullback_prodMk_const_eq_of_joined {x x' : X} (h : Joined x x') :
     firstChernClass F (⇑((ContinuousMap.const Y x).prodMk (ContinuousMap.id Y)) *ᵖ D) =
       firstChernClass F (⇑((ContinuousMap.const Y x').prodMk (ContinuousMap.id Y)) *ᵖ D) := by
@@ -125,10 +130,11 @@ theorem firstChernClass_pullback_prodMk_const_eq_of_joined {x x' : X} (h : Joine
     (Y := TopCat.of Y) h (g := CategoryTheory.CategoryStruct.id (TopCat.of Y)) 2
     (firstChernClass F D)
 
-/-- **The Euler class of the point-incidence bundle is the cup power of the point class.** For a
-complex line bundle `D` over `X × Y` and points `x₀, …, x_r` of `X` in the path component of a
-point `x`, the direct sum `D_{x₀} ⊕ ⋯ ⊕ D_{x_r}` of the restrictions of `D` to the slices
-`{xⱼ} × Y` has Euler class `μ^(r + 1) = μ ⌣ ⋯ ⌣ μ`, where `μ = c₁(D_x) = c₁(D) / [x]`. -/
+/-- *The Euler class of the point-incidence bundle is the cup power of the point class.* For a
+complex line bundle {lean}`D` over $`X \times Y` and points $`x_0, \ldots, x_r` of {lean}`X` in the
+path component of a point {lean}`x`, the direct sum $`D_{x_0} \oplus \cdots \oplus D_{x_r}` of the
+restrictions of {lean}`D` to the slices `{xⱼ} × Y` has Euler class `μ^(r + 1) = μ ⌣ ⋯ ⌣ μ`, where
+$`\mu = c_1(D_x) = c_1(D) / [x]`. -/
 theorem complexEulerClass_pi_pullback_prodMk_const_eq_degreeTwoCupMultilinear {r : ℕ}
     (hF : finrank ℂ F = 1) (h : finrank ℂ (Fin (r + 1) → F) = r + 1) {xs : Fin (r + 1) → X}
     {x : X} (hxs : ∀ j, Joined (xs j) x) :
@@ -139,12 +145,12 @@ theorem complexEulerClass_pi_pullback_prodMk_const_eq_degreeTwoCupMultilinear {r
   rw [complexEulerClass_pi_of_finrank_eq_one (fun _ ↦ hF) h]
   exact congrArg _ (funext fun j ↦ firstChernClass_pullback_prodMk_const_eq_of_joined (hxs j))
 
-/-- **The cup power of the point class is supported on the point-incidence locus.** For a complex
-line bundle `D` over `X × Y` with a continuous section `α`, and points `x₀, …, x_r` of `X` in the
-path component of a point `x`, the cup power `μ^(r + 1)` of `μ = c₁(D_x)` is the image in
-`H^(2r + 2)(Y; ℤ)` of a class of `H^(2r + 2)(Y, Y ∖ Z; ℤ)`, where
-`Z = {y | α(xⱼ, y) = 0 for all j}` is the set of parameters whose section passes through all the
-points. -/
+/-- *The cup power of the point class is supported on the point-incidence locus.* For a complex line
+bundle {lean}`D` over $`X \times Y` with a continuous section {lean}`α`, and points
+$`x_0, \ldots, x_r` of {lean}`X` in the path component of a point {lean}`x`, the cup power
+$`\mu^{r + 1}` of $`\mu = c_1(D_x)` is the image in `H^(2r + 2)(Y; ℤ)` of a class of
+`H^(2r + 2)(Y, Y ∖ Z; ℤ)`, where `Z = {y | α(xⱼ, y) = 0 for all j}` is the set of parameters whose
+section passes through all the points. -/
 theorem degreeTwoCupMultilinear_firstChernClass_mem_range_singularCohomologyπ {r : ℕ}
     (hF : finrank ℂ F = 1) {xs : Fin (r + 1) → X} {x : X} (hxs : ∀ j, Joined (xs j) x)
     {α : ∀ p, D p} (hα : Continuous fun p ↦ TotalSpace.mk' F p (α p)) :
@@ -159,10 +165,10 @@ theorem degreeTwoCupMultilinear_firstChernClass_mem_range_singularCohomologyπ {
     (continuous_totalSpaceMk_pi_pullback_prodMk_const hα) fun y hy hy₀ ↦ hy fun j ↦ ?_
   exact congrFun hy₀ j
 
-/-- **The cup power of the point class vanishes when no section passes through all the points.**
-For a complex line bundle `D` over `X × Y` with a continuous section `α`, and points `x₀, …, x_r`
-of `X` in the path component of a point `x`, if for every `y` some `α(xⱼ, y)` is nonzero, then the
-cup power `μ^(r + 1)` of `μ = c₁(D_x)` vanishes. -/
+/-- *The cup power of the point class vanishes when no section passes through all the points.* For a
+complex line bundle {lean}`D` over $`X \times Y` with a continuous section {lean}`α`, and points
+$`x_0, \ldots, x_r` of {lean}`X` in the path component of a point {lean}`x`, if for every $`y` some
+$`\alpha(x_j, y)` is nonzero, then the cup power $`\mu^{r + 1}` of $`\mu = c_1(D_x)` vanishes. -/
 theorem degreeTwoCupMultilinear_firstChernClass_eq_zero_of_forall_exists_ne_zero {r : ℕ}
     (hF : finrank ℂ F = 1) {xs : Fin (r + 1) → X} {x : X} (hxs : ∀ j, Joined (xs j) x)
     {α : ∀ p, D p} (hα : Continuous fun p ↦ TotalSpace.mk' F p (α p))
@@ -190,13 +196,14 @@ local instance : VectorBundle ℝ (Fin (r + 1) → F)
 variable {E' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   [ChartedSpace E' Y] [T2Space Y]
 
-/-- **The point insertion is the sum of the local indices of the incidence section.** Let `Y` be a
-compact manifold of dimension `2r + 2` with a homological orientation, `D` a complex line bundle
-over `X × Y` with a continuous section `α`, and `x₀, …, x_r` points of `X` in the path component of
-a point `x`. If only finitely many parameters `y` have `α(xⱼ, y) = 0` for every `j`, then the cup
-power `μ^(r + 1)` of the point class `μ = c₁(D_x)`, evaluated on the fundamental class of `Y`, is
-the sum over these parameters of the local indices of the incidence section
-`y ↦ (α(x₀, y), …, α(x_r, y))` of `D_{x₀} ⊕ ⋯ ⊕ D_{x_r}`, oriented as a complex vector bundle. -/
+/-- *The point insertion is the sum of the local indices of the incidence section.* Let {lean}`Y` be
+a compact manifold of dimension $`2r + 2` with a homological orientation, {lean}`D` a complex line
+bundle over $`X \times Y` with a continuous section {lean}`α`, and $`x_0, \ldots, x_r` points of
+{lean}`X` in the path component of a point {lean}`x`. If only finitely many parameters $`y` have
+$`\alpha(x_j, y) = 0` for every $`j`, then the cup power $`\mu^{r + 1}` of the point class
+$`\mu = c_1(D_x)`, evaluated on the fundamental class of {lean}`Y`, is the sum over these parameters
+of the local indices of the incidence section $`y \mapsto (\alpha(x_0, y), \ldots, \alpha(x_r, y))`
+of $`D_{x_0} \oplus \cdots \oplus D_{x_r}`, oriented as a complex vector bundle. -/
 theorem evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sectionIndex
     [CompactSpace Y] (oY : HomologicalOrientation Y E' (2 * r + 2))
     (hE : finrank ℝ E' = 2 * r + 2) (hF : finrank ℂ F = 1) {x : X} (hxs : ∀ j, Joined (xs j) x)

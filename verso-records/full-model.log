@@ -4496,3 +4496,5 @@
 2026-12-26 13:42:55 chunk 33: 500 files from TauCeti/Topology/ImplicitAtlas/Trace/Codimension.lean to TauCeti/Topology/Path/Separation.lean
 2026-12-26 14:05:27 chunk 33 done in 1352s: 500 files, chunk cost $21.46, escalated 73, errors 0; total 76973 files, $5078.37
 2026-12-26 14:05:28 chunk 34: 500 files from TauCeti/Topology/Path/Trans.lean to TauCeti/Topology/VectorBundle/FiniteRank/Tensor.lean
+2026-12-26 14:33:47 chunk 34 done in 1699s: 500 files, chunk cost $31.14, escalated 109, errors 0; total 77473 files, $5109.50
+2026-12-26 14:33:49 chunk 35: 283 files from TauCeti/Topology/VectorBundle/Frame/Bundle.lean to TauCeti/Topology/ZeroPattern.lean

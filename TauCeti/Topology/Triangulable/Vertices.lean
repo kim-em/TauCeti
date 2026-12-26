@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Relabel.Ba
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Homeomorph
 import Mathlib.Data.Fintype.Card
 
+set_option doc.verso true
+
 /-!
 # Vertex sets of compact triangulations
 
@@ -24,7 +26,7 @@ for a finite configuration of marked points before moving the configuration by a
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2
   (barycentric subdivision).
 -/
 

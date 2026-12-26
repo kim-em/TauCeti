@@ -8,45 +8,54 @@ module
 public import TauCeti.Topology.VectorBundle.GrassmannBundle.Map
 public import TauCeti.Topology.Grassmannian.LinearCongr
 import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of Grassmann bundles induced by fibrewise linear equivalences
 
-Let `E → B` and `E' → B'` be real vector bundles of finite rank whose fibres are real inner product
-spaces, with Grassmann bundles `G_k(E)` and `G_k(E')` (`TauCeti.grassmannBundle`). A map
-`f : B → B'` covered by continuous linear equivalences `L_x : E_x ≃L[ℝ] E'_{f x}`, not necessarily
-isometric, carries a `k`-plane `S` of `E_x` to the `k`-plane `L_x S` of `E'_{f x}`. Recording planes
-by their orthogonal projections, this is the map
+Let $`E \to B` and $`E' \to B'` be real vector bundles of finite rank whose fibres are real inner
+product spaces, with Grassmann bundles $`G_k(E)` and $`G_k(E')` ({name}`TauCeti.grassmannBundle`). A
+map $`f : B \to B'` covered by continuous linear equivalences
+$`L_x : E_x \cong_{\mathbb{R}} E'_{f x}`, not necessarily isometric, carries a $`k`-plane $`S` of
+$`E_x` to the $`k`-plane $`L_x S` of
+$`E'_{f x}`. Recording planes by their orthogonal projections, this is the map
 
-`(x, P) ↦ (f x, P_{L_x (range P)})`
+$`(x, P) \mapsto (f(x), P_{L_x(\operatorname{range} P)})`
 
-of Grassmann bundles (`TauCeti.grassmannBundle.mapLinearEquiv`), fibrewise the map
-`ContinuousLinearEquiv.grassmannianMap` of Grassmannians. It is functorial
-(`TauCeti.grassmannBundle.mapLinearEquiv_id`, `TauCeti.grassmannBundle.mapLinearEquiv_comp`),
-and for fibrewise linear isometries it is the conjugation map `TauCeti.grassmannBundle.map`
-(`TauCeti.grassmannBundle.mapLinearEquiv_toContinuousLinearEquiv`).
+of Grassmann bundles ({forward}`TauCeti.grassmannBundle.mapLinearEquiv`), fibrewise the map
+{name}`ContinuousLinearEquiv.grassmannianMap` of Grassmannians. It is functorial
+({forward}`TauCeti.grassmannBundle.mapLinearEquiv_id`,
+{forward}`TauCeti.grassmannBundle.mapLinearEquiv_comp`), and for fibrewise linear isometries it is
+the conjugation map {name}`TauCeti.grassmannBundle.map`
+({forward}`TauCeti.grassmannBundle.mapLinearEquiv_toContinuousLinearEquiv`).
 
-When `f` is continuous and `L` is continuous in the coordinates of the bundles, the map is
-continuous (`TauCeti.grassmannBundle.continuous_mapLinearEquiv`). Read in the Gram–Schmidt charts
-of `G_k(E)` and `G_k(E')` (`Bundle.Trivialization.grassmannBundle`), given by local orthonormal
-frames `σ_x : V ≃ₗᵢ[ℝ] E_x` and `σ'_y : V' ≃ₗᵢ[ℝ] E'_y`, it is the image-plane map of the
-operators `σ'_{f x}⁻¹ L_x σ_x : V → V'`, which depend continuously on `x`, so its continuity is
-that of the image-plane map (`ContinuousAt.grassmannianMap`). Over a fixed base,
-`L` and the fibrewise inverses `L_x⁻¹` therefore give a homeomorphism `G_k(E) ≃ₜ G_k(E')`
-(`TauCeti.grassmannBundle.mapLinearEquivHomeomorph`). For two fibre metrics on one bundle, with
-`L_x` the identity, this is the canonical homeomorphism between the Grassmann bundles of the two
-metrics (`TauCeti.grassmannBundle.metricChangeHomeomorph` in
-`TauCeti.Topology.VectorBundle.GrassmannBundle.MetricChange`).
+When $`f` is continuous and $`L` is continuous in the coordinates of the bundles, the map is
+continuous ({forward}`TauCeti.grassmannBundle.continuous_mapLinearEquiv`). Read in the Gram–Schmidt
+charts of $`G_k(E)` and $`G_k(E')` ({name}`Bundle.Trivialization.grassmannBundle`), given by local
+orthonormal frames $`\sigma_x : V \simeq_{\ell i[\mathbb{R}]} E_x` and
+$`\sigma'_y : V' \simeq_{\ell i[\mathbb{R}]} E'_y`, it is the image-plane map of the operators
+$`\sigma'^{-1}_{f(x)} L_x \sigma_x : V \to V'`, which depend continuously on $`x`, so its continuity
+is that of the image-plane map ({name}`ContinuousAt.grassmannianMap`). Over a fixed base, $`L` and
+the fibrewise inverses $`L_x^{-1}` therefore give a homeomorphism $`G_k(E) \simeq_{t} G_k(E')`
+({forward}`TauCeti.grassmannBundle.mapLinearEquivHomeomorph`). For two fibre metrics on one bundle,
+with $`L_x` the identity, this is the canonical homeomorphism between the Grassmann bundles of the
+two metrics
+({name (scope := "TauCeti.Topology.VectorBundle.GrassmannBundle.MetricChange")}`TauCeti.grassmannBundle.metricChangeHomeomorph`
+in {module -checked}`TauCeti.Topology.VectorBundle.GrassmannBundle.MetricChange`).
 
 ## Main declarations
 
-* `TauCeti.grassmannBundle.mapLinearEquiv`: the map `(x, P) ↦ (f x, P_{L_x (range P)})`.
-* `TauCeti.grassmannBundle.continuous_mapLinearEquiv`: continuity.
-* `TauCeti.grassmannBundle.mapLinearEquivHomeomorph`: the homeomorphism induced over a fixed base.
+* {forward}`TauCeti.grassmannBundle.mapLinearEquiv`: the map
+  $`(x, P) \mapsto (f(x), P_{L_x(\operatorname{range} P)})`.
+* {forward}`TauCeti.grassmannBundle.continuous_mapLinearEquiv`: continuity.
+* {forward}`TauCeti.grassmannBundle.mapLinearEquivHomeomorph`: the homeomorphism induced over a
+  fixed base.
 
 ## References
 
-* W. K. Allard, *On the first variation of a varifold*, Ann. of Math. (2) 95 (1972), 417–491,
+* W. K. Allard, _On the first variation of a varifold_, Ann. of Math. (2) 95 (1972), 417–491,
   Section 3.
 -/
 
@@ -73,10 +82,11 @@ variable {B B' B'' F F' F'' : Type*} {E : B → Type*} {E' : B' → Type*} {E'' 
   [∀ b, NormedAddCommGroup (E'' b)] [∀ b, InnerProductSpace ℝ (E'' b)]
   [∀ b, FiniteDimensional ℝ (E'' b)] {k : ℕ}
 
-/-- The map of Grassmann bundles `(x, P) ↦ (f x, P_{L_x (range P)})` induced by a map
-`f : B → B'` of the bases covered by continuous linear equivalences `L_x : E_x ≃L[ℝ] E'_{f x}` of
-the fibres: a plane `S` of `E_x`, recorded by its orthogonal projection, goes to the plane
-`L_x S`, recorded by its orthogonal projection for the inner product of `E'_{f x}`. -/
+/-- The map of Grassmann bundles $`(x, P) \mapsto (f(x), P_{L_x(\operatorname{range} P)})` induced
+by a map $`f : B \to B'` of the bases covered by continuous linear equivalences
+$`L_x : E_x \cong_{\mathbb{R}} E'_{f x}` of the fibres: a plane $`S` of $`E_x`, recorded by its
+orthogonal projection, goes to the plane $`L_x S`, recorded by its orthogonal projection for the
+inner product of $`E'_{f x}`. -/
 def mapLinearEquiv (f : B → B') (L : ∀ x, E x ≃L[ℝ] E' (f x)) (p : grassmannBundle F E k) :
     grassmannBundle F' E' k :=
   ⟨⟨f p.val.proj, ((L p.val.proj).grassmannianMap k
@@ -93,13 +103,13 @@ theorem coe_mapLinearEquiv_apply (p : grassmannBundle F E k) :
           E' (f p.val.proj) →L[ℝ] E' (f p.val.proj))⟩ :=
   (rfl)
 
-/-- The induced map covers `f`. -/
+/-- The induced map covers {lean}`f`. -/
 @[simp]
 theorem proj_mapLinearEquiv (p : grassmannBundle F E k) :
     proj (mapLinearEquiv f L p : grassmannBundle F' E' k) = f (proj p) := by
   rw [proj_apply, proj_apply, coe_mapLinearEquiv_apply]
 
-/-- Over a point `b`, the induced map is the map of Grassmannians induced by `L_b`. -/
+/-- Over a point {lean}`b`, the induced map is the map of Grassmannians induced by $`L_b`. -/
 @[simp]
 theorem mapLinearEquiv_fiberIncl [TopologicalSpace B] [TopologicalSpace B']
     [TopologicalSpace (TotalSpace F E)] [TopologicalSpace (TotalSpace F' E')]
@@ -123,7 +133,7 @@ theorem mapLinearEquiv_id :
   exact TotalSpace.ext rfl (heq_of_eq (congrArg Subtype.val
     (ContinuousLinearEquiv.grassmannianMap_refl ⟨P, mem_grassmannBundle.1 hP⟩)))
 
-/-- **Functoriality.** The map induced by a composite is the composite of the induced maps. -/
+/-- *Functoriality.* The map induced by a composite is the composite of the induced maps. -/
 theorem mapLinearEquiv_comp (g : B' → B'') (L' : ∀ y, E' y ≃L[ℝ] E'' (g y)) :
     (mapLinearEquiv (g ∘ f) (fun x ↦ (L x).trans (L' (f x))) :
       grassmannBundle F E k → grassmannBundle F'' E'' k) =
@@ -135,8 +145,8 @@ theorem mapLinearEquiv_comp (g : B' → B'') (L' : ∀ y, E' y ≃L[ℝ] E'' (g 
   exact TotalSpace.ext rfl (heq_of_eq (congrArg Subtype.val
     ((L x).grassmannianMap_trans (L' (f x)) ⟨P, mem_grassmannBundle.1 hP⟩)))
 
-/-- Over a fixed base, the map induced by the fibrewise inverses `L_x⁻¹` undoes the map induced
-by `L`. -/
+/-- Over a fixed base, the map induced by the fibrewise inverses $`L_x^{-1}` undoes the map induced
+by {lean}`L`. -/
 @[simp]
 theorem mapLinearEquiv_symm_mapLinearEquiv {E₂ : B → Type*} [∀ b, NormedAddCommGroup (E₂ b)]
     [∀ b, InnerProductSpace ℝ (E₂ b)] [∀ b, FiniteDimensional ℝ (E₂ b)]
@@ -150,7 +160,7 @@ theorem mapLinearEquiv_symm_mapLinearEquiv {E₂ : B → Type*} [∀ b, NormedAd
     ((L x).symm_grassmannianMap_grassmannianMap ⟨P, mem_grassmannBundle.1 hP⟩)))
 
 /-- For fibrewise linear isometries, the induced map is the conjugation map
-`TauCeti.grassmannBundle.map`: `P_{U_x (range P)} = U_x P U_x⁻¹`. -/
+{name}`TauCeti.grassmannBundle.map`: $`P_{U_x(\operatorname{range} P)} = U_x P U_x^{-1}`. -/
 theorem mapLinearEquiv_toContinuousLinearEquiv (U : ∀ x, E x ≃ₗᵢ[ℝ] E' (f x)) :
     (mapLinearEquiv f (fun x ↦ (U x).toContinuousLinearEquiv) :
       grassmannBundle F E k → grassmannBundle F' E' k) = map f U := by
@@ -161,8 +171,9 @@ theorem mapLinearEquiv_toContinuousLinearEquiv (U : ∀ x, E x ≃ₗᵢ[ℝ] E'
     ((U x).grassmannianMap_toContinuousLinearEquiv ⟨P, mem_grassmannBundle.1 hP⟩)).trans
       ((U x).coe_grassmannianCongr_apply _)))
 
-/-- When every `L_x` multiplies inner products by the same constant `c²`, the induced
-map is conjugation: `(x, P) ↦ (f x, L_x P L_x⁻¹)`, since `P_{L_x (range P)} = L_x P L_x⁻¹`. -/
+/-- When every $`L_x` multiplies inner products by the same constant $`c^2`, the induced map is
+conjugation: $`(x, P) \mapsto (f x, L_x P L_x^{-1})`, since
+$`P_{L_x(\operatorname{range} P)} = L_x P L_x^{-1}`. -/
 theorem coe_mapLinearEquiv_of_inner_map_map {c : ℝ}
     (h : ∀ x u v, ⟪L x u, L x v⟫_ℝ = c ^ 2 * ⟪u, v⟫_ℝ) (p : grassmannBundle F E k) :
     (mapLinearEquiv f L p : grassmannBundle F' E' k).val =
@@ -199,15 +210,15 @@ variable [FiniteDimensional ℝ F] [FiniteDimensional ℝ F'] {V V' : Type*}
   (c : Module.Basis ι ℝ F) (b : OrthonormalBasis ι ℝ V)
   (c' : Module.Basis ι' ℝ F') (b' : OrthonormalBasis ι' ℝ V')
 
-/-- The fibre maps `L_x`, read in the local orthonormal frames of `φ` and `φ'`: the operators
-`σ'_{f x}⁻¹ L_x σ_x : V → V'`. -/
+/-- The fibre maps $`L_x`, read in the local orthonormal frames of {lean}`φ` and {lean}`φ'`: the
+operators $`\sigma'^{-1}_{f(x)} L_x \sigma_x : V \to V'`. -/
 private def frameRead (L : ∀ x, E x ≃L[ℝ] E' (f x)) (x : B) : V ≃L[ℝ] V' :=
   (φ.orthonormalFrameAt c b x).toContinuousLinearEquiv.trans
     ((L x).trans (φ'.orthonormalFrameAt c' b' (f x)).symm.toContinuousLinearEquiv)
 
-/-- **The induced map in the Gram–Schmidt charts**: read in the charts of `G_k(E)` and `G_k(E')`
-given by the local orthonormal frames of `φ` and `φ'`, the induced map is the image-plane map of
-the operators `σ'_{f x}⁻¹ L_x σ_x`. -/
+/-- *The induced map in the Gram–Schmidt charts*: read in the charts of $`G_k(E)` and $`G_k(E')`
+given by the local orthonormal frames of {lean}`φ` and {lean}`φ'`, the induced map is the
+image-plane map of the operators $`\sigma'^{-1}_{f(x)} L_x \sigma_x`. -/
 private theorem grassmannBundle_mapLinearEquiv (L : ∀ x, E x ≃L[ℝ] E' (f x))
     (p : grassmannBundle F E k) (hp : f (proj p) ∈ φ'.baseSet) :
     φ'.grassmannBundle c' b' k (mapLinearEquiv f L p) =
@@ -235,9 +246,10 @@ private theorem grassmannBundle_mapLinearEquiv (L : ∀ x, E x ≃L[ℝ] E' (f x
 
 omit [FiniteDimensional ℝ F] [∀ b, FiniteDimensional ℝ (E b)] [∀ b, FiniteDimensional ℝ (E' b)]
   [FiniteDimensional ℝ V'] in
-/-- The operators `σ'_{f x}⁻¹ L_x σ_x` depend continuously on `x` at `x₀` when `f` is continuous,
-`L` is continuous in coordinates at `x₀`, and `x₀`, `f x₀` lie in the base sets of the preferred
-charts `φ`, `φ'` of `E`, `E'` there. -/
+/-- The operators $`\sigma'^{-1}_{f(x)} L_x \sigma_x` depend continuously on $`x` at {lean}`x₀` when
+{lean}`f` is continuous, {lean}`L` is continuous in coordinates at {lean}`x₀`, and {lean}`x₀`,
+{lean}`f x₀` lie in the base sets of the preferred charts $`\varphi`, $`\varphi'` of {lean}`E`,
+{lean}`E'` there. -/
 private theorem continuousAt_frameRead (hf : Continuous f) {L : ∀ x, E x ≃L[ℝ] E' (f x)} {x₀ : B}
     (hL : ContinuousAt (fun x ↦ inCoordinates F E F' E' x₀ x (f x₀) (f x)
       (L x : E x →L[ℝ] E' (f x))) x₀) :
@@ -263,8 +275,8 @@ private theorem continuousAt_frameRead (hf : Continuous f) {L : ∀ x, E x ≃L[
 
 end Charts
 
-/-- **The induced map of Grassmann bundles is continuous** when `f` is continuous and the fibre
-maps `L_x` are continuous in the coordinates of the bundles near each point. -/
+/-- *The induced map of Grassmann bundles is continuous* when {lean}`f` is continuous and the fibre
+maps $`L_x` are continuous in the coordinates of the bundles near each point. -/
 theorem continuous_mapLinearEquiv (hf : Continuous f)
     (hL : ∀ x₀, ContinuousAt (fun x ↦ inCoordinates F E F' E' x₀ x (f x₀) (f x)
       (L x : E x →L[ℝ] E' (f x))) x₀) :
@@ -307,10 +319,10 @@ theorem continuous_mapLinearEquiv (hf : Continuous f)
       exact mem_baseSet_trivializationAt F E x₀)))))
 
 variable (k) in
-/-- **The homeomorphism of Grassmann bundles induced by fibrewise linear equivalences** over a
-fixed base, `(x, P) ↦ (x, P_{L_x (range P)})`, when `L` is continuous in the coordinates of the
-bundles. Its inverse is induced by the inverses `L_x⁻¹`, which are continuous in coordinates
-because `L` is. -/
+/-- *The homeomorphism of Grassmann bundles induced by fibrewise linear equivalences* over a fixed
+base, $`(x, P) \mapsto (x, P_{L_x(\operatorname{range} P)})`, when {lean}`L` is continuous in the
+coordinates of the bundles. Its inverse is induced by the inverses $`L_x^{-1}`, which are continuous
+in coordinates because {lean}`L` is. -/
 def mapLinearEquivHomeomorph {E' : B → Type*} [TopologicalSpace (TotalSpace F' E')]
     [∀ b, NormedAddCommGroup (E' b)] [∀ b, InnerProductSpace ℝ (E' b)]
     [∀ b, FiniteDimensional ℝ (E' b)] [FiberBundle F' E'] [VectorBundle ℝ F' E']

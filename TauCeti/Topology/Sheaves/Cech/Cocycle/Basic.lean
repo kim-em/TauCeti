@@ -15,78 +15,91 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Basic
 public import TauCeti.CategoryTheory.Thin
 import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree one Čech cohomology of a cover as cocycles modulo coboundaries
 
-Let `P` be a presheaf of `R`-modules on a topological space `X` and `U : ι → Opens X` a family of
-opens. Mathlib's Čech complex `(cechComplexFunctor U).obj P` has as degree `n` term a categorical
-product, over `a : Fin (n + 1) → ι`, of the values of `P` on categorical products of members.
-This file describes its degree one cohomology in the classical form (Forster, §12):
-`H¹(U, P) = Z¹(U, P) / B¹(U, P)`, where a one-cochain is a family `c i j ∈ P(U i ∩ U j)`, a
-cocycle satisfies `c j k - c i k + c i j = 0` on `U i ∩ U j ∩ U k`, and a coboundary is a family
-`b j - b i` with `b i ∈ P(U i)`. Repeated indices are allowed, as in the full Čech complex, and
-the sign convention is the one of Mathlib's alternating coface sums (and of
-`TauCeti.BergmanSpace.Cech.d₁₂`).
+Let $`P` be a presheaf of $`R`-modules on a topological space $`X` and
+$`U : \iota \to \operatorname{Opens}(X)` a family of opens. Mathlib's Čech complex
+$`\operatorname{cechComplexFunctor}(U)(P)` has as degree $`n` term a categorical product, over
+$`a : \operatorname{Fin}(n + 1) \to \iota`, of the values of $`P` on categorical products of
+members. This file describes its degree one cohomology in the classical form (Forster, §12):
+$`H^1(U, P) = Z^1(U, P) / B^1(U, P)`, where a one-cochain is a family $`c i j \in P(U i \cap U j)`,
+a cocycle satisfies $`c(j, k) - c(i, k) + c(i, j) = 0` on $`U i \cap U j \cap U k`, and a coboundary
+is a family $`b(j) - b(i)` with $`b i \in P(U i)`. Repeated indices are allowed, as in the full Čech
+complex, and the sign convention is the one of Mathlib's alternating coface sums (and of
+{name (scope := "TauCeti.Analysis.Complex.HolomorphicFunctions.Bergman.Cech")}`TauCeti.BergmanSpace.Cech.d₁₂`).
 
 No finiteness of the index type and no covering hypothesis is needed. The cochains, cocycles and
 their maps make sense for modules in any universe; the comparison with Mathlib's Čech complex takes
-the modules in a universe `max w v` containing the index type `ι : Type w`, so that the products of
-the Čech complex exist. For `ι = Fin 2` this allows modules in any universe.
+the modules in a universe $`\max(w, v)` containing the index type $`\iota` (in universe $`w`), so
+that the products of the Čech complex exist. For {forward_lean}`ι = Fin 2` this allows modules in
+any universe.
 
 ## Main definitions
 
-* `TauCeti.Topology.CechOne.d₀₁`, `TauCeti.Topology.CechOne.d₁₂`: the Čech differentials in degrees
-  zero and one, on families of sections over the members and their pairwise intersections.
-* `TauCeti.Topology.CechOne.cocycles₁ P U`: the submodule of one-cocycles, the kernel of `d₁₂`.
-* `TauCeti.Topology.CechOne.coboundary P U`: the coboundary map from zero-cochains to cocycles.
-* `TauCeti.Topology.CechOne.toHomology P U`: the class of a cocycle in the degree one cohomology
-  of Mathlib's Čech complex.
-* `TauCeti.Topology.CechOne.homologyLinearEquiv P U`: cocycles modulo coboundaries are isomorphic
-  to that cohomology.
-* `TauCeti.Topology.CechOne.cochainsMap₀ φ`, `TauCeti.Topology.CechOne.cochainsMap₁ φ` and
-  `TauCeti.Topology.CechOne.cocyclesMap₁ φ`: the maps of cochains and cocycles induced by a
-  refinement `φ`.
-* `TauCeti.Topology.CechOne.cochainsMap₀OfHom U α`, `TauCeti.Topology.CechOne.cochainsMap₁OfHom U α`
-  and `TauCeti.Topology.CechOne.cocyclesMap₁OfHom U α`: the maps induced by a morphism of
-  presheaves `α`.
+* {forward}`TauCeti.Topology.CechOne.d₀₁`, {forward}`TauCeti.Topology.CechOne.d₁₂`: the Čech
+  differentials in degrees zero and one, on families of sections over the members and their pairwise
+  intersections.
+* {forward}`TauCeti.Topology.CechOne.cocycles₁` of $`P` and $`U`: the submodule of one-cocycles, the
+  kernel of {forward (full := TauCeti.Topology.CechOne.d₁₂)}`d₁₂`.
+* {forward}`TauCeti.Topology.CechOne.coboundary` of $`P` and $`U`: the coboundary map from
+  zero-cochains to cocycles.
+* {forward}`TauCeti.Topology.CechOne.toHomology` of $`P` and $`U`: the class of a cocycle in the
+  degree one cohomology of Mathlib's Čech complex.
+* {forward}`TauCeti.Topology.CechOne.homologyLinearEquiv` of $`P` and $`U`: cocycles modulo
+  coboundaries are isomorphic to that cohomology.
+* {forward}`TauCeti.Topology.CechOne.cochainsMap₀`, {forward}`TauCeti.Topology.CechOne.cochainsMap₁`
+  and {forward}`TauCeti.Topology.CechOne.cocyclesMap₁` along $`\varphi`: the maps of cochains and
+  cocycles induced by a refinement $`\varphi`.
+* {forward}`TauCeti.Topology.CechOne.cochainsMap₀OfHom`,
+  {forward}`TauCeti.Topology.CechOne.cochainsMap₁OfHom` and
+  {forward}`TauCeti.Topology.CechOne.cocyclesMap₁OfHom` at $`U` along $`\alpha`: the maps induced
+  by a morphism of presheaves $`\alpha`.
 
 ## Main results
 
-* `TauCeti.Topology.CechOne.apply_self_eq_zero` and `TauCeti.Topology.CechOne.apply_swap`: a
-  cocycle vanishes on the diagonal and is alternating.
-* `TauCeti.Topology.CechOne.toHomology_eq_homologyπ`: the class of a cocycle `c` is the class of
-  any Čech one-cycle whose coordinates are the restrictions of `c`.
-* `TauCeti.Topology.CechOne.toHomology_surjective`, `TauCeti.Topology.CechOne.ker_toHomology` and
-  `TauCeti.Topology.CechOne.toHomology_eq_iff`: every class is represented by a cocycle, and two
-  cocycles have the same class exactly when they differ by a coboundary.
-* `TauCeti.Topology.CechOne.cocyclesMap₁_id`, `TauCeti.Topology.CechOne.cocyclesMap₁_comp`,
-  `TauCeti.Topology.CechOne.cocyclesMap₁OfHom_id` and
-  `TauCeti.Topology.CechOne.cocyclesMap₁OfHom_comp`: the maps of cocycles are functorial; they
-  send coboundaries to coboundaries (`TauCeti.Topology.CechOne.cocyclesMap₁_coboundary`) and
-  commute with each other (`TauCeti.Topology.CechOne.cocyclesMap₁OfHom_comp_cocyclesMap₁`).
-* `TauCeti.Topology.CechOne.exists_d₀₁_eq_of_d₀₁_eq_cochainsMap₁`: for a sheaf, a cocycle whose
-  restriction along a refinement by an open cover is a coboundary is already a coboundary; that is,
-  refinement is injective in degree one (Forster, Lemma 12.4).
-* `TauCeti.Topology.CechOne.toHomology_cocyclesMap₁`: compatibility with the map
-  `HomologicalComplex.homologyMap (TauCeti.CategoryTheory.cechComplexMap P φ) 1` on Čech
-  cohomology induced by a refinement `φ`.
-* `TauCeti.Topology.CechOne.toHomology_cocyclesMap₁OfHom`: compatibility with the map induced by a
-  morphism of presheaves.
-* `TauCeti.Topology.CechOne.subsingleton_homology_one_iff`: the degree one cohomology vanishes if
-  and only if every cocycle is a coboundary.
-* `TauCeti.Topology.CechOne.subsingleton_homology_one_fin_two_iff`: for a family of two opens, the
-  degree one cohomology vanishes if and only if every section over `U 0 ∩ U 1` is a difference of
-  restrictions; this is the elementwise description of
-  `TauCeti.CategoryTheory.quasiIso_cechAugmentation_fin_two_iff_isSheafFor_and_surjective` in
-  degree one.
-* `TauCeti.Topology.CechOne.subsingleton_homology_one_of_le` and
-  `TauCeti.Topology.CechOne.subsingleton_homology_one_const`: if one member contains all the
-  others, or if the family is constant, the degree one cohomology vanishes.
+* {forward}`TauCeti.Topology.CechOne.apply_self_eq_zero` and
+  {forward}`TauCeti.Topology.CechOne.apply_swap`: a cocycle vanishes on the diagonal and is
+  alternating.
+* {forward}`TauCeti.Topology.CechOne.toHomology_eq_homologyπ`: the class of a cocycle $`c` is the
+  class of any Čech one-cycle whose coordinates are the restrictions of $`c`.
+* {forward}`TauCeti.Topology.CechOne.toHomology_surjective`,
+  {forward}`TauCeti.Topology.CechOne.ker_toHomology` and
+  {forward}`TauCeti.Topology.CechOne.toHomology_eq_iff`: every class is represented by a cocycle,
+  and two cocycles have the same class exactly when they differ by a coboundary.
+* {forward}`TauCeti.Topology.CechOne.cocyclesMap₁_id`,
+  {forward}`TauCeti.Topology.CechOne.cocyclesMap₁_comp`,
+  {forward}`TauCeti.Topology.CechOne.cocyclesMap₁OfHom_id` and
+  {forward}`TauCeti.Topology.CechOne.cocyclesMap₁OfHom_comp`: the maps of cocycles are functorial;
+  they send coboundaries to coboundaries
+  ({forward}`TauCeti.Topology.CechOne.cocyclesMap₁_coboundary`) and commute with each other
+  ({forward}`TauCeti.Topology.CechOne.cocyclesMap₁OfHom_comp_cocyclesMap₁`).
+* {forward}`TauCeti.Topology.CechOne.exists_d₀₁_eq_of_d₀₁_eq_cochainsMap₁`: for a sheaf, a cocycle
+  whose restriction along a refinement by an open cover is a coboundary is already a coboundary;
+  that is, refinement is injective in degree one (Forster, Lemma 12.4).
+* {forward}`TauCeti.Topology.CechOne.toHomology_cocyclesMap₁`: compatibility with the map on Čech
+  cohomology induced by a refinement $`\varphi`, the map {name}`HomologicalComplex.homologyMap`
+  in degree $`1` of {name}`TauCeti.CategoryTheory.cechComplexMap` at $`P` and $`\varphi`.
+* {forward}`TauCeti.Topology.CechOne.toHomology_cocyclesMap₁OfHom`: compatibility with the map
+  induced by a morphism of presheaves.
+* {forward}`TauCeti.Topology.CechOne.subsingleton_homology_one_iff`: the degree one cohomology
+  vanishes if and only if every cocycle is a coboundary.
+* {forward}`TauCeti.Topology.CechOne.subsingleton_homology_one_fin_two_iff`: for a family of two
+  opens, the degree one cohomology vanishes if and only if every section over $`U 0 \cap U 1` is a
+  difference of restrictions; this is the elementwise description of
+  {name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.AddCommGrp")}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_fin_two_iff_isSheafFor_and_surjective`
+  in degree one.
+* {forward}`TauCeti.Topology.CechOne.subsingleton_homology_one_of_le` and
+  {forward}`TauCeti.Topology.CechOne.subsingleton_homology_one_const`: if one member contains all
+  the others, or if the family is constant, the degree one cohomology vanishes.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §12, including Lemma 12.4 for the injectivity of refinement in degree one.
 -/
 
@@ -108,7 +121,7 @@ variable (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{v} R) {ι : Type w} (U : ι → Ope
 
 /-! ### Cochains, cocycles and coboundaries -/
 
-/-- The Čech differential on zero-cochains: `(d₀₁ b) i j = b j - b i` on `U i ∩ U j`. -/
+/-- The Čech differential on zero-cochains: $`(d_{01} b) i j = b j - b i` on $`U i \cap U j`. -/
 def d₀₁ : (∀ i, P.obj (op (U i))) →ₗ[R] ∀ i j, P.obj (op (U i ⊓ U j)) :=
   LinearMap.pi fun i ↦ LinearMap.pi fun j ↦
     (P.map (homOfLE inf_le_right).op).hom ∘ₗ LinearMap.proj j -
@@ -119,8 +132,8 @@ theorem d₀₁_apply (b : ∀ i, P.obj (op (U i))) (i j : ι) :
     d₀₁ P U b i j = P.map (homOfLE inf_le_right).op (b j) - P.map (homOfLE inf_le_left).op (b i) :=
   (rfl)
 
-/-- The Čech differential on one-cochains: `(d₁₂ c) i j k = c j k - c i k + c i j` on
-`U i ∩ U j ∩ U k`. -/
+/-- The Čech differential on one-cochains: $`(d_{12} c) i j k = c j k - c i k + c i j` on
+$`U i \cap U j \cap U k`. -/
 def d₁₂ : (∀ i j, P.obj (op (U i ⊓ U j))) →ₗ[R] ∀ i j k, P.obj (op (U i ⊓ U j ⊓ U k)) :=
   LinearMap.pi fun i ↦ LinearMap.pi fun j ↦ LinearMap.pi fun k ↦
     (P.map (homOfLE (le_inf (inf_le_left.trans inf_le_right) inf_le_right)).op).hom ∘ₗ
@@ -150,7 +163,7 @@ intersection. -/
 def cocycles₁ : Submodule R (∀ i j, P.obj (op (U i ⊓ U j))) :=
   LinearMap.ker (d₁₂ P U)
 
-/-- The one-cocycles are the kernel of the differential `d₁₂`. -/
+/-- The one-cocycles are the kernel of the differential {name}`d₁₂`. -/
 theorem cocycles₁_def : cocycles₁ P U = LinearMap.ker (d₁₂ P U) :=
   (rfl)
 
@@ -161,7 +174,7 @@ theorem mem_cocycles₁_iff {c : ∀ i j, P.obj (op (U i ⊓ U j))} :
         P.map (homOfLE inf_le_left).op (c i j) = 0 := by
   simp only [cocycles₁_def, LinearMap.mem_ker, funext_iff, d₁₂_apply, Pi.zero_apply]
 
-/-- The differential `d₁₂` vanishes on a cocycle. -/
+/-- The differential {name}`d₁₂` vanishes on a cocycle. -/
 @[simp]
 theorem d₁₂_coe (c : cocycles₁ P U) : d₁₂ P U c = 0 :=
   LinearMap.mem_ker.1 c.property
@@ -172,8 +185,8 @@ theorem d₀₁_mem_cocycles₁ (b : ∀ i, P.obj (op (U i))) : d₀₁ P U b �
   LinearMap.mem_ker.2 (d₁₂_d₀₁ P U b)
 
 variable {P U} in
-/-- The cocycle identity for `(i, j, k)`, restricted to any open contained in
-`U i ∩ U j ∩ U k`. -/
+/-- The cocycle identity for $`(i, j, k)`, restricted to any open contained in
+$`U i \cap U j \cap U k`. -/
 theorem map_sub_map_add_map_eq_zero {c : ∀ i j, P.obj (op (U i ⊓ U j))} (hc : c ∈ cocycles₁ P U)
     {i j k : ι} {W : Opens X} (hW : W ≤ U i ⊓ U j ⊓ U k) :
     P.map (homOfLE (hW.trans (le_inf (inf_le_left.trans inf_le_right) inf_le_right))).op (c j k) -
@@ -212,16 +225,16 @@ theorem coboundary_apply_coe (b : ∀ i, P.obj (op (U i))) :
 
 /-! ### Maps of cochains
 
-A refinement `φ` of `U` by `V` and a morphism of presheaves `α` act on cochains. These maps
-commute with the differentials and with each other, and are functorial. -/
+A refinement $`\varphi` of $`U` by $`V` and a morphism of presheaves $`\alpha` act on cochains.
+These maps commute with the differentials and with each other, and are functorial. -/
 
 section Refinement
 
 variable {P U} {κ : Type w} {V : κ → Opens X}
   (φ : FormalCoproduct.mk _ V ⟶ FormalCoproduct.mk _ U)
 
-/-- Restriction of zero-cochains along a refinement `φ`: the component at `k` is the restriction of
-the component at `φ.f k`. -/
+/-- Restriction of zero-cochains along a refinement {lean}`φ`: the component at $`k` is the
+restriction of the component at the image of $`k` under {lean}`φ.f`. -/
 def cochainsMap₀ : (∀ i, P.obj (op (U i))) →ₗ[R] ∀ k, P.obj (op (V k)) :=
   LinearMap.pi fun k ↦ (P.map (φ.φ k).op).hom ∘ₗ LinearMap.proj (φ.f k)
 
@@ -230,8 +243,8 @@ theorem cochainsMap₀_apply (b : ∀ i, P.obj (op (U i))) (k : κ) :
     cochainsMap₀ φ b k = P.map (φ.φ k).op (b (φ.f k)) :=
   (rfl)
 
-/-- Restriction of one-cochains along a refinement `φ`: the component at `(k, l)` is the
-restriction of the component at `(φ.f k, φ.f l)`. -/
+/-- Restriction of one-cochains along a refinement {lean}`φ`: the component at $`(k, l)` is the
+restriction of the component at the pair of images of $`k` and $`l` under {lean}`φ.f`. -/
 def cochainsMap₁ : (∀ i j, P.obj (op (U i ⊓ U j))) →ₗ[R] ∀ k l, P.obj (op (V k ⊓ V l)) :=
   LinearMap.pi fun k ↦ LinearMap.pi fun l ↦
     (P.map (homOfLE (inf_le_inf (leOfHom (φ.φ k)) (leOfHom (φ.φ l)))).op).hom ∘ₗ
@@ -243,7 +256,7 @@ theorem cochainsMap₁_apply (c : ∀ i j, P.obj (op (U i ⊓ U j))) (k l : κ) 
       P.map (homOfLE (inf_le_inf (leOfHom (φ.φ k)) (leOfHom (φ.φ l)))).op (c (φ.f k) (φ.f l)) :=
   (rfl)
 
-/-- Restriction along a refinement commutes with the differential `d₀₁`. -/
+/-- Restriction along a refinement commutes with the differential {name}`d₀₁`. -/
 @[simp]
 theorem cochainsMap₁_d₀₁ (b : ∀ i, P.obj (op (U i))) :
     cochainsMap₁ φ (d₀₁ P U b) = d₀₁ P V (cochainsMap₀ φ b) := by
@@ -260,7 +273,7 @@ theorem cochainsMap₁_mem_cocycles₁ {c : ∀ i j, P.obj (op (U i ⊓ U j))} (
   simp only [cochainsMap₁_apply]
   convert h using 3 <;> exact Functor.map_map_apply P _ _ _ _
 
-/-- The map of cocycles induced by a refinement `φ`. -/
+/-- The map of cocycles induced by a refinement {lean}`φ`. -/
 def cocyclesMap₁ : cocycles₁ P U →ₗ[R] cocycles₁ P V :=
   (cochainsMap₁ φ).restrict fun _ hc ↦ cochainsMap₁_mem_cocycles₁ φ hc
 
@@ -324,9 +337,10 @@ section Sheaf
 /-! For a sheaf, the gluing of local sections shows that restriction of cocycles along a
 refinement by an open cover detects coboundaries (Forster, §12, Lemma 12.4). -/
 
-/-- **Refinement is injective in degree one.** Let `F` be a sheaf of modules on `X`, `c` a cocycle
-of `F` for a family of opens `U`, and `φ` a refinement of `U` by an open cover `V` of `X`. If the
-restriction of `c` along `φ` is a coboundary, then `c` is already a coboundary for `U`. -/
+/-- *Refinement is injective in degree one.* Let {lean}`F` be a sheaf of modules on {lean}`X`,
+{lean}`c` a cocycle of {lean}`F` for a family of opens {lean}`U`, and {lean}`φ` a refinement of
+{lean}`U` by an open cover {lean}`V` of {lean}`X`. If the restriction of {lean}`c` along {lean}`φ`
+is a coboundary, then {lean}`c` is already a coboundary for {lean}`U`. -/
 theorem exists_d₀₁_eq_of_d₀₁_eq_cochainsMap₁ (F : TopCat.Sheaf (ModuleCat.{max u v} R) X)
     {ι κ : Type w} {U : ι → Opens X} {V : κ → Opens X} (hV : IsOpenCover V)
     (φ : FormalCoproduct.mk κ V ⟶ FormalCoproduct.mk ι U) {c : ∀ i j, F.obj.obj (op (U i ⊓ U j))}
@@ -395,7 +409,7 @@ theorem cochainsMap₁OfHom_apply (c : ∀ i j, P.obj (op (U i ⊓ U j))) (i j :
     cochainsMap₁OfHom U α c i j = α.app (op (U i ⊓ U j)) (c i j) :=
   (rfl)
 
-/-- A morphism of presheaves commutes with the differential `d₀₁`. -/
+/-- A morphism of presheaves commutes with the differential {name}`d₀₁`. -/
 @[simp]
 theorem cochainsMap₁OfHom_d₀₁ (b : ∀ i, P.obj (op (U i))) :
     cochainsMap₁OfHom U α (d₀₁ P U b) = d₀₁ Q U (cochainsMap₀OfHom U α b) := by
@@ -495,22 +509,27 @@ end Cochains
 
 /-! ### Comparison with Mathlib's Čech complex
 
-From here on the modules live in a universe `max w v` containing the index type, so that the
-categorical products of the Čech complex exist. The degree `n` term of
-`(cechComplexFunctor U).obj P` is a categorical product of `R`-modules, whose elements are
-determined by their coordinates (`coord`). Its factors are the values of `P` on categorical
-products of members, which in `Opens X` are the intersections. The maps `toCochains₀`,
-`toCochains₁` and `toCochains₂` read off the restrictions of the coordinates indexed by `![i]`,
-`![i, j]` and `![i, j, k]`; in degrees zero and one, `ofCochains₀` and `ofCochains₁` go back. -/
+From here on the modules live in a universe $`\max(w, v)` containing the index type, so that the
+categorical products of the Čech complex exist. The degree $`n` term of
+$`\operatorname{cechComplexFunctor}(U)(P)` is a categorical product of $`R`-modules, whose elements
+are determined by their coordinates ({forward (full := TauCeti.Topology.CechOne.coord)}`coord`). Its
+factors are the values of $`P` on categorical products of members, which in {lean}`Opens X` are the
+intersections. The maps {forward (full := TauCeti.Topology.CechOne.toCochains₀)}`toCochains₀`,
+{forward (full := TauCeti.Topology.CechOne.toCochains₁)}`toCochains₁` and
+{forward (full := TauCeti.Topology.CechOne.toCochains₂)}`toCochains₂` read off the restrictions of
+the coordinates indexed by {forward_lean}`![i]`, {forward_lean}`![i, j]` and
+{forward_lean}`![i, j, k]`; in degrees zero and one,
+{forward (full := TauCeti.Topology.CechOne.ofCochains₀)}`ofCochains₀` and
+{forward (full := TauCeti.Topology.CechOne.ofCochains₁)}`ofCochains₁` go back. -/
 
 section Comparison
 
 variable (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{max w v} R) {ι : Type w} (U : ι → Opens X)
 
-/-- Mathlib's Čech complex of `P` for `U`. -/
+/-- Mathlib's Čech complex of {lean}`P` for {lean}`U`. -/
 private abbrev K : CochainComplex (ModuleCat.{max w v} R) ℕ := (cechComplexFunctor U).obj P
 
-/-- The coordinate of a Čech cochain indexed by `a`. -/
+/-- The coordinate of a Čech cochain indexed by {lean}`a`. -/
 private def coord {n : ℕ} (a : Fin (n + 1) → ι) :
     (K P U).X n →ₗ[R] P.obj (op (∏ᶜ fun j ↦ U (a j))) :=
   (Pi.π (fun a : Fin (n + 1) → ι ↦ P.obj (op (∏ᶜ fun j ↦ U (a j)))) a).hom
@@ -525,7 +544,8 @@ private lemma coord_mk {n : ℕ} (f : ∀ a : Fin (n + 1) → ι, P.obj (op (∏
   congr($(ModuleCat.piIsoPi_inv_kernel_ι
     (fun a : Fin (n + 1) → ι ↦ P.obj (op (∏ᶜ fun j ↦ U (a j)))) a).hom f)
 
-/-- The coordinate of a Čech cochain is its product coordinate through `cechXIso`. -/
+/-- The coordinate of a Čech cochain is its product coordinate through
+{name (full := TauCeti.CategoryTheory.cechXIso)}`cechXIso`. -/
 private lemma coord_eq_π_cechXIso_hom {n : ℕ} (a : Fin (n + 1) → ι) (x : (K P U).X n) :
     coord P U a x = Pi.π (fun a : Fin (n + 1) → ι ↦ P.obj (op (∏ᶜ fun j ↦ U (a j)))) a
       ((CategoryTheory.cechXIso U P n).hom x) := by
@@ -606,8 +626,8 @@ private lemma coord_ofCochains₁ (c : ∀ i j, P.obj (op (U i ⊓ U j))) (a : F
       P.map (homOfLE (le_inf (le_π U a 0) (le_π U a 1))).op (c (a 0) (a 1)) :=
   coord_mk P U _ a
 
-/-- A restriction of a restriction of the coordinate indexed by `b` back to the product indexed by
-an equal tuple is that coordinate. -/
+/-- A restriction of a restriction of the coordinate indexed by {lean}`b` back to the product
+indexed by an equal tuple is that coordinate. -/
 private lemma map_map_coord_eq_self {n : ℕ} {a b : Fin (n + 1) → ι} (h : b = a) {W : Opens X}
     (f : (∏ᶜ fun j ↦ U (a j)) ⟶ W) (g : W ⟶ ∏ᶜ fun j ↦ U (b j)) (x : (K P U).X n) :
     P.map f.op (P.map g.op (coord P U b x)) = coord P U a x := by
@@ -709,9 +729,9 @@ def toHomology : cocycles₁ P U →ₗ[R] ((cechComplexFunctor U).obj P).homolo
   (K P U).moduleCatHomologyClass (CochainComplex.next ℕ 1)
     (ofCochains₁ P U ∘ₗ (cocycles₁ P U).subtype) fun c ↦ d_ofCochains₁ P U c.property
 
-/-- **The class of a cocycle as a Čech homology class.** The class of a cocycle `c` is the class of
-any Čech one-cycle `z` whose coordinate indexed by `a : Fin 2 → ι` is the restriction of
-`c (a 0) (a 1)` to the product of `U (a 0)` and `U (a 1)`. -/
+/-- *The class of a cocycle as a Čech homology class.* The class of a cocycle {lean}`c` is the class
+of any Čech one-cycle {lean}`z` whose coordinate indexed by $`a : \operatorname{Fin}(2) \to \iota`
+is the restriction of $`c(a(0), a(1))` to the product of $`U(a(0))` and $`U(a(1))`. -/
 theorem toHomology_eq_homologyπ (c : cocycles₁ P U) (z : ((cechComplexFunctor U).obj P).cycles 1)
     (hz : ∀ a : Fin 2 → ι,
       Pi.π (fun a : Fin 2 → ι ↦ P.obj (op (∏ᶜ fun j ↦ U (a j)))) a
@@ -725,10 +745,10 @@ theorem toHomology_eq_homologyπ (c : cocycles₁ P U) (z : ((cechComplexFunctor
   rw [HomologicalComplex.iCycles_moduleCatCyclesMk]
   exact ext_coord P U fun a ↦ (coord_ofCochains₁ P U c a).trans (hz a).symm
 
-/-- **A cocycle as a Čech cycle.** Every cocycle `c` is a Čech one-cycle `z` whose coordinate
-indexed by `a : Fin 2 → ι` is the restriction of `c (a 0) (a 1)` to the product of `U (a 0)` and
-`U (a 1)`; by `TauCeti.Topology.CechOne.toHomology_eq_homologyπ`, the class of `z` is the class of
-`c`. -/
+/-- *A cocycle as a Čech cycle.* Every cocycle {lean}`c` is a Čech one-cycle $`z` whose coordinate
+indexed by $`a : \operatorname{Fin}(2) \to \iota` is the restriction of $`c(a(0), a(1))` to the
+product of $`U(a(0))` and $`U(a(1))`; by {name}`TauCeti.Topology.CechOne.toHomology_eq_homologyπ`,
+the class of $`z` is the class of {lean}`c`. -/
 theorem exists_π_iCycles_eq (c : cocycles₁ P U) :
     ∃ z : ((cechComplexFunctor U).obj P).cycles 1, ∀ a : Fin 2 → ι,
       Pi.π (fun a : Fin 2 → ι ↦ P.obj (op (∏ᶜ fun j ↦ U (a j)))) a
@@ -779,7 +799,7 @@ theorem toHomology_coboundary (b : ∀ i, P.obj (op (U i))) :
     toHomology P U (coboundary P U b) = 0 :=
   (toHomology_eq_zero_iff P U _).2 ⟨b, rfl⟩
 
-/-- **Degree one Čech cohomology as cocycles modulo coboundaries.** -/
+/-- *Degree one Čech cohomology as cocycles modulo coboundaries.* -/
 def homologyLinearEquiv :
     (cocycles₁ P U ⧸ LinearMap.range (coboundary P U)) ≃ₗ[R]
       ((cechComplexFunctor U).obj P).homology 1 :=
@@ -802,8 +822,8 @@ section ChainMap
 
 variable {P U} {Q : (Opens X)ᵒᵖ ⥤ ModuleCat.{max w v} R} {κ : Type w} {V : κ → Opens X}
 
-/-- The class of the image of a cocycle under a map `g` of cocycles is the image of its class under
-a chain map `f` of Čech complexes that acts on one-cochains through `g`. -/
+/-- The class of the image of a cocycle under a map {lean}`g` of cocycles is the image of its class
+under a chain map {lean}`f` of Čech complexes that acts on one-cochains through {lean}`g`. -/
 private lemma homologyMap_toHomology (f : K P U ⟶ K Q V)
     (g : (∀ i j, P.obj (op (U i ⊓ U j))) →ₗ[R] ∀ k l, Q.obj (op (V k ⊓ V l)))
     (hg : ∀ x, toCochains₁ Q V (f.f 1 x) = g (toCochains₁ P U x))
@@ -835,8 +855,8 @@ private lemma toCochains₁_cechComplexMap (x : (K P U).X 1) :
   funext t
   fin_cases t <;> rfl
 
-/-- The class of the restriction of a cocycle along a refinement `φ` is the image of its class
-under the map on Čech cohomology induced by `φ`. -/
+/-- The class of the restriction of a cocycle along a refinement {lean}`φ` is the image of its class
+under the map on Čech cohomology induced by {lean}`φ`. -/
 @[simp]
 theorem toHomology_cocyclesMap₁ (c : cocycles₁ P U) :
     toHomology P V (cocyclesMap₁ φ c) =
@@ -859,8 +879,8 @@ private lemma toCochains₁_cechComplexFunctor_map (x : (K P U).X 1) :
   -- `h` computes the coordinate of the image, which is what `coord` unfolds to.
   exact (congrArg _ h).trans (NatTrans.naturality_apply α _ _).symm
 
-/-- The class of the image of a cocycle under a morphism of presheaves `α` is the image of its
-class under the map on Čech cohomology induced by `α`. -/
+/-- The class of the image of a cocycle under a morphism of presheaves {lean}`α` is the image of its
+class under the map on Čech cohomology induced by {lean}`α`. -/
 @[simp]
 theorem toHomology_cocyclesMap₁OfHom (c : cocycles₁ P U) :
     toHomology Q U (cocyclesMap₁OfHom U α c) =
@@ -898,7 +918,7 @@ theorem subsingleton_homology_one_of_le (i₀ : ι) (h : ∀ i, U i ≤ U i₀) 
   rw [← sub_eq_zero, ← neg_eq_zero, ← hc']
   abel
 
-/-- **Check.** A constant family has vanishing degree one Čech cohomology. -/
+/-- *Check.* A constant family has vanishing degree one Čech cohomology. -/
 theorem subsingleton_homology_one_const (W : Opens X) :
     Subsingleton (((cechComplexFunctor fun _ : ι ↦ W).obj P).homology 1) := by
   cases isEmpty_or_nonempty ι with
@@ -909,10 +929,11 @@ theorem subsingleton_homology_one_const (W : Opens X) :
 
 end Comparison
 
-/-- **Check.** For a family of two opens `U 0` and `U 1`, the degree one Čech cohomology vanishes
-if and only if every section over `U 0 ∩ U 1` is the difference of the restrictions of a section
-over `U 0` and a section over `U 1`. This is the degree one part of
-`TauCeti.CategoryTheory.quasiIso_cechAugmentation_fin_two_iff_isSheafFor_and_surjective`. -/
+/-- *Check.* For a family of two opens {lean}`U 0` and {lean}`U 1`, the degree one Čech cohomology
+vanishes if and only if every section over $`U 0 \cap U 1` is the difference of the restrictions of
+a section over {lean}`U 0` and a section over {lean}`U 1`. This is the degree one part of
+{name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.AddCommGrp")}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_fin_two_iff_isSheafFor_and_surjective`.
+-/
 theorem subsingleton_homology_one_fin_two_iff (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{v} R)
     (U : Fin 2 → Opens X) :
     Subsingleton (((cechComplexFunctor U).obj P).homology 1) ↔

@@ -11,36 +11,43 @@ public import TauCeti.Topology.VectorBundle.TensorProduct.Operations
 public import TauCeti.LinearAlgebra.Determinant.DirectSum
 public import TauCeti.Topology.VectorBundle.Trivialization
 public import TauCeti.Topology.Algebra.Module.Equiv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a product of vector bundles
 
-For finite-rank vector bundles, the Whitney comparison identifies `det E ⊗ det E'` with
-`det (E ⊕ E')`; its inverse gives the determinant-product identification used in first-Chern-class
-additivity. Exterior factors follow the order of the two bundles, and all ranks, including zero,
-are allowed.
+For finite-rank vector bundles, the Whitney comparison identifies $`\det E \otimes \det E'` with
+$`\det (E \oplus E')`; its inverse gives the determinant-product identification used in
+first-Chern-class additivity. Exterior factors follow the order of the two bundles, and all ranks,
+including zero, are allowed.
 
 ## Main declarations
 
-* `TauCeti.DetBundle.prodEquiv` and `TauCeti.DetBundle.prodHomeomorph` give the fibrewise
-  continuous linear equivalence and total-space homeomorphism.
-* `TauCeti.DetBundle.fiberDetLineEquiv_prodEquiv` reads the Whitney comparison as
-  `TauCeti.detLineProdEquiv` on the intrinsic top exterior powers of the fibres.
-* `TauCeti.DetBundle.congrModelEquiv_prodEquiv` gives naturality for fibrewise families of
+* {forward}`TauCeti.DetBundle.prodEquiv` and {forward}`TauCeti.DetBundle.prodHomeomorph` give the
+  fibrewise continuous linear equivalence and total-space homeomorphism.
+* {forward}`TauCeti.DetBundle.fiberDetLineEquiv_prodEquiv` reads the Whitney comparison as
+  {name}`TauCeti.detLineProdEquiv` on the intrinsic top exterior powers of the fibres.
+* {forward}`TauCeti.DetBundle.congrModelEquiv_prodEquiv` gives naturality for fibrewise families of
   continuous linear equivalences between arbitrary model presentations.
-* `TauCeti.DetBundle.prodCommEquiv_prodEquiv` and `TauCeti.DetBundle.prodAssocEquiv_prodEquiv`
-  give the rank-dependent swap sign and the sign-free associativity law.
-* `TauCeti.DetBundle.prodPullbackEquiv` is the canonical determinant pullback of the product
-  bundle, read on the product of the pulled-back bundles, and
-  `TauCeti.DetBundle.prodPullbackEquiv_prodEquiv` is the native pullback square.
-* `TauCeti.DetBundle.chartCoord_prodPullbackEquiv` and
-  `TauCeti.DetBundle.coe_prodPullbackEquiv` characterize its arbitrary-chart and intrinsic action.
-* `TauCeti.DetBundle.trivialProdEquiv` and `TauCeti.DetBundle.trivialProdHomeomorph`: a trivial
-  summand does not change the determinant line, `det E ≃ det ((B × V) ⊕ E)`, by
-  `a ↦ ω ⊗ a ↦ ω ∧ a` for the constant section `ω` of `det (B × V) = B × K` with value `1`.
-* `TauCeti.DetBundle.coe_prodEquiv_tmul_of_finrank_left_eq_zero` and
-  `TauCeti.DetBundle.coe_prodEquiv_tmul_of_finrank_right_eq_zero` give the empty-product unit
-  formulas, using `TauCeti.DetBundle.zeroEquiv` from the determinant module.
+* {forward}`TauCeti.DetBundle.prodCommEquiv_prodEquiv` and
+  {forward}`TauCeti.DetBundle.prodAssocEquiv_prodEquiv` give the rank-dependent swap sign and the
+  sign-free associativity law.
+* {forward}`TauCeti.DetBundle.prodPullbackEquiv` is the canonical determinant pullback of the
+  product bundle, read on the product of the pulled-back bundles, and
+  {forward}`TauCeti.DetBundle.prodPullbackEquiv_prodEquiv` is the native pullback square.
+* {forward}`TauCeti.DetBundle.chartCoord_prodPullbackEquiv` and
+  {forward}`TauCeti.DetBundle.coe_prodPullbackEquiv` characterize its arbitrary-chart and intrinsic
+  action.
+* {forward}`TauCeti.DetBundle.trivialProdEquiv` and
+  {forward}`TauCeti.DetBundle.trivialProdHomeomorph`: a trivial summand does not change the
+  determinant line, $`\det E \simeq \det ((B \times V) \oplus E)`, by
+  $`a \mapsto \omega \otimes a \mapsto \omega \land a` for the constant section $`\omega` of
+  $`\det (B \times V) = B \times K` with value $`1`.
+* {forward}`TauCeti.DetBundle.coe_prodEquiv_tmul_of_finrank_left_eq_zero` and
+  {forward}`TauCeti.DetBundle.coe_prodEquiv_tmul_of_finrank_right_eq_zero` give the empty-product
+  unit formulas, using {name}`TauCeti.DetBundle.zeroEquiv` from the determinant module.
 -/
 
 public section
@@ -118,7 +125,7 @@ def prodEquiv (x : B) : DetBundle K F₁ E₁ x ⊗[K] DetBundle K F₂ E₂ x �
     (prodLinearEquiv (K := K) (F₁ := F₁) (E₁ := E₁) (F₂ := F₂) (E₂ := E₂) x)
 
 /-- Read in the intrinsic top exterior powers of the fibres, the Whitney comparison is the
-determinant-line product `TauCeti.detLineProdEquiv` on every element of the tensor fibre. -/
+determinant-line product {name}`TauCeti.detLineProdEquiv` on every element of the tensor fibre. -/
 theorem fiberDetLineEquiv_prodEquiv (x : B)
     [FiniteDimensional K (E₁ x)] [FiniteDimensional K (E₂ x)]
     (t : DetBundle K F₁ E₁ x ⊗[K] DetBundle K F₂ E₂ x) :
@@ -240,7 +247,7 @@ theorem continuous_prodEquiv :
 
 variable (K F₁ E₁ F₂ E₂) in
 /-- The Whitney homeomorphism from the native tensor total space, modelled on
-`ProjectiveTensor K K K`, to the determinant total space modelled on `K`. -/
+{lean}`ProjectiveTensor K K K`, to the determinant total space modelled on {lean}`K`. -/
 def prodHomeomorph :
     TotalSpace (ProjectiveTensor K K K)
       (fun y ↦ DetBundle K F₁ E₁ y ⊗[K] DetBundle K F₂ E₂ y) ≃ₜ
@@ -357,7 +364,7 @@ section Symmetry
 
 variable (K F₁ E₁ F₂ E₂) in
 /-- The determinant action of exchanging the two bundle factors. It uses the actual fibre
-permutation, including the change from model `F₁ × F₂` to model `F₂ × F₁`. -/
+permutation, including the change from model $`F_1 \times F_2` to model $`F_2 \times F_1`. -/
 def prodCommEquiv (x : B) : DetBundle K (F₁ × F₂) (E₁ ×ᵇ E₂) x ≃L[K]
     DetBundle K (F₂ × F₁) (E₂ ×ᵇ E₁) x :=
   congrModelEquiv (F₁ := F₁ × F₂) (F' := F₂ × F₁)
@@ -380,8 +387,9 @@ variable [∀ x, TopologicalSpace (DetBundle K F₂ E₂ x ⊗[K] DetBundle K F�
   [∀ x, IsModuleTopology K (DetBundle K F₂ E₂ x ⊗[K] DetBundle K F₁ E₁ x)]
 
 omit [CompleteSpace K] in
-/-- Exchanging the bundle factors multiplies the native Whitney comparison by exactly the
-Koszul sign `(-1)^(rank F₁ * rank F₂)`, including when either rank is zero. -/
+/-- Exchanging the bundle factors multiplies the native Whitney comparison by exactly the Koszul
+sign $`(-1)^{\operatorname{rank} F_1 \cdot \operatorname{rank} F_2}`, including when either rank is
+zero. -/
 theorem prodCommEquiv_prodEquiv (x : B)
     (t : DetBundle K F₁ E₁ x ⊗[K] DetBundle K F₂ E₂ x) :
     prodCommEquiv K F₁ E₁ F₂ E₂ x (prodEquiv K F₁ E₁ F₂ E₂ x t) =
@@ -524,7 +532,7 @@ theorem chartCoord_pullback_prodEquiv_tmul
 
 
 variable (K F₁ E₁ F₂ E₂) in
-/-- The canonical comparison from the original determinant tensor fibre at `f y` to the
+/-- The canonical comparison from the original determinant tensor fibre at {lean}`f y` to the
 native tensor of the two determinant pullbacks. -/
 def prodPullbackTensorEquiv (y : B') :
     DetBundle K F₁ E₁ (f y) ⊗[K] DetBundle K F₂ E₂ (f y) ≃L[K]
@@ -557,11 +565,11 @@ theorem prodPullbackTensorEquiv_tmul (y : B')
   apply bundleTensorCongr_tmul
 
 variable (K F₁ E₁ F₂ E₂) in
-/-- The canonical determinant pullback `TauCeti.DetBundle.pullbackEquiv` of the product bundle
-`E₁ ×ᵇ E₂`, with target the determinant fibre of the product `(f *ᵖ E₁) ×ᵇ (f *ᵖ E₂)` of the
-pulled-back bundles. Both target fibres are `⋀ (E₁ (f y) × E₂ (f y))`, but their module
-structures are the pullback of the product structure and the product of the pullback structures,
-which agree only after unfolding `Bundle.Pullback`. -/
+/-- The canonical determinant pullback {name}`TauCeti.DetBundle.pullbackEquiv` of the product bundle
+{lean}`E₁ ×ᵇ E₂`, with target the determinant fibre of the product {lean}`(f *ᵖ E₁) ×ᵇ (f *ᵖ E₂)` of
+the pulled-back bundles. Both target fibres are $`\bigwedge (E_1(f(y)) \times E_2(f(y)))`, but their
+module structures are the pullback of the product structure and the product of the pullback
+structures, which agree only after unfolding {name}`Bundle.Pullback`. -/
 def prodPullbackEquiv (y : B') :
     DetBundle K (F₁ × F₂) (E₁ ×ᵇ E₂) (f y) ≃L[K]
       DetBundle K (F₁ × F₂) (((f : B' → B) *ᵖ E₁) ×ᵇ ((f : B' → B) *ᵖ E₂)) y :=
@@ -685,9 +693,10 @@ variable (V : Type v₁) [NormedAddCommGroup V] [NormedSpace K V] [FiniteDimensi
 
 omit [CompleteSpace K] in
 variable (K B F₂ E₂) in
-/-- **A trivial summand does not change the determinant line**, fibrewise: `det E ≃ det (V ⊕ E)`
-over `x` sends `a` to the Whitney product `ω ⊗ a` of `a` with the vector `ω` of the determinant
-line of `B × V` of coordinate `1` (`TauCeti.DetBundle.trivialEquiv`). -/
+/-- *A trivial summand does not change the determinant line*, fibrewise:
+$`\det E \simeq \det (V \oplus E)` over {lean}`x` sends $`a` to the Whitney product
+$`\omega \otimes a` of $`a` with the vector $`\omega` of the determinant line of $`B \times V` of
+coordinate $`1` ({name}`TauCeti.DetBundle.trivialEquiv`). -/
 def trivialProdEquiv (x : B) :
     DetBundle K F₂ E₂ x ≃L[K] DetBundle K (V × F₂) (Trivial B V ×ᵇ E₂) x :=
   LinearEquiv.toContinuousLinearEquivOfIsModuleTopology
@@ -707,9 +716,9 @@ theorem trivialProdEquiv_apply (x : B) (a : DetBundle K F₂ E₂ x) :
     ContinuousLinearEquiv.coe_toLinearEquiv, LinearEquiv.refl_apply]
 
 variable (K B F₂ E₂ V) in
-/-- **A trivial summand does not change the determinant line**: the fibrewise isomorphisms
-`TauCeti.DetBundle.trivialProdEquiv` form a homeomorphism `det E ≃ det ((B × V) ⊕ E)` of total
-spaces. -/
+/-- *A trivial summand does not change the determinant line*: the fibrewise isomorphisms
+{name}`TauCeti.DetBundle.trivialProdEquiv` form a homeomorphism
+$`\det E \simeq \det ((B \times V) \oplus E)` of total spaces. -/
 def trivialProdHomeomorph :
     TotalSpace K (DetBundle K F₂ E₂) ≃ₜ TotalSpace K (DetBundle K (V × F₂) (Trivial B V ×ᵇ E₂)) :=
   bundleHomeomorph (trivialProdEquiv K B F₂ E₂ V) <| by

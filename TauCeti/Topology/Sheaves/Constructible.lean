@@ -13,59 +13,65 @@ public import TauCeti.Topology.Sheaves.Functors
 public import TauCeti.Topology.Sheaves.Stalks.ConstantSheaf
 public import TauCeti.Topology.Sheaves.Stalks.Pullback
 public import TauCeti.Topology.Spectral.SpectralMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructible sheaves of modules on a topological space
 
-Let `Λ` be a ring and `X` a topological space. A sheaf of `Λ`-modules `F` on `X` is *finite
-constant* (`TopCat.Sheaf.IsFiniteConstant`) when it is isomorphic to the constant sheaf associated
-with a finitely generated `Λ`-module, and *finite constant on* a subset `Z`
-(`TopCat.Sheaf.IsFiniteConstantOn`) when its restriction to `Z`, that is its inverse image along
-the inclusion of `Z` with the subspace topology, is finite constant. The sheaf `F` is
-*constructible* (`TopCat.Sheaf.IsConstructible`) when `X` is the disjoint union of finitely many
-constructible locally closed subsets on each of which `F` is finite constant.
+Let $`\Lambda` be a ring and $`X` a topological space. A sheaf of $`\Lambda`-modules $`F` on $`X` is
+*finite constant* ({forward}`TopCat.Sheaf.IsFiniteConstant`) when it is isomorphic to the constant
+sheaf associated with a finitely generated $`\Lambda`-module, and _finite constant on_ a subset $`Z`
+({forward}`TopCat.Sheaf.IsFiniteConstantOn`) when its restriction to $`Z`, that is its inverse image
+along the inclusion of $`Z` with the subspace topology, is finite constant. The sheaf $`F` is
+_constructible_ ({forward}`TopCat.Sheaf.IsConstructible`) when $`X` is the disjoint union of
+finitely many constructible locally closed subsets on each of which $`F` is finite constant.
 
 On a spectral space the constructible subsets are the finite Boolean combinations of quasi-compact
 open subsets, and this is the notion of constructible sheaf used for the étale cohomology of
 diamonds: the étale sheaves on a strictly totally disconnected perfectoid space are the sheaves on
-its underlying spectral space, and a constructible sheaf on a small `v`-stack is one whose pullback
+its underlying spectral space, and a constructible sheaf on a small $`v`-stack is one whose pullback
 to every such space is constructible. The definitions make sense on any topological space and for
 any ring; spectrality enters only through the stability of constructible subsets under preimages
-(`TopCat.Sheaf.IsConstructible.pullback`).
+({forward}`TopCat.Sheaf.IsConstructible.pullback`).
 
 Finite constancy is invariant under isomorphism and stable under inverse images, so a sheaf finite
-constant on `Z` is finite constant on every subset of `Z`. Restriction keeps the value: on a
-nonempty subset the restriction of the constant sheaf with value `M` has value `M` and no other
-(`TopCat.Sheaf.nonempty_pullback_constantSheaf_iso_iff`), and the restriction of a zero sheaf to any
-subset, including the empty one, has value the zero module
-(`TopCat.Sheaf.nonempty_pullback_iso_constantSheaf_of_isZero`). Since the stalks of a constant sheaf
-are its value, the stalks of a constructible sheaf are finitely generated. Thus over a nontrivial
-ring the constant sheaf on a nonempty space with value the free module `ℕ →₀ Λ` of countable rank is
-constant but not constructible.
+constant on $`Z` is finite constant on every subset of $`Z`. Restriction keeps the value: on a
+nonempty subset the restriction of the constant sheaf with value $`M` has value $`M` and no other
+({name}`TopCat.Sheaf.nonempty_pullback_constantSheaf_iso_iff`), and the restriction of a zero sheaf
+to any subset, including the empty one, has value the zero module
+({name}`TopCat.Sheaf.nonempty_pullback_iso_constantSheaf_of_isZero`). Since the stalks of a constant
+sheaf are its value, the stalks of a constructible sheaf are finitely generated. Thus over a
+nontrivial ring the constant sheaf on a nonempty space with value the free module
+$`\Lambda^{(\mathbb{N})}` (finitely supported functions from $`\mathbb{N}` to $`\Lambda`) of
+countable rank is constant but not constructible.
 
 ## Main declarations
 
-* `TopCat.Sheaf.IsFiniteConstant`: the sheaf is isomorphic to a constant sheaf with finitely
-  generated value.
-* `TopCat.Sheaf.IsFiniteConstantOn`: the restriction of the sheaf to a subset is finite constant.
-* `TopCat.Sheaf.IsConstructible`: a finite stratification by constructible locally closed subsets
-  on which the sheaf is finite constant.
-* `TopCat.Sheaf.IsFiniteConstant.pullback`, `TopCat.Sheaf.IsFiniteConstantOn.pullback`: stability
-  under inverse images.
-* `TopCat.Sheaf.IsFiniteConstantOn.mono`: finite constancy passes to smaller subsets.
-* `TopCat.Sheaf.isFiniteConstantOn_univ_iff`: finite constancy on the whole space.
-* `TopCat.Sheaf.isConstructible_constantSheaf`: the constant sheaf with finitely generated value is
+* {forward}`TopCat.Sheaf.IsFiniteConstant`: the sheaf is isomorphic to a constant sheaf with
+  finitely generated value.
+* {forward}`TopCat.Sheaf.IsFiniteConstantOn`: the restriction of the sheaf to a subset is finite
+  constant.
+* {forward}`TopCat.Sheaf.IsConstructible`: a finite stratification by constructible locally closed
+  subsets on which the sheaf is finite constant.
+* {forward}`TopCat.Sheaf.IsFiniteConstant.pullback`,
+  {forward}`TopCat.Sheaf.IsFiniteConstantOn.pullback`: stability under inverse images.
+* {forward}`TopCat.Sheaf.IsFiniteConstantOn.mono`: finite constancy passes to smaller subsets.
+* {forward}`TopCat.Sheaf.isFiniteConstantOn_univ_iff`: finite constancy on the whole space.
+* {forward}`TopCat.Sheaf.isConstructible_constantSheaf`: the constant sheaf with finitely generated
+  value is constructible.
+* {forward}`TopCat.Sheaf.IsConstructible.finite_stalk`: the stalks of a constructible sheaf are
+  finitely generated.
+* {forward}`TopCat.Sheaf.IsConstructible.pullback`: the inverse image of a constructible sheaf along
+  a spectral map from a quasi-separated space to a quasi-compact space is constructible.
+* {forward}`TopCat.Sheaf.not_isConstructible_constantSheaf_finsupp`: the constant sheaf with value
+  $`\Lambda^{(\mathbb{N})}` (finitely supported functions from $`\mathbb{N}` to $`\Lambda`) is not
   constructible.
-* `TopCat.Sheaf.IsConstructible.finite_stalk`: the stalks of a constructible sheaf are finitely
-  generated.
-* `TopCat.Sheaf.IsConstructible.pullback`: the inverse image of a constructible sheaf along a
-  spectral map from a quasi-separated space to a quasi-compact space is constructible.
-* `TopCat.Sheaf.not_isConstructible_constantSheaf_finsupp`: the constant sheaf with value
-  `ℕ →₀ Λ` is not constructible.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343, Definition 20.1, Remark 20.3 and
+* P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343, Definition 20.1, Remark 20.3 and
   Lemma 20.4.
 -/
 
@@ -81,8 +87,8 @@ variable {Λ : Type u} [Ring Λ] {X Y : TopCat.{u}}
 
 section FiniteConstant
 
-/-- A sheaf of `Λ`-modules is *finite constant* when it is isomorphic to the constant sheaf
-associated with a finitely generated `Λ`-module. -/
+/-- A sheaf of {lean}`Λ`-modules is _finite constant_ when it is isomorphic to the constant sheaf
+associated with a finitely generated {lean}`Λ`-module. -/
 def IsFiniteConstant (F : X.Sheaf (ModuleCat.{u} Λ)) : Prop :=
   ∃ M : ModuleCat.{u} Λ, Module.Finite Λ M ∧
     Nonempty (F ≅ (constantSheaf (Opens.grothendieckTopology X) (ModuleCat.{u} Λ)).obj M)
@@ -133,15 +139,15 @@ end FiniteConstant
 
 section FiniteConstantOn
 
-/-- A sheaf of `Λ`-modules is *finite constant on* a subset `Z` when its restriction to `Z`, with
-the subspace topology, is isomorphic to the constant sheaf associated with a finitely generated
-`Λ`-module. -/
+/-- A sheaf of {lean}`Λ`-modules is _finite constant on_ a subset {lean}`Z` when its restriction to
+{lean}`Z`, with the subspace topology, is isomorphic to the constant sheaf associated with a
+finitely generated {lean}`Λ`-module. -/
 def IsFiniteConstantOn (F : X.Sheaf (ModuleCat.{u} Λ)) (Z : Set X) : Prop :=
   ((TopCat.Sheaf.pullback (ModuleCat.{u} Λ)
     (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩ : TopCat.of Z ⟶ X)).obj F).IsFiniteConstant
 
-/-- The constant-value criterion: `F` is finite constant on `Z` exactly when its restriction to `Z`
-is isomorphic to the constant sheaf of a finitely generated module. -/
+/-- The constant-value criterion: {lean}`F` is finite constant on {lean}`Z` exactly when its
+restriction to {lean}`Z` is isomorphic to the constant sheaf of a finitely generated module. -/
 theorem isFiniteConstantOn_iff {F : X.Sheaf (ModuleCat.{u} Λ)} {Z : Set X} :
     F.IsFiniteConstantOn Z ↔ ∃ M : ModuleCat.{u} Λ, Module.Finite Λ M ∧
       Nonempty ((TopCat.Sheaf.pullback (ModuleCat.{u} Λ)
@@ -158,8 +164,8 @@ theorem isFiniteConstantOn_iff_of_iso {F G : X.Sheaf (ModuleCat.{u} Λ)} {Z : Se
     F.IsFiniteConstantOn Z ↔ G.IsFiniteConstantOn Z :=
   ⟨.of_iso e, .of_iso e.symm⟩
 
-/-- If `F` is finite constant on `Z`, then its inverse image along any continuous map with values
-in `Z` is finite constant. -/
+/-- If {lean}`F` is finite constant on {lean}`Z`, then its inverse image along any continuous map
+with values in {lean}`Z` is finite constant. -/
 theorem IsFiniteConstantOn.isFiniteConstant_pullback {F : X.Sheaf (ModuleCat.{u} Λ)} {Z : Set X}
     (hF : F.IsFiniteConstantOn Z) {T : TopCat.{u}} (φ : T ⟶ X) (hφ : ∀ t, φ t ∈ Z) :
     ((TopCat.Sheaf.pullback (ModuleCat.{u} Λ) φ).obj F).IsFiniteConstant :=
@@ -167,13 +173,13 @@ theorem IsFiniteConstantOn.isFiniteConstant_pullback {F : X.Sheaf (ModuleCat.{u}
   (IsFiniteConstant.pullback hF (TopCat.ofHom ⟨fun t ↦ ⟨φ t, hφ t⟩, by fun_prop⟩)).of_iso
     ((pullbackCompIsoOfEq (ModuleCat.{u} Λ) (h := φ) rfl).app F)
 
-/-- A sheaf finite constant on `Z` is finite constant on every subset of `Z`. -/
+/-- A sheaf finite constant on {lean}`Z` is finite constant on every subset of {lean}`Z`. -/
 theorem IsFiniteConstantOn.mono {F : X.Sheaf (ModuleCat.{u} Λ)} {Z Z' : Set X}
     (hF : F.IsFiniteConstantOn Z) (hZ : Z' ⊆ Z) : F.IsFiniteConstantOn Z' :=
   hF.isFiniteConstant_pullback _ fun z ↦ hZ z.property
 
-/-- The inverse image along `f` of a sheaf finite constant on `Z` is finite constant on
-`f ⁻¹' Z`. -/
+/-- The inverse image along {lean}`f` of a sheaf finite constant on {lean}`Z` is finite constant on
+{lean}`f ⁻¹' Z`. -/
 theorem IsFiniteConstantOn.pullback {F : X.Sheaf (ModuleCat.{u} Λ)} {Z : Set X}
     (hF : F.IsFiniteConstantOn Z) (f : Y ⟶ X) :
     ((TopCat.Sheaf.pullback (ModuleCat.{u} Λ) f).obj F).IsFiniteConstantOn (f ⁻¹' Z) :=
@@ -193,7 +199,8 @@ theorem isFiniteConstantOn_univ_iff {F : X.Sheaf (ModuleCat.{u} Λ)} :
   ⟨fun hF ↦ (hF.isFiniteConstant_pullback (𝟙 X) fun _ ↦ Set.mem_univ _).of_iso
     ((pullbackIdIso (ModuleCat.{u} Λ) X).app F), fun hF ↦ hF.isFiniteConstantOn _⟩
 
-/-- If `F` is finite constant on `Z`, its stalks at the points of `Z` are finitely generated. -/
+/-- If {lean}`F` is finite constant on {lean}`Z`, its stalks at the points of {lean}`Z` are finitely
+generated. -/
 theorem IsFiniteConstantOn.finite_stalk {F : X.Sheaf (ModuleCat.{u} Λ)} {Z : Set X}
     (hF : F.IsFiniteConstantOn Z) {x : X} (hx : x ∈ Z) : Module.Finite Λ (F.presheaf.stalk x) :=
   haveI := IsFiniteConstant.finite_stalk hF ⟨x, hx⟩
@@ -205,7 +212,7 @@ end FiniteConstantOn
 
 section Constructible
 
-/-- A sheaf of `Λ`-modules is *constructible* when the space is the union of finitely many
+/-- A sheaf of {lean}`Λ`-modules is _constructible_ when the space is the union of finitely many
 pairwise disjoint constructible locally closed subsets on each of which the sheaf is finite
 constant. -/
 def IsConstructible (F : X.Sheaf (ModuleCat.{u} Λ)) : Prop :=
@@ -267,7 +274,7 @@ theorem IsConstructible.pullback [CompactSpace X] [QuasiSeparatedSpace Y]
   rw [← Set.preimage_iUnion, hU, Set.preimage_univ]
 
 /-- Over a nontrivial ring, the constant sheaf on a nonempty space whose value is the free module
-`ℕ →₀ Λ` of countable rank is not constructible: its stalks are not finitely generated. -/
+{lean}`ℕ →₀ Λ` of countable rank is not constructible: its stalks are not finitely generated. -/
 theorem not_isConstructible_constantSheaf_finsupp [Nonempty X] [Nontrivial Λ] :
     ¬ IsConstructible ((constantSheaf (Opens.grothendieckTopology X) (ModuleCat.{u} Λ)).obj
       (ModuleCat.of Λ (ℕ →₀ Λ))) := fun hF ↦

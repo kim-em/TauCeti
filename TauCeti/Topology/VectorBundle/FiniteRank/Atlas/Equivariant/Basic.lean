@@ -9,57 +9,69 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Biproduct
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
 public import Mathlib.RepresentationTheory.Basic
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The small category of equivariant variable-rank vector bundles
 
-Let a monoid `G` carrying a topology act on a topological space `X`. A *`G`-action* on a
-variable-rank bundle atlas `A : FiniteRankAtlas 𝕜 X` (`TauCeti.FiniteRankAtlas.LinearAction G A`)
-is a family of linear maps
-`act g x : A.Fiber x →ₗ[𝕜] A.Fiber (g • x)` covering the action on the base, which is a monoid
-action on the reconstructed total space and is jointly continuous on `G × TotalSpace Unit A.Fiber`.
-The unit and multiplication laws are stated as equalities in the total space, so that no transport
-of fibres along `1 • x = x` or `(g * h) • x = g • h • x` is needed.
+Let a monoid $`G` carrying a topology act on a topological space $`X`. A _$`G`-action_ on a
+variable-rank bundle atlas $`A`, a {name}`TauCeti.FiniteRankAtlas` over $`X` with scalars
+$`\mathbb{k}` ({forward}`TauCeti.FiniteRankAtlas.LinearAction` of $`G` and $`A`) is a family of
+linear maps $`\operatorname{act}(g, x)`, a $`\mathbb{k}`-linear map from the fibre of $`A` over $`x`
+to the fibre of $`A` over $`g \cdot x`, covering the action on the base, which is a monoid action on
+the reconstructed total space and is jointly continuous on the product of $`G` with the total space
+{name}`Bundle.TotalSpace` over {name}`Unit` with fibres {name}`TauCeti.FiniteRankAtlas.Fiber` of
+$`A`. The unit and multiplication laws are stated as equalities in the total space, so that no
+transport of fibres along $`1 \cdot x = x` or $`(g \cdot h) \cdot x = g \cdot h \cdot x` is needed.
 
-`TauCeti.EquivariantFiniteRankAtlas 𝕜 G X` bundles an atlas with such an action. Its morphisms are
-the bundle maps `A ⟶ D` of `FiniteRankAtlas 𝕜 X` intertwining the two actions. Objects and
-morphisms only use the universes of `X`, `𝕜` and `G`, independently of the universe of any original
-bundle's fibres, so this category of `G`-vector bundles over `X` is essentially small. Being
-preadditive with binary biproducts given by the Whitney sum, it has a split Grothendieck group
-`TauCeti.SplitK0`, as the non-equivariant `FiniteRankAtlas 𝕜 X` does for `K⁰(X)`.
+{forward}`TauCeti.EquivariantFiniteRankAtlas` of $`\mathbb{k}`, $`G` and $`X` bundles an atlas with
+such an action. Its morphisms are the bundle maps $`A \longrightarrow D` of
+{name}`TauCeti.FiniteRankAtlas` over $`X` with scalars $`\mathbb{k}` intertwining the two actions.
+Objects and morphisms only use the universes of $`X`, $`\mathbb{k}` and $`G`, independently of the
+universe of any original bundle's fibres, so this category of $`G`-vector bundles over $`X` is
+essentially small. Being preadditive with binary biproducts given by the Whitney sum, it has a split
+Grothendieck group
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Split")}`TauCeti.SplitK0`, as the
+non-equivariant {name}`TauCeti.FiniteRankAtlas` over $`X` does for $`K^0(X)`.
 
 ## Main definitions
 
-* `TauCeti.FiniteRankAtlas.LinearAction G A`: a continuous fibrewise linear `G`-action on `A`, and
-  `TauCeti.FiniteRankAtlas.LinearAction.whitneySum`, the diagonal action on a Whitney sum.
-* `TauCeti.FiniteRankAtlas.LinearAction.actCLM`: the fibre maps of an action as continuous linear
-  maps.
-* `TauCeti.EquivariantFiniteRankAtlas 𝕜 G X`: variable-rank `G`-vector bundles over `X`, with its
-  `Category` instance of equivariant bundle maps.
-* `TauCeti.EquivariantFiniteRankAtlas.forget`: the faithful forgetful functor to
-  `FiniteRankAtlas 𝕜 X`, which is additive and reflects isomorphisms.
-* `TauCeti.EquivariantFiniteRankAtlas.trivial X ρ hρ`: the trivial bundle `X × 𝕜ⁿ` with the action
-  `g • (x, v) = (g • x, ρ g v)` of a representation `ρ` with jointly continuous action map.
-* `TauCeti.EquivariantFiniteRankAtlas.whitneySum A D`: the Whitney sum with the diagonal action.
+* {forward}`TauCeti.FiniteRankAtlas.LinearAction` of $`G` and $`A`: a continuous fibrewise linear
+  $`G`-action on $`A`, and {forward}`TauCeti.FiniteRankAtlas.LinearAction.whitneySum`, the diagonal
+  action on a Whitney sum.
+* {forward}`TauCeti.FiniteRankAtlas.LinearAction.actCLM`: the fibre maps of an action as continuous
+  linear maps.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas` of $`\mathbb{k}`, $`G` and $`X`: variable-rank
+  $`G`-vector bundles over $`X`, with its {name}`CategoryTheory.Category` instance of
+  equivariant bundle maps.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.forget`: the faithful forgetful functor to
+  {name}`TauCeti.FiniteRankAtlas` over $`X`, which is additive and reflects isomorphisms.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.trivial` of $`X`, $`\rho` and $`h_\rho`: the trivial
+  bundle $`X \times \mathbb{k}^n` with the action $`g \cdot (x, v) = (g \cdot x, \rho g v)` of a
+  representation $`\rho` with jointly continuous action map.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.whitneySum` of $`A` and $`D`: the Whitney sum with
+  the diagonal action.
 
 ## Main results
 
-* `TauCeti.FiniteRankAtlas.LinearAction.forall_fiberMap_act_iff`: a bundle map intertwines two
-  actions exactly when its continuous linear fibre maps do.
-* `TauCeti.EquivariantFiniteRankAtlas.isoMk`: a bundle isomorphism intertwining the actions in the
-  forward direction is an isomorphism of `G`-bundles; its inverse is automatically equivariant.
-  Hence the forgetful functor reflects isomorphisms.
-* The category is preadditive, with zero object `trivial` of rank zero when the action of `G` on
-  `X` is continuous, and has binary biproducts given by the Whitney sum
-  (`TauCeti.EquivariantFiniteRankAtlas.whitneyBiconeIsBilimit`), hence finite biproducts.
-* `TauCeti.EquivariantFiniteRankAtlas.isZero_iff_rank_eq_zero`: a `G`-bundle is a zero object
-  exactly when its rank vanishes.
+* {forward}`TauCeti.FiniteRankAtlas.LinearAction.forall_fiberMap_act_iff`: a bundle map intertwines
+  two actions exactly when its continuous linear fibre maps do.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.isoMk`: a bundle isomorphism intertwining the actions
+  in the forward direction is an isomorphism of $`G`-bundles; its inverse is automatically
+  equivariant. Hence the forgetful functor reflects isomorphisms.
+* The category is preadditive, with zero object {name}`trivial` of rank zero when the action of $`G`
+  on $`X` is continuous, and has binary biproducts given by the Whitney sum
+  ({forward}`TauCeti.EquivariantFiniteRankAtlas.whitneyBiconeIsBilimit`), hence finite biproducts.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.isZero_iff_rank_eq_zero`: a $`G`-bundle is a zero
+  object exactly when its rank vanishes.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1, for `G`-vector bundles, their
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1, for $`G`-vector bundles, their
   morphisms and the Whitney sum.
-* M. F. Atiyah, *K-Theory*, W. A. Benjamin (1967), §1.6, for vector bundles with a group action.
+* M. F. Atiyah, _K-Theory_, W. A. Benjamin (1967), §1.6, for vector bundles with a group action.
 -/
 
 public section
@@ -75,13 +87,13 @@ namespace FiniteRankAtlas
 variable {𝕜 : Type v} [NontriviallyNormedField 𝕜] {X : Type u} [TopologicalSpace X]
   (G : Type w) [Monoid G] [TopologicalSpace G] [MulAction G X]
 
-/-- A continuous fibrewise linear action of `G` on a variable-rank bundle atlas `A`, covering the
-action of `G` on the base: linear maps `act g x : A.Fiber x → A.Fiber (g • x)`, forming a monoid
-action on the reconstructed total space which is jointly continuous in the group element and the
-point of the total space. -/
+/-- A continuous fibrewise linear action of {lean}`G` on a variable-rank bundle atlas {lean}`A`,
+covering the action of {lean}`G` on the base: linear maps $`\operatorname{act}(g, x)` from the fibre
+of {lean}`A` over $`x` to the fibre over $`g \cdot x`, forming a monoid action on the reconstructed
+total space which is jointly continuous in the group element and the point of the total space. -/
 @[ext]
 structure LinearAction (A : FiniteRankAtlas 𝕜 X) where
-  /-- The linear map from the fibre over `x` to the fibre over `g • x`. -/
+  /-- The linear map from the fibre over {lean}`x` to the fibre over $`g \cdot x`. -/
   act (g : G) (x : X) : A.Fiber x →ₗ[𝕜] A.Fiber (g • x)
   /-- The unit acts trivially on the total space. -/
   mk_act_one (x : X) (v : A.Fiber x) :
@@ -106,8 +118,8 @@ theorem continuous_act_left (α : A.LinearAction G) (g : G) :
       (⟨g • p.proj, α.act g p.proj p.snd⟩ : TotalSpace Unit A.Fiber) :=
   α.continuous_act.comp (continuous_const.prodMk continuous_id)
 
-/-- The action of `G` on the base is continuous as soon as some bundle carries a continuous action
-covering it: restrict the action on the total space to the zero section. -/
+/-- The action of {lean}`G` on the base is continuous as soon as some bundle carries a continuous
+action covering it: restrict the action on the total space to the zero section. -/
 theorem continuousSMul (α : A.LinearAction G) : ContinuousSMul G X where
   continuous_smul := A.continuous_proj.comp
     (α.continuous_act.comp (continuous_fst.prodMk (A.continuous_zeroSection.comp continuous_snd)))
@@ -120,9 +132,9 @@ theorem mk_act_congr (α : A.LinearAction G) (g : G) {x x' : X} {v : A.Fiber x}
   congrArg (fun p : TotalSpace Unit A.Fiber ↦
     (⟨g • p.proj, α.act g p.proj p.snd⟩ : TotalSpace Unit A.Fiber)) h
 
-/-- The fibre map of an action from the fibre over `x` to the fibre over `g • x`, as a continuous
-linear map. Linear maps between finite coordinate spaces are continuous, without assuming
-completeness of `𝕜`. -/
+/-- The fibre map of an action from the fibre over {lean}`x` to the fibre over $`g \cdot x`, as a
+continuous linear map. Linear maps between finite coordinate spaces are continuous, without assuming
+completeness of {lean}`𝕜`. -/
 def actCLM (α : A.LinearAction G) (g : G) (x : X) : A.Fiber x →L[𝕜] A.Fiber (g • x) :=
   ⟨α.act g x, LinearMap.continuous_on_pi _⟩
 
@@ -143,8 +155,8 @@ theorem forall_fiberMap_act_iff {α : A.LinearAction G} {β : D.LinearAction G} 
   ⟨fun h g x ↦ ContinuousLinearMap.ext fun v ↦ by simpa using h g x v,
     fun h g x v ↦ by simpa using DFunLike.congr_fun (h g x) v⟩
 
-/-- A bundle map intertwines two actions when its continuous linear fibre maps are a family `E`
-of continuous linear maps intertwining the continuous fibre maps of the two actions. -/
+/-- A bundle map intertwines two actions when its continuous linear fibre maps are a family
+{lean}`E` of continuous linear maps intertwining the continuous fibre maps of the two actions. -/
 theorem fiberMap_act_of_fiberCLM_eq {α : A.LinearAction G} {β : D.LinearAction G} {φ : A ⟶ D}
     {E : ∀ x, A.Fiber x →L[𝕜] D.Fiber x} (hφ : ∀ x, φ.fiberCLM x = E x)
     (hE : ∀ g x, (E (g • x)).comp (α.actCLM g x) = (β.actCLM g x).comp (E x)) (g : G) (x : X)
@@ -226,17 +238,18 @@ end FiniteRankAtlas
 variable (𝕜 : Type v) [NontriviallyNormedField 𝕜] (G : Type w) [Monoid G] [TopologicalSpace G]
   (X : Type u) [TopologicalSpace X] [MulAction G X]
 
-/-- A variable-rank `G`-vector bundle over `X`: a variable-rank bundle atlas together with a
-continuous fibrewise linear action of `G` covering the action of `G` on `X`. -/
+/-- A variable-rank {lean}`G`-vector bundle over {lean}`X`: a variable-rank bundle atlas together
+with a continuous fibrewise linear action of {lean}`G` covering the action of {lean}`G` on
+{lean}`X`. -/
 structure EquivariantFiniteRankAtlas extends FiniteRankAtlas 𝕜 X where
-  /-- The action of `G` on the bundle. -/
+  /-- The action of {lean}`G` on the bundle. -/
   action : toFiniteRankAtlas.LinearAction G
 
 namespace EquivariantFiniteRankAtlas
 
 variable {𝕜 G X}
 
-/-- A morphism of `G`-vector bundles: a bundle map intertwining the two actions. -/
+/-- A morphism of {lean}`G`-vector bundles: a bundle map intertwining the two actions. -/
 @[ext]
 structure Hom (A D : EquivariantFiniteRankAtlas 𝕜 G X) where
   /-- The underlying bundle map. -/
@@ -247,7 +260,7 @@ structure Hom (A D : EquivariantFiniteRankAtlas 𝕜 G X) where
 
 attribute [simp] Hom.comm
 
-/-- `G`-vector bundles over `X` form a category under equivariant bundle maps. -/
+/-- {lean}`G`-vector bundles over {lean}`X` form a category under equivariant bundle maps. -/
 instance : Category (EquivariantFiniteRankAtlas 𝕜 G X) where
   Hom := Hom
   id A := ⟨𝟙 A.toFiniteRankAtlas, fun _ _ _ ↦ rfl⟩
@@ -256,7 +269,7 @@ instance : Category (EquivariantFiniteRankAtlas 𝕜 G X) where
 
 variable {A D C : EquivariantFiniteRankAtlas 𝕜 G X}
 
-/-- Morphisms of `G`-vector bundles are determined by their underlying bundle maps. -/
+/-- Morphisms of {lean}`G`-vector bundles are determined by their underlying bundle maps. -/
 @[ext]
 theorem hom_ext {f g : A ⟶ D} (h : f.hom = g.hom) : f = g :=
   Hom.ext h
@@ -269,7 +282,7 @@ theorem id_hom (A : EquivariantFiniteRankAtlas 𝕜 G X) :
 theorem comp_hom (f : A ⟶ D) (g : D ⟶ C) : (f ≫ g).hom = f.hom ≫ g.hom := (rfl)
 
 variable (𝕜 G X) in
-/-- The forgetful functor from `G`-vector bundles to vector bundles. -/
+/-- The forgetful functor from {lean}`G`-vector bundles to vector bundles. -/
 -- Expose the object assignment so that the forgotten morphisms are the underlying bundle maps.
 @[expose]
 def forget : EquivariantFiniteRankAtlas 𝕜 G X ⥤ FiniteRankAtlas 𝕜 X where
@@ -288,8 +301,8 @@ instance : (forget 𝕜 G X).Faithful where
 
 /-! ### Isomorphisms -/
 
-/-- If `k` is a two-sided inverse of a bundle map `f` intertwining the actions, then `k` intertwines
-the actions too. -/
+/-- If {lean}`k` is a two-sided inverse of a bundle map {lean}`f` intertwining the actions, then
+{lean}`k` intertwines the actions too. -/
 private theorem comm_inv {f : A.toFiniteRankAtlas ⟶ D.toFiniteRankAtlas}
     {k : D.toFiniteRankAtlas ⟶ A.toFiniteRankAtlas} (hfk : f ≫ k = 𝟙 _) (hkf : k ≫ f = 𝟙 _)
     (hf : ∀ g x v, f.fiberMap (g • x) (A.action.act g x v) = D.action.act g x (f.fiberMap x v))
@@ -304,7 +317,7 @@ private theorem comm_inv {f : A.toFiniteRankAtlas ⟶ D.toFiniteRankAtlas}
   rw [hkf', hf, hkf']
 
 /-- An isomorphism of the underlying bundles whose forward map intertwines the actions is an
-isomorphism of `G`-vector bundles. -/
+isomorphism of {lean}`G`-vector bundles. -/
 def isoMk (e : A.toFiniteRankAtlas ≅ D.toFiniteRankAtlas)
     (he : ∀ g x v, e.hom.fiberMap (g • x) (A.action.act g x v) =
       D.action.act g x (e.hom.fiberMap x v)) : A ≅ D where
@@ -321,7 +334,7 @@ theorem isoMk_hom_hom (e : A.toFiniteRankAtlas ≅ D.toFiniteRankAtlas) (he) :
 theorem isoMk_inv_hom (e : A.toFiniteRankAtlas ≅ D.toFiniteRankAtlas) (he) :
     (isoMk e he).inv.hom = e.inv := (rfl)
 
-/-- A morphism of `G`-vector bundles is an isomorphism once its underlying bundle map is: the
+/-- A morphism of {lean}`G`-vector bundles is an isomorphism once its underlying bundle map is: the
 inverse bundle map is automatically equivariant. -/
 instance : (forget 𝕜 G X).ReflectsIsomorphisms where
   reflects f hf := by
@@ -352,7 +365,7 @@ instance : SMul ℤ (A ⟶ D) where
   smul n f := ⟨n • f.hom, fun g x v ↦ by
     simp only [FiniteRankAtlas.fiberMap_zsmul, LinearMap.smul_apply, Hom.comm, map_zsmul]⟩
 
-/-- Morphisms of `G`-vector bundles form an abelian group under fibrewise operations. -/
+/-- Morphisms of {lean}`G`-vector bundles form an abelian group under fibrewise operations. -/
 instance : AddCommGroup (A ⟶ D) :=
   Function.Injective.addCommGroup (fun f : A ⟶ D ↦ f.hom) (fun _ _ h ↦ hom_ext h)
     rfl (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
@@ -377,24 +390,24 @@ theorem nsmul_hom (n : ℕ) (f : A ⟶ D) : (n • f).hom = n • f.hom := (rfl)
 @[simp]
 theorem zsmul_hom (n : ℤ) (f : A ⟶ D) : (n • f).hom = n • f.hom := (rfl)
 
-/-- The category of `G`-vector bundles is preadditive. -/
+/-- The category of {lean}`G`-vector bundles is preadditive. -/
 instance : Preadditive (EquivariantFiniteRankAtlas 𝕜 G X) where
   add_comp _ _ _ f f' h := hom_ext (Preadditive.add_comp _ _ _ f.hom f'.hom h.hom)
   comp_add _ _ _ f h h' := hom_ext (Preadditive.comp_add _ _ _ f.hom h.hom h'.hom)
 
 instance : (forget 𝕜 G X).Additive where
 
-/-- A `G`-vector bundle is a zero object exactly when its underlying bundle is. -/
+/-- A {lean}`G`-vector bundle is a zero object exactly when its underlying bundle is. -/
 theorem isZero_iff_isZero_toFiniteRankAtlas : IsZero A ↔ IsZero A.toFiniteRankAtlas := by
   refine ⟨fun h ↦ (forget 𝕜 G X).map_isZero h, fun h ↦ ?_⟩
   rw [IsZero.iff_id_eq_zero] at h ⊢
   exact hom_ext h
 
-/-- A `G`-vector bundle is a zero object exactly when its rank vanishes identically. -/
+/-- A {lean}`G`-vector bundle is a zero object exactly when its rank vanishes identically. -/
 theorem isZero_iff_rank_eq_zero : IsZero A ↔ A.rank = 0 :=
   isZero_iff_isZero_toFiniteRankAtlas.trans FiniteRankAtlas.isZero_iff_rank_eq_zero
 
-/-! ### Trivial `G`-vector bundles -/
+/-! ### Trivial $`G`-vector bundles -/
 
 section Trivial
 
@@ -402,9 +415,10 @@ variable [ContinuousSMul G X]
 
 variable (X) in
 -- Expose the underlying atlas so that the fibres of `trivial X ρ hρ` reduce to `Fin n → 𝕜`.
-/-- **The trivial `G`-vector bundle of a representation.** A representation `ρ` of `G` on `𝕜ⁿ`
-whose action map `(g, v) ↦ ρ g v` is jointly continuous gives the action
-`g • (x, v) = (g • x, ρ g v)` on the trivial bundle `X × 𝕜ⁿ`. -/
+/-- *The trivial {lean}`G`-vector bundle of a representation.* A representation {lean}`ρ` of
+{lean}`G` on $`\mathbb{k}^n` whose action map $`(g, v) \mapsto \rho g v` is jointly continuous gives
+the action $`g \cdot (x, v) = (g \cdot x, \rho g v)` on the trivial bundle $`X \times \mathbb{k}^n`.
+-/
 @[expose]
 def trivial {n : ℕ} (ρ : Representation 𝕜 G (Fin n → 𝕜))
     (hρ : Continuous fun q : G × (Fin n → 𝕜) ↦ ρ q.1 q.2) : EquivariantFiniteRankAtlas 𝕜 G X where
@@ -429,13 +443,13 @@ variable {n : ℕ} (ρ : Representation 𝕜 G (Fin n → 𝕜))
 @[simp]
 theorem rank_trivial : (trivial X ρ hρ).rank = LocallyConstant.const X n := (rfl)
 
-/-- The action on the trivial `G`-vector bundle of a representation is the representation. -/
+/-- The action on the trivial {lean}`G`-vector bundle of a representation is the representation. -/
 @[simp]
 theorem trivial_action_act (g : G) (x : X) (v : Fin n → 𝕜) :
     (trivial X ρ hρ).action.act g x v = ρ g v := (rfl)
 
-/-- The trivial representation acts on the trivial bundle `X × 𝕜ⁿ` by the identity of every
-fibre. -/
+/-- The trivial representation acts on the trivial bundle $`X \times \mathbb{k}^n` by the identity
+of every fibre. -/
 @[simp]
 theorem actCLM_trivial_representationTrivial
     (hρ : Continuous fun q : G × (Fin n → 𝕜) ↦ Representation.trivial 𝕜 G (Fin n → 𝕜) q.1 q.2)
@@ -444,13 +458,13 @@ theorem actCLM_trivial_representationTrivial
       ContinuousLinearMap.id 𝕜 (Fin n → 𝕜) :=
   ContinuousLinearMap.ext fun v ↦ Representation.trivial_apply 𝕜 g v
 
-/-- The trivial `G`-vector bundle of rank zero is a zero object. -/
+/-- The trivial {lean}`G`-vector bundle of rank zero is a zero object. -/
 theorem isZero_trivial_zero (ρ : Representation 𝕜 G (Fin 0 → 𝕜))
     (hρ : Continuous fun q : G × (Fin 0 → 𝕜) ↦ ρ q.1 q.2) : IsZero (trivial X ρ hρ) :=
   isZero_iff_rank_eq_zero.2 (LocallyConstant.ext fun _ ↦ rfl)
 
-/-- For a continuous action of `G` on `X`, the category of `G`-vector bundles over `X` has a zero
-object, the trivial bundle of rank zero. -/
+/-- For a continuous action of {lean}`G` on {lean}`X`, the category of {lean}`G`-vector bundles over
+{lean}`X` has a zero object, the trivial bundle of rank zero. -/
 instance : HasZeroObject (EquivariantFiniteRankAtlas 𝕜 G X) :=
   ⟨⟨trivial X (Representation.trivial 𝕜 G (Fin 0 → 𝕜))
       (continuous_snd.congr fun _ ↦ rfl), isZero_trivial_zero _ _⟩⟩
@@ -460,7 +474,7 @@ end Trivial
 /-! ### Whitney sums and biproducts -/
 
 variable (A D) in
-/-- The Whitney sum of two `G`-vector bundles, with the diagonal action. -/
+/-- The Whitney sum of two {lean}`G`-vector bundles, with the diagonal action. -/
 -- Expose the underlying atlas so that the fibres of `whitneySum A D` reduce to those of the
 -- Whitney sum of the underlying atlases.
 @[expose]
@@ -479,25 +493,25 @@ theorem rank_whitneySum : (whitneySum A D).rank = A.rank + D.rank := (rfl)
 theorem whitneySum_action : (whitneySum A D).action = A.action.whitneySum D.action := (rfl)
 
 variable (A D) in
-/-- Projection of the Whitney sum of `G`-vector bundles onto its first summand. -/
+/-- Projection of the Whitney sum of {lean}`G`-vector bundles onto its first summand. -/
 noncomputable def whitneyFst : whitneySum A D ⟶ A :=
   ⟨FiniteRankAtlas.whitneyFst A.toFiniteRankAtlas D.toFiniteRankAtlas, fun g x v ↦
     FiniteRankAtlas.LinearAction.fiberMap_whitneyFst_whitneySum_act _ _ g x v⟩
 
 variable (A D) in
-/-- Projection of the Whitney sum of `G`-vector bundles onto its second summand. -/
+/-- Projection of the Whitney sum of {lean}`G`-vector bundles onto its second summand. -/
 noncomputable def whitneySnd : whitneySum A D ⟶ D :=
   ⟨FiniteRankAtlas.whitneySnd A.toFiniteRankAtlas D.toFiniteRankAtlas, fun g x v ↦
     FiniteRankAtlas.LinearAction.fiberMap_whitneySnd_whitneySum_act _ _ g x v⟩
 
 variable (A D) in
-/-- Inclusion of the first summand into the Whitney sum of `G`-vector bundles. -/
+/-- Inclusion of the first summand into the Whitney sum of {lean}`G`-vector bundles. -/
 noncomputable def whitneyInl : A ⟶ whitneySum A D :=
   ⟨FiniteRankAtlas.whitneyInl A.toFiniteRankAtlas D.toFiniteRankAtlas, fun g x v ↦
     (FiniteRankAtlas.LinearAction.whitneySum_act_fiberMap_whitneyInl _ _ g x v).symm⟩
 
 variable (A D) in
-/-- Inclusion of the second summand into the Whitney sum of `G`-vector bundles. -/
+/-- Inclusion of the second summand into the Whitney sum of {lean}`G`-vector bundles. -/
 noncomputable def whitneyInr : D ⟶ whitneySum A D :=
   ⟨FiniteRankAtlas.whitneyInr A.toFiniteRankAtlas D.toFiniteRankAtlas, fun g x v ↦
     (FiniteRankAtlas.LinearAction.whitneySum_act_fiberMap_whitneyInr _ _ g x v).symm⟩
@@ -523,7 +537,7 @@ theorem whitneyInr_hom :
   (rfl)
 
 variable (A D) in
-/-- Composing the first inclusion with the first projection is the identity on `A`. -/
+/-- Composing the first inclusion with the first projection is the identity on {lean}`A`. -/
 @[reassoc (attr := simp)] theorem whitneyInl_fst : whitneyInl A D ≫ whitneyFst A D = 𝟙 A :=
   hom_ext (FiniteRankAtlas.whitneyInl_fst _ _)
 
@@ -538,12 +552,12 @@ variable (A D) in
   hom_ext (FiniteRankAtlas.whitneyInr_fst _ _)
 
 variable (A D) in
-/-- Composing the second inclusion with the second projection is the identity on `D`. -/
+/-- Composing the second inclusion with the second projection is the identity on {lean}`D`. -/
 @[reassoc (attr := simp)] theorem whitneyInr_snd : whitneyInr A D ≫ whitneySnd A D = 𝟙 D :=
   hom_ext (FiniteRankAtlas.whitneyInr_snd _ _)
 
 variable (A D) in
-/-- The Whitney sum of `G`-vector bundles with its two projections and two inclusions. -/
+/-- The Whitney sum of {lean}`G`-vector bundles with its two projections and two inclusions. -/
 -- Expose the point so that the types of the four legs reduce to `whitneySum A D`.
 @[expose]
 noncomputable def whitneyBicone : BinaryBicone A D where
@@ -573,7 +587,7 @@ theorem whitneyBicone_inl : (whitneyBicone A D).inl = whitneyInl A D := (rfl)
 theorem whitneyBicone_inr : (whitneyBicone A D).inr = whitneyInr A D := (rfl)
 
 variable (A D) in
-/-- The projections and inclusions of the Whitney sum of `G`-vector bundles resolve its
+/-- The projections and inclusions of the Whitney sum of {lean}`G`-vector bundles resolve its
 identity. -/
 @[simp]
 theorem whitney_total :
@@ -584,15 +598,16 @@ theorem whitney_total :
   exact FiniteRankAtlas.whitney_total _ _
 
 variable (A D) in
-/-- The Whitney sum of `G`-vector bundles is both a product and a coproduct. -/
+/-- The Whitney sum of {lean}`G`-vector bundles is both a product and a coproduct. -/
 noncomputable def whitneyBiconeIsBilimit : (whitneyBicone A D).IsBilimit :=
   isBinaryBilimitOfTotal _ (whitney_total A D)
 
-/-- `G`-vector bundles have binary biproducts, given by the Whitney sum. -/
+/-- {lean}`G`-vector bundles have binary biproducts, given by the Whitney sum. -/
 instance : HasBinaryBiproducts (EquivariantFiniteRankAtlas 𝕜 G X) where
   has_binary_biproduct A D := ⟨⟨whitneyBicone A D, whitneyBiconeIsBilimit A D⟩⟩
 
-/-- For a continuous action of `G` on `X`, `G`-vector bundles have all finite biproducts. -/
+/-- For a continuous action of {lean}`G` on {lean}`X`, {lean}`G`-vector bundles have all finite
+biproducts. -/
 instance [ContinuousSMul G X] : HasFiniteBiproducts (EquivariantFiniteRankAtlas 𝕜 G X) :=
   hasFiniteBiproducts_of_hasBinaryBiproducts
 

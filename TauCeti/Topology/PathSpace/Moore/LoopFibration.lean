@@ -10,80 +10,85 @@ public import TauCeti.Topology.Homotopy.LoopSpaceFibration
 public import TauCeti.Topology.Homotopy.Path
 public import TauCeti.Topology.PathSpace.Moore.Between.Equiv
 public import TauCeti.Topology.PathSpace.Moore.Comparison.FundamentalGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moore loop maps of Hurewicz fibrations
 
-For a Hurewicz fibration `p : E → B` and `e : E`, the induced map of fixed-interval loop spaces
-`Ω E e → Ω B (p e)` is a Hurewicz fibration (`TauCeti.IsHurewiczFibration.loopMap`). This file
-shows that the analogous statement for the Moore loop spaces fails, and that it fails only at the
-loops of length zero.
+For a Hurewicz fibration $`p : E \to B` and $`e : E`, the induced map of fixed-interval loop spaces
+$`\Omega(E, e) \to \Omega(B, p(e))` is a Hurewicz fibration
+({name}`TauCeti.IsHurewiczFibration.loopMap`). This file shows that the analogous statement for the
+Moore loop spaces fails, and that it fails only at the loops of length zero.
 
-The Moore loop map `MooreLoopSpace.map p` preserves lengths, and the only Moore loop of length
-zero is the unit (`TauCeti.MooreLoopSpace.eq_one_of_length_eq_zero`). So the fibre of the Moore
-loop map over the unit of `B` is a single point (`TauCeti.MooreLoopSpace.map_eq_one_iff`), while
-over the constant loop of length `L > 0` it is the space of Moore loops of length `L` in the fibre
-of `p`, a copy of its loop space (`TauCeti.MooreLoopSpace.fiberConstOfLengthHomeomorph`, for any
-continuous map). In the
-simplest case, the map from `X` to a point, the Moore loop map is the length
-`MooreLoopSpace X x → [0, ∞)`. If the length has the homotopy lifting property for a single
-point, lifting the path of lengths from `γ.length` down to `0` joins every Moore loop `γ` to the
-unit, so the Moore loop space is path connected and the fundamental group of `X` at `x` is
-trivial
-(`TauCeti.MooreLoopSpace.subsingleton_fundamentalGroup_of_hasHomotopyLiftingProperty_length`).
+The Moore loop map {name (full := TauCeti.MooreLoopSpace.map)}`MooreLoopSpace.map` of $`p` preserves
+lengths, and the only Moore loop of length zero is the unit
+({name}`TauCeti.MooreLoopSpace.eq_one_of_length_eq_zero`). So the fibre of the Moore loop map over
+the unit of $`B` is a single point ({name}`TauCeti.MooreLoopSpace.map_eq_one_iff`), while over the
+constant loop of length $`L > 0` it is the space of Moore loops of length $`L` in the fibre of $`p`,
+a copy of its loop space ({forward}`TauCeti.MooreLoopSpace.fiberConstOfLengthHomeomorph`, for any
+continuous map). In the simplest case, the map from $`X` to a point, the Moore loop map is the
+length $`\operatorname{MooreLoopSpace}(X, x) \to [0, \infty)`. If the length has the homotopy
+lifting property for a single point, lifting the path of lengths from
+{name (full := TauCeti.MooreLoopSpace.length)}`length` of γ down to $`0` joins every Moore loop
+$`\gamma` to the unit, so the Moore loop space is path connected and the fundamental group of $`X`
+at $`x` is trivial
+({forward}`TauCeti.MooreLoopSpace.subsingleton_fundamentalGroup_of_hasHomotopyLiftingProperty_length`).
 For the circle, the map to a point is a Hurewicz fibration whose Moore loop map is not
-(`TauCeti.MooreLoopSpace.not_forall_isHurewiczFibration_map`).
+({forward}`TauCeti.MooreLoopSpace.not_forall_isHurewiczFibration_map`).
 
 Away from length zero nothing goes wrong. A Moore loop of positive length is determined by its
 length and its reparametrization to the unit interval
-(`TauCeti.MooreLoopSpace.posLengthHomeomorph`), naturally in the space
-(`TauCeti.MooreLoopSpace.posLengthHomeomorph_posLengthMap`). So on the Moore loops of positive
-length, the Moore loop map of `p` (`TauCeti.MooreLoopSpace.posLengthMap`) is the product of the
-identity of `(0, ∞)` with the fixed-interval loop map, and is therefore a Hurewicz fibration
-(`TauCeti.IsHurewiczFibration.posLengthMap`). This map is again a Hurewicz fibration between
-spaces of Moore loops, so the statement iterates: the induced map of positive-length Moore loops
-of positive-length Moore loops, a Moore model of the double loop map, is a Hurewicz fibration
-(`TauCeti.IsHurewiczFibration.posLengthMap_posLengthMap`).
+({name}`TauCeti.MooreLoopSpace.posLengthHomeomorph`), naturally in the space
+({name}`TauCeti.MooreLoopSpace.posLengthHomeomorph_posLengthMap`). So on the Moore loops of positive
+length, the Moore loop map of $`p` ({name}`TauCeti.MooreLoopSpace.posLengthMap`) is the product of
+the identity of $`(0, \infty)` with the fixed-interval loop map, and is therefore a Hurewicz
+fibration ({forward}`TauCeti.IsHurewiczFibration.posLengthMap`). This map is again a Hurewicz
+fibration between spaces of Moore loops, so the statement iterates: the induced map of
+positive-length Moore loops of positive-length Moore loops, a Moore model of the double loop map, is
+a Hurewicz fibration ({forward}`TauCeti.IsHurewiczFibration.posLengthMap_posLengthMap`).
 
 Two more examples show that the unrestricted Moore loop map is not a fibration. For the projection
-`B × X → B`, a Hurewicz fibration, the fibre of the Moore loop map over the unit is a point, and
-over the constant loop of length `L > 0` it is a copy of the loop space of `X`; the constant loops
-of lengths `s L` join the two. A lift of this path of lengths, followed by the second projection,
-would lift the lengths of the Moore loops of `X`, which forces the fundamental group of `X` to be
-trivial (`TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_fst`). The inclusion of a point `x`
-is not a fibration once a path leaves `x` (`TauCeti.not_isHurewiczFibration_const_unit`), and
-neither is its Moore loop map, the inclusion `[0, ∞) → Ω_x X` of the constant loops at `x`:
-running a path from `x` up to time `s` and back joins the unit to a loop that is not constant, and
-this path of loops does not lift (`TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_const_unit`).
+$`B \times X \to B`, a Hurewicz fibration, the fibre of the Moore loop map over the unit is a point,
+and over the constant loop of length $`L > 0` it is a copy of the loop space of $`X`; the constant
+loops of lengths $`s L` join the two. A lift of this path of lengths, followed by the second
+projection, would lift the lengths of the Moore loops of $`X`, which forces the fundamental group of
+$`X` to be trivial ({forward}`TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_fst`). The
+inclusion of a point $`x` is not a fibration once a path leaves $`x`
+({name}`TauCeti.not_isHurewiczFibration_const_unit`), and neither is its Moore loop map, the
+inclusion $`[0, \infty) \to \Omega_x X` of the constant loops at $`x`: running a path from $`x` up
+to time $`s` and back joins the unit to a loop that is not constant, and this path of loops does not
+lift ({forward}`TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_const_unit`).
 
 ## Main results
 
-* `TauCeti.MooreLoopSpace.subsingleton_fundamentalGroup_of_hasHomotopyLiftingProperty_length`:
+* {forward}`TauCeti.MooreLoopSpace.subsingleton_fundamentalGroup_of_hasHomotopyLiftingProperty_length`:
   if the length of Moore loops lifts paths, the fundamental group is trivial.
-* `TauCeti.MooreLoopSpace.not_isHurewiczFibration_length`,
-  `TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_const`: when the fundamental group is
+* {forward}`TauCeti.MooreLoopSpace.not_isHurewiczFibration_length`,
+  {forward}`TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_const`: when the fundamental group is
   nontrivial, neither the length nor the Moore loop map of the map to a point is a Hurewicz
   fibration.
-* `TauCeti.MooreLoopSpace.not_forall_isHurewiczFibration_map`: the Moore loop map of a Hurewicz
-  fibration need not be a Hurewicz fibration.
-* `TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_fst`,
-  `TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_fst_addCircle`: the Moore loop map of the
-  projection `B × X → B` is not a Hurewicz fibration when the fundamental group of `X` is
-  nontrivial, for instance for `X = S¹`.
-* `TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_const_unit`: the Moore loop map of the
-  inclusion of a point is not a Hurewicz fibration when a path leaves the point.
-* `TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_const_unit_addCircle`: the Moore loop map of
-  the inclusion of a point of `S¹` is not a Hurewicz fibration.
-* `TauCeti.MooreLoopSpace.fiberConstOfLengthHomeomorph`: the fibre of the Moore loop map over a
-  constant loop of positive length is the loop space of the fibre.
-* `TauCeti.IsHurewiczFibration.posLengthMap`: on the Moore loops of positive length, the Moore
-  loop map of a Hurewicz fibration is a Hurewicz fibration.
-* `TauCeti.IsHurewiczFibration.posLengthMap_posLengthMap`: so is the induced map one level up, on
-  positive-length Moore loops of positive-length Moore loops.
+* {forward}`TauCeti.MooreLoopSpace.not_forall_isHurewiczFibration_map`: the Moore loop map of a
+  Hurewicz fibration need not be a Hurewicz fibration.
+* {forward}`TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_fst`,
+  {forward}`TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_fst_addCircle`: the Moore loop map of
+  the projection $`B \times X \to B` is not a Hurewicz fibration when the fundamental group of $`X`
+  is nontrivial, for instance for $`X = S^1`.
+* {forward}`TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_const_unit`: the Moore loop map of
+  the inclusion of a point is not a Hurewicz fibration when a path leaves the point.
+* {forward}`TauCeti.MooreLoopSpace.not_isHurewiczFibration_map_const_unit_addCircle`: the Moore loop
+  map of the inclusion of a point of $`S^1` is not a Hurewicz fibration.
+* {forward}`TauCeti.MooreLoopSpace.fiberConstOfLengthHomeomorph`: the fibre of the Moore loop map
+  over a constant loop of positive length is the loop space of the fibre.
+* {forward}`TauCeti.IsHurewiczFibration.posLengthMap`: on the Moore loops of positive length, the
+  Moore loop map of a Hurewicz fibration is a Hurewicz fibration.
+* {forward}`TauCeti.IsHurewiczFibration.posLengthMap_posLengthMap`: so is the induced map one level
+  up, on positive-length Moore loops of positive-length Moore loops.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapters I.7 and III.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapters I.7 and III.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1.
 -/
@@ -103,9 +108,10 @@ variable {X : Type u} [TopologicalSpace X] {x : X}
 
 /-! ### The length of Moore loops is not a fibration -/
 
-/-- If the length of Moore loops at `x` has the homotopy lifting property with respect to a
-nonempty space, then every Moore loop at `x` is joined to the unit: lift the path of lengths from
-`γ.length` down to `0`, which ends at a loop of length zero. -/
+/-- If the length of Moore loops at {lean}`x` has the homotopy lifting property with respect to a
+nonempty space, then every Moore loop at {lean}`x` is joined to the unit: lift the path of lengths
+from {name (full := TauCeti.MooreLoopSpace.length)}`length` of γ down to $`0`, which ends at a loop
+of length zero. -/
 theorem pathConnectedSpace_of_hasHomotopyLiftingProperty_length {A : Type w}
     [TopologicalSpace A] [Nonempty A]
     (h : HasHomotopyLiftingProperty (length : MooreLoopSpace X x → ℝ≥0) A) :
@@ -122,25 +128,25 @@ theorem pathConnectedSpace_of_hasHomotopyLiftingProperty_length {A : Type w}
     exact ⟨⟨Γ, hΓ₀, hΓ₁⟩⟩
   exact { nonempty := ⟨1⟩, joined := fun γ δ ↦ (hjoined γ).trans (hjoined δ).symm }
 
-/-- If the length of Moore loops at `x` has the homotopy lifting property with respect to a
-nonempty space, then the fundamental group of `X` at `x` is trivial. -/
+/-- If the length of Moore loops at {lean}`x` has the homotopy lifting property with respect to a
+nonempty space, then the fundamental group of {lean}`X` at {lean}`x` is trivial. -/
 theorem subsingleton_fundamentalGroup_of_hasHomotopyLiftingProperty_length {A : Type w}
     [TopologicalSpace A] [Nonempty A]
     (h : HasHomotopyLiftingProperty (length : MooreLoopSpace X x → ℝ≥0) A) :
     Subsingleton (FundamentalGroup X x) :=
   (pathConnectedSpace_iff x).1 (pathConnectedSpace_of_hasHomotopyLiftingProperty_length h)
 
-/-- **The length of Moore loops is not a Hurewicz fibration** when the fundamental group is
-nontrivial: its fibre over `0` is a single point. -/
+/-- *The length of Moore loops is not a Hurewicz fibration* when the fundamental group is
+nontrivial: its fibre over $`0` is a single point. -/
 theorem not_isHurewiczFibration_length [Nontrivial (FundamentalGroup X x)] :
     ¬ IsHurewiczFibration.{w} (length : MooreLoopSpace X x → ℝ≥0) := fun h ↦
   not_subsingleton (FundamentalGroup X x) <|
     subsingleton_fundamentalGroup_of_hasHomotopyLiftingProperty_length
       (h.hasHomotopyLiftingProperty PUnit)
 
-/-- When the fundamental group of `X` at `x` is nontrivial, the Moore loop map of the map from `X`
-to a point is not a Hurewicz fibration, although the map to a point is one
-(`TauCeti.isHurewiczFibration_of_subsingleton`). -/
+/-- When the fundamental group of {lean}`X` at {lean}`x` is nontrivial, the Moore loop map of the
+map from {lean}`X` to a point is not a Hurewicz fibration, although the map to a point is one
+({name}`TauCeti.isHurewiczFibration_of_subsingleton`). -/
 theorem not_isHurewiczFibration_map_const [Nontrivial (FundamentalGroup X x)] :
     ¬ IsHurewiczFibration.{w}
       (map (.const X ()) rfl : MooreLoopSpace X x → MooreLoopSpace Unit ()) := fun h ↦ by
@@ -148,7 +154,7 @@ theorem not_isHurewiczFibration_map_const [Nontrivial (FundamentalGroup X x)] :
     funext fun γ ↦ by simp
   exact not_isHurewiczFibration_length (hlength ▸ (lengthHomeomorph ()).isHurewiczFibration.comp h)
 
-/-- **The Moore loop map of a Hurewicz fibration need not be a Hurewicz fibration.** The map from
+/-- *The Moore loop map of a Hurewicz fibration need not be a Hurewicz fibration.* The map from
 the circle to a point is a Hurewicz fibration, but its Moore loop map is not. -/
 theorem not_forall_isHurewiczFibration_map :
     ¬ ∀ (E B : Type) [TopologicalSpace E] [TopologicalSpace B] (p : C(E, B)) (e : E),
@@ -166,8 +172,8 @@ section Prod
 
 variable {B : Type v} [TopologicalSpace B]
 
-/-- If the Moore loop map of the projection `B × X → B` at `(b, x)` lifts homotopies from a space,
-then so does the length of the Moore loops of `X` at `x`. -/
+/-- If the Moore loop map of the projection $`B \times X \to B` at $`(b, x)` lifts homotopies from a
+space, then so does the length of the Moore loops of {lean}`X` at {lean}`x`. -/
 theorem hasHomotopyLiftingProperty_length_of_map_fst {A : Type w} [TopologicalSpace A] (b : B)
     (h : HasHomotopyLiftingProperty
       (map (y := b) (.fst : C(B × X, B)) rfl : MooreLoopSpace (B × X) (b, x) → _) A) :
@@ -200,12 +206,13 @@ theorem hasHomotopyLiftingProperty_length_of_map_fst {A : Type w} [TopologicalSp
   exact (length_map _ _ _).trans <| (length_map _ _ _).symm.trans <| by
     simpa using congrArg length (congrFun hG ta)
 
-/-- **The Moore loop map of the projection `B × X → B` is not a Hurewicz fibration** when the
-fundamental group of `X` at `x` is nontrivial, although the projection is one
-(`TauCeti.isHurewiczFibration_fst`). Over the unit of `B` its fibre is a single point
-(`TauCeti.MooreLoopSpace.map_eq_one_iff`), while over the constant loop of length `L > 0` at `b` it
-is a copy of the loop space of `X` at `x` (`TauCeti.MooreLoopSpace.fiberConstOfLengthHomeomorph`),
-and the constant loops of lengths `s L`, `s ∈ [0, 1]`, join these two points of the base. -/
+/-- *The Moore loop map of the projection $`B \times X \to B` is not a Hurewicz fibration* when the
+fundamental group of {lean}`X` at {lean}`x` is nontrivial, although the projection is one
+({name}`TauCeti.isHurewiczFibration_fst`). Over the unit of {lean}`B` its fibre is a single point
+({name}`TauCeti.MooreLoopSpace.map_eq_one_iff`), while over the constant loop of length $`L > 0` at
+{lean}`b` it is a copy of the loop space of {lean}`X` at {lean}`x`
+({forward}`TauCeti.MooreLoopSpace.fiberConstOfLengthHomeomorph`), and the constant loops of lengths
+$`s L`, $`s \in [0, 1]`, join these two points of the base. -/
 theorem not_isHurewiczFibration_map_fst [Nontrivial (FundamentalGroup X x)] (b : B) :
     ¬ IsHurewiczFibration.{w}
       (map (y := b) (.fst : C(B × X, B)) rfl : MooreLoopSpace (B × X) (b, x) → _) :=
@@ -213,8 +220,8 @@ theorem not_isHurewiczFibration_map_fst [Nontrivial (FundamentalGroup X x)] (b :
     subsingleton_fundamentalGroup_of_hasHomotopyLiftingProperty_length
       (hasHomotopyLiftingProperty_length_of_map_fst b (h.hasHomotopyLiftingProperty PUnit))
 
-/-- **For the projection `B × S¹ → B`, a Hurewicz fibration, the Moore loop map is not a Hurewicz
-fibration**, for every space `B`, at every base point. -/
+/-- *For the projection $`B \times S^1 \to B`, a Hurewicz fibration, the Moore loop map is not a
+Hurewicz fibration*, for every space {lean}`B`, at every base point. -/
 theorem not_isHurewiczFibration_map_fst_addCircle (b : B) (z : AddCircle (1 : ℝ)) :
     ¬ IsHurewiczFibration.{w} (map (y := b) (.fst : C(B × AddCircle (1 : ℝ), B)) rfl :
       MooreLoopSpace (B × AddCircle (1 : ℝ)) (b, z) → _) := by
@@ -230,11 +237,11 @@ section Point
 
 variable {y : X}
 
-/-- **The Moore loop map of the inclusion of a point is not a Hurewicz fibration** as soon as a
-path leaves the point. Its image is the set of constant loops at `x`
-(`TauCeti.MooreLoopSpace.map_const_apply`), and running a path from `x` to `y ≠ x` up to time `s`
-and back, for `s ∈ [0, 1]`, is a path of Moore loops at `x` from the unit, a constant loop, to a
-loop through `y`, which is not constant. -/
+/-- *The Moore loop map of the inclusion of a point is not a Hurewicz fibration* as soon as a path
+leaves the point. Its image is the set of constant loops at {lean}`x`
+({name}`TauCeti.MooreLoopSpace.map_const_apply`), and running a path from {lean}`x` to $`y \ne x` up
+to time $`s` and back, for $`s \in [0, 1]`, is a path of Moore loops at {lean}`x` from the unit, a
+constant loop, to a loop through {lean}`y`, which is not constant. -/
 theorem not_isHurewiczFibration_map_const_unit (hxy : Joined x y) (hy : y ≠ x) :
     ¬ IsHurewiczFibration.{w}
       (map (y := x) (.const Unit x) rfl : MooreLoopSpace Unit () → MooreLoopSpace X x) := by
@@ -262,9 +269,10 @@ theorem not_isHurewiczFibration_map_const_unit (hxy : Joined x y) (hy : y ≠ x)
       MoorePath.truncate_trans_symm_apply_self hxy.somePath.toMoorePath (s := 1) (by simp)]
       using hval.symm
 
-/-- **For the inclusion of a point `z` of the circle, the Moore loop map `[0, ∞) → Ω_z S¹` is not
-a Hurewicz fibration**. The inclusion `Unit → S¹` of `z` is not one either, by
-`TauCeti.not_isHurewiczFibration_const_unit` applied to any point `y ≠ z`. -/
+/-- *For the inclusion of a point {lean}`z` of the circle, the Moore loop map
+$`[0, \infty) \to \Omega_z S^1` is not a Hurewicz fibration*. The inclusion
+$`\operatorname{Unit} \to S^1` of {lean}`z` is not one either, by
+{name}`TauCeti.not_isHurewiczFibration_const_unit` applied to any point $`y \ne z`. -/
 theorem not_isHurewiczFibration_map_const_unit_addCircle (z : AddCircle (1 : ℝ)) :
     ¬ IsHurewiczFibration.{w} (map (y := z) (.const Unit z) rfl :
       MooreLoopSpace Unit () → MooreLoopSpace (AddCircle (1 : ℝ)) z) := by
@@ -281,7 +289,7 @@ section Fiber
 variable {Y : Type v} [TopologicalSpace Y] {y : Y} (f : C(X, Y)) (hf : f x = y) {L : ℝ≥0}
 
 /-- Every point of a Moore loop in the fibre of the Moore loop map over the constant loop of
-length `L` lies in the fibre of `f`. -/
+length {lean}`L` lies in the fibre of {lean}`f`. -/
 private theorem apply_toPath_mem_preimage_singleton
     (γ : (map f hf ⁻¹' {constOfLength y L} : Set (MooreLoopSpace X x))) (s : I) :
     γ.val.toPath s ∈ f ⁻¹' {y} := by
@@ -290,8 +298,8 @@ private theorem apply_toPath_mem_preimage_singleton
   have h := congrArg (fun δ : MooreLoopSpace Y (f x) ↦ δ.toPath s) hγ
   simpa [toPath_map] using h
 
-/-- A loop in the fibre `f ⁻¹' {y}`, run in time `L > 0`, is a Moore loop in the fibre of the
-Moore loop map of `f` over the constant loop of length `L`. -/
+/-- A loop in the fibre {lean}`f ⁻¹' {y}`, run in time $`L > 0`, is a Moore loop in the fibre of the
+Moore loop map of {lean}`f` over the constant loop of length {lean}`L`. -/
 private theorem map_posLengthHomeomorph_symm_eq_constOfLength (hL : 0 < L)
     (c : Path (⟨x, hf⟩ : f ⁻¹' {y}) ⟨x, hf⟩) :
     map f hf ((posLengthHomeomorph x).symm (⟨L, hL⟩, c.map continuous_subtypeVal)).val =
@@ -308,11 +316,11 @@ private theorem map_posLengthHomeomorph_symm_eq_constOfLength (hL : 0 < L)
   exact hmem _
 
 variable (x) in
-/-- **The fibre of the Moore loop map over a constant loop of positive length is the loop space of
-the fibre**: for `L > 0`, the Moore loops at `x` that `f` sends to the constant loop of length `L`
-at `y = f x` are, through their reparametrization to the unit interval, the loops at `x` in the
-fibre `f ⁻¹' {y}`. Over the unit, the fibre is a single point instead
-(`TauCeti.MooreLoopSpace.map_eq_one_iff`). -/
+/-- *The fibre of the Moore loop map over a constant loop of positive length is the loop space of
+the fibre*: for $`L > 0`, the Moore loops at {lean}`x` that {lean}`f` sends to the constant loop of
+length {lean}`L` at {lean}`y = f x` are, through their reparametrization to the unit interval, the
+loops at {lean}`x` in the fibre {lean}`f ⁻¹' {y}`. Over the unit, the fibre is a single point
+instead ({name}`TauCeti.MooreLoopSpace.map_eq_one_iff`). -/
 def fiberConstOfLengthHomeomorph (hL : 0 < L) :
     (map f hf ⁻¹' {constOfLength y L} : Set (MooreLoopSpace X x)) ≃ₜ
       Path (⟨x, hf⟩ : f ⁻¹' {y}) ⟨x, hf⟩ where
@@ -337,8 +345,8 @@ def fiberConstOfLengthHomeomorph (hL : 0 < L) :
     (continuous_const.prodMk (continuous_loopMap continuous_subtypeVal _))).subtypeVal.subtype_mk
       _
 
-/-- The loop of the fibre attached to a Moore loop `γ` by `fiberConstOfLengthHomeomorph` is the
-reparametrization `toPath γ` of `γ` to the unit interval. -/
+/-- The loop of the fibre attached to a Moore loop {lean}`γ` by {name}`fiberConstOfLengthHomeomorph`
+is the reparametrization $`\operatorname{toPath}(\gamma)` of {lean}`γ` to the unit interval. -/
 @[simp]
 theorem coe_fiberConstOfLengthHomeomorph_apply (hL : 0 < L)
     (γ : (map f hf ⁻¹' {constOfLength y L} : Set (MooreLoopSpace X x))) (s : I) :
@@ -346,8 +354,8 @@ theorem coe_fiberConstOfLengthHomeomorph_apply (hL : 0 < L)
   Path.codRestrict_coe (x := ⟨x, hf⟩) (y := ⟨x, hf⟩) _
     (apply_toPath_mem_preimage_singleton f hf γ) s
 
-/-- The inverse of `fiberConstOfLengthHomeomorph` runs a loop of the fibre in time `L`, by the
-inverse of `posLengthHomeomorph`. -/
+/-- The inverse of {name}`fiberConstOfLengthHomeomorph` runs a loop of the fibre in time {lean}`L`,
+by the inverse of {name}`posLengthHomeomorph`. -/
 @[simp]
 theorem coe_fiberConstOfLengthHomeomorph_symm_apply (hL : 0 < L)
     (c : Path (⟨x, hf⟩ : f ⁻¹' {y}) ⟨x, hf⟩) :
@@ -365,12 +373,13 @@ open MooreLoopSpace
 
 variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
 
-/-- **On the Moore loops of positive length, the Moore loop map of a Hurewicz fibration is a
-Hurewicz fibration.** Under `MooreLoopSpace.posLengthHomeomorph` the map `posLengthMap p` is the
-product of the identity of `(0, ∞)` with the fixed-interval loop map
-(`MooreLoopSpace.posLengthHomeomorph_posLengthMap`), a Hurewicz fibration by
-`TauCeti.IsHurewiczFibration.loopMap`. Without the restriction to positive lengths the statement
-fails (`TauCeti.MooreLoopSpace.not_forall_isHurewiczFibration_map`). -/
+/-- *On the Moore loops of positive length, the Moore loop map of a Hurewicz fibration is a Hurewicz
+fibration.* Under {name}`MooreLoopSpace.posLengthHomeomorph` the map
+{name (full := TauCeti.MooreLoopSpace.posLengthMap)}`posLengthMap` of {lean}`p` is the product of
+the identity of $`(0, \infty)` with the fixed-interval loop map
+({name}`MooreLoopSpace.posLengthHomeomorph_posLengthMap`), a Hurewicz fibration by
+{name}`TauCeti.IsHurewiczFibration.loopMap`. Without the restriction to positive lengths the
+statement fails ({name}`TauCeti.MooreLoopSpace.not_forall_isHurewiczFibration_map`). -/
 theorem IsHurewiczFibration.posLengthMap (hp : IsHurewiczFibration.{w} p) (e : E) :
     IsHurewiczFibration.{w} (MooreLoopSpace.posLengthMap ⟨p, hp.continuous⟩ rfl (x := e)) := by
   have h : ⇑(MooreLoopSpace.posLengthMap ⟨p, hp.continuous⟩ rfl (x := e)) =
@@ -387,11 +396,11 @@ theorem IsHurewiczFibration.posLengthMap (hp : IsHurewiczFibration.{w} p) (e : E
     (((Homeomorph.refl (Set.Ioi (0 : ℝ≥0))).isHurewiczFibration.prodMap
       (hp.loopMap e)).comp_homeomorph _)
 
-/-- **Double loops: the positive-length Moore loop map of a Hurewicz fibration is again a Hurewicz
-fibration one level up.** For a Hurewicz fibration `p : E → B` and a Moore loop `c` of positive
-length at `e`, for instance the constant loop of length `1`, the map induced by
-`posLengthMap p : Ω^{>0}_e E → Ω^{>0}_{p e} B` on the Moore loops of positive length based at `c`
-is a Hurewicz fibration. -/
+/-- *Double loops: the positive-length Moore loop map of a Hurewicz fibration is again a Hurewicz
+fibration one level up.* For a Hurewicz fibration $`p : E \to B` and a Moore loop {lean}`c` of
+positive length at {lean}`e`, for instance the constant loop of length $`1`, the map induced by
+the map $`\Omega^{>0}_e E \to \Omega^{>0}_{p(e)} B` of {name}`MooreLoopSpace.posLengthMap` along
+$`p` on the Moore loops of positive length based at {lean}`c` is a Hurewicz fibration. -/
 theorem IsHurewiczFibration.posLengthMap_posLengthMap (hp : IsHurewiczFibration.{w} p) (e : E)
     (c : (length ⁻¹' Set.Ioi 0 : Set (MooreLoopSpace E e))) :
     IsHurewiczFibration.{w}

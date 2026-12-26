@@ -6,28 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Semicontinuity.Hemicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact images under upper hemicontinuous correspondences
 
-A correspondence `f : α → Set β` that is upper hemicontinuous on a compact set `K` and has compact
-values there maps `K` to a compact set: `⋃ x ∈ K, f x` is compact
-(`IsCompact.biUnion_of_upperHemicontinuousOn`). This is the set-valued analogue of
-`IsCompact.image_of_continuousOn`; for a single-valued `f` the hypotheses say that `f` is
-continuous on `K` (`upperHemicontinuousOn_singleton_iff`). No separation axiom is needed.
+A correspondence {forward_lean}`(f : α → Set β)` that is upper hemicontinuous on a compact set $`K`
+and has compact values there maps $`K` to a compact set: $`\bigcup x \in K, f x` is compact
+({forward}`IsCompact.biUnion_of_upperHemicontinuousOn`). This is the set-valued analogue of
+{name}`IsCompact.image_of_continuousOn`; for a single-valued $`f` the hypotheses say that $`f` is
+continuous on $`K` ({name}`upperHemicontinuousOn_singleton_iff`). No separation axiom is needed.
 
 It is how parameter families of problems without uniqueness are handled: if the solution set of
 each problem is compact and depends upper hemicontinuously on the parameter, then the solutions of
 all the problems with parameters in a compact set form a compact set.
 
-Upper hemicontinuity within `s` at a point whose neighbourhood filter within `s` is countably
-generated can be checked along sequences in `s`
-(`UpperHemicontinuousWithinAt.of_seq_forall_isOpen`): it suffices that for every sequence
-`xₖ → x₀` in `s`, every open set containing `f x₀` eventually contains `f xₖ`.
+Upper hemicontinuity within $`s` at a point whose neighbourhood filter within $`s` is countably
+generated can be checked along sequences in $`s`
+({forward}`UpperHemicontinuousWithinAt.of_seq_forall_isOpen`): it suffices that for every sequence
+$`x_k \to x_0` in $`s`, every open set containing $`f x_0` eventually contains $`f x_k`.
 
 ## References
 
-* C. D. Aliprantis, K. C. Border, *Infinite Dimensional Analysis*, 3rd ed., Springer, 2006,
+* C. D. Aliprantis, K. C. Border, _Infinite Dimensional Analysis_, 3rd ed., Springer, 2006,
   Lemma 17.8.
 -/
 
@@ -37,10 +40,10 @@ open Set Filter Topology
 
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
 
-/-- **Sequential criterion for upper hemicontinuity.** If the neighbourhood filter of `x₀` within
-`s` is countably generated, then `f` is upper hemicontinuous at `x₀` within `s` as soon as, for
-every sequence `xₖ` in `s` tending to `x₀` and every open set `U` containing `f x₀`, eventually
-`f xₖ ⊆ U`. -/
+/-- *Sequential criterion for upper hemicontinuity.* If the neighbourhood filter of {lean}`x₀`
+within {lean}`s` is countably generated, then {lean}`f` is upper hemicontinuous at {lean}`x₀` within
+{lean}`s` as soon as, for every sequence $`x_k` in {lean}`s` tending to {lean}`x₀` and every open
+set $`U` containing {lean}`f x₀`, eventually $`f x_k \subseteq U`. -/
 theorem UpperHemicontinuousWithinAt.of_seq_forall_isOpen {f : α → Set β} {s : Set α} {x₀ : α}
     [(𝓝[s] x₀).IsCountablyGenerated]
     (h : ∀ x : ℕ → α, Tendsto x atTop (𝓝[s] x₀) → (∀ k, x k ∈ s) →
@@ -54,9 +57,9 @@ theorem UpperHemicontinuousWithinAt.of_seq_forall_isOpen {f : α → Set β} {s 
   obtain ⟨k, hk⟩ := (h x hx (fun k => (hxU k).2) U hU hfU).exists
   exact (hxU k).1 hk
 
-/-- **The image of a compact set under an upper hemicontinuous correspondence with compact values
-is compact.** If `f` is upper hemicontinuous on the compact set `K` and every `f x`, `x ∈ K`, is
-compact, then `⋃ x ∈ K, f x` is compact. -/
+/-- *The image of a compact set under an upper hemicontinuous correspondence with compact values is
+compact.* If {lean}`f` is upper hemicontinuous on the compact set {lean}`K` and every $`f(x)`,
+$`x \in K`, is compact, then $`\bigcup x \in K, f x` is compact. -/
 theorem IsCompact.biUnion_of_upperHemicontinuousOn {f : α → Set β} {K : Set α}
     (hK : IsCompact K) (hf : UpperHemicontinuousOn f K) (hfK : ∀ x ∈ K, IsCompact (f x)) :
     IsCompact (⋃ x ∈ K, f x) := by

@@ -11,27 +11,45 @@ public import Mathlib.CategoryTheory.EssentialImage
 public import TauCeti.Topology.Algebra.Module.Equiv.Pi
 import TauCeti.CategoryTheory.EqToHom
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate morphisms, strata, and constant-rank comparison for bundle atlases
 
-Each rank stratum `{x : X // A.rank x = m}` of `A : FiniteRankAtlas 𝕜 X` carries a constant-rank
-point-indexed core `A.stratumCore m`. Pulling `A.stratumCore m` and `D.stratumCore n` back to the
-clopen joint rank strata `StratumPair A D m n = {x : X // A.rank x = m ∧ D.rank x = n}` and
-reading atlas morphisms via `FiniteRankAtlas.Hom.fiberCLM` and
-`FiniteRankAtlas.continuous_mk_iff_rankStrata` yields an additive equivalence
-`FiniteRankAtlas.coordinateHomAddEquiv` between `A ⟶ D` and families of compatible
-`VectorBundleCore.CoordinateHom` morphisms across `(m, n) : ℕ × ℕ`, without assuming
-`CompleteSpace 𝕜`. Reading the coordinate morphism of `f : A ⟶ D` on the swapped joint stratum
-(`FiniteRankAtlas.swapStratumCoordinateHom`) gives the reverse-direction stratum morphisms used
-for inverses and transposes.
+Each rank stratum $`\{x : X \mid \operatorname{rank}_A(x) = m\}` of $`A` :
+{forward_lean (ns := TauCeti)}`FiniteRankAtlas 𝕜 X` carries a constant-rank point-indexed core
+{name (full := TauCeti.FiniteRankAtlas.stratumCore)}`FiniteRankAtlas.stratumCore` of $`A` at $`m`.
+Pulling {name (full := TauCeti.FiniteRankAtlas.stratumCore)}`FiniteRankAtlas.stratumCore` of $`A` at
+$`m` and {name (full := TauCeti.FiniteRankAtlas.stratumCore)}`FiniteRankAtlas.stratumCore` of $`D`
+at $`n` back to the clopen joint rank strata
+{forward (full := TauCeti.FiniteRankAtlas.StratumPair)}`StratumPair` $`A, D, m, n`, i.e.
+$`\{x : X \mid \operatorname{rank}_A(x) = m \land \operatorname{rank}_D(x) = n\}` and reading atlas
+morphisms via {name (full := TauCeti.FiniteRankAtlas.Hom.fiberCLM)}`FiniteRankAtlas.Hom.fiberCLM`
+and
+{name (full := TauCeti.FiniteRankAtlas.continuous_mk_iff_rankStrata)}`FiniteRankAtlas.continuous_mk_iff_rankStrata`
+yields an additive equivalence
+{forward (full := TauCeti.FiniteRankAtlas.coordinateHomAddEquiv)}`FiniteRankAtlas.coordinateHomAddEquiv`
+between $`A \longrightarrow D` and families of compatible {name}`VectorBundleCore.CoordinateHom`
+morphisms across $`(m, n) : \mathbb{N} \times \mathbb{N}`, without assuming {name}`CompleteSpace` 𝕜.
+Reading the coordinate morphism of $`f : A \longrightarrow D` on the swapped joint stratum
+({forward (full := TauCeti.FiniteRankAtlas.swapStratumCoordinateHom)}`FiniteRankAtlas.swapStratumCoordinateHom`)
+gives the reverse-direction stratum morphisms used for inverses and transposes.
 
-Pointwise bijectivity on fibres reflects isomorphisms in `FiniteRankAtlas 𝕜 X`
-(`FiniteRankAtlas.isIso_iff_bijective`, generalizing `FiniteRankBundleCore.isIso_iff_bijective`;
-see Hatcher, *Vector Bundles and K-Theory*, §1.1). Separately, `FiniteRankAtlas.ofCoreFunctor`
-gives a full, faithful, additive embedding of constant-rank `FiniteRankBundleCore 𝕜 X` into
-`FiniteRankAtlas 𝕜 X` (acting on morphisms via `FiniteRankAtlas.ofCoreMap`) whose essential image
-consists of the atlases of globally constant rank (`FiniteRankAtlas.essImage_ofCoreFunctor_iff`).
+Pointwise bijectivity on fibres reflects isomorphisms in
+{name (full := TauCeti.FiniteRankAtlas)}`FiniteRankAtlas` 𝕜 X
+({forward (full := TauCeti.FiniteRankAtlas.isIso_iff_bijective)}`FiniteRankAtlas.isIso_iff_bijective`,
+generalizing
+{name (full := TauCeti.FiniteRankBundleCore.isIso_iff_bijective)}`FiniteRankBundleCore.isIso_iff_bijective`;
+see Hatcher, _Vector Bundles and K-Theory_, §1.1). Separately,
+{forward (full := TauCeti.FiniteRankAtlas.ofCoreFunctor)}`FiniteRankAtlas.ofCoreFunctor` gives a
+full, faithful, additive embedding of constant-rank
+{name (full := TauCeti.FiniteRankBundleCore)}`FiniteRankBundleCore` 𝕜 X into
+{name (full := TauCeti.FiniteRankAtlas)}`FiniteRankAtlas` 𝕜 X (acting on morphisms via
+{forward (full := TauCeti.FiniteRankAtlas.ofCoreMap)}`FiniteRankAtlas.ofCoreMap`) whose essential
+image consists of the atlases of globally constant rank
+({forward (full := TauCeti.FiniteRankAtlas.essImage_ofCoreFunctor_iff)}`FiniteRankAtlas.essImage_ofCoreFunctor_iff`).
 -/
 
 public section
@@ -44,13 +62,13 @@ universe u v
 
 variable {𝕜 : Type v} [NontriviallyNormedField 𝕜] {X : Type u} [TopologicalSpace X]
 
-/-! ### Clopen-stratum cores and coordinate morphisms -/
+/-! ## Clopen-stratum cores and coordinate morphisms -/
 
-/-- The clopen locus where `A` has rank `m` and `D` has rank `n`. -/
+/-- The clopen locus where {lean}`A` has rank {lean}`m` and {lean}`D` has rank {lean}`n`. -/
 abbrev StratumPair (A D : FiniteRankAtlas 𝕜 X) (m n : ℕ) : Type u :=
   {x : X // A.rank x = m ∧ D.rank x = n}
 
-/-- Inclusion of the `(m, n)` joint rank stratum into the `m`th rank stratum of `A`. -/
+/-- Inclusion of the $`(m, n)` joint rank stratum into the {lean}`m`th rank stratum of {lean}`A`. -/
 def stratumPairFst (A D : FiniteRankAtlas 𝕜 X) (m n : ℕ) :
     C(StratumPair A D m n, {x : X // A.rank x = m}) :=
   ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
@@ -58,7 +76,7 @@ def stratumPairFst (A D : FiniteRankAtlas 𝕜 X) (m n : ℕ) :
 @[simp] theorem stratumPairFst_apply (A D : FiniteRankAtlas 𝕜 X) (m n : ℕ)
     (x : StratumPair A D m n) : stratumPairFst A D m n x = ⟨x.val, x.property.1⟩ := (rfl)
 
-/-- Inclusion of the `(m, n)` joint rank stratum into the `n`th rank stratum of `D`. -/
+/-- Inclusion of the $`(m, n)` joint rank stratum into the {lean}`n`th rank stratum of {lean}`D`. -/
 def stratumPairSnd (A D : FiniteRankAtlas 𝕜 X) (m n : ℕ) :
     C(StratumPair A D m n, {x : X // D.rank x = n}) :=
   ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
@@ -66,8 +84,8 @@ def stratumPairSnd (A D : FiniteRankAtlas 𝕜 X) (m n : ℕ) :
 @[simp] theorem stratumPairSnd_apply (A D : FiniteRankAtlas 𝕜 X) (m n : ℕ)
     (x : StratumPair A D m n) : stratumPairSnd A D m n x = ⟨x.val, x.property.2⟩ := (rfl)
 
-/-- Swap the rank conditions, identifying the `(m, n)` joint rank stratum of `A` and `D` with
-the `(n, m)` joint rank stratum of `D` and `A`. -/
+/-- Swap the rank conditions, identifying the $`(m, n)` joint rank stratum of {lean}`A` and
+{lean}`D` with the $`(n, m)` joint rank stratum of {lean}`D` and {lean}`A`. -/
 def stratumPairSwap (A D : FiniteRankAtlas 𝕜 X) (m n : ℕ) :
     C(StratumPair A D m n, StratumPair D A n m) :=
   ⟨fun x ↦ ⟨x.val, x.property.2, x.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
@@ -76,18 +94,18 @@ def stratumPairSwap (A D : FiniteRankAtlas 𝕜 X) (m n : ℕ) :
     (x : StratumPair A D m n) :
     stratumPairSwap A D m n x = ⟨x.val, x.property.2, x.property.1⟩ := (rfl)
 
-/-- A coordinate morphism on the `(m, n)` joint rank stratum. -/
+/-- A coordinate morphism on the $`(m, n)` joint rank stratum. -/
 abbrev StratumCoordinateHom (A D : FiniteRankAtlas 𝕜 X) (m n : ℕ) :=
   (A.stratumCore m).pullback (stratumPairFst A D m n) ⟶
     (D.stratumCore n).pullback (stratumPairSnd A D m n)
 
-/-- Canonical continuous linear equivalence reindexing the fibre `A.Fiber x` to `Fin n → 𝕜` along
-`hx : A.rank x = n`. -/
+/-- Canonical continuous linear equivalence reindexing the fibre {lean}`A.Fiber x` to
+{lean}`Fin n → 𝕜` along {lean}`hx : A.rank x = n`. -/
 def stratumFiberEquiv (A : FiniteRankAtlas 𝕜 X) {n : ℕ} {x : X} (hx : A.rank x = n) :
     A.Fiber x ≃L[𝕜] (Fin n → 𝕜) :=
   ContinuousLinearEquiv.piCongrLeft 𝕜 (fun _ : Fin n ↦ 𝕜) (finCongr hx)
 
-/-- `A.stratumFiberEquiv hx` is the reindexing of coordinates along `finCongr hx`. -/
+/-- {lean}`A.stratumFiberEquiv hx` is the reindexing of coordinates along {lean}`finCongr hx`. -/
 theorem stratumFiberEquiv_def (A : FiniteRankAtlas 𝕜 X) {n : ℕ} {x : X} (hx : A.rank x = n) :
     A.stratumFiberEquiv hx =
       ContinuousLinearEquiv.piCongrLeft 𝕜 (fun _ : Fin n ↦ 𝕜) (finCongr hx) :=
@@ -107,8 +125,8 @@ theorem stratumFiberEquiv_def (A : FiniteRankAtlas 𝕜 X) {n : ℕ} {x : X} (hx
       ContinuousLinearEquiv.refl 𝕜 (A.Fiber x) := by
   simp [stratumFiberEquiv]
 
-/-- The continuous linear map `(Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)` induced by an atlas morphism
-`f : A ⟶ D` at a point `x` of the `(m, n)` joint rank stratum. -/
+/-- The continuous linear map {lean}`(Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)` induced by an atlas morphism
+$`f : A \longrightarrow D` at a point {lean}`x` of the $`(m, n)` joint rank stratum. -/
 def stratumFiberCLM {A D : FiniteRankAtlas 𝕜 X} {m n : ℕ} (f : A ⟶ D)
     (x : StratumPair A D m n) : (Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜) :=
   (D.stratumFiberEquiv x.property.2).toContinuousLinearMap.comp
@@ -121,8 +139,8 @@ def stratumFiberCLM {A D : FiniteRankAtlas 𝕜 X} {m n : ℕ} (f : A ⟶ D)
         (f.fiberCLM x.val ((A.stratumFiberEquiv x.property.1).symm v)) :=
   (rfl)
 
-/-- Coordinate evaluation of `stratumFiberCLM f x` applies `f.fiberMap x.1` and reindexes by
-`Fin.cast`. -/
+/-- Coordinate evaluation of {lean}`stratumFiberCLM f x` applies {lean}`f.fiberMap x.1` and
+reindexes by {name}`Fin.cast`. -/
 theorem stratumFiberCLM_apply_apply {A D : FiniteRankAtlas 𝕜 X} {m n : ℕ} (f : A ⟶ D)
     (x : StratumPair A D m n) (v : Fin m → 𝕜) (i : Fin n) :
     stratumFiberCLM f x v i =
@@ -130,7 +148,8 @@ theorem stratumFiberCLM_apply_apply {A D : FiniteRankAtlas 𝕜 X} {m n : ℕ} (
         (Fin.cast x.property.2.symm i) := by
   simp
 
-/-- On the diagonal stratum point `⟨x, rfl, rfl⟩`, `stratumFiberCLM f` equals `f.fiberCLM x`. -/
+/-- On the diagonal stratum point {lean}`(⟨x, rfl, rfl⟩ : StratumPair A D (A.rank x) (D.rank x))`,
+{lean}`stratumFiberCLM f` equals {lean}`f.fiberCLM x`. -/
 @[simp] theorem stratumFiberCLM_self {A D : FiniteRankAtlas 𝕜 X} (f : A ⟶ D) (x : X) :
     stratumFiberCLM f (⟨x, rfl, rfl⟩ : StratumPair A D (A.rank x) (D.rank x)) =
       f.fiberCLM x := by
@@ -143,7 +162,7 @@ theorem stratumFiberCLM_apply_apply {A D : FiniteRankAtlas 𝕜 X} {m n : ℕ} (
   ext v
   simp
 
-/-- `stratumFiberCLM f x` is bijective iff `f.fiberMap x.val` is bijective. -/
+/-- {lean}`stratumFiberCLM f x` is bijective iff {lean}`f.fiberMap x.val` is bijective. -/
 theorem stratumFiberCLM_bijective_iff {A D : FiniteRankAtlas 𝕜 X} {m n : ℕ} (f : A ⟶ D)
     (x : StratumPair A D m n) :
     Function.Bijective (stratumFiberCLM f x) ↔ Function.Bijective (f.fiberMap x.val) := by
@@ -180,7 +199,7 @@ private theorem continuous_stratum_totalSpaceMap {A D : FiniteRankAtlas 𝕜 X}
           ⟨p.proj, stratumFiberCLM f p.proj p.snd⟩ rfl
           (funext fun i ↦ stratumFiberCLM_apply_apply f p.proj p.snd i)).symm⟩
 
-/-- Extract the compatible chart operators of an atlas morphism on the `(m, n)` stratum. -/
+/-- Extract the compatible chart operators of an atlas morphism on the $`(m, n)` stratum. -/
 def toStratumCoordinateHom {A D : FiniteRankAtlas 𝕜 X} (f : A ⟶ D) (m n : ℕ) :
     StratumCoordinateHom A D m n :=
   CoordinateHom.ofContinuousTotalSpacePi _ _ (stratumFiberCLM f)
@@ -191,8 +210,8 @@ def toStratumCoordinateHom {A D : FiniteRankAtlas 𝕜 X} (f : A ⟶ D) (m n : �
     (toStratumCoordinateHom f m n).fiberMap x = stratumFiberCLM f x :=
   CoordinateHom.fiberMap_ofContinuousTotalSpacePi _ _ _ _ x
 
-/-- The coordinate morphism of `f : A ⟶ D` on the `(n, m)` joint rank stratum, read on the
-swapped `(m, n)` joint rank stratum of `D` and `A`. -/
+/-- The coordinate morphism of $`f : A \longrightarrow D` on the $`(n, m)` joint rank stratum, read
+on the swapped $`(m, n)` joint rank stratum of {lean}`D` and {lean}`A`. -/
 def swapStratumCoordinateHom {A D : FiniteRankAtlas 𝕜 X} (f : A ⟶ D) (m n : ℕ) :
     (A.stratumCore n).pullback (stratumPairSnd D A m n) ⟶
       (D.stratumCore m).pullback (stratumPairFst D A m n) :=
@@ -234,7 +253,7 @@ private theorem continuous_ofStratumCoordinateHom {A D : FiniteRankAtlas 𝕜 X}
   simp only [Function.comp_apply, CoordinateHom.totalSpaceMap_def, Set.domRestrict_apply]
   exact (D.stratumCore (D.rank x)).pullbackLift_eq_mk _ _ rfl rfl
 
-/-- Assemble coordinate morphisms on the `(m, n)` joint rank strata into an atlas morphism. -/
+/-- Assemble coordinate morphisms on the $`(m, n)` joint rank strata into an atlas morphism. -/
 def ofStratumCoordinateHom {A D : FiniteRankAtlas 𝕜 X}
     (c : ∀ m n : ℕ, StratumCoordinateHom A D m n) : A ⟶ D :=
   ⟨fun x ↦ ((c (A.rank x) (D.rank x)).fiberMap ⟨x, rfl, rfl⟩).toLinearMap,
@@ -252,7 +271,7 @@ def ofStratumCoordinateHom {A D : FiniteRankAtlas 𝕜 X}
   simp
 
 /-- Morphisms of variable-rank bundle atlases correspond additively to families of compatible
-finite-matrix coordinate morphisms across the clopen `(m, n)` joint rank strata. -/
+finite-matrix coordinate morphisms across the clopen $`(m, n)` joint rank strata. -/
 def coordinateHomAddEquiv (A D : FiniteRankAtlas 𝕜 X) :
     (A ⟶ D) ≃+ ∀ m n : ℕ, StratumCoordinateHom A D m n where
   toFun := toStratumCoordinateHom
@@ -303,7 +322,8 @@ theorem continuous_inv_of_bijective {A D : FiniteRankAtlas 𝕜 X}
   exact invHom.continuous_totalSpaceMap.congr fun p ↦
     congrArg (TotalSpace.mk p.proj) (hinv p.proj p.snd)
 
-/-- A morphism in `FiniteRankAtlas 𝕜 X` is an isomorphism iff it is bijective on every fibre. -/
+/-- A morphism in {lean}`FiniteRankAtlas 𝕜 X` is an isomorphism iff it is bijective on every fibre.
+-/
 theorem isIso_iff_bijective {A D : FiniteRankAtlas 𝕜 X} (f : A ⟶ D) :
     IsIso f ↔ ∀ x, Function.Bijective (f.fiberMap x) := by
   refine ⟨fun _ x ↦ ((fiberFunctor x).mapIso (asIso f)).toLinearEquiv.bijective, fun hf ↦ ?_⟩
@@ -338,7 +358,8 @@ private theorem continuous_of_isEmpty {α β : Type*} [TopologicalSpace α] [Top
   have : IsEmpty α := ⟨h⟩
   exact continuous_of_discreteTopology
 
-/-- The reconstructed total space of `ofCore C` is homeomorphic over `X` to `C.core.TotalSpace`. -/
+/-- The reconstructed total space of {lean}`ofCore C` is homeomorphic over {lean}`X` to
+{lean}`C.core.TotalSpace`. -/
 def ofCoreHomeomorph (C : FiniteRankBundleCore 𝕜 X) :
     TotalSpace Unit (ofCore C).Fiber ≃ₜ C.core.TotalSpace where
   toFun p := ⟨p.proj, p.snd⟩
@@ -377,7 +398,7 @@ def ofCoreHomeomorph (C : FiniteRankBundleCore 𝕜 X) :
     (p : C.core.TotalSpace) : (ofCoreHomeomorph C).symm p = ⟨p.proj, p.snd⟩ := (rfl)
 
 /-- Transport a morphism of constant-rank point-indexed cores to a morphism of variable-rank
-bundle atlases via `ofCore`. -/
+bundle atlases via {name}`ofCore`. -/
 def ofCoreMap {C₁ C₂ : FiniteRankBundleCore 𝕜 X} (f : C₁ ⟶ C₂) : ofCore C₁ ⟶ ofCore C₂ where
   fiberMap x := (f.fiberMap x).toLinearMap
   continuous_totalSpaceMap := ((ofCoreHomeomorph C₂).symm.continuous.comp
@@ -422,12 +443,12 @@ def ofCoreFunctor : FiniteRankBundleCore 𝕜 X ⥤ FiniteRankAtlas 𝕜 X where
       eqToHom (ofCoreFunctor_obj C₁) ≫ ofCoreMap f ≫ eqToHom (ofCoreFunctor_obj C₂).symm :=
   (rfl)
 
-/-- `ofCoreFunctor` preserves addition of coordinate morphisms. -/
+/-- {name}`ofCoreFunctor` preserves addition of coordinate morphisms. -/
 instance : (ofCoreFunctor 𝕜 X).Additive where
   map_add {C₁ C₂ f g} := by
     simp only [ofCoreFunctor_map, ofCoreMap_add, Preadditive.comp_add, Preadditive.add_comp]
 
-/-- `ofCoreFunctor` is faithful since morphisms are determined by their fibre maps. -/
+/-- {name}`ofCoreFunctor` is faithful since morphisms are determined by their fibre maps. -/
 instance : (ofCoreFunctor 𝕜 X).Faithful where
   map_injective {C₁ C₂} f₁ f₂ h := by
     rw [ofCoreFunctor_map, ofCoreFunctor_map, eqToHom_conjugate_inj] at h
@@ -436,7 +457,8 @@ instance : (ofCoreFunctor 𝕜 X).Faithful where
       rw [fiberMap_ofCoreMap, fiberMap_ofCoreMap] at hx
       exact ContinuousLinearMap.coe_inj.mp hx
 
-/-- `ofCoreFunctor` is full by descending continuous linear bundle maps to coordinate morphisms. -/
+/-- {name}`ofCoreFunctor` is full by descending continuous linear bundle maps to coordinate
+morphisms. -/
 instance : (ofCoreFunctor 𝕜 X).Full where
   map_surjective {C₁ C₂} g := by
     let g' : ofCore C₁ ⟶ ofCore C₂ :=
@@ -497,8 +519,8 @@ private theorem continuous_ofCoreStratumIso_inv (A : FiniteRankAtlas 𝕜 X) (n 
     exact congrArg (TotalSpace.mk p.proj)
       (funext fun i ↦ (A.stratumFiberEquiv_apply (hn p.proj) p.snd i).symm)
 
-/-- An atlas of constant rank `n` is canonically isomorphic to `ofCore` of its pulled-back `n`th
-stratum core. -/
+/-- An atlas of constant rank {lean}`n` is canonically isomorphic to {name}`ofCore` of its
+pulled-back {lean}`n`th stratum core. -/
 def ofCoreStratumIso (A : FiniteRankAtlas 𝕜 X) (n : ℕ) (hn : ∀ x, A.rank x = n) :
     ofCore ((A.stratumCore n).pullback ⟨fun x ↦ ⟨x, hn x⟩,
       continuous_id.subtype_mk hn⟩) ≅ A :=
@@ -517,7 +539,8 @@ def ofCoreStratumIso (A : FiniteRankAtlas 𝕜 X) (n : ℕ) (hn : ∀ x, A.rank 
       (A.stratumFiberEquiv (hn x)).toLinearMap :=
   fiberMap_isoMk_inv _ _ _ x
 
-/-- `A` lies in `(ofCoreFunctor 𝕜 X).essImage` iff `A.rank` is globally constant. -/
+/-- {lean}`A` lies in {lean}`(ofCoreFunctor 𝕜 X).essImage` iff {lean}`A.rank` is globally constant.
+-/
 theorem essImage_ofCoreFunctor_iff (A : FiniteRankAtlas 𝕜 X) :
     (ofCoreFunctor 𝕜 X).essImage A ↔ ∃ n : ℕ, ∀ x : X, A.rank x = n :=
   ⟨fun ⟨C, ⟨e⟩⟩ ↦ ⟨C.rank, fun x ↦ DFunLike.congr_fun

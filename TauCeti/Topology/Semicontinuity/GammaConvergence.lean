@@ -9,67 +9,73 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 public import TauCeti.Order.Filter.AtTopBot
 public import TauCeti.Topology.Semicontinuity.Basic
 public import TauCeti.Topology.Semicontinuity.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Γ-convergence
 
-A sequence of extended-real functionals `F n : X → EReal` on a topological space
-*Γ-converges* to `f : X → EReal` if
+A sequence of extended-real functionals $`F(n) : X \to \operatorname{EReal}` on a topological space
+_Γ-converges_ to $`f : X \to \operatorname{EReal}` if
 
-* (liminf inequality) `f x ≤ liminf F n (u n)` along every sequence `u n → x`, and
-* (recovery sequences) every `x` is the limit of a sequence `u n → x` with
-  `limsup F n (u n) ≤ f x`.
+* (liminf inequality) $`f(x) \le \liminf F(n, u(n))` along every sequence $`u n \to x`, and
+* (recovery sequences) every $`x` is the limit of a sequence $`u n \to x` with
+  $`\limsup F(n, u(n)) \le f(x)`.
 
-This is the notion of convergence of functionals under which minimization passes to the limit:
-on every topological space, cluster points of minimizers of `F n` minimize `f`; on a
-first-countable space, under equicoercivity (`TauCeti.Equicoercive`: every sublevel `{F n ≤ t}`
-lies in a compact set independent of `n`) the infima of `F n` converge to the infimum of `f`, which
+This is the notion of convergence of functionals under which minimization passes to the limit: on
+every topological space, cluster points of minimizers of $`F(n)` minimize $`f`; on a first-countable
+space, under equicoercivity ({forward}`TauCeti.Equicoercive`: every sublevel $`\{F(n) \le t\}` lies
+in a compact set independent of $`n`) the infima of $`F(n)` converge to the infimum of $`f`, which
 is attained when the space is nonempty. Γ-convergence is stable under continuously converging
 perturbations, which is how it is applied to penalized functionals such as
-`F n + d(·, x n)² / (2τ)` in the stability theory of resolvents and minimizing movements.
+$`F n + d(\cdot, x n)^2 / (2\tau)` in the stability theory of resolvents and minimizing movements.
 
-The *lower and upper Γ-limits* are defined through neighbourhoods,
+The _lower and upper Γ-limits_ are defined through neighbourhoods,
 
-`Γ-liminf F x = sup_{s ∈ 𝓝 x} liminf_n inf_{y ∈ s} F n y`,
+$`\Gamma-\liminf F x = \sup_{s \in \mathcal{N} x} \liminf_n \inf_{y \in s} F n y`,
 
-and likewise with `limsup`. They are lower semicontinuous for every topology. On a first-countable
+and likewise with $`\limsup`. They are lower semicontinuous for every topology. On a first-countable
 space they are attained by sequences, so the sequential definition above says exactly that both
-Γ-limits equal `f` (`TauCeti.tendstoGamma_iff_gammaLiminf_eq_and_gammaLimsup_eq`). In particular,
-on a first-countable space a Γ-limit is lower semicontinuous. Γ-convergence passes to
+Γ-limits equal $`f` ({forward}`TauCeti.tendstoGamma_iff_gammaLiminf_eq_and_gammaLimsup_eq`). In
+particular, on a first-countable space a Γ-limit is lower semicontinuous. Γ-convergence passes to
 subsequences on every topological space.
 
 ## Main definitions
 
-* `TauCeti.TendstoGamma F f`: the sequence `F` Γ-converges to `f`, in the sequential sense.
-* `TauCeti.gammaLiminf F` and `TauCeti.gammaLimsup F`: the lower and upper Γ-limits.
-* `TauCeti.Equicoercive F`: all sublevel sets `{F n ≤ t}` of a real level `t` lie in one compact
-  set.
+* {forward}`TauCeti.TendstoGamma` $`F` $`f`: the sequence $`F` Γ-converges to $`f`, in the
+  sequential sense.
+* {forward}`TauCeti.gammaLiminf` $`F` and {forward}`TauCeti.gammaLimsup` $`F`: the lower and upper
+  Γ-limits.
+* {forward}`TauCeti.Equicoercive` $`F`: all sublevel sets $`\{F(n) \le t\}` of a real level $`t` lie
+  in one compact set.
 
 ## Main results
 
-* `TauCeti.tendstoGamma_iff_gammaLiminf_eq_and_gammaLimsup_eq`: on a first-countable space,
-  sequential Γ-convergence is the equality of the two neighbourhood Γ-limits with `f`.
-* `TauCeti.TendstoGamma.lowerSemicontinuous`: on a first-countable space, a Γ-limit is lower
-  semicontinuous.
-* `TauCeti.TendstoGamma.comp`: Γ-convergence passes to subsequences, on every topological space.
-* `TauCeti.TendstoGamma.add_tendsto` and `TauCeti.TendstoGamma.add_continuous`: Γ-convergence is
-  stable under adding continuously converging real functions, in particular a fixed continuous
-  one.
-* `TauCeti.SeqLowerSemicontinuous.tendstoGamma_of_le`: functionals eventually lying above a
-  sequentially lower semicontinuous `f`, with recovery sequences, Γ-converge to `f`.
-* `TauCeti.TendstoGamma.isMinOn_and_tendsto_of_almostMinimizer`: a limit of almost minimizers
-  minimizes the Γ-limit, and the values converge.
-* `TauCeti.TendstoGamma.isMinOn_of_tendsto`: cluster points of minimizers are minimizers, on
-  every topological space.
-* `TauCeti.TendstoGamma.tendsto_iInf` and `TauCeti.TendstoGamma.exists_isMinOn`: the
-  **fundamental theorem of Γ-convergence**: for an equicoercive sequence on a first-countable
+* {forward}`TauCeti.tendstoGamma_iff_gammaLiminf_eq_and_gammaLimsup_eq`: on a first-countable space,
+  sequential Γ-convergence is the equality of the two neighbourhood Γ-limits with $`f`.
+* {forward}`TauCeti.TendstoGamma.lowerSemicontinuous`: on a first-countable space, a Γ-limit is
+  lower semicontinuous.
+* {forward}`TauCeti.TendstoGamma.comp`: Γ-convergence passes to subsequences, on every topological
+  space.
+* {forward}`TauCeti.TendstoGamma.add_tendsto` and {forward}`TauCeti.TendstoGamma.add_continuous`:
+  Γ-convergence is stable under adding continuously converging real functions, in particular a fixed
+  continuous one.
+* {forward}`TauCeti.SeqLowerSemicontinuous.tendstoGamma_of_le`: functionals eventually lying above a
+  sequentially lower semicontinuous $`f`, with recovery sequences, Γ-converge to $`f`.
+* {forward}`TauCeti.TendstoGamma.isMinOn_and_tendsto_of_almostMinimizer`: a limit of almost
+  minimizers minimizes the Γ-limit, and the values converge.
+* {forward}`TauCeti.TendstoGamma.isMinOn_of_tendsto`: cluster points of minimizers are minimizers,
+  on every topological space.
+* {forward}`TauCeti.TendstoGamma.tendsto_iInf` and {forward}`TauCeti.TendstoGamma.exists_isMinOn`:
+  the *fundamental theorem of Γ-convergence*: for an equicoercive sequence on a first-countable
   space, the infima converge to the infimum of the Γ-limit, and the latter is attained when the
   space is nonempty.
 
 ## References
 
-* A. Braides, *Γ-convergence for Beginners*, Oxford University Press 2002, Chapter 1.
-* G. Dal Maso, *An Introduction to Γ-Convergence*, Birkhäuser 1993, Chapters 4, 7 and 8.
+* A. Braides, _Γ-convergence for Beginners_, Oxford University Press 2002, Chapter 1.
+* G. Dal Maso, _An Introduction to Γ-Convergence_, Birkhäuser 1993, Chapters 4, 7 and 8.
 -/
 
 public section
@@ -83,9 +89,9 @@ namespace TauCeti
 variable {X : Type*} [TopologicalSpace X] {F : ℕ → X → EReal} {f : X → EReal} {x : X}
   {u : ℕ → X}
 
-/-- A sequence of functionals `F n` *Γ-converges* to `f` if `f x ≤ liminf F n (u n)` along every
-sequence `u n → x`, and every `x` has a *recovery sequence* `u n → x` with
-`limsup F n (u n) ≤ f x`. -/
+/-- A sequence of functionals $`F(n)` _Γ-converges_ to {lean}`f` if $`f(x) \le \liminf F(n, u(n))`
+along every sequence $`u n \to x`, and every $`x` has a _recovery sequence_ $`u n \to x` with
+$`\limsup F(n, u(n)) \le f(x)`. -/
 structure TendstoGamma (F : ℕ → X → EReal) (f : X → EReal) : Prop where
   /-- The liminf inequality. -/
   le_liminf ⦃x : X⦄ ⦃u : ℕ → X⦄ (hu : Tendsto u atTop (𝓝 x)) :
@@ -94,16 +100,18 @@ structure TendstoGamma (F : ℕ → X → EReal) (f : X → EReal) : Prop where
   exists_tendsto_limsup_le (x : X) :
     ∃ u : ℕ → X, Tendsto u atTop (𝓝 x) ∧ limsup (fun n ↦ F n (u n)) atTop ≤ f x
 
-/-- The *lower Γ-limit* `sup_{s ∈ 𝓝 x} liminf_n inf_{y ∈ s} F n y` of a sequence of functionals. -/
+/-- The _lower Γ-limit_ $`\sup_{s \in \mathcal{N} x} \liminf_n \inf_{y \in s} F n y` of a sequence
+of functionals. -/
 def gammaLiminf (F : ℕ → X → EReal) (x : X) : EReal :=
   ⨆ s ∈ 𝓝 x, liminf (fun n ↦ ⨅ y ∈ s, F n y) atTop
 
-/-- The *upper Γ-limit* `sup_{s ∈ 𝓝 x} limsup_n inf_{y ∈ s} F n y` of a sequence of functionals. -/
+/-- The _upper Γ-limit_ $`\sup_{s \in \mathcal{N} x} \limsup_n \inf_{y \in s} F n y` of a sequence
+of functionals. -/
 def gammaLimsup (F : ℕ → X → EReal) (x : X) : EReal :=
   ⨆ s ∈ 𝓝 x, limsup (fun n ↦ ⨅ y ∈ s, F n y) atTop
 
-/-- A sequence of functionals is *equicoercive* if for every real level `t` the sublevel sets
-`{F n ≤ t}` all lie in one compact set. -/
+/-- A sequence of functionals is _equicoercive_ if for every real level $`t` the sublevel sets
+$`\{F(n) \le t\}` all lie in one compact set. -/
 def Equicoercive (F : ℕ → X → EReal) : Prop :=
   ∀ t : ℝ, ∃ K, IsCompact K ∧ ∀ n x, F n x ≤ t → x ∈ K
 
@@ -143,12 +151,14 @@ theorem gammaLiminf_le_gammaLimsup (F : ℕ → X → EReal) (x : X) :
     gammaLiminf F x ≤ gammaLimsup F x :=
   iSup₂_mono fun _ _ ↦ liminf_le_limsup
 
-/-- The lower Γ-limit at `x` is at most `liminf F n (u n)` along every sequence `u n → x`. -/
+/-- The lower Γ-limit at {lean}`x` is at most $`\liminf(F, n, u(n))` along every sequence
+$`u n \to x`. -/
 theorem gammaLiminf_le_liminf (hu : Tendsto u atTop (𝓝 x)) :
     gammaLiminf F x ≤ liminf (fun n ↦ F n (u n)) atTop :=
   iSup₂_le fun _ hs ↦ liminf_le_liminf <| (hu.eventually_mem hs).mono fun n hn ↦ iInf₂_le (u n) hn
 
-/-- The upper Γ-limit at `x` is at most `limsup F n (u n)` along every sequence `u n → x`. -/
+/-- The upper Γ-limit at {lean}`x` is at most $`\limsup(F, n, u(n))` along every sequence
+$`u n \to x`. -/
 theorem gammaLimsup_le_limsup (hu : Tendsto u atTop (𝓝 x)) :
     gammaLimsup F x ≤ limsup (fun n ↦ F n (u n)) atTop :=
   iSup₂_le fun _ hs ↦ limsup_le_limsup <| (hu.eventually_mem hs).mono fun n hn ↦ iInf₂_le (u n) hn
@@ -162,8 +172,8 @@ section FirstCountableTopology
 
 variable [FirstCountableTopology X]
 
-/-- On a first-countable space the lower Γ-limit is attained by a sequence: some `u n → x` has
-`liminf F n (u n) ≤ Γ-liminf F x`. -/
+/-- On a first-countable space the lower Γ-limit is attained by a sequence: some $`u n \to x` has
+$`\liminf(F, n, u(n)) \le \Gamma-\liminf(F, x)`. -/
 theorem exists_tendsto_liminf_le_gammaLiminf (F : ℕ → X → EReal) (x : X) :
     ∃ u : ℕ → X, Tendsto u atTop (𝓝 x) ∧ liminf (fun n ↦ F n (u n)) atTop ≤ gammaLiminf F x := by
   rcases eq_or_ne (gammaLiminf F x) ⊤ with hL | hL
@@ -194,8 +204,8 @@ theorem exists_tendsto_liminf_le_gammaLiminf (F : ℕ → X → EReal) (x : X) :
       _ ≤ liminf c atTop := liminf_le_liminf (Eventually.of_forall fun k ↦ (hyc k).le)
       _ = gammaLiminf F x := hc.liminf_eq
 
-/-- On a first-countable space the upper Γ-limit is attained by a sequence: some `u n → x` has
-`limsup F n (u n) ≤ Γ-limsup F x`. -/
+/-- On a first-countable space the upper Γ-limit is attained by a sequence: some $`u n \to x` has
+$`\limsup(F, n, u(n)) \le \Gamma-\limsup(F, x)`. -/
 theorem exists_tendsto_limsup_le_gammaLimsup (F : ℕ → X → EReal) (x : X) :
     ∃ u : ℕ → X, Tendsto u atTop (𝓝 x) ∧ limsup (fun n ↦ F n (u n)) atTop ≤ gammaLimsup F x := by
   rcases eq_or_ne (gammaLimsup F x) ⊤ with hL | hL
@@ -223,16 +233,16 @@ theorem exists_tendsto_limsup_le_gammaLimsup (F : ℕ → X → EReal) (x : X) :
     filter_upwards [hv, hκ.eventually_ge_atTop k] with n hn hkn
     exact hn.2.le.trans (hcanti.antitone hkn)
 
-/-- On a first-countable space, the liminf inequality for `f` along every sequence holds exactly
-when `f` is bounded by the lower Γ-limit. -/
+/-- On a first-countable space, the liminf inequality for {lean}`f` along every sequence holds
+exactly when {lean}`f` is bounded by the lower Γ-limit. -/
 theorem le_gammaLiminf_iff : f ≤ gammaLiminf F ↔
     ∀ ⦃x : X⦄ ⦃u : ℕ → X⦄, Tendsto u atTop (𝓝 x) → f x ≤ liminf (fun n ↦ F n (u n)) atTop :=
   ⟨fun h _ _ hu ↦ (h _).trans (gammaLiminf_le_liminf hu), fun h x ↦ by
     obtain ⟨u, hu, hle⟩ := exists_tendsto_liminf_le_gammaLiminf F x
     exact (h hu).trans hle⟩
 
-/-- On a first-countable space, every point has a recovery sequence for `f` exactly when the
-upper Γ-limit is bounded by `f`. -/
+/-- On a first-countable space, every point has a recovery sequence for {lean}`f` exactly when the
+upper Γ-limit is bounded by {lean}`f`. -/
 theorem gammaLimsup_le_iff : gammaLimsup F ≤ f ↔
     ∀ x, ∃ u : ℕ → X, Tendsto u atTop (𝓝 x) ∧ limsup (fun n ↦ F n (u n)) atTop ≤ f x :=
   ⟨fun h x ↦ (exists_tendsto_limsup_le_gammaLimsup F x).imp fun _ hu ↦ ⟨hu.1, hu.2.trans (h x)⟩,
@@ -240,8 +250,8 @@ theorem gammaLimsup_le_iff : gammaLimsup F ≤ f ↔
       obtain ⟨u, hu, hle⟩ := h x
       exact (gammaLimsup_le_limsup hu).trans hle⟩
 
-/-- On a first-countable space, `F` Γ-converges to `f` exactly when the lower and the upper
-Γ-limits of `F` both equal `f`. -/
+/-- On a first-countable space, {lean}`F` Γ-converges to {lean}`f` exactly when the lower and the
+upper Γ-limits of {lean}`F` both equal {lean}`f`. -/
 theorem tendstoGamma_iff_gammaLiminf_eq_and_gammaLimsup_eq :
     TendstoGamma F f ↔ gammaLiminf F = f ∧ gammaLimsup F = f := by
   refine ⟨fun h ↦ ?_, fun h ↦ ⟨le_gammaLiminf_iff.1 h.1.ge, gammaLimsup_le_iff.1 h.2.le⟩⟩
@@ -305,9 +315,10 @@ theorem comp (h : TendstoGamma F f) {φ : ℕ → ℕ} (hφ : Tendsto φ atTop a
     obtain ⟨u, hu, hle⟩ := h.exists_tendsto_limsup_le x
     exact ⟨u ∘ φ, hu.comp hφ, (hφ.limsup_comp_le_limsup (u := fun n ↦ F n (u n))).trans hle⟩
 
-/-- Γ-convergence is stable under adding real functions `g n` that converge continuously to `g₀`:
-`g n (u n) → g₀ x` whenever `u n → x`. For instance `g n = d(·, x n)² / (2τ)` with `x n → x₀`
-converges continuously to `d(·, x₀)² / (2τ)`. -/
+/-- Γ-convergence is stable under adding real functions $`g(n)` that converge continuously to
+{lean}`g₀`: $`g(n, u(n)) \to g_0(x)` whenever $`u n \to x`. For instance
+$`g n = d(\cdot, x n)^2 / (2\tau)` with $`x n \to x_0` converges continuously to
+$`d(\cdot, x_0)^2 / (2\tau)`. -/
 theorem add_tendsto (h : TendstoGamma F f) {g : ℕ → X → ℝ} {g₀ : X → ℝ}
     (hg : ∀ ⦃x : X⦄ ⦃u : ℕ → X⦄, Tendsto u atTop (𝓝 x) →
       Tendsto (fun n ↦ g n (u n)) atTop (𝓝 (g₀ x))) :
@@ -337,9 +348,9 @@ theorem add_continuous (h : TendstoGamma F f) {g : X → ℝ} (hg : Continuous g
     TendstoGamma (fun n x ↦ F n x + g x) (fun x ↦ f x + g x) :=
   h.add_tendsto (g := fun _ ↦ g) fun x _ hu ↦ (hg.tendsto x).comp hu
 
-/-- Functionals `F n` that eventually lie above a sequentially lower semicontinuous functional `f`
-Γ-converge to `f` as soon as every point has a recovery sequence: the liminf inequality is
-automatic. -/
+/-- Functionals $`F(n)` that eventually lie above a sequentially lower semicontinuous functional
+{lean}`f` Γ-converge to {lean}`f` as soon as every point has a recovery sequence: the liminf
+inequality is automatic. -/
 theorem _root_.TauCeti.SeqLowerSemicontinuous.tendstoGamma_of_le (hf : SeqLowerSemicontinuous f)
     (hle : ∀ᶠ n in atTop, f ≤ F n)
     (hrec : ∀ x, ∃ u : ℕ → X, Tendsto u atTop (𝓝 x) ∧ limsup (fun n ↦ F n (u n)) atTop ≤ f x) :
@@ -361,12 +372,12 @@ theorem limsup_iInf_le (h : TendstoGamma F f) :
     obtain ⟨u, -, hle⟩ := h.exists_tendsto_limsup_le x
     exact (limsup_le_limsup (Eventually.of_forall fun n ↦ iInf_le _ (u n))).trans hle
 
-/-- **Convergence of almost minimizers.** If `F n` Γ-converges to `f`, the points `u n` are
-eventually minimizers of `F n` up to an error `ε n` that tends to `0`, that is
-`F n (u n) ≤ (⨅ v, F n v) + ε n`, and `u n → x₀`, then `x₀` minimizes `f` and
-`F n (u n) → f x₀`.
+/-- *Convergence of almost minimizers.* If $`F(n)` Γ-converges to {lean}`f`, the points $`u(n)` are
+eventually minimizers of $`F(n)` up to an error $`\varepsilon n` that tends to $`0`, that is
+$`F(n, u(n)) \le (\inf_v F(n, v)) + \varepsilon(n)`, and $`u n \to x_0`, then {lean}`x₀` minimizes
+{lean}`f` and $`F(n, u(n)) \to f(x_0)`.
 
-See S. Bartels, *Numerical Methods for Nonlinear Partial Differential Equations*, Springer Series
+See S. Bartels, _Numerical Methods for Nonlinear Partial Differential Equations_, Springer Series
 in Computational Mathematics 47, Springer, 2015, Proposition 4.1(ii), p. 88. -/
 theorem isMinOn_and_tendsto_of_almostMinimizer (h : TendstoGamma F f) {ε : ℕ → ℝ}
     (hε : Tendsto ε atTop (𝓝 0)) (hu : ∀ᶠ n in atTop, F n (u n) ≤ (⨅ v, F n v) + ε n)
@@ -388,8 +399,8 @@ theorem isMinOn_and_tendsto_of_almostMinimizer (h : TendstoGamma F f) {ε : ℕ 
   exact ⟨fun y _ ↦ hinf.trans (le_trans liminf_le_limsup (hsup y)),
     tendsto_of_le_liminf_of_limsup_le hinf (hsup x₀)⟩
 
-/-- Cluster points of minimizers are minimizers: if `u n` minimizes `F n` and `u (φ k) → x₀`
-along a subsequence, then `x₀` minimizes the Γ-limit `f`. -/
+/-- Cluster points of minimizers are minimizers: if $`u(n)` minimizes $`F(n)` and
+$`u(\varphi(k)) \to x_0` along a subsequence, then {lean}`x₀` minimizes the Γ-limit {lean}`f`. -/
 theorem isMinOn_of_tendsto (h : TendstoGamma F f) (hu : ∀ n, IsMinOn (F n) univ (u n))
     {φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop) {x₀ : X} (hx₀ : Tendsto (u ∘ φ) atTop (𝓝 x₀)) :
     IsMinOn f univ x₀ :=
@@ -410,8 +421,8 @@ theorem exists_tendsto_subseq (h : TendstoGamma F f) (hc : Equicoercive F) {t : 
   obtain ⟨x₀, -, ψ, hψ, hψx₀⟩ := hK.tendsto_subseq fun n ↦ hFK n (u n) (hu n)
   exact ⟨x₀, ψ, hψ, hψx₀, (h.comp hψ.tendsto_atTop).le_liminf hψx₀⟩
 
-/-- The **fundamental theorem of Γ-convergence**, convergence of minimum values: for an
-equicoercive Γ-converging sequence, the infima of `F n` converge to the infimum of the Γ-limit. -/
+/-- The *fundamental theorem of Γ-convergence*, convergence of minimum values: for an
+equicoercive Γ-converging sequence, the infima of $`F(n)` converge to the infimum of the Γ-limit. -/
 theorem tendsto_iInf (h : TendstoGamma F f) (hc : Equicoercive F) :
     Tendsto (fun n ↦ ⨅ x, F n x) atTop (𝓝 (⨅ x, f x)) := by
   refine tendsto_of_le_liminf_of_limsup_le (le_of_forall_lt fun c hc' ↦ ?_) h.limsup_iInf_le
@@ -429,7 +440,7 @@ theorem tendsto_iInf (h : TendstoGamma F f) (hc : Equicoercive F) :
     (liminf_le_liminf (Eventually.of_forall fun i ↦ (hy (ψ i)).le)).trans_eq (liminf_const _)
   exact htc.not_ge ((iInf_le f x₀).trans this)
 
-/-- The **fundamental theorem of Γ-convergence**, existence of minimizers: the Γ-limit of an
+/-- The *fundamental theorem of Γ-convergence*, existence of minimizers: the Γ-limit of an
 equicoercive sequence on a nonempty first-countable space attains its infimum. -/
 theorem exists_isMinOn [Nonempty X] (h : TendstoGamma F f) (hc : Equicoercive F) :
     ∃ x₀, IsMinOn f univ x₀ := by

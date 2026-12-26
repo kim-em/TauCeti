@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Sets.Closeds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clopen subsets: compactness and preimages
 
 This file supplies the compact-space instance on a clopen subset of a compact space and defines the
-pullback `TopologicalSpace.Clopens.comap` of a clopen subset along a continuous map.
+pullback {forward}`TopologicalSpace.Clopens.comap` of a clopen subset along a continuous map.
 -/
 
 public section
@@ -30,14 +33,14 @@ def comap {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (g : C(Y, X)) (U : Clopens X) : Clopens Y :=
   ⟨g ⁻¹' U, U.isClopen.preimage g.continuous⟩
 
-/-- The underlying set of `Clopens.comap g U` is `g ⁻¹' U`. -/
+/-- The underlying set of {lean}`Clopens.comap g U` is {lean}`g ⁻¹' U`. -/
 @[simp]
 theorem coe_comap {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (g : C(Y, X)) (U : Clopens X) :
     (comap g U : Set Y) = g ⁻¹' U :=
   (rfl)
 
-/-- Membership in `Clopens.comap g U` is membership of `g y` in `U`. -/
+/-- Membership in {lean}`Clopens.comap g U` is membership of {lean}`g y` in {lean}`U`. -/
 @[simp]
 theorem mem_comap {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {g : C(Y, X)} {U : Clopens X} {y : Y} :

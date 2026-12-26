@@ -10,70 +10,79 @@ public import TauCeti.Topology.VectorBundle.Orientation.Cover.Character.Basic
 import TauCeti.Analysis.Normed.Operator.PositiveDeterminant
 import TauCeti.Topology.VectorBundle.Frame.Transport
 import TauCeti.Topology.UnitInterval.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic and twisted frames along loops
 
-Let `E` be a real vector bundle with finite-dimensional model fibre `F` over a space `B`, and let
-`γ : I → B` be a loop, `γ 0 = γ 1`. A **periodic frame** of `E` along `γ` is a continuous frame
-`φ t : F ≃ E (γ t)` that closes up: `φ 0` and `φ 1` agree as maps to the total space. It is a
-trivialization of the pullback of `E` to the circle traced by `γ`. This file shows that `E` has a
-periodic frame along `γ` exactly when transport of orientations around `γ` is trivial, that is,
-when the orientation character of the loop is `1`
-(`TauCeti.exists_periodic_frame_iff_orientationCharacter_eq_one`). Read on the loop `γ`, this is the
-statement that a vector bundle over the circle is trivial exactly when it is orientable.
+Let $`E` be a real vector bundle with finite-dimensional model fibre $`F` over a space $`B`, and let
+$`\gamma : I \to B` be a loop, $`\gamma 0 = \gamma 1`. A *periodic frame* of $`E` along $`\gamma` is
+a continuous frame $`\varphi(t) : F \simeq E(\gamma(t))` that closes up: $`\varphi 0` and
+$`\varphi 1` agree as maps to the total space. It is a trivialization of the pullback of $`E` to the
+circle traced by $`\gamma`. This file shows that $`E` has a periodic frame along $`\gamma` exactly
+when transport of orientations around $`\gamma` is trivial, that is, when the orientation character
+of the loop is $`1` ({forward}`TauCeti.exists_periodic_frame_iff_orientationCharacter_eq_one`). Read
+on the loop $`\gamma`, this is the statement that a vector bundle over the circle is trivial exactly
+when it is orientable.
 
-Frames exist along every path (`TauCeti.exists_continuous_frame`), but they need not close up. A
-continuous frame `φ` along the loop comes back to `φ 0` up to an automorphism of the model fibre,
-its **monodromy** `M = (φ 0)⁻¹ ∘ φ 1` (`TauCeti.frameMonodromy`), read through the identification
-of the fibres over the equal points `γ 1` and `γ 0`. Frame transport induces orientation transport
-(`TauCeti.orientationTransport_eq_map_frameTransport`), so transport of orientations around the
-loop is the action of `φ 0 ∘ M ∘ (φ 0)⁻¹` on orientations of the fibre over `γ 0`
-(`TauCeti.orientationTransport_loop_eq_map_frameMonodromy`), which is trivial exactly when
-`det M > 0` (`TauCeti.orientationCharacter_eq_one_iff_det_frameMonodromy_pos`). A periodic frame
-has trivial monodromy.
+Frames exist along every path ({name}`TauCeti.exists_continuous_frame`), but they need not close up.
+A continuous frame $`\varphi` along the loop comes back to $`\varphi 0` up to an automorphism of the
+model fibre, its *monodromy* $`M = (\varphi 0)^{-1} \circ \varphi 1`
+({forward}`TauCeti.frameMonodromy`), read through the identification of the fibres over the equal
+points $`\gamma 1` and $`\gamma 0`. Frame transport induces orientation transport
+({name}`TauCeti.orientationTransport_eq_map_frameTransport`), so transport of orientations around
+the loop is the action of $`\varphi 0 \circ M \circ (\varphi 0)^{-1}` on orientations of the fibre
+over $`\gamma 0` ({forward}`TauCeti.orientationTransport_loop_eq_map_frameMonodromy`), which is
+trivial exactly when $`\det M > 0`
+({forward}`TauCeti.orientationCharacter_eq_one_iff_det_frameMonodromy_pos`). A periodic frame has
+trivial monodromy.
 
-More generally, every automorphism `R` of `F` whose determinant has the sign of the orientation
+More generally, every automorphism $`R` of $`F` whose determinant has the sign of the orientation
 character is the monodromy of some continuous frame, and no other is
-(`TauCeti.exists_frameMonodromy_eq_iff`). Changing a frame `φ` to `t ↦ φ t ∘ A t` changes its
-monodromy `M` to `(A 0)⁻¹ ∘ M ∘ A 1` (`TauCeti.frameMonodromy_eq_of_forall_eq_trans`). If `det R`
-has the sign of `det M`, then `M⁻¹ ∘ R` has positive determinant, so it is joined to the identity
-by a path `A` of endomorphisms of `F` of positive determinant
-(`ContinuousLinearMap.exists_contDiff_det_pos`), and the corrected frame has monodromy `R`. For
-`R` the identity these are the periodic frames, which exist exactly along the loops of orientation
-character `1` (`TauCeti.exists_periodic_frame_iff_orientationCharacter_eq_one`). For `R` of
-negative determinant, such as a reflection, they are the **twisted frames**, `φ 1 = φ 0 ∘ R`,
+({forward}`TauCeti.exists_frameMonodromy_eq_iff`). Changing a frame $`\varphi` to
+$`t \mapsto \varphi t \circ A t` changes its monodromy $`M` to $`(A 0)^{-1} \circ M \circ A 1`
+({forward}`TauCeti.frameMonodromy_eq_of_forall_eq_trans`). If $`\det R` has the sign of $`\det M`,
+then $`M^{-1} \circ R` has positive determinant, so it is joined to the identity by a path $`A` of
+endomorphisms of $`F` of positive determinant ({name}`ContinuousLinearMap.exists_contDiff_det_pos`),
+and the corrected frame has monodromy $`R`. For $`R` the identity these are the periodic frames,
+which exist exactly along the loops of orientation character $`1`
+({forward}`TauCeti.exists_periodic_frame_iff_orientationCharacter_eq_one`). For $`R` of negative
+determinant, such as a reflection, they are the *twisted frames*, $`\varphi 1 = \varphi 0 \circ R`,
 which exist exactly along the loops reversing orientations
-(`TauCeti.exists_frameMonodromy_eq_iff_orientationCharacter_ne_one`). Read on the loop, the
-pullback of `E` to the circle is a trivial bundle over the interval whose ends are glued either by
+({forward}`TauCeti.exists_frameMonodromy_eq_iff_orientationCharacter_ne_one`). Read on the loop, the
+pullback of $`E` to the circle is a trivial bundle over the interval whose ends are glued either by
 the identity or by a fixed reflection, according to the orientation character.
 
 In the Viterbo isomorphism of Barraud–Damian–Humilière–Oancea, the canonical grading of the
-Hamiltonian orbits of a cotangent bundle `T*Q` is read in vertical frames along the orbits, built
-from frames of `TQ` along their projections: periodic frames along an orbit `γ` when `TQ` pulled
-back along `π ∘ γ` is orientable, and twisted frames when it is not.
+Hamiltonian orbits of a cotangent bundle $`T\cdot Q` is read in vertical frames along the orbits,
+built from frames of $`TQ` along their projections: periodic frames along an orbit $`\gamma` when
+$`TQ` pulled back along $`\pi \circ \gamma` is orientable, and twisted frames when it is not.
 
 ## Main definitions
 
-* `TauCeti.frameMonodromy`: the monodromy `(φ 0)⁻¹ ∘ φ 1` of a frame along a loop.
+* {forward}`TauCeti.frameMonodromy`: the monodromy $`(\varphi 0)^{-1} \circ \varphi 1` of a frame
+  along a loop.
 
 ## Main results
 
-* `TauCeti.orientationTransport_loop_eq_map_frameMonodromy`: transport of orientations around a
-  loop is the action of the monodromy of a continuous frame.
-* `TauCeti.orientationCharacter_eq_one_iff_det_frameMonodromy_pos`: the orientation character of
-  the loop is `1` exactly when the monodromy of a continuous frame has positive determinant.
-* `TauCeti.exists_frameMonodromy_eq_iff`: a vector bundle has a frame along a loop with monodromy
-  `R` exactly when the sign of `det R` is the orientation character of the loop.
-* `TauCeti.exists_periodic_frame_iff_orientationCharacter_eq_one`: a vector bundle has a periodic
-  frame along a loop exactly when the orientation character of the loop is `1`.
-* `TauCeti.exists_frameMonodromy_eq_iff_orientationCharacter_ne_one`: for `det R < 0`, a vector
-  bundle has a twisted frame along a loop, with monodromy `R`, exactly when the orientation
-  character of the loop is not `1`.
+* {forward}`TauCeti.orientationTransport_loop_eq_map_frameMonodromy`: transport of orientations
+  around a loop is the action of the monodromy of a continuous frame.
+* {forward}`TauCeti.orientationCharacter_eq_one_iff_det_frameMonodromy_pos`: the orientation
+  character of the loop is $`1` exactly when the monodromy of a continuous frame has positive
+  determinant.
+* {forward}`TauCeti.exists_frameMonodromy_eq_iff`: a vector bundle has a frame along a loop with
+  monodromy $`R` exactly when the sign of $`\det R` is the orientation character of the loop.
+* {forward}`TauCeti.exists_periodic_frame_iff_orientationCharacter_eq_one`: a vector bundle has a
+  periodic frame along a loop exactly when the orientation character of the loop is $`1`.
+* {forward}`TauCeti.exists_frameMonodromy_eq_iff_orientationCharacter_ne_one`: for $`\det R < 0`, a
+  vector bundle has a twisted frame along a loop, with monodromy $`R`, exactly when the orientation
+  character of the loop is not $`1`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton, 1974, §12 (orientations and the first Stiefel–Whitney class).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.2 (the canonical grading).
@@ -97,14 +106,14 @@ variable {𝕜 : Type*} [Semiring 𝕜]
   {E : B → Type*} [∀ b, AddCommMonoid (E b)] [∀ b, Module 𝕜 (E b)] [∀ b, TopologicalSpace (E b)]
   (hγ : γ 0 = γ 1) (φ : ∀ t : I, F ≃L[𝕜] E (γ t))
 
-/-- The **monodromy of a frame along a loop**: the automorphism `(φ 0)⁻¹ ∘ φ 1` of the model
-fibre by which the frame `φ` along the loop `γ` comes back to itself, reading the fibre over `γ 1`
-as the fibre over the equal point `γ 0`. -/
+/-- The *monodromy of a frame along a loop*: the automorphism $`(\varphi 0)^{-1} \circ \varphi 1` of
+the model fibre by which the frame {lean}`φ` along the loop {lean}`γ` comes back to itself, reading
+the fibre over {lean}`γ 1` as the fibre over the equal point {lean}`γ 0`. -/
 def frameMonodromy : F ≃L[𝕜] F :=
   ((φ 1).trans (fiberCast hγ.symm)).trans (φ 0).symm
 
-/-- The monodromy applied to `v` is `(φ 0)⁻¹ (φ 1 v)`, with `φ 1 v` recast from the fibre over
-`γ 1` to the fibre over `γ 0`. -/
+/-- The monodromy applied to {lean}`v` is $`(\varphi 0)^{-1} (\varphi 1 v)`, with {lean}`φ 1 v`
+recast from the fibre over {lean}`γ 1` to the fibre over {lean}`γ 0`. -/
 theorem frameMonodromy_apply (v : F) :
     frameMonodromy hγ φ v = (φ 0).symm (fiberCast (R := 𝕜) hγ.symm (φ 1 v)) :=
   (rfl)
@@ -116,8 +125,8 @@ theorem mk'_frameMonodromy (v : F) :
     TotalSpace.mk' F (γ 0) (φ 0 (frameMonodromy hγ φ v)) = TotalSpace.mk' F (γ 1) (φ 1 v) := by
   simp [frameMonodromy_apply, mk_fiberCast]
 
-/-- The monodromy is the unique automorphism `M` of the model fibre with `φ 0 ∘ M = φ 1` as maps
-to the total space. -/
+/-- The monodromy is the unique automorphism {lean}`M` of the model fibre with
+$`\varphi 0 \circ M = \varphi 1` as maps to the total space. -/
 theorem frameMonodromy_eq_iff {M : F ≃L[𝕜] F} :
     frameMonodromy hγ φ = M ↔
       ∀ v, TotalSpace.mk' F (γ 0) (φ 0 (M v)) = TotalSpace.mk' F (γ 1) (φ 1 v) :=
@@ -131,9 +140,9 @@ theorem frameMonodromy_eq_refl_iff :
       ∀ v, TotalSpace.mk' F (γ 0) (φ 0 v) = TotalSpace.mk' F (γ 1) (φ 1 v) :=
   frameMonodromy_eq_iff hγ φ
 
-/-- **Change of frame.** If `ψ t = φ t ∘ A t` for automorphisms `A t` of the model fibre, the
-monodromy of `ψ` is the monodromy of `φ` conjugated by the change of frame,
-`(A 0)⁻¹ ∘ M ∘ A 1`. -/
+/-- *Change of frame.* If $`\psi t = \varphi t \circ A t` for automorphisms $`A(t)` of the model
+fibre, the monodromy of {lean}`ψ` is the monodromy of {lean}`φ` conjugated by the change of frame,
+$`(A 0)^{-1} \circ M \circ A 1`. -/
 theorem frameMonodromy_eq_of_forall_eq_trans {ψ : ∀ t : I, F ≃L[𝕜] E (γ t)} {A : I → F ≃L[𝕜] F}
     (hA : ∀ t, ψ t = (A t).trans (φ t)) :
     frameMonodromy hγ ψ = ((A 1).trans (frameMonodromy hγ φ)).trans (A 0).symm := by
@@ -153,9 +162,10 @@ variable {ι : Type*} [Fintype ι] (hι : Fintype.card ι = finrank ℝ F) (hγ 
   (hφ : Continuous fun q : I × F ↦ TotalSpace.mk' F (γ q.1) (φ q.1 q.2))
 include hφ
 
-/-- **Transport of orientations around a loop is the action of the monodromy.** For a continuous
-frame `φ` along a loop `γ`, transport of orientations around the loop sends an orientation `o` of
-the fibre over `γ 0` to its image under `φ 0 ∘ M ∘ (φ 0)⁻¹`, where `M` is the monodromy of `φ`. -/
+/-- *Transport of orientations around a loop is the action of the monodromy.* For a continuous frame
+{lean}`φ` along a loop {lean}`γ`, transport of orientations around the loop sends an orientation
+{lean}`o` of the fibre over {lean}`γ 0` to its image under
+$`\varphi 0 \circ M \circ (\varphi 0)^{-1}`, where $`M` is the monodromy of {lean}`φ`. -/
 theorem orientationTransport_loop_eq_map_frameMonodromy (o : Orientation ℝ (E (γ 0)) ι) :
     VectorBundleOrientationCover.orientationTransport E hι ⟨γ, rfl, hγ.symm⟩ o =
       Orientation.map ι ((φ 0).symm.trans ((frameMonodromy hγ φ).trans (φ 0))).toLinearEquiv
@@ -168,9 +178,10 @@ theorem orientationTransport_loop_eq_map_frameMonodromy (o : Orientation ℝ (E 
   ext v
   simp [frameMonodromy_apply, frameTransport_apply]
 
-/-- **The orientation character detects the sign of the monodromy.** For a continuous frame `φ`
-along a loop `γ`, the orientation character of the loop is `1`, that is, transport of orientations
-around it is trivial, exactly when the monodromy of `φ` has positive determinant. -/
+/-- *The orientation character detects the sign of the monodromy.* For a continuous frame {lean}`φ`
+along a loop {lean}`γ`, the orientation character of the loop is $`1`, that is, transport of
+orientations around it is trivial, exactly when the monodromy of {lean}`φ` has positive determinant.
+-/
 theorem orientationCharacter_eq_one_iff_det_frameMonodromy_pos :
     VectorBundleOrientationCover.orientationCharacter F E hι (γ 0)
         (FundamentalGroup.fromPath (.mk ⟨γ, rfl, hγ.symm⟩)) = 1 ↔
@@ -197,13 +208,14 @@ end Orientation
 
 variable [∀ b, IsTopologicalAddGroup (E b)] [∀ b, ContinuousSMul ℝ (E b)]
 
-/-- **Frames with prescribed monodromy.** Let `E` be a real vector bundle with finite-dimensional
-model fibre `F`, `γ` a loop in its base and `R` an automorphism of `F`. Then `E` has a continuous
-frame along `γ` with monodromy `R` exactly when the sign of `det R` is the orientation character of
-the loop: the character is `1` exactly when `det R > 0`. For `R` the identity these are the
-periodic frames (`TauCeti.exists_periodic_frame_iff_orientationCharacter_eq_one`); for a reflection
-`R` they are the twisted frames along the loops that reverse orientations
-(`TauCeti.exists_frameMonodromy_eq_iff_orientationCharacter_ne_one`). -/
+/-- *Frames with prescribed monodromy.* Let {lean}`E` be a real vector bundle with
+finite-dimensional model fibre {lean}`F`, {lean}`γ` a loop in its base and {lean}`R` an automorphism
+of {lean}`F`. Then {lean}`E` has a continuous frame along {lean}`γ` with monodromy {lean}`R` exactly
+when the sign of $`\det R` is the orientation character of the loop: the character is $`1` exactly
+when $`\det R > 0`. For {lean}`R` the identity these are the periodic frames
+({forward}`TauCeti.exists_periodic_frame_iff_orientationCharacter_eq_one`); for a reflection
+{lean}`R` they are the twisted frames along the loops that reverse orientations
+({forward}`TauCeti.exists_frameMonodromy_eq_iff_orientationCharacter_ne_one`). -/
 theorem exists_frameMonodromy_eq_iff {ι : Type*} [Fintype ι] (hι : Fintype.card ι = finrank ℝ F)
     (hγ : γ 0 = γ 1) (R : F ≃L[ℝ] F) :
     (∃ φ : ∀ t : I, F ≃L[ℝ] E (γ t),
@@ -250,11 +262,12 @@ theorem exists_frameMonodromy_eq_iff {ι : Type*} [Fintype ι] (hι : Fintype.ca
     ext v
     simp [A, hδ₀, hδ₁, M, ContinuousLinearEquiv.symm_apply_eq]
 
-/-- **Periodic frames exist exactly along orientation-preserving loops.** Let `E` be a real
-vector bundle with finite-dimensional model fibre `F` and `γ` a loop in its base. Then `E` has a
-periodic frame along `γ`, a continuous frame `φ t : F ≃ E (γ t)` whose values at the two ends agree
-in the total space, exactly when the orientation character of the loop is `1`: the pullback of `E`
-to the circle traced by `γ` is trivial exactly when it is orientable. -/
+/-- *Periodic frames exist exactly along orientation-preserving loops.* Let {lean}`E` be a real
+vector bundle with finite-dimensional model fibre {lean}`F` and {lean}`γ` a loop in its base. Then
+{lean}`E` has a periodic frame along {lean}`γ`, a continuous frame
+$`\varphi(t) : F \simeq E(\gamma(t))` whose values at the two ends agree in the total space, exactly
+when the orientation character of the loop is $`1`: the pullback of {lean}`E` to the circle traced
+by {lean}`γ` is trivial exactly when it is orientable. -/
 theorem exists_periodic_frame_iff_orientationCharacter_eq_one {ι : Type*} [Fintype ι]
     (hι : Fintype.card ι = finrank ℝ F) (hγ : γ 0 = γ 1) :
     (∃ φ : ∀ t : I, F ≃L[ℝ] E (γ t),
@@ -267,12 +280,13 @@ theorem exists_periodic_frame_iff_orientationCharacter_eq_one {ι : Type*} [Fint
   simp only [frameMonodromy_eq_refl_iff] at h
   simpa [ContinuousLinearMap.det] using h
 
-/-- **Twisted frames exist exactly along orientation-reversing loops.** Let `E` be a real vector
-bundle with finite-dimensional model fibre `F`, `γ` a loop in its base and `R` an automorphism of
-`F` of negative determinant, such as a reflection. Then `E` has a continuous frame along `γ` with
-monodromy `R`, a frame `φ` with `φ 1 = φ 0 ∘ R` in the total space, exactly when the orientation
-character of the loop is not `1`, that is, when the pullback of `E` to the circle traced by `γ` is
-not orientable. -/
+/-- *Twisted frames exist exactly along orientation-reversing loops.* Let {lean}`E` be a real vector
+bundle with finite-dimensional model fibre {lean}`F`, {lean}`γ` a loop in its base and {lean}`R` an
+automorphism of {lean}`F` of negative determinant, such as a reflection. Then {lean}`E` has a
+continuous frame along {lean}`γ` with monodromy {lean}`R`, a frame $`\varphi` with
+$`\varphi 1 = \varphi 0 \circ R` in the total space, exactly when the orientation character of the
+loop is not $`1`, that is, when the pullback of {lean}`E` to the circle traced by {lean}`γ` is not
+orientable. -/
 theorem exists_frameMonodromy_eq_iff_orientationCharacter_ne_one {ι : Type*} [Fintype ι]
     (hι : Fintype.card ι = finrank ℝ F) (hγ : γ 0 = γ 1) {R : F ≃L[ℝ] F}
     (hR : (R : F →L[ℝ] F).det < 0) :

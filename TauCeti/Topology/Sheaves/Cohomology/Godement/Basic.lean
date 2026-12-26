@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Topology.Sheaves.Flasque.Resolution
 public import TauCeti.Topology.Sheaves.Godement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Godement sections compute derived global sections
 
-For sheaves of modules over a commutative ring on an arbitrary topological space, the
-cohomology of the global sections of the Godement resolution is naturally isomorphic to the
-native right derived functors of global sections. The comparison takes values in modules,
-not just abelian groups. It is characterized by every map from the Godement resolution to an
-injective resolution compatible with the augmentations, so its value does not depend on a
-choice of comparison map. In degree `0` it sends the canonical map `Γ(F) ⟶ R⁰Γ(F)` to the
-inclusion of global sections into the degree-zero cycles of the Godement sections complex
-(`TauCeti.Topology.toRightDerivedZero_app_comp_rightDerivedΓIsoGodement_hom_app`).
+For sheaves of modules over a commutative ring on an arbitrary topological space, the cohomology of
+the global sections of the Godement resolution is naturally isomorphic to the native right derived
+functors of global sections. The comparison takes values in modules, not just abelian groups. It is
+characterized by every map from the Godement resolution to an injective resolution compatible with
+the augmentations, so its value does not depend on a choice of comparison map. In degree $`0` it
+sends the canonical map $`\Gamma(F) \longrightarrow R^0\Gamma(F)` to the inclusion of global
+sections into the degree-zero cycles of the Godement sections complex
+({forward}`TauCeti.Topology.toRightDerivedZero_app_comp_rightDerivedΓIsoGodement_hom_app`).
 
 The construction uses the native module-valued Godement resolution
-`TauCeti.Topology.godementResolution` and the flasque-resolution comparison
-`CategoryTheory.Sheaf.rightDerivedΓIsoOfIsFlasque`. The Godement terms need not be injective.
+{name}`TauCeti.Topology.godementResolution` and the flasque-resolution comparison
+{name}`CategoryTheory.Sheaf.rightDerivedΓIsoOfIsFlasque`. The Godement terms need not be injective.
 No separation, compactness or nonemptiness hypothesis on the space is needed.
 
 ## References
@@ -81,8 +84,9 @@ lemma rightDerivedΓIsoGodement_hom_comp_homologyMap
       ((toGodementResolution (ModuleCat.{u} R) X).app F)
       (isFlasque_godementResolution_obj_X (ModuleCat.{u} R) X F) n I φ hφ
 
-/-- In degree `0`, the Godement comparison sends a global section of `F`, viewed in `R⁰Γ(F)`, to
-the cohomology class of its image in the global sections of the first Godement sheaf. -/
+/-- In degree $`0`, the Godement comparison sends a global section of {lean}`F`, viewed in
+$`R^0\Gamma(F)`, to the cohomology class of its image in the global sections of the first Godement
+sheaf. -/
 @[reassoc]
 lemma toRightDerivedZero_app_comp_rightDerivedΓIsoGodement_hom_app
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) :

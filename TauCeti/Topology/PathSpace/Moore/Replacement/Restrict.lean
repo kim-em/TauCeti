@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moore-path replacement of a restriction to a union of fibres
 
-Let `p : E → B` be a continuous map and `b` a point of `B`. A point `(e, γ)` of the fibre `F'` over
-`b` of the Moore-path replacement of `p` has `γ` joining `p e` to `b`
-(`TauCeti.MooreReplacement.Fiber.joined_point`). So if a subset `S ⊆ E` contains every point whose
-image is joined to `b`, for instance all the points over the path component of `b`, the fibre over
-`b` of the replacement of the restriction `p|_S` is that of `p`: the map of fibres induced by the
-inclusion `S → E` is a homeomorphism
-(`TauCeti.MooreReplacement.Fiber.subtypeValHomeomorph`). The DG local system of `p` at `b` only
-sees the points of `E` over the path component of `b`.
+Let $`p : E \to B` be a continuous map and $`b` a point of $`B`. A point $`(e, \gamma)` of the fibre
+$`F'` over $`b` of the Moore-path replacement of $`p` has $`\gamma` joining $`p(e)` to $`b`
+({name}`TauCeti.MooreReplacement.Fiber.joined_point`). So if a subset $`S \subseteq E` contains
+every point whose image is joined to $`b`, for instance all the points over the path component of
+$`b`, the fibre over $`b` of the replacement of the restriction $`p|_S` is that of $`p`: the map of
+fibres induced by the inclusion $`S \to E` is a homeomorphism
+({forward}`TauCeti.MooreReplacement.Fiber.subtypeValHomeomorph`). The DG local system of $`p` at
+$`b` only sees the points of $`E` over the path component of $`b`.
 
 ## Main definitions
 
-* `TauCeti.MooreReplacement.Fiber.subtypeValHomeomorph`: the homeomorphism of fibres over `b`
-  induced by the inclusion `S → E`.
+* {forward}`TauCeti.MooreReplacement.Fiber.subtypeValHomeomorph`: the homeomorphism of fibres over
+  $`b` induced by the inclusion $`S \to E`.
 
 ## References
 
@@ -40,10 +43,10 @@ variable {E B : Type*} [TopologicalSpace E] [TopologicalSpace B] {b : B} {p : C(
   {S : Set E}
 
 variable (S) in
-/-- **The fibre of the replacement of a restriction.** If `S` contains every point of `E` whose
-image is joined to `b`, the map of fibres over `b` of the Moore-path replacements induced by the
-inclusion `S → E` is a homeomorphism: a point `(e, γ)` of the fibre of `p` has `e ∈ S`, since `γ`
-joins `p e` to `b`. -/
+/-- *The fibre of the replacement of a restriction.* If {lean}`S` contains every point of {lean}`E`
+whose image is joined to {lean}`b`, the map of fibres over {lean}`b` of the Moore-path replacements
+induced by the inclusion $`S \to E` is a homeomorphism: a point $`(e, \gamma)` of the fibre of
+{lean}`p` has $`e \in S`, since $`\gamma` joins $`p(e)` to {lean}`b`. -/
 def subtypeValHomeomorph (hS : ∀ e, Joined (p e) b → e ∈ S) :
     Fiber (p.comp (ContinuousMap.subtypeVal S)) b ≃ₜ Fiber p b where
   toFun := map (ContinuousMap.subtypeVal S) rfl
@@ -59,8 +62,8 @@ def subtypeValHomeomorph (hS : ∀ e, Joined (p e) b → e ∈ S) :
     ((continuous_point.comp continuous_val).subtype_mk _)
     (continuous_path.comp continuous_val) _) _
 
-/-- The homeomorphism `TauCeti.MooreReplacement.Fiber.subtypeValHomeomorph` is the map of fibres
-induced by the inclusion `S → E`. -/
+/-- The homeomorphism {name}`TauCeti.MooreReplacement.Fiber.subtypeValHomeomorph` is the map of
+fibres induced by the inclusion $`S \to E`. -/
 @[simp]
 theorem coe_subtypeValHomeomorph (hS : ∀ e, Joined (p e) b → e ∈ S) :
     ⇑(subtypeValHomeomorph S hS) = map (ContinuousMap.subtypeVal S) rfl :=

@@ -12,21 +12,25 @@ public import TauCeti.CategoryTheory.Abelian.RightDerived
 public import TauCeti.Topology.Sheaves.ExtensionByZero
 public import TauCeti.Topology.Sheaves.Over
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Exactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology depends only on the restricted sheaf
 
-The sheaf cohomology `Hⁿ(U, F)` of an abelian sheaf `F` on an open subset `U` of a topological
-space `X` is naturally isomorphic to the global cohomology `Hⁿ(U, F|_U)` of its restriction
-`U.sheafRestrict.obj F` (`TopologicalSpace.Opens.cohomologyPresheafObjIsoSheafRestrictH`). In
-particular, an isomorphism between the restrictions of two abelian sheaves to `U` induces an
-isomorphism on their cohomology over `U` (`TopologicalSpace.Opens.cohomologyIsoOfRestrictIso`),
-allowing local trivializations and open-subset structure theorems to transport acyclicity without
-requiring an isomorphism on the whole space.
+The sheaf cohomology $`H^n(U, F)` of an abelian sheaf $`F` on an open subset $`U` of a topological
+space $`X` is naturally isomorphic to the global cohomology $`H^n(U, F|_U)` of its restriction
+$`F|_U`, the image of $`F` under the functor {name}`TopologicalSpace.Opens.sheafRestrict` of $`U`
+({forward}`TopologicalSpace.Opens.cohomologyPresheafObjIsoSheafRestrictH`). In particular, an
+isomorphism between the restrictions of two abelian sheaves to $`U` induces an isomorphism on their
+cohomology over $`U` ({forward}`TopologicalSpace.Opens.cohomologyIsoOfRestrictIso`), allowing local
+trivializations and open-subset structure theorems to transport acyclicity without requiring an
+isomorphism on the whole space.
 
 The construction uses the localized-site comparison
-`CategoryTheory.GrothendieckTopology.cohomologyPresheafEvaluationIsoFunctorOverH` together with site
-invariance along `TopologicalSpace.Opens.overEquivalence`.
+{name}`CategoryTheory.GrothendieckTopology.cohomologyPresheafEvaluationIsoFunctorOverH` together
+with site invariance along {name}`TopologicalSpace.Opens.overEquivalence`.
 
 For module sheaves, native derived restriction commutes with the top and nested opens;
 the chosen-resolution formula uses the original module section carriers.
@@ -42,8 +46,9 @@ universe u
 
 variable {X : TopCat.{u}}
 
-/-- The cohomology of an abelian sheaf at an open subset `U` is naturally isomorphic to the global
-cohomology of its restriction `U.sheafRestrict.obj F` on the open subspace `U`. -/
+/-- The cohomology of an abelian sheaf at an open subset {lean}`U` is naturally isomorphic to the
+global cohomology of its restriction $`F|_U`, the image of $`F` under the functor
+{name}`TopologicalSpace.Opens.sheafRestrict` of $`U` on the open subspace {lean}`U`. -/
 def cohomologyPresheafEvaluationIsoSheafRestrictFunctorH (U : Opens X) (n : ℕ) :
     Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) n ⋙
         (evaluation (Opens X)ᵒᵖ AddCommGrpCat.{u}).obj (op U) ≅
@@ -65,14 +70,15 @@ def cohomologyPresheafEvaluationIsoSheafRestrictFunctorH (U : Opens X) (n : ℕ)
     Functor.isoWhiskerLeft U.sheafRestrict
       (Sheaf.cohomologyPresheafEvaluationIsoFunctorH JU n isTerminalTop)
 
-/-- The cohomology `Hⁿ(U, F)` of an abelian sheaf `F` on an open subset `U` is isomorphic to the
-global cohomology `Hⁿ(U, F|_U)` of the restricted sheaf `U.sheafRestrict.obj F`. -/
+/-- The cohomology $`H^n(U, F)` of an abelian sheaf {lean}`F` on an open subset {lean}`U` is
+isomorphic to the global cohomology $`H^n(U, F|_U)` of the restricted sheaf
+{lean}`U.sheafRestrict.obj F`. -/
 def cohomologyPresheafObjIsoSheafRestrictH (U : Opens X) (F : X.Sheaf AddCommGrpCat.{u}) (n : ℕ) :
     Sheaf.H' F n U ≅ AddCommGrpCat.of (Sheaf.H (U.sheafRestrict.obj F) n) :=
   (U.cohomologyPresheafEvaluationIsoSheafRestrictFunctorH n).app F
 
-/-- An isomorphism of sheaves after restriction to `U` induces an isomorphism on cohomology
-on `U`, in every degree. -/
+/-- An isomorphism of sheaves after restriction to {lean}`U` induces an isomorphism on cohomology
+on {lean}`U`, in every degree. -/
 def cohomologyIsoOfRestrictIso (U : Opens X) {F G : X.Sheaf AddCommGrpCat.{u}}
     (e : U.sheafRestrict.obj F ≅ U.sheafRestrict.obj G) (n : ℕ) :
     Sheaf.H' F n U ≅ Sheaf.H' G n U :=
@@ -96,7 +102,7 @@ theorem cohomologyIsoOfRestrictIso_trans (U : Opens X) {F G H : X.Sheaf AddCommG
 
 end TopologicalSpace.Opens
 
-/-! ### Resolution classes and native derived global-sections restriction -/
+/-! ## Resolution classes and native derived global-sections restriction -/
 
 open CategoryTheory.Abelian TauCeti.CategoryTheory
 namespace TopologicalSpace.Opens

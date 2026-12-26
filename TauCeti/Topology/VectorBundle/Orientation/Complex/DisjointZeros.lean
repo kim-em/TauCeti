@@ -8,49 +8,55 @@ module
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
 public import TauCeti.Topology.VectorBundle.Orientation.DisjointZeros
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of the first Chern class from sections with disjoint zero sets
 
-Let `L₁`, `L₂` and `L₃` be complex line bundles over a base `B`, with continuous sections `s₁`,
-`s₂` and `s₃`. Suppose that the zeros of `s₁` and `s₂` lie in disjoint closed sets `Z₁` and `Z₂`,
-and that off `Z₂` complex-linear isomorphisms `L₁ ≃ L₃` carry `s₁` to `s₃`, and off `Z₁`
-complex-linear isomorphisms `L₂ ≃ L₃` carry `s₂` to `s₃`. Then
+Let $`L_1`, $`L_2` and $`L_3` be complex line bundles over a base $`B`, with continuous sections
+$`s_1`, $`s_2` and $`s_3`. Suppose that the zeros of $`s_1` and $`s_2` lie in disjoint closed sets
+$`Z_1` and $`Z_2`, and that off $`Z_2` complex-linear isomorphisms $`L_1 \simeq L_3` carry $`s_1` to
+$`s_3`, and off $`Z_1` complex-linear isomorphisms $`L_2 \simeq L_3` carry $`s_2` to $`s_3`. Then
 
-`c₁(L₃) = c₁(L₁) + c₁(L₂)`
+$`c_1(L_3) = c_1(L_1) + c_1(L_2)`
 
-(`TauCeti.lineFirstChernClass_eq_add_of_disjoint`), and more generally
-`e(E₃) = e(E₁) + e(E₂)` for the Euler classes of complex vector bundles of any common rank
-(`TauCeti.complexEulerClass_eq_add_of_disjoint`).
+({forward}`TauCeti.lineFirstChernClass_eq_add_of_disjoint`), and more generally
+$`e(E_3) = e(E_1) + e(E_2)` for the Euler classes of complex vector bundles of any common rank
+({forward}`TauCeti.complexEulerClass_eq_add_of_disjoint`).
 
-For `L₃ = L₁ ⊗ L₂` and `s₃ = s₁ ⊗ s₂` the isomorphisms are `v ↦ v ⊗ s₂(b)` off `Z₂` and
-`w ↦ s₁(b) ⊗ w` off `Z₁`, so this is the additivity `c₁(L₁ ⊗ L₂) = c₁(L₁) + c₁(L₂)` for lines
-having sections with disjoint zero sets. It is the complex case of
-`TauCeti.VectorBundleOrientation.eulerClass_eq_add_of_disjoint`: complex-linear isomorphisms
-preserve the complex orientations (`TauCeti.VectorBundleOrientation.map_complex`). Only the values
-of the isomorphisms off `Z₂`, resp. off `Z₁`, enter the hypotheses.
+For $`L_3 = L_1 \otimes L_2` and $`s_3 = s_1 \otimes s_2` the isomorphisms are
+$`v \mapsto v \otimes s_2(b)` off $`Z_2` and $`w \mapsto s_1(b) \otimes w` off $`Z_1`, so this is
+the additivity $`c_1(L_1 \otimes L_2) = c_1(L_1) + c_1(L_2)` for lines having sections with disjoint
+zero sets. It is the complex case of
+{name}`TauCeti.VectorBundleOrientation.eulerClass_eq_add_of_disjoint`: complex-linear isomorphisms
+preserve the complex orientations ({name}`TauCeti.VectorBundleOrientation.map_complex`). Only the
+values of the isomorphisms off $`Z_2`, resp. off $`Z_1`, enter the hypotheses.
 
-The same holds for the first Chern class `TauCeti.firstChernClass` of the determinant line, for
-complex lines with model fibres in any universe (`TauCeti.firstChernClass_eq_add_of_disjoint`): the
-identifications `det L ≃ L` (`TauCeti.DetBundle.lineEquiv`) carry the sections and isomorphisms
-to the determinant lines, whose model fibre is `ℂ`.
+The same holds for the first Chern class {name}`TauCeti.firstChernClass` of the determinant line,
+for complex lines with model fibres in any universe
+({forward}`TauCeti.firstChernClass_eq_add_of_disjoint`): the identifications $`\det L \simeq L`
+({name}`TauCeti.DetBundle.lineEquiv`) carry the sections and isomorphisms to the determinant lines,
+whose model fibre is $`\mathbb{C}`.
 
-The isomorphisms are usually maps `L₁ b → L₃ b` that are nonzero off a closed set, such as
+The isomorphisms are usually maps $`L_1 b \to L_3 b` that are nonzero off a closed set, such as
 evaluation at a section or multiplication by one. A continuous family of nonzero maps between
 lines extends, off that set, to a family of isomorphisms continuous there
-(`TauCeti.exists_continuousLinearEquiv_eq_of_ne_zero`).
+({forward}`TauCeti.exists_continuousLinearEquiv_eq_of_ne_zero`).
 
 ## Main results
 
-* `TauCeti.complexEulerClass_eq_add_of_disjoint`: `e(E₃) = e(E₁) + e(E₂)`.
-* `TauCeti.lineFirstChernClass_eq_add_of_disjoint`: `c₁(L₃) = c₁(L₁) + c₁(L₂)`.
-* `TauCeti.firstChernClass_eq_add_of_disjoint`: the same for `TauCeti.firstChernClass`.
-* `TauCeti.exists_continuousLinearEquiv_eq_of_ne_zero`: nonzero maps between lines as the
+* {forward}`TauCeti.complexEulerClass_eq_add_of_disjoint`: $`e(E_3) = e(E_1) + e(E_2)`.
+* {forward}`TauCeti.lineFirstChernClass_eq_add_of_disjoint`: $`c_1(L_3) = c_1(L_1) + c_1(L_2)`.
+* {forward}`TauCeti.firstChernClass_eq_add_of_disjoint`: the same for
+  {name}`TauCeti.firstChernClass`.
+* {forward}`TauCeti.exists_continuousLinearEquiv_eq_of_ne_zero`: nonzero maps between lines as the
   isomorphisms these results take.
 
 ## References
 
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §20 (the first Chern class of a tensor product of line bundles).
 -/
 
@@ -74,12 +80,13 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {B :
   {E₂ : B → Type*} [TopologicalSpace (TotalSpace F₂ E₂)] [∀ b, AddCommGroup (E₂ b)]
   [∀ b, Module 𝕜 (E₂ b)] [∀ b, TopologicalSpace (E₂ b)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
-/-- **Isomorphisms of line bundles from nonzero maps.** Let `f b : E₁ b → E₂ b` be continuous
-linear maps between the fibres of two line bundles, nonzero off a set `Z` and continuous on the
-total space over the complement of `Z`. Then there are continuous linear equivalences
-`φ b : E₁ b ≃ E₂ b`, continuous on the total space over the complement of `Z`, that agree with `f`
-off `Z`. On `Z` they are read through the preferred trivializations. These are the isomorphisms
-taken by `TauCeti.complexEulerClass_eq_add_of_disjoint`. -/
+/-- *Isomorphisms of line bundles from nonzero maps.* Let $`f b : E_1 b \to E_2 b` be continuous
+linear maps between the fibres of two line bundles, nonzero off a set {lean}`Z` and continuous on
+the total space over the complement of {lean}`Z`. Then there are continuous linear equivalences
+$`\varphi b : E_1 b \simeq E_2 b`, continuous on the total space over the complement of {lean}`Z`,
+that agree with {lean}`f` off {lean}`Z`. On {lean}`Z` they are read through the preferred
+trivializations. These are the isomorphisms taken by
+{forward}`TauCeti.complexEulerClass_eq_add_of_disjoint`. -/
 theorem exists_continuousLinearEquiv_eq_of_ne_zero (hn₁ : finrank 𝕜 F₁ = 1)
     (hn₂ : finrank 𝕜 F₂ = 1) {f : ∀ b, E₁ b →L[𝕜] E₂ b} {Z : Set B}
     (hf : ContinuousOn (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ p.proj (f p.proj p.snd))
@@ -139,12 +146,14 @@ local instance instVectorBundleRealDisjointZeros₂ : VectorBundle ℝ F₂ E₂
 local instance instVectorBundleRealDisjointZeros₃ : VectorBundle ℝ F₃ E₃ :=
   VectorBundle.restrictScalars ℝ ℂ F₃ E₃
 
-/-- **Euler classes of complex bundles from sections with disjoint zero sets.** Let `s₁`, `s₂` and
-`s₃` be continuous sections of complex vector bundles `E₁`, `E₂` and `E₃` of complex rank `r + 1`,
-with `s₁` nonzero off `Z₁` and `s₂` nonzero off `Z₂`, for disjoint closed sets `Z₁` and `Z₂`.
-If off `Z₂` complex-linear isomorphisms `φ₁ b : E₁ b ≃ E₃ b`, continuous on the total space there,
-carry `s₁` to `s₃`, and off `Z₁` such isomorphisms `φ₂ b : E₂ b ≃ E₃ b` carry `s₂` to `s₃`, then
-`e(E₃) = e(E₁) + e(E₂)`. -/
+/-- *Euler classes of complex bundles from sections with disjoint zero sets.* Let {lean}`s₁`,
+{lean}`s₂` and {lean}`s₃` be continuous sections of complex vector bundles {lean}`E₁`, {lean}`E₂`
+and {lean}`E₃` of complex rank $`r + 1`, with {lean}`s₁` nonzero off {lean}`Z₁` and {lean}`s₂`
+nonzero off {lean}`Z₂`, for disjoint closed sets {lean}`Z₁` and {lean}`Z₂`. If off {lean}`Z₂`
+complex-linear isomorphisms $`\varphi_1 b : E_1 b \simeq E_3 b`, continuous on the total space
+there, carry {lean}`s₁` to {lean}`s₃`, and off {lean}`Z₁` such isomorphisms
+$`\varphi_2 b : E_2 b \simeq E_3 b` carry {lean}`s₂` to {lean}`s₃`, then
+$`e(E_3) = e(E_1) + e(E_2)`. -/
 theorem complexEulerClass_eq_add_of_disjoint (hF₁ : finrank ℂ F₁ = r + 1)
     (hF₂ : finrank ℂ F₂ = r + 1) (hF₃ : finrank ℂ F₃ = r + 1) {Z₁ Z₂ : Set B}
     (hZ₁ : IsClosed Z₁) (hZ₂ : IsClosed Z₂) (hZ : Disjoint Z₁ Z₂) {s₁ : ∀ b, E₁ b}
@@ -170,13 +179,14 @@ theorem complexEulerClass_eq_add_of_disjoint (hF₁ : finrank ℂ F₁ = r + 1)
     (fun b _ ↦ VectorBundleOrientation.map_reindex_complex hF₃ hF₂ (φ₂ b))
     (by simpa only [ContinuousLinearEquiv.coe_restrictScalars'] using hs₂₃)
 
-/-- **Additivity of the first Chern class from sections with disjoint zero sets.** Let `s₁`, `s₂`
-and `s₃` be continuous sections of complex line bundles `L₁`, `L₂` and `L₃`, with `s₁` nonzero off
-`Z₁` and `s₂` nonzero off `Z₂`, for disjoint closed sets `Z₁` and `Z₂`. If off `Z₂`
-complex-linear isomorphisms `L₁ b ≃ L₃ b`, continuous on the total space there, carry `s₁` to `s₃`,
-and off `Z₁` complex-linear isomorphisms `L₂ b ≃ L₃ b` carry `s₂` to `s₃`, then
-`c₁(L₃) = c₁(L₁) + c₁(L₂)`. For `L₃ = L₁ ⊗ L₂` and `s₃ = s₁ ⊗ s₂` these isomorphisms are
-`v ↦ v ⊗ s₂ b` and `w ↦ s₁ b ⊗ w`. -/
+/-- *Additivity of the first Chern class from sections with disjoint zero sets.* Let {lean}`s₁`,
+{lean}`s₂` and {lean}`s₃` be continuous sections of complex line bundles $`L_1`, $`L_2` and $`L_3`,
+with {lean}`s₁` nonzero off {lean}`Z₁` and {lean}`s₂` nonzero off {lean}`Z₂`, for disjoint closed
+sets {lean}`Z₁` and {lean}`Z₂`. If off {lean}`Z₂` complex-linear isomorphisms $`L_1 b \simeq L_3 b`,
+continuous on the total space there, carry {lean}`s₁` to {lean}`s₃`, and off {lean}`Z₁`
+complex-linear isomorphisms $`L_2 b \simeq L_3 b` carry {lean}`s₂` to {lean}`s₃`, then
+$`c_1(L_3) = c_1(L_1) + c_1(L_2)`. For $`L_3 = L_1 \otimes L_2` and $`s_3 = s_1 \otimes s_2` these
+isomorphisms are $`v \mapsto v \otimes s_2 b` and $`w \mapsto s_1 b \otimes w`. -/
 theorem lineFirstChernClass_eq_add_of_disjoint (hF₁ : finrank ℂ F₁ = 1)
     (hF₂ : finrank ℂ F₂ = 1) (hF₃ : finrank ℂ F₃ = 1) {Z₁ Z₂ : Set B}
     (hZ₁ : IsClosed Z₁) (hZ₂ : IsClosed Z₂) (hZ : Disjoint Z₁ Z₂) {s₁ : ∀ b, E₁ b}
@@ -213,13 +223,14 @@ variable {B : Type} [TopologicalSpace B]
   {E₃ : B → Type} [TopologicalSpace (TotalSpace F₃ E₃)] [∀ b, AddCommGroup (E₃ b)]
   [∀ b, Module ℂ (E₃ b)] [∀ b, TopologicalSpace (E₃ b)] [FiberBundle F₃ E₃] [VectorBundle ℂ F₃ E₃]
 
-/-- **Additivity of the first Chern class of the determinant line from sections with disjoint zero
-sets.** This is `TauCeti.lineFirstChernClass_eq_add_of_disjoint` for `TauCeti.firstChernClass`: for
-complex line bundles `L₁`, `L₂` and `L₃`, with model fibres in any universe, continuous sections
-`s₁` nonzero off `Z₁` and `s₂` nonzero off `Z₂`, for disjoint closed sets `Z₁` and `Z₂`, and
-complex-linear isomorphisms `L₁ b ≃ L₃ b` off `Z₂` and `L₂ b ≃ L₃ b` off `Z₁`, continuous on the
-total spaces there and carrying `s₁` and `s₂` to a continuous section `s₃`,
-`c₁(L₃) = c₁(L₁) + c₁(L₂)`. -/
+/-- *Additivity of the first Chern class of the determinant line from sections with disjoint zero
+sets.* This is {name}`TauCeti.lineFirstChernClass_eq_add_of_disjoint` for
+{name}`TauCeti.firstChernClass`: for complex line bundles $`L_1`, $`L_2` and $`L_3`, with model
+fibres in any universe, continuous sections {lean}`s₁` nonzero off {lean}`Z₁` and {lean}`s₂` nonzero
+off {lean}`Z₂`, for disjoint closed sets {lean}`Z₁` and {lean}`Z₂`, and complex-linear isomorphisms
+$`L_1 b \simeq L_3 b` off {lean}`Z₂` and $`L_2 b \simeq L_3 b` off {lean}`Z₁`, continuous on the
+total spaces there and carrying {lean}`s₁` and {lean}`s₂` to a continuous section {lean}`s₃`,
+$`c_1(L_3) = c_1(L_1) + c_1(L_2)`. -/
 theorem firstChernClass_eq_add_of_disjoint (hF₁ : finrank ℂ F₁ = 1)
     (hF₂ : finrank ℂ F₂ = 1) (hF₃ : finrank ℂ F₃ = 1) {Z₁ Z₂ : Set B}
     (hZ₁ : IsClosed Z₁) (hZ₂ : IsClosed Z₂) (hZ : Disjoint Z₁ Z₂) {s₁ : ∀ b, E₁ b}

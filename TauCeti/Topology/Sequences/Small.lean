@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Logic.Small.Set
 public import Mathlib.Topology.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closures of small sets in Fréchet–Urysohn spaces
 
 In a Hausdorff Fréchet–Urysohn space, for instance a metric space, every point of the closure of
-a set `s` is the limit of a sequence in `s`, and that limit is unique. So the closure of `s` is
-the image of the type of convergent sequences in `s` under the limit map, and it is `w`-small
-whenever `s` is, `Set.small_closure`.
+a set $`s` is the limit of a sequence in $`s`, and that limit is unique. So the closure of $`s` is
+the image of the type of convergent sequences in $`s` under the limit map, and it is $`w`-small
+whenever $`s` is, {forward}`Set.small_closure`.
 
 This bounds the size of the closed subspace of a Hilbert space spanned by a small set of vectors,
 which is how a representation on a large Hilbert space is reduced to subrepresentations on
@@ -29,7 +32,7 @@ open Filter Topology
 
 namespace Set
 
-/-- In a Hausdorff Fréchet–Urysohn space, the closure of a `w`-small set is `w`-small. -/
+/-- In a Hausdorff Fréchet–Urysohn space, the closure of a $`w`-small set is $`w`-small. -/
 theorem small_closure {X : Type*} [TopologicalSpace X] [FrechetUrysohnSpace X] [T2Space X]
     (s : Set X) [Small.{w} s] : Small.{w} (closure s) := by
   let lim : {u : ℕ → s // ∃ x, Tendsto (fun n => (u n : X)) atTop (𝓝 x)} → X :=

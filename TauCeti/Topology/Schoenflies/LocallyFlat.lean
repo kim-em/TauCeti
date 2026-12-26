@@ -8,47 +8,54 @@ module
 public import TauCeti.Geometry.Manifold.LocallyFlat.Brown
 public import TauCeti.Topology.Schoenflies.Standard
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized Schoenflies theorem for locally flat spheres
 
-Combining M. Brown's bicollaring theorem (`TauCeti.IsLocallyFlat.isBicollared_of_finrank_eq`) with
-his generalized Schoenflies theorem
-(`TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`, valid in every
-dimension `m ≥ 0` and for arbitrary real normed spaces) yields the **locally flat generalized
-Schoenflies theorem** in every dimension `m ≥ 0`: let `σ : S(E) → S(F)` be a codimension-one locally
-flat embedding between unit spheres of real normed spaces (`finrank ℝ F = finrank ℝ E + 1`). Then
-the complement of `range σ` in `S(F)` has two connected components, and the closure of each
-component is homeomorphic to the closed unit ball of `E` by a homeomorphism inverting `σ` on
-`range σ` and sending `range σ` onto the boundary sphere `S(E)`. Equivalently, `σ` extends across
-each side to a closed embedding `closedBall (0 : E) 1 → S(F)` carrying `ball (0 : E) 1` onto that
-complementary component. When `F` is a real inner product space,
-`TauCeti.IsBicollar.exists_homeomorph_sphere_eq_equatorInclusion` yields an ambient
-self-homeomorphism of `S(F)` straightening `σ` to `TauCeti.equatorInclusion`.
+Combining M. Brown's bicollaring theorem ({name}`TauCeti.IsLocallyFlat.isBicollared_of_finrank_eq`)
+with his generalized Schoenflies theorem
+({name}`TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`, valid in
+every dimension $`m \ge 0` and for arbitrary real normed spaces) yields the *locally flat
+generalized Schoenflies theorem* in every dimension $`m \ge 0`: let $`\sigma : S(E) \to S(F)` be a
+codimension-one locally flat embedding between unit spheres of real normed spaces
+($`\operatorname{finrank}(\mathbb{R}, F) = \operatorname{finrank}(\mathbb{R}, E) + 1`). Then the
+complement of $`\operatorname{range}(\sigma)` in $`S(F)` has two connected components, and the
+closure of each component is homeomorphic to the closed unit ball of $`E` by a homeomorphism
+inverting $`\sigma` on $`\operatorname{range}(\sigma)` and sending $`\operatorname{range}(\sigma)`
+onto the boundary sphere $`S(E)`. Equivalently, $`\sigma` extends across each side to a closed
+embedding $`\operatorname{closedBall}(0 : E, 1) \to S(F)` carrying $`\operatorname{ball}(0 : E, 1)`
+onto that complementary component. When $`F` is a real inner product space,
+{name}`TauCeti.IsBicollar.exists_homeomorph_sphere_eq_equatorInclusion` yields an ambient
+self-homeomorphism of $`S(F)` straightening $`\sigma` to {name}`TauCeti.equatorInclusion`.
 
-Finally, `TauCeti.isBicollared_equatorInclusion` and `TauCeti.isLocallyFlat_equatorInclusion` show
-that the standard equatorial inclusion `S((ℝ ∙ p)ᗮ) → S(F)` is itself bicollared and locally flat,
-using `TauCeti.latitudeHomeomorphComplPair` as an explicit global bicollar onto `S(F) \ {p, -p}`.
+Finally, {forward}`TauCeti.isBicollared_equatorInclusion` and
+{forward}`TauCeti.isLocallyFlat_equatorInclusion` show that the standard equatorial inclusion
+$`S((\mathbb{R} \cdot p)^\perp) \to S(F)` is itself bicollared and locally flat, using
+{name}`TauCeti.latitudeHomeomorphComplPair` as an explicit global bicollar onto
+$`S(F) \setminus \{p, -p\}`.
 
 ## Main results
 
-* `TauCeti.isBicollared_equatorInclusion` and `TauCeti.isLocallyFlat_equatorInclusion`: the
-  equatorial sphere around a unit vector `p` in a real inner product space is bicollared and
-  locally flat.
-* `TauCeti.IsLocallyFlat.closure_connectedComponentIn_compl_range` and
-  `TauCeti.IsLocallyFlat.frontier_connectedComponentIn_compl_range`: closure and frontier of each
-  complementary domain of a locally flat sphere in every dimension `m ≥ 0`.
-* `TauCeti.IsLocallyFlat.exists_homeomorph_closure_connectedComponentIn_compl_range`,
-  `TauCeti.IsLocallyFlat.exists_isClosedEmbedding_closedBall`, and
-  `TauCeti.IsLocallyFlat.exists_homeomorph_sphere_eq_equatorInclusion`: the locally flat
+* {forward}`TauCeti.isBicollared_equatorInclusion` and
+  {forward}`TauCeti.isLocallyFlat_equatorInclusion`: the equatorial sphere around a unit vector $`p`
+  in a real inner product space is bicollared and locally flat.
+* {forward}`TauCeti.IsLocallyFlat.closure_connectedComponentIn_compl_range` and
+  {forward}`TauCeti.IsLocallyFlat.frontier_connectedComponentIn_compl_range`: closure and frontier
+  of each complementary domain of a locally flat sphere in every dimension $`m \ge 0`.
+* {forward}`TauCeti.IsLocallyFlat.exists_homeomorph_closure_connectedComponentIn_compl_range`,
+  {forward}`TauCeti.IsLocallyFlat.exists_isClosedEmbedding_closedBall`, and
+  {forward}`TauCeti.IsLocallyFlat.exists_homeomorph_sphere_eq_equatorInclusion`: the locally flat
   generalized Schoenflies theorem, its closed-ball extension form, and ambient equatorial
-  straightening in every dimension `m ≥ 0`.
+  straightening in every dimension $`m \ge 0`.
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76.
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341.
 -/
 
@@ -65,8 +72,10 @@ section Equator
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **The equatorial inclusion is globally bicollared.** In any real inner product space `F`, the
-equatorial sphere `S((ℝ ∙ p)ᗮ) → S(F)` around a unit vector `p` admits a global bicollar. -/
+/-- *The equatorial inclusion is globally bicollared.* In any real inner product space {lean}`F`,
+the equatorial sphere $`S((\mathbb{R} \cdot p)^\perp) \to S(F)` around a unit vector {lean}`p`
+admits a global bicollar.
+-/
 theorem isBicollared_equatorInclusion (p : sphere (0 : F) 1) :
     IsBicollared (equatorInclusion (r := 1) (p : F)) := by
   have hball : ball (0 : ℝ) 1 = Ioo (-1 : ℝ) 1 := by
@@ -84,9 +93,10 @@ theorem isBicollared_equatorInclusion (p : sphere (0 : F) 1) :
   rw [he, hρ0, coe_latitude_of_mem p u ⟨by norm_num, by norm_num⟩]
   simp [coe_equatorInclusion_apply]
 
-/-- **The equatorial inclusion is locally flat.** When the equatorial sphere `S((ℝ ∙ p)ᗮ)` is
-charted on a model space `H`, `TauCeti.equatorInclusion (p : F)` is locally flat with
-one-dimensional complementary model `ℝ`. -/
+/-- *The equatorial inclusion is locally flat.* When the equatorial sphere
+$`S((\mathbb{R} \cdot p)^\perp)` is charted on a model space {lean}`H`,
+{lean}`TauCeti.equatorInclusion (p : F)` is locally flat with one-dimensional complementary model
+$`\mathbb{R}`. -/
 theorem isLocallyFlat_equatorInclusion (p : sphere (0 : F) 1) {H : Type*} [TopologicalSpace H]
     [ChartedSpace H (sphere (0 : (ℝ ∙ (p : F))ᗮ) 1)] :
     IsLocallyFlat H ℝ (equatorInclusion (r := 1) (p : F)) :=
@@ -101,25 +111,26 @@ namespace IsLocallyFlat
 variable {H E F : Type*} [TopologicalSpace H] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {σ : sphere (0 : E) 1 → sphere (0 : F) 1}
 
-/-- **The closure of a complementary domain of a locally flat sphere (`m ≥ 0`).** -/
+/-- *The closure of a complementary domain of a locally flat sphere ($`m \ge 0`).* -/
 theorem closure_connectedComponentIn_compl_range (hf : IsLocallyFlat H ℝ σ)
     (hEF : finrank ℝ F = finrank ℝ E + 1) {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
     closure (connectedComponentIn (range σ)ᶜ y) = connectedComponentIn (range σ)ᶜ y ∪ range σ :=
   let ⟨_, hb⟩ := isBicollared_iff.1 (hf.isBicollared_of_finrank_eq hEF)
   hb.closure_connectedComponentIn_compl_range hEF hy
 
-/-- **The frontier of a complementary domain of a locally flat sphere (`m ≥ 0`).** -/
+/-- *The frontier of a complementary domain of a locally flat sphere ($`m \ge 0`).* -/
 theorem frontier_connectedComponentIn_compl_range (hf : IsLocallyFlat H ℝ σ)
     (hEF : finrank ℝ F = finrank ℝ E + 1) {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
     frontier (connectedComponentIn (range σ)ᶜ y) = range σ :=
   let ⟨_, hb⟩ := isBicollared_iff.1 (hf.isBicollared_of_finrank_eq hEF)
   hb.frontier_connectedComponentIn_compl_range hEF hy
 
-/-- **The locally flat generalized Schoenflies theorem (`m ≥ 0`).** Every codimension-one locally
-flat sphere `σ : S(E) → S(F)` (`finrank ℝ F = finrank ℝ E + 1`) bounds a closed `m`-ball on each
-side: for every `y ∉ range σ`, `closure (connectedComponentIn (range σ)ᶜ y)` is homeomorphic to
-`closedBall (0 : E) 1` by a homeomorphism inverting `σ` on `range σ` and sending `range σ` onto
-`sphere (0 : E) 1`. -/
+/-- *The locally flat generalized Schoenflies theorem ($`m \ge 0`).* Every codimension-one locally
+flat sphere $`\sigma : S(E) \to S(F)` ({lean}`finrank ℝ F = finrank ℝ E + 1`) bounds a closed
+$`m`-ball on each side: for every {lean}`y ∉ range σ`,
+{lean}`closure (connectedComponentIn (range σ)ᶜ y)` is homeomorphic to {lean}`closedBall (0 : E) 1`
+by a homeomorphism inverting {lean}`σ` on {lean}`range σ` and sending {lean}`range σ` onto
+{lean}`sphere (0 : E) 1`. -/
 theorem exists_homeomorph_closure_connectedComponentIn_compl_range (hf : IsLocallyFlat H ℝ σ)
     (hEF : finrank ℝ F = finrank ℝ E + 1) {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
     ∃ h : closure (connectedComponentIn (range σ)ᶜ y) ≃ₜ closedBall (0 : E) 1,
@@ -129,10 +140,11 @@ theorem exists_homeomorph_closure_connectedComponentIn_compl_range (hf : IsLocal
   let ⟨_, hb⟩ := isBicollared_iff.1 (hf.isBicollared_of_finrank_eq hEF)
   hb.exists_homeomorph_closure_connectedComponentIn_compl_range hEF hy
 
-/-- **Closed-ball extension form of the locally flat generalized Schoenflies theorem (`m ≥ 0`).**
-For every `y ∉ range σ`, `σ` extends to a closed embedding `g : closedBall (0 : E) 1 → S(F)` with
-range `closure (connectedComponentIn (range σ)ᶜ y)` carrying `ball (0 : E) 1` onto
-`connectedComponentIn (range σ)ᶜ y`. -/
+/-- *Closed-ball extension form of the locally flat generalized Schoenflies theorem ($`m \ge 0`).*
+For every {lean}`y ∉ range σ`, {lean}`σ` extends to a closed embedding
+$`g : \operatorname{closedBall}(0 : E, 1) \to S(F)` with range
+{lean}`closure (connectedComponentIn (range σ)ᶜ y)` carrying {lean}`ball (0 : E) 1` onto
+{lean}`connectedComponentIn (range σ)ᶜ y`. -/
 theorem exists_isClosedEmbedding_closedBall (hf : IsLocallyFlat H ℝ σ)
     (hEF : finrank ℝ F = finrank ℝ E + 1) {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
     ∃ g : closedBall (0 : E) 1 → sphere (0 : F) 1, IsClosedEmbedding g ∧
@@ -143,11 +155,11 @@ theorem exists_isClosedEmbedding_closedBall (hf : IsLocallyFlat H ℝ σ)
   let ⟨_, hb⟩ := isBicollared_iff.1 (hf.isBicollared_of_finrank_eq hEF)
   hb.exists_isClosedEmbedding_closedBall hEF hy
 
-/-- **Ambient equatorial straightening for locally flat spheres (`m ≥ 0`).** In a real inner
-product space `F` with `finrank ℝ F = finrank ℝ E + 1`, every locally flat sphere
-`σ : S(E) → S(F)` is carried to the equator `equatorInclusion (p : F) ∘ e` by an ambient
-self-homeomorphism of `S(F)` sending `closure (connectedComponentIn (range σ)ᶜ y)` onto the closed
-hemisphere `{z | 0 ≤ ⟪z, p⟫}`. -/
+/-- *Ambient equatorial straightening for locally flat spheres ($`m \ge 0`).* In a real inner
+product space {lean}`F` with {lean}`finrank ℝ F = finrank ℝ E + 1`, every locally flat sphere
+$`\sigma : S(E) \to S(F)` is carried to the equator {lean}`equatorInclusion (p : F) ∘ e` by an
+ambient self-homeomorphism of $`S(F)` sending {lean}`closure (connectedComponentIn (range σ)ᶜ y)`
+onto the closed hemisphere {lean}`{z : F | 0 ≤ ⟪z, (p : F)⟫}`. -/
 theorem exists_homeomorph_sphere_eq_equatorInclusion
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {σ : sphere (0 : E) 1 → sphere (0 : F) 1} (hf : IsLocallyFlat H ℝ σ)

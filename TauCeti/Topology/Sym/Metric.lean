@@ -12,30 +12,36 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.Topology.Maps.OpenQuotient
 import Mathlib.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighbourhoods in the symmetric power of a pseudometric space
 
-For a pseudometric space `α`, two unordered `n`-tuples `s t : Sym α n` are `ε`-close when their
-points can be paired off one-to-one with paired points at distance less than `ε`, that is, when
-`Multiset.Rel (fun a b ↦ dist a b < ε) s t`. This file shows that these matchings describe the
-quotient topology of `Sym α n`: the sets of tuples `ε`-matched to `s` form a basis of the
-neighbourhoods of `s` (`Sym.nhds_basis_rel_dist_lt`). Consequently a family of tuples converges
-to `s` exactly when, for every `ε > 0`, its members are eventually `ε`-matched to `s`
-(`Sym.tendsto_nhds_iff_rel_dist_lt`).
+For a pseudometric space $`\alpha`, two unordered $`n`-tuples $`s t : \operatorname{Sym} \alpha n`
+are $`\varepsilon`-close when their points can be paired off one-to-one with paired points at
+distance less than $`\varepsilon`, that is, when {name}`Multiset.Rel` relates $`s` to $`t` along
+the relation $`\operatorname{dist}(a, b) < \varepsilon`. This file shows that these matchings
+describe the quotient topology of $`\operatorname{Sym} \alpha n`:
+the sets of tuples $`\varepsilon`-matched to $`s` form a basis of the neighbourhoods of $`s`
+({forward}`Sym.nhds_basis_rel_dist_lt`). Consequently a family of tuples converges to $`s` exactly
+when, for every $`\varepsilon > 0`, its members are eventually $`\varepsilon`-matched to $`s`
+({forward}`Sym.tendsto_nhds_iff_rel_dist_lt`).
 
 This is the form in which convergence of zero divisors is proved: by counting zeros, with
 multiplicity, in small discs around the points of the limit divisor. The two descriptions agree
-because `Sym.ofFn` is an open quotient map, so the images of the balls of `Fin n → α` form a basis
-of neighbourhoods, and an unordered tuple is in the image of the `ε`-ball about `f` exactly when it
-is `ε`-matched to `ofFn f` (`Sym.rel_coe_ofFn_iff`). An unordered pair with one point near each of
-`a` and `b` is matched to `{a, b}` (`Sym.rel_dist_lt_pair_of_mem`).
+because {name}`Sym.ofFn` is an open quotient map, so the images of the balls of
+{forward_lean}`Fin n → α` form a basis of neighbourhoods, and an unordered tuple is in the image of
+the $`\varepsilon`-ball about $`f` exactly when it is $`\varepsilon`-matched to
+{forward_lean (ns := Sym)}`ofFn f` ({name}`Sym.rel_coe_ofFn_iff`). An unordered pair with one point
+near each of $`a` and $`b` is matched to $`\{a, b\}` ({forward}`Sym.rel_dist_lt_pair_of_mem`).
 
-A continuous family of unordered pairs over a preconnected set, whose points all lie near one of
-two far-apart centres, has one point near each centre as soon as some member has a point near the
-first centre and some member has a point near the second (`TauCeti.exists_mem_ball_eq_pair`):
-counting the points near the first centre with a continuous cutoff gives a continuous function
-with values in `{0, 1, 2}`, hence constant, and the two given members force it to be `1`.
+A continuous family of unordered pairs over a preconnected set, whose points all lie near one of two
+far-apart centres, has one point near each centre as soon as some member has a point near the first
+centre and some member has a point near the second ({forward}`TauCeti.exists_mem_ball_eq_pair`):
+counting the points near the first centre with a continuous cutoff gives a continuous function with
+values in $`\{0, 1, 2\}`, hence constant, and the two given members force it to be $`1`.
 -/
 
 public section
@@ -46,9 +52,9 @@ namespace Sym
 
 variable {α : Type*} [PseudoMetricSpace α] {n : ℕ}
 
-/-- **Neighbourhoods by matchings.** The unordered tuples whose points can be paired off with
-those of `s` at distances less than `ε` form, for `ε > 0`, a basis of the neighbourhoods of `s` in
-`Sym α n`. -/
+/-- *Neighbourhoods by matchings.* The unordered tuples whose points can be paired off with those of
+{lean}`s` at distances less than $`\varepsilon` form, for $`\varepsilon > 0`, a basis of the
+neighbourhoods of {lean}`s` in {lean}`Sym α n`. -/
 theorem nhds_basis_rel_dist_lt (s : Sym α n) :
     (𝓝 s).HasBasis (fun ε : ℝ ↦ 0 < ε)
       fun ε ↦ {t | Multiset.Rel (fun a b ↦ dist a b < ε) (s : Multiset α) t} := by
@@ -63,16 +69,17 @@ theorem nhds_basis_rel_dist_lt (s : Sym α n) :
   · rintro ⟨g, rfl, hg⟩
     exact ⟨g, (dist_pi_lt_iff hε).2 fun i ↦ by rw [dist_comm]; exact hg i, rfl⟩
 
-/-- **Convergence by matchings.** A family of unordered tuples tends to `s` exactly when, for
-every `ε > 0`, its members are eventually matched to `s` with paired points at distance less than
-`ε`. -/
+/-- *Convergence by matchings.* A family of unordered tuples tends to {lean}`s` exactly when, for
+every $`\varepsilon > 0`, its members are eventually matched to {lean}`s` with paired points at
+distance less than $`\varepsilon`. -/
 theorem tendsto_nhds_iff_rel_dist_lt {ι : Type*} {l : Filter ι} {t : ι → Sym α n} {s : Sym α n} :
     Tendsto t l (𝓝 s) ↔
       ∀ ε > 0, ∀ᶠ i in l, Multiset.Rel (fun a b ↦ dist a b < ε) (s : Multiset α) (t i) :=
   (nhds_basis_rel_dist_lt s).tendsto_right_iff
 
-/-- **Matching an unordered pair.** If an unordered pair `s` contains two distinct points, one
-within `ε` of `a` and the other within `ε` of `b`, then the pair `{a, b}` is `ε`-matched to `s`. -/
+/-- *Matching an unordered pair.* If an unordered pair {lean}`s` contains two distinct points, one
+within {lean}`ε` of {lean}`a` and the other within {lean}`ε` of {lean}`b`, then the pair $`\{a, b\}`
+is {lean}`ε`-matched to {lean}`s`. -/
 theorem rel_dist_lt_pair_of_mem {s : Sym α 2} {a b x y : α} {ε : ℝ} (hx : x ∈ s) (hy : y ∈ s)
     (hxy : x ≠ y) (hax : dist a x < ε) (hby : dist b y < ε) :
     Multiset.Rel (fun c d ↦ dist c d < ε) {a, b} (s : Multiset α) := by
@@ -85,10 +92,11 @@ namespace TauCeti
 
 open Metric Set
 
-/-- **Counting the points of an unordered pair near two centres.** Let `v` be a continuous family
-of unordered pairs over a preconnected set `D`, all of whose points lie within `r` of `p₁` or of
-`p₂`, where `2 r < dist p₁ p₂`. If some `v z₁` has a point within `r` of `p₁` and some `v z₂` has
-a point within `r` of `p₂`, then every `v z` has one point within `r` of each centre. -/
+/-- *Counting the points of an unordered pair near two centres.* Let {lean}`v` be a continuous
+family of unordered pairs over a preconnected set {lean}`D`, all of whose points lie within
+{lean}`r` of {lean}`p₁` or of {lean}`p₂`, where $`2 r < \operatorname{dist} p_1 p_2`. If some
+{lean}`v z₁` has a point within {lean}`r` of {lean}`p₁` and some {lean}`v z₂` has a point within
+{lean}`r` of {lean}`p₂`, then every {lean}`v z` has one point within {lean}`r` of each centre. -/
 theorem exists_mem_ball_eq_pair {β α : Type*} [TopologicalSpace β] [PseudoMetricSpace α]
     {D : Set β} (hD : IsPreconnected D) {v : β → Sym α 2} (hv : ContinuousOn v D) {p₁ p₂ : α}
     {r : ℝ} (h2 : 2 * r < dist p₁ p₂)

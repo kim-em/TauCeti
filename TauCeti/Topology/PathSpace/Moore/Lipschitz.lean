@@ -9,19 +9,22 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import TauCeti.Topology.PathSpace.Moore
 import Mathlib.Topology.MetricSpace.Lipschitz
 import TauCeti.Topology.MetricSpace.Pseudo.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz Moore paths
 
-A Moore path `γ` in a pseudometric space is a function `[0, ∞) → X`, so it makes sense to ask that
-it be Lipschitz. Constant paths are Lipschitz, and concatenation preserves this
-(`TauCeti.MoorePath.lipschitzWith_trans`): the two halves meet at the junction time, where the
-triangle inequality splits the distance between points on either side.
+A Moore path $`\gamma` in a pseudometric space is a function $`[0, \infty) \to X`, so it makes sense
+to ask that it be Lipschitz. Constant paths are Lipschitz, and concatenation preserves this
+({forward}`TauCeti.MoorePath.lipschitzWith_trans`): the two halves meet at the junction time, where
+the triangle inequality splits the distance between points on either side.
 
 ## Main results
 
-* `TauCeti.MoorePath.lipschitzWith_refl`, `TauCeti.MoorePath.lipschitzWith_trans`: constant paths
-  are Lipschitz, and concatenation preserves the Lipschitz property.
+* {forward}`TauCeti.MoorePath.lipschitzWith_refl`, {forward}`TauCeti.MoorePath.lipschitzWith_trans`:
+  constant paths are Lipschitz, and concatenation preserves the Lipschitz property.
 -/
 
 public section
@@ -40,8 +43,8 @@ theorem lipschitzWith_refl (x : X) (K : ℝ≥0) : LipschitzWith K (refl x) := b
   rw [h]
   exact LipschitzWith.const' x
 
-/-- **Concatenation preserves the Lipschitz property.** If two Moore paths are `K`-Lipschitz, so is
-their concatenation. -/
+/-- *Concatenation preserves the Lipschitz property.* If two Moore paths are {lean}`K`-Lipschitz, so
+is their concatenation. -/
 theorem lipschitzWith_trans {γ δ : MoorePath X} (h : γ.target = δ.source) {K : ℝ≥0}
     (hγ : LipschitzWith K γ) (hδ : LipschitzWith K δ) : LipschitzWith K (γ.trans δ h) := by
   refine LipschitzWith.of_dist_le_mul fun s t ↦ ?_

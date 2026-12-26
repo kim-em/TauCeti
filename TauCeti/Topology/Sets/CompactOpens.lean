@@ -11,72 +11,80 @@ public import Mathlib.Topology.Spectral.Hom
 public import Mathlib.Topology.Spectral.Prespectral
 public import TauCeti.Topology.LocallyConstant.Compact
 public import TauCeti.Topology.LocallyConstant.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slices of compact open subsets of a product, preimages, and compact opens in prespectral spaces
 
-A compact open set `K ⊆ X × Y` has, at each point `x : X`, the slice `K_x = {y | (x, y) ∈ K}`.
-When the points of `X` are closed, `K_x` is again compact open
-(`TopologicalSpace.CompactOpens.slice`), and when `X` and `Y` are Hausdorff, `x ↦ K_x` is locally
-constant (`TopologicalSpace.CompactOpens.isLocallyConstant_slice`). This is how a compact open
-subset of a product of locally profinite spaces is cut into finitely many rectangles: `K` is the
-union of the rectangles `{x | K_x = T} ×ˢ T` over its finitely many nonempty slices `T`
-(`TopologicalSpace.CompactOpens.mem_iff_exists_sliceFiber`), and these have pairwise disjoint
-bases. Conversely, any presentation of `K` as such a union determines its slices
-(`TopologicalSpace.CompactOpens.slice_eq_of_mem`).
+A compact open set $`K \subseteq X \times Y` has, at each point $`x : X`, the slice
+$`K_x = \{y \mid (x, y) \in K\}`. When the points of $`X` are closed, $`K_x` is again compact open
+({forward}`TopologicalSpace.CompactOpens.slice`), and when $`X` and $`Y` are Hausdorff,
+$`x \mapsto K_x` is locally constant
+({forward}`TopologicalSpace.CompactOpens.isLocallyConstant_slice`). This is how a compact open
+subset of a product of locally profinite spaces is cut into finitely many rectangles: $`K` is the
+union of the rectangles $`\{x \mid K_x = T\} \times T` over its finitely many nonempty slices $`T`
+({forward}`TopologicalSpace.CompactOpens.mem_iff_exists_sliceFiber`), and these have pairwise
+disjoint bases. Conversely, any presentation of $`K` as such a union determines its slices
+({forward}`TopologicalSpace.CompactOpens.slice_eq_of_mem`).
 
 The preimage of a compact open subset of a Hausdorff space under a cocompact map, such as a proper
-continuous map or a homeomorphism, is again compact open (`TopologicalSpace.CompactOpens.comap`);
-this is how finitely additive functions on compact open sets are pushed forward.
+continuous map or a homeomorphism, is again compact open
+({forward}`TopologicalSpace.CompactOpens.comap`); this is how finitely additive functions on compact
+open sets are pushed forward.
 
 In a quasi-separated space the compact open sets form a distributive lattice under union and
-intersection (`TopologicalSpace.CompactOpens.instDistribLattice`), bounded when the space is
-compact, and preimage along a spectral map of compact quasi-separated spaces is a bounded lattice
-homomorphism (`SpectralMap.compactOpensComap`). This is the lattice of Stone duality for spectral
-spaces.
+intersection ({forward}`TopologicalSpace.CompactOpens.instDistribLattice`), bounded when the space
+is compact, and preimage along a spectral map of compact quasi-separated spaces is a bounded lattice
+homomorphism ({forward}`SpectralMap.compactOpensComap`). This is the lattice of Stone duality for
+spectral spaces.
 
-In a prespectral space, whose compact open sets form a basis of the topology, every compact set
-`K` inside an open set `V` lies in a compact open set between them (Mathlib's
-`PrespectralSpace.exists_isCompact_and_isOpen_between`), and so every compact open subset of a
-subspace `Z` contained in an open set `U` is cut out of `Z` by a compact open subset of the whole
-space contained in `U` (`TopologicalSpace.CompactOpens.exists_subset_preimage_subtypeVal_eq`).
+In a prespectral space, whose compact open sets form a basis of the topology, every compact set $`K`
+inside an open set $`V` lies in a compact open set between them (Mathlib's
+{name}`PrespectralSpace.exists_isCompact_and_isOpen_between`), and so every compact open subset of a
+subspace $`Z` contained in an open set $`U` is cut out of $`Z` by a compact open subset of the whole
+space contained in $`U`
+({forward}`TopologicalSpace.CompactOpens.exists_subset_preimage_subtypeVal_eq`).
 
 ## Main definitions
 
-* `TopologicalSpace.CompactOpens.slice`: the slice `{y | (x, y) ∈ K}` of a compact open set
-  `K ⊆ X × Y` at `x : X`.
-* `TopologicalSpace.CompactOpens.slices`: the finitely many slices of `K` over its projection.
-* `TopologicalSpace.CompactOpens.sliceFiber`: the compact open set `{x | K_x = T}`, for `T ≠ ⊥`.
-* `TopologicalSpace.CompactOpens.swap`: the compact open set `{(y, x) | (x, y) ∈ K}` for
-  `K ⊆ X × Y`.
-* `TopologicalSpace.CompactOpens.comap`: the preimage `f⁻¹(K)` of a compact open subset `K` of a
-  Hausdorff space under a cocompact map `f`.
-* `SpectralMap.compactOpensComap`: preimage along a spectral map, as a bounded lattice
+* {forward}`TopologicalSpace.CompactOpens.slice`: the slice $`\{y \mid (x, y) \in K\}` of a compact
+  open set $`K \subseteq X \times Y` at $`x : X`.
+* {forward}`TopologicalSpace.CompactOpens.slices`: the finitely many slices of $`K` over its
+  projection.
+* {forward}`TopologicalSpace.CompactOpens.sliceFiber`: the compact open set $`\{x \mid K_x = T\}`,
+  for $`T \ne \bot`.
+* {forward}`TopologicalSpace.CompactOpens.swap`: the compact open set
+  $`\{(y, x) \mid (x, y) \in K\}` for $`K \subseteq X \times Y`.
+* {forward}`TopologicalSpace.CompactOpens.comap`: the preimage $`f^{-1}(K)` of a compact open subset
+  $`K` of a Hausdorff space under a cocompact map $`f`.
+* {forward}`SpectralMap.compactOpensComap`: preimage along a spectral map, as a bounded lattice
   homomorphism of compact open sets.
 
 ## Main results
 
-* `TopologicalSpace.CompactOpens.isLocallyConstant_slice`: the slices of a compact open subset of
-  a product of Hausdorff spaces are locally constant.
-* `TopologicalSpace.CompactOpens.slice_prod_of_mem`, `TopologicalSpace.CompactOpens.slice_sup`:
-  slices of rectangles and of unions.
-* `TopologicalSpace.CompactOpens.mem_iff_exists_sliceFiber`,
-  `TopologicalSpace.CompactOpens.pairwiseDisjoint_sliceFiber`,
-  `TopologicalSpace.CompactOpens.eq_finsetSup_sliceFiber_prod`: the decomposition of a compact open
-  subset of a product into rectangles with pairwise disjoint bases.
-* `TopologicalSpace.CompactOpens.isTopologicalBasis_range_coe`: in a prespectral space, the
+* {forward}`TopologicalSpace.CompactOpens.isLocallyConstant_slice`: the slices of a compact open
+  subset of a product of Hausdorff spaces are locally constant.
+* {forward}`TopologicalSpace.CompactOpens.slice_prod_of_mem`,
+  {forward}`TopologicalSpace.CompactOpens.slice_sup`: slices of rectangles and of unions.
+* {forward}`TopologicalSpace.CompactOpens.mem_iff_exists_sliceFiber`,
+  {forward}`TopologicalSpace.CompactOpens.pairwiseDisjoint_sliceFiber`,
+  {forward}`TopologicalSpace.CompactOpens.eq_finsetSup_sliceFiber_prod`: the decomposition of a
+  compact open subset of a product into rectangles with pairwise disjoint bases.
+* {forward}`TopologicalSpace.CompactOpens.isTopologicalBasis_range_coe`: in a prespectral space, the
   compact open subsets form a basis of the topology.
-* `TopologicalSpace.CompactOpens.exists_subset_preimage_subtypeVal_eq`: in a prespectral space,
-  every compact open subset of a subspace contained in an open set `U` is cut out by a compact open
-  subset of the whole space contained in `U`.
-* `TopologicalSpace.CompactOpens.disjoint_coe_iff`: in a quasi-separated space, compact open sets
-  are disjoint as sets exactly when they are disjoint as compact open sets.
+* {forward}`TopologicalSpace.CompactOpens.exists_subset_preimage_subtypeVal_eq`: in a prespectral
+  space, every compact open subset of a subspace contained in an open set $`U` is cut out by a
+  compact open subset of the whole space contained in $`U`.
+* {forward}`TopologicalSpace.CompactOpens.disjoint_coe_iff`: in a quasi-separated space, compact
+  open sets are disjoint as sets exactly when they are disjoint as compact open sets.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.2, Proposition 2, p. 8
-  (for `TopologicalSpace.CompactOpens.exists_subset_preimage_subtypeVal_eq`).
+  (for {forward}`TopologicalSpace.CompactOpens.exists_subset_preimage_subtypeVal_eq`).
 -/
 
 public section
@@ -87,8 +95,8 @@ namespace TopologicalSpace.CompactOpens
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The slice `{y | (x, y) ∈ K}` of a compact open subset `K` of `X × Y` at `x : X`, a compact open
-subset of `Y` when the points of `X` are closed. -/
+/-- The slice {lean}`{y | (x, y) ∈ K}` of a compact open subset {lean}`K` of $`X \times Y` at
+$`x : X`, a compact open subset of {lean}`Y` when the points of {lean}`X` are closed. -/
 def slice [T1Space X] (K : CompactOpens (X × Y)) (x : X) : CompactOpens Y where
   carrier := Prod.mk x ⁻¹' K
   isCompact' := (isInducing_prodMkRight x).isCompact_preimage
@@ -128,16 +136,16 @@ theorem slice_prod_of_notMem {U : CompactOpens X} {x : X} (hx : x ∉ U) (V : Co
     (U ×ˢ V).slice x = ⊥ :=
   CompactOpens.ext <| by rw [coe_slice, coe_prod, mk_preimage_prod_right_eq_empty hx, coe_bot]
 
-/-- The slice of a compact open subset `K` of `X × Y` at a point outside the projection of `K` is
-empty. -/
+/-- The slice of a compact open subset {lean}`K` of $`X \times Y` at a point outside the projection
+of {lean}`K` is empty. -/
 theorem slice_eq_bot_of_notMem {K : CompactOpens (X × Y)} {x : X}
     (hx : x ∉ Prod.fst '' (K : Set (X × Y))) : K.slice x = ⊥ :=
   CompactOpens.ext <| by
     rw [coe_bot]
     exact eq_empty_of_forall_notMem fun _ hy ↦ hx ⟨_, hy, rfl⟩
 
-/-- If `K` is the union of the rectangles `W i ×ˢ S i` with pairwise disjoint `W i`, then the
-slice of `K` at a point of `W i` is `S i`. -/
+/-- If {lean}`K` is the union of the rectangles {lean}`W i ×ˢ S i` with pairwise disjoint
+{lean}`W i`, then the slice of {lean}`K` at a point of {lean}`W i` is {lean}`S i`. -/
 theorem slice_eq_of_mem {K : CompactOpens (X × Y)} {ι : Type*} {s : Finset ι}
     {W : ι → CompactOpens X} {S : ι → CompactOpens Y}
     (hW : (s : Set ι).PairwiseDisjoint fun i ↦ (W i : Set X))
@@ -178,8 +186,8 @@ section T2Space
 
 variable [T2Space X] [T2Space Y]
 
-/-- The finitely many slices of a compact open set `K ⊆ X × Y` at the points of its projection
-to `X`. -/
+/-- The finitely many slices of a compact open set $`K \subseteq X \times Y` at the points of its
+projection to {lean}`X`. -/
 noncomputable def slices (K : CompactOpens (X × Y)) : Finset (CompactOpens Y) :=
   (K.isLocallyConstant_slice.finite_image_of_isCompact (K.isCompact.image continuous_fst)).toFinset
 
@@ -188,8 +196,9 @@ theorem mem_slices {K : CompactOpens (X × Y)} {T : CompactOpens Y} :
     T ∈ K.slices ↔ T ∈ K.slice '' (Prod.fst '' (K : Set (X × Y))) :=
   Set.Finite.mem_toFinset _
 
-/-- The compact open set `{x | K_x = T}` of points of `X` at which `K ⊆ X × Y` has slice `T`, for
-`T ≠ ⊥`; it is `⊥` for `T = ⊥`. -/
+/-- The compact open set $`\{x \mid K_x = T\}` of points of {lean}`X` at which
+$`K \subseteq X \times Y` has slice {lean}`T`, for $`T \ne \bot`; it is {lean}`(⊥ : CompactOpens X)`
+for $`T = \bot`. -/
 noncomputable def sliceFiber (K : CompactOpens (X × Y)) (T : CompactOpens Y) : CompactOpens X :=
   K.isLocallyConstant_slice.fiberCompactOpens (K.isCompact.image continuous_fst)
     (fun _ ↦ slice_eq_bot_of_notMem) T
@@ -199,8 +208,8 @@ theorem mem_sliceFiber {K : CompactOpens (X × Y)} {T : CompactOpens Y} {x : X} 
     x ∈ K.sliceFiber T ↔ K.slice x = T ∧ T ≠ ⊥ :=
   IsLocallyConstant.mem_fiberCompactOpens ..
 
-/-- A compact open set `K ⊆ X × Y` is the union of the rectangles `K.sliceFiber T ×ˢ T` over its
-slices `T`. -/
+/-- A compact open set $`K \subseteq X \times Y` is the union of the rectangles
+$`\operatorname{sliceFiber}(K, T) \times T` over its slices $`T`. -/
 theorem mem_iff_exists_sliceFiber (K : CompactOpens (X × Y)) (x : X) (y : Y) :
     (x, y) ∈ K ↔ ∃ T ∈ K.slices, x ∈ K.sliceFiber T ∧ y ∈ T :=
   K.isLocallyConstant_slice.mem_iff_exists_fiberCompactOpens _ _ id rfl
@@ -210,8 +219,8 @@ theorem pairwiseDisjoint_sliceFiber (K : CompactOpens (X × Y)) :
     (K.slices : Set (CompactOpens Y)).PairwiseDisjoint fun T ↦ (K.sliceFiber T : Set X) :=
   IsLocallyConstant.pairwiseDisjoint_fiberCompactOpens _ _ _ _
 
-/-- A compact open set `K ⊆ X × Y` is the finite union of the rectangles `K.sliceFiber T ×ˢ T` over
-its slices `T`. -/
+/-- A compact open set $`K \subseteq X \times Y` is the finite union of the rectangles
+$`\operatorname{sliceFiber}(K, T) \times T` over its slices $`T`. -/
 theorem eq_finsetSup_sliceFiber_prod (K : CompactOpens (X × Y)) :
     K = K.slices.sup fun T ↦ K.sliceFiber T ×ˢ T := by
   refine CompactOpens.ext (Set.ext fun ⟨x, y⟩ ↦ ?_)
@@ -222,8 +231,8 @@ end T2Space
 
 section Swap
 
-/-- The compact open set `{(y, x) | (x, y) ∈ K}` obtained from `K ⊆ X × Y` by exchanging the
-factors. -/
+/-- The compact open set {lean}`{(y, x) | (x, y) ∈ K}` obtained from $`K \subseteq X \times Y` by
+exchanging the factors. -/
 def swap (K : CompactOpens (X × Y)) : CompactOpens (Y × X) where
   carrier := Prod.swap ⁻¹' K
   isCompact' := by
@@ -261,8 +270,8 @@ section Comap
 
 variable {Z : Type*} [TopologicalSpace Z] [T2Space Y]
 
-/-- The preimage `f⁻¹(K)` of a compact open subset `K` of a Hausdorff space under a cocompact map
-`f`, a compact open set. -/
+/-- The preimage $`f^{-1}(K)` of a compact open subset {lean}`K` of a Hausdorff space under a
+cocompact map {lean}`f`, a compact open set. -/
 def comap (f : CocompactMap X Y) (K : CompactOpens Y) : CompactOpens X :=
   ⟨⟨f ⁻¹' K, f.isCompact_preimage K.isCompact⟩, K.isOpen.preimage (map_continuous f)⟩
 
@@ -311,9 +320,10 @@ theorem isTopologicalBasis_range_coe :
   rw [range_coe]
   exact PrespectralSpace.isTopologicalBasis
 
-/-- In a prespectral space, every compact open subset `K` of a subspace `Z` contained in an open
-set `U` is cut out of `Z` by a compact open subset of `X` contained in `U`. For `U = univ`, every
-compact open subset of a subspace is cut out by a compact open subset of the whole space. -/
+/-- In a prespectral space, every compact open subset {lean}`K` of a subspace {lean}`Z` contained in
+an open set {lean}`U` is cut out of {lean}`Z` by a compact open subset of {lean}`X` contained in
+{lean}`U`. For {lean}`U = univ`, every compact open subset of a subspace is cut out by a compact
+open subset of the whole space. -/
 theorem exists_subset_preimage_subtypeVal_eq {Z U : Set X} (hU : IsOpen U) (hZU : Z ⊆ U)
     (K : CompactOpens Z) :
     ∃ W : CompactOpens X, (W : Set X) ⊆ U ∧ Subtype.val ⁻¹' (W : Set X) = (K : Set Z) := by
@@ -362,8 +372,8 @@ variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalS
   [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
   [CompactSpace Z] [QuasiSeparatedSpace Z]
 
-/-- The preimage of compact open sets along a spectral map `f : X → Y` of compact quasi-separated
-spaces, a bounded lattice homomorphism from the compact opens of `Y` to those of `X`. -/
+/-- The preimage of compact open sets along a spectral map $`f : X \to Y` of compact quasi-separated
+spaces, a bounded lattice homomorphism from the compact opens of {lean}`Y` to those of {lean}`X`. -/
 def compactOpensComap (f : SpectralMap X Y) :
     BoundedLatticeHom (CompactOpens Y) (CompactOpens X) where
   toFun U := ⟨⟨f ⁻¹' U, (map_spectral f).isCompact_preimage_of_isOpen U.isOpen U.isCompact⟩,

@@ -10,54 +10,62 @@ public import TauCeti.Topology.FiberBundle.Associated.Map
 public import TauCeti.Topology.VectorBundle.Associated.Circle.Character
 
 import TauCeti.GroupTheory.QuotientGroup.LiftPeriodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lines of characters pulled back to an associated bundle
 
-Let `P → B` be a principal `G`-bundle, let `X` be a space with a continuous action of `G`, and let
-`π : P ×_G X → B` be the associated bundle with fibre `X`, for instance a Borel construction. For a
-continuous character `χ : G → U(1)` the line `P ×_χ ℂ` over `B` has the first Chern class
-`c₁(P ×_χ ℂ) ∈ H²(B; ℤ)` (`TauCeti.PrincipalBundle.characterFirstChernClass`). This file gives a
-criterion for its pullback along `π` to vanish.
+Let $`P \to B` be a principal $`G`-bundle, let $`X` be a space with a continuous action of $`G`, and
+let $`\pi : P \times_G X \to B` be the associated bundle with fibre $`X`, for instance a Borel
+construction. For a continuous character $`\chi : G \to U(1)` the line $`P \times_\chi \mathbb{C}`
+over $`B` has the first Chern class $`c_1(P \times_\chi \mathbb{C}) \in H^2(B; \mathbb{Z})`
+({name}`TauCeti.PrincipalBundle.characterFirstChernClass`). This file gives a criterion for its
+pullback along $`\pi` to vanish.
 
-Suppose that `X` carries a continuous map `s : X → U(1)` of weight `χ`, that is
-`s (g • x) = χ(g) s(x)`. Viewed in `ℂ`, `s` is a `G`-equivariant map from `X` to the line of `χ`
-that never vanishes, so it induces the map `[p, x] ↦ [p, s x]` from `P ×_G X` to `P ×_χ ℂ`
-(`TauCeti.AssociatedBundle.totalSpaceMap`), a nowhere-vanishing section of the pullback
-`π^* (P ×_χ ℂ)`. Hence that pullback has Euler class zero, and by naturality
+Suppose that $`X` carries a continuous map $`s : X \to U(1)` of weight $`\chi`, that is
+$`s (g \cdot x) = \chi(g) s(x)`. Viewed in $`\mathbb{C}`, $`s` is a $`G`-equivariant map from $`X`
+to the line of $`\chi` that never vanishes, so it induces the map $`[p, x] \mapsto [p, s x]` from
+$`P \times_G X` to $`P \times_\chi \mathbb{C}` ({name}`TauCeti.AssociatedBundle.totalSpaceMap`), a
+nowhere-vanishing section of the pullback $`\pi^* (P \times_\chi \mathbb{C})`. Hence that pullback
+has Euler class zero, and by naturality
 
-`π^* c₁(P ×_χ ℂ) = 0` in `H²(P ×_G X; ℤ)`
+$`\pi^* c_1(P \times_\chi \mathbb{C}) = 0` in $`H^2(P \times_G X; \mathbb{Z})`
 
-(`TauCeti.PrincipalBundle.singularCohomologyMap_projHom_characterFirstChernClass_eq_zero`).
+({forward}`TauCeti.PrincipalBundle.singularCohomologyMap_projHom_characterFirstChernClass_eq_zero`).
 
-The basic source of such maps is a homogeneous space. If `χ` is trivial on a subgroup `H` of `G`,
-then `gH ↦ χ(g)` is a well-defined continuous map `G ⧸ H → U(1)` of weight `χ`, and it composes with
-every continuous `G`-equivariant map `f : X → G ⧸ H`
-(`singularCohomologyMap_projHom_characterFirstChernClass_eq_zero_of_quotient`, in the namespace
-`TauCeti.PrincipalBundle`). This applies to the orbit `G ⧸ H` itself, with `f` the identity, and
-to a tube `G ×_H V` around an orbit with stabilizer `H`, through its projection to `G ⧸ H`. So on
-the equivariant cohomology of such a space, multiplication by the class `c₁(P ×_χ ℂ)` of the base
-is zero, since `π^* c₁(P ×_χ ℂ) ⌣ a = 0` for every class `a` of `P ×_G X`. For a torus acting on a
-manifold this is the reason why the part of the equivariant cohomology carried by orbits with
-stabilizer `H` is torsion over the cohomology of the classifying space: it is killed by every
-weight trivial on `H`. That is the starting point of the localization theorem for torus actions,
-which inverts such weights. For the trivial subgroup `H` every character qualifies, consistent with
-the equivariant cohomology of a free orbit being that of a point.
+The basic source of such maps is a homogeneous space. If $`\chi` is trivial on a subgroup $`H` of
+$`G`, then $`gH \mapsto \chi(g)` is a well-defined continuous map $`G / H \to U(1)` of weight
+$`\chi`, and it composes with every continuous $`G`-equivariant map $`f : X \to G / H`
+({forward (full := TauCeti.PrincipalBundle.singularCohomologyMap_projHom_characterFirstChernClass_eq_zero_of_quotient)}`singularCohomologyMap_projHom_characterFirstChernClass_eq_zero_of_quotient`,
+in the namespace {name}`TauCeti.PrincipalBundle`). This applies to the orbit $`G / H` itself, with
+$`f` the identity, and to a tube $`G \times_H V` around an orbit with stabilizer $`H`, through its
+projection to $`G / H`. So on the equivariant cohomology of such a space, multiplication by the
+class $`c_1(P \times_\chi \mathbb{C})` of the base is zero, since
+$`\pi^* c_1(P \times_\chi \mathbb{C}) \smile a = 0` for every class $`a` of $`P \times_G X`. For a
+torus acting on a manifold this is the reason why the part of the equivariant cohomology carried by
+orbits with stabilizer $`H` is torsion over the cohomology of the classifying space: it is killed by
+every weight trivial on $`H`. That is the starting point of the localization theorem for torus
+actions, which inverts such weights. For the trivial subgroup $`H` every character qualifies,
+consistent with the equivariant cohomology of a free orbit being that of a point.
 
 ## Main results
 
-In the namespace `TauCeti.PrincipalBundle`:
+In the namespace {name}`TauCeti.PrincipalBundle`:
 
-* `singularCohomologyMap_projHom_characterFirstChernClass_eq_zero`: a continuous circle-valued map
-  of weight `χ` on `X` kills the pullback of `c₁(P ×_χ ℂ)` to `P ×_G X`.
-* `singularCohomologyMap_projHom_characterFirstChernClass_eq_zero_of_quotient`: the same for a
-  space with a continuous equivariant map to `G ⧸ H`, when `χ` is trivial on `H`.
+* {forward (full := TauCeti.PrincipalBundle.singularCohomologyMap_projHom_characterFirstChernClass_eq_zero)}`singularCohomologyMap_projHom_characterFirstChernClass_eq_zero`:
+  a continuous circle-valued map of weight $`\chi` on $`X` kills the pullback of
+  $`c_1(P \times_\chi \mathbb{C})` to $`P \times_G X`.
+* {forward (full := TauCeti.PrincipalBundle.singularCohomologyMap_projHom_characterFirstChernClass_eq_zero_of_quotient)}`singularCohomologyMap_projHom_characterFirstChernClass_eq_zero_of_quotient`:
+  the same for a space with a continuous equivariant map to $`G / H`, when $`\chi` is trivial on
+  $`H`.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The moment map and equivariant cohomology*, Topology 23 (1984), 1–28,
-  §3 (the equivariant cohomology of an orbit `T ⧸ H` is killed by the weights trivial on `H`).
-* D. Quillen, *The spectrum of an equivariant cohomology ring: I*, Annals of Mathematics 94
+* M. F. Atiyah and R. Bott, _The moment map and equivariant cohomology_, Topology 23 (1984), 1–28,
+  §3 (the equivariant cohomology of an orbit $`T / H` is killed by the weights trivial on $`H`).
+* D. Quillen, _The spectrum of an equivariant cohomology ring: I_, Annals of Mathematics 94
   (1971), 549–572, §§2–4.
 -/
 
@@ -74,11 +82,11 @@ variable {G : Type} [Group G] [TopologicalSpace G] {B : Type} [TopologicalSpace 
   [FiberBundle G P] [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P]
   {X : Type} [TopologicalSpace X] [MulAction G X] [ContinuousSMul G X]
 
-/-- **A circle-valued map of weight `χ` kills the line of `χ` on the associated bundle.** Let `P`
-be a principal `G`-bundle over `B`, let `X` carry a continuous action of `G`, and let
-`s : X → U(1)` be continuous with `s (g • x) = χ(g) s(x)` for a continuous character `χ`. Then the
-first Chern class of the line `P ×_χ ℂ` pulls back to zero along the projection
-`P ×_G X → B`. -/
+/-- *A circle-valued map of weight {lean}`χ` kills the line of {lean}`χ` on the associated bundle.*
+Let {lean}`P` be a principal {lean}`G`-bundle over {lean}`B`, let {lean}`X` carry a continuous
+action of {lean}`G`, and let $`s : X \to U(1)` be continuous with $`s (g \cdot x) = \chi(g) s(x)`
+for a continuous character {lean}`χ`. Then the first Chern class of the line
+$`P \times_\chi \mathbb{C}` pulls back to zero along the projection $`P \times_G X \to B`. -/
 theorem singularCohomologyMap_projHom_characterFirstChernClass_eq_zero (χ : G →ₜ* Circle)
     {s : X → Circle} (hs : Continuous s) (hsχ : ∀ (g : G) (x : X), s (g • x) = χ g * s x) :
     TopCat.singularCohomologyMap (AssociatedBundle.projHom G P X) 2
@@ -110,12 +118,14 @@ theorem singularCohomologyMap_projHom_characterFirstChernClass_eq_zero (χ : G �
     exact (CharacterLine.toComplex χ).symm.toLinearEquiv.map_ne_zero_iff.2
       (Circle.coe_ne_zero (s x))
 
-/-- **An equivariant map to a homogeneous space kills the lines of the characters trivial on its
-stabilizer.** Let `P` be a principal `G`-bundle over `B`, let `H` be a subgroup of `G`, and let
-`X` carry a continuous action of `G` with a continuous equivariant map `f : X → G ⧸ H`, such as the
-orbit `G ⧸ H` itself or a tube `G ×_H V` around an orbit with stabilizer `H`. Then for every
-continuous character `χ` trivial on `H`, the first Chern class of the line `P ×_χ ℂ` pulls back to
-zero along the projection `P ×_G X → B`. -/
+/-- *An equivariant map to a homogeneous space kills the lines of the characters trivial on its
+stabilizer.* Let {lean}`P` be a principal {lean}`G`-bundle over {lean}`B`, let {lean}`H` be a
+subgroup of {lean}`G`, and let {lean}`X` carry a continuous action of {lean}`G` with a continuous
+equivariant map $`f : X \to G / H`, such as the orbit $`G / H` itself or a tube $`G \times_H V`
+around an orbit with stabilizer {lean}`H`. Then for every continuous character {lean}`χ` trivial on
+{lean}`H`, the first Chern class of the line $`P \times_\chi \mathbb{C}` pulls back to zero along
+the projection $`P \times_G X \to B`.
+-/
 theorem singularCohomologyMap_projHom_characterFirstChernClass_eq_zero_of_quotient
     (χ : G →ₜ* Circle) {H : Subgroup G} (hχ : ∀ h ∈ H, χ h = 1) {f : X → G ⧸ H}
     (hf : Continuous f) (hfG : ∀ (g : G) (x : X), f (g • x) = g • f x) :

@@ -8,16 +8,19 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Topology.VectorBundle.Frame.Bundle
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric frames in the general linear frame bundle
 
-`TauCeti.FrameBundle.isometricFrames` describes the locus underlying the reduction of the frame
-bundle to the linear isometry group. For real or complex inner product fibres with their induced
-norms, these are the orthonormal frames.
+{forward}`TauCeti.FrameBundle.isometricFrames` describes the locus underlying the reduction of the
+frame bundle to the linear isometry group. For real or complex inner product fibres with their
+induced norms, these are the orthonormal frames.
 
-`TauCeti.FrameBundle.isClosed_isometricFrames` shows that this locus is closed:
-`TauCeti.ContinuousFiberNorm` makes each norm-equality test continuous in the frame.
+{forward}`TauCeti.FrameBundle.isClosed_isometricFrames` shows that this locus is closed:
+{name}`TauCeti.ContinuousFiberNorm` makes each norm-equality test continuous in the frame.
 -/
 
 public section
@@ -33,25 +36,26 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [VectorBundle 𝕜 F E]
 
 variable (𝕜 n F E) in
-/-- The frames that are isometries when their domain is given the `EuclideanSpace` norm. -/
+/-- The frames that are isometries when their domain is given the {name}`EuclideanSpace` norm. -/
 def isometricFrames : Set (FrameBundle 𝕜 n F E) :=
   {v | Isometry ((PiLp.continuousLinearEquiv 2 𝕜 (fun _ : Fin n ↦ 𝕜)).trans v.frameEquiv)}
 
-/-- Membership in `isometricFrames` means the frame preserves Euclidean distances. -/
+/-- Membership in {name}`isometricFrames` means the frame preserves Euclidean distances. -/
 @[simp]
 theorem mem_isometricFrames_iff {v : FrameBundle 𝕜 n F E} :
     v ∈ isometricFrames 𝕜 n F E ↔
       Isometry ((PiLp.continuousLinearEquiv 2 𝕜 (fun _ : Fin n ↦ 𝕜)).trans v.frameEquiv) :=
   Iff.rfl
 
-/-- A frame belongs to `isometricFrames` exactly when it preserves every Euclidean vector norm.
-This is not a simp rule: `mem_isometricFrames_iff` is the canonical membership simp rule. -/
+/-- A frame belongs to {name}`isometricFrames` exactly when it preserves every Euclidean vector
+norm. This is not a simp rule: {name}`mem_isometricFrames_iff` is the canonical membership simp
+rule. -/
 theorem mem_isometricFrames_iff_norm {v : FrameBundle 𝕜 n F E} :
     v ∈ isometricFrames 𝕜 n F E ↔ ∀ u : EuclideanSpace 𝕜 (Fin n),
       ‖v.frameEquiv (PiLp.continuousLinearEquiv 2 𝕜 (fun _ : Fin n ↦ 𝕜) u)‖ = ‖u‖ :=
   mem_isometricFrames_iff.trans (AddMonoidHomClass.isometry_iff_norm _)
 
-/-- For a vector bundle with continuous fibre norm, the set `isometricFrames` is closed. -/
+/-- For a vector bundle with continuous fibre norm, the set {name}`isometricFrames` is closed. -/
 theorem isClosed_isometricFrames [ContinuousFiberNorm F E] :
     IsClosed (isometricFrames 𝕜 n F E) := by
   let e := PiLp.continuousLinearEquiv 2 𝕜 (fun _ : Fin n ↦ 𝕜)

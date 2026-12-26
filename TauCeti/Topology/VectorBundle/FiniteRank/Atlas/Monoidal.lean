@@ -9,46 +9,61 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Tensor
 public import TauCeti.Topology.VectorBundle.FiberCast
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric monoidal category of variable-rank bundle atlases
 
-The tensor product `FiniteRankAtlas.tensor`, with the trivial line bundle `trivial 𝕜 X 1` as unit,
-makes `FiniteRankAtlas 𝕜 X` a symmetric monoidal category in which the tensor product of bundle
-maps is additive in each variable (`MonoidalPreadditive`). The structure isomorphisms are actual
-bundle isomorphisms, given on every fibre by the Kronecker coordinate isomorphisms:
+The tensor product {name (full := TauCeti.FiniteRankAtlas.tensor)}`FiniteRankAtlas.tensor`, with the
+trivial line bundle {name (full := TauCeti.FiniteRankAtlas.trivial)}`trivial` 𝕜 X 1 as unit, makes
+{name (full := TauCeti.FiniteRankAtlas)}`FiniteRankAtlas` 𝕜 X a symmetric monoidal category in which
+the tensor product of bundle maps is additive in each variable
+({name (full := CategoryTheory.MonoidalPreadditive)}`MonoidalPreadditive`). The structure
+isomorphisms are actual bundle isomorphisms, given on every fibre by the Kronecker coordinate
+isomorphisms:
 
-* the associator `(A ⊗ D) ⊗ C ≅ A ⊗ (D ⊗ C)` is `ContinuousLinearEquiv.kroneckerAssoc`;
-* the unitors `𝟙 ⊗ A ≅ A` and `A ⊗ 𝟙 ≅ A` are `ContinuousLinearEquiv.kroneckerLid` and
-  `ContinuousLinearEquiv.kroneckerRid`;
-* the braiding `A ⊗ D ≅ D ⊗ A` is the coordinate swap `ContinuousLinearEquiv.kroneckerComm`.
+* the associator $`(A \otimes D) \otimes C \cong A \otimes (D \otimes C)` is
+  {name}`ContinuousLinearEquiv.kroneckerAssoc`;
+* the unitors $`𝟙 \otimes A \cong A` and $`A \otimes 𝟙 \cong A` are
+  {name}`ContinuousLinearEquiv.kroneckerLid` and {name}`ContinuousLinearEquiv.kroneckerRid`;
+* the braiding $`A \otimes D \cong D \otimes A` is the coordinate swap
+  {name}`ContinuousLinearEquiv.kroneckerComm`.
 
 These coordinate isomorphisms intertwine Kronecker products, so near each point they are given in
-the charts at that point by a single matrix, and `FiniteRankAtlas.isoOfChart` makes them bundle
+the charts at that point by a single matrix, and
+{name (full := TauCeti.FiniteRankAtlas.isoOfChart)}`FiniteRankAtlas.isoOfChart` makes them bundle
 isomorphisms. Naturality and the coherence laws hold fibrewise as the corresponding identities of
 the Kronecker coordinate isomorphisms.
 
 With the Whitney-sum biproducts this is the structure from which the split Grothendieck group of
-bundles inherits a commutative ring structure (`TauCeti.SplitK0.instCommRing`). The base is an
-arbitrary topological space, the ranks need not be bounded, and the scalar field need not be
-complete.
+bundles inherits a commutative ring structure
+({name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Monoidal.Basic")}`TauCeti.SplitK0.instCommRing`).
+The base is an arbitrary topological space, the ranks need not be bounded, and the scalar field need
+not be complete.
 
 ## Main definitions
 
-* `FiniteRankAtlas.tensorComm`: the braiding `A ⊗ D ≅ D ⊗ A`.
+* {forward (full := TauCeti.FiniteRankAtlas.tensorComm)}`FiniteRankAtlas.tensorComm`: the braiding
+  $`A \otimes D \cong D \otimes A`.
 
 ## Main results
 
-* `FiniteRankAtlas.instMonoidalCategory`, `FiniteRankAtlas.instSymmetricCategory` and
-  `FiniteRankAtlas.instMonoidalPreadditive`: the symmetric monoidal preadditive structure.
-* `FiniteRankAtlas.instMonoidalPullbackFunctor`: pullback along a continuous map is a monoidal
-  functor, with tensor comparison `FiniteRankAtlas.pullbackTensorIso`
-  (`FiniteRankAtlas.pullbackFunctor_μ`).
+* {forward (full := TauCeti.FiniteRankAtlas.instMonoidalCategory)}`FiniteRankAtlas.instMonoidalCategory`,
+  {forward (full := TauCeti.FiniteRankAtlas.instSymmetricCategory)}`FiniteRankAtlas.instSymmetricCategory`
+  and
+  {forward (full := TauCeti.FiniteRankAtlas.instMonoidalPreadditive)}`FiniteRankAtlas.instMonoidalPreadditive`:
+  the symmetric monoidal preadditive structure.
+* {forward (full := TauCeti.FiniteRankAtlas.instMonoidalPullbackFunctor)}`FiniteRankAtlas.instMonoidalPullbackFunctor`:
+  pullback along a continuous map is a monoidal functor, with tensor comparison
+  {name (full := TauCeti.FiniteRankAtlas.pullbackTensorIso)}`FiniteRankAtlas.pullbackTensorIso`
+  ({forward (full := TauCeti.FiniteRankAtlas.pullbackFunctor_μ)}`FiniteRankAtlas.pullbackFunctor_μ`).
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, W. A. Benjamin (1967), §1.2.
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Princeton (1974), §3.
+* M. F. Atiyah, _K-Theory_, W. A. Benjamin (1967), §1.2.
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Princeton (1974), §3.
 -/
 
 public section
@@ -95,10 +110,10 @@ noncomputable instance instMonoidalCategoryStruct :
 
 variable {A A' D D' : FiniteRankAtlas 𝕜 X}
 
-/-- The monoidal tensor product of atlases is `FiniteRankAtlas.tensor`. -/
+/-- The monoidal tensor product of atlases is {name}`FiniteRankAtlas.tensor`. -/
 theorem tensorObj_def (A D : FiniteRankAtlas 𝕜 X) : A ⊗ D = tensor A D := (rfl)
 
-/-- The tensor unit is the trivial line bundle `trivial 𝕜 X 1`. -/
+/-- The tensor unit is the trivial line bundle {lean}`trivial 𝕜 X 1`. -/
 theorem tensorUnit_def : 𝟙_ (FiniteRankAtlas 𝕜 X) = trivial 𝕜 X 1 := (rfl)
 
 /-- The rank of a tensor product is the product of the ranks. -/
@@ -115,7 +130,7 @@ theorem tensorUnit_def : 𝟙_ (FiniteRankAtlas 𝕜 X) = trivial 𝕜 X 1 := (r
   (rfl)
 
 /-- On the trivial line bundle, the identification of the fibres over two equal points is the
-identity of `𝕜¹`. -/
+identity of $`\mathbb{k}^1`. -/
 @[simp]
 theorem fiberCast_tensorUnit {a b : X} (h : a = b) (w : (𝟙_ (FiniteRankAtlas 𝕜 X)).Fiber a) :
     fiberCast (R := 𝕜) (E := (𝟙_ (FiniteRankAtlas 𝕜 X)).Fiber) h w = w := by
@@ -151,34 +166,34 @@ theorem fiberCast_comp_kronecker {c a b : X} (h : a = b) (u : A.Fiber c →L[�
     (f ▷ D).fiberCLM x = (f.fiberCLM x).kronecker (ContinuousLinearMap.id 𝕜 (D.Fiber x)) :=
   (fiberCLM_tensorHom f (𝟙 D) x).trans (by rw [fiberCLM_id])
 
-/-- The associator is `kroneckerAssoc` on every fibre. -/
+/-- The associator is {name}`kroneckerAssoc` on every fibre. -/
 @[simp] theorem fiberCLM_associator_hom (A D C : FiniteRankAtlas 𝕜 X) (x : X) :
     (α_ A D C).hom.fiberCLM x =
       (kroneckerAssoc 𝕜 (A.rank x) (D.rank x) (C.rank x)).toContinuousLinearMap :=
   fiberCLM_isoOfChart_hom _ _ x
 
-/-- The inverse associator is the inverse of `kroneckerAssoc` on every fibre. -/
+/-- The inverse associator is the inverse of {name}`kroneckerAssoc` on every fibre. -/
 @[simp] theorem fiberCLM_associator_inv (A D C : FiniteRankAtlas 𝕜 X) (x : X) :
     (α_ A D C).inv.fiberCLM x =
       (kroneckerAssoc 𝕜 (A.rank x) (D.rank x) (C.rank x)).symm.toContinuousLinearMap :=
   fiberCLM_isoOfChart_inv _ _ x
 
-/-- The left unitor is `kroneckerLid` on every fibre. -/
+/-- The left unitor is {name}`kroneckerLid` on every fibre. -/
 @[simp] theorem fiberCLM_leftUnitor_hom (A : FiniteRankAtlas 𝕜 X) (x : X) :
     (λ_ A).hom.fiberCLM x = (kroneckerLid 𝕜 (A.rank x)).toContinuousLinearMap :=
   fiberCLM_isoOfChart_hom _ _ x
 
-/-- The inverse left unitor is the inverse of `kroneckerLid` on every fibre. -/
+/-- The inverse left unitor is the inverse of {name}`kroneckerLid` on every fibre. -/
 @[simp] theorem fiberCLM_leftUnitor_inv (A : FiniteRankAtlas 𝕜 X) (x : X) :
     (λ_ A).inv.fiberCLM x = (kroneckerLid 𝕜 (A.rank x)).symm.toContinuousLinearMap :=
   fiberCLM_isoOfChart_inv _ _ x
 
-/-- The right unitor is `kroneckerRid` on every fibre. -/
+/-- The right unitor is {name}`kroneckerRid` on every fibre. -/
 @[simp] theorem fiberCLM_rightUnitor_hom (A : FiniteRankAtlas 𝕜 X) (x : X) :
     (ρ_ A).hom.fiberCLM x = (kroneckerRid 𝕜 (A.rank x)).toContinuousLinearMap :=
   fiberCLM_isoOfChart_hom _ _ x
 
-/-- The inverse right unitor is the inverse of `kroneckerRid` on every fibre. -/
+/-- The inverse right unitor is the inverse of {name}`kroneckerRid` on every fibre. -/
 @[simp] theorem fiberCLM_rightUnitor_inv (A : FiniteRankAtlas 𝕜 X) (x : X) :
     (ρ_ A).inv.fiberCLM x = (kroneckerRid 𝕜 (A.rank x)).symm.toContinuousLinearMap :=
   fiberCLM_isoOfChart_inv _ _ x
@@ -214,8 +229,8 @@ instance instMonoidalPreadditive : MonoidalPreadditive (FiniteRankAtlas 𝕜 X) 
   whiskerLeft_add _ _ := tensorHom_add _ _ _
   add_whiskerRight _ _ := add_tensorHom _ _ _
 
-/-- The braiding `A ⊗ D ≅ D ⊗ A` of atlases, the coordinate swap `kroneckerComm` on every
-fibre. -/
+/-- The braiding $`A \otimes D \cong D \otimes A` of atlases, the coordinate swap
+{name}`kroneckerComm` on every fibre. -/
 noncomputable def tensorComm (A D : FiniteRankAtlas 𝕜 X) : A ⊗ D ≅ D ⊗ A :=
   isoOfChart (fun x ↦ kroneckerComm 𝕜 (A.rank x) (D.rank x)) fun z ↦ by
     filter_upwards [A.rank.isLocallyConstant.eventually_eq z,
@@ -226,7 +241,7 @@ noncomputable def tensorComm (A D : FiniteRankAtlas 𝕜 X) : A ⊗ D ≅ D ⊗ 
       (kroneckerComm_comp_kronecker (A.chartCLM z x) (D.chartCLM z x)).symm.trans <|
         congrArg _ (chartCLM_tensor (z := z) (x := x) A D hA hD).symm
 
-/-- The braiding is the coordinate swap `kroneckerComm` on every fibre. -/
+/-- The braiding is the coordinate swap {name}`kroneckerComm` on every fibre. -/
 @[simp] theorem fiberCLM_tensorComm_hom (A D : FiniteRankAtlas 𝕜 X) (x : X) :
     (tensorComm A D).hom.fiberCLM x =
       (kroneckerComm 𝕜 (A.rank x) (D.rank x)).toContinuousLinearMap :=
@@ -239,7 +254,7 @@ noncomputable def tensorComm (A D : FiniteRankAtlas 𝕜 X) : A ⊗ D ≅ D ⊗ 
   rw [← kroneckerComm_symm]
   exact fiberCLM_isoOfChart_inv _ _ x
 
-/-- The braiding `tensorComm` makes the monoidal category of atlases symmetric. -/
+/-- The braiding {name}`tensorComm` makes the monoidal category of atlases symmetric. -/
 noncomputable instance instSymmetricCategory : SymmetricCategory (FiniteRankAtlas 𝕜 X) where
   braiding := tensorComm
   braiding_naturality_right A _ _ g := hom_ext_fiberCLM fun x ↦ by
@@ -263,7 +278,7 @@ noncomputable instance instSymmetricCategory : SymmetricCategory (FiniteRankAtla
       ← kroneckerComm_symm]
     exact (kroneckerComm 𝕜 (A.rank x) (D.rank x)).coe_symm_comp_coe
 
-/-- The monoidal braiding is `tensorComm`. -/
+/-- The monoidal braiding is {name}`tensorComm`. -/
 theorem braiding_eq_tensorComm (A D : FiniteRankAtlas 𝕜 X) : β_ A D = tensorComm A D := (rfl)
 
 section Pullback
@@ -291,7 +306,8 @@ private theorem fiberCLM_pullbackFunctor_μIso_hom (A D : FiniteRankAtlas 𝕜 Y
 
 /-- Pullback of variable-rank atlases is a monoidal functor. The unit comparison is the identity,
 since the trivial line bundle pulls back to itself, and the tensor comparison is
-`pullbackTensorIso`; both are the identity on every fibre, so the coherence laws hold fibrewise. -/
+{name}`pullbackTensorIso`; both are the identity on every fibre, so the coherence laws hold
+fibrewise. -/
 noncomputable instance instMonoidalPullbackFunctor : (pullbackFunctor 𝕜 f).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := Iso.refl _
@@ -334,12 +350,12 @@ noncomputable instance instMonoidalPullbackFunctor : (pullbackFunctor 𝕜 f).Mo
 /-- The inverse unit comparison of the pullback functor is the identity. -/
 @[simp] theorem pullbackFunctor_η : Functor.OplaxMonoidal.η (pullbackFunctor 𝕜 f) = 𝟙 _ := (rfl)
 
-/-- The tensor comparison of the pullback functor is `pullbackTensorIso`. -/
+/-- The tensor comparison of the pullback functor is {name}`pullbackTensorIso`. -/
 @[simp] theorem pullbackFunctor_μ (A D : FiniteRankAtlas 𝕜 Y) :
     Functor.LaxMonoidal.μ (pullbackFunctor 𝕜 f) A D = (pullbackTensorIso f A D).hom := (rfl)
 
 /-- The inverse tensor comparison of the pullback functor is the inverse of
-`pullbackTensorIso`. -/
+{name}`pullbackTensorIso`. -/
 @[simp] theorem pullbackFunctor_δ (A D : FiniteRankAtlas 𝕜 Y) :
     Functor.OplaxMonoidal.δ (pullbackFunctor 𝕜 f) A D = (pullbackTensorIso f A D).inv := (rfl)
 

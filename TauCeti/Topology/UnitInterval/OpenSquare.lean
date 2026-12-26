@@ -11,43 +11,51 @@ import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.Normed.Module.Connected
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 import TauCeti.Topology.Homotopy.Punctured.StarConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The open unit square
 
-The open unit square `Ioo 0 1 ×ˢ Ioo 0 1` in `I × I` is the interior of a 2-cell whose
-characteristic map is defined on the square `I × I`. This file records its two basic homotopical
-properties: it is simply connected, and it stays path connected when one point is removed.
+The open unit square {lean}`Set.Ioo (0 : unitInterval) 1 ×ˢ Set.Ioo (0 : unitInterval) 1` in
+$`I \times I` is the interior of a 2-cell whose characteristic map is defined on the square
+$`I \times I`. This file records its two basic homotopical properties: it is simply connected, and
+it stays path connected when one point is removed.
 
-Both are transported from the open square in `ℝ × ℝ` along the inclusion `I × I → ℝ × ℝ`. That
-square is convex, hence contractible; with one point removed it deforms onto a small sphere about
-the point (`StarConvex.sphereHomotopyEquiv`), which is path connected.
+Both are transported from the open square in $`\mathbb{R} \times \mathbb{R}` along the inclusion
+$`I \times I \to \mathbb{R} \times \mathbb{R}`. That square is convex, hence contractible; with one
+point removed it deforms onto a small sphere about the point
+({name}`StarConvex.sphereHomotopyEquiv`), which is path connected.
 
 The square with its centre removed deforms onto its boundary, radially from the centre
-(`unitInterval.radialPush`). In the sup norm of `ℝ × ℝ` the boundary of the square is the sphere
-of radius `1 / 2` about the centre, so this is the radial deformation `StarConvex.radialHomotopy`
-of a punctured star-convex set onto a sphere. It is the deformation that pushes a space with
-2-cells attached, minus one point in each open cell, back onto the space the cells are attached
-to.
+({forward}`unitInterval.radialPush`). In the sup norm of $`\mathbb{R} \times \mathbb{R}` the
+boundary of the square is the sphere of radius $`1 / 2` about the centre, so this is the radial
+deformation {name}`StarConvex.radialHomotopy` of a punctured star-convex set onto a sphere. It is
+the deformation that pushes a space with 2-cells attached, minus one point in each open cell, back
+onto the space the cells are attached to.
 
 ## Main definitions
 
-* `unitInterval.squareCentre`: the centre of the unit square.
-* `unitInterval.radialPush`: the radial deformation of the punctured square onto its boundary.
+* {forward}`unitInterval.squareCentre`: the centre of the unit square.
+* {forward}`unitInterval.radialPush`: the radial deformation of the punctured square onto its
+  boundary.
 
 ## Main results
 
-* `unitInterval.notMem_Ioo_prod_Ioo_iff`: the boundary of the square is the union of its four
-  edges.
-* `unitInterval.image_prodMap_val_Ioo_prod_Ioo`: the inclusion `I × I → ℝ × ℝ` carries the open
-  unit square onto the open unit square.
-* `unitInterval.isSimplyConnected_Ioo_prod_Ioo`: the open unit square is simply connected.
-* `unitInterval.isPathConnected_Ioo_prod_Ioo_diff_singleton`: the open unit square with one point
-  removed is path connected.
-* `unitInterval.radialPush_zero`, `unitInterval.radialPush_of_notMem`,
-  `unitInterval.radialPush_one_notMem`, `unitInterval.continuousAt_radialPush`: the radial
-  deformation starts at the identity, fixes the boundary, ends on the boundary, and is continuous
-  away from the centre. It also fixes the centre (`unitInterval.radialPush_squareCentre`).
+* {forward}`unitInterval.notMem_Ioo_prod_Ioo_iff`: the boundary of the square is the union of its
+  four edges.
+* {forward}`unitInterval.image_prodMap_val_Ioo_prod_Ioo`: the inclusion
+  $`I \times I \to \mathbb{R} \times \mathbb{R}` carries the open unit square onto the open unit
+  square.
+* {forward}`unitInterval.isSimplyConnected_Ioo_prod_Ioo`: the open unit square is simply connected.
+* {forward}`unitInterval.isPathConnected_Ioo_prod_Ioo_diff_singleton`: the open unit square with one
+  point removed is path connected.
+* {forward}`unitInterval.radialPush_zero`, {forward}`unitInterval.radialPush_of_notMem`,
+  {forward}`unitInterval.radialPush_one_notMem`, {forward}`unitInterval.continuousAt_radialPush`:
+  the radial deformation starts at the identity, fixes the boundary, ends on the boundary, and is
+  continuous away from the centre. It also fixes the centre
+  ({forward}`unitInterval.radialPush_squareCentre`).
 -/
 
 public section
@@ -62,13 +70,14 @@ theorem notMem_Ioo_prod_Ioo_iff {q : I × I} :
   simp only [mem_prod, mem_Ioo, not_and_or, not_lt, nonpos_iff_eq_zero, ← or_assoc]
   simp only [le_one'.ge_iff_eq', or_assoc, eq_comm (a := (1 : I))]
 
-/-- The inclusion `I × I → ℝ × ℝ` carries the open unit square onto the open unit square. -/
+/-- The inclusion $`I \times I \to \mathbb{R} \times \mathbb{R}` carries the open unit square onto
+the open unit square. -/
 theorem image_prodMap_val_Ioo_prod_Ioo :
     Prod.map Subtype.val Subtype.val '' (Ioo (0 : I) 1 ×ˢ Ioo (0 : I) 1) =
       Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1 := by
   rw [prodMap_image_prod, image_subtypeVal_Ioo, Icc.coe_zero, Icc.coe_one]
 
-/-- **The open unit square is simply connected.** -/
+/-- *The open unit square is simply connected.* -/
 theorem isSimplyConnected_Ioo_prod_Ioo : IsSimplyConnected (Ioo (0 : I) 1 ×ˢ Ioo (0 : I) 1) := by
   rw [← (IsEmbedding.subtypeVal.prodMap IsEmbedding.subtypeVal).isSimplyConnected_image,
     image_prodMap_val_Ioo_prod_Ioo]
@@ -76,10 +85,11 @@ theorem isSimplyConnected_Ioo_prod_Ioo : IsSimplyConnected (Ioo (0 : I) 1 ×ˢ I
     ⟨(1 / 2, 1 / 2), by norm_num, by norm_num⟩
   exact SimplyConnectedSpace.ofContractible _
 
-/-- **The open unit square with one point removed is path connected.** If `p` is not in the
-square, removing it changes nothing and the square is simply connected. Otherwise, in `ℝ × ℝ` it is
-a convex set punctured at `p`, which deforms onto a small sphere about `p`
-(`StarConvex.sphereHomotopyEquiv`), and that sphere is path connected. -/
+/-- *The open unit square with one point removed is path connected.* If {lean}`p` is not in the
+square, removing it changes nothing and the square is simply connected. Otherwise, in
+$`\mathbb{R} \times \mathbb{R}` it is a convex set punctured at {lean}`p`, which deforms onto a
+small sphere about {lean}`p` ({name}`StarConvex.sphereHomotopyEquiv`), and that sphere is path
+connected. -/
 theorem isPathConnected_Ioo_prod_Ioo_diff_singleton (p : I × I) :
     IsPathConnected (Ioo (0 : I) 1 ×ˢ Ioo (0 : I) 1 \ {p}) := by
   by_cases hp : p ∈ Ioo (0 : I) 1 ×ˢ Ioo (0 : I) 1
@@ -117,12 +127,13 @@ theorem isPathConnected_Ioo_prod_Ioo_diff_singleton (p : I × I) :
 
 /-! ### The radial deformation of the punctured square onto its boundary
 
-In `ℝ × ℝ`, whose norm is the sup norm, the sphere of radius `1 / 2` about the centre of the unit
-square is the boundary of the square. So the radial deformation of the punctured square onto its
-boundary is the radial deformation `StarConvex.radialHomotopy` of a punctured star-convex set onto
-a sphere about the puncture, read through the inclusion `I × I → ℝ × ℝ`. -/
+In $`\mathbb{R} \times \mathbb{R}`, whose norm is the sup norm, the sphere of radius $`1 / 2` about
+the centre of the unit square is the boundary of the square. So the radial deformation of the
+punctured square onto its boundary is the radial deformation {name}`StarConvex.radialHomotopy` of a
+punctured star-convex set onto a sphere about the puncture, read through the inclusion
+$`I \times I \to \mathbb{R} \times \mathbb{R}`. -/
 
-/-- The centre `(1 / 2, 1 / 2)` of the unit square. -/
+/-- The centre $`(1 / 2, 1 / 2)` of the unit square. -/
 noncomputable def squareCentre : I × I :=
   (⟨1 / 2, by norm_num, by norm_num⟩, ⟨1 / 2, by norm_num, by norm_num⟩)
 
@@ -135,7 +146,8 @@ theorem coe_squareCentre_snd : (squareCentre.2 : ℝ) = 1 / 2 := (rfl)
 theorem squareCentre_mem_Ioo_prod_Ioo : squareCentre ∈ Ioo (0 : I) 1 ×ˢ Ioo (0 : I) 1 := by
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> rw [← Subtype.coe_lt_coe] <;> norm_num [squareCentre]
 
-/-- Clamping `ℝ × ℝ` onto the unit square, a left inverse of the inclusion. -/
+/-- Clamping $`\mathbb{R} \times \mathbb{R}` onto the unit square, a left inverse of the inclusion.
+-/
 private noncomputable def clamp (z : ℝ × ℝ) : I × I :=
   (projIcc 0 1 zero_le_one z.1, projIcc 0 1 zero_le_one z.2)
 
@@ -156,8 +168,8 @@ private lemma starConvex_Icc_prod_Icc :
   ((convex_Icc 0 1).prod (convex_Icc 0 1)).starConvex ⟨squareCentre.1.property,
       squareCentre.2.property⟩
 
-/-- In the sup norm, a point is at distance `1 / 2` from the centre exactly when one of its
-coordinates is at distance `1 / 2` from `1 / 2` and the other at most that. -/
+/-- In the sup norm, a point is at distance $`1 / 2` from the centre exactly when one of its
+coordinates is at distance $`1 / 2` from $`1 / 2` and the other at most that. -/
 private lemma dist_centre (z : ℝ × ℝ) :
     dist z (Prod.map Subtype.val Subtype.val squareCentre) =
       max |z.1 - 1 / 2| |z.2 - 1 / 2| := by
@@ -173,7 +185,7 @@ private lemma sphere_subset_Icc_prod_Icc :
   have h₂ := abs_le.1 ((le_max_right _ _).trans hz.le)
   exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
 
-/-- A point of the unit square is on the sphere of radius `1 / 2` about the centre exactly when
+/-- A point of the unit square is on the sphere of radius $`1 / 2` about the centre exactly when
 it is on the boundary of the square. -/
 private lemma prodMap_val_mem_sphere_iff (q : I × I) :
     Prod.map Subtype.val Subtype.val q ∈ sphere (Prod.map Subtype.val Subtype.val squareCentre)
@@ -195,27 +207,28 @@ private lemma prodMap_val_mem_sphere_iff (q : I × I) :
         neg_abs_le (b - 1 / 2), le_max_left |a - 1 / 2| |b - 1 / 2|,
         le_max_right |a - 1 / 2| |b - 1 / 2|]
 
-/-- The radial deformation of the punctured square onto its boundary, in `ℝ × ℝ`, starting at
-the radial projection and ending at the identity. -/
+/-- The radial deformation of the punctured square onto its boundary, in
+$`\mathbb{R} \times \mathbb{R}`, starting at the radial projection and ending at the identity. -/
 private noncomputable abbrev realRadialHomotopy :=
   starConvex_Icc_prod_Icc.radialHomotopy (by norm_num : (0 : ℝ) < 1 / 2) sphere_subset_Icc_prod_Icc
 
 /-- A point of the unit square other than the centre, as a point of the punctured square in
-`ℝ × ℝ`. -/
+$`\mathbb{R} \times \mathbb{R}`. -/
 private def toPunctured {q : I × I} (hq : q ≠ squareCentre) :
     ↥(Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1 \ {Prod.map Subtype.val Subtype.val squareCentre}) :=
   ⟨Prod.map Subtype.val Subtype.val q, ⟨q.1.property, q.2.property⟩,
     (Subtype.val_injective.prodMap Subtype.val_injective).ne hq⟩
 
-/-- The **radial deformation** of the unit square with its centre removed onto its boundary, at
-time `t`: a point `q` other than the centre moves along the ray from the centre through `q`, from
-`q` at time `0` to the boundary of the square at time `1`, and points of the boundary do not
-move. It is `StarConvex.radialHomotopy` run backwards, for the sup norm on `ℝ × ℝ`. The centre
-itself, where the deformation is not continuous, is sent to itself. -/
+/-- The *radial deformation* of the unit square with its centre removed onto its boundary, at time
+{lean}`t`: a point {lean}`q` other than the centre moves along the ray from the centre through
+{lean}`q`, from {lean}`q` at time $`0` to the boundary of the square at time $`1`, and points of the
+boundary do not move. It is {name}`StarConvex.radialHomotopy` run backwards, for the sup norm on
+$`\mathbb{R} \times \mathbb{R}`. The centre itself, where the deformation is not continuous, is sent
+to itself. -/
 noncomputable def radialPush (t : I) (q : I × I) : I × I :=
   if hq : q = squareCentre then q else clamp (realRadialHomotopy (σ t, toPunctured hq))
 
-/-- At time `0` the radial deformation is the identity. -/
+/-- At time $`0` the radial deformation is the identity. -/
 @[simp]
 theorem radialPush_zero (q : I × I) : radialPush 0 q = q := by
   by_cases hq : q = squareCentre
@@ -243,7 +256,7 @@ theorem radialPush_of_notMem {q : I × I} (hq : q ∉ Ioo (0 : I) 1 ×ˢ Ioo (0 
     TauCeti.coe_sphereInclusionDiffSingleton_apply]
   exact clamp_prodMap_val q
 
-/-- At time `1` the radial deformation sends every point other than the centre to the boundary
+/-- At time $`1` the radial deformation sends every point other than the centre to the boundary
 of the square. -/
 theorem radialPush_one_notMem {q : I × I} (hq : q ≠ squareCentre) :
     radialPush 1 q ∉ Ioo (0 : I) 1 ×ˢ Ioo (0 : I) 1 := by

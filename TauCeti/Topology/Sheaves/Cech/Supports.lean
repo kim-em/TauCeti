@@ -12,89 +12,101 @@ public import TauCeti.Topology.Sheaves.Cech.Colimit
 public import TauCeti.Topology.Sheaves.InfFunctor
 public import TauCeti.Topology.Sheaves.SupportedCohomology
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology with supports
 
-Let `P` be a presheaf on a topological space `X` with values in a preadditive category `A` with
-kernels, and let `S` be a closed subset of `X`. A section of `P` over an open `W` is *supported in
-`S`* when its restriction to `W ∖ S` vanishes. These sections are the kernels
+Let $`P` be a presheaf on a topological space $`X` with values in a preadditive category $`A` with
+kernels, and let $`S` be a closed subset of $`X`. A section of $`P` over an open $`W` is *supported
+in $`S`* when its restriction to $`W \setminus S` vanishes. These sections are the kernels
 
-`Γ_S(W, P) = ker (P(W) ⟶ P(W ∖ S))`,
+$`\Gamma_S(W, P) = \ker (P(W) \longrightarrow P(W \setminus S))`,
 
-and they form a presheaf `Γ_S P` (`TauCeti.Topology.supportedSections A S`). The kernel is taken in
-the category of functors of the presheaf, so `Γ_S P` is functorial in `P`, and its value at `W` is
-the kernel of the restriction (`TauCeti.Topology.isLimitSupportedSectionsObjObj`,
-`TauCeti.Topology.supportedSectionsObjObjIso`). Enlarging the support is a map
-`Γ_S P ⟶ Γ_S' P` for `S ≤ S'`, compatible with the inclusions into `P`, which makes `Γ_S` a
-functor of the closed subset `S` (`TauCeti.Topology.supportedSectionsClosedsFunctor`). The
-sections of a sheaf supported in `S` form a sheaf
-(`TauCeti.Topology.isSheaf_supportedSections_obj`): they are the kernel of a map from `F` to the
-sheaf `W ↦ F(W ∖ S)` (`TopCat.Presheaf.isSheaf_infFunctor_op_comp`).
+and they form a presheaf $`\Gamma_S P` ({forward}`TauCeti.Topology.supportedSections` applied to
+$`A` and $`S`). The kernel is taken in the category of functors of the presheaf, so $`\Gamma_S P` is
+functorial in $`P`, and its value at $`W` is the kernel of the restriction
+({forward}`TauCeti.Topology.isLimitSupportedSectionsObjObj`,
+{forward}`TauCeti.Topology.supportedSectionsObjObjIso`). Enlarging the support is a map
+$`\Gamma_S P \longrightarrow \Gamma_S' P` for $`S \le S'`, compatible with the inclusions into $`P`,
+which makes $`\Gamma_S` a functor of the closed subset $`S`
+({forward}`TauCeti.Topology.supportedSectionsClosedsFunctor`). The sections of a sheaf supported in
+$`S` form a sheaf ({forward}`TauCeti.Topology.isSheaf_supportedSections_obj`): they are the kernel
+of a map from $`F` to the sheaf $`W \mapsto F(W \setminus S)`
+({name}`TopCat.Presheaf.isSheaf_infFunctor_op_comp`).
 
-The **Čech cohomology with supports in `S`** is the open-cover Čech cohomology
-(`TauCeti.Topology.cechCohomology`) of this presheaf,
+The *Čech cohomology with supports in $`S`* is the open-cover Čech cohomology
+({name}`TauCeti.Topology.cechCohomology`) of this presheaf,
 
-`Hⁿ_S(X; P) = Hⁿ(X; Γ_S P)`
+$`H^n_S(X; P) = H^n(X; \Gamma_S P)`
 
-(`TauCeti.Topology.supportedCechCohomology`), and on a Hausdorff space the **Čech cohomology with
-compact supports** is the colimit over the compact subsets `K`, ordered by inclusion,
+({forward}`TauCeti.Topology.supportedCechCohomology`), and on a Hausdorff space the *Čech cohomology
+with compact supports* is the colimit over the compact subsets $`K`, ordered by inclusion,
 
-`Hⁿ_c(X; P) = colim_K Hⁿ_K(X; P)`
+$`H^n_c(X; P) = \operatorname{colim}_K H^n_K(X; P)`
 
-(`TauCeti.Topology.compactSupportCechCohomology`), every compact subset being closed. Both are
-additive functors of the presheaf, `R`-linear when `A` is `R`-linear
-(`TauCeti.Topology.supportedCechCohomology_obj_linear`,
-`TauCeti.Topology.compactSupportCechCohomology_linear`), and forgetting the supports gives natural
-maps `Hⁿ_S(X; P) ⟶ Hⁿ(X; P)` and `Hⁿ_c(X; P) ⟶ Hⁿ(X; P)`. Throughout, `H` denotes open-cover
-Čech cohomology.
+({forward}`TauCeti.Topology.compactSupportCechCohomology`), every compact subset being closed. Both
+are additive functors of the presheaf, $`R`-linear when $`A` is $`R`-linear
+({forward}`TauCeti.Topology.supportedCechCohomology_obj_linear`,
+{forward}`TauCeti.Topology.compactSupportCechCohomology_linear`), and forgetting the supports gives
+natural maps $`H^n_S(X; P) \longrightarrow H^n(X; P)` and $`H^n_c(X; P) \longrightarrow H^n(X; P)`.
+Throughout, $`H` denotes open-cover Čech cohomology.
 
 ## Main definitions
 
-* `TauCeti.Topology.supportedSections A S`: the presheaf `Γ_S P` of sections supported in `S`, as
-  a functor of `P`, with its inclusion `TauCeti.Topology.supportedSectionsι A S` into `P`.
-* `TauCeti.Topology.supportedSectionsMap`: the enlargement of supports `Γ_S P ⟶ Γ_S' P`.
-* `TauCeti.Topology.supportedCechCohomology X A n`: `Hⁿ_S(X; P)`, as a functor of `S` and `P`.
-* `TauCeti.Topology.supportedCechCohomologyToCech X A n`: forgetting supports,
-  `Hⁿ_S(X; P) ⟶ Hⁿ(X; P)`.
-* `TauCeti.Topology.compactSupportCechCohomology X A n`: `Hⁿ_c(X; P)`, with its structure maps
-  `TauCeti.Topology.compactSupportCechCohomologyι X A n K` from `Hⁿ_K(X; P)`, and the map
-  `TauCeti.Topology.compactSupportCechCohomologyDesc X A n f hf` out of it induced by compatible
-  maps `f K` out of the `Hⁿ_K(X; P)`.
-* `TauCeti.Topology.compactSupportCechCohomologyCocone X A n P`: `Hⁿ_c(X; P)` as a colimit cocone
-  over the compact subsets (`TauCeti.Topology.isColimitCompactSupportCechCohomologyCocone`).
-* `TauCeti.Topology.compactSupportCechCohomologyToCech X A n`: forgetting compact supports,
-  `Hⁿ_c(X; P) ⟶ Hⁿ(X; P)`.
+* {forward}`TauCeti.Topology.supportedSections` applied to $`A` and $`S`: the presheaf $`\Gamma_S P`
+  of sections supported in $`S`, as a functor of $`P`, with its inclusion
+  {forward}`TauCeti.Topology.supportedSectionsι` applied to $`A` and $`S` into $`P`.
+* {forward}`TauCeti.Topology.supportedSectionsMap`: the enlargement of supports
+  $`\Gamma_S P \longrightarrow \Gamma_S' P`.
+* {forward}`TauCeti.Topology.supportedCechCohomology` applied to $`X`, $`A` and $`n`:
+  $`H^n_S(X; P)`, as a functor of $`S` and $`P`.
+* {forward}`TauCeti.Topology.supportedCechCohomologyToCech` applied to $`X`, $`A` and $`n`:
+  forgetting supports,
+  $`H^n_S(X; P) \longrightarrow H^n(X; P)`.
+* {forward}`TauCeti.Topology.compactSupportCechCohomology` applied to $`X`, $`A` and $`n`:
+  $`H^n_c(X; P)`, with its structure maps {forward}`TauCeti.Topology.compactSupportCechCohomologyι`
+  applied to $`X`, $`A`, $`n` and $`K` from $`H^n_K(X; P)`, and the map
+  {forward}`TauCeti.Topology.compactSupportCechCohomologyDesc` applied to $`X`, $`A`, $`n`, $`f` and
+  $`hf` out of it induced by compatible maps $`f(K)` out of the $`H^n_K(X; P)`.
+* {forward}`TauCeti.Topology.compactSupportCechCohomologyCocone` applied to $`X`, $`A`, $`n` and
+  $`P`: $`H^n_c(X; P)` as a colimit cocone over the compact subsets
+  ({forward}`TauCeti.Topology.isColimitCompactSupportCechCohomologyCocone`).
+* {forward}`TauCeti.Topology.compactSupportCechCohomologyToCech` applied to $`X`, $`A` and $`n`:
+  forgetting compact supports, $`H^n_c(X; P) \longrightarrow H^n(X; P)`.
 
 ## Main results
 
-* `TauCeti.Topology.isZero_supportedSections_obj_obj`: over an open disjoint from `S`, no section
-  is supported in `S`; in particular `Γ_∅ P = 0`
-  (`TauCeti.Topology.isZero_supportedSections_bot_obj`) and `Hⁿ_∅(X; P) = 0`
-  (`TauCeti.Topology.isZero_supportedCechCohomology_obj_bot_obj`).
-* `TauCeti.Topology.isIso_supportedSectionsι_app_app`: over an open contained in `S`,
-  every section of a presheaf vanishing on the empty set is supported in `S`; in particular
-  `Γ_X P = P` (`TauCeti.Topology.isIso_supportedSectionsι_top_app`) and
-  `Hⁿ_X(X; P) = Hⁿ(X; P)`
-  (`TauCeti.Topology.isIso_supportedCechCohomologyToCech_app_top_app`).
-* `TauCeti.Topology.supportedCechCohomologyZeroIso`: for a sheaf `F`, in degree `0`,
-  `H⁰_S(X; F) ≅ ker (F(X) ⟶ F(X ∖ S))`, the global sections supported in `S`; forgetting supports
-  is then the inclusion into `F(X) ≅ H⁰(X; F)`
-  (`supportedCechCohomologyZeroIso_inv_comp_supportedCechCohomologyToCech_app_app`).
-* `TauCeti.Topology.exists_supportedSectionsι_app_app_apply_eq`: for a presheaf of modules, a
-  section whose restriction off `S` vanishes is a section supported in `S`.
-* `TauCeti.Topology.cechComplexFunctor_map_supportedSectionsMap_app_f_injective`: for a presheaf of
-  modules, support enlargement is injective on Čech cochains.
-* `TauCeti.Topology.isIso_compactSupportCechCohomologyToCech_app`: on a compact Hausdorff space,
-  `Hⁿ_c(X; P) ⟶ Hⁿ(X; P)` is an isomorphism for every presheaf vanishing on the empty set, and
-  so for every sheaf (`TauCeti.Topology.isIso_compactSupportCechCohomologyToCech_app_sheaf`):
-  the whole space is the largest compact subset.
+* {forward}`TauCeti.Topology.isZero_supportedSections_obj_obj`: over an open disjoint from $`S`, no
+  section is supported in $`S`; in particular $`\Gamma_\emptyset P = 0`
+  ({forward}`TauCeti.Topology.isZero_supportedSections_bot_obj`) and $`H^n_\emptyset(X; P) = 0`
+  ({forward}`TauCeti.Topology.isZero_supportedCechCohomology_obj_bot_obj`).
+* {forward}`TauCeti.Topology.isIso_supportedSectionsι_app_app`: over an open contained in $`S`,
+  every section of a presheaf vanishing on the empty set is supported in $`S`; in particular
+  $`\Gamma_X P = P` ({forward}`TauCeti.Topology.isIso_supportedSectionsι_top_app`) and
+  $`H^n_X(X; P) = H^n(X; P)`
+  ({forward}`TauCeti.Topology.isIso_supportedCechCohomologyToCech_app_top_app`).
+* {forward}`TauCeti.Topology.supportedCechCohomologyZeroIso`: for a sheaf $`F`, in degree $`0`,
+  $`H^0_S(X; F) \cong \ker(F(X) \longrightarrow F(X \setminus S))`, the global sections supported in
+  $`S`; forgetting supports is then the inclusion into $`F(X) \cong H^0(X; F)`
+  ({forward (full := TauCeti.Topology.supportedCechCohomologyZeroIso_inv_comp_supportedCechCohomologyToCech_app_app)}`supportedCechCohomologyZeroIso_inv_comp_supportedCechCohomologyToCech_app_app`).
+* {forward}`TauCeti.Topology.exists_supportedSectionsι_app_app_apply_eq`: for a presheaf of modules,
+  a section whose restriction off $`S` vanishes is a section supported in $`S`.
+* {forward}`TauCeti.Topology.cechComplexFunctor_map_supportedSectionsMap_app_f_injective`: for a
+  presheaf of modules, support enlargement is injective on Čech cochains.
+* {forward}`TauCeti.Topology.isIso_compactSupportCechCohomologyToCech_app`: on a compact Hausdorff
+  space, $`H^n_c(X; P) \longrightarrow H^n(X; P)` is an isomorphism for every presheaf vanishing on
+  the empty set, and so for every sheaf
+  ({forward}`TauCeti.Topology.isIso_compactSupportCechCohomologyToCech_app_sheaf`): the whole space
+  is the largest compact subset.
 
-The condition that `P` vanish on the empty set cannot be dropped from
-`TauCeti.Topology.isIso_supportedSectionsι_top_app`,
-`TauCeti.Topology.isIso_supportedCechCohomologyToCech_app_top_app` and
-`TauCeti.Topology.isIso_compactSupportCechCohomologyToCech_app`: `Γ_X P` vanishes on the empty set
-even when `P` does not.
+The condition that $`P` vanish on the empty set cannot be dropped from
+{forward}`TauCeti.Topology.isIso_supportedSectionsι_top_app`,
+{forward}`TauCeti.Topology.isIso_supportedCechCohomologyToCech_app_top_app` and
+{forward}`TauCeti.Topology.isIso_compactSupportCechCohomologyToCech_app`: $`\Gamma_X P` vanishes on
+the empty set even when $`P` does not.
 
 ## References
 
@@ -116,7 +128,7 @@ namespace TauCeti.Topology
 variable {X : TopCat.{u}} {A : Type u'} [Category.{v'} A]
 
 variable (A) in
-/-- Restriction from an open `W` to `W ∖ S`, natural in `W` and in the presheaf. -/
+/-- Restriction from an open $`W` to $`W \setminus S`, natural in $`W` and in the presheaf. -/
 @[expose, simps!]
 def complRestriction (S : Closeds X) :
     𝟭 ((Opens X)ᵒᵖ ⥤ A) ⟶ (Functor.whiskeringLeft _ _ A).obj (Opens.infFunctor S.compl).op where
@@ -129,7 +141,7 @@ def complRestriction (S : Closeds X) :
   naturality P Q f := NatTrans.ext <| funext fun _ ↦ (f.naturality _).symm
 
 variable (A) in
-/-- For closed subsets `S ≤ S'`, restriction from `W ∖ S` to `W ∖ S'`. -/
+/-- For closed subsets $`S \le S'`, restriction from $`W \setminus S` to $`W \setminus S'`. -/
 @[simps!]
 private def complRestrictionMap {S S' : Closeds X} (h : S ≤ S') :
     (Functor.whiskeringLeft _ _ A).obj (Opens.infFunctor S.compl).op ⟶
@@ -150,13 +162,13 @@ variable [Preadditive A] [HasKernels A]
 attribute [local instance] Preadditive.hasEqualizers_of_hasKernels
 
 variable (A) in
-/-- The presheaf of sections supported in a closed subset `S`: its value on `W` is the kernel of
-the restriction from `W` to `W ∖ S`. -/
+/-- The presheaf of sections supported in a closed subset {lean}`S`: its value on $`W` is the kernel
+of the restriction from $`W` to $`W \setminus S`. -/
 def supportedSections (S : Closeds X) : ((Opens X)ᵒᵖ ⥤ A) ⥤ (Opens X)ᵒᵖ ⥤ A :=
   kernel (complRestriction A S)
 
 variable (A) in
-/-- The inclusion of the sections supported in `S` into all sections. -/
+/-- The inclusion of the sections supported in {lean}`S` into all sections. -/
 def supportedSectionsι (S : Closeds X) : supportedSections A S ⟶ 𝟭 _ :=
   kernel.ι _
 
@@ -181,7 +193,7 @@ theorem supportedSectionsι_app_app_comp_map (S : Closeds X) (P : (Opens X)ᵒ�
   simp only [NatTrans.comp_app, complRestriction_app_app, NatTrans.app_zero] at this
   exact this
 
-/-- A section supported in `S` restricts to zero on every open disjoint from `S`. -/
+/-- A section supported in {lean}`S` restricts to zero on every open disjoint from {lean}`S`. -/
 @[reassoc]
 theorem supportedSectionsι_app_app_comp_map_eq_zero (S : Closeds X) (P : (Opens X)ᵒᵖ ⥤ A)
     {O W : Opens X} (g : O ⟶ W) (hO : Disjoint (O : Set X) S) :
@@ -191,15 +203,15 @@ theorem supportedSectionsι_app_app_comp_map_eq_zero (S : Closeds X) (P : (Opens
     Subsingleton.elim _ _
   rw [hg, op_comp, P.map_comp, supportedSectionsι_app_app_comp_map_assoc, zero_comp]
 
-/-- The presheaf of sections of `P` supported in `S` is the kernel of the restriction of `P` to
-the complements `W ∖ S`. -/
+/-- The presheaf of sections of {lean}`P` supported in {lean}`S` is the kernel of the restriction of
+{lean}`P` to the complements $`W \setminus S`. -/
 def isLimitSupportedSectionsObj (S : Closeds X) (P : (Opens X)ᵒᵖ ⥤ A) :
     IsLimit (KernelFork.ofι _ (supportedSectionsι_app_comp_complRestriction_app S P)) :=
   KernelFork.mapIsLimit _ (kernelIsKernel (complRestriction A S))
     ((evaluation _ ((Opens X)ᵒᵖ ⥤ A)).obj P)
 
-/-- The sections over `W` supported in `S` are the kernel of the restriction from `W` to
-`W ∖ S`. -/
+/-- The sections over {lean}`W` supported in {lean}`S` are the kernel of the restriction from
+{lean}`W` to $`W \setminus S`. -/
 def isLimitSupportedSectionsObjObj (S : Closeds X) (P : (Opens X)ᵒᵖ ⥤ A) (W : Opens X) :
     IsLimit (KernelFork.ofι _ (supportedSectionsι_app_app_comp_map S P W)) :=
   KernelFork.mapIsLimit _ (kernelIsKernel (complRestriction A S))
@@ -207,8 +219,8 @@ def isLimitSupportedSectionsObjObj (S : Closeds X) (P : (Opens X)ᵒᵖ ⥤ A) (
 
 variable (S : Closeds X) (P : (Opens X)ᵒᵖ ⥤ A) (W : Opens X)
 
-/-- The sections over `W` supported in `S` are the kernel of the restriction from `W` to
-`W ∖ S`. -/
+/-- The sections over {lean}`W` supported in {lean}`S` are the kernel of the restriction from
+{lean}`W` to $`W \setminus S`. -/
 def supportedSectionsObjObjIso :
     ((supportedSections A S).obj P).obj (op W) ≅
       kernel (P.map (S.complInclusion W).op) :=
@@ -228,7 +240,7 @@ instance : Mono (((supportedSectionsι A S).app P).app (op W)) := by
   rw [← supportedSectionsObjObjIso_hom_ι]
   infer_instance
 
-/-- **Sections over an open disjoint from the support vanish.** -/
+/-- *Sections over an open disjoint from the support vanish.* -/
 theorem isZero_supportedSections_obj_obj (hW : Disjoint (W : Set X) S) :
     IsZero (((supportedSections A S).obj P).obj (op W)) := by
   have hle : W ≤ W ⊓ S.compl := le_inf le_rfl fun x hx hxS ↦ hW.ne_of_mem hx hxS rfl
@@ -236,9 +248,9 @@ theorem isZero_supportedSections_obj_obj (hW : Disjoint (W : Set X) S) :
     (iso_of_both_ways _ (homOfLE hle)).isIso_hom
   exact (isZero_kernel_of_mono _).of_iso (supportedSectionsObjObjIso S P W)
 
-/-- **Sections over an open contained in the support are unrestricted**, when the presheaf
-vanishes on the empty set: the inclusion of the sections supported in `S` is then an isomorphism
-over every open `W ⊆ S`. -/
+/-- *Sections over an open contained in the support are unrestricted*, when the presheaf vanishes on
+the empty set: the inclusion of the sections supported in {lean}`S` is then an isomorphism over
+every open $`W \subseteq S`. -/
 theorem isIso_supportedSectionsι_app_app (hW : (W : Set X) ⊆ S)
     (hP : IsZero (P.obj (op ⊥))) :
     IsIso (((supportedSectionsι A S).app P).app (op W)) := by
@@ -248,12 +260,12 @@ theorem isIso_supportedSectionsι_app_app (hW : (W : Set X) ⊆ S)
     hP.of_iso (P.mapIso (eqToIso (congrArg op hbot)))
   exact KernelFork.IsLimit.isIso_ι _ (isLimitSupportedSectionsObjObj S P W) (hz.eq_of_tgt _ _)
 
-/-- Supports in the empty set: no section is supported in `∅`. -/
+/-- Supports in the empty set: no section is supported in $`\emptyset`. -/
 theorem isZero_supportedSections_bot_obj : IsZero ((supportedSections A ⊥).obj P) :=
   Functor.isZero _ fun W ↦ isZero_supportedSections_obj_obj ⊥ P W.unop (by simp)
 
 /-- Supports in the whole space: every section of a presheaf vanishing on the empty set is
-supported in `X`. -/
+supported in {lean}`X`. -/
 theorem isIso_supportedSectionsι_top_app (hP : IsZero (P.obj (op ⊥))) :
     IsIso ((supportedSectionsι A ⊤).app P) :=
   have := fun W : (Opens X)ᵒᵖ ↦ isIso_supportedSectionsι_app_app ⊤ P W.unop (by simp) hP
@@ -261,8 +273,8 @@ theorem isIso_supportedSectionsι_top_app (hP : IsZero (P.obj (op ⊥))) :
 
 variable {S} in
 variable (A) in
-/-- **Support enlargement.** For closed subsets `S ≤ S'`, a section supported in `S` is supported
-in `S'`. -/
+/-- *Support enlargement.* For closed subsets $`S \le S'`, a section supported in {lean}`S` is
+supported in {lean}`S'`. -/
 def supportedSectionsMap {S' : Closeds X} (h : S ≤ S') :
     supportedSections A S ⟶ supportedSections A S' :=
   kernel.lift _ (supportedSectionsι A S) (by
@@ -281,7 +293,8 @@ theorem supportedSectionsMap_app_app_comp_supportedSectionsι_app_app {S S' : Cl
       ((supportedSectionsι A S).app P).app W :=
   congr_app (congr_app (supportedSectionsMap_comp_supportedSectionsι h) P) W
 
-/-- Enlarging the support from `S` to `S'` and then to `S''` is enlarging it from `S` to `S''`. -/
+/-- Enlarging the support from {lean}`S` to {lean}`S'` and then to {lean}`S''` is enlarging it from
+{lean}`S` to {lean}`S''`. -/
 @[reassoc (attr := simp)]
 theorem supportedSectionsMap_comp_supportedSectionsMap {S S' S'' : Closeds X} (h : S ≤ S')
     (h' : S' ≤ S'') :
@@ -311,14 +324,14 @@ instance {S S' : Closeds X} (h : S ≤ S') : Mono ((supportedSectionsMap A h).ap
   have : ∀ W, Mono (((supportedSectionsMap A h).app P).app W) := fun ⟨_⟩ ↦ inferInstance
   NatTrans.mono_of_mono_app _
 
-/-- Taking the sections supported in `S` is additive in the presheaf. -/
+/-- Taking the sections supported in {lean}`S` is additive in the presheaf. -/
 instance supportedSections_additive : (supportedSections A S).Additive where
   map_add {_ Q} _ _ := by
     simp [← cancel_mono ((supportedSectionsι A S).app Q), Preadditive.add_comp,
       Preadditive.comp_add]
 
-/-- Taking the sections supported in `S` is `R`-linear in the presheaf, for an `R`-linear category
-of values. -/
+/-- Taking the sections supported in {lean}`S` is {lean}`R`-linear in the presheaf, for an
+{lean}`R`-linear category of values. -/
 instance supportedSections_linear (R : Type*) [Semiring R] [Linear R A] :
     (supportedSections A S).Linear R where
   map_smul {_ Q} _ _ := by
@@ -352,8 +365,9 @@ section ModuleCat
 
 variable {R : Type u} [Ring R]
 
-/-- **Sections with vanishing restriction off `S` are supported in `S`.** A section of a presheaf
-of modules over `W` whose restriction to `W ∖ S` vanishes is a section supported in `S`. -/
+/-- *Sections with vanishing restriction off {lean}`S` are supported in {lean}`S`.* A section of a
+presheaf of modules over {lean}`W` whose restriction to $`W \setminus S` vanishes is a section
+supported in {lean}`S`. -/
 theorem exists_supportedSectionsι_app_app_apply_eq (S : Closeds X)
     (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R) (W : Opens X) (s : P.obj (op W))
     (hs : P.map (S.complInclusion W).op s = 0) :
@@ -369,9 +383,9 @@ theorem exists_supportedSectionsι_app_app_apply_eq (S : Closeds X)
   rw [← ConcreteCategory.comp_apply, hl]
   simp [f]
 
-/-- **Support enlargement is injective on Čech cochains.** For closed subsets `S ≤ S'`, the map of
-Čech complexes induced by the inclusion of the sections supported in `S` into those supported in
-`S'` is injective in every degree. -/
+/-- *Support enlargement is injective on Čech cochains.* For closed subsets $`S \le S'`, the map of
+Čech complexes induced by the inclusion of the sections supported in {lean}`S` into those supported
+in {lean}`S'` is injective in every degree. -/
 theorem cechComplexFunctor_map_supportedSectionsMap_app_f_injective {S S' : Closeds X}
     (h : S ≤ S') (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R) {ι : Type u} (U : ι → Opens X) (k : ℕ) :
     Function.Injective
@@ -380,8 +394,8 @@ theorem cechComplexFunctor_map_supportedSectionsMap_app_f_injective {S S' : Clos
     ((cechComplexFunctor U ⋙ HomologicalComplex.eval _ _ k).map_mono
       ((supportedSectionsMap (ModuleCat.{u} R) h).app P))
 
-/-- Enlarging supports along `S ≤ T` and then `T ≤ T'` is enlarging them along `S ≤ T'`, on Čech
-cochains. -/
+/-- Enlarging supports along $`S \le T` and then $`T \le T'` is enlarging them along $`S \le T'`, on
+Čech cochains. -/
 theorem cechComplexFunctor_map_supportedSectionsMap_app_f_apply {S T T' : Closeds X}
     (h : S ≤ T) (h' : T ≤ T') (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R) {ι : Type u}
     (U : ι → Opens X) (k : ℕ)
@@ -403,8 +417,8 @@ variable [Preadditive A] [HasKernels A] [HasProducts.{u} A] [CategoryWithHomolog
 attribute [local instance] Preadditive.hasEqualizers_of_hasKernels
 
 variable (X A) in
-/-- The degree `n` Čech cohomology `Hⁿ_S(X; P)` with supports in a closed subset `S`: the Čech
-cohomology of the presheaf of sections supported in `S`, as a functor of `S` (by support
+/-- The degree {lean}`n` Čech cohomology $`H^n_S(X; P)` with supports in a closed subset $`S`: the
+Čech cohomology of the presheaf of sections supported in $`S`, as a functor of $`S` (by support
 enlargement) and of the presheaf. -/
 @[expose]
 def supportedCechCohomology : Closeds X ⥤ ((Opens X)ᵒᵖ ⥤ A) ⥤ A :=
@@ -421,8 +435,8 @@ theorem supportedCechCohomology_map {S S' : Closeds X} (f : S ⟶ S') :
       Functor.whiskerRight (supportedSectionsMap A (leOfHom f)) (cechCohomology X A n) :=
   (rfl)
 
-/-- The support enlargement on `Hⁿ_S(X; P)` is the map on Čech cohomology induced by the support
-enlargement of the sections of `P`. -/
+/-- The support enlargement on $`H^n_S(X; P)` is the map on Čech cohomology induced by the support
+enlargement of the sections of {lean}`P`. -/
 theorem supportedCechCohomology_map_app {S S' : Closeds X} (f : S ⟶ S') (P : (Opens X)ᵒᵖ ⥤ A) :
     ((supportedCechCohomology X A n).map f).app P =
       (cechCohomology X A n).map ((supportedSectionsMap A (leOfHom f)).app P) :=
@@ -435,8 +449,8 @@ theorem isZero_supportedCechCohomology_obj_bot_obj (P : (Opens X)ᵒᵖ ⥤ A) :
     isZero_supportedSections_obj_obj ⊥ P W.unop (by simp)
 
 variable (X A) in
-/-- Forgetting supports: the map `Hⁿ_S(X; P) ⟶ Hⁿ(X; P)` induced by the inclusion of the
-sections supported in `S`, compatible with support enlargement. -/
+/-- Forgetting supports: the map $`H^n_S(X; P) \longrightarrow H^n(X; P)` induced by the inclusion
+of the sections supported in $`S`, compatible with support enlargement. -/
 @[expose, simps!]
 def supportedCechCohomologyToCech :
     supportedCechCohomology X A n ⟶ (Functor.const _).obj (cechCohomology X A n) where
@@ -469,16 +483,18 @@ section ZeroIso
 
 variable [HasZeroObject A] (F : Sheaf (Opens.grothendieckTopology X) A) (S : Closeds X)
 
-/-- **Degree zero.** For a sheaf `F`, the Čech cohomology with supports in `S` in degree `0` is
-the group of global sections supported in `S`, `H⁰_S(X; F) ≅ ker (F(X) ⟶ F(X ∖ S))`. -/
+/-- *Degree zero.* For a sheaf {lean}`F`, the Čech cohomology with supports in {lean}`S` in degree
+$`0` is the group of global sections supported in {lean}`S`,
+$`H^0_S(X; F) \cong \ker(F(X) \longrightarrow F(X \setminus S))`.
+-/
 def supportedCechCohomologyZeroIso :
     ((supportedCechCohomology X A 0).obj S).obj F.obj ≅
       kernel (F.obj.map (S.complInclusion ⊤).op) :=
   ((cechCohomologyZeroIso ⟨_, isSheaf_supportedSections_obj F.property S⟩).symm ≪≫
     supportedSectionsObjObjIso S F.obj ⊤ :)
 
-/-- In degree `0`, forgetting supports is the inclusion of the global sections supported in `S`
-into all global sections. -/
+/-- In degree $`0`, forgetting supports is the inclusion of the global sections supported in
+{lean}`S` into all global sections. -/
 @[reassoc]
 theorem supportedCechCohomologyZeroIso_inv_comp_supportedCechCohomologyToCech_app_app :
     (supportedCechCohomologyZeroIso F S).inv ≫
@@ -504,19 +520,19 @@ end ZeroIso
 variable [T2Space X] [HasColimitsOfShape (Compacts X) A]
 
 variable (X A) in
-/-- The degree `n` Čech cohomology `Hⁿ_c(X; P)` with compact supports: the colimit, over the
-compact subsets `K` of `X` ordered by inclusion, of the Čech cohomologies `Hⁿ_K(X; P)` with
-supports in `K`, along the support enlargements. -/
+/-- The degree {lean}`n` Čech cohomology $`H^n_c(X; P)` with compact supports: the colimit, over the
+compact subsets $`K` of {lean}`X` ordered by inclusion, of the Čech cohomologies $`H^n_K(X; P)` with
+supports in $`K`, along the support enlargements. -/
 def compactSupportCechCohomology : ((Opens X)ᵒᵖ ⥤ A) ⥤ A :=
   (Compacts.toClosedsFunctor X ⋙ supportedCechCohomology X A n).flip ⋙ colim
 
-/-- Čech cohomology with supports in `S` is additive in the presheaf. -/
+/-- Čech cohomology with supports in {lean}`S` is additive in the presheaf. -/
 instance supportedCechCohomology_obj_additive (S : Closeds X) :
     ((supportedCechCohomology X A n).obj S).Additive :=
   inferInstanceAs (supportedSections A S ⋙ cechCohomology X A n).Additive
 
-/-- Čech cohomology with supports in `S` is `R`-linear in the presheaf, for an `R`-linear category
-of values. -/
+/-- Čech cohomology with supports in {lean}`S` is {lean}`R`-linear in the presheaf, for an
+{lean}`R`-linear category of values. -/
 instance supportedCechCohomology_obj_linear (R : Type*) [Semiring R] [Linear R A]
     (S : Closeds X) : ((supportedCechCohomology X A n).obj S).Linear R :=
   inferInstanceAs ((supportedSections A S ⋙ cechCohomology X A n).Linear R)
@@ -531,8 +547,8 @@ instance compactSupportCechCohomology_additive : (compactSupportCechCohomology X
   inferInstanceAs ((Compacts.toClosedsFunctor X ⋙ supportedCechCohomology X A n).flip ⋙
     colim).Additive
 
-/-- Čech cohomology with compact supports is `R`-linear in the presheaf, for an `R`-linear category
-of values. -/
+/-- Čech cohomology with compact supports is {lean}`R`-linear in the presheaf, for an
+{lean}`R`-linear category of values. -/
 instance compactSupportCechCohomology_linear (R : Type*) [Semiring R] [Linear R A] :
     (compactSupportCechCohomology X A n).Linear R :=
   haveI (K : Compacts X) :
@@ -542,7 +558,8 @@ instance compactSupportCechCohomology_linear (R : Type*) [Semiring R] [Linear R 
     colim).Linear R)
 
 variable (X A) in
-/-- The structure map `Hⁿ_K(X; P) ⟶ Hⁿ_c(X; P)` for a compact subset `K`, natural in `P`. -/
+/-- The structure map $`H^n_K(X; P) \longrightarrow H^n_c(X; P)` for a compact subset {lean}`K`,
+natural in $`P`. -/
 def compactSupportCechCohomologyι (K : Compacts X) :
     (supportedCechCohomology X A n).obj K.toCloseds ⟶ compactSupportCechCohomology X A n where
   app P := colimit.ι ((Compacts.toClosedsFunctor X ⋙ supportedCechCohomology X A n).flip.obj P) K
@@ -567,8 +584,8 @@ theorem supportedCechCohomology_map_app_comp_compactSupportCechCohomologyι_app 
   congr_app (supportedCechCohomology_map_comp_compactSupportCechCohomologyι n f) P
 
 variable (X A) in
-/-- A map out of `Hⁿ_c(X; P)`, induced by maps out of the `Hⁿ_K(X; P)` for the compact subsets `K`
-that are compatible with the support enlargements. -/
+/-- A map out of $`H^n_c(X; P)`, induced by maps out of the $`H^n_K(X; P)` for the compact subsets
+$`K` that are compatible with the support enlargements. -/
 def compactSupportCechCohomologyDesc {P : (Opens X)ᵒᵖ ⥤ A} {Y : A}
     (f : ∀ K : Compacts X, ((supportedCechCohomology X A n).obj K.toCloseds).obj P ⟶ Y)
     (hf : ∀ ⦃K K' : Compacts X⦄ (h : K ⟶ K'),
@@ -588,8 +605,8 @@ theorem compactSupportCechCohomologyι_app_comp_compactSupportCechCohomologyDesc
       f K :=
   colimit.ι_desc _ _
 
-/-- Two maps out of `Hⁿ_c(X; P)` agree as soon as they agree on `Hⁿ_K(X; P)` for every compact
-subset `K`. -/
+/-- Two maps out of $`H^n_c(X; P)` agree as soon as they agree on $`H^n_K(X; P)` for every compact
+subset $`K`. -/
 theorem compactSupportCechCohomology_hom_ext {P : (Opens X)ᵒᵖ ⥤ A} {Y : A}
     {f g : (compactSupportCechCohomology X A n).obj P ⟶ Y}
     (h : ∀ K : Compacts X, (compactSupportCechCohomologyι X A n K).app P ≫ f =
@@ -597,8 +614,8 @@ theorem compactSupportCechCohomology_hom_ext {P : (Opens X)ᵒᵖ ⥤ A} {Y : A}
   colimit.hom_ext h
 
 variable (X A) in
-/-- `Hⁿ_c(X; P)` with its structure maps `Hⁿ_K(X; P) ⟶ Hⁿ_c(X; P)`, as a cocone over the compact
-subsets `K` of `X`. -/
+/-- $`H^n_c(X; P)` with its structure maps $`H^n_K(X; P) \longrightarrow H^n_c(X; P)`, as a cocone
+over the compact subsets $`K` of {lean}`X`. -/
 @[expose, simps]
 def compactSupportCechCohomologyCocone (P : (Opens X)ᵒᵖ ⥤ A) :
     Cocone ((Compacts.toClosedsFunctor X ⋙ supportedCechCohomology X A n).flip.obj P) where
@@ -610,14 +627,15 @@ def compactSupportCechCohomologyCocone (P : (Opens X)ᵒᵖ ⥤ A) :
           (Category.comp_id _).symm }
 
 variable (X A) in
-/-- `Hⁿ_c(X; P)` is the colimit of the `Hⁿ_K(X; P)` over the compact subsets `K` of `X`. -/
+/-- $`H^n_c(X; P)` is the colimit of the $`H^n_K(X; P)` over the compact subsets $`K` of {lean}`X`.
+-/
 def isColimitCompactSupportCechCohomologyCocone (P : (Opens X)ᵒᵖ ⥤ A) :
     IsColimit (compactSupportCechCohomologyCocone X A n P) :=
   colimit.isColimit _
 
 variable (X A) in
-/-- Forgetting compact supports: the map `Hⁿ_c(X; P) ⟶ Hⁿ(X; P)` induced by the maps forgetting
-the supports `K`. -/
+/-- Forgetting compact supports: the map $`H^n_c(X; P) \longrightarrow H^n(X; P)` induced by the
+maps forgetting the supports $`K`. -/
 def compactSupportCechCohomologyToCech :
     compactSupportCechCohomology X A n ⟶ cechCohomology X A n where
   app P := colimit.desc _
@@ -645,10 +663,10 @@ theorem compactSupportCechCohomologyι_app_comp_compactSupportCechCohomologyToCe
       ((supportedCechCohomologyToCech X A n).app K.toCloseds).app P :=
   colimit.ι_desc _ _
 
-/-- **On a compact space, compact supports are no restriction**: for a presheaf vanishing on the
-empty set, such as a sheaf, forgetting compact supports is an isomorphism
-`Hⁿ_c(X; P) ≅ Hⁿ(X; P)`. The whole space is the largest compact subset, so the colimit defining
-`Hⁿ_c(X; P)` is `Hⁿ_X(X; P)`, and every section is supported in `X`. -/
+/-- *On a compact space, compact supports are no restriction*: for a presheaf vanishing on the empty
+set, such as a sheaf, forgetting compact supports is an isomorphism $`H^n_c(X; P) \cong H^n(X; P)`.
+The whole space is the largest compact subset, so the colimit defining $`H^n_c(X; P)` is
+$`H^n_X(X; P)`, and every section is supported in {lean}`X`. -/
 theorem isIso_compactSupportCechCohomologyToCech_app [CompactSpace X] (P : (Opens X)ᵒᵖ ⥤ A)
     (hP : IsZero (P.obj (op ⊥))) : IsIso ((compactSupportCechCohomologyToCech X A n).app P) := by
   have : IsIso ((compactSupportCechCohomologyι X A n ⊤).app P) :=

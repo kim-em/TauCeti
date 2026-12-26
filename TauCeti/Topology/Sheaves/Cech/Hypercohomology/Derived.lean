@@ -8,41 +8,46 @@ module
 public import TauCeti.Topology.Sheaves.Cech.Hypercohomology.Flasque
 public import TauCeti.Topology.Sheaves.Cech.Hypercohomology.QuasiIso
 public import TauCeti.Topology.Sheaves.Cohomology.Godement.Total
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech hypercohomology computes bounded-below derived global sections
 
-Let `X` be a compact normal space, for instance a compact Hausdorff space, and `K` a complex of
-sheaves of modules over a commutative ring `R` whose terms vanish below a fixed degree `b`. The
-cover-colimit Čech hypercohomology of the presheaf of section complexes of `K`
-(`TauCeti.Topology.cechHypercohomology`) is isomorphic to the cohomology of the native
-bounded-below derived global sections `RΓ⁺(K)`
-(`TauCeti.Topology.cechHypercohomologyIsoRightDerivedΓPlus`), naturally for maps of complexes
-vanishing below `b` (`TauCeti.Topology.cechHypercohomologyIsoRightDerivedΓPlus_hom_naturality`).
+Let $`X` be a compact normal space, for instance a compact Hausdorff space, and $`K` a complex of
+sheaves of modules over a commutative ring $`R` whose terms vanish below a fixed degree $`b`. The
+cover-colimit Čech hypercohomology of the presheaf of section complexes of $`K`
+({name}`TauCeti.Topology.cechHypercohomology`) is isomorphic to the cohomology of the native
+bounded-below derived global sections $`R\Gamma^+(K)`
+({forward}`TauCeti.Topology.cechHypercohomologyIsoRightDerivedΓPlus`), naturally for maps of
+complexes vanishing below $`b`
+({forward}`TauCeti.Topology.cechHypercohomologyIsoRightDerivedΓPlus_hom_naturality`).
 
-Both sides are computed by the totalized Godement resolution `K ⟶ G(K)` at the bound `b`. Its
-augmentation is a monomorphism and a quasi-isomorphism of complexes of sheaves, so it induces
-isomorphisms on Čech hypercohomology
-(`TauCeti.Topology.isIso_cechHypercohomology_complexToPresheaf_map_of_mono_of_quasiIso`). The
-terms of `G(K)` are flasque, so its Čech hypercohomology is the cohomology of its global sections
-(`CochainComplex.cechHypercohomologyIsoOfFlasque`), which computes `RΓ⁺(K)`
-(`TauCeti.Topology.rightDerivedΓPlusIsoGodementTotalAt`).
+Both sides are computed by the totalized Godement resolution $`K \longrightarrow G(K)` at the bound
+$`b`. Its augmentation is a monomorphism and a quasi-isomorphism of complexes of sheaves, so it
+induces isomorphisms on Čech hypercohomology
+({name}`TauCeti.Topology.isIso_cechHypercohomology_complexToPresheaf_map_of_mono_of_quasiIso`). The
+terms of $`G(K)` are flasque, so its Čech hypercohomology is the cohomology of its global sections
+({name}`CochainComplex.cechHypercohomologyIsoOfFlasque`), which computes $`R\Gamma^+(K)`
+({name}`TauCeti.Topology.rightDerivedΓPlusIsoGodementTotalAt`).
 
-As derived global sections invert quasi-isomorphisms, so does Čech hypercohomology of
-bounded-below complexes of sheaves on such spaces
-(`TauCeti.Topology.isIso_cechHypercohomology_complexToPresheaf_map_of_quasiIso`), although a
-quasi-isomorphism of complexes of sheaves need not be one on the sections over a nonempty open, not
-even on global sections.
+As derived global sections invert quasi-isomorphisms, so does Čech hypercohomology of bounded-below
+complexes of sheaves on such spaces
+({forward}`TauCeti.Topology.isIso_cechHypercohomology_complexToPresheaf_map_of_quasiIso`), although
+a quasi-isomorphism of complexes of sheaves need not be one on the sections over a nonempty open,
+not even on global sections.
 
 ## Main definitions
 
-* `TauCeti.Topology.cechHypercohomologyIsoRightDerivedΓPlus`: `Hⁿ_Čech(X, K) ≅ Hⁿ(RΓ⁺(K))`.
+* {forward}`TauCeti.Topology.cechHypercohomologyIsoRightDerivedΓPlus`:
+  $`H^n_{\check{C}ech}(X, K) \cong H^n(R\Gamma^+(K))`.
 
 ## Main results
 
-* `TauCeti.Topology.cechHypercohomologyIsoRightDerivedΓPlus_hom_naturality`: the comparison is
-  natural for maps of complexes vanishing below the chosen bound.
-* `TauCeti.Topology.isIso_cechHypercohomology_complexToPresheaf_map_of_quasiIso`: Čech
+* {forward}`TauCeti.Topology.cechHypercohomologyIsoRightDerivedΓPlus_hom_naturality`: the comparison
+  is natural for maps of complexes vanishing below the chosen bound.
+* {forward}`TauCeti.Topology.isIso_cechHypercohomology_complexToPresheaf_map_of_quasiIso`: Čech
   hypercohomology inverts quasi-isomorphisms of bounded-below complexes of sheaves.
 
 ## References
@@ -78,13 +83,13 @@ section DerivedCategory
 
 variable [HasDerivedCategory (X.Sheaf (ModuleCat.{u} R))] [HasDerivedCategory (ModuleCat.{u} R)]
 
-/-- **Čech hypercohomology computes bounded-below derived global sections.** On a compact normal
-space, for instance a compact Hausdorff space, the degree `n` cover-colimit Čech hypercohomology
-of a complex `K` of sheaves of modules whose terms vanish below `b` is the degree `n` cohomology
-of its native bounded-below derived global sections `RΓ⁺(K)`. It is induced by the totalized
-Godement resolution `K ⟶ G(K)` at `b`: the augmentation, followed by the identification of the
-Čech hypercohomology of the flasque complex `G(K)` with the cohomology of its global sections,
-which compute `RΓ⁺(K)`. -/
+/-- *Čech hypercohomology computes bounded-below derived global sections.* On a compact normal
+space, for instance a compact Hausdorff space, the degree {lean}`n` cover-colimit Čech
+hypercohomology of a complex {lean}`K` of sheaves of modules whose terms vanish below {lean}`b` is
+the degree {lean}`n` cohomology of its native bounded-below derived global sections $`R\Gamma^+(K)`.
+It is induced by the totalized Godement resolution $`K \longrightarrow G(K)` at {lean}`b`: the
+augmentation, followed by the identification of the Čech hypercohomology of the flasque complex
+$`G(K)` with the cohomology of its global sections, which compute $`R\Gamma^+(K)`. -/
 def cechHypercohomologyIsoRightDerivedΓPlus (b : ℤ)
     (K : CochainComplex.Plus (X.Sheaf (ModuleCat.{u} R))) [K.obj.IsStrictlyGE b] (n : ℤ) :
     (cechHypercohomology X (ModuleCat.{u} R) n).obj K.obj.sheafPresheaf ≅
@@ -120,8 +125,8 @@ lemma cechHypercohomologyIsoRightDerivedΓPlus_hom_eq (b : ℤ)
           (rightDerivedΓPlusIsoGodementTotalAt b K).inv :=
   (rfl)
 
-/-- **Naturality of the Čech/derived comparison for complexes.** The comparison
-`cechHypercohomologyIsoRightDerivedΓPlus` commutes with the maps induced by a morphism of
+/-- *Naturality of the Čech/derived comparison for complexes.* The comparison
+{name}`cechHypercohomologyIsoRightDerivedΓPlus` commutes with the maps induced by a morphism of
 complexes of sheaves whose terms vanish below the same chosen bound. -/
 @[reassoc]
 theorem cechHypercohomologyIsoRightDerivedΓPlus_hom_naturality (b : ℤ)
@@ -165,10 +170,10 @@ theorem cechHypercohomologyIsoRightDerivedΓPlus_hom_naturality (b : ℤ)
     Category.assoc, Category.assoc, ← Functor.map_comp, ← Functor.map_comp]
   exact congrArg (fun φ ↦ _ ≫ _ ≫ _ ≫ (DerivedCategory.Plus.homologyFunctor _ n).map φ) h₃
 
-/-- **The Čech/derived comparison extends the canonical map from global sections.** The map
-from the cohomology of the global sections of `K` to its Čech hypercohomology, followed by the
-comparison `cechHypercohomologyIsoRightDerivedΓPlus`, is the canonical map from the cohomology of
-`Γ(K)` to that of `RΓ⁺(K)`, induced by the unit of the right derived functor. -/
+/-- *The Čech/derived comparison extends the canonical map from global sections.* The map from the
+cohomology of the global sections of {lean}`K` to its Čech hypercohomology, followed by the
+comparison {name}`cechHypercohomologyIsoRightDerivedΓPlus`, is the canonical map from the cohomology
+of $`\Gamma(K)` to that of $`R\Gamma^+(K)`, induced by the unit of the right derived functor. -/
 @[reassoc]
 theorem cechHypercohomologyAugmentation_comp_cechHypercohomologyIsoRightDerivedΓPlus_hom (b : ℤ)
     (K : CochainComplex.Plus (X.Sheaf (ModuleCat.{u} R))) [K.obj.IsStrictlyGE b] (n : ℤ) :
@@ -200,7 +205,7 @@ theorem cechHypercohomologyAugmentation_comp_cechHypercohomologyIsoRightDerived�
 
 end DerivedCategory
 
-/-- **Čech hypercohomology inverts quasi-isomorphisms of bounded-below complexes.** On a compact
+/-- *Čech hypercohomology inverts quasi-isomorphisms of bounded-below complexes.* On a compact
 normal space, a quasi-isomorphism of bounded-below complexes of sheaves of modules induces
 isomorphisms on the cover-colimit Čech hypercohomology of the presheaves of section complexes,
 although it need not be a quasi-isomorphism on the sections over a nonempty open, not even on

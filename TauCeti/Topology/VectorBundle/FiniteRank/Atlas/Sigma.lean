@@ -9,16 +9,20 @@ public import Mathlib.CategoryTheory.Pi.Basic
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Pullback
 import TauCeti.Topology.LocallyConstant.Fiber
 import TauCeti.Topology.VectorBundle.Core.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variable-rank bundle atlases on disjoint unions
 
 Restriction to the summands of a disjoint union is an equivalence of categories
-`FiniteRankAtlas.sigmaRestrictFunctor`. Its essential surjectivity comes from
-`FiniteRankAtlas.sigma`, which pastes a family of atlases of possibly unbounded ranks.
-On each rank stratum the summand index is locally constant, so
-`IsLocallyConstant.pointIndexedVectorBundleCore` glues the component charts.
-Restriction recovers each original atlas, including all its transition operators.
+{forward (full := TauCeti.FiniteRankAtlas.sigmaRestrictFunctor)}`FiniteRankAtlas.sigmaRestrictFunctor`.
+Its essential surjectivity comes from
+{forward (full := TauCeti.FiniteRankAtlas.sigma)}`FiniteRankAtlas.sigma`, which pastes a family of
+atlases of possibly unbounded ranks. On each rank stratum the summand index is locally constant, so
+{name}`IsLocallyConstant.pointIndexedVectorBundleCore` glues the component charts. Restriction
+recovers each original atlas, including all its transition operators.
 
 Bundle maps also paste uniquely. This lets us recognize isomorphisms of stabilized bundles
 componentwise even when there is no uniform bound on the stabilizing ranks.
@@ -47,7 +51,8 @@ private theorem locallyConstantIndex (n : ℕ) :
     IsLocallyConstant (fun x : {x : Σ i, X i // sigmaRank A x = n} ↦ x.val.1) :=
   fun s ↦ (isOpen_sigma_fst_preimage s).preimage continuous_subtypeVal
 
-/-- Identify the part of the global rank stratum in summand `i` with the local rank stratum. -/
+/-- Identify the part of the global rank stratum in summand {lean}`i` with the local rank stratum.
+-/
 private def stratumComponent (n : ℕ) (i : ι) :
     C({x : {x : Σ i, X i // sigmaRank A x = n} // x.val.1 = i},
       {x : X i // (A i).rank x = n}) where
@@ -67,7 +72,7 @@ private def componentCore (n : ℕ) (i : ι) :
   (((A i).stratumCore n).pullback (stratumComponent A n i)).core
 
 /-- Paste a family of finite-rank atlases over a disjoint union. Each chart is contained in a
-single summand, and the rank at `⟨i, x⟩` is the rank at `x` of the `i`th atlas. -/
+single summand, and the rank at $`\langle i, x\rangle` is the rank at $`x` of the $`i`th atlas. -/
 noncomputable def sigma : FiniteRankAtlas 𝕜 (Σ i, X i) where
   rank := sigmaRank A
   charts n := (locallyConstantIndex A n).pointIndexedVectorBundleCore (componentCore A n)
@@ -135,7 +140,7 @@ variable {A D : FiniteRankAtlas 𝕜 (Σ i, X i)}
 @[simp] theorem sigmaRestrictFunctor_map_apply (f : A ⟶ D) (i : ι) :
     (sigmaRestrictFunctor 𝕜 X).map f i = pullbackMap (ContinuousMap.sigmaMk i) f := (rfl)
 
-/-- The points of the total space over summand `i`, read in the pullback to that summand. -/
+/-- The points of the total space over summand {lean}`i`, read in the pullback to that summand. -/
 private def componentPoint (A : FiniteRankAtlas 𝕜 (Σ i, X i)) (i : ι) :
     {p : TotalSpace Unit A.Fiber // p.proj.1 = i} →
       TotalSpace Unit (A.pullback (ContinuousMap.sigmaMk i)).Fiber := by

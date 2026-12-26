@@ -12,53 +12,60 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 import TauCeti.Topology.Circle.Schoenflies
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complementary domains of a bicollared sphere
 
-Let `σ : Sᵐ⁻¹ → Sᵐ` be a continuous injection of the unit sphere of a finite-dimensional real
-normed space `E` into the unit sphere of a real normed space `F` of dimension `dim E + 1`, and
-write `Σ` for its image. By the Jordan–Brouwer separation theorem
-(`TauCeti.natCard_connectedComponents_sphere_compl_range_eq_two`), `Sᵐ ∖ Σ` has exactly two
-connected components. This file describes these components in the situation of M. Brown's
-generalized Schoenflies theorem, where `σ` has a bicollar `b : Sᵐ⁻¹ × ℝ → Sᵐ`
-(`TauCeti.IsBicollar`).
+Let $`\sigma : S^{m-1} \to S^m` be a continuous injection of the unit sphere of a finite-dimensional
+real normed space $`E` into the unit sphere of a real normed space $`F` of dimension $`\dim E + 1`,
+and write $`\Sigma` for its image. By the Jordan–Brouwer separation theorem
+({name}`TauCeti.natCard_connectedComponents_sphere_compl_range_eq_two`), $`S^m \setminus \Sigma` has
+exactly two connected components. This file describes these components in the situation of M.
+Brown's generalized Schoenflies theorem, where $`\sigma` has a bicollar
+$`b : S^{m-1} \times \mathbb{R} \to S^m` ({name}`TauCeti.IsBicollar`).
 
-* For any exterior point `y ∉ Σ`, `Sᵐ ∖ Σ` splits into the component of `y` and a disjoint second
-  component (`TauCeti.exists_connectedComponentIn_compl_range_sphere_eq_union`). If a continuous
-  function `φ` on `Sᵐ` vanishes exactly on `Σ` and takes both signs, then the two components are
-  `{φ > 0}` and `{φ < 0}` (`TauCeti.connectedComponentIn_compl_range_eq_setOf_pos` and
-  `TauCeti.connectedComponentIn_compl_range_eq_setOf_neg`). These statements need no bicollar and
-  hold in every dimension.
-* For `m ≥ 2`, the positive side `b (Sᵐ⁻¹ × (0, ∞))` of the bicollar lies in one component and the
-  negative side `b (Sᵐ⁻¹ × (-∞, 0))` in the other
-  (`TauCeti.IsBicollar.disjoint_connectedComponentIn_compl_range`). These components are open
-  and path connected (`TauCeti.IsBicollar.exists_connectedComponentIn_eq`). That each side lies in a
-  single component holds for any bicollar of a preconnected space
-  (`TauCeti.IsBicollar.image_subset_connectedComponentIn`).
-* In every dimension `m ≥ 0`, the closure of each component `U` is `U ∪ Σ`, and its frontier is `Σ`
-  (`TauCeti.IsBicollar.closure_connectedComponentIn_compl_range` and
-  `TauCeti.IsBicollar.frontier_connectedComponentIn_compl_range`). In particular, for `φ` as
-  above, the closure of `{φ > 0}` is `{φ ≥ 0}` (`TauCeti.IsBicollar.closure_setOf_pos` and
-  `TauCeti.IsBicollar.closure_setOf_neg`).
+* For any exterior point $`y \notin \Sigma`, $`S^m \setminus \Sigma` splits into the component of
+  $`y` and a disjoint second component
+  ({forward}`TauCeti.exists_connectedComponentIn_compl_range_sphere_eq_union`). If a continuous
+  function $`\varphi` on $`S^m` vanishes exactly on $`\Sigma` and takes both signs, then the two
+  components are $`\{\varphi > 0\}` and $`\{\varphi < 0\}`
+  ({forward}`TauCeti.connectedComponentIn_compl_range_eq_setOf_pos` and
+  {forward}`TauCeti.connectedComponentIn_compl_range_eq_setOf_neg`). These statements need no
+  bicollar and hold in every dimension.
+* For $`m \ge 2`, the positive side $`b (S^{m-1} \times (0, \infty))` of the bicollar lies in one
+  component and the negative side $`b (S^{m-1} \times (-\infty, 0))` in the other
+  ({forward}`TauCeti.IsBicollar.disjoint_connectedComponentIn_compl_range`). These components are
+  open and path connected ({forward}`TauCeti.IsBicollar.exists_connectedComponentIn_eq`). That each
+  side lies in a single component holds for any bicollar of a preconnected space
+  ({name}`TauCeti.IsBicollar.image_subset_connectedComponentIn`).
+* In every dimension $`m \ge 0`, the closure of each component $`U` is $`U \cup \Sigma`, and its
+  frontier is $`\Sigma` ({forward}`TauCeti.IsBicollar.closure_connectedComponentIn_compl_range` and
+  {forward}`TauCeti.IsBicollar.frontier_connectedComponentIn_compl_range`). In particular, for
+  $`\varphi` as above, the closure of $`\{\varphi > 0\}` is $`\{\varphi \ge 0\}`
+  ({forward}`TauCeti.IsBicollar.closure_setOf_pos` and
+  {forward}`TauCeti.IsBicollar.closure_setOf_neg`).
 
-Brown proves his theorem with a continuous surjection `g : Sᵐ → Sᵐ` which is a latitude map on the
-collar and collapses the two pieces outside it to the poles `p` and `-p`
-(`TauCeti.IsBicollar.exists_collapse`). Then `φ y = ⟪g y, p⟫` vanishes exactly on `Σ` and takes
-both signs. So the closures of the two complementary domains of `Σ` are the preimages under `g` of
-the two closed hemispheres, `{0 ≤ ⟪g y, p⟫}` and `{⟪g y, p⟫ ≤ 0}`, and their common frontier `Σ` is
-the preimage of the equator. The two outer pieces are cellular, and collapsing them identifies each
-preimage with a closed hemisphere; this is Brown's theorem
-(`TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`).
+Brown proves his theorem with a continuous surjection $`g : S^m \to S^m` which is a latitude map on
+the collar and collapses the two pieces outside it to the poles $`p` and $`-p`
+({name (scope := "TauCeti.Topology.Schoenflies.Collapse")}`TauCeti.IsBicollar.exists_collapse`).
+Then $`\varphi(y) = \langle g(y), p\rangle` vanishes exactly on $`\Sigma` and takes both signs. So
+the closures of the two complementary domains of $`\Sigma` are the preimages under $`g` of the two
+closed hemispheres, $`\{0 \le \langle g(y), p\rangle\}` and $`\{\langle g(y), p\rangle \le 0\}`, and
+their common frontier $`\Sigma` is the preimage of the equator. The two outer pieces are cellular,
+and collapsing them identifies each preimage with a closed hemisphere; this is Brown's theorem
+({name (scope := "TauCeti.Topology.Schoenflies.Disc")}`TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`).
 
-The hypothesis `m ≥ 2` in `TauCeti.IsBicollar.exists_connectedComponentIn_eq` and
-`TauCeti.IsBicollar.disjoint_connectedComponentIn_compl_range` makes `Sᵐ⁻¹` connected, so that each
-side of the bicollar is connected. For `m = 1` the two sides of the bicollar of two points of the
-circle need not lie in different components.
+The hypothesis $`m \ge 2` in {forward}`TauCeti.IsBicollar.exists_connectedComponentIn_eq` and
+{forward}`TauCeti.IsBicollar.disjoint_connectedComponentIn_compl_range` makes $`S^{m-1}` connected,
+so that each side of the bicollar is connected. For $`m = 1` the two sides of the bicollar of two
+points of the circle need not lie in different components.
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76, Theorem 5 and its proof.
 -/
 
@@ -73,10 +80,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Function
 
-/-- **The two complementary components of an embedded sphere.** For a continuous injection
-`σ : S(E) → S(F)` with `finrank ℝ F = finrank ℝ E + 1` and a point `y ∉ range σ`, there is a
-point `w ∉ range σ` in the opposite complementary component: the components of `y` and `w` in
-`(range σ)ᶜ` are disjoint and cover `(range σ)ᶜ`. -/
+/-- *The two complementary components of an embedded sphere.* For a continuous injection
+$`\sigma : S(E) \to S(F)` with
+$`\operatorname{finrank}(\mathbb{R}, F) = \operatorname{finrank}(\mathbb{R}, E) + 1` and a point
+{lean}`y ∉ range σ`, there is a point {forward_lean}`w ∉ range σ` in the opposite complementary
+component: the components of {lean}`y` and $`w` in {lean}`(range σ)ᶜ` are disjoint and cover
+{lean}`(range σ)ᶜ`. -/
 theorem exists_connectedComponentIn_compl_range_sphere_eq_union
     (hEF : finrank ℝ F = finrank ℝ E + 1) (hc : Continuous σ) (hi : Injective σ)
     {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
@@ -103,10 +112,10 @@ theorem exists_connectedComponentIn_compl_range_sphere_eq_union
 
 variable {φ : sphere (0 : F) 1 → ℝ}
 
-/-- **The positive domain of a function vanishing exactly on an embedded sphere.** Let `σ` be a
-continuous injection of the unit sphere of a real normed space `E` into the
-unit sphere of a real normed space of dimension `dim E + 1`, and let `φ` be a continuous function
-vanishing exactly on the image of `σ` and taking a negative value. Then the set where `φ` is
+/-- *The positive domain of a function vanishing exactly on an embedded sphere.* Let {lean}`σ` be a
+continuous injection of the unit sphere of a real normed space {lean}`E` into the unit sphere of a
+real normed space of dimension $`\dim E + 1`, and let {lean}`φ` be a continuous function vanishing
+exactly on the image of {lean}`σ` and taking a negative value. Then the set where {lean}`φ` is
 positive is the connected component of each of its points in the complement of that image. -/
 theorem connectedComponentIn_compl_range_eq_setOf_pos (hEF : finrank ℝ F = finrank ℝ E + 1)
     (hc : Continuous σ) (hi : Injective σ) (hφ : Continuous φ)
@@ -122,10 +131,10 @@ theorem connectedComponentIn_compl_range_eq_setOf_pos (hEF : finrank ℝ F = fin
         (Set.ext hφσ : φ ⁻¹' {0} = range σ)])
     ⟨z, hz⟩ hy
 
-/-- **The negative domain of a function vanishing exactly on an embedded sphere.** Let `σ` be a
-continuous injection of the unit sphere of a real normed space `E` into the
-unit sphere of a real normed space of dimension `dim E + 1`, and let `φ` be a continuous function
-vanishing exactly on the image of `σ` and taking a positive value. Then the set where `φ` is
+/-- *The negative domain of a function vanishing exactly on an embedded sphere.* Let {lean}`σ` be a
+continuous injection of the unit sphere of a real normed space {lean}`E` into the unit sphere of a
+real normed space of dimension $`\dim E + 1`, and let {lean}`φ` be a continuous function vanishing
+exactly on the image of {lean}`σ` and taking a positive value. Then the set where {lean}`φ` is
 negative is the connected component of each of its points in the complement of that image. -/
 theorem connectedComponentIn_compl_range_eq_setOf_neg (hEF : finrank ℝ F = finrank ℝ E + 1)
     (hc : Continuous σ) (hi : Injective σ) (hφ : Continuous φ)
@@ -147,8 +156,8 @@ namespace IsBicollar
 
 variable {b : sphere (0 : E) 1 × ℝ → sphere (0 : F) 1}
 
-/-- The two sides of a bicollar of a sphere `Sᵐ⁻¹` in `Sᵐ`, `m ≥ 2`, lie in two disjoint open
-path-connected sets covering the complement of its image, which are the two connected
+/-- The two sides of a bicollar of a sphere $`S^{m-1}` in $`S^m`, $`m \ge 2`, lie in two disjoint
+open path-connected sets covering the complement of its image, which are the two connected
 components of that complement. -/
 theorem exists_connectedComponentIn_eq (hb : IsBicollar σ b)
     (hEF : finrank ℝ F = finrank ℝ E + 1) (hE : 1 < finrank ℝ E) :
@@ -193,11 +202,11 @@ theorem exists_connectedComponentIn_eq (hb : IsBicollar σ b)
     rw [← hBc _ hBx]
     exact isConnected_connectedComponentIn_iff.2 (hcompl.ge (Or.inr hBx))
 
-/-- **The two sides of a bicollar lie in different complementary domains.** Let `b` be a bicollar
-of a map `σ` from the unit sphere `Sᵐ⁻¹` of a real normed space of dimension `m ≥ 2` into the
-unit sphere `Sᵐ` of a real normed space of dimension `m + 1`. The connected components, in the
-complement of the image of `σ`, of a point of the positive side of the collar and of a point of
-its negative side are disjoint. -/
+/-- *The two sides of a bicollar lie in different complementary domains.* Let {lean}`b` be a
+bicollar of a map {lean}`σ` from the unit sphere $`S^{m-1}` of a real normed space of dimension
+$`m \ge 2` into the unit sphere $`S^m` of a real normed space of dimension $`m + 1`. The connected
+components, in the complement of the image of {lean}`σ`, of a point of the positive side of the
+collar and of a point of its negative side are disjoint. -/
 theorem disjoint_connectedComponentIn_compl_range (hb : IsBicollar σ b)
     (hEF : finrank ℝ F = finrank ℝ E + 1) (hE : 1 < finrank ℝ E)
     (x x' : sphere (0 : E) 1) {t t' : ℝ} (ht : 0 < t) (ht' : t' < 0) :
@@ -208,8 +217,10 @@ theorem disjoint_connectedComponentIn_compl_range (hb : IsBicollar σ b)
   rw [hAc _ (hpos ⟨mem_univ x, mem_Ioi.2 ht⟩), hBc _ (hneg ⟨mem_univ x', mem_Iio.2 ht'⟩)]
   exact hAB
 
-/-- When `finrank ℝ E = 0` and `finrank ℝ F = 1`, `S(E)` is empty and `S(F)` is discrete, so
-`range σ = ∅` and every complementary component in `S(F)` is a singleton `{y}`. -/
+/-- When $`\operatorname{finrank}(\mathbb{R}, E) = 0` and
+$`\operatorname{finrank}(\mathbb{R}, F) = 1`, $`S(E)` is empty and $`S(F)` is discrete, so
+{lean}`range σ = ∅` and every complementary component in $`S(F)` is a singleton
+{lean}`({y} : Set (sphere (0 : F) 1))`. -/
 private lemma connectedComponentIn_compl_range_of_finrank_eq_zero
     (hEF : finrank ℝ F = finrank ℝ E + 1) (h0 : finrank ℝ E = 0) (hi : Injective σ)
     (y : sphere (0 : F) 1) :
@@ -227,10 +238,11 @@ private lemma connectedComponentIn_compl_range_of_finrank_eq_zero
 variable (hb : IsBicollar σ b) (hEF : finrank ℝ F = finrank ℝ E + 1)
 include hb hEF
 
-/-- **The closure of a complementary domain of a bicollared sphere (`m ≥ 0`).** Let `b` be a
-bicollar of a map `σ` from the unit sphere `Sᵐ⁻¹` of a real normed space of dimension `m` into the
-unit sphere `Sᵐ` of a real normed space of dimension `m + 1`. The closure of a connected component
-of the complement of the image of `σ` is that component together with the image of `σ`. -/
+/-- *The closure of a complementary domain of a bicollared sphere ($`m \ge 0`).* Let {lean}`b` be a
+bicollar of a map {lean}`σ` from the unit sphere $`S^{m-1}` of a real normed space of dimension $`m`
+into the unit sphere $`S^m` of a real normed space of dimension $`m + 1`. The closure of a connected
+component of the complement of the image of {lean}`σ` is that component together with the image of
+{lean}`σ`. -/
 theorem closure_connectedComponentIn_compl_range {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
     closure (connectedComponentIn (range σ)ᶜ y) = connectedComponentIn (range σ)ᶜ y ∪ range σ := by
   obtain h0 | h1 | hgt : finrank ℝ E = 0 ∨ finrank ℝ E = 1 ∨ 1 < finrank ℝ E := by omega
@@ -246,10 +258,10 @@ theorem closure_connectedComponentIn_compl_range {y : sphere (0 : F) 1} (hy : y 
     · rw [hBc y hyB]
       exact hb.closure_eq_union_range hA hAB.symm (hcompl.trans (union_comm _ _)) (by simp) hneg
 
-/-- **The frontier of a complementary domain of a bicollared sphere (`m ≥ 0`).** Let `b` be a
-bicollar of a map `σ` from the unit sphere `Sᵐ⁻¹` of a real normed space of dimension `m` into the
-unit sphere `Sᵐ` of a real normed space of dimension `m + 1`. The frontier of a connected component
-of the complement of the image of `σ` is the image of `σ`. -/
+/-- *The frontier of a complementary domain of a bicollared sphere ($`m \ge 0`).* Let {lean}`b` be a
+bicollar of a map {lean}`σ` from the unit sphere $`S^{m-1}` of a real normed space of dimension $`m`
+into the unit sphere $`S^m` of a real normed space of dimension $`m + 1`. The frontier of a
+connected component of the complement of the image of {lean}`σ` is the image of {lean}`σ`. -/
 theorem frontier_connectedComponentIn_compl_range {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
     frontier (connectedComponentIn (range σ)ᶜ y) = range σ := by
   obtain h0 | h1 | hgt : finrank ℝ E = 0 ∨ finrank ℝ E = 1 ∨ 1 < finrank ℝ E := by omega
@@ -269,11 +281,12 @@ theorem frontier_connectedComponentIn_compl_range {y : sphere (0 : F) 1} (hy : y
 variable {φ : sphere (0 : F) 1 → ℝ} (hφ : Continuous φ) (hφσ : ∀ y, φ y = 0 ↔ y ∈ range σ)
 include hφ hφσ
 
-/-- **The closed positive domain of a function vanishing exactly on a bicollared sphere.** Let `b`
-be a bicollar of a map `σ` from the unit sphere `Sᵐ⁻¹` of a real normed space of dimension `m`
-into the unit sphere `Sᵐ` of a real normed space of dimension `m + 1`, and let `φ` be a continuous
-function on `Sᵐ` vanishing exactly on the image of `σ` and taking both signs. Then the closure of
-the set where `φ` is positive is the set where it is nonnegative. -/
+/-- *The closed positive domain of a function vanishing exactly on a bicollared sphere.* Let
+{lean}`b` be a bicollar of a map {lean}`σ` from the unit sphere $`S^{m-1}` of a real normed space of
+dimension $`m` into the unit sphere $`S^m` of a real normed space of dimension $`m + 1`, and let
+{lean}`φ` be a continuous function on $`S^m` vanishing exactly on the image of {lean}`σ` and taking
+both signs. Then the closure of the set where {lean}`φ` is positive is the set where it is
+nonnegative. -/
 theorem closure_setOf_pos {y z : sphere (0 : F) 1} (hy : 0 < φ y) (hz : φ z < 0) :
     closure {w | 0 < φ w} = {w | 0 ≤ φ w} := by
   have hyσ : y ∉ range σ := fun h ↦ hy.ne' ((hφσ y).2 h)
@@ -283,11 +296,12 @@ theorem closure_setOf_pos {y z : sphere (0 : F) 1} (hy : 0 < φ y) (hz : φ z < 
   ext w
   simp only [mem_union, mem_ofPred_eq, ← hφσ, le_iff_lt_or_eq, eq_comm]
 
-/-- **The closed negative domain of a function vanishing exactly on a bicollared sphere.** Let `b`
-be a bicollar of a map `σ` from the unit sphere `Sᵐ⁻¹` of a real normed space of dimension `m`
-into the unit sphere `Sᵐ` of a real normed space of dimension `m + 1`, and let `φ` be a continuous
-function on `Sᵐ` vanishing exactly on the image of `σ` and taking both signs. Then the closure of
-the set where `φ` is negative is the set where it is nonpositive. -/
+/-- *The closed negative domain of a function vanishing exactly on a bicollared sphere.* Let
+{lean}`b` be a bicollar of a map {lean}`σ` from the unit sphere $`S^{m-1}` of a real normed space of
+dimension $`m` into the unit sphere $`S^m` of a real normed space of dimension $`m + 1`, and let
+{lean}`φ` be a continuous function on $`S^m` vanishing exactly on the image of {lean}`σ` and taking
+both signs. Then the closure of the set where {lean}`φ` is negative is the set where it is
+nonpositive. -/
 theorem closure_setOf_neg {y z : sphere (0 : F) 1} (hy : 0 < φ y) (hz : φ z < 0) :
     closure {w | φ w < 0} = {w | φ w ≤ 0} := by
   have hzσ : z ∉ range σ := fun h ↦ hz.ne ((hφσ z).2 h)

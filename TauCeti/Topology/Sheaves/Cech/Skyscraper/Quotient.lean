@@ -9,43 +9,46 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import TauCeti.Topology.Sheaves.Cech.LongExactSequence
 public import TauCeti.Topology.Sheaves.Cech.Skyscraper.Basic
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of a short exact sequence ending in a skyscraper
 
-Let `0 ⟶ F₁ ⟶ F₂ ⟶ M_p ⟶ 0` be a short exact sequence of sheaves of modules on a compact normal
-space `X` whose third term is the skyscraper sheaf with value `M` at a point `p`. The global
-sections of `M_p` are `M`, and `M_p` has no positive Čech cohomology
-(`TauCeti.Topology.isZero_cechCohomology_skyscraperPresheaf`), so the long exact sequence of
-cover-colimit Čech cohomology becomes the six-term exact sequence
+Let $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow M_p \longrightarrow 0` be a short
+exact sequence of sheaves of modules on a compact normal space $`X` whose third term is the
+skyscraper sheaf with value $`M` at a point $`p`. The global sections of $`M_p` are $`M`, and $`M_p`
+has no positive Čech cohomology ({name}`TauCeti.Topology.isZero_cechCohomology_skyscraperPresheaf`),
+so the long exact sequence of cover-colimit Čech cohomology becomes the six-term exact sequence
 
-`0 → F₁(X) → F₂(X) → M → H¹(X, F₁) → H¹(X, F₂) → 0`.
+$`0 \to F_1(X) \to F_2(X) \to M \to H^1(X, F_1) \to H^1(X, F_2) \to 0`.
 
-Over a division ring, when `M` is finite-dimensional, `H¹(X, F₁)` and `H¹(X, F₂)` are therefore
-finite-dimensional together, and `h⁰ - h¹` rises by `dim M` from `F₁` to `F₂`. On a Riemann
-surface the point-twist sequences of divisor sheaves and of holomorphic vector bundles have this
-shape, and these are the point-twist steps of the Riemann–Roch theorem.
+Over a division ring, when $`M` is finite-dimensional, $`H^1(X, F_1)` and $`H^1(X, F_2)` are
+therefore finite-dimensional together, and $`h^0 - h^1` rises by $`\dim M` from $`F_1` to $`F_2`. On
+a Riemann surface the point-twist sequences of divisor sheaves and of holomorphic vector bundles
+have this shape, and these are the point-twist steps of the Riemann–Roch theorem.
 
 ## Main definitions
 
-* `CategoryTheory.ShortComplex.ShortExact.skyscraperConnecting`: the connecting map
-  `M → H¹(X, F₁)`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.skyscraperConnecting`: the connecting map
+  $`M \to H^1(X, F_1)`.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.ShortExact.exact_app_top_skyscraper`,
-  `CategoryTheory.ShortComplex.ShortExact.exact_skyscraperConnecting`,
-  `CategoryTheory.ShortComplex.ShortExact.exact_skyscraperConnecting_cechCohomology_map` and
-  `CategoryTheory.ShortComplex.ShortExact.cechCohomology_map_one_surjective`: exactness of the
-  six-term sequence.
-* `CategoryTheory.ShortComplex.ShortExact.finiteDimensional_cechCohomology_one_iff`: `H¹(X, F₂)`
-  is finite-dimensional exactly when `H¹(X, F₁)` is.
-* `CategoryTheory.ShortComplex.ShortExact.finrank_euler_characteristic`:
-  `h⁰(F₂) - h¹(F₂) = h⁰(F₁) - h¹(F₁) + dim M`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.exact_app_top_skyscraper`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.exact_skyscraperConnecting`,
+  {forward}`CategoryTheory.ShortComplex.ShortExact.exact_skyscraperConnecting_cechCohomology_map`
+  and {forward}`CategoryTheory.ShortComplex.ShortExact.cechCohomology_map_one_surjective`: exactness
+  of the six-term sequence.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.finiteDimensional_cechCohomology_one_iff`:
+  $`H^1(X, F_2)` is finite-dimensional exactly when $`H^1(X, F_1)` is.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.finrank_euler_characteristic`:
+  $`h^0(F_2) - h^1(F_2) = h^0(F_1) - h^1(F_1) + \dim M`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §16.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §16.
 -/
 
 public section
@@ -65,7 +68,8 @@ section Ring
 variable {R : Type u} [Ring R] {M : ModuleCat.{u} R} {F₁ F₂ : TopCat.Sheaf (ModuleCat.{u} R) X}
   {f : F₁ ⟶ F₂} {g : F₂ ⟶ skyscraperSheaf p M} {w : f ≫ g = 0}
 
-/-- A global section of `F₂` comes from `F₁` exactly when its image in `M` vanishes. -/
+/-- A global section of {lean}`F₂` comes from {lean}`F₁` exactly when its image in {lean}`M`
+vanishes. -/
 theorem exact_app_top_skyscraper (hS : (ShortComplex.mk f g w).ShortExact) :
     Function.Exact (f.hom.app (Opposite.op ⊤)).hom
       (g.hom.app (Opposite.op ⊤) ≫ (skyscraperSheafGlobalSectionsIso p M).hom).hom := by
@@ -82,15 +86,16 @@ variable [HasSheafify (Opens.grothendieckTopology X) (ModuleCat.{u} R)]
   [CompactSpace X] [NormalSpace X]
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective (ModuleCat.{u} R)]
 
-/-- The connecting map `M → H¹(X, F₁)` of a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ M_p ⟶ 0`.
-It sends an element of `M` to its obstruction to being the image of a global section of `F₂`. -/
+/-- The connecting map $`M \to H^1(X, F_1)` of a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow M_p \longrightarrow 0`. It sends an
+element of {lean}`M` to its obstruction to being the image of a global section of {lean}`F₂`. -/
 def skyscraperConnecting (hS : (ShortComplex.mk f g w).ShortExact) :
     M →ₗ[R] (cechCohomology X (ModuleCat.{u} R) 1).obj F₁.obj :=
   ((skyscraperSheafGlobalSectionsIso p M).inv ≫
     (cechCohomologyZeroIso (skyscraperSheaf p M)).hom ≫ hS.cechCohomologyδ 0).hom
 
-/-- The skyscraper connecting map is the Čech connecting map in degree zero, after identifying `M`
-with the degree-zero Čech cohomology of `M_p`. -/
+/-- The skyscraper connecting map is the Čech connecting map in degree zero, after identifying
+{lean}`M` with the degree-zero Čech cohomology of $`M_p`. -/
 theorem skyscraperConnecting_def (hS : (ShortComplex.mk f g w).ShortExact) :
     hS.skyscraperConnecting = ((skyscraperSheafGlobalSectionsIso p M).inv ≫
       (cechCohomologyZeroIso (skyscraperSheaf p M)).hom ≫ hS.cechCohomologyδ 0).hom :=
@@ -98,8 +103,8 @@ theorem skyscraperConnecting_def (hS : (ShortComplex.mk f g w).ShortExact) :
 
 omit [HasSheafify (Opens.grothendieckTopology X) (ModuleCat.{u} R)] [CompactSpace X]
   [NormalSpace X] [(Opens.grothendieckTopology X).WEqualsLocallyBijective (ModuleCat.{u} R)] in
-/-- The degree-zero identification `H⁰(X, F) ≅ F(X)` is natural along `g`, once the global
-sections of `M_p` are read as `M`. -/
+/-- The degree-zero identification $`H^0(X, F) \cong F(X)` is natural along {name}`g`, once the
+global sections of $`M_p` are read as {lean}`M`. -/
 private theorem cechCohomologyZeroIso_hom_comp_map_skyscraper :
     (cechCohomologyZeroIso F₂).hom ≫ (cechCohomology X (ModuleCat.{u} R) 0).map g.hom =
       (g.hom.app (Opposite.op ⊤) ≫ (skyscraperSheafGlobalSectionsIso p M).hom) ≫
@@ -108,8 +113,8 @@ private theorem cechCohomologyZeroIso_hom_comp_map_skyscraper :
   rw [← cechCohomologyZeroIso_hom_naturality]
   simp [-skyscraperSheafGlobalSectionsIso_hom]
 
-/-- An element of `M` is the image of a global section of `F₂` exactly when its obstruction in
-`H¹(X, F₁)` vanishes. -/
+/-- An element of {lean}`M` is the image of a global section of {lean}`F₂` exactly when its
+obstruction in $`H^1(X, F_1)` vanishes. -/
 theorem exact_skyscraperConnecting (hS : (ShortComplex.mk f g w).ShortExact) :
     Function.Exact (g.hom.app (Opposite.op ⊤) ≫ (skyscraperSheafGlobalSectionsIso p M).hom).hom
       hS.skyscraperConnecting := by
@@ -122,8 +127,8 @@ theorem exact_skyscraperConnecting (hS : (ShortComplex.mk f g w).ShortExact) :
   rw [Iso.toLinearMap_toLinearEquiv, Iso.toLinearMap_toLinearEquiv, ← ModuleCat.hom_comp,
     ← ModuleCat.hom_comp, cechCohomologyZeroIso_hom_comp_map_skyscraper]
 
-/-- The kernel of `H¹(X, F₁) → H¹(X, F₂)` consists exactly of the obstructions of elements of
-`M`. -/
+/-- The kernel of $`H^1(X, F_1) \to H^1(X, F_2)` consists exactly of the obstructions of elements of
+{lean}`M`. -/
 theorem exact_skyscraperConnecting_cechCohomology_map (hS : (ShortComplex.mk f g w).ShortExact) :
     Function.Exact hS.skyscraperConnecting
       ((cechCohomology X (ModuleCat.{u} R) 1).map f.hom).hom := by
@@ -132,7 +137,7 @@ theorem exact_skyscraperConnecting_cechCohomology_map (hS : (ShortComplex.mk f g
   exact (LinearEquiv.precomp_exact_iff_exact (e := ((skyscraperSheafGlobalSectionsIso p M).symm ≪≫
     cechCohomologyZeroIso (skyscraperSheaf p M)).toLinearEquiv)).mpr he
 
-/-- The six-term sequence ends at `H¹(X, F₂)`: the skyscraper has no positive Čech cohomology. -/
+/-- The six-term sequence ends at $`H^1(X, F_2)`: the skyscraper has no positive Čech cohomology. -/
 theorem cechCohomology_map_one_surjective (hS : (ShortComplex.mk f g w).ShortExact) :
     Function.Surjective ((cechCohomology X (ModuleCat.{u} R) 1).map f.hom).hom := by
   have hz := isZero_cechCohomology_skyscraperPresheaf p M 0
@@ -150,16 +155,17 @@ variable {K : Type u} [DivisionRing K] {M : ModuleCat.{u} K}
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective (ModuleCat.{u} K)]
   [FiniteDimensional K M]
 
-/-- When `M` is finite-dimensional, `H¹(X, F₂)` is finite-dimensional exactly when `H¹(X, F₁)`
-is. -/
+/-- When {lean}`M` is finite-dimensional, $`H^1(X, F_2)` is finite-dimensional exactly when
+$`H^1(X, F_1)` is. -/
 theorem finiteDimensional_cechCohomology_one_iff (hS : (ShortComplex.mk f g w).ShortExact) :
     FiniteDimensional K ((cechCohomology X (ModuleCat.{u} K) 1).obj F₂.obj) ↔
       FiniteDimensional K ((cechCohomology X (ModuleCat.{u} K) 1).obj F₁.obj) :=
   ⟨fun _ ↦ (hS.exact_skyscraperConnecting_cechCohomology_map).moduleFinite,
     fun _ ↦ .of_surjective _ hS.cechCohomology_map_one_surjective⟩
 
-/-- **The Euler characteristic step.** If `M`, the global sections of `F₂` and `H¹(X, F₁)` are
-finite-dimensional, then `h⁰(F₂) - h¹(F₂) = h⁰(F₁) - h¹(F₁) + dim M`. -/
+/-- *The Euler characteristic step.* If {lean}`M`, the global sections of {lean}`F₂` and
+$`H^1(X, F_1)` are finite-dimensional, then $`h^0(F_2) - h^1(F_2) = h^0(F_1) - h^1(F_1) + \dim M`.
+-/
 theorem finrank_euler_characteristic (hS : (ShortComplex.mk f g w).ShortExact)
     [FiniteDimensional K (F₂.obj.obj (Opposite.op ⊤))]
     [FiniteDimensional K ((cechCohomology X (ModuleCat.{u} K) 1).obj F₁.obj)] :

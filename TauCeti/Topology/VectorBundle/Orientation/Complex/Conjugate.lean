@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Topology.VectorBundle.Conjugate
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler class of the conjugate bundle
 
-Let `E → B` be a complex vector bundle of complex rank `r + 1`. A fibrewise conjugate-linear
-isomorphism, continuous on total spaces, multiplies the Euler class `e(E_ℝ)` by `(-1) ^ (r + 1)`
-(`TauCeti.complexEulerClass_eq_neg_one_pow_smul_of_conjugateFiberwise`).
+Let $`E \to B` be a complex vector bundle of complex rank $`r + 1`. A fibrewise conjugate-linear
+isomorphism, continuous on total spaces, multiplies the Euler class $`e(E_{\mathbb{R}})` by
+$`(-1)^{r + 1}` ({name}`TauCeti.complexEulerClass_eq_neg_one_pow_smul_of_conjugateFiberwise`).
 
-For the conjugate bundle `TauCeti.ConjugateBundle E` the identity of total spaces is such an
-isomorphism, so `e(conj E) = (-1) ^ (r + 1) e(E)` (`TauCeti.complexEulerClass_conjugateBundle`),
-and `e(conj L) = -e(L)` for a line bundle
-(`TauCeti.complexEulerClass_conjugateBundle_eq_neg_of_finrank_eq_one`).
+For the conjugate bundle {forward_lean}`TauCeti.ConjugateBundle E` the identity of total spaces is
+such an isomorphism, so $`e(\operatorname{conj}(E)) = (-1)^{r + 1} e(E)`
+({forward}`TauCeti.complexEulerClass_conjugateBundle`), and $`e(\operatorname{conj}(L)) = -e(L)` for
+a line bundle ({forward}`TauCeti.complexEulerClass_conjugateBundle_eq_neg_of_finrank_eq_one`).
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14, Lemma 14.9 (the conjugate bundle).
 -/
 
@@ -48,8 +51,8 @@ variable {F : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace �
   [∀ b, Module ℝ (E b)] [∀ b, Module ℂ (E b)] [∀ b, IsScalarTower ℝ ℂ (E b)]
   [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℂ F E]
 
-/-- **The Euler class of the conjugate bundle.** For a complex vector bundle `E` of complex rank
-`r + 1`, `e(conj E) = (-1) ^ (r + 1) e(E)`. -/
+/-- *The Euler class of the conjugate bundle.* For a complex vector bundle {lean}`E` of complex rank
+$`r + 1`, $`e(\operatorname{conj}(E)) = (-1)^{r + 1} e(E)`. -/
 @[simp]
 theorem complexEulerClass_conjugateBundle (hF : finrank ℂ (Conjugate F) = r + 1) :
     complexEulerClass (Conjugate F) (ConjugateBundle E) hF =
@@ -59,8 +62,8 @@ theorem complexEulerClass_conjugateBundle (hF : finrank ℂ (Conjugate F) = r + 
     ((ConjugateBundle.toConjHomeomorph F E).symm.continuous.congr fun v ↦ by
       rw [ConjugateBundle.toConjHomeomorph_symm_apply, Conjugate.coe_toConjL_symm])
 
-/-- **The Euler class of the conjugate of a complex line bundle is the negative**:
-`e(conj L) = -e(L)`. -/
+/-- *The Euler class of the conjugate of a complex line bundle is the negative*:
+$`e(\operatorname{conj}(L)) = -e(L)`. -/
 theorem complexEulerClass_conjugateBundle_eq_neg_of_finrank_eq_one
     (hF : finrank ℂ (Conjugate F) = 0 + 1) :
     complexEulerClass (Conjugate F) (ConjugateBundle E) hF =

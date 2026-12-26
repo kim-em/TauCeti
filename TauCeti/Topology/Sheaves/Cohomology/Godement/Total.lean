@@ -10,22 +10,24 @@ public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 public import TauCeti.CategoryTheory.Sites.Homology
 public import TauCeti.Topology.Sheaves.Flasque.Resolution
 public import TauCeti.Topology.Sheaves.Godement.Total
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived global sections via Godement totals
 
-For a bounded-below complex of module sheaves, the totalized Godement resolution computes
-derived global sections. The comparison `TauCeti.Topology.rightDerivedΓPlusIsoGodementTotalAt`
-uses the augmentation and the derived sections unit on the flasque total and is natural for
-maps of complexes whose terms vanish below a common chosen bound `b`. Boundedness of
-cohomology alone does not suffice: without this condition the total resolves the stupid
-truncation at `b`. The unit is invertible by
-`CategoryTheory.Sheaf.isIso_rightDerivedFunctorPlusUnit_app_Γ_of_isFlasque`.
+For a bounded-below complex of module sheaves, the totalized Godement resolution computes derived
+global sections. The comparison {forward}`TauCeti.Topology.rightDerivedΓPlusIsoGodementTotalAt` uses
+the augmentation and the derived sections unit on the flasque total and is natural for maps of
+complexes whose terms vanish below a common chosen bound $`b`. Boundedness of cohomology alone does
+not suffice: without this condition the total resolves the stupid truncation at $`b`. The unit is
+invertible by {name}`CategoryTheory.Sheaf.isIso_rightDerivedFunctorPlusUnit_app_Γ_of_isFlasque`.
 
-The cohomology of the global sections `Γ(M)` of a bounded-below complex of module sheaves is read
-off in the bounded-below derived category of modules
-(`CochainComplex.Plus.sectionsHomologyIsoDerivedHomology`), naturally in `M`. Through it the
-cohomology of the global sections of the Godement total computes the cohomology of `RΓ⁺`.
+The cohomology of the global sections $`\Gamma(M)` of a bounded-below complex of module sheaves is
+read off in the bounded-below derived category of modules
+({forward}`CochainComplex.Plus.sectionsHomologyIsoDerivedHomology`), naturally in $`M`. Through it
+the cohomology of the global sections of the Godement total computes the cohomology of $`R\Gamma^+`.
 -/
 
 public section
@@ -49,9 +51,9 @@ section SectionsHomology
 variable [HasDerivedCategory (ModuleCat.{u} R)]
 
 variable (X R) in
-/-- The cohomology of the global sections of bounded-below complexes of sheaves of modules, read
-off from the derived category: the cohomology of the section complex over `⊤` is the cohomology
-of the image of the complex of global sections in the bounded-below derived category. -/
+/-- The cohomology of the global sections of bounded-below complexes of sheaves of modules, read off
+from the derived category: the cohomology of the section complex over {lean}`(⊤ : Opens X)` is the
+cohomology of the image of the complex of global sections in the bounded-below derived category. -/
 def sectionsHomologyNatIsoDerivedHomology (n : ℤ) :
     CochainComplex.Plus.ι _ ⋙
         ((sheafSections (Opens.grothendieckTopology X) (ModuleCat.{u} R)).obj
@@ -71,9 +73,9 @@ def sectionsHomologyNatIsoDerivedHomology (n : ℤ) :
         Functor.isoWhiskerLeft (CochainComplex.Plus.ι _)
           (DerivedCategory.homologyFunctorFactors _ n)).symm
 
-/-- The cohomology of the global sections of a bounded-below complex `M` of sheaves of modules is
-the cohomology of the image in the bounded-below derived category of the complex `Γ(M)` of global
-sections. -/
+/-- The cohomology of the global sections of a bounded-below complex {lean}`M` of sheaves of modules
+is the cohomology of the image in the bounded-below derived category of the complex $`\Gamma(M)` of
+global sections. -/
 def _root_.CochainComplex.Plus.sectionsHomologyIsoDerivedHomology
     (M : CochainComplex.Plus (X.Sheaf (ModuleCat.{u} R))) (n : ℤ) :
     (M.obj.sheafPresheaf.obj (op ⊤)).homology n ≅
@@ -118,8 +120,8 @@ private lemma isIso_rightDerivedFunctorPlusUnit_godementTotalAt :
 variable [K.obj.IsStrictlyGE b]
 
 /-- The global sections of the bounded-below Godement total compute the native derived global
-sections of a complex of module sheaves whose terms vanish below the chosen bound `b`.
-Without this termwise bound, the total resolves the stupid truncation at `b` instead.
+sections of a complex of module sheaves whose terms vanish below the chosen bound {lean}`b`.
+Without this termwise bound, the total resolves the stupid truncation at {lean}`b` instead.
 The isomorphism is induced by the augmentation and
 the derived sections unit on the flasque total. -/
 def rightDerivedΓPlusIsoGodementTotalAt :

@@ -15,6 +15,8 @@ public import Mathlib.Topology.Sheaves.Abelian
 public import Mathlib.Topology.Sheaves.Functors
 public import TauCeti.Topology.Sheaves.Stalks
 
+set_option doc.verso true
+
 /-!
 # Exact pushforward along a closed embedding
 
@@ -25,7 +27,7 @@ subspace, for example when embedding a projective scheme in projective space.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Lemma 2.10.
+* R. Hartshorne, _Algebraic Geometry_, III, Lemma 2.10.
 -/
 
 public section

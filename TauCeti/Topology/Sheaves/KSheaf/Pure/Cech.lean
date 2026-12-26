@@ -23,68 +23,74 @@ import TauCeti.Topology.Sheaves.KSheaf.Total
 import TauCeti.Algebra.Homology.TotalComplex.AcyclicAssembly
 import TauCeti.Algebra.Homology.TotalComplex.Basic
 import TauCeti.Algebra.Homology.TotalComplex.MappingCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology of a pure homotopy K-sheaf is Čech cohomology
 
-Let `F` be a pure homotopy K-sheaf of complexes of modules on a compact Hausdorff space `X`
-(`TopCat.KPresheaf.IsPure`, Pardon, Definition A.5.1): its stalks have cohomology only in degree
-`0`, and its cohomology is locally bounded below. By Pardon's Lemma A.5.3 its cohomology in degree
-`0`, `K ↦ H^0(F(K))`, is a K-sheaf (`TopCat.KPresheaf.IsPure.isKSheaf_homology_zero`). This file
-proves Pardon's Proposition A.5.4 for a single pure homotopy K-sheaf: the cohomology of its global
-sections is the compact-cover Čech cohomology of that K-sheaf,
-`H^n(F(X)) ≅ H^n_Čech(X; H^0 F)` for every natural number `n`
-(`TopCat.KPresheaf.IsPure.homologyIsoCompactCoverCechCohomology`); in negative degrees
-`H^n(F(X))` vanishes by Lemma A.5.3 (`TopCat.KPresheaf.IsPure.exactAt_of_neg`).
+Let $`F` be a pure homotopy K-sheaf of complexes of modules on a compact Hausdorff space $`X`
+({name}`TopCat.KPresheaf.IsPure`, Pardon, Definition A.5.1): its stalks have cohomology only in
+degree $`0`, and its cohomology is locally bounded below. By Pardon's Lemma A.5.3 its cohomology in
+degree $`0`, $`K \mapsto H^0(F(K))`, is a K-sheaf
+({name}`TopCat.KPresheaf.IsPure.isKSheaf_homology_zero`). This file proves Pardon's Proposition
+A.5.4 for a single pure homotopy K-sheaf: the cohomology of its global sections is the compact-cover
+Čech cohomology of that K-sheaf, $`H^n(F(X)) \cong H^n_{\text{Čech}}(X; H^0 F)` for every natural
+number $`n` ({forward}`TopCat.KPresheaf.IsPure.homologyIsoCompactCoverCechCohomology`); in negative
+degrees $`H^n(F(X))` vanishes by Lemma A.5.3 ({name}`TopCat.KPresheaf.IsPure.exactAt_of_neg`).
 
 Pardon shows that the virtual cochain complexes of a locally orientable implicit atlas are pure
 (Proposition 4.3.3); for them this is the step that identifies their cohomology with Čech
 cohomology of the virtual orientation sheaf (Theorem 4.3.4).
 
 The file also proves the second half of Proposition A.5.4, for finite sequences. Let
-`F_a ⟶ F_(a+1) ⟶ ⋯ ⟶ F_b` be pure homotopy K-sheaves whose adjacent maps compose to zero, that
-is a K-presheaf of double complexes with columns `F_p` vanishing outside `[a, b]`. The cohomology
-of the total complex of the global sections is the compact-cover Čech hypercohomology of the
-complex of K-sheaves `H^0(F_a) ⟶ ⋯ ⟶ H^0(F_b)`, with `H^0(F_p)` in degree `p`
-(`TopCat.KPresheaf.homologyTotalComplexIsoCompactCoverCechHypercohomology`). Two-term totals,
-such as the cone `[C_(n-1-•)(N, N∖Z) ⟶ C_(n-•)(M, M∖Z)]` in Pardon's Lemma A.6.4, are of this
-form.
+$`F_a \longrightarrow F_{a+1} \longrightarrow \cdots \longrightarrow F_b` be pure homotopy K-sheaves
+whose adjacent maps compose to zero, that is a K-presheaf of double complexes with columns $`F_p`
+vanishing outside $`[a, b]`. The cohomology of the total complex of the global sections is the
+compact-cover Čech hypercohomology of the complex of K-sheaves
+$`H^0(F_a) \longrightarrow \cdots \longrightarrow H^0(F_b)`, with $`H^0(F_p)` in degree $`p`
+({forward}`TopCat.KPresheaf.homologyTotalComplexIsoCompactCoverCechHypercohomology`). Two-term
+totals, such as the cone
+$`[C_{n-1-\cdot}(N, N\setminus Z) \longrightarrow C_{n-\cdot}(M, M\setminus Z)]` in Pardon's Lemma
+A.6.4, are of this form.
 
-The proof compares `F` with two canonical truncations.
+The proof compares $`F` with two canonical truncations.
 
-* The values of `F` have no cohomology in negative degrees (Lemma A.5.3), so the projection
-  `F ⟶ τ^{≥0} F` onto the canonical truncation is a quasi-isomorphism on every compact set. Its
-  kernel is therefore acyclic, so `τ^{≥0} F` is again a homotopy K-sheaf (homotopy K-sheaves are
-  closed under quotients by homotopy K-sheaves), so its global sections compute its compact-cover
-  Čech hypercohomology (Pardon, Proposition A.4.14;
-  `TopCat.KPresheaf.isIso_compactCoverCechHypercohomologyAugmentation`).
-* The canonical truncation `τ^{≤0} τ^{≥0} F` is concentrated in degree `0`, where it is
-  `H^0 F`. Its inclusion into `τ^{≥0} F` is a quasi-isomorphism on every stalk, because the stalks
-  of `F` have cohomology only in degree `0`, so it induces isomorphisms on compact-cover Čech
-  hypercohomology (Pardon, Proposition A.4.18;
-  `TopCat.KPresheaf.isIso_compactCoverCechHypercohomology_map_of_forall_quasiIso_app_singleton`).
-  The Čech hypercohomology of a complex concentrated in degree `0` is the Čech cohomology of its
-  degree `0` term (`TauCeti.CategoryTheory.cechHypercohomologyIsoOfIsZero`).
+* The values of $`F` have no cohomology in negative degrees (Lemma A.5.3), so the projection
+  $`F \longrightarrow \tau^{\ge0} F` onto the canonical truncation is a quasi-isomorphism on every
+  compact set. Its kernel is therefore acyclic, so $`\tau^{\ge0} F` is again a homotopy K-sheaf
+  (homotopy K-sheaves are closed under quotients by homotopy K-sheaves), so its global sections
+  compute its compact-cover Čech hypercohomology (Pardon, Proposition A.4.14;
+  {name}`TopCat.KPresheaf.isIso_compactCoverCechHypercohomologyAugmentation`).
+* The canonical truncation $`\tau^{\le0} \tau^{\ge0} F` is concentrated in degree $`0`, where it is
+  $`H^0 F`. Its inclusion into $`\tau^{\ge0} F` is a quasi-isomorphism on every stalk, because the
+  stalks of $`F` have cohomology only in degree $`0`, so it induces isomorphisms on compact-cover
+  Čech hypercohomology (Pardon, Proposition A.4.18;
+  {name}`TopCat.KPresheaf.isIso_compactCoverCechHypercohomology_map_of_forall_quasiIso_app_singleton`).
+  The Čech hypercohomology of a complex concentrated in degree $`0` is the Čech cohomology of its
+  degree $`0` term ({name}`TauCeti.CategoryTheory.cechHypercohomologyIsoOfIsZero`).
 
 For a finite sequence the same truncations are applied to every column. The total complex of the
-columns `τ^{≥0} F_p` is a homotopy K-sheaf by Pardon's Lemma A.2.11
-(`TopCat.KPresheaf.isHomotopyKSheaf_totalComplex`), the total complex of the columns
-`τ^{≤0} τ^{≥0} F_p` satisfies the colimit axiom by the same lemma for that axiom alone
-(`TopCat.KPresheaf.colimitAxiomProperty_totalComplex`), and columnwise
-quasi-isomorphisms of double complexes with finitely many columns induce quasi-isomorphisms of
-total complexes (`HomologicalComplex₂.quasiIso_total_map_of_finite_antidiagonals`). The double
-complex of the `τ^{≤0} τ^{≥0} F_p` is concentrated in the row `0`, so its total complex is that
-row, the complex of the `H^0(F_p)`.
+columns $`\tau^{\ge0} F_p` is a homotopy K-sheaf by Pardon's Lemma A.2.11
+({name}`TopCat.KPresheaf.isHomotopyKSheaf_totalComplex`), the total complex of the columns
+$`\tau^{\le0} \tau^{\ge0} F_p` satisfies the colimit axiom by the same lemma for that axiom alone
+({name}`TopCat.KPresheaf.colimitAxiomProperty_totalComplex`), and columnwise quasi-isomorphisms of
+double complexes with finitely many columns induce quasi-isomorphisms of total complexes
+({name}`HomologicalComplex₂.quasiIso_total_map_of_finite_antidiagonals`). The double complex of the
+$`\tau^{\le0} \tau^{\ge0} F_p` is concentrated in the row $`0`, so its total complex is that row,
+the complex of the $`H^0(F_p)`.
 
 ## Main definitions
 
-* `TopCat.KPresheaf.IsPure.homologyIsoCompactCoverCechCohomology`: for a pure homotopy K-sheaf `F`
-  on a compact Hausdorff space and `n : ℕ`, the isomorphism `H^n(F(X)) ≅ H^n_Čech(X; H^0 F)`
-  with the compact-cover Čech cohomology of the K-sheaf `K ↦ H^0(F(K))`.
-* `TopCat.KPresheaf.homologyTotalComplexIsoCompactCoverCechHypercohomology`: for a finite sequence
-  of pure homotopy K-sheaves `F_p` and `n : ℤ`, the isomorphism from the cohomology of the total
-  complex of the global sections to the compact-cover Čech hypercohomology of the complex of the
-  `H^0(F_p)`.
+* {forward}`TopCat.KPresheaf.IsPure.homologyIsoCompactCoverCechCohomology`: for a pure homotopy
+  K-sheaf $`F` on a compact Hausdorff space and $`n : \mathbb{N}`, the isomorphism
+  $`H^n(F(X)) \cong H^n_{\text{Čech}}(X; H^0 F)` with the compact-cover Čech cohomology of the
+  K-sheaf $`K \mapsto H^0(F(K))`.
+* {forward}`TopCat.KPresheaf.homologyTotalComplexIsoCompactCoverCechHypercohomology`: for a finite
+  sequence of pure homotopy K-sheaves $`F_p` and $`n : \mathbb{Z}`, the isomorphism from the
+  cohomology of the total complex of the global sections to the compact-cover Čech hypercohomology
+  of the complex of the $`H^0(F_p)`.
 
 ## References
 
@@ -108,32 +114,33 @@ variable {X : TopCat.{u}} {R : Type u} [Ring R]
   {F : KPresheaf (CochainComplex (ModuleCat.{u} R) ℤ) X}
 
 variable (F) in
-/-- The canonical truncation `τ^{≥0}` of the values of `F`. -/
+/-- The canonical truncation $`\tau^{\ge0}` of the values of {lean}`F`. -/
 private abbrev truncGEZero : KPresheaf (CochainComplex (ModuleCat.{u} R) ℤ) X :=
   F ⋙ (ComplexShape.embeddingUpIntGE 0).truncGEFunctor _
 
 variable (F) in
-/-- The projection of `F` onto `τ^{≥0} F`. -/
+/-- The projection of {lean}`F` onto $`\tau^{\ge0} F`. -/
 private abbrev πTruncGEZero : F ⟶ truncGEZero F :=
   Functor.whiskerLeft F ((ComplexShape.embeddingUpIntGE 0).πTruncGENatTrans _)
 
 variable (F) in
-/-- The canonical truncation `τ^{≤0} τ^{≥0}` of the values of `F`, concentrated in degree `0`. -/
+/-- The canonical truncation $`\tau^{\le0} \tau^{\ge0}` of the values of {lean}`F`, concentrated in
+degree $`0`. -/
 private abbrev truncLEZero : KPresheaf (CochainComplex (ModuleCat.{u} R) ℤ) X :=
   truncGEZero F ⋙ (ComplexShape.embeddingUpIntLE 0).truncLEFunctor _
 
 variable (F) in
-/-- The inclusion of `τ^{≤0} τ^{≥0} F` into `τ^{≥0} F`. -/
+/-- The inclusion of $`\tau^{\le0} \tau^{\ge0} F` into $`\tau^{\ge0} F`. -/
 private abbrev ιTruncLEZero : truncLEZero F ⟶ truncGEZero F :=
   Functor.whiskerLeft (truncGEZero F) ((ComplexShape.embeddingUpIntLE 0).ιTruncLENatTrans _)
 
-/-- The components of `πTruncGEZero F` are the projections onto the truncations. -/
+/-- The components of {lean}`πTruncGEZero F` are the projections onto the truncations. -/
 private lemma πTruncGEZero_app (K : (Compacts X)ᵒᵖ) :
     (πTruncGEZero F).app K =
       HomologicalComplex.πTruncGE (F.obj K) (ComplexShape.embeddingUpIntGE 0) :=
   rfl
 
-/-- The components of `ιTruncLEZero F` are the inclusions of the truncations. -/
+/-- The components of {lean}`ιTruncLEZero F` are the inclusions of the truncations. -/
 private lemma ιTruncLEZero_app (K : (Compacts X)ᵒᵖ) :
     (ιTruncLEZero F).app K =
       HomologicalComplex.ιTruncLE ((truncGEZero F).obj K) (ComplexShape.embeddingUpIntLE 0) :=
@@ -142,31 +149,31 @@ private lemma ιTruncLEZero_app (K : (Compacts X)ᵒᵖ) :
 -- The values of `truncGEZero F` are, by definition of the truncation functor, the truncations
 -- of the values of `F`, for which Mathlib provides this instance.
 
-/-- The values of `τ^{≥0} F` are strictly concentrated in nonnegative degrees. -/
+/-- The values of $`\tau^{\ge0} F` are strictly concentrated in nonnegative degrees. -/
 private instance (K : (Compacts X)ᵒᵖ) : ((truncGEZero F).obj K).IsStrictlyGE 0 :=
   inferInstanceAs (((F.obj K).truncGE 0).IsStrictlyGE 0)
 
-/-- The terms of `τ^{≥0} F` vanish in negative degrees. -/
+/-- The terms of $`\tau^{\ge0} F` vanish in negative degrees. -/
 private lemma isZero_truncGEZero_X (K : (Compacts X)ᵒᵖ) {q : ℤ} (hq : q < 0) :
     IsZero (((truncGEZero F).obj K).X q) :=
   CochainComplex.isZero_of_isStrictlyGE _ 0 q hq
 
-/-- The terms of `τ^{≤0} τ^{≥0} F` vanish outside degree `0`. -/
+/-- The terms of $`\tau^{\le0} \tau^{\ge0} F` vanish outside degree $`0`. -/
 private lemma isZero_truncLEZero_X (K : (Compacts X)ᵒᵖ) {q : ℤ} (hq : q ≠ 0) :
     IsZero (((truncLEZero F).obj K).X q) :=
   ((truncGEZero F).obj K).isZero_truncLE_X_of_ne 0 q hq
 
 variable [CompactSpace X] [T2Space X]
 
-/-- Since `F` has no cohomology in negative degrees, the projection onto `τ^{≥0} F` is a
+/-- Since {lean}`F` has no cohomology in negative degrees, the projection onto $`\tau^{\ge0} F` is a
 quasi-isomorphism on every compact set. -/
 private lemma quasiIso_πTruncGEZero_app (hF : F.IsPure) (K : (Compacts X)ᵒᵖ) :
     QuasiIso ((πTruncGEZero F).app K) := by
   rw [πTruncGEZero_app, quasiIso_πTruncGE_iff_isSupported]
   exact ((F.obj K).isGE_iff 0).2 fun _ hi ↦ hF.exactAt_of_neg K.unop hi
 
-/-- `τ^{≥0} F` is a homotopy K-sheaf: it is the quotient of `F` by the kernel of the projection,
-which is acyclic on every compact set. -/
+/-- $`\tau^{\ge0} F` is a homotopy K-sheaf: it is the quotient of {lean}`F` by the kernel of the
+projection, which is acyclic on every compact set. -/
 private lemma isHomotopyKSheaf_truncGEZero (hF : F.IsPure) :
     (truncGEZero F).IsHomotopyKSheaf := by
   have (K : (Compacts X)ᵒᵖ) : Epi ((πTruncGEZero F).app K) := by
@@ -179,8 +186,9 @@ private lemma isHomotopyKSheaf_truncGEZero (hF : F.IsPure) :
   have := quasiIso_πTruncGEZero_app hF (op K)
   exact (hS.map_of_exact ((evaluation _ _).obj (op K))).acyclic_X₁ this
 
-/-- The inclusion of `τ^{≤0} τ^{≥0} F` into `τ^{≥0} F` is a quasi-isomorphism at a compact set
-where the cohomology of `F` vanishes in positive degrees, in particular on every stalk. -/
+/-- The inclusion of $`\tau^{\le0} \tau^{\ge0} F` into $`\tau^{\ge0} F` is a quasi-isomorphism at a
+compact set where the cohomology of {lean}`F` vanishes in positive degrees, in particular on every
+stalk. -/
 private lemma quasiIso_ιTruncLEZero_app (hF : F.IsPure) (K : (Compacts X)ᵒᵖ)
     (hK : ∀ i : ℤ, 0 < i → (F.obj K).ExactAt i) : QuasiIso ((ιTruncLEZero F).app K) := by
   have := quasiIso_πTruncGEZero_app hF K
@@ -188,7 +196,7 @@ private lemma quasiIso_ιTruncLEZero_app (hF : F.IsPure) (K : (Compacts X)ᵒᵖ
   exact (((truncGEZero F).obj K).isLE_iff 0).2 fun i hi ↦
     (exactAt_iff_of_quasiIsoAt ((πTruncGEZero F).app K) i).1 (hK i hi)
 
-/-- The cohomology of `τ^{≤0} τ^{≥0} F` in degree `0` is that of `τ^{≥0} F`. -/
+/-- The cohomology of $`\tau^{\le0} \tau^{\ge0} F` in degree $`0` is that of $`\tau^{\ge0} F`. -/
 private def homologyTruncLEZeroIso :
     truncLEZero F ⋙ homologyFunctor _ _ 0 ≅ truncGEZero F ⋙ homologyFunctor _ _ 0 :=
   have := ((ιTruncLEZero F).isIso_whiskerRight_homologyFunctor_iff 0).2 fun K ↦ by
@@ -196,8 +204,8 @@ private def homologyTruncLEZeroIso :
     exact HomologicalComplex.quasiIsoAt_ιTruncLE _ _ (j := 0) (j' := 0) (by simp)
   asIso (Functor.whiskerRight (ιTruncLEZero F) _)
 
-/-- The colimit axiom for `τ^{≤0} τ^{≥0} F`: its cohomology vanishes outside degree `0`, and in
-degree `0` it is the cohomology of `τ^{≥0} F`, a homotopy K-sheaf. -/
+/-- The colimit axiom for $`\tau^{\le0} \tau^{\ge0} F`: its cohomology vanishes outside degree $`0`,
+and in degree $`0` it is the cohomology of $`\tau^{\ge0} F`, a homotopy K-sheaf. -/
 private lemma exists_isColimit_quasiIso_desc_truncLEZero (hF : F.IsPure) (K : Compacts X) :
     ∃ (c : Cocone ((Set.subtypeVal_monotone K.compactNhds).functor.op ⋙ truncLEZero F))
       (hc : IsColimit c),
@@ -215,9 +223,10 @@ private lemma exists_isColimit_quasiIso_desc_truncLEZero (hF : F.IsPure) (K : Co
              fac s L := (hz _).eq_of_src _ _
              uniq s m _ := (hz K).eq_of_src _ _ }⟩
 
-/-- **Pardon, Proposition A.5.4.** For a pure homotopy K-sheaf `F` of complexes of modules on a
-compact Hausdorff space `X` and a natural number `n`, the cohomology of the global sections `F(X)`
-in degree `n` is the degree `n` compact-cover Čech cohomology of the K-sheaf `K ↦ H^0(F(K))`. -/
+/-- *Pardon, Proposition A.5.4.* For a pure homotopy K-sheaf {lean}`F` of complexes of modules on a
+compact Hausdorff space {name}`X` and a natural number {lean}`n`, the cohomology of the global
+sections $`F(X)` in degree {lean}`n` is the degree {lean}`n` compact-cover Čech cohomology of the
+K-sheaf $`K \mapsto H^0(F(K))`. -/
 def homologyIsoCompactCoverCechCohomology (hF : F.IsPure) (n : ℕ) :
     (F.obj (op ⊤)).homology n ≅
       (compactCoverCechCohomology X (ModuleCat.{u} R) n).obj (F ⋙ homologyFunctor _ _ 0) :=
@@ -251,14 +260,15 @@ open ComplexShape HomologicalComplex₂ IsPure
 variable {X : TopCat.{u}} {R : Type u} [Ring R]
 
 variable (R) in
-/-- The canonical truncation `τ^{≥0}` applied to every column of a double complex. -/
+/-- The canonical truncation $`\tau^{\ge0}` applied to every column of a double complex. -/
 private abbrev truncGEZeroColumns :
     HomologicalComplex₂ (ModuleCat.{u} R) (up ℤ) (up ℤ) ⥤
       HomologicalComplex₂ (ModuleCat.{u} R) (up ℤ) (up ℤ) :=
   ((embeddingUpIntGE 0).truncGEFunctor (ModuleCat.{u} R)).mapHomologicalComplex (up ℤ)
 
 variable (R) in
-/-- The canonical truncation `τ^{≤0} τ^{≥0}` applied to every column of a double complex. -/
+/-- The canonical truncation $`\tau^{\le0} \tau^{\ge0}` applied to every column of a double complex.
+-/
 private abbrev truncLEZeroColumns :
     HomologicalComplex₂ (ModuleCat.{u} R) (up ℤ) (up ℤ) ⥤
       HomologicalComplex₂ (ModuleCat.{u} R) (up ℤ) (up ℤ) :=
@@ -269,21 +279,21 @@ variable (F : KPresheaf (HomologicalComplex₂ (ModuleCat.{u} R) (up ℤ) (up �
   (hF : ∀ K p, p < a ∨ b < p → IsZero ((F.obj K).X p))
 
 include hF in
-/-- The columns of `τ^{≥0} F` vanish outside `[a, b]`. -/
+/-- The columns of $`\tau^{\ge0} F` vanish outside $`[a, b]`. -/
 private lemma isZero_truncGEZeroColumns_X (K : (Compacts X)ᵒᵖ) (p : ℤ) (hp : p < a ∨ b < p) :
     IsZero (((F ⋙ truncGEZeroColumns R).obj K).X p) :=
   ((embeddingUpIntGE 0).truncGEFunctor _).map_isZero (hF K p hp)
 
 include hF in
-/-- The columns of `τ^{≤0} τ^{≥0} F` vanish outside `[a, b]`. -/
+/-- The columns of $`\tau^{\le0} \tau^{\ge0} F` vanish outside $`[a, b]`. -/
 private lemma isZero_truncLEZeroColumns_X (K : (Compacts X)ᵒᵖ) (p : ℤ) (hp : p < a ∨ b < p) :
     IsZero (((F ⋙ truncLEZeroColumns R).obj K).X p) :=
   ((embeddingUpIntGE 0).truncGEFunctor _ ⋙ (embeddingUpIntLE 0).truncLEFunctor _).map_isZero
     (hF K p hp)
 
-/-- The total complex of `τ^{≤0} τ^{≥0} F`, whose columns are concentrated in degree `0`, is the
-complex of K-presheaves `p ↦ H^0(F_p)`: it is the row `0` of the double complex, whose terms are
-the `H^0(F_p)`. -/
+/-- The total complex of $`\tau^{\le0} \tau^{\ge0} F`, whose columns are concentrated in degree
+$`0`, is the complex of K-presheaves $`p \mapsto H^0(F_p)`: it is the row $`0` of the double
+complex, whose terms are the $`H^0(F_p)`. -/
 private def totalComplexTruncLEZeroColumnsIso
     [∀ K, ((F ⋙ truncLEZeroColumns R).obj K).HasTotal (up ℤ)] :
     (F ⋙ truncLEZeroColumns R).totalComplex (up ℤ) ≅
@@ -312,13 +322,13 @@ private def totalComplexTruncLEZeroColumnsIso
   Functor.isoWhiskerLeft F
     (NatIso.mapHomologicalComplex (CochainComplex.truncGETruncLEXIsoHomologyNatIso _ 0) (up ℤ))
 
-/-- The column `p` of a restriction map of `τ^{≤0} τ^{≥0} F` is the restriction map of
-`τ^{≤0} τ^{≥0} F_p`. -/
+/-- The column {lean}`p` of a restriction map of $`\tau^{\le0} \tau^{\ge0} F` is the restriction map
+of $`\tau^{\le0} \tau^{\ge0} F_p`. -/
 private lemma truncLEZeroColumns_map_f {K L : (Compacts X)ᵒᵖ} (f : K ⟶ L) (p : ℤ) :
     ((F ⋙ truncLEZeroColumns R).map f).f p = (truncLEZero (F ⋙ eval _ _ p)).map f := by
   simp
 
-/-- The column `p` of `τ^{≤0} τ^{≥0} F` is `τ^{≤0} τ^{≥0} F_p`. -/
+/-- The column {lean}`p` of $`\tau^{\le0} \tau^{\ge0} F` is $`\tau^{\le0} \tau^{\ge0} F_p`. -/
 private def truncLEZeroColumnsEvalIso (p : ℤ) :
     truncLEZero (F ⋙ eval _ _ p) ≅ (F ⋙ truncLEZeroColumns R) ⋙ eval _ _ p :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) fun f ↦ by
@@ -326,7 +336,7 @@ private def truncLEZeroColumnsEvalIso (p : ℤ) :
     rw [Functor.comp_map (F ⋙ truncLEZeroColumns R), eval_map, truncLEZeroColumns_map_f]
 
 include hF in
-/-- The total complex of `τ^{≥0} F` vanishes in degrees below `a`. -/
+/-- The total complex of $`\tau^{\ge0} F` vanishes in degrees below {lean}`a`. -/
 private lemma isZero_totalComplex_truncGEZeroColumns_X
     [∀ K, ((F ⋙ truncGEZeroColumns R).obj K).HasTotal (up ℤ)] (K : (Compacts X)ᵒᵖ) (q : ℤ)
     (hq : q < a) : IsZero ((((F ⋙ truncGEZeroColumns R).totalComplex (up ℤ)).obj K).X q) :=
@@ -335,7 +345,7 @@ private lemma isZero_totalComplex_truncGEZeroColumns_X
     (fun p _ hr ↦ isZero_truncGEZero_X (F := F ⋙ eval _ _ p) K hr) q (by omega)
 
 include hF in
-/-- The total complex of `τ^{≤0} τ^{≥0} F` vanishes in degrees below `a`. -/
+/-- The total complex of $`\tau^{\le0} \tau^{\ge0} F` vanishes in degrees below {lean}`a`. -/
 private lemma isZero_totalComplex_truncLEZeroColumns_X
     [∀ K, ((F ⋙ truncLEZeroColumns R).obj K).HasTotal (up ℤ)] (K : (Compacts X)ᵒᵖ) (q : ℤ)
     (hq : q < a) : IsZero ((((F ⋙ truncLEZeroColumns R).totalComplex (up ℤ)).obj K).X q) :=
@@ -343,14 +353,14 @@ private lemma isZero_totalComplex_truncLEZeroColumns_X
   isZero_total_X_of_lt _ a 0 (fun p hp ↦ isZero_truncLEZeroColumns_X F a b hF K p (Or.inl hp))
     (fun p _ hr ↦ isZero_truncLEZero_X (F := F ⋙ eval _ _ p) K hr.ne) q (by omega)
 
-/-- The inclusion of `τ^{≤0} τ^{≥0} F` into `τ^{≥0} F`, column by column. -/
+/-- The inclusion of $`\tau^{\le0} \tau^{\ge0} F` into $`\tau^{\ge0} F`, column by column. -/
 private abbrev ιTruncLEZeroColumnsApp : F ⋙ truncLEZeroColumns R ⟶ F ⋙ truncGEZeroColumns R :=
   Functor.whiskerLeft F (NatTrans.mapHomologicalComplex
     (Functor.whiskerLeft ((embeddingUpIntGE 0).truncGEFunctor _)
       ((embeddingUpIntLE 0).ιTruncLENatTrans _) ≫ (Functor.rightUnitor _).hom) (up ℤ))
 
-/-- The column `p` of the columnwise inclusion of `τ^{≤0} τ^{≥0} F` into `τ^{≥0} F` is the
-inclusion for `F_p`. -/
+/-- The column {lean}`p` of the columnwise inclusion of $`\tau^{\le0} \tau^{\ge0} F` into
+$`\tau^{\ge0} F` is the inclusion for $`F_p`. -/
 private lemma ιTruncLEZeroColumnsApp_app_f (K : (Compacts X)ᵒᵖ) (p : ℤ) :
     ((ιTruncLEZeroColumnsApp F).app K).f p = (ιTruncLEZero (F ⋙ eval _ _ p)).app K := by
   simp
@@ -358,21 +368,21 @@ private lemma ιTruncLEZeroColumnsApp_app_f (K : (Compacts X)ᵒᵖ) (p : ℤ) :
 variable [CompactSpace X] [T2Space X] [∀ K, (F.obj K).HasTotal (up ℤ)]
   (hcol : ∀ p, a ≤ p → p ≤ b → IsPure (F ⋙ eval _ _ p))
 
-/-- The projection of `F` onto `τ^{≥0} F`, column by column. -/
+/-- The projection of {lean}`F` onto $`\tau^{\ge0} F`, column by column. -/
 private abbrev πTruncGEZeroColumnsApp : F ⟶ F ⋙ truncGEZeroColumns R :=
   F.rightUnitor.inv ≫ Functor.whiskerLeft F ((Functor.mapHomologicalComplexIdIso _ (up ℤ)).inv ≫
     NatTrans.mapHomologicalComplex ((embeddingUpIntGE 0).πTruncGENatTrans _) (up ℤ))
 
 omit [CompactSpace X] [T2Space X] [∀ K, (F.obj K).HasTotal (up ℤ)] in
-/-- The column `p` of the columnwise projection of `F` onto `τ^{≥0} F` is the projection of
-`F_p`. -/
+/-- The column {lean}`p` of the columnwise projection of {lean}`F` onto $`\tau^{\ge0} F` is the
+projection of $`F_p`. -/
 private lemma πTruncGEZeroColumnsApp_app_f (K : (Compacts X)ᵒᵖ) (p : ℤ) :
     ((πTruncGEZeroColumnsApp F).app K).f p = (πTruncGEZero (F ⋙ eval _ _ p)).app K := by
   simp
 
 include hF hcol in
-/-- Since the columns of `F` have no cohomology in negative degrees, the projection onto
-`τ^{≥0} F` induces a quasi-isomorphism of total complexes on every compact set. -/
+/-- Since the columns of {lean}`F` have no cohomology in negative degrees, the projection onto
+$`\tau^{\ge0} F` induces a quasi-isomorphism of total complexes on every compact set. -/
 private lemma quasiIso_totalComplex_πTruncGEZeroColumns_app
     [∀ K, ((F ⋙ truncGEZeroColumns R).obj K).HasTotal (up ℤ)] (K : (Compacts X)ᵒᵖ) :
     QuasiIso ((NatTrans.totalComplex (up ℤ) (πTruncGEZeroColumnsApp F)).app K) :=
@@ -387,9 +397,9 @@ private lemma quasiIso_totalComplex_πTruncGEZeroColumns_app
 
 omit [∀ K, (F.obj K).HasTotal (up ℤ)] in
 include hF hcol in
-/-- The inclusion of `τ^{≤0} τ^{≥0} F` into `τ^{≥0} F` induces a quasi-isomorphism of total
-complexes at a compact set where the cohomology of the columns of `F` vanishes in positive
-degrees, in particular on every stalk. -/
+/-- The inclusion of $`\tau^{\le0} \tau^{\ge0} F` into $`\tau^{\ge0} F` induces a quasi-isomorphism
+of total complexes at a compact set where the cohomology of the columns of {lean}`F` vanishes in
+positive degrees, in particular on every stalk. -/
 private lemma quasiIso_totalComplex_ιTruncLEZeroColumns_app
     [∀ K, ((F ⋙ truncGEZeroColumns R).obj K).HasTotal (up ℤ)]
     [∀ K, ((F ⋙ truncLEZeroColumns R).obj K).HasTotal (up ℤ)] (K : (Compacts X)ᵒᵖ)
@@ -409,13 +419,15 @@ private lemma quasiIso_totalComplex_ιTruncLEZeroColumns_app
           (hK p (by omega) (by omega)))
 
 include hF hcol in
-/-- **Pardon, Proposition A.5.4, for finite sequences.** Let `F` be a K-presheaf of double
-complexes of modules on a compact Hausdorff space `X`, that is a finite sequence
-`F_a ⟶ F_(a+1) ⟶ ⋯ ⟶ F_b` of K-presheaves of cochain complexes `F_p = (F -).X p` whose adjacent
-maps compose to zero, with `F_p = 0` for `p ∉ [a, b]`. If every `F_p` with `a ≤ p ≤ b` is a pure
-homotopy K-sheaf, then the cohomology of the total complex of the global sections `F(X)` in degree
-`n` is the degree `n` compact-cover Čech hypercohomology of the complex of K-sheaves
-`H^0(F_a) ⟶ H^0(F_(a+1)) ⟶ ⋯ ⟶ H^0(F_b)`, with `H^0(F_p)` in degree `p`. -/
+/-- *Pardon, Proposition A.5.4, for finite sequences.* Let {lean}`F` be a K-presheaf of double
+complexes of modules on a compact Hausdorff space {name}`X`, that is a finite sequence
+$`F_a \longrightarrow F_{a+1} \longrightarrow \cdots \longrightarrow F_b` of K-presheaves of cochain
+complexes $`F_p = (F(-))_p` whose adjacent maps compose to zero, with $`F_p = 0` for
+$`p \notin [a, b]`. If every $`F_p` with $`a \le p \le b` is a pure homotopy K-sheaf, then the
+cohomology of the total complex of the global sections $`F(X)` in degree {lean}`n` is the degree
+{lean}`n` compact-cover Čech hypercohomology of the complex of K-sheaves
+$`H^0(F_a) \longrightarrow H^0(F_{a+1}) \longrightarrow \cdots \longrightarrow H^0(F_b)`, with
+$`H^0(F_p)` in degree $`p`. -/
 def homologyTotalComplexIsoCompactCoverCechHypercohomology (n : ℤ) :
     ((F.totalComplex (up ℤ)).obj (op ⊤)).homology n ≅
       (compactCoverCechHypercohomology X (ModuleCat.{u} R) n).obj

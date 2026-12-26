@@ -9,46 +9,51 @@ public import Mathlib.Topology.VectorBundle.Hom
 public import TauCeti.Topology.VectorBundle.LinearAction.Constructions
 
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bundles of homomorphisms and dual bundles of `G`-vector bundles
+# Bundles of homomorphisms and dual bundles of $`G`-vector bundles
 
-Let a group `G` act on two vector bundles `E₁ → M` and `E₂ → M` by linear isomorphisms of the
-fibres covering one action on `M` (`TauCeti.LinearBundleAction`). Then `G` acts on the bundle of
-homomorphisms `y ↦ (E₁ y →L E₂ y)` by conjugation: `g` maps a homomorphism `φ` over `g⁻¹ • y` to
-`Φ₂ g y ∘ φ ∘ (Φ₁ g y)⁻¹` over `y` (`TauCeti.LinearBundleAction.hom`). Taking for `E₂` the trivial
-line with the trivial action gives the action on the dual bundle `y ↦ (E₁ y)*`, by which `g` maps a
-functional `ψ` over `g⁻¹ • y` to `ψ ∘ (Φ₁ g y)⁻¹` (`TauCeti.LinearBundleAction.dual`). The fixed
-points of the action on homomorphisms are the equivariant bundle maps
-(`TauCeti.LinearBundleAction.hom_apply_eq_iff`), the bundle maps averaged in
-`TauCeti.Topology.VectorBundle.LinearAction.HomAverage`.
+Let a group $`G` act on two vector bundles $`E_1 \to M` and $`E_2 \to M` by linear isomorphisms of
+the fibres covering one action on $`M` ({name}`TauCeti.LinearBundleAction`). Then $`G` acts on the
+bundle of homomorphisms $`y \mapsto (E_1 y \to L E_2 y)` by conjugation: $`g` maps a homomorphism
+$`\varphi` over $`g^{-1} \cdot y` to $`\Phi_2 g y \circ \varphi \circ (\Phi_1 g y)^{-1}` over $`y`
+({forward}`TauCeti.LinearBundleAction.hom`). Taking for $`E_2` the trivial line with the trivial
+action gives the action on the dual bundle $`y \mapsto (E_1 y)^*`, by which $`g` maps a functional
+$`\psi` over $`g^{-1} \cdot y` to $`\psi \circ (\Phi_1 g y)^{-1}`
+({forward}`TauCeti.LinearBundleAction.dual`). The fixed points of the action on homomorphisms are
+the equivariant bundle maps ({forward}`TauCeti.LinearBundleAction.hom_apply_eq_iff`), the bundle
+maps averaged in {module -checked}`TauCeti.Topology.VectorBundle.LinearAction.HomAverage`.
 
 The continuity of the action on the total space of the Hom bundle, which the definition of a
-`G`-vector bundle requires, holds when both bundles have finite rank. It is checked in charts: read
-in trivializations, the fibre maps of `g` and their inverses form continuous families of operators
-in `(g, y)` (`TauCeti.LinearBundleAction.continuousOn_continuousLinearMapAt_comp_apply_comp_symmL`
-and `TauCeti.LinearBundleAction.continuousOn_continuousLinearMapAt_comp_symm_comp_symmL`), since a
-family of operators on a finite-dimensional space is continuous in the operator norm as soon as it
-is continuous vector by vector. Conjugating the chart expression of a homomorphism by these two
-families gives the chart expression of its image.
+$`G`-vector bundle requires, holds when both bundles have finite rank. It is checked in charts: read
+in trivializations, the fibre maps of $`g` and their inverses form continuous families of operators
+in $`(g, y)`
+({forward}`TauCeti.LinearBundleAction.continuousOn_continuousLinearMapAt_comp_apply_comp_symmL` and
+{forward}`TauCeti.LinearBundleAction.continuousOn_continuousLinearMapAt_comp_symm_comp_symmL`),
+since a family of operators on a finite-dimensional space is continuous in the operator norm as soon
+as it is continuous vector by vector. Conjugating the chart expression of a homomorphism by these
+two families gives the chart expression of its image.
 
 ## Main definitions
 
-* `TauCeti.LinearBundleAction.hom`: the action on the bundle of homomorphisms between two
-  `G`-vector bundles of finite rank.
-* `TauCeti.LinearBundleAction.dual`: the action on the dual bundle of a `G`-vector bundle of finite
-  rank.
+* {forward}`TauCeti.LinearBundleAction.hom`: the action on the bundle of homomorphisms between two
+  $`G`-vector bundles of finite rank.
+* {forward}`TauCeti.LinearBundleAction.dual`: the action on the dual bundle of a $`G`-vector bundle
+  of finite rank.
 
 ## Main results
 
-* `TauCeti.LinearBundleAction.hom_apply`, `TauCeti.LinearBundleAction.dual_apply`: the fibre maps
-  of the two constructions.
-* `TauCeti.LinearBundleAction.hom_apply_eq_iff`: a bundle map is fixed by the action on
+* {forward}`TauCeti.LinearBundleAction.hom_apply`, {forward}`TauCeti.LinearBundleAction.dual_apply`:
+  the fibre maps of the two constructions.
+* {forward}`TauCeti.LinearBundleAction.hom_apply_eq_iff`: a bundle map is fixed by the action on
   homomorphisms exactly when it is equivariant.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1 (`G`-vector bundles and the
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1 ($`G`-vector bundles and the
   operations on them).
 -/
 
@@ -74,11 +79,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   (Φ : LinearBundleAction 𝕜 F E G)
 
 omit [VectorBundle 𝕜 F E] in
-/-- **The inverse fibre maps are continuous in charts.** Read in linear trivializations `e'` at the
-source and `e` at the target, the inverse fibre maps `(Φ g y)⁻¹ : E y → E (g⁻¹ • y)` form a
-continuous family of operators on the model fibre, on the set of pairs `(g, y)` with `y` in the
-base set of `e'` and `g⁻¹ • y` in the base set of `e`, when the model fibre is finite-dimensional
-over a complete field. -/
+/-- *The inverse fibre maps are continuous in charts.* Read in linear trivializations {lean}`e'` at
+the source and {lean}`e` at the target, the inverse fibre maps
+$`(\Phi g y)^{-1} : E y \to E (g^{-1} \cdot y)` form a continuous family of operators on the model
+fibre, on the set of pairs $`(g, y)` with $`y` in the base set of {lean}`e'` and $`g^{-1} \cdot y`
+in the base set of {lean}`e`, when the model fibre is finite-dimensional over a complete field. -/
 theorem continuousOn_continuousLinearMapAt_comp_symm_comp_symmL [CompleteSpace 𝕜]
     [FiniteDimensional 𝕜 F] (e e' : Trivialization F (π F E)) [e.IsLinear 𝕜] [e'.IsLinear 𝕜] :
     ContinuousOn (fun q : G × M ↦ (e.continuousLinearMapAt 𝕜 (q.1⁻¹ • q.2)).comp
@@ -98,11 +103,11 @@ theorem continuousOn_continuousLinearMapAt_comp_symm_comp_symmL [CompleteSpace �
   refine hcoord.congr fun q hq ↦ ?_
   simp [e'.symmL_apply hq.1, e.continuousLinearMapAt_apply_of_mem 𝕜 hq.2]
 
-/-- **The fibre maps are continuous in charts.** Read in linear trivializations `e` at the source
-and `e'` at the target, the fibre maps `Φ g y : E (g⁻¹ • y) → E y` form a continuous family of
-operators on the model fibre, on the set of pairs `(g, y)` with `y` in the base set of `e'` and
-`g⁻¹ • y` in the base set of `e`, when the model fibre is finite-dimensional over a complete field
-and inversion on `G` is continuous. -/
+/-- *The fibre maps are continuous in charts.* Read in linear trivializations {lean}`e` at the
+source and {lean}`e'` at the target, the fibre maps $`\Phi g y : E (g^{-1} \cdot y) \to E y` form a
+continuous family of operators on the model fibre, on the set of pairs $`(g, y)` with $`y` in the
+base set of {lean}`e'` and $`g^{-1} \cdot y` in the base set of {lean}`e`, when the model fibre is
+finite-dimensional over a complete field and inversion on {lean}`G` is continuous. -/
 theorem continuousOn_continuousLinearMapAt_comp_apply_comp_symmL [CompleteSpace 𝕜]
     [FiniteDimensional 𝕜 F] [ContinuousInv G] (e e' : Trivialization F (π F E)) [e.IsLinear 𝕜]
     [e'.IsLinear 𝕜] :
@@ -138,9 +143,9 @@ variable {F₁ F₂ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [
   (Φ₁ : LinearBundleAction 𝕜 F₁ E₁ G)
 
 include Φ₁ in
-/-- **Chart neighbourhoods for two bundles.** Near `(g₀, y₀)`, the point `y` lies in the base sets
-of the preferred trivializations of two bundles `E₁` and `E₂` at `y₀`, and `g⁻¹ • y` lies in their
-base sets at `g₀⁻¹ • y₀`. -/
+/-- *Chart neighbourhoods for two bundles.* Near $`(g_0, y_0)`, the point $`y` lies in the base sets
+of the preferred trivializations of two bundles {lean}`E₁` and {lean}`E₂` at {lean}`y₀`, and
+$`g^{-1} \cdot y` lies in their base sets at $`g_0^{-1} \cdot y_0`. -/
 theorem eventually_mem_baseSet_inter (g₀ : G) (y₀ : M) :
     ∀ᶠ p : G × M in 𝓝 (g₀, y₀),
       p.2 ∈ (trivializationAt F₁ E₁ y₀).baseSet ∩ (trivializationAt F₂ E₂ y₀).baseSet ∧
@@ -168,10 +173,10 @@ variable {F₁ F₂ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
   [∀ x, NormedSpace 𝕜 (E₂ x)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
   (Φ₁ : LinearBundleAction 𝕜 F₁ E₁ G) (Φ₂ : LinearBundleAction 𝕜 F₂ E₂ G)
 
-/-- **Continuity of the conjugation action on the Hom bundle.** For bundles of finite rank over a
-complete field, the map sending `g` and a homomorphism `φ` over `y` to the homomorphism
-`(Φ₂ g y)⁻¹ ∘ φ ∘ Φ₁ g y` over `g⁻¹ • y` is continuous on `G` times the total space of the Hom
-bundle. -/
+/-- *Continuity of the conjugation action on the Hom bundle.* For bundles of finite rank over a
+complete field, the map sending $`g` and a homomorphism $`\varphi` over $`y` to the homomorphism
+$`(\Phi_2 g y)^{-1} \circ \varphi \circ \Phi_1 g y` over $`g^{-1} \cdot y` is continuous on
+{lean}`G` times the total space of the Hom bundle. -/
 private theorem continuous_homSymm [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁]
     [FiniteDimensional 𝕜 F₂] [ContinuousInv G] :
     Continuous fun q : G × TotalSpace (F₁ →L[𝕜] F₂) (fun y ↦ E₁ y →L[𝕜] E₂ y) ↦
@@ -213,9 +218,10 @@ private theorem continuous_homSymm [CompleteSpace 𝕜] [FiniteDimensional 𝕜 
     Function.comp_apply, ContinuousLinearEquiv.coe_coe]
   rw [b₁.symmL_continuousLinearMapAt hq.1.1, b₂.symmL_continuousLinearMapAt hq.1.2]
 
-/-- **The bundle of homomorphisms between two `G`-vector bundles.** For actions `Φ₁` and `Φ₂` of
-`G` on bundles `E₁` and `E₂` of finite rank over a complete field, `g` maps a homomorphism
-`φ : E₁ (g⁻¹ • y) → E₂ (g⁻¹ • y)` to `Φ₂ g y ∘ φ ∘ (Φ₁ g y)⁻¹ : E₁ y → E₂ y`. -/
+/-- *The bundle of homomorphisms between two {lean}`G`-vector bundles.* For actions {lean}`Φ₁` and
+{lean}`Φ₂` of {lean}`G` on bundles {lean}`E₁` and {lean}`E₂` of finite rank over a complete field,
+$`g` maps a homomorphism $`\varphi : E_1 (g^{-1} \cdot y) \to E_2 (g^{-1} \cdot y)` to
+$`\Phi_2 g y \circ \varphi \circ (\Phi_1 g y)^{-1} : E_1 y \to E_2 y`. -/
 def hom [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁] [FiniteDimensional 𝕜 F₂] [ContinuousInv G] :
     LinearBundleAction 𝕜 (F₁ →L[𝕜] F₂) (fun y ↦ E₁ y →L[𝕜] E₂ y) G where
   toFun g y := (Φ₁ g y).arrowCongr (Φ₂ g y)
@@ -254,9 +260,10 @@ theorem hom_symm_apply (g : G) (y : M) (φ : E₁ y →L[𝕜] E₂ y) :
       ((Φ₂ g y).symm : E₂ y →L[𝕜] E₂ (g⁻¹ • y)).comp (φ.comp (Φ₁ g y : E₁ (g⁻¹ • y) →L[𝕜] E₁ y)) :=
   (rfl)
 
-/-- **The fixed points of the action on homomorphisms are the equivariant bundle maps.** A bundle
-map `s` is fixed by `g` over `y` exactly when `s y (Φ₁ g y w) = Φ₂ g y (s (g⁻¹ • y) w)` for every
-vector `w` over `g⁻¹ • y`. -/
+/-- *The fixed points of the action on homomorphisms are the equivariant bundle maps.* A bundle map
+{lean}`s` is fixed by {lean}`g` over {lean}`y` exactly when
+{lean}`∀ w : E₁ (g⁻¹ • y), s y (Φ₁ g y w) = Φ₂ g y (s (g⁻¹ • y) w)` for every vector $`w` over
+$`g^{-1} \cdot y`. -/
 theorem hom_apply_eq_iff (s : ∀ y, E₁ y →L[𝕜] E₂ y) (g : G) (y : M) :
     Φ₁.hom Φ₂ g y (s (g⁻¹ • y)) = s y ↔
       ∀ w : E₁ (g⁻¹ • y), s y (Φ₁ g y w) = Φ₂ g y (s (g⁻¹ • y) w) := by
@@ -275,10 +282,10 @@ variable [ContinuousInv G] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 
   [∀ x, NormedSpace 𝕜 (E x)] [FiberBundle F E] [VectorBundle 𝕜 F E]
   (Φ : LinearBundleAction 𝕜 F E G)
 
-/-- **The dual of a `G`-vector bundle.** For an action `Φ` of `G` on a bundle `E` of finite rank
-over a complete field, `g` maps a continuous linear functional `ψ` on the fibre over `g⁻¹ • y` to
-the functional `ψ ∘ (Φ g y)⁻¹` on the fibre over `y`. It is the action on homomorphisms into the
-trivial line, on which `G` acts trivially. -/
+/-- *The dual of a {lean}`G`-vector bundle.* For an action {lean}`Φ` of {lean}`G` on a bundle
+{lean}`E` of finite rank over a complete field, $`g` maps a continuous linear functional $`\psi` on
+the fibre over $`g^{-1} \cdot y` to the functional $`\psi \circ (\Phi g y)^{-1}` on the fibre over
+$`y`. It is the action on homomorphisms into the trivial line, on which {lean}`G` acts trivially. -/
 def dual [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] :
     LinearBundleAction 𝕜 (StrongDual 𝕜 F) (fun y ↦ StrongDual 𝕜 (E y)) G :=
   -- The action on the base is continuous, as `Φ` is, so the trivial line carries the trivial

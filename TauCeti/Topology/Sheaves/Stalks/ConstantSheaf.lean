@@ -10,22 +10,25 @@ public import Mathlib.CategoryTheory.Limits.Connected
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import TauCeti.Topology.Sheaves.Functors
 public import TauCeti.Topology.Sheaves.Stalks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of constant sheaves
 
-The stalk at a point `x` of the constant presheaf with value `M` on a topological space is `M`
-(`TopCat.Presheaf.stalkConstIso`): it is the colimit of a constant diagram over the open
-neighbourhoods of `x`, a cofiltered hence connected category. Since sheafification does not change
-stalks, the stalk at `x` of the constant sheaf with value `M` is also `M`
-(`TopCat.Sheaf.stalkConstantSheafIso`). Thus a constant sheaf determines its value, which is how
-finiteness conditions on the value of a constant sheaf are read off from its stalks, and why on a
-nonempty space isomorphic constant sheaves have isomorphic values
-(`TopCat.Sheaf.nonempty_iso_of_constantSheaf_iso`). Since the inverse image of a constant sheaf is
-constant with the same value, the inverse image of the constant sheaf with value `M` on a nonempty
-space is the constant sheaf with value `N` exactly when `M ≅ N`
-(`TopCat.Sheaf.nonempty_pullback_constantSheaf_iso_iff`): restriction to a nonempty subset keeps
-the value of a constant sheaf.
+The stalk at a point $`x` of the constant presheaf with value $`M` on a topological space is $`M`
+({forward}`TopCat.Presheaf.stalkConstIso`): it is the colimit of a constant diagram over the open
+neighbourhoods of $`x`, a cofiltered hence connected category. Since sheafification does not change
+stalks, the stalk at $`x` of the constant sheaf with value $`M` is also $`M`
+({forward}`TopCat.Sheaf.stalkConstantSheafIso`). Thus a constant sheaf determines its value, which
+is how finiteness conditions on the value of a constant sheaf are read off from its stalks, and why
+on a nonempty space isomorphic constant sheaves have isomorphic values
+({forward}`TopCat.Sheaf.nonempty_iso_of_constantSheaf_iso`). Since the inverse image of a constant
+sheaf is constant with the same value, the inverse image of the constant sheaf with value $`M` on a
+nonempty space is the constant sheaf with value $`N` exactly when $`M \cong N`
+({forward}`TopCat.Sheaf.nonempty_pullback_constantSheaf_iso_iff`): restriction to a nonempty subset
+keeps the value of a constant sheaf.
 -/
 
 public section
@@ -40,15 +43,15 @@ namespace TopCat.Presheaf
 
 variable {C : Type*} [Category.{u} C] [HasColimits C] {X : TopCat.{u}}
 
-/-- The stalk at any point of the constant presheaf with value `M` is `M`, since the category of
-open neighbourhoods of a point is connected. -/
+/-- The stalk at any point of the constant presheaf with value {lean}`M` is {lean}`M`, since the
+category of open neighbourhoods of a point is connected. -/
 def stalkConstIso (M : C) (x : X) :
     stalk ((Functor.const (Opens X)ᵒᵖ).obj M : X.Presheaf C) x ≅ M :=
   haveI : IsConnected (OpenNhds x)ᵒᵖ := IsFiltered.isConnected _
   colimit.isoColimitCocone ⟨constCocone _ M, isColimitConstCocone _ M⟩
 
-/-- Under `TopCat.Presheaf.stalkConstIso`, every germ of a constant presheaf is the identity of its
-value. -/
+/-- Under {name}`TopCat.Presheaf.stalkConstIso`, every germ of a constant presheaf is the identity
+of its value. -/
 @[reassoc (attr := simp)]
 theorem germ_stalkConstIso_hom (M : C) (U : Opens X) (x : X) (hx : x ∈ U) :
     germ ((Functor.const (Opens X)ᵒᵖ).obj M : X.Presheaf C) U x hx ≫ (stalkConstIso M x).hom =
@@ -64,8 +67,8 @@ open TopCat.Presheaf
 variable {C : Type*} [Category.{u} C] [HasColimits C] {X : TopCat.{u}}
   [HasWeakSheafify (Opens.grothendieckTopology X) C]
 
-/-- The stalk at any point of the constant sheaf with value `M` is `M`: sheafification does not
-change stalks, and the stalks of the constant presheaf are `M`. -/
+/-- The stalk at any point of the constant sheaf with value {lean}`M` is {lean}`M`: sheafification
+does not change stalks, and the stalks of the constant presheaf are {lean}`M`. -/
 def stalkConstantSheafIso (M : C) (x : X) :
     stalk ((constantSheaf (Opens.grothendieckTopology X) C).obj M).obj x ≅ M :=
   -- The instance is passed explicitly: `isIso_stalkFunctor_map_toSheafify` is stated for a map in
@@ -73,8 +76,8 @@ def stalkConstantSheafIso (M : C) (x : X) :
   (@asIso _ _ _ _ _ (isIso_stalkFunctor_map_toSheafify x
     ((Functor.const (Opens X)ᵒᵖ).obj M))).symm ≪≫ stalkConstIso M x
 
-/-- The inverse of `TopCat.Sheaf.stalkConstantSheafIso` is the inverse of
-`TopCat.Presheaf.stalkConstIso` followed by the stalk map of the sheafification unit. -/
+/-- The inverse of {name}`TopCat.Sheaf.stalkConstantSheafIso` is the inverse of
+{name}`TopCat.Presheaf.stalkConstIso` followed by the stalk map of the sheafification unit. -/
 theorem stalkConstantSheafIso_inv (M : C) (x : X) :
     (stalkConstantSheafIso M x).inv = (stalkConstIso M x).inv ≫ (stalkFunctor C x).map
       (CategoryTheory.toSheafify (Opens.grothendieckTopology X)
@@ -99,9 +102,9 @@ variable [HasLimits A] [PreservesLimits (CategoryTheory.forget A)]
 variable [PreservesFilteredColimits (CategoryTheory.forget A)]
 variable [(CategoryTheory.forget A).ReflectsIsomorphisms]
 
-/-- On a nonempty space, the inverse image of the constant sheaf with value `M` is the constant
-sheaf with value `N` exactly when `M ≅ N`. Thus the restriction of a constant sheaf to a nonempty
-subset has the same value, and no other. -/
+/-- On a nonempty space, the inverse image of the constant sheaf with value {lean}`M` is the
+constant sheaf with value {lean}`N` exactly when $`M \cong N`. Thus the restriction of a constant
+sheaf to a nonempty subset has the same value, and no other. -/
 theorem nonempty_pullback_constantSheaf_iso_iff {X Y : TopCat.{u}} (f : Y ⟶ X) [Nonempty Y]
     (M N : A) :
     Nonempty ((pullback A f).obj ((constantSheaf (Opens.grothendieckTopology X) A).obj M) ≅

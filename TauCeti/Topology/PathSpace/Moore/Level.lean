@@ -11,53 +11,61 @@ public import TauCeti.Topology.PathSpace.Moore
 import Mathlib.Topology.Order.LeftRight
 import Mathlib.Topology.Order.MonotoneContinuity
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moore paths parametrized by the values of a level function
 
-Let `γ : ℝ → X` be a continuous path defined on the whole real line, with limits `x₀` at `-∞` and
-`x₁` at `+∞`, and let `φ : ℝ → ℝ` be a continuous strictly antitone *level function* along it,
-with limits `L₀` at `-∞` and `L₁` at `+∞`. Then `φ` is a homeomorphism from `ℝ` onto the open
-interval `(L₁, L₀)`, so the point of `γ` on the level `L₀ - τ` is well defined for every time
-`τ ∈ (0, L₀ - L₁)`. Together with `x₀` at the time `0` and `x₁` from the time `L₀ - L₁` on, these
-points form a Moore path from `x₀` to `x₁` of length `L₀ - L₁`
-(`TauCeti.MoorePath.ofLevel`): `γ` read at the speed at which `φ` decreases.
+Let $`\gamma : \mathbb{R} \to X` be a continuous path defined on the whole real line, with limits
+$`x_0` at $`-\infty` and $`x_1` at $`+\infty`, and let $`\varphi : \mathbb{R} \to \mathbb{R}` be a
+continuous strictly antitone _level function_ along it, with limits $`L_0` at $`-\infty` and $`L_1`
+at $`+\infty`. Then $`\varphi` is a homeomorphism from $`\mathbb{R}` onto the open interval
+$`(L_1, L_0)`, so the point of $`\gamma` on the level $`L_0 - \tau` is well defined for every time
+$`\tau \in (0, L_0 - L_1)`. Together with $`x_0` at the time $`0` and $`x_1` from the time
+$`L_0 - L_1` on, these points form a Moore path from $`x_0` to $`x_1` of length $`L_0 - L_1`
+({forward}`TauCeti.MoorePath.ofLevel`): $`\gamma` read at the speed at which $`\varphi` decreases.
 
-This is how a gradient-like trajectory becomes a Moore path of finite length. For a Morse
-trajectory the level function is the Morse function, and for a Floer cylinder it is the action of
-its loops. The parametrization by levels forgets how `γ` is parametrized: reparametrizing `γ` and
-`φ` together by an increasing homeomorphism of `ℝ`, such as a translation, gives the same Moore path
-(`TauCeti.MoorePath.ofLevel_comp`). This is why the Moore path of a trajectory is well defined on
-the space of trajectories modulo translation.
+This is how a gradient-like trajectory becomes a Moore path of finite length. For a Morse trajectory
+the level function is the Morse function, and for a Floer cylinder it is the action of its loops.
+The parametrization by levels forgets how $`\gamma` is parametrized: reparametrizing $`\gamma` and
+$`\varphi` together by an increasing homeomorphism of $`\mathbb{R}`, such as a translation, gives
+the same Moore path ({forward}`TauCeti.MoorePath.ofLevel_comp`). This is why the Moore path of a
+trajectory is well defined on the space of trajectories modulo translation.
 
-The Moore path is characterized by its length and its points on the levels of `φ`
-(`TauCeti.MoorePath.eq_ofLevel`, for a Hausdorff space `X`): its point at the time `L₀ - φ s` is
-`γ s` (`TauCeti.MoorePath.ofLevel_apply_sub`), and its end points are the limits of `γ`.
+The Moore path is characterized by its length and its points on the levels of $`\varphi`
+({forward}`TauCeti.MoorePath.eq_ofLevel`, for a Hausdorff space $`X`): its point at the time
+$`L_0 - \varphi s` is $`\gamma s` ({forward}`TauCeti.MoorePath.ofLevel_apply_sub`), and its end
+points are the limits of $`\gamma`.
 
 ## Main definitions
 
-* `TauCeti.MoorePath.ofLevel`: the Moore path of `γ` parametrized by the values of `φ`.
+* {forward}`TauCeti.MoorePath.ofLevel`: the Moore path of $`\gamma` parametrized by the values of
+  $`\varphi`.
 
 ## Main results
 
-* `TauCeti.MoorePath.length_ofLevel`, `TauCeti.MoorePath.coe_length_ofLevel`,
-  `TauCeti.MoorePath.source_ofLevel`, `TauCeti.MoorePath.target_ofLevel`: its length is `L₀ - L₁`,
-  and it runs from `x₀` to `x₁`.
-* `TauCeti.MoorePath.ofLevel_apply_sub`: its point at the time `L₀ - φ s` is `γ s`.
-* `TauCeti.MoorePath.exists_sub_eq_and_ofLevel_apply_eq`,
-  `TauCeti.MoorePath.ofLevel_apply_of_le`: every time strictly between `0` and the length is such
-  a time, and from the length on the path is at the end point.
-* `TauCeti.MoorePath.ext_ofLevel`: a Moore path with this length, these end points and these points
-  on the levels is the Moore path of `γ` parametrized by the values of `φ`.
-* `TauCeti.MoorePath.eq_ofLevel`: in a Hausdorff space, the end points need not be given.
-* `TauCeti.MoorePath.ofLevel_comp`: the Moore path does not change when `γ` and `φ` are
-  reparametrized by the same increasing homeomorphism of `ℝ`.
-* `TauCeti.MoorePath.map_ofLevel`: the image of the Moore path under a continuous map is the Moore
-  path of the image of `γ`.
+* {forward}`TauCeti.MoorePath.length_ofLevel`, {forward}`TauCeti.MoorePath.coe_length_ofLevel`,
+  {forward}`TauCeti.MoorePath.source_ofLevel`, {forward}`TauCeti.MoorePath.target_ofLevel`: its
+  length is $`L_0 - L_1`, and it runs from $`x_0` to $`x_1`.
+* {forward}`TauCeti.MoorePath.ofLevel_apply_sub`: its point at the time $`L_0 - \varphi s` is
+  $`\gamma s`.
+* {forward}`TauCeti.MoorePath.exists_sub_eq_and_ofLevel_apply_eq`,
+  {forward}`TauCeti.MoorePath.ofLevel_apply_of_le`: every time strictly between $`0` and the length
+  is such a time, and from the length on the path is at the end point.
+* {forward}`TauCeti.MoorePath.ext_ofLevel`: a Moore path with this length, these end points and
+  these points on the levels is the Moore path of $`\gamma` parametrized by the values of
+  $`\varphi`.
+* {forward}`TauCeti.MoorePath.eq_ofLevel`: in a Hausdorff space, the end points need not be given.
+* {forward}`TauCeti.MoorePath.ofLevel_comp`: the Moore path does not change when $`\gamma` and
+  $`\varphi` are reparametrized by the same increasing homeomorphism of $`\mathbb{R}`.
+* {forward}`TauCeti.MoorePath.map_ofLevel`: the image of the Moore path under a continuous map is
+  the Moore path of the image of $`\gamma`.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722 (trajectories as Moore paths parametrized by the level function).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.3 (the evaluation maps of the Floer
@@ -78,8 +86,8 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {γ : ℝ → X
 
 /-! ### The inverse of the level function -/
 
-/-- Along a strictly antitone level function with limits `L₀` at `-∞` and `L₁` at `+∞`, the time
-`L₀ - φ s` lies in the open interval `(0, L₀ - L₁)`. -/
+/-- Along a strictly antitone level function with limits {lean}`L₀` at $`-\infty` and {lean}`L₁` at
+$`+\infty`, the time {lean}`L₀ - φ s` lies in the open interval $`(0, L_0 - L_1)`. -/
 private theorem sub_mem_Ioo (hφ : StrictAnti φ) (h₀ : Tendsto φ atBot (𝓝 L₀))
     (h₁ : Tendsto φ atTop (𝓝 L₁)) (s : ℝ) : L₀ - φ s ∈ Ioo 0 (L₀ - L₁) :=
   ⟨sub_pos.2 (hφ.gt_of_tendsto h₀ s), sub_lt_sub_left (hφ.lt_of_tendsto h₁ s) _⟩
@@ -88,8 +96,8 @@ private theorem sub_pos_of_tendsto (hφ : StrictAnti φ) (h₀ : Tendsto φ atBo
     (h₁ : Tendsto φ atTop (𝓝 L₁)) : 0 < L₀ - L₁ :=
   (sub_mem_Ioo hφ h₀ h₁ 0).1.trans (sub_mem_Ioo hφ h₀ h₁ 0).2
 
-/-- Every time in `(0, L₀ - L₁)` is the time `L₀ - φ s` of some `s`: the level function maps `ℝ`
-onto `(L₁, L₀)`. -/
+/-- Every time in $`(0, L_0 - L_1)` is the time $`L_0 - \varphi s` of some $`s`: the level function
+maps $`\mathbb{R}` onto $`(L_1, L_0)`. -/
 private theorem exists_sub_eq (hφ : StrictAnti φ) (hφc : Continuous φ)
     (h₀ : Tendsto φ atBot (𝓝 L₀)) (h₁ : Tendsto φ atTop (𝓝 L₁)) {τ : ℝ}
     (hτ : τ ∈ Ioo 0 (L₀ - L₁)) : ∃ s, L₀ - φ s = τ := by
@@ -99,14 +107,16 @@ private theorem exists_sub_eq (hφ : StrictAnti φ) (hφc : Continuous φ)
   obtain ⟨s, hs⟩ := hτ'
   exact ⟨s, by rw [hs]; ring⟩
 
-/-- The time `L₀ - φ s`, as an order isomorphism from `ℝ` onto `(0, L₀ - L₁)`. -/
+/-- The time $`L_0 - \varphi s`, as an order isomorphism from $`\mathbb{R}` onto $`(0, L_0 - L_1)`.
+-/
 private def levelOrderIso (hφ : StrictAnti φ) (hφc : Continuous φ) (h₀ : Tendsto φ atBot (𝓝 L₀))
     (h₁ : Tendsto φ atTop (𝓝 L₁)) : ℝ ≃o Ioo (0 : ℝ) (L₀ - L₁) :=
   StrictMono.orderIsoOfSurjective (fun s ↦ ⟨L₀ - φ s, sub_mem_Ioo hφ h₀ h₁ s⟩)
     (fun _ _ h ↦ Subtype.mk_lt_mk.2 (sub_lt_sub_left (hφ h) _))
     fun τ ↦ (exists_sub_eq hφ hφc h₀ h₁ τ.property).imp fun _ hs ↦ Subtype.ext hs
 
-/-- The parameter `s` at which `L₀ - φ s = τ`, for `τ ∈ (0, L₀ - L₁)`, and `0` elsewhere. -/
+/-- The parameter $`s` at which $`L_0 - \varphi s = \tau`, for $`\tau \in (0, L_0 - L_1)`, and $`0`
+elsewhere. -/
 private def levelInv (hφ : StrictAnti φ) (hφc : Continuous φ) (h₀ : Tendsto φ atBot (𝓝 L₀))
     (h₁ : Tendsto φ atTop (𝓝 L₁)) (τ : ℝ) : ℝ :=
   if hτ : τ ∈ Ioo 0 (L₀ - L₁) then (levelOrderIso hφ hφc h₀ h₁).symm ⟨τ, hτ⟩ else 0
@@ -132,7 +142,7 @@ private theorem continuousOn_levelInv (hφ : StrictAnti φ) (hφc : Continuous �
   rw [this]
   exact (levelOrderIso hφ hφc h₀ h₁).symm.continuous
 
-/-- Near the time `0`, the parameter tends to `-∞`. -/
+/-- Near the time $`0`, the parameter tends to $`-\infty`. -/
 private theorem tendsto_levelInv_nhdsGT (hφ : StrictAnti φ) (hφc : Continuous φ)
     (h₀ : Tendsto φ atBot (𝓝 L₀)) (h₁ : Tendsto φ atTop (𝓝 L₁)) :
     Tendsto (levelInv hφ hφc h₀ h₁) (𝓝[>] 0) atBot := by
@@ -144,7 +154,7 @@ private theorem tendsto_levelInv_nhdsGT (hφ : StrictAnti φ) (hφc : Continuous
   refine (hφ.lt_iff_gt.1 ?_).le
   linarith [hτ.2]
 
-/-- Near the time `L₀ - L₁`, the parameter tends to `+∞`. -/
+/-- Near the time $`L_0 - L_1`, the parameter tends to $`+\infty`. -/
 private theorem tendsto_levelInv_nhdsLT (hφ : StrictAnti φ) (hφc : Continuous φ)
     (h₀ : Tendsto φ atBot (𝓝 L₀)) (h₁ : Tendsto φ atTop (𝓝 L₁)) :
     Tendsto (levelInv hφ hφc h₀ h₁) (𝓝[<] (L₀ - L₁)) atTop := by
@@ -158,8 +168,8 @@ private theorem tendsto_levelInv_nhdsLT (hφ : StrictAnti φ) (hφc : Continuous
 
 /-! ### The Moore path -/
 
-/-- The point of the Moore path at the time `τ`: `x₀` up to the time `0`, `x₁` from the time
-`L₀ - L₁` on, and in between the point of `γ` on the level `L₀ - τ`. -/
+/-- The point of the Moore path at the time {lean}`τ`: {lean}`x₀` up to the time $`0`, {lean}`x₁`
+from the time $`L_0 - L_1` on, and in between the point of {lean}`γ` on the level $`L_0 - \tau`. -/
 private def levelFun (hφ : StrictAnti φ) (hφc : Continuous φ) (h₀ : Tendsto φ atBot (𝓝 L₀))
     (h₁ : Tendsto φ atTop (𝓝 L₁)) (x₀ x₁ : X) (τ : ℝ) : X :=
   if τ ≤ 0 then x₀ else if L₀ - L₁ ≤ τ then x₁ else γ (levelInv hφ hφc h₀ h₁ τ)
@@ -208,10 +218,11 @@ private theorem continuous_levelFun (hγ : Continuous γ) (hφ : StrictAnti φ) 
   · exact continuousAt_const.congr <| (lt_mem_nhds hτL).mono fun τ' hτ' ↦
       (hhigh τ' hτ'.le).symm
 
-/-- **The Moore path of `γ` parametrized by the values of the level function `φ`.** Let `γ : ℝ → X`
-be continuous with limits `x₀` at `-∞` and `x₁` at `+∞`, and `φ : ℝ → ℝ` continuous and strictly
-antitone with limits `L₀` at `-∞` and `L₁` at `+∞`. This is the Moore path of length `L₀ - L₁`
-from `x₀` to `x₁` whose point at the time `L₀ - φ s` is `γ s`. -/
+/-- *The Moore path of {lean}`γ` parametrized by the values of the level function {lean}`φ`.* Let
+$`\gamma : \mathbb{R} \to X` be continuous with limits {lean}`x₀` at $`-\infty` and {lean}`x₁` at
+$`+\infty`, and $`\varphi : \mathbb{R} \to \mathbb{R}` continuous and strictly antitone with limits
+{lean}`L₀` at $`-\infty` and {lean}`L₁` at $`+\infty`. This is the Moore path of length $`L_0 - L_1`
+from {lean}`x₀` to {lean}`x₁` whose point at the time $`L_0 - \varphi s` is $`\gamma s`. -/
 def ofLevel (hγ : Continuous γ) (hφ : StrictAnti φ) (hφc : Continuous φ)
     (h₀ : Tendsto φ atBot (𝓝 L₀)) (h₁ : Tendsto φ atTop (𝓝 L₁))
     (hγ₀ : Tendsto γ atBot (𝓝 x₀)) (hγ₁ : Tendsto γ atTop (𝓝 x₁)) : MoorePath X where
@@ -236,25 +247,27 @@ private theorem ofLevel_apply_eq_levelFun (τ : ℝ≥0) :
 theorem length_ofLevel : (ofLevel hγ hφ hφc h₀ h₁ hγ₀ hγ₁).length = (L₀ - L₁).toNNReal :=
   (rfl)
 
-/-- The length of the Moore path of `γ` parametrized by the values of `φ`, as a real number, is
-`L₀ - L₁`. -/
+/-- The length of the Moore path of {lean}`γ` parametrized by the values of {lean}`φ`, as a real
+number, is $`L_0 - L_1`. -/
 theorem coe_length_ofLevel : ((ofLevel hγ hφ hφc h₀ h₁ hγ₀ hγ₁).length : ℝ) = L₀ - L₁ := by
   rw [length_ofLevel, Real.coe_toNNReal _ (sub_pos_of_tendsto hφ h₀ h₁).le]
 
-/-- The Moore path of `γ` parametrized by the values of `φ` starts at the limit of `γ` at `-∞`. -/
+/-- The Moore path of {lean}`γ` parametrized by the values of {lean}`φ` starts at the limit of
+{lean}`γ` at $`-\infty`. -/
 @[simp]
 theorem source_ofLevel : (ofLevel hγ hφ hφc h₀ h₁ hγ₀ hγ₁).source = x₀ := by
   rw [source_def, ofLevel_apply_eq_levelFun, NNReal.coe_zero, levelFun, ite_eq_left le_rfl]
 
-/-- The Moore path of `γ` parametrized by the values of `φ` ends at the limit of `γ` at `+∞`. -/
+/-- The Moore path of {lean}`γ` parametrized by the values of {lean}`φ` ends at the limit of
+{lean}`γ` at $`+\infty`. -/
 @[simp]
 theorem target_ofLevel : (ofLevel hγ hφ hφc h₀ h₁ hγ₀ hγ₁).target = x₁ := by
   have hL := sub_pos_of_tendsto hφ h₀ h₁
   rw [target_def, ofLevel_apply_eq_levelFun, length_ofLevel, Real.coe_toNNReal _ hL.le, levelFun,
     ite_eq_right hL.not_ge, ite_eq_left le_rfl]
 
-/-- The point of the Moore path of `γ` parametrized by the values of `φ` at the time `L₀ - φ s` is
-`γ s`. -/
+/-- The point of the Moore path of {lean}`γ` parametrized by the values of {lean}`φ` at the time
+{lean}`L₀ - φ s` is {lean}`γ s`. -/
 @[simp]
 theorem ofLevel_apply_sub (s : ℝ) :
     ofLevel hγ hφ hφc h₀ h₁ hγ₀ hγ₁ (L₀ - φ s).toNNReal = γ s := by
@@ -262,7 +275,7 @@ theorem ofLevel_apply_sub (s : ℝ) :
   rw [ofLevel_apply_eq_levelFun, Real.coe_toNNReal _ hs.1.le, levelFun_of_mem hφ hφc h₀ h₁ hs,
     levelInv_sub]
 
-/-- A time of `(0, L₀ - L₁)` is the time `L₀ - φ s` of some `s`. -/
+/-- A time of $`(0, L_0 - L_1)` is the time $`L_0 - \varphi s` of some $`s`. -/
 private theorem exists_eq_toNNReal_sub {φ : ℝ → ℝ} (hφ : StrictAnti φ) (hφc : Continuous φ)
     (h₀ : Tendsto φ atBot (𝓝 L₀)) (h₁ : Tendsto φ atTop (𝓝 L₁)) {τ : ℝ≥0} (hτ₀ : τ ≠ 0)
     (hτL : τ < (L₀ - L₁).toNNReal) :
@@ -271,8 +284,9 @@ private theorem exists_eq_toNNReal_sub {φ : ℝ → ℝ} (hφ : StrictAnti φ) 
     ⟨NNReal.coe_pos.2 (pos_iff_ne_zero.2 hτ₀), Real.lt_toNNReal_iff_coe_lt.1 hτL⟩
   exact ⟨s, by rw [hs, Real.toNNReal_coe]⟩
 
-/-- At every time `t` strictly between `0` and `L₀ - L₁`, the Moore path of `γ` parametrized by
-the values of `φ` is at the point `γ s` of the level `φ s = L₀ - t`. -/
+/-- At every time {lean}`t` strictly between $`0` and $`L_0 - L_1`, the Moore path of {lean}`γ`
+parametrized by the values of {lean}`φ` is at the point $`\gamma s` of the level
+$`\varphi s = L_0 - t`. -/
 theorem exists_sub_eq_and_ofLevel_apply_eq {t : ℝ≥0} (ht₀ : t ≠ 0) (ht : (t : ℝ) < L₀ - L₁) :
     ∃ s, L₀ - φ s = t ∧ ofLevel hγ hφ hφc h₀ h₁ hγ₀ hγ₁ t = γ s := by
   obtain ⟨s, hs⟩ := exists_sub_eq hφ hφc h₀ h₁ (τ := t)
@@ -280,17 +294,17 @@ theorem exists_sub_eq_and_ofLevel_apply_eq {t : ℝ≥0} (ht₀ : t ≠ 0) (ht :
   refine ⟨s, hs, ?_⟩
   rw [← ofLevel_apply_sub hγ hφ hφc h₀ h₁ hγ₀ hγ₁ s, hs, Real.toNNReal_coe]
 
-/-- From the time `L₀ - L₁` on, the Moore path of `γ` parametrized by the values of `φ` is at the
-limit of `γ` at `+∞`. -/
+/-- From the time $`L_0 - L_1` on, the Moore path of {lean}`γ` parametrized by the values of
+{lean}`φ` is at the limit of {lean}`γ` at $`+\infty`. -/
 theorem ofLevel_apply_of_le {t : ℝ≥0} (ht : L₀ - L₁ ≤ t) :
     ofLevel hγ hφ hφc h₀ h₁ hγ₀ hγ₁ t = x₁ := by
   rw [apply_of_length_le _ (by rwa [length_ofLevel, Real.toNNReal_le_iff_le_coe]),
     target_ofLevel]
 
-/-- **A Moore path with the length, end points and level points of the Moore path of `γ`
-parametrized by the values of `φ` is that Moore path.** A Moore path of length `L₀ - L₁` from `x₀`
-to `x₁` whose point at the time `L₀ - φ s` is `γ s` for every `s` is
-`TauCeti.MoorePath.ofLevel`. -/
+/-- *A Moore path with the length, end points and level points of the Moore path of {lean}`γ`
+parametrized by the values of {lean}`φ` is that Moore path.* A Moore path of length $`L_0 - L_1`
+from {lean}`x₀` to {lean}`x₁` whose point at the time $`L_0 - \varphi s` is $`\gamma s` for every
+$`s` is {name}`TauCeti.MoorePath.ofLevel`. -/
 theorem ext_ofLevel {p : MoorePath X} (hlen : p.length = (L₀ - L₁).toNNReal) (hs : p.source = x₀)
     (ht : p.target = x₁) (hp : ∀ s, p (L₀ - φ s).toNNReal = γ s) :
     p = ofLevel hγ hφ hφc h₀ h₁ hγ₀ hγ₁ := by
@@ -303,10 +317,10 @@ theorem ext_ofLevel {p : MoorePath X} (hlen : p.length = (L₀ - L₁).toNNReal)
   obtain ⟨s, rfl⟩ := exists_eq_toNNReal_sub hφ hφc h₀ h₁ hτ₀ hτL
   rw [hp, ofLevel_apply_sub]
 
-/-- **The Moore path of `γ` parametrized by the values of `φ` is characterized by its length and its
-points on the levels of `φ`.** In a Hausdorff space, a Moore path of length `L₀ - L₁` whose point at
-the time `L₀ - φ s` is `γ s` for every `s` is `TauCeti.MoorePath.ofLevel`: its end points are then
-forced to be the limits of `γ`. -/
+/-- *The Moore path of {lean}`γ` parametrized by the values of {lean}`φ` is characterized by its
+length and its points on the levels of {lean}`φ`.* In a Hausdorff space, a Moore path of length
+$`L_0 - L_1` whose point at the time $`L_0 - \varphi s` is $`\gamma s` for every $`s` is
+{name}`TauCeti.MoorePath.ofLevel`: its end points are then forced to be the limits of {lean}`γ`. -/
 theorem eq_ofLevel [T2Space X] {p : MoorePath X} (hlen : p.length = (L₀ - L₁).toNNReal)
     (hp : ∀ s, p (L₀ - φ s).toNNReal = γ s) : p = ofLevel hγ hφ hφc h₀ h₁ hγ₀ hγ₁ := by
   -- The time `L₀ - φ s` tends to `0` as `s → -∞` and to `L₀ - L₁` as `s → +∞`, so the end points
@@ -322,9 +336,9 @@ theorem eq_ofLevel [T2Space X] {p : MoorePath X} (hlen : p.length = (L₀ - L₁
   · rw [target_def, hlen]
     exact tendsto_nhds_unique (((p.continuous.tendsto _).comp ht₁).congr fun s ↦ hp s) hγ₁
 
-/-- **The Moore path of a trajectory does not depend on its parametrization.** Reparametrizing `γ`
-and the level function `φ` by the same strictly monotone continuous map `h` of `ℝ` onto itself,
-such as a translation `s ↦ s + c`, gives the same Moore path. -/
+/-- *The Moore path of a trajectory does not depend on its parametrization.* Reparametrizing
+{lean}`γ` and the level function {lean}`φ` by the same strictly monotone continuous map {lean}`h` of
+$`\mathbb{R}` onto itself, such as a translation $`s \mapsto s + c`, gives the same Moore path. -/
 theorem ofLevel_comp {h : ℝ → ℝ} (hh : StrictMono h) (hhc : Continuous h)
     (hbot : Tendsto h atBot atBot) (htop : Tendsto h atTop atTop) :
     ofLevel (hγ.comp hhc) (hφ.comp_strictMono hh) (hφc.comp hhc) (h₀.comp hbot) (h₁.comp htop)
@@ -332,8 +346,9 @@ theorem ofLevel_comp {h : ℝ → ℝ} (hh : StrictMono h) (hhc : Continuous h)
   (ext_ofLevel _ _ _ _ _ _ _ (length_ofLevel ..) (source_ofLevel ..) (target_ofLevel ..)
     fun s ↦ ofLevel_apply_sub hγ hφ hφc h₀ h₁ hγ₀ hγ₁ (h s)).symm
 
-/-- The image under a continuous map `f` of the Moore path of `γ` parametrized by the values of `φ`
-is the Moore path of `f ∘ γ` parametrized by the values of `φ`. -/
+/-- The image under a continuous map {lean}`f` of the Moore path of {lean}`γ` parametrized by the
+values of {lean}`φ` is the Moore path of $`f \circ \gamma` parametrized by the values of {lean}`φ`.
+-/
 theorem map_ofLevel (f : C(X, Y)) :
     (ofLevel hγ hφ hφc h₀ h₁ hγ₀ hγ₁).map f =
       ofLevel (f.continuous.comp hγ) hφ hφc h₀ h₁ ((f.continuous.tendsto x₀).comp hγ₀)

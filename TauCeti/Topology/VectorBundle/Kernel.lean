@@ -8,28 +8,31 @@ module
 public import TauCeti.Analysis.Normed.Operator.Splitting.Family
 public import Mathlib.Topology.FiberBundle.Constructions
 public import TauCeti.Topology.VectorBundle.Subbundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel bundle of a continuously split operator family
 
-Suppose `A x : E →L[𝕜] F` is continuous and pairing it with one fixed map
-`q : E →L[𝕜] G` is invertible at every base point. Then its kernels form a
-vector bundle with model fibre `G`, with the topology induced from `X × E`.
-The global trivialization reads a kernel vector through `q`; its inverse is
-`ContinuousLinearMap.kerSection`. These are the native bundle structures on
-local split-kernel coordinates, in particular those of stabilized Fredholm families.
+Suppose $`A(x)`, a continuous $`\Bbbk`-linear map from $`E` to $`F`, is continuous and pairing it
+with one fixed continuous linear map $`q : E \to G` is invertible at every base point. Then its
+kernels form a vector bundle with model fibre $`G`, with the topology induced from $`X \times E`.
+The global trivialization reads a kernel vector through $`q`; its inverse is
+{name}`ContinuousLinearMap.kerSection`. These are the native bundle structures on local split-kernel
+coordinates, in particular those of stabilized Fredholm families.
 
-Use `TauCeti.kernelFiberBundle` as a local instance, followed by
-`TauCeti.kernelVectorBundle`. The topology on the total space is independent
+Use {forward}`TauCeti.kernelFiberBundle` as a local instance, followed by
+{forward}`TauCeti.kernelVectorBundle`. The topology on the total space is independent
 of the splitting and of the model fibre. No finite-dimensionality is needed.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second
   edition, Appendix A.2, for stabilized kernels and determinant bundles.
 
-The coordinates use `ContinuousLinearMap.kernelHomeomorph` and
-`ContinuousLinearMap.kerSection`.
+The coordinates use {name}`ContinuousLinearMap.kernelHomeomorph` and
+{name}`ContinuousLinearMap.kerSection`.
 -/
 
 public section
@@ -43,7 +46,7 @@ variable {𝕜 X E F G : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- The total space of the kernels has the subspace topology from `X × E`,
+/-- The total space of the kernels has the subspace topology from $`X \times E`,
 independently of the model-fibre parameter. -/
 instance instTopologicalSpaceTotalSpaceKernel (G : Type*) (A : X → E →L[𝕜] F) :
     TopologicalSpace (TotalSpace G fun x ↦ (A x).ker) :=
@@ -52,8 +55,8 @@ instance instTopologicalSpaceTotalSpaceKernel (G : Type*) (A : X → E →L[𝕜
 variable [CompleteSpace E] {A : X → E →L[𝕜] F} {q : E →L[𝕜] G}
   (hA : Continuous A) (h : ∀ x, ((A x).prod q).IsInvertible)
 
-/-- A fixed complementary coordinate globally trivializes the kernel bundle.
-The fibre coordinate is `q`, with inverse `kerSection`. -/
+/-- A fixed complementary coordinate globally trivializes the kernel bundle. The fibre coordinate is
+{lean}`q`, with inverse {name (full := ContinuousLinearMap.kerSection)}`kerSection`. -/
 noncomputable def kernelTrivialization :
     Trivialization G (π G fun x ↦ (A x).ker) := by
   have he := (Trivial.homeomorphProd X E).isEmbedding.comp

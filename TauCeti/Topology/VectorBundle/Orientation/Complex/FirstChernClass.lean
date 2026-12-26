@@ -8,80 +8,91 @@ module
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.Topology.VectorBundle.Determinant
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern class of a complex vector bundle
 
-Let `L → B` be a complex line bundle over a topological space `B`, with model fibre `F` of complex
-dimension one. Its underlying real bundle `L_ℝ` is an oriented real plane bundle, each fibre being
-oriented by `(v, i v)` for any nonzero `v` (`TauCeti.VectorBundleOrientation.complex`). The
-**first Chern class** `c₁(L) ∈ H²(B; ℤ)` (`TauCeti.lineFirstChernClass`) is the Euler class of this
-oriented plane bundle, which is `TauCeti.complexEulerClass` in complex rank one.
+Let $`L \to B` be a complex line bundle over a topological space $`B`, with model fibre $`F` of
+complex dimension one. Its underlying real bundle $`L_{\mathbb{R}}` is an oriented real plane
+bundle, each fibre being oriented by $`(v, i v)` for any nonzero $`v`
+({name}`TauCeti.VectorBundleOrientation.complex`). The *first Chern class*
+$`c_1(L) \in H^2(B; \mathbb{Z})` ({forward}`TauCeti.lineFirstChernClass`) is the Euler class of this
+oriented plane bundle, which is {name}`TauCeti.complexEulerClass` in complex rank one.
 
-The laws are the canonical Euler-class laws at `r := 0`, applied directly through
-`TauCeti.lineFirstChernClass_def`:
+The laws are the canonical Euler-class laws at $`r = 0`, applied directly through
+{forward}`TauCeti.lineFirstChernClass_def`:
 
-* `TauCeti.complexEulerClass_pullback` and
-  `TauCeti.complexEulerClass_eq_singularCohomologyMap_of_fiberwise` give naturality under
+* {name}`TauCeti.complexEulerClass_pullback` and
+  {name}`TauCeti.complexEulerClass_eq_singularCohomologyMap_of_fiberwise` give naturality under
   continuous pullback and fibrewise complex-linear isomorphisms over a continuous base map;
-* `TauCeti.complexEulerClass_eq_of_fiberwise` gives invariance under bundle isomorphism;
-* `TauCeti.complexEulerClass_eq_zero_of_forall_ne_zero` and
-  `TauCeti.complexEulerClass_trivial` give vanishing for a nowhere-zero section and a trivial line;
-* `TauCeti.complexEulerClass_eq_neg_of_finrank_eq_one_of_conjugateFiberwise` gives
-  `c₁(L') = -c₁(L)` under a fibrewise conjugate-linear isomorphism; for a continuous base map use
-  `TauCeti.complexEulerClass_eq_neg_one_pow_smul_singularCohomologyMap_of_conjugateFiberwise`
-  at `r := 0`, simplifying `pow_one` and `neg_one_zsmul`.
+* {name}`TauCeti.complexEulerClass_eq_of_fiberwise` gives invariance under bundle isomorphism;
+* {name}`TauCeti.complexEulerClass_eq_zero_of_forall_ne_zero` and
+  {name}`TauCeti.complexEulerClass_trivial` give vanishing for a nowhere-zero section and a trivial
+  line;
+* {name}`TauCeti.complexEulerClass_eq_neg_of_finrank_eq_one_of_conjugateFiberwise` gives
+  $`c_1(L') = -c_1(L)` under a fibrewise conjugate-linear isomorphism; for a continuous base map use
+  {name}`TauCeti.complexEulerClass_eq_neg_one_pow_smul_singularCohomologyMap_of_conjugateFiberwise`
+  at $`r = 0`, simplifying {name}`pow_one` and {name}`neg_one_zsmul`.
 
 The conjugate statement is phrased for an abstract fibrewise conjugate-linear isomorphism, so it
-applies to every model of the conjugate line `conj L`, and, through the conjugate-linear Riesz
-isomorphism of a Hermitian metric, to the dual line `L*`.
+applies to every model of the conjugate line $`\operatorname{conj}(L)`, and, through the
+conjugate-linear Riesz isomorphism of a Hermitian metric, to the dual line $`L^*`.
 
-The first Chern class of a complex vector bundle `E` of any constant rank `r` is that of its
-determinant line, `c₁(E) = c₁(det E)` with `det E = ⋀ʳ E` (`TauCeti.firstChernClass`, on the
-determinant line bundle `TauCeti.DetBundle`). It has the following first properties.
+The first Chern class of a complex vector bundle $`E` of any constant rank $`r` is that of its
+determinant line, $`c_1(E) = c_1(\det E)` with $`\det E = \bigwedge^r E`
+({forward}`TauCeti.firstChernClass`, on the determinant line bundle {name}`TauCeti.DetBundle`). It
+has the following first properties.
 
-* On a line it is the class above, through the isomorphism `det L ≃ L`
-  (`TauCeti.firstChernClass_eq_lineFirstChernClass`); in particular the determinant line, read as
-  a line bundle, has the first Chern class of the bundle (`TauCeti.firstChernClass_detBundle`).
+* On a line it is the class above, through the isomorphism $`\det L \simeq L`
+  ({forward}`TauCeti.firstChernClass_eq_lineFirstChernClass`); in particular the determinant line,
+  read as a line bundle, has the first Chern class of the bundle
+  ({forward}`TauCeti.firstChernClass_detBundle`).
 * It is natural under complex-linear bundle maps over a continuous map of bases
-  (`TauCeti.firstChernClass_eq_singularCohomologyMap_of_fiberwise`), in particular under pullback
-  (`TauCeti.firstChernClass_pullback`) and bundle isomorphism
-  (`TauCeti.firstChernClass_eq_of_fiberwise`), which induce maps of determinant lines.
-* It vanishes when `E` has a global frame of continuous sections, whose wedge is a nowhere-zero
-  section of `det E` (`TauCeti.firstChernClass_eq_zero_of_linearIndependent`); in particular it
-  vanishes for a trivial bundle (`TauCeti.firstChernClass_trivial`) and in rank zero
-  (`TauCeti.firstChernClass_eq_zero_of_finrank_eq_zero`), where `det E = ⋀⁰ E` is spanned by the
-  empty wedge, and over the empty base (`TauCeti.firstChernClass_eq_zero_of_isEmpty`). For a
-  line, a nowhere-zero continuous section kills `c₁(E)`
-  (`TauCeti.firstChernClass_eq_zero_of_forall_ne_zero`), and a section that vanishes nowhere on
-  the image of a map `h` kills `h^* c₁(E)`
-  (`TauCeti.singularCohomologyMap_firstChernClass_eq_zero_of_forall_ne_zero`).
+  ({forward}`TauCeti.firstChernClass_eq_singularCohomologyMap_of_fiberwise`), in particular under
+  pullback ({forward}`TauCeti.firstChernClass_pullback`) and bundle isomorphism
+  ({forward}`TauCeti.firstChernClass_eq_of_fiberwise`), which induce maps of determinant lines.
+* It vanishes when $`E` has a global frame of continuous sections, whose wedge is a nowhere-zero
+  section of $`\det E` ({forward}`TauCeti.firstChernClass_eq_zero_of_linearIndependent`); in
+  particular it vanishes for a trivial bundle ({forward}`TauCeti.firstChernClass_trivial`) and in
+  rank zero ({forward}`TauCeti.firstChernClass_eq_zero_of_finrank_eq_zero`), where
+  $`\det E = \bigwedge^0 E` is spanned by the empty wedge, and over the empty base
+  ({forward}`TauCeti.firstChernClass_eq_zero_of_isEmpty`). For a line, a nowhere-zero continuous
+  section kills $`c_1(E)` ({forward}`TauCeti.firstChernClass_eq_zero_of_forall_ne_zero`), and a
+  section that vanishes nowhere on the image of a map $`h` kills $`h^* c_1(E)`
+  ({forward}`TauCeti.singularCohomologyMap_firstChernClass_eq_zero_of_forall_ne_zero`).
 
 ## Implementation notes
 
-The class of a line bundle is named `lineFirstChernClass` because it is defined directly as an
-Euler class. The rank hypothesis is `finrank ℂ F = 1`, and the class lives in degree `2`,
-definitionally the degree `2 * 0 + 2` of `complexEulerClass` in rank `0 + 1`. Integral
-coefficients are `ULift ℤ`, as for the Euler class.
+The class of a line bundle is named
+{forward (full := TauCeti.lineFirstChernClass)}`lineFirstChernClass` because it is defined directly
+as an Euler class. The rank hypothesis is $`\operatorname{finrank}(\mathbb{C}, F) = 1`, and the
+class lives in degree $`2`, definitionally the degree $`2 \cdot 0 + 2` of
+{name (full := TauCeti.complexEulerClass)}`complexEulerClass` in rank $`0 + 1`. Integral
+coefficients are {lean}`ULift ℤ`, as for the Euler class.
 
-The determinant line `TauCeti.DetBundle ℂ F E` has model fibre `ℂ : Type`, while Euler classes ask
-for the base, the fibres and the model fibre to lie in a common universe. So
-`TauCeti.firstChernClass` is stated for bases and fibres in `Type`; the model fibre `F` of `E` is
-arbitrary. Its naturality under bundle maps compares bundles with arbitrary model fibres, through
-the determinant transport `TauCeti.DetBundle.congrModelHomeomorph`.
+The determinant line $`\operatorname{DetBundle}(\mathbb{C}, F, E)` has model fibre {lean}`ℂ : Type`,
+while Euler classes ask for the base, the fibres and the model fibre to lie in a common universe. So
+{forward}`TauCeti.firstChernClass` is stated for bases and fibres in {lean}`Type`; the model fibre
+$`F` of $`E` is arbitrary. Its naturality under bundle maps compares bundles with arbitrary model
+fibres, through the determinant transport {name}`TauCeti.DetBundle.congrModelHomeomorph`.
 
 ## Main definitions
 
-* `TauCeti.lineFirstChernClass`: the first Chern class `c₁(L) ∈ H²(B; ℤ)` of a complex line bundle,
-  the Euler class of its underlying real plane bundle with the complex orientation.
-* `TauCeti.firstChernClass`: the first Chern class `c₁(E) = c₁(det E)` of a complex vector bundle.
+* {forward}`TauCeti.lineFirstChernClass`: the first Chern class $`c_1(L) \in H^2(B; \mathbb{Z})` of
+  a complex line bundle, the Euler class of its underlying real plane bundle with the complex
+  orientation.
+* {forward}`TauCeti.firstChernClass`: the first Chern class $`c_1(E) = c_1(\det E)` of a complex
+  vector bundle.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 (the top Chern class as the Euler class of the underlying real bundle, and
   Lemma 14.9 on the conjugate bundle).
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §20 (the first Chern class of a complex line bundle as its Euler class).
 -/
 
@@ -106,9 +117,10 @@ variable (F : Type w) [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace �
   [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℂ F E]
   (hF : finrank ℂ F = 1)
 
-/-- **The first Chern class of a complex line bundle** `L → B`: the class `c₁(L) ∈ H²(B; ℤ)`, the
-Euler class of the underlying oriented real plane bundle `L_ℝ` with its complex orientation
-`(v, i v)`, that is `complexEulerClass` in complex rank one. -/
+/-- *The first Chern class of a complex line bundle* $`L \to B`: the class
+$`c_1(L) \in H^2(B; \mathbb{Z})`, the Euler class of the underlying oriented real plane bundle
+$`L_{\mathbb{R}}` with its complex orientation $`(v, i v)`, that is {name}`complexEulerClass` in
+complex rank one. -/
 def lineFirstChernClass :
     (TopCat.of B).singularCohomology (ModuleCat.of ℤ (ULift.{w} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{w} ℤ)) 2 :=
@@ -131,11 +143,11 @@ variable {B : Type} [TopologicalSpace B]
   (E : B → Type) [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommGroup (E b)]
   [∀ b, Module ℂ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℂ F E]
 
-/-- **The first Chern class of a complex vector bundle** `E → B`: the class
-`c₁(E) = c₁(det E) ∈ H²(B; ℤ)` of its determinant line `det E = ⋀ʳ E`, `r` the complex rank of `E`
-(`TauCeti.DetBundle`). On a line it is `TauCeti.lineFirstChernClass`
-(`TauCeti.firstChernClass_eq_lineFirstChernClass`), and in rank zero it vanishes
-(`TauCeti.firstChernClass_eq_zero_of_finrank_eq_zero`). -/
+/-- *The first Chern class of a complex vector bundle* $`E \to B`: the class
+$`c_1(E) = c_1(\det E) \in H^2(B; \mathbb{Z})` of its determinant line $`\det E = \bigwedge^r E`,
+$`r` the complex rank of {lean}`E` ({name}`TauCeti.DetBundle`). On a line it is
+{name}`TauCeti.lineFirstChernClass` ({forward}`TauCeti.firstChernClass_eq_lineFirstChernClass`), and
+in rank zero it vanishes ({forward}`TauCeti.firstChernClass_eq_zero_of_finrank_eq_zero`). -/
 def firstChernClass :
     (TopCat.of B).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) 2 :=
@@ -155,10 +167,10 @@ variable {B' : Type} [TopologicalSpace B']
   {E' : B' → Type} [TopologicalSpace (TotalSpace F' E')] [∀ b, AddCommGroup (E' b)]
   [∀ b, Module ℂ (E' b)] [∀ b, TopologicalSpace (E' b)] [FiberBundle F' E'] [VectorBundle ℂ F' E']
 
-/-- **Naturality of the first Chern class under complex-linear bundle maps.** For a fibrewise
-complex-linear isomorphism `φ b' : E'_{b'} ≃ E_{g b'}` over a continuous map `g : B' → B`,
-continuous on total spaces, between complex vector bundles with model fibres `F'` and `F`,
-`c₁(E') = g^* c₁(E)`. -/
+/-- *Naturality of the first Chern class under complex-linear bundle maps.* For a fibrewise
+complex-linear isomorphism $`\varphi b' : E'_{b'} \simeq E_{g b'}` over a continuous map
+$`g : B' \to B`, continuous on total spaces, between complex vector bundles with model fibres
+{lean}`F'` and {lean}`F`, $`c_1(E') = g^* c_1(E)`. -/
 theorem firstChernClass_eq_singularCohomologyMap_of_fiberwise {g : C(B', B)}
     {φ : ∀ b', E' b' ≃L[ℂ] E (g b')}
     (hφ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (g v.proj) (φ v.proj v.snd)) :
@@ -185,8 +197,8 @@ theorem firstChernClass_eq_singularCohomologyMap_of_fiberwise {g : C(B', B)}
   -- identity on them, which the pullback rewriting lemmas cannot state at the alias type.
   rfl
 
-/-- **Naturality of the first Chern class under pullback**: for a continuous map `f : B' → B`,
-`c₁(f^* E) = f^* c₁(E)`. -/
+/-- *Naturality of the first Chern class under pullback*: for a continuous map $`f : B' \to B`,
+$`c_1(f^* E) = f^* c_1(E)`. -/
 theorem firstChernClass_pullback (f : C(B', B)) :
     firstChernClass F ((⇑f) *ᵖ E) =
       TopCat.singularCohomologyMap (TopCat.ofHom f) 2 (firstChernClass F E) :=
@@ -195,9 +207,9 @@ theorem firstChernClass_pullback (f : C(B', B)) :
 
 end BaseMap
 
-/-- **Isomorphic complex vector bundles have the same first Chern class.** For a fibrewise
-complex-linear isomorphism `φ b : E'_b ≃ E_b`, continuous on total spaces, between complex vector
-bundles with model fibres `F'` and `F`, `c₁(E') = c₁(E)`. -/
+/-- *Isomorphic complex vector bundles have the same first Chern class.* For a fibrewise
+complex-linear isomorphism $`\varphi b : E'_b \simeq E_b`, continuous on total spaces, between
+complex vector bundles with model fibres {lean}`F'` and {lean}`F`, $`c_1(E') = c_1(E)`. -/
 theorem firstChernClass_eq_of_fiberwise
     {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℂ F'] [FiniteDimensional ℂ F']
     {E' : B → Type} [TopologicalSpace (TotalSpace F' E')] [∀ b, AddCommGroup (E' b)]
@@ -208,9 +220,10 @@ theorem firstChernClass_eq_of_fiberwise
   (firstChernClass_eq_singularCohomologyMap_of_fiberwise (g := ContinuousMap.id B) hφ).trans
     (CategoryTheory.ConcreteCategory.congr_hom (TopCat.singularCohomologyMap_id _ _) _)
 
-/-- **A global frame kills the first Chern class.** If `E` has continuous sections `s₁, …, sᵣ`,
-`r` its complex rank, which are linearly independent at every point, then `c₁(E) = 0`: the wedge
-`s₁ ∧ ⋯ ∧ sᵣ` is a nowhere-zero continuous section of `det E`. -/
+/-- *A global frame kills the first Chern class.* If {lean}`E` has continuous sections
+$`s_1, \ldots, s_r`, $`r` its complex rank, which are linearly independent at every point, then
+$`c_1(E) = 0`: the wedge $`s_1 \land \cdots \land s_r` is a nowhere-zero continuous section of
+$`\det E`. -/
 theorem firstChernClass_eq_zero_of_linearIndependent {s : Fin (finrank ℂ F) → ∀ b, E b}
     (hs : ∀ i, Continuous fun b ↦ TotalSpace.mk' F b (s i b))
     (hli : ∀ b, LinearIndependent ℂ fun i ↦ s i b) :
@@ -221,7 +234,7 @@ theorem firstChernClass_eq_zero_of_linearIndependent {s : Fin (finrank ℂ F) �
       ((DetBundle.linearEquiv ℂ F E b).symm.map_ne_zero_iff).2
         ((exteriorPower.ιMulti_ne_zero_iff _).2 (hli b))
 
-/-- **The first Chern class of a complex vector bundle of rank zero vanishes**: its determinant
+/-- *The first Chern class of a complex vector bundle of rank zero vanishes*: its determinant
 line is spanned by the empty wedge. -/
 theorem firstChernClass_eq_zero_of_finrank_eq_zero (hF : finrank ℂ F = 0) :
     firstChernClass F E = 0 := by
@@ -229,15 +242,15 @@ theorem firstChernClass_eq_zero_of_finrank_eq_zero (hF : finrank ℂ F = 0) :
   exact firstChernClass_eq_zero_of_linearIndependent (s := isEmptyElim) isEmptyElim
     fun _ ↦ linearIndependent_empty_type
 
-/-- **The first Chern class of a complex vector bundle over the empty base vanishes**: any family
+/-- *The first Chern class of a complex vector bundle over the empty base vanishes*: any family
 of sections is vacuously a global frame. -/
 theorem firstChernClass_eq_zero_of_isEmpty [IsEmpty B] : firstChernClass F E = 0 :=
   firstChernClass_eq_zero_of_linearIndependent (s := fun _ ↦ isEmptyElim)
     (fun _ ↦ continuous_of_discreteTopology) isEmptyElim
 
 variable (B) in
-/-- **The first Chern class of a trivial complex vector bundle vanishes**: the constant sections
-given by a basis of `V` form a global frame. -/
+/-- *The first Chern class of a trivial complex vector bundle vanishes*: the constant sections
+given by a basis of {lean}`V` form a global frame. -/
 @[simp]
 theorem firstChernClass_trivial (V : Type) [NormedAddCommGroup V] [NormedSpace ℂ V]
     [FiniteDimensional ℂ V] : firstChernClass V (Bundle.Trivial B V) = 0 :=
@@ -246,9 +259,9 @@ theorem firstChernClass_trivial (V : Type) [NormedAddCommGroup V] [NormedSpace �
       (continuous_id.prodMk continuous_const))
     fun _ ↦ (Module.finBasis ℂ V).linearIndependent
 
-/-- **A nowhere-zero section kills the first Chern class of a line.** If `α` is a continuous
-section of a complex line bundle `E` with `α b ≠ 0` for every `b`, then `c₁(E) = 0`: `α` alone is a
-global frame. -/
+/-- *A nowhere-zero section kills the first Chern class of a line.* If {lean}`α` is a continuous
+section of a complex line bundle {lean}`E` with $`\alpha b \ne 0` for every $`b`, then
+$`c_1(E) = 0`: {lean}`α` alone is a global frame. -/
 theorem firstChernClass_eq_zero_of_forall_ne_zero (hF : finrank ℂ F = 1) {α : ∀ b, E b}
     (hα : Continuous fun b ↦ TotalSpace.mk' F b (α b)) (hne : ∀ b, α b ≠ 0) :
     firstChernClass F E = 0 := by
@@ -258,10 +271,10 @@ theorem firstChernClass_eq_zero_of_forall_ne_zero (hF : finrank ℂ F = 1) {α :
   exact firstChernClass_eq_zero_of_linearIndependent (s := fun _ ↦ α) (fun _ ↦ hα) fun b ↦
     (linearIndependent_subsingleton_index_iff _).2 fun _ ↦ hne b
 
-/-- **The first Chern class of a line vanishes along maps into the nonvanishing locus of a
-section.** If `α` is a continuous section of a complex line bundle `E` over `B` and `h : B' → B` is
-a continuous map with `α (h b') ≠ 0` for every `b'`, then `h^* c₁(E) = 0`: the section
-`b' ↦ α (h b')` of `h^* E` vanishes nowhere. -/
+/-- *The first Chern class of a line vanishes along maps into the nonvanishing locus of a section.*
+If {lean}`α` is a continuous section of a complex line bundle {lean}`E` over {lean}`B` and
+$`h : B' \to B` is a continuous map with {lean}`∀ b', α (h b') ≠ 0` for every $`b'`, then
+$`h^* c_1(E) = 0`: the section {lean}`fun b' ↦ α (h b')` of $`h^* E` vanishes nowhere. -/
 theorem singularCohomologyMap_firstChernClass_eq_zero_of_forall_ne_zero
     (hF : finrank ℂ F = 1) {B' : Type} [TopologicalSpace B'] (h : C(B', B)) {α : ∀ b, E b}
     (hα : Continuous fun b ↦ TotalSpace.mk' F b (α b)) (hne : ∀ b', α (h b') ≠ 0) :
@@ -283,8 +296,9 @@ variable {B : Type} [TopologicalSpace B]
   [∀ b, Module ℝ (E b)] [∀ b, Module ℂ (E b)] [∀ b, IsScalarTower ℝ ℂ (E b)]
   [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℂ F E]
 
-/-- **On a line, the two first Chern classes agree**: for a complex line bundle `L`,
-`c₁(det L) = c₁(L)`, through the isomorphism `det L ≃ L` (`TauCeti.DetBundle.lineEquiv`). -/
+/-- *On a line, the two first Chern classes agree*: for a complex line bundle $`L`,
+$`c_1(\det L) = c_1(L)`, through the isomorphism $`\det L \simeq L`
+({name}`TauCeti.DetBundle.lineEquiv`). -/
 theorem firstChernClass_eq_lineFirstChernClass (hF : finrank ℂ F = 1) :
     firstChernClass F E = lineFirstChernClass F E hF := by
   rw [firstChernClass_def, lineFirstChernClass_def, lineFirstChernClass_def]
@@ -299,8 +313,8 @@ variable {B : Type} [TopologicalSpace B]
   {E : B → Type} [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommGroup (E b)]
   [∀ b, Module ℂ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℂ F E]
 
-/-- **A bundle and its determinant line have the same first Chern class**: `c₁(det E) = c₁(E)`,
-the determinant line `det E` being read as a complex line bundle in its own right. -/
+/-- *A bundle and its determinant line have the same first Chern class*: $`c_1(\det E) = c_1(E)`,
+the determinant line $`\det E` being read as a complex line bundle in its own right. -/
 @[simp]
 theorem firstChernClass_detBundle :
     firstChernClass ℂ (DetBundle ℂ F E) = firstChernClass F E :=

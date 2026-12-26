@@ -7,49 +7,57 @@ module
 
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 public import TauCeti.Topology.Sheaves.Cech.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree one Čech cohomology of a disjoint union of open pieces
 
-Let `X` be a topological space that is the disjoint union of the images of open embeddings
-`f i : Y i ⟶ X`, such as a sigma type `Σ i, Y i` with its inclusions `Sigma.mk i`. This file shows
-that a sheaf of modules `F` on `X` has vanishing degree one Čech cohomology as soon as each of its
-restrictions `F|_{Y i}` does (`TauCeti.Topology.isZero_cechCohomology_one_of_isOpenEmbedding`,
-and `TauCeti.Topology.isZero_cechCohomology_one_sigma` for a sigma type).
+Let $`X` be a topological space that is the disjoint union of the images of open embeddings
+$`f i : Y i \longrightarrow X`, such as a sigma type $`\Sigma i, Y i` with its inclusions
+{forward_lean}`Sigma.mk i`. This file shows that a sheaf of modules $`F` on $`X` has vanishing
+degree one Čech cohomology as soon as each of its restrictions $`F|_{Y i}` does
+({forward}`TauCeti.Topology.isZero_cechCohomology_one_of_isOpenEmbedding`, and
+{forward}`TauCeti.Topology.isZero_cechCohomology_one_sigma` for a sigma type).
 
-For the normalization `ν : Σ i, C i ⟶ C` of a nodal curve, whose components `C i` are the pieces,
-this turns the vanishing of `H¹` on each component into the vanishing of `H¹` on the
-normalization. Composed with `TauCeti.Topology.isZero_cechCohomology_one_pushforward`, it gives the
-vanishing of `H¹(C, ν_* ν^* 𝒢)` for the middle term of the normalization sequence
-`0 ⟶ 𝒢 ⟶ ν_* ν^* 𝒢 ⟶ ⊕_nodes 𝒢_node`, which is what
-`TauCeti.Topology.isZero_cechCohomology_one_of_exact` needs to conclude `H¹(C, 𝒢) = 0`.
+For the normalization $`\nu : \Sigma i, C i \longrightarrow C` of a nodal curve, whose components
+$`C(i)` are the pieces, this turns the vanishing of $`H^1` on each component into the vanishing of
+$`H^1` on the normalization. Composed with
+{name}`TauCeti.Topology.isZero_cechCohomology_one_pushforward`, it gives the vanishing of
+$`H^1(C, \nu_* \nu^* \mathcal{G})` for the middle term of the normalization sequence
+$`0 \longrightarrow \mathcal{G} \longrightarrow \nu_* \nu^* \mathcal{G} \longrightarrow \bigoplus_{\text{nodes}} \mathcal{G}_{\text{node}}`,
+which is what
+{name (scope := "TauCeti.Topology.Sheaves.Cech.OneVanishing")}`TauCeti.Topology.isZero_cechCohomology_one_of_exact`
+needs to conclude $`H^1(C, \mathcal{G}) = 0`.
 
-The proof works with cocycles. Let `c` be a cocycle of `F` for an open cover `U` of `X`.
+The proof works with cocycles. Let $`c` be a cocycle of $`F` for an open cover $`U` of $`X`.
 
-* Its restriction to the cover `f i ⁻¹' U k` of `Y i` is a cocycle of `F|_{Y i}`, hence a coboundary
-  `d aᵢ` (`TauCeti.Topology.CechOne.exists_d₀₁_eq_of_isZero_cechCohomology_one`).
-* The images `f i '' (f i ⁻¹' U k)`, indexed by the pairs `(i, k)`, form an open cover of `X`
-  refining `U`, and the sections of `F` over its members are by definition those of `F|_{Y i}`
-  over `f i ⁻¹' U k`. On this cover the zero-cochain `(i, k) ↦ aᵢ k` bounds the restriction of
-  `c`: over two members with the same `i` this is `d aᵢ = c|_{Y i}`, and two members with
-  different `i` do not meet, so there is nothing to check over their empty intersection.
+* Its restriction to the cover $`f(i)^{-1}(U(k))` of $`Y(i)` is a cocycle of $`F|_{Y i}`, hence a
+  coboundary $`d a_i` ({name}`TauCeti.Topology.CechOne.exists_d₀₁_eq_of_isZero_cechCohomology_one`).
+* The images $`f(i)(f(i)^{-1}(U(k)))`, indexed by the pairs $`(i, k)`, form an open cover of $`X`
+  refining $`U`, and the sections of $`F` over its members are by definition those of $`F|_{Y i}`
+  over $`f(i)^{-1}(U(k))`. On this cover the zero-cochain $`(i, k) \mapsto a_i k` bounds the
+  restriction of $`c`: over two members with the same $`i` this is $`d a_i = c|_{Y i}`, and two
+  members with different $`i` do not meet, so there is nothing to check over their empty
+  intersection.
 * Refinement is injective in degree one for a sheaf
-  (`TauCeti.Topology.CechOne.exists_d₀₁_eq_of_d₀₁_eq_cochainsMap₁`), so `c` is a coboundary.
+  ({name}`TauCeti.Topology.CechOne.exists_d₀₁_eq_of_d₀₁_eq_cochainsMap₁`), so $`c` is a coboundary.
 
 ## Main results
 
-* `TauCeti.Topology.CechOne.exists_d₀₁_eq_of_isOpenEmbedding`: every cocycle of every open cover
-  of `X` is a coboundary, if the restrictions of `F` to the pieces have vanishing degree one Čech
-  cohomology.
-* `TauCeti.Topology.isZero_cechCohomology_one_of_isOpenEmbedding`: the degree one Čech cohomology
-  of `F` vanishes under the same hypothesis.
-* `TauCeti.Topology.isZero_cechCohomology_one_sigma`: the case of a sigma type.
+* {forward}`TauCeti.Topology.CechOne.exists_d₀₁_eq_of_isOpenEmbedding`: every cocycle of every open
+  cover of $`X` is a coboundary, if the restrictions of $`F` to the pieces have vanishing degree one
+  Čech cohomology.
+* {forward}`TauCeti.Topology.isZero_cechCohomology_one_of_isOpenEmbedding`: the degree one Čech
+  cohomology of $`F` vanishes under the same hypothesis.
+* {forward}`TauCeti.Topology.isZero_cechCohomology_one_sigma`: the case of a sigma type.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §12, Lemma 12.4, for the injectivity of refinement in degree one.
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, Proc. Sympos. Pure
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, Proc. Sympos. Pure
   Math. 62 (1997), Part 2, 45–96, proof of Lemma 10, for the normalization sequence of a nodal
   curve.
 -/
@@ -68,9 +76,10 @@ variable {X : TopCat.{u}} {R : Type u} [Ring R]
 
 namespace CechOne
 
-/-- The restriction of a cocycle `c` of `F` to an open piece `g : Y ⟶ X` on which `F` has vanishing
-degree one Čech cohomology is a coboundary, read in `F`: there are sections `a k` over the images
-`g '' (g ⁻¹' U k)` with `a l - a k = c k l` over `g '' (g ⁻¹' (U k ⊓ U l))`. -/
+/-- The restriction of a cocycle {lean}`c` of {lean}`F` to an open piece $`g : Y \longrightarrow X`
+on which {lean}`F` has vanishing degree one Čech cohomology is a coboundary, read in {lean}`F`:
+there are sections $`a(k)` over the images $`g(g^{-1}(U(k)))` with $`a(l) - a(k) = c(k, l)` over
+$`g(g^{-1}(U(k) \sqcap U(l)))`. -/
 private theorem exists_map_sub_map_eq_of_isOpenEmbedding (F : TopCat.Sheaf (ModuleCat.{u} R) X)
     {Y : TopCat.{u}} {g : Y ⟶ X} (hg : IsOpenEmbedding g)
     (h : IsZero ((cechCohomology Y (ModuleCat.{u} R) 1).obj (hg.functor.op ⋙ F.obj)))
@@ -97,10 +106,10 @@ private theorem exists_map_sub_map_eq_of_isOpenEmbedding (F : TopCat.Sheaf (Modu
   -- the sections and restriction maps of `F'` are by definition those of `F` on images
   exact e
 
-/-- **Cocycles on a disjoint union of open pieces are coboundaries.** Let `X` be covered by the
-pairwise disjoint images of open embeddings `f i : Y i ⟶ X`, and let `F` be a sheaf of modules on
-`X` whose restriction to each `Y i` has vanishing degree one Čech cohomology. Then every cocycle of
-`F` for an open cover of `X` is a coboundary. -/
+/-- *Cocycles on a disjoint union of open pieces are coboundaries.* Let {lean}`X` be covered by the
+pairwise disjoint images of open embeddings $`f i : Y i \longrightarrow X`, and let {lean}`F` be a
+sheaf of modules on {lean}`X` whose restriction to each $`Y(i)` has vanishing degree one Čech
+cohomology. Then every cocycle of {lean}`F` for an open cover of {lean}`X` is a coboundary. -/
 theorem exists_d₀₁_eq_of_isOpenEmbedding (F : TopCat.Sheaf (ModuleCat.{u} R) X) {ι : Type u}
     {Y : ι → TopCat.{u}} {f : ∀ i, Y i ⟶ X} (hf : ∀ i, IsOpenEmbedding (f i))
     (hcover : ⋃ i, Set.range (f i) = Set.univ)
@@ -151,9 +160,10 @@ end CechOne
 
 open CechOne
 
-/-- **Degree one Čech cohomology of a disjoint union of open pieces.** Let `X` be covered by the
-pairwise disjoint images of open embeddings `f i : Y i ⟶ X`. If the restriction of a sheaf of
-modules `F` on `X` to each `Y i` has vanishing degree one Čech cohomology, then so does `F`. -/
+/-- *Degree one Čech cohomology of a disjoint union of open pieces.* Let {lean}`X` be covered by the
+pairwise disjoint images of open embeddings $`f i : Y i \longrightarrow X`. If the restriction of a
+sheaf of modules {lean}`F` on {lean}`X` to each $`Y(i)` has vanishing degree one Čech cohomology,
+then so does {lean}`F`. -/
 theorem isZero_cechCohomology_one_of_isOpenEmbedding (F : TopCat.Sheaf (ModuleCat.{u} R) X)
     {ι : Type u} {Y : ι → TopCat.{u}} {f : ∀ i, Y i ⟶ X} (hf : ∀ i, IsOpenEmbedding (f i))
     (hcover : ⋃ i, Set.range (f i) = Set.univ)
@@ -164,8 +174,8 @@ theorem isZero_cechCohomology_one_of_isOpenEmbedding (F : TopCat.Sheaf (ModuleCa
   isZero_cechCohomology_one_of_forall_exists_d₀₁_eq _ fun U _ hc ↦
     exists_d₀₁_eq_of_isOpenEmbedding F hf hcover hdisj h U.isOpenCover hc
 
-/-- **Degree one Čech cohomology of a sigma type.** A sheaf of modules on `Σ i, Y i` whose
-restriction to each summand `Y i` has vanishing degree one Čech cohomology has vanishing degree
+/-- *Degree one Čech cohomology of a sigma type.* A sheaf of modules on {lean}`Σ i, Y i` whose
+restriction to each summand $`Y(i)` has vanishing degree one Čech cohomology has vanishing degree
 one Čech cohomology. -/
 theorem isZero_cechCohomology_one_sigma {ι : Type u} {Y : ι → Type u}
     [∀ i, TopologicalSpace (Y i)] (F : TopCat.Sheaf (ModuleCat.{u} R) (TopCat.of (Σ i, Y i)))

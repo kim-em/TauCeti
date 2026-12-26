@@ -11,44 +11,50 @@ public import Mathlib.Topology.Sheaves.KSheaf
 public import TauCeti.Topology.Sets.Compacts
 public import TauCeti.Topology.Sheaves.KSheaf.Equivalence
 public import TauCeti.Topology.Sheaves.KSheaf.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of K-sheaves along proper maps
 
-A K-presheaf on a space `X` (`TopCat.KPresheaf`) is a contravariant functor on the compact
-subsets of `X`. A proper map `f : X ⟶ Y` pulls compact subsets of `Y` back to compact subsets of
-`X` (`TopologicalSpace.Compacts.properPreimage`), so a K-presheaf `P` on `X` pushes forward to
-the K-presheaf `f_* P` on `Y` with
+A K-presheaf on a space $`X` ({name}`TopCat.KPresheaf`) is a contravariant functor on the compact
+subsets of $`X`. A proper map $`f : X \longrightarrow Y` pulls compact subsets of $`Y` back to
+compact subsets of $`X` ({name}`TopologicalSpace.Compacts.properPreimage`), so a K-presheaf $`P` on
+$`X` pushes forward to the K-presheaf $`f_* P` on $`Y` with
 
-`(f_* P)(K) = P(f⁻¹(K))`
+$`(f_* P)(K) = P(f^{-1}(K))`
 
-(Mathlib's `TopCat.KPresheaf.pushforward`). Mathlib proves that it preserves K-sheaves when `X`
-and `Y` are Hausdorff and `Y` is locally compact (`TopCat.KSheaf.isKSheaf_pushforward_obj`), the
-K-sheaf case of Pardon's Lemma A.3.3, and packages this as the functor `TopCat.KSheaf.pushforward`.
+(Mathlib's {name}`TopCat.KPresheaf.pushforward`). Mathlib proves that it preserves K-sheaves when
+$`X` and $`Y` are Hausdorff and $`Y` is locally compact
+({name}`TopCat.KSheaf.isKSheaf_pushforward_obj`), the K-sheaf case of Pardon's Lemma A.3.3, and
+packages this as the functor {name}`TopCat.KSheaf.pushforward`.
 
-**Homotopy K-sheaves.** The same argument applies to K-presheaves of cochain complexes: the
+*Homotopy K-sheaves.* The same argument applies to K-presheaves of cochain complexes: the
 pushforward of a homotopy K-sheaf (Pardon, Definition A.2.5) along a proper map is a homotopy
-K-sheaf (`TopCat.KPresheaf.IsHomotopyKSheaf.pushforward`), which is the homotopy case of Pardon's
-Lemma A.3.3. Taking preimages preserves `⊥`, `⊔` and `⊓`, so its Mayer–Vietoris maps are those of
-`F` at the preimages. A colimit of `F` over the compact neighbourhoods of `f⁻¹(K)`, restricted
-along the preimages of the compact neighbourhoods of `K`, which are cofinal when `Y` is locally
-compact, is a colimit of `f_* F` with the same comparison map to `F(f⁻¹(K))`.
+K-sheaf ({forward}`TopCat.KPresheaf.IsHomotopyKSheaf.pushforward`), which is the homotopy case of
+Pardon's Lemma A.3.3. Taking preimages preserves $`\bot`, $`\sqcup` and $`\sqcap`, so its
+Mayer–Vietoris maps are those of $`F` at the preimages. A colimit of $`F` over the compact
+neighbourhoods of $`f^{-1}(K)`, restricted along the preimages of the compact neighbourhoods of
+$`K`, which are cofinal when $`Y` is locally compact, is a colimit of $`f_* F` with the same
+comparison map to $`F(f^{-1}(K))`.
 
-Local compactness of `Y` is needed. In `ℚ` the compact set `{0}` has no compact neighbourhood,
-so the third K-sheaf axiom at `{0}` asks for an initial object; but the inclusion `{0} → ℚ` is
-proper, and the pushforward along it of a K-sheaf on the point takes its value at the point there.
+Local compactness of $`Y` is needed. In $`\mathbb{Q}` the compact set $`\{0\}` has no compact
+neighbourhood, so the third K-sheaf axiom at $`\{0\}` asks for an initial object; but the inclusion
+$`\{0\} \to \mathbb{Q}` is proper, and the pushforward along it of a K-sheaf on the point takes its
+value at the point there.
 
-**Compatibility with the equivalence of sheaves and K-sheaves.** The K-presheaf
-`TopCat.Presheaf.toKPresheaf` of a presheaf `P` takes `K` to the germs of `P` along `K`. For a
-proper map `f`, the germs of `f_* P` along `K` are the germs of `P` along `f⁻¹(K)`
-(`TopCat.Presheaf.toKPresheafPushforwardIso`): a closed map takes the complement of an open
-neighbourhood `V` of `f⁻¹(K)` to a closed set missing `K`, so the preimages of the open
-neighbourhoods of `K` are cofinal among the open neighbourhoods of `f⁻¹(K)`
-(`TopologicalSpace.Compacts.baseChangeOpenNhdsByProperPreimage`). This holds for every
-presheaf, naturally (`TopCat.Presheaf.pushforwardToKPresheafFunctorIso`), with no separation
-hypothesis. On locally compact Hausdorff spaces it says that pushforward of sheaves and pushforward
-of K-sheaves correspond under the equivalence `TopCat.sheafEquivKSheaf`
-(`TopCat.Sheaf.pushforwardSheafEquivKSheafFunctorIso`), which is Pardon's Definition A.3.4.
+*Compatibility with the equivalence of sheaves and K-sheaves.* The K-presheaf
+{name}`TopCat.Presheaf.toKPresheaf` of a presheaf $`P` takes $`K` to the germs of $`P` along $`K`.
+For a proper map $`f`, the germs of $`f_* P` along $`K` are the germs of $`P` along $`f^{-1}(K)`
+({forward}`TopCat.Presheaf.toKPresheafPushforwardIso`): a closed map takes the complement of an open
+neighbourhood $`V` of $`f^{-1}(K)` to a closed set missing $`K`, so the preimages of the open
+neighbourhoods of $`K` are cofinal among the open neighbourhoods of $`f^{-1}(K)`
+({name}`TopologicalSpace.Compacts.baseChangeOpenNhdsByProperPreimage`). This holds for every
+presheaf, naturally ({forward}`TopCat.Presheaf.pushforwardToKPresheafFunctorIso`), with no
+separation hypothesis. On locally compact Hausdorff spaces it says that pushforward of sheaves and
+pushforward of K-sheaves correspond under the equivalence {name}`TopCat.sheafEquivKSheaf`
+({forward}`TopCat.Sheaf.pushforwardSheafEquivKSheafFunctorIso`), which is Pardon's Definition A.3.4.
 
 ## References
 
@@ -70,10 +76,10 @@ namespace KPresheaf
 variable {C : Type u} [Category.{v} C] [Abelian C] {X Y : TopCat.{w}} [T2Space X] [T2Space Y]
   (f : X ⟶ Y) (hf : IsProperMap f)
 
-/-- **Pushforward along a proper map preserves homotopy K-sheaves** (Pardon, Lemma A.3.3). If `X`
-and `Y` are Hausdorff, `Y` is locally compact and `F` is a homotopy K-sheaf of cochain complexes
-on `X`, then its pushforward `K ↦ F(f⁻¹(K))` along a proper map `f : X ⟶ Y` is a homotopy
-K-sheaf on `Y`. -/
+/-- *Pushforward along a proper map preserves homotopy K-sheaves* (Pardon, Lemma A.3.3). If
+{lean}`X` and {lean}`Y` are Hausdorff, {lean}`Y` is locally compact and {lean}`F` is a homotopy
+K-sheaf of cochain complexes on {lean}`X`, then its pushforward $`K \mapsto F(f^{-1}(K))` along a
+proper map $`f : X \longrightarrow Y` is a homotopy K-sheaf on {lean}`Y`. -/
 theorem IsHomotopyKSheaf.pushforward [LocallyCompactSpace Y]
     {F : KPresheaf (CochainComplex C ℤ) X} (hF : F.IsHomotopyKSheaf) :
     ((KPresheaf.pushforward f hf).obj F).IsHomotopyKSheaf where
@@ -109,10 +115,11 @@ namespace Presheaf
 variable {C : Type u} [Category.{v} C] [HasColimitsOfSize.{w, w} C] {X Y : TopCat.{w}}
   (f : X ⟶ Y) (hf : IsProperMap f)
 
-/-- The comparison of the germs of `f_* P` along `K` with the germs of `P` along `f⁻¹(K)`: the
-diagram of `f_* P` on the open neighbourhoods of `K` is, by definition of `pushforward`, that of
-`P` on their preimages, which are cofinal among the open neighbourhoods of `f⁻¹(K)`, so the germs
-of `P` along `f⁻¹(K)`, restricted to these preimages, are a colimit of it. -/
+/-- The comparison of the germs of $`f_* P` along {lean}`K` with the germs of {lean}`P` along
+$`f^{-1}(K)`: the diagram of $`f_* P` on the open neighbourhoods of {lean}`K` is, by definition of
+{name}`pushforward`, that of {lean}`P` on their preimages, which are cofinal among the open
+neighbourhoods of $`f^{-1}(K)`, so the germs of {lean}`P` along $`f^{-1}(K)`, restricted to these
+preimages, are a colimit of it. -/
 private noncomputable def toKPresheafPushforwardIsoApp (P : Presheaf C X) (K : Compacts Y) :
     ((pushforward C f).obj P).toKPresheaf.obj (op K) ≅
       P.toKPresheaf.obj (op (Compacts.properPreimage hf K)) :=
@@ -134,9 +141,10 @@ private lemma kGerm_toKPresheafPushforwardIsoApp_hom (P : Presheaf C X) (K : Com
         (P.isColimitToKPresheafObjCocone (Compacts.properPreimage hf K)))
     (op (⟨U, h⟩ : ↥K.openNhds))
 
-/-- **Germs of a pushforward along a proper map** (Pardon, Definition A.3.4). For a proper map
-`f : X ⟶ Y`, the germs of the pushforward `f_* P` along a compact `K ⊆ Y` are the germs of `P`
-along `f⁻¹(K)`: the K-presheaf of `f_* P` is the pushforward of the K-presheaf of `P`. -/
+/-- *Germs of a pushforward along a proper map* (Pardon, Definition A.3.4). For a proper map
+$`f : X \longrightarrow Y`, the germs of the pushforward $`f_* P` along a compact $`K \subseteq Y`
+are the germs of {lean}`P` along $`f^{-1}(K)`: the K-presheaf of $`f_* P` is the pushforward of the
+K-presheaf of {lean}`P`. -/
 noncomputable def toKPresheafPushforwardIso (P : Presheaf C X) :
     ((pushforward C f).obj P).toKPresheaf ≅ (KPresheaf.pushforward f hf).obj P.toKPresheaf :=
   NatIso.ofComponents (fun K ↦ toKPresheafPushforwardIsoApp f hf P K.unop)
@@ -147,8 +155,8 @@ noncomputable def toKPresheafPushforwardIso (P : Presheaf C X) :
           (P.kGerm_toKPresheaf_map _ _ _).symm.trans
             (kGerm_toKPresheafPushforwardIsoApp_hom_assoc f hf P K.unop U hU _).symm
 
-/-- `toKPresheafPushforwardIso` sends the germ along `K` of a section of `f_* P` over `U` to the
-germ along `f⁻¹(K)` of the same section of `P` over `f⁻¹(U)`. -/
+/-- {name}`toKPresheafPushforwardIso` sends the germ along {lean}`K` of a section of $`f_* P` over
+{lean}`U` to the germ along $`f^{-1}(K)` of the same section of {lean}`P` over $`f^{-1}(U)`. -/
 @[reassoc (attr := simp)]
 theorem kGerm_toKPresheafPushforwardIso_hom_app (P : Presheaf C X) (K : Compacts Y) (U : Opens Y)
     (h : (K : Set Y) ⊆ U) :
@@ -157,8 +165,10 @@ theorem kGerm_toKPresheafPushforwardIso_hom_app (P : Presheaf C X) (K : Compacts
         (Set.preimage_mono h) :=
   kGerm_toKPresheafPushforwardIsoApp_hom f hf P K U h
 
-/-- `(toKPresheafPushforwardIso f hf P).inv` sends the germ along `f⁻¹(K)` of a section of `P`
-over the preimage of `U` to the germ along `K` of the same section of `f_* P`. -/
+/-- {lean}`(toKPresheafPushforwardIso f hf P).inv` sends the germ along $`f^{-1}(K)` of a section of
+{lean}`P` over the preimage of {lean}`U` to the germ along {lean}`K` of the same section of
+$`f_* P`.
+-/
 @[simp, reassoc]
 theorem kGerm_toKPresheafPushforwardIso_inv_app (P : Presheaf C X) (K : Compacts Y) (U : Opens Y)
     (h : (K : Set Y) ⊆ U) :
@@ -169,9 +179,9 @@ theorem kGerm_toKPresheafPushforwardIso_inv_app (P : Presheaf C X) (K : Compacts
   (Iso.comp_inv_eq ((P.toKPresheafPushforwardIso f hf).app (op K))).2
     (kGerm_toKPresheafPushforwardIso_hom_app f hf P K U h).symm
 
-/-- **Pushforward commutes with taking K-presheaves.** For a proper map `f : X ⟶ Y`, taking
-K-presheaves of presheaves pushed forward along `f` is, naturally, pushing forward their
-K-presheaves along `f`. -/
+/-- *Pushforward commutes with taking K-presheaves.* For a proper map $`f : X \longrightarrow Y`,
+taking K-presheaves of presheaves pushed forward along {lean}`f` is, naturally, pushing forward
+their K-presheaves along {lean}`f`. -/
 noncomputable def pushforwardToKPresheafFunctorIso :
     pushforward C f ⋙ toKPresheafFunctor (A := C) (X := Y) ≅
       toKPresheafFunctor (A := C) (X := X) ⋙ KPresheaf.pushforward f hf :=
@@ -206,10 +216,10 @@ variable {C : Type u} [Category.{v} C] [HasLimitsOfSize.{w, w} C] [HasColimitsOf
   [T2Space X] [LocallyCompactSpace X] [T2Space Y] [LocallyCompactSpace Y]
   (f : X ⟶ Y) (hf : IsProperMap f)
 
-/-- **Pushforward commutes with the equivalence of sheaves and K-sheaves** (Pardon,
-Definition A.3.4). For a proper map `f : X ⟶ Y` of locally compact Hausdorff spaces, pushing a
-sheaf forward along `f` and then taking its K-sheaf is, naturally, taking its K-sheaf and then
-pushing that forward along `f`. -/
+/-- *Pushforward commutes with the equivalence of sheaves and K-sheaves* (Pardon, Definition A.3.4).
+For a proper map $`f : X \longrightarrow Y` of locally compact Hausdorff spaces, pushing a sheaf
+forward along {lean}`f` and then taking its K-sheaf is, naturally, taking its K-sheaf and then
+pushing that forward along {lean}`f`. -/
 noncomputable def pushforwardSheafEquivKSheafFunctorIso :
     pushforward C f ⋙ (sheafEquivKSheaf C Y).functor ≅
       (sheafEquivKSheaf C X).functor ⋙ KSheaf.pushforward f hf :=

@@ -8,69 +8,72 @@ module
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Connected.LocallyConnected
 import TauCeti.Topology.LocallyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform local connectedness
 
-A set `s` in a pseudometric space is **uniformly locally connected** when the connected sets
-joining nearby points can be chosen small *at a rate independent of where they are*: for every
-`ε > 0` there is a single `δ > 0` such that any two points of `s` at distance less than `δ` lie in
-a connected subset of `s` of diameter at most `ε`.
+A set $`s` in a pseudometric space is *uniformly locally connected* when the connected sets joining
+nearby points can be chosen small _at a rate independent of where they are_: for every
+$`\varepsilon > 0` there is a single $`\delta > 0` such that any two points of $`s` at distance less
+than $`\delta` lie in a connected subset of $`s` of diameter at most $`\varepsilon`.
 
 This is the metric strengthening of local connectedness, and the two notions are *equivalent on a
 compact set*. That equivalence is what this file proves:
-`IsCompact.isUniformlyLocallyConnected` derives the uniform statement from the local one by
-a Lebesgue-number argument, and `TauCeti.IsUniformlyLocallyConnected.locallyConnectedSpace` returns
-from the uniform statement to the local one with no compactness at all.
+{forward}`IsCompact.isUniformlyLocallyConnected` derives the uniform statement from the local one by
+a Lebesgue-number argument, and {forward}`TauCeti.IsUniformlyLocallyConnected.locallyConnectedSpace`
+returns from the uniform statement to the local one with no compactness at all.
 
-Compactness is genuinely needed for the first direction. The graph of `x ↦ sin (1 / x)` over
-`(0, 1]` is homeomorphic to an interval, hence locally connected, but not uniformly so: the
-oscillations crowd together as `x → 0`, so two points of equal ordinate on distinct oscillations
-come arbitrarily close to one another, while every connected subset of the graph joining them
-sweeps out a whole oscillation and so meets ordinates near both `1` and `-1`. Such a set has
-diameter at least `2`, so no `δ` works for `ε = 1`. It fails no hypothesis but compactness.
+Compactness is genuinely needed for the first direction. The graph of $`x \mapsto \sin (1 / x)` over
+$`(0, 1]` is homeomorphic to an interval, hence locally connected, but not uniformly so: the
+oscillations crowd together as $`x \to 0`, so two points of equal ordinate on distinct oscillations
+come arbitrarily close to one another, while every connected subset of the graph joining them sweeps
+out a whole oscillation and so meets ordinates near both $`1` and $`-1`. Such a set has diameter at
+least $`2`, so no $`\delta` works for $`\varepsilon = 1`. It fails no hypothesis but compactness.
 
 ## Why this notion
 
 Local connectedness is a statement about one point at a time, and an argument that must produce a
-small connected set near *every* point of a set at once cannot use it directly. The uniform form is
+small connected set near _every_ point of a set at once cannot use it directly. The uniform form is
 what such arguments actually consume, and on a compact set it costs nothing extra.
 
 In Carathéodory's continuity theorem, a conformal map of the disc onto a bounded domain with locally
-connected boundary extends continuously to the closed disc. Controlling the image of a crosscut
-uses a uniform `ε`–`δ` supply of small connected sets joining nearby boundary points. The boundary
-of a bounded plane domain is compact, so the equivalence proved here converts local connectedness
-into that uniform form. The conformal applications are in
-`TauCeti/Analysis/Complex/Conformal/Jordan/Domain.lean` and
-`TauCeti/Analysis/Complex/Conformal/LocallyConnectedBoundary.lean`.
+connected boundary extends continuously to the closed disc. Controlling the image of a crosscut uses
+a uniform $`\varepsilon`–$`\delta` supply of small connected sets joining nearby boundary points.
+The boundary of a bounded plane domain is compact, so the equivalence proved here converts local
+connectedness into that uniform form. The conformal applications are in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Jordan.Domain` and
+{module -checked}`TauCeti.Analysis.Complex.Conformal.LocallyConnectedBoundary`.
 
 The definition and both implications hold in an arbitrary pseudometric space.
 
 ## Main definitions
 
-* `TauCeti.IsUniformlyLocallyConnected` — the uniform `ε`–`δ` form of local connectedness for a
-  set in a pseudometric space.
+* {forward}`TauCeti.IsUniformlyLocallyConnected` — the uniform $`\varepsilon`–$`\delta` form of
+  local connectedness for a set in a pseudometric space.
 
 ## Main results
 
-* `IsCompact.isUniformlyLocallyConnected` — a compact locally connected set is uniformly locally
-  connected.
-* `TauCeti.IsUniformlyLocallyConnected.locallyConnectedSpace` — a uniformly locally connected set
-  is locally connected; no compactness is used.
-* `TauCeti.IsUniformlyLocallyConnected.exists_isConnected_superset` — a small enough subset is
-  enclosed in a bounded connected subset of small diameter, at a rate independent of the subset.
-* `IsCompact.isUniformlyLocallyConnected_iff` — on a compact set the two notions agree.
-* `Convex.isUniformlyLocallyConnected` — a convex set in a real seminormed space is uniformly
-  locally connected, with the joining segment as the connected set.
-* `TauCeti.isUniformlyLocallyConnected_image_of_isCompact` — a continuous image of a compact,
-  locally connected set is uniformly locally connected.
+* {forward}`IsCompact.isUniformlyLocallyConnected` — a compact locally connected set is uniformly
+  locally connected.
+* {forward}`TauCeti.IsUniformlyLocallyConnected.locallyConnectedSpace` — a uniformly locally
+  connected set is locally connected; no compactness is used.
+* {forward}`TauCeti.IsUniformlyLocallyConnected.exists_isConnected_superset` — a small enough subset
+  is enclosed in a bounded connected subset of small diameter, at a rate independent of the subset.
+* {forward}`IsCompact.isUniformlyLocallyConnected_iff` — on a compact set the two notions agree.
+* {forward}`Convex.isUniformlyLocallyConnected` — a convex set in a real seminormed space is
+  uniformly locally connected, with the joining segment as the connected set.
+* {forward}`TauCeti.isUniformlyLocallyConnected_image_of_isCompact` — a continuous image of a
+  compact, locally connected set is uniformly locally connected.
 
 ## References
 
-* R. L. Moore, *Foundations of Point Set Theory*, Ch. IV (uniform local connectedness, "property
+* R. L. Moore, _Foundations of Point Set Theory_, Ch. IV (uniform local connectedness, "property
   S").
-* J. G. Hocking and G. S. Young, *Topology*, Ch. 3.
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 2 (the use in Carathéodory's
+* J. G. Hocking and G. S. Young, _Topology_, Ch. 3.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Ch. 2 (the use in Carathéodory's
   continuity theorem).
 -/
 
@@ -82,36 +85,37 @@ open Metric Set Topology
 
 variable {X : Type*} [PseudoMetricSpace X] {s : Set X}
 
-/-- A set `s` is **uniformly locally connected** if for every `ε > 0` there is a `δ > 0` such that
-any two points of `s` at distance less than `δ` are joined by a connected subset of `s` of diameter
-at most `ε`.
+/-- A set {lean}`s` is *uniformly locally connected* if for every $`\varepsilon > 0` there is a
+$`\delta > 0` such that any two points of {lean}`s` at distance less than $`\delta` are joined by a
+connected subset of {lean}`s` of diameter at most $`\varepsilon`.
 
 The smallness of the joining set is spelled out as a pairwise distance bound rather than as
-`Metric.diam C ≤ ε`, because `Metric.diam` is `0` on an unbounded set, which would let an unbounded
-`C` satisfy the condition vacuously. The lemma
-`TauCeti.IsUniformlyLocallyConnected.exists_isConnected_diam_le` recovers the diameter phrasing,
-boundedness of the joining set being one of its consequences. -/
+$`\operatorname{diam}(C) \le \varepsilon`, because {name}`Metric.diam` is $`0` on an unbounded set,
+which would let an unbounded $`C` satisfy the condition vacuously. The lemma
+{forward}`TauCeti.IsUniformlyLocallyConnected.exists_isConnected_diam_le` recovers the diameter
+phrasing, boundedness of the joining set being one of its consequences. -/
 def IsUniformlyLocallyConnected (s : Set X) : Prop :=
   ∀ ε > 0, ∃ δ > 0, ∀ a ∈ s, ∀ b ∈ s, dist a b < δ →
     ∃ C ⊆ s, IsConnected C ∧ a ∈ C ∧ b ∈ C ∧ ∀ x ∈ C, ∀ y ∈ C, dist x y ≤ ε
 
-/-- `TauCeti.IsUniformlyLocallyConnected` restated as an `Iff`, so that it can be established and
-consumed in its native pairwise-distance form without unfolding the definition — which downstream
-modules cannot do, the definition being public but not exposed. -/
+/-- {name}`TauCeti.IsUniformlyLocallyConnected` restated as an {name}`Iff`, so that it can be
+established and consumed in its native pairwise-distance form without unfolding the definition —
+which downstream modules cannot do, the definition being public but not exposed. -/
 theorem isUniformlyLocallyConnected_def :
     IsUniformlyLocallyConnected s ↔ ∀ ε > 0, ∃ δ > 0, ∀ a ∈ s, ∀ b ∈ s, dist a b < δ →
       ∃ C ⊆ s, IsConnected C ∧ a ∈ C ∧ b ∈ C ∧ ∀ x ∈ C, ∀ y ∈ C, dist x y ≤ ε := Iff.rfl
 
-/-- The elimination form of `TauCeti.IsUniformlyLocallyConnected`: each `ε > 0` comes with a `δ > 0`
-serving every pair of points of `s` at distance less than `δ` at once. -/
+/-- The elimination form of {name}`TauCeti.IsUniformlyLocallyConnected`: each $`\varepsilon > 0`
+comes with a $`\delta > 0` serving every pair of points of {lean}`s` at distance less than $`\delta`
+at once. -/
 theorem IsUniformlyLocallyConnected.exists_isConnected (h : IsUniformlyLocallyConnected s) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ δ > 0, ∀ a ∈ s, ∀ b ∈ s, dist a b < δ →
       ∃ C ⊆ s, IsConnected C ∧ a ∈ C ∧ b ∈ C ∧ ∀ x ∈ C, ∀ y ∈ C, dist x y ≤ ε :=
   isUniformlyLocallyConnected_def.mp h ε hε
 
-/-- The diameter phrasing of `TauCeti.IsUniformlyLocallyConnected`: the joining set is bounded and
-has diameter at most `ε`. -/
+/-- The diameter phrasing of {name}`TauCeti.IsUniformlyLocallyConnected`: the joining set is bounded
+and has diameter at most {lean}`ε`. -/
 theorem IsUniformlyLocallyConnected.exists_isConnected_diam_le (h : IsUniformlyLocallyConnected s)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ a ∈ s, ∀ b ∈ s, dist a b < δ →
@@ -122,8 +126,9 @@ theorem IsUniformlyLocallyConnected.exists_isConnected_diam_le (h : IsUniformlyL
   exact ⟨C, hCs, hCconn, hCa, hCb, isBounded_iff.mpr ⟨ε, hCsmall⟩,
     diam_le_of_forall_dist_le hε.le hCsmall⟩
 
-/-- `TauCeti.IsUniformlyLocallyConnected` is equivalent to its diameter phrasing: it may be
-established, and not just used, from joining sets that are bounded and of diameter at most `ε`. -/
+/-- {name}`TauCeti.IsUniformlyLocallyConnected` is equivalent to its diameter phrasing: it may be
+established, and not just used, from joining sets that are bounded and of diameter at most
+$`\varepsilon`. -/
 theorem isUniformlyLocallyConnected_iff_exists_isConnected_diam_le :
     IsUniformlyLocallyConnected s ↔ ∀ ε > 0, ∃ δ > 0, ∀ a ∈ s, ∀ b ∈ s, dist a b < δ →
       ∃ C ⊆ s, IsConnected C ∧ a ∈ C ∧ b ∈ C ∧ Bornology.IsBounded C ∧ diam C ≤ ε := by
@@ -135,11 +140,12 @@ theorem isUniformlyLocallyConnected_iff_exists_isConnected_diam_le :
   exact ⟨C, hCs, hCconn, hCa, hCb,
     fun x hx y hy => (dist_le_diam_of_mem hCbdd hx hy).trans hCdiam⟩
 
-/-- **A uniformly locally connected set encloses each of its small subsets in a small connected
-set.** For every `ε > 0` there is a single `δ > 0` — depending on `s` and `ε` alone — such that
-every nonempty bounded subset of `s` of diameter less than `δ` is contained in a connected subset
-of `s` that is bounded and has diameter at most `ε`. The explicit boundedness lets callers turn
-the diameter bound into a bound on the distance between any two points of the enclosing set. -/
+/-- *A uniformly locally connected set encloses each of its small subsets in a small connected set.*
+For every $`\varepsilon > 0` there is a single $`\delta > 0` — depending on {lean}`s` and {lean}`ε`
+alone — such that every nonempty bounded subset of {lean}`s` of diameter less than $`\delta` is
+contained in a connected subset of {lean}`s` that is bounded and has diameter at most {lean}`ε`. The
+explicit boundedness lets callers turn the diameter bound into a bound on the distance between any
+two points of the enclosing set. -/
 theorem IsUniformlyLocallyConnected.exists_isConnected_superset
     (h : IsUniformlyLocallyConnected s) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ t ⊆ s, Bornology.IsBounded t → t.Nonempty → diam t < δ →
@@ -190,13 +196,14 @@ protected theorem _root_.Convex.isUniformlyLocallyConnected {E : Type*}
 
 /-! ## The compact case: local connectedness suffices -/
 
-/-- **A compact locally connected set is uniformly locally connected.**
+/-- *A compact locally connected set is uniformly locally connected.*
 
-Given `ε > 0`, local connectedness supplies for each point a connected open neighbourhood inside
-the ball of radius `ε / 2` about it — the connected component of that ball, open precisely because
-the subspace is locally connected. These cover the compact set, and a Lebesgue number `δ` for the
-cover does the rest: two points at distance less than `δ` lie in a common ball of radius `δ`, hence
-in a common member of the cover, whose points are pairwise within `ε` of one another. -/
+Given $`\varepsilon > 0`, local connectedness supplies for each point a connected open neighbourhood
+inside the ball of radius $`\varepsilon / 2` about it — the connected component of that ball, open
+precisely because the subspace is locally connected. These cover the compact set, and a Lebesgue
+number $`\delta` for the cover does the rest: two points at distance less than $`\delta` lie in a
+common ball of radius $`\delta`, hence in a common member of the cover, whose points are pairwise
+within {lean}`ε` of one another. -/
 protected theorem _root_.IsCompact.isUniformlyLocallyConnected [LocallyConnectedSpace s]
     (hs : IsCompact s) : IsUniformlyLocallyConnected s := by
   have : CompactSpace s := isCompact_iff_compactSpace.mp hs
@@ -232,13 +239,14 @@ protected theorem _root_.IsCompact.isUniformlyLocallyConnected [LocallyConnected
 
 /-! ## The converse: uniform local connectedness implies local connectedness -/
 
-/-- **A uniformly locally connected set is locally connected.** No compactness is needed.
+/-- *A uniformly locally connected set is locally connected.* No compactness is needed.
 
-The connected neighbourhood of a point `x` of `s` inside a prescribed ball is built by *taking all
-candidates at once*: the union of every connected subset of `s` that contains `x` and stays within
-`ε / 2` of it. The union is connected because all its members contain `x`, it stays inside the ball
-of radius `ε` about `x`, and it is a neighbourhood of `x` in `s` because the uniform hypothesis
-puts every point within `δ` of `x` into one of the sets being united. -/
+The connected neighbourhood of a point $`x` of {lean}`s` inside a prescribed ball is built by
+*taking all candidates at once*: the union of every connected subset of {lean}`s` that contains $`x`
+and stays within $`\varepsilon / 2` of it. The union is connected because all its members contain
+$`x`, it stays inside the ball of radius $`\varepsilon` about $`x`, and it is a neighbourhood of
+$`x` in {lean}`s` because the uniform hypothesis puts every point within $`\delta` of $`x` into one
+of the sets being united. -/
 theorem IsUniformlyLocallyConnected.locallyConnectedSpace (h : IsUniformlyLocallyConnected s) :
     LocallyConnectedSpace s := by
   rw [locallyConnectedSpace_iff_connected_subsets]
@@ -263,18 +271,18 @@ theorem IsUniformlyLocallyConnected.locallyConnectedSpace (h : IsUniformlyLocall
     rintro y ⟨C, hC, hyC⟩
     exact hball (mem_ball.mpr (lt_of_le_of_lt (mem_closedBall.mp (hC.2.2 hyC)) (by linarith)))
 
-/-- **On a compact set, uniform local connectedness and local connectedness agree.** The forward
-implication is `TauCeti.IsUniformlyLocallyConnected.locallyConnectedSpace`, which needs no
-compactness; the backward one is `IsCompact.isUniformlyLocallyConnected`, which does. -/
+/-- *On a compact set, uniform local connectedness and local connectedness agree.* The forward
+implication is {name}`TauCeti.IsUniformlyLocallyConnected.locallyConnectedSpace`, which needs no
+compactness; the backward one is {name}`IsCompact.isUniformlyLocallyConnected`, which does. -/
 protected theorem _root_.IsCompact.isUniformlyLocallyConnected_iff (hs : IsCompact s) :
     IsUniformlyLocallyConnected s ↔ LocallyConnectedSpace s :=
   ⟨fun h => h.locallyConnectedSpace, fun h => haveI := h; hs.isUniformlyLocallyConnected⟩
 
 /-! ## Continuous images -/
 
-/-- **A continuous image of a compact, locally connected set is uniformly locally connected.** The
-uniform companion of `TauCeti.locallyConnectedSpace_image_of_isCompact`: that lemma makes the image
-locally connected, the image is compact, and on a compact set the two notions agree. -/
+/-- *A continuous image of a compact, locally connected set is uniformly locally connected.* The
+uniform companion of {name}`TauCeti.locallyConnectedSpace_image_of_isCompact`: that lemma makes the
+image locally connected, the image is compact, and on a compact set the two notions agree. -/
 theorem isUniformlyLocallyConnected_image_of_isCompact {Z : Type*} [TopologicalSpace Z] [T2Space X]
     {t : Set Z} {g : Z → X} [LocallyConnectedSpace t] (ht : IsCompact t) (hg : ContinuousOn g t) :
     IsUniformlyLocallyConnected (g '' t) :=

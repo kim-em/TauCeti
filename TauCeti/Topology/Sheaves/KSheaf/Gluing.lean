@@ -10,23 +10,26 @@ public import Mathlib.Topology.Sheaves.KSheaf
 import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 import TauCeti.CategoryTheory.Sites.IsSheafFor
 import TauCeti.Topology.Sheaves.KSheaf.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite gluing for K-presheaves
 
-The first two K-sheaf axioms, that `F(∅)` is terminal and that `F` takes the square of
-`K₁ ∩ K₂ ⊆ K₁, K₂ ⊆ K₁ ∪ K₂` to a pullback square, already imply the sheaf condition for every
-finite family of compact sets covering a compact set, by induction on the number of members. No
-local compactness and no third K-sheaf axiom is used.
+The first two K-sheaf axioms, that $`F(\emptyset)` is terminal and that $`F` takes the square of
+$`K_1 \cap K_2 \subseteq K_1, K_2 \subseteq K_1 \cup K_2` to a pullback square, already imply the
+sheaf condition for every finite family of compact sets covering a compact set, by induction on the
+number of members. No local compactness and no third K-sheaf axiom is used.
 
 ## Main results
 
-* `TopCat.KPresheaf.eq_of_forall_map_eq_of_finset` and
-  `TopCat.KPresheaf.exists_forall_map_eq_of_finset`: uniqueness and existence of gluing on a
-  compact set covered by finitely many members `K i`, `i ∈ s`, of a family of compact sets.
-* `TopCat.KPresheaf.isSheafFor_ofArrows`: a K-presheaf of types on a Hausdorff space satisfying the
-  first two K-sheaf axioms is a sheaf for every finite family of compact sets covering a compact
-  set.
+* {forward}`TopCat.KPresheaf.eq_of_forall_map_eq_of_finset` and
+  {forward}`TopCat.KPresheaf.exists_forall_map_eq_of_finset`: uniqueness and existence of gluing on
+  a compact set covered by finitely many members $`K(i)`, $`i \in s`, of a family of compact sets.
+* {forward}`TopCat.KPresheaf.isSheafFor_ofArrows`: a K-presheaf of types on a Hausdorff space
+  satisfying the first two K-sheaf axioms is a sheaf for every finite family of compact sets
+  covering a compact set.
 
 ## References
 
@@ -52,8 +55,8 @@ variable {X : TopCat.{u}} [T2Space X] {G : KPresheaf (Type v) X}
 
 include hG₀ hG
 
-/-- Uniqueness of gluing: two elements of `G(L)`, for `L` covered by the members `K i`, `i ∈ s`,
-agree if they agree on every compact subset of `L` lying in a single member. -/
+/-- Uniqueness of gluing: two elements of $`G(L)`, for {lean}`L` covered by the members $`K(i)`,
+$`i \in s`, agree if they agree on every compact subset of {lean}`L` lying in a single member. -/
 theorem eq_of_forall_map_eq_of_finset (s : Finset ι) {L : Compacts X} (hL : L ≤ s.sup K)
     {x y : G.obj (op L)}
     (h : ∀ i ∈ s, ∀ (M : Compacts X) (hM : M ≤ L), M ≤ K i →
@@ -73,8 +76,9 @@ theorem eq_of_forall_map_eq_of_finset (s : Finset ι) {L : Compacts X} (hL : L �
     rw [map_opHomOfLE_comp_map_opHomOfLE_apply, map_opHomOfLE_comp_map_opHomOfLE_apply]
     exact h i (Finset.mem_insert_of_mem hi) _ _ hMi
 
-/-- Existence of gluing: a family of elements of `G(K i)` agreeing on every compact set lying in two
-members glues to an element of `G(L)`, for `L` covered by the members `K i`, `i ∈ s`. -/
+/-- Existence of gluing: a family of elements of $`G(K(i))` agreeing on every compact set lying in
+two members glues to an element of $`G(L)`, for {lean}`L` covered by the members $`K(i)`,
+$`i \in s`. -/
 theorem exists_forall_map_eq_of_finset (x : ∀ i, G.obj (op (K i)))
     (hx : ∀ i j (M : Compacts X) (hi : M ≤ K i) (hj : M ≤ K j),
       G.map (opHomOfLE hi) (x i) = G.map (opHomOfLE hj) (x j)) (s : Finset ι) {L : Compacts X}
@@ -108,9 +112,10 @@ theorem exists_forall_map_eq_of_finset (x : ∀ i, G.obj (op (K i)))
     · have hM' : M ≤ L ⊓ s.sup K := le_inf hM (hMi.trans (Finset.le_sup hi))
       rw [← map_opHomOfLE_comp_map_opHomOfLE_apply G inf_le_left hM', hy₂', hy₂ i hi]
 
-/-- **Finite gluing.** A K-presheaf of types on a Hausdorff space satisfying the first two K-sheaf
-axioms (`G(∅)` is terminal, and `G` takes the square of `K₁ ∩ K₂ ⊆ K₁, K₂ ⊆ K₁ ∪ K₂` to a pullback)
-is a sheaf for every finite family of compact sets `K i ⊆ L` covering the compact set `L`. -/
+/-- *Finite gluing.* A K-presheaf of types on a Hausdorff space satisfying the first two K-sheaf
+axioms ($`G(\emptyset)` is terminal, and {lean}`G` takes the square of
+$`K_1 \cap K_2 \subseteq K_1, K_2 \subseteq K_1 \cup K_2` to a pullback) is a sheaf for every finite
+family of compact sets $`K i \subseteq L` covering the compact set {lean}`L`. -/
 theorem isSheafFor_ofArrows [Finite ι] {L : Compacts X} (π : ∀ i, K i ⟶ L)
     (hL : (L : Set X) ⊆ ⋃ i, (K i : Set X)) : (Presieve.ofArrows K π).IsSheafFor G := by
   classical

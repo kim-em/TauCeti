@@ -10,22 +10,27 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.UnitInterval
 
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-sphere as the suspension of the circle
 
-The map `I × S¹ → S²`, `(t, z) ↦ (cos πt, sin πt · z)`, from the product of the unit interval and
-the circle to the unit sphere in `ℝ³ = ℝ × ℂ`, is a continuous surjection that collapses the
-circle `{0} × S¹` to the north pole `(1, 0, 0)` and the circle `{1} × S¹` to the south pole
-`(-1, 0, 0)`, and is injective elsewhere. So `S²` is the unreduced suspension of `S¹`.
+The map $`I \times S^1 \to S^2`, $`(t, z) \mapsto (\cos \pi t, \sin \pi t \cdot z)`, from the
+product of the unit interval and the circle to the unit sphere in
+$`\mathbb{R}^3 = \mathbb{R} \times \mathbb{C}`, is a continuous surjection that collapses the circle
+$`\{0\} \times S^1` to the north pole $`(1, 0, 0)` and the circle $`\{1\} \times S^1` to the south
+pole $`(-1, 0, 0)`, and is injective elsewhere. So $`S^2` is the unreduced suspension of $`S^1`.
 
 ## Main declarations
 
-* `TauCeti.suspensionToSphere`: the continuous map `I × S¹ → S²`.
-* `TauCeti.suspensionToSphere_surjective`: it is surjective.
-* `TauCeti.suspensionToSphere_eq_north_iff` and `TauCeti.suspensionToSphere_eq_south_iff`: it
-  collapses exactly the two ends to the poles.
-* `TauCeti.eq_or_of_suspensionToSphere_eq`: its other fibres are single points.
+* {forward}`TauCeti.suspensionToSphere`: the continuous map $`I \times S^1 \to S^2`.
+* {forward}`TauCeti.suspensionToSphere_surjective`: it is surjective.
+* {forward}`TauCeti.suspensionToSphere_eq_north_iff` and
+  {forward}`TauCeti.suspensionToSphere_eq_south_iff`: it collapses exactly the two ends to the
+  poles.
+* {forward}`TauCeti.eq_or_of_suspensionToSphere_eq`: its other fibres are single points.
 -/
 
 public section
@@ -37,23 +42,23 @@ open scoped unitInterval
 
 namespace TauCeti
 
-/-- The unit sphere `S²` in `ℝ³`. -/
+/-- The unit sphere $`S^2` in $`\mathbb{R}^3`. -/
 abbrev Sphere2 : Type := sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-/-- The north pole `(1, 0, 0)` of `S²`. -/
+/-- The north pole $`(1, 0, 0)` of $`S^2`. -/
 def Sphere2.north : Sphere2 :=
   ⟨!₂[1, 0, 0], by simp [EuclideanSpace.norm_eq, Fin.sum_univ_three]⟩
 
-/-- The south pole `(-1, 0, 0)` of `S²`. -/
+/-- The south pole $`(-1, 0, 0)` of $`S^2`. -/
 def Sphere2.south : Sphere2 :=
   ⟨!₂[-1, 0, 0], by simp [EuclideanSpace.norm_eq, Fin.sum_univ_three]⟩
 
-/-- The north pole, as a vector of `ℝ³`, is `(1, 0, 0)`. -/
+/-- The north pole, as a vector of $`\mathbb{R}^3`, is $`(1, 0, 0)`. -/
 @[simp]
 theorem Sphere2.coe_north : (Sphere2.north : EuclideanSpace ℝ (Fin 3)) = !₂[1, 0, 0] := by
   rw [Sphere2.north]
 
-/-- The south pole, as a vector of `ℝ³`, is `(-1, 0, 0)`. -/
+/-- The south pole, as a vector of $`\mathbb{R}^3`, is $`(-1, 0, 0)`. -/
 @[simp]
 theorem Sphere2.coe_south : (Sphere2.south : EuclideanSpace ℝ (Fin 3)) = !₂[-1, 0, 0] := by
   rw [Sphere2.south]
@@ -65,7 +70,7 @@ theorem Sphere2.north_ne_south : Sphere2.north ≠ Sphere2.south := by
   simp at h0
   norm_num at h0
 
-/-- The map `I × S¹ → S²`, `(t, z) ↦ (cos πt, sin πt · z)`. -/
+/-- The map $`I \times S^1 \to S^2`, $`(t, z) \mapsto (\cos \pi t, \sin \pi t \cdot z)`. -/
 def suspensionToSphere : C(I × Circle, Sphere2) where
   toFun p :=
     ⟨!₂[cos (π * p.1), sin (π * p.1) * (p.2 : ℂ).re, sin (π * p.1) * (p.2 : ℂ).im], by
@@ -87,7 +92,7 @@ def suspensionToSphere : C(I × Circle, Sphere2) where
     · simp only [Fin.reduceFinMk]
       fun_prop
 
-/-- The coordinate `0` of the collapse is `cos (π t)`. -/
+/-- The coordinate $`0` of the collapse is $`\cos(\pi(t))`. -/
 @[simp]
 theorem suspensionToSphere_apply_zero (p : I × Circle) :
     (suspensionToSphere p : EuclideanSpace ℝ (Fin 3)) 0 = cos (π * p.1) := by
@@ -95,7 +100,8 @@ theorem suspensionToSphere_apply_zero (p : I × Circle) :
   -- unfolding the bundled map leaves exactly this coordinate formula
   rfl
 
-/-- The coordinate `1` of the collapse is `sin (π t)` times the real part of the circle point. -/
+/-- The coordinate $`1` of the collapse is $`\sin(\pi(t))` times the real part of the circle point.
+-/
 @[simp]
 theorem suspensionToSphere_apply_one (p : I × Circle) :
     (suspensionToSphere p : EuclideanSpace ℝ (Fin 3)) 1 = sin (π * p.1) * (p.2 : ℂ).re := by
@@ -103,7 +109,7 @@ theorem suspensionToSphere_apply_one (p : I × Circle) :
   -- unfolding the bundled map leaves exactly this coordinate formula
   rfl
 
-/-- The coordinate `2` of the collapse is `sin (π t)` times the imaginary part of the circle
+/-- The coordinate $`2` of the collapse is $`\sin(\pi(t))` times the imaginary part of the circle
 point. -/
 @[simp]
 theorem suspensionToSphere_apply_two (p : I × Circle) :
@@ -112,7 +118,7 @@ theorem suspensionToSphere_apply_two (p : I × Circle) :
   -- unfolding the bundled map leaves exactly this coordinate formula
   rfl
 
-/-- The collapse sends exactly the end `{0} × S¹` to the north pole. -/
+/-- The collapse sends exactly the end $`\{0\} \times S^1` to the north pole. -/
 @[simp]
 theorem suspensionToSphere_eq_north_iff (p : I × Circle) :
     suspensionToSphere p = Sphere2.north ↔ p.1 = 0 := by
@@ -127,7 +133,7 @@ theorem suspensionToSphere_eq_north_iff (p : I × Circle) :
     ext i
     fin_cases i <;> simp [Sphere2.north, h, suspensionToSphere]
 
-/-- The collapse sends exactly the end `{1} × S¹` to the south pole. -/
+/-- The collapse sends exactly the end $`\{1\} \times S^1` to the south pole. -/
 @[simp]
 theorem suspensionToSphere_eq_south_iff (p : I × Circle) :
     suspensionToSphere p = Sphere2.south ↔ p.1 = 1 := by
@@ -143,7 +149,7 @@ theorem suspensionToSphere_eq_south_iff (p : I × Circle) :
     fin_cases i <;> simp [Sphere2.south, h, suspensionToSphere]
 
 /-- Two points with the same image under the suspension map are equal, or both lie in the end
-`{0} × S¹`, or both lie in the end `{1} × S¹`. -/
+$`\{0\} \times S^1`, or both lie in the end $`\{1\} \times S^1`. -/
 theorem eq_or_of_suspensionToSphere_eq {p p' : I × Circle}
     (h : suspensionToSphere p = suspensionToSphere p') :
     p = p' ∨ (p.1 = 0 ∧ p'.1 = 0) ∨ (p.1 = 1 ∧ p'.1 = 1) := by

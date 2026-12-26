@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Sets.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Building open covers
@@ -16,13 +19,13 @@ exactly when its members cover every point.
 
 ## Main results
 
-* `TopologicalSpace.Opens.iSup_eq_top_iff_forall_exists_mem`: a supremum of opens equals the
-  whole space exactly when their members cover every point.
+* {forward}`TopologicalSpace.Opens.iSup_eq_top_iff_forall_exists_mem`: a supremum of opens equals
+  the whole space exactly when their members cover every point.
 
-* `TopologicalSpace.IsOpenCover.of_forall_exists_mem`: a family of open sets is an open cover if
-  every point lies in one of its members.
-* `TopologicalSpace.IsOpenCover.inf`: the pairwise intersections `u i ⊓ v k` of the members of two
-  open covers form an open cover.
+* {forward}`TopologicalSpace.IsOpenCover.of_forall_exists_mem`: a family of open sets is an open
+  cover if every point lies in one of its members.
+* {forward}`TopologicalSpace.IsOpenCover.inf`: the pairwise intersections $`u i \sqcap v k` of the
+  members of two open covers form an open cover.
 -/
 
 public section

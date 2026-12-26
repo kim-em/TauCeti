@@ -9,14 +9,16 @@ public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.GroupWithZero.Defs
 public import Mathlib.Topology.Sheaves.Stalks
 
+set_option doc.verso true
+
 /-!
 # No zero divisors in presheaf stalks
 
-If sections on a basis of open neighborhoods of a point have no zero divisors, the stalk
-has no zero divisors. This applies to concrete categories whose objects carry a multiplication
-and a zero preserved by the morphisms, and whose forgetful functor preserves filtered colimits;
-neither the absorption laws `0 * a = 0 = a * 0`, a unit, associativity, commutativity, an addition
-nor the sheaf condition is needed.
+If sections on a basis of open neighborhoods of a point have no zero divisors, the stalk has no zero
+divisors. This applies to concrete categories whose objects carry a multiplication and a zero
+preserved by the morphisms, and whose forgetful functor preserves filtered colimits; neither the
+absorption laws $`0 \cdot a = 0 = a \cdot 0`, a unit, associativity, commutativity, an addition nor
+the sheaf condition is needed.
 -/
 
 public section

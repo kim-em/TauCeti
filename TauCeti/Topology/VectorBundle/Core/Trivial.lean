@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.VectorBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global trivialization of a vector bundle core with identity transitions
 
-`VectorBundleCore.globalTrivializationOfCoordChangeEqId` identifies the total space of a core
-whose transition maps are the identity on every chart overlap with the product of its base and
+{forward}`VectorBundleCore.globalTrivializationOfCoordChangeEqId` identifies the total space of a
+core whose transition maps are the identity on every chart overlap with the product of its base and
 model fibre.
 
-Although each fibre `Z.Fiber x` is definitionally `F`, the total space `Z.TotalSpace` carries the
-topology glued from the local charts of `Z` rather than the product topology on `B × F`, so a
-global trivialization has to be constructed and checked against these charts. The construction
-needs no finite-rank or completeness assumption on `F`. It shows, for instance, that the vector
-bundle associated with the trivial representation of a deck group is trivial
-(`IsQuotientCoveringMap.exists_trivialization_baseSet_eq_univ_associatedCore_one`).
+Although each fibre {name}`VectorBundleCore.Fiber` of $`Z` at $`x` is definitionally $`F`, the total
+space {name}`VectorBundleCore.TotalSpace` of $`Z` carries the topology glued from the local charts
+of $`Z` rather than the product topology on $`B \times F`, so a global trivialization has to be
+constructed and checked against these charts. The construction needs no finite-rank or completeness
+assumption on $`F`. It shows, for instance, that the vector bundle associated with the trivial
+representation of a deck group is trivial
+({name (scope := "TauCeti.Geometry.Manifold.Quotient.AssociatedBundle")}`IsQuotientCoveringMap.exists_trivialization_baseSet_eq_univ_associatedCore_one`).
 -/
 
 public section
@@ -34,8 +38,9 @@ variable {𝕜 B F ι : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace 
   (hcoord : ∀ i j, ∀ x ∈ Z.baseSet i ∩ Z.baseSet j, ∀ v, Z.coordChange i j x v = v)
 
 /-- The global product trivialization of a core whose transitions are the identity on chart
-overlaps: it has base set `univ`, sends `q : Z.TotalSpace` to `(q.proj, q.2)`, and has inverse
-`q ↦ ⟨q.1, q.2⟩`. -/
+overlaps: it has base set {name}`univ`, sends $`q` in {lean}`Z.TotalSpace` to
+$`(\operatorname{proj}(q), q_2)`, and has inverse
+{lean}`fun q : B × F => (⟨q.1, q.2⟩ : Z.TotalSpace)`. -/
 def globalTrivializationOfCoordChangeEqId : Trivialization F (π F Z.Fiber) where
   toFun := fun q ↦ (q.proj, q.snd)
   invFun := fun q ↦ ⟨q.1, q.2⟩

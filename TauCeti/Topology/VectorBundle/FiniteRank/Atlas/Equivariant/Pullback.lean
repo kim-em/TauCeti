@@ -7,50 +7,61 @@ module
 
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Equivariant.Monoidal
 public import TauCeti.Topology.VectorBundle.FiberCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of equivariant variable-rank vector bundles
 
-Let a monoid `G` carrying a topology act on topological spaces `X` and `Y`, continuously on `Y`,
-and let `f : C(Y, X)` be equivariant, `f (g • y) = g • f y`. A `G`-vector bundle `A` over `X`
-pulls back to a `G`-vector bundle `A.pullback f hf` over `Y`: its underlying bundle is the pullback
-`TauCeti.FiniteRankAtlas.pullback` of the underlying bundle of `A`, whose fibre over `y` is the
-fibre of `A` over `f y`, and `g` maps it to the fibre over `g • y` by the action of `g` on `A`,
-from the fibre over `f y` to the fibre over `g • f y = f (g • y)`. Read in the total space of `A`
-through the canonical lift, the pulled-back action is the action on `A`
-(`TauCeti.FiniteRankAtlas.LinearAction.pullbackLift_mk_pullback_act`).
+Let a monoid $`G` carrying a topology act on topological spaces $`X` and $`Y`, continuously on $`Y`,
+and let $`f : C(Y, X)` be equivariant, $`f (g \cdot y) = g \cdot f y`. A $`G`-vector bundle $`A`
+over $`X` pulls back to a $`G`-vector bundle {forward}`TauCeti.EquivariantFiniteRankAtlas.pullback`
+of $`A` along $`f` and $`hf` over $`Y`: its underlying bundle is the pullback
+{name}`TauCeti.FiniteRankAtlas.pullback` of the underlying bundle of $`A`, whose fibre over $`y` is
+the fibre of $`A` over $`f(y)`, and $`g` maps it to the fibre over $`g \cdot y` by the action of
+$`g` on $`A`, from the fibre over $`f(y)` to the fibre over $`g \cdot f y = f (g \cdot y)`. Read in
+the total space of $`A` through the canonical lift, the pulled-back action is the action on $`A`
+({forward}`TauCeti.FiniteRankAtlas.LinearAction.pullbackLift_mk_pullback_act`).
 
 Equivariant bundle maps pull back to equivariant bundle maps, giving an additive functor
-`TauCeti.EquivariantFiniteRankAtlas.pullbackFunctor` from `G`-vector bundles over `X` to `G`-vector
-bundles over `Y`, which lifts the non-equivariant pullback functor along the forgetful functors.
-Pullback along the identity is naturally isomorphic to the identity functor, pullback along a
-composite of equivariant maps is naturally isomorphic to the composite of the pullbacks, and
+{forward}`TauCeti.EquivariantFiniteRankAtlas.pullbackFunctor` from $`G`-vector bundles over $`X` to
+$`G`-vector bundles over $`Y`, which lifts the non-equivariant pullback functor along the forgetful
+functors. Pullback along the identity is naturally isomorphic to the identity functor, pullback
+along a composite of equivariant maps is naturally isomorphic to the composite of the pullbacks, and
 pullback is a monoidal functor: the tensor product and the trivial line bundle pull back to the
 tensor product of the pullbacks and the trivial line bundle, by the identity on every fibre. In
-particular `TauCeti.SplitK0.mapRingHom` of the pullback functor is a ring homomorphism between the
-split Grothendieck rings of `G`-vector bundles over `X` and over `Y`, the equivariant counterpart
-of `TauCeti.TopologicalKZero.pullbackRingHom`.
+particular
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Monoidal.Basic")}`TauCeti.SplitK0.mapRingHom`
+of the pullback functor is a ring homomorphism between the split Grothendieck rings of $`G`-vector
+bundles over $`X` and over $`Y`, the equivariant counterpart of
+{name (scope := "TauCeti.Topology.KTheory.Ring")}`TauCeti.TopologicalKZero.pullbackRingHom`.
 
 ## Main definitions
 
-* `TauCeti.FiniteRankAtlas.LinearAction.pullback`: the pullback of an action along an equivariant
+* {forward}`TauCeti.FiniteRankAtlas.LinearAction.pullback`: the pullback of an action along an
+  equivariant map.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.pullback`: the pullback of a $`G`-vector bundle, and
+  {forward}`TauCeti.EquivariantFiniteRankAtlas.pullbackMap`, the pullback of an equivariant bundle
   map.
-* `TauCeti.EquivariantFiniteRankAtlas.pullback`: the pullback of a `G`-vector bundle, and
-  `TauCeti.EquivariantFiniteRankAtlas.pullbackMap`, the pullback of an equivariant bundle map.
-* `TauCeti.EquivariantFiniteRankAtlas.pullbackFunctor`: the additive pullback functor.
-* `TauCeti.EquivariantFiniteRankAtlas.pullbackIdIso`, `pullbackCompIso` and their functorial forms
-  `pullbackFunctorIdIso`, `pullbackFunctorCompIso`.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.pullbackFunctor`: the additive pullback functor.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.pullbackIdIso`,
+  {forward (full := TauCeti.EquivariantFiniteRankAtlas.pullbackCompIso)}`pullbackCompIso` and their
+  functorial forms
+  {forward (full := TauCeti.EquivariantFiniteRankAtlas.pullbackFunctorIdIso)}`pullbackFunctorIdIso`,
+  {forward (full := TauCeti.EquivariantFiniteRankAtlas.pullbackFunctorCompIso)}`pullbackFunctorCompIso`.
 
 ## Main results
 
-* `TauCeti.EquivariantFiniteRankAtlas.pullbackFunctor_comp_forget`: forgetting the action after
-  pulling back is pulling back the underlying bundle.
-* `TauCeti.EquivariantFiniteRankAtlas.instMonoidalPullbackFunctor`: pullback is a monoidal functor.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.pullbackFunctor_comp_forget`: forgetting the action
+  after pulling back is pulling back the underlying bundle.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.instMonoidalPullbackFunctor`: pullback is a monoidal
+  functor.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1 and §2, for the pullback of
-  `G`-vector bundles along `G`-maps and the induced ring homomorphisms of `K_G`.
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1 and §2, for the pullback of
+  $`G`-vector bundles along $`G`-maps and the induced ring homomorphisms of $`K_G`.
 -/
 
 public section
@@ -68,8 +79,8 @@ variable {𝕜 : Type v} [NontriviallyNormedField 𝕜] {X : Type u} [Topologica
   [MulAction G X] [MulAction G Y] {A : FiniteRankAtlas 𝕜 X} {f : C(Y, X)}
   (hf : ∀ (g : G) (y : Y), f (g • y) = g • f y)
 
-/-- The fibre map of an action, followed by the identification of the fibres over `g • f y` and
-`f (g • y)`, does not move points of the total space. -/
+/-- The fibre map of an action, followed by the identification of the fibres over {lean}`g • f y`
+and {lean}`f (g • y)`, does not move points of the total space. -/
 private theorem mk_fiberCast_act (α : A.LinearAction G) (g : G) (y : Y) (v : A.Fiber (f y)) :
     (⟨f (g • y), fiberCast (R := 𝕜) (E := A.Fiber) (hf g y).symm (α.act g (f y) v)⟩ :
       TotalSpace Unit A.Fiber) = ⟨g • f y, α.act g (f y) v⟩ :=
@@ -77,10 +88,11 @@ private theorem mk_fiberCast_act (α : A.LinearAction G) (g : G) (y : Y) (v : A.
 
 variable [ContinuousSMul G Y]
 
-/-- **The pullback of an action along an equivariant map.** An action of `G` on `A` and a
-continuous map `f` intertwining the actions of `G` on `Y` and `X` give an action on `A.pullback f`:
-the element `g` maps the fibre over `y`, the fibre of `A` over `f y`, to the fibre of `A` over
-`g • f y` by the action on `A`, identified with the fibre over `f (g • y)`. -/
+/-- *The pullback of an action along an equivariant map.* An action of {lean}`G` on {lean}`A` and a
+continuous map {lean}`f` intertwining the actions of {lean}`G` on {lean}`Y` and {lean}`X` give an
+action on {lean}`A.pullback f`: the element $`g` maps the fibre over $`y`, the fibre of {lean}`A`
+over $`f(y)`, to the fibre of {lean}`A` over $`g \cdot f y` by the action on {lean}`A`, identified
+with the fibre over $`f (g \cdot y)`. -/
 noncomputable def pullback (α : A.LinearAction G) : (A.pullback f).LinearAction G where
   act g y := (fiberCast (R := 𝕜) (E := A.Fiber) (hf g y).symm).toLinearMap ∘ₗ α.act g (f y)
   mk_act_one y v := A.pullback_totalSpace_ext f (one_smul G y) <| by
@@ -103,20 +115,20 @@ noncomputable def pullback (α : A.LinearAction G) : (A.pullback f).LinearAction
 
 variable (α : A.LinearAction G)
 
-/-- The pulled-back action is the action on `A`, followed by the identification of the fibres over
-`g • f y` and `f (g • y)`. -/
+/-- The pulled-back action is the action on {lean}`A`, followed by the identification of the fibres
+over {lean}`g • f y` and {lean}`f (g • y)`. -/
 @[simp]
 theorem pullback_act (g : G) (y : Y) (v : (A.pullback f).Fiber y) :
     (α.pullback hf).act g y v =
       fiberCast (R := 𝕜) (E := A.Fiber) (hf g y).symm (α.act g (f y) v) := (rfl)
 
-/-- **Read in the total space of `A`, the pulled-back action is the action on `A`.** -/
+/-- *Read in the total space of {lean}`A`, the pulled-back action is the action on {lean}`A`.* -/
 theorem pullbackLift_mk_pullback_act (g : G) (y : Y) (v : (A.pullback f).Fiber y) :
     A.pullbackLift f ⟨g • y, (α.pullback hf).act g y v⟩ = ⟨g • f y, α.act g (f y) v⟩ :=
   (A.pullbackLift_mk f _ _).trans (mk_fiberCast_act hf α g y v)
 
-/-- On every fibre, the pulled-back action is the action on `A`, followed by the identification of
-the fibres over `g • f y` and `f (g • y)`. -/
+/-- On every fibre, the pulled-back action is the action on {lean}`A`, followed by the
+identification of the fibres over {lean}`g • f y` and {lean}`f (g • y)`. -/
 @[simp]
 theorem actCLM_pullback (g : G) (y : Y) :
     (α.pullback hf).actCLM g y =
@@ -136,7 +148,7 @@ variable {𝕜 : Type v} [NontriviallyNormedField 𝕜] {G : Type w} [Monoid G] 
   [MulAction G Y] [ContinuousSMul G Y] {f : C(Y, X)} (hf : ∀ (g : G) (y : Y), f (g • y) = g • f y)
 
 variable (f) in
-/-- **The pullback of a `G`-vector bundle along an equivariant map**, the pullback of the
+/-- *The pullback of a {lean}`G`-vector bundle along an equivariant map*, the pullback of the
 underlying bundle with the pulled-back action. -/
 -- Expose the underlying bundle so that the fibres of the pullback reduce to fibres of `A`.
 @[expose]
@@ -147,21 +159,22 @@ noncomputable def pullback (A : EquivariantFiniteRankAtlas 𝕜 G X) :
 
 variable {A D C : EquivariantFiniteRankAtlas 𝕜 G X}
 
-/-- The underlying bundle of the pullback of a `G`-vector bundle is the pullback of its underlying
-bundle. -/
+/-- The underlying bundle of the pullback of a {lean}`G`-vector bundle is the pullback of its
+underlying bundle. -/
 @[simp]
 theorem toFiniteRankAtlas_pullback :
     (A.pullback f hf).toFiniteRankAtlas = A.toFiniteRankAtlas.pullback f := (rfl)
 
-/-- The action on the pullback of a `G`-vector bundle is the pulled-back action. -/
+/-- The action on the pullback of a {lean}`G`-vector bundle is the pulled-back action. -/
 -- Not `@[simp]`: after this rewrite the implicit atlas is still
 -- `(A.pullback f hf).toFiniteRankAtlas`, so neither `FiniteRankAtlas.LinearAction.pullback_act` nor
 -- `FiniteRankAtlas.LinearAction.actCLM_pullback` matches at reducible transparency, and simp would
 -- block `act_pullback` and `actCLM_pullback`.
 theorem pullback_action : (A.pullback f hf).action = A.action.pullback hf := (rfl)
 
-/-- On every fibre, the action on the pullback of a `G`-vector bundle is the action on `A`,
-followed by the identification of the fibres over `g • f y` and `f (g • y)`. -/
+/-- On every fibre, the action on the pullback of a {lean}`G`-vector bundle is the action on
+{lean}`A`, followed by the identification of the fibres over {lean}`g • f y` and {lean}`f (g • y)`.
+-/
 @[simp]
 theorem actCLM_pullback (g : G) (y : Y) :
     (A.pullback f hf).action.actCLM g y =
@@ -169,8 +182,8 @@ theorem actCLM_pullback (g : G) (y : Y) :
         A.Fiber (g • f y) →L[𝕜] A.Fiber (f (g • y))).comp (A.action.actCLM g (f y)) :=
   FiniteRankAtlas.LinearAction.actCLM_pullback hf A.action g y
 
-/-- The action on the pullback of a `G`-vector bundle applies the action on `A`, followed by the
-identification of the fibres over `g • f y` and `f (g • y)`. -/
+/-- The action on the pullback of a {lean}`G`-vector bundle applies the action on {lean}`A`,
+followed by the identification of the fibres over {lean}`g • f y` and {lean}`f (g • y)`. -/
 @[simp]
 theorem act_pullback (g : G) (y : Y) (v : (A.pullback f hf).Fiber y) :
     (A.pullback f hf).action.act g y v =
@@ -212,7 +225,7 @@ theorem pullbackMap_add (φ ψ : A ⟶ D) :
   hom_ext (FiniteRankAtlas.pullbackMap_add f φ.hom ψ.hom)
 
 variable (𝕜 G f) in
-/-- **Pullback of `G`-vector bundles** and their equivariant bundle maps along an equivariant
+/-- *Pullback of {lean}`G`-vector bundles* and their equivariant bundle maps along an equivariant
 continuous map. -/
 -- Expose the object and morphism assignments so that the pulled-back objects and maps are those of
 -- `pullback` and `pullbackMap`.
@@ -238,13 +251,13 @@ map. -/
 theorem pullbackFunctor_map_hom (φ : A ⟶ D) :
     ((pullbackFunctor 𝕜 G f hf).map φ).hom = FiniteRankAtlas.pullbackMap f φ.hom := (rfl)
 
-/-- Pullback of `G`-vector bundles is additive; in particular it preserves the zero bundle and
+/-- Pullback of {lean}`G`-vector bundles is additive; in particular it preserves the zero bundle and
 Whitney sums. -/
 instance : (pullbackFunctor 𝕜 G f hf).Additive where
   map_add := pullbackMap_add f hf _ _
 
-/-- Forgetting the action after pulling back a `G`-vector bundle is pulling back its underlying
-bundle. -/
+/-- Forgetting the action after pulling back a {lean}`G`-vector bundle is pulling back its
+underlying bundle. -/
 theorem pullbackFunctor_comp_forget :
     pullbackFunctor 𝕜 G f hf ⋙ forget 𝕜 G Y =
       forget 𝕜 G X ⋙ FiniteRankAtlas.pullbackFunctor 𝕜 f := (rfl)
@@ -256,8 +269,8 @@ section Functoriality
 variable [ContinuousSMul G X]
 
 variable (A) in
-/-- Pullback along the identity is isomorphic to the original `G`-vector bundle, by the identity on
-every fibre. -/
+/-- Pullback along the identity is isomorphic to the original {lean}`G`-vector bundle, by the
+identity on every fibre. -/
 noncomputable def pullbackIdIso :
     A.pullback (ContinuousMap.id X) (fun _ _ ↦ rfl) ≅ A :=
   isoMk (FiniteRankAtlas.pullbackIdIso A.toFiniteRankAtlas) fun g x v ↦ by
@@ -277,7 +290,7 @@ theorem pullbackIdIso_inv_hom :
   isoMk_inv_hom _ _
 
 variable (𝕜 G X) in
-/-- Pullback of `G`-vector bundles along the identity is naturally isomorphic to the identity
+/-- Pullback of {lean}`G`-vector bundles along the identity is naturally isomorphic to the identity
 functor. -/
 noncomputable def pullbackFunctorIdIso :
     pullbackFunctor 𝕜 G (ContinuousMap.id X) (fun _ _ ↦ rfl) ≅
@@ -325,8 +338,8 @@ theorem pullbackCompIso_hom_hom : (pullbackCompIso hf hk A).hom.hom = 𝟙 _ := 
 theorem pullbackCompIso_inv_hom : (pullbackCompIso hf hk A).inv.hom = 𝟙 _ := isoMk_inv_hom _ _
 
 variable (𝕜) in
-/-- Pullback of `G`-vector bundles along a composite of equivariant maps is naturally isomorphic to
-the composite of the pullback functors. -/
+/-- Pullback of {lean}`G`-vector bundles along a composite of equivariant maps is naturally
+isomorphic to the composite of the pullback functors. -/
 noncomputable def pullbackFunctorCompIso :
     pullbackFunctor 𝕜 G k hk ⋙ pullbackFunctor 𝕜 G f hf ≅
       pullbackFunctor 𝕜 G (k.comp f) (fun g y ↦ (congrArg k (hf g y)).trans (hk g (f y))) :=
@@ -365,8 +378,8 @@ private theorem kronecker_actCLM_pullback (A D : EquivariantFiniteRankAtlas 𝕜
   exact (FiniteRankAtlas.fiberCast_comp_kronecker _ _ _).symm
 
 variable (A D) in
-/-- The pullback of a tensor product of `G`-vector bundles is the tensor product of the pullbacks,
-by the identity on every fibre. -/
+/-- The pullback of a tensor product of {lean}`G`-vector bundles is the tensor product of the
+pullbacks, by the identity on every fibre. -/
 noncomputable def pullbackTensorIso :
     A.pullback f hf ⊗ D.pullback f hf ≅ (A ⊗ D).pullback f hf :=
   isoMk (FiniteRankAtlas.pullbackTensorIso f A.toFiniteRankAtlas D.toFiniteRankAtlas) <|
@@ -408,8 +421,8 @@ theorem pullbackTensorUnitIso_hom_hom : (pullbackTensorUnitIso 𝕜 f hf).hom.ho
 theorem pullbackTensorUnitIso_inv_hom : (pullbackTensorUnitIso 𝕜 f hf).inv.hom = 𝟙 _ :=
   isoMk_inv_hom _ _
 
-/-- **Pullback of `G`-vector bundles is a monoidal functor**, with the identity on every fibre as
-unit and tensor comparisons; the coherence laws are those of the pullback of the underlying
+/-- *Pullback of {lean}`G`-vector bundles is a monoidal functor*, with the identity on every fibre
+as unit and tensor comparisons; the coherence laws are those of the pullback of the underlying
 bundles. -/
 noncomputable instance instMonoidalPullbackFunctor : (pullbackFunctor 𝕜 G f hf).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
@@ -450,12 +463,13 @@ theorem pullbackFunctor_η :
     Functor.OplaxMonoidal.η (pullbackFunctor 𝕜 G f hf) = (pullbackTensorUnitIso 𝕜 f hf).inv :=
   (rfl)
 
-/-- The tensor comparison of the pullback functor is `pullbackTensorIso`. -/
+/-- The tensor comparison of the pullback functor is {name}`pullbackTensorIso`. -/
 @[simp]
 theorem pullbackFunctor_μ (A D : EquivariantFiniteRankAtlas 𝕜 G X) :
     Functor.LaxMonoidal.μ (pullbackFunctor 𝕜 G f hf) A D = (pullbackTensorIso hf A D).hom := (rfl)
 
-/-- The inverse tensor comparison of the pullback functor is the inverse of `pullbackTensorIso`. -/
+/-- The inverse tensor comparison of the pullback functor is the inverse of
+{name}`pullbackTensorIso`. -/
 @[simp]
 theorem pullbackFunctor_δ (A D : EquivariantFiniteRankAtlas 𝕜 G X) :
     Functor.OplaxMonoidal.δ (pullbackFunctor 𝕜 G f hf) A D = (pullbackTensorIso hf A D).inv :=

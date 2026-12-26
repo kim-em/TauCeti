@@ -8,56 +8,65 @@ module
 public import TauCeti.Topology.PathSpace.Moore.Between.Append
 public import TauCeti.Topology.PathSpace.Moore.From
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving the fibres of the Moore-path replacement along a path
 
-For a continuous map `p : E → B`, the fibre `F'_a` of the Moore-path replacement of `p` over `a`
-consists of the pairs `(e, γ)` of a point `e ∈ E` and a Moore path `γ` from `p e` to `a`. A Moore
-path `δ` from `a` to `b` moves it to the fibre over `b`, `(e, γ) ↦ (e, γ ⋆ δ)`
-(`TauCeti.MooreReplacement.Fiber.append`). By strict associativity of Moore concatenation, this is
-balanced over the loops at `a`, which act on `F'_a` from behind and on the paths from `a` to `b`
-in front, and it commutes with the loops at `b` acting from behind. These are the identities that
-make it induce a morphism of DG local systems from the basepoint change of `C_*(F'_a)` to
-`C_*(F'_b)`.
+For a continuous map $`p : E \to B`, the fibre $`F'_a` of the Moore-path replacement of $`p` over
+$`a` consists of the pairs $`(e, \gamma)` of a point $`e \in E` and a Moore path $`\gamma` from
+$`p(e)` to $`a`. A Moore path $`\delta` from $`a` to $`b` moves it to the fibre over $`b`,
+$`(e, \gamma) \mapsto (e, \gamma \star \delta)` ({forward}`TauCeti.MooreReplacement.Fiber.append`).
+By strict associativity of Moore concatenation, this is balanced over the loops at $`a`, which act
+on $`F'_a` from behind and on the paths from $`a` to $`b` in front, and it commutes with the loops
+at $`b` acting from behind. These are the identities that make it induce a morphism of DG local
+systems from the basepoint change of $`C_*(F'_a)` to $`C_*(F'_b)`.
 
-Appending `δ⁻¹` and then `δ` is homotopic to the identity of `F'_b`, through the growing
-retracing loop `δ⁻¹|[0, s] ⋆ (δ⁻¹|[0, s])⁻¹` acting from behind
-(`TauCeti.MooreReplacement.Fiber.appendSymmHomotopy`). So appending a fixed path is a homotopy
-equivalence between the fibres over its endpoints, for every map `p`
-(`TauCeti.MooreReplacement.Fiber.appendHomotopyEquiv`).
+Appending $`\delta^{-1}` and then $`\delta` is homotopic to the identity of $`F'_b`, through the
+growing retracing loop $`\delta^{-1}|_{[0, s]} \star (\delta^{-1}|_{[0, s]})^{-1}` acting from
+behind ({forward}`TauCeti.MooreReplacement.Fiber.appendSymmHomotopy`). So appending a fixed path is
+a homotopy equivalence between the fibres over its endpoints, for every map $`p`
+({forward}`TauCeti.MooreReplacement.Fiber.appendHomotopyEquiv`).
 
-A Moore path `δ` starting at `b`, with no condition on its end point, moves a point `(e, γ)` of
-`F'_b` into the total space `E'` of the replacement, `(e, γ) ↦ (e, γ ⋆ δ)`
-(`TauCeti.MooreReplacement.Fiber.appendFrom`), a point over the end point of `δ`. This is balanced
-over the loops at `b`, which act on the Moore paths from `b` in front
-(`TauCeti.MooreReplacement.Fiber.act_appendFrom`): it is the map through which a model of the
-chains on the paths from `b` is compared with the chains on the total space.
+A Moore path $`\delta` starting at $`b`, with no condition on its end point, moves a point
+$`(e, \gamma)` of $`F'_b` into the total space $`E'` of the replacement,
+$`(e, \gamma) \mapsto (e, \gamma \star \delta)`
+({forward}`TauCeti.MooreReplacement.Fiber.appendFrom`), a point over the end point of $`\delta`.
+This is balanced over the loops at $`b`, which act on the Moore paths from $`b` in front
+({forward}`TauCeti.MooreReplacement.Fiber.act_appendFrom`): it is the map through which a model of
+the chains on the paths from $`b` is compared with the chains on the total space.
 
 ## Main definitions
 
-* `TauCeti.MooreReplacement.Fiber.append`: the point `(e, γ ⋆ δ)` of `F'_b`.
-* `TauCeti.MooreReplacement.Fiber.appendMap`: appending, as a continuous map
-  `F'_a × P_{a→b} B → F'_b`.
-* `TauCeti.MooreReplacement.Fiber.appendPath`: appending a fixed path, as a continuous map
-  `F'_a → F'_b`.
-* `TauCeti.MooreReplacement.Fiber.appendSymmHomotopy`: the homotopy from the identity of `F'_b` to
-  appending `δ⁻¹` and then `δ`.
-* `TauCeti.MooreReplacement.Fiber.appendHomotopyEquiv`: `F'_a ≃ₕ F'_b`, by appending `δ`.
-* `TauCeti.MooreReplacement.Fiber.appendFrom`: the point `(e, γ ⋆ δ)` of `E'`, for a Moore path
-  `δ` from `b`.
-* `TauCeti.MooreReplacement.Fiber.appendFromMap`: as a continuous map `F'_b × P_b B → E'`.
+* {forward}`TauCeti.MooreReplacement.Fiber.append`: the point $`(e, \gamma \star \delta)` of
+  $`F'_b`.
+* {forward}`TauCeti.MooreReplacement.Fiber.appendMap`: appending, as a continuous map
+  $`F'_a \times P_{a\to b} B \to F'_b`.
+* {forward}`TauCeti.MooreReplacement.Fiber.appendPath`: appending a fixed path, as a continuous map
+  $`F'_a \to F'_b`.
+* {forward}`TauCeti.MooreReplacement.Fiber.appendSymmHomotopy`: the homotopy from the identity of
+  $`F'_b` to appending $`\delta^{-1}` and then $`\delta`.
+* {forward}`TauCeti.MooreReplacement.Fiber.appendHomotopyEquiv`: $`F'_a \simeq_h F'_b` (a homotopy
+  equivalence), by appending $`\delta`.
+* {forward}`TauCeti.MooreReplacement.Fiber.appendFrom`: the point $`(e, \gamma \star \delta)` of
+  $`E'`, for a Moore path $`\delta` from $`b`.
+* {forward}`TauCeti.MooreReplacement.Fiber.appendFromMap`: as a continuous map
+  $`F'_b \times P_b B \to E'`.
 
 ## Main results
 
-* `TauCeti.MooreReplacement.Fiber.act_append`: appending is balanced over the loops at `a`.
-* `TauCeti.MooreReplacement.Fiber.append_op_smul`: appending commutes with the loops at `b`.
-* `TauCeti.MooreReplacement.Fiber.append_append`: appending two paths is appending their
+* {forward}`TauCeti.MooreReplacement.Fiber.act_append`: appending is balanced over the loops at
+  $`a`.
+* {forward}`TauCeti.MooreReplacement.Fiber.append_op_smul`: appending commutes with the loops at
+  $`b`.
+* {forward}`TauCeti.MooreReplacement.Fiber.append_append`: appending two paths is appending their
   concatenation.
-* `TauCeti.MooreReplacement.Fiber.map_append`: appending commutes with the maps of fibres induced
-  by maps over `B`.
-* `TauCeti.MooreReplacement.Fiber.act_appendFrom`: appending a path from `b` is balanced over the
-  loops at `b`.
+* {forward}`TauCeti.MooreReplacement.Fiber.map_append`: appending commutes with the maps of fibres
+  induced by maps over $`B`.
+* {forward}`TauCeti.MooreReplacement.Fiber.act_appendFrom`: appending a path from $`b` is balanced
+  over the loops at $`b`.
 
 ## References
 
@@ -75,8 +84,9 @@ namespace TauCeti.MooreReplacement.Fiber
 variable {E E' B : Type*} [TopologicalSpace E] [TopologicalSpace E'] [TopologicalSpace B]
   {p : C(E, B)} {a b c : B}
 
-/-- **Appending a Moore path to a point of the fibre**: a Moore path `δ` from `a` to `b` moves the
-point `(e, γ)` of the fibre over `a` to the point `(e, γ ⋆ δ)` of the fibre over `b`. -/
+/-- *Appending a Moore path to a point of the fibre*: a Moore path {lean}`δ` from {lean}`a` to
+{lean}`b` moves the point $`(e, \gamma)` of the fibre over {lean}`a` to the point
+$`(e, \gamma \star \delta)` of the fibre over {lean}`b`. -/
 def append (x : Fiber p a) (δ : MoorePathBetween B a b) : Fiber p b :=
   ⟨MooreReplacement.mk x.val.point (x.val.path.trans δ.toMoorePath (by simp))
     (by rw [MoorePath.source_trans, source_path]), by simp⟩
@@ -100,14 +110,14 @@ theorem continuous_append :
     ((continuous_path.comp (continuous_val.comp continuous_fst)).moorePath_trans
       (MoorePathBetween.continuous_toMoorePath.comp continuous_snd) _) _).subtype_mk _
 
-/-- **Appending is balanced over the loops at `a`**: acting by a loop `ω` on `(e, γ)` and then
-appending `δ` is appending `ω ⋆ δ`. -/
+/-- *Appending is balanced over the loops at {lean}`a`*: acting by a loop {lean}`ω` on
+$`(e, \gamma)` and then appending {lean}`δ` is appending $`\omega \star \delta`. -/
 theorem act_append (x : Fiber p a) (ω : MooreLoopSpace B a) (δ : MoorePathBetween B a b) :
     (x.act ω).append δ = x.append (ω • δ) :=
   ext (MooreReplacement.ext (by simp) (by simp [MoorePath.trans_assoc]))
 
-/-- **Appending commutes with the loops at `b`**: appending `δ ⋆ ω` is appending `δ` and then
-acting by `ω`. -/
+/-- *Appending commutes with the loops at {lean}`b`*: appending $`\delta \star \omega` is appending
+{lean}`δ` and then acting by {lean}`ω`. -/
 theorem append_op_smul (x : Fiber p a) (δ : MoorePathBetween B a b) (ω : MooreLoopSpace B b) :
     x.append (op ω • δ) = (x.append δ).act ω :=
   ext (MooreReplacement.ext (by simp) (by simp [MoorePath.trans_assoc]))
@@ -117,14 +127,14 @@ theorem append_append (x : Fiber p a) (δ : MoorePathBetween B a b)
     (δ' : MoorePathBetween B b c) : (x.append δ).append δ' = x.append (δ.trans δ') :=
   ext (MooreReplacement.ext (by simp) (by simp [MoorePath.trans_assoc]))
 
-/-- Appending commutes with the maps of fibres induced by maps over `B`. -/
+/-- Appending commutes with the maps of fibres induced by maps over {lean}`B`. -/
 @[simp]
 theorem map_append {p' : C(E', B)} (h : C(E, E')) (hh : p'.comp h = p) (x : Fiber p a)
     (δ : MoorePathBetween B a b) : map h hh (x.append δ) = (map h hh x).append δ :=
   ext (MooreReplacement.ext (by simp) (by simp))
 
 variable (p a b) in
-/-- Appending, as a continuous map `F'_a × P_{a→b} B → F'_b`. -/
+/-- Appending, as a continuous map $`F'_a \times P_{a\to b} B \to F'_b`. -/
 def appendMap : C(Fiber p a × MoorePathBetween B a b, Fiber p b) :=
   ⟨fun q ↦ q.1.append q.2, continuous_append⟩
 
@@ -133,7 +143,8 @@ theorem appendMap_apply (q : Fiber p a × MoorePathBetween B a b) :
     appendMap p a b q = q.1.append q.2 :=
   (rfl)
 
-/-- Appending a fixed Moore path `δ` from `a` to `b`, as a continuous map `F'_a → F'_b`. -/
+/-- Appending a fixed Moore path {lean}`δ` from {lean}`a` to {lean}`b`, as a continuous map
+$`F'_a \to F'_b`. -/
 def appendPath (δ : MoorePathBetween B a b) : C(Fiber p a, Fiber p b) :=
   ⟨fun x ↦ x.append δ, continuous_append.comp (continuous_id.prodMk continuous_const)⟩
 
@@ -142,9 +153,9 @@ theorem appendPath_apply (δ : MoorePathBetween B a b) (x : Fiber p a) :
     appendPath δ x = x.append δ :=
   (rfl)
 
-/-- **The inverse homotopy for appending a path**: on the fibre over `b`, the identity is homotopic
-to appending `δ⁻¹` and then `δ`, through the action of the growing retracing loop
-`δ⁻¹|[0, s] ⋆ (δ⁻¹|[0, s])⁻¹`. -/
+/-- *The inverse homotopy for appending a path*: on the fibre over {lean}`b`, the identity is
+homotopic to appending $`\delta^{-1}` and then {lean}`δ`, through the action of the growing
+retracing loop $`\delta^{-1}|_{[0, s]} \star (\delta^{-1}|_{[0, s]})^{-1}`. -/
 def appendSymmHomotopy (δ : MoorePathBetween B a b) :
     ContinuousMap.Homotopy (.id (Fiber p b))
       ((appendPath δ).comp (appendPath (p := p) δ.symm)) where
@@ -164,8 +175,8 @@ theorem appendSymmHomotopy_apply (δ : MoorePathBetween B a b) (s : I) (x : Fibe
     appendSymmHomotopy δ (s, x) = x.act (δ.symm.retrace (toNNReal s * δ.toMoorePath.length)) :=
   (rfl)
 
-/-- **Appending a path is a homotopy equivalence between fibres**, with inverse appending its
-reversal. No fibration hypothesis on `p` is needed. -/
+/-- *Appending a path is a homotopy equivalence between fibres*, with inverse appending its
+reversal. No fibration hypothesis on {lean}`p` is needed. -/
 def appendHomotopyEquiv (δ : MoorePathBetween B a b) : Fiber p a ≃ₕ Fiber p b where
   toFun := appendPath δ
   invFun := appendPath δ.symm
@@ -184,9 +195,9 @@ theorem appendHomotopyEquiv_symm_apply (δ : MoorePathBetween B a b) (x : Fiber 
 
 /-! ### Appending a path from the base point -/
 
-/-- **Appending a Moore path from the base point**: a Moore path `δ` starting at `b` moves the point
-`(e, γ)` of the fibre over `b` to the point `(e, γ ⋆ δ)` of the total space of the replacement,
-which lies over the end point of `δ`. -/
+/-- *Appending a Moore path from the base point*: a Moore path {lean}`δ` starting at {lean}`b` moves
+the point $`(e, \gamma)` of the fibre over {lean}`b` to the point $`(e, \gamma \star \delta)` of the
+total space of the replacement, which lies over the end point of {lean}`δ`. -/
 def appendFrom (x : Fiber p b) (δ : MoorePathFrom B b) : MooreReplacement p :=
   MooreReplacement.mk x.val.point (x.val.path.trans δ.toMoorePath (by simp))
     (by rw [MoorePath.source_trans, source_path])
@@ -201,18 +212,18 @@ theorem path_appendFrom (x : Fiber p b) (δ : MoorePathFrom B b) :
     (x.appendFrom δ).path = x.val.path.trans δ.toMoorePath (by simp) :=
   path_mk _ _ _
 
-/-- The point `(e, γ ⋆ δ)` lies over the end point of `δ`. -/
+/-- The point $`(e, \gamma \star \delta)` lies over the end point of {lean}`δ`. -/
 theorem endpoint_appendFrom (x : Fiber p b) (δ : MoorePathFrom B b) :
     endpoint p (x.appendFrom δ) = δ.toMoorePath.target := by
   simp
 
-/-- **Appending a path from `b` is balanced over the loops at `b`**: acting by a loop `ω` on
-`(e, γ)` and then appending `δ` is appending `ω ⋆ δ`. -/
+/-- *Appending a path from {lean}`b` is balanced over the loops at {lean}`b`*: acting by a loop
+{lean}`ω` on $`(e, \gamma)` and then appending {lean}`δ` is appending $`\omega \star \delta`. -/
 theorem act_appendFrom (x : Fiber p b) (ω : MooreLoopSpace B b) (δ : MoorePathFrom B b) :
     (x.act ω).appendFrom δ = x.appendFrom (ω • δ) :=
   MooreReplacement.ext (by simp) (by simp [MoorePath.trans_assoc])
 
-/-- Appending a path from `b` is jointly continuous. -/
+/-- Appending a path from {lean}`b` is jointly continuous. -/
 theorem continuous_appendFrom :
     Continuous fun q : Fiber p b × MoorePathFrom B b ↦ q.1.appendFrom q.2 :=
   continuous_mk (continuous_point.comp (continuous_val.comp continuous_fst))
@@ -220,7 +231,7 @@ theorem continuous_appendFrom :
       (MoorePathFrom.continuous_toMoorePath.comp continuous_snd) _) _
 
 variable (p b) in
-/-- Appending a path from `b`, as a continuous map `F'_b × P_b B → E'`. -/
+/-- Appending a path from {lean}`b`, as a continuous map $`F'_b \times P_b B \to E'`. -/
 def appendFromMap : C(Fiber p b × MoorePathFrom B b, MooreReplacement p) :=
   ⟨fun q ↦ q.1.appendFrom q.2, continuous_appendFrom⟩
 
@@ -229,8 +240,9 @@ theorem appendFromMap_apply (q : Fiber p b × MoorePathFrom B b) :
     appendFromMap p b q = q.1.appendFrom q.2 :=
   (rfl)
 
-/-- **Appending a path from `b` is balanced over the loops at `b`**, as a map on the product:
-acting by a loop `ω` on the point of the fibre or in front of the path gives the same point. -/
+/-- *Appending a path from {lean}`b` is balanced over the loops at {lean}`b`*, as a map on the
+product: acting by a loop {lean}`ω` on the point of the fibre or in front of the path gives the same
+point. -/
 theorem appendFromMap_op_smul (ω : MooreLoopSpace B b) (x : Fiber p b) (δ : MoorePathFrom B b) :
     appendFromMap p b (op ω • x, δ) = appendFromMap p b (x, ω • δ) := by
   rw [appendFromMap_apply, appendFromMap_apply, op_smul_eq_act, act_appendFrom]

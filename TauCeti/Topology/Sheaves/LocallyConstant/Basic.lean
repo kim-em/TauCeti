@@ -13,48 +13,57 @@ public import Mathlib.Topology.Sheaves.LocalPredicate
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 public import Mathlib.Topology.Sheaves.Stalks
 public import TauCeti.Topology.LocallyConstant.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sheaves of `R`-modules as modules over the sheaf of locally constant functions
+# Sheaves of $`R`-modules as modules over the sheaf of locally constant functions
 
-For a ring `R` and a topological space `X`, the locally constant `R`-valued functions form a sheaf
-of rings `R_X` on `X`, the constant sheaf of rings with value `R`. Its ring of sections over an open
-`U` is `LocallyConstant U R`; its ring of global sections is in general larger than `R` (on two
-discrete points it is `R × R`). When `R` is commutative, `R_X` is a sheaf of commutative rings.
+For a ring $`R` and a topological space $`X`, the locally constant $`R`-valued functions form a
+sheaf of rings $`R_X` on $`X`, the constant sheaf of rings with value $`R`. Its ring of sections
+over an open $`U` is $`\operatorname{LocallyConstant}(U, R)`; its ring of global sections is in
+general larger than $`R` (on two discrete points it is $`R \times R`). When $`R` is commutative,
+$`R_X` is a sheaf of commutative rings.
 
-This file shows that sheaves of `R`-modules on `X` are the same as sheaves of modules over `R_X`.
-A locally constant function `f` on `U` acts on a section `s` of a sheaf of `R`-modules `F` over `U`
-by gluing the sections `r • s` over the open subsets `f⁻¹(r)`; on germs, `f • s` has germ
-`f x • sₓ` at `x` (`TopCat.Sheaf.germ_smul`). Conversely, `R` acts on a sheaf of `R_X`-modules
-through the constant functions. These constructions are inverse to each other.
+This file shows that sheaves of $`R`-modules on $`X` are the same as sheaves of modules over $`R_X`.
+A locally constant function $`f` on $`U` acts on a section $`s` of a sheaf of $`R`-modules $`F` over
+$`U` by gluing the sections $`r \cdot s` over the open subsets $`f^{-1}(r)`; on germs, $`f \cdot s`
+has germ $`f x \cdot s_x` at $`x` ({forward}`TopCat.Sheaf.germ_smul`). Conversely, $`R` acts on a
+sheaf of $`R_X`-modules through the constant functions. These constructions are inverse to each
+other.
 
 ## Main definitions
 
-* `TopCat.locallyConstantRingCatSheaf X R`: the sheaf of rings of locally constant `R`-valued
-  functions on `X`, and, for commutative `R`, `TopCat.locallyConstantSheaf X R`, the same sheaf as
-  a sheaf of commutative rings.
-* `TopCat.locallyConstantAddCommGrpSheaf X R`: the same sheaf as a sheaf of abelian groups; for
-  `R = ℤ` it is the sheaf `ℤ_X` of locally constant integer-valued functions, and
-  `TopCat.Hom.locallyConstantAddCommGrpComap f R`, its pullback `R_Y ⟶ f_* R_X` along a
-  continuous map `f : X ⟶ Y`.
-* `TopCat.Sheaf.instModuleLocallyConstant`: the module structure over `LocallyConstant U R` on the
-  sections over `U` of a sheaf of `R`-modules.
-* `TopCat.Sheaf.toLocallyConstantModule F`: a sheaf of `R`-modules as a sheaf of `R_X`-modules.
-* `SheafOfModules.restrictToConstants M`: a sheaf of `R_X`-modules as a sheaf of `R`-modules, via
-  `SheafOfModules.forgetToSheafModuleCat` and restriction of scalars along the constant functions.
-* `TopCat.sheafModuleCatEquivLocallyConstant X R`: the equivalence between sheaves of `R`-modules
-  on `X` and sheaves of `R_X`-modules.
-* `TopCat.isLocallyConstantLocalPredicate v`: the local predicate on dependent functions `f`,
-  with `f x : T x`, asking that `x ↦ v x (f x)` be locally constant. Its subsheaves of types are
-  the sheaves of locally constant sections of a family of types.
+* {forward}`TopCat.locallyConstantRingCatSheaf` applied to $`X` and $`R`: the sheaf of rings of
+  locally constant $`R`-valued functions on $`X`, and, for commutative $`R`,
+  {forward}`TopCat.locallyConstantSheaf` applied to $`X` and $`R`, the same sheaf as a sheaf of
+  commutative rings.
+* {forward}`TopCat.locallyConstantAddCommGrpSheaf` applied to $`X` and $`R`: the same sheaf as a
+  sheaf of abelian groups; for $`R = \mathbb{Z}` it is the sheaf $`\mathbb{Z}_X` of locally constant
+  integer-valued functions, and
+  {forward}`TopCat.Hom.locallyConstantAddCommGrpComap` applied to $`f` and $`R`, its pullback
+  $`R_Y \longrightarrow f_* R_X` along a continuous map $`f : X \longrightarrow Y`.
+* {forward}`TopCat.Sheaf.instModuleLocallyConstant`: the module structure over
+  $`\operatorname{LocallyConstant}(U, R)` on the sections over $`U` of a sheaf of $`R`-modules.
+* {forward}`TopCat.Sheaf.toLocallyConstantModule` applied to $`F`: a sheaf of $`R`-modules as a
+  sheaf of $`R_X`-modules.
+* {forward}`SheafOfModules.restrictToConstants` applied to $`M`: a sheaf of $`R_X`-modules as a
+  sheaf of $`R`-modules, via {name}`SheafOfModules.forgetToSheafModuleCat` and restriction of
+  scalars along the constant functions.
+* {forward}`TopCat.sheafModuleCatEquivLocallyConstant` applied to $`X` and $`R`: the equivalence
+  between sheaves of $`R`-modules on $`X` and sheaves of $`R_X`-modules.
+* {forward_lean}`TopCat.isLocallyConstantLocalPredicate v`: the local predicate on dependent
+  functions $`f`, with $`f(x) : T(x)`, asking that $`x \mapsto v(x, f(x))` be locally constant. Its
+  subsheaves of types are the sheaves of locally constant sections of a family of types.
 
 ## Main results
 
-* `TopCat.isSheaf_locallyConstantRingCatPresheaf`: locally constant functions glue.
-* `TopCat.Sheaf.germ_smul`, `TopCat.Sheaf.eq_smul_iff`: the action of locally constant functions
-  on sections, characterised on germs and by restriction to the opens where the function is
-  constant.
-* `TopCat.Sheaf.const_smul`: constant functions act through the `R`-module structure.
+* {forward}`TopCat.isSheaf_locallyConstantRingCatPresheaf`: locally constant functions glue.
+* {forward}`TopCat.Sheaf.germ_smul`, {forward}`TopCat.Sheaf.eq_smul_iff`: the action of locally
+  constant functions on sections, characterised on germs and by restriction to the opens where the
+  function is constant.
+* {forward}`TopCat.Sheaf.const_smul`: constant functions act through the $`R`-module structure.
 -/
 
 public section
@@ -73,7 +82,7 @@ section Ring
 
 variable [Ring R]
 
-/-- The presheaf of rings of locally constant `R`-valued functions on `X`. -/
+/-- The presheaf of rings of locally constant {lean}`R`-valued functions on {lean}`X`. -/
 @[expose] def locallyConstantRingCatPresheaf : X.Presheaf RingCat.{u} where
   obj U := RingCat.of (LocallyConstant U.unop R)
   map i := RingCat.ofHom
@@ -94,8 +103,8 @@ theorem locallyConstantRingCatPresheaf_map_apply {U V : (Opens X)ᵒᵖ} (i : U 
 
 variable (X R)
 
-/-- Locally constant functions glue: the presheaf of locally constant `R`-valued functions is a
-sheaf. -/
+/-- Locally constant functions glue: the presheaf of locally constant {lean}`R`-valued functions is
+a sheaf. -/
 theorem isSheaf_locallyConstantRingCatPresheaf : (locallyConstantRingCatPresheaf X R).IsSheaf := by
   refine (Presheaf.isSheaf_iff_isSheafUniqueGluing _).mpr fun ι U sf hsf ↦ ?_
   -- The sections of `locallyConstantRingCatPresheaf X R` over `U i` are `LocallyConstant (U i) R`,
@@ -130,8 +139,8 @@ theorem isSheaf_locallyConstantRingCatPresheaf : (locallyConstantRingCatPresheaf
     have h := DFunLike.congr_fun (F := LocallyConstant (U i) R) (ht i) ⟨x, hx⟩
     exact h.trans (hg i x hx).symm
 
-/-- The sheaf `R_X` of rings of locally constant `R`-valued functions on `X`. Its sheaves of
-modules are equivalent to sheaves of `R`-modules on `X`. -/
+/-- The sheaf $`R_X` of rings of locally constant {lean}`R`-valued functions on {lean}`X`. Its
+sheaves of modules are equivalent to sheaves of {lean}`R`-modules on {lean}`X`. -/
 @[expose] def locallyConstantRingCatSheaf :
     CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u} :=
   ⟨locallyConstantRingCatPresheaf X R, isSheaf_locallyConstantRingCatPresheaf X R⟩
@@ -171,10 +180,10 @@ lemma locallyConstantRingCatSheafMap_comp (φ : R →+* S) (ψ : S →+* T) :
   rfl
 
 variable (R) in
-/-- The sheaf of abelian groups of locally constant `R`-valued functions on `X`: the sheaf `R_X` of
-rings of `TopCat.locallyConstantRingCatSheaf` with its additive structure. For `R = ℤ` this is the
-sheaf `ℤ_X` of locally constant integer-valued functions, the kernel of the exponential map of
-smooth functions with values in a circle. -/
+/-- The sheaf of abelian groups of locally constant {lean}`R`-valued functions on {lean}`X`: the
+sheaf $`R_X` of rings of {name}`TopCat.locallyConstantRingCatSheaf` with its additive structure. For
+$`R = \mathbb{Z}` this is the sheaf $`\mathbb{Z}_X` of locally constant integer-valued functions,
+the kernel of the exponential map of smooth functions with values in a circle. -/
 @[expose] def locallyConstantAddCommGrpSheaf : X.Sheaf AddCommGrpCat.{u} :=
   (sheafCompose _ (forget₂ RingCat AddCommGrpCat.{u})).obj (locallyConstantRingCatSheaf X R)
 
@@ -194,19 +203,20 @@ theorem locallyConstantAddCommGrpSheaf_obj_map_apply {U V : (Opens X)ᵒᵖ} (i 
 variable {X} {Y : TopCat.{u}} (f : X ⟶ Y)
 
 variable (R) in
-/-- Composition with a continuous map `f : X ⟶ Y`, as the morphism from the presheaf of abelian
-groups of locally constant `R`-valued functions on `Y` to its pushforward along `f` from `X`: a
-locally constant function `g` on an open `U ⊆ Y` goes to `g ∘ f` on `f⁻¹(U)`. It is the coefficient
-map of the pullback of Čech cohomology with coefficients in `R_Y`. -/
+/-- Composition with a continuous map $`f : X \longrightarrow Y`, as the morphism from the presheaf
+of abelian groups of locally constant {lean}`R`-valued functions on {lean}`Y` to its pushforward
+along {lean}`f` from {lean}`X`: a locally constant function $`g` on an open $`U \subseteq Y` goes to
+$`g \circ f` on $`f^{-1}(U)`. It is the coefficient map of the pullback of Čech cohomology with
+coefficients in $`R_Y`. -/
 def Hom.locallyConstantAddCommGrpComap :
     (locallyConstantAddCommGrpSheaf Y R).obj ⟶
       (Presheaf.pushforward AddCommGrpCat.{u} f).obj (locallyConstantAddCommGrpSheaf X R).obj where
   app U := AddCommGrpCat.ofHom (LocallyConstant.comapAddMonoidHom (f.hom.restrictPreimage U.unop))
   naturality _ _ _ := rfl
 
-/-- The component of `f.locallyConstantAddCommGrpComap R` at `U` composes with the restriction of
-`f` to `f⁻¹(U) ⟶ U`. Not a simp lemma: `simp` rewrites the type of its left-hand side first, so
-use it with `rw`. -/
+/-- The component of {lean}`f.locallyConstantAddCommGrpComap R` at {lean}`U` composes with the
+restriction of {lean}`f` to $`f^{-1}(U) \longrightarrow U`. Not a simp lemma: {tactic}`simp`
+rewrites the type of its left-hand side first, so use it with {tactic}`rw`. -/
 theorem Hom.locallyConstantAddCommGrpComap_app_apply (U : (Opens Y)ᵒᵖ)
     (g : LocallyConstant U.unop R) :
     (f.locallyConstantAddCommGrpComap R).app U g = g.comap (f.hom.restrictPreimage U.unop) :=
@@ -218,7 +228,8 @@ section CommRing
 
 variable [CommRing R]
 
-/-- The presheaf of commutative rings of locally constant `R`-valued functions on `X`. -/
+/-- The presheaf of commutative rings of locally constant {lean}`R`-valued functions on {lean}`X`.
+-/
 @[expose] def locallyConstantPresheaf : X.Presheaf CommRingCat.{u} where
   obj U := CommRingCat.of (LocallyConstant U.unop R)
   map i := CommRingCat.ofHom
@@ -247,12 +258,12 @@ theorem locallyConstantPresheaf_comp_forget₂ :
   (rfl)
 
 /-- Locally constant functions glue: the presheaf of commutative rings of locally constant
-`R`-valued functions is a sheaf. -/
+{lean}`R`-valued functions is a sheaf. -/
 theorem isSheaf_locallyConstantPresheaf : (locallyConstantPresheaf X R).IsSheaf :=
   (CategoryTheory.Presheaf.isSheaf_iff_isSheaf_comp _ _ (forget₂ CommRingCat RingCat.{u})).mpr
     ((locallyConstantPresheaf_comp_forget₂ X R).symm ▸ isSheaf_locallyConstantRingCatPresheaf X R)
 
-/-- The sheaf of commutative rings of locally constant `R`-valued functions on `X`. -/
+/-- The sheaf of commutative rings of locally constant {lean}`R`-valued functions on {lean}`X`. -/
 @[expose] def locallyConstantSheaf : X.Sheaf CommRingCat.{u} :=
   ⟨locallyConstantPresheaf X R, isSheaf_locallyConstantPresheaf X R⟩
 
@@ -262,7 +273,7 @@ theorem locallyConstantSheaf_presheaf :
   (rfl)
 
 /-- Forgetting commutativity, the sheaf of commutative rings of locally constant functions is the
-sheaf `R_X` of rings of locally constant functions. -/
+sheaf $`R_X` of rings of locally constant functions. -/
 theorem sheafCompose_forget₂_obj_locallyConstantSheaf :
     (sheafCompose _ (forget₂ CommRingCat RingCat.{u})).obj (locallyConstantSheaf X R) =
       locallyConstantRingCatSheaf X R :=
@@ -297,9 +308,9 @@ private lemma existsUnique_smul {U : Opens X} (f : LocallyConstant U R)
   F.existsUnique_gluing' _ U (fun r ↦ homOfLE (fiberOpen_le f r))
     (fun _ hx ↦ Opens.mem_iSup.mpr ⟨_, mem_fiberOpen f hx⟩) _ (isCompatible_smul F f s)
 
-/-- The action of a locally constant function `f` on `U` on a section `s` of a sheaf of
-`R`-modules over `U`: the section that agrees with `r • s` on the open subset where `f` takes the
-value `r`. -/
+/-- The action of a locally constant function {lean}`f` on {lean}`U` on a section {lean}`s` of a
+sheaf of {lean}`R`-modules over {lean}`U`: the section that agrees with $`r \cdot s` on the open
+subset where {lean}`f` takes the value $`r`. -/
 private def locallyConstantSMul {U : Opens X} (f : LocallyConstant U R)
     (s : F.presheaf.obj (op U)) : F.presheaf.obj (op U) :=
   (existsUnique_smul F f s).exists.choose
@@ -308,15 +319,16 @@ private def locallyConstantSMul {U : Opens X} (f : LocallyConstant U R)
     SMul (LocallyConstant U R) (F.presheaf.obj (op U)) where
   smul := locallyConstantSMul F
 
-/-- The germ of a section at a point `x` of `U` is the germ of its restriction to the open subset
-where `f` takes the value `f x`. -/
+/-- The germ of a section at a point {lean}`x` of {lean}`U` is the germ of its restriction to the
+open subset where {lean}`f` takes the value {lean}`f ⟨x, hx⟩`. -/
 private lemma germ_eq_germ_res_fiberOpen {U : Opens X} (f : LocallyConstant U R)
     (s : F.presheaf.obj (op U)) {x : X} (hx : x ∈ U) :
     F.presheaf.germ U x hx s = F.presheaf.germ (fiberOpen f (f ⟨x, hx⟩)) x (mem_fiberOpen f hx)
       (F.presheaf.map (homOfLE (fiberOpen_le f (f ⟨x, hx⟩))).op s) :=
   (Presheaf.germ_res_apply F.presheaf _ x _ s).symm
 
-/-- The germ of `f • s` at `x` is the value of `f` at `x` acting on the germ of `s`. -/
+/-- The germ of $`f \cdot s` at {lean}`x` is the value of {lean}`f` at {lean}`x` acting on the germ
+of {lean}`s`. -/
 @[simp]
 theorem germ_smul {U : Opens X} (f : LocallyConstant U R) (s : F.presheaf.obj (op U)) (x : X)
     (hx : x ∈ U) :
@@ -325,8 +337,9 @@ theorem germ_smul {U : Opens X} (f : LocallyConstant U R) (s : F.presheaf.obj (o
     (existsUnique_smul F f s).exists.choose_spec (f ⟨x, hx⟩)
   rw [germ_eq_germ_res_fiberOpen F f (f • s), h, map_smul, ← germ_eq_germ_res_fiberOpen]
 
-/-- The sections over `U` of a sheaf of `R`-modules form a module over the ring of locally
-constant `R`-valued functions on `U`: `f • s` agrees with `r • s` where `f` takes the value `r`. -/
+/-- The sections over {lean}`U` of a sheaf of {lean}`R`-modules form a module over the ring of
+locally constant {lean}`R`-valued functions on {lean}`U`: $`f \cdot s` agrees with $`r \cdot s`
+where $`f` takes the value $`r`. -/
 instance instModuleLocallyConstant (U : Opens X) :
     Module (LocallyConstant U R) (F.presheaf.obj (op U)) where
   one_smul s := Presheaf.section_ext F _ _ _ fun x hx ↦ by simp
@@ -336,7 +349,7 @@ instance instModuleLocallyConstant (U : Opens X) :
   add_smul f g s := Presheaf.section_ext F _ _ _ fun x hx ↦ by simp [add_smul]
   zero_smul s := Presheaf.section_ext F _ _ _ fun x hx ↦ by simp
 
-/-- A constant function acts on sections through the `R`-module structure. -/
+/-- A constant function acts on sections through the {lean}`R`-module structure. -/
 @[simp]
 theorem const_smul {U : Opens X} (r : R) (s : F.presheaf.obj (op U)) :
     LocallyConstant.const U r • s = r • s :=
@@ -350,8 +363,9 @@ theorem map_smul_locallyConstant {U V : Opens X} (i : V ⟶ U) (f : LocallyConst
         F.presheaf.map i.op s :=
   Presheaf.section_ext F _ _ _ fun x hx ↦ by simp
 
-/-- `f • s` is characterised by its restrictions: it is the section whose restriction to any open
-`V ⊆ U` on which `f` is constant with value `r` is the restriction of `r • s`. -/
+/-- $`f \cdot s` is characterised by its restrictions: it is the section whose restriction to any
+open $`V \subseteq U` on which {lean}`f` is constant with value $`r` is the restriction of
+$`r \cdot s`. -/
 theorem eq_smul_iff {U : Opens X} (f : LocallyConstant U R) (s t : F.presheaf.obj (op U)) :
     t = f • s ↔ ∀ (V : Opens X) (i : V ⟶ U) (r : R), (∀ x : V, f ⟨x.val, i.le x.property⟩ = r) →
       F.presheaf.map i.op t = r • F.presheaf.map i.op s := by
@@ -365,7 +379,8 @@ theorem eq_smul_iff {U : Opens X} (f : LocallyConstant U R) (s t : F.presheaf.ob
     rw [germ_smul, germ_eq_germ_res_fiberOpen F f t, hV, map_smul, ← germ_eq_germ_res_fiberOpen]
 
 variable {F} in
-/-- Morphisms of sheaves of `R`-modules commute with the action of locally constant functions. -/
+/-- Morphisms of sheaves of {lean}`R`-modules commute with the action of locally constant functions.
+-/
 theorem hom_app_smul {G : X.Sheaf (ModuleCat.{u} R)} (φ : F ⟶ G) {U : Opens X}
     (f : LocallyConstant U R) (s : F.presheaf.obj (op U)) :
     φ.hom.app (op U) (f • s) = f • φ.hom.app (op U) s :=
@@ -374,10 +389,10 @@ theorem hom_app_smul {G : X.Sheaf (ModuleCat.{u} R)} (φ : F ⟶ G) {U : Opens X
       germ_smul]
     exact map_smul ((Presheaf.stalkFunctor (ModuleCat R) x).map φ.hom).hom _ _
 
-/-- A sheaf of `R`-modules `F` as a sheaf of modules over the sheaf `R_X` of locally constant
-`R`-valued functions: a locally constant function `f` acts on a section `s` by `f • s`, which
-agrees with `r • s` where `f` takes the value `r`. Its underlying sheaf of abelian groups is that
-of `F`. -/
+/-- A sheaf of {lean}`R`-modules {lean}`F` as a sheaf of modules over the sheaf $`R_X` of locally
+constant {lean}`R`-valued functions: a locally constant function $`f` acts on a section $`s` by
+$`f \cdot s`, which agrees with $`r \cdot s` where $`f` takes the value $`r`. Its underlying sheaf
+of abelian groups is that of {lean}`F`. -/
 @[expose] def toLocallyConstantModule : SheafOfModules.{u} (locallyConstantRingCatSheaf X R) where
   val :=
     letI (U : (Opens X)ᵒᵖ) : Module ((locallyConstantRingCatSheaf X R).obj.obj U)
@@ -388,15 +403,16 @@ of `F`. -/
   isSheaf :=
     ((sheafCompose (Opens.grothendieckTopology X) (forget₂ (ModuleCat R) Ab)).obj F).property
 
-/-- The sections of `F.toLocallyConstantModule` are those of `F`, with the same restrictions. -/
+/-- The sections of {lean}`F.toLocallyConstantModule` are those of {lean}`F`, with the same
+restrictions. -/
 @[simp]
 theorem toLocallyConstantModule_val_map_apply {U V : (Opens X)ᵒᵖ} (i : U ⟶ V)
     (s : F.toLocallyConstantModule.val.obj U) :
     F.toLocallyConstantModule.val.map i s = F.presheaf.map i s :=
   (rfl)
 
-/-- A locally constant function acts on the sections of `F.toLocallyConstantModule` by
-`TopCat.Sheaf.instModuleLocallyConstant`. -/
+/-- A locally constant function acts on the sections of {lean}`F.toLocallyConstantModule` by
+{name}`TopCat.Sheaf.instModuleLocallyConstant`. -/
 @[simp]
 theorem toLocallyConstantModule_smul {U : Opens X} (f : LocallyConstant U R)
     (s : F.toLocallyConstantModule.val.obj (op U)) :
@@ -406,8 +422,8 @@ theorem toLocallyConstantModule_smul {U : Opens X} (f : LocallyConstant U R)
   (rfl)
 
 variable (X R) in
-/-- Sheaves of `R`-modules on `X` as sheaves of modules over the sheaf `R_X` of locally constant
-`R`-valued functions. -/
+/-- Sheaves of {lean}`R`-modules on {lean}`X` as sheaves of modules over the sheaf $`R_X` of locally
+constant {lean}`R`-valued functions. -/
 @[expose, simps]
 def toLocallyConstantModuleFunctor :
     X.Sheaf (ModuleCat.{u} R) ⥤ SheafOfModules.{u} (locallyConstantRingCatSheaf X R) where
@@ -425,9 +441,9 @@ open TopCat
 
 variable (X : TopCat.{u}) (R : Type u) [Ring R]
 
-/-- Sheaves of modules over the sheaf `R_X` of locally constant `R`-valued functions as sheaves of
-`R`-modules: the forgetful functor to sheaves of modules over the ring `R_X(X)` of global sections,
-followed by restriction of scalars along the constant functions. -/
+/-- Sheaves of modules over the sheaf $`R_X` of locally constant {lean}`R`-valued functions as
+sheaves of {lean}`R`-modules: the forgetful functor to sheaves of modules over the ring $`R_X(X)` of
+global sections, followed by restriction of scalars along the constant functions. -/
 @[expose] def restrictToConstantsFunctor :
     SheafOfModules.{u} (locallyConstantRingCatSheaf X R) ⥤ X.Sheaf (ModuleCat.{u} R) :=
   forgetToSheafModuleCat _ (op ⊤) (initialOpOfTerminal isTerminalTop) ⋙
@@ -438,8 +454,8 @@ followed by restriction of scalars along the constant functions. -/
 
 variable {X R} (M : SheafOfModules.{u} (locallyConstantRingCatSheaf X R))
 
-/-- A sheaf of modules over `R_X`, the sheaf of locally constant `R`-valued functions, as a sheaf of
-`R`-modules: `r : R` acts through the constant function with value `r`. -/
+/-- A sheaf of modules over $`R_X`, the sheaf of locally constant {lean}`R`-valued functions, as a
+sheaf of {lean}`R`-modules: $`r : R` acts through the constant function with value $`r`. -/
 @[expose] def restrictToConstants : X.Sheaf (ModuleCat.{u} R) :=
   (restrictToConstantsFunctor X R).obj M
 
@@ -448,22 +464,24 @@ theorem restrictToConstantsFunctor_obj :
     (restrictToConstantsFunctor X R).obj M = M.restrictToConstants :=
   (rfl)
 
-/-- The sections of `M.restrictToConstants` are those of `M`, with the same restrictions. -/
+/-- The sections of {lean}`M.restrictToConstants` are those of {lean}`M`, with the same
+restrictions. -/
 @[simp]
 theorem restrictToConstants_presheaf_map_apply {U V : (Opens X)ᵒᵖ} (i : U ⟶ V)
     (m : M.restrictToConstants.presheaf.obj U) :
     M.restrictToConstants.presheaf.map i m = M.val.map i m :=
   (rfl)
 
-/-- In `M.restrictToConstants`, `r : R` acts through the constant function with value `r`. -/
+/-- In {lean}`M.restrictToConstants`, $`r : R` acts through the constant function with value
+{lean}`r`. -/
 theorem restrictToConstants_smul {U : Opens X} (r : R)
     (m : M.restrictToConstants.presheaf.obj (op U)) :
     r • m = @HSMul.hSMul ((locallyConstantRingCatSheaf X R).obj.obj (op U)) (M.val.obj (op U)) _ _
       (LocallyConstant.const U r) m :=
   (rfl)
 
-/-- The morphism of sheaves of `R`-modules induced by a morphism of sheaves of `R_X`-modules has the
-same components. -/
+/-- The morphism of sheaves of {lean}`R`-modules induced by a morphism of sheaves of $`R_X`-modules
+has the same components. -/
 @[simp]
 theorem restrictToConstantsFunctor_map_hom_app_apply {N : SheafOfModules.{u}
     (locallyConstantRingCatSheaf X R)} (φ : M ⟶ N) (U : (Opens X)ᵒᵖ)
@@ -471,9 +489,9 @@ theorem restrictToConstantsFunctor_map_hom_app_apply {N : SheafOfModules.{u}
     ((restrictToConstantsFunctor X R).map φ).hom.app U m = φ.val.app U m :=
   (rfl)
 
-/-- The sheaf of `R_X`-modules obtained from `M.restrictToConstants` is `M`: the action of locally
-constant functions glued from the action of constants is the given action. Both sheaves have the
-same sections by construction, and the isomorphism is the identity on them. -/
+/-- The sheaf of $`R_X`-modules obtained from {lean}`M.restrictToConstants` is {lean}`M`: the action
+of locally constant functions glued from the action of constants is the given action. Both sheaves
+have the same sections by construction, and the isomorphism is the identity on them. -/
 @[expose] def restrictToConstantsToLocallyConstantModuleIso :
     M.restrictToConstants.toLocallyConstantModule ≅ M :=
   (SheafOfModules.fullyFaithfulForget _).preimageIso
@@ -515,9 +533,9 @@ namespace TopCat.Sheaf
 
 variable {X : TopCat.{u}} {R : Type u} [Ring R] (F : X.Sheaf (ModuleCat.{u} R))
 
-/-- Restricting the action of locally constant functions on a sheaf of `R`-modules `F` to the
-constant functions recovers `F`. Both sheaves have the same sections by construction, and the
-isomorphism is the identity on them. -/
+/-- Restricting the action of locally constant functions on a sheaf of {lean}`R`-modules {lean}`F`
+to the constant functions recovers {lean}`F`. Both sheaves have the same sections by construction,
+and the isomorphism is the identity on them. -/
 @[expose] def toLocallyConstantModuleRestrictToConstantsIso :
     F ≅ F.toLocallyConstantModule.restrictToConstants :=
   ObjectProperty.isoMk _ (NatIso.ofComponents (fun U ↦ ModuleCat.isoMk (Iso.refl _) fun r ↦ by
@@ -544,10 +562,11 @@ namespace TopCat
 
 variable (X : TopCat.{u}) (R : Type u) [Ring R]
 
-/-- Sheaves of `R`-modules on `X` are equivalent to sheaves of modules over the sheaf `R_X` of
-locally constant `R`-valued functions. A locally constant function acts on a section by gluing the
-actions of its values on the open subsets where it is constant; conversely, `R` acts on a sheaf of
-`R_X`-modules through the constant functions. The unit and counit are the identity on sections. -/
+/-- Sheaves of {lean}`R`-modules on {lean}`X` are equivalent to sheaves of modules over the sheaf
+$`R_X` of locally constant {lean}`R`-valued functions. A locally constant function acts on a section
+by gluing the actions of its values on the open subsets where it is constant; conversely, {lean}`R`
+acts on a sheaf of $`R_X`-modules through the constant functions. The unit and counit are the
+identity on sections. -/
 @[expose] def sheafModuleCatEquivLocallyConstant :
     X.Sheaf (ModuleCat.{u} R) ≌ SheafOfModules.{u} (locallyConstantRingCatSheaf X R) :=
   -- Naturality holds componentwise because all components are the identity on sections.
@@ -587,8 +606,8 @@ namespace TopCat
 
 variable {X : TopCat.{u}}
 
-/-- Dependent functions `f`, with `f x : T x`, whose values become locally constant after applying
-`v x : T x → α`. -/
+/-- Dependent functions $`f`, with $`f(x) : T(x)`, whose values become locally constant after
+applying $`v x : T x \to \alpha`. -/
 def isLocallyConstantLocalPredicate {T : X → Type*} {α : Type*} (v : ∀ x, T x → α) :
     LocalPredicate T where
   pred {U} f := IsLocallyConstant fun x : U ↦ v x (f x)
@@ -601,8 +620,8 @@ def isLocallyConstantLocalPredicate {T : X → Type*} {α : Type*} (v : ∀ x, T
     rw [← hx, ← (Opens.isOpenEmbedding_of_le i.le).map_nhds_eq, Filter.eventually_map]
     exact (IsLocallyConstant.iff_eventually_eq _).1 hV ⟨x, hxV⟩
 
-/-- A dependent function satisfies `TopCat.isLocallyConstantLocalPredicate v` exactly when its
-values become locally constant after applying `v`. -/
+/-- A dependent function satisfies {lean}`TopCat.isLocallyConstantLocalPredicate v` exactly when its
+values become locally constant after applying {lean}`v`. -/
 @[simp]
 theorem isLocallyConstantLocalPredicate_pred {T : X → Type*} {α : Type*} (v : ∀ x, T x → α)
     {U : Opens X} (f : ∀ x : U, T x) :

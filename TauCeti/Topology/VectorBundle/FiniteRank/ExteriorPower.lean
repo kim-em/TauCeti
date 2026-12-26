@@ -9,50 +9,61 @@ public import TauCeti.Analysis.Normed.Operator.ExteriorPowerCoords
 public import TauCeti.Topology.VectorBundle.FiniteRank.CoordinateFunctor
 public import TauCeti.Topology.VectorBundle.FiniteRank.Monoidal
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of finite-rank bundle cores
 
-The `j`th exterior power of a finite-rank core `A` of rank `r` is the core of rank `r.choose j`
-with the same charts, whose transitions are the `j`th compound matrices of the transitions of `A`
-(`ContinuousLinearMap.exteriorPowerCoords`): its fibre is `⋀^j` of the fibre of `A`, read in the
-basis of wedges of standard basis vectors. This arises from the
-continuous coordinate functor `TauCeti.CoordinateFunctor.exteriorPower 𝕜 j`, so it is a functor
+The $`j`th exterior power of a finite-rank core $`A` of rank $`r` is the core of rank
+$`\binom{r}{j}` with the same charts, whose transitions are the $`j`th compound matrices of the
+transitions of $`A` ({name}`ContinuousLinearMap.exteriorPowerCoords`): its fibre is $`\bigwedge^j`
+of the fibre of $`A`, read in the basis of wedges of standard basis vectors. This arises from the
+continuous coordinate functor {forward}`TauCeti.CoordinateFunctor.exteriorPower` applied to 𝕜 and
+$`j`, so it is a functor
 
-* `FiniteRankBundleCore.exteriorPower B j : FiniteRankBundleCore 𝕜 B ⥤ FiniteRankBundleCore 𝕜 B`,
+* {forward (full := TauCeti.FiniteRankBundleCore.exteriorPower)}`FiniteRankBundleCore.exteriorPower`
+  with $`B` and $`j`, a functor from
+  {name (full := TauCeti.FiniteRankBundleCore)}`FiniteRankBundleCore` over 𝕜 and $`B` to itself,
 
 acting on bundle maps by taking compound matrices of their fibre maps. It sends trivial cores to
-trivial cores (`TauCeti.CoordinateFunctor.mapCoreTrivialIso`) and commutes strictly with
-pullback (`TauCeti.CoordinateFunctor.functor_comp_pullbackFunctor`).
+trivial cores ({name}`TauCeti.CoordinateFunctor.mapCoreTrivialIso`) and commutes strictly with
+pullback ({name}`TauCeti.CoordinateFunctor.functor_comp_pullbackFunctor`).
 
 In low degrees the exterior powers are identified explicitly:
 
-* `FiniteRankBundleCore.exteriorPowerZeroIso`: `⋀^0 A` is the trivial line bundle, and every
-  bundle map acts on it as the identity (`exteriorPowerZeroIso_hom_naturality`);
-* `FiniteRankBundleCore.exteriorPowerOneNatIso`: `⋀^1` is naturally isomorphic to the identity
-  functor;
-* `FiniteRankBundleCore.isZero_exteriorPower_obj`: `⋀^j A` is a zero object when `j` exceeds the
-  rank of `A`.
+* {forward (full := TauCeti.FiniteRankBundleCore.exteriorPowerZeroIso)}`FiniteRankBundleCore.exteriorPowerZeroIso`:
+  $`\bigwedge^0 A` is the trivial line bundle, and every bundle map acts on it as the identity
+  ({forward (full := TauCeti.FiniteRankBundleCore.exteriorPowerZeroIso_hom_naturality)}`exteriorPowerZeroIso_hom_naturality`);
+* {forward (full := TauCeti.FiniteRankBundleCore.exteriorPowerOneNatIso)}`FiniteRankBundleCore.exteriorPowerOneNatIso`:
+  $`\bigwedge^1` is naturally isomorphic to the identity functor;
+* {forward (full := TauCeti.FiniteRankBundleCore.isZero_exteriorPower_obj)}`FiniteRankBundleCore.isZero_exteriorPower_obj`:
+  $`\bigwedge^j A` is a zero object when $`j` exceeds the rank of $`A`.
 
-In the top degree, the rank `r` of `A`, the exterior power is the determinant line
-`FiniteRankBundleCore.det A = ⋀^r A`. It has rank one (`FiniteRankBundleCore.rank_det`), and its
-transitions are multiplication by the determinants of the transitions of `A`
-(`FiniteRankBundleCore.coordChange_det`).
+In the top degree, the rank $`r` of $`A`, the exterior power is the determinant line
+{forward (full := TauCeti.FiniteRankBundleCore.det)}`FiniteRankBundleCore.det` $`A = \bigwedge^r A`.
+It has rank one
+({forward (full := TauCeti.FiniteRankBundleCore.rank_det)}`FiniteRankBundleCore.rank_det`), and its
+transitions are multiplication by the determinants of the transitions of $`A`
+({forward (full := TauCeti.FiniteRankBundleCore.coordChange_det)}`FiniteRankBundleCore.coordChange_det`).
 
-Twisting by a line bundle `L`, a core of rank one, multiplies the `j`th exterior power by the
-`j`th tensor power of `L`: `FiniteRankBundleCore.exteriorPowerLineTensorIso` identifies
-`⋀^j (L ⊗ E)` with `L^⊗j ⊗ ⋀^j E`, naturally in `E`
-(`FiniteRankBundleCore.exteriorPowerLineTensorNatIso`). In the charts the transitions of `L` are
-multiplication by scalars, and the `j`th compound matrix is homogeneous of degree `j`
-(`ContinuousLinearMap.exteriorPowerCoords_smul`), so the isomorphism is a fixed reindexing of
-coordinates on every fibre.
+Twisting by a line bundle $`L`, a core of rank one, multiplies the $`j`th exterior power by the
+$`j`th tensor power of $`L`:
+{forward (full := TauCeti.FiniteRankBundleCore.exteriorPowerLineTensorIso)}`FiniteRankBundleCore.exteriorPowerLineTensorIso`
+identifies $`\bigwedge^j (L \otimes E)` with $`L^{\otimes j} \otimes \bigwedge^j E`, naturally in
+$`E`
+({forward (full := TauCeti.FiniteRankBundleCore.exteriorPowerLineTensorNatIso)}`FiniteRankBundleCore.exteriorPowerLineTensorNatIso`).
+In the charts the transitions of $`L` are multiplication by scalars, and the $`j`th compound matrix
+is homogeneous of degree $`j` ({name}`ContinuousLinearMap.exteriorPowerCoords_smul`), so the
+isomorphism is a fixed reindexing of coordinates on every fibre.
 
-These are the bundle operations whose classes form the coefficients of `λ_t(E) = Σ [⋀^j E] tʲ`
-in topological K-theory.
+These are the bundle operations whose classes form the coefficients of
+$`\lambda_t(E) = \sum [\bigwedge^j E] t^j` in topological K-theory.
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, §1.2 and §3.1.
+* M. F. Atiyah, _K-Theory_, §1.2 and §3.1.
 -/
 
 public section
@@ -65,8 +76,9 @@ namespace CoordinateFunctor
 
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜]
 
-/-- The `j`th exterior power of coordinate spaces: `Fin n → 𝕜` is sent to the coordinates
-`Fin (n.choose j) → 𝕜` of its `j`th exterior power, and operators to their compound matrices. -/
+/-- The {lean}`j`th exterior power of coordinate spaces: {forward_lean}`Fin n → 𝕜` is sent to the
+coordinates {forward_lean}`Fin ((n : ℕ).choose j) → 𝕜` of its {lean}`j`th exterior power, and
+operators to their compound matrices. -/
 -- Expose the dimension function so that coordinate spaces of exterior powers reduce.
 @[expose]
 noncomputable def exteriorPower (j : ℕ) : CoordinateFunctor 𝕜 𝕜 where
@@ -92,8 +104,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable (B : Type u) [TopologicalSpace B]
 
 variable (𝕜) in
-/-- The `j`th exterior power of finite-rank bundle cores: a bundle of rank `r` is sent to the
-bundle of rank `r.choose j` whose fibres are the `j`th exterior powers of the original fibres. -/
+/-- The {lean}`j`th exterior power of finite-rank bundle cores: a bundle of rank $`r` is sent to the
+bundle of rank $`\binom{r}{j}` whose fibres are the {lean}`j`th exterior powers of the original
+fibres.
+-/
 -- Expose the object map so that coordinate spaces of exterior powers reduce.
 @[expose]
 noncomputable def exteriorPower (j : ℕ) : FiniteRankBundleCore 𝕜 B ⥤ FiniteRankBundleCore 𝕜 B :=
@@ -132,7 +146,7 @@ theorem isZero_exteriorPower_obj {j : ℕ} {A : FiniteRankBundleCore 𝕜 B} (h 
 /-! ### Degree zero -/
 
 /-- The bundle map from the degree-zero exterior power to the trivial line bundle, given by
-`exteriorPower.piZeroContinuousEquiv` on every fibre. -/
+{name}`exteriorPower.piZeroContinuousEquiv` on every fibre. -/
 private noncomputable def exteriorPowerZeroHom (A : FiniteRankBundleCore 𝕜 B) :
     (exteriorPower 𝕜 B 0).obj A ⟶ trivial 𝕜 B 1 :=
   constHom (fun _ => Set.subset_univ _)
@@ -149,7 +163,7 @@ private theorem fiberMap_exteriorPowerZeroHom (A : FiniteRankBundleCore 𝕜 B) 
   fiberMap_constHom _ _ _ x
 
 /-- The bundle map from the trivial line bundle to the degree-zero exterior power, given by the
-inverse of `exteriorPower.piZeroContinuousEquiv` on every fibre. -/
+inverse of {name}`exteriorPower.piZeroContinuousEquiv` on every fibre. -/
 private noncomputable def exteriorPowerZeroInv (A : FiniteRankBundleCore 𝕜 B) :
     trivial 𝕜 B 1 ⟶ (exteriorPower 𝕜 B 0).obj A where
   operator _ _ := ContinuousMap.const _
@@ -247,8 +261,8 @@ noncomputable def exteriorPowerOneNatIso :
 
 /-! ### The top degree -/
 
-/-- The determinant line of a finite-rank core of rank `r`: its exterior power `⋀^r A` in the top
-degree, with fibres the top exterior powers of the fibres of `A`. -/
+/-- The determinant line of a finite-rank core of rank $`r`: its exterior power $`\bigwedge^r A` in
+the top degree, with fibres the top exterior powers of the fibres of {lean}`A`. -/
 noncomputable def det (A : FiniteRankBundleCore 𝕜 B) : FiniteRankBundleCore 𝕜 B :=
   (exteriorPower 𝕜 B A.rank).obj A
 
@@ -259,8 +273,8 @@ theorem det_def (A : FiniteRankBundleCore 𝕜 B) : A.det = (exteriorPower 𝕜 
 @[simp] theorem rank_det (A : FiniteRankBundleCore 𝕜 B) : A.det.rank = 1 := by
   rw [det_def, rank_exteriorPower_obj, Nat.choose_self]
 
-/-- The single coordinate of the model fibre `Fin A.det.rank → 𝕜` of the determinant line, which
-has rank one. -/
+/-- The single coordinate of the model fibre {lean}`Fin A.det.rank → 𝕜` of the determinant line,
+which has rank one. -/
 noncomputable def detCoord (A : FiniteRankBundleCore 𝕜 B) : (Fin A.det.rank → 𝕜) ≃L[𝕜] 𝕜 :=
   (rankCongr 𝕜 A.rank_det).trans (ContinuousLinearEquiv.funUnique (Fin 1) 𝕜 𝕜)
 
@@ -301,8 +315,8 @@ section LineTensor
 
 open MonoidalCategory ContinuousLinearMap ContinuousLinearEquiv
 
-/-- For a line bundle `L`, the fibres of `⋀^j (L ⊗ E)` and `L^⊗j ⊗ ⋀^j E` have the same
-dimension. -/
+/-- For a line bundle {lean}`L`, the fibres of $`\bigwedge^j (L \otimes E)` and
+$`L^{\otimes j} \otimes \bigwedge^j E` have the same dimension. -/
 theorem choose_rank_mul_rank_of_rank_eq_one {L : FiniteRankBundleCore 𝕜 B} (hL : L.rank = 1)
     (E : FiniteRankBundleCore 𝕜 B) (j : ℕ) :
     (L.rank * E.rank).choose j = (tensorPow L j).rank * E.rank.choose j := by
@@ -310,10 +324,11 @@ theorem choose_rank_mul_rank_of_rank_eq_one {L : FiniteRankBundleCore 𝕜 B} (h
 
 variable (j : ℕ) (L : FiniteRankBundleCore 𝕜 B)
 
-/-- For a line bundle `L`, the `j`th exterior power of `L ⊗ E` is `L^⊗j ⊗ ⋀^j E`. On every fibre
-the isomorphism reindexes the coordinates of the two spaces, both of dimension
-`E.rank.choose j`: in the charts the transition maps of `L` are multiplication by scalars `c`, and
-the `j`th compound matrix of `c • g` is `c ^ j` times the compound matrix of `g`. -/
+/-- For a line bundle {lean}`L`, the {lean}`j`th exterior power of $`L \otimes E` is
+$`L^{\otimes j} \otimes \bigwedge^j E`. On every fibre the isomorphism reindexes the coordinates of
+the two spaces, both of dimension {lean}`E.rank.choose j`: in the charts the transition maps of
+{lean}`L` are multiplication by scalars $`c`, and the {lean}`j`th compound matrix of $`c \cdot g` is
+$`c^j` times the compound matrix of $`g`. -/
 noncomputable def exteriorPowerLineTensorIso (hL : L.rank = 1) (E : FiniteRankBundleCore 𝕜 B) :
     (exteriorPower 𝕜 B j).obj (L ⊗ E) ≅ tensorPow L j ⊗ (exteriorPower 𝕜 B j).obj E :=
   constIso (fun i ↦ Set.inter_subset_inter_left _ (baseSet_subset_baseSet_tensorPow L i j))
@@ -342,7 +357,8 @@ noncomputable def exteriorPowerLineTensorIso (hL : L.rank = 1) (E : FiniteRankBu
         (finCongr (choose_rank_mul_rank_of_rank_eq_one hL E j).symm)) :=
   (fiberMap_constIso_inv _ _ _ x).trans (congrArg _ (piCongrLeft_finCongr_symm _))
 
-/-- The identification `⋀^j (L ⊗ E) ≅ L^⊗j ⊗ ⋀^j E` is natural in `E`. -/
+/-- The identification $`\bigwedge^j (L \otimes E) \cong L^{\otimes j} \otimes \bigwedge^j E` is
+natural in {lean}`E`. -/
 @[reassoc]
 theorem exteriorPowerLineTensorIso_hom_naturality (hL : L.rank = 1)
     {E E' : FiniteRankBundleCore 𝕜 B} (f : E ⟶ E') :
@@ -357,8 +373,8 @@ theorem exteriorPowerLineTensorIso_hom_naturality (hL : L.rank = 1)
       fiberMap_exteriorPowerLineTensorIso_hom]
     exact h
 
-/-- For a line bundle `L`, the functors `E ↦ ⋀^j (L ⊗ E)` and `E ↦ L^⊗j ⊗ ⋀^j E` are naturally
-isomorphic. -/
+/-- For a line bundle {lean}`L`, the functors $`E \mapsto \bigwedge^j (L \otimes E)` and
+$`E \mapsto L^{\otimes j} \otimes \bigwedge^j E` are naturally isomorphic. -/
 noncomputable def exteriorPowerLineTensorNatIso (hL : L.rank = 1) :
     tensorLeft L ⋙ exteriorPower 𝕜 B j ≅ exteriorPower 𝕜 B j ⋙ tensorLeft (tensorPow L j) :=
   NatIso.ofComponents (exteriorPowerLineTensorIso j L hL)

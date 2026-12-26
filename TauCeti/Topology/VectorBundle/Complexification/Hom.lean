@@ -7,19 +7,24 @@ module
 
 public import TauCeti.Topology.VectorBundle.Hom
 public import TauCeti.Topology.VectorBundle.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexification of real Hom bundles
 
-For a real vector bundles `V` and `L`, complexification of the real Hom bundle
-is complex-linearly equivalent, on each original fibre, to complex Hom between the complexified
-bundles. `bundleHomComplexificationEquiv` sends `(z ⊗ T)(w ⊗ v)` to `(z*w) ⊗ T(v)`.
-Its inverse reads real and imaginary parts on the real inclusion. The comparison commutes with
-conjugation and real changes of fibres, and its native bundle frames satisfy the stated
-commuting square. Both coefficient models may be infinite-dimensional or incomplete.
-The intrinsic algebraic map `homComplexificationLinearEquiv` has no model or frame parameters.
-The fibre topological-group and scalar-continuity instances form the native Hom carrier;
-they follow from `VectorBundle.isTopologicalAddGroup` and `VectorBundle.continuousSMul`.
+For a real vector bundles $`V` and $`L`, complexification of the real Hom bundle is complex-linearly
+equivalent, on each original fibre, to complex Hom between the complexified bundles.
+{forward (full := TauCeti.bundleHomComplexificationEquiv)}`bundleHomComplexificationEquiv` sends
+$`(z \otimes T)(w \otimes v)` to $`(z\cdot w) \otimes T(v)`. Its inverse reads real and imaginary
+parts on the real inclusion. The comparison commutes with conjugation and real changes of fibres,
+and its native bundle frames satisfy the stated commuting square. Both coefficient models may be
+infinite-dimensional or incomplete. The intrinsic algebraic map
+{forward (full := TauCeti.homComplexificationLinearEquiv)}`homComplexificationLinearEquiv` has no
+model or frame parameters. The fibre topological-group and scalar-continuity instances form the
+native Hom carrier; they follow from {name}`VectorBundle.isTopologicalAddGroup` and
+{name}`VectorBundle.continuousSMul`.
 -/
 
 public section
@@ -48,8 +53,9 @@ variable [IsTopologicalAddGroup D] [ContinuousSMul ℝ D]
   [TopologicalSpace (ℂ ⊗[ℝ] (W →L[ℝ] D))]
   [IsComplexificationTopology (W →L[ℝ] D)]
 
-/-- Complexifying real continuous Hom into a real target agrees with complex Hom between
-the complexified original spaces. The equivalence is independent of the real frames `e`, `d`. -/
+/-- Complexifying real continuous Hom into a real target agrees with complex Hom between the
+complexified original spaces. The equivalence is independent of the real frames {lean}`e`,
+{lean}`d`. -/
 private def homComplexificationEquiv (e : W ≃L[ℝ] F) (d : D ≃L[ℝ] G) :
     (ℂ ⊗[ℝ] (W →L[ℝ] D)) ≃L[ℂ]
       ((ℂ ⊗[ℝ] W) →L[ℂ] (ℂ ⊗[ℝ] D)) :=

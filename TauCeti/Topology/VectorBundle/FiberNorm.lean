@@ -9,37 +9,44 @@ public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import TauCeti.Analysis.Normed.Module.Seminorm.Comparison
 public import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous fibre norms on a vector bundle
 
-A family of seminorms `ν b` on the fibres `E b` of a real topological vector bundle with model
-fibre `F` is a *continuous fibre norm* (`TauCeti.IsContinuousFiberNorm F E ν`) when
+A family of seminorms $`\nu b` on the fibres $`E(b)` of a real topological vector bundle with model
+fibre $`F` is a _continuous fibre norm_ ($`\operatorname{IsContinuousFiberNorm}(F, E, \nu)`) when
 
-* each `ν b`, read in the trivialization at `b`, is bounded above and below by positive multiples
-  of the norm of `F`, so that it is a norm inducing the topology of `E b`; and
-* the norms vary continuously, uniformly on the unit ball of the model fibre: at every `b₀` and
-  for every `ε > 0`, the norms read in the trivialization at `b₀` satisfy
-  `|ν b (e.symm b v) - ν b₀ (e.symm b₀ v)| ≤ ε * ‖v‖` for all `v : F` and `b` near `b₀`.
+* each $`\nu b`, read in the trivialization at $`b`, is bounded above and below by positive
+  multiples of the norm of $`F`, so that it is a norm inducing the topology of $`E(b)`; and
+* the norms vary continuously, uniformly on the unit ball of the model fibre: at every $`b_0` and
+  for every $`\varepsilon > 0`, the norms read in the trivialization at $`b_0` satisfy
+  $`|\nu(b)(e^{-1}(b, v)) - \nu(b_0)(e^{-1}(b_0, v))| \le \varepsilon \|v\|` for all $`v : F` and
+  $`b` near $`b_0`.
 
 These are continuous Finsler data on a vector bundle whose model fibre may be an
 infinite-dimensional Banach space; no smoothness and no inner product is required.
 
 ## Main results
 
-* `TauCeti.IsContinuousFiberNorm.exists_bounds_of_mem` and
-  `TauCeti.IsContinuousFiberNorm.eventually_abs_sub_le_of_mem`: both conditions hold in every
-  trivialization of the atlas, not only in the trivializations `trivializationAt F E b`.
-* `TauCeti.IsContinuousFiberNorm.eventually_bounds`: local two-sided comparison with the norm of
-  the model fibre, and its uniform version
-  `TauCeti.IsContinuousFiberNorm.exists_bounds_of_isCompact` on a compact set of base points,
-  through finitely many trivializations.
-* `TauCeti.IsContinuousFiberNorm.continuous_totalSpace`: evaluation of the norm is continuous on
-  the total space; in particular each `ν b` is continuous (`continuous_fiber`) and definite
-  (`eq_zero_of_apply_eq_zero`).
-* `TauCeti.isContinuousFiberNorm_trivial`: the norm of `F` on the trivial bundle.
-* `TauCeti.isContinuousFiberNorm_norm`: the norms of a continuous Riemannian bundle
-  (`IsContinuousRiemannianBundle`).
+* {forward}`TauCeti.IsContinuousFiberNorm.exists_bounds_of_mem` and
+  {forward}`TauCeti.IsContinuousFiberNorm.eventually_abs_sub_le_of_mem`: both conditions hold in
+  every trivialization of the atlas, not only in the trivializations
+  $`\operatorname{trivializationAt}(F, E, b)`.
+* {forward}`TauCeti.IsContinuousFiberNorm.eventually_bounds`: local two-sided comparison with the
+  norm of the model fibre, and its uniform version
+  {forward}`TauCeti.IsContinuousFiberNorm.exists_bounds_of_isCompact` on a compact set of base
+  points, through finitely many trivializations.
+* {forward}`TauCeti.IsContinuousFiberNorm.continuous_totalSpace`: evaluation of the norm is
+  continuous on the total space; in particular each $`\nu b` is continuous
+  ({forward (full := TauCeti.IsContinuousFiberNorm.continuous_fiber)}`continuous_fiber`) and
+  definite
+  ({forward (full := TauCeti.IsContinuousFiberNorm.eq_zero_of_apply_eq_zero)}`eq_zero_of_apply_eq_zero`).
+* {forward}`TauCeti.isContinuousFiberNorm_trivial`: the norm of $`F` on the trivial bundle.
+* {forward}`TauCeti.isContinuousFiberNorm_norm`: the norms of a continuous Riemannian bundle
+  ({name}`IsContinuousRiemannianBundle`).
 -/
 
 @[expose] public section
@@ -57,20 +64,20 @@ variable {B : Type*} [TopologicalSpace B]
   [FiberBundle F E] [VectorBundle ℝ F E]
 
 variable (F E) in
-/-- A family of seminorms `ν b` on the fibres of a real topological vector bundle with model
-fibre `F` is a *continuous fibre norm* if each `ν b`, read in the trivialization at `b`, is
-bounded above and below by positive multiples of the norm of `F`, and if at every `b₀` the
-norms read in the trivialization at `b₀` are uniformly close to `ν b₀` on the unit ball of `F`
-for `b` near `b₀`. By `IsContinuousFiberNorm.exists_bounds_of_mem` and
-`IsContinuousFiberNorm.eventually_abs_sub_le_of_mem`, any trivialization of the atlas may be used
-in place of `trivializationAt F E b`. -/
+/-- A family of seminorms $`\nu b` on the fibres of a real topological vector bundle with model
+fibre {lean}`F` is a _continuous fibre norm_ if each $`\nu b`, read in the trivialization at $`b`,
+is bounded above and below by positive multiples of the norm of {lean}`F`, and if at every $`b_0`
+the norms read in the trivialization at $`b_0` are uniformly close to $`\nu b_0` on the unit ball of
+{lean}`F` for $`b` near $`b_0`. By {forward}`IsContinuousFiberNorm.exists_bounds_of_mem` and
+{forward}`IsContinuousFiberNorm.eventually_abs_sub_le_of_mem`, any trivialization of the atlas may
+be used in place of $`\operatorname{trivializationAt}(F, E, b)`. -/
 structure IsContinuousFiberNorm (ν : ∀ b, Seminorm ℝ (E b)) : Prop where
-  /-- In the trivialization at `b`, the norm `ν b` is comparable with the model norm. -/
+  /-- In the trivialization at {lean}`b`, the norm {lean}`ν b` is comparable with the model norm. -/
   exists_bounds (b : B) : ∃ c > 0, ∃ C, ∀ v : F,
     c * ‖v‖ ≤ ν b ((trivializationAt F E b).symmL ℝ b v) ∧
       ν b ((trivializationAt F E b).symmL ℝ b v) ≤ C * ‖v‖
-  /-- In the trivialization at `b₀`, the norms near `b₀` are uniformly close to `ν b₀` on the
-  unit ball of the model fibre. -/
+  /-- In the trivialization at {lean}`b₀`, the norms near {lean}`b₀` are uniformly close to
+  {lean}`ν b₀` on the unit ball of the model fibre. -/
   eventually_abs_sub_le (b₀ : B) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ b in 𝓝 b₀, ∀ v : F,
     |ν b ((trivializationAt F E b₀).symmL ℝ b v) -
       ν b₀ ((trivializationAt F E b₀).symmL ℝ b₀ v)| ≤ ε * ‖v‖

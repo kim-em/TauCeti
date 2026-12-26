@@ -9,27 +9,32 @@ public import Mathlib.LinearAlgebra.Determinant
 public import TauCeti.Topology.VectorBundle.Hom
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Instances.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a fibrewise endomorphism of a vector bundle
 
-Let `E → B` be a vector bundle with finite-dimensional model fibre `F` over a complete nontrivially
-normed field `𝕜`, and let `φ b : E_b → E_b` be a family of continuous linear endomorphisms of the
-fibres whose total-space map `v ↦ φ v` is continuous. Then `b ↦ det (φ b)` is continuous
-(`TauCeti.continuous_det_of_fiberwise`): read in a linear trivialization `e`, the maps `φ b` form a
-continuous family `e_b ∘ φ b ∘ e_b⁻¹` of endomorphisms of `F` with the same determinants
-(`LinearMap.det_conj`), and the determinant is continuous on `F →L[𝕜] F`
-(`ContinuousLinearMap.continuous_det`).
+Let $`E \to B` be a vector bundle with finite-dimensional model fibre $`F` over a complete
+nontrivially normed field $`\mathbb{k}`, and let $`\varphi b : E_b \to E_b` be a family of
+continuous linear endomorphisms of the fibres whose total-space map $`v \mapsto \varphi v` is
+continuous. Then $`b \mapsto \det(\varphi b)` is continuous
+({forward}`TauCeti.continuous_det_of_fiberwise`): read in a linear trivialization $`e`, the maps
+$`\varphi b` form a continuous family $`e_b \circ \varphi b \circ e_b^{-1}` of endomorphisms of $`F`
+with the same determinants ({name}`LinearMap.det_conj`), and the determinant is continuous on the
+space of continuous $`\mathbb{k}`-linear endomorphisms of $`F`
+({name}`ContinuousLinearMap.continuous_det`).
 
 Over the reals, a fibrewise automorphism has nonzero determinants, so over a preconnected base they
-all have one sign (`TauCeti.forall_det_pos_or_forall_det_neg_of_fiberwise`): the automorphism
-preserves the orientation of every fibre or reverses that of every fibre.
+all have one sign ({forward}`TauCeti.forall_det_pos_or_forall_det_neg_of_fiberwise`): the
+automorphism preserves the orientation of every fibre or reverses that of every fibre.
 
 ## Main results
 
-* `TauCeti.continuous_det_of_fiberwise`: the determinant of a continuous fibrewise endomorphism is
-  continuous on the base.
-* `TauCeti.forall_det_pos_or_forall_det_neg_of_fiberwise`: over a preconnected base, the
+* {forward}`TauCeti.continuous_det_of_fiberwise`: the determinant of a continuous fibrewise
+  endomorphism is continuous on the base.
+* {forward}`TauCeti.forall_det_pos_or_forall_det_neg_of_fiberwise`: over a preconnected base, the
   determinants of a continuous real fibrewise automorphism are all positive or all negative.
 -/
 
@@ -48,9 +53,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {F :
   {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommGroup (E b)]
   [∀ b, Module 𝕜 (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle 𝕜 F E]
 
-/-- **The determinant of a continuous fibrewise endomorphism is continuous.** If the fibrewise
-continuous linear endomorphisms `φ b : E_b → E_b` of a vector bundle with finite-dimensional model
-fibre have a continuous total-space map, then `b ↦ det (φ b)` is continuous. -/
+/-- *The determinant of a continuous fibrewise endomorphism is continuous.* If the fibrewise
+continuous linear endomorphisms $`\varphi b : E_b \to E_b` of a vector bundle with
+finite-dimensional model fibre have a continuous total-space map, then $`b \mapsto \det(\varphi b)`
+is continuous. -/
 theorem continuous_det_of_fiberwise {φ : ∀ b, E b →L[𝕜] E b}
     (hφ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F v.proj (φ v.proj v.snd)) :
     Continuous fun b ↦ LinearMap.det (φ b : E b →ₗ[𝕜] E b) := by
@@ -77,10 +83,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommGroup (E b)]
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- **A real fibrewise automorphism over a preconnected base preserves or reverses every
-orientation.** If the fibrewise automorphisms `φ b : E_b ≃ E_b` of a real vector bundle over a
-preconnected base have a continuous total-space map, then either every `φ b` has positive
-determinant or every `φ b` has negative determinant. -/
+/-- *A real fibrewise automorphism over a preconnected base preserves or reverses every
+orientation.* If the fibrewise automorphisms $`\varphi b : E_b \simeq E_b` of a real vector bundle
+over a preconnected base have a continuous total-space map, then either every $`\varphi b` has
+positive determinant or every $`\varphi b` has negative determinant. -/
 theorem forall_det_pos_or_forall_det_neg_of_fiberwise [PreconnectedSpace B] {φ : ∀ b, E b ≃L[ℝ] E b}
     (hφ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F v.proj (φ v.proj v.snd)) :
     (∀ b, 0 < LinearMap.det ((φ b).toLinearEquiv : E b →ₗ[ℝ] E b)) ∨

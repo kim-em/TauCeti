@@ -6,37 +6,39 @@ Authors: The Tau Ceti contributors, Axel Delaval, Zhiyuan Zhang, Leheng Chen
 module
 
 public import Mathlib.Topology.Covering.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separated and locally injective maps
 
-A continuous separated map `f : X → Y` separates the points of each fibre by disjoint open sets,
-and continuity pulls back the separation of points with distinct images when `Y` is Hausdorff.
-So the source of a continuous separated map to a Hausdorff space is Hausdorff. Covering maps are
-separated (`IsCoveringMap.isSeparatedMap`), so the total space of a covering of a Hausdorff space
-is Hausdorff.
+A continuous separated map $`f : X \to Y` separates the points of each fibre by disjoint open sets,
+and continuity pulls back the separation of points with distinct images when $`Y` is Hausdorff. So
+the source of a continuous separated map to a Hausdorff space is Hausdorff. Covering maps are
+separated ({name}`IsCoveringMap.isSeparatedMap`), so the total space of a covering of a Hausdorff
+space is Hausdorff.
 
 The fibers of a locally injective map are discrete
-(`IsLocallyInjective.isDiscrete_preimage_singleton`), so a compact subset of one fiber is finite
-(`IsLocallyInjective.finite_preimage_singleton_inter`), and every fiber of a locally injective map
-out of a compact space is finite (`IsLocallyInjective.finite_preimage_singleton`); this needs no
-topology on the codomain.
-On a Hausdorff space, the neighbourhoods on which a locally injective map is injective can be
-chosen pairwise disjoint over any finite set
-(`IsLocallyInjective.exists_isOpen_injOn_pairwiseDisjoint`).
-For a continuous locally injective map into a Hausdorff space, distinct equal-image pairs
-form a closed set (`IsLocallyInjective.isClosed_setOf_apply_eq_and_ne`).
-A continuous section of a continuous locally injective map over an open set has open image
-(`IsLocallyInjective.isOpen_image_of_leftInvOn`).
-For a separated, locally injective map, such as a covering map or any locally injective map with
-Hausdorff total space, two sections over a preconnected set that are continuous on that set and
-agree at one of its points agree on all of it (`IsSeparatedMap.eqOn_of_leftInvOn`). Two lifts of a
-map injective on a preconnected set, different at one of its points, have disjoint images on it
-(`IsSeparatedMap.disjoint_image_of_eqOn_comp`).
-A continuous section of a continuous, separated, locally injective map with preconnected total
-space is a two-sided inverse (`IsSeparatedMap.leftInverse_of_rightInverse`), so such a map is a
-homeomorphism as soon as it has a continuous section
-(`IsSeparatedMap.isHomeomorph_of_rightInverse`).
+({forward}`IsLocallyInjective.isDiscrete_preimage_singleton`), so a compact subset of one fiber is
+finite ({forward}`IsLocallyInjective.finite_preimage_singleton_inter`), and every fiber of a locally
+injective map out of a compact space is finite
+({forward}`IsLocallyInjective.finite_preimage_singleton`); this needs no topology on the codomain.
+On a Hausdorff space, the neighbourhoods on which a locally injective map is injective can be chosen
+pairwise disjoint over any finite set
+({forward}`IsLocallyInjective.exists_isOpen_injOn_pairwiseDisjoint`). For a continuous locally
+injective map into a Hausdorff space, distinct equal-image pairs form a closed set
+({forward}`IsLocallyInjective.isClosed_setOf_apply_eq_and_ne`). A continuous section of a continuous
+locally injective map over an open set has open image
+({forward}`IsLocallyInjective.isOpen_image_of_leftInvOn`). For a separated, locally injective map,
+such as a covering map or any locally injective map with Hausdorff total space, two sections over a
+preconnected set that are continuous on that set and agree at one of its points agree on all of it
+({forward}`IsSeparatedMap.eqOn_of_leftInvOn`). Two lifts of a map injective on a preconnected set,
+different at one of its points, have disjoint images on it
+({forward}`IsSeparatedMap.disjoint_image_of_eqOn_comp`). A continuous section of a continuous,
+separated, locally injective map with preconnected total space is a two-sided inverse
+({forward}`IsSeparatedMap.leftInverse_of_rightInverse`), so such a map is a homeomorphism as soon as
+it has a continuous section ({forward}`IsSeparatedMap.isHomeomorph_of_rightInverse`).
 
 ## References
 
@@ -113,9 +115,9 @@ theorem IsLocallyInjective.finite_preimage_singleton [CompactSpace E] (hp : IsLo
   obtain ⟨x, hx, hex⟩ := mem_iUnion₂.1 (ht (mem_univ e))
   exact mem_iUnion₂.2 ⟨x, hx, hex, he⟩
 
-/-- A locally injective map `p` on a Hausdorff space, such as a local homeomorphism, is injective
-on an open neighbourhood `W e` of each point `e`, and these neighbourhoods can be chosen pairwise
-disjoint over the points of any given finite set `F`. -/
+/-- A locally injective map {lean}`p` on a Hausdorff space, such as a local homeomorphism, is
+injective on an open neighbourhood $`W(e)` of each point $`e`, and these neighbourhoods can be
+chosen pairwise disjoint over the points of any given finite set {lean}`F`. -/
 theorem IsLocallyInjective.exists_isOpen_injOn_pairwiseDisjoint [T2Space E]
     (hp : IsLocallyInjective p) {F : Set E} (hF : F.Finite) :
     ∃ W : E → Set E, (∀ e, IsOpen (W e)) ∧ (∀ e, e ∈ W e) ∧ (∀ e, InjOn p (W e)) ∧
@@ -128,8 +130,8 @@ theorem IsLocallyInjective.exists_isOpen_injOn_pairwiseDisjoint [T2Space E]
   choose W hWo hWe hWO hWinj using hW
   exact ⟨W, hWo, hWe, hWinj, fun e he e' he' hne ↦ (hdisj he he' hne).mono (hWO e) (hWO e')⟩
 
-/-- A continuous section of a continuous locally injective map `p` over an open set `V` has open
-image. -/
+/-- A continuous section of a continuous locally injective map {lean}`p` over an open set {lean}`V`
+has open image. -/
 theorem IsLocallyInjective.isOpen_image_of_leftInvOn [TopologicalSpace B]
     (hinj : IsLocallyInjective p)
     (hp : Continuous p) {V : Set B} (hV : IsOpen V) {s : B → E} (hs : ContinuousOn s V)
@@ -149,10 +151,10 @@ theorem IsLocallyInjective.isOpen_image_of_leftInvOn [TopologicalSpace B]
   refine ⟨p e, heV, hUinj hseU heU ?_⟩
   exact hps heV
 
-/-- Two sections of `p` over a preconnected set `S` that are continuous on `S` and agree at one
-point of `S` agree on `S`, when `p` is separated and locally injective. Every map with Hausdorff
-total space is separated (`T2Space.isSeparatedMap`), and so is every covering map
-(`IsCoveringMap.isSeparatedMap`). -/
+/-- Two sections of {lean}`p` over a preconnected set {lean}`S` that are continuous on {lean}`S` and
+agree at one point of {lean}`S` agree on {lean}`S`, when {lean}`p` is separated and locally
+injective. Every map with Hausdorff total space is separated ({name}`T2Space.isSeparatedMap`), and
+so is every covering map ({name}`IsCoveringMap.isSeparatedMap`). -/
 theorem IsSeparatedMap.eqOn_of_leftInvOn [TopologicalSpace B] (sep : IsSeparatedMap p)
     (hinj : IsLocallyInjective p) {S : Set B} {s s' : B → E} (hS : IsPreconnected S)
     (hs : ContinuousOn s S) (hs' : ContinuousOn s' S) (hl : LeftInvOn p s S)
@@ -160,10 +162,11 @@ theorem IsSeparatedMap.eqOn_of_leftInvOn [TopologicalSpace B] (sep : IsSeparated
   sep.eqOn_of_comp_eqOn hinj hS hs hs'
     (fun z hz ↦ by simp only [Function.comp_apply, hl hz, hl' hz]) hy hee'
 
-/-- Two lifts through `p` of a map `f` injective on a preconnected set `S`, continuous on `S` and
-taking different values at one point of `S`, have disjoint images on `S`, when `p` is separated and
-locally injective. Over a simply connected `S`, the lifts are therefore indexed by the fibre of `p`
-over a base point, with pairwise disjoint images. -/
+/-- Two lifts through {lean}`p` of a map {lean}`f` injective on a preconnected set {lean}`S`,
+continuous on {lean}`S` and taking different values at one point of {lean}`S`, have disjoint images
+on {lean}`S`, when {lean}`p` is separated and locally injective. Over a simply connected {lean}`S`,
+the lifts are therefore indexed by the fibre of {lean}`p` over a base point, with pairwise disjoint
+images. -/
 theorem IsSeparatedMap.disjoint_image_of_eqOn_comp {A : Type*} [TopologicalSpace A]
     (sep : IsSeparatedMap p) (hinj : IsLocallyInjective p) {S : Set A} {f : A → B}
     {g₁ g₂ : A → E} (hS : IsPreconnected S) (hf : InjOn f S) (h₁ : ContinuousOn g₁ S)
@@ -175,8 +178,9 @@ theorem IsSeparatedMap.disjoint_image_of_eqOn_comp {A : Type*} [TopologicalSpace
   obtain rfl : c = b := hf hc hb (((he₂ hc).symm.trans (congrArg p hcb)).trans (he₁ hb))
   exact hne (sep.eqOn_of_comp_eqOn hinj hS h₁ h₂ (he₁.trans he₂.symm) hb hcb.symm ha)
 
-/-- A continuous section `s` of a continuous, separated, locally injective map `p` with
-preconnected total space is a two-sided inverse: if `p ∘ s = id`, then `s ∘ p = id` as well. -/
+/-- A continuous section {lean}`s` of a continuous, separated, locally injective map {lean}`p` with
+preconnected total space is a two-sided inverse: if $`p \circ s = id`, then $`s \circ p = id` as
+well. -/
 theorem IsSeparatedMap.leftInverse_of_rightInverse [TopologicalSpace B] [PreconnectedSpace E]
     (sep : IsSeparatedMap p) (hinj : IsLocallyInjective p) (hp : Continuous p) {s : B → E}
     (hs : Continuous s) (h : Function.RightInverse s p) : Function.LeftInverse s p := fun e ↦
@@ -186,7 +190,7 @@ theorem IsSeparatedMap.leftInverse_of_rightInverse [TopologicalSpace B] [Preconn
 
 /-- A continuous, separated, locally injective map with preconnected total space that has a
 continuous section is a homeomorphism, with inverse the section. This applies to covering maps,
-which are separated (`IsCoveringMap.isSeparatedMap`) and locally injective. -/
+which are separated ({name}`IsCoveringMap.isSeparatedMap`) and locally injective. -/
 theorem IsSeparatedMap.isHomeomorph_of_rightInverse [TopologicalSpace B] [PreconnectedSpace E]
     (sep : IsSeparatedMap p) (hinj : IsLocallyInjective p) (hp : Continuous p) {s : B → E}
     (hs : Continuous s) (h : Function.RightInverse s p) : IsHomeomorph p :=

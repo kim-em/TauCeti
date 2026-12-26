@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Spectral.Limits.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Cofiltered
 
+set_option doc.verso true
+
 /-!
 # Descent of compact opens and constructible subsets in spectral limits
 
@@ -15,8 +17,8 @@ In a cofiltered limit of spectral spaces with spectral transition maps, every co
 is the inverse image of a compact open at one stage. The same is true for constructible
 subsets. No surjectivity of the transition maps or projections is required.
 
-The compact-open result uses Mathlib's `TopCat.isTopologicalBasis_cofiltered_limit` and
-`eq_finite_iUnion_of_isTopologicalBasis_of_isCompact_open`: compactness reduces a cover by
+The compact-open result uses Mathlib's {name}`TopCat.isTopologicalBasis_cofiltered_limit` and
+{name}`eq_finite_iUnion_of_isTopologicalBasis_of_isCompact_open`: compactness reduces a cover by
 finite-stage cylinders to a finite union, and cofilteredness moves that union to one stage.
 Boolean induction then gives descent of constructible sets. The compact-open result only
 needs only prespectral stages, not compactness, quasiseparatedness, sobriety or T₀.
@@ -24,8 +26,8 @@ These descent results are useful for presenting spectral spaces by finite spaces
 finite geometric data.
 
 This extends the compactness argument of Mathlib's
-`Profinite.exists_isClopen_of_cofiltered` from profinite spaces to compact opens of spaces
-that need not be Hausdorff.
+{name (scope := "Mathlib.Topology.Category.Profinite.CofilteredLimit")}`Profinite.exists_isClopen_of_cofiltered`
+from profinite spaces to compact opens of spaces that need not be Hausdorff.
 
 ## References
 

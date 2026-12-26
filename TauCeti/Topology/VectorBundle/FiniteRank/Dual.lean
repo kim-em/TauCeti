@@ -12,37 +12,49 @@ public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 public import Mathlib.Topology.VectorBundle.Constructions
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of finite-rank bundle cores
 
-The dual of a point-indexed core `A` keeps the charts of `A`; its transition from chart `i` to
-chart `j` is the transpose of the transition of `A` from `j` to `i`, computed by
-`ContinuousLinearMap.piTranspose`. A coordinate vector `w` in a dual chart stands for the
-functional `v ↦ ∑ k, v k * w k` on the corresponding chart of `A`.
+The dual of a point-indexed core $`A` keeps the charts of $`A`; its transition from chart $`i` to
+chart $`j` is the transpose of the transition of $`A` from $`j` to $`i`, computed by
+{name}`ContinuousLinearMap.piTranspose`. A coordinate vector $`w` in a dual chart stands for the
+functional $`v \mapsto \sum_k v(k) \, w(k)` on the corresponding chart of $`A`.
 
-A bundle map `f : A ⟶ D` has the transposed bundle map `dualMap f : D.dual ⟶ A.dual`, whose
-fibre maps are the transposes of those of `f`. This gives the contravariant additive functor
-`dualFunctor`. Transposition is an involution, so the double dual is naturally isomorphic to
-the identity (`dualDualNatIso`), with identity fibre maps, and `dualFunctor` is an
-anti-equivalence. The dual of a trivial core is the trivial core of the same rank, the
-transposed Whitney-sum inclusions and projections identify the dual of a Whitney sum with the
-Whitney sum of the duals (`dualWhitneySumIso`), dualizing commutes strictly with pullback
-along continuous maps of bases (`pullback_dual`, `pullbackMap_dualMap`,
-`dualFunctor_comp_pullbackFunctor`), and for any rank-one core `A` the tensor product `A.dual ⊗ A`
-is canonically isomorphic to the monoidal unit (`dualTensorIsoUnit`).
+A bundle map $`f : A \longrightarrow D` has the transposed bundle map
+$`\operatorname{dualMap}(f) : \operatorname{dual}(D) \longrightarrow \operatorname{dual}(A)`, whose
+fibre maps are the transposes of those of $`f`. This gives the contravariant additive functor
+{forward (full := TauCeti.FiniteRankBundleCore.dualFunctor)}`dualFunctor`. Transposition is an
+involution, so the double dual is naturally isomorphic to the identity
+({forward (full := TauCeti.FiniteRankBundleCore.dualDualNatIso)}`dualDualNatIso`), with identity
+fibre maps, and {forward (full := TauCeti.FiniteRankBundleCore.dualFunctor)}`dualFunctor` is an
+anti-equivalence. The dual of a trivial core is the trivial core of the same rank, the transposed
+Whitney-sum inclusions and projections identify the dual of a Whitney sum with the Whitney sum of
+the duals ({forward (full := TauCeti.FiniteRankBundleCore.dualWhitneySumIso)}`dualWhitneySumIso`),
+dualizing commutes strictly with pullback along continuous maps of bases
+({forward (full := TauCeti.FiniteRankBundleCore.pullback_dual)}`pullback_dual`,
+{forward (full := TauCeti.FiniteRankBundleCore.pullbackMap_dualMap)}`pullbackMap_dualMap`,
+{forward (full := TauCeti.FiniteRankBundleCore.dualFunctor_comp_pullbackFunctor)}`dualFunctor_comp_pullbackFunctor`),
+and for any rank-one core $`A` the tensor product $`\operatorname{dual}(A) \otimes A` is canonically
+isomorphic to the monoidal unit
+({forward (full := TauCeti.FiniteRankBundleCore.dualTensorIsoUnit)}`dualTensorIsoUnit`).
 
-`dualTotalSpaceHomeomorph` identifies the reconstructed total space of `A.dual` with the
-total space of Mathlib's dual bundle of `A`, the bundle of continuous linear maps from the
-fibres of `A` to the trivial line, over the identity of the base. Under this identification
-`dualMap f` is precomposition with `f` (`dualFiberEquiv_fiberMap_dualMap`). Thus the transposed
-chart transitions present the actual dual bundle, with its Hom-bundle topology.
+{forward (full := TauCeti.FiniteRankBundleCore.dualTotalSpaceHomeomorph)}`dualTotalSpaceHomeomorph`
+identifies the reconstructed total space of $`\operatorname{dual}(A)` with the total space of
+Mathlib's dual bundle of $`A`, the bundle of continuous linear maps from the fibres of $`A` to the
+trivial line, over the identity of the base. Under this identification
+{forward (full := TauCeti.FiniteRankBundleCore.dualMap)}`dualMap` $`f` is precomposition with $`f`
+({forward (full := TauCeti.FiniteRankBundleCore.dualFiberEquiv_fiberMap_dualMap)}`dualFiberEquiv_fiberMap_dualMap`).
+Thus the transposed chart transitions present the actual dual bundle, with its Hom-bundle topology.
 
 The scalar field is assumed complete, as for Mathlib's identification
-`ContinuousLinearEquiv.piRing` of a coordinate space with its continuous dual. The base is
+{name}`ContinuousLinearEquiv.piRing` of a coordinate space with its continuous dual. The base is
 arbitrary, and zero ranks and the empty base are included.
 
-For the dual bundle and its transition functions see Milnor–Stasheff, *Characteristic Classes*,
+For the dual bundle and its transition functions see Milnor–Stasheff, _Characteristic Classes_,
 §3.
 -/
 
@@ -88,8 +100,8 @@ noncomputable def dual (A : FiniteRankBundleCore 𝕜 B) : FiniteRankBundleCore 
 @[simp] theorem localTriv_baseSet_dual (A : FiniteRankBundleCore 𝕜 B) (i : B) :
     (A.dual.core.localTriv i).baseSet = A.core.baseSet i := (rfl)
 
-/-- The transition of the dual from chart `i` to chart `j` is the transpose of the transition
-of the original core from `j` to `i`. -/
+/-- The transition of the dual from chart {lean}`i` to chart {lean}`j` is the transpose of the
+transition of the original core from {lean}`j` to {lean}`i`. -/
 @[simp] theorem coordChange_dual (A : FiniteRankBundleCore 𝕜 B) (i j x : B) :
     A.dual.core.coordChange i j x = (A.core.coordChange j i x).piTranspose := (rfl)
 
@@ -102,7 +114,7 @@ of the original core from `j` to `i`. -/
 variable {A D C : FiniteRankBundleCore 𝕜 B}
 
 /-- The transpose of a bundle map, a bundle map between the duals in the opposite direction.
-Its chart operators are the transposes of the chart operators of `f`. -/
+Its chart operators are the transposes of the chart operators of {lean}`f`. -/
 noncomputable def dualMap (f : A ⟶ D) : D.dual ⟶ A.dual where
   operator i j :=
     ⟨fun x => (f.operator j i ⟨x.val, x.property.2, x.property.1⟩).piTranspose,
@@ -184,7 +196,7 @@ instance : (dualFunctor 𝕜 B).Additive where
   map_add {_ _ f g} := dualMap_add f.unop g.unop
 
 /-- The identification of the double dual with the original core. In charts it is the
-transition map of `A`, since transposition is an involution. -/
+transition map of {lean}`A`, since transposition is an involution. -/
 noncomputable def dualDualHom (A : FiniteRankBundleCore 𝕜 B) : A.dual.dual ⟶ A where
   operator i j := ⟨(A.core.baseSet i ∩ A.core.baseSet j).domRestrict (A.core.coordChange i j),
     (A.core.continuousOn_coordChange i j).domRestrict⟩
@@ -239,7 +251,7 @@ noncomputable def dualDualIso (A : FiniteRankBundleCore 𝕜 B) : A.dual.dual �
 @[simp] theorem dualDualIso_inv (A : FiniteRankBundleCore 𝕜 B) :
     (dualDualIso A).inv = dualDualInv A := (rfl)
 
-/-- The double transpose of a bundle map is the map itself, under `dualDualIso`. -/
+/-- The double transpose of a bundle map is the map itself, under {name}`dualDualIso`. -/
 @[reassoc (attr := simp)]
 theorem dualDualHom_naturality (f : A ⟶ D) :
     dualMap (dualMap f) ≫ dualDualHom D = dualDualHom A ≫ f :=
@@ -264,7 +276,7 @@ noncomputable def dualDualNatIso :
 section WhitneySum
 
 /-- The transposes of the Whitney-sum inclusions and projections, exhibiting the dual of a
-Whitney sum as a biproduct of the duals. It is the image under `dualFunctor` of the opposite
+Whitney sum as a biproduct of the duals. It is the image under {name}`dualFunctor` of the opposite
 Whitney bicone. -/
 -- Expose the point projection so the types of the four legs reduce to the dual Whitney sum.
 @[expose]
@@ -288,7 +300,7 @@ noncomputable def dualWhitneyBicone (A D : FiniteRankBundleCore 𝕜 B) :
     (dualWhitneyBicone A D).inr = dualMap (whitneySnd A D) := (rfl)
 
 /-- The transposed inclusions and projections of a Whitney sum form a biproduct, since the
-additive functor `dualFunctor` preserves biproducts. -/
+additive functor {name}`dualFunctor` preserves biproducts. -/
 noncomputable def dualWhitneyBiconeIsBilimit (A D : FiniteRankBundleCore 𝕜 B) :
     (dualWhitneyBicone A D).IsBilimit :=
   have := preservesBinaryBiproduct_of_preservesBiproduct (dualFunctor 𝕜 B) (op A) (op D)
@@ -318,7 +330,7 @@ end WhitneySum
 
 variable (𝕜 B) in
 /-- The double dual on the opposite category is naturally isomorphic to the identity. This is the
-unit of the duality anti-equivalence, whose counit is `dualDualNatIso`. -/
+unit of the duality anti-equivalence, whose counit is {name}`dualDualNatIso`. -/
 noncomputable def dualDualOpNatIso :
     𝟭 (FiniteRankBundleCore 𝕜 B)ᵒᵖ ≅ dualFunctor 𝕜 B ⋙ (dualFunctor 𝕜 B).rightOp :=
   NatIso.ofComponents (fun A => (dualDualIso A.unop).op) fun f =>
@@ -331,8 +343,8 @@ instance : (dualFunctor 𝕜 B).IsEquivalence :=
 
 section MathlibDual
 
-/-- The coordinate vector `w` in the dual core, read as the functional `v ↦ ∑ k, v k * w k` on
-the corresponding fibre of `A`. -/
+/-- The coordinate vector $`w` in the dual core, read as the functional
+$`v \mapsto \sum_k v(k) \, w(k)` on the corresponding fibre of {lean}`A`. -/
 noncomputable def dualFiberEquiv (A : FiniteRankBundleCore 𝕜 B) (x : B) :
     A.dual.core.Fiber x ≃L[𝕜] (A.core.Fiber x →L[𝕜] Trivial B 𝕜 x) :=
   (ContinuousLinearEquiv.piRing (𝕜 := 𝕜) (E := 𝕜) (Fin A.rank)).symm
@@ -342,7 +354,7 @@ noncomputable def dualFiberEquiv (A : FiniteRankBundleCore 𝕜 B) (x : B) :
     dualFiberEquiv A x w v = ∑ k, v k * w k :=
   (ContinuousLinearEquiv.piRing_symm_apply (𝕜 := 𝕜) w v).trans (by simp only [smul_eq_mul])
 
-/-- The coordinates of a functional on a fibre of `A` are its values on the standard basis. -/
+/-- The coordinates of a functional on a fibre of {lean}`A` are its values on the standard basis. -/
 @[simp] theorem dualFiberEquiv_symm_apply (A : FiniteRankBundleCore 𝕜 B) (x : B)
     (f : A.core.Fiber x →L[𝕜] Trivial B 𝕜 x) (i : Fin A.rank) :
     (dualFiberEquiv A x).symm f i = f (Pi.single i 1) :=
@@ -386,7 +398,7 @@ theorem continuous_dualFiberEquiv (A : FiniteRankBundleCore 𝕜 B) :
     ((A.dual.core.mem_localTriv_source p.proj q).1 hq) q.snd).symm
 
 /-- The reconstructed total space of the dual core is the total space of Mathlib's dual bundle
-of `A`, over the identity of the base and by `dualFiberEquiv` on each fibre. -/
+of {lean}`A`, over the identity of the base and by {name}`dualFiberEquiv` on each fibre. -/
 noncomputable def dualTotalSpaceHomeomorph (A : FiniteRankBundleCore 𝕜 B) :
     A.dual.core.TotalSpace ≃ₜ
       TotalSpace ((Fin A.rank → 𝕜) →L[𝕜] 𝕜) (fun x => A.core.Fiber x →L[𝕜] Trivial B 𝕜 x) :=
@@ -455,8 +467,8 @@ identification of the pullback. -/
   -- `A.dual.dual.pullback f` is definitionally `(A.pullback f).dual.dual` (`pullback_dual`).
   exact Eq.symm (fiberMap_dualDualInv _ x)
 
-/-- On every fibre, `dualFiberEquiv` on a pulled-back dual core evaluates the functional of `A` at
-the image base point. -/
+/-- On every fibre, {name}`dualFiberEquiv` on a pulled-back dual core evaluates the functional of
+{lean}`A` at the image base point. -/
 theorem dualFiberEquiv_pullback_apply (A : FiniteRankBundleCore 𝕜 Y) (f : C(X, Y))
     (x : X) (w : Fin A.rank → 𝕜) (v : Fin A.rank → 𝕜) :
     dualFiberEquiv (A.pullback f) x w v = dualFiberEquiv A (f x) w v := by
@@ -468,8 +480,8 @@ end Pullback
 
 section RankOne
 
-/-- For a rank-one core `A`, the tensor product `A.dual ⊗ A` has identity transitions on all chart
-overlaps. -/
+/-- For a rank-one core {lean}`A`, the tensor product {lean}`A.dual ⊗ A` has identity transitions on
+all chart overlaps. -/
 theorem coordChange_dual_tensor_eq_id (A : FiniteRankBundleCore 𝕜 B) (hA : A.rank = 1)
     {i j x : B} (hi : x ∈ (A.dual ⊗ A).core.baseSet i) (hj : x ∈ (A.dual ⊗ A).core.baseSet j) :
     (A.dual ⊗ A).core.coordChange i j x =
@@ -499,7 +511,8 @@ theorem coordChange_dual_tensor_eq_id (A : FiniteRankBundleCore 𝕜 B) (hA : A.
   -- `(A.dual ⊗ A).rank = A.dual.rank * A.rank` definitionally (`rank_tensorObj`).
   rfl
 
-/-- Canonical evaluation isomorphism `A.dual ⊗ A ≅ 𝟙_` for a rank-one core `A`. -/
+/-- Canonical evaluation isomorphism {lean}`A.dual ⊗ A ≅ 𝟙_ (FiniteRankBundleCore 𝕜 B)` for a
+rank-one core {lean}`A`. -/
 noncomputable def dualTensorIsoUnit (A : FiniteRankBundleCore 𝕜 B) (hA : A.rank = 1) :
     A.dual ⊗ A ≅ 𝟙_ (FiniteRankBundleCore 𝕜 B) :=
   isoTrivialOfCoordChangeEqId (A.dual ⊗ A)

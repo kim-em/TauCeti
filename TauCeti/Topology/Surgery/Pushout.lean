@@ -8,20 +8,24 @@ module
 public import TauCeti.Topology.Surgery.Basic
 public import TauCeti.Topology.Category.TopCat.Pushout
 import TauCeti.Topology.Category.TopCat.ClosedEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructing surgery on a framed sphere
 
 The exterior and replacement piece are glued along the entire parametrized boundary, using the
-pushout in `TopCat`. The framing and the exterior are those of `Topology.Surgery.Basic`; neither a
-resulting space nor embeddings into a resulting space are supplied as input.
+pushout in {name}`TopCat`. The framing and the exterior are those of
+{module}`TauCeti.Topology.Surgery.Basic`; neither a resulting space nor embeddings into a resulting
+space are supplied as input.
 
 ## Main definitions and results
 
-* `TauCeti.SphereSurgery.pushoutSpace`: the topological pushout along an injective framing with
-  continuous exterior boundary inclusion, without assuming that this inclusion is closed.
-* `TauCeti.SphereSurgery.ofPushout`: the pushout carries a `SphereSurgery` when the original
-  exterior boundary inclusion is a closed embedding.
+* {forward}`TauCeti.SphereSurgery.pushoutSpace`: the topological pushout along an injective framing
+  with continuous exterior boundary inclusion, without assuming that this inclusion is closed.
+* {forward}`TauCeti.SphereSurgery.ofPushout`: the pushout carries a {name}`TauCeti.SphereSurgery`
+  when the original exterior boundary inclusion is a closed embedding.
 
 These are constructions of topological carriers. They do not assert that the carrier is a
 manifold, construct a surgery trace, or identify smooth or PL structures.

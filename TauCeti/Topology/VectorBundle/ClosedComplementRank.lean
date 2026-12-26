@@ -12,34 +12,40 @@ import Mathlib.Analysis.Normed.Module.RCLike.Basic
 import Mathlib.Analysis.RCLike.Lemmas
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Topology.VectorBundle.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed complementary families of subspaces have locally constant rank
 
-Let `V` be a real or complex vector bundle with finite-dimensional model fibre `F` over a space
-`B`, and let `P x` be a subspace of the fibre over each point `x` of a set `Λ ⊆ B`. Write
-`{P} = {v ∈ TotalSpace F V | v.proj ∈ Λ, v ∈ P v.proj}` for the union of the `P x` in the total
-space (`TauCeti.subspaceFamilySet`).
+Let $`V` be a real or complex vector bundle with finite-dimensional model fibre $`F` over a space
+$`B`, and let $`P(x)` be a subspace of the fibre over each point $`x` of a set
+$`\Lambda \subseteq B`. Write
+$`\{P\} = \{v \in \operatorname{TotalSpace}(F, V) \mid \operatorname{proj}(v) \in \Lambda,\ v \in P(\operatorname{proj}(v))\}`
+for the union of the $`P(x)` in the total space ({forward}`TauCeti.subspaceFamilySet`).
 
-* If `{P}` is closed and `P x ∩ Q = 0` for a subspace `Q` of the fibre `V x`, then near `x`,
-  `dim P y + dim Q ≤ dim F` for every `y ∈ Λ`
-  (`TauCeti.eventually_finrank_add_finrank_le_of_isClosed`): `dim P` is upper semicontinuous
-  relative to a complement at `x`.
-* If `{P}` and `{Q}` are both closed and `P y`, `Q y` are complementary at every `y ∈ Λ`, then
-  `y ↦ dim P y` is locally constant on `Λ`
-  (`TauCeti.eventually_finrank_eq_of_isClosed_of_isCompl`), and so is `y ↦ dim Q y` by symmetry.
+* If $`\{P\}` is closed and $`P x \cap Q = 0` for a subspace $`Q` of the fibre $`V(x)`, then near
+  $`x`, $`\dim P y + \dim Q \le \dim F` for every $`y \in \Lambda`
+  ({forward}`TauCeti.eventually_finrank_add_finrank_le_of_isClosed`): $`\dim P` is upper
+  semicontinuous relative to a complement at $`x`.
+* If $`\{P\}` and $`\{Q\}` are both closed and $`P(y)`, $`Q(y)` are complementary at every
+  $`y \in \Lambda`, then $`y \mapsto \dim P y` is locally constant on $`\Lambda`
+  ({forward}`TauCeti.eventually_finrank_eq_of_isClosed_of_isCompl`), and so is $`y \mapsto \dim Q y`
+  by symmetry.
 
-The proof works in a local trivialization `φ_y : V y ≃L F` at `x`. The image `W` of `Q` meets
-its unit sphere `K` in a compact set; no point `(x, w)` with `w ∈ K` comes from `{P}`, and since
-`{P}` is closed, the tube lemma (`IsCompact.eventually_forall_of_forall_eventually`) gives a
-neighbourhood of `x` over which `φ_y(P y)` misses `K`, hence meets `W` only in `0`.
+The proof works in a local trivialization $`\varphi_y : V y \simeq L F` at $`x`. The image $`W` of
+$`Q` meets its unit sphere $`K` in a compact set; no point $`(x, w)` with $`w \in K` comes from
+$`\{P\}`, and since $`\{P\}` is closed, the tube lemma
+({name}`IsCompact.eventually_forall_of_forall_eventually`) gives a neighbourhood of $`x` over which
+$`\varphi_y(P y)` misses $`K`, hence meets $`W` only in $`0`.
 
 This gives the local constancy of the dimensions of the stable and unstable subspaces of a
 hyperbolic set.
 
 ## References
 
-* A. Katok, B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems* (1995),
+* A. Katok, B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_ (1995),
   §6.4.
 -/
 
@@ -55,7 +61,8 @@ section
 variable {𝕜 B : Type*} (F : Type*) {V : B → Type*} [Semiring 𝕜] [∀ b, AddCommMonoid (V b)]
   [∀ b, Module 𝕜 (V b)] {Λ : Set B}
 
-/-- The union in the total space of a family of subspaces of the fibres over the points of `Λ`. -/
+/-- The union in the total space of a family of subspaces of the fibres over the points of
+{lean}`Λ`. -/
 def subspaceFamilySet (P : ∀ x : Λ, Submodule 𝕜 (V x)) : Set (TotalSpace F V) :=
   {v | ∃ hx : v.proj ∈ Λ, v.snd ∈ P ⟨v.proj, hx⟩}
 
@@ -72,9 +79,9 @@ variable {𝕜 B F : Type*} [RCLike 𝕜] [TopologicalSpace B] [NormedAddCommGro
   [∀ b, Module 𝕜 (V b)] [∀ b, TopologicalSpace (V b)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle 𝕜 F V] {Λ : Set B}
 
-/-- **Upper semicontinuity of the rank against a complement.** If the union of the subspaces
-`P y` is closed in the total space and `P x ∩ Q = 0` for a subspace `Q` of the fibre at `x`, then
-`dim P y + dim Q ≤ dim F` for every `y ∈ Λ` near `x`. -/
+/-- *Upper semicontinuity of the rank against a complement.* If the union of the subspaces $`P(y)`
+is closed in the total space and $`P x \cap Q = 0` for a subspace {lean}`Q` of the fibre at
+{lean}`x`, then $`\dim P y + \dim Q \le \dim F` for every $`y \in \Lambda` near {lean}`x`. -/
 theorem eventually_finrank_add_finrank_le_of_isClosed {P : ∀ x : Λ, Submodule 𝕜 (V x)}
     (hP : IsClosed (subspaceFamilySet F P)) (x : Λ) {Q : Submodule 𝕜 (V x)}
     (hPQ : Disjoint (P x) Q) :
@@ -125,9 +132,9 @@ theorem eventually_finrank_add_finrank_le_of_isClosed {P : ∀ x : Λ, Submodule
   have h := Submodule.finrank_add_finrank_le_of_disjoint hdisj
   rwa [LinearEquiv.finrank_map_eq, LinearEquiv.finrank_map_eq] at h
 
-/-- **Locally constant rank.** If the unions of two families of subspaces `P y` and `Q y` are
-closed in the total space and `P y`, `Q y` are complementary at every `y ∈ Λ`, then `dim P y` is
-constant for `y ∈ Λ` near each point of `Λ`. -/
+/-- *Locally constant rank.* If the unions of two families of subspaces $`P(y)` and $`Q(y)` are
+closed in the total space and $`P(y)`, $`Q(y)` are complementary at every $`y \in \Lambda`, then
+$`\dim(P, y)` is constant for $`y \in \Lambda` near each point of {lean}`Λ`. -/
 theorem eventually_finrank_eq_of_isClosed_of_isCompl {P Q : ∀ x : Λ, Submodule 𝕜 (V x)}
     (hP : IsClosed (subspaceFamilySet F P)) (hQ : IsClosed (subspaceFamilySet F Q))
     (hPQ : ∀ x, IsCompl (P x) (Q x)) (x : Λ) :

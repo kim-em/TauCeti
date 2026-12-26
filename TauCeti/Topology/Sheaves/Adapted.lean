@@ -13,59 +13,64 @@ public import TauCeti.CategoryTheory.Sites.IsSheafFor
 public import TauCeti.CategoryTheory.Sites.TopologicalBasis
 public import TauCeti.CategoryTheory.Thin
 public import TauCeti.Topology.Category.TopCat.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presheaves adapted to a basis
 
-A presheaf `F` on a topological space `X` is *adapted* to a set `B` of opens if, for every open
-`V`, the restriction maps `F(V) ⟶ F(U)` to the members `U ∈ B` with `U ≤ V` exhibit `F(V)` as the
-limit of the `F(U)`. In the language of Kan extensions, `F` is the pointwise right Kan extension
-of its restriction to `B` along the inclusion of `B` into the opens of `X`. This is the sense in
-which the structure presheaf of an adic spectrum, defined on rational opens and extended to all
-opens by limits, is determined by its values on the rational opens.
+A presheaf $`F` on a topological space $`X` is _adapted_ to a set $`B` of opens if, for every open
+$`V`, the restriction maps $`F(V) \longrightarrow F(U)` to the members $`U \in B` with $`U \le V`
+exhibit $`F(V)` as the limit of the $`F(U)`. In the language of Kan extensions, $`F` is the
+pointwise right Kan extension of its restriction to $`B` along the inclusion of $`B` into the opens
+of $`X`. This is the sense in which the structure presheaf of an adic spectrum, defined on rational
+opens and extended to all opens by limits, is determined by its values on the rational opens.
 
-When `B` is a basis of the topology, an adapted presheaf is a sheaf exactly when its restriction
-to `B` is a sheaf for the topology restricted to `B`; this is what makes sheaf conditions checkable
-on a basis for presheaves defined by such limits. Only the direction from `B` to `X` uses
-adaptedness; the other direction holds for every sheaf. Conversely, every sheaf is adapted to
-every basis: a sheaf is determined on an open `V` by its values on the basic opens contained
-in `V`. So, for a basis, being a sheaf is the same as being adapted and a sheaf on the basis.
+When $`B` is a basis of the topology, an adapted presheaf is a sheaf exactly when its restriction to
+$`B` is a sheaf for the topology restricted to $`B`; this is what makes sheaf conditions checkable
+on a basis for presheaves defined by such limits. Only the direction from $`B` to $`X` uses
+adaptedness; the other direction holds for every sheaf. Conversely, every sheaf is adapted to every
+basis: a sheaf is determined on an open $`V` by its values on the basic opens contained in $`V`. So,
+for a basis, being a sheaf is the same as being adapted and a sheaf on the basis.
 
 ## Main definitions
 
-* `TopCat.Presheaf.IsAdapted`: `F` is adapted to `B`.
+* {forward}`TopCat.Presheaf.IsAdapted`: $`F` is adapted to $`B`.
 
 ## Main results
 
-* `TopCat.Presheaf.isSheaf_of_isAdapted_of_isSheaf_restrictedTopology`: an adapted presheaf whose
-  restriction to `B` is a sheaf for the restricted topology is a sheaf.
-* `TopCat.Presheaf.IsSheaf.isSheaf_restrictedTopology`: the restriction of a sheaf to a basis is a
-  sheaf for the restricted topology.
-* `TopCat.Presheaf.isSheaf_iff_of_isAdapted`: for a presheaf adapted to a basis, the two sheaf
-  conditions are equivalent.
-* `TopCat.Presheaf.isSheaf_of_isAdapted_of_forall_exists_le`: a presheaf adapted to a basis is a
-  sheaf if every basic open lies in an open on which it restricts to a sheaf.
-* `TopCat.Presheaf.IsSheaf.isAdapted`: every sheaf is adapted to every basis.
-* `TopCat.Presheaf.isSheaf_iff_isAdapted_and_isSheaf_restrictedTopology`: for a basis, a presheaf
-  is a sheaf exactly when it is adapted to the basis and a sheaf on the basis.
-* `TopCat.Presheaf.IsAdapted.mono`: a presheaf adapted to `B` is adapted to every `B' ⊇ B`. This
-  is how adaptedness to the rational opens of an adic spectrum yields adaptedness to its open
-  affinoid subspaces.
-* `TopCat.Presheaf.IsAdapted.of_iso`, `TopCat.Presheaf.IsAdapted.pushforward_of_iso`:
-  adaptedness is invariant under isomorphism of presheaves and under homeomorphism, for the family
-  of opens whose preimages lie in `B`.
-* `TopCat.Presheaf.IsAdapted.restrict`: adaptedness passes to an open subspace, for the family of
-  its opens whose images lie in `B`.
-* `TopCat.Presheaf.IsAdapted.isLimitConeTop`: for `F` adapted to `B`, the restriction maps exhibit
-  `F(⊤)` as the limit of the `F(U)` over the poset of members `U ∈ B`, using the equivalence
-  `TopCat.Presheaf.structuredArrowTopEquiv` between that poset and the members of `B` below `⊤`.
+* {forward}`TopCat.Presheaf.isSheaf_of_isAdapted_of_isSheaf_restrictedTopology`: an adapted presheaf
+  whose restriction to $`B` is a sheaf for the restricted topology is a sheaf.
+* {forward}`TopCat.Presheaf.IsSheaf.isSheaf_restrictedTopology`: the restriction of a sheaf to a
+  basis is a sheaf for the restricted topology.
+* {forward}`TopCat.Presheaf.isSheaf_iff_of_isAdapted`: for a presheaf adapted to a basis, the two
+  sheaf conditions are equivalent.
+* {forward}`TopCat.Presheaf.isSheaf_of_isAdapted_of_forall_exists_le`: a presheaf adapted to a basis
+  is a sheaf if every basic open lies in an open on which it restricts to a sheaf.
+* {forward}`TopCat.Presheaf.IsSheaf.isAdapted`: every sheaf is adapted to every basis.
+* {forward}`TopCat.Presheaf.isSheaf_iff_isAdapted_and_isSheaf_restrictedTopology`: for a basis, a
+  presheaf is a sheaf exactly when it is adapted to the basis and a sheaf on the basis.
+* {forward}`TopCat.Presheaf.IsAdapted.mono`: a presheaf adapted to $`B` is adapted to every
+  $`B' \supseteq B`. This is how adaptedness to the rational opens of an adic spectrum yields
+  adaptedness to its open affinoid subspaces.
+* {forward}`TopCat.Presheaf.IsAdapted.of_iso`,
+  {forward}`TopCat.Presheaf.IsAdapted.pushforward_of_iso`: adaptedness is invariant under
+  isomorphism of presheaves and under homeomorphism, for the family of opens whose preimages lie in
+  $`B`.
+* {forward}`TopCat.Presheaf.IsAdapted.restrict`: adaptedness passes to an open subspace, for the
+  family of its opens whose images lie in $`B`.
+* {forward}`TopCat.Presheaf.IsAdapted.isLimitConeTop`: for $`F` adapted to $`B`, the restriction
+  maps exhibit $`F(\top)` as the limit of the $`F(U)` over the poset of members $`U \in B`, using
+  the equivalence {forward}`TopCat.Presheaf.structuredArrowTopEquiv` between that poset and the
+  members of $`B` below $`\top`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Remark and Definition 8.9.
-* M. Artin, A. Grothendieck, J.-L. Verdier, *Théorie des topos et cohomologie étale des schémas*
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Remark and Definition 8.9.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie étale des schémas_
   (SGA 4), Tome 1, Exposé III, 2.2, for the passage from a sheaf on the basis to a sheaf on the
-  space, which is Mathlib's `CategoryTheory.RanIsSheafOfIsCocontinuous.isLimitMultifork`.
+  space, which is Mathlib's {name}`CategoryTheory.RanIsSheafOfIsCocontinuous.isLimitMultifork`.
 -/
 
 public section
@@ -78,9 +83,10 @@ namespace TopCat.Presheaf
 
 variable {C : Type u} [Category.{v} C] {X : TopCat.{w}} (F : X.Presheaf C) (B : Set (Opens X))
 
-/-- A presheaf `F` on `X` is adapted to a set `B` of opens if, at every open `V`, the restriction
-maps to the members of `B` contained in `V` make `F.obj (op V)` the limit of `F` over them: `F`
-is the pointwise right Kan extension of its restriction to `B`. -/
+/-- A presheaf {lean}`F` on {lean}`X` is adapted to a set {lean}`B` of opens if, at every open $`V`,
+the restriction maps to the members of {lean}`B` contained in $`V` make $`F(V)` the limit of
+{lean}`F` over them: {lean}`F` is the pointwise right Kan extension of its restriction to {lean}`B`.
+-/
 @[expose] def IsAdapted : Prop :=
   Nonempty (Functor.RightExtension.mk F
     (𝟙 ((inducedFunctor (Subtype.val : B → Opens X)).op ⋙ F))).IsPointwiseRightKanExtension
@@ -91,23 +97,24 @@ section Mono
 
 variable {F} {B} {B' : Set (Opens X)}
 
-/-- For `B ⊆ B'`, the functor from the members of `B` to the members of `B'`, reading a member of
-`B` as a member of `B'`. -/
+/-- For $`B \subseteq B'`, the functor from the members of {lean}`B` to the members of {lean}`B'`,
+reading a member of {lean}`B` as a member of {lean}`B'`. -/
 private def inducedOfSubset (hBB' : B ⊆ B') :
     InducedCategory (Opens X) (Subtype.val : B → Opens X) ⥤
       InducedCategory (Opens X) (Subtype.val : B' → Opens X) where
   obj b := ⟨b.val, hBB' b.property⟩
   map φ := InducedCategory.homMk φ.hom
 
-/-- For `B ⊆ B'`, the functor from the members of `B` below an open `Y` to the members of `B'`
-below `Y`, reading a member of `B` as a member of `B'`. -/
+/-- For $`B \subseteq B'`, the functor from the members of {lean}`B` below an open {lean}`Y` to the
+members of {lean}`B'` below {lean}`Y`, reading a member of {lean}`B` as a member of {lean}`B'`. -/
 private def structuredArrowOfSubset (hBB' : B ⊆ B') (Y : (Opens X)ᵒᵖ) :
     StructuredArrow Y (inducedFunctor (Subtype.val : B → Opens X)).op ⥤
       StructuredArrow Y (inducedFunctor (Subtype.val : B' → Opens X)).op :=
   StructuredArrow.map₂ (F := (inducedOfSubset hBB').op) (G := 𝟭 _) (𝟙 Y) (𝟙 _)
 
-/-- Reading a member of `B` below `Y` as a member of `B'` does not change the leg of the
-Kan-extension cone of `F` at it: both are the restriction map of `F` from `Y`. -/
+/-- Reading a member of {lean}`B` below {lean}`Y` as a member of {lean}`B'` does not change the leg
+of the Kan-extension cone of {lean}`F` at it: both are the restriction map of {lean}`F` from
+{lean}`Y`. -/
 private theorem coneAt_π_app_structuredArrowOfSubset_obj (hBB' : B ⊆ B') {Y : (Opens X)ᵒᵖ}
     (g : StructuredArrow Y (inducedFunctor (Subtype.val : B → Opens X)).op) :
     ((Functor.RightExtension.mk F
@@ -120,10 +127,11 @@ private theorem coneAt_π_app_structuredArrowOfSubset_obj (hBB' : B ⊆ B') {Y :
     Functor.RightExtension.mk_hom, NatTrans.id_app, Functor.comp_obj, Category.comp_id]
   exact congrArg F.map (Subsingleton.elim _ _)
 
-/-- **Adaptedness passes to a larger family.** If `F` is adapted to `B` and `B ⊆ B'`, then `F`
-is adapted to `B'`: a compatible family on the members of `B'` below `V` is determined by its
-restriction to the members of `B`, and a compatible family on the members of `B` below `V`
-extends to the members `U' ∈ B'` below `V` through the limit description of `F(U')`. -/
+/-- *Adaptedness passes to a larger family.* If {lean}`F` is adapted to {lean}`B` and
+$`B \subseteq B'`, then {lean}`F` is adapted to {lean}`B'`: a compatible family on the members of
+{lean}`B'` below $`V` is determined by its restriction to the members of {lean}`B`, and a compatible
+family on the members of {lean}`B` below $`V` extends to the members $`U' \in B'` below $`V` through
+the limit description of $`F(U')`. -/
 theorem IsAdapted.mono (hBB' : B ⊆ B') (hF : F.IsAdapted B) : F.IsAdapted B' := by
   obtain ⟨h⟩ := hF
   refine ⟨fun Y ↦ IsLimit.mk (fun s ↦ (h Y).lift (s.whisker (structuredArrowOfSubset hBB' Y)))
@@ -160,7 +168,7 @@ section OfIso
 
 variable {F} {B}
 
-/-- **Adaptedness is invariant under isomorphism of presheaves.** -/
+/-- *Adaptedness is invariant under isomorphism of presheaves.* -/
 theorem IsAdapted.of_iso {G : X.Presheaf C} (e : F ≅ G) (hF : F.IsAdapted B) : G.IsAdapted B := by
   obtain ⟨h⟩ := hF
   refine ⟨fun Y ↦ IsLimit.equivOfNatIsoOfIso
@@ -176,8 +184,8 @@ section Pushforward
 
 variable {F} {Y : TopCat.{w}} (f : X ≅ Y)
 
-/-- For a homeomorphism `f : X ≅ Y`, the functor from the members of the preimage of `B` to the
-members of `B`, taking preimages. -/
+/-- For a homeomorphism $`f : X \cong Y`, the functor from the members of the preimage of {lean}`B`
+to the members of {lean}`B`, taking preimages. -/
 private def inducedMapIso :
     InducedCategory (Opens Y) (Subtype.val : (Opens.map f.hom).obj ⁻¹' B → Opens Y) ⥤
       InducedCategory (Opens X) (Subtype.val : B → Opens X) where
@@ -201,8 +209,8 @@ private instance : (inducedMapIso B f).EssSurj where
 
 private instance : (inducedMapIso B f).IsEquivalence where
 
-/-- The commutative square of the inclusions of the members of the preimage of `B` and of `B` into
-the opens, and of the preimage functors; its two-square is the identity. -/
+/-- The commutative square of the inclusions of the members of the preimage of {lean}`B` and of
+{lean}`B` into the opens, and of the preimage functors; its two-square is the identity. -/
 private def pushforwardSquare :
     TwoSquare (inducedFunctor (Subtype.val : (Opens.map f.hom).obj ⁻¹' B → Opens Y)).op
       (inducedMapIso B f).op (Opens.map f.hom).op (inducedFunctor (Subtype.val : B → Opens X)).op :=
@@ -210,10 +218,10 @@ private def pushforwardSquare :
 
 private instance : IsIso (pushforwardSquare B f) := inferInstanceAs (IsIso (𝟙 _))
 
-/-- The components of the identity two-square `pushforwardSquare` are identities, read along the
-definitional equality of the two spellings of `f⁻¹(U)` for a member `U` of the preimage of `B`:
-as the preimage of `U`, and as the member of `B` that `U` is read as. `F` maps them to
-identities. -/
+/-- The components of the identity two-square {name}`pushforwardSquare` are identities, read along
+the definitional equality of the two spellings of $`f^{-1}(U)` for a member $`U` of the preimage of
+{lean}`B`: as the preimage of $`U`, and as the member of {lean}`B` that $`U` is read as. {lean}`F`
+maps them to identities. -/
 private theorem map_pushforwardSquare_natTrans_app
     (b : (InducedCategory (Opens Y) (Subtype.val : (Opens.map f.hom).obj ⁻¹' B → Opens Y))ᵒᵖ) :
     F.map ((pushforwardSquare B f).app b) =
@@ -221,9 +229,9 @@ private theorem map_pushforwardSquare_natTrans_app
   F.map_id _
 
 variable {B} in
-/-- **Adaptedness is invariant under homeomorphism.** If `F` is adapted to `B` and `f : X ≅ Y` is
-an isomorphism of topological spaces, the pushforward `f_* F` is adapted to the opens of `Y` whose
-preimages lie in `B`. -/
+/-- *Adaptedness is invariant under homeomorphism.* If {lean}`F` is adapted to {lean}`B` and
+$`f : X \cong Y` is an isomorphism of topological spaces, the pushforward $`f_* F` is adapted to the
+opens of {lean}`Y` whose preimages lie in {lean}`B`. -/
 theorem IsAdapted.pushforward_of_iso (hF : F.IsAdapted B) :
     (f.hom _* F).IsAdapted ((Opens.map f.hom).obj ⁻¹' B) := by
   obtain ⟨h⟩ := hF
@@ -254,23 +262,24 @@ section Restrict
 
 variable {F} {U : TopCat.{w}} {f : U ⟶ X} (hf : Topology.IsOpenEmbedding f)
 
-/-- For an open embedding `f : U ⟶ X`, the functor from the opens of `U` whose images lie in `B`
-to the members of `B`, taking images. -/
+/-- For an open embedding $`f : U \longrightarrow X`, the functor from the opens of {lean}`U` whose
+images lie in {lean}`B` to the members of {lean}`B`, taking images. -/
 private def inducedFunctorObj :
     InducedCategory (Opens U) (Subtype.val : hf.functor.obj ⁻¹' B → Opens U) ⥤
       InducedCategory (Opens X) (Subtype.val : B → Opens X) where
   obj b := ⟨hf.functor.obj b.val, b.property⟩
   map φ := InducedCategory.homMk (hf.functor.map φ.hom)
 
-/-- The commutative square of the inclusions of the opens of `U` with image in `B` and of `B` into
-the opens, and of the image functors; its two-square is the identity. -/
+/-- The commutative square of the inclusions of the opens of {lean}`U` with image in {lean}`B` and
+of {lean}`B` into the opens, and of the image functors; its two-square is the identity. -/
 private def restrictSquare :
     TwoSquare (inducedFunctor (Subtype.val : hf.functor.obj ⁻¹' B → Opens U)).op
       (inducedFunctorObj B hf).op hf.functor.op (inducedFunctor (Subtype.val : B → Opens X)).op :=
   TwoSquare.mk _ _ _ _ (𝟙 _)
 
-/-- The members of `B` below the image of an open `W` of `U` are the images of the opens of `U`
-below `W` with image in `B`: the comparison of the two index categories is an equivalence. -/
+/-- The members of {lean}`B` below the image of an open {lean}`W` of {lean}`U` are the images of the
+opens of {lean}`U` below {lean}`W` with image in {lean}`B`: the comparison of the two index
+categories is an equivalence. -/
 private instance (W : Opens U) :
     ((restrictSquare B hf).structuredArrowDownwards (op W)).IsEquivalence where
   faithful.map_injective _ := StructuredArrow.hom_ext _ _ (Subsingleton.elim _ _)
@@ -301,8 +310,8 @@ private instance (W : Opens U) :
     refine ⟨a, ⟨?_⟩⟩
     exact StructuredArrow.isoMk (Iso.op (eqToIso (Subtype.ext hc).symm)) (Subsingleton.elim _ _)
 
-/-- The components of the identity two-square `restrictSquare` are identities, which `F` maps to
-identities. -/
+/-- The components of the identity two-square {name}`restrictSquare` are identities, which {lean}`F`
+maps to identities. -/
 private theorem map_restrictSquare_natTrans_app
     (b : (InducedCategory (Opens U) (Subtype.val : hf.functor.obj ⁻¹' B → Opens U))ᵒᵖ) :
     F.map ((restrictSquare B hf).app b) =
@@ -310,9 +319,10 @@ private theorem map_restrictSquare_natTrans_app
   F.map_id _
 
 variable {B} in
-/-- **Adaptedness passes to open subspaces.** If `F` is adapted to `B` and `f : U ⟶ X` is an open
-embedding, the restriction of `F` to `U` is adapted to the opens of `U` whose images lie in `B`:
-the members of `B` below the image of an open of `U` are themselves images of opens of `U`. -/
+/-- *Adaptedness passes to open subspaces.* If {lean}`F` is adapted to {lean}`B` and
+$`f : U \longrightarrow X` is an open embedding, the restriction of {lean}`F` to {lean}`U` is
+adapted to the opens of {lean}`U` whose images lie in {lean}`B`: the members of {lean}`B` below the
+image of an open of {lean}`U` are themselves images of opens of {lean}`U`. -/
 theorem IsAdapted.restrict (hF : F.IsAdapted B) :
     IsAdapted (X := U) (hf.functor.op ⋙ F) (hf.functor.obj ⁻¹' B) := by
   obtain ⟨h⟩ := hF
@@ -335,11 +345,12 @@ end Restrict
 
 /-! ### The sheaf condition on a basis -/
 
-/-- **The sheaf condition on a basis `B` suffices for an adapted presheaf.** If `F` is adapted to
-the basis `B` and its restriction to `B` is a sheaf for the topology restricted to `B`, then `F` is
-a sheaf. A sieve on a member of `B` covers for the restricted topology exactly when its image
-covers in `X` (`Functor.mem_restrictedTopology_iff`), so the hypothesis involves only covers of
-members of `B` by members of `B`. The inclusion of a basis is cocontinuous for the restricted
+/-- *The sheaf condition on a basis {lean}`B` suffices for an adapted presheaf.* If {lean}`F` is
+adapted to the basis {lean}`B` and its restriction to {lean}`B` is a sheaf for the topology
+restricted to {lean}`B`, then {lean}`F` is a sheaf. A sieve on a member of {lean}`B` covers for the
+restricted topology exactly when its image covers in {lean}`X`
+({name}`Functor.mem_restrictedTopology_iff`), so the hypothesis involves only covers of members of
+{lean}`B` by members of {lean}`B`. The inclusion of a basis is cocontinuous for the restricted
 topology, and a pointwise right Kan extension of a sheaf along a cocontinuous functor is a sheaf
 (SGA 4 III 2.2). -/
 theorem isSheaf_of_isAdapted_of_isSheaf_restrictedTopology (hB : Opens.IsBasis B)
@@ -354,7 +365,8 @@ theorem isSheaf_of_isAdapted_of_isSheaf_restrictedTopology (hB : Opens.IsBasis B
   (Presheaf.isSheaf_iff_multifork _ _).mpr fun _ S ↦
     ⟨RanIsSheafOfIsCocontinuous.isLimitMultifork h hF.some S⟩
 
-/-- The restriction of a sheaf to a basis `B` is a sheaf for the restricted topology on `B`. -/
+/-- The restriction of a sheaf to a basis {lean}`B` is a sheaf for the restricted topology on
+{lean}`B`. -/
 theorem IsSheaf.isSheaf_restrictedTopology {B : Set (Opens X)} (hB : Opens.IsBasis B)
     {F : X.Presheaf C} (hF : F.IsSheaf) :
     CategoryTheory.Presheaf.IsSheaf
@@ -365,7 +377,7 @@ theorem IsSheaf.isSheaf_restrictedTopology {B : Set (Opens X)} (hB : Opens.IsBas
   have := TauCeti.TopologicalSpace.Opens.coverDense_inducedFunctor_subtypeVal hB
   Functor.op_comp_isSheaf_of_isSheaf _ _ _ F hF
 
-/-- **A presheaf adapted to a basis is a sheaf exactly when it is a sheaf on the basis**, for the
+/-- *A presheaf adapted to a basis is a sheaf exactly when it is a sheaf on the basis*, for the
 topology restricted to the basis. -/
 theorem isSheaf_iff_of_isAdapted (hB : Opens.IsBasis B) (hF : F.IsAdapted B) :
     F.IsSheaf ↔ CategoryTheory.Presheaf.IsSheaf
@@ -377,12 +389,12 @@ theorem isSheaf_iff_of_isAdapted (hB : Opens.IsBasis B) (hF : F.IsAdapted B) :
 
 /-! ### Locality of the sheaf condition -/
 
-/-- **An adapted presheaf is a sheaf if it is one around every basic open.** If `F` is adapted to
-the basis `B` and every member of `B` lies in an open `U` on which `F` restricts to a sheaf, then
-`F` is a sheaf. Adaptedness cannot be dropped: a sheaf condition on the members of an open cover
-does not determine the sections over their union. Here it reduces the claim to covers of a member
-`V ∈ B` by members of `B`, all of which lie in `U`, where `F` agrees with the pushforward of its
-restriction to `U`, a sheaf. -/
+/-- *An adapted presheaf is a sheaf if it is one around every basic open.* If {lean}`F` is adapted
+to the basis {lean}`B` and every member of {lean}`B` lies in an open $`U` on which {lean}`F`
+restricts to a sheaf, then {lean}`F` is a sheaf. Adaptedness cannot be dropped: a sheaf condition on
+the members of an open cover does not determine the sections over their union. Here it reduces the
+claim to covers of a member $`V \in B` by members of {lean}`B`, all of which lie in $`U`, where
+{lean}`F` agrees with the pushforward of its restriction to $`U`, a sheaf. -/
 theorem isSheaf_of_isAdapted_of_forall_exists_le (hB : Opens.IsBasis B) (hF : F.IsAdapted B)
     (h : ∀ V ∈ B, ∃ U : Opens X, V ≤ U ∧
       IsSheaf (X := (Opens.toTopCat X).obj U) (U.isOpenEmbedding.functor.op ⋙ F)) :
@@ -407,17 +419,17 @@ theorem isSheaf_of_isAdapted_of_forall_exists_le (hB : Opens.IsBasis B) (hF : F.
 
 /-! ### Sheaves are adapted to every basis -/
 
-/-- **A sheaf is adapted to every basis.** If `F` is a sheaf, then for every basis `B` and every
-open `V`, the restriction maps exhibit `F(V)` as the limit of the `F(U)` over the members
-`U ∈ B` below `V`. -/
+/-- *A sheaf is adapted to every basis.* If {lean}`F` is a sheaf, then for every basis {lean}`B` and
+every open $`V`, the restriction maps exhibit $`F(V)` as the limit of the $`F(U)` over the members
+$`U \in B` below $`V`. -/
 theorem IsSheaf.isAdapted {B : Set (Opens X)} (hB : Opens.IsBasis B) {F : X.Presheaf C}
     (hF : F.IsSheaf) : F.IsAdapted B :=
   have := TauCeti.TopologicalSpace.Opens.coverDense_inducedFunctor_subtypeVal hB
   ⟨Functor.IsCoverDense.isPointwiseRightKanExtension (inducedFunctor (Subtype.val : B → Opens X))
     (Opens.grothendieckTopology X) ⟨F, hF⟩⟩
 
-/-- **For a basis `B`, a presheaf is a sheaf exactly when it is adapted to `B` and a sheaf on
-`B`**, for the topology restricted to `B`. -/
+/-- *For a basis {lean}`B`, a presheaf is a sheaf exactly when it is adapted to {lean}`B` and a
+sheaf on {lean}`B`*, for the topology restricted to {lean}`B`. -/
 theorem isSheaf_iff_isAdapted_and_isSheaf_restrictedTopology (hB : Opens.IsBasis B) :
     F.IsSheaf ↔ F.IsAdapted B ∧ CategoryTheory.Presheaf.IsSheaf
       ((inducedFunctor (Subtype.val : B → Opens X)).restrictedTopology
@@ -433,8 +445,8 @@ section Top
 variable {F} {B}
 
 variable (B) in
-/-- The members of `B`, each as a member of `B` below `⊤`: the index category of the limit in
-`TopCat.Presheaf.IsAdapted` at `⊤`. -/
+/-- The members of {lean}`B`, each as a member of {lean}`B` below $`\top`: the index category of the
+limit in {name}`TopCat.Presheaf.IsAdapted` at $`\top`. -/
 noncomputable def toStructuredArrowTop :
     Bᵒᵖ ⥤ StructuredArrow (op (⊤ : Opens X)) (inducedFunctor (Subtype.val : B → Opens X)).op where
   -- `InducedCategory` is a type synonym without a constructor, so a member of `B` is an object
@@ -450,7 +462,7 @@ noncomputable def toStructuredArrowTop :
   map_comp _ _ := StructuredArrow.hom_ext _ _
     (Quiver.Hom.unop_inj (InducedCategory.hom_ext (Subsingleton.elim _ _)))
 
-/-- `toStructuredArrowTop B` is an equivalence of categories. -/
+/-- {lean}`toStructuredArrowTop B` is an equivalence of categories. -/
 instance isEquivalence_toStructuredArrowTop : (toStructuredArrowTop B).IsEquivalence where
   -- Both index categories are thin, and every member of `B` lies below `⊤`.
   faithful := ⟨fun _ ↦ Quiver.Hom.unop_inj (Subsingleton.elim _ _)⟩
@@ -462,26 +474,26 @@ instance isEquivalence_toStructuredArrowTop : (toStructuredArrowTop B).IsEquival
   essSurj := ⟨fun g ↦ ⟨op g.right.unop,
     ⟨StructuredArrow.isoMk (Iso.refl _) (Quiver.Hom.unop_inj (Subsingleton.elim _ _))⟩⟩⟩
 
-/-- The member of `B` below `⊤` attached to `U` is `U`. -/
+/-- The member of {lean}`B` below $`\top` attached to {lean}`U` is {lean}`U`. -/
 @[simp]
 theorem toStructuredArrowTop_obj_right (U : Bᵒᵖ) :
     ((toStructuredArrowTop B).obj U).right.unop = U.unop :=
   (rfl)
 
 variable (B) in
-/-- The members of `B` below `⊤` are the members of `B`. -/
+/-- The members of {lean}`B` below $`\top` are the members of {lean}`B`. -/
 noncomputable def structuredArrowTopEquiv :
     Bᵒᵖ ≌ StructuredArrow (op (⊤ : Opens X)) (inducedFunctor (Subtype.val : B → Opens X)).op :=
   (toStructuredArrowTop B).asEquivalence
 
-/-- The functor of `structuredArrowTopEquiv` is `toStructuredArrowTop`. -/
+/-- The functor of {name}`structuredArrowTopEquiv` is {name}`toStructuredArrowTop`. -/
 @[simp]
 theorem structuredArrowTopEquiv_functor :
     (structuredArrowTopEquiv B).functor = toStructuredArrowTop B :=
   (rfl)
 
 variable (F B) in
-/-- The restriction maps `F(⊤) ⟶ F(U)` to the members `U ∈ B`. -/
+/-- The restriction maps $`F(\top) \longrightarrow F(U)` to the members $`U \in B`. -/
 @[expose, simps pt]
 def coneTop : Cone ((Subtype.val_monotone (· ∈ B)).functor.op ⋙ F) where
   pt := F.obj (op ⊤)
@@ -492,14 +504,16 @@ def coneTop : Cone ((Subtype.val_monotone (· ∈ B)).functor.op ⋙ F) where
         rw [Category.id_comp, ← Functor.map_comp]
         rfl }
 
-/-- The projection of `coneTop F B` at `U` is the restriction map `F(⊤) ⟶ F(U)`. -/
+/-- The projection of {lean}`coneTop F B` at {lean}`U` is the restriction map
+$`F(\top) \longrightarrow F(U)`. -/
 @[simp]
 theorem coneTop_π_app (U : Bᵒᵖ) :
     (coneTop F B).π.app U = F.map (homOfLE le_top : U.unop.val ⟶ ⊤).op :=
   (rfl)
 
-/-- **An adapted presheaf is the limit of its values on `B`.** If `F` is adapted to `B`, the
-restriction maps exhibit `F(⊤)` as the limit of the `F(U)` over the members `U ∈ B`. -/
+/-- *An adapted presheaf is the limit of its values on {lean}`B`.* If {lean}`F` is adapted to
+{lean}`B`, the restriction maps exhibit $`F(\top)` as the limit of the $`F(U)` over the members
+$`U \in B`. -/
 noncomputable def IsAdapted.isLimitConeTop (hF : F.IsAdapted B) : IsLimit (coneTop F B) := by
   -- Both index categories are thin, so any two restriction maps between the same opens agree.
   have hmap {U V : Opens X} (f g : op U ⟶ op V) : F.map f = F.map g :=

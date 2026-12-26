@@ -7,24 +7,29 @@ module
 
 public import TauCeti.Topology.VectorBundle.Determinant.Prod
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern class of a sum with a trivial bundle
 
 Adding a trivial summand does not change the first Chern class of a complex vector bundle:
-`c₁((B × V) ⊕ E) = c₁(E)` (`TauCeti.firstChernClass_trivial_prod`). The determinant lines of the
-two bundles are isomorphic, `a ↦ ω ∧ a` for the constant section `ω` of `det (B × V) = B × ℂ`
-(`TauCeti.DetBundle.trivialProdHomeomorph`), and `c₁` is the first Chern class of the determinant
-line.
+$`c_1((B \times V) \oplus E) = c_1(E)` ({forward}`TauCeti.firstChernClass_trivial_prod`). The
+determinant lines of the two bundles are isomorphic, $`a \mapsto \omega \land a` for the constant
+section $`\omega` of $`\det (B \times V) = B \times \mathbb{C}`
+({name}`TauCeti.DetBundle.trivialProdHomeomorph`), and $`c_1` is the first Chern class of the
+determinant line.
 
-So when `E' ≅ (B × V) ⊕ E`, then `c₁(E) = c₁(E')`
-(`TauCeti.firstChernClass_eq_of_fiberwise_trivialProd`); for a line bundle `E = L` this computes
-`c₁(E')` from the line summand of a splitting `E' ≅ (B × ℂⁿ) ⊕ L`. This is the case of the Whitney
-sum formula for `c₁` with one trivial summand.
+So when $`E' \cong (B \times V) \oplus E`, then $`c_1(E) = c_1(E')`
+({forward}`TauCeti.firstChernClass_eq_of_fiberwise_trivialProd`); for a line bundle $`E = L` this
+computes $`c_1(E')` from the line summand of a splitting
+$`E' \cong (B \times \mathbb{C}^n) \oplus L`. This is the case of the Whitney sum formula for $`c_1`
+with one trivial summand.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 (the Whitney product formula for Chern classes).
 -/
 
@@ -42,8 +47,9 @@ variable {B : Type} [TopologicalSpace B]
   [∀ b, Module ℂ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℂ F E]
   (V : Type) [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
 
-/-- **A trivial summand does not change the first Chern class**: `c₁((B × V) ⊕ E) = c₁(E)`, by the
-isomorphism of determinant lines `TauCeti.DetBundle.trivialProdHomeomorph`. -/
+/-- *A trivial summand does not change the first Chern class*:
+$`c_1((B \times V) \oplus E) = c_1(E)`, by the isomorphism of determinant lines
+{name}`TauCeti.DetBundle.trivialProdHomeomorph`. -/
 @[simp]
 theorem firstChernClass_trivial_prod :
     firstChernClass (V × F) (Trivial B V ×ᵇ E) = firstChernClass F E := by
@@ -55,9 +61,9 @@ theorem firstChernClass_trivial_prod :
 
 variable {V}
 
-/-- **The first Chern class of a summand complementary to a trivial bundle.** If a complex vector
-bundle `E'` is isomorphic to `(B × V) ⊕ E`, by a fibrewise complex-linear isomorphism continuous
-on total spaces, then `c₁(E) = c₁(E')`. -/
+/-- *The first Chern class of a summand complementary to a trivial bundle.* If a complex vector
+bundle {lean}`E'` is isomorphic to $`(B \times V) \oplus E`, by a fibrewise complex-linear
+isomorphism continuous on total spaces, then $`c_1(E) = c_1(E')`. -/
 theorem firstChernClass_eq_of_fiberwise_trivialProd
     {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℂ F'] [FiniteDimensional ℂ F']
     {E' : B → Type} [TopologicalSpace (TotalSpace F' E')] [∀ b, AddCommGroup (E' b)]

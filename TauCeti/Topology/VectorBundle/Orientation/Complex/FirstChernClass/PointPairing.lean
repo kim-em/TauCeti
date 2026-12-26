@@ -9,62 +9,68 @@ public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Coeffi
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Ring
 public import TauCeti.AlgebraicTopology.Cohomology.IntegralCup
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point pairings of conjugate universal lines
 
-Let `D` be a complex vector bundle over `X × Y`, such as a universal line over `X` times a moduli
-space `Y`. The slant product `μ = c₁(D) / x ∈ H^q(Y; ℤ)` of its first Chern class by a homology
-class `x ∈ Hₚ(X)`, `p + q = 2`, is the point class of `Y` for `x` the class of a point (`q = 2`) and
-a loop class for `x` a loop (`q = 1`). Read in the integral cohomology ring of `Y` (unit chain
-coefficients and values, through the coefficient isomorphism `TauCeti.integralCoeffIso` of
-`ULift ℤ` with `ℤ`), it has cup powers `μᵈ ∈ H^(d q)(Y; ℤ)` (`TopCat.singularCohomologyPow`). When
-`Y` is a compact oriented manifold of dimension `n = d q`, the integer `⟨μᵈ, [Y]⟩` is the point
-pairing of `Y`: for the charge-one universal line over a Seiberg–Witten moduli space `Y` of
-dimension `2 d` and `x` the class of a point, it is the point-insertion invariant `⟨μᵈ, [Y]⟩`.
+Let $`D` be a complex vector bundle over $`X \times Y`, such as a universal line over $`X` times a
+moduli space $`Y`. The slant product `μ = c₁(D) / x ∈ H^q(Y; ℤ)` of its first Chern class by a
+homology class $`x \in H_p(X)`, $`p + q = 2`, is the point class of $`Y` for $`x` the class of a
+point ($`q = 2`) and a loop class for $`x` a loop ($`q = 1`). Read in the integral cohomology ring
+of $`Y` (unit chain coefficients and values, through the coefficient isomorphism
+{name}`TauCeti.integralCoeffIso` of {lean}`ULift ℤ` with $`\mathbb{Z}`), it has cup powers
+`μᵈ ∈ H^(d q)(Y; ℤ)` ({name}`TopCat.singularCohomologyPow`). When $`Y` is a compact oriented
+manifold of dimension `n = d q`, the integer $`\langle\mu^d, [Y]\rangle` is the point pairing of
+$`Y`: for the charge-one universal line over a Seiberg–Witten moduli space $`Y` of dimension `2 d`
+and $`x` the class of a point, it is the point-insertion invariant $`\langle\mu^d, [Y]\rangle`.
 
-Suppose that a map `g : Y → Y'` is covered by fibrewise conjugate-linear isomorphisms
-`D_(x, y) ≃ D'_(x, g y)` of universal lines, as charge conjugation `(A, ψ) ↦ (Ā, j ψ)` covers the
-map from the configurations of a `Spinᶜ` structure to those of its conjugate. Then `g` pulls `μ'`
-back to `-μ`
-(`TauCeti.singularCohomologyMap_singularSlant_firstChernClass_eq_neg_of_conjugateFiberwise`), so
-it pulls the cup power `μ'ᵈ` back to `(-1)ᵈ μᵈ`
-(`TauCeti.singularCohomologyMap_singularCohomologyPow_eq_neg_one_pow_smul_of_conjugateFiberwise`),
-and for every homology class `z` of `Y` of degree `d q`,
+Suppose that a map $`g : Y \to Y'` is covered by fibrewise conjugate-linear isomorphisms
+$`D_{x, y} \simeq D'_{x, g y}` of universal lines, as charge conjugation `(A, ψ) ↦ (Ā, j ψ)` covers
+the map from the configurations of a `Spinᶜ` structure to those of its conjugate. Then $`g` pulls
+$`\mu'` back to $`-\mu`
+({name}`TauCeti.singularCohomologyMap_singularSlant_firstChernClass_eq_neg_of_conjugateFiberwise`),
+so it pulls the cup power $`\mu'^d` back to $`(-1)^d \mu^d`
+({forward}`TauCeti.singularCohomologyMap_singularCohomologyPow_eq_neg_one_pow_smul_of_conjugateFiberwise`),
+and for every homology class $`z` of $`Y` of degree `d q`,
 
 `⟨μ'ᵈ, g_* z⟩ = (-1)ᵈ ⟨μᵈ, z⟩`
 
-(`TauCeti.singularKronecker_singularCohomologyPow_map_eq_neg_one_pow_smul_of_conjugateFiberwise`).
-For compact oriented manifolds `Y = M`, `Y' = M'` of dimension `n = d q` with `M'` preconnected,
-`g` carries `[M]` to `deg g • [M']`, so the point pairings of the two universal lines satisfy
+({forward}`TauCeti.singularKronecker_singularCohomologyPow_map_eq_neg_one_pow_smul_of_conjugateFiberwise`).
+For compact oriented manifolds $`Y = M`, $`Y' = M'` of dimension `n = d q` with $`M'` preconnected,
+$`g` carries $`[M]` to $`\deg g \cdot [M']`, so the point pairings of the two universal lines
+satisfy
 
-`deg g • ⟨μ'ᵈ, [M']⟩ = (-1)ᵈ ⟨μᵈ, [M]⟩`
+$`\deg g \cdot \langle\mu'^d, [M']\rangle = (-1)^d \langle\mu^d, [M]\rangle`
 
-(`TauCeti.degree_smul_singularKronecker_singularCohomologyPow_of_conjugateFiberwise`).
-When `g` has nonzero degree, for instance when it is a homeomorphism, one point pairing vanishes
+({forward}`TauCeti.degree_smul_singularKronecker_singularCohomologyPow_of_conjugateFiberwise`).
+When $`g` has nonzero degree, for instance when it is a homeomorphism, one point pairing vanishes
 exactly when the other does
-(`TauCeti.singularKronecker_singularCohomologyPow_ne_zero_iff_of_conjugateFiberwise`). For
-charge conjugation, a homeomorphism of the moduli spaces, the degree of `g` is the sign `ε_det` of
+({forward}`TauCeti.singularKronecker_singularCohomologyPow_ne_zero_iff_of_conjugateFiberwise`). For
+charge conjugation, a homeomorphism of the moduli spaces, the degree of $`g` is the sign `ε_det` of
 its action on their orientations, and the total sign `ε_det (-1)ᵈ` is the topological sign of
 `TauCeti.SeibergWitten.neg_one_pow_mul_neg_one_pow_eq_negOnePow`; this file does not construct the
 moduli spaces or that orientation map.
 
 ## Main results
 
-* `TauCeti.singularCohomologyMap_singularCohomologyPow_eq_neg_one_pow_smul_of_conjugateFiberwise`:
+* {forward}`TauCeti.singularCohomologyMap_singularCohomologyPow_eq_neg_one_pow_smul_of_conjugateFiberwise`:
   `g^* (μ'ᵈ) = (-1)ᵈ μᵈ`.
-* `TauCeti.singularKronecker_singularCohomologyPow_map_eq_neg_one_pow_smul_of_conjugateFiberwise`:
+* {forward}`TauCeti.singularKronecker_singularCohomologyPow_map_eq_neg_one_pow_smul_of_conjugateFiberwise`:
   `⟨μ'ᵈ, g_* z⟩ = (-1)ᵈ ⟨μᵈ, z⟩`.
-* `TauCeti.degree_smul_singularKronecker_singularCohomologyPow_of_conjugateFiberwise`:
-  `deg g • ⟨μ'ᵈ, [M']⟩ = (-1)ᵈ ⟨μᵈ, [M]⟩`.
-* `TauCeti.singularKronecker_singularCohomologyPow_ne_zero_iff_of_conjugateFiberwise`:
-  for `deg g ≠ 0`, `⟨μ'ᵈ, [M']⟩ ≠ 0` if and only if `⟨μᵈ, [M]⟩ ≠ 0`.
+* {forward}`TauCeti.degree_smul_singularKronecker_singularCohomologyPow_of_conjugateFiberwise`:
+  $`\deg g \cdot \langle\mu'^d, [M']\rangle = (-1)^d \langle\mu^d, [M]\rangle`.
+* {forward}`TauCeti.singularKronecker_singularCohomologyPow_ne_zero_iff_of_conjugateFiberwise`: for
+  $`\deg g \ne 0`, $`\langle\mu'^d, [M']\rangle \ne 0` if and only if
+  $`\langle\mu^d, [M]\rangle \ne 0`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238
-  (charge conjugation and the nonvanishing of the invariants of `E` and `K ⊗ E⁻¹`).
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238
+  (charge conjugation and the nonvanishing of the invariants of $`E` and $`K \otimes E^{-1}`).
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609 (the universal line bundles of Seiberg–Witten moduli spaces).
 -/
 
@@ -95,12 +101,12 @@ variable {Y Y' : Type} [TopologicalSpace Y] [TopologicalSpace Y']
   [∀ p, TopologicalSpace (D' p)] [TopologicalSpace (TotalSpace F' D')] [FiberBundle F' D']
   [VectorBundle ℂ F' D']
 
-/-- **A conjugate-linear map of universal lines pulls the cup powers of their slant classes back
-to `(-1)ᵈ` times those of the source.** Let `g : Y → Y'` be covered by fibrewise conjugate-linear
-isomorphisms `φ p : D_(x, y) ≃ D'_(x, g y)`, continuous on total spaces, and read the slant
-products `μ = c₁(D) / x` and `μ' = c₁(D') / x` by `x ∈ Hₚ(X; R)`, `p + q = 2`, in integral
-cohomology. Then `g^* (μ'ᵈ) = (-1)ᵈ • μᵈ` in `Hⁿ(Y; ℤ)`, `n = d q`. For `x` the class of a point
-these are the powers of the point classes. -/
+/-- *A conjugate-linear map of universal lines pulls the cup powers of their slant classes back to
+$`(-1)^d` times those of the source.* Let $`g : Y \to Y'` be covered by fibrewise conjugate-linear
+isomorphisms $`\varphi p : D_{x, y} \simeq D'_{x, g y}`, continuous on total spaces, and read the
+slant products $`\mu = c_1(D) / x` and $`\mu' = c_1(D') / x` by `x ∈ Hₚ(X; R)`, $`p + q = 2`, in
+integral cohomology. Then `g^* (μ'ᵈ) = (-1)ᵈ • μᵈ` in `Hⁿ(Y; ℤ)`, `n = d q`. For {lean}`x` the class
+of a point these are the powers of the point classes. -/
 theorem singularCohomologyMap_singularCohomologyPow_eq_neg_one_pow_smul_of_conjugateFiberwise
     {g : C(Y, Y')} {φ : ∀ p : X × Y, D p ≃L⋆[ℂ] D' (p.1, g p.2)}
     (hφ : Continuous fun v : TotalSpace F D ↦
@@ -133,9 +139,9 @@ theorem singularCohomologyMap_singularCohomologyPow_eq_neg_one_pow_smul_of_conju
   -- cohomology module, the statement through `zsmul`.
   exact int_smul_eq_zsmul _ _ _
 
-/-- **The pairings of the cup powers of conjugate slant classes differ by `(-1)ᵈ`.** In the
+/-- *The pairings of the cup powers of conjugate slant classes differ by $`(-1)^d`.* In the
 situation of
-`TauCeti.singularCohomologyMap_singularCohomologyPow_eq_neg_one_pow_smul_of_conjugateFiberwise`,
+{name}`TauCeti.singularCohomologyMap_singularCohomologyPow_eq_neg_one_pow_smul_of_conjugateFiberwise`,
 for every homology class `z ∈ Hₙ(Y; ℤ)`, `n = d q`, `⟨μ'ᵈ, g_* z⟩ = (-1)ᵈ • ⟨μᵈ, z⟩`. -/
 theorem singularKronecker_singularCohomologyPow_map_eq_neg_one_pow_smul_of_conjugateFiberwise
     {g : C(Y, Y')} {φ : ∀ p : X × Y, D p ≃L⋆[ℂ] D' (p.1, g p.2)}
@@ -187,15 +193,16 @@ variable {M M' E E' : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [∀ p, TopologicalSpace (D' p)] [TopologicalSpace (TotalSpace F' D')] [FiberBundle F' D']
   [VectorBundle ℂ F' D']
 
-/-- **Point pairings of conjugate universal lines.** Let `M` and `M'` be compact oriented
-`n`-manifolds with `M'` preconnected, and let `g : M → M'` be covered by fibrewise
-conjugate-linear isomorphisms `φ p : D_(x, y) ≃ D'_(x, g y)` of complex vector bundles over
-`X × M` and `X × M'`, continuous on total spaces. For the slant products `μ = c₁(D) / x` and
-`μ' = c₁(D') / x` by `x ∈ Hₚ(X; R)`, `p + q = 2`, read in integral cohomology, and `n = d q`,
+/-- *Point pairings of conjugate universal lines.* Let {lean}`M` and {lean}`M'` be compact oriented
+{lean}`n`-manifolds with {lean}`M'` preconnected, and let $`g : M \to M'` be covered by fibrewise
+conjugate-linear isomorphisms $`\varphi p : D_{x, y} \simeq D'_{x, g y}` of complex vector bundles
+over $`X \times M` and $`X \times M'`, continuous on total spaces. For the slant products
+$`\mu = c_1(D) / x` and $`\mu' = c_1(D') / x` by `x ∈ Hₚ(X; R)`, $`p + q = 2`, read in integral
+cohomology, and `n = d q`,
 
-`deg g • ⟨μ'ᵈ, [M']⟩ = (-1)ᵈ • ⟨μᵈ, [M]⟩`.
+$`\deg g \cdot \langle\mu'^d, [M']\rangle = (-1)^d \cdot \langle\mu^d, [M]\rangle`.
 
-For universal lines over moduli spaces and `x` the class of a point, these are the point
+For universal lines over moduli spaces and {lean}`x` the class of a point, these are the point
 pairings of the two moduli spaces. -/
 theorem degree_smul_singularKronecker_singularCohomologyPow_of_conjugateFiberwise
     {g : C(M, M')} {φ : ∀ p : X × M, D p ≃L⋆[ℂ] D' (p.1, g p.2)}
@@ -226,10 +233,11 @@ theorem degree_smul_singularKronecker_singularCohomologyPow_of_conjugateFiberwis
     singularCohomologyMap_singularCohomologyPow_eq_neg_one_pow_smul_of_conjugateFiberwise
       hφ, map_zsmul, ModuleCat.hom_zsmul, LinearMap.smul_apply]
 
-/-- **Nonvanishing of point pairings under charge conjugation.** In the situation of
-`TauCeti.degree_smul_singularKronecker_singularCohomologyPow_of_conjugateFiberwise`,
-if `g` has nonzero degree (for instance degree `±1`, as a homeomorphism of connected oriented
-manifolds does), then `⟨μ'ᵈ, [M']⟩ ≠ 0` if and only if `⟨μᵈ, [M]⟩ ≠ 0`. -/
+/-- *Nonvanishing of point pairings under charge conjugation.* In the situation of
+{name}`TauCeti.degree_smul_singularKronecker_singularCohomologyPow_of_conjugateFiberwise`, if
+{lean}`g` has nonzero degree (for instance degree $`\pm1`, as a homeomorphism of connected oriented
+manifolds does), then $`\langle\mu'^d, [M']\rangle \ne 0` if and only if
+$`\langle\mu^d, [M]\rangle \ne 0`. -/
 theorem singularKronecker_singularCohomologyPow_ne_zero_iff_of_conjugateFiberwise
     {g : C(M, M')} {φ : ∀ p : X × M, D p ≃L⋆[ℂ] D' (p.1, g p.2)}
     (hφ : Continuous fun v : TotalSpace F D ↦

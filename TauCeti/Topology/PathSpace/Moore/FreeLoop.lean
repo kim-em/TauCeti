@@ -8,64 +8,82 @@ module
 public import TauCeti.Topology.PathSpace.Moore
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free Moore loop space
 
-The **free Moore loops** in `X` are the Moore paths whose two end points agree: the free loop
-space `𝓛X`, with the evaluation `basepoint : 𝓛X → X` at the common end point.  The based Moore
-loops at `x` are the fibre of `basepoint` over `x` (`MooreLoopSpace.range_toFreeLoop`).
+The *free Moore loops* in $`X` are the Moore paths whose two end points agree: the free loop space
+$`\mathcal{L}X`, with the evaluation $`\operatorname{basepoint} : \mathcal{L}X \to X` at the common
+end point. The based Moore loops at $`x` are the fibre of
+{forward (full := TauCeti.MooreFreeLoopSpace.basepoint)}`basepoint` over $`x`
+({forward (full := TauCeti.MooreLoopSpace.range_toFreeLoop)}`MooreLoopSpace.range_toFreeLoop`).
 
-The constant loops of length zero form a closed embedding `X → 𝓛X`, a section of `basepoint`
-(`isClosedEmbedding_const`): they are exactly the loops of length zero, and the length is
-continuous.
+The constant loops of length zero form a closed embedding $`X \to \mathcal{L}X`, a section of
+{forward (full := TauCeti.MooreFreeLoopSpace.basepoint)}`basepoint`
+({forward (full := TauCeti.MooreFreeLoopSpace.isClosedEmbedding_const)}`isClosedEmbedding_const`):
+they are exactly the loops of length zero, and the length is continuous.
 
-A free loop is **contractible** when it is joined, in `𝓛X`, to a constant loop, that is, freely
-homotopic to a constant loop through Moore loops of varying lengths.  The contractible loops form
-the subspace `𝓛₀X = contractibleLoops X`; for a path-connected `X` it is the path component of any
-constant loop, and the constant loops `X → 𝓛₀X` are again a closed embedding
-(`isClosedEmbedding_constContractible`).
+A free loop is *contractible* when it is joined, in $`\mathcal{L}X`, to a constant loop, that is,
+freely homotopic to a constant loop through Moore loops of varying lengths. The contractible loops
+form the subspace $`\mathcal{L}_0X = \operatorname{contractibleLoops}(X)`; for a path-connected $`X`
+it is the path component of any constant loop, and the constant loops $`X \to \mathcal{L}_0X` are
+again a closed embedding
+({forward (full := TauCeti.MooreFreeLoopSpace.isClosedEmbedding_constContractible)}`isClosedEmbedding_constContractible`).
 
-A continuous map `f : X → Y` induces the **free loop map** `𝓛f : 𝓛X → 𝓛Y`, `γ ↦ f ∘ γ`, keeping
-lengths (`TauCeti.MooreFreeLoopSpace.map`). It is functorial, so a homeomorphism induces a
-homeomorphism of free loop spaces (`TauCeti.MooreFreeLoopSpace.mapHomeomorph`); it commutes with
-the base point and the constant loops, extends the Moore loop map of based loops and preserves
-contractible loops. Local systems on a free loop space are transferred along such maps; for
-instance the bundle projection of a cotangent bundle `T^*Q → Q` induces `𝓛T^*Q → 𝓛Q`, along which
-local systems on `𝓛Q` are pulled back to coefficients for the symplectic homology of `T^*Q`.
+A continuous map $`f : X \to Y` induces the *free loop map*
+$`\mathcal{L}f : \mathcal{L}X \to \mathcal{L}Y`, $`\gamma \mapsto f \circ \gamma`, keeping lengths
+({forward}`TauCeti.MooreFreeLoopSpace.map`). It is functorial, so a homeomorphism induces a
+homeomorphism of free loop spaces ({forward}`TauCeti.MooreFreeLoopSpace.mapHomeomorph`); it commutes
+with the base point and the constant loops, extends the Moore loop map of based loops and preserves
+contractible loops. Local systems on a free loop space are transferred along such maps; for instance
+the bundle projection of a cotangent bundle $`T^*Q \to Q` induces
+$`\mathcal{L}T^*Q \to \mathcal{L}Q`, along which local systems on $`\mathcal{L}Q` are pulled back to
+coefficients for the symplectic homology of $`T^*Q`.
 
 ## Main definitions
 
-* `TauCeti.MooreFreeLoopSpace X`: the free Moore loops `𝓛X`, with `basepoint` (`basepointMap`) and
-  `length`.
-* `TauCeti.MooreFreeLoopSpace.const x` (`constMap`): the constant loop at `x` of length zero.
-* `TauCeti.MooreLoopSpace.toFreeLoop`: a based Moore loop as a free loop.
-* `TauCeti.MooreLoopSpace.codRestrictFreeLoop`: a continuous family of free loops based at `x`,
-  as a continuous family of based loops.
-* `TauCeti.MooreLoopSpace.codRestrictFreeLoopHomotopy`: a homotopy of free loops through loops
-  based at `x`, as a homotopy of based loops.
-* `TauCeti.MooreFreeLoopSpace.toMooreLoop`: a free Moore loop as a based Moore loop at its base
-  point.
-* `TauCeti.MooreFreeLoopSpace.contractibleLoops X`: the contractible free loops `𝓛₀X`, with
-  `basepointContractible` and `TauCeti.MooreFreeLoopSpace.constContractible x`
-  (`constContractibleMap`), the constant loop at `x` as a point of `𝓛₀X`.
-* `TauCeti.MooreFreeLoopSpace.map f`: the free loop map `𝓛X → 𝓛Y` of `f : C(X, Y)`.
-* `TauCeti.MooreFreeLoopSpace.mapHomeomorph e`: the free loop homeomorphism `𝓛X ≃ₜ 𝓛Y` of
-  `e : X ≃ₜ Y`.
+* {forward}`TauCeti.MooreFreeLoopSpace` $`X`: the free Moore loops $`\mathcal{L}X`, with
+  {forward (full := TauCeti.MooreFreeLoopSpace.basepoint)}`basepoint`
+  ({forward (full := TauCeti.MooreFreeLoopSpace.basepointMap)}`basepointMap`) and
+  {forward (full := TauCeti.MooreFreeLoopSpace.length)}`length`.
+* {forward}`TauCeti.MooreFreeLoopSpace.const` $`x`
+  ({forward (full := TauCeti.MooreFreeLoopSpace.constMap)}`constMap`): the constant loop at $`x` of
+  length zero.
+* {forward}`TauCeti.MooreLoopSpace.toFreeLoop`: a based Moore loop as a free loop.
+* {forward}`TauCeti.MooreLoopSpace.codRestrictFreeLoop`: a continuous family of free loops based at
+  $`x`, as a continuous family of based loops.
+* {forward}`TauCeti.MooreLoopSpace.codRestrictFreeLoopHomotopy`: a homotopy of free loops through
+  loops based at $`x`, as a homotopy of based loops.
+* {forward}`TauCeti.MooreFreeLoopSpace.toMooreLoop`: a free Moore loop as a based Moore loop at its
+  base point.
+* {forward}`TauCeti.MooreFreeLoopSpace.contractibleLoops` $`X`: the contractible free loops
+  $`\mathcal{L}_0X`, with
+  {forward (full := TauCeti.MooreFreeLoopSpace.basepointContractible)}`basepointContractible` and
+  {forward}`TauCeti.MooreFreeLoopSpace.constContractible` $`x`
+  ({forward (full := TauCeti.MooreFreeLoopSpace.constContractibleMap)}`constContractibleMap`), the
+  constant loop at $`x` as a point of $`\mathcal{L}_0X`.
+* {forward}`TauCeti.MooreFreeLoopSpace.map` $`f`: the free loop map $`\mathcal{L}X \to \mathcal{L}Y`
+  of $`f : C(X, Y)`.
+* {forward}`TauCeti.MooreFreeLoopSpace.mapHomeomorph` $`e`: the free loop homeomorphism
+  $`\mathcal{L}X \simeq_{t} \mathcal{L}Y` of $`e : X \simeq_{t} Y`.
 
 ## Main results
 
-* `TauCeti.MooreFreeLoopSpace.isClosedEmbedding_const`,
-  `TauCeti.MooreFreeLoopSpace.isClosedEmbedding_constContractible`: the constant loops are a
-  closed embedding of `X` into `𝓛X` and into `𝓛₀X`.
-* `TauCeti.MooreLoopSpace.isEmbedding_toFreeLoop`, `TauCeti.MooreLoopSpace.range_toFreeLoop`: the
-  based loops at `x` are the fibre of `basepoint` over `x`.
-* `TauCeti.MooreFreeLoopSpace.contractibleLoops_eq_pathComponent`,
-  `TauCeti.MooreFreeLoopSpace.isPathConnected_contractibleLoops`: for a path-connected `X`, the
-  contractible loops are the path component of any constant loop, hence path connected.
-* `TauCeti.MooreFreeLoopSpace.map_comp`, `TauCeti.MooreFreeLoopSpace.map_id`: the free loop map is
-  functorial.
-* `TauCeti.MooreFreeLoopSpace.mapsTo_contractibleLoops`: it preserves contractible loops.
+* {forward}`TauCeti.MooreFreeLoopSpace.isClosedEmbedding_const`,
+  {forward}`TauCeti.MooreFreeLoopSpace.isClosedEmbedding_constContractible`: the constant loops are
+  a closed embedding of $`X` into $`\mathcal{L}X` and into $`\mathcal{L}_0X`.
+* {forward}`TauCeti.MooreLoopSpace.isEmbedding_toFreeLoop`,
+  {forward}`TauCeti.MooreLoopSpace.range_toFreeLoop`: the based loops at $`x` are the fibre of
+  {forward (full := TauCeti.MooreFreeLoopSpace.basepoint)}`basepoint` over $`x`.
+* {forward}`TauCeti.MooreFreeLoopSpace.contractibleLoops_eq_pathComponent`,
+  {forward}`TauCeti.MooreFreeLoopSpace.isPathConnected_contractibleLoops`: for a path-connected
+  $`X`, the contractible loops are the path component of any constant loop, hence path connected.
+* {forward}`TauCeti.MooreFreeLoopSpace.map_comp`, {forward}`TauCeti.MooreFreeLoopSpace.map_id`: the
+  free loop map is functorial.
+* {forward}`TauCeti.MooreFreeLoopSpace.mapsTo_contractibleLoops`: it preserves contractible loops.
 
 ## References
 
@@ -80,8 +98,8 @@ open Topology
 
 namespace TauCeti
 
-/-- The **free Moore loops** in `X`: the Moore paths whose two end points agree.  This is the free
-loop space `𝓛X`, with the subspace topology of the Moore paths. -/
+/-- The *free Moore loops* in {lean}`X`: the Moore paths whose two end points agree. This is the
+free loop space $`\mathcal{L}X`, with the subspace topology of the Moore paths. -/
 structure MooreFreeLoopSpace (X : Type*) [TopologicalSpace X] where
   /-- The underlying Moore path. -/
   toMoorePath : MoorePath X
@@ -130,7 +148,7 @@ theorem continuous_basepoint : Continuous (basepoint : MooreFreeLoopSpace X → 
   MoorePath.continuous_source.comp continuous_toMoorePath
 
 variable (X) in
-/-- Basepoint evaluation `𝓛X → X`, bundled as a continuous map. -/
+/-- Basepoint evaluation $`\mathcal{L}X \to X`, bundled as a continuous map. -/
 def basepointMap : C(MooreFreeLoopSpace X, X) :=
   ⟨basepoint, continuous_basepoint⟩
 
@@ -152,7 +170,7 @@ theorem continuous_length : Continuous (length : MooreFreeLoopSpace X → ℝ≥
 
 /-! ### Constant loops -/
 
-/-- The constant loop at `x`, of length zero. -/
+/-- The constant loop at {lean}`x`, of length zero. -/
 def const (x : X) : MooreFreeLoopSpace X :=
   ⟨MoorePath.refl x, by rw [MoorePath.target_refl, MoorePath.source_refl]⟩
 
@@ -173,7 +191,8 @@ protected theorem continuous_const : Continuous (const : X → MooreFreeLoopSpac
   isEmbedding_toMoorePath.continuous_iff.2 MoorePath.continuous_refl
 
 variable (X) in
-/-- The constant free Moore loops of duration zero, bundled as a continuous section `X → 𝓛X`. -/
+/-- The constant free Moore loops of duration zero, bundled as a continuous section
+$`X \to \mathcal{L}X`. -/
 def constMap : C(X, MooreFreeLoopSpace X) :=
   ⟨const, MooreFreeLoopSpace.continuous_const⟩
 
@@ -186,7 +205,7 @@ theorem eq_const_of_length_eq_zero {γ : MooreFreeLoopSpace X} (h : γ.length = 
     γ = const γ.basepoint :=
   ext (MoorePath.eq_refl_of_length_eq_zero h)
 
-/-- A loop of length zero, read on `ℝ`, is constant at its base point. -/
+/-- A loop of length zero, read on $`\mathbb{R}`, is constant at its base point. -/
 theorem extend_eq_basepoint_of_length_eq_zero {γ : MooreFreeLoopSpace X} (h : γ.length = 0)
     (t : ℝ) : γ.toMoorePath.extend t = γ.basepoint := by
   rcases le_total t 0 with ht | ht
@@ -202,7 +221,8 @@ theorem range_const : Set.range (const : X → MooreFreeLoopSpace X) = {γ | γ.
     exact length_const x
   · exact fun h ↦ ⟨γ.basepoint, (eq_const_of_length_eq_zero h).symm⟩
 
-/-- The constant loops form a closed embedding `X → 𝓛X`, a section of `basepoint`. -/
+/-- The constant loops form a closed embedding $`X \to \mathcal{L}X`, a section of
+{name}`basepoint`. -/
 theorem isClosedEmbedding_const : IsClosedEmbedding (const : X → MooreFreeLoopSpace X) where
   toIsEmbedding := IsEmbedding.of_leftInverse basepoint_const continuous_basepoint
     MooreFreeLoopSpace.continuous_const
@@ -218,7 +238,7 @@ namespace MooreLoopSpace
 
 variable {X : Type*} [TopologicalSpace X] {x : X}
 
-/-- A based Moore loop at `x`, as a free loop. -/
+/-- A based Moore loop at {lean}`x`, as a free loop. -/
 def toFreeLoop (γ : MooreLoopSpace X x) : MooreFreeLoopSpace X :=
   ⟨γ.toMoorePath, by rw [γ.target_eq, γ.source_eq]⟩
 
@@ -236,7 +256,7 @@ theorem length_toFreeLoop (γ : MooreLoopSpace X x) :
     γ.toFreeLoop.length = γ.toMoorePath.length :=
   (rfl)
 
-/-- The unit of the Moore loops at `x` is the constant free loop at `x`. -/
+/-- The unit of the Moore loops at {lean}`x` is the constant free loop at {lean}`x`. -/
 @[simp]
 theorem toFreeLoop_one : (1 : MooreLoopSpace X x).toFreeLoop = MooreFreeLoopSpace.const x :=
   MooreFreeLoopSpace.ext toMoorePath_one
@@ -245,7 +265,7 @@ theorem toFreeLoop_injective :
     Function.Injective (toFreeLoop : MooreLoopSpace X x → MooreFreeLoopSpace X) :=
   fun _ _ h ↦ ext (congrArg MooreFreeLoopSpace.toMoorePath h)
 
-/-- The based loops at `x` embed into the free loops. -/
+/-- The based loops at {lean}`x` embed into the free loops. -/
 theorem isEmbedding_toFreeLoop :
     IsEmbedding (toFreeLoop : MooreLoopSpace X x → MooreFreeLoopSpace X) :=
   (MooreFreeLoopSpace.isEmbedding_toMoorePath.of_comp_iff (f := toFreeLoop)).1
@@ -256,7 +276,8 @@ theorem continuous_toFreeLoop :
     Continuous (toFreeLoop : MooreLoopSpace X x → MooreFreeLoopSpace X) :=
   isEmbedding_toFreeLoop.continuous
 
-/-- The based loops at `x` are the fibre of `basepoint` over `x`. -/
+/-- The based loops at {lean}`x` are the fibre of
+{name (full := TauCeti.MooreFreeLoopSpace.basepoint)}`basepoint` over {lean}`x`. -/
 theorem range_toFreeLoop :
     Set.range (toFreeLoop : MooreLoopSpace X x → MooreFreeLoopSpace X) =
       MooreFreeLoopSpace.basepoint ⁻¹' {x} := by
@@ -268,10 +289,11 @@ theorem range_toFreeLoop :
 
 variable {Y : Type*} [TopologicalSpace Y]
 
-/-- **Families of free loops based at `x` are families of based loops.** A continuous map to the
-free Moore loops all of whose values are based at `x`, as a continuous map to the Moore loops at
-`x`: its corestriction to the fibre of `basepoint` over `x`, which is the image of `toFreeLoop`
-(`TauCeti.MooreLoopSpace.range_toFreeLoop`). -/
+/-- *Families of free loops based at {lean}`x` are families of based loops.* A continuous map to the
+free Moore loops all of whose values are based at {lean}`x`, as a continuous map to the Moore loops
+at {lean}`x`: its corestriction to the fibre of
+{name (full := TauCeti.MooreFreeLoopSpace.basepoint)}`basepoint` over {lean}`x`, which is the image
+of {name}`toFreeLoop` ({name}`TauCeti.MooreLoopSpace.range_toFreeLoop`). -/
 def codRestrictFreeLoop (f : C(Y, MooreFreeLoopSpace X)) (hf : ∀ y, (f y).basepoint = x) :
     C(Y, MooreLoopSpace X x) where
   toFun y := ⟨(f y).toMoorePath, by rw [MooreFreeLoopSpace.source_toMoorePath, hf],
@@ -291,9 +313,9 @@ theorem toFreeLoop_codRestrictFreeLoop_apply (f : C(Y, MooreFreeLoopSpace X))
     (codRestrictFreeLoop f hf y).toFreeLoop = f y :=
   MooreFreeLoopSpace.ext (toMoorePath_codRestrictFreeLoop_apply f hf y)
 
-/-- **A homotopy of free loops through loops based at `x` as a homotopy of based loops.** A
-homotopy between families of free loops based at `x`, all of whose loops are based at `x`, as a
-homotopy between their corestrictions to the Moore loops at `x`. -/
+/-- *A homotopy of free loops through loops based at {lean}`x` as a homotopy of based loops.* A
+homotopy between families of free loops based at {lean}`x`, all of whose loops are based at
+{lean}`x`, as a homotopy between their corestrictions to the Moore loops at {lean}`x`. -/
 def codRestrictFreeLoopHomotopy {f g : C(Y, MooreFreeLoopSpace X)}
     {hf : ∀ y, (f y).basepoint = x} {hg : ∀ y, (g y).basepoint = x} (H : f.Homotopy g)
     (hH : ∀ p, (H p).basepoint = x) :
@@ -309,9 +331,9 @@ theorem toFreeLoop_codRestrictFreeLoopHomotopy_apply {f g : C(Y, MooreFreeLoopSp
     (codRestrictFreeLoopHomotopy (hf := hf) (hg := hg) H hH p).toFreeLoop = H p :=
   toFreeLoop_codRestrictFreeLoop_apply H.toContinuousMap hH p
 
-/-- **Homotopies of free loops through loops based at `x` are homotopies of based loops.** If two
-families of free loops based at `x` are homotopic through free loops based at `x`, their
-corestrictions to the Moore loops at `x` are homotopic. -/
+/-- *Homotopies of free loops through loops based at {lean}`x` are homotopies of based loops.* If
+two families of free loops based at {lean}`x` are homotopic through free loops based at {lean}`x`,
+their corestrictions to the Moore loops at {lean}`x` are homotopic. -/
 theorem homotopic_codRestrictFreeLoop {f g : C(Y, MooreFreeLoopSpace X)}
     {hf : ∀ y, (f y).basepoint = x} {hg : ∀ y, (g y).basepoint = x} (H : f.Homotopy g)
     (hH : ∀ p, (H p).basepoint = x) :
@@ -352,8 +374,9 @@ theorem toFreeLoop_toMooreLoop (γ : MooreFreeLoopSpace X) : γ.toMooreLoop.toFr
 /-! ### Contractible loops -/
 
 variable (X) in
-/-- The **contractible** free loops, `𝓛₀X`: the loops joined in `𝓛X` to a constant loop, that is,
-freely homotopic to a constant loop through Moore loops of varying lengths. -/
+/-- The *contractible* free loops, $`\mathcal{L}_0X`: the loops joined in $`\mathcal{L}X` to a
+constant loop, that is, freely homotopic to a constant loop through Moore loops of varying lengths.
+-/
 def contractibleLoops : Set (MooreFreeLoopSpace X) :=
   {γ | ∃ x, Joined (const x) γ}
 
@@ -386,7 +409,7 @@ theorem contractibleLoops_eq_iUnion_pathComponent :
   ext γ
   simp only [mem_contractibleLoops, Set.mem_iUnion, mem_pathComponent_iff]
 
-/-- For a path-connected `X`, the contractible loops are the path component of any constant
+/-- For a path-connected {lean}`X`, the contractible loops are the path component of any constant
 loop. -/
 theorem contractibleLoops_eq_pathComponent [PathConnectedSpace X] (x : X) :
     contractibleLoops X = pathComponent (const x) := by
@@ -396,14 +419,14 @@ theorem contractibleLoops_eq_pathComponent [PathConnectedSpace X] (x : X) :
     (PathConnectedSpace.joined x γ.basepoint).map MooreFreeLoopSpace.continuous_const
   exact ⟨hc.trans, hc.symm.trans⟩
 
-/-- For a path-connected `X`, the contractible loops `𝓛₀X` are path connected. -/
+/-- For a path-connected {lean}`X`, the contractible loops $`\mathcal{L}_0X` are path connected. -/
 theorem isPathConnected_contractibleLoops [PathConnectedSpace X] :
     IsPathConnected (contractibleLoops X) := by
   obtain ⟨x⟩ := PathConnectedSpace.nonempty (X := X)
   rw [contractibleLoops_eq_pathComponent x]
   exact isPathConnected_pathComponent
 
-/-- The constant loop at `x`, as a point of `𝓛₀X`. -/
+/-- The constant loop at $`x`, as a point of $`\mathcal{L}_0X`. -/
 def constContractible : X → contractibleLoops X :=
   Set.codRestrict const (contractibleLoops X) const_mem_contractibleLoops
 
@@ -415,7 +438,7 @@ theorem coe_constContractible (x : X) : (constContractible x : MooreFreeLoopSpac
 theorem continuous_constContractible : Continuous (constContractible : X → contractibleLoops X) :=
   MooreFreeLoopSpace.continuous_const.codRestrict _
 
-/-- The constant loops form a closed embedding `X → 𝓛₀X`. -/
+/-- The constant loops form a closed embedding $`X \to \mathcal{L}_0X`. -/
 theorem isClosedEmbedding_constContractible :
     IsClosedEmbedding (constContractible : X → contractibleLoops X) where
   toIsEmbedding := isClosedEmbedding_const.isEmbedding.codRestrict _ _
@@ -424,7 +447,7 @@ theorem isClosedEmbedding_constContractible :
     exact isClosedEmbedding_const.isClosed_range.preimage continuous_subtypeVal
 
 variable (X) in
-/-- Basepoint evaluation `𝓛₀X → X` on contractible free Moore loops. -/
+/-- Basepoint evaluation $`\mathcal{L}_0X \to X` on contractible free Moore loops. -/
 def basepointContractible : C(contractibleLoops X, X) :=
   (basepointMap X).comp (ContinuousMap.subtypeVal (contractibleLoops X))
 
@@ -434,7 +457,8 @@ theorem basepointContractible_apply (γ : contractibleLoops X) :
   (rfl)
 
 variable (X) in
-/-- Constant contractible free Moore loops, bundled as a continuous section `X → 𝓛₀X`. -/
+/-- Constant contractible free Moore loops, bundled as a continuous section $`X \to \mathcal{L}_0X`.
+-/
 def constContractibleMap : C(X, contractibleLoops X) :=
   ⟨constContractible, continuous_constContractible⟩
 
@@ -447,8 +471,8 @@ theorem constContractibleMap_apply (x : X) :
 
 variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- The **free loop map** `𝓛f : 𝓛X → 𝓛Y` of a continuous map `f : X → Y`: a free Moore loop is
-sent to its image under `f`, of the same length. -/
+/-- The *free loop map* $`\mathcal{L}f : \mathcal{L}X \to \mathcal{L}Y` of a continuous map
+$`f : X \to Y`: a free Moore loop is sent to its image under {lean}`f`, of the same length. -/
 def map (f : C(X, Y)) : C(MooreFreeLoopSpace X, MooreFreeLoopSpace Y) where
   toFun γ := ⟨γ.toMoorePath.map f, by simp [γ.target_eq_source]⟩
   continuous_toFun := isEmbedding_toMoorePath.continuous_iff.2 <|
@@ -499,8 +523,8 @@ theorem map_map (g : C(Y, Z)) (f : C(X, Y)) (γ : MooreFreeLoopSpace X) :
 theorem map_comp (g : C(Y, Z)) (f : C(X, Y)) : map (g.comp f) = (map g).comp (map f) :=
   ContinuousMap.ext fun γ ↦ ext (MoorePath.map_map g f γ.toMoorePath).symm
 
-/-- The **free loop homeomorphism** `𝓛X ≃ₜ 𝓛Y` of a homeomorphism `e : X ≃ₜ Y`: the free loop
-maps of `e` and of its inverse. -/
+/-- The *free loop homeomorphism* $`\mathcal{L}X \simeq_{t} \mathcal{L}Y` of a homeomorphism
+{lean}`e : X ≃ₜ Y`: the free loop maps of {lean}`e` and of its inverse. -/
 def mapHomeomorph (e : X ≃ₜ Y) : MooreFreeLoopSpace X ≃ₜ MooreFreeLoopSpace Y where
   toFun := map e.toContinuousMap
   invFun := map e.symm.toContinuousMap

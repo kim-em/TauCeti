@@ -8,31 +8,48 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Preadditive
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Trivial
 public import TauCeti.Topology.VectorBundle.FiniteRank.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of variable-rank bundle atlases
 
-A continuous map `f : C(X, Y)` pulls a variable-rank atlas `A : FiniteRankAtlas 𝕜 Y` back to
-`A.pullback f : FiniteRankAtlas 𝕜 X`. Its rank is `A.rank.comap f`, its fibre at `x` is the fibre of
-`A` at `f x`, and on each clopen rank stratum its point-indexed core is the pullback
-`TauCeti.FiniteRankBundleCore.pullback` of the corresponding stratum core of `A`, so that the chart
-at `x` is the inverse image of the chart at `f x` (`chartBaseSet_pullback`). As for cores, the
-charts are indexed by the new base points, so the pulled-back atlas lives in the universe of `X`.
-No bounded-rank, finite-cover, compactness or separation hypothesis is needed.
+A continuous map $`f : C(X, Y)` pulls a variable-rank atlas $`A` in {name}`TauCeti.FiniteRankAtlas`
+over $`Y` back to the atlas {forward}`TauCeti.FiniteRankAtlas.pullback` of $`A` along $`f`, an atlas
+over $`X`. Its rank is $`\operatorname{rank}(A) \circ f`, its fibre at $`x` is the fibre of $`A` at
+$`f(x)`, and on each clopen rank stratum its point-indexed core is the pullback
+{name}`TauCeti.FiniteRankBundleCore.pullback` of the corresponding stratum core of $`A`, so that the
+chart at $`x` is the inverse image of the chart at $`f(x)`
+({forward (full := TauCeti.FiniteRankAtlas.chartBaseSet_pullback)}`chartBaseSet_pullback`). As for
+cores, the charts are indexed by the new base points, so the pulled-back atlas lives in the universe
+of $`X`. No bounded-rank, finite-cover, compactness or separation hypothesis is needed.
 
-The total space of the pullback carries the reconstructed bundle topology of `A.pullback f`. It is
-the topology of a pullback: a map into it is continuous exactly when its base projection and its
-image under the canonical lift `pullbackLift` to the total space of `A` are continuous
-(`continuous_totalSpace_pullback_iff`, `continuous_mk_pullback_iff`).
+The total space of the pullback carries the reconstructed bundle topology of
+{forward}`TauCeti.FiniteRankAtlas.pullback` of $`A` along $`f`. It is the topology of a pullback: a
+map into it is continuous exactly when its base projection and its image under the canonical lift
+{forward (full := TauCeti.FiniteRankAtlas.pullbackLift)}`pullbackLift` to the total space of $`A`
+are continuous
+({forward (full := TauCeti.FiniteRankAtlas.continuous_totalSpace_pullback_iff)}`continuous_totalSpace_pullback_iff`,
+{forward (full := TauCeti.FiniteRankAtlas.continuous_mk_pullback_iff)}`continuous_mk_pullback_iff`).
 
-Bundle maps pull back fibrewise (`pullbackMap`), giving the additive functor
-`pullbackFunctor f : FiniteRankAtlas 𝕜 Y ⥤ FiniteRankAtlas 𝕜 X`. Being additive it preserves the
-zero atlas and Whitney sums, which are the biproducts of the atlas category. Pullback along a
-composite is literally the iterated pullback (`pullback_comp`, `pullbackFunctor_comp`), pullback
-along the identity is naturally isomorphic to the identity (`pullbackIdIso`,
-`pullbackFunctorIdIso`), and trivial atlases pull back to trivial atlases (`pullback_trivial`).
-Pullback along the inclusion of a subset is restriction (`restrictFunctor`), which is fully
-faithful for the whole space (`fullyFaithfulRestrictFunctorUniv`).
+Bundle maps pull back fibrewise
+({forward (full := TauCeti.FiniteRankAtlas.pullbackMap)}`pullbackMap`), giving the additive functor
+{forward}`TauCeti.FiniteRankAtlas.pullbackFunctor` along $`f`, from the category of atlases
+{name}`TauCeti.FiniteRankAtlas` over $`Y` to that of atlases over $`X`. Being additive it preserves
+the zero atlas and Whitney sums, which are the biproducts of the atlas category. Pullback along a
+composite is literally the iterated pullback
+({forward (full := TauCeti.FiniteRankAtlas.pullback_comp)}`pullback_comp`,
+{forward (full := TauCeti.FiniteRankAtlas.pullbackFunctor_comp)}`pullbackFunctor_comp`), pullback
+along the identity is naturally isomorphic to the identity
+({forward (full := TauCeti.FiniteRankAtlas.pullbackIdIso)}`pullbackIdIso`,
+{forward (full := TauCeti.FiniteRankAtlas.pullbackFunctorIdIso)}`pullbackFunctorIdIso`), and trivial
+atlases pull back to trivial atlases
+({forward (full := TauCeti.FiniteRankAtlas.pullback_trivial)}`pullback_trivial`). Pullback along the
+inclusion of a subset is restriction
+({forward (full := TauCeti.FiniteRankAtlas.restrictFunctor)}`restrictFunctor`), which is fully
+faithful for the whole space
+({forward (full := TauCeti.FiniteRankAtlas.fullyFaithfulRestrictFunctorUniv)}`fullyFaithfulRestrictFunctorUniv`).
 These are the bundle-level inputs for the contravariant functoriality of the Grothendieck group of
 finite-rank bundles.
 -/
@@ -50,9 +67,9 @@ variable {𝕜 : Type v} [NontriviallyNormedField 𝕜]
   [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
 /-- Pull back a variable-rank atlas along a continuous map. The rank is composed with the map, and
-on the rank-`n` stratum the point-indexed core is the pullback of the rank-`n` stratum core of `A`
-along the restriction of `f`, so that the chart at `x` is the inverse image of the chart at
-`f x`. -/
+on the rank-$`n` stratum the point-indexed core is the pullback of the rank-$`n` stratum core of
+{lean}`A` along the restriction of {lean}`f`, so that the chart at $`x` is the inverse image of the
+chart at $`f(x)`. -/
 -- Expose the rank so that `(A.pullback f).Fiber x` reduces to `A.Fiber (f x)`.
 @[expose]
 def pullback (A : FiniteRankAtlas 𝕜 Y) (f : C(X, Y)) : FiniteRankAtlas 𝕜 X where
@@ -65,14 +82,14 @@ variable (A : FiniteRankAtlas 𝕜 Y) (f : C(X, Y))
 /-- The rank of a pulled-back atlas is the composite of the rank with the map. -/
 @[simp] theorem rank_pullback : (A.pullback f).rank = A.rank.comap f := (rfl)
 
-/-- The rank-`n` stratum core of a pulled-back atlas is the pullback of the rank-`n` stratum core
-along the restriction of the map to the rank-`n` strata. -/
+/-- The rank-{lean}`n` stratum core of a pulled-back atlas is the pullback of the rank-{lean}`n`
+stratum core along the restriction of the map to the rank-{lean}`n` strata. -/
 theorem stratumCore_pullback (n : ℕ) :
     (A.pullback f).stratumCore n =
       (A.stratumCore n).pullback (f.restrictPreimage {y | A.rank y = n}) := (rfl)
 
-/-- The preferred chart of a pulled-back atlas at `x` is the inverse image of the preferred chart of
-the original atlas at `f x`. -/
+/-- The preferred chart of a pulled-back atlas at {lean}`x` is the inverse image of the preferred
+chart of the original atlas at {lean}`f x`. -/
 @[simp] theorem chartBaseSet_pullback (x : X) :
     (A.pullback f).chartBaseSet x = f ⁻¹' A.chartBaseSet (f x) := by
   ext z
@@ -81,8 +98,8 @@ the original atlas at `f x`. -/
   -- rank-stratum chart at `f x`.
   rfl
 
-/-- The canonical map from the total space of the pullback to the total space of `A`. It covers `f`
-on the base and is the identity on fibres. -/
+/-- The canonical map from the total space of the pullback to the total space of {lean}`A`. It
+covers {lean}`f` on the base and is the identity on fibres. -/
 def pullbackLift (p : TotalSpace Unit (A.pullback f).Fiber) : TotalSpace Unit A.Fiber :=
   ⟨f p.proj, p.snd⟩
 
@@ -96,9 +113,10 @@ section Continuity
 
 variable {W : Type*} [TopologicalSpace W]
 
-/-- A map `w ↦ ⟨b w, s w⟩` into the total space of a pulled-back atlas over a continuous base map
-`b` is continuous exactly when the corresponding map `w ↦ ⟨f (b w), s w⟩` into the total space of
-the original atlas is continuous. -/
+/-- A map $`w \mapsto \langle b w, s w\rangle` into the total space of a pulled-back atlas over a
+continuous base map {lean}`b` is continuous exactly when the corresponding map
+$`w \mapsto \langle f(b(w)), s(w)\rangle` into the total space of the original atlas is continuous.
+-/
 theorem continuous_mk_pullback_iff {b : W → X} (hb : Continuous b)
     (s : ∀ w, (A.pullback f).Fiber (b w)) :
     Continuous (fun w => (⟨b w, s w⟩ : TotalSpace Unit (A.pullback f).Fiber)) ↔
@@ -113,14 +131,14 @@ theorem continuous_mk_pullback_iff {b : W → X} (hb : Continuous b)
   exact Iff.of_eq <| congrArg Continuous <|
     funext fun _ => FiniteRankBundleCore.pullbackLift_mk _ _ _ _
 
-/-- The canonical lift from the total space of the pullback to the total space of `A` is
+/-- The canonical lift from the total space of the pullback to the total space of {lean}`A` is
 continuous. -/
 @[fun_prop] theorem continuous_pullbackLift : Continuous (A.pullbackLift f) :=
   (A.continuous_mk_pullback_iff f (A.pullback f).continuous_proj
     (fun p : TotalSpace Unit (A.pullback f).Fiber => p.snd)).1 continuous_id
 
 /-- The total space of a pulled-back atlas carries the pullback topology: a map into it is
-continuous exactly when its base projection and its composite with `pullbackLift` are
+continuous exactly when its base projection and its composite with {name}`pullbackLift` are
 continuous. -/
 theorem continuous_totalSpace_pullback_iff {q : W → TotalSpace Unit (A.pullback f).Fiber} :
     Continuous q ↔
@@ -154,13 +172,13 @@ section PullbackMap
 
 variable {A} {D C : FiniteRankAtlas 𝕜 Y}
 
-/-- The pulled-back bundle map acts on the fibre at `x` as the original map on the fibre at
-`f x`. -/
+/-- The pulled-back bundle map acts on the fibre at {lean}`x` as the original map on the fibre at
+{lean}`f x`. -/
 @[simp] theorem fiberMap_pullbackMap (g : A ⟶ D) (x : X) :
     (pullbackMap f g).fiberMap x = g.fiberMap (f x) := (rfl)
 
-/-- The pulled-back bundle map acts on the fibre at `x` as the continuous linear fibre map of the
-original map at `f x`. -/
+/-- The pulled-back bundle map acts on the fibre at {lean}`x` as the continuous linear fibre map of
+the original map at {lean}`f x`. -/
 @[simp] theorem fiberCLM_pullbackMap (g : A ⟶ D) (x : X) :
     (pullbackMap f g).fiberCLM x = g.fiberCLM (f x) :=
   ContinuousLinearMap.ext fun v ↦
@@ -197,7 +215,7 @@ def pullbackFunctor : FiniteRankAtlas 𝕜 Y ⥤ FiniteRankAtlas 𝕜 X where
 instance : (pullbackFunctor 𝕜 f).Additive where
   map_add := pullbackMap_add f _ _
 
-/-- Evaluating a pulled-back atlas at `x` is evaluating the original atlas at `f x`. -/
+/-- Evaluating a pulled-back atlas at {lean}`x` is evaluating the original atlas at {lean}`f x`. -/
 theorem pullbackFunctor_comp_fiberFunctor (x : X) :
     pullbackFunctor 𝕜 f ⋙ fiberFunctor x = fiberFunctor (f x) := (rfl)
 
@@ -252,15 +270,15 @@ def pullbackFunctorIdIso : pullbackFunctor 𝕜 (ContinuousMap.id Y) ≅ 𝟭 (F
 section Restrict
 
 variable (𝕜 X) in
-/-- The restriction of bundle atlases over `X` to a subset `S`, the pullback along the inclusion
-`S → X`. -/
+/-- The restriction of bundle atlases over {lean}`X` to a subset {lean}`S`, the pullback along the
+inclusion $`S \to X`. -/
 abbrev restrictFunctor (S : Set X) : FiniteRankAtlas 𝕜 X ⥤ FiniteRankAtlas 𝕜 S :=
   pullbackFunctor 𝕜 (ContinuousMap.subtypeVal S)
 
 variable (𝕜 X) in
-/-- Restriction to all of `X` is fully faithful: a bundle morphism over `Set.univ` is the
-restriction of its pullback along the homeomorphism `X ≃ₜ Set.univ`, which has the same fibre
-maps. -/
+/-- Restriction to all of {lean}`X` is fully faithful: a bundle morphism over {name}`Set.univ` is
+the restriction of its pullback along the homeomorphism {lean}`X ≃ₜ (Set.univ : Set X)`, which has
+the same fibre maps. -/
 noncomputable def fullyFaithfulRestrictFunctorUniv :
     (restrictFunctor 𝕜 X Set.univ).FullyFaithful where
   preimage {A D} g := (pullbackIdIso A).inv ≫

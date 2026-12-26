@@ -8,12 +8,15 @@ module
 public import TauCeti.Topology.Sheaves.LocalCohomology.Module
 public import TauCeti.Topology.Sheaves.SupportedCohomology.LongExactSequence
 import Mathlib.Topology.Sheaves.LocallySurjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient sequence for module-valued local cohomology
 
 Sheafifying the presheaf coefficient sequence constructed in
-`TauCeti.Topology.Sheaves.SupportedCohomology.LongExactSequence` gives the long
+{module}`TauCeti.Topology.Sheaves.SupportedCohomology.LongExactSequence` gives the long
 exact sequence of local cohomology sheaves, retaining the module coefficients
 throughout. Its connecting maps commute with morphisms of short exact sequences.
 
@@ -22,15 +25,16 @@ short exact sequence with flasque middle term gives dimension-shift
 isomorphisms in positive degrees. These are the connecting maps used to compare
 flasque resolutions, not arbitrary isomorphisms between the cohomology objects.
 
-If `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is short exact and `𝓗_S¹(F₁) = 0`, the supported-section functor
-`Γ_S` keeps it short exact (`CategoryTheory.Sheaf.shortExact_map_supportedSubmoduleFunctor`): a
-section of `F₃` supported in `S` lifts locally, since its degree-zero connecting image in
-`H_S¹(-, F₁)` vanishes locally.
+If $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is short exact
+and $`\mathcal{H}_S^1(F_1) = 0`, the supported-section functor $`\Gamma_S` keeps it short exact
+({forward}`CategoryTheory.Sheaf.shortExact_map_supportedSubmoduleFunctor`): a section of $`F_3`
+supported in $`S` lifts locally, since its degree-zero connecting image in $`H_S^1(-, F_1)` vanishes
+locally.
 
 ## References
 
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
-* M. Kashiwara and P. Schapira, *Sheaves on Manifolds*, §2.6.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
+* M. Kashiwara and P. Schapira, _Sheaves on Manifolds_, §2.6.
 -/
 
 public section
@@ -134,17 +138,19 @@ instance isIso_supportedModuleHSheafδ_succ (hT : T.ShortExact)
   have := isIso_supportedModuleHPresheafδ_succ S hT n
   exact Functor.map_isIso (presheafToSheaf _ _) (supportedModuleHPresheafδ S hT (n + 1))
 
-/-- If `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is short exact with `F₂` flasque and `𝓗_Sⁿ⁺²(F₁) = 0`, then
-`𝓗_Sⁿ⁺¹(F₃) = 0`. -/
+/-- If $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is short
+exact with $`F_2` flasque and $`\mathcal{H}_S^{n+2}(F_1) = 0`, then $`\mathcal{H}_S^{n+1}(F_3) = 0`.
+-/
 theorem isZero_supportedModuleHSheaf_X₃_of_shortExact (hT : T.ShortExact)
     [TopCat.Presheaf.IsFlasque T.X₂.obj] {n : ℕ}
     (h : IsZero (T.X₁.supportedModuleHSheaf S (n + 2))) :
     IsZero (T.X₃.supportedModuleHSheaf S (n + 1)) :=
   h.of_iso (asIso (supportedModuleHSheafδ S hT (n + 1)))
 
-/-- If `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is short exact and the local cohomology sheaf `𝓗_S¹(F₁)` vanishes,
-then `Γ_S(F₂) ⟶ Γ_S(F₃)` is an epimorphism: a section of `F₃` supported in `S` lifts locally to a
-section of `F₂` supported in `S`. -/
+/-- If $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is short
+exact and the local cohomology sheaf $`\mathcal{H}_S^1(F_1)` vanishes, then
+$`\Gamma_S(F_2) \longrightarrow \Gamma_S(F_3)` is an epimorphism: a section of $`F_3` supported in
+{lean}`S` lifts locally to a section of $`F_2` supported in {lean}`S`. -/
 theorem epi_supportedSubmoduleFunctor_map_g (hT : T.ShortExact)
     (h : IsZero (T.X₁.supportedModuleHSheaf S 1)) :
     Epi ((supportedSubmoduleFunctor S).map T.g) := by
@@ -161,8 +167,10 @@ theorem epi_supportedSubmoduleFunctor_map_g (hT : T.ShortExact)
     (exact_supportedModuleHPresheafδZero_app S hT (op V)) _ hV
   exact ⟨V, hVW, ⟨t, ht⟩, hxV⟩
 
-/-- If `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is short exact and the local cohomology sheaf `𝓗_S¹(F₁)` vanishes,
-then `0 ⟶ Γ_S(F₁) ⟶ Γ_S(F₂) ⟶ Γ_S(F₃) ⟶ 0` is short exact. -/
+/-- If $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is short
+exact and the local cohomology sheaf $`\mathcal{H}_S^1(F_1)` vanishes, then
+$`0 \longrightarrow \Gamma_S(F_1) \longrightarrow \Gamma_S(F_2) \longrightarrow \Gamma_S(F_3) \longrightarrow 0`
+is short exact. -/
 theorem shortExact_map_supportedSubmoduleFunctor (hT : T.ShortExact)
     (h : IsZero (T.X₁.supportedModuleHSheaf S 1)) :
     (T.map (supportedSubmoduleFunctor S)).ShortExact :=
@@ -171,8 +179,9 @@ theorem shortExact_map_supportedSubmoduleFunctor (hT : T.ShortExact)
     mono_f := mono_supportedSubmoduleFunctor_map S T.f
     epi_g := epi_supportedSubmoduleFunctor_map_g S hT h }
 
-/-- If `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is short exact with `Γ_S(F₁)` and `Γ_S(F₂)` flasque and
-`𝓗_S¹(F₁) = 0`, then `Γ_S(F₃)` is flasque, as the quotient of `Γ_S(F₂)` by `Γ_S(F₁)`. -/
+/-- If $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is short
+exact with $`\Gamma_S(F_1)` and $`\Gamma_S(F_2)` flasque and $`\mathcal{H}_S^1(F_1) = 0`, then
+$`\Gamma_S(F_3)` is flasque, as the quotient of $`\Gamma_S(F_2)` by $`\Gamma_S(F_1)`. -/
 theorem isFlasque_supportedSubmoduleSheaf_X₃_of_shortExact (hT : T.ShortExact)
     [TopCat.Presheaf.IsFlasque (T.X₁.supportedSubmoduleSheaf S).obj]
     [TopCat.Presheaf.IsFlasque (T.X₂.supportedSubmoduleSheaf S).obj]

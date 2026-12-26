@@ -7,41 +7,47 @@ module
 
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Equivariant.Basic
 public import TauCeti.RepresentationTheory.RepresentationRing.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant vector bundles over a point
 
-A `G`-vector bundle over a point is the same thing as a continuous finite-dimensional
-representation of `G`: its only fibre carries the action of `G`, and joint continuity of the action
-on the total space is continuity of the matrix coefficients. This file makes the comparison
-precise and deduces that the equivariant `K`-group of a point is the representation ring,
-`K_G(pt) ≃ R(G)`, as additive groups.
+A $`G`-vector bundle over a point is the same thing as a continuous finite-dimensional
+representation of $`G`: its only fibre carries the action of $`G`, and joint continuity of the
+action on the total space is continuity of the matrix coefficients. This file makes the comparison
+precise and deduces that the equivariant $`K`-group of a point is the representation ring,
+$`K_G(pt) \simeq R(G)`, as additive groups.
 
 ## Main definitions
 
-* `TauCeti.EquivariantFiniteRankAtlas.pointRep A`: the continuous representation of `G` on the
-  fibre of a `G`-vector bundle `A` over a point.
-* `TauCeti.EquivariantFiniteRankAtlas.pointHomEquiv`: morphisms of `G`-vector bundles over a point
-  are the continuous intertwining maps between their fibre representations.
-* `TauCeti.EquivariantFiniteRankAtlas.pointFunctor`: the fibre functor to the category
-  `TauCeti.ContFDRep 𝕜 G` of continuous finite-dimensional representations, and
-  `TauCeti.EquivariantFiniteRankAtlas.pointEquivalence`, the resulting equivalence of categories.
-* `TauCeti.EquivariantFiniteRankAtlas.splitK0PointEquiv`: the isomorphism of split Grothendieck
-  groups `K_G(pt) ≃+ R(G)` with the continuous representation ring `TauCeti.contRepRing 𝕜 G`.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.pointRep` applied to $`A`: the continuous
+  representation of $`G` on the fibre of a $`G`-vector bundle $`A` over a point.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.pointHomEquiv`: morphisms of $`G`-vector bundles over
+  a point are the continuous intertwining maps between their fibre representations.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.pointFunctor`: the fibre functor to the category
+  {name}`TauCeti.ContFDRep` (for 𝕜 and $`G`) of continuous finite-dimensional representations, and
+  {forward}`TauCeti.EquivariantFiniteRankAtlas.pointEquivalence`, the resulting equivalence of
+  categories.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.splitK0PointEquiv`: the isomorphism of split
+  Grothendieck groups $`K_G(\mathrm{pt}) \simeq_{+} R(G)` with the continuous representation ring
+  {name}`TauCeti.contRepRing` (for 𝕜 and $`G`).
 
 ## Main results
 
-* `TauCeti.EquivariantFiniteRankAtlas.continuous_pointRep`: the fibre representation is
-  continuous, as a map from `G` to the operators on the fibre.
-* `TauCeti.EquivariantFiniteRankAtlas.pointFunctor` is fully faithful (via `pointHomEquiv`) and
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.continuous_pointRep`: the fibre representation is
+  continuous, as a map from $`G` to the operators on the fibre.
+* {forward}`TauCeti.EquivariantFiniteRankAtlas.pointFunctor` is fully faithful (via
+  {forward (full := TauCeti.EquivariantFiniteRankAtlas.pointHomEquiv)}`pointHomEquiv`) and
   essentially surjective: every continuous finite-dimensional representation is, after choosing a
-  basis, the fibre of the trivial `G`-vector bundle `TauCeti.EquivariantFiniteRankAtlas.trivial`
-  over the point.
+  basis, the fibre of the trivial $`G`-vector bundle
+  {name}`TauCeti.EquivariantFiniteRankAtlas.trivial` over the point.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §2, for `K_G(pt) = R(G)`.
-* M. F. Atiyah, *K-Theory*, W. A. Benjamin (1967), §1.6.
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §2, for $`K_G(pt) = R(G)`.
+* M. F. Atiyah, _K-Theory_, W. A. Benjamin (1967), §1.6.
 -/
 
 public section
@@ -59,7 +65,7 @@ variable {𝕜 : Type v} [NontriviallyNormedField 𝕜]
 
 /-! ### The fibre representation -/
 
-/-- The representation of `G` on the only fibre of a `G`-vector bundle over a point. -/
+/-- The representation of {lean}`G` on the only fibre of a {lean}`G`-vector bundle over a point. -/
 noncomputable def pointRep (A : EquivariantFiniteRankAtlas 𝕜 G PUnit.{u + 1}) :
     ContRepresentation 𝕜 G (A.Fiber PUnit.unit) :=
   -- Every point of `PUnit` is `PUnit.unit`, so `g • PUnit.unit` and `PUnit.unit` have the same
@@ -78,7 +84,7 @@ theorem pointRep_apply (A : EquivariantFiniteRankAtlas 𝕜 G PUnit.{u + 1}) (g 
     (v : A.Fiber PUnit.unit) : A.pointRep g v = A.action.act g PUnit.unit v :=
   A.action.actCLM_apply g PUnit.unit v
 
-/-- The fibre representation of a `G`-vector bundle over a point is continuous. -/
+/-- The fibre representation of a {lean}`G`-vector bundle over a point is continuous. -/
 theorem continuous_pointRep [CompleteSpace 𝕜] (A : EquivariantFiniteRankAtlas 𝕜 G PUnit.{u + 1}) :
     Continuous A.pointRep :=
   continuous_clm_apply.2 fun v ↦
@@ -91,8 +97,8 @@ theorem continuous_pointRep [CompleteSpace 𝕜] (A : EquivariantFiniteRankAtlas
 
 variable {A D : EquivariantFiniteRankAtlas 𝕜 G PUnit.{u + 1}}
 
-/-- The fibre map of a morphism of `G`-vector bundles over a point, as a continuous intertwining
-map of the fibre representations. -/
+/-- The fibre map of a morphism of {lean}`G`-vector bundles over a point, as a continuous
+intertwining map of the fibre representations. -/
 noncomputable def pointHom (f : A ⟶ D) : A.pointRep →ⁱL D.pointRep where
   toContinuousLinearMap := f.hom.fiberCLM PUnit.unit
   -- The fibre over `g • PUnit.unit` is the fibre over `PUnit.unit`, as `PUnit` has one point.
@@ -103,7 +109,7 @@ theorem pointHom_apply (f : A ⟶ D) (v : A.Fiber PUnit.unit) :
     pointHom f v = f.hom.fiberMap PUnit.unit v :=
   f.hom.fiberCLM_apply PUnit.unit v
 
-/-- A continuous intertwining map of the fibre representations, as a morphism of `G`-vector
+/-- A continuous intertwining map of the fibre representations, as a morphism of {lean}`G`-vector
 bundles over a point. -/
 noncomputable def ofPointHom (φ : A.pointRep →ⁱL D.pointRep) : A ⟶ D where
   -- Every point of `PUnit` is `PUnit.unit`, so every fibre, including the fibre over `g • x`, is
@@ -119,7 +125,7 @@ noncomputable def ofPointHom (φ : A.pointRep →ⁱL D.pointRep) : A ⟶ D wher
 theorem fiberMap_ofPointHom (φ : A.pointRep →ⁱL D.pointRep) (x : PUnit.{u + 1})
     (v : A.Fiber x) : (ofPointHom φ).hom.fiberMap x v = φ v := (rfl)
 
-/-- **Morphisms of `G`-vector bundles over a point are intertwining maps.** A morphism is
+/-- *Morphisms of {lean}`G`-vector bundles over a point are intertwining maps.* A morphism is
 determined by its map on the only fibre, and every continuous intertwining map of the fibre
 representations arises. -/
 noncomputable def pointHomEquiv : (A ⟶ D) ≃ (A.pointRep →ⁱL D.pointRep) where
@@ -142,8 +148,8 @@ theorem pointHomEquiv_symm_apply (φ : A.pointRep →ⁱL D.pointRep) :
 variable [CompleteSpace 𝕜]
 
 variable (𝕜 G) in
-/-- The fibre functor from `G`-vector bundles over a point to continuous finite-dimensional
-representations of `G`. -/
+/-- The fibre functor from {lean}`G`-vector bundles over a point to continuous finite-dimensional
+representations of {lean}`G`. -/
 -- Expose the object assignment so that the images of bundles are the representation objects
 -- `ContFDRep.ofContRepresentation` and their morphisms are read by
 -- `ContFDRep.homOfContRepresentationLinearEquiv`.
@@ -186,8 +192,8 @@ instance : (pointFunctor.{u} 𝕜 G).Full := pointFunctorFullyFaithful.full
 
 instance : (pointFunctor.{u} 𝕜 G).Faithful := pointFunctorFullyFaithful.faithful
 
-/-- **Every continuous finite-dimensional representation is the fibre of a `G`-vector bundle over
-a point**: after choosing a basis, that of a trivial bundle. -/
+/-- *Every continuous finite-dimensional representation is the fibre of a {lean}`G`-vector bundle
+over a point*: after choosing a basis, that of a trivial bundle. -/
 instance : (pointFunctor.{u} 𝕜 G).EssSurj where
   mem_essImage X := by
     obtain ⟨σ, hσ, ⟨e⟩⟩ := ContFDRep.exists_iso_ofContRepresentation X
@@ -201,21 +207,22 @@ instance : (pointFunctor.{u} 𝕜 G).EssSurj where
 instance : (pointFunctor.{u} 𝕜 G).IsEquivalence where
 
 variable (𝕜 G) in
-/-- **`G`-vector bundles over a point are continuous representations.** The fibre functor is an
-equivalence between `G`-vector bundles over a point and continuous finite-dimensional
-representations of `G`. -/
+/-- *{lean}`G`-vector bundles over a point are continuous representations.* The fibre functor is an
+equivalence between {lean}`G`-vector bundles over a point and continuous finite-dimensional
+representations of {lean}`G`. -/
 noncomputable def pointEquivalence : EquivariantFiniteRankAtlas 𝕜 G PUnit.{u + 1} ≌ ContFDRep 𝕜 G :=
   (pointFunctor 𝕜 G).asEquivalence
 
 @[simp]
 theorem pointEquivalence_functor : (pointEquivalence.{u} 𝕜 G).functor = pointFunctor 𝕜 G := (rfl)
 
-/-! ### The equivariant `K`-group of a point -/
+/-! ### The equivariant $`K`-group of a point -/
 
 variable (𝕜 G) in
-/-- **The equivariant `K`-group of a point is the representation ring**, `K_G(pt) ≃ R(G)`: the
-split Grothendieck group of `G`-vector bundles over a point is isomorphic, as an additive group, to
-the continuous representation ring `TauCeti.contRepRing 𝕜 G`, by taking the fibre. -/
+/-- *The equivariant $`K`-group of a point is the representation ring*, $`K_G(pt) \simeq R(G)`: the
+split Grothendieck group of {lean}`G`-vector bundles over a point is isomorphic, as an additive
+group, to the continuous representation ring {lean}`TauCeti.contRepRing 𝕜 G`, by taking the fibre.
+-/
 noncomputable def splitK0PointEquiv :
     (SplitK0 (EquivariantFiniteRankAtlas 𝕜 G PUnit.{u + 1}) : Type (max u v w)) ≃+
       contRepRing 𝕜 G :=

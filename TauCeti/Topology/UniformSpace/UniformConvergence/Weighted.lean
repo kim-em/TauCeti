@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Group.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted uniform limits of coefficient families
 
-For signed weights, `TauCeti.exists_uniform_weighted_error_le` bounds
-the weighted errors uniformly from above. A uniform limit in nonnegative
-weighted coefficient norms preserves decay at infinity
-(`TauCeti.tendsto_cofinite_zero_of_forall_tendsto_cofinite_zero_of_weighted_uniform_limit`).
+For signed weights, {forward}`TauCeti.exists_uniform_weighted_error_le` bounds the weighted errors
+uniformly from above. A uniform limit in nonnegative weighted coefficient norms preserves decay at
+infinity
+({forward}`TauCeti.tendsto_cofinite_zero_of_forall_tendsto_cofinite_zero_of_weighted_uniform_limit`).
 -/
 
 public section
 
 open Filter Topology in
-/-- Suppose that for every `ε > 0`, all sufficiently late pairs of families have weighted
-errors less than `ε` at every coordinate. Then there is a family `a` such that
-`‖A k t - a t‖ * w t ≤ ε` eventually in `k`, uniformly in `t`, for every `ε > 0`.
-When `0 < w t`, dividing this bound by `w t` gives convergence of `A k t` to `a t`.
-Nonpositive weights impose no condition on the coefficients. -/
+/-- Suppose that for every $`\varepsilon > 0`, all sufficiently late pairs of families have weighted
+errors less than $`\varepsilon` at every coordinate. Then there is a family $`a` such that
+$`\|A(k, t) - a(t)\| \cdot w(t) \le \varepsilon` eventually in $`k`, uniformly in $`t`, for every
+$`\varepsilon > 0`. When $`0 < w(t)`, dividing this bound by $`w(t)` gives convergence of $`A(k, t)`
+to $`a(t)`. Nonpositive weights impose no condition on the coefficients. -/
 theorem TauCeti.exists_uniform_weighted_error_le {ι E : Type*}
     [SeminormedAddCommGroup E] [CompleteSpace E] (w : ι → ℝ) (A : ℕ → ι → E)
     (hC : ∀ ε > 0, ∃ N, ∀ k ≥ N, ∀ l ≥ N, ∀ t, ‖A k t - A l t‖ * w t < ε) :

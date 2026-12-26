@@ -19,63 +19,70 @@ import TauCeti.Algebra.Order.BigOperators.Fin
 import TauCeti.Data.Fin.Basic
 import TauCeti.Topology.MetricSpace.Pseudo.Constructions
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sampling compact families of Moore paths
 
-`MoorePath.sample γ r` records the vertices `γ(0), γ(L/r), …, γ((r-1)L/r)`, where
-`L` is the duration of `γ`. Sampling is continuous, including at paths of duration zero.
-For a free loop, `MooreFreeLoopSpace.closedSample γ r` closes these vertices up with the base
-point, so that the `i`-th of the `r` equal arcs runs from its `i`-th to its `(i + 1)`-st entry.
+The sample {forward}`TauCeti.MoorePath.sample` of $`\gamma` at $`r` records the vertices
+$`\gamma(0), \gamma(L/r), \ldots, \gamma((r-1)L/r)`, where $`L` is the duration of $`\gamma`.
+Sampling is continuous, including at paths of duration zero. For a free loop, the closed sample
+{forward}`TauCeti.MooreFreeLoopSpace.closedSample` of $`\gamma` at $`r` closes these vertices up
+with the base point, so that the $`i`-th of the $`r` equal arcs runs from its $`i`-th to its
+$`(i + 1)`-st entry.
 
-For a compact family of paths in a pseudometric space, every sufficiently fine subdivision
-has uniformly small arcs: every point of an arc is close to its initial sampled vertex.
-The same estimate holds for free loops, including the final arc back to the first vertex.
-These estimates place the sampled vertices in distance cutoffs for broken geodesics and
-control the original arcs during interpolation inside convex balls. In particular, for
-cut-offs bounded below by a positive constant, every sufficiently fine sampling of a compact
-family of free loops lies in Abouzaid's distance cut `TauCeti.cyclicDistanceCut`
-(`TauCeti.MooreFreeLoopSpace.exists_mapsTo_sample_cyclicDistanceCut`): this is the threshold
-`r(K)` of the compact-family approximation of the free loop space by broken geodesics.
+For a compact family of paths in a pseudometric space, every sufficiently fine subdivision has
+uniformly small arcs: every point of an arc is close to its initial sampled vertex. The same
+estimate holds for free loops, including the final arc back to the first vertex. These estimates
+place the sampled vertices in distance cutoffs for broken geodesics and control the original arcs
+during interpolation inside convex balls. In particular, for cut-offs bounded below by a positive
+constant, every sufficiently fine sampling of a compact family of free loops lies in Abouzaid's
+distance cut {name}`TauCeti.cyclicDistanceCut`
+({forward}`TauCeti.MooreFreeLoopSpace.exists_mapsTo_sample_cyclicDistanceCut`): this is the
+threshold $`r(K)` of the compact-family approximation of the free loop space by broken geodesics.
 
-The compact-family argument uses the existing continuous comparison `MoorePath.toUnitPath` and
-the compact-family equicontinuity theorem `IsCompact.equicontinuous`. It concerns duration and
-compact-open topology; no geometric-length bound or unit-speed parametrization is used.
+The compact-family argument uses the existing continuous comparison
+{name (full := TauCeti.MoorePath.toUnitPath)}`MoorePath.toUnitPath` and the compact-family
+equicontinuity theorem {name}`IsCompact.equicontinuous`. It concerns duration and compact-open
+topology; no geometric-length bound or unit-speed parametrization is used.
 
-A `1`-Lipschitz free loop moves by at most `t - s` between the times `s ≤ t`. So its samples at
-increasing times `τ 0 ≤ τ 1 ≤ ⋯ ≤ τ m` up to its duration `L` lie in the distance cut
-`TauCeti.cyclicDistanceCut δ` as soon as every gap `τ (i + 1) - τ i` is at most `δ (i + 1)` and the
-closing gap `τ 0 + (L - τ m)`, which runs through the base point, is at most `δ 0`
-(`TauCeti.MooreFreeLoopSpace.apply_mem_cyclicDistanceCut`). Call such times *sample times* for
-the cut (`TauCeti.cyclicDistanceCutTimes`). They are stable under convex combinations
-(`TauCeti.combo_mem_cyclicDistanceCutTimes`), which is how sampled vertices are slid along a loop
-inside a distance cut. Two families of sample times are used for broken geodesics: the `m + 1`
-equally spaced times, when the duration is at most `m + 1` times every cut-off
-(`TauCeti.mul_div_mem_cyclicDistanceCutTimes`), and, for a tuple `q` of a distance cut, the partial
-sums of its cyclic edges, with the first one repeated
-(`TauCeti.partialSum_mem_cyclicDistanceCutTimes`), the times at which the closed broken geodesic
-through `q` passes through its vertices.
+A $`1`-Lipschitz free loop moves by at most $`t - s` between the times $`s \le t`. So its samples at
+increasing times $`\tau 0 \le \tau 1 \le \cdots \le \tau m` up to its duration $`L` lie in the
+distance cut {name}`TauCeti.cyclicDistanceCut` for $`\delta` as soon as every gap
+$`\tau (i + 1) - \tau i` is at most $`\delta (i + 1)` and the closing gap
+$`\tau 0 + (L - \tau m)`, which runs through the base point, is at most $`\delta 0`
+({forward}`TauCeti.MooreFreeLoopSpace.apply_mem_cyclicDistanceCut`). Call
+such times _sample times_ for the cut ({forward}`TauCeti.cyclicDistanceCutTimes`). They are stable
+under convex combinations ({forward}`TauCeti.combo_mem_cyclicDistanceCutTimes`), which is how
+sampled vertices are slid along a loop inside a distance cut. Two families of sample times are used
+for broken geodesics: the $`m + 1` equally spaced times, when the duration is at most $`m + 1` times
+every cut-off ({forward}`TauCeti.mul_div_mem_cyclicDistanceCutTimes`), and, for a tuple $`q` of a
+distance cut, the partial sums of its cyclic edges, with the first one repeated
+({forward}`TauCeti.partialSum_mem_cyclicDistanceCutTimes`), the times at which the closed broken
+geodesic through $`q` passes through its vertices.
 
 ## Main definitions
 
-* `TauCeti.MoorePath.sample`: the equally spaced vertices of a Moore path.
-* `TauCeti.MooreFreeLoopSpace.closedSample`: the sampled vertices of a free loop, closed up by
-  its base point.
-* `TauCeti.cyclicDistanceCutTimes`: the sample times for a distance cut.
+* {forward}`TauCeti.MoorePath.sample`: the equally spaced vertices of a Moore path.
+* {forward}`TauCeti.MooreFreeLoopSpace.closedSample`: the sampled vertices of a free loop, closed up
+  by its base point.
+* {forward}`TauCeti.cyclicDistanceCutTimes`: the sample times for a distance cut.
 
 ## Main results
 
-* `TauCeti.MooreFreeLoopSpace.exists_mapsTo_sample_cyclicDistanceCut`: compact families of free
-  loops are sampled into the distance cuts.
-* `TauCeti.MooreFreeLoopSpace.apply_mem_cyclicDistanceCut`: the samples of a `1`-Lipschitz free
-  loop at sample times for a distance cut lie in the cut.
-* `TauCeti.combo_mem_cyclicDistanceCutTimes`: convex combinations of sample times.
-* `TauCeti.mul_div_mem_cyclicDistanceCutTimes`, `TauCeti.partialSum_mem_cyclicDistanceCutTimes`:
-  equally spaced times and vertex times.
+* {forward}`TauCeti.MooreFreeLoopSpace.exists_mapsTo_sample_cyclicDistanceCut`: compact families of
+  free loops are sampled into the distance cuts.
+* {forward}`TauCeti.MooreFreeLoopSpace.apply_mem_cyclicDistanceCut`: the samples of a $`1`-Lipschitz
+  free loop at sample times for a distance cut lie in the cut.
+* {forward}`TauCeti.combo_mem_cyclicDistanceCutTimes`: convex combinations of sample times.
+* {forward}`TauCeti.mul_div_mem_cyclicDistanceCutTimes`,
+  {forward}`TauCeti.partialSum_mem_cyclicDistanceCutTimes`: equally spaced times and vertex times.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, §11.2.
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, §11.2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
 -/
@@ -90,8 +97,8 @@ namespace MoorePath
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The `r` equally spaced vertices of a Moore path, starting at time zero and omitting
-the final endpoint. The time spacing is the duration divided by `r`. -/
+/-- The {lean}`r` equally spaced vertices of a Moore path, starting at time zero and omitting
+the final endpoint. The time spacing is the duration divided by {lean}`r`. -/
 def sample (γ : MoorePath X) (r : ℕ) : Fin r → X :=
   fun i ↦ γ (γ.length * ((i.val : ℝ≥0) / (r : ℝ≥0)))
 
@@ -127,8 +134,8 @@ theorem continuous_sample (r : ℕ) : Continuous (fun γ : MoorePath X ↦ γ.sa
   simp only [sample_apply]
   exact continuous_id.moorePath_eval (continuous_length.mul continuous_const)
 
-/-- The `i`-th sampled vertex is the start `i / r` of the `i`-th of the `r` equal arcs of the
-path reparametrized to the unit interval. -/
+/-- The {lean}`i`-th sampled vertex is the start $`i / r` of the {lean}`i`-th of the {lean}`r` equal
+arcs of the path reparametrized to the unit interval. -/
 theorem sample_eq_toUnitPath_arcPoint (γ : MoorePath X) {r : ℕ} (i : Fin r) :
     γ.sample r i = γ.toUnitPath (unitInterval.arcPoint r i 0) := by
   rw [sample_apply, toUnitPath_apply]
@@ -140,7 +147,7 @@ theorem sample_eq_toUnitPath_arcPoint (γ : MoorePath X) {r : ℕ} (i : Fin r) :
 variable {X : Type*} [PseudoMetricSpace X]
 
 /-- In a compact family of Moore paths, all sufficiently fine subdivisions have uniformly
-small arcs. Every point in the `i`th arc is within `ε` of its initial sampled vertex.
+small arcs. Every point in the $`i`th arc is within {lean}`ε` of its initial sampled vertex.
 The subdivision threshold is uniform in the path, the arc, and the point of the arc. -/
 theorem exists_sample_arc_dist_lt {K : Set (MoorePath X)} (hK : IsCompact K)
     {ε : ℝ} (hε : 0 < ε) :
@@ -174,10 +181,11 @@ section CutTimes
 
 variable {m : ℕ}
 
-/-- **Sample times for a distance cut.** The times `τ 0 ≤ τ 1 ≤ ⋯ ≤ τ m ≤ L` whose gaps
-`τ (i + 1) - τ i` are at most `δ (i + 1)` and whose closing gap `τ 0 + (L - τ m)` is at most `δ 0`.
-The samples of a `1`-Lipschitz free loop of duration `L` at these times lie in the distance cut
-with cut-offs `δ` (`TauCeti.MooreFreeLoopSpace.apply_mem_cyclicDistanceCut`). -/
+/-- *Sample times for a distance cut.* The times $`\tau 0 \le \tau 1 \le \cdots \le \tau m \le L`
+whose gaps $`\tau (i + 1) - \tau i` are at most $`\delta (i + 1)` and whose closing gap
+$`\tau 0 + (L - \tau m)` is at most {lean}`δ 0`. The samples of a $`1`-Lipschitz free loop of
+duration {lean}`L` at these times lie in the distance cut with cut-offs {lean}`δ`
+({forward}`TauCeti.MooreFreeLoopSpace.apply_mem_cyclicDistanceCut`). -/
 def cyclicDistanceCutTimes (L : ℝ≥0) (δ : Fin (m + 1) → ℝ) : Set (Fin (m + 1) → ℝ≥0) :=
   {τ | Monotone τ ∧ τ (Fin.last m) ≤ L ∧ (τ 0 : ℝ) + (L - τ (Fin.last m)) ≤ δ 0 ∧
     ∀ i : Fin m, (τ i.succ : ℝ) - τ i.castSucc ≤ δ i.succ}
@@ -189,8 +197,9 @@ theorem mem_cyclicDistanceCutTimes {L : ℝ≥0} {δ : Fin (m + 1) → ℝ} {τ 
       ∀ i : Fin m, (τ i.succ : ℝ) - τ i.castSucc ≤ δ i.succ :=
   Iff.rfl
 
-/-- **Sample times for a distance cut are stable under convex combinations.** For times `a` and `b`
-for the distance cut with cut-offs `δ` and `s ∈ [0, 1]`, so are the times `(1 - s) a + s b`. -/
+/-- *Sample times for a distance cut are stable under convex combinations.* For times {lean}`a` and
+{lean}`b` for the distance cut with cut-offs {lean}`δ` and $`s \in [0, 1]`, so are the times
+$`(1 - s) a + s b`. -/
 theorem combo_mem_cyclicDistanceCutTimes {L : ℝ≥0} {δ : Fin (m + 1) → ℝ}
     {a b : Fin (m + 1) → ℝ≥0} (ha : a ∈ cyclicDistanceCutTimes L δ)
     (hb : b ∈ cyclicDistanceCutTimes L δ) (s : unitInterval) :
@@ -215,9 +224,10 @@ theorem combo_mem_cyclicDistanceCutTimes {L : ℝ≥0} {δ : Fin (m + 1) → ℝ
     convert hcombo (ha' i) (hb' i) using 1
     ring
 
-/-- **Equally spaced sample times.** The `m + 1` times `L * (j / (m + 1))` are sample times for the
-distance cut with cut-offs `δ` on a loop of duration `L` when `L ≤ (m + 1) * δ j` for every `j`:
-all their gaps, including the closing one, are `L / (m + 1)`. -/
+/-- *Equally spaced sample times.* The $`m + 1` times $`L \cdot (j / (m + 1))` are sample times for
+the distance cut with cut-offs {lean}`δ` on a loop of duration {lean}`L` when
+$`L \le (m + 1) \cdot \delta(j)` for every $`j`: all their gaps, including the closing one, are
+$`L / (m + 1)`. -/
 theorem mul_div_mem_cyclicDistanceCutTimes {L : ℝ≥0} {δ : Fin (m + 1) → ℝ}
     (h : ∀ j, (L : ℝ) ≤ ((m + 1 : ℕ) : ℝ) * δ j) :
     (fun j : Fin (m + 1) ↦ L * ((j : ℕ) / (m + 1 : ℕ) : ℝ≥0)) ∈ cyclicDistanceCutTimes L δ := by
@@ -241,11 +251,12 @@ theorem mul_div_mem_cyclicDistanceCutTimes {L : ℝ≥0} {δ : Fin (m + 1) → �
     field_simp
     ring
 
-/-- **Vertex times with the first vertex repeated.** For a tuple `q` of the distance cut with
-cut-offs `δ`, the partial sums `t i = d(q₀, q₁) + ⋯ + d(qᵢ₋₁, qᵢ)` of its cyclic edges, with `t 0`
-repeated `k + 1` times, are sample times for the distance cut with cut-offs `δ'` on a loop whose
-duration is the total `t (n + 1)` of the cyclic edges, when `δ (j - k) ≤ δ' j` for every `j`:
-their gaps are `0` and the edges of `q`, and their closing gap is the closing edge of `q`. -/
+/-- *Vertex times with the first vertex repeated.* For a tuple {lean}`q` of the distance cut with
+cut-offs {lean}`δ`, the partial sums $`t i = d(q_0, q_1) + \cdots + d(q_{i-1}, q_i)` of its cyclic
+edges, with $`t(0)` repeated $`k + 1` times, are sample times for the distance cut with cut-offs
+{lean}`δ'` on a loop whose duration is the total $`t(n + 1)` of the cyclic edges, when
+$`\delta (j - k) \le \delta' j` for every $`j`: their gaps are $`0` and the edges of {lean}`q`, and
+their closing gap is the closing edge of {lean}`q`. -/
 theorem partialSum_mem_cyclicDistanceCutTimes {X : Type*} [PseudoMetricSpace X] {n k : ℕ}
     {δ : Fin (n + 1) → ℝ} {δ' : Fin (n + k + 1) → ℝ}
     (h : ∀ j : Fin (n + k + 1), δ ⟨j - k, by omega⟩ ≤ δ' j)
@@ -302,9 +313,9 @@ section Closed
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The `r` sampled vertices `γ(0), γ(L/r), …, γ((r-1)L/r)` of a free Moore loop, closed up by
-its base point `γ(L) = γ(0)`: the `i`-th of the `r` equal arcs of `γ` runs from the `i`-th to the
-`(i + 1)`-st entry. -/
+/-- The {lean}`r` sampled vertices $`\gamma(0), \gamma(L/r), \ldots, \gamma((r-1)L/r)` of a free
+Moore loop, closed up by its base point $`\gamma(L) = \gamma(0)`: the $`i`-th of the {lean}`r` equal
+arcs of {lean}`γ` runs from the $`i`-th to the $`(i + 1)`-st entry. -/
 def closedSample (γ : MooreFreeLoopSpace X) (r : ℕ) : Fin (r + 1) → X :=
   Fin.snoc (γ.toMoorePath.sample r) γ.basepoint
 
@@ -330,14 +341,15 @@ theorem closedSample_zero (γ : MooreFreeLoopSpace X) (r : ℕ) :
   | succ r =>
     rw [← Fin.castSucc_zero, closedSample_castSucc, MoorePath.sample_zero, source_toMoorePath]
 
-/-- The closed sampled vertices of a free Moore loop sampled at `n + 1` times are its sampled
-vertices `q 0, …, q n` followed by `q 0`. -/
+/-- The closed sampled vertices of a free Moore loop sampled at $`n + 1` times are its sampled
+vertices $`q 0, \ldots, q n` followed by $`q 0`. -/
 theorem closedSample_eq_snoc (γ : MooreFreeLoopSpace X) (n : ℕ) :
     γ.closedSample (n + 1) =
       Fin.snoc (γ.toMoorePath.sample (n + 1)) (γ.toMoorePath.sample (n + 1) 0) := by
   rw [closedSample_def, MoorePath.sample_zero, source_toMoorePath]
 
-/-- The closed sampled vertex following the `i`-th one is the sampled vertex `i + 1`, cyclically. -/
+/-- The closed sampled vertex following the {lean}`i`-th one is the sampled vertex $`i + 1`,
+cyclically. -/
 theorem closedSample_succ (γ : MooreFreeLoopSpace X) (n : ℕ) (i : Fin (n + 1)) :
     γ.closedSample (n + 1) i.succ = γ.toMoorePath.sample (n + 1) (i + 1) := by
   rw [closedSample_eq_snoc, Fin.snoc_self_zero_succ]
@@ -362,7 +374,7 @@ theorem continuous_closedSample (r : ℕ) :
     Continuous fun γ : MooreFreeLoopSpace X ↦ γ.closedSample r :=
   Continuous.finSnoc (A := fun _ ↦ X) (continuous_sample r) continuous_basepoint
 
-/-- The closed sampled vertices of a free Moore loop are the points `i / r` of its
+/-- The closed sampled vertices of a free Moore loop are the points $`i / r` of its
 reparametrization to the unit interval. -/
 theorem closedSample_eq_toUnitPath (γ : MooreFreeLoopSpace X) {r : ℕ} (hr : 0 < r)
     (i : Fin (r + 1)) :
@@ -383,8 +395,8 @@ theorem closedSample_of_length_eq_zero {γ : MooreFreeLoopSpace X} (hγ : γ.len
     rw [closedSample_castSucc, MoorePath.sample_apply, length_toMoorePath, hγ, zero_mul,
       ← MoorePath.source_def, source_toMoorePath]
 
-/-- The vertex sampled after the `i`-th one on a free loop is the end of its `i`-th arc; the vertex
-after the last one is the first one again, the end of the closing arc. -/
+/-- The vertex sampled after the {lean}`i`-th one on a free loop is the end of its {lean}`i`-th arc;
+the vertex after the last one is the first one again, the end of the closing arc. -/
 theorem sample_add_one_eq_toUnitPath_arcPoint (γ : MooreFreeLoopSpace X) {n : ℕ}
     (i : Fin (n + 1)) :
     γ.toMoorePath.sample (n + 1) (i + 1) =
@@ -396,8 +408,8 @@ end Closed
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- In a compact family of free Moore loops, sufficiently fine sampling has uniformly
-small cyclic edges. Addition in `Fin (r + 1)` includes the closing edge to the first vertex. -/
+/-- In a compact family of free Moore loops, sufficiently fine sampling has uniformly small cyclic
+edges. Addition in {forward_lean}`Fin (r + 1)` includes the closing edge to the first vertex. -/
 theorem exists_sample_dist_add_one_lt {K : Set (MooreFreeLoopSpace X)} (hK : IsCompact K)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, ∀ r ≥ N, ∀ γ ∈ K, ∀ i : Fin (r + 1),
@@ -414,11 +426,12 @@ theorem exists_sample_dist_add_one_lt {K : Set (MooreFreeLoopSpace X)} (hK : IsC
     exact div_le_div_of_nonneg_right (by linarith) (by positivity)
   · exact hcoe.le
 
-/-- **Compact families of free loops are sampled into the distance cuts.** For a compact family
-`K` of free Moore loops and cut-offs bounded below by `ε > 0`, every sufficiently fine sampling
-of `K` lies in the distance cut: there is `N` such that for every `r ≥ N` and all cut-offs
-`δ : Fin (r + 1) → ℝ` with `ε ≤ δ i` for every `i`, the `r + 1` sampled vertices of each loop of
-`K` lie in `cyclicDistanceCut δ`. The threshold is uniform in the cut-offs. -/
+/-- *Compact families of free loops are sampled into the distance cuts.* For a compact family
+{lean}`K` of free Moore loops and cut-offs bounded below by $`\varepsilon > 0`, every sufficiently
+fine sampling of {lean}`K` lies in the distance cut: there is $`N` such that for every $`r \ge N`
+and all cut-offs $`\delta : \operatorname{Fin}(r + 1) \to \mathbb{R}` with
+$`\varepsilon \le \delta i` for every $`i`, the $`r + 1` sampled vertices of each loop of {lean}`K`
+lie in $`\operatorname{cyclicDistanceCut}(\delta)`. The threshold is uniform in the cut-offs. -/
 theorem exists_mapsTo_sample_cyclicDistanceCut {K : Set (MooreFreeLoopSpace X)}
     (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, ∀ r ≥ N, ∀ δ : Fin (r + 1) → ℝ, (∀ i, ε ≤ δ i) →
@@ -431,11 +444,12 @@ theorem exists_mapsTo_sample_cyclicDistanceCut {K : Set (MooreFreeLoopSpace X)}
   rw [sub_add_cancel, dist_comm] at hi
   exact hi.le.trans (hδ i)
 
-/-- **Samples of a `1`-Lipschitz free loop at increasing times lie in a distance cut.** Let `γ` be a
-free loop of duration `L` which is `1`-Lipschitz, and let `τ 0 ≤ ⋯ ≤ τ m ≤ L` be times. The samples
-`γ (τ i)` lie in the distance cut with cut-offs `δ` when every gap `τ (i + 1) - τ i` is at most
-`δ (i + 1)` and the closing gap `τ 0 + (L - τ m)`, from the last sample through the base point
-back to the first, is at most `δ 0`. -/
+/-- *Samples of a $`1`-Lipschitz free loop at increasing times lie in a distance cut.* Let {lean}`γ`
+be a free loop of duration $`L` which is $`1`-Lipschitz, and let
+$`\tau 0 \le \cdots \le \tau m \le L` be times. The samples $`\gamma(\tau i)` lie in the distance
+cut with cut-offs {lean}`δ` when every gap {lean}`τ (i + 1) - τ i` is at most {lean}`δ (i + 1)` and
+the closing gap $`\tau 0 + (L - \tau m)`, from the last sample through the base point back to the
+first, is at most {lean}`δ 0`. -/
 theorem apply_mem_cyclicDistanceCut {m : ℕ} {γ : MooreFreeLoopSpace X}
     (hγ : LipschitzWith 1 γ.toMoorePath) {τ : Fin (m + 1) → ℝ≥0} {δ : Fin (m + 1) → ℝ}
     (hτ : τ ∈ cyclicDistanceCutTimes γ.length δ) :

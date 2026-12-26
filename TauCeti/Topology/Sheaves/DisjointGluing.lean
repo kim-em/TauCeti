@@ -9,6 +9,9 @@ public import Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 import Mathlib.CategoryTheory.Limits.Types.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing sections of sheaves on disjoint opens
@@ -21,8 +24,8 @@ functor sends this product to the product of the underlying types. The hypothesi
 particular for sheaves of commutative rings.
 
 For sheaves of sets the same holds for any family of pairwise disjoint opens
-(`TopCat.Presheaf.IsSheaf.exists_isGluing_of_pairwise_disjoint`): a family of sections over them
-is automatically compatible, because there is a unique section over the empty open.
+({forward}`TopCat.Presheaf.IsSheaf.exists_isGluing_of_pairwise_disjoint`): a family of sections over
+them is automatically compatible, because there is a unique section over the empty open.
 -/
 
 public section

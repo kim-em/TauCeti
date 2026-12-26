@@ -8,11 +8,13 @@ module
 public import TauCeti.Topology.Sheaves.SupportedCohomology.Sections
 import TauCeti.CategoryTheory.Sites.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Composition of supported-section functors
 
-For closed subsets `Z ⊆ S`, taking sections supported in `S` and then in `Z`
-is naturally isomorphic to taking sections supported in `Z` directly. The comparison
+For closed subsets $`Z \subseteq S`, taking sections supported in $`S` and then in $`Z`
+is naturally isomorphic to taking sections supported in $`Z` directly. The comparison
 is induced by the inclusion of the supported-section sheaf into its ambient sheaf.
 We construct it for sheaves of modules, retain its sectionwise formulas in both
 directions, and prove compatibility with the inclusions and with forgetting scalars.
@@ -23,8 +25,8 @@ the coefficient sheaf is needed here.
 
 ## References
 
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
-* M. Kashiwara and P. Schapira, *Sheaves on Manifolds*, §2.6.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
+* M. Kashiwara and P. Schapira, _Sheaves on Manifolds_, §2.6.
 -/
 
 public section
@@ -41,8 +43,8 @@ variable {X : TopCat.{u}} {R : Type u} [CommRing R]
 
 noncomputable section
 
-/-- If `Z ⊆ S`, the inclusion `Γ_S(F) ⟶ F` becomes an isomorphism after taking
-sections supported in `Z`. -/
+/-- If $`Z \subseteq S`, the inclusion $`\Gamma_S(F) \longrightarrow F` becomes an isomorphism after
+taking sections supported in {lean}`Z`. -/
 theorem isIso_supportedSubmoduleFunctor_map_ι (hZS : Z ≤ S) :
     IsIso ((supportedSubmoduleFunctor Z).map (F.supportedSubmoduleι S)) := by
   have (W : (Opens X)ᵒᵖ) :
@@ -57,8 +59,8 @@ theorem isIso_supportedSubmoduleFunctor_map_ι (hZS : Z ≤ S) :
     NatIso.isIso_of_isIso_app _
   exact (ObjectProperty.isIso_hom_iff _).mp inferInstance
 
-/-- For `Z ⊆ S`, taking supported sections twice gives the same sheaf as taking
-sections supported in `Z` directly. -/
+/-- For $`Z \subseteq S`, taking supported sections twice gives the same sheaf as taking
+sections supported in {lean}`Z` directly. -/
 def supportedSubmoduleCompIso (hZS : Z ≤ S) :
     (F.supportedSubmoduleSheaf S).supportedSubmoduleSheaf Z ≅ F.supportedSubmoduleSheaf Z := by
   have := F.isIso_supportedSubmoduleFunctor_map_ι hZS
@@ -69,7 +71,7 @@ lemma supportedSubmoduleCompIso_hom (hZS : Z ≤ S) :
       (supportedSubmoduleFunctor Z).map (F.supportedSubmoduleι S) :=
   (rfl)
 
-/-- For `Z ⊆ S`, the natural comparison `Γ_Z(Γ_S(F)) ≅ Γ_Z(F)`. -/
+/-- For $`Z \subseteq S`, the natural comparison $`\Gamma_Z(\Gamma_S(F)) \cong \Gamma_Z(F)`. -/
 def supportedSubmoduleFunctorCompIso (hZS : Z ≤ S) :
     supportedSubmoduleFunctor (R := R) S ⋙ supportedSubmoduleFunctor Z ≅
       supportedSubmoduleFunctor Z :=
@@ -108,7 +110,7 @@ lemma supportedSubmoduleCompIso_hom_ι (hZS : Z ≤ S) :
   rw [supportedSubmoduleCompIso_hom]
   exact supportedSubmoduleFunctor_map_ι Z (F.supportedSubmoduleι S)
 
-/-- Reinserting the intermediate support and then including into `F` is the original
+/-- Reinserting the intermediate support and then including into {lean}`F` is the original
 supported-section inclusion. -/
 @[reassoc (attr := simp)]
 lemma supportedSubmoduleCompIso_inv_ι (hZS : Z ≤ S) :

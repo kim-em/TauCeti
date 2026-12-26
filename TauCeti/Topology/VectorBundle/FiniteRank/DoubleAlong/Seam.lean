@@ -8,20 +8,22 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.DoubleAlong
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # The transition between the two sheet trivializations on a doubled bundle
 
-A trivialization of a complex core gives a trivialization on the first sheet of its double
-and a conjugate trivialization on the second sheet. The two pullbacks to the seam are identified
-by the equality of the seam inclusions into the double. In the original seam coordinates that
+A trivialization of a complex core gives a trivialization on the first sheet of its double and a
+conjugate trivialization on the second sheet. The two pullbacks to the seam are identified by the
+equality of the seam inclusions into the double. In the original seam coordinates that
 identification is the identity, so the first-to-second transition has matrix
-`star(T) ∘ T⁻¹`, where `T` is the fibre map of the original trivialization and `star` denotes
-coordinatewise complex conjugation. This transition is a continuous automorphism of the
-trivial core over the seam.
+$`\operatorname{star}(T) \circ T^{-1}`, where $`T` is the fibre map of the original trivialization
+and {name}`star` denotes coordinatewise complex conjugation. This transition is a continuous
+automorphism of the trivial core over the seam.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.3, the doubled bundle.
 -/
 
@@ -89,7 +91,7 @@ theorem fiberMap_doubleAlongInrTrivialIso_inv (x : X) :
 
 /-- Transition from the first-sheet trivialization to the second-sheet trivialization on the
 actual seam. The middle isomorphism compares pullbacks of the same doubled core by the equal
-seam inclusions into the double (`pullback_inl_subtypeVal_eq_inr`). -/
+seam inclusions into the double ({name}`pullback_inl_subtypeVal_eq_inr`). -/
 def doubleAlongSeamTransition : trivial ℂ A n ≅ trivial ℂ A n :=
   (pullbackTrivialIso (ContinuousMap.subtypeVal A) n).symm ≪≫
     ((pullbackFunctor (ContinuousMap.subtypeVal A)).mapIso (doubleAlongInlTrivialIso hC e)).symm ≪≫
@@ -97,8 +99,9 @@ def doubleAlongSeamTransition : trivial ℂ A n ≅ trivial ℂ A n :=
     (pullbackFunctor (ContinuousMap.subtypeVal A)).mapIso (doubleAlongInrTrivialIso hC e) ≪≫
     pullbackTrivialIso (ContinuousMap.subtypeVal A) n
 
-/-- The actual first-to-second seam transition is `star(T) ∘ T⁻¹`, where `T` is the fibre map of
-the original trivialization at the seam point and `star` conjugates coordinatewise. -/
+/-- The actual first-to-second seam transition is $`\operatorname{star}(T) \circ T^{-1}`, where $`T`
+is the fibre map of the original trivialization at the seam point and {name}`star` conjugates
+coordinatewise. -/
 @[simp]
 theorem fiberMap_doubleAlongSeamTransition_hom (x : A) :
     (doubleAlongSeamTransition hC e).hom.fiberMap x =
@@ -115,8 +118,8 @@ theorem fiberMap_doubleAlongSeamTransition_hom (x : A) :
   exact (ContinuousLinearMap.comp_id _).trans <| congrArg (· ∘L _) <|
     (ContinuousLinearMap.comp_id _).trans (ContinuousLinearMap.id_comp _)
 
-/-- The second-to-first seam transition is `T ∘ star(T⁻¹)`, with `T` the fibre map of the
-original trivialization at the seam point. -/
+/-- The second-to-first seam transition is $`T \circ \operatorname{star}(T^{-1})`, with $`T` the
+fibre map of the original trivialization at the seam point. -/
 @[simp]
 theorem fiberMap_doubleAlongSeamTransition_inv (x : A) :
     (doubleAlongSeamTransition hC e).inv.fiberMap x =
@@ -130,13 +133,13 @@ theorem fiberMap_doubleAlongSeamTransition_inv (x : A) :
   exact (ContinuousLinearMap.id_comp _).trans <| congrArg (_ ∘L ·) <|
     (ContinuousLinearMap.id_comp _).trans (ContinuousLinearMap.comp_id _)
 
-/-- Pointwise form of `fiberMap_doubleAlongSeamTransition_hom`. -/
+/-- Pointwise form of {name}`fiberMap_doubleAlongSeamTransition_hom`. -/
 theorem fiberMap_doubleAlongSeamTransition_hom_apply (x : A) (u : Fin n → ℂ) :
     (doubleAlongSeamTransition hC e).hom.fiberMap x u =
       (star (toConv (e.hom.fiberMap x.val))).ofConv (e.inv.fiberMap x.val u) :=
   DFunLike.congr_fun (fiberMap_doubleAlongSeamTransition_hom hC e x) u
 
-/-- Pointwise form of `fiberMap_doubleAlongSeamTransition_inv`. -/
+/-- Pointwise form of {name}`fiberMap_doubleAlongSeamTransition_inv`. -/
 theorem fiberMap_doubleAlongSeamTransition_inv_apply (x : A) (u : Fin n → ℂ) :
     (doubleAlongSeamTransition hC e).inv.fiberMap x u =
       e.hom.fiberMap x.val ((star (toConv (e.inv.fiberMap x.val))).ofConv u) :=

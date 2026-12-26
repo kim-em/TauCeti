@@ -9,39 +9,45 @@ public import Mathlib.Analysis.RCLike.ContinuousMap
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Urysohn cutoffs of continuous maps, and bump functions
 
-In a normal space, a map into a topological real module that is continuous on an open set `Ω`
-agrees on each closed subset `K ⊆ Ω` with a map continuous everywhere
-(`ContinuousOn.exists_continuous_eqOn_of_isClosed`): multiply it by a Urysohn cutoff equal to `1`
-on `K` and to `0` off an open `W ⊇ K` with `closure W ⊆ Ω`.
+In a normal space, a map into a topological real module that is continuous on an open set $`\Omega`
+agrees on each closed subset $`K \subseteq \Omega` with a map continuous everywhere
+({forward}`ContinuousOn.exists_continuous_eqOn_of_isClosed`): multiply it by a Urysohn cutoff equal
+to $`1` on $`K` and to $`0` off an open $`W \supseteq K` with
+$`\operatorname{closure}(W) \subseteq \Omega`.
 
-In a locally compact regular space, a continuous map `ψ` into a real normed space tending to `0`
-at infinity is uniformly approximated by continuous compactly supported maps `χ • ψ` of no larger
-norm (`Continuous.exists_hasCompactSupport_norm_sub_le`), where `0 ≤ χ ≤ 1` is a compactly
-supported Urysohn cutoff equal to `1` on a compact set outside which `‖ψ‖ < ε`.
+In a locally compact regular space, a continuous map $`\psi` into a real normed space tending to
+$`0` at infinity is uniformly approximated by continuous compactly supported maps $`\chi \cdot \psi`
+of no larger norm ({forward}`Continuous.exists_hasCompactSupport_norm_sub_le`), where
+$`0 \le \chi \le 1` is a compactly supported Urysohn cutoff equal to $`1` on a compact set outside
+which $`\|\psi\| < \varepsilon`.
 
-Along a compact exhaustion `K` of an `R1Space`, Urysohn cutoffs `ψ n` equal to `1` on `K n` and
-with topological support in the interior of `K (n + 1)` increase with `n`
-(`CompactExhaustion.exists_monotone_cutoff`).
+Along a compact exhaustion $`K` of an {name}`R1Space`, Urysohn cutoffs $`\psi n` equal to $`1` on
+$`K(n)` and with topological support in the interior of $`K(n + 1)` increase with $`n`
+({forward}`CompactExhaustion.exists_monotone_cutoff`).
 
-In a completely regular space, every point `x` of an open set `U` carries an `RCLike`-valued Urysohn
-function `g` with `‖g‖ ≤ 1`, `g x = 1` and `g = 0` off `U` (`TauCeti.exists_bump_of_isOpen`).
+In a completely regular space, every point $`x` of an open set $`U` carries an {name}`RCLike`-valued
+Urysohn function $`g` with $`\|g\| \le 1`, $`g(x) = 1` and $`g = 0` off $`U`
+({forward}`TauCeti.exists_bump_of_isOpen`).
 
-A cutoff `0 ≤ φ ≤ 1` equal to `1` on `K` and to `0` off `U` differs from the indicator of any `s`
-with `K ⊆ s ⊆ U` by at most the indicator of `U \ K`
-(`TauCeti.abs_indicator_one_sub_le_indicator_sdiff`).
+A cutoff $`0 \le \varphi \le 1` equal to $`1` on $`K` and to $`0` off $`U` differs from the
+indicator of any $`s` with $`K \subseteq s \subseteq U` by at most the indicator of $`U \setminus K`
+({forward}`TauCeti.abs_indicator_one_sub_le_indicator_sdiff`).
 -/
 
 public section
 
 open Set Filter Topology
 
-/-- A map continuous on an open set `Ω` of a normal space agrees on each closed subset `K ⊆ Ω` with
-a map continuous everywhere, namely its product with a Urysohn cutoff equal to `1` on `K` and to `0`
-near `Ωᶜ`. -/
+/-- A map continuous on an open set {lean}`Ω` of a normal space agrees on each closed subset
+$`K \subseteq \Omega` with a map continuous everywhere, namely its product with a Urysohn cutoff
+equal to $`1` on {lean}`K` and to $`0` near $`\Omega^c`. -/
 theorem ContinuousOn.exists_continuous_eqOn_of_isClosed {X E : Type*} [TopologicalSpace X]
     [NormalSpace X] [TopologicalSpace E] [AddCommMonoid E] [Module ℝ E] [ContinuousSMul ℝ E]
     {u : X → E} {Ω K : Set X} (hu : ContinuousOn u Ω) (hΩ : IsOpen Ω) (hK : IsClosed K)
@@ -56,11 +62,11 @@ theorem ContinuousOn.exists_continuous_eqOn_of_isClosed {X E : Type*} [Topologic
     (((tsupport_smul_subset_left _ _).trans (closure_mono hχ)).trans hWΩ),
     fun x hx ↦ by simp [hχK hx]⟩
 
-/-- **Compactly supported approximation of maps vanishing at infinity.** In a locally compact
-regular space, a continuous map `ψ` into a real normed space tending to `0` at infinity is
-uniformly within `ε` of a continuous compactly supported map `ψ'` with `‖ψ' x‖ ≤ ‖ψ x‖`. It is
-`χ • ψ` for a continuous compactly supported cutoff `0 ≤ χ ≤ 1` equal to `1` on a compact set
-outside which `‖ψ‖ < ε`. -/
+/-- *Compactly supported approximation of maps vanishing at infinity.* In a locally compact regular
+space, a continuous map {lean}`ψ` into a real normed space tending to $`0` at infinity is uniformly
+within {lean}`ε` of a continuous compactly supported map $`\psi'` with
+$`\|\psi' x\| \le \|\psi x\|`. It is $`\chi \cdot \psi` for a continuous compactly supported cutoff
+$`0 \le \chi \le 1` equal to $`1` on a compact set outside which $`\|\psi\| < \varepsilon`. -/
 theorem Continuous.exists_hasCompactSupport_norm_sub_le {X E : Type*} [TopologicalSpace X]
     [RegularSpace X] [LocallyCompactSpace X] [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     {ψ : X → E} (hψ : Continuous ψ) (hψ0 : Tendsto ψ (cocompact X) (𝓝 0)) {ε : ℝ}
@@ -80,9 +86,10 @@ theorem Continuous.exists_hasCompactSupport_norm_sub_le {X E : Type*} [Topologic
       refine (mul_le_of_le_one_left (norm_nonneg _) (by linarith [(hχI x).1])).trans ?_
       exact (mem_ball_zero_iff.1 (hK hx)).le
 
-/-- Increasing Urysohn cutoffs along a compact exhaustion `K` of an `R1Space`: a
-monotone sequence of compactly supported continuous functions `ψ n` with values in `[0, 1]` such
-that `ψ n = 1` on `K n` and `tsupport (ψ n) ⊆ interior (K (n + 1))`. -/
+/-- Increasing Urysohn cutoffs along a compact exhaustion {lean}`K` of an {name}`R1Space`: a
+monotone sequence of compactly supported continuous functions $`\psi n` with values in $`[0, 1]`
+such that $`\psi n = 1` on $`K(n)` and
+$`\operatorname{tsupport}(\psi(n)) \subseteq \operatorname{interior}(K(n + 1))`. -/
 theorem CompactExhaustion.exists_monotone_cutoff {X : Type*} [TopologicalSpace X] [R1Space X]
     (K : CompactExhaustion X) :
     ∃ ψ : ℕ → C(X, ℝ), (∀ n, HasCompactSupport (ψ n)) ∧
@@ -103,8 +110,9 @@ theorem CompactExhaustion.exists_monotone_cutoff {X : Type*} [TopologicalSpace X
 
 namespace TauCeti
 
-/-- A function `φ` with values in `[0, 1]`, equal to `1` on `K` and to `0` outside `U`, differs
-from the indicator of any `s` with `K ⊆ s ⊆ U` by at most the indicator of `U \ K`. -/
+/-- A function {lean}`φ` with values in $`[0, 1]`, equal to $`1` on {lean}`K` and to $`0` outside
+{lean}`U`, differs from the indicator of any {lean}`s` with $`K \subseteq s \subseteq U` by at most
+the indicator of {lean}`U \ K`. -/
 theorem abs_indicator_one_sub_le_indicator_sdiff {α : Type*} {s K U : Set α} {φ : α → ℝ}
     (hKs : K ⊆ s) (hsU : s ⊆ U) (hφK : EqOn φ 1 K) (hφU : EqOn φ 0 Uᶜ)
     (hφ01 : ∀ x, φ x ∈ Icc 0 1) (x : α) :
@@ -123,7 +131,8 @@ theorem abs_indicator_one_sub_le_indicator_sdiff {α : Type*} {s K U : Set α} {
   · have hxs : x ∉ s := fun h ↦ hxU (hsU h)
     simp [hxs, hxU, hφU hxU]
 
-/-- An Urysohn function at `x`: `‖g‖ ≤ 1`, `g x = 1`, and `g` vanishes off the open set `U ∋ x`. -/
+/-- An Urysohn function at {lean}`x`: $`\|g\| \le 1`, $`g(x) = 1`, and $`g` vanishes off the open
+set $`U \ni x`. -/
 theorem exists_bump_of_isOpen {X 𝕜 : Type*} [TopologicalSpace X] [CompletelyRegularSpace X]
     [RCLike 𝕜] {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U) :
     ∃ g : C(X, 𝕜), (∀ x', ‖g x'‖ ≤ 1) ∧ g x = 1 ∧ ∀ x', g x' ≠ 0 → x' ∈ U := by

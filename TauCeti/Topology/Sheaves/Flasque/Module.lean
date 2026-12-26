@@ -10,66 +10,74 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Exactness
 public import TauCeti.Topology.Sheaves.SupportedCohomology.Module
 public import TauCeti.Topology.Sheaves.Flasque.Locality
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flasque sheaves of modules are acyclic, also with supports
 
-Let `R` be a commutative ring and `F` a flasque sheaf of `R`-modules on a topological space `X`,
-that is, a sheaf all of whose restriction maps are surjective. This file proves that `F` has no
-cohomology in positive degrees, in the three forms used for sheaves of `R`-modules in this
+Let $`R` be a commutative ring and $`F` a flasque sheaf of $`R`-modules on a topological space $`X`,
+that is, a sheaf all of whose restriction maps are surjective. This file proves that $`F` has no
+cohomology in positive degrees, in the three forms used for sheaves of $`R`-modules in this
 library:
 
-* over an open `U`, `Extⁿ⁺¹(R_U, F) = 0`, where `R_U` is the free sheaf of `R`-modules on `U`;
-* relative to an inclusion of opens `U ≤ V`, `Extⁿ⁺¹(R_{V,U}, F) = 0`, where `R_{V,U}` is the
-  cokernel of `R_U ⟶ R_V`;
-* with supports in a closed subset `S`, `H_Sⁿ⁺¹(W, F) = 0` for every open `W`.
+* over an open $`U`, $`\operatorname{Ext}^{n+1}(R_U, F) = 0`, where $`R_U` is the free sheaf of
+  $`R`-modules on $`U`;
+* relative to an inclusion of opens $`U \le V`, $`\operatorname{Ext}^{n+1}(R_{V,U}, F) = 0`, where
+  $`R_{V,U}` is the cokernel of $`R_U \longrightarrow R_V`;
+* with supports in a closed subset $`S`, $`H_S^{n+1}(W, F) = 0` for every open $`W`.
 
-This is the acyclicity input for computing the cohomology with supports `H_S^*(W, F)` of a sheaf
-of `R`-modules (`CategoryTheory.Sheaf.supportedModuleH`) by flasque resolutions, the counterpart
-of `CategoryTheory.Sheaf.relativeH'.subsingleton_succ_of_isFlasque` for sheaves of abelian
+This is the acyclicity input for computing the cohomology with supports $`H_S^*(W, F)` of a sheaf of
+$`R`-modules ({name}`CategoryTheory.Sheaf.supportedModuleH`) by flasque resolutions, the counterpart
+of {name}`CategoryTheory.Sheaf.relativeH'.subsingleton_succ_of_isFlasque` for sheaves of abelian
 groups.
 
-The proof is the classical dimension shift. Injective sheaves of `R`-modules are flasque, because
-`Hom(-, I)` turns the monomorphism `R_U ⟶ R_V` of free sheaves into the restriction map of `I`.
-Embedding a flasque `F` into an injective `I` gives a short exact sequence `0 ⟶ F ⟶ I ⟶ Q ⟶ 0`
-whose sections over every open are short exact and whose cokernel `Q` is again flasque. Both
-facts are Mathlib's theorems for flasque sheaves of abelian groups,
-`TopCat.Sheaf.IsFlasque.epi_of_shortExact` and
-`TopCat.Sheaf.IsFlasque.of_shortExact_of_isFlasque₁₂`, applied to the underlying abelian sheaves.
-The relative statement then follows from the long exact `Ext` sequence of
-`0 ⟶ R_U ⟶ R_V ⟶ R_{V,U} ⟶ 0`: in degree one because sections of `F` over `U` extend to `V`,
-and in higher degrees because `Extⁿ⁺¹(R_U, F)` and `Extⁿ⁺²(R_V, F)` vanish.
+The proof is the classical dimension shift. Injective sheaves of $`R`-modules are flasque, because
+$`\operatorname{Hom}(-, I)` turns the monomorphism $`R_U \longrightarrow R_V` of free sheaves into
+the restriction map of $`I`. Embedding a flasque $`F` into an injective $`I` gives a short exact
+sequence $`0 \longrightarrow F \longrightarrow I \longrightarrow Q \longrightarrow 0` whose sections
+over every open are short exact and whose cokernel $`Q` is again flasque. Both facts are Mathlib's
+theorems for flasque sheaves of abelian groups, {name}`TopCat.Sheaf.IsFlasque.epi_of_shortExact` and
+{name}`TopCat.Sheaf.IsFlasque.of_shortExact_of_isFlasque₁₂`, applied to the underlying abelian
+sheaves. The relative statement then follows from the long exact $`\operatorname{Ext}` sequence of
+$`0 \longrightarrow R_U \longrightarrow R_V \longrightarrow R_{V,U} \longrightarrow 0`: in degree
+one because sections of $`F` over $`U` extend to $`V`, and in higher degrees because
+$`\operatorname{Ext}^{n+1}(R_U, F)` and $`\operatorname{Ext}^{n+2}(R_V, F)` vanish.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.isFlasque_of_injective_moduleCat`: injective sheaves of `R`-modules are
-  flasque;
-* `CategoryTheory.ShortComplex.ShortExact.surjective_app_of_isFlasque` and
-  `CategoryTheory.ShortComplex.ShortExact.isFlasque_X₃_of_isFlasque`: in a short exact sequence
-  `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of sheaves of `R`-modules with `F₁` flasque, sections of `F₃` lift to
-  `F₂`, and `F₃` is flasque when `F₂` is;
-* `CategoryTheory.Sheaf.isFlasque_of_injective`: injective sheaves belong to the class
-  `CategoryTheory.Sheaf.isFlasque` used by adapted resolutions;
-* `CategoryTheory.Sheaf.isFlasque_X₃_of_shortExact`: the same closure under cokernels, stated for
-  the class `CategoryTheory.Sheaf.isFlasque` of flasque sheaves, as adapted resolutions use it;
-* `CategoryTheory.ShortComplex.ShortExact.map_Γ_of_isFlasque`: global sections `Γ` keep such a
-  short exact sequence short exact;
-* `CategoryTheory.ShortComplex.Exact.surjective_cokernel_π_app_of_isFlasque` and
-  `CategoryTheory.ShortComplex.Exact.exact_cokernel_π_app_of_isFlasque`: if `0 ⟶ A ⟶ B ⟶ C` is
-  exact with `A` flasque, the sections over `U` of the cokernel of `B ⟶ C` are the cokernel of
-  `B(U) ⟶ C(U)`, the surjectivity also using that `B` is flasque;
-* `CategoryTheory.Sheaf.subsingleton_ext_freeModuleYonedaSheaf_succ_of_isFlasque`:
-  `Extⁿ⁺¹(R_U, F) = 0` for flasque `F`;
-* `CategoryTheory.Sheaf.subsingleton_ext_relativeFreeModuleYonedaSheaf_succ_of_isFlasque`:
-  `Extⁿ⁺¹(R_{V,U}, F) = 0` for flasque `F`;
-* `CategoryTheory.Sheaf.subsingleton_supportedModuleH_succ_of_isFlasque`: `H_Sⁿ⁺¹(W, F) = 0`
-  for flasque `F`.
+* {forward}`CategoryTheory.Sheaf.isFlasque_of_injective_moduleCat`: injective sheaves of
+  $`R`-modules are flasque;
+* {forward}`CategoryTheory.ShortComplex.ShortExact.surjective_app_of_isFlasque` and
+  {forward}`CategoryTheory.ShortComplex.ShortExact.isFlasque_X₃_of_isFlasque`: in a short exact
+  sequence $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of
+  sheaves of $`R`-modules with $`F_1` flasque, sections of $`F_3` lift to $`F_2`, and $`F_3` is
+  flasque when $`F_2` is;
+* {forward}`CategoryTheory.Sheaf.isFlasque_of_injective`: injective sheaves belong to the class
+  {name}`CategoryTheory.Sheaf.isFlasque` used by adapted resolutions;
+* {forward}`CategoryTheory.Sheaf.isFlasque_X₃_of_shortExact`: the same closure under cokernels,
+  stated for the class {name}`CategoryTheory.Sheaf.isFlasque` of flasque sheaves, as adapted
+  resolutions use it;
+* {forward}`CategoryTheory.ShortComplex.ShortExact.map_Γ_of_isFlasque`: global sections $`\Gamma`
+  keep such a short exact sequence short exact;
+* {forward}`CategoryTheory.ShortComplex.Exact.surjective_cokernel_π_app_of_isFlasque` and
+  {forward}`CategoryTheory.ShortComplex.Exact.exact_cokernel_π_app_of_isFlasque`: if
+  $`0 \longrightarrow A \longrightarrow B \longrightarrow C` is exact with $`A` flasque, the
+  sections over $`U` of the cokernel of $`B \longrightarrow C` are the cokernel of
+  $`B(U) \longrightarrow C(U)`, the surjectivity also using that $`B` is flasque;
+* {forward}`CategoryTheory.Sheaf.subsingleton_ext_freeModuleYonedaSheaf_succ_of_isFlasque`:
+  $`\operatorname{Ext}^{n+1}(R_U, F) = 0` for flasque $`F`;
+* {forward}`CategoryTheory.Sheaf.subsingleton_ext_relativeFreeModuleYonedaSheaf_succ_of_isFlasque`:
+  $`\operatorname{Ext}^{n+1}(R_{V,U}, F) = 0` for flasque $`F`;
+* {forward}`CategoryTheory.Sheaf.subsingleton_supportedModuleH_succ_of_isFlasque`:
+  $`H_S^{n+1}(W, F) = 0` for flasque $`F`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III.2.4–2.5.
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
-* The Stacks Project, tag 09SY, Lemma 20.12.3, *Flasque sheaves*.
+* R. Hartshorne, _Algebraic Geometry_, III.2.4–2.5.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
+* The Stacks Project, tag 09SY, Lemma 20.12.3, _Flasque sheaves_.
 -/
 
 public section
@@ -85,8 +93,9 @@ variable {X : TopCat.{u}} {R : Type u} [Ring R]
   {S : ShortComplex (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))} (hS : S.ShortExact)
 include hS
 
-/-- If `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is a short exact sequence of sheaves of `R`-modules with `F₁`
-flasque, then every section of `F₃` lifts to a section of `F₂`. -/
+/-- If $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is a short
+exact sequence of sheaves of {lean}`R`-modules with $`F_1` flasque, then every section of $`F_3`
+lifts to a section of $`F_2`. -/
 theorem surjective_app_of_isFlasque [TopCat.Presheaf.IsFlasque S.X₁.obj] (U : (Opens X)ᵒᵖ) :
     Function.Surjective (S.g.hom.app U) :=
   have : TopCat.Presheaf.IsFlasque
@@ -95,8 +104,9 @@ theorem surjective_app_of_isFlasque [TopCat.Presheaf.IsFlasque S.X₁.obj] (U : 
   (AddCommGrpCat.epi_iff_surjective _).1 <| TopCat.Sheaf.IsFlasque.epi_of_shortExact
     (Sheaf.shortExact_map_sheafCompose_forget₂_moduleCat hS) (U := U.unop)
 
-/-- If `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is a short exact sequence of sheaves of `R`-modules with `F₁` and
-`F₂` flasque, then `F₃` is flasque. -/
+/-- If $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is a short
+exact sequence of sheaves of {lean}`R`-modules with $`F_1` and $`F_2` flasque, then $`F_3` is
+flasque. -/
 theorem isFlasque_X₃_of_isFlasque [TopCat.Presheaf.IsFlasque S.X₁.obj]
     [TopCat.Presheaf.IsFlasque S.X₂.obj] : TopCat.Presheaf.IsFlasque S.X₃.obj :=
   have : TopCat.Presheaf.IsFlasque
@@ -109,9 +119,11 @@ theorem isFlasque_X₃_of_isFlasque [TopCat.Presheaf.IsFlasque S.X₁.obj]
     (TopCat.Sheaf.IsFlasque.of_shortExact_of_isFlasque₁₂
       (Sheaf.shortExact_map_sheafCompose_forget₂_moduleCat hS))
 
-/-- **Global sections are exact on flasque kernels.** If `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is a short exact
-sequence of sheaves of `R`-modules with `F₁` flasque, then
-`0 ⟶ Γ(F₁) ⟶ Γ(F₂) ⟶ Γ(F₃) ⟶ 0` is short exact. -/
+/-- *Global sections are exact on flasque kernels.* If
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is a short exact
+sequence of sheaves of {lean}`R`-modules with $`F_1` flasque, then
+$`0 \longrightarrow \Gamma(F_1) \longrightarrow \Gamma(F_2) \longrightarrow \Gamma(F_3) \longrightarrow 0`
+is short exact. -/
 theorem map_Γ_of_isFlasque
     [TopCat.Presheaf.IsFlasque S.X₁.obj] :
     (S.map (Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R))).ShortExact := by
@@ -138,8 +150,9 @@ variable {X : TopCat.{u}} {R : Type u} [Ring R]
   {E : ShortComplex (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))} (hE : E.Exact)
 include hE
 
-/-- If `0 ⟶ A ⟶ B ⟶ C` is an exact sequence of sheaves of `R`-modules with `A` and `B` flasque,
-then every section of the cokernel of `B ⟶ C` lifts to a section of `C`. -/
+/-- If $`0 \longrightarrow A \longrightarrow B \longrightarrow C` is an exact sequence of sheaves of
+{lean}`R`-modules with $`A` and $`B` flasque, then every section of the cokernel of
+$`B \longrightarrow C` lifts to a section of $`C`. -/
 theorem surjective_cokernel_π_app_of_isFlasque [Mono E.f] [TopCat.Presheaf.IsFlasque E.X₁.obj]
     [TopCat.Presheaf.IsFlasque E.X₂.obj] (U : (Opens X)ᵒᵖ) :
     Function.Surjective ((cokernel.π E.g).hom.app U) :=
@@ -147,9 +160,9 @@ theorem surjective_cokernel_π_app_of_isFlasque [Mono E.f] [TopCat.Presheaf.IsFl
   have := hE.shortExact_factorThruImage.isFlasque_X₃_of_isFlasque
   (shortExact_image_ι_cokernel_π E.g).surjective_app_of_isFlasque U
 
-/-- If `0 ⟶ A ⟶ B ⟶ C` is an exact sequence of sheaves of `R`-modules with `A` flasque, then a
-section of `C` maps to zero in the cokernel of `B ⟶ C` exactly when it comes from a section of
-`B`. -/
+/-- If $`0 \longrightarrow A \longrightarrow B \longrightarrow C` is an exact sequence of sheaves of
+{lean}`R`-modules with $`A` flasque, then a section of $`C` maps to zero in the cokernel of
+$`B \longrightarrow C` exactly when it comes from a section of $`B`. -/
 theorem exact_cokernel_π_app_of_isFlasque [Mono E.f] [TopCat.Presheaf.IsFlasque E.X₁.obj]
     (U : (Opens X)ᵒᵖ) :
     Function.Exact (E.g.hom.app U) ((cokernel.π E.g).hom.app U) := by
@@ -173,7 +186,7 @@ namespace CategoryTheory.Sheaf
 
 variable {X : TopCat.{u}} {R : Type u} [CommRing R]
 
-/-- An injective sheaf of `R`-modules is flasque. -/
+/-- An injective sheaf of {lean}`R`-modules is flasque. -/
 instance isFlasque_of_injective_moduleCat
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) [Injective F] :
     TopCat.Presheaf.IsFlasque F.obj where
@@ -191,18 +204,21 @@ instance isFlasque_of_injective_moduleCat
     rw [Injective.comp_factorThru, LinearEquiv.apply_symm_apply] at h
     exact h.symm
 
-/-- Injective sheaves of `R`-modules belong to the class `isFlasque X (ModuleCat R)`.
-This is `isFlasque_of_injective_moduleCat` in the form used by adapted resolutions. -/
+/-- Injective sheaves of {lean}`R`-modules belong to the class {lean}`isFlasque X (ModuleCat R)`.
+This is {name}`isFlasque_of_injective_moduleCat` in the form used by adapted resolutions. -/
 theorem isFlasque_of_injective
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) (_ : Injective F) :
     isFlasque X _ F :=
   isFlasque_iff.mpr (isFlasque_of_injective_moduleCat F)
 
-/-- The class `isFlasque X (ModuleCat R)` of flasque sheaves of `R`-modules is closed under
-cokernels of monomorphisms: in a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` with `F₁` and `F₂`
-flasque, `F₃` is flasque. This is
-`CategoryTheory.ShortComplex.ShortExact.isFlasque_X₃_of_isFlasque` in the form required of an
-adapted class by `CategoryTheory.Functor.rightDerivedObjIsoOfResolution`. -/
+/-- The class {lean}`isFlasque X (ModuleCat R)` of flasque sheaves of {lean}`R`-modules is closed
+under cokernels of monomorphisms: in a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` with $`F_1` and
+$`F_2` flasque, $`F_3` is flasque. This is
+{name}`CategoryTheory.ShortComplex.ShortExact.isFlasque_X₃_of_isFlasque` in the form required of an
+adapted class by
+{name (scope := "TauCeti.CategoryTheory.Abelian.AcyclicResolution")}`CategoryTheory.Functor.rightDerivedObjIsoOfResolution`.
+-/
 theorem isFlasque_X₃_of_shortExact
     (S : ShortComplex (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))) (hS : S.ShortExact)
     (h₁ : isFlasque X _ S.X₁) (h₂ : isFlasque X _ S.X₂) : isFlasque X _ S.X₃ :=
@@ -210,8 +226,8 @@ theorem isFlasque_X₃_of_shortExact
   have : TopCat.Presheaf.IsFlasque S.X₂.obj := isFlasque_iff.mp h₂
   isFlasque_iff.mpr hS.isFlasque_X₃_of_isFlasque
 
-/-- A flasque sheaf of `R`-modules has no cohomology in positive degrees over any open subset:
-`Extⁿ⁺¹(R_U, F) = 0`. -/
+/-- A flasque sheaf of {lean}`R`-modules has no cohomology in positive degrees over any open subset:
+$`\operatorname{Ext}^{n+1}(R_U, F) = 0`. -/
 instance subsingleton_ext_freeModuleYonedaSheaf_succ_of_isFlasque
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) [TopCat.Presheaf.IsFlasque F.obj]
     (U : Opens X) (n : ℕ) :
@@ -241,8 +257,8 @@ instance subsingleton_ext_freeModuleYonedaSheaf_succ_of_isFlasque
     have := @ih _ hS.isFlasque_X₃_of_isFlasque
     rw [Subsingleton.elim x₃ 0, Ext.zero_comp]
 
-/-- A flasque sheaf of `R`-modules has no relative cohomology in positive degrees for an inclusion
-of opens `U ≤ V`: `Extⁿ⁺¹(R_{V,U}, F) = 0`. -/
+/-- A flasque sheaf of {lean}`R`-modules has no relative cohomology in positive degrees for an
+inclusion of opens $`U \le V`: $`\operatorname{Ext}^{n+1}(R_{V,U}, F) = 0`. -/
 instance subsingleton_ext_relativeFreeModuleYonedaSheaf_succ_of_isFlasque
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) [TopCat.Presheaf.IsFlasque F.obj]
     {U V : Opens X} (i : U ⟶ V) (n : ℕ) :
@@ -274,8 +290,8 @@ instance subsingleton_ext_relativeFreeModuleYonedaSheaf_succ_of_isFlasque
       subsingleton_ext_freeModuleYonedaSheaf_succ_of_isFlasque F U n
     rw [Subsingleton.elim y 0, Ext.comp_zero]
 
-/-- A flasque sheaf of `R`-modules has no cohomology with supports in positive degrees:
-`H_Sⁿ⁺¹(W, F) = 0` for every closed `S` and open `W`. -/
+/-- A flasque sheaf of {lean}`R`-modules has no cohomology with supports in positive degrees:
+$`H_S^{n+1}(W, F) = 0` for every closed {lean}`S` and open {lean}`W`. -/
 instance subsingleton_supportedModuleH_succ_of_isFlasque
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) [TopCat.Presheaf.IsFlasque F.obj]
     (S : Closeds X) (W : Opens X) (n : ℕ) : Subsingleton (F.supportedModuleH S W (n + 1)) :=

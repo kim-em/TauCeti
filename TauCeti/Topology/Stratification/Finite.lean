@@ -8,33 +8,40 @@ module
 public import Mathlib.Order.Partition.Finpartition
 public import Mathlib.Topology.LocallyClosed
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite locally closed stratifications
 
-A finite locally closed stratification of a topological space `X` is a finite partition of `X`
+A finite locally closed stratification of a topological space $`X` is a finite partition of $`X`
 into nonempty locally closed subsets, its strata. Constructible étale sheaves on a Noetherian
 scheme are those whose restrictions to the strata of some such stratification are finite locally
 constant (SGA 4, Exposé IX, §2; Stacks, Section 59.71), so these stratifications are the
 combinatorial carrier of constructibility.
 
-A stratification is a `Finpartition (univ : Set X)` whose parts are locally closed. Refinement,
-the single-stratum stratification and common refinement are inherited from the order on
-`Finpartition`: the parts of a finite partition by locally closed sets stay locally closed under
-`⊓`, and the single part `univ` is closed.
+A stratification is a {forward_lean}`Finpartition (Set.univ : Set X)` whose parts are locally
+closed. Refinement, the single-stratum stratification and common refinement are inherited from the
+order on {name}`Finpartition`: the parts of a finite partition by locally closed sets stay locally
+closed under $`\sqcap`, and the single part {name}`Set.univ` is closed.
 
 ## Main declarations
 
-* `TauCeti.FiniteStratification X`: finite locally closed stratifications of `X`, with
-  `FiniteStratification.existsUnique_mem` (every point lies in exactly one stratum).
-* `FiniteStratification.ofErase`: the stratification given by a finite family of pairwise disjoint
-  locally closed sets covering `X`, with the empty set discarded.
-* The `PartialOrder`, `OrderTop` and `SemilatticeInf` instances: `S ≤ T` when every stratum of `S`
-  lies in a stratum of `T`, `⊤` has the single stratum `X` (when `X` is nonempty), and `S ⊓ T` is
-  the common refinement, whose strata are the nonempty intersections of a stratum of `S` with a
-  stratum of `T`.
-* `FiniteStratification.comap f hf S`: the pullback along a continuous map, whose strata are the
-  nonempty preimages of the strata of `S`. It is monotone and commutes with `⊤` and `⊓`.
+* {forward}`TauCeti.FiniteStratification` of $`X`: finite locally closed stratifications of $`X`,
+  with
+  {forward (full := TauCeti.FiniteStratification.existsUnique_mem)}`FiniteStratification.existsUnique_mem`
+  (every point lies in exactly one stratum).
+* {forward (full := TauCeti.FiniteStratification.ofErase)}`FiniteStratification.ofErase`: the
+  stratification given by a finite family of pairwise disjoint locally closed sets covering $`X`,
+  with the empty set discarded.
+* The {name}`PartialOrder`, {name}`OrderTop` and {name}`SemilatticeInf` instances: $`S \le T` when
+  every stratum of $`S` lies in a stratum of $`T`, $`\top` has the single stratum $`X` (when $`X` is
+  nonempty), and $`S \sqcap T` is the common refinement, whose strata are the nonempty intersections
+  of a stratum of $`S` with a stratum of $`T`.
+* {forward (full := TauCeti.FiniteStratification.comap)}`FiniteStratification.comap` applied to
+  $`f`, its continuity proof hf and $`S`: the pullback along a continuous map, whose strata are the
+  nonempty preimages of the strata of $`S`. It is monotone and commutes with $`\top` and $`\sqcap`.
 -/
 
 public section
@@ -96,7 +103,7 @@ lemma eq_of_mem_parts {s t : Set X} (hs : s ∈ S.parts) (ht : t ∈ S.parts) {x
 lemma existsUnique_mem (x : X) : ∃! s, s ∈ S.parts ∧ x ∈ s :=
   S.toFinpartition.existsUnique_mem_set (mem_univ x)
 
-/-- Refinement: `S ≤ T` when every stratum of `S` lies in some stratum of `T`. -/
+/-- Refinement: $`S \le T` when every stratum of $`S` lies in some stratum of $`T`. -/
 instance : PartialOrder (FiniteStratification X) :=
   PartialOrder.lift toFinpartition toFinpartition_injective
 
@@ -113,13 +120,14 @@ lemma toFinpartition_lt_toFinpartition : S.toFinpartition < T.toFinpartition ↔
 lemma le_def : S ≤ T ↔ ∀ s ∈ S.parts, ∃ t ∈ T.parts, s ⊆ t :=
   Iff.rfl
 
-/-- If `S` refines `T`, each stratum of `T` is the union of the strata of `S` inside it. -/
+/-- If {lean}`S` refines {lean}`T`, each stratum of {lean}`T` is the union of the strata of
+{lean}`S` inside it. -/
 lemma eq_sUnion_of_le (hST : S ≤ T) {t : Set X} (ht : t ∈ T.parts) :
     t = ⋃₀ {s ∈ (S.parts : Set (Set X)) | s ⊆ t} :=
   Finpartition.eq_sUnion_of_le (toFinpartition_le_toFinpartition.2 hST) ht
 
 open Classical in
-/-- The stratification with the single stratum `X` (no strata when `X` is empty). -/
+/-- The stratification with the single stratum {lean}`X` (no strata when {lean}`X` is empty). -/
 noncomputable instance : OrderTop (FiniteStratification X) where
   top :=
     { toFinpartition := ⊤
@@ -154,7 +162,7 @@ noncomputable instance : Inhabited (FiniteStratification X) :=
 
 open Classical in
 /-- The common refinement of two stratifications: its strata are the nonempty intersections of a
-stratum of `S` with a stratum of `T`. -/
+stratum of $`S` with a stratum of $`T`. -/
 noncomputable instance : Min (FiniteStratification X) where
   min S T :=
     { toFinpartition := S.toFinpartition ⊓ T.toFinpartition
@@ -187,7 +195,7 @@ noncomputable instance : SemilatticeInf (FiniteStratification X) where
 
 open Classical in
 /-- The stratification whose strata are the nonempty members of a finite family of pairwise
-disjoint locally closed sets covering `X`. -/
+disjoint locally closed sets covering {lean}`X`. -/
 noncomputable def ofErase (parts : Finset (Set X))
     (disjoint : (parts : Set (Set X)).PairwiseDisjoint id)
     (sUnion_parts : ⋃₀ (parts : Set (Set X)) = univ)

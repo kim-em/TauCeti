@@ -11,36 +11,41 @@ public import TauCeti.Topology.VectorBundle.Orientation.Basic
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius line bundle over the circle
 
-The Möbius line bundle `moebiusCore` is the real line bundle over the unit circle `Circle` glued
-from the trivial lines over the two charts `{z ≠ 1}` (index `false`) and `{z ≠ -1}` (index `true`).
-These charts meet in the open upper and lower half-circles, and the transition function is `1` on
-the upper half-circle and `-1` on the lower one (`TauCeti.moebiusSign`).
+The Möbius line bundle {forward (full := TauCeti.moebiusCore)}`moebiusCore` is the real line bundle
+over the unit circle {name}`Circle` glued from the trivial lines over the two charts $`\{z \ne 1\}`
+(index {name}`false`) and $`\{z \ne -1\}` (index {name}`true`). These charts meet in the open upper
+and lower half-circles, and the transition function is $`1` on the upper half-circle and $`-1` on
+the lower one ({forward}`TauCeti.moebiusSign`).
 
-Its transition functions are isometries of `ℝ`, so the norm of `ℝ` on its fibres is continuous on
-the total space (`TauCeti.continuous_norm_moebiusCore`): it is a line bundle with a continuous fibre
-norm, to which the Thom isomorphism of a line bundle applies. Each chart domain is connected, so an
-orientation reads as one orientation of `ℝ` in each chart; the two readings agree on the upper and
-disagree on the lower half-circle, so the Möbius line bundle is not orientable
-(`TauCeti.isEmpty_vectorBundleOrientation_moebiusCore`). Its Thom pair is computed in
-`TauCeti.Topology.VectorBundle.Thom.Moebius`.
+Its transition functions are isometries of $`\mathbb{R}`, so the norm of $`\mathbb{R}` on its fibres
+is continuous on the total space ({forward}`TauCeti.continuous_norm_moebiusCore`): it is a line
+bundle with a continuous fibre norm, to which the Thom isomorphism of a line bundle applies. Each
+chart domain is connected, so an orientation reads as one orientation of $`\mathbb{R}` in each
+chart; the two readings agree on the upper and disagree on the lower half-circle, so the Möbius line
+bundle is not orientable ({forward}`TauCeti.isEmpty_vectorBundleOrientation_moebiusCore`). Its Thom
+pair is computed in {module -checked}`TauCeti.Topology.VectorBundle.Thom.Moebius`.
 
 ## Main definitions
 
-* `TauCeti.moebiusCore`: the Möbius line bundle over the circle.
+* {forward}`TauCeti.moebiusCore`: the Möbius line bundle over the circle.
 
 ## Main results
 
-* `TauCeti.continuous_norm_moebiusCore`: the fibre norm is continuous on the total space, so the
-  Möbius line bundle is a `TauCeti.ContinuousFiberNorm` bundle.
-* `TauCeti.isEmpty_vectorBundleOrientation_moebiusCore`: the Möbius line bundle is not orientable.
+* {forward}`TauCeti.continuous_norm_moebiusCore`: the fibre norm is continuous on the total space,
+  so the Möbius line bundle is a {name}`TauCeti.ContinuousFiberNorm` bundle.
+* {forward}`TauCeti.isEmpty_vectorBundleOrientation_moebiusCore`: the Möbius line bundle is not
+  orientable.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §2 (the Möbius line bundle).
 -/
 
@@ -53,7 +58,7 @@ open scoped Topology Real
 
 namespace TauCeti
 
-/-- The transition function of the Möbius line bundle: `1` on the upper half-circle and `-1`
+/-- The transition function of the Möbius line bundle: $`1` on the upper half-circle and $`-1`
 elsewhere. Only its values on the two open half-circles, where the charts overlap, matter. -/
 def moebiusSign (z : Circle) : ℝ :=
   if 0 < (z : ℂ).im then 1 else -1
@@ -88,22 +93,24 @@ theorem continuousAt_moebiusSign {z : Circle} (hz : (z : ℂ).im ≠ 0) :
     ContinuousAt moebiusSign z :=
   continuousAt_ite_im_pos 1 (-1) hz
 
-/-- The chart domains of the Möbius line bundle: the circle minus `1` for `false`, minus `-1` for
-`true`. -/
+/-- The chart domains of the Möbius line bundle: the circle minus $`1` for {name}`false`, minus
+$`-1` for {name}`true`. -/
 def moebiusBaseSet (i : Bool) : Set Circle :=
   {z | (z : ℂ) ≠ if i then -1 else 1}
 
-/-- The chart `i` of the Möbius line bundle is the circle minus `-1` for `true` and minus `1` for
-`false`. -/
+/-- The chart {lean}`i` of the Möbius line bundle is the circle minus $`-1` for {name}`true` and
+minus $`1` for {name}`false`. -/
 @[simp]
 theorem mem_moebiusBaseSet {i : Bool} {z : Circle} :
     z ∈ moebiusBaseSet i ↔ (z : ℂ) ≠ if i then -1 else 1 :=
   Iff.rfl
 
-/-- An `arg` branch lifting `z` along `Circle.exp` (see `circleExp_moebiusAngle`), with values
-in `(-π, π]` for `true` and `(0, 2π]` for `false`. It is continuous off `-1` for `true` and
-off `1` for `false`. Smoothness on each chart is proved by `contMDiffAt_moebiusAngle` in
-`TauCeti.Geometry.Manifold.VectorBundle.Moebius.Basic`. -/
+/-- An $`\arg` branch lifting {lean}`z` along {name}`Circle.exp` (see
+{forward}`circleExp_moebiusAngle`), with values in $`(-\pi, \pi]` for {name}`true` and $`(0, 2\pi]`
+for {name}`false`. It is continuous off $`-1` for {name}`true` and off $`1` for {name}`false`.
+Smoothness on each chart is proved by
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Moebius.Basic")}`TauCeti.contMDiffAt_moebiusAngle`
+in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Moebius.Basic`. -/
 def moebiusAngle (i : Bool) (z : Circle) : ℝ :=
   if i then Complex.arg (z : ℂ) else Complex.arg (-(z : ℂ)) + π
 
@@ -147,9 +154,9 @@ theorem mem_moebiusBaseSet_of_im_ne_zero {z : Circle} (hz : (z : ℂ).im ≠ 0) 
   intro h
   cases i <;> simp_all
 
-/-- The Möbius line bundle over the circle, glued from the trivial lines over the circle minus `1`
-(chart `false`) and minus `-1` (chart `true`) by the transition `TauCeti.moebiusSign`: the
-identity on the upper half-circle and `-1` on the lower one. -/
+/-- The Möbius line bundle over the circle, glued from the trivial lines over the circle minus $`1`
+(chart {name}`false`) and minus $`-1` (chart {name}`true`) by the transition
+{name}`TauCeti.moebiusSign`: the identity on the upper half-circle and $`-1` on the lower one. -/
 def moebiusCore : VectorBundleCore ℝ Circle ℝ Bool where
   baseSet := moebiusBaseSet
   isOpen_baseSet i := isOpen_ne_fun continuous_subtypeVal continuous_const
@@ -173,7 +180,7 @@ def moebiusCore : VectorBundleCore ℝ Circle ℝ Bool where
   coordChange_comp i j k z _ v := by
     cases i <;> cases j <;> cases k <;> simp [← mul_assoc]
 
-/-- The chart domains of the Möbius line bundle are `TauCeti.moebiusBaseSet`. -/
+/-- The chart domains of the Möbius line bundle are {name}`TauCeti.moebiusBaseSet`. -/
 theorem moebiusCore_baseSet (i : Bool) : moebiusCore.baseSet i = moebiusBaseSet i :=
   (rfl)
 
@@ -182,29 +189,29 @@ theorem mem_moebiusBaseSet_indexAt (z : Circle) :
     z ∈ moebiusBaseSet (moebiusCore.indexAt z) :=
   (moebiusCore_baseSet _) ▸ moebiusCore.mem_baseSet_at z
 
-/-- The base set of the local trivialization `i` of the Möbius line bundle is
-`TauCeti.moebiusBaseSet i`. -/
+/-- The base set of the local trivialization {lean}`i` of the Möbius line bundle is
+{lean}`TauCeti.moebiusBaseSet i`. -/
 @[simp]
 theorem moebiusCore_localTriv_baseSet (i : Bool) :
     (moebiusCore.localTriv i).baseSet = moebiusBaseSet i :=
   (rfl)
 
 /-- The transition function of the Möbius line bundle between different charts is multiplication by
-`TauCeti.moebiusSign`. -/
+{name}`TauCeti.moebiusSign`. -/
 @[simp]
 theorem moebiusCore_coordChange (i j : Bool) (z : Circle) :
     moebiusCore.coordChange i j z =
       if i = j then ContinuousLinearMap.id ℝ ℝ else moebiusSign z • ContinuousLinearMap.id ℝ ℝ :=
   (rfl)
 
-/-- The fibres of the Möbius line bundle carry the norm of `ℝ`. -/
+/-- The fibres of the Möbius line bundle carry the norm of $`\mathbb{R}`. -/
 instance (z : Circle) : NormedAddCommGroup (moebiusCore.Fiber z) :=
   inferInstanceAs (NormedAddCommGroup ℝ)
 
 instance (z : Circle) : NormedSpace ℝ (moebiusCore.Fiber z) :=
   inferInstanceAs (NormedSpace ℝ ℝ)
 
-/-- The fibres of the Möbius line bundle carry the inner product of `ℝ`. -/
+/-- The fibres of the Möbius line bundle carry the inner product of $`\mathbb{R}`. -/
 instance (z : Circle) : InnerProductSpace ℝ (moebiusCore.Fiber z) :=
   inferInstanceAs (InnerProductSpace ℝ ℝ)
 
@@ -214,7 +221,7 @@ number. -/
 theorem norm_moebiusCore_fiber {z : Circle} (u : moebiusCore.Fiber z) : ‖u‖ = (|u| : ℝ) :=
   rfl
 
-/-- The transition functions of the Möbius line bundle preserve the norm of `ℝ`. -/
+/-- The transition functions of the Möbius line bundle preserve the norm of $`\mathbb{R}`. -/
 theorem norm_moebiusCore_coordChange (i j : Bool) (z : Circle) (v : ℝ) :
     ‖moebiusCore.coordChange i j z v‖ = ‖v‖ := by
   rw [moebiusCore_coordChange]
@@ -223,7 +230,7 @@ theorem norm_moebiusCore_coordChange (i j : Bool) (z : Circle) (v : ℝ) :
   · unfold moebiusSign
     split_ifs <;> simp
 
-/-- **The fibre norm of the Möbius line bundle is continuous on the total space**, because its
+/-- *The fibre norm of the Möbius line bundle is continuous on the total space*, because its
 transition functions are isometries. -/
 theorem continuous_norm_moebiusCore :
     Continuous fun v : TotalSpace ℝ moebiusCore.Fiber ↦ ‖v.snd‖ := by
@@ -253,7 +260,7 @@ theorem isPreconnected_moebiusBaseSet (i : Bool) : IsPreconnected (moebiusBaseSe
     ext z
     simp [Circle.ext_iff, Circle.coe_exp, Complex.exp_pi_mul_I]
 
-/-- **The Möbius line bundle is not orientable.** -/
+/-- *The Möbius line bundle is not orientable.* -/
 theorem isEmpty_vectorBundleOrientation_moebiusCore :
     IsEmpty (VectorBundleOrientation ℝ moebiusCore.Fiber (Fin 1)) := by
   have hι : Fintype.card (Fin 1) = finrank ℝ ℝ := by simp

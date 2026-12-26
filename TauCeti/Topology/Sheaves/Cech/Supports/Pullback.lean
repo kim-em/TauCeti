@@ -10,63 +10,72 @@ public import TauCeti.Topology.Sheaves.Cech.FiniteFibers
 public import TauCeti.Topology.Sheaves.Cech.Functoriality
 public import TauCeti.Topology.Sheaves.Cech.Supports
 import Mathlib.CategoryTheory.Filtered.Final
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of Čech cohomology with supports
 
-Let `f : X ⟶ Y` be a continuous map, `P` a presheaf on `Y`, `Q` a presheaf on `X`, and
-`α : P ⟶ f_* Q` a coefficient morphism. A section of `P` over `W` supported in a closed subset
-`S ⊆ Y` is sent by `α` to a section of `Q` over `f⁻¹(W)` supported in `f⁻¹(S)`, since
-`f⁻¹(W ∖ S) = f⁻¹(W) ∖ f⁻¹(S)`. This gives a coefficient morphism
-`Γ_S P ⟶ f_* Γ_{f⁻¹(S)} Q` (`TopCat.Hom.supportedSectionsPullback`), and so a pullback
+Let $`f : X \longrightarrow Y` be a continuous map, $`P` a presheaf on $`Y`, $`Q` a presheaf on
+$`X`, and $`\alpha : P \longrightarrow f_* Q` a coefficient morphism. A section of $`P` over $`W`
+supported in a closed subset $`S \subseteq Y` is sent by $`\alpha` to a section of $`Q` over
+$`f^{-1}(W)` supported in $`f^{-1}(S)`, since
+$`f^{-1}(W \setminus S) = f^{-1}(W) \setminus f^{-1}(S)`. This gives a coefficient morphism
+$`\Gamma_S P \longrightarrow f_* \Gamma_{f^{-1}(S)} Q`
+({forward}`TopCat.Hom.supportedSectionsPullback`), and so a pullback
 
-`Hⁿ_S(Y; P) ⟶ Hⁿ_{f⁻¹(S)}(X; Q)`
+$`H^n_S(Y; P) \longrightarrow H^n_{f^{-1}(S)}(X; Q)`
 
-on Čech cohomology with supports (`TopCat.Hom.supportedCechCohomologyPullback`), compatible with
-support enlargement and with forgetting the supports.
+on Čech cohomology with supports ({forward}`TopCat.Hom.supportedCechCohomologyPullback`), compatible
+with support enlargement and with forgetting the supports.
 
-When `f` is proper, the preimage of a compact subset is compact, and these maps for the compact
-subsets `K ⊆ Y` assemble into the pullback on Čech cohomology with compact supports
+When $`f` is proper, the preimage of a compact subset is compact, and these maps for the compact
+subsets $`K \subseteq Y` assemble into the pullback on Čech cohomology with compact supports
 
-`Hⁿ_c(Y; P) ⟶ Hⁿ_c(X; Q)`
+$`H^n_c(Y; P) \longrightarrow H^n_c(X; Q)`
 
-(`TopCat.Hom.compactSupportCechCohomologyPullback`, Pardon, Definition A.4.21).
+({forward}`TopCat.Hom.compactSupportCechCohomologyPullback`, Pardon, Definition A.4.21).
 
-**Pardon's Lemma A.4.8 with compact supports.** Let `X` be Hausdorff, `Q` a sheaf and `α` an
-isomorphism. If `f` is a closed map with finite fibres, the pullback with supports in any closed
-`S ⊆ Y` is an isomorphism
-(`TopCat.Hom.isIso_supportedCechCohomologyPullback_of_isClosedMap_of_finite_fibers`): it is the
-version without supports (`TopCat.Hom.isIso_cechCohomologyPullback_of_isClosedMap_of_finite_fibers`)
-for the sheaf `Γ_{f⁻¹(S)} Q`, as `Γ_S P ≅ f_* Γ_{f⁻¹(S)} Q`. If moreover `Y` is Hausdorff and `f`
-is a proper map with finite fibres, the pullback with compact supports is an isomorphism
-(`TopCat.Hom.isIso_compactSupportCechCohomologyPullback_of_finite_fibers`): the preimages `f⁻¹(K)`
-of the compact subsets of `Y` are cofinal among the compact subsets of `X`, as every compact
-`L ⊆ X` lies in `f⁻¹(f(L))`, so `Hⁿ_c(X; Q)` is also the colimit of the `Hⁿ_{f⁻¹(K)}(X; Q)`. This
-gives the isomorphism `Hⁿ_c(Y; f_* Q) ≅ Hⁿ_c(X; Q)` of Pardon's Lemma A.4.8, natural in `Q`
-(`TauCeti.Topology.compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers`).
+*Pardon's Lemma A.4.8 with compact supports.* Let $`X` be Hausdorff, $`Q` a sheaf and $`\alpha` an
+isomorphism. If $`f` is a closed map with finite fibres, the pullback with supports in any closed
+$`S \subseteq Y` is an isomorphism
+({forward}`TopCat.Hom.isIso_supportedCechCohomologyPullback_of_isClosedMap_of_finite_fibers`): it is
+the version without supports
+({name}`TopCat.Hom.isIso_cechCohomologyPullback_of_isClosedMap_of_finite_fibers`) for the sheaf
+$`\Gamma_{f^{-1}(S)} Q`, as $`\Gamma_S P \cong f_* \Gamma_{f^{-1}(S)} Q`. If moreover $`Y` is
+Hausdorff and $`f` is a proper map with finite fibres, the pullback with compact supports is an
+isomorphism ({forward}`TopCat.Hom.isIso_compactSupportCechCohomologyPullback_of_finite_fibers`): the
+preimages $`f^{-1}(K)` of the compact subsets of $`Y` are cofinal among the compact subsets of $`X`,
+as every compact $`L \subseteq X` lies in $`f^{-1}(f(L))`, so $`H^n_c(X; Q)` is also the colimit of
+the $`H^n_{f^{-1}(K)}(X; Q)`. This gives the isomorphism $`H^n_c(Y; f_* Q) \cong H^n_c(X; Q)` of
+Pardon's Lemma A.4.8, natural in $`Q`
+({forward}`TauCeti.Topology.compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers`).
 
 ## Main definitions
 
-* `TopCat.Hom.supportedSectionsPullback`: the coefficient morphism `Γ_S P ⟶ f_* Γ_{f⁻¹(S)} Q`.
-* `TopCat.Hom.supportedCechCohomologyPullback`: the pullback `Hⁿ_S(Y; P) ⟶ Hⁿ_{f⁻¹(S)}(X; Q)`.
-* `TopCat.Hom.compactSupportCechCohomologyPullback`: for a proper map, the pullback
-  `Hⁿ_c(Y; P) ⟶ Hⁿ_c(X; Q)`.
+* {forward}`TopCat.Hom.supportedSectionsPullback`: the coefficient morphism
+  $`\Gamma_S P \longrightarrow f_* \Gamma_{f^{-1}(S)} Q`.
+* {forward}`TopCat.Hom.supportedCechCohomologyPullback`: the pullback
+  $`H^n_S(Y; P) \longrightarrow H^n_{f^{-1}(S)}(X; Q)`.
+* {forward}`TopCat.Hom.compactSupportCechCohomologyPullback`: for a proper map, the pullback
+  $`H^n_c(Y; P) \longrightarrow H^n_c(X; Q)`.
 
 ## Main results
 
-* `TopCat.Hom.isIso_supportedCechCohomologyPullback_of_isClosedMap_of_finite_fibers`: pullback with
-  supports along a closed map with finite fibres from a Hausdorff space, for a sheaf `Q` and an
-  isomorphism `α : P ≅ f_* Q`, is an isomorphism.
-* `TopCat.Hom.isIso_compactSupportCechCohomologyPullback_of_finite_fibers`: pullback with compact
-  supports along a proper map with finite fibres between Hausdorff spaces, for a sheaf `Q` and an
-  isomorphism `α : P ≅ f_* Q`, is an isomorphism.
-* `TauCeti.Topology.compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers`:
-  `Hⁿ_c(Y; f_* Q) ≅ Hⁿ_c(X; Q)` for a proper map with finite fibres and a sheaf `Q`.
-* `TopCat.Hom.compactSupportCechCohomologyPullback_id`,
-  `TopCat.Hom.compactSupportCechCohomologyPullback_comp`: pullback with compact supports is
+* {forward}`TopCat.Hom.isIso_supportedCechCohomologyPullback_of_isClosedMap_of_finite_fibers`:
+  pullback with supports along a closed map with finite fibres from a Hausdorff space, for a sheaf
+  $`Q` and an isomorphism $`\alpha : P \cong f_* Q`, is an isomorphism.
+* {forward}`TopCat.Hom.isIso_compactSupportCechCohomologyPullback_of_finite_fibers`: pullback with
+  compact supports along a proper map with finite fibres between Hausdorff spaces, for a sheaf $`Q`
+  and an isomorphism $`\alpha : P \cong f_* Q`, is an isomorphism.
+* {forward}`TauCeti.Topology.compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers`:
+  $`H^n_c(Y; f_* Q) \cong H^n_c(X; Q)` for a proper map with finite fibres and a sheaf $`Q`.
+* {forward}`TopCat.Hom.compactSupportCechCohomologyPullback_id`,
+  {forward}`TopCat.Hom.compactSupportCechCohomologyPullback_comp`: pullback with compact supports is
   functorial in proper maps, as are pullback with supports
-  (`TopCat.Hom.supportedCechCohomologyPullback_id`,
-  `TopCat.Hom.supportedCechCohomologyPullback_comp`) and pullback of supported sections.
+  ({forward}`TopCat.Hom.supportedCechCohomologyPullback_id`,
+  {forward}`TopCat.Hom.supportedCechCohomologyPullback_comp`) and pullback of supported sections.
 
 ## References
 
@@ -93,8 +102,8 @@ variable (f : X ⟶ Y) (n : ℕ) {P : Y.Presheaf A} {Q : X.Presheaf A}
 
 /-! ### Supported sections -/
 
-/-- A section of `P` supported in `S` is sent by `α : P ⟶ f_* Q` to a section of `Q` supported in
-`f⁻¹(S)`. -/
+/-- A section of {lean}`P` supported in {lean}`S` is sent by $`\alpha : P \longrightarrow f_* Q` to
+a section of {lean}`Q` supported in $`f^{-1}(S)`. -/
 private theorem supportedSectionsι_app_app_comp_app_comp_map (S : Closeds Y) (W : Opens Y) :
     (((supportedSectionsι A S).app P).app (op W) ≫ α.app (op W)) ≫
       Q.map ((S.preimage f.hom.continuous).complInclusion ((Opens.map f).obj W)).op = 0 := by
@@ -111,7 +120,7 @@ private theorem supportedSectionsι_app_app_comp_app_comp_map (S : Closeds Y) (W
   simp only [hg, Category.assoc, ← reassoc_of% hα, supportedSectionsι_app_app_comp_map_assoc,
     zero_comp]
 
-/-- The component at `W` of `TopCat.Hom.supportedSectionsPullback`. -/
+/-- The component at {lean}`W` of {forward}`TopCat.Hom.supportedSectionsPullback`. -/
 private def supportedSectionsPullbackApp (S : Closeds Y) (W : Opens Y) :
     ((supportedSections A S).obj P).obj (op W) ⟶
       ((supportedSections A (S.preimage f.hom.continuous)).obj Q).obj (op ((Opens.map f).obj W)) :=
@@ -126,9 +135,11 @@ private theorem supportedSectionsPullbackApp_ι (S : Closeds Y) (W : Opens Y) :
       ((supportedSectionsι A S).app P).app (op W) ≫ α.app (op W) :=
   (isLimitSupportedSectionsObjObj _ Q ((Opens.map f).obj W)).fac _ WalkingParallelPair.zero
 
-/-- **Pullback of supported sections.** For a coefficient morphism `α : P ⟶ f_* Q` and a closed
-subset `S` of `Y`, the morphism `Γ_S P ⟶ f_* Γ_{f⁻¹(S)} Q` induced by `α`: a section of `P` over
-`W` supported in `S` goes to a section of `Q` over `f⁻¹(W)` supported in `f⁻¹(S)`. -/
+/-- *Pullback of supported sections.* For a coefficient morphism $`\alpha : P \longrightarrow f_* Q`
+and a closed subset {lean}`S` of {lean}`Y`, the morphism
+$`\Gamma_S P \longrightarrow f_* \Gamma_{f^{-1}(S)} Q` induced by {lean}`α`: a section of {lean}`P`
+over $`W` supported in {lean}`S` goes to a section of {lean}`Q` over $`f^{-1}(W)` supported in
+$`f^{-1}(S)`. -/
 def supportedSectionsPullback (S : Closeds Y) :
     (supportedSections A S).obj P ⟶
       (TopCat.Presheaf.pushforward A f).obj
@@ -148,7 +159,7 @@ def supportedSectionsPullback (S : Closeds Y) :
       supportedSectionsPullbackApp_ι_assoc, reassoc_of% h₂, h₃]
 
 /-- The pullback of supported sections is the pullback of sections, restricted to the sections
-supported in `S`. -/
+supported in {lean}`S`. -/
 @[reassoc (attr := simp)]
 theorem supportedSectionsPullback_app_comp_supportedSectionsι_app_app (S : Closeds Y)
     (W : (Opens Y)ᵒᵖ) :
@@ -203,9 +214,9 @@ theorem supportedSectionsPullback_naturality {P' : Y.Presheaf A} {Q' : X.Preshea
     supportedSectionsPullback_app_comp_supportedSectionsι_app_app, hS', reassoc_of% hS, hW,
     supportedSectionsPullback_app_comp_supportedSectionsι_app_app_assoc]
 
-/-- **Pullback of supported sections along an isomorphism of coefficients is an isomorphism**:
-for `α : P ≅ f_* Q`, the sections of `P` supported in `S` are the sections of `Q` supported in
-`f⁻¹(S)`. -/
+/-- *Pullback of supported sections along an isomorphism of coefficients is an isomorphism*: for
+$`\alpha : P \cong f_* Q`, the sections of {lean}`P` supported in {lean}`S` are the sections of
+{lean}`Q` supported in $`f^{-1}(S)`. -/
 instance isIso_supportedSectionsPullback [IsIso α] (S : Closeds Y) :
     IsIso (supportedSectionsPullback f α S) := by
   let e := asIso α
@@ -250,10 +261,11 @@ theorem supportedSectionsPullback_id (P : X.Presheaf A) (S : Closeds X) :
   rw [TopCat.Presheaf.Pushforward.id_inv_app, TopCat.Presheaf.Pushforward.id_inv_app]
   exact (Category.comp_id _).trans (Category.id_comp _).symm
 
-/-- **Pullback of supported sections along a composite.** For `f : X ⟶ Y`, `g : Y ⟶ Z` and
-coefficient morphisms `β : T ⟶ g_* P` and `α : P ⟶ f_* Q`, the pullback of the sections supported
-in `S` along `f ≫ g` is the pullback along `g` followed by the pullback along `f` of the sections
-supported in `g⁻¹(S)`. -/
+/-- *Pullback of supported sections along a composite.* For $`f : X \longrightarrow Y`,
+$`g : Y \longrightarrow Z` and coefficient morphisms $`\beta : T \longrightarrow g_* P` and
+$`\alpha : P \longrightarrow f_* Q`, the pullback of the sections supported in {lean}`S` along
+$`f \gg g` is the pullback along {lean}`g` followed by the pullback along {lean}`f` of the sections
+supported in $`g^{-1}(S)`. -/
 theorem supportedSectionsPullback_comp {Z : TopCat.{u}} (g : Y ⟶ Z) {T : Z.Presheaf A}
     (β : T ⟶ (TopCat.Presheaf.pushforward A g).obj P) (S : Closeds Z) :
     supportedSectionsPullback (f ≫ g)
@@ -284,9 +296,10 @@ section Cohomology
 variable [HasProducts.{u} A] [CategoryWithHomology A] [HasColimitsOfShape (PointOpenCover X) A]
   [HasColimitsOfShape (PointOpenCover Y) A]
 
-/-- **Pullback of Čech cohomology with supports.** For a coefficient morphism `α : P ⟶ f_* Q` and a
-closed subset `S` of `Y`, the map `Hⁿ_S(Y; P) ⟶ Hⁿ_{f⁻¹(S)}(X; Q)` induced by the pullback of
-supported sections. -/
+/-- *Pullback of Čech cohomology with supports.* For a coefficient morphism
+$`\alpha : P \longrightarrow f_* Q` and a closed subset {lean}`S` of {lean}`Y`, the map
+$`H^n_S(Y; P) \longrightarrow H^n_{f^{-1}(S)}(X; Q)` induced by the pullback of supported sections.
+-/
 def supportedCechCohomologyPullback (S : Closeds Y) :
     ((supportedCechCohomology Y A n).obj S).obj P ⟶
       ((supportedCechCohomology X A n).obj (S.preimage f.hom.continuous)).obj Q :=
@@ -294,8 +307,8 @@ def supportedCechCohomologyPullback (S : Closeds Y) :
     (Q := (supportedSections A (S.preimage f.hom.continuous)).obj Q) f n
       (supportedSectionsPullback f α S) :)
 
-/-- Pullback of Čech cohomology with supports in `S` is the pullback of Čech cohomology along the
-pullback of supported sections `Γ_S P ⟶ f_* Γ_{f⁻¹(S)} Q`. -/
+/-- Pullback of Čech cohomology with supports in {lean}`S` is the pullback of Čech cohomology along
+the pullback of supported sections $`\Gamma_S P \longrightarrow f_* \Gamma_{f^{-1}(S)} Q`. -/
 theorem supportedCechCohomologyPullback_def (S : Closeds Y) :
     supportedCechCohomologyPullback f n α S =
       cechCohomologyPullback (P := (supportedSections A S).obj P)
@@ -352,10 +365,11 @@ theorem supportedCechCohomologyPullback_id (P : X.Presheaf A) (S : Closeds X) :
   rw [supportedCechCohomologyPullback_def, supportedSectionsPullback_id]
   exact cechCohomologyPullback_id n _
 
-/-- **Pullback of Čech cohomology with supports along a composite.** For `f : X ⟶ Y`, `g : Y ⟶ Z`
-and coefficient morphisms `β : T ⟶ g_* P` and `α : P ⟶ f_* Q`, the pullback
-`Hⁿ_S(Z; T) ⟶ Hⁿ_{(f ≫ g)⁻¹(S)}(X; Q)` along `f ≫ g` is the pullback along `g` followed by the
-pullback along `f` with supports in `g⁻¹(S)`. -/
+/-- *Pullback of Čech cohomology with supports along a composite.* For $`f : X \longrightarrow Y`,
+$`g : Y \longrightarrow Z` and coefficient morphisms $`\beta : T \longrightarrow g_* P` and
+$`\alpha : P \longrightarrow f_* Q`, the pullback
+$`H^n_S(Z; T) \longrightarrow H^n_{(f \gg g)^{-1}(S)}(X; Q)` along $`f \gg g` is the pullback along
+{lean}`g` followed by the pullback along {lean}`f` with supports in $`g^{-1}(S)`. -/
 theorem supportedCechCohomologyPullback_comp {Z : TopCat.{u}}
     [HasColimitsOfShape (PointOpenCover Z) A] (g : Y ⟶ Z) {T : Z.Presheaf A}
     (β : T ⟶ (TopCat.Presheaf.pushforward A g).obj P) (S : Closeds Z) :
@@ -368,10 +382,11 @@ theorem supportedCechCohomologyPullback_comp {Z : TopCat.{u}}
     supportedCechCohomologyPullback_def, supportedSectionsPullback_comp]
   exact cechCohomologyPullback_comp f n _ g _
 
-/-- **Pullback with supports along a closed map with finite fibres is an isomorphism** (Pardon,
-Lemma A.4.8, with supports in a closed subset). Let `f : X ⟶ Y` be a closed map with finite fibres
-from a Hausdorff space, `Q` a sheaf on `X`, and `α : P ⟶ f_* Q` an isomorphism. Then for every
-closed `S ⊆ Y` the pullback `Hⁿ_S(Y; P) ⟶ Hⁿ_{f⁻¹(S)}(X; Q)` is an isomorphism. -/
+/-- *Pullback with supports along a closed map with finite fibres is an isomorphism* (Pardon, Lemma
+A.4.8, with supports in a closed subset). Let $`f : X \longrightarrow Y` be a closed map with finite
+fibres from a Hausdorff space, {lean}`Q` a sheaf on {lean}`X`, and
+$`\alpha : P \longrightarrow f_* Q` an isomorphism. Then for every closed $`S \subseteq Y` the
+pullback $`H^n_S(Y; P) \longrightarrow H^n_{f^{-1}(S)}(X; Q)` is an isomorphism. -/
 theorem isIso_supportedCechCohomologyPullback_of_isClosedMap_of_finite_fibers [IsIso α]
     (hQ : Q.IsSheaf) [T2Space X] (hf : IsClosedMap f) (hfin : ∀ y, (f ⁻¹' {y}).Finite)
     (S : Closeds Y) : IsIso (supportedCechCohomologyPullback f n α S) := by
@@ -384,10 +399,11 @@ theorem isIso_supportedCechCohomologyPullback_of_isClosedMap_of_finite_fibers [I
 variable [T2Space X] [T2Space Y] [HasColimitsOfShape (Compacts X) A]
   [HasColimitsOfShape (Compacts Y) A]
 
-/-- **Pullback of Čech cohomology with compact supports along a proper map** (Pardon,
-Definition A.4.21). For a proper map `f` and a coefficient morphism `α : P ⟶ f_* Q`, the map
-`Hⁿ_c(Y; P) ⟶ Hⁿ_c(X; Q)` induced by the pullbacks `Hⁿ_K(Y; P) ⟶ Hⁿ_{f⁻¹(K)}(X; Q)` for the compact
-subsets `K` of `Y`, whose preimages `f⁻¹(K)` are compact. -/
+/-- *Pullback of Čech cohomology with compact supports along a proper map* (Pardon, Definition
+A.4.21). For a proper map {lean}`f` and a coefficient morphism $`\alpha : P \longrightarrow f_* Q`,
+the map $`H^n_c(Y; P) \longrightarrow H^n_c(X; Q)` induced by the pullbacks
+$`H^n_K(Y; P) \longrightarrow H^n_{f^{-1}(K)}(X; Q)` for the compact subsets $`K` of {lean}`Y`,
+whose preimages $`f^{-1}(K)` are compact. -/
 def compactSupportCechCohomologyPullback (hf : IsProperMap f) :
     (compactSupportCechCohomology Y A n).obj P ⟶ (compactSupportCechCohomology X A n).obj Q :=
   compactSupportCechCohomologyDesc Y A n
@@ -399,8 +415,8 @@ def compactSupportCechCohomologyPullback (hf : IsProperMap f) :
       (congrArg (_ ≫ ·) (supportedCechCohomology_map_app_comp_compactSupportCechCohomologyι_app
         n (homOfLE (Compacts.properPreimage_mono hf (leOfHom h))) Q)))
 
-/-- On `Hⁿ_K(Y; P)`, the pullback with compact supports is the pullback with supports in `K`
-followed by the structure map of `Hⁿ_{f⁻¹(K)}(X; Q)`. -/
+/-- On $`H^n_K(Y; P)`, the pullback with compact supports is the pullback with supports in {lean}`K`
+followed by the structure map of $`H^n_{f^{-1}(K)}(X; Q)`. -/
 @[reassoc (attr := simp)]
 theorem compactSupportCechCohomologyι_app_comp_compactSupportCechCohomologyPullback
     (hf : IsProperMap f) (K : Compacts Y) :
@@ -429,8 +445,8 @@ theorem compactSupportCechCohomologyPullback_naturality (hf : IsProperMap f) {P'
       (compactSupportCechCohomologyι X A n (Compacts.properPreimage hf K)).naturality γ) |>.trans
     (Category.assoc _ _ _).symm
 
-/-- A morphism of presheaves on `Y` followed by pullback with compact supports along `f` is
-pullback with compact supports along `f` with the composite coefficient morphism. -/
+/-- A morphism of presheaves on {lean}`Y` followed by pullback with compact supports along {lean}`f`
+is pullback with compact supports along {lean}`f` with the composite coefficient morphism. -/
 @[reassoc (attr := simp)]
 theorem compactSupportCechCohomology_map_comp_compactSupportCechCohomologyPullback
     (hf : IsProperMap f) {P' : Y.Presheaf A} (β : P' ⟶ P) :
@@ -470,10 +486,11 @@ theorem compactSupportCechCohomologyPullback_id (P : X.Presheaf A) (hf : IsPrope
   -- the preimage of `K` under the identity is `K` by unfolding
   exact (Category.id_comp _).trans (Category.comp_id _).symm
 
-/-- **Pullback of Čech cohomology with compact supports along a composite.** For proper maps
-`f : X ⟶ Y` and `g : Y ⟶ Z` and coefficient morphisms `β : T ⟶ g_* P` and `α : P ⟶ f_* Q`, the
-pullback `Hⁿ_c(Z; T) ⟶ Hⁿ_c(X; Q)` along `f ≫ g` is the pullback along `g` followed by the
-pullback along `f`. -/
+/-- *Pullback of Čech cohomology with compact supports along a composite.* For proper maps
+$`f : X \longrightarrow Y` and $`g : Y \longrightarrow Z` and coefficient morphisms
+$`\beta : T \longrightarrow g_* P` and $`\alpha : P \longrightarrow f_* Q`, the pullback
+$`H^n_c(Z; T) \longrightarrow H^n_c(X; Q)` along $`f \gg g` is the pullback along {lean}`g` followed
+by the pullback along {lean}`f`. -/
 theorem compactSupportCechCohomologyPullback_comp {Z : TopCat.{u}}
     [HasColimitsOfShape (PointOpenCover Z) A] [T2Space Z] [HasColimitsOfShape (Compacts Z) A]
     (g : Y ⟶ Z) {T : Z.Presheaf A} (β : T ⟶ (TopCat.Presheaf.pushforward A g).obj P)
@@ -493,7 +510,7 @@ theorem compactSupportCechCohomologyPullback_comp {Z : TopCat.{u}}
       (Compacts.properPreimage hg K)).symm) |>.trans (Category.assoc _ _ _).symm
 
 /-- Pullback of Čech cohomology with compact supports along equal maps: transporting the
-coefficient morphism along `f = f'` does not change the pullback. -/
+coefficient morphism along $`f = f'` does not change the pullback. -/
 theorem compactSupportCechCohomologyPullback_congr {f' : X ⟶ Y} (h : f = f')
     (hf : IsProperMap f) :
     compactSupportCechCohomologyPullback f n α hf =
@@ -504,11 +521,13 @@ theorem compactSupportCechCohomologyPullback_congr {f' : X ⟶ Y} (h : f = f')
   ext U
   simp [TopCat.Presheaf.pushforwardEq_hom_app]
 
-/-- **Pullback with compact supports along a proper map with finite fibres is an isomorphism**
-(Pardon, Lemma A.4.8, with compact supports). Let `f : X ⟶ Y` be a proper map with finite fibres
-between Hausdorff spaces, `Q` a sheaf on `X`, and `α : P ⟶ f_* Q` an isomorphism. Then the pullback
-`Hⁿ_c(Y; P) ⟶ Hⁿ_c(X; Q)` is an isomorphism: it is an isomorphism with supports in each compact
-`K ⊆ Y`, and the preimages `f⁻¹(K)` are cofinal among the compact subsets of `X`. -/
+/-- *Pullback with compact supports along a proper map with finite fibres is an isomorphism*
+(Pardon, Lemma A.4.8, with compact supports). Let $`f : X \longrightarrow Y` be a proper map with
+finite fibres between Hausdorff spaces, {lean}`Q` a sheaf on {lean}`X`, and
+$`\alpha : P \longrightarrow f_* Q` an isomorphism. Then the pullback
+$`H^n_c(Y; P) \longrightarrow H^n_c(X; Q)` is an isomorphism: it is an isomorphism with supports in
+each compact $`K \subseteq Y`, and the preimages $`f^{-1}(K)` are cofinal among the compact subsets
+of {lean}`X`. -/
 theorem isIso_compactSupportCechCohomologyPullback_of_finite_fibers [IsIso α] (hQ : Q.IsSheaf)
     (hf : IsProperMap f) (hfin : ∀ y, (f ⁻¹' {y}).Finite) :
     IsIso (compactSupportCechCohomologyPullback f n α hf) := by
@@ -552,10 +571,10 @@ variable [HasProducts.{u} A] [CategoryWithHomology A] [HasColimitsOfShape (Point
   (hf : IsProperMap f) (hfin : ∀ y, (f ⁻¹' {y}).Finite) (n : ℕ) (Q : X.Sheaf A)
 
 include hfin in
-/-- **Čech cohomology with compact supports of a direct image along a proper map with finite
-fibres** (Pardon, Lemma A.4.8). For a proper map `f` with finite fibres between Hausdorff spaces
-and a sheaf `Q` on `X`, the Čech cohomology with compact supports of `f_* Q` on `Y` is that of `Q`
-on `X`, by pullback along `f`. -/
+/-- *Čech cohomology with compact supports of a direct image along a proper map with finite fibres*
+(Pardon, Lemma A.4.8). For a proper map {lean}`f` with finite fibres between Hausdorff spaces and a
+sheaf {lean}`Q` on {lean}`X`, the Čech cohomology with compact supports of $`f_* Q` on {lean}`Y` is
+that of {lean}`Q` on {lean}`X`, by pullback along {lean}`f`. -/
 def compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers :
     (compactSupportCechCohomology Y A n).obj ((TopCat.Presheaf.pushforward A f).obj Q.obj) ≅
       (compactSupportCechCohomology X A n).obj Q.obj :=
@@ -563,14 +582,14 @@ def compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers :
     (𝟙 ((TopCat.Presheaf.pushforward A f).obj Q.obj)) Q.property hf hfin
   asIso (TopCat.Hom.compactSupportCechCohomologyPullback f n (𝟙 _) hf)
 
-/-- The isomorphism `Hⁿ_c(Y; f_* Q) ≅ Hⁿ_c(X; Q)` is pullback along `f`. -/
+/-- The isomorphism $`H^n_c(Y; f_* Q) \cong H^n_c(X; Q)` is pullback along {lean}`f`. -/
 @[simp]
 theorem compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers_hom :
     (compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers hf hfin n Q).hom =
       TopCat.Hom.compactSupportCechCohomologyPullback f n (𝟙 _) hf :=
   (rfl)
 
-/-- The isomorphism `Hⁿ_c(Y; f_* Q) ≅ Hⁿ_c(X; Q)` is natural in the sheaf `Q`. -/
+/-- The isomorphism $`H^n_c(Y; f_* Q) \cong H^n_c(X; Q)` is natural in the sheaf {lean}`Q`. -/
 @[reassoc]
 theorem compactSupportCechCohomologyPushforwardIsoOfIsProperMapOfFiniteFibers_naturality
     {Q' : X.Sheaf A} (γ : Q ⟶ Q') :

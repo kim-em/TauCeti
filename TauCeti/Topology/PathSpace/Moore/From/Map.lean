@@ -6,27 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.PathSpace.Moore.From
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of Moore paths from a basepoint
 
-A continuous map `f : X → Y` with `f b = b'` sends a Moore path starting at `b` to a Moore path
-starting at `b'` of the same length, continuously in the path (`TauCeti.MoorePathFrom.map`),
-functorially in `f` (`TauCeti.MoorePathFrom.map_id`, `TauCeti.MoorePathFrom.map_comp`). This map
-of based path spaces `P_b X → P_{b'} Y` intertwines the left actions of the Moore loops,
-concatenation in front, through the induced map of Moore loop spaces `Ω_b X → Ω_{b'} Y`
-(`TauCeti.MoorePathFrom.map_smul`). So pushing chains forward along it is semilinear over the
-induced map of the chain algebras of the Moore loops, which is how a map of spaces acts on the
+A continuous map $`f : X \to Y` with $`f(b) = b'` sends a Moore path starting at $`b` to a Moore
+path starting at $`b'` of the same length, continuously in the path
+({forward}`TauCeti.MoorePathFrom.map`), functorially in $`f`
+({forward}`TauCeti.MoorePathFrom.map_id`, {forward}`TauCeti.MoorePathFrom.map_comp`). This map of
+based path spaces $`P_b X \to P_{b'} Y` intertwines the left actions of the Moore loops,
+concatenation in front, through the induced map of Moore loop spaces $`\Omega_b X \to \Omega_{b'} Y`
+({forward}`TauCeti.MoorePathFrom.map_smul`). So pushing chains forward along it is semilinear over
+the induced map of the chain algebras of the Moore loops, which is how a map of spaces acts on the
 chains of their based path spaces as modules over the chains of their loop spaces.
 
 ## Main definitions
 
-* `TauCeti.MoorePathFrom.map`: the image `P_b X → P_{b'} Y` of the Moore paths from `b`.
+* {forward}`TauCeti.MoorePathFrom.map`: the image $`P_b X \to P_{b'} Y` of the Moore paths from
+  $`b`.
 
 ## Main results
 
-* `TauCeti.MoorePathFrom.map_id`, `TauCeti.MoorePathFrom.map_comp`: functoriality.
-* `TauCeti.MoorePathFrom.map_smul`: the image of a path commutes with the loops acting in front.
+* {forward}`TauCeti.MoorePathFrom.map_id`, {forward}`TauCeti.MoorePathFrom.map_comp`: functoriality.
+* {forward}`TauCeti.MoorePathFrom.map_smul`: the image of a path commutes with the loops acting in
+  front.
 -/
 
 public section
@@ -35,8 +41,8 @@ namespace TauCeti.MoorePathFrom
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {b : X} {b' : Y}
 
-/-- The image of a Moore path starting at `b` under a continuous map `f` with `f b = b'`: a Moore
-path starting at `b'`, of the same length. -/
+/-- The image of a Moore path starting at {lean}`b` under a continuous map {lean}`f` with
+{lean}`f b = b'`: a Moore path starting at {lean}`b'`, of the same length. -/
 def map (f : C(X, Y)) (hb : f b = b') : C(MoorePathFrom X b, MoorePathFrom Y b') where
   toFun γ := ⟨γ.toMoorePath.map f,
     (MoorePath.source_map f _).trans ((congrArg f γ.source).trans hb)⟩

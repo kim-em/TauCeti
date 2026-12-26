@@ -22,59 +22,65 @@ import TauCeti.CategoryTheory.Limits.Shapes.BinaryProducts
 import TauCeti.CategoryTheory.Sites.IsSheafFor
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.AddCommGrp
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech complexes of flasque sheaves, and degree zero Čech cohomology
 
-Let `F` be a flasque sheaf of abelian groups on a topological space `X`. This file proves that
-for every finite open cover `U` of `X` the augmented Čech complex
-`0 ⟶ F(X) ⟶ Č⁰(U, F) ⟶ Č¹(U, F) ⟶ ⋯` is exact: flasque sheaves have no higher Čech cohomology
-for finite covers. This is the Čech counterpart of the acyclicity of flasque sheaves for
-derived-functor cohomology (`TauCeti.Topology.subsingleton_H'_succ_of_isFlasque`). The finite-cover
-results supply the injective Čech acyclicity used in Cartan's criterion
-(`TauCeti.Topology.subsingleton_H'_succ_of_isCechAcyclicOn`) and, on compact spaces, the vanishing
-of cover-colimit Čech cohomology of flasque sheaves of modules
-(`TauCeti.Topology.isZero_cechCohomology_succ_of_isFlasque`).
+Let $`F` be a flasque sheaf of abelian groups on a topological space $`X`. This file proves that for
+every finite open cover $`U` of $`X` the augmented Čech complex
+$`0 \longrightarrow F(X) \longrightarrow \check{C}^0(U, F) \longrightarrow \check{C}^1(U, F) \longrightarrow \cdots`
+is exact: flasque sheaves have no higher Čech cohomology for finite covers. This is the Čech
+counterpart of the acyclicity of flasque sheaves for derived-functor cohomology
+({name (scope := "TauCeti.Topology.Sheaves.Flasque.Basic")}`TauCeti.Topology.subsingleton_H'_succ_of_isFlasque`).
+The finite-cover results supply the injective Čech acyclicity used in Cartan's criterion
+({name (scope := "TauCeti.Topology.Sheaves.Cartan")}`TauCeti.Topology.subsingleton_H'_succ_of_isCechAcyclicOn`)
+and, on compact spaces, the vanishing of cover-colimit Čech cohomology of flasque sheaves of modules
+({name (scope := "TauCeti.Topology.Sheaves.Cech.Flasque")}`TauCeti.Topology.isZero_cechCohomology_succ_of_isFlasque`).
 
 The proof is by induction on the number of members of the cover, applied more generally to the
-restricted presheaves `V ↦ F(Y ∩ V)` for opens `Y` contained in the union of the members. For a
-cover by two opens `V 0`, `V 1`, exactness reduces to the Mayer–Vietoris sequence
-`0 ⟶ F(Y) ⟶ F(Y ∩ V 0) ⊕ F(Y ∩ V 1) ⟶ F(Y ∩ V 0 ∩ V 1) ⟶ 0`, which is exact on the left by the
-sheaf condition and on the right because `F` is flasque. A cover by the opens `U a` and `U i`,
-`i ∈ s`, refines the two-member cover by `U a` and `⋃_{i ∈ s} U i`, so it is acyclic once its
-restrictions to these two opens and to their intersection are
-(`TauCeti.CategoryTheory.quasiIso_cechAugmentation_iff_of_fin_two`). The restrictions to `U a`
-and to `U a ∩ ⋃_{i ∈ s} U i` have a member containing everything; the restriction to
-`⋃_{i ∈ s} U i` is compared with the smaller cover by the `U i`, `i ∈ s`, which is acyclic by
-induction (`TauCeti.CategoryTheory.quasiIso_cechAugmentation_iff_of_quasiIso_prod`).
+restricted presheaves $`V \mapsto F(Y \cap V)` for opens $`Y` contained in the union of the members.
+For a cover by two opens $`V(0)`, $`V(1)`, exactness reduces to the Mayer–Vietoris sequence
+$`0 \longrightarrow F(Y) \longrightarrow F(Y \cap V 0) \oplus F(Y \cap V 1) \longrightarrow F(Y \cap V 0 \cap V 1) \longrightarrow 0`,
+which is exact on the left by the sheaf condition and on the right because $`F` is flasque. A cover
+by the opens $`U(a)` and $`U(i)`, $`i \in s`, refines the two-member cover by $`U(a)` and
+$`\bigcup_{i \in s} U(i)`, so it is acyclic once its restrictions to these two opens and to their
+intersection are ({name}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_iff_of_fin_two`). The
+restrictions to $`U(a)` and to $`U(a) \cap \bigcup_{i \in s} U(i)` have a member containing
+everything; the restriction to $`\bigcup_{i \in s} U(i)` is compared with the smaller cover by the
+$`U(i)`, $`i \in s`, which is acyclic by induction
+({name}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_iff_of_quasiIso_prod`).
 
-For an arbitrary sheaf, with values in any category with the required products and homology, and
-any open cover of `X`, the sheaf condition alone identifies the degree `0` Čech cohomology with the
-global sections; for a sheaf of abelian groups, hence with the degree `0` sheaf cohomology
-`H⁰(X, F)`.
+For an arbitrary sheaf, with values in any category with the required products and homology, and any
+open cover of $`X`, the sheaf condition alone identifies the degree $`0` Čech cohomology with the
+global sections; for a sheaf of abelian groups, hence with the degree $`0` sheaf cohomology
+$`H^0(X, F)`.
 
 ## Main results
 
-* `TopCat.Sheaf.isSheafFor_ofArrows_prod`: for any sheaf `F`, a family of opens `V i` and an
-  open `Y` contained in their union, the presheaf `V ↦ F(Y ∩ V)` satisfies the sheaf condition
-  for the family `V i`.
-* `TopCat.Sheaf.quasiIso_cechAugmentation_prod_of_isFlasque`: for a flasque sheaf `F`, a
-  finite family of opens `U i` and an open `Y` contained in their union, the augmented Čech
-  complex of `V ↦ F(Y ∩ V)` for `U` is exact.
-* `TopCat.Sheaf.quasiIso_cechAugmentation_of_isFlasque`: a flasque sheaf has an exact
+* {forward}`TopCat.Sheaf.isSheafFor_ofArrows_prod`: for any sheaf $`F`, a family of opens $`V(i)`
+  and an open $`Y` contained in their union, the presheaf $`V \mapsto F(Y \cap V)` satisfies the
+  sheaf condition for the family $`V(i)`.
+* {forward}`TopCat.Sheaf.quasiIso_cechAugmentation_prod_of_isFlasque`: for a flasque sheaf $`F`, a
+  finite family of opens $`U(i)` and an open $`Y` contained in their union, the augmented Čech
+  complex of $`V \mapsto F(Y \cap V)` for $`U` is exact.
+* {forward}`TopCat.Sheaf.quasiIso_cechAugmentation_of_isFlasque`: a flasque sheaf has an exact
   augmented Čech complex for every finite open cover.
-* `TauCeti.Topology.quasiIsoAt_cechAugmentation_zero_of_iSup_eq_top`: for any sheaf and any
-  open cover of `X`, the augmentation of the Čech complex is a quasi-isomorphism in degree `0`.
-* `TauCeti.Topology.homologyZeroCechIso`: the degree `0` Čech cohomology of a sheaf for an open
-  cover of `X` is isomorphic to its degree `0` sheaf cohomology, naturally in the sheaf
-  (`TauCeti.Topology.homologyMap_comp_homologyZeroCechIso_hom`) and induced by the augmentation
-  (`TauCeti.Topology.homologyMap_cechAugmentation_comp_homologyZeroCechIso_hom`); this is
-  `TauCeti.CategoryTheory.homologyZeroCechIso` for the cover, which covers the terminal open
-  (`Opens.coversTop_iff`).
+* {forward}`TauCeti.Topology.quasiIsoAt_cechAugmentation_zero_of_iSup_eq_top`: for any sheaf and any
+  open cover of $`X`, the augmentation of the Čech complex is a quasi-isomorphism in degree $`0`.
+* {forward}`TauCeti.Topology.homologyZeroCechIso`: the degree $`0` Čech cohomology of a sheaf for an
+  open cover of $`X` is isomorphic to its degree $`0` sheaf cohomology, naturally in the sheaf
+  ({forward}`TauCeti.Topology.homologyMap_comp_homologyZeroCechIso_hom`) and induced by the
+  augmentation
+  ({forward}`TauCeti.Topology.homologyMap_cechAugmentation_comp_homologyZeroCechIso_hom`); this is
+  {name}`TauCeti.CategoryTheory.homologyZeroCechIso` for the cover, which covers the terminal open
+  ({name}`Opens.coversTop_iff`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition III.4.3.
+* R. Hartshorne, _Algebraic Geometry_, Proposition III.4.3.
 * The Stacks Project, Lemma 20.11.4 (tag 01EW).
 -/
 
@@ -90,10 +96,11 @@ namespace TopCat.Sheaf
 
 variable {X : TopCat.{u}} (F : X.Sheaf AddCommGrpCat.{u})
 
-/-- **Gluing over an open contained in a union.** For a sheaf `F`, a family of opens `V i` and an
-open `Y` contained in their union, the underlying presheaf of sets of `V ↦ F(Y ∩ V)` satisfies the
-sheaf condition for the family `V i ≤ ⊤`: sections over the opens `Y ∩ V i` that agree on the
-pairwise intersections glue uniquely to a section over `Y`. -/
+/-- *Gluing over an open contained in a union.* For a sheaf {lean}`F`, a family of opens $`V(i)` and
+an open {lean}`Y` contained in their union, the underlying presheaf of sets of
+$`V \mapsto F(Y \cap V)` satisfies the sheaf condition for the family $`V i \le \top`: sections over
+the opens $`Y \cap V i` that agree on the pairwise intersections glue uniquely to a section over
+{lean}`Y`. -/
 theorem isSheafFor_ofArrows_prod (Y : Opens X) {ι : Type*} (V : ι → Opens X)
     (hY : Y ≤ ⨆ i, V i) :
     (Presieve.ofArrows V fun _ ↦ homOfLE le_top).IsSheafFor
@@ -119,10 +126,11 @@ theorem isSheafFor_ofArrows_prod (Y : Opens X) {ι : Type*} (V : ι → Opens X)
 
 variable [F.presheaf.IsFlasque]
 
-/-- **Two-member covers.** For a flasque sheaf `F`, opens `V 0`, `V 1` and an open `Y` contained
-in their union, the augmented Čech complex of `V ↦ F(Y ∩ V)` for the family `V 0`, `V 1` is
-exact: sections over `Y ∩ V 0` and `Y ∩ V 1` agreeing on `Y ∩ V 0 ∩ V 1` glue uniquely, and
-every section over `Y ∩ V 0 ∩ V 1` extends to `Y ∩ V 0` because `F` is flasque. -/
+/-- *Two-member covers.* For a flasque sheaf {lean}`F`, opens {lean}`V 0`, {lean}`V 1` and an open
+{lean}`Y` contained in their union, the augmented Čech complex of $`V \mapsto F(Y \cap V)` for the
+family {lean}`V 0`, {lean}`V 1` is exact: sections over $`Y \cap V 0` and $`Y \cap V 1` agreeing on
+$`Y \cap V 0 \cap V 1` glue uniquely, and every section over $`Y \cap V 0 \cap V 1` extends to
+$`Y \cap V 0` because {lean}`F` is flasque. -/
 private lemma quasiIso_cechAugmentation_fin_two (Y : Opens X) (V : Fin 2 → Opens X)
     (hY : Y ≤ V 0 ⊔ V 1) :
     QuasiIso (cechAugmentation V isTerminalTop ((prod.functor.obj Y).op ⋙ F.presheaf)) := by
@@ -134,9 +142,9 @@ private lemma quasiIso_cechAugmentation_fin_two (Y : Opens X) (V : Fin 2 → Ope
     (F := F.presheaf) ((prod.functor.obj Y).map (homOfLE inf_le_left : V 0 ⊓ V 1 ⟶ V 0)).op) z
   exact ⟨(y, 0), by simpa using hy⟩
 
-/-- For a flasque sheaf `F`, a nonempty finite set `s` of indices of opens `U i` and an open `Y`
-contained in the union of the `U i` with `i ∈ s`, the augmented Čech complex of `V ↦ F(Y ∩ V)` for
-the subfamily indexed by `s` is exact. -/
+/-- For a flasque sheaf {lean}`F`, a nonempty finite set {lean}`s` of indices of opens $`U(i)` and
+an open {lean}`Y` contained in the union of the $`U(i)` with $`i \in s`, the augmented Čech complex
+of $`V \mapsto F(Y \cap V)` for the subfamily indexed by {lean}`s` is exact. -/
 private lemma quasiIso_cechAugmentation_prod_finset {ι : Type u} (U : ι → Opens X)
     {s : Finset ι} (hs : s.Nonempty) (Y : Opens X) (hY : Y ≤ s.sup U) :
     QuasiIso (cechAugmentation (fun i : s ↦ U i) isTerminalTop
@@ -174,10 +182,11 @@ private lemma quasiIso_cechAugmentation_prod_finset {ι : Type u} (U : ι → Op
         (i₀ := ⟨b 0, Finset.mem_cons_of_mem (b 0).property⟩) (Pi.π _ 0)
     · exact (quasiIso_cechAugmentation_iff_of_iso _ _ _ e).2 (ih _ (leOfHom prod.snd))
 
-/-- **Flasque sheaves are acyclic for finite covers, restricted to an open.** Let `F` be a flasque
-sheaf of abelian groups on `X`, let `U i` be a finite family of opens, and let `Y` be an open
-contained in their union. Then the augmented Čech complex of the presheaf `V ↦ F(Y ∩ V)` for the
-family `U` is exact; that is, the cover of `Y` by the opens `Y ∩ U i` is acyclic for `F`. -/
+/-- *Flasque sheaves are acyclic for finite covers, restricted to an open.* Let {lean}`F` be a
+flasque sheaf of abelian groups on {lean}`X`, let $`U(i)` be a finite family of opens, and let
+{lean}`Y` be an open contained in their union. Then the augmented Čech complex of the presheaf
+$`V \mapsto F(Y \cap V)` for the family {lean}`U` is exact; that is, the cover of {lean}`Y` by the
+opens $`Y \cap U i` is acyclic for {lean}`F`. -/
 theorem quasiIso_cechAugmentation_prod_of_isFlasque {ι : Type u} [Finite ι] (U : ι → Opens X)
     (Y : Opens X) (hY : Y ≤ ⨆ i, U i) :
     QuasiIso (cechAugmentation U isTerminalTop ((prod.functor.obj Y).op ⋙ F.presheaf)) := by
@@ -199,10 +208,11 @@ theorem quasiIso_cechAugmentation_prod_of_isFlasque {ι : Type u} [Finite ι] (U
       (quasiIso_cechAugmentation_prod_finset F U Finset.univ_nonempty Y
         (by rwa [Finset.sup_univ_eq_iSup]))
 
-/-- **Flasque sheaves are acyclic for finite covers.** For a flasque sheaf `F` of abelian groups
-on `X` and a finite family of opens `U i` covering `X`, the augmented Čech complex
-`0 ⟶ F(X) ⟶ Č⁰(U, F) ⟶ Č¹(U, F) ⟶ ⋯` is exact: `F` has no Čech cohomology for `U` in positive
-degrees, and its degree `0` Čech cohomology is `F(X)`. -/
+/-- *Flasque sheaves are acyclic for finite covers.* For a flasque sheaf {lean}`F` of abelian groups
+on {lean}`X` and a finite family of opens $`U(i)` covering {lean}`X`, the augmented Čech complex
+$`0 \longrightarrow F(X) \longrightarrow \check{C}^0(U, F) \longrightarrow \check{C}^1(U, F) \longrightarrow \cdots`
+is exact: {lean}`F` has no Čech cohomology for {lean}`U` in positive degrees, and its degree $`0`
+Čech cohomology is $`F(X)`. -/
 theorem quasiIso_cechAugmentation_of_isFlasque {ι : Type u} [Finite ι] (U : ι → Opens X)
     (hU : ⨆ i, U i = ⊤) : QuasiIso (cechAugmentation U isTerminalTop F.presheaf) :=
   (quasiIso_cechAugmentation_iff_of_iso _ _ _
@@ -217,17 +227,17 @@ variable {X : TopCat.{u}} {ι : Type w} (U : ι → Opens X) (hU : ⨆ i, U i = 
 
 include hU
 
-/-- A sheaf on `X` satisfies the sheaf condition for a family of opens covering `X`, in the form
-used by the augmentation of the Čech complex. -/
+/-- A sheaf on {lean}`X` satisfies the sheaf condition for a family of opens covering {lean}`X`, in
+the form used by the augmentation of the Čech complex. -/
 theorem isSheafFor_ofArrows_of_iSup_eq_top {A : Type*} [Category* A]
     (F : Sheaf (Opens.grothendieckTopology X) A) (E : Aᵒᵖ) :
     (Presieve.ofArrows U fun i ↦ isTerminalTop.from (U i)).IsSheafFor
       (F.obj ⋙ coyoneda.obj E) :=
   isSheafFor_ofArrows_of_coversTop U isTerminalTop ((Opens.coversTop_iff X U).2 hU) F E
 
-/-- For a sheaf on `X` and a family of opens covering `X`, the augmentation of the Čech complex
-is a quasi-isomorphism in degree `0`: the degree `0` Čech cohomology is the object of global
-sections. -/
+/-- For a sheaf on {lean}`X` and a family of opens covering {lean}`X`, the augmentation of the Čech
+complex is a quasi-isomorphism in degree $`0`: the degree $`0` Čech cohomology is the object of
+global sections. -/
 theorem quasiIsoAt_cechAugmentation_zero_of_iSup_eq_top {A : Type*} [Category* A] [Preadditive A]
     [HasProducts.{w} A] [HasZeroObject A] [CategoryWithHomology A]
     (F : Sheaf (Opens.grothendieckTopology X) A) :
@@ -236,9 +246,10 @@ theorem quasiIsoAt_cechAugmentation_zero_of_iSup_eq_top {A : Type*} [Category* A
 
 variable [HasProducts.{w} AddCommGrpCat.{u}]
 
-/-- The degree `0` Čech cohomology of a sheaf for a cover of `X` is the group of global sections,
-which is also the degree `0` sheaf cohomology: the identification
-`TauCeti.CategoryTheory.homologyZeroCechIso` for the family `U` covering the terminal open. -/
+/-- The degree $`0` Čech cohomology of a sheaf for a cover of {lean}`X` is the group of global
+sections, which is also the degree $`0` sheaf cohomology: the identification
+{name}`TauCeti.CategoryTheory.homologyZeroCechIso` for the family {lean}`U` covering the terminal
+open. -/
 def homologyZeroCechIso (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
     ((cechComplexFunctor U).obj F.obj).homology 0 ≅
       AddCommGrpCat.of (_root_.CategoryTheory.Sheaf.H.{u} F 0) :=
@@ -250,9 +261,9 @@ theorem homologyZeroCechIso_def (F : Sheaf (Opens.grothendieckTopology X) AddCom
       CategoryTheory.homologyZeroCechIso U isTerminalTop ((Opens.coversTop_iff X U).2 hU) F :=
   (rfl)
 
-/-- The identification of degree `0` Čech cohomology with degree `0` sheaf cohomology is induced
-by the augmentation `F(X) ⟶ Č(U, F)`: composed with it, it is the identification of the global
-sections `F(X)` with `H⁰(F)`. -/
+/-- The identification of degree $`0` Čech cohomology with degree $`0` sheaf cohomology is induced
+by the augmentation $`F(X) \longrightarrow \check{C}(U, F)`: composed with it, it is the
+identification of the global sections $`F(X)` with $`H^0(F)`. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_cechAugmentation_comp_homologyZeroCechIso_hom
     (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
@@ -262,7 +273,7 @@ theorem homologyMap_cechAugmentation_comp_homologyZeroCechIso_hom
         ((_root_.CategoryTheory.Sheaf.H.equiv₀ F isTerminalTop).symm.toAddCommGrpIso).hom :=
   CategoryTheory.homologyMap_cechAugmentation_comp_homologyZeroCechIso_hom U isTerminalTop _ F
 
-/-- The identification of degree `0` Čech cohomology with degree `0` sheaf cohomology is natural
+/-- The identification of degree $`0` Čech cohomology with degree $`0` sheaf cohomology is natural
 in the sheaf. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_comp_homologyZeroCechIso_hom

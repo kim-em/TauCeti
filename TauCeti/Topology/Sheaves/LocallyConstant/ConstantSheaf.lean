@@ -9,53 +9,60 @@ public import Mathlib.Topology.Sheaves.LocallySurjective
 public import TauCeti.CategoryTheory.Sites.ConstantSheaf
 public import TauCeti.CategoryTheory.Sites.LocallyBijective
 public import TauCeti.Topology.Sheaves.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The constant sheaf of a ring is the sheaf of locally constant functions
 
-Let `X` be a topological space and `R` a ring. Mathlib's constant sheaf of abelian groups with
-value `R` on `X` (`CategoryTheory.constantSheaf`) is the sheafification of the constant presheaf,
-which is the form in which sheaf cohomology `CategoryTheory.Sheaf.H` and the Čech complexes of a
-cover with constant coefficients are written. The sheaf `TopCat.locallyConstantAddCommGrpSheaf X R`
-of locally constant `R`-valued functions, `U ↦ LocallyConstant U R`, is the concrete model of the
-same sheaf: for `R = ℤ` it is the sheaf `ℤ_X`, the kernel of the exponential map of smooth
-functions with values in a circle, into whose cohomology the connecting maps of the exponential
-sequence send the classes of circle-valued transition functions. This file identifies the two.
+Let $`X` be a topological space and $`R` a ring. Mathlib's constant sheaf of abelian groups with
+value $`R` on $`X` ({name}`CategoryTheory.constantSheaf`) is the sheafification of the constant
+presheaf, which is the form in which sheaf cohomology
+{name (scope := "Mathlib.CategoryTheory.Sites.SheafCohomology.Basic")}`CategoryTheory.Sheaf.H` and
+the Čech complexes of a cover with constant coefficients are written. The sheaf
+{name}`TopCat.locallyConstantAddCommGrpSheaf` of $`X` and $`R` of locally constant
+$`R`-valued functions, $`U \mapsto \operatorname{LocallyConstant}(U, R)`, is the concrete
+model of the same sheaf: for $`R = \mathbb{Z}` it is the sheaf $`\mathbb{Z}_X`, the kernel of the
+exponential map of smooth functions with values in a circle, into whose cohomology the connecting
+maps of the exponential sequence send the classes of circle-valued transition functions. This file
+identifies the two.
 
-The comparison is induced by the map from the constant presheaf sending `r` to the constant
-function `r` (`TopCat.constToLocallyConstant`), which is locally bijective:
+The comparison is induced by the map from the constant presheaf sending $`r` to the constant
+function $`r` ({forward}`TopCat.constToLocallyConstant`), which is locally bijective:
 
 * it is locally injective, since two constants that agree at one point are equal, and an open
   set without points is covered by the empty family;
 * it is locally surjective, since a locally constant function is constant on each of its fibres,
   and these fibres are open and cover its domain.
 
-So it induces an isomorphism from the sheafification (`TopCat.constantSheafIsoLocallyConstant`,
-through `CategoryTheory.isIso_homMk_sheafifyLift`), which sends the class of `r` over an
-open `U` to the constant function `r` on `U`
-(`TopCat.constantSheafIsoLocallyConstant_hom_hom_app_toSheafify_app`), in particular
-the image of `r` under the unit of `CategoryTheory.constantSheafAdj` to the constant function on
-`X`.
+So it induces an isomorphism from the sheafification
+({forward}`TopCat.constantSheafIsoLocallyConstant`, through
+{name}`CategoryTheory.isIso_homMk_sheafifyLift`), which sends the class of $`r` over an open $`U` to
+the constant function $`r` on $`U`
+({forward}`TopCat.constantSheafIsoLocallyConstant_hom_hom_app_toSheafify_app`), in particular the
+image of $`r` under the unit of {name}`CategoryTheory.constantSheafAdj` to the constant function on
+$`X`.
 
 ## Main definitions
 
-* `TopCat.constToLocallyConstant X R`: the map from the constant presheaf with
-  value `R` to the locally constant functions, sending `r` to the constant function `r`.
-* `TopCat.constantSheafToLocallyConstant X R`: the induced map of sheaves.
-* `TopCat.constantSheafIsoLocallyConstant X R`: the constant sheaf of abelian
-  groups with value `R` is the sheaf of locally constant `R`-valued functions.
+* {forward}`TopCat.constToLocallyConstant` of $`X` and $`R`: the map from the constant presheaf with
+  value $`R` to the locally constant functions, sending $`r` to the constant function $`r`.
+* {forward}`TopCat.constantSheafToLocallyConstant` of $`X` and $`R`: the induced map of sheaves.
+* {forward}`TopCat.constantSheafIsoLocallyConstant` of $`X` and $`R`: the constant sheaf of abelian
+  groups with value $`R` is the sheaf of locally constant $`R`-valued functions.
 
 ## Main results
 
-* `TopCat.toSheafify_comp_constantSheafToLocallyConstant_hom`: the comparison
-  sends the class of `r` to the constant function `r`.
-* `TopCat.constantSheafIsoLocallyConstant_hom_hom_app_constantSheafAdj_unit_app`:
-  on global sections, the comparison sends the image of `r` under the unit of the constant sheaf
-  adjunction to the constant function `r` on `X`.
+* {forward}`TopCat.toSheafify_comp_constantSheafToLocallyConstant_hom`: the comparison
+  sends the class of $`r` to the constant function $`r`.
+* {forward}`TopCat.constantSheafIsoLocallyConstant_hom_hom_app_constantSheafAdj_unit_app`:
+  on global sections, the comparison sends the image of $`r` under the unit of the constant sheaf
+  adjunction to the constant function $`r` on $`X`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977,
+* R. Hartshorne, _Algebraic Geometry_, Graduate Texts in Mathematics 52, Springer, 1977,
   Chapter II, §1 and Exercise 1.1 (the constant sheaf as the sheafification of the constant
   presheaf, and as the sheaf of locally constant functions).
 -/
@@ -72,8 +79,8 @@ namespace TopCat
 
 variable (X : TopCat.{u}) (R : Type u) [Ring R]
 
-/-- The map from the constant presheaf with value `R` to the sheaf of locally constant `R`-valued
-functions, sending `r` to the constant function `r` on every open set. -/
+/-- The map from the constant presheaf with value {lean}`R` to the sheaf of locally constant
+{lean}`R`-valued functions, sending $`r` to the constant function $`r` on every open set. -/
 def constToLocallyConstant :
     (Functor.const (Opens X)ᵒᵖ).obj (AddCommGrpCat.of R) ⟶
       (locallyConstantAddCommGrpSheaf X R).obj where
@@ -83,18 +90,19 @@ def constToLocallyConstant :
     rfl
 
 variable {X R} in
-/-- The component of `constToLocallyConstant` over `U` sends `r` to the constant
-function `r` on `U`. This and the other elementwise lemmas taking an element of the constant
-presheaf are not `simp` lemmas: `simp` rewrites the type of that element by
-`CategoryTheory.Functor.const_obj_obj`, so their left-hand sides are not in simp normal form. The
-morphism-level forms, such as `TopCat.toSheafify_comp_constantSheafIsoLocallyConstant_hom_hom`,
-are `simp` lemmas. -/
+/-- The component of {name}`constToLocallyConstant` over {lean}`U` sends {lean}`r` to the constant
+function {lean}`r` on {lean}`U`. This and the other elementwise lemmas taking an element of the
+constant presheaf are not {tactic}`simp` lemmas: {tactic}`simp` rewrites the type of that element by
+{name}`CategoryTheory.Functor.const_obj_obj`, so their left-hand sides are not in simp normal form.
+The morphism-level forms, such as
+{forward}`TopCat.toSheafify_comp_constantSheafIsoLocallyConstant_hom_hom`, are {tactic}`simp`
+lemmas. -/
 theorem constToLocallyConstant_app_apply (U : (Opens X)ᵒᵖ) (r : R) :
     (constToLocallyConstant X R).app U r = LocallyConstant.const U.unop r :=
   (rfl)
 
-/-- Constant sections that agree are locally equal: two constants that agree at a point of `U`
-are equal, and every point of `U` gives such a point. -/
+/-- Constant sections that agree are locally equal: two constants that agree at a point of $`U`
+are equal, and every point of $`U` gives such a point. -/
 instance : CategoryTheory.Presheaf.IsLocallyInjective (Opens.grothendieckTopology X)
     (constToLocallyConstant X R) where
   equalizerSieve_mem {U} r s h x hx := by
@@ -120,9 +128,9 @@ instance : CategoryTheory.Presheaf.IsLocallySurjective (Opens.grothendieckTopolo
   rw [LocallyConstant.coe_comap_apply]
   exact (f.apply_eq_of_mem_fiberOpen y.property _).symm
 
-/-- The map from the constant sheaf with value `R`, written as the sheafification of the constant
-presheaf, to the sheaf of locally constant `R`-valued functions, induced by
-`constToLocallyConstant`. -/
+/-- The map from the constant sheaf with value {lean}`R`, written as the sheafification of the
+constant presheaf, to the sheaf of locally constant {lean}`R`-valued functions, induced by
+{name}`constToLocallyConstant`. -/
 def constantSheafToLocallyConstant :
     (presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}).obj
         ((Functor.const _).obj (AddCommGrpCat.of R)) ⟶
@@ -130,7 +138,7 @@ def constantSheafToLocallyConstant :
   ⟨sheafifyLift _ (constToLocallyConstant X R)
     (locallyConstantAddCommGrpSheaf X R).property⟩
 
-/-- The class in the constant sheaf of an element `r` is sent to the constant function `r`. -/
+/-- The class in the constant sheaf of an element $`r` is sent to the constant function $`r`. -/
 @[reassoc (attr := simp)]
 theorem toSheafify_comp_constantSheafToLocallyConstant_hom :
     toSheafify (Opens.grothendieckTopology X) ((Functor.const _).obj (AddCommGrpCat.of R)) ≫
@@ -141,9 +149,10 @@ theorem toSheafify_comp_constantSheafToLocallyConstant_hom :
 instance : IsIso (constantSheafToLocallyConstant X R) :=
   isIso_homMk_sheafifyLift _ (constToLocallyConstant X R)
 
-/-- **The constant sheaf is the sheaf of locally constant functions.** For a ring `R`, the
-constant sheaf of abelian groups with value `R` on `X` is the sheaf `U ↦ LocallyConstant U R` of
-locally constant `R`-valued functions; for `R = ℤ` it is the sheaf `ℤ_X`. -/
+/-- *The constant sheaf is the sheaf of locally constant functions.* For a ring {lean}`R`, the
+constant sheaf of abelian groups with value {lean}`R` on {lean}`X` is the sheaf
+$`U \mapsto \operatorname{LocallyConstant}(U, R)` of locally constant {lean}`R`-valued functions;
+for $`R = \mathbb{Z}` it is the sheaf $`\mathbb{Z}_X`. -/
 def constantSheafIsoLocallyConstant :
     (constantSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}).obj (AddCommGrpCat.of R) ≅
       locallyConstantAddCommGrpSheaf X R :=
@@ -151,8 +160,9 @@ def constantSheafIsoLocallyConstant :
   -- `asIso` without the expected type lets the `IsIso` instance be found in that form.
   (asIso (constantSheafToLocallyConstant X R) :)
 
-/-- The comparison isomorphism is the comparison map. This is not a `simp` lemma: its right-hand
-side has source the sheafification of the constant presheaf rather than `constantSheaf`. -/
+/-- The comparison isomorphism is the comparison map. This is not a {tactic}`simp` lemma: its
+right-hand side has source the sheafification of the constant presheaf rather than
+{name}`constantSheaf`. -/
 theorem constantSheafIsoLocallyConstant_hom :
     (constantSheafIsoLocallyConstant X R).hom =
       constantSheafToLocallyConstant X R :=
@@ -179,8 +189,8 @@ theorem constToLocallyConstant_comp_constantSheafIsoLocallyConstant_inv_hom :
 
 variable {X R}
 
-/-- Over an open `U`, the comparison isomorphism sends the class of `r` to the constant function
-`r` on `U`. -/
+/-- Over an open {lean}`U`, the comparison isomorphism sends the class of {lean}`r` to the constant
+function {lean}`r` on {lean}`U`. -/
 theorem constantSheafIsoLocallyConstant_hom_hom_app_toSheafify_app
     (U : (Opens X)ᵒᵖ) (r : R) :
     (constantSheafIsoLocallyConstant X R).hom.hom.app U
@@ -190,8 +200,8 @@ theorem constantSheafIsoLocallyConstant_hom_hom_app_toSheafify_app
   rw [← constToLocallyConstant_app_apply, ← ConcreteCategory.comp_apply,
     ← NatTrans.comp_app, toSheafify_comp_constantSheafIsoLocallyConstant_hom_hom]
 
-/-- Over an open `U`, the inverse comparison isomorphism sends the constant function `r` on `U` to
-the class of `r`. -/
+/-- Over an open {lean}`U`, the inverse comparison isomorphism sends the constant function {lean}`r`
+on {lean}`U` to the class of {lean}`r`. -/
 @[simp]
 theorem constantSheafIsoLocallyConstant_inv_hom_app_const
     (U : (Opens X)ᵒᵖ) (r : R) :
@@ -203,8 +213,9 @@ theorem constantSheafIsoLocallyConstant_inv_hom_app_const
     ← NatTrans.comp_app,
     constToLocallyConstant_comp_constantSheafIsoLocallyConstant_inv_hom]
 
-/-- On global sections, the comparison isomorphism sends the image of `r` under the unit of the
-adjunction between the constant sheaf and global sections to the constant function `r` on `X`. -/
+/-- On global sections, the comparison isomorphism sends the image of {lean}`r` under the unit of
+the adjunction between the constant sheaf and global sections to the constant function {lean}`r` on
+{lean}`X`. -/
 theorem constantSheafIsoLocallyConstant_hom_hom_app_constantSheafAdj_unit_app
     (r : R) :
     (constantSheafIsoLocallyConstant X R).hom.hom.app (op ⊤)

@@ -11,46 +11,52 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Data.EReal.Basic
 import TauCeti.Topology.Instances.EReal.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating a lower semicontinuous function from below
 
-On a pseudometric space, an `ℝ≥0∞`-valued lower semicontinuous function is the pointwise supremum
-of an increasing sequence of bounded Lipschitz functions. This file builds that sequence
-explicitly, as the truncated inf-convolution
+On a pseudometric space, an $`\mathbb{R}\ge0\infty`-valued lower semicontinuous function is the
+pointwise supremum of an increasing sequence of bounded Lipschitz functions. This file builds that
+sequence explicitly, as the truncated inf-convolution
 
-`lscApproxAux f n x = ⨅ y, ((f y ⊓ n).toReal + n * dist x y)`,
+$`\operatorname{lscApproxAux}(f, n, x) = \inf_{y} \left( \operatorname{toReal}(\min(f(y), n)) + n \cdot \operatorname{dist}(x, y) \right)`,
 
-and packages it as a sequence in `Ω →ᵇ ℝ≥0`.
+and packages it as a sequence in the bounded continuous functions $`\Omega \to \mathbb{R}_{\ge 0}`.
 
-Monotone approximation from below by *bounded continuous* functions is what turns the monotone
+Monotone approximation from below by _bounded continuous_ functions is what turns the monotone
 convergence theorem into a lower semicontinuity statement for integrals against a varying measure,
-which is why the target of the approximation is `Ω →ᵇ ℝ≥0` rather than merely a continuous
-function: the weak topology on measures is defined by pairing with exactly these test functions.
+which is why the target of the approximation is the bounded continuous functions
+$`\Omega \to \mathbb{R}_{\ge 0}` rather than merely a continuous function: the weak topology on
+measures is defined by pairing with exactly these test functions.
 
 ## Main declarations
 
-* `TauCeti.lscApproxAux`: the truncated inf-convolution, a real-valued function bounded by `n` and
-  Lipschitz with constant `n`.
-* `TauCeti.iSup_ofReal_lscApproxAux`: at a point where `f` is lower semicontinuous, the
-  approximations increase to the value of `f`; `TauCeti.tendsto_lscApproxAux` is the resulting
-  convergence of real numbers where `f` is finite.
-* `TauCeti.lscApprox`: the same sequence bundled as bounded continuous `ℝ≥0`-valued functions.
-* `LowerSemicontinuous.exists_boundedContinuous_monotone_iSup_eq`: the resulting interface,
+* {forward}`TauCeti.lscApproxAux`: the truncated inf-convolution, a real-valued function bounded by
+  $`n` and Lipschitz with constant $`n`.
+* {forward}`TauCeti.iSup_ofReal_lscApproxAux`: at a point where $`f` is lower semicontinuous, the
+  approximations increase to the value of $`f`; {forward}`TauCeti.tendsto_lscApproxAux` is the
+  resulting convergence of real numbers where $`f` is finite.
+* {forward}`TauCeti.lscApprox`: the same sequence bundled as bounded continuous
+  $`\mathbb{R}\ge0`-valued functions.
+* {forward}`LowerSemicontinuous.exists_boundedContinuous_monotone_iSup_eq`: the resulting interface,
   stating only that some monotone sequence of bounded continuous functions has pointwise
-  supremum `f`.
-* `UpperSemicontinuous.exists_continuous_antitone_iInf_eq`: the dual statement for an upper
-  semicontinuous `u` with values in `EReal`, bounded above by a real constant `C`: it is the
+  supremum $`f`.
+* {forward}`UpperSemicontinuous.exists_continuous_antitone_iInf_eq`: the dual statement for an upper
+  semicontinuous $`u` with values in {name}`EReal`, bounded above by a real constant $`C`: it is the
   pointwise infimum of a decreasing sequence of continuous real majorants, obtained by applying
-  the previous result to `C - u`.
+  the previous result to $`C - u`.
 
 ## Implementation notes
 
-The inf-convolution is taken of the truncation `f ⊓ n` rather than of `f` itself, so that the
-`n`-th approximation is bounded by `n`; truncating is what allows infinite values of `f` to be
-reached in the limit. The infimum is formed in `ℝ` (rather than in `ℝ≥0∞`) because the Lipschitz
-estimate is then Mathlib's `LipschitzWith.of_le_add_mul`, and because bounded continuous functions
-are the intended target. The construction is the one used for `LipschitzOnWith.extend_real`.
+The inf-convolution is taken of the truncation $`f \sqcap n` rather than of $`f` itself, so that the
+$`n`-th approximation is bounded by $`n`; truncating is what allows infinite values of $`f` to be
+reached in the limit. The infimum is formed in $`\mathbb{R}` (rather than in
+$`\mathbb{R}\ge0\infty`) because the Lipschitz estimate is then Mathlib's
+{name}`LipschitzWith.of_le_add_mul`, and because bounded continuous functions are the intended
+target. The construction is the one used for {name}`LipschitzOnWith.extend_real`.
 -/
 
 public section
@@ -62,26 +68,27 @@ namespace TauCeti
 
 variable {Ω : Type*} [PseudoMetricSpace Ω] {f : Ω → ℝ≥0∞} {n : ℕ} {x : Ω}
 
-/-- The `n`-th truncated inf-convolution of `f : Ω → ℝ≥0∞` on a pseudometric space: the infimum
-over `y` of `(f y ⊓ n).toReal + n * dist x y`. It is nonnegative, bounded by `n`, Lipschitz with
-constant `n`, increasing in `n`, and, when `f` is lower semicontinuous, increases pointwise to
-`f`. -/
+/-- The {lean}`n`-th truncated inf-convolution of $`f : \Omega \to \mathbb{R}\ge0\infty` on a
+pseudometric space: the infimum over $`y` of {lean}`fun y => (f y ⊓ n).toReal + n * dist x y`. It is
+nonnegative, bounded by {lean}`n`, Lipschitz with constant {lean}`n`, increasing in {lean}`n`, and,
+when {lean}`f` is lower semicontinuous, increases pointwise to {lean}`f`. -/
 noncomputable def lscApproxAux (f : Ω → ℝ≥0∞) (n : ℕ) (x : Ω) : ℝ :=
   ⨅ y : Ω, ((f y ⊓ (n : ℝ≥0∞)).toReal + n * dist x y)
 
-/-- The family whose infimum defines `TauCeti.lscApproxAux` is bounded below by `0`. This is an
-internal step towards `TauCeti.lscApproxAux_le_add`, which is the bound consumers use. -/
+/-- The family whose infimum defines {name}`TauCeti.lscApproxAux` is bounded below by $`0`. This is
+an internal step towards {forward}`TauCeti.lscApproxAux_le_add`, which is the bound consumers use.
+-/
 private theorem bddBelow_range_lscApproxAux (f : Ω → ℝ≥0∞) (n : ℕ) (x : Ω) :
     BddBelow (range fun y : Ω ↦ (f y ⊓ (n : ℝ≥0∞)).toReal + n * dist x y) :=
   ⟨0, forall_mem_range.2 fun _ ↦ by positivity⟩
 
-/-- The defining upper bound for `TauCeti.lscApproxAux`, one for each competitor `y`. -/
+/-- The defining upper bound for {name}`TauCeti.lscApproxAux`, one for each competitor {lean}`y`. -/
 theorem lscApproxAux_le_add (f : Ω → ℝ≥0∞) (n : ℕ) (x y : Ω) :
     lscApproxAux f n x ≤ (f y ⊓ (n : ℝ≥0∞)).toReal + n * dist x y :=
   ciInf_le (bddBelow_range_lscApproxAux f n x) y
 
-/-- A lower bound valid for every competitor `y` is a lower bound for
-`TauCeti.lscApproxAux`. -/
+/-- A lower bound valid for every competitor $`y` is a lower bound for
+{name}`TauCeti.lscApproxAux`. -/
 theorem le_lscApproxAux {a : ℝ} (h : ∀ y, a ≤ (f y ⊓ (n : ℝ≥0∞)).toReal + n * dist x y) :
     a ≤ lscApproxAux f n x :=
   have : Nonempty Ω := ⟨x⟩
@@ -91,23 +98,23 @@ theorem le_lscApproxAux {a : ℝ} (h : ∀ y, a ≤ (f y ⊓ (n : ℝ≥0∞)).t
 theorem lscApproxAux_nonneg (f : Ω → ℝ≥0∞) (n : ℕ) (x : Ω) : 0 ≤ lscApproxAux f n x :=
   le_lscApproxAux fun _ ↦ by positivity
 
-/-- Taking `y = x` in the defining infimum bounds the approximation by the truncation of `f`
-at `x`. -/
+/-- Taking $`y = x` in the defining infimum bounds the approximation by the truncation of {lean}`f`
+at {lean}`x`. -/
 theorem lscApproxAux_le_toReal_inf (f : Ω → ℝ≥0∞) (n : ℕ) (x : Ω) :
     lscApproxAux f n x ≤ (f x ⊓ (n : ℝ≥0∞)).toReal := by
   simpa using lscApproxAux_le_add f n x x
 
-/-- The `n`-th approximation is bounded by `n`. -/
+/-- The {lean}`n`-th approximation is bounded by {lean}`n`. -/
 theorem lscApproxAux_le_natCast (f : Ω → ℝ≥0∞) (n : ℕ) (x : Ω) : lscApproxAux f n x ≤ n :=
   (lscApproxAux_le_toReal_inf f n x).trans <|
     ENNReal.toReal_le_of_le_ofReal n.cast_nonneg (by simp)
 
-/-- Every approximation lies below `f`. -/
+/-- Every approximation lies below {lean}`f`. -/
 theorem ofReal_lscApproxAux_le (f : Ω → ℝ≥0∞) (n : ℕ) (x : Ω) :
     ENNReal.ofReal (lscApproxAux f n x) ≤ f x :=
   (ENNReal.ofReal_le_of_le_toReal (lscApproxAux_le_toReal_inf f n x)).trans inf_le_left
 
-/-- The `n`-th approximation is Lipschitz with constant `n`. -/
+/-- The {lean}`n`-th approximation is Lipschitz with constant {lean}`n`. -/
 theorem lipschitzWith_lscApproxAux (f : Ω → ℝ≥0∞) (n : ℕ) :
     LipschitzWith (n : ℝ≥0) (lscApproxAux f n) := by
   refine LipschitzWith.of_le_add_mul _ fun x y ↦ sub_le_iff_le_add.1 <| le_lscApproxAux fun z ↦ ?_
@@ -121,15 +128,15 @@ theorem lipschitzWith_lscApproxAux (f : Ω → ℝ≥0∞) (n : ℕ) :
 theorem continuous_lscApproxAux (f : Ω → ℝ≥0∞) (n : ℕ) : Continuous (lscApproxAux f n) :=
   (lipschitzWith_lscApproxAux f n).continuous
 
-/-- The approximations increase with `n`, both the truncation level and the Lipschitz constant
+/-- The approximations increase with $`n`, both the truncation level and the Lipschitz constant
 growing. -/
 theorem monotone_lscApproxAux (f : Ω → ℝ≥0∞) (x : Ω) : Monotone fun n : ℕ ↦ lscApproxAux f n x :=
   fun m n hmn ↦ le_lscApproxAux fun y ↦ (lscApproxAux_le_add f m x y).trans <| by
     gcongr
     exact ne_top_of_le_ne_top (ENNReal.natCast_ne_top n) inf_le_right
 
-/-- At a point where `f : Ω → ℝ≥0∞` is lower semicontinuous, its truncated inf-convolutions
-increase to the value of `f`. -/
+/-- At a point where $`f : \Omega \to \mathbb{R}\ge0\infty` is lower semicontinuous, its truncated
+inf-convolutions increase to the value of {lean}`f`. -/
 theorem iSup_ofReal_lscApproxAux (hf : LowerSemicontinuousAt f x) :
     ⨆ n : ℕ, ENNReal.ofReal (lscApproxAux f n x) = f x := by
   refine le_antisymm (iSup_le fun n ↦ ofReal_lscApproxAux_le f n x)
@@ -154,8 +161,8 @@ theorem iSup_ofReal_lscApproxAux (hf : LowerSemicontinuousAt f x) :
   · have : (n : ℝ) * ε ≤ n * dist x y := by gcongr
     linarith [ENNReal.toReal_nonneg (a := f y ⊓ (n : ℝ≥0∞))]
 
-/-- At a point where `f : Ω → ℝ≥0∞` is lower semicontinuous and finite, its truncated
-inf-convolutions converge to the value of `f`. -/
+/-- At a point where $`f : \Omega \to \mathbb{R}\ge0\infty` is lower semicontinuous and finite, its
+truncated inf-convolutions converge to the value of {lean}`f`. -/
 theorem tendsto_lscApproxAux (hf : LowerSemicontinuousAt f x) (hx : f x ≠ ∞) :
     Tendsto (fun n ↦ lscApproxAux f n x) atTop (𝓝 (f x).toReal) := by
   have hmono : Monotone fun n ↦ ENNReal.ofReal (lscApproxAux f n x) :=
@@ -164,9 +171,9 @@ theorem tendsto_lscApproxAux (hf : LowerSemicontinuousAt f x) (hx : f x ≠ ∞)
     (iSup_ofReal_lscApproxAux hf ▸ tendsto_atTop_iSup hmono)
   simpa only [Function.comp_def, ENNReal.toReal_ofReal (lscApproxAux_nonneg f _ x)] using h
 
-/-- The truncated inf-convolution of `f : Ω → ℝ≥0∞`, bundled as a bounded continuous
-`ℝ≥0`-valued function: the nonnegative part of `TauCeti.lscApproxAux f n`, which is bounded
-by `n`. -/
+/-- The truncated inf-convolution of $`f : \Omega \to \mathbb{R}\ge0\infty`, bundled as a bounded
+continuous $`\mathbb{R}\ge0`-valued function: the nonnegative part of
+{lean}`TauCeti.lscApproxAux f n`, which is bounded by {lean}`n`. -/
 noncomputable def lscApprox (f : Ω → ℝ≥0∞) (n : ℕ) : Ω →ᵇ ℝ≥0 :=
   (BoundedContinuousFunction.ofNormedAddCommGroup (lscApproxAux f n) (continuous_lscApproxAux f n)
     n fun x ↦ by
@@ -174,42 +181,43 @@ noncomputable def lscApprox (f : Ω → ℝ≥0∞) (n : ℕ) : Ω →ᵇ ℝ≥
       exact lscApproxAux_le_natCast f n x).nnrealPart
 
 /-- The value of the bundled approximation, as a nonnegative real. This is deliberately not
-`@[simp]`: the `ℝ≥0∞` coercion `TauCeti.coe_lscApprox_apply` is the simp-normal form, and marking
-this lemma as well would pre-simplify that lemma's left-hand side (the `simpNF` linter rejects
-the pair). -/
+{attr}`@[simp]`: the $`\mathbb{R}\ge0\infty` coercion {forward}`TauCeti.coe_lscApprox_apply` is the
+simp-normal form, and marking this lemma as well would pre-simplify that lemma's left-hand side (the
+{name}`Batteries.Linter.simpNF` linter rejects the pair). -/
 theorem lscApprox_apply (f : Ω → ℝ≥0∞) (n : ℕ) (x : Ω) :
     lscApprox f n x = (lscApproxAux f n x).toNNReal :=
   (rfl)
 
-/-- The value of the bundled approximation, as an element of `ℝ≥0∞`. -/
+/-- The value of the bundled approximation, as an element of $`\mathbb{R}\ge0\infty`. -/
 @[simp]
 theorem coe_lscApprox_apply (f : Ω → ℝ≥0∞) (n : ℕ) (x : Ω) :
     (lscApprox f n x : ℝ≥0∞) = ENNReal.ofReal (lscApproxAux f n x) :=
   (rfl)
 
-/-- The bundled approximations increase pointwise with `n`. -/
+/-- The bundled approximations increase pointwise with $`n`. -/
 theorem monotone_coe_lscApprox (f : Ω → ℝ≥0∞) :
     Monotone fun n : ℕ ↦ fun x ↦ ((lscApprox f n x : ℝ≥0) : ℝ≥0∞) := fun _ _ hmn x ↦ by
   simpa only [coe_lscApprox_apply] using
     ENNReal.ofReal_le_ofReal (monotone_lscApproxAux f x hmn)
 
-/-- At a point where `f` is lower semicontinuous, the bundled approximations increase to the
-value of `f`. -/
+/-- At a point where {lean}`f` is lower semicontinuous, the bundled approximations increase to the
+value of {lean}`f`. -/
 theorem iSup_coe_lscApprox (hf : LowerSemicontinuousAt f x) :
     ⨆ n : ℕ, ((lscApprox f n x : ℝ≥0) : ℝ≥0∞) = f x := by
   simpa only [coe_lscApprox_apply] using iSup_ofReal_lscApproxAux hf
 
-/-- On a pseudometric space, a lower semicontinuous `f : Ω → ℝ≥0∞` is the pointwise supremum of
-an increasing sequence of bounded continuous `ℝ≥0`-valued functions. -/
+/-- On a pseudometric space, a lower semicontinuous $`f : \Omega \to \mathbb{R}\ge0\infty` is the
+pointwise supremum of an increasing sequence of bounded continuous $`\mathbb{R}\ge0`-valued
+functions. -/
 theorem _root_.LowerSemicontinuous.exists_boundedContinuous_monotone_iSup_eq
     (hf : LowerSemicontinuous f) :
     ∃ g : ℕ → (Ω →ᵇ ℝ≥0), (Monotone fun n ↦ fun x ↦ ((g n x : ℝ≥0) : ℝ≥0∞)) ∧
       ∀ x, ⨆ n, ((g n x : ℝ≥0) : ℝ≥0∞) = f x :=
   ⟨lscApprox f, monotone_coe_lscApprox f, fun x ↦ iSup_coe_lscApprox (hf x)⟩
 
-/-- On a pseudometric space, an upper semicontinuous `u : Ω → EReal` bounded above by a real
+/-- On a pseudometric space, an upper semicontinuous {lean}`u : Ω → EReal` bounded above by a real
 constant is the pointwise infimum of a decreasing sequence of continuous real functions, each lying
-above `u`. -/
+above {lean}`u`. -/
 theorem _root_.UpperSemicontinuous.exists_continuous_antitone_iInf_eq {u : Ω → EReal}
     (hu : UpperSemicontinuous u) {C : ℝ} (hC : ∀ x, u x ≤ C) :
     ∃ g : ℕ → C(Ω, ℝ), (Antitone fun n x ↦ g n x) ∧ (∀ n x, u x ≤ g n x) ∧

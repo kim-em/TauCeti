@@ -11,18 +11,20 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.FreeYoneda
 public import TauCeti.Topology.Sheaves.ClosedEmbedding
 public import TauCeti.Topology.Sheaves.Cohomology.Instances
 
+set_option doc.verso true
+
 /-!
 # Cohomology of pushforward from a closed subspace
 
-For a closed embedding `f : X ⟶ Y`, the cohomology of `f_* F` over an open `U`
-of `Y` is naturally isomorphic to the cohomology of `F` over `f⁻¹(U)`.
-The comparison uses Mathlib's `CategoryTheory.Adjunction.extEquiv` for the exact
+For a closed embedding $`f : X \longrightarrow Y`, the cohomology of $`f_* F` over an open $`U`
+of $`Y` is naturally isomorphic to the cohomology of $`F` over $`f^{-1}(U)`.
+The comparison uses Mathlib's {name}`CategoryTheory.Adjunction.extEquiv` for the exact
 inverse-image/direct-image adjunction, and identifies the first Ext argument by the
-comparison `CategoryTheory.Functor.freeYonedaSheafToSheafPullback` of free abelian sheaves.
+comparison {name}`CategoryTheory.Functor.freeYonedaSheafToSheafPullback` of free abelian sheaves.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Lemma 2.10.
+* R. Hartshorne, _Algebraic Geometry_, III, Lemma 2.10.
 -/
 
 public section
@@ -38,9 +40,9 @@ noncomputable section
 
 variable {X Y : TopCat.{u}} (f : X ⟶ Y)
 
-/-- Inverse image takes the free abelian sheaf on `U` to the free abelian sheaf on `f⁻¹(U)`: the
-inverse of the comparison `CategoryTheory.Functor.freeYonedaSheafToSheafPullback` for
-`Opens.map f`. -/
+/-- Inverse image takes the free abelian sheaf on {lean}`U` to the free abelian sheaf on
+$`f^{-1}(U)`: the inverse of the comparison
+{name}`CategoryTheory.Functor.freeYonedaSheafToSheafPullback` for {lean}`Opens.map f`. -/
 def pullbackFreeYonedaIso (U : Opens Y) :
     (TopCat.Sheaf.pullback AddCommGrpCat f).obj
         ((freeYonedaSheafFunctor (Opens.grothendieckTopology Y)).obj U) ≅
@@ -48,8 +50,8 @@ def pullbackFreeYonedaIso (U : Opens Y) :
   (asIso (((Opens.map f).freeYonedaSheafToSheafPullback (Opens.grothendieckTopology Y)
     (Opens.grothendieckTopology X)).app U)).symm
 
-/-- Cohomology over `U` of the direct image from a closed subspace is cohomology over
-`f⁻¹(U)`, naturally in the coefficient sheaf. -/
+/-- Cohomology over {lean}`U` of the direct image from a closed subspace is cohomology over
+$`f^{-1}(U)`, naturally in the coefficient sheaf. -/
 def cohomologyPushforwardNatIso (hf : IsClosedEmbedding f) (n : ℕ) (U : Opens Y) :
     TopCat.Sheaf.pushforward AddCommGrpCat.{u} f ⋙
         _root_.CategoryTheory.Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology Y) n ⋙

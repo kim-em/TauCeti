@@ -9,34 +9,41 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Normed.Lp.ProdLp.Sphere
 public import TauCeti.Analysis.Normed.Module.Normalize
 public import TauCeti.Topology.Constructions.Join
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The join of two spheres is a sphere
 
-For real normed spaces `E` and `F`, the map `[x, y, t] ↦ (√(1 - t) • x, √t • y)` sends the join of
-the unit spheres of `E` and `F` into the unit sphere of the `L²` product `WithLp 2 (E × F)`, since
-`(1 - t) + t = 1`. It is always injective, and surjective when both spheres are nonempty, that is
-when `E` and `F` are nontrivial. When `E` and `F` are finite dimensional the join is compact and
+For real normed spaces $`E` and $`F`, the map
+$`[x, y, t] \mapsto (\sqrt{1 - t} \cdot x, \sqrt{t} \cdot y)` sends the join of the unit spheres of
+$`E` and $`F` into the unit sphere of the $`L^2` product {forward_lean}`WithLp 2 (E × F)`, since
+$`(1 - t) + t = 1`. It is always injective, and surjective when both spheres are nonempty, that is
+when $`E` and $`F` are nontrivial. When $`E` and $`F` are finite dimensional the join is compact and
 the sphere is Hausdorff, so this bijection is a homeomorphism. For Euclidean spheres this is
-`Sⁿ * Sᵐ ≅ Sⁿ⁺ᵐ⁺¹`, the identification through which the Hopf construction of a map
-`Sⁿ × Sⁿ → Sⁿ` lands on `S²ⁿ⁺¹`.
+$`S^n \cdot S^m \cong S^{n+m+1}`, the identification through which the Hopf construction of a map
+$`S^n \times S^n \to S^n` lands on $`S^{2n+1}`.
 
 ## Main declarations
 
-* `TauCeti.sphereJoinMap`: the continuous map
-  `Join (sphere (0 : E) 1) (sphere (0 : F) 1) → sphere (0 : WithLp 2 (E × F)) 1`.
-* `TauCeti.sphereJoinMap_injective`, `TauCeti.sphereJoinMap_surjective`: it is bijective.
-* `TauCeti.sphereJoinHomeomorph`: for finite-dimensional `E` and `F`, the homeomorphism of the
-  join of the unit spheres with the unit sphere of `WithLp 2 (E × F)`; its inverse is given by
-  `TauCeti.sphereJoinHomeomorph_symm_apply`.
-* `TauCeti.euclideanSphereJoinHomeomorph`: the homeomorphism `Sⁿ * Sᵐ ≃ₜ Sⁿ⁺ᵐ⁺¹` of unit spheres
-  in Euclidean spaces, splitting the coordinates of `ℝⁿ⁺ᵐ⁺²` as `ℝⁿ⁺¹ × ℝᵐ⁺¹`.
+* {forward}`TauCeti.sphereJoinMap`: the continuous map
+  $`\operatorname{Join}(\operatorname{sphere}(0_E, 1), \operatorname{sphere}(0_F, 1)) \to \operatorname{sphere}(0, 1)`,
+  with the target sphere in $`\operatorname{WithLp}(2, E \times F)`.
+* {forward}`TauCeti.sphereJoinMap_injective`, {forward}`TauCeti.sphereJoinMap_surjective`: it is
+  bijective.
+* {forward}`TauCeti.sphereJoinHomeomorph`: for finite-dimensional $`E` and $`F`, the homeomorphism
+  of the join of the unit spheres with the unit sphere of {forward_lean}`WithLp 2 (E × F)`; its
+  inverse is given by {forward}`TauCeti.sphereJoinHomeomorph_symm_apply`.
+* {forward}`TauCeti.euclideanSphereJoinHomeomorph`: the homeomorphism
+  $`S^n * S^m \simeq_{\mathrm{t}} S^{n+m+1}` of unit spheres in Euclidean spaces, splitting the
+  coordinates of $`\mathbb{R}^{n+m+2}` as $`\mathbb{R}^{n+1} \times \mathbb{R}^{m+1}`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0, *Operations on Spaces*, the join `X * Y`.
-* A. Hatcher, [*Vector Bundles and K-Theory*](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Chapter 0, _Operations on Spaces_, the join $`X \cdot Y`.
+* A. Hatcher, [_Vector Bundles and K-Theory_](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
   §2.3, the Hopf construction.
 -/
 
@@ -51,8 +58,8 @@ open Metric unitInterval WithLp
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The map `(x, y, t) ↦ (√(1 - t) • x, √t • y)` from `Sᴱ × Sᶠ × I` to the unit sphere of the `L²`
-product, before passing to the join. -/
+/-- The map $`(x, y, t) \mapsto (\sqrt{1 - t} \cdot x, \sqrt{t} \cdot y)` from
+$`S^E \times S^F \times I` to the unit sphere of the $`L^2` product, before passing to the join. -/
 private def sphereJoinMapAux :
     C(sphere (0 : E) 1 × sphere (0 : F) 1 × I, sphere (0 : WithLp 2 (E × F)) 1) where
   toFun p := ⟨toLp 2 (√(1 - (p.2.2 : ℝ)) • (p.1 : E), √(p.2.2 : ℝ) • (p.2.1 : F)), by
@@ -68,9 +75,10 @@ private def sphereJoinMapAux :
     refine Continuous.subtype_mk ((prod_continuous_toLp 2 E F).comp ?_) _
     fun_prop
 
-/-- The map `[x, y, t] ↦ (√(1 - t) • x, √t • y)` from the join of the unit spheres of `E` and `F`
-to the unit sphere of `WithLp 2 (E × F)`. It is a homeomorphism when `E` and `F` are nontrivial and
-finite dimensional (`TauCeti.sphereJoinHomeomorph`). -/
+/-- The map $`[x, y, t] \mapsto (\sqrt{1 - t} \cdot x, \sqrt{t} \cdot y)` from the join of the unit
+spheres of {lean}`E` and {lean}`F` to the unit sphere of {lean}`WithLp 2 (E × F)`. It is a
+homeomorphism when {lean}`E` and {lean}`F` are nontrivial and finite dimensional
+({forward}`TauCeti.sphereJoinHomeomorph`). -/
 def sphereJoinMap :
     C(Join (sphere (0 : E) 1) (sphere (0 : F) 1), sphere (0 : WithLp 2 (E × F)) 1) :=
   Join.lift sphereJoinMapAux
@@ -83,7 +91,7 @@ theorem coe_sphereJoinMap_mk (x : sphere (0 : E) 1) (y : sphere (0 : F) 1) (t : 
       toLp 2 (√(1 - (t : ℝ)) • (x : E), √(t : ℝ) • (y : F)) := by
   simp [sphereJoinMap, sphereJoinMapAux]
 
-/-- The map from the join of two spheres to the sphere of the `L²` product is injective. -/
+/-- The map from the join of two spheres to the sphere of the $`L^2` product is injective. -/
 theorem sphereJoinMap_injective :
     Function.Injective (sphereJoinMap (E := E) (F := F)) := by
   intro a b hab
@@ -106,9 +114,9 @@ theorem sphereJoinMap_injective :
   · refine smul_right_injective F (Real.sqrt_ne_zero'.2 ?_) hy
     exact lt_of_le_of_ne (nonneg s) fun h => hs (Subtype.ext h.symm)
 
-/-- A unit vector `(a, b)` of the `L²` product is the image of the point
-`[a / ‖a‖, b / ‖b‖, ‖b‖²]` of the join, where the directions of `a` and `b` are
-`TauCeti.sphereDirection` with any fallback unit vectors `e` and `e'`. -/
+/-- A unit vector $`(a, b)` of the $`L^2` product is the image of the point
+$`[a / \|a\|, b / \|b\|, \|b\|^2]` of the join, where the directions of $`a` and $`b` are
+{name}`TauCeti.sphereDirection` with any fallback unit vectors {lean}`e` and {lean}`e'`. -/
 theorem sphereJoinMap_mk_sphereDirection (e : sphere (0 : E) 1) (e' : sphere (0 : F) 1)
     (p : sphere (0 : WithLp 2 (E × F)) 1) :
     sphereJoinMap (Join.mk _ _ (sphereDirection e (p : WithLp 2 (E × F)).fst,
@@ -121,7 +129,7 @@ theorem sphereJoinMap_mk_sphereDirection (e : sphere (0 : E) 1) (e' : sphere (0 
   -- `toLp 2 (p.fst, p.snd) = p` is the eta law of the product and of `WithLp`.
   rfl
 
-/-- The map from the join of the unit spheres of nontrivial spaces to the sphere of the `L²`
+/-- The map from the join of the unit spheres of nontrivial spaces to the sphere of the $`L^2`
 product is surjective. -/
 theorem sphereJoinMap_surjective [Nontrivial E] [Nontrivial F] :
     Function.Surjective (sphereJoinMap (E := E) (F := F)) := by
@@ -136,9 +144,10 @@ theorem sphereJoinMap_bijective [Nontrivial E] [Nontrivial F] :
 variable [Nontrivial E] [Nontrivial F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
 variable (E F) in
-/-- **The join of two spheres is a sphere.** For nontrivial finite-dimensional real normed spaces
-`E` and `F`, the map `[x, y, t] ↦ (√(1 - t) • x, √t • y)` is a homeomorphism from the join of the
-unit spheres of `E` and `F` to the unit sphere of `WithLp 2 (E × F)`. -/
+/-- *The join of two spheres is a sphere.* For nontrivial finite-dimensional real normed spaces
+{lean}`E` and {lean}`F`, the map $`[x, y, t] \mapsto (\sqrt{1 - t} \cdot x, \sqrt{t} \cdot y)` is a
+homeomorphism from the join of the unit spheres of {lean}`E` and {lean}`F` to the unit sphere of
+{lean}`WithLp 2 (E × F)`. -/
 def sphereJoinHomeomorph :
     Join (sphere (0 : E) 1) (sphere (0 : F) 1) ≃ₜ sphere (0 : WithLp 2 (E × F)) 1 :=
   sphereJoinMap.continuous.homeoOfEquivCompactToT2
@@ -152,9 +161,9 @@ theorem sphereJoinHomeomorph_symm_sphereJoinMap (z : Join (sphere (0 : E) 1) (sp
     (sphereJoinHomeomorph E F).symm (sphereJoinMap z) = z :=
   (sphereJoinHomeomorph E F).symm_apply_apply z
 
-/-- The inverse of `TauCeti.sphereJoinHomeomorph` sends a unit vector `(a, b)` to the point
-`[a / ‖a‖, b / ‖b‖, ‖b‖²]` of the join, where the directions of `a` and `b` are
-`TauCeti.sphereDirection` with any fallback unit vectors `e` and `e'`. -/
+/-- The inverse of {name}`TauCeti.sphereJoinHomeomorph` sends a unit vector $`(a, b)` to the point
+$`[a / \|a\|, b / \|b\|, \|b\|^2]` of the join, where the directions of $`a` and $`b` are
+{name}`TauCeti.sphereDirection` with any fallback unit vectors {lean}`e` and {lean}`e'`. -/
 theorem sphereJoinHomeomorph_symm_apply (e : sphere (0 : E) 1) (e' : sphere (0 : F) 1)
     (p : sphere (0 : WithLp 2 (E × F)) 1) :
     (sphereJoinHomeomorph E F).symm p =
@@ -162,9 +171,9 @@ theorem sphereJoinHomeomorph_symm_apply (e : sphere (0 : E) 1) (e' : sphere (0 :
         sphereDirection e' (p : WithLp 2 (E × F)).snd, ⟨_, sq_norm_snd_mem_unitInterval p⟩) :=
   (sphereJoinHomeomorph E F).symm_apply_eq.2 (sphereJoinMap_mk_sphereDirection e e' p).symm
 
-/-- **The join `Sⁿ * Sᵐ` is `Sⁿ⁺ᵐ⁺¹`.** The homeomorphism sends `[x, y, t]` to the unit vector of
-`ℝⁿ⁺ᵐ⁺²` whose first `n + 1` coordinates are those of `√(1 - t) • x` and whose last `m + 1`
-coordinates are those of `√t • y`. -/
+/-- *The join $`S^n \cdot S^m` is $`S^{n+m+1}`.* The homeomorphism sends $`[x, y, t]` to the unit
+vector of $`\mathbb{R}^{n+m+2}` whose first $`n + 1` coordinates are those of
+$`\sqrt{1 - t} \cdot x` and whose last $`m + 1` coordinates are those of $`\sqrt{t} \cdot y`. -/
 def euclideanSphereJoinHomeomorph (n m : ℕ) :
     Join (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
         (sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1) ≃ₜ
@@ -176,8 +185,8 @@ def euclideanSphereJoinHomeomorph (n m : ℕ) :
       ((finCongr (by omega)).trans finSumFinEquiv.symm)).trans
         (PiLp.sumPiLpEquivProdLpPiLp 2 fun _ => ℝ)).symm.toHomeomorph.subtype fun z => by simp
 
-/-- The first `n + 1` coordinates of the image of `[x, y, t]` in `Sⁿ⁺ᵐ⁺¹` are those of
-`√(1 - t) • x`. -/
+/-- The first $`n + 1` coordinates of the image of $`[x, y, t]` in $`S^{n+m+1}` are those of
+$`\sqrt{1 - t} \cdot x`. -/
 @[simp]
 theorem euclideanSphereJoinHomeomorph_apply_castAdd (n m : ℕ)
     (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
@@ -187,7 +196,8 @@ theorem euclideanSphereJoinHomeomorph_apply_castAdd (n m : ℕ)
       √(1 - (t : ℝ)) * (x : EuclideanSpace ℝ (Fin (n + 1))) i := by
   simp [euclideanSphereJoinHomeomorph]
 
-/-- The last `m + 1` coordinates of the image of `[x, y, t]` in `Sⁿ⁺ᵐ⁺¹` are those of `√t • y`. -/
+/-- The last $`m + 1` coordinates of the image of $`[x, y, t]` in $`S^{n+m+1}` are those of
+$`\sqrt{t} \cdot y`. -/
 @[simp]
 theorem euclideanSphereJoinHomeomorph_apply_natAdd (n m : ℕ)
     (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)

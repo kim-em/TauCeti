@@ -14,76 +14,87 @@ import TauCeti.Topology.ContinuousMap.Glue.ClosedEmbeddings
 import TauCeti.Topology.ContinuousMap.Sigma
 import TauCeti.Topology.Homotopy.Sigma
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching disc bundles
 
-Let `E → B` be a real vector bundle with a fibre gauge `ρ` (`TauCeti.IsFiberGauge`): a continuous
-function on the total space, positively homogeneous on each fibre and positive off the zero
-section, such as a fibre norm which is continuous on the total space. Let `D_ρ(E) = {ρ ≤ 1}` and
-`S_ρ(E) = {ρ = 1}` be its disc and sphere bundles (`TauCeti.gaugeDiscBundle`,
-`TauCeti.gaugeSphereBundle`). Say that a space `Z` is obtained from a closed subset `X` by
-attaching `D_ρ(E)` along `S_ρ(E)` through a map of pairs `f : (D_ρ(E), S_ρ(E)) ⟶ (Z, X)` when `f`
-is a closed embedding of `D_ρ(E)` into `Z` whose image meets `X` exactly in the image of
-`S_ρ(E)`, and `X` together with the image of `f` is all of `Z`. Then `f` induces isomorphisms on
-relative singular homology and cohomology, with arbitrary coefficients, in every degree
-(`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle` and
-`TauCeti.isIso_singularCohomologyMap_of_attach_gaugeDiscBundle`). Together with the comparison of
-the disc-sphere pair with the Thom pair (`TauCeti.isIso_singularHomologyMap_gaugeDiscSpherePairMap`
-and `TauCeti.isIso_singularCohomologyMap_gaugeDiscSpherePairMap`), the relative homology and
-cohomology of `(Z, X)` are those of the Thom pair `(E, E₀)`.
+Let $`E \to B` be a real vector bundle with a fibre gauge $`\rho` ({name}`TauCeti.IsFiberGauge`): a
+continuous function on the total space, positively homogeneous on each fibre and positive off the
+zero section, such as a fibre norm which is continuous on the total space. Let
+$`D_{\rho}(E) = \{\rho \le 1\}` and $`S_{\rho}(E) = \{\rho = 1\}` be its disc and sphere bundles
+({name}`TauCeti.gaugeDiscBundle`, {name}`TauCeti.gaugeSphereBundle`). Say that a space $`Z` is
+obtained from a closed subset $`X` by attaching $`D_{\rho}(E)` along $`S_{\rho}(E)` through a map of
+pairs $`f : (D_{\rho}(E), S_{\rho}(E)) \longrightarrow (Z, X)` when $`f` is a closed embedding of
+$`D_{\rho}(E)` into $`Z` whose image meets $`X` exactly in the image of $`S_{\rho}(E)`, and $`X`
+together with the image of $`f` is all of $`Z`. Then $`f` induces isomorphisms on relative singular
+homology and cohomology, with arbitrary coefficients, in every degree
+({forward}`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle` and
+{forward}`TauCeti.isIso_singularCohomologyMap_of_attach_gaugeDiscBundle`). Together with the
+comparison of the disc-sphere pair with the Thom pair
+({name}`TauCeti.isIso_singularHomologyMap_gaugeDiscSpherePairMap` and
+{name}`TauCeti.isIso_singularCohomologyMap_gaugeDiscSpherePairMap`), the relative homology and
+cohomology of $`(Z, X)` are those of the Thom pair $`(E, E_0)`.
 
 The same holds for finitely many disc bundles attached at once, along closed embeddings with
 pairwise disjoint images, the bundles having possibly different bases, ranks and gauges: the
-relative homology of `(Z, X)` is the coproduct of the relative homologies of the disc-sphere pairs
-(`TauCeti.isColimitCofanSingularHomologyOfAttachGaugeDiscBundle`), and its relative cohomology is
-their product (`TauCeti.isLimitFanSingularCohomologyOfAttachGaugeDiscBundle`), the structure maps
-being induced by the attaching maps.
+relative homology of $`(Z, X)` is the coproduct of the relative homologies of the disc-sphere pairs
+({forward}`TauCeti.isColimitCofanSingularHomologyOfAttachGaugeDiscBundle`), and its relative
+cohomology is their product
+({forward}`TauCeti.isLimitFanSingularCohomologyOfAttachGaugeDiscBundle`), the structure maps being
+induced by the attaching maps.
 
 This is how attachments of disc bundles are seen by homology. For instance, crossing a critical
 level of a Morse–Bott function attaches, up to homotopy, the negative disc bundle of each critical
 submanifold on the level to the sublevel below it. The critical submanifolds on one level may have
-different dimensions and indices, so their negative normal bundles have different bases and
-ranks; with `X` the lower sublevel and `Z` its union with the attached disc bundles, the relative
+different dimensions and indices, so their negative normal bundles have different bases and ranks;
+with $`X` the lower sublevel and $`Z` its union with the attached disc bundles, the relative
 homology of the attachment is the sum over the critical submanifolds of the relative homologies of
 their disc-sphere pairs, which are those of the Thom pairs of the negative normal bundles. There
-each attached disc bundle is cut out by the normal Hessian, `{-½ Hess(v, v) ≤ ε}`, which is the
-disc bundle of the gauge `v ↦ √(-Hess(v, v) / (2ε))` rather than the unit disc bundle of a norm
-carried by the fibres. The unit disc bundle `D(E)` of a fibre norm is the case `ρ v = ‖v‖`
-(`TauCeti.isFiberGauge_norm`). The rank zero case is included: there `S_ρ(E)` is empty, `D_ρ(E)`
-is `E` and `Z` is the disjoint union of `X` and a copy of the base.
+each attached disc bundle is cut out by the normal Hessian,
+$`\{-\tfrac{1}{2} \operatorname{Hess}(v, v) \le \varepsilon\}`, which is the disc bundle of the
+gauge $`v \mapsto \sqrt{-\operatorname{Hess}(v, v) / (2\varepsilon)}` rather than the unit disc
+bundle of a norm carried by the fibres. The unit disc bundle $`D(E)` of a fibre norm is the case
+$`\rho v = \|v\|` ({name}`TauCeti.isFiberGauge_norm`). The rank zero case is included: there
+$`S_{\rho}(E)` is empty, $`D_{\rho}(E)` is $`E` and $`Z` is the disjoint union of $`X` and a copy of
+the base.
 
 The proofs apply the comparison for attachments along a subspace with a deformation neighbourhood
-(`TopPair.isIso_singularHomologyMap_of_attach`, `TopPair.isIso_singularCohomologyMap_of_attach`).
-Its neighbourhood of `S_ρ(E)` in `D_ρ(E)` is the set `D½` of vectors of gauge greater than `1/2`,
-and its deformation is the radial push `TauCeti.radialPush 2⁻¹`, applied to the gauge in every
-fibre of `D_ρ(E)`: it pushes every vector of gauge at least `1/2` out to `S_ρ(E)` and doubles the
-smaller ones, it fixes `S_ρ(E)` and keeps `D½` in place. For several disc bundles the attaching
-maps glue to a closed embedding of the disjoint union of the disc bundles
-(`ContinuousMap.isClosedEmbedding_sigma`), the radial push runs on every summand, and additivity of
-relative homology (`TopPair.isColimitCofanSingularHomology`) and cohomology
-(`TopPair.isLimitFanSingularCohomology`) splits the disjoint union of the disc-sphere pairs.
+({name}`TopPair.isIso_singularHomologyMap_of_attach`,
+{name}`TopPair.isIso_singularCohomologyMap_of_attach`). Its neighbourhood of $`S_{\rho}(E)` in
+$`D_{\rho}(E)` is the set $`D_{1/2}` of vectors of gauge greater than $`1/2`, and its deformation is
+the radial push {lean}`TauCeti.radialPush (E := ℝ) 2⁻¹`, applied to the gauge in every fibre of
+$`D_{\rho}(E)`: it pushes every vector of gauge at least $`1/2` out to $`S_{\rho}(E)` and doubles
+the smaller ones, it fixes $`S_{\rho}(E)` and keeps $`D_{1/2}` in place. For several disc bundles
+the attaching maps glue to a closed embedding of the disjoint union of the disc bundles
+({name}`ContinuousMap.isClosedEmbedding_sigma`), the radial push runs on every summand, and
+additivity of relative homology ({name}`TopPair.isColimitCofanSingularHomology`) and cohomology
+({name (full := TauCeti.TopPair.isLimitFanSingularCohomology)}`TopPair.isLimitFanSingularCohomology`)
+splits the disjoint union of the disc-sphere pairs.
 
 The case of a space which strong deformation retracts onto a closed subset with disc bundles
-attached is in `TauCeti.Topology.VectorBundle.Thom.Attachment.Basic`.
+attached is in {module -checked}`TauCeti.Topology.VectorBundle.Thom.Attachment.Basic`.
 
 ## Main results
 
-* `TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle`: attaching the disc bundle of a
-  fibre gauge along its sphere bundle induces isomorphisms `Hₙ(D_ρ(E), S_ρ(E)) ≅ Hₙ(Z, X)`.
-* `TauCeti.isIso_singularCohomologyMap_of_attach_gaugeDiscBundle`: the same in cohomology,
-  `Hⁿ(Z, X) ≅ Hⁿ(D_ρ(E), S_ρ(E))`.
-* `TauCeti.isColimitCofanSingularHomologyOfAttachGaugeDiscBundle`: attaching finitely many disc
-  bundles `D_ρₐ(Eₐ)` along their sphere bundles with disjoint images gives
-  `Hₙ(Z, X) ≅ ∐ₐ Hₙ(D_ρₐ(Eₐ), S_ρₐ(Eₐ))`.
-* `TauCeti.isLimitFanSingularCohomologyOfAttachGaugeDiscBundle`: the same in cohomology,
-  `Hⁿ(Z, X) ≅ ∏ₐ Hⁿ(D_ρₐ(Eₐ), S_ρₐ(Eₐ))`.
+* {forward}`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle`: attaching the disc bundle
+  of a fibre gauge along its sphere bundle induces isomorphisms
+  $`H_n(D_{\rho}(E), S_{\rho}(E)) \cong H_n(Z, X)`.
+* {forward}`TauCeti.isIso_singularCohomologyMap_of_attach_gaugeDiscBundle`: the same in cohomology,
+  $`H^n(Z, X) \cong H^n(D_{\rho}(E), S_{\rho}(E))`.
+* {forward}`TauCeti.isColimitCofanSingularHomologyOfAttachGaugeDiscBundle`: attaching finitely many
+  disc bundles $`D_{\rho_a}(E_a)` along their sphere bundles with disjoint images gives
+  $`H_n(Z, X) \cong \coprod_a H_n(D_{\rho_a}(E_a), S_{\rho_a}(E_a))`.
+* {forward}`TauCeti.isLimitFanSingularCohomologyOfAttachGaugeDiscBundle`: the same in cohomology,
+  $`H^n(Z, X) \cong \prod_a H^n(D_{\rho_a}(E_a), S_{\rho_a}(E_a))`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.1, Proposition 2.22 and its proof (good pairs and excision).
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261, for the
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261, for the
   attachment of the negative disc bundles of several critical submanifolds on one level.
 -/
 
@@ -105,7 +116,7 @@ section Collar
 variable {B : Type w} {F : Type*} {E : B → Type w} {ρ : TotalSpace F E → ℝ}
 
 variable (ρ) in
-/-- The vectors of the disc bundle of gauge greater than `1/2`. -/
+/-- The vectors of the disc bundle of gauge greater than $`1/2`. -/
 private def outerCollar : Set (gaugeDiscBundle ρ) :=
   {v | 2⁻¹ < ρ v}
 
@@ -134,9 +145,9 @@ variable [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F] [∀ b,
   [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
   (hρ : IsFiberGauge ρ)
 
-/-- The radial push `TauCeti.radialPush 2⁻¹` applied to the gauge in every fibre of the disc
-bundle: at time one it pushes every vector of gauge at least `1/2` out to the sphere bundle and
-doubles the smaller ones. -/
+/-- The radial push {lean}`TauCeti.radialPush (E := ℝ) 2⁻¹` applied to the gauge in every fibre of
+the disc bundle: at time one it pushes every vector of gauge at least $`1/2` out to the sphere
+bundle and doubles the smaller ones. -/
 private def discCollar : C(I × gaugeDiscBundle ρ, gaugeDiscBundle ρ) where
   toFun p := ⟨TotalSpace.mk' F p.2.val.proj (radialPushScale 2⁻¹ p.1 (ρ p.2) • p.2.val.snd), by
     rw [mem_gaugeDiscBundle, hρ.smul_of_nonneg (radialPushScale_nonneg _ _ (hρ.nonneg _)),
@@ -202,14 +213,15 @@ variable {B : Type w} {F : Type*} {E : B → Type w} {ρ : TotalSpace F E → �
   {Z : Type w} [TopologicalSpace Z] {X : Set Z}
   {f : gaugeDiscSpherePair ρ ⟶ TopPair.ofSubset (X := TopCat.of Z) X}
 
-/-- **Attaching a disc bundle induces isomorphisms on relative homology.** Let `ρ` be a fibre gauge
-on a real vector bundle `E → B`, for instance a fibre norm which is continuous on the total space,
-and let `f : (D_ρ(E), S_ρ(E)) ⟶ (Z, X)` be a map of pairs with `X` closed in `Z`. Suppose that `f`
-is a closed embedding of `D_ρ(E)` into `Z` sending a point into `X` only if it lies in `S_ρ(E)`,
-and that `X` together with the image of `f` is all of `Z`: the space `Z` is obtained from `X` by
-attaching `D_ρ(E)` along `S_ρ(E)`. Then `f` induces isomorphisms `Hₙ(D_ρ(E), S_ρ(E)) ≅ Hₙ(Z, X)` on
-relative singular homology, with coefficients in any abelian category with coproducts, in every
-degree. -/
+/-- *Attaching a disc bundle induces isomorphisms on relative homology.* Let {lean}`ρ` be a fibre
+gauge on a real vector bundle $`E \to B`, for instance a fibre norm which is continuous on the total
+space, and let $`f : (D_{\rho}(E), S_{\rho}(E)) \longrightarrow (Z, X)` be a map of pairs with
+{lean}`X` closed in {lean}`Z`. Suppose that {lean}`f` is a closed embedding of $`D_{\rho}(E)` into
+{lean}`Z` sending a point into {lean}`X` only if it lies in $`S_{\rho}(E)`, and that {lean}`X`
+together with the image of {lean}`f` is all of {lean}`Z`: the space {lean}`Z` is obtained from
+{lean}`X` by attaching $`D_{\rho}(E)` along $`S_{\rho}(E)`. Then {lean}`f` induces isomorphisms
+$`H_n(D_{\rho}(E), S_{\rho}(E)) \cong H_n(Z, X)` on relative singular homology, with coefficients in
+any abelian category with coproducts, in every degree. -/
 theorem isIso_singularHomologyMap_of_attach_gaugeDiscBundle
     (hρ : IsFiberGauge ρ) (hX : IsClosed X)
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) (n : ℕ)
@@ -224,10 +236,11 @@ theorem isIso_singularHomologyMap_of_attach_gaugeDiscBundle
     (discCollar hρ) (discCollar_zero hρ) (fun t _ ↦ discCollar_of_mem_range hρ t)
     (fun t _ ↦ discCollar_mem_outerCollar hρ t) (fun _ ↦ discCollar_one_mem_range hρ)
 
-/-- **Attaching a disc bundle induces isomorphisms on relative cohomology.** Under the hypotheses
-of `TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle`, the map of pairs
-`f : (D_ρ(E), S_ρ(E)) ⟶ (Z, X)` induces isomorphisms `Hⁿ(Z, X) ≅ Hⁿ(D_ρ(E), S_ρ(E))` on relative
-singular cohomology, with arbitrary coefficients, in every degree. -/
+/-- *Attaching a disc bundle induces isomorphisms on relative cohomology.* Under the hypotheses of
+{name}`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle`, the map of pairs
+$`f : (D_{\rho}(E), S_{\rho}(E)) \longrightarrow (Z, X)` induces isomorphisms
+$`H^n(Z, X) \cong H^n(D_{\rho}(E), S_{\rho}(E))` on relative singular cohomology, with arbitrary
+coefficients, in every degree. -/
 theorem isIso_singularCohomologyMap_of_attach_gaugeDiscBundle
     (hρ : IsFiberGauge ρ) (hX : IsClosed X)
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) (n : ℕ)
@@ -254,8 +267,8 @@ variable {ι : Type w} {B : ι → Type w} {F : ι → Type*} {E : ∀ a, B a �
   {Z : Type w} [TopologicalSpace Z] {X : Set Z}
   (f : ∀ a, gaugeDiscSpherePair (ρ a) ⟶ TopPair.ofSubset (X := TopCat.of Z) X)
 
-/-- If `X` and the images of the `f a` cover `Z`, so do `X` and the image of the map out of the
-disjoint union of the disc-sphere pairs which is `f a` on the summand of `a`. -/
+/-- If {lean}`X` and the images of the $`f(a)` cover {lean}`Z`, so do {lean}`X` and the image of the
+map out of the disjoint union of the disc-sphere pairs which is $`f(a)` on the summand of $`a`. -/
 private lemma union_range_sigmaCofanIsColimit_desc
     (hfcover : X ∪ ⋃ a, range (TopPair.Hom.fst (f a)) = univ) :
     X ∪ range (TopPair.Hom.fst
@@ -267,8 +280,8 @@ private lemma union_range_sigmaCofanIsColimit_desc
   · obtain ⟨a, v, rfl⟩ := mem_iUnion.1 hz
     exact Or.inr ⟨⟨a, v⟩, TopPair.sigmaCofanIsColimit_desc_fst_apply _ f _⟩
 
-/-- The map out of the disjoint union of the disc-sphere pairs which is `f a` on the summand of `a`
-is a closed embedding when the `f a` are, with pairwise disjoint images. -/
+/-- The map out of the disjoint union of the disc-sphere pairs which is $`f(a)` on the summand of
+$`a` is a closed embedding when the $`f(a)` are, with pairwise disjoint images. -/
 private lemma isClosedEmbedding_fst_sigmaCofanIsColimit_desc [Finite ι]
     (hf : ∀ a, IsClosedEmbedding (TopPair.Hom.fst (f a)))
     (hdisj : Pairwise (Disjoint on fun a ↦ range (TopPair.Hom.fst (f a)))) :
@@ -277,9 +290,9 @@ private lemma isClosedEmbedding_fst_sigmaCofanIsColimit_desc [Finite ι]
   rw [TopPair.sigmaCofanIsColimit_desc_fst]
   exact ContinuousMap.isClosedEmbedding_sigma hf hdisj (locallyFinite_of_finite _)
 
-/-- The map out of the disjoint union of the disc-sphere pairs which is `f a` on the summand of `a`
-sends a point into `X` only if it lies in the disjoint union of the sphere bundles, when each `f a`
-sends a point into `X` only if it lies in the sphere bundle of `Eₐ`. -/
+/-- The map out of the disjoint union of the disc-sphere pairs which is $`f(a)` on the summand of
+$`a` sends a point into {lean}`X` only if it lies in the disjoint union of the sphere bundles, when
+each $`f(a)` sends a point into {lean}`X` only if it lies in the sphere bundle of $`E_a`. -/
 private lemma mem_range_sigma_map_of_fst_sigmaCofanIsColimit_desc_mem
     (hfX : ∀ a, ∀ v : gaugeDiscBundle (ρ a),
       TopPair.Hom.fst (f a) v ∈ X → (v : TotalSpace (F a) (E a)) ∈ gaugeSphereBundle (ρ a))
@@ -290,7 +303,7 @@ private lemma mem_range_sigma_map_of_fst_sigmaCofanIsColimit_desc_mem
   (TopPair.mem_range_sigma_map _).2 (mem_range_gaugeDiscSpherePair_map.2
     (hfX _ _ (TopPair.sigmaCofanIsColimit_desc_fst_apply _ f x ▸ hx)))
 
-/-- The vectors of the disjoint union of the disc bundles of gauge greater than `1/2`. -/
+/-- The vectors of the disjoint union of the disc bundles of gauge greater than $`1/2`. -/
 private def sigmaOuterCollar : Set (Σ a, gaugeDiscBundle (ρ a)) :=
   {x | x.2 ∈ outerCollar (ρ x.1)}
 
@@ -307,9 +320,9 @@ variable [∀ a, TopologicalSpace (B a)] [∀ a, NormedAddCommGroup (F a)] [∀ 
   [∀ a b, AddCommGroup (E a b)] [∀ a b, Module ℝ (E a b)] [∀ a b, TopologicalSpace (E a b)]
   [∀ a, FiberBundle (F a) (E a)] [∀ a, VectorBundle ℝ (F a) (E a)]
 
-/-- The radial push `TauCeti.radialPush 2⁻¹` applied to the gauge in every fibre of every summand
-of the disjoint union of the disc bundles: the homotopies `discCollar` of the summands, followed by
-their inclusions, glued along the disjoint union. -/
+/-- The radial push {lean}`TauCeti.radialPush (E := ℝ) 2⁻¹` applied to the gauge in every fibre of
+every summand of the disjoint union of the disc bundles: the homotopies {name}`discCollar` of the
+summands, followed by their inclusions, glued along the disjoint union. -/
 private def sigmaDiscCollar (hρ : ∀ a, IsFiberGauge (ρ a)) :
     C(I × Σ a, gaugeDiscBundle (ρ a), Σ a, gaugeDiscBundle (ρ a)) :=
   (ContinuousMap.Homotopy.sigma fun a ↦
@@ -321,7 +334,8 @@ section
 
 variable (hρ : ∀ a, IsFiberGauge (ρ a))
 
-/-- On the summand of `a`, the collar deformation of the disjoint union is that of `D_ρₐ(Eₐ)`. -/
+/-- On the summand of $`a`, the collar deformation of the disjoint union is that of
+$`D_{\rho_a}(E_a)`. -/
 private lemma sigmaDiscCollar_apply (t : I) (x : Σ a, gaugeDiscBundle (ρ a)) :
     sigmaDiscCollar hρ (t, x) = ⟨x.1, discCollar (hρ x.1) (t, x.2)⟩ := by
   obtain ⟨a, v⟩ := x
@@ -378,7 +392,7 @@ private lemma isIso_singularHomologyMap_sigmaCofanIsColimit_desc
     (fun t _ ↦ sigmaDiscCollar_mem_sigmaOuterCollar hρ t)
     (fun _ ↦ sigmaDiscCollar_one_mem_range hρ)
 
-/-- The cohomology form of `isIso_singularHomologyMap_sigmaCofanIsColimit_desc`. -/
+/-- The cohomology form of {name}`isIso_singularHomologyMap_sigmaCofanIsColimit_desc`. -/
 private lemma isIso_singularCohomologyMap_sigmaCofanIsColimit_desc
     (hρ : ∀ a, IsFiberGauge (ρ a)) (hX : IsClosed X)
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
@@ -400,16 +414,18 @@ private lemma isIso_singularCohomologyMap_sigmaCofanIsColimit_desc
     (fun t _ ↦ sigmaDiscCollar_mem_sigmaOuterCollar hρ t)
     (fun _ ↦ sigmaDiscCollar_one_mem_range hρ)
 
-/-- **Attaching several disc bundles: relative homology is the coproduct.** Let `Eₐ → Bₐ`, for `a`
-in a finite type, be real vector bundles with fibre gauges `ρₐ`, for instance fibre norms which are
-continuous on the total spaces, the bundles having possibly different bases and ranks, and let
-`f a : (D_ρₐ(Eₐ), S_ρₐ(Eₐ)) ⟶ (Z, X)` be maps of pairs with `X` closed in `Z`. Suppose that each
-`f a` is a closed embedding of `D_ρₐ(Eₐ)` into `Z` sending a point into `X` only if it lies in
-`S_ρₐ(Eₐ)`, that the images of the `f a` are pairwise disjoint, and that `X` together with these
-images is all of `Z`: the space `Z` is obtained from `X` by attaching the disc bundles `D_ρₐ(Eₐ)`
-along their sphere bundles. Then, in every degree and with coefficients in any abelian category
-with coproducts, `Hₙ(Z, X)` is the coproduct of the `Hₙ(D_ρₐ(Eₐ), S_ρₐ(Eₐ))`, with the maps
-induced by the `f a` as the coproduct inclusions. -/
+/-- *Attaching several disc bundles: relative homology is the coproduct.* Let $`E_a \to B_a`, for
+$`a` in a finite type, be real vector bundles with fibre gauges $`\rho_a`, for instance fibre norms
+which are continuous on the total spaces, the bundles having possibly different bases and ranks, and
+let $`f(a) : (D_{\rho_a}(E_a), S_{\rho_a}(E_a)) \longrightarrow (Z, X)` be maps of pairs with
+{lean}`X` closed in {lean}`Z`. Suppose that each $`f(a)` is a closed embedding of $`D_{\rho_a}(E_a)`
+into {lean}`Z` sending a point into {lean}`X` only if it lies in $`S_{\rho_a}(E_a)`, that the images
+of the $`f(a)` are pairwise disjoint, and that {lean}`X` together with these images is all of
+{lean}`Z`: the space {lean}`Z` is obtained from {lean}`X` by attaching the disc bundles
+$`D_{\rho_a}(E_a)` along their sphere bundles. Then, in every degree and with coefficients in any
+abelian category with coproducts, $`H_n(Z, X)` is the coproduct of the
+$`H_n(D_{\rho_a}(E_a), S_{\rho_a}(E_a))`, with the maps induced by the $`f(a)` as the coproduct
+inclusions. -/
 def isColimitCofanSingularHomologyOfAttachGaugeDiscBundle
     (hρ : ∀ a, IsFiberGauge (ρ a)) (hX : IsClosed X)
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) (n : ℕ)
@@ -430,10 +446,10 @@ def isColimitCofanSingularHomologyOfAttachGaugeDiscBundle
       rw [cofan_mk_inj, cofan_mk_inj, asIso_hom, ← TopPair.singularHomologyMap_comp]
       exact congrArg (TopPair.singularHomologyMap · R n) (Cofan.IsColimit.fac _ f a))
 
-/-- **Attaching several disc bundles: relative cohomology is the product.** Under the hypotheses of
-`TauCeti.isColimitCofanSingularHomologyOfAttachGaugeDiscBundle`, in every degree and with arbitrary
-coefficients, `Hⁿ(Z, X)` is the product of the `Hⁿ(D_ρₐ(Eₐ), S_ρₐ(Eₐ))`, with the maps induced by
-the `f a` as the product projections. -/
+/-- *Attaching several disc bundles: relative cohomology is the product.* Under the hypotheses of
+{name}`TauCeti.isColimitCofanSingularHomologyOfAttachGaugeDiscBundle`, in every degree and with
+arbitrary coefficients, $`H^n(Z, X)` is the product of the $`H^n(D_{\rho_a}(E_a), S_{\rho_a}(E_a))`,
+with the maps induced by the $`f(a)` as the product projections. -/
 def isLimitFanSingularCohomologyOfAttachGaugeDiscBundle
     (hρ : ∀ a, IsFiberGauge (ρ a)) (hX : IsClosed X)
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)

@@ -10,50 +10,54 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
 public import TauCeti.Topology.Homotopy.MappingPath.PathFibration
 public import TauCeti.Topology.Homotopy.SerreFibration.Connected
 public import TauCeti.Topology.PathSpace.Moore.Replacement.MappingPathFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit maps of the Moore loops on the fibre of the Moore-path replacement
 
-Let `p : E → B` be a continuous map and `F'` the fibre over `b` of its Moore-path replacement
-(`TauCeti.MooreReplacement.Fiber`): the pairs of a point `e` of `E` and a Moore path in `B` from
-`p e` to `b`, on which the Moore loops at `b` act on the right by concatenation. The **orbit map**
-of a point `x = (e, γ)` of `F'` (`TauCeti.MooreReplacement.Fiber.orbitMap`) is
+Let $`p : E \to B` be a continuous map and $`F'` the fibre over $`b` of its Moore-path replacement
+({name}`TauCeti.MooreReplacement.Fiber`): the pairs of a point $`e` of $`E` and a Moore path in $`B`
+from $`p(e)` to $`b`, on which the Moore loops at $`b` act on the right by concatenation. The *orbit
+map* of a point $`x = (e, \gamma)` of $`F'` ({forward}`TauCeti.MooreReplacement.Fiber.orbitMap`) is
 
-`Ω_b B → F'`,  `ω ↦ x · ω = (e, γ · ω)`.
+$`\Omega_b B \to F'`,  $`\omega \mapsto x \cdot \omega = (e, \gamma \cdot \omega)`.
 
-Up to homotopy it is the inclusion of a fibre of a Hurewicz fibration. The comparison of `F'` with
-the mapping-path fibre, a homotopy equivalence over `E`
-(`TauCeti.MooreReplacement.Fiber.fiberHomotopyEquivMappingPathFiber`), intertwines the Moore action
-with concatenation of loops up to homotopy
-(`TauCeti.MooreReplacement.Fiber.toMappingPathFiberActHomotopy`). It therefore carries the orbit map
-to the inclusion of the fibre over `e` of the source projection of the mapping-path fibre, a
-Hurewicz fibration (`TauCeti.MappingPathFiber.isHurewiczFibration_proj`), precomposed with a
-homotopy equivalence from the Moore loops onto that fibre: reparametrize a loop to the unit
-interval and concatenate it after the path of `x`. So the orbit map is as connected as the total
-space `E` (`TauCeti.MooreReplacement.Fiber.isNConnected_orbitMap`): if `π_k(E, e)` is trivial for
-every `k ≤ n`, the orbit map is `n`-connected. This is the part `Ω_b B → F' → E` of the exact
-homotopy sequence of the projection `F' → E`.
+Up to homotopy it is the inclusion of a fibre of a Hurewicz fibration. The comparison of $`F'` with
+the mapping-path fibre, a homotopy equivalence over $`E`
+({name}`TauCeti.MooreReplacement.Fiber.fiberHomotopyEquivMappingPathFiber`), intertwines the Moore
+action with concatenation of loops up to homotopy
+({name}`TauCeti.MooreReplacement.Fiber.toMappingPathFiberActHomotopy`). It therefore carries the
+orbit map to the inclusion of the fibre over $`e` of the source projection of the mapping-path
+fibre, a Hurewicz fibration ({name}`TauCeti.MappingPathFiber.isHurewiczFibration_proj`), precomposed
+with a homotopy equivalence from the Moore loops onto that fibre: reparametrize a loop to the unit
+interval and concatenate it after the path of $`x`. So the orbit map is as connected as the total
+space $`E` ({forward}`TauCeti.MooreReplacement.Fiber.isNConnected_orbitMap`): if $`\pi_k(E, e)` is
+trivial for every $`k \le n`, the orbit map is $`n`-connected. This is the part
+$`\Omega_b B \to F' \to E` of the exact homotopy sequence of the projection $`F' \to E`.
 
-For the Hopf fibration `S³ → S²`, whose total space is `2`-connected, the orbit map
-`Ω S² → F'` is therefore `2`-connected: it induces isomorphisms on `π₀` and `π₁` and on
-homology in degrees `0` and `1`. It is this map through which the Moore loops of the base act on
-the chains of `F'`, the DG local system of the fibration.
+For the Hopf fibration $`S^3 \to S^2`, whose total space is $`2`-connected, the orbit map
+$`\Omega S^2 \to F'` is therefore $`2`-connected: it induces isomorphisms on $`\pi_0` and $`\pi_1`
+and on homology in degrees $`0` and $`1`. It is this map through which the Moore loops of the base
+act on the chains of $`F'`, the DG local system of the fibration.
 
 ## Main definitions
 
-* `TauCeti.MooreReplacement.Fiber.orbitMap x`: the orbit map `ω ↦ x · ω`.
+* {forward}`TauCeti.MooreReplacement.Fiber.orbitMap` applied to $`x`: the orbit map
+  $`\omega \mapsto x \cdot \omega`.
 
 ## Main results
 
-* `TauCeti.MooreReplacement.Fiber.orbitMap_mul`: the orbit map is equivariant for right
+* {forward}`TauCeti.MooreReplacement.Fiber.orbitMap_mul`: the orbit map is equivariant for right
   multiplication of loops.
-* `TauCeti.MooreReplacement.Fiber.isNConnected_orbitMap`: the orbit map of a point over `e` is
-  `n`-connected when `E` is `n`-connected at `e`.
+* {forward}`TauCeti.MooreReplacement.Fiber.isNConnected_orbitMap`: the orbit map of a point over
+  $`e` is $`n`-connected when $`E` is $`n`-connected at $`e`.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter IV.8 (the
-  fibre sequence `ΩB → F → E`).
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter IV.8 (the
+  fibre sequence $`\Omega B \to F \to E`).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1.
 -/
@@ -71,8 +75,8 @@ namespace TauCeti.MooreReplacement.Fiber
 
 variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] {p : C(E, B)} {b : B}
 
-/-- The **orbit map** of a point `x` of the fibre `F'` of the Moore-path replacement: the Moore
-loops at `b` act on `x`, `ω ↦ x · ω`. -/
+/-- The *orbit map* of a point {lean}`x` of the fibre $`F'` of the Moore-path replacement: the Moore
+loops at {lean}`b` act on {lean}`x`, $`\omega \mapsto x \cdot \omega`. -/
 def orbitMap (x : Fiber p b) : C(MooreLoopSpace B b, Fiber p b) :=
   ⟨x.act, continuous_act.comp (continuous_const.prodMk continuous_id)⟩
 
@@ -80,14 +84,15 @@ def orbitMap (x : Fiber p b) : C(MooreLoopSpace B b, Fiber p b) :=
 theorem orbitMap_apply (x : Fiber p b) (ω : MooreLoopSpace B b) : orbitMap x ω = x.act ω :=
   (rfl)
 
-/-- The orbit map is equivariant: it sends the product `ω * ω'` to `(x · ω) · ω'`. -/
+/-- The orbit map is equivariant: it sends the product $`\omega \cdot \omega'` to
+$`(x \cdot \omega) \cdot \omega'`. -/
 theorem orbitMap_mul (x : Fiber p b) (ω ω' : MooreLoopSpace B b) :
     orbitMap x (ω * ω') = op ω' • orbitMap x ω :=
   act_mul x ω ω'
 
-/-- The homotopy equivalence from the Moore loops at `b` to the fibre over `x.val.point` of the
-source projection of the mapping-path fibre: reparametrize a Moore loop to the unit interval and
-concatenate the comparison of the path of `x` with it. -/
+/-- The homotopy equivalence from the Moore loops at {lean}`b` to the fibre over {lean}`x.val.point`
+of the source projection of the mapping-path fibre: reparametrize a Moore loop to the unit interval
+and concatenate the comparison of the path of {lean}`x` with it. -/
 private def loopFiberHomotopyEquiv (x : Fiber p b) :
     MooreLoopSpace B b ≃ₕ {q : MappingPathFiber p b // MappingPathFiber.proj p b q = x.val.point} :=
   (MooreLoopSpace.homotopyEquivPath b).trans
@@ -95,7 +100,7 @@ private def loopFiberHomotopyEquiv (x : Fiber p b) :
       ((MappingPathFiber.toPath p b (toMappingPathFiber p b x)).cast
         (by rw [toMappingPathFiber_val]) rfl)).symm
 
-/-- The value of `loopFiberHomotopyEquiv x` at a Moore loop `ω`. -/
+/-- The value of {lean}`loopFiberHomotopyEquiv x` at a Moore loop {lean}`ω`. -/
 private theorem loopFiberHomotopyEquiv_apply (x : Fiber p b) (ω : MooreLoopSpace B b) :
     loopFiberHomotopyEquiv x ω = (MappingPathFiber.projFiberHomeomorphPath p b x.val.point).symm
       (((MappingPathFiber.toPath p b (toMappingPathFiber p b x)).cast
@@ -105,8 +110,8 @@ private theorem loopFiberHomotopyEquiv_apply (x : Fiber p b) (ω : MooreLoopSpac
     MappingPathFiber.projFiberHomotopyEquivLoopSpace_symm_apply]
 
 /-- The orbit map, followed by the comparison with the mapping-path fibre, is homotopic to the
-inclusion of the fibre over `x.val.point` of the source projection, after
-`loopFiberHomotopyEquiv x`. -/
+inclusion of the fibre over {lean}`x.val.point` of the source projection, after
+{lean}`loopFiberHomotopyEquiv x`. -/
 private theorem homotopic_toMappingPathFiber_comp_orbitMap (x : Fiber p b) :
     ((⟨Subtype.val, continuous_subtypeVal⟩ :
         C({q : MappingPathFiber p b // MappingPathFiber.proj p b q = x.val.point},
@@ -122,10 +127,11 @@ private theorem homotopic_toMappingPathFiber_comp_orbitMap (x : Fiber p b) :
         simp [Path.trans_apply])
       (ContinuousMap.ext fun ω ↦ by simp)⟩
 
-/-- **The orbit map is as connected as the total space.** Let `x` be a point of the fibre `F'`
-over `b` of the Moore-path replacement of `p : E → B`, lying over `e = x.val.point`. If `π_k(E, e)`
-is trivial for every `k ≤ n`, then the orbit map `Ω_b B → F'`, `ω ↦ x · ω`, is `n`-connected: it
-induces isomorphisms on `π_k` for `k < n` and a surjection on `π_n`. -/
+/-- *The orbit map is as connected as the total space.* Let {lean}`x` be a point of the fibre $`F'`
+over {lean}`b` of the Moore-path replacement of $`p : E \to B`, lying over $`e` equal to
+{lean}`x.val.point`. If $`\pi_k(E, e)` is trivial for every $`k \le n`, then the orbit map
+$`\Omega_b B \to F'`, $`\omega \mapsto x \cdot \omega`, is {lean}`n`-connected: it induces
+isomorphisms on $`\pi_k` for $`k < n` and a surjection on $`\pi_n`. -/
 theorem isNConnected_orbitMap (x : Fiber p b) {n : ℕ}
     (hE : ∀ k ≤ n, Subsingleton (π_ k E x.val.point)) : (orbitMap x).IsNConnected n := by
   have hφ : (fiberHomotopyEquivMappingPathFiber p b).toHomotopyEquiv.toFun =

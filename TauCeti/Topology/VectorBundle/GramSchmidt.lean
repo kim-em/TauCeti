@@ -8,24 +8,30 @@ module
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 
+set_option doc.verso true
+
 /-!
 # Continuous orthonormal frames
 
 The native Gram–Schmidt process is continuous for continuous families of linearly independent
-vectors in a vector bundle over an `RCLike` field `𝕜` whose fibres carry inner products with
-continuous norm (`TauCeti.ContinuousFiberNorm`): a continuous Riemannian bundle for `𝕜 = ℝ`, a
-continuous Hermitian bundle for `𝕜 = ℂ`. Only an initial segment of the family matters: the
-`n`-th vector needs the inputs up to and including `n` to be continuous, and those strictly
-before `n` to be linearly independent, or those up to and including `n` for the normalized
-process. Applying it to the inverse image of a fixed basis under a bundle trivialization gives
-continuous local orthonormal bases. The construction uses Mathlib's
-`InnerProductSpace.gramSchmidt` and `gramSchmidtNormed`, including their span and orthonormality
-theorems, rather than a separate orthogonalization procedure.
+vectors in a vector bundle over an {name}`RCLike` field $`\mathbb{k}` whose fibres carry inner
+products with continuous norm ({name}`TauCeti.ContinuousFiberNorm`): a continuous Riemannian bundle
+for $`\mathbb{k} = \mathbb{R}`, a continuous Hermitian bundle for $`\mathbb{k} = \mathbb{C}`. Only
+an initial segment of the family matters: the $`n`-th vector needs the inputs up to and including
+$`n` to be continuous, and those strictly before $`n` to be linearly independent, or those up to and
+including $`n` for the normalized process. Applying it to the inverse image of a fixed basis under a
+bundle trivialization gives continuous local orthonormal bases. The construction uses Mathlib's
+{name}`InnerProductSpace.gramSchmidt` and
+{name (full := InnerProductSpace.gramSchmidtNormed)}`gramSchmidtNormed`, including their span and
+orthonormality theorems, rather than a separate orthogonalization procedure.
 
-The continuity argument follows the sectionwise Gram–Schmidt construction of Patrick Massot
-and Michael Rothgang in Mathlib PR [#26221](https://github.com/leanprover-community/mathlib4/pull/26221),
-revision `c487a9a1d25ee47368d6e095f701fc633bb6847a`, adapted to arbitrary continuous base spaces,
-families over a varying base map and `RCLike` scalars.
+The continuity argument follows the sectionwise Gram–Schmidt construction of Patrick Massot and
+Michael Rothgang in Mathlib PR
+[#26221](https://github.com/leanprover-community/mathlib4/pull/26221), revision
+[c487a9a1d25ee47368d6e095f701fc633bb6847a][mathlib4-c487a9a], adapted to arbitrary continuous base
+spaces, families over a varying base map and {name}`RCLike` scalars.
+
+[mathlib4-c487a9a]: https://github.com/leanprover-community/mathlib4/tree/c487a9a1d25ee47368d6e095f701fc633bb6847a
 -/
 
 public section

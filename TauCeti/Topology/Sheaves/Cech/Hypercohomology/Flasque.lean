@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.BoundedBel
 public import TauCeti.Topology.Sheaves.Cech.Flasque
 public import TauCeti.Topology.Sheaves.Cech.Hypercohomology.Augmentation
 
+set_option doc.verso true
+
 /-!
 # Bounded-below flasque complexes compute Čech hypercohomology
 
@@ -26,7 +28,7 @@ complexes in the total Čech construction.
 The Stacks Project, Cohomology of Sheaves, §20.25, Lemma 20.25.1
 ([tag 08BN](https://stacks.math.columbia.edu/tag/08BN)), uses the same augmentation
 for bounded-below injective complexes. Here the finite-cover extension to flasque
-terms uses `TopCat.Sheaf.quasiIso_cechAugmentation_of_isFlasque_moduleCat`.
+terms uses {name}`TopCat.Sheaf.quasiIso_cechAugmentation_of_isFlasque_moduleCat`.
 -/
 
 public section

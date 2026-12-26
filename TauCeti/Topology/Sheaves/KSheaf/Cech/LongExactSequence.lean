@@ -11,45 +11,56 @@ public import TauCeti.Topology.Sheaves.KSheaf.Cech.Basic
 import TauCeti.CategoryTheory.Limits.Preserves.Shapes.Kernels
 import TauCeti.Topology.Sheaves.KSheaf.Cech.Stalk
 import TauCeti.Topology.Sheaves.KSheaf.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact sequence of compact-cover Čech cohomology for stalkwise exact sequences
 
-Let `0 ⟶ F ⟶ G ⟶ H ⟶ 0` be a sequence of K-presheaves of modules on a compact Hausdorff space,
-whose values are colimits over compact neighbourhoods (the third K-sheaf axiom), and which is
-short exact on every stalk `F({x}) ⟶ G({x}) ⟶ H({x})` and at the empty set. It need not be
+Let $`0 \longrightarrow F \longrightarrow G \longrightarrow H \longrightarrow 0` be a sequence of
+K-presheaves of modules on a compact Hausdorff space, whose values are colimits over compact
+neighbourhoods (the third K-sheaf axiom), and which is short exact on every stalk
+$`F(\{x\}) \longrightarrow G(\{x\}) \longrightarrow H(\{x\})` and at the empty set. It need not be
 exact on the other compact sets. Pardon's Lemma A.4.20 says that it still induces a long exact
 sequence of compact-cover Čech cohomology
-`0 ⟶ H⁰(F) ⟶ H⁰(G) ⟶ H⁰(H) ⟶ H¹(F) ⟶ ⋯ ⟶ Hⁿ(F) ⟶ Hⁿ(G) ⟶ Hⁿ(H) ⟶ Hⁿ⁺¹(F) ⟶ ⋯`.
+$`0 \longrightarrow H^0(F) \longrightarrow H^0(G) \longrightarrow H^0(H) \longrightarrow H^1(F) \longrightarrow \cdots \longrightarrow H^n(F) \longrightarrow H^n(G) \longrightarrow H^n(H) \longrightarrow H^{n+1}(F) \longrightarrow \cdots`.
 
-The sequence `0 ⟶ ker g ⟶ G ⟶ coim g ⟶ 0` of the right map `g : G ⟶ H` is short exact on every
-compact set, so it has the long exact sequence of
-`TauCeti.CategoryTheory.cechCohomologyδ`. The comparison maps `F ⟶ ker g` and
-`coim g ≅ im g ⟶ H` are isomorphisms on stalks and at `∅`, so they induce isomorphisms on Čech
-cohomology (`TopCat.KPresheaf.isIso_compactCoverCechCohomology_map_of_forall_isIso_app_singleton`
-for the first, and the vanishing of the Čech cohomology of `coker g` for the second). The connecting
-map `TopCat.KPresheaf.compactCoverCechCohomologyδ` is transported along these isomorphisms.
+The sequence
+$`0 \longrightarrow \ker g \longrightarrow G \longrightarrow \operatorname{coim}(g) \longrightarrow 0`
+of the right map $`g : G \longrightarrow H` is short exact on every compact set, so it has the long
+exact sequence of {name}`TauCeti.CategoryTheory.cechCohomologyδ`. The comparison maps
+$`F \longrightarrow \ker g` and $`\operatorname{coim}(g) \cong im g \longrightarrow H` are
+isomorphisms on stalks and at $`\emptyset`, so they induce isomorphisms on Čech cohomology
+({name}`TopCat.KPresheaf.isIso_compactCoverCechCohomology_map_of_forall_isIso_app_singleton` for the
+first, and the vanishing of the Čech cohomology of $`\operatorname{coker}(g)` for the second). The
+connecting map {forward}`TopCat.KPresheaf.compactCoverCechCohomologyδ` is transported along these
+isomorphisms.
 
-The short exactness at `∅` cannot be dropped: the Čech complexes of a cover by two disjoint compact
-sets see the values on their empty intersection.
+The short exactness at $`\emptyset` cannot be dropped: the Čech complexes of a cover by two disjoint
+compact sets see the values on their empty intersection.
 
 ## Main definitions
 
-* `TopCat.KPresheaf.compactCoverCechCohomologyδ`: the connecting map `Hⁿ(H) ⟶ Hⁿ⁺¹(F)`.
+* {forward}`TopCat.KPresheaf.compactCoverCechCohomologyδ`: the connecting map
+  $`H^n(H) \longrightarrow H^{n+1}(F)`.
 
 ## Main results
 
-* `TopCat.KPresheaf.map_comp_compactCoverCechCohomologyδ_comp_map`: the connecting map is that of
-  `0 ⟶ ker g ⟶ G ⟶ coim g ⟶ 0`, up to the isomorphisms induced by `coim g ⟶ H` and `F ⟶ ker g`.
-* `TopCat.KPresheaf.compactCoverCechCohomologyδ_naturality`: the connecting map is natural in
-  morphisms of stalkwise short exact sequences.
-* `TopCat.KPresheaf.mono_compactCoverCechCohomology_map_zero`: exactness at `H⁰(F)`, that is,
-  `H⁰(F) ⟶ H⁰(G)` is a monomorphism (Pardon, Lemma A.4.20).
-* `TopCat.KPresheaf.compactCoverCechCohomology_exact₁`: exactness at `Hⁿ⁺¹(F)`, after the
-  connecting map (Pardon, Lemma A.4.20).
-* `TopCat.KPresheaf.compactCoverCechCohomology_exact₂` and
-  `TopCat.KPresheaf.compactCoverCechCohomology_exact₃`: exactness at `Hⁿ(G)` and `Hⁿ(H)`
-  (Pardon, Lemma A.4.20).
+* {forward}`TopCat.KPresheaf.map_comp_compactCoverCechCohomologyδ_comp_map`: the connecting map is
+  that of
+  $`0 \longrightarrow \ker g \longrightarrow G \longrightarrow \operatorname{coim}(g) \longrightarrow 0`,
+  up to the isomorphisms induced by $`\operatorname{coim}(g) \longrightarrow H` and
+  $`F \longrightarrow \ker g`.
+* {forward}`TopCat.KPresheaf.compactCoverCechCohomologyδ_naturality`: the connecting map is natural
+  in morphisms of stalkwise short exact sequences.
+* {forward}`TopCat.KPresheaf.mono_compactCoverCechCohomology_map_zero`: exactness at $`H^0(F)`, that
+  is, $`H^0(F) \longrightarrow H^0(G)` is a monomorphism (Pardon, Lemma A.4.20).
+* {forward}`TopCat.KPresheaf.compactCoverCechCohomology_exact₁`: exactness at $`H^{n+1}(F)`, after
+  the connecting map (Pardon, Lemma A.4.20).
+* {forward}`TopCat.KPresheaf.compactCoverCechCohomology_exact₂` and
+  {forward}`TopCat.KPresheaf.compactCoverCechCohomology_exact₃`: exactness at $`H^n(G)` and
+  $`H^n(H)` (Pardon, Lemma A.4.20).
 
 ## References
 
@@ -76,8 +87,9 @@ variable {X : TopCat.{u}} [CompactSpace X] [T2Space X] {R : Type u} [Ring R]
   (hbot : (S.map ((evaluation _ (ModuleCat.{u} R)).obj (op ⊥))).ShortExact)
   (hstalk : ∀ x : X, (S.map ((evaluation _ (ModuleCat.{u} R)).obj (op {x}))).ShortExact)
 
-/-- The sequence `0 ⟶ ker g ⟶ G ⟶ coim g ⟶ 0` of the right map `g` of `S`, which is short exact
-on every compact set. -/
+/-- The sequence
+$`0 \longrightarrow \ker g \longrightarrow G \longrightarrow \operatorname{coim}(g) \longrightarrow 0`
+of the right map $`g` of {lean}`S`, which is short exact on every compact set. -/
 private abbrev kernelCoimage (S : ShortComplex (KPresheaf (ModuleCat.{u} R) X)) :
     ShortComplex (KPresheaf (ModuleCat.{u} R) X) :=
   ShortComplex.mk (kernel.ι S.g) (Abelian.coimage.π S.g) (by simp)
@@ -88,7 +100,7 @@ private lemma shortExact_kernelCoimage (S : ShortComplex (KPresheaf (ModuleCat.{
   { exact := ShortComplex.exact_cokernel (kernel.ι S.g) }
 
 include h₁ h₂ h₃ hbot hstalk in
-/-- `S.X₁ ⟶ ker g` induces isomorphisms on compact-cover Čech cohomology. -/
+/-- The map from {lean}`S.X₁` to $`\ker g` induces isomorphisms on compact-cover Čech cohomology. -/
 private lemma isIso_map_kernelLift (n : ℕ) :
     IsIso ((compactCoverCechCohomology X (ModuleCat.{u} R) n).map
       (kernel.lift S.g S.f S.zero)) :=
@@ -99,7 +111,8 @@ private lemma isIso_map_kernelLift (n : ℕ) :
       (hstalk x)) n
 
 include h₂ h₃ hbot hstalk in
-/-- `coim g ⟶ S.X₃` induces isomorphisms on compact-cover Čech cohomology. -/
+/-- The map from $`\operatorname{coim}(g)` to {lean}`S.X₃` induces isomorphisms on compact-cover
+Čech cohomology. -/
 private lemma isIso_map_factorThruCoimage (n : ℕ) :
     IsIso ((compactCoverCechCohomology X (ModuleCat.{u} R) n).map
       (Abelian.factorThruCoimage S.g)) := by
@@ -121,19 +134,23 @@ private lemma isIso_map_factorThruCoimage (n : ℕ) :
   rw [hfac, Functor.map_comp]
   infer_instance
 
-/-- The connecting map of the long exact sequence of `0 ⟶ ker g ⟶ G ⟶ coim g ⟶ 0`. -/
+/-- The connecting map of the long exact sequence of
+$`0 \longrightarrow \ker g \longrightarrow G \longrightarrow \operatorname{coim}(g) \longrightarrow 0`.
+-/
 private abbrev kernelCoimageδ (S : ShortComplex (KPresheaf (ModuleCat.{u} R) X)) (n : ℕ) :
     (compactCoverCechCohomology X (ModuleCat.{u} R) n).obj (Abelian.coimage S.g) ⟶
       (compactCoverCechCohomology X (ModuleCat.{u} R) (n + 1)).obj (kernel S.g) :=
   cechCohomologyδ FiniteCompactCover.toFormalCoproduct (fun _ _ h ↦ h)
     (fun _ ↦ (shortExact_kernelCoimage S).map_of_exact _) n
 
-/-- **The connecting map of a stalkwise short exact sequence of K-presheaves.** For a sequence
-`0 ⟶ F ⟶ G ⟶ H ⟶ 0` of K-presheaves of modules on a compact Hausdorff space satisfying the third
-K-sheaf axiom, which is short exact on every stalk and at `∅`, the connecting map
-`Hⁿ(H) ⟶ Hⁿ⁺¹(F)` on compact-cover Čech cohomology. It is the connecting map of
-`0 ⟶ ker g ⟶ G ⟶ coim g ⟶ 0`, composed with the inverses of the isomorphisms induced by
-`coim g ⟶ H` and `F ⟶ ker g`. -/
+/-- *The connecting map of a stalkwise short exact sequence of K-presheaves.* For a sequence
+$`0 \longrightarrow F \longrightarrow G \longrightarrow H \longrightarrow 0` of K-presheaves of
+modules on a compact Hausdorff space satisfying the third K-sheaf axiom, which is short exact on
+every stalk and at $`\emptyset`, the connecting map $`H^n(H) \longrightarrow H^{n+1}(F)` on
+compact-cover Čech cohomology. It is the connecting map of
+$`0 \longrightarrow \ker g \longrightarrow G \longrightarrow \operatorname{coim}(g) \longrightarrow 0`,
+composed with the inverses of the isomorphisms induced by
+$`\operatorname{coim}(g) \longrightarrow H` and $`F \longrightarrow \ker g`. -/
 def compactCoverCechCohomologyδ (n : ℕ) :
     (compactCoverCechCohomology X (ModuleCat.{u} R) n).obj S.X₃ ⟶
       (compactCoverCechCohomology X (ModuleCat.{u} R) (n + 1)).obj S.X₁ :=
@@ -144,8 +161,10 @@ def compactCoverCechCohomologyδ (n : ℕ) :
       inv ((compactCoverCechCohomology X (ModuleCat.{u} R) (n + 1)).map
         (kernel.lift S.g S.f S.zero))
 
-/-- The connecting map, preceded by the map induced by `coim g ⟶ H`, is the connecting map of
-`0 ⟶ ker g ⟶ G ⟶ coim g ⟶ 0` followed by the inverse of the map induced by `F ⟶ ker g`. -/
+/-- The connecting map, preceded by the map induced by $`\operatorname{coim}(g) \longrightarrow H`,
+is the connecting map of
+$`0 \longrightarrow \ker g \longrightarrow G \longrightarrow \operatorname{coim}(g) \longrightarrow 0`
+followed by the inverse of the map induced by $`F \longrightarrow \ker g`. -/
 private lemma map_factorThruCoimage_comp_compactCoverCechCohomologyδ (n : ℕ) :
     have := isIso_map_kernelLift h₁ h₂ h₃ hbot hstalk (n + 1)
     (compactCoverCechCohomology X (ModuleCat.{u} R) n).map (Abelian.factorThruCoimage S.g) ≫
@@ -154,23 +173,27 @@ private lemma map_factorThruCoimage_comp_compactCoverCechCohomologyδ (n : ℕ) 
         (kernel.lift S.g S.f S.zero)) := by
   simp [compactCoverCechCohomologyδ]
 
-/-- `Hⁿ(g)` factors through `Hⁿ(coim g)`. -/
+/-- $`H^n(g)` factors through $`H^n(\operatorname{coim}(g))`. -/
 private lemma map_g_eq (n : ℕ) :
     (compactCoverCechCohomology X (ModuleCat.{u} R) n).map S.g =
       (compactCoverCechCohomology X (ModuleCat.{u} R) n).map (Abelian.coimage.π S.g) ≫
         (compactCoverCechCohomology X (ModuleCat.{u} R) n).map (Abelian.factorThruCoimage S.g) := by
   rw [← Functor.map_comp, Abelian.coimage.fac]
 
-/-- `Hⁿ(f)` factors through `Hⁿ(ker g)`. -/
+/-- $`H^n(f)` factors through $`H^n(\ker g)`. -/
 private lemma map_f_eq (n : ℕ) :
     (compactCoverCechCohomology X (ModuleCat.{u} R) n).map S.f =
       (compactCoverCechCohomology X (ModuleCat.{u} R) n).map (kernel.lift S.g S.f S.zero) ≫
         (compactCoverCechCohomology X (ModuleCat.{u} R) n).map (kernel.ι S.g) := by
   rw [← Functor.map_comp, kernel.lift_ι]
 
-/-- **The connecting map through `0 ⟶ ker g ⟶ G ⟶ coim g ⟶ 0`.** Composed with the maps induced
-by `coim g ⟶ H` and `F ⟶ ker g`, the connecting map of a stalkwise short exact sequence is the
-connecting map of the objectwise short exact sequence `0 ⟶ ker g ⟶ G ⟶ coim g ⟶ 0`. -/
+/-- *The connecting map through
+$`0 \to \ker g \to G \to \operatorname{coim}(g) \to 0`.*
+Composed with the maps induced by $`\operatorname{coim}(g) \longrightarrow H` and
+$`F \longrightarrow \ker g`, the connecting map of a stalkwise short exact sequence is the
+connecting map of the objectwise short exact sequence
+$`0 \longrightarrow \ker g \longrightarrow G \longrightarrow \operatorname{coim}(g) \longrightarrow 0`.
+-/
 theorem map_comp_compactCoverCechCohomologyδ_comp_map (n : ℕ) :
     (compactCoverCechCohomology X (ModuleCat.{u} R) n).map (Abelian.factorThruCoimage S.g) ≫
       compactCoverCechCohomologyδ h₁ h₂ h₃ hbot hstalk n ≫
@@ -182,9 +205,9 @@ theorem map_comp_compactCoverCechCohomologyδ_comp_map (n : ℕ) :
           { exact := ShortComplex.exact_cokernel (kernel.ι S.g) } _) n := by
   simp [compactCoverCechCohomologyδ]
 
-/-- **Naturality of the connecting map.** A morphism `φ : S ⟶ T` of stalkwise short exact
-sequences of K-presheaves satisfying the third K-sheaf axiom commutes with the connecting maps of
-`S` and `T`. -/
+/-- *Naturality of the connecting map.* A morphism $`\varphi : S \longrightarrow T` of stalkwise
+short exact sequences of K-presheaves satisfying the third K-sheaf axiom commutes with the
+connecting maps of {lean}`S` and {lean}`T`. -/
 @[reassoc]
 theorem compactCoverCechCohomologyδ_naturality
     {T : ShortComplex (KPresheaf (ModuleCat.{u} R) X)}
@@ -247,10 +270,12 @@ theorem compactCoverCechCohomologyδ_comp (n : ℕ) :
   exact cechCohomologyδ_comp (S := kernelCoimage S) _ _ _ n
 
 include h₁ h₂ h₃ hbot hstalk in
-/-- **Pardon, Lemma A.4.20, exactness at the middle term.** For a sequence `0 ⟶ F ⟶ G ⟶ H ⟶ 0` of
-K-presheaves of modules on a compact Hausdorff space satisfying the third K-sheaf axiom, which is
-short exact on every stalk and at `∅`, the sequence `Hⁿ(F) ⟶ Hⁿ(G) ⟶ Hⁿ(H)` of compact-cover Čech
-cohomology is exact. -/
+/-- *Pardon, Lemma A.4.20, exactness at the middle term.* For a sequence
+$`0 \longrightarrow F \longrightarrow G \longrightarrow H \longrightarrow 0` of K-presheaves of
+modules on a compact Hausdorff space satisfying the third K-sheaf axiom, which is short exact on
+every stalk and at $`\emptyset`, the sequence
+$`H^n(F) \longrightarrow H^n(G) \longrightarrow H^n(H)` of compact-cover Čech cohomology is exact.
+-/
 theorem compactCoverCechCohomology_exact₂ (n : ℕ) :
     (S.map (compactCoverCechCohomology X (ModuleCat.{u} R) n)).Exact := by
   have := isIso_map_kernelLift h₁ h₂ h₃ hbot hstalk n
@@ -266,10 +291,12 @@ theorem compactCoverCechCohomology_exact₂ (n : ℕ) :
       (Abelian.factorThruCoimage S.g)))
     (by simp [map_f_eq]) (by simp [map_g_eq])
 
-/-- **Pardon, Lemma A.4.20, exactness at the right term.** For a sequence `0 ⟶ F ⟶ G ⟶ H ⟶ 0` of
-K-presheaves of modules on a compact Hausdorff space satisfying the third K-sheaf axiom, which is
-short exact on every stalk and at `∅`, the sequence `Hⁿ(G) ⟶ Hⁿ(H) ⟶ Hⁿ⁺¹(F)` of compact-cover
-Čech cohomology is exact. -/
+/-- *Pardon, Lemma A.4.20, exactness at the right term.* For a sequence
+$`0 \longrightarrow F \longrightarrow G \longrightarrow H \longrightarrow 0` of K-presheaves of
+modules on a compact Hausdorff space satisfying the third K-sheaf axiom, which is short exact on
+every stalk and at $`\emptyset`, the sequence
+$`H^n(G) \longrightarrow H^n(H) \longrightarrow H^{n+1}(F)` of compact-cover Čech cohomology is
+exact. -/
 theorem compactCoverCechCohomology_exact₃ (n : ℕ) :
     (ShortComplex.mk ((compactCoverCechCohomology X (ModuleCat.{u} R) n).map S.g)
       (compactCoverCechCohomologyδ h₁ h₂ h₃ hbot hstalk n)
@@ -287,10 +314,12 @@ theorem compactCoverCechCohomology_exact₃ (n : ℕ) :
       (kernel.lift S.g S.f S.zero))).symm (by simp [map_g_eq])
     (map_factorThruCoimage_comp_compactCoverCechCohomologyδ h₁ h₂ h₃ hbot hstalk n)
 
-/-- **Pardon, Lemma A.4.20, exactness at the left term.** For a sequence `0 ⟶ F ⟶ G ⟶ H ⟶ 0` of
-K-presheaves of modules on a compact Hausdorff space satisfying the third K-sheaf axiom, which is
-short exact on every stalk and at `∅`, the sequence `Hⁿ(H) ⟶ Hⁿ⁺¹(F) ⟶ Hⁿ⁺¹(G)` of compact-cover
-Čech cohomology is exact. -/
+/-- *Pardon, Lemma A.4.20, exactness at the left term.* For a sequence
+$`0 \longrightarrow F \longrightarrow G \longrightarrow H \longrightarrow 0` of K-presheaves of
+modules on a compact Hausdorff space satisfying the third K-sheaf axiom, which is short exact on
+every stalk and at $`\emptyset`, the sequence
+$`H^n(H) \longrightarrow H^{n+1}(F) \longrightarrow H^{n+1}(G)` of compact-cover Čech cohomology is
+exact. -/
 theorem compactCoverCechCohomology_exact₁ (n : ℕ) :
     (ShortComplex.mk (compactCoverCechCohomologyδ h₁ h₂ h₃ hbot hstalk n)
       ((compactCoverCechCohomology X (ModuleCat.{u} R) (n + 1)).map S.f)
@@ -310,10 +339,11 @@ theorem compactCoverCechCohomology_exact₁ (n : ℕ) :
     (by simp [map_f_eq])
 
 include h₁ h₂ h₃ hbot hstalk in
-/-- **Pardon, Lemma A.4.20, the initial term.** For a sequence `0 ⟶ F ⟶ G ⟶ H ⟶ 0` of
-K-presheaves of modules on a compact Hausdorff space satisfying the third K-sheaf axiom, which is
-short exact on every stalk and at `∅`, the map `H⁰(F) ⟶ H⁰(G)` on compact-cover Čech cohomology
-is a monomorphism. -/
+/-- *Pardon, Lemma A.4.20, the initial term.* For a sequence
+$`0 \longrightarrow F \longrightarrow G \longrightarrow H \longrightarrow 0` of K-presheaves of
+modules on a compact Hausdorff space satisfying the third K-sheaf axiom, which is short exact on
+every stalk and at $`\emptyset`, the map $`H^0(F) \longrightarrow H^0(G)` on compact-cover Čech
+cohomology is a monomorphism. -/
 theorem mono_compactCoverCechCohomology_map_zero :
     Mono ((compactCoverCechCohomology X (ModuleCat.{u} R) 0).map S.f) := by
   have := isIso_map_kernelLift h₁ h₂ h₃ hbot hstalk 0

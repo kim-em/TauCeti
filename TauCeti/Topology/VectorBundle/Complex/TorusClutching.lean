@@ -8,75 +8,83 @@ module
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Connected
 public import TauCeti.Topology.VectorBundle.Complex.RelativeClutching
 import TauCeti.Topology.VectorBundle.FiberCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The clutching number of a complex vector bundle over a torus
 
-Let `E` be a complex vector bundle over a space `X`, with finite-dimensional model fibre `F`. A map
-of the torus to `X` is read, as for the area condition `TauCeti.VanishesOnTori`, as a map
-`u : I² → X` of the square that agrees on opposite edges, `u (1, t) = u (0, t)` and
-`u (s, 1) = u (s, 0)`. This file defines the first Chern number `c₁(u^* E)[T²]` of the pulled-back
-bundle by clutching (`TauCeti.torusClutchingNumber`), the torus counterpart of the clutching
-number `TauCeti.clutchingNumber` of a sphere.
+Let $`E` be a complex vector bundle over a space $`X`, with finite-dimensional model fibre $`F`. A
+map of the torus to $`X` is read, as for the area condition
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.Cylinder")}`TauCeti.VanishesOnTori`,
+as a map $`u : I^2 \to X` of the square that agrees on opposite edges, $`u(1, t) = u(0, t)` and
+$`u(s, 1) = u(s, 0)`. This file defines the first Chern number $`c_1(u^* E)[T^2]` of the pulled-back
+bundle by clutching ({forward}`TauCeti.torusClutchingNumber`), the torus counterpart of the
+clutching number {name}`TauCeti.clutchingNumber` of a sphere.
 
 The pulled-back bundle over the torus is trivial over the square, which is the torus cut open along
-two circles, and over the union `S¹ ∨ S¹` of these circles. A **torus frame** along `u`
-(`TauCeti.IsTorusFrame`) is a frame of `E` along `u` continuous on the boundary `∂I²` that takes the
-same values on opposite edges, so that it is a frame over `S¹ ∨ S¹`. The clutching number of the
-torus is the relative clutching number of the square relative to a torus frame,
-`TauCeti.relativeClutchingNumber u τ`: the winding number around `∂I²` of the determinant of the
-transition from a frame over the square to `τ`. It is the clutching description of `c₁` on a closed
-surface: a frame over a disc and a frame over the complement of the disc, compared along the
-boundary circle.
+two circles, and over the union $`S^1 \lor S^1` of these circles. A *torus frame* along $`u`
+({forward}`TauCeti.IsTorusFrame`) is a frame of $`E` along $`u` continuous on the boundary
+$`\partial I^2` that takes the same values on opposite edges, so that it is a frame over
+$`S^1 \lor S^1`. The clutching number of the torus is the relative clutching number of the square
+relative to a torus frame, {name}`TauCeti.relativeClutchingNumber` of $`u` and $`\tau`: the
+winding number around $`\partial I^2` of the determinant of the transition from a frame over the
+square to $`\tau`. It is the clutching description of $`c_1` on a closed surface: a frame over a
+disc and a frame over the complement of the disc, compared along the boundary circle.
 
-* **Independence of the torus frame.** Two torus frames `τ` and `τ'` give the same relative
-  clutching number (`TauCeti.IsTorusFrame.relativeClutchingNumber_eq`): the transition from `τ` to
-  `τ'` also agrees on opposite edges, and a circle-valued map on `∂I²` agreeing on opposite edges
-  has degree `0` (`TauCeti.squareBoundaryDegree_eq_zero_of_periodic`), since the boundary of the
-  square runs along each circle of the torus once in each direction.
-* **Existence of torus frames.** Every map of the torus has a torus frame
-  (`TauCeti.exists_isTorusFrame`), and so does every homotopy through maps of the torus, as a family
-  continuous in the time of the homotopy (`TauCeti.exists_isTorusFrame_homotopy`). Starting from a
-  frame `Φ` over the whole square, the frame `Φ (1, t)` differs from `Φ (0, t)` by an automorphism
-  `A t` of `F`, and `Φ (s, 1)` from `Φ (s, 0)` by `B s`. Composing `Φ` on the left and bottom edges
-  with paths of automorphisms from `1` to `B 0` and to `A 0`, which exist because the group of
-  automorphisms of `F` is path connected
-  (`ContinuousLinearEquiv.exists_continuous_path_refl_family`), and on the right and top edges with
-  the same paths followed by `A t` and `B s`, gives a torus frame. At the corner `(1, 1)` the two
-  prescriptions agree because `A` and `B` both compare frames at the four corners.
-* **Frames with monodromy.** If a frame `Ψ` over the whole square takes the same values on the
-  top and bottom edges and `Ψ (1, t) = Ψ (0, t) ∘ k t` across the vertical edges, then the torus
-  clutching number is minus the winding of `det k`
-  (`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_frame`): twisting `Ψ` along the boundary by
-  automorphisms equal to `(k t)⁻¹` on the right edge (`TauCeti.exists_twisted_boundary`) gives a
-  torus frame. This computes the first Chern number of the torus glued from two cylinders with
-  frames that agree on their common boundary loops.
-* **Homotopy invariance.** Homotopic maps of the torus, through maps of the torus, have the same
-  clutching number (`TauCeti.torusClutchingNumber_eq_of_homotopy`).
-* **Transposition.** Exchanging the two coordinates of the torus, `(s, t) ↦ u (t, s)`, reverses its
-  orientation and negates the clutching number (`TauCeti.torusClutchingNumber_comp_squareSwap`):
-  read through the transposition, a torus frame is again a torus frame, and the degree around the
-  boundary of the square changes sign (`TauCeti.squareBoundaryDegree_comp_squareSwap`).
-* **Reflection.** Reflecting the first coordinate of the torus, `(s, t) ↦ u (1 - s, t)`, also
+* *Independence of the torus frame.* Two torus frames $`\tau` and $`\tau'` give the same relative
+  clutching number ({forward}`TauCeti.IsTorusFrame.relativeClutchingNumber_eq`): the transition from
+  $`\tau` to $`\tau'` also agrees on opposite edges, and a circle-valued map on $`\partial I^2`
+  agreeing on opposite edges has degree $`0`
+  ({name}`TauCeti.squareBoundaryDegree_eq_zero_of_periodic`), since the boundary of the square runs
+  along each circle of the torus once in each direction.
+* *Existence of torus frames.* Every map of the torus has a torus frame
+  ({forward}`TauCeti.exists_isTorusFrame`), and so does every homotopy through maps of the torus, as
+  a family continuous in the time of the homotopy ({forward}`TauCeti.exists_isTorusFrame_homotopy`).
+  Starting from a frame $`\Phi` over the whole square, the frame $`\Phi (1, t)` differs from
+  $`\Phi (0, t)` by an automorphism $`A(t)` of $`F`, and $`\Phi (s, 1)` from $`\Phi (s, 0)` by
+  $`B(s)`. Composing $`\Phi` on the left and bottom edges with paths of automorphisms from $`1` to
+  $`B(0)` and to $`A(0)`, which exist because the group of automorphisms of $`F` is path connected
+  ({name}`ContinuousLinearEquiv.exists_continuous_path_refl_family`), and on the right and top edges
+  with the same paths followed by $`A(t)` and $`B(s)`, gives a torus frame. At the corner $`(1, 1)`
+  the two prescriptions agree because $`A` and $`B` both compare frames at the four corners.
+* *Frames with monodromy.* If a frame $`\Psi` over the whole square takes the same values on the top
+  and bottom edges and $`\Psi (1, t) = \Psi (0, t) \circ k t` across the vertical edges, then the
+  torus clutching number is minus the winding of $`\det k`
+  ({forward}`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_frame`): twisting $`\Psi` along the
+  boundary by automorphisms equal to $`(k t)^{-1}` on the right edge
+  ({forward}`TauCeti.exists_twisted_boundary`) gives a torus frame. This computes the first Chern
+  number of the torus glued from two cylinders with frames that agree on their common boundary
+  loops.
+* *Homotopy invariance.* Homotopic maps of the torus, through maps of the torus, have the same
+  clutching number ({forward}`TauCeti.torusClutchingNumber_eq_of_homotopy`).
+* *Transposition.* Exchanging the two coordinates of the torus, $`(s, t) \mapsto u (t, s)`, reverses
+  its orientation and negates the clutching number
+  ({forward}`TauCeti.torusClutchingNumber_comp_squareSwap`): read through the transposition, a torus
+  frame is again a torus frame, and the degree around the boundary of the square changes sign
+  ({name}`TauCeti.squareBoundaryDegree_comp_squareSwap`).
+* *Reflection.* Reflecting the first coordinate of the torus, $`(s, t) \mapsto u (1 - s, t)`, also
   reverses its orientation and negates the clutching number
-  (`TauCeti.torusClutchingNumber_comp_squareReflect`).
-* **Additivity.** If `w₁` and `w₂` are maps of the torus with the same bottom edge, the map `w`
-  running through `w₁` and then `w₂` in the second coordinate has clutching number the sum of
-  theirs (`TauCeti.torusClutchingNumber_eq_add`). Frames over the two squares that agree with a
-  common frame on their bottom and top edges (`TauCeti.exists_frame_bottom_eq_top_eq`) glue to a
-  frame over the square of `w`, and the winding of the determinant across its vertical edges is
-  the sum of the windings across the two halves.
-* **Spheres.** A sphere `p`, a map of the square sending its boundary to a point, is a map of the
+  ({forward}`TauCeti.torusClutchingNumber_comp_squareReflect`).
+* *Additivity.* If $`w_1` and $`w_2` are maps of the torus with the same bottom edge, the map $`w`
+  running through $`w_1` and then $`w_2` in the second coordinate has clutching number the sum of
+  theirs ({forward}`TauCeti.torusClutchingNumber_eq_add`). Frames over the two squares that agree
+  with a common frame on their bottom and top edges
+  ({forward}`TauCeti.exists_frame_bottom_eq_top_eq`) glue to a frame over the square of $`w`, and
+  the winding of the determinant across its vertical edges is the sum of the windings across the two
+  halves.
+* *Spheres.* A sphere $`p`, a map of the square sending its boundary to a point, is a map of the
   torus, and its torus clutching number is its clutching number
-  (`TauCeti.torusClutchingNumber_eq_clutchingNumber`). This is the value of `c₁` on the torus
-  mapped to the sphere by collapsing `S¹ ∨ S¹`, a map of degree one.
-* **Bundle maps.** Semilinear bundle maps carry torus frames to torus frames
-  (`TauCeti.IsTorusFrame.map`). Complex-linear bundle maps preserve torus clutching numbers
-  (`TauCeti.torusClutchingNumber_map_of_continuousLinearEquiv`) and conjugate-linear ones reverse
-  them (`TauCeti.torusClutchingNumber_map_of_conjugateLinear`). In particular a complex vector
-  bundle with a real structure, a conjugate-linear automorphism of the bundle covering the identity,
-  has torus clutching number `0` on every map of the torus
-  (`TauCeti.torusClutchingNumber_eq_zero_of_conjugateLinear`).
+  ({forward}`TauCeti.torusClutchingNumber_eq_clutchingNumber`). This is the value of $`c_1` on the
+  torus mapped to the sphere by collapsing $`S^1 \lor S^1`, a map of degree one.
+* *Bundle maps.* Semilinear bundle maps carry torus frames to torus frames
+  ({forward}`TauCeti.IsTorusFrame.map`). Complex-linear bundle maps preserve torus clutching numbers
+  ({forward}`TauCeti.torusClutchingNumber_map_of_continuousLinearEquiv`) and conjugate-linear ones
+  reverse them ({forward}`TauCeti.torusClutchingNumber_map_of_conjugateLinear`). In particular a
+  complex vector bundle with a real structure, a conjugate-linear automorphism of the bundle
+  covering the identity, has torus clutching number $`0` on every map of the torus
+  ({forward}`TauCeti.torusClutchingNumber_eq_zero_of_conjugateLinear`).
 
 For a symplectic manifold, the vanishing of the first Chern number on all maps of the torus is the
 Chern half of symplectic atoroidality, under which Hamiltonian Floer theory is graded on all free
@@ -84,44 +92,49 @@ homotopy classes of loops.
 
 ## Main definitions
 
-* `TauCeti.IsTorusFrame u τ`: `τ` is a frame of `E` along `u`, continuous on `∂I²` and agreeing on
-  opposite edges.
-* `TauCeti.torusClutchingNumber F E u`: the first Chern number of `E` on the torus `u`.
+* {forward}`TauCeti.IsTorusFrame` of $`u` and $`\tau`: $`\tau` is a frame of $`E` along $`u`,
+  continuous on $`\partial I^2` and agreeing on opposite edges.
+* {forward}`TauCeti.torusClutchingNumber` of $`F`, $`E` and $`u`: the first Chern number of $`E` on
+  the torus $`u`.
 
 ## Main results
 
-* `TauCeti.IsTorusFrame.apply_right_eq_left`, `TauCeti.IsTorusFrame.apply_top_eq_bottom`: a map
-  of the square with a torus frame agrees on opposite edges.
-* `TauCeti.IsTorusFrame.relativeClutchingNumber_eq`: independence of the torus frame.
-* `TauCeti.exists_isTorusFrame_homotopy`, `TauCeti.exists_isTorusFrame`: torus frames exist along
-  homotopies of maps of the torus and along maps of the torus.
-* `TauCeti.IsTorusFrame.torusClutchingNumber_eq`: the torus clutching number is the relative
-  clutching number relative to any torus frame.
-* `TauCeti.torusClutchingNumber_eq_zero_of_not_periodic`: the value `0` off maps of the torus.
-* `TauCeti.torusClutchingNumber_mul_two_pi_eq_of_frame`: the torus clutching number from a frame
-  over the square that differs across the vertical edges by a loop `k` of automorphisms, minus the
-  winding of `det k`.
-* `TauCeti.torusClutchingNumber_eq_zero_of_frame`: the value `0` from a frame over the square that
-  takes the same values on opposite edges.
-* `TauCeti.torusClutchingNumber_eq_of_homotopy`: homotopy invariance.
-* `TauCeti.IsTorusFrame.comp_squareSwap`, `TauCeti.torusClutchingNumber_comp_squareSwap`: torus
-  frames and clutching numbers under the transposition of the torus.
-* `TauCeti.exists_frame_bottom_eq_top_eq`: frames over the square with a prescribed bottom and
-  top edge.
-* `TauCeti.torusClutchingNumber_eq_add`: additivity under concatenation.
-* `TauCeti.torusClutchingNumber_eq_clutchingNumber`: comparison with spheres.
-* `TauCeti.IsTorusFrame.map`: bundle maps carry torus frames to torus frames.
-* `TauCeti.torusClutchingNumber_map_of_continuousLinearEquiv`,
-  `TauCeti.torusClutchingNumber_map_of_conjugateLinear`,
-  `TauCeti.torusClutchingNumber_eq_zero_of_conjugateLinear`: bundle maps and real structures.
+* {forward}`TauCeti.IsTorusFrame.apply_right_eq_left`,
+  {forward}`TauCeti.IsTorusFrame.apply_top_eq_bottom`: a map of the square with a torus frame agrees
+  on opposite edges.
+* {forward}`TauCeti.IsTorusFrame.relativeClutchingNumber_eq`: independence of the torus frame.
+* {forward}`TauCeti.exists_isTorusFrame_homotopy`, {forward}`TauCeti.exists_isTorusFrame`: torus
+  frames exist along homotopies of maps of the torus and along maps of the torus.
+* {forward}`TauCeti.IsTorusFrame.torusClutchingNumber_eq`: the torus clutching number is the
+  relative clutching number relative to any torus frame.
+* {forward}`TauCeti.torusClutchingNumber_eq_zero_of_not_periodic`: the value $`0` off maps of the
+  torus.
+* {forward}`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_frame`: the torus clutching number from a
+  frame over the square that differs across the vertical edges by a loop $`k` of automorphisms,
+  minus the winding of $`\det k`.
+* {forward}`TauCeti.torusClutchingNumber_eq_zero_of_frame`: the value $`0` from a frame over the
+  square that takes the same values on opposite edges.
+* {forward}`TauCeti.torusClutchingNumber_eq_of_homotopy`: homotopy invariance.
+* {forward}`TauCeti.IsTorusFrame.comp_squareSwap`,
+  {forward}`TauCeti.torusClutchingNumber_comp_squareSwap`: torus frames and clutching numbers under
+  the transposition of the torus.
+* {forward}`TauCeti.exists_frame_bottom_eq_top_eq`: frames over the square with a prescribed bottom
+  and top edge.
+* {forward}`TauCeti.torusClutchingNumber_eq_add`: additivity under concatenation.
+* {forward}`TauCeti.torusClutchingNumber_eq_clutchingNumber`: comparison with spheres.
+* {forward}`TauCeti.IsTorusFrame.map`: bundle maps carry torus frames to torus frames.
+* {forward}`TauCeti.torusClutchingNumber_map_of_continuousLinearEquiv`,
+  {forward}`TauCeti.torusClutchingNumber_map_of_conjugateLinear`,
+  {forward}`TauCeti.torusClutchingNumber_eq_zero_of_conjugateLinear`: bundle maps and real
+  structures.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a closed surface by clutching).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.2 (symplectic atoroidality,
-  `f^*[ω] = f^*(2c₁) = 0` on tori) and §4.2 (the cotangent bundle).
+  $`f^*[\omega] = f^*(2c_1) = 0` on tori) and §4.2 (the cotangent bundle).
 -/
 
 public section
@@ -142,11 +155,12 @@ variable [TopologicalSpace X] [FiniteDimensional ℂ F]
 
 /-! ### Torus frames -/
 
-/-- A **torus frame** of `E` along a map `u : I² → X` of the square: a family of complex-linear
-isomorphisms `τ y : F ≃ E (u y)`, continuous along the boundary `∂I²` of the square, that takes the
-same values on opposite edges, read as points of the total space. When `u` agrees on opposite
-edges, so that it is a map of the torus, such a `τ` is a frame of the pulled-back bundle over the
-two circles `S¹ ∨ S¹` of the torus along which the square is glued. -/
+/-- A *torus frame* of {lean}`E` along a map $`u : I^2 \to X` of the square: a family of
+complex-linear isomorphisms $`\tau(y) : F \simeq E(u(y))`, continuous along the boundary
+$`\partial I^2` of the square, that takes the same values on opposite edges, read as points of the
+total space. When {lean}`u` agrees on opposite edges, so that it is a map of the torus, such a
+{lean}`τ` is a frame of the pulled-back bundle over the two circles $`S^1 \lor S^1` of the torus
+along which the square is glued. -/
 structure IsTorusFrame (u : C(Fin 2 → I, X)) (τ : ∀ y, F ≃L[ℂ] E (u y)) : Prop where
   /-- The frame is continuous along the boundary of the square. -/
   continuousOn :
@@ -173,7 +187,7 @@ theorem IsTorusFrame.apply_top_eq_bottom {u : C(Fin 2 → I, X)} {τ : ∀ y, F 
     (hτ : IsTorusFrame u τ) (s : I) : u ![s, 1] = u ![s, 0] :=
   congrArg TotalSpace.proj (hτ.top_eq_bottom s 0)
 
-/-- **Independence of the torus frame.** Two torus frames along `u` have the same relative
+/-- *Independence of the torus frame.* Two torus frames along {lean}`u` have the same relative
 clutching number. -/
 theorem IsTorusFrame.relativeClutchingNumber_eq {u : C(Fin 2 → I, X)}
     {τ τ' : ∀ y, F ≃L[ℂ] E (u y)} (hτ : IsTorusFrame u τ) (hτ' : IsTorusFrame u τ') :
@@ -190,12 +204,14 @@ theorem IsTorusFrame.relativeClutchingNumber_eq {u : C(Fin 2 → I, X)}
 
 /-! ### Existence of torus frames -/
 
-/-- **Automorphisms along the boundary of the square twisted by `A` and `B`.** Given automorphisms
-`A (r, t)` and `B (r, s)` of `F`, continuous in both variables, such that the two ways of going
-around the corner `(1, 1)` agree, there are automorphisms `ψ (r, y)` along the boundary of the
-square, continuous on `I × ∂I²`, with `ψ (r, (1, t)) = A (r, t) ∘ ψ (r, (0, t))` and
-`ψ (r, (s, 1)) = B (r, s) ∘ ψ (r, (s, 0))`. They are paths from the identity to `A (r, 0)` along the
-bottom edge and to `B (r, 0)` along the left edge, followed by `A` and `B` on the opposite edges. -/
+/-- *Automorphisms along the boundary of the square twisted by {lean}`A` and {lean}`B`.* Given
+automorphisms $`A(r, t)` and $`B(r, s)` of {lean}`F`, continuous in both variables, such that the
+two ways of going around the corner $`(1, 1)` agree, there are automorphisms $`\psi (r, y)` along
+the boundary of the square, continuous on $`I \times \partial I^2`, with
+$`\psi (r, (1, t)) = A (r, t) \circ \psi (r, (0, t))` and
+$`\psi (r, (s, 1)) = B (r, s) \circ \psi (r, (s, 0))`. They are paths from the identity to
+$`A(r, 0)` along the bottom edge and to $`B(r, 0)` along the left edge, followed by {lean}`A` and
+{lean}`B` on the opposite edges. -/
 theorem exists_twisted_boundary {A B : I × I → F ≃L[ℂ] F}
     (hA : Continuous fun q ↦ (A q : F →L[ℂ] F)) (hB : Continuous fun q ↦ (B q : F →L[ℂ] F))
     (hAB : ∀ r, (B (r, 0)).trans (A (r, 1)) = (A (r, 0)).trans (B (r, 1))) :
@@ -245,11 +261,12 @@ theorem exists_twisted_boundary {A B : I × I → F ≃L[ℂ] F}
   · simp [hψR (by simp : (r, ![1, t]).2 0 = 1), hψL (by simp : (r, ![0, t]).2 0 = 0)]
   · simp [hψT (by simp : (r, ![s, 1]).2 1 = 1), hψB (by simp : (r, ![s, 0]).2 1 = 0)]
 
-/-- **Automorphisms along the boundary of the square with prescribed vertical edges.** Given
-continuous families `A₀`, `A₁` and `C` of automorphisms of `F` with `A₀ 1 = C 0 ∘ A₀ 0` and
-`A₁ 1 = C 1 ∘ A₁ 0`, there are automorphisms `ψ y` along the boundary of the square, continuous on
-`∂I²`, equal to `A₀` on the left edge and to `A₁` on the right edge, with
-`ψ (s, 1) = C s ∘ ψ (s, 0)`. On the bottom edge they are a path from `A₀ 0` to `A₁ 0`. -/
+/-- *Automorphisms along the boundary of the square with prescribed vertical edges.* Given
+continuous families {lean}`A₀`, {lean}`A₁` and {lean}`C` of automorphisms of {lean}`F` with
+{lean}`A₀ 1 = C 0 ∘ A₀ 0` and {lean}`A₁ 1 = C 1 ∘ A₁ 0`, there are automorphisms $`\psi y` along the
+boundary of the square, continuous on $`\partial I^2`, equal to {lean}`A₀` on the left edge and to
+{lean}`A₁` on the right edge, with $`\psi (s, 1) = C s \circ \psi (s, 0)`. On the bottom edge they
+are a path from {lean}`A₀ 0` to {lean}`A₁ 0`. -/
 theorem exists_boundary_automorphisms_eq_left_right {A₀ A₁ C : I → F ≃L[ℂ] F}
     (hA₀c : Continuous fun t ↦ (A₀ t : F →L[ℂ] F)) (hA₁c : Continuous fun t ↦ (A₁ t : F →L[ℂ] F))
     (hCc : Continuous fun s ↦ (C s : F →L[ℂ] F)) (hA₀C : A₀ 1 = (A₀ 0).trans (C 0))
@@ -301,10 +318,10 @@ theorem exists_boundary_automorphisms_eq_left_right {A₀ A₁ C : I → F ≃L[
   rw [hψT (by simp : ![s, (1 : I)] 1 = 1), hψB (by simp : ![s, (0 : I)] 1 = 0)]
   simp
 
-/-- **Torus frames along homotopies.** Let `H : I × I² → X` be a homotopy through maps of the
-torus: each `H (r, ·)` agrees on opposite edges of the square. Then there is a family `T` of frames
-along `H`, continuous over `I × ∂I²`, such that each `T (r, ·)` is a torus frame along
-`H (r, ·)`. -/
+/-- *Torus frames along homotopies.* Let $`H : I \times I^2 \to X` be a homotopy through maps of the
+torus: each $`H (r, \cdot)` agrees on opposite edges of the square. Then there is a family $`T` of
+frames along {lean}`H`, continuous over $`I \times \partial I^2`, such that each $`T (r, \cdot)` is
+a torus frame along $`H (r, \cdot)`. -/
 theorem exists_isTorusFrame_homotopy (H : C(I × (Fin 2 → I), X))
     (hR : ∀ r t, H (r, ![1, t]) = H (r, ![0, t])) (hT : ∀ r s, H (r, ![s, 1]) = H (r, ![s, 0])) :
     ∃ T : ∀ q, F ≃L[ℂ] E (H q),
@@ -351,7 +368,7 @@ theorem exists_isTorusFrame_homotopy (H : C(I × (Fin 2 → I), X))
   · exact (congrArg (fun g : F ≃L[ℂ] F ↦
       TotalSpace.mk' F (H (r, ![s, 1])) (Φ (r, ![s, 1]) (g v))) (hψT r s)).trans (hB (r, s) _)
 
-/-- **Torus frames exist.** A map of the square that agrees on opposite edges has a torus frame. -/
+/-- *Torus frames exist.* A map of the square that agrees on opposite edges has a torus frame. -/
 theorem exists_isTorusFrame (u : C(Fin 2 → I, X)) (hR : ∀ t, u ![1, t] = u ![0, t])
     (hT : ∀ s, u ![s, 1] = u ![s, 0]) : ∃ τ : ∀ y, F ≃L[ℂ] E (u y), IsTorusFrame u τ := by
   obtain ⟨T, -, hT'⟩ := exists_isTorusFrame_homotopy (F := F) (E := E)
@@ -362,13 +379,13 @@ theorem exists_isTorusFrame (u : C(Fin 2 → I, X)) (hR : ∀ t, u ![1, t] = u !
 
 variable (F E) in
 open Classical in
-/-- The **clutching number of a torus**: the first Chern number of `E` on a map `u : I² → X` of the
-square agreeing on opposite edges, read as a map of the torus. It is the relative clutching number
-of `E` along `u` relative to any torus frame
-(`TauCeti.IsTorusFrame.torusClutchingNumber_eq`), and torus frames exist exactly when `u` agrees
-on opposite edges (`TauCeti.exists_isTorusFrame`, `TauCeti.IsTorusFrame.apply_right_eq_left`,
-`TauCeti.IsTorusFrame.apply_top_eq_bottom`). Otherwise it is `0`
-(`TauCeti.torusClutchingNumber_eq_zero_of_not_periodic`). -/
+/-- The *clutching number of a torus*: the first Chern number of {lean}`E` on a map $`u : I^2 \to X`
+of the square agreeing on opposite edges, read as a map of the torus. It is the relative clutching
+number of {lean}`E` along {lean}`u` relative to any torus frame
+({forward}`TauCeti.IsTorusFrame.torusClutchingNumber_eq`), and torus frames exist exactly when
+{lean}`u` agrees on opposite edges ({name}`TauCeti.exists_isTorusFrame`,
+{name}`TauCeti.IsTorusFrame.apply_right_eq_left`, {name}`TauCeti.IsTorusFrame.apply_top_eq_bottom`).
+Otherwise it is $`0` ({forward}`TauCeti.torusClutchingNumber_eq_zero_of_not_periodic`). -/
 def torusClutchingNumber (u : C(Fin 2 → I, X)) : ℤ :=
   if h : ∃ τ : ∀ y, F ≃L[ℂ] E (u y), IsTorusFrame u τ then relativeClutchingNumber u h.choose
   else 0
@@ -381,7 +398,7 @@ theorem IsTorusFrame.torusClutchingNumber_eq {u : C(Fin 2 → I, X)} {τ : ∀ y
   exact h.choose_spec.relativeClutchingNumber_eq hτ
 
 /-- The torus clutching number of a map of the square that does not agree on opposite edges, and
-so is not a map of the torus, is `0`. -/
+so is not a map of the torus, is $`0`. -/
 theorem torusClutchingNumber_eq_zero_of_not_periodic {u : C(Fin 2 → I, X)}
     (h : ¬((∀ t, u ![1, t] = u ![0, t]) ∧ ∀ s, u ![s, 1] = u ![s, 0])) :
     torusClutchingNumber F E u = 0 :=
@@ -402,9 +419,9 @@ private theorem totalSpaceMk_congr {u : C(Fin 2 → I, X)} (τ : ∀ y, F ≃L[�
 omit [FiniteDimensional ℂ F] [FiberBundle F E] [VectorBundle ℂ F E]
   [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℂ (E x)] in
 open SingularCube in
-/-- A torus frame along `u`, read through the transposition `(s, t) ↦ (t, s)` of the square, is a
-torus frame along the transposed map: the transposition exchanges the two pairs of opposite
-edges. -/
+/-- A torus frame along {lean}`u`, read through the transposition $`(s, t) \mapsto (t, s)` of the
+square, is a torus frame along the transposed map: the transposition exchanges the two pairs of
+opposite edges. -/
 theorem IsTorusFrame.comp_squareSwap {u : C(Fin 2 → I, X)} {τ : ∀ y, F ≃L[ℂ] E (u y)}
     (hτ : IsTorusFrame u τ) : IsTorusFrame (u.comp squareSwap) fun y ↦ τ (squareSwap y) where
   continuousOn := hτ.continuousOn.comp (squareSwap.continuous.prodMap continuous_id).continuousOn
@@ -417,9 +434,9 @@ theorem IsTorusFrame.comp_squareSwap {u : C(Fin 2 → I, X)} {τ : ∀ y, F ≃L
       (totalSpaceMk_congr τ (by simp : squareSwap ![s, 0] = ![0, s]) v).symm)
 
 open SingularCube in
-/-- **Transposing the torus reverses the clutching number.** The map `(s, t) ↦ u (t, s)` of the
-torus has clutching number minus that of `u`: the transposition reverses the orientation of the
-torus, so `c₁` changes sign on it. -/
+/-- *Transposing the torus reverses the clutching number.* The map $`(s, t) \mapsto u (t, s)` of the
+torus has clutching number minus that of {lean}`u`: the transposition reverses the orientation of
+the torus, so $`c_1` changes sign on it. -/
 theorem torusClutchingNumber_comp_squareSwap (u : C(Fin 2 → I, X)) :
     torusClutchingNumber F E (u.comp squareSwap) = -torusClutchingNumber F E u := by
   by_cases hu : (∀ t, u ![1, t] = u ![0, t]) ∧ ∀ s, u ![s, 1] = u ![s, 0]
@@ -442,9 +459,9 @@ theorem torusClutchingNumber_comp_squareSwap (u : C(Fin 2 → I, X)) :
 omit [FiniteDimensional ℂ F] [FiberBundle F E] [VectorBundle ℂ F E]
   [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℂ (E x)] in
 open SingularCube in
-/-- A torus frame along `u`, read through the reflection `(s, t) ↦ (1 - s, t)` of the square, is a
-torus frame along the reflected map: the reflection exchanges the left and right edges and maps
-the top and bottom edges to themselves. -/
+/-- A torus frame along {lean}`u`, read through the reflection $`(s, t) \mapsto (1 - s, t)` of the
+square, is a torus frame along the reflected map: the reflection exchanges the left and right edges
+and maps the top and bottom edges to themselves. -/
 theorem IsTorusFrame.comp_squareReflect {u : C(Fin 2 → I, X)} {τ : ∀ y, F ≃L[ℂ] E (u y)}
     (hτ : IsTorusFrame u τ) : IsTorusFrame (u.comp squareReflect) fun y ↦ τ (squareReflect y) where
   continuousOn := hτ.continuousOn.comp
@@ -458,9 +475,9 @@ theorem IsTorusFrame.comp_squareReflect {u : C(Fin 2 → I, X)} {τ : ∀ y, F �
       (totalSpaceMk_congr τ (by simp : squareReflect ![s, 0] = ![σ s, 0]) v).symm)
 
 open SingularCube in
-/-- **Reflecting the torus reverses the clutching number.** The map `(s, t) ↦ u (1 - s, t)` of the
-torus has clutching number minus that of `u`: the reflection reverses the orientation of the
-torus, so `c₁` changes sign on it. -/
+/-- *Reflecting the torus reverses the clutching number.* The map $`(s, t) \mapsto u (1 - s, t)` of
+the torus has clutching number minus that of {lean}`u`: the reflection reverses the orientation of
+the torus, so $`c_1` changes sign on it. -/
 theorem torusClutchingNumber_comp_squareReflect (u : C(Fin 2 → I, X)) :
     torusClutchingNumber F E (u.comp squareReflect) = -torusClutchingNumber F E u := by
   by_cases hu : (∀ t, u ![1, t] = u ![0, t]) ∧ ∀ s, u ![s, 1] = u ![s, 0]
@@ -484,9 +501,9 @@ theorem torusClutchingNumber_comp_squareReflect (u : C(Fin 2 → I, X)) :
 omit [TopologicalSpace X] [FiniteDimensional ℂ F] [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle ℂ F E] [∀ x, IsTopologicalAddGroup (E x)]
   [∀ x, ContinuousSMul ℂ (E x)] in
-/-- The degree around the boundary of the square of the determinant of automorphisms `ψ` that agree
-on the top and bottom edges and differ by `(k t)⁻¹` across the vertical edges is minus the winding
-of `det k`. -/
+/-- The degree around the boundary of the square of the determinant of automorphisms {lean}`ψ` that
+agree on the top and bottom edges and differ by $`(k t)^{-1}` across the vertical edges is minus the
+winding of $`\det k`. -/
 private theorem squareBoundaryDegree_normalizedDet_mul_two_pi_eq {ψ : (Fin 2 → I) → F ≃L[ℂ] F}
     (hψ : ContinuousOn (fun y ↦ (ψ y : F →L[ℂ] F)) (Cube.boundary (Fin 2)))
     {k : I → F ≃L[ℂ] F} (hR : ∀ t v, ψ ![1, t] v = (k t).symm (ψ ![0, t] v))
@@ -518,13 +535,14 @@ private theorem squareBoundaryDegree_normalizedDet_mul_two_pi_eq {ψ : (Fin 2 �
     ext v
     rw [hT]
 
-/-- **The clutching number of a torus from a frame over its square.** Let `w` be a map of the
-square and `Ψ` a continuous frame of `E` along `w` that takes the same values on the top and bottom
-edges and differs across the vertical edges by a family `k` of automorphisms of `F`,
-`Ψ (1, t) = Ψ (0, t) ∘ k t`; then `w` is a map of the torus and `k` a continuous loop. For every
-continuous lift `θ` of the normalized determinant of `k` through `Circle.exp`, `2π` times the
-torus clutching number of `w` is `θ 0 - θ 1`, minus the winding of `det k`. The torus frame is `Ψ`
-twisted along the boundary of the square by automorphisms equal to `(k t)⁻¹` on the right edge. -/
+/-- *The clutching number of a torus from a frame over its square.* Let {lean}`w` be a map of the
+square and {lean}`Ψ` a continuous frame of {lean}`E` along {lean}`w` that takes the same values on
+the top and bottom edges and differs across the vertical edges by a family {lean}`k` of
+automorphisms of {lean}`F`, $`\Psi (1, t) = \Psi (0, t) \circ k t`; then {lean}`w` is a map of the
+torus and {lean}`k` a continuous loop. For every continuous lift {lean}`θ` of the normalized
+determinant of {lean}`k` through {name}`Circle.exp`, $`2\pi` times the torus clutching number of
+{lean}`w` is {lean}`θ 0 - θ 1`, minus the winding of $`\det k`. The torus frame is {lean}`Ψ` twisted
+along the boundary of the square by automorphisms equal to $`(k t)^{-1}` on the right edge. -/
 theorem torusClutchingNumber_mul_two_pi_eq_of_frame {w : C(Fin 2 → I, X)}
     {Ψ : ∀ y, F ≃L[ℂ] E (w y)}
     (hΨ : Continuous fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (w q.1) (Ψ q.1 q.2))
@@ -577,9 +595,9 @@ theorem torusClutchingNumber_mul_two_pi_eq_of_frame {w : C(Fin 2 → I, X)}
   rw [hτ.torusClutchingNumber_eq, relativeClutchingNumber_eq_squareBoundaryDegree w _ hΨ, hΓ]
   exact squareBoundaryDegree_normalizedDet_mul_two_pi_eq hψc hψR hψT hθ hθk
 
-/-- **A frame over the square without monodromy gives torus clutching number `0`.** If `Ψ` is a
-continuous frame of `E` along a map `w` of the square that takes the same values on opposite edges,
-then the torus clutching number of `w` vanishes. -/
+/-- *A frame over the square without monodromy gives torus clutching number $`0`.* If {lean}`Ψ` is a
+continuous frame of {lean}`E` along a map {lean}`w` of the square that takes the same values on
+opposite edges, then the torus clutching number of {lean}`w` vanishes. -/
 theorem torusClutchingNumber_eq_zero_of_frame {w : C(Fin 2 → I, X)} {Ψ : ∀ y, F ≃L[ℂ] E (w y)}
     (hΨ : Continuous fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (w q.1) (Ψ q.1 q.2))
     (hR : ∀ t v, TotalSpace.mk' F (w ![1, t]) (Ψ ![1, t] v) =
@@ -592,8 +610,8 @@ theorem torusClutchingNumber_eq_zero_of_frame {w : C(Fin 2 → I, X)} {Ψ : ∀ 
     fun _ ↦ by rw [ContinuousLinearEquiv.normalizedDet_refl, Circle.exp_zero]
   simpa [Real.pi_ne_zero] using h
 
-/-- **Homotopy invariance.** If `H : I × I² → X` is a homotopy through maps of the torus, the two
-ends `H (0, ·)` and `H (1, ·)` have the same torus clutching number. -/
+/-- *Homotopy invariance.* If $`H : I \times I^2 \to X` is a homotopy through maps of the torus, the
+two ends $`H (0, \cdot)` and $`H (1, \cdot)` have the same torus clutching number. -/
 theorem torusClutchingNumber_eq_of_homotopy (H : C(I × (Fin 2 → I), X))
     (hR : ∀ r t, H (r, ![1, t]) = H (r, ![0, t])) (hT : ∀ r s, H (r, ![s, 1]) = H (r, ![s, 0])) :
     torusClutchingNumber F E (H.curry 0) = torusClutchingNumber F E (H.curry 1) := by
@@ -603,10 +621,10 @@ theorem torusClutchingNumber_eq_of_homotopy (H : C(I × (Fin 2 → I), X))
 
 /-! ### Concatenation -/
 
-/-- **Frames over the square with a prescribed bottom and top.** Let `w` be a map of the square
-whose top and bottom edges agree, `w (s, 1) = w (s, 0)`, and let `τ` be a continuous frame of `E`
-along the bottom edge. Then some continuous frame of `E` along `w` is `τ` on the bottom edge and,
-read as points of the total space, on the top edge. -/
+/-- *Frames over the square with a prescribed bottom and top.* Let {lean}`w` be a map of the square
+whose top and bottom edges agree, $`w(s, 1) = w(s, 0)`, and let {lean}`τ` be a continuous frame of
+{lean}`E` along the bottom edge. Then some continuous frame of {lean}`E` along {lean}`w` is
+{lean}`τ` on the bottom edge and, read as points of the total space, on the top edge. -/
 theorem exists_frame_bottom_eq_top_eq {w : C(Fin 2 → I, X)} (hT : ∀ s, w ![s, 1] = w ![s, 0])
     {τ : ∀ s : I, F ≃L[ℂ] E (w ![s, 0])}
     (hτ : Continuous fun q : I × F ↦ TotalSpace.mk' F (w ![q.1, 0]) (τ q.1 q.2)) :
@@ -641,9 +659,10 @@ theorem exists_frame_bottom_eq_top_eq {w : C(Fin 2 → I, X)} (hT : ∀ s, w ![s
 
 omit [FiniteDimensional ℂ F] [FiberBundle F E] [VectorBundle ℂ F E]
   [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℂ (E x)] in
-/-- The frame over the square of the concatenation `w` of two maps of the square, `w₁` with the
-second coordinate run at double speed on `t ≤ 1/2` and then `w₂` on `t ≥ 1/2`, glued from frames
-`Ψ₁` and `Ψ₂` along them that agree where the top edge of `w₁` meets the bottom edge of `w₂`. -/
+/-- The frame over the square of the concatenation {lean}`w` of two maps of the square, {lean}`w₁`
+with the second coordinate run at double speed on $`t \le 1/2` and then {lean}`w₂` on $`t \ge 1/2`,
+glued from frames {lean}`Ψ₁` and {lean}`Ψ₂` along them that agree where the top edge of {lean}`w₁`
+meets the bottom edge of {lean}`w₂`. -/
 private theorem exists_frame_concat {w w₁ w₂ : C(Fin 2 → I, X)}
     (hw₁ : ∀ y : Fin 2 → I, (y 1 : ℝ) ≤ 1 / 2 →
       w y = w₁ ![y 0, projIcc 0 1 zero_le_one (2 * y 1)])
@@ -701,11 +720,12 @@ private theorem exists_frame_concat {w w₁ w₂ : C(Fin 2 → I, X)}
     (hΨ₂c.comp (((by fun_prop : Continuous b).comp continuous_fst).prodMk continuous_snd))
     (by fun_prop) continuous_const fun q hq ↦ hmid' q.1 hq q.2
 
-/-- The clutching number of a torus `w'` read off a frame `Ψ` of a map `w` of the square that
-runs through `w'` along a reparametrization `r` of the second coordinate: if `Ψ` differs across
-the vertical edges by `k` and agrees with a frame `Ψ'` along `w'` at the points `(j, r t)` and
-`(j, t)` of these edges, and `Ψ'` takes the same values on the top and bottom edges, then `2π`
-times the torus clutching number of `w'` is `θ (r 0) - θ (r 1)` for every lift `θ` of `det k`. -/
+/-- The clutching number of a torus {lean}`w'` read off a frame {lean}`Ψ` of a map {lean}`w` of the
+square that runs through {lean}`w'` along a reparametrization {lean}`r` of the second coordinate: if
+{lean}`Ψ` differs across the vertical edges by {lean}`k` and agrees with a frame {lean}`Ψ'` along
+{lean}`w'` at the points $`(j, r(t))` and $`(j, t)` of these edges, and {lean}`Ψ'` takes the same
+values on the top and bottom edges, then $`2\pi` times the torus clutching number of {lean}`w'` is
+{lean}`θ (r 0) - θ (r 1)` for every lift {lean}`θ` of $`\det k`. -/
 private theorem torusClutchingNumber_mul_two_pi_eq_of_reparam {w w' : C(Fin 2 → I, X)}
     {Ψ : ∀ y, F ≃L[ℂ] E (w y)} {Ψ' : ∀ y, F ≃L[ℂ] E (w' y)}
     (hΨ' : Continuous fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (w' q.1) (Ψ' q.1 q.2))
@@ -722,11 +742,12 @@ private theorem torusClutchingNumber_mul_two_pi_eq_of_reparam {w w' : C(Fin 2 �
   torusClutchingNumber_mul_two_pi_eq_of_frame hΨ' (k := fun t ↦ k (r t))
     (fun t v ↦ by rw [← hrel, ← hrel, hk]) hT (hθ.comp hr) fun t ↦ hθk (r t)
 
-/-- The frames of the concatenation `w` of two maps of the torus `w₁` and `w₂` with a common bottom
-edge, `w₁` with the second coordinate run at double speed on `t ≤ 1/2` and then `w₂` on
-`t ≥ 1/2`: frames `Ψ₁` and `Ψ₂` along `w₁` and `w₂` that take the same values on their top and
-bottom edges, and a frame `Ψ` along `w` that takes the same values on its top and bottom edges and
-is `Ψ₁` on the half `t ≤ 1/2` and `Ψ₂` on the half `t ≥ 1/2`. -/
+/-- The frames of the concatenation {lean}`w` of two maps of the torus {lean}`w₁` and {lean}`w₂`
+with a common bottom edge, {lean}`w₁` with the second coordinate run at double speed on $`t \le 1/2`
+and then {lean}`w₂` on $`t \ge 1/2`: frames $`\Psi_1` and $`\Psi_2` along {lean}`w₁` and {lean}`w₂`
+that take the same values on their top and bottom edges, and a frame $`\Psi` along {lean}`w` that
+takes the same values on its top and bottom edges and is $`\Psi_1` on the half $`t \le 1/2` and
+$`\Psi_2` on the half $`t \ge 1/2`. -/
 private theorem exists_frames_concat {w w₁ w₂ : C(Fin 2 → I, X)}
     (hT₂ : ∀ s, w₂ ![s, 1] = w₂ ![s, 0]) (h₂₁ : ∀ s, w₂ ![s, 0] = w₁ ![s, 0])
     (hw₁ : ∀ y : Fin 2 → I, (y 1 : ℝ) ≤ 1 / 2 →
@@ -789,10 +810,11 @@ private theorem exists_frames_concat {w w₁ w₂ : C(Fin 2 → I, X)}
     hmk₁ (y' := ![s, 0]) (by norm_num), hΨ₂T, hΨ₁B]
   simp [mk_fiberCast]
 
-/-- **Additivity under concatenation.** Let `w₁` and `w₂` be maps of the torus with the same bottom
-edge, `w₂ (s, 0) = w₁ (s, 0)`, and let `w` run through `w₁` and then `w₂` in the second coordinate,
-each at double speed: `w (s, t) = w₁ (s, 2t)` for `t ≤ 1/2` and `w (s, t) = w₂ (s, 2t - 1)` for
-`t ≥ 1/2`. Then the torus clutching number of `w` is the sum of those of `w₁` and `w₂`. -/
+/-- *Additivity under concatenation.* Let {lean}`w₁` and {lean}`w₂` be maps of the torus with the
+same bottom edge, $`w_2 (s, 0) = w_1 (s, 0)`, and let {lean}`w` run through {lean}`w₁` and then
+{lean}`w₂` in the second coordinate, each at double speed: $`w (s, t) = w_1 (s, 2t)` for
+$`t \le 1/2` and $`w (s, t) = w_2 (s, 2t - 1)` for $`t \ge 1/2`. Then the torus clutching number of
+{lean}`w` is the sum of those of {lean}`w₁` and {lean}`w₂`. -/
 theorem torusClutchingNumber_eq_add {w w₁ w₂ : C(Fin 2 → I, X)}
     (hR₁ : ∀ t, w₁ ![1, t] = w₁ ![0, t]) (hR₂ : ∀ t, w₂ ![1, t] = w₂ ![0, t])
     (hT₂ : ∀ s, w₂ ![s, 1] = w₂ ![s, 0]) (h₂₁ : ∀ s, w₂ ![s, 0] = w₁ ![s, 0])
@@ -853,9 +875,10 @@ theorem torusClutchingNumber_eq_add {w w₁ w₂ : C(Fin 2 → I, X)}
     ring
   exact_mod_cast h
 
-/-- **Comparison with spheres.** A sphere `p` based at `x`, which sends the boundary of the square
-to `x`, is a map of the torus, and its torus clutching number is its clutching number: the frame of
-a trivialization of `E` near `x` is a torus frame along `p`. -/
+/-- *Comparison with spheres.* A sphere {lean}`p` based at {lean}`x`, which sends the boundary of
+the square to {lean}`x`, is a map of the torus, and its torus clutching number is its clutching
+number: the frame of a trivialization of {lean}`E` near {lean}`x` is a torus frame along {lean}`p`.
+-/
 theorem torusClutchingNumber_eq_clutchingNumber {x : X} (p : Ω^ (Fin 2) X x) :
     torusClutchingNumber F E p.val = clutchingNumber F E p := by
   classical
@@ -904,11 +927,11 @@ omit [FiniteDimensional ℂ F] [FiberBundle F E] [VectorBundle ℂ F E]
   [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℂ (E x)] [FiniteDimensional ℂ F']
   [FiberBundle F' E'] [VectorBundle ℂ F' E'] [∀ y, IsTopologicalAddGroup (E' y)]
   [∀ y, ContinuousSMul ℂ (E' y)] in
-/-- **Bundle maps carry torus frames to torus frames.** Let `Φ x : E x ≃ E' (f x)` be
-`σ₁₂`-semilinear isomorphisms covering a continuous map `f : X → Y`, continuous as a map of total
-spaces, for instance complex-linear or conjugate-linear ones, and let `K : F ≃ F'` be a
-`σ₁₂`-semilinear isomorphism of the model fibres. If `τ` is a torus
-frame along `u`, then `Φ ∘ τ ∘ K⁻¹` is a torus frame along `f ∘ u`. -/
+/-- *Bundle maps carry torus frames to torus frames.* Let $`\Phi(x) : E(x) \simeq E'(f(x))` be
+{lean}`σ₁₂`-semilinear isomorphisms covering a continuous map $`f : X \to Y`, continuous as a map of
+total spaces, for instance complex-linear or conjugate-linear ones, and let $`K : F \simeq F'` be a
+{lean}`σ₁₂`-semilinear isomorphism of the model fibres. If {lean}`τ` is a torus frame along
+{lean}`u`, then $`\Phi \circ \tau \circ K^{-1}` is a torus frame along $`f \circ u`. -/
 theorem IsTorusFrame.map {σ₁₂ σ₂₁ : ℂ →+* ℂ} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂]
     {f : C(X, Y)} {Φ : ∀ x, E x ≃SL[σ₁₂] E' (f x)}
     (hΦ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' (f v.proj) (Φ v.proj v.snd))
@@ -925,10 +948,11 @@ theorem IsTorusFrame.map {σ₁₂ σ₂₁ : ℂ →+* ℂ} [RingHomInvPair σ�
     (fun w : TotalSpace F E ↦ TotalSpace.mk' F' (f w.proj) (Φ w.proj w.snd))
       (hτ.top_eq_bottom s (K.symm v))
 
-/-- **Complex-linear bundle maps preserve torus clutching numbers.** Let `Φ x : E x ≃ E' (f x)` be
-complex-linear isomorphisms covering a continuous map `f : X → Y`, continuous as a map of total
-spaces. For a map `u` of the torus, the torus clutching number of `E'` on `f ∘ u` is that of `E` on
-`u`. The model fibres `F` and `F'` may differ. -/
+/-- *Complex-linear bundle maps preserve torus clutching numbers.* Let
+$`\Phi(x) : E(x) \simeq E'(f(x))` be complex-linear isomorphisms covering a continuous map
+$`f : X \to Y`, continuous as a map of total spaces. For a map {lean}`u` of the torus, the torus
+clutching number of {lean}`E'` on $`f \circ u` is that of {lean}`E` on {lean}`u`. The model fibres
+{lean}`F` and {lean}`F'` may differ. -/
 theorem torusClutchingNumber_map_of_continuousLinearEquiv (f : C(X, Y))
     (Φ : ∀ x, E x ≃L[ℂ] E' (f x))
     (hΦ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' (f v.proj) (Φ v.proj v.snd))
@@ -942,10 +966,11 @@ theorem torusClutchingNumber_map_of_continuousLinearEquiv (f : C(X, Y))
   rw [(hτ.map hΦ L).torusClutchingNumber_eq, hτ.torusClutchingNumber_eq]
   exact relativeClutchingNumber_map_of_continuousLinearEquiv f Φ hΦ L u τ
 
-/-- **Conjugate-linear bundle maps reverse torus clutching numbers.** Let `Φ x : E x ≃ E' (f x)` be
-conjugate-linear isomorphisms covering a continuous map `f : X → Y`, continuous as a map of total
-spaces. For a map `u` of the torus, the torus clutching number of `E'` on `f ∘ u` is the negative
-of that of `E` on `u`. The model fibres `F` and `F'` may differ. -/
+/-- *Conjugate-linear bundle maps reverse torus clutching numbers.* Let
+$`\Phi(x) : E(x) \simeq E'(f(x))` be conjugate-linear isomorphisms covering a continuous map
+$`f : X \to Y`, continuous as a map of total spaces. For a map {lean}`u` of the torus, the torus
+clutching number of {lean}`E'` on $`f \circ u` is the negative of that of {lean}`E` on {lean}`u`.
+The model fibres {lean}`F` and {lean}`F'` may differ. -/
 theorem torusClutchingNumber_map_of_conjugateLinear (f : C(X, Y))
     (Φ : ∀ x, E x ≃L⋆[ℂ] E' (f x))
     (hΦ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' (f v.proj) (Φ v.proj v.snd))
@@ -961,9 +986,9 @@ theorem torusClutchingNumber_map_of_conjugateLinear (f : C(X, Y))
 
 end Map
 
-/-- **A real structure kills torus clutching numbers.** If `E` has a real structure, a family of
-conjugate-linear automorphisms `κ x` of the fibres that is continuous on the total space, then its
-torus clutching number vanishes on every map of the torus. -/
+/-- *A real structure kills torus clutching numbers.* If {lean}`E` has a real structure, a family of
+conjugate-linear automorphisms $`\kappa x` of the fibres that is continuous on the total space, then
+its torus clutching number vanishes on every map of the torus. -/
 theorem torusClutchingNumber_eq_zero_of_conjugateLinear (κ : ∀ x, E x ≃L⋆[ℂ] E x)
     (hκ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F v.proj (κ v.proj v.snd))
     (u : C(Fin 2 → I, X)) (hR : ∀ t, u ![1, t] = u ![0, t]) (hT : ∀ s, u ![s, 1] = u ![s, 0]) :

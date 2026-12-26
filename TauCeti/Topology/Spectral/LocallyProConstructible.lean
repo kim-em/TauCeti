@@ -10,6 +10,8 @@ public import TauCeti.Topology.Spectral.ProConstructible
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.Spectral.Limits.Basic
 
+set_option doc.verso true
+
 /-!
 # Locally pro-constructible subsets
 
@@ -29,15 +31,15 @@ locally pro-constructible subset of a quasi-compact subset of a locally spectral
 this is how the discrete fibres of a quasi-compact locally spectral map are seen to be finite.
 
 A quasi-compact locally spectral map out of a locally spectral space carries locally
-pro-constructible subsets to locally pro-constructible subsets. Here quasi-compactness is
-expressed by Mathlib's `IsSpectralMap`: inverse images of compact opens are compact. Between
-locally spectral spaces, such a map is closed exactly when it is a `SpecializingMap`. These are
-the topological image and closedness criteria used in properness arguments in adic geometry.
+pro-constructible subsets to locally pro-constructible subsets. Here quasi-compactness is expressed
+by Mathlib's {name}`IsSpectralMap`: inverse images of compact opens are compact. Between locally
+spectral spaces, such a map is closed exactly when it is a {name}`SpecializingMap`. These are the
+topological image and closedness criteria used in properness arguments in adic geometry.
 
 ## References
 
-* R. Huber, *Étale Cohomology of Rigid Analytic Varieties and Adic Spaces*, (1.1.13).
-* P. Scholze, *Étale cohomology of diamonds*, §2.
+* R. Huber, _Étale Cohomology of Rigid Analytic Varieties and Adic Spaces_, (1.1.13).
+* P. Scholze, _Étale cohomology of diamonds_, §2.
 -/
 
 public section
@@ -292,8 +294,8 @@ theorem IsLocallyProConstructible.preimage {u : Set Y} (hu : IsLocallyProConstru
   rw [heq]
   exact T.finite_toSet.isProConstructible_biUnion fun x _ ↦ himage x
 
-/-- For a locally pro-constructible subset of `X × Y` with `Y` locally spectral, the first
-projection is locally spectral. -/
+/-- For a locally pro-constructible subset of $`X \times Y` with {lean}`Y` locally spectral, the
+first projection is locally spectral. -/
 theorem IsLocallyProConstructible.isLocallySpectralMap_fst {R : Set (X × Y)}
     (hR : IsLocallyProConstructible R) (hY : IsLocallySpectralSpace Y) :
     IsLocallySpectralMap (fun q : R ↦ q.val.1) := by
@@ -351,8 +353,8 @@ theorem IsLocallyProConstructible.isLocallySpectralMap_fst {R : Set (X × Y)}
     (hU'sub.trans inter_subset_right) hU'o hU'c inter_subset_left (hOo.inter (hKo.preimage hcont))
     hOK
 
-/-- For a locally pro-constructible subset of `X × Y` with `X` locally spectral, the second
-projection is locally spectral. -/
+/-- For a locally pro-constructible subset of $`X \times Y` with {lean}`X` locally spectral, the
+second projection is locally spectral. -/
 theorem IsLocallyProConstructible.isLocallySpectralMap_snd {R : Set (X × Y)}
     (hR : IsLocallyProConstructible R) (hX : IsLocallySpectralSpace X) :
     IsLocallySpectralMap (fun q : R ↦ q.val.2) := by
@@ -365,9 +367,9 @@ theorem IsLocallyProConstructible.isLocallySpectralMap_snd {R : Set (X × Y)}
   rw [heq, e.isLocallySpectralMap_comp_iff]
   exact hR'.isLocallySpectralMap_fst hX
 
-/-- Slicing a locally pro-constructible subset `R ⊆ X × Y` at a point `x : X` of a locally spectral
-space `X` yields a locally pro-constructible subset `{y : Y | (x, y) ∈ R}` of `Y`, with no ambient
-hypothesis on `Y`. -/
+/-- Slicing a locally pro-constructible subset $`R \subseteq X \times Y` at a point $`x : X` of a
+locally spectral space {lean}`X` yields a locally pro-constructible subset
+{lean}`{y : Y | (x, y) ∈ R}` of {lean}`Y`, with no ambient hypothesis on {lean}`Y`. -/
 theorem IsLocallyProConstructible.preimage_prodMk_right {R : Set (X × Y)}
     (hR : IsLocallyProConstructible R) (hX : IsLocallySpectralSpace X) (x : X) :
     IsLocallyProConstructible ((fun y : Y ↦ (x, y)) ⁻¹' R) := by
@@ -383,9 +385,9 @@ theorem IsLocallyProConstructible.preimage_prodMk_right {R : Set (X × Y)}
   ext v
   simp [eUV]
 
-/-- Slicing a locally pro-constructible subset `R ⊆ X × Y` at a point `y : Y` of a locally spectral
-space `Y` yields a locally pro-constructible subset `{x : X | (x, y) ∈ R}` of `X`, with no ambient
-hypothesis on `X`. -/
+/-- Slicing a locally pro-constructible subset $`R \subseteq X \times Y` at a point $`y : Y` of a
+locally spectral space {lean}`Y` yields a locally pro-constructible subset
+{lean}`{x : X | (x, y) ∈ R}` of {lean}`X`, with no ambient hypothesis on {lean}`X`. -/
 theorem IsLocallyProConstructible.preimage_prodMk_left {R : Set (X × Y)}
     (hR : IsLocallyProConstructible R) (hY : IsLocallySpectralSpace Y) (y : Y) :
     IsLocallyProConstructible ((fun x : X ↦ (x, y)) ⁻¹' R) := by
@@ -422,11 +424,11 @@ theorem IsLocallyProConstructible.isClosed_iff_stableUnderSpecialization
   rintro y ⟨x, hx, hxy⟩
   exact hstable hxy hx
 
-/-- **A discrete locally pro-constructible subset of a quasi-compact subset is finite.** In a
-locally spectral space, a locally pro-constructible subset `s` contained in a quasi-compact set
-`K` and discrete in its subspace topology is finite: `K` is covered by finitely many spectral
-opens, and the trace of `s` on each of them is a discrete pro-constructible subset of a spectral
-space. -/
+/-- *A discrete locally pro-constructible subset of a quasi-compact subset is finite.* In a locally
+spectral space, a locally pro-constructible subset {lean}`s` contained in a quasi-compact set
+{lean}`K` and discrete in its subspace topology is finite: {lean}`K` is covered by finitely many
+spectral opens, and the trace of {lean}`s` on each of them is a discrete pro-constructible subset of
+a spectral space. -/
 theorem IsLocallyProConstructible.finite (hs : IsLocallyProConstructible s)
     (hX : IsLocallySpectralSpace X) (hd : IsDiscrete s) {K : Set X} (hK : IsCompact K)
     (hsK : s ⊆ K) : s.Finite := by
@@ -442,10 +444,10 @@ theorem IsLocallyProConstructible.finite (hs : IsLocallyProConstructible s)
   · obtain ⟨x, hxT, hyW⟩ := mem_iUnion₂.mp (hT (hsK hy))
     exact mem_iUnion₂.mpr ⟨x, hxT, hyW, hy⟩
 
-/-- A quasi-compact locally spectral map out of a locally spectral space `X` carries locally
+/-- A quasi-compact locally spectral map out of a locally spectral space {lean}`X` carries locally
 pro-constructible subsets to locally pro-constructible subsets. Quasi-compactness is expressed by
-Mathlib's `IsSpectralMap`: compact open subsets have compact inverse images. No global compactness
-or quasiseparatedness of `X`, or ambient hypothesis on `Y`, is assumed. -/
+Mathlib's {name}`IsSpectralMap`: compact open subsets have compact inverse images. No global
+compactness or quasiseparatedness of {lean}`X`, or ambient hypothesis on {lean}`Y`, is assumed. -/
 theorem IsLocallyProConstructible.image (hs : IsLocallyProConstructible s)
     (hX : IsLocallySpectralSpace X) {f : X → Y} (hf : IsLocallySpectralMap f)
     (hqc : IsSpectralMap f) : IsLocallyProConstructible (f '' s) := by

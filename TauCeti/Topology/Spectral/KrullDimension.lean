@@ -8,38 +8,45 @@ module
 public import TauCeti.Topology.KrullDimension.Irreducible
 public import TauCeti.Topology.Spectral.ProConstructible
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of boundaries in spectral spaces
 
-Let `S` be a pro-constructible subset of a spectral space `X`, contained in an open subset `V`.
-The closure of `S` is the set of specializations of points of `S`, so every point of the
-boundary piece `closure S \ V` is a specialization of a point of `S`, which lies outside this
-closed set. Hence `closure S \ V` contains no irreducible component of `closure S`, and
-`topologicalKrullDim (closure S \ V) + 1 ≤ topologicalKrullDim (closure S)`. No noetherianity or
-finiteness is needed; for Noetherian spaces the analogous strict bound for locally closed subsets
-is `IsLocallyClosed.topologicalKrullDim_closure_sdiff_lt`.
+Let $`S` be a pro-constructible subset of a spectral space $`X`, contained in an open subset $`V`.
+The closure of $`S` is the set of specializations of points of $`S`, so every point of the boundary
+piece $`\operatorname{closure}(S) \setminus V` is a specialization of a point of $`S`, which lies
+outside this closed set. Hence $`\operatorname{closure}(S) \setminus V` contains no irreducible
+component of $`\operatorname{closure}(S)`, and
+$`\operatorname{topologicalKrullDim}(\operatorname{closure}(S) \setminus V) + 1 \le \operatorname{topologicalKrullDim}(\operatorname{closure}(S))`.
+No noetherianity or finiteness is needed; for Noetherian spaces the analogous strict bound for
+locally closed subsets is
+{name (scope := "TauCeti.Topology.KrullDimension.ClosedCover")}`IsLocallyClosed.topologicalKrullDim_closure_sdiff_lt`.
 
-The case used for cohomological dimension bounds on spatial diamonds has a closed subset `Z`,
-the complement of an open subset on which a sheaf vanishes, and a quasi-compact open `V`. The
-intersection `V ∩ Z` is pro-constructible, and the boundary `closure (V ∩ Z) \ V` of the stratum
-`V ∩ Z` has dimension strictly smaller than `Z` whenever `Z` is nonempty of finite dimension.
-This is what makes an induction on the dimension of the support terminate.
+The case used for cohomological dimension bounds on spatial diamonds has a closed subset $`Z`, the
+complement of an open subset on which a sheaf vanishes, and a quasi-compact open $`V`. The
+intersection $`V \cap Z` is pro-constructible, and the boundary
+$`\operatorname{closure}(V \cap Z) \setminus V` of the stratum $`V \cap Z` has dimension strictly
+smaller than $`Z` whenever $`Z` is nonempty of finite dimension. This is what makes an induction on
+the dimension of the support terminate.
 
 ## Main declarations
 
-* `TauCeti.IsProConstructible.topologicalKrullDim_closure_sdiff_add_one_le`: for `S`
-  pro-constructible and contained in an open `V`,
-  `topologicalKrullDim (closure S \ V) + 1 ≤ topologicalKrullDim (closure S)`.
-* `IsCompact.topologicalKrullDim_closure_inter_sdiff_add_one_le`: for a quasi-compact open `V`
-  and a closed `Z`, `topologicalKrullDim (closure (V ∩ Z) \ V) + 1 ≤ topologicalKrullDim Z`.
-* `IsCompact.topologicalKrullDim_closure_inter_sdiff_lt`: the strict inequality
-  `topologicalKrullDim (closure (V ∩ Z) \ V) < topologicalKrullDim Z` when `Z` is nonempty of
-  finite dimension.
+* {forward}`TauCeti.IsProConstructible.topologicalKrullDim_closure_sdiff_add_one_le`: for $`S`
+  pro-constructible and contained in an open $`V`,
+  $`\operatorname{topologicalKrullDim}(\operatorname{closure}(S) \setminus V) + 1 \le \operatorname{topologicalKrullDim}(\operatorname{closure}(S))`.
+* {forward}`IsCompact.topologicalKrullDim_closure_inter_sdiff_add_one_le`: for a quasi-compact open
+  $`V` and a closed $`Z`,
+  $`\operatorname{topologicalKrullDim}(\operatorname{closure}(V \cap Z) \setminus V) + 1 \le \operatorname{topologicalKrullDim}(Z)`.
+* {forward}`IsCompact.topologicalKrullDim_closure_inter_sdiff_lt`: the strict inequality
+  $`\operatorname{topologicalKrullDim}(\operatorname{closure}(V \cap Z) \setminus V) < \operatorname{topologicalKrullDim}(Z)`
+  when $`Z` is nonempty of finite dimension.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343, Lemma 2.4 and the proof of
+* P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343, Lemma 2.4 and the proof of
   Proposition 21.11.
 -/
 
@@ -54,10 +61,10 @@ namespace TauCeti.IsProConstructible
 
 variable {S V : Set X}
 
-/-- If a pro-constructible subset `S` of a spectral space lies in an open subset `V`, the part
-`closure S \ V` of its closure outside `V` satisfies
-`topologicalKrullDim (closure S \ V) + 1 ≤ topologicalKrullDim (closure S)`: each of its points
-is a specialization of a point of `S`, which lies outside it. -/
+/-- If a pro-constructible subset {lean}`S` of a spectral space lies in an open subset {lean}`V`,
+the part {lean}`closure S \ V` of its closure outside {lean}`V` satisfies
+$`\operatorname{topologicalKrullDim}(\operatorname{closure}(S) \setminus V) + 1 \le \operatorname{topologicalKrullDim}(\operatorname{closure}(S))`:
+each of its points is a specialization of a point of {lean}`S`, which lies outside it. -/
 theorem topologicalKrullDim_closure_sdiff_add_one_le (hS : IsProConstructible S) (hV : IsOpen V)
     (hSV : S ⊆ V) :
     topologicalKrullDim ↥(closure S \ V) + 1 ≤ topologicalKrullDim ↥(closure S) := by
@@ -79,9 +86,10 @@ namespace IsCompact
 
 variable {V Z : Set X}
 
-/-- For a quasi-compact open subset `V` and a closed subset `Z` of a spectral space, the boundary
-`closure (V ∩ Z) \ V` of the stratum `V ∩ Z` satisfies
-`topologicalKrullDim (closure (V ∩ Z) \ V) + 1 ≤ topologicalKrullDim Z`. -/
+/-- For a quasi-compact open subset {lean}`V` and a closed subset {lean}`Z` of a spectral space, the
+boundary {lean}`closure (V ∩ Z) \ V` of the stratum $`V \cap Z` satisfies
+$`\operatorname{topologicalKrullDim}(\operatorname{closure}(V \cap Z) \setminus V) + 1 \le \operatorname{topologicalKrullDim}(Z)`.
+-/
 theorem topologicalKrullDim_closure_inter_sdiff_add_one_le (hVc : IsCompact V) (hV : IsOpen V)
     (hZ : IsClosed Z) :
     topologicalKrullDim ↥(closure (V ∩ Z) \ V) + 1 ≤ topologicalKrullDim Z := by
@@ -90,9 +98,9 @@ theorem topologicalKrullDim_closure_inter_sdiff_add_one_le (hVc : IsCompact V) (
   exact (hS.topologicalKrullDim_closure_sdiff_add_one_le hV inter_subset_left).trans
     (IsEmbedding.inclusion hcl).isInducing.topologicalKrullDim_le
 
-/-- For a quasi-compact open subset `V` and a nonempty closed subset `Z` of finite Krull dimension
-in a spectral space, the boundary `closure (V ∩ Z) \ V` of the stratum `V ∩ Z` has strictly
-smaller Krull dimension than `Z`. -/
+/-- For a quasi-compact open subset {lean}`V` and a nonempty closed subset {lean}`Z` of finite Krull
+dimension in a spectral space, the boundary {lean}`closure (V ∩ Z) \ V` of the stratum $`V \cap Z`
+has strictly smaller Krull dimension than {lean}`Z`. -/
 theorem topologicalKrullDim_closure_inter_sdiff_lt (hVc : IsCompact V) (hV : IsOpen V)
     (hZ : IsClosed Z) (hZne : Z.Nonempty) (hZd : topologicalKrullDim Z ≠ ⊤) :
     topologicalKrullDim ↥(closure (V ∩ Z) \ V) < topologicalKrullDim Z := by

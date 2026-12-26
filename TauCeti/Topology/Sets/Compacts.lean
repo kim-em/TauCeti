@@ -12,50 +12,55 @@ public import Mathlib.Topology.Sets.BaseChangeNhds
 public import Mathlib.Topology.Sets.Compacts
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images and preimages of compact sets
 
-Mathlib's `TopologicalSpace.Compacts.properPreimage hf : Compacts β → Compacts α` takes a compact
-set to its preimage under a proper map `f : α → β`. This file records that it is functorial in
-`f` and preserves `⊥`, `⊔` and `⊓`. It is the operation through which the cohomology with compact
-supports of a space, a colimit over its compact subsets, is contravariant in proper maps. With no
-hypothesis on the spaces, the preimages of the open neighbourhoods of `K` are cofinal among the
-open neighbourhoods of `f⁻¹(K)` (`TopologicalSpace.Compacts.baseChangeOpenNhdsByProperPreimage`),
-as Mathlib shows for compact neighbourhoods when the target is locally compact Hausdorff. It also
-records that Mathlib's image `TopologicalSpace.Compacts.map` is monotone, which makes cohomology
-with compact supports covariant in open embeddings, and that it preserves `⊥` and `⊔`, and `⊓` for
-an injective map. When the source is locally compact, every compact neighbourhood of `f(K)` is a
-neighbourhood of `f(K')` for some compact neighbourhood `K'` of `K`
-(`TopologicalSpace.Compacts.exists_mem_compactNhds_mem_compactNhds_map`), so the images of the
-compact neighbourhoods of `K` are cofinal among the compact neighbourhoods of `f(K)`
-(`TopologicalSpace.Compacts.exists_map_le_of_mem_compactNhds`). A compact set lies in one member
-of a directed open cover (`TopologicalSpace.Compacts.exists_subset_of_iSup_eq_top`). A compact set
-whose interior contains `K` is a compact neighbourhood of `K`
-(`TopologicalSpace.Compacts.compactNhdsOfSubsetInterior`); in a weakly locally compact space every
-compact set has one, and a compact neighbourhood of `K` is one of every smaller compact set
-(`TopologicalSpace.Compacts.compactNhds_anti`). Open sets containing two compact sets
-together contain their union (`TopologicalSpace.Compacts.coe_sup_subset_coe_sup`). In an R₁
+Mathlib's {name}`TopologicalSpace.Compacts.properPreimage`
+$`hf : \operatorname{Compacts}(β) \to \operatorname{Compacts}(α)` takes a compact set to its
+preimage under a proper map $`f : \alpha \to \beta`. This file records that it is functorial in $`f`
+and preserves $`\bot`, $`\sqcup` and $`\sqcap`. It is the operation through which the cohomology
+with compact supports of a space, a colimit over its compact subsets, is contravariant in proper
+maps. With no hypothesis on the spaces, the preimages of the open neighbourhoods of $`K` are cofinal
+among the open neighbourhoods of $`f^{-1}(K)`
+({forward}`TopologicalSpace.Compacts.baseChangeOpenNhdsByProperPreimage`), as Mathlib shows for
+compact neighbourhoods when the target is locally compact Hausdorff. It also records that Mathlib's
+image {name}`TopologicalSpace.Compacts.map` is monotone, which makes cohomology with compact
+supports covariant in open embeddings, and that it preserves $`\bot` and $`\sqcup`, and $`\sqcap`
+for an injective map. When the source is locally compact, every compact neighbourhood of $`f(K)` is
+a neighbourhood of $`f(K')` for some compact neighbourhood $`K'` of $`K`
+({forward}`TopologicalSpace.Compacts.exists_mem_compactNhds_mem_compactNhds_map`), so the images of
+the compact neighbourhoods of $`K` are cofinal among the compact neighbourhoods of $`f(K)`
+({forward}`TopologicalSpace.Compacts.exists_map_le_of_mem_compactNhds`). A compact set lies in one
+member of a directed open cover ({forward}`TopologicalSpace.Compacts.exists_subset_of_iSup_eq_top`).
+A compact set whose interior contains $`K` is a compact neighbourhood of $`K`
+({forward}`TopologicalSpace.Compacts.compactNhdsOfSubsetInterior`); in a weakly locally compact
+space every compact set has one, and a compact neighbourhood of $`K` is one of every smaller compact
+set ({forward}`TopologicalSpace.Compacts.compactNhds_anti`). Open sets containing two compact sets
+together contain their union ({forward}`TopologicalSpace.Compacts.coe_sup_subset_coe_sup`). In an R₁
 space, for instance a Hausdorff space, a compact set covered by two open sets is the union of two
-compact sets, one inside each of them (`TopologicalSpace.Compacts.exists_sup_eq_of_subset_union`),
-and a compact set covered by any family of open sets lies under the union of finitely many compact
-sets, each inside a member of the family
-(`TopologicalSpace.Compacts.exists_finset_le_sup_of_subset_iUnion`).
-The coercion of compact sets to sets is a monotone map (`TopologicalSpace.Compacts.coeOrderHom`).
-In a Hausdorff space, viewing a compact set as a closed set is monotone, and so a functor
-(`TopologicalSpace.Compacts.toClosedsFunctor`). In a
-locally compact space, a closed set disjoint from a compact set `K` misses some compact
-neighbourhood of `K` (`TopologicalSpace.Compacts.exists_mem_compactNhds_disjoint`); local homology
-along `K` is the colimit over the compact neighbourhoods of `K`.
-A compact open set is nonempty exactly when it is not `⊥`
-(`TopologicalSpace.CompactOpens.coe_nonempty`), as Mathlib records for compact sets.
-`TopologicalSpace.Compacts.mem_inf_compl_toCloseds` describes the intersection of an open set with
-the open complement of a compact set of a Hausdorff space. Finally, inducing maps pull back compact
-sets contained in their range (`IsInducing.preimageCompacts`).
+compact sets, one inside each of them
+({forward}`TopologicalSpace.Compacts.exists_sup_eq_of_subset_union`), and a compact set covered by
+any family of open sets lies under the union of finitely many compact sets, each inside a member of
+the family ({forward}`TopologicalSpace.Compacts.exists_finset_le_sup_of_subset_iUnion`). The
+coercion of compact sets to sets is a monotone map
+({forward}`TopologicalSpace.Compacts.coeOrderHom`). In a Hausdorff space, viewing a compact set as a
+closed set is monotone, and so a functor ({forward}`TopologicalSpace.Compacts.toClosedsFunctor`). In
+a locally compact space, a closed set disjoint from a compact set $`K` misses some compact
+neighbourhood of $`K` ({forward}`TopologicalSpace.Compacts.exists_mem_compactNhds_disjoint`); local
+homology along $`K` is the colimit over the compact neighbourhoods of $`K`. A compact open set is
+nonempty exactly when it is not $`\bot` ({forward}`TopologicalSpace.CompactOpens.coe_nonempty`), as
+Mathlib records for compact sets. {forward}`TopologicalSpace.Compacts.mem_inf_compl_toCloseds`
+describes the intersection of an open set with the open complement of a compact set of a Hausdorff
+space. Finally, inducing maps pull back compact sets contained in their range
+({forward (full := Topology.IsInducing.preimageCompacts)}`IsInducing.preimageCompacts`).
 
 In a compact Hausdorff space, a finite categorical product of compact sets is their intersection
-(`TopologicalSpace.Compacts.coe_piObj`), so it lies in the product of any open sets containing
-its factors (`TopologicalSpace.Compacts.coe_piObj_subset_piObj`).
+({forward}`TopologicalSpace.Compacts.coe_piObj`), so it lies in the product of any open sets
+containing its factors ({forward}`TopologicalSpace.Compacts.coe_piObj_subset_piObj`).
 -/
 
 public section
@@ -99,10 +104,10 @@ lemma properPreimage_inf [T2Space α] [T2Space β] {f : α → β} (hf : IsPrope
     properPreimage hf (K ⊓ L) = properPreimage hf K ⊓ properPreimage hf L :=
   Compacts.ext preimage_inter
 
-/-- The preimage under a proper map `f` of an open neighbourhood of `K`, as an open neighbourhood
-of `f⁻¹(K)`: the open-neighbourhood counterpart of Mathlib's
-`baseChangeCompactNhdsByProperPreimage`. The body is exposed, as for Mathlib's `Opens.map`, so that
-the underlying open set is the preimage by definition. -/
+/-- The preimage under a proper map {lean}`f` of an open neighbourhood of {lean}`K`, as an open
+neighbourhood of $`f^{-1}(K)`: the open-neighbourhood counterpart of Mathlib's
+{name}`baseChangeCompactNhdsByProperPreimage`. The body is exposed, as for Mathlib's
+{name}`Opens.map`, so that the underlying open set is the preimage by definition. -/
 @[expose] def baseChangeOpenNhdsByProperPreimage {f : α → β} (hf : IsProperMap f) (K : Compacts β)
     (U : K.openNhds) : (properPreimage hf K).openNhds :=
   ⟨⟨f ⁻¹' U.val, U.val.isOpen.preimage hf.continuous⟩, by
@@ -119,11 +124,12 @@ lemma baseChangeOpenNhdsByProperPreimage_mono {f : α → β} (hf : IsProperMap 
     Monotone (baseChangeOpenNhdsByProperPreimage hf K) :=
   fun _ _ h ↦ preimage_mono h
 
-/-- The preimages under a proper map `f` of the open neighbourhoods of `K` are cofinal among the
-open neighbourhoods of `f⁻¹(K)`: since `f` is closed, an open neighbourhood `V` of `f⁻¹(K)`
-contains the preimage of the open neighbourhood `Set.kernImage f V` of `K`. Unlike the
-`Functor.Initial` instance for `baseChangeCompactNhdsByProperPreimage_mono`, this needs no
-separation or local compactness hypothesis. -/
+/-- The preimages under a proper map {lean}`f` of the open neighbourhoods of {lean}`K` are cofinal
+among the open neighbourhoods of $`f^{-1}(K)`: since {lean}`f` is closed, an open neighbourhood $`V`
+of $`f^{-1}(K)` contains the preimage of the open neighbourhood {forward_lean}`Set.kernImage f V` of
+{lean}`K`. Unlike the {name (full := CategoryTheory.Functor.Initial)}`Functor.Initial` instance for
+{name}`baseChangeCompactNhdsByProperPreimage_mono`, this needs no separation or local compactness
+hypothesis. -/
 instance {f : α → β} (hf : IsProperMap f) (K : Compacts β) :
     (baseChangeOpenNhdsByProperPreimage_mono hf K).functor.Initial := by
   rw [Monotone.initial_functor_iff]
@@ -163,15 +169,15 @@ lemma exists_subset_of_iSup_eq_top {ι : Type*} [Nonempty ι] {U : ι → Opens 
   K.isCompact.elim_directed_cover (fun i ↦ (U i : Set α)) (fun i ↦ (U i).isOpen)
     (fun x _ ↦ by simp [← Opens.coe_iSup, hcover]) (hU.mono_comp _ fun _ _ h ↦ h)
 
-/-- The open set `U ⊓ Kᶜ` cut out of an open set `U` by a compact set `K` of a Hausdorff space is
-the set difference `U ∖ K`. -/
+/-- The open set $`U \sqcap K^c` cut out of an open set {lean}`U` by a compact set {lean}`K` of a
+Hausdorff space is the set difference $`U \setminus K`. -/
 lemma mem_inf_compl_toCloseds [T2Space α] {U : Opens α} {K : Compacts α} {x : α} :
     x ∈ U ⊓ K.toCloseds.compl ↔ x ∈ (U : Set α) \ K :=
   Iff.rfl
 
-/-- A compact set `L` whose interior contains `K`, as a compact neighbourhood of `K`. The body is
-exposed, as for Mathlib's `compactNhdsMkOfOpens`, so that the underlying compact set is `L` by
-definition. -/
+/-- A compact set {lean}`L` whose interior contains {lean}`K`, as a compact neighbourhood of
+{lean}`K`. The body is exposed, as for Mathlib's {name}`compactNhdsMkOfOpens`, so that the
+underlying compact set is {lean}`L` by definition. -/
 @[expose] def compactNhdsOfSubsetInterior {K : Compacts α} (L : Compacts α)
     (h : (K : Set α) ⊆ interior L) : K.compactNhds :=
   compactNhdsMkOfOpens L ⟨interior L, isOpen_interior⟩ h interior_subset
@@ -190,22 +196,24 @@ instance [WeaklyLocallyCompactSpace α] (K : Compacts α) : Nonempty K.compactNh
   let ⟨L, hL, hKL⟩ := exists_compact_superset K.isCompact
   ⟨compactNhdsOfSubsetInterior ⟨L, hL⟩ hKL⟩
 
-/-- An open set containing `K` and an open set containing `L` together contain `K ⊔ L`. -/
+/-- An open set containing {lean}`K` and an open set containing {lean}`L` together contain
+$`K \sqcup L`. -/
 lemma coe_sup_subset_coe_sup {K L : Compacts α} {U V : Opens α} (hK : (K : Set α) ⊆ U)
     (hL : (L : Set α) ⊆ V) : ((K ⊔ L : Compacts α) : Set α) ⊆ (U ⊔ V : Opens α) := by
   rw [coe_sup, Opens.coe_sup]
   exact union_subset_union hK hL
 
-/-- In an `R₁` space, for instance a Hausdorff space, a compact set covered by two open sets is the
-union of two compact sets, one inside each of them. -/
+/-- In an $`R_1` space, for instance a Hausdorff space, a compact set covered by two open sets is
+the union of two compact sets, one inside each of them. -/
 lemma exists_sup_eq_of_subset_union [R1Space α] {K : Compacts α} {U V : Set α} (hU : IsOpen U)
     (hV : IsOpen V) (h : (K : Set α) ⊆ U ∪ V) :
     ∃ K₁ K₂ : Compacts α, (K₁ : Set α) ⊆ U ∧ (K₂ : Set α) ⊆ V ∧ K₁ ⊔ K₂ = K := by
   obtain ⟨K₁, K₂, hK₁, hK₂, h₁, h₂, hK⟩ := K.isCompact.binary_compact_cover hU hV h
   exact ⟨⟨K₁, hK₁⟩, ⟨K₂, hK₂⟩, h₁, h₂, Compacts.ext hK.symm⟩
 
-/-- In an `R₁` space, for instance a Hausdorff space, a compact set `K` covered by a family `U` of
-open sets lies under the union of finitely many compact sets, each inside a member of `U`. -/
+/-- In an $`R_1` space, for instance a Hausdorff space, a compact set {lean}`K` covered by a family
+{lean}`U` of open sets lies under the union of finitely many compact sets, each inside a member of
+{lean}`U`. -/
 lemma exists_finset_le_sup_of_subset_iUnion [R1Space α] {ι : Type*} {U : ι → Opens α}
     {K : Compacts α} (hK : (K : Set α) ⊆ ⋃ i, (U i : Set α)) :
     ∃ (t : Finset ι) (L : ι → Compacts α), (∀ i, (L i : Set α) ⊆ U i) ∧ K ≤ t.sup L := by
@@ -217,7 +225,8 @@ lemma exists_finset_le_sup_of_subset_iUnion [R1Space α] {ι : Type*} {U : ι �
   exact subset_rfl
 
 variable (α) in
-/-- The coercion `K ↦ (K : Set α)` of compact sets to sets, as a monotone map. -/
+/-- The coercion {lean}`fun K : Compacts α ↦ (K : Set α)` of compact sets to sets, as a monotone
+map. -/
 @[expose] def coeOrderHom : Compacts α →o Set α :=
   ⟨SetLike.coe, fun _ _ ↦ id⟩
 
@@ -242,8 +251,8 @@ section CompactNhds
 
 variable [LocallyCompactSpace α]
 
-/-- In a locally compact space, a closed set disjoint from a compact set `K` misses some compact
-neighbourhood of `K`. -/
+/-- In a locally compact space, a closed set disjoint from a compact set {lean}`K` misses some
+compact neighbourhood of {lean}`K`. -/
 lemma exists_mem_compactNhds_disjoint (K : Compacts α) {T : Set α} (hT : IsClosed T)
     (hKT : Disjoint (K : Set α) T) : ∃ L ∈ K.compactNhds, Disjoint (L : Set α) T := by
   obtain ⟨L, hL, hKL, hLT⟩ := exists_compact_between K.isCompact hT.isOpen_compl
@@ -251,9 +260,9 @@ lemma exists_mem_compactNhds_disjoint (K : Compacts α) {T : Set α} (hT : IsClo
   exact ⟨⟨L, hL⟩, fun x ↦ mem_interior_iff_mem_nhds.1 (hKL x.property),
     disjoint_compl_left.mono_left hLT⟩
 
-/-- For a continuous map `f` out of a locally compact space, every compact neighbourhood `L` of
-the image `f(K)` of a compact set `K` is a neighbourhood of the image `f(K')` of some compact
-neighbourhood `K'` of `K`. -/
+/-- For a continuous map {lean}`f` out of a locally compact space, every compact neighbourhood
+{lean}`L` of the image $`f(K)` of a compact set {lean}`K` is a neighbourhood of the image $`f(K')`
+of some compact neighbourhood $`K'` of {lean}`K`. -/
 lemma exists_mem_compactNhds_mem_compactNhds_map {f : α → β} (hf : Continuous f) {K : Compacts α}
     {L : Compacts β} (hL : L ∈ (Compacts.map f hf K).compactNhds) :
     ∃ K' ∈ K.compactNhds, L ∈ (Compacts.map f hf K').compactNhds := by
@@ -263,10 +272,10 @@ lemma exists_mem_compactNhds_mem_compactNhds_map {f : α → β} (hf : Continuou
   exact ⟨⟨K', hK'⟩, fun x ↦ mem_interior_iff_mem_nhds.mp (hKK' x.property),
     fun y ↦ Filter.mem_of_superset (U.isOpen.mem_nhds (image_subset_iff.mpr hK'U y.property)) hUL⟩
 
-/-- In a locally compact space, the images of the compact neighbourhoods of `K` under a continuous
-map `f` are cofinal among the compact neighbourhoods of `f(K)`: every compact neighbourhood of
-`f(K)` contains the image of a compact neighbourhood of `K`. The images need not themselves be
-neighbourhoods of `f(K)`. -/
+/-- In a locally compact space, the images of the compact neighbourhoods of {lean}`K` under a
+continuous map {lean}`f` are cofinal among the compact neighbourhoods of $`f(K)`: every compact
+neighbourhood of $`f(K)` contains the image of a compact neighbourhood of {lean}`K`. The images need
+not themselves be neighbourhoods of $`f(K)`. -/
 lemma exists_map_le_of_mem_compactNhds {f : α → β} (hf : Continuous f) {K : Compacts α}
     {L : Compacts β} (hL : L ∈ (Compacts.map f hf K).compactNhds) :
     ∃ K' ∈ K.compactNhds, Compacts.map f hf K' ≤ L :=
@@ -322,7 +331,7 @@ namespace TopologicalSpace.CompactOpens
 
 variable {α : Type*} [TopologicalSpace α]
 
-/-- A compact open set is nonempty exactly when it is not `⊥`. -/
+/-- A compact open set is nonempty exactly when it is not $`\bot`. -/
 @[simp]
 theorem coe_nonempty {K : CompactOpens α} : (K : Set α).Nonempty ↔ K ≠ ⊥ := by
   rw [← ne_empty_iff_nonempty, ← coe_bot, Ne, Ne, SetLike.coe_set_eq]
@@ -333,8 +342,10 @@ namespace Topology.IsInducing
 
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] {f : α → β}
 
-/-- The compact preimage of a compact set contained in the range of an inducing map.
-Its carrier is definitionally the preimage, as for `Compacts.compactNhdsOfSubsetInterior`. -/
+/-- The compact preimage of a compact set contained in the range of an inducing map. Its carrier is
+definitionally the preimage, as for
+{name (full := TopologicalSpace.Compacts.compactNhdsOfSubsetInterior)}`Compacts.compactNhdsOfSubsetInterior`.
+-/
 @[expose, simps] def preimageCompacts (hf : IsInducing f) {S : Set β} (hS : IsCompact S)
     (hSf : S ⊆ Set.range f) : TopologicalSpace.Compacts α :=
   ⟨f ⁻¹' S, hf.isCompact_preimage' hS hSf⟩

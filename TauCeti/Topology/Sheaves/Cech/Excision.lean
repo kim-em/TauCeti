@@ -8,49 +8,56 @@ module
 public import TauCeti.Topology.Sheaves.Cech.Splitting
 public import TauCeti.Topology.Sheaves.Cech.Supports
 import TauCeti.Topology.Sets.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Excision for Čech cohomology with supports
 
-Let `S` be a closed subset of a topological space `X` and `W` an open neighbourhood of `S`. The
-Čech cohomology `Hⁿ_S(X; P)` of a presheaf `P` with supports in `S`
-(`TauCeti.Topology.supportedCechCohomology`) is the Čech cohomology of the presheaf `Γ_S P` of
-sections supported in `S`. *Excision* says that it only depends on `P` near `S`: restriction to
-the open subspace `W` (`TopologicalSpace.Opens.cechCohomologyRestrict`) is an isomorphism
+Let $`S` be a closed subset of a topological space $`X` and $`W` an open neighbourhood of $`S`. The
+Čech cohomology $`H^n_S(X; P)` of a presheaf $`P` with supports in $`S`
+({name}`TauCeti.Topology.supportedCechCohomology`) is the Čech cohomology of the presheaf
+$`\Gamma_S P` of sections supported in $`S`. _Excision_ says that it only depends on $`P` near $`S`:
+restriction to the open subspace $`W` ({name}`TopologicalSpace.Opens.cechCohomologyRestrict`) is an
+isomorphism
 
-`Hⁿ(X; Γ_S P) ≅ Hⁿ(W; (Γ_S P)|_W)`
+$`H^n(X; \Gamma_S P) \cong H^n(W; (\Gamma_S P)|_W)`
 
-in every degree (`TauCeti.Topology.isIso_cechCohomologyRestrict_supportedSections`). No
+in every degree ({forward}`TauCeti.Topology.isIso_cechCohomologyRestrict_supportedSections`). No
 separation, compactness or sheaf condition is needed. In Pardon's theory of virtual fundamental
-cycles this is the step of the comparison `Hⁿ_c(U; F) ≅ Hⁿ_c(X; j_! F)` for an open subset
-`j : U ⟶ X` which, for each compact `K ⊆ U`, computes the Čech cohomology of `X` with supports
-in `K` on `U`.
+cycles this is the step of the comparison $`H^n_c(U; F) \cong H^n_c(X; j_! F)` for an open subset
+$`j : U \longrightarrow X` which, for each compact $`K \subseteq U`, computes the Čech cohomology of
+$`X` with supports in $`K` on $`U`.
 
-The theorem behind it concerns presheaves supported in a closed set. Let `f : X ⟶ Y` be an open
-embedding, `S ⊆ Y` a closed subset of its range, and `α : P ⟶ f_* Q` a morphism from a presheaf
-`P` on `Y` to the pushforward of a presheaf `Q` on `X`. Suppose that `P` vanishes on the opens
-disjoint from `S`, that `Q` vanishes on the opens disjoint from `f⁻¹ S`, and that `α` is an
-isomorphism on the opens contained in the range of `f`. Then pullback along `f` is an
-isomorphism `Hⁿ(Y, P) ≅ Hⁿ(X, Q)`
-(`TopCat.Hom.isIso_cechCohomologyPullback_of_isOpenEmbedding_of_isZero`). The sections of `Γ_S P`
-over an open disjoint from `S` vanish, so excision is the case of the inclusion `W ⟶ X`.
+The theorem behind it concerns presheaves supported in a closed set. Let $`f : X \longrightarrow Y`
+be an open embedding, $`S \subseteq Y` a closed subset of its range, and
+$`\alpha : P \longrightarrow f_* Q` a morphism from a presheaf $`P` on $`Y` to the pushforward of a
+presheaf $`Q` on $`X`. Suppose that $`P` vanishes on the opens disjoint from $`S`, that $`Q`
+vanishes on the opens disjoint from $`f^{-1} S`, and that $`\alpha` is an isomorphism on the opens
+contained in the range of $`f`. Then pullback along $`f` is an isomorphism
+$`H^n(Y, P) \cong H^n(X, Q)`
+({forward}`TopCat.Hom.isIso_cechCohomologyPullback_of_isOpenEmbedding_of_isZero`). The sections of
+$`\Gamma_S P` over an open disjoint from $`S` vanish, so excision is the case of the inclusion
+$`W \longrightarrow X`.
 
-The proof constructs splittings in the sense of `TopCat.Hom.CechPullbackSplitting`. A
-point-neighborhood cover `V` of `X` is pushed to the cover of `Y` which assigns to a point `y` of
-the range the image `f (V x)` of the open at its preimage `x`, cut down to `Y ∖ S` when `y ∉ S`,
-and to a point outside the range the open `Y ∖ S`. In the inverse image of this cover, the members
-of the points outside the range are replaced by `∅`; what remains refines `V`. On a tuple of
-members meeting `S`, all members lie in the range, where `α` is an isomorphism and nothing was
-replaced; on a tuple of members one of which misses `S`, both Čech factors vanish. So the
-comparison of Čech complexes is an isomorphism.
+The proof constructs splittings in the sense of {name}`TopCat.Hom.CechPullbackSplitting`. A
+point-neighborhood cover $`V` of $`X` is pushed to the cover of $`Y` which assigns to a point $`y`
+of the range the image $`f(V(x))` of the open at its preimage $`x`, cut down to $`Y \setminus S`
+when $`y \notin S`, and to a point outside the range the open $`Y \setminus S`. In the inverse image
+of this cover, the members of the points outside the range are replaced by $`\emptyset`; what
+remains refines $`V`. On a tuple of members meeting $`S`, all members lie in the range, where
+$`\alpha` is an isomorphism and nothing was replaced; on a tuple of members one of which misses
+$`S`, both Čech factors vanish. So the comparison of Čech complexes is an isomorphism.
 
 ## Main results
 
-* `TopCat.Hom.isIso_cechCohomologyPullback_of_isOpenEmbedding_of_isZero`: pullback along an
+* {forward}`TopCat.Hom.isIso_cechCohomologyPullback_of_isOpenEmbedding_of_isZero`: pullback along an
   open embedding is an isomorphism on Čech cohomology for coefficients supported in a closed subset
   of its range.
-* `TauCeti.Topology.isIso_cechCohomologyRestrict_supportedSections`: excision, the restriction
-  `Hⁿ_S(X; P) ⟶ Hⁿ(W; (Γ_S P)|_W)` to an open neighbourhood `W` of `S` is an isomorphism.
+* {forward}`TauCeti.Topology.isIso_cechCohomologyRestrict_supportedSections`: excision, the
+  restriction $`H^n_S(X; P) \longrightarrow H^n(W; (\Gamma_S P)|_W)` to an open neighbourhood $`W`
+  of $`S` is an isomorphism.
 
 ## References
 
@@ -77,10 +84,11 @@ namespace TopCat.Hom
 variable {f : X ⟶ Y} {S : Set Y} {P : Y.Presheaf A} {Q : X.Presheaf A}
   {α : P ⟶ (TopCat.Presheaf.pushforward A f).obj Q}
 
-/-- The comparison of Čech complexes for a family `U` of opens of `Y`, each contained in the range
-of `f` or disjoint from `S`, refined by a family `W ≤ f⁻¹ U` which agrees with `f⁻¹ U` on the
-members meeting `S`, is an isomorphism, when `P` and `Q` vanish off `S` and `f⁻¹ S` and `α` is an
-isomorphism over the range of `f`. -/
+/-- The comparison of Čech complexes for a family {lean}`U` of opens of {lean}`Y`, each contained in
+the range of {lean}`f` or disjoint from {lean}`S`, refined by a family $`W \le f^{-1} U` which
+agrees with $`f^{-1} U` on the members meeting {lean}`S`, is an isomorphism, when {lean}`P` and
+{lean}`Q` vanish off {lean}`S` and $`f^{-1} S` and {lean}`α` is an isomorphism over the range of
+{lean}`f`. -/
 private theorem isIso_cechComplexPullback_comp_cechComplexMap
     (hα : ∀ O : Opens Y, (O : Set Y) ⊆ Set.range f → IsIso (α.app (op O)))
     (hP : ∀ O : Opens Y, Disjoint (O : Set Y) S → IsZero (P.obj (op O)))
@@ -125,11 +133,12 @@ variable (hα : ∀ O : Opens Y, (O : Set Y) ⊆ Set.range f → IsIso (α.app (
   (hf : IsOpenEmbedding f) (hS : IsClosed S) (hSf : S ⊆ Set.range f)
 
 include hf hS hSf in
-/-- **Pushing a cover forward along an open embedding.** A point-neighborhood cover `V` of `X`
-gives the cover of `Y` assigning to a point `y = f x` of the range the image `f (V x)`, cut down
-to `Y ∖ S` when `y ∉ S`, and to a point outside the range the open `Y ∖ S`; intersect it with any
-point-neighborhood cover `U₀` of `Y`. Its members at points outside the range miss `S`, and its
-member at a point `y` of the range lies in the image of the open of `V` at the preimage of `y`. -/
+/-- *Pushing a cover forward along an open embedding.* A point-neighborhood cover {lean}`V` of
+{lean}`X` gives the cover of {lean}`Y` assigning to a point $`y = f(x)` of the range the image
+$`f(V(x))`, cut down to $`Y \setminus S` when $`y \notin S`, and to a point outside the range the
+open $`Y \setminus S`; intersect it with any point-neighborhood cover {lean}`U₀` of {lean}`Y`. Its
+members at points outside the range miss {lean}`S`, and its member at a point $`y` of the range lies
+in the image of the open of {lean}`V` at the preimage of $`y`. -/
 private theorem exists_pointOpenCover_of_isOpenEmbedding [Nonempty X] (V : PointOpenCover X)
     (U₀ : PointOpenCover Y) :
     ∃ U : PointOpenCover Y, (∀ y, U.opens y ≤ U₀.opens y) ∧
@@ -159,10 +168,10 @@ private theorem exists_pointOpenCover_of_isOpenEmbedding [Nonempty X] (V : Point
     exact hz'
 
 include hα hP hQ hf hS hSf in
-/-- **Splittings for open embeddings.** Push a point-neighborhood cover `V` of `X` refining `T`
-forward to a cover `U` of `Y` (`exists_pointOpenCover_of_isOpenEmbedding`). Its inverse image,
-with the members of the points outside the range replaced by `∅`, refines `V`, and agrees with
-`f⁻¹ U` on the members meeting `S`. -/
+/-- *Splittings for open embeddings.* Push a point-neighborhood cover $`V` of {lean}`X` refining
+{lean}`T` forward to a cover $`U` of {lean}`Y` ({name}`exists_pointOpenCover_of_isOpenEmbedding`).
+Its inverse image, with the members of the points outside the range replaced by $`\emptyset`,
+refines $`V`, and agrees with $`f^{-1} U` on the members meeting {lean}`S`. -/
 private theorem exists_splitting_of_isOpenEmbedding [Nonempty X] {τ : Type u} (T : τ → Opens X)
     (hT : IsOpenCover T) (U₀ : PointOpenCover Y) :
     ∃ D : CechPullbackSplitting α T,
@@ -198,11 +207,12 @@ private theorem exists_splitting_of_isOpenEmbedding [Nonempty X] {τ : Type u} (
     simp only [W, hy', ↓reduceIte]
 
 include hα hP hQ hf hS hSf in
-/-- **Pullback along an open embedding, for coefficients supported in a closed subset of its
-range.** Let `f : X ⟶ Y` be an open embedding and `S` a closed subset of `Y` contained in the
-range of `f`. Let `α : P ⟶ f_* Q` be an isomorphism on the opens contained in the range of `f`,
-where `P` vanishes on the opens disjoint from `S` and `Q` on the opens disjoint from `f⁻¹ S`. Then
-pullback `Hⁿ(Y, P) ⟶ Hⁿ(X, Q)` is an isomorphism. -/
+/-- *Pullback along an open embedding, for coefficients supported in a closed subset of its range.*
+Let $`f : X \longrightarrow Y` be an open embedding and {lean}`S` a closed subset of {lean}`Y`
+contained in the range of {lean}`f`. Let $`\alpha : P \longrightarrow f_* Q` be an isomorphism on
+the opens contained in the range of {lean}`f`, where {lean}`P` vanishes on the opens disjoint from
+{lean}`S` and {lean}`Q` on the opens disjoint from $`f^{-1} S`. Then pullback
+$`H^n(Y, P) \longrightarrow H^n(X, Q)` is an isomorphism. -/
 theorem isIso_cechCohomologyPullback_of_isOpenEmbedding_of_isZero [CategoryWithHomology A]
     [HasColimitsOfShape (PointOpenCover X) A] [HasColimitsOfShape (PointOpenCover Y) A] (n : ℕ) :
     IsIso (cechCohomologyPullback f n α) := by
@@ -227,10 +237,10 @@ variable [HasKernels A] [CategoryWithHomology A] {X : TopCat.{u}} (W : Opens X)
 
 attribute [local instance] Preadditive.hasEqualizers_of_hasKernels
 
-/-- **Excision for Čech cohomology with supports.** For a closed subset `S` of `X` contained in an
-open subset `W`, restriction to `W` is an isomorphism from the Čech cohomology `Hⁿ_S(X; P)` with
-supports in `S` to the Čech cohomology of the restriction to `W` of the presheaf `Γ_S P` of
-sections supported in `S`. -/
+/-- *Excision for Čech cohomology with supports.* For a closed subset {lean}`S` of {lean}`X`
+contained in an open subset {lean}`W`, restriction to {lean}`W` is an isomorphism from the Čech
+cohomology $`H^n_S(X; P)` with supports in {lean}`S` to the Čech cohomology of the restriction to
+{lean}`W` of the presheaf $`\Gamma_S P` of sections supported in {lean}`S`. -/
 theorem isIso_cechCohomologyRestrict_supportedSections {S : Closeds X} (hSW : (S : Set X) ⊆ W)
     (P : (Opens X)ᵒᵖ ⥤ A) :
     IsIso (W.cechCohomologyRestrict n ((supportedSections A S).obj P)) := by

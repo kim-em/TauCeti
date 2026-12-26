@@ -13,63 +13,74 @@ public import TauCeti.Topology.Sets.Compacts
 public import TauCeti.Topology.Sheaves.Cech.Cofinal
 public import TauCeti.Topology.Sheaves.KSheaf.Cech.Basic
 public import TauCeti.Topology.Sheaves.KSheaf.OfPresheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact-cover Čech cohomology of the K-presheaf of germs
 
-Let `X` be a compact Hausdorff space and `P` a presheaf on `X` with values in an abelian category
-`A` with exact filtered colimits, such as modules over a ring. The K-presheaf `P.toKPresheaf`
-takes a compact set `K` to the germs along `K` of sections of `P`. This file proves that the
-compact-cover Čech cohomology of `P.toKPresheaf` (`TauCeti.Topology.compactCoverCechCohomology`,
-a colimit over finite compact covers) is canonically isomorphic to the Čech cohomology of `P`
-(`TauCeti.Topology.cechCohomology`, a colimit over open covers)
-(`TopCat.Presheaf.compactCoverCechCohomologyIso`). This is Pardon's Lemma A.4.11, which Pardon
-states for sheaves; no sheaf condition on `P` is needed. In each degree, it identifies the
-compact-cover Čech cohomology of the K-presheaf of germs `P.toKPresheaf` with the open-cover Čech
-cohomology of the presheaf `P`.
+Let $`X` be a compact Hausdorff space and $`P` a presheaf on $`X` with values in an abelian category
+$`A` with exact filtered colimits, such as modules over a ring. The K-presheaf
+{name}`TopCat.Presheaf.toKPresheaf` of $`P` takes a compact set $`K` to the germs along $`K` of
+sections of $`P`. This file proves that the compact-cover Čech cohomology of
+$`\operatorname{toKPresheaf}(P)` ({name}`TauCeti.Topology.compactCoverCechCohomology`, a colimit
+over finite compact covers) is canonically isomorphic to the Čech cohomology of $`P`
+({name}`TauCeti.Topology.cechCohomology`, a colimit over open covers)
+({forward}`TopCat.Presheaf.compactCoverCechCohomologyIso`). This is Pardon's Lemma A.4.11, which
+Pardon states for sheaves; no sheaf condition on $`P` is needed. In each degree, it identifies the
+compact-cover Čech cohomology of the K-presheaf of germs {name}`TopCat.Presheaf.toKPresheaf` of $`P`
+with the open-cover Čech cohomology of the presheaf $`P`.
 
 The proof compares Čech complexes cover by cover.
 
-* For a finite family `K` of compact sets, its open neighbourhoods `U` (families of opens with
-  `K i ⊆ U i`, `TauCeti.Topology.OpenNhdsFamily K`) form a directed preorder. Taking germs gives
-  maps of Čech complexes `Č(U, P) ⟶ Č(K, P.toKPresheaf)` (`TopCat.Presheaf.cechKGerm`),
-  compatible with refinements.
-* These maps exhibit `Č(K, P.toKPresheaf)` as the colimit of the `Č(U, P)`
-  (`TopCat.Presheaf.isColimitCechNhdsCocone`). In each degree this is a finite product, which
-  commutes with filtered colimits in `A`, of the colimits defining the values of
-  `P.toKPresheaf`: by compactness in a Hausdorff space, every neighbourhood of
-  `K (a 0) ∩ ⋯ ∩ K (a n)` contains some `U (a 0) ∩ ⋯ ∩ U (a n)`
-  (`TauCeti.Topology.OpenNhdsFamily.exists_piObj_le`, from the normal-space lemma
-  `TauCeti.Topology.exists_isOpen_subset_iInter_subset`). Since filtered colimits are exact, the
-  same holds for Čech cohomology (`TopCat.Presheaf.isColimitHomologyCechNhdsCocone`).
+* For a finite family $`K` of compact sets, its open neighbourhoods $`U` (families of opens with
+  $`K i \subseteq U i`, {forward}`TauCeti.Topology.OpenNhdsFamily` of $`K`) form a directed
+  preorder. Taking germs gives maps of Čech complexes
+  $`\check{C}(U, P) \to \check{C}(K, \operatorname{toKPresheaf}(P))`
+  ({forward}`TopCat.Presheaf.cechKGerm`), compatible with refinements.
+* These maps exhibit $`\check{C}(K, \operatorname{toKPresheaf}(P))` as the colimit of the
+  $`\check{C}(U, P)` ({forward}`TopCat.Presheaf.isColimitCechNhdsCocone`). In each degree this is a
+  finite product, which commutes with filtered colimits in $`A`, of the colimits defining the values
+  of $`\operatorname{toKPresheaf}(P)`: by compactness in a Hausdorff space, every neighbourhood of
+  $`K(a(0)) \cap \cdots \cap K(a(n))` contains some $`U(a(0)) \cap \cdots \cap U(a(n))`
+  ({forward}`TauCeti.Topology.OpenNhdsFamily.exists_piObj_le`, from the normal-space lemma
+  {name}`TauCeti.Topology.exists_isOpen_subset_iInter_subset`). Since filtered colimits are exact,
+  the same holds for Čech cohomology ({forward}`TopCat.Presheaf.isColimitHomologyCechNhdsCocone`).
 * Every open neighbourhood of a compact cover is an open cover, so the maps from the Čech
-  cohomologies of the `U` to the Čech cohomology of `P` induce a map from the compact-cover Čech
+  cohomologies of the $`U` to the Čech cohomology of $`P` induce a map from the compact-cover Čech
   cohomology. In the other direction, every finite open cover shrinks to a compact cover
-  (`TauCeti.Topology.FiniteOpenCover.exists_compacts_subset`), and taking germs along any
+  ({name}`TauCeti.Topology.FiniteOpenCover.exists_compacts_subset`), and taking germs along any
   shrinking gives the same class, because two shrinkings are both contained in their union.
 
 ## Main definitions
 
-* `TauCeti.Topology.OpenNhdsFamily K`: the open neighbourhoods of a family `K` of compact sets.
-* `TopCat.Presheaf.cechKGerm P K U h`: the germ map `Č(U, P) ⟶ Č(K, P.toKPresheaf)`.
-* `TopCat.Presheaf.compactCoverCechCohomologyIso P n`: the isomorphism
-  `Hⁿ(X; P.toKPresheaf) ≅ Hⁿ(X; P)` between compact-cover and open-cover Čech cohomology.
-* `TopCat.Presheaf.compactCoverCechCohomologyNatIso A n`: the same isomorphism, natural in `P`.
+* {forward}`TauCeti.Topology.OpenNhdsFamily` of $`K`: the open neighbourhoods of a family $`K` of
+  compact sets.
+* {forward}`TopCat.Presheaf.cechKGerm` applied to $`P`, $`K`, $`U` and $`h`: the germ map
+  $`\check{C}(U, P) \to \check{C}(K, \operatorname{toKPresheaf}(P))`.
+* {forward}`TopCat.Presheaf.compactCoverCechCohomologyIso` applied to $`P` and $`n`: the isomorphism
+  $`H^n(X; \operatorname{toKPresheaf}(P)) \cong H^n(X; P)` between compact-cover and open-cover Čech
+  cohomology.
+* {forward}`TopCat.Presheaf.compactCoverCechCohomologyNatIso` applied to $`A` and $`n`: the same
+  isomorphism, natural in $`P`.
 
 ## Main results
 
-* `TopCat.Presheaf.isColimitCechNhdsCocone`: `Č(K, P.toKPresheaf)` is the colimit of the Čech
-  complexes `Č(U, P)` over the open neighbourhoods `U` of `K`.
-* `TauCeti.Topology.OpenNhdsFamily.exists_compacts_ge_iUnion_eq_univ_subset_opens`: an open
-  neighbourhood `U` of a finite compact cover `K` contains a finite compact cover whose members
-  contain both those of `K` and those of the shrinking `TauCeti.Topology.FiniteOpenCover.shrink`
-  of `U`.
-* `TopCat.Presheaf.homologyMap_cechKGerm_comp_compactCoverCechCohomologyIso_hom`: the isomorphism
-  identifies taking germs along a compact cover with the map to the open-cover Čech cohomology.
-* `TopCat.Presheaf.compactCoverCechCohomologyIso_hom_naturality`: the isomorphism is natural in
-  the presheaf, because taking germs is (`TopCat.Presheaf.cechKGerm_naturality`).
-* `TopCat.Presheaf.map_cechKGerm_comp_cechComplexFunctorMapIso_hom_app`: taking germs commutes
-  with a change of coefficients along a functor preserving filtered colimits.
+* {forward}`TopCat.Presheaf.isColimitCechNhdsCocone`: $`\check{C}(K, \operatorname{toKPresheaf}(P))`
+  is the colimit of the Čech complexes $`\check{C}(U, P)` over the open neighbourhoods $`U` of $`K`.
+* {forward}`TauCeti.Topology.OpenNhdsFamily.exists_compacts_ge_iUnion_eq_univ_subset_opens`: an open
+  neighbourhood $`U` of a finite compact cover $`K` contains a finite compact cover whose members
+  contain both those of $`K` and those of the shrinking
+  {name}`TauCeti.Topology.FiniteOpenCover.shrink` of $`U`.
+* {forward}`TopCat.Presheaf.homologyMap_cechKGerm_comp_compactCoverCechCohomologyIso_hom`: the
+  isomorphism identifies taking germs along a compact cover with the map to the open-cover Čech
+  cohomology.
+* {forward}`TopCat.Presheaf.compactCoverCechCohomologyIso_hom_naturality`: the isomorphism is
+  natural in the presheaf, because taking germs is
+  ({forward}`TopCat.Presheaf.cechKGerm_naturality`).
+* {forward}`TopCat.Presheaf.map_cechKGerm_comp_cechComplexFunctorMapIso_hom_app`: taking germs
+  commutes with a change of coefficients along a functor preserving filtered colimits.
 
 ## References
 
@@ -90,8 +101,8 @@ namespace TauCeti.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- The open neighbourhoods of a family `K` of compact subsets: families of opens `U` with
-`K i ⊆ U i` for every `i`, ordered towards smaller neighbourhoods. -/
+/-- The open neighbourhoods of a family {lean}`K` of compact subsets: families of opens $`U` with
+$`K i \subseteq U i` for every $`i`, ordered towards smaller neighbourhoods. -/
 @[ext]
 structure OpenNhdsFamily {ι : Type*} (K : ι → Compacts X) where
   /-- The open neighbourhood of each member. -/
@@ -108,7 +119,7 @@ instance : Preorder (OpenNhdsFamily K) where
   le_refl _ _ := le_rfl
   le_trans _ _ _ h h' i := (h' i).trans (h i)
 
-/-- A neighbourhood `V` is larger in the order than `U` when its members are smaller. -/
+/-- A neighbourhood {lean}`V` is larger in the order than {lean}`U` when its members are smaller. -/
 theorem le_iff {U V : OpenNhdsFamily K} : U ≤ V ↔ ∀ i, V.opens i ≤ U.opens i := Iff.rfl
 
 instance : Inhabited (OpenNhdsFamily K) := ⟨⟨fun _ ↦ ⊤, fun _ ↦ Set.subset_univ _⟩⟩
@@ -117,8 +128,8 @@ instance : IsDirectedOrder (OpenNhdsFamily K) where
   directed U V := ⟨⟨fun i ↦ U.opens i ⊓ V.opens i, fun i ↦ Set.subset_inter (U.subset_opens i)
     (V.subset_opens i)⟩, fun _ ↦ inf_le_left, fun _ ↦ inf_le_right⟩
 
-/-- For neighbourhoods `U ≤ V` of a compact family, the refinement of the family of opens of `U` by
-that of `V`, by the identity on indices. -/
+/-- For neighbourhoods $`U \le V` of a compact family, the refinement of the family of opens of
+{lean}`U` by that of {lean}`V`, by the identity on indices. -/
 def refinement {U V : OpenNhdsFamily K} (h : U ≤ V) :
     FormalCoproduct.mk ι V.opens ⟶ FormalCoproduct.mk ι U.opens :=
   ⟨id, fun i ↦ homOfLE (h i)⟩
@@ -138,9 +149,9 @@ theorem refinement_comp {U V W : OpenNhdsFamily K} (h : U ≤ V) (h' : V ≤ W) 
 
 end OpenNhdsFamily
 
-/-- Every open neighbourhood of a finite product `K (a 0) ∩ ⋯ ∩ K (a n)` of members of a compact
-family contains the product `U (a 0) ∩ ⋯ ∩ U (a n)` of the members of some open neighbourhood `U`
-of the family. -/
+/-- Every open neighbourhood of a finite product $`K(a(0)) \cap \cdots \cap K(a(n))` of members of a
+compact family contains the product $`U(a(0)) \cap \cdots \cap U(a(n))` of the members of some open
+neighbourhood $`U` of the family. -/
 theorem OpenNhdsFamily.exists_piObj_le [CompactSpace X] [T2Space X] {ι : Type*}
     {K : ι → Compacts X} {J : Type*} [Finite J] (a : J → ι) {W : Opens X}
     (hW : ((∏ᶜ fun j ↦ K (a j) : Compacts X) : Set X) ⊆ W) :
@@ -167,15 +178,15 @@ section Shrink
 variable [CompactSpace X] [T2Space X]
 
 /-- A finite open cover, as an open neighbourhood of its shrinking. It is an abbreviation so that
-its members are visibly those of `W`. -/
+its members are visibly those of {lean}`W`. -/
 noncomputable abbrev FiniteOpenCover.shrinkNhds (W : FiniteOpenCover X) :
     OpenNhdsFamily W.shrink.compacts :=
   ⟨W.opens, W.shrink_compacts_subset⟩
 
-/-- **A compact cover inside an open neighbourhood, containing a shrinking.** For an open
-neighbourhood `U` of a finite compact cover `K`, there is a family `L` of compact sets indexed like
-`K`, covering `X`, with `K i ≤ L i`, `S i ≤ L i` and `L i ⊆ U i`, where `S` is the shrinking of the
-open cover `U`. -/
+/-- *A compact cover inside an open neighbourhood, containing a shrinking.* For an open
+neighbourhood {lean}`U` of a finite compact cover {lean}`K`, there is a family $`L` of compact sets
+indexed like {lean}`K`, covering {lean}`X`, with $`K i \le L i`, $`S i \le L i` and
+$`L i \subseteq U i`, where $`S` is the shrinking of the open cover {lean}`U`. -/
 theorem OpenNhdsFamily.exists_compacts_ge_iUnion_eq_univ_subset_opens
     (K : FiniteCompactCover X) (U : OpenNhdsFamily K.compacts) :
     ∃ L : ULift.{u} (Fin K.n) → Compacts X, (∀ i, K.compacts i ≤ L i) ∧
@@ -200,7 +211,7 @@ variable {X : TopCat.{u}} [CompactSpace X] [T2Space X] {A : Type u'} [Category.{
   [Preadditive A] [HasProducts.{u} A] [HasColimitsOfSize.{u, u} A] (P : Presheaf A X)
   {ι : Type u} (K : ι → Compacts X)
 
-/-- The degree `n` component of `cechKGerm`. -/
+/-- The degree {lean}`n` component of {forward}`cechKGerm`. -/
 private def cechKGermX (U : ι → Opens X) (h : ∀ i, (K i : Set X) ⊆ U i) (n : ℕ) :
     ((cechComplexFunctor U).obj P).X n ⟶ ((cechComplexFunctor K).obj P.toKPresheaf).X n :=
   (cechXIso U P n).hom ≫ Limits.Pi.map (fun a : Fin (n + 1) → ι ↦
@@ -215,10 +226,11 @@ private lemma cechKGermX_π (U : ι → Opens X) (h : ∀ i, (K i : Set X) ⊆ U
         P.kGerm _ _ (Compacts.coe_piObj_subset_piObj fun j ↦ h (a j)) := by
   simp [cechKGermX]
 
-/-- The map from the Čech complex of a presheaf `P` for a family of opens `U` to the Čech complex
-of the K-presheaf `P.toKPresheaf` for a family of compact sets `K` with `K i ⊆ U i`: on the factor
-indexed by `a`, it takes the germ along `K (a 0) ∩ ⋯ ∩ K (a n)` of a section over
-`U (a 0) ∩ ⋯ ∩ U (a n)` (`TopCat.Presheaf.cechKGerm_f_comp_cechXIso_hom_π`). -/
+/-- The map from the Čech complex of a presheaf {lean}`P` for a family of opens {lean}`U` to the
+Čech complex of the K-presheaf {lean}`P.toKPresheaf` for a family of compact sets {lean}`K` with
+$`K i \subseteq U i`: on the factor indexed by $`a`, it takes the germ along
+$`K(a(0)) \cap \cdots \cap K(a(n))` of a section over $`U(a(0)) \cap \cdots \cap U(a(n))`
+({forward}`TopCat.Presheaf.cechKGerm_f_comp_cechXIso_hom_π`). -/
 def cechKGerm (U : ι → Opens X) (h : ∀ i, (K i : Set X) ⊆ U i) :
     (cechComplexFunctor U).obj P ⟶ (cechComplexFunctor K).obj P.toKPresheaf where
   f n := cechKGermX P K U h n
@@ -236,7 +248,7 @@ def cechKGerm (U : ι → Opens X) (h : ∀ i, (K i : Set X) ⊆ U i) :
     rw [cechKGermX_π_assoc]
     simp
 
-/-- The factor of `cechKGerm` indexed by `a` takes germs. -/
+/-- The factor of {name}`cechKGerm` indexed by {lean}`a` takes germs. -/
 @[reassoc]
 theorem cechKGerm_f_comp_cechXIso_hom_π (U : ι → Opens X) (h : ∀ i, (K i : Set X) ⊆ U i) (n : ℕ)
     (a : Fin (n + 1) → ι) :
@@ -245,9 +257,10 @@ theorem cechKGerm_f_comp_cechXIso_hom_π (U : ι → Opens X) (h : ∀ i, (K i :
         P.kGerm _ _ (Compacts.coe_piObj_subset_piObj fun j ↦ h (a j)) :=
   cechKGermX_π P K U h n a
 
-/-- `cechKGerm` commutes with the maps induced by refinements: for a refinement `φ` of the compact
-family `K` by `K'` and a refinement `ψ` of the open family `U` by `U'` with the same function on
-indices, restricting and then taking germs is taking germs and then restricting. -/
+/-- {name}`cechKGerm` commutes with the maps induced by refinements: for a refinement {lean}`φ` of
+the compact family {lean}`K` by {lean}`K'` and a refinement {lean}`ψ` of the open family {lean}`U`
+by {lean}`U'` with the same function on indices, restricting and then taking germs is taking germs
+and then restricting. -/
 @[reassoc]
 theorem cechKGerm_comp_cechComplexMap {U : ι → Opens X} (h : ∀ i, (K i : Set X) ⊆ U i)
     {ι' : Type u} {K' : ι' → Compacts X} {U' : ι' → Opens X}
@@ -266,9 +279,9 @@ theorem cechKGerm_comp_cechComplexMap {U : ι → Opens X} (h : ∀ i, (K i : Se
     cechKGerm_f_comp_cechXIso_hom_π, cechComplexMap_f_comp_cechXIso_hom_π_assoc]
   simp
 
-/-- `cechKGerm` is natural in the presheaf: for a morphism of presheaves `α : P ⟶ Q`, applying `α`
-and then taking germs is taking germs and then applying the induced morphism of K-presheaves
-`TopCat.Presheaf.toKPresheafFunctorMap α`. -/
+/-- {name}`cechKGerm` is natural in the presheaf: for a morphism of presheaves
+$`\alpha : P \longrightarrow Q`, applying {lean}`α` and then taking germs is taking germs and then
+applying the induced morphism of K-presheaves {lean}`TopCat.Presheaf.toKPresheafFunctorMap α`. -/
 @[reassoc]
 theorem cechKGerm_naturality {Q : Presheaf A X} (α : P ⟶ Q) (U : ι → Opens X)
     (h : ∀ i, (K i : Set X) ⊆ U i) :
@@ -282,11 +295,12 @@ theorem cechKGerm_naturality {Q : Presheaf A X} (α : P ⟶ Q) (U : ι → Opens
     cechComplexFunctor_map_f_comp_cechXIso_hom_π, cechKGerm_f_comp_cechXIso_hom_π_assoc,
     toKPresheafFunctorMap_app, kGerm_toKPresheafFunctorMapApp]
 
-/-- `cechKGerm` commutes with a change of coefficients: for a functor `G` preserving filtered
-colimits and the products of the Čech complexes, applying `G` to the germ map of `P` and then
-identifying with the Čech complex of `P.toKPresheaf ⋙ G` (`cechComplexFunctorMapIso`) is identifying
-with the Čech complex of `P ⋙ G`, taking its germs, and identifying the K-presheaf of `P ⋙ G` with
-`P.toKPresheaf ⋙ G` (`TopCat.Presheaf.toKPresheafCompIso`). -/
+/-- {name}`cechKGerm` commutes with a change of coefficients: for a functor {lean}`G` preserving
+filtered colimits and the products of the Čech complexes, applying {lean}`G` to the germ map of
+{lean}`P` and then identifying with the Čech complex of {lean}`P.toKPresheaf ⋙ G`
+({name}`cechComplexFunctorMapIso`) is identifying with the Čech complex of {lean}`P ⋙ G`, taking its
+germs, and identifying the K-presheaf of {lean}`P ⋙ G` with {lean}`P.toKPresheaf ⋙ G`
+({name}`TopCat.Presheaf.toKPresheafCompIso`). -/
 @[reassoc]
 theorem map_cechKGerm_comp_cechComplexFunctorMapIso_hom_app {B : Type*} [Category* B]
     [Preadditive B] [HasProducts.{u} B] [HasColimitsOfSize.{u, u} B] (G : A ⥤ B) [G.Additive]
@@ -319,9 +333,9 @@ theorem map_cechKGerm_comp_cechComplexFunctorMapIso_hom_app {B : Type*} [Categor
     kGerm_toKPresheafCompIso_inv_app, hK, hU, Functor.mapHomologicalComplex_map_f, ← G.map_comp,
     ← G.map_comp, cechKGerm_f_comp_cechXIso_hom_π, Category.assoc]
 
-/-- The Čech complexes of `P` for the open neighbourhoods of a family `K` of compact sets, as a
-diagram indexed by these neighbourhoods; its transition maps restrict to smaller neighbourhoods.
-The body is exposed so that the values of the diagram unfold to Čech complexes. -/
+/-- The Čech complexes of {lean}`P` for the open neighbourhoods of a family {lean}`K` of compact
+sets, as a diagram indexed by these neighbourhoods; its transition maps restrict to smaller
+neighbourhoods. The body is exposed so that the values of the diagram unfold to Čech complexes. -/
 @[expose]
 def cechNhdsDiagram : OpenNhdsFamily K ⥤ CochainComplex A ℕ where
   obj U := (cechComplexFunctor U.opens).obj P
@@ -341,9 +355,9 @@ theorem cechNhdsDiagram_map {U V : OpenNhdsFamily K} (f : U ⟶ V) :
     (P.cechNhdsDiagram K).map f = cechComplexMap P (OpenNhdsFamily.refinement (leOfHom f)) :=
   rfl
 
-/-- The germs `cechKGerm` form a cocone over the Čech complexes of `P` for the open neighbourhoods
-of `K`, with point the Čech complex of `P.toKPresheaf` for `K`. The body is exposed so that its
-point unfolds to that Čech complex. -/
+/-- The germs {name}`cechKGerm` form a cocone over the Čech complexes of {lean}`P` for the open
+neighbourhoods of {lean}`K`, with point the Čech complex of {lean}`P.toKPresheaf` for {lean}`K`. The
+body is exposed so that its point unfolds to that Čech complex. -/
 @[expose, simps]
 def cechNhdsCocone : Cocone (P.cechNhdsDiagram K) where
   pt := (cechComplexFunctor K).obj P.toKPresheaf
@@ -363,13 +377,14 @@ variable {X : TopCat.{u}} [CompactSpace X] [T2Space X] {A : Type u'} [Category.{
   [Abelian A] [HasProducts.{u} A] [HasColimitsOfSize.{u, u} A] (P : Presheaf A X)
   {ι : Type u} [Finite ι] (K : ι → Compacts X)
 
-/-- The open neighbourhood `U (a 0) ∩ ⋯ ∩ U (a n)` of `K (a 0) ∩ ⋯ ∩ K (a n)` attached to an open
-neighbourhood `U` of the family `K`. -/
+/-- The open neighbourhood $`U(a(0)) \cap \cdots \cap U(a(n))` of
+$`K(a(0)) \cap \cdots \cap K(a(n))` attached to an open neighbourhood {lean}`U` of the family
+{lean}`K`. -/
 private def nhdsPiObjObj (n : ℕ) (a : Fin (n + 1) → ι) (U : OpenNhdsFamily K) :
     ↥(∏ᶜ fun j ↦ K (a j) : Compacts X).openNhds :=
   ⟨∏ᶜ fun j ↦ U.opens (a j), Compacts.coe_piObj_subset_piObj fun j ↦ U.subset_opens (a j)⟩
 
-/-- `nhdsPiObjObj` as a functor to the opposite of the open neighbourhoods. -/
+/-- {name}`nhdsPiObjObj` as a functor to the opposite of the open neighbourhoods. -/
 private def nhdsPiObj (n : ℕ) (a : Fin (n + 1) → ι) :
     OpenNhdsFamily K ⥤ (↥(∏ᶜ fun j ↦ K (a j) : Compacts X).openNhds)ᵒᵖ where
   obj U := op (nhdsPiObjObj K n a U)
@@ -384,14 +399,16 @@ private instance (n : ℕ) (a : Fin (n + 1) → ι) : (nhdsPiObj K n a).Final :=
     exact ⟨U, ⟨(homOfLE (show nhdsPiObjObj K n a U ≤ W.unop from hU)).op⟩⟩
   · exact ⟨U, 𝟙 U, by rw [Quiver.Hom.unop_inj (Subsingleton.elim s.unop s'.unop)]⟩
 
-/-- The germs along `K (a 0) ∩ ⋯ ∩ K (a n)` of sections over the products
-`U (a 0) ∩ ⋯ ∩ U (a n)`, as a colimit cocone indexed by the open neighbourhoods `U` of `K`. -/
+/-- The germs along $`K(a(0)) \cap \cdots \cap K(a(n))` of sections over the products
+$`U(a(0)) \cap \cdots \cap U(a(n))`, as a colimit cocone indexed by the open neighbourhoods $`U` of
+{lean}`K`. -/
 private def isColimitWhiskerKGermCocone (n : ℕ) (a : Fin (n + 1) → ι) :
     IsColimit ((P.toKPresheafObjCocone (∏ᶜ fun j ↦ K (a j))).whisker (nhdsPiObj K n a)) :=
   (Functor.Final.isColimitWhiskerEquiv _ _).symm (P.isColimitToKPresheafObjCocone _)
 
 omit [Finite ι] [HasColimitsOfSize.{u, u} A] in
-/-- The restrictions of the factors of the degree `n` Čech terms to smaller open neighbourhoods. -/
+/-- The restrictions of the factors of the degree {lean}`n` Čech terms to smaller open
+neighbourhoods. -/
 private lemma factor_naturality (n : ℕ) (a : Fin (n + 1) → ι) {U V : OpenNhdsFamily K}
     (f : U ⟶ V) :
     (cechComplexMap P (OpenNhdsFamily.refinement (leOfHom f))).f n ≫
@@ -402,8 +419,8 @@ private lemma factor_naturality (n : ℕ) (a : Fin (n + 1) → ι) {U V : OpenNh
   exact congrArg (_ ≫ ·) (congrArg P.map (Quiver.Hom.unop_inj (Subsingleton.elim _ _)))
 
 omit [Finite ι] in
-/-- The factors of the degree `n` Čech terms, as a cone over the factor diagrams indexed by the
-open neighbourhoods of `K`. -/
+/-- The factors of the degree {lean}`n` Čech terms, as a cone over the factor diagrams indexed by
+the open neighbourhoods of {lean}`K`. -/
 private def factorCone (n : ℕ) :
     Cone (Discrete.functor fun a : Fin (n + 1) → ι ↦
       nhdsPiObj K n a ⋙ P.openNhdsDiagram (∏ᶜ fun j ↦ K (a j))) where
@@ -413,8 +430,8 @@ private def factorCone (n : ℕ) :
       naturality _ _ f := P.factor_naturality K n a.as f }
 
 omit [Finite ι] in
-/-- The factor cone is a limit cone: the degree `n` Čech term is the product of its factors at each
-open neighbourhood. -/
+/-- The factor cone is a limit cone: the degree {lean}`n` Čech term is the product of its factors at
+each open neighbourhood. -/
 private def isLimitFactorCone (n : ℕ) : IsLimit (P.factorCone K n) :=
   evaluationJointlyReflectsLimits _ fun U ↦
     { lift s := (Pi.lift (fun a ↦ s.π.app ⟨a⟩) :
@@ -436,9 +453,10 @@ private def isLimitFactorCone (n : ℕ) : IsLimit (P.factorCone K n) :=
 
 variable [HasExactColimitsOfShape (OpenNhdsFamily K) A]
 
-/-- In each degree, the Čech complex of `P.toKPresheaf` for `K` is the colimit of the Čech complexes
-of `P` for the open neighbourhoods of `K`: colimits of shape `OpenNhdsFamily K` commute with the
-finite product of factors, and the colimit of each factor is the value of `P.toKPresheaf`. -/
+/-- In each degree, the Čech complex of {lean}`P.toKPresheaf` for {lean}`K` is the colimit of the
+Čech complexes of {lean}`P` for the open neighbourhoods of {lean}`K`: colimits of shape
+{lean}`OpenNhdsFamily K` commute with the finite product of factors, and the colimit of each factor
+is the value of {lean}`P.toKPresheaf`. -/
 private theorem isIso_colimitDesc_eval (n : ℕ) :
     IsIso (colimit.desc (P.cechNhdsDiagram K ⋙ HomologicalComplex.eval A _ n)
       ((HomologicalComplex.eval A _ n).mapCocone (P.cechNhdsCocone K))) := by
@@ -485,17 +503,19 @@ private theorem isIso_colimitDesc_eval (n : ℕ) :
   rw [← h]
   exact IsIso.comp_isIso' this (cechXIso K P.toKPresheaf n).isIso_inv
 
-/-- **The Čech complex of the K-presheaf of germs.** For a finite family `K` of compact sets, the
-Čech complex of `P.toKPresheaf` for `K` is the colimit of the Čech complexes of `P` for the open
-neighbourhoods `U` of `K`, with the germ maps `cechKGerm` as insertions. -/
+/-- *The Čech complex of the K-presheaf of germs.* For a finite family {lean}`K` of compact sets,
+the Čech complex of {lean}`P.toKPresheaf` for {lean}`K` is the colimit of the Čech complexes of
+{lean}`P` for the open neighbourhoods $`U` of {lean}`K`, with the germ maps {name}`cechKGerm` as
+insertions. -/
 def isColimitCechNhdsCocone : IsColimit (P.cechNhdsCocone K) :=
   HomologicalComplex.isColimitOfEval _ _ fun n ↦
     haveI : IsIso ((colimit.isColimit _).desc _) := P.isIso_colimitDesc_eval K n
     IsColimit.ofPointIso (colimit.isColimit _)
 
-/-- **Čech cohomology of the K-presheaf of germs.** For a finite family `K` of compact sets, the
-Čech cohomology of `P.toKPresheaf` for `K` is the colimit of the Čech cohomologies of `P` for the
-open neighbourhoods of `K`, since filtered colimits are exact in `A`. -/
+/-- *Čech cohomology of the K-presheaf of germs.* For a finite family {lean}`K` of compact sets, the
+Čech cohomology of {lean}`P.toKPresheaf` for {lean}`K` is the colimit of the Čech cohomologies of
+{lean}`P` for the open neighbourhoods of {lean}`K`, since filtered colimits are exact in {lean}`A`.
+-/
 def isColimitHomologyCechNhdsCocone (n : ℕ) :
     IsColimit ((HomologicalComplex.homologyFunctor A _ n).mapCocone (P.cechNhdsCocone K)) :=
   isColimitOfPreserves _ (P.isColimitCechNhdsCocone K)
@@ -508,8 +528,9 @@ variable {X : TopCat.{u}} [CompactSpace X] [T2Space X] {A : Type u'} [Category.{
   [Abelian A] [HasProducts.{u} A] [HasColimitsOfSize.{u, u} A] [AB5OfSize.{u, u} A]
   (P : Presheaf A X) (n : ℕ)
 
-/-- The map from the Čech cohomology of `P.toKPresheaf` for a finite compact cover `K` to the
-Čech cohomology of `P`, through the Čech cohomologies of the open neighbourhoods of `K`. -/
+/-- The map from the Čech cohomology of {lean}`P.toKPresheaf` for a finite compact cover {lean}`K`
+to the Čech cohomology of {lean}`P`, through the Čech cohomologies of the open neighbourhoods of
+{lean}`K`. -/
 private def toCech (K : FiniteCompactCover X) :
     ((cechComplexFunctor K.compacts).obj P.toKPresheaf).homology n ⟶
       (cechCohomology X A n).obj P :=
@@ -521,7 +542,8 @@ private def toCech (K : FiniteCompactCover X) :
             (homologyMap_cechComplexMap_comp_toCechCohomology_app A n _ _ _ P).trans
               (Category.comp_id _).symm } }
 
-/-- `toCech` restricts to the map from the Čech cohomology of each open neighbourhood of `K`. -/
+/-- {name}`toCech` restricts to the map from the Čech cohomology of each open neighbourhood of
+{lean}`K`. -/
 private lemma homologyMap_cechKGerm_comp_toCech (K : FiniteCompactCover X)
     (U : OpenNhdsFamily K.compacts) :
     HomologicalComplex.homologyMap (P.cechKGerm K.compacts U.opens U.subset_opens) n ≫
@@ -529,12 +551,13 @@ private lemma homologyMap_cechKGerm_comp_toCech (K : FiniteCompactCover X)
       (toCechCohomology A n U.opens (U.isOpenCover K.iUnion_eq_univ)).app P :=
   (P.isColimitHomologyCechNhdsCocone K.compacts n).fac _ U
 
-/-- The structure map of the compact-cover Čech cohomology at a finite compact cover, at `P`. -/
+/-- The structure map of the compact-cover Čech cohomology at a finite compact cover, at {lean}`P`.
+-/
 private abbrev ιc (K : FiniteCompactCover X) :=
   (TauCeti.CategoryTheory.cechCohomologyι FiniteCompactCover.toFormalCoproduct (fun _ _ h ↦ h) n
     K).app P.toKPresheaf
 
-/-- The maps `toCech` are compatible with refinements of finite compact covers. -/
+/-- The maps {name}`toCech` are compatible with refinements of finite compact covers. -/
 private lemma homologyMap_cechComplexMap_comp_toCech ⦃K K' : FiniteCompactCover X⦄ (_ : K ≤ K')
     (φ : K'.toFormalCoproduct ⟶ K.toFormalCoproduct) :
     HomologicalComplex.homologyMap (cechComplexMap P.toKPresheaf φ) n ≫ P.toCech n K' =
@@ -553,16 +576,17 @@ private lemma homologyMap_cechComplexMap_comp_toCech ⦃K K' : FiniteCompactCove
   rw [P.homologyMap_cechKGerm_comp_toCech n K' U']
   exact homologyMap_cechComplexMap_comp_toCechCohomology_app A n ψ _ _ P
 
-/-- **The comparison map from compact-cover to open-cover Čech cohomology.** The map
-`H^n(X; P.toKPresheaf) ⟶ H^n(X; P)` whose restriction to the Čech cohomology of a finite compact
-cover `K` is the colimit, over the open neighbourhoods `U` of `K`, of the maps from the Čech
-cohomologies of the open covers `U`. -/
+/-- *The comparison map from compact-cover to open-cover Čech cohomology.* The map
+$`H^n(X; \operatorname{toKPresheaf}(P)) \to H^n(X; P)` whose restriction to the Čech cohomology of a
+finite compact cover $`K` is the colimit, over the open neighbourhoods $`U` of $`K`, of the maps
+from the Čech cohomologies of the open covers $`U`. -/
 private def compactCoverCechCohomologyToCechCohomology :
     (compactCoverCechCohomology X A n).obj P.toKPresheaf ⟶ (cechCohomology X A n).obj P :=
   cechCohomologyDesc _ _ n (fun K ↦ P.toCech n K) (P.homologyMap_cechComplexMap_comp_toCech n)
 
-/-- On the Čech cohomology of an open neighbourhood `U` of a finite compact cover `K`, taking germs
-along `K` and then the comparison map is the map to the open-cover Čech cohomology. -/
+/-- On the Čech cohomology of an open neighbourhood {lean}`U` of a finite compact cover {lean}`K`,
+taking germs along {lean}`K` and then the comparison map is the map to the open-cover Čech
+cohomology. -/
 private theorem homologyMap_cechKGerm_comp_compactCoverCechCohomologyToCechCohomology
     (K : FiniteCompactCover X) (U : OpenNhdsFamily K.compacts) :
     HomologicalComplex.homologyMap (P.cechKGerm K.compacts U.opens U.subset_opens) n ≫
@@ -574,16 +598,16 @@ private theorem homologyMap_cechKGerm_comp_compactCoverCechCohomologyToCechCohom
     (fun _ _ h ↦ h) n (fun K ↦ P.toCech n K) (P.homologyMap_cechComplexMap_comp_toCech n) K).trans
       (P.homologyMap_cechKGerm_comp_toCech n K U)
 
-/-- Germs along a finite compact cover `K` of sections over an open neighbourhood `U`, followed by
-the structure map of the compact-cover Čech cohomology. -/
+/-- Germs along a finite compact cover {lean}`K` of sections over an open neighbourhood {lean}`U`,
+followed by the structure map of the compact-cover Čech cohomology. -/
 private abbrev germι (K : FiniteCompactCover X) (U : OpenNhdsFamily K.compacts) :
     ((cechComplexFunctor U.opens).obj P).homology n ⟶
       (compactCoverCechCohomology X A n).obj P.toKPresheaf :=
   HomologicalComplex.homologyMap (P.cechKGerm K.compacts U.opens U.subset_opens) n ≫ P.ιc n K
 
 omit [AB5OfSize.{u, u} A] in
-/-- `germι` is compatible with a refinement `φ` of finite compact covers and a refinement `ψ` of
-their open neighbourhoods whose germ maps commute with them. -/
+/-- {name}`germι` is compatible with a refinement {lean}`φ` of finite compact covers and a
+refinement {lean}`ψ` of their open neighbourhoods whose germ maps commute with them. -/
 private lemma homologyMap_cechComplexMap_comp_germι {K K' : FiniteCompactCover X}
     (φ : K'.toFormalCoproduct ⟶ K.toFormalCoproduct) (U : OpenNhdsFamily K.compacts)
     (U' : OpenNhdsFamily K'.compacts)
@@ -601,7 +625,8 @@ private lemma homologyMap_cechComplexMap_comp_germι {K K' : FiniteCompactCover 
             FiniteCompactCover.toFormalCoproduct (fun _ _ h ↦ h) n ⟨φ⟩ φ P.toKPresheaf
 
 omit [AB5OfSize.{u, u} A] in
-/-- `germι` does not change when the compact cover is enlarged inside the open neighbourhood. -/
+/-- {name}`germι` does not change when the compact cover is enlarged inside the open neighbourhood.
+-/
 private lemma germι_eq_of_le (K : FiniteCompactCover X) (L : ULift.{u} (Fin K.n) → Compacts X)
     (hKL : ∀ i, K.compacts i ≤ L i) (hL : ⋃ i, (L i : Set X) = Set.univ)
     (U : OpenNhdsFamily K.compacts) (hLU : ∀ i, (L i : Set X) ⊆ U.opens i) :
@@ -614,7 +639,7 @@ private lemma germι_eq_of_le (K : FiniteCompactCover X) (L : ULift.{u} (Fin K.n
   exact h
 
 omit [AB5OfSize.{u, u} A] in
-/-- `germι` does not depend on the compact cover inside a given open cover. -/
+/-- {name}`germι` does not depend on the compact cover inside a given open cover. -/
 private lemma germι_shrink (K : FiniteCompactCover X) (U : OpenNhdsFamily K.compacts) :
     P.germι n (FiniteOpenCover.shrink ⟨K.n, U.opens, U.isOpenCover K.iUnion_eq_univ⟩)
       (FiniteOpenCover.shrinkNhds ⟨K.n, U.opens, U.isOpenCover K.iUnion_eq_univ⟩) =
@@ -626,7 +651,8 @@ private lemma germι_shrink (K : FiniteCompactCover X) (U : OpenNhdsFamily K.com
     (P.germι_eq_of_le n K L hKL hL U hLU).symm
 
 omit [AB5OfSize.{u, u} A] in
-/-- The maps `germι` at the shrinkings are compatible with refinements of finite open covers. -/
+/-- The maps {name}`germι` at the shrinkings are compatible with refinements of finite open covers.
+-/
 private lemma homologyMap_cechComplexMap_comp_germι_shrink ⦃W W' : FiniteOpenCover X⦄ (_ : W ≤ W')
     (φ : W'.toFormalCoproduct ⟶ W.toFormalCoproduct) :
     HomologicalComplex.homologyMap (cechComplexMap P φ) n ≫ P.germι n W'.shrink W'.shrinkNhds =
@@ -647,7 +673,7 @@ private noncomputable def fromCechFinite :
     (P.homologyMap_cechComplexMap_comp_germι_shrink n)
 
 omit [AB5OfSize.{u, u} A] in
-/-- `fromCechFinite` restricts to `germι` at the shrinking of each finite open cover. -/
+/-- {name}`fromCechFinite` restricts to {name}`germι` at the shrinking of each finite open cover. -/
 private lemma ιf_comp_fromCechFinite (W : FiniteOpenCover X) :
     (TauCeti.CategoryTheory.cechCohomologyι FiniteOpenCover.toFormalCoproduct (fun _ _ h ↦ h) n
       W).app P ≫ P.fromCechFinite n = P.germι n W.shrink W.shrinkNhds := by
@@ -656,13 +682,14 @@ private lemma ιf_comp_fromCechFinite (W : FiniteOpenCover X) :
     (fun W ↦ P.germι n W.shrink W.shrinkNhds)
     (P.homologyMap_cechComplexMap_comp_germι_shrink n) W
 
-/-- **The compact-cover Čech cohomology of the K-presheaf of germs is the Čech cohomology**
-(Pardon, Lemma A.4.11). On a compact Hausdorff space `X`, for a presheaf `P` with values in an
+/-- *The compact-cover Čech cohomology of the K-presheaf of germs is the Čech cohomology* (Pardon,
+Lemma A.4.11). On a compact Hausdorff space {lean}`X`, for a presheaf {lean}`P` with values in an
 abelian category with exact filtered colimits, the Čech cohomology of the K-presheaf
-`P.toKPresheaf` for finite compact covers is canonically isomorphic to the Čech cohomology of `P`
-for open covers. On the Čech cohomology of an open neighbourhood `U` of a finite compact cover
-`K`, the isomorphism identifies taking germs along `K` with the map to the open-cover Čech
-cohomology (`TopCat.Presheaf.homologyMap_cechKGerm_comp_compactCoverCechCohomologyIso_hom`). -/
+{lean}`P.toKPresheaf` for finite compact covers is canonically isomorphic to the Čech cohomology of
+{lean}`P` for open covers. On the Čech cohomology of an open neighbourhood $`U` of a finite compact
+cover $`K`, the isomorphism identifies taking germs along $`K` with the map to the open-cover Čech
+cohomology
+({forward}`TopCat.Presheaf.homologyMap_cechKGerm_comp_compactCoverCechCohomologyIso_hom`). -/
 noncomputable def compactCoverCechCohomologyIso :
     (compactCoverCechCohomology X A n).obj P.toKPresheaf ≅ (cechCohomology X A n).obj P where
   hom := P.compactCoverCechCohomologyToCechCohomology n
@@ -698,10 +725,10 @@ noncomputable def compactCoverCechCohomologyIso :
     rw [h₂, ← Category.assoc, P.ιf_comp_fromCechFinite n W]
     exact (Category.assoc _ _ _).trans h₁
 
-/-- The isomorphism `compactCoverCechCohomologyIso` on the Čech cohomology of an open
-neighbourhood `U` of a finite compact cover `K`: taking germs along `K`, then the structure map of
-the compact-cover Čech cohomology and the isomorphism, is the map to the open-cover Čech
-cohomology. -/
+/-- The isomorphism {name}`compactCoverCechCohomologyIso` on the Čech cohomology of an open
+neighbourhood {lean}`U` of a finite compact cover {lean}`K`: taking germs along {lean}`K`, then the
+structure map of the compact-cover Čech cohomology and the isomorphism, is the map to the open-cover
+Čech cohomology. -/
 @[reassoc]
 theorem homologyMap_cechKGerm_comp_compactCoverCechCohomologyIso_hom (K : FiniteCompactCover X)
     (U : OpenNhdsFamily K.compacts) :
@@ -711,8 +738,9 @@ theorem homologyMap_cechKGerm_comp_compactCoverCechCohomologyIso_hom (K : Finite
       (toCechCohomology A n U.opens (U.isOpenCover K.iUnion_eq_univ)).app P :=
   P.homologyMap_cechKGerm_comp_compactCoverCechCohomologyToCechCohomology n K U
 
-/-- The inverse of `compactCoverCechCohomologyIso` sends the image of the Čech cohomology of an
-open neighbourhood `U` of a finite compact cover `K` to the classes of the germs along `K`. -/
+/-- The inverse of {name}`compactCoverCechCohomologyIso` sends the image of the Čech cohomology of
+an open neighbourhood {lean}`U` of a finite compact cover {lean}`K` to the classes of the germs
+along {lean}`K`. -/
 @[reassoc]
 theorem toCechCohomology_comp_compactCoverCechCohomologyIso_inv (K : FiniteCompactCover X)
     (U : OpenNhdsFamily K.compacts) :
@@ -725,10 +753,10 @@ theorem toCechCohomology_comp_compactCoverCechCohomologyIso_inv (K : FiniteCompa
     (P.homologyMap_cechKGerm_comp_compactCoverCechCohomologyIso_hom n K U).symm.trans
       (Category.assoc _ _ _).symm
 
-/-- **Naturality of Lemma A.4.11.** The isomorphism `compactCoverCechCohomologyIso` is natural in
-the presheaf: a morphism `α : P ⟶ Q` acts on the compact-cover Čech cohomology through the induced
-morphism of K-presheaves `TopCat.Presheaf.toKPresheafFunctorMap α` as it acts on the open-cover Čech
-cohomology. -/
+/-- *Naturality of Lemma A.4.11.* The isomorphism {name}`compactCoverCechCohomologyIso` is natural
+in the presheaf: a morphism $`\alpha : P \longrightarrow Q` acts on the compact-cover Čech
+cohomology through the induced morphism of K-presheaves
+{lean}`TopCat.Presheaf.toKPresheafFunctorMap α` as it acts on the open-cover Čech cohomology. -/
 @[reassoc]
 theorem compactCoverCechCohomologyIso_hom_naturality {Q : Presheaf A X} (α : P ⟶ Q) :
     (compactCoverCechCohomology X A n).map (toKPresheafFunctorMap α) ≫
@@ -760,25 +788,25 @@ end Comparison
 variable {X : TopCat.{u}} [CompactSpace X] [T2Space X] (A : Type u') [Category.{v'} A]
   [Abelian A] [HasProducts.{u} A] [HasColimitsOfSize.{u, u} A] [AB5OfSize.{u, u} A] (n : ℕ)
 
-/-- **Lemma A.4.11 as a natural isomorphism.** On a compact Hausdorff space `X`, taking the
+/-- *Lemma A.4.11 as a natural isomorphism.* On a compact Hausdorff space {lean}`X`, taking the
 K-presheaf of germs and then compact-cover Čech cohomology is naturally isomorphic to open-cover
 Čech cohomology, as functors on presheaves with values in an abelian category with exact filtered
-colimits. Its components are `TopCat.Presheaf.compactCoverCechCohomologyIso`. -/
+colimits. Its components are {name}`TopCat.Presheaf.compactCoverCechCohomologyIso`. -/
 noncomputable def compactCoverCechCohomologyNatIso :
     toKPresheafFunctor (A := A) (X := X) ⋙ compactCoverCechCohomology X A n ≅
       cechCohomology X A n :=
   NatIso.ofComponents (fun P ↦ P.compactCoverCechCohomologyIso n)
     fun α ↦ compactCoverCechCohomologyIso_hom_naturality _ n α
 
-/-- The components of `compactCoverCechCohomologyNatIso` are the isomorphisms
-`compactCoverCechCohomologyIso`. -/
+/-- The components of {name}`compactCoverCechCohomologyNatIso` are the isomorphisms
+{name}`compactCoverCechCohomologyIso`. -/
 @[simp]
 theorem compactCoverCechCohomologyNatIso_hom_app (P : Presheaf A X) :
     (compactCoverCechCohomologyNatIso A n).hom.app P = (P.compactCoverCechCohomologyIso n).hom :=
   (rfl)
 
-/-- The inverse components of `compactCoverCechCohomologyNatIso` are the inverses of
-`compactCoverCechCohomologyIso`. -/
+/-- The inverse components of {name}`compactCoverCechCohomologyNatIso` are the inverses of
+{name}`compactCoverCechCohomologyIso`. -/
 @[simp]
 theorem compactCoverCechCohomologyNatIso_inv_app (P : Presheaf A X) :
     (compactCoverCechCohomologyNatIso A n).inv.app P = (P.compactCoverCechCohomologyIso n).inv :=

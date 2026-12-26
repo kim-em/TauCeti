@@ -8,35 +8,46 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Pullback
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 import TauCeti.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous functors on coordinate spaces and the induced bundle operations
 
-A `TauCeti.CoordinateFunctor 𝕜 𝕜'` sends each standard coordinate space `Fin n → 𝕜` to a
-coordinate space `Fin (rank n) → 𝕜'`, and each continuous linear map between coordinate spaces to
-a continuous linear map between their images. It preserves identities and composition, and its
-action on maps is continuous. This is the classical notion of a continuous functor on
-finite-dimensional vector spaces (Milnor–Stasheff, §3), written in coordinates.
+A {forward}`TauCeti.CoordinateFunctor` over 𝕜 and 𝕜' sends each standard coordinate space
+{forward_lean}`Fin n → 𝕜` to a coordinate space
+$`\operatorname{Fin}(\operatorname{rank}(n)) \to \Bbbk'`, and each continuous linear map between
+coordinate spaces to a continuous linear map between their images. It preserves identities and
+composition, and its action on maps is continuous. This is the classical notion of a continuous
+functor on finite-dimensional vector spaces (Milnor–Stasheff, §3), written in coordinates.
 
-Such a functor acts chartwise on finite-rank bundle cores. `CoordinateFunctor.mapCore` keeps the
-charts of a core and applies the functor to its transition maps; functoriality is exactly what
-makes the result satisfy the cocycle condition, and continuity of the action on maps makes the new
-transitions continuous. Bundle maps are transformed in the same way (`CoordinateFunctor.mapHom`),
-with fibre maps the images of the original fibre maps (`CoordinateFunctor.fiberMap_mapHom`).
-Together these form a functor `CoordinateFunctor.functor` between the categories of finite-rank
-bundle cores, which is additive when the action on maps is (`CoordinateFunctor.functor_additive`).
+Such a functor acts chartwise on finite-rank bundle cores.
+{forward (full := TauCeti.CoordinateFunctor.mapCore)}`CoordinateFunctor.mapCore` keeps the charts of
+a core and applies the functor to its transition maps; functoriality is exactly what makes the
+result satisfy the cocycle condition, and continuity of the action on maps makes the new transitions
+continuous. Bundle maps are transformed in the same way
+({forward (full := TauCeti.CoordinateFunctor.mapHom)}`CoordinateFunctor.mapHom`), with fibre maps
+the images of the original fibre maps
+({forward (full := TauCeti.CoordinateFunctor.fiberMap_mapHom)}`CoordinateFunctor.fiberMap_mapHom`).
+Together these form a functor
+{forward (full := TauCeti.CoordinateFunctor.functor)}`CoordinateFunctor.functor` between the
+categories of finite-rank bundle cores, which is additive when the action on maps is
+({forward (full := TauCeti.CoordinateFunctor.functor_additive)}`CoordinateFunctor.functor_additive`).
 An additive bundle operation preserves Whitney sums, by Mathlib's preservation of biproducts by
-additive functors. Trivial cores are sent to trivial cores (`CoordinateFunctor.mapCoreTrivialIso`).
+additive functors. Trivial cores are sent to trivial cores
+({forward (full := TauCeti.CoordinateFunctor.mapCoreTrivialIso)}`CoordinateFunctor.mapCoreTrivialIso`).
 Since the construction acts only on transition maps, it commutes strictly with pullback along
-continuous maps of bases (`CoordinateFunctor.mapCore_pullback`,
-`CoordinateFunctor.functor_comp_pullbackFunctor`).
+continuous maps of bases
+({forward (full := TauCeti.CoordinateFunctor.mapCore_pullback)}`CoordinateFunctor.mapCore_pullback`,
+{forward (full := TauCeti.CoordinateFunctor.functor_comp_pullbackFunctor)}`CoordinateFunctor.functor_comp_pullbackFunctor`).
 
 Realification and complexification of bundles arise in this way.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, §3.
-* M. F. Atiyah, *K-Theory*, §1.2.
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, §3.
+* M. F. Atiyah, _K-Theory_, §1.2.
 -/
 
 public section
@@ -47,12 +58,13 @@ namespace TauCeti
 
 universe u v w
 
-/-- A continuous functor on standard coordinate spaces, from `𝕜`-coordinates to `𝕜'`-coordinates.
-The coordinate space of dimension `n` is sent to that of dimension `rank n`, and the action on
-continuous linear maps preserves identities and composition and is continuous. -/
+/-- A continuous functor on standard coordinate spaces, from {lean}`𝕜`-coordinates to
+{lean}`𝕜'`-coordinates. The coordinate space of dimension $`n` is sent to that of dimension
+$`\operatorname{rank} n`, and the action on continuous linear maps preserves identities and
+composition and is continuous. -/
 structure CoordinateFunctor (𝕜 : Type v) [NontriviallyNormedField 𝕜]
     (𝕜' : Type w) [NontriviallyNormedField 𝕜'] where
-  /-- The dimension of the image of the coordinate space of dimension `n`. -/
+  /-- The dimension of the image of the coordinate space of dimension $`n`. -/
   rank : ℕ → ℕ
   /-- The action on continuous linear maps between coordinate spaces. -/
   map {m n : ℕ} : ((Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)) →
@@ -76,7 +88,7 @@ variable {𝕜 : Type v} [NontriviallyNormedField 𝕜] {𝕜' : Type w} [Nontri
   (Φ : CoordinateFunctor 𝕜 𝕜')
 
 /-- A continuous coordinate functor sends the reindexing of coordinates along an equality of
-dimensions `m = n` to the reindexing along the induced equality `Φ.rank m = Φ.rank n`. -/
+dimensions $`m = n` to the reindexing along the induced equality {lean}`Φ.rank m = Φ.rank n`. -/
 theorem map_piCongrLeft_finCongr {m n : ℕ} (h : m = n) :
     Φ.map (ContinuousLinearEquiv.piCongrLeft 𝕜 (fun _ : Fin n ↦ 𝕜) (finCongr h) :
         (Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)) =
@@ -191,8 +203,8 @@ theorem functor_additive (h : ∀ {m n : ℕ} (f g : (Fin m → 𝕜) →L[𝕜]
     rfl
 
 variable (B) in
-/-- A continuous coordinate functor sends the trivial core of rank `n` to the trivial core of
-rank `Φ.rank n`, by the identity on every fibre. -/
+/-- A continuous coordinate functor sends the trivial core of rank {lean}`n` to the trivial core of
+rank {lean}`Φ.rank n`, by the identity on every fibre. -/
 def mapCoreTrivialIso (n : ℕ) :
     Φ.mapCore (FiniteRankBundleCore.trivial 𝕜 B n) ≅
       FiniteRankBundleCore.trivial 𝕜' B (Φ.rank n) :=

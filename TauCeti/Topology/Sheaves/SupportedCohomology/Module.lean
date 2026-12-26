@@ -13,97 +13,116 @@ public import TauCeti.Topology.Sheaves.SupportedCohomology
 public import TauCeti.Topology.Sets.Closeds
 import TauCeti.Algebra.Homology.Ext.Basic
 import TauCeti.CategoryTheory.Abelian.DiagramLemmas.CokernelComp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology with closed supports for sheaves of modules
 
-Let `R` be a commutative ring, `F` a sheaf of `R`-modules on a topological space `X`, `W` an open
-subset and `S` a closed subset. The sections of `F` over `W` supported in `S` form the
-`R`-submodule `Γ_S(W, F)` of `F(W)` of sections whose restriction to `W ∖ S` vanishes.
+Let $`R` be a commutative ring, $`F` a sheaf of $`R`-modules on a topological space $`X`, $`W` an
+open subset and $`S` a closed subset. The sections of $`F` over $`W` supported in $`S` form the
+$`R`-submodule $`\Gamma_S(W, F)` of $`F(W)` of sections whose restriction to $`W \setminus S`
+vanishes.
 
-Write `R_O` for the free sheaf of `R`-modules on an open `O`
-(`TauCeti.CategoryTheory.freeModuleYonedaSheafFunctor`) and `Q_S(W)` for the cokernel of
-`R_{W ∖ S} ⟶ R_W`. Morphisms `Q_S(W) ⟶ F` are `R`-linearly the supported sections `Γ_S(W, F)`, and
-the cohomology of `F` on `W` with supports in `S` is defined as `H_Sⁿ(W, F) = Extⁿ(Q_S(W), F)`, an
-`R`-module. This is the `R`-linear counterpart of `CategoryTheory.Sheaf.supportedH`, which treats
-sheaves of abelian groups with the free abelian sheaves in place of `R_O`.
+Write $`R_O` for the free sheaf of $`R`-modules on an open $`O`
+({name}`TauCeti.CategoryTheory.freeModuleYonedaSheafFunctor`) and $`Q_S(W)` for the cokernel of
+$`R_{W \setminus S} \longrightarrow R_W`. Morphisms $`Q_S(W) \longrightarrow F` are $`R`-linearly
+the supported sections $`\Gamma_S(W, F)`, and the cohomology of $`F` on $`W` with supports in $`S`
+is defined as $`H_S^n(W, F) = \operatorname{Ext}^n(Q_S(W), F)`, an $`R`-module. This is the
+$`R`-linear counterpart of {name}`CategoryTheory.Sheaf.supportedH`, which treats sheaves of abelian
+groups with the free abelian sheaves in place of $`R_O`.
 
-For opens `W' ≤ W` the inclusion of pairs `(W', W' ∖ S) ⟶ (W, W ∖ S)` induces a morphism
-`Q_S(W') ⟶ Q_S(W)`; this makes `W ↦ Q_S(W)` a functor, and applying `R`-linear `Ext` makes
-`W ↦ H_Sⁿ(W, F)` a presheaf of `R`-modules, functorial in `F`. In degree zero it is `Γ_S(W, F)`
-with the restriction of sections. On an open disjoint from `S` the cohomology with supports
-in `S` vanishes.
+For opens $`W' \le W` the inclusion of pairs
+$`(W', W' \setminus S) \longrightarrow (W, W \setminus S)` induces a morphism
+$`Q_S(W') \longrightarrow Q_S(W)`; this makes $`W \mapsto Q_S(W)` a functor, and applying
+$`R`-linear $`\operatorname{Ext}` makes $`W \mapsto H_S^n(W, F)` a presheaf of $`R`-modules,
+functorial in $`F`. In degree zero it is $`\Gamma_S(W, F)` with the restriction of sections. On an
+open disjoint from $`S` the cohomology with supports in $`S` vanishes.
 
-*Excision* says that cohomology with supports in `S` only depends on a neighbourhood of `S`: if
-`W' ≤ W` and `S ∩ W ⊆ W'`, the map `Q_S(W') ⟶ Q_S(W)` is an isomorphism, because a section over
-`W'` supported in `S` glues with zero on `W ∖ S` to a unique section over `W` supported in `S`.
-Hence restriction is an `R`-linear isomorphism `H_Sⁿ(W, F) ≃ₗ[R] H_Sⁿ(W', F)`.
+_Excision_ says that cohomology with supports in $`S` only depends on a neighbourhood of $`S`: if
+$`W' \le W` and $`S \cap W \subseteq W'`, the map $`Q_S(W') \longrightarrow Q_S(W)` is an
+isomorphism, because a section over $`W'` supported in $`S` glues with zero on $`W \setminus S` to a
+unique section over $`W` supported in $`S`. Hence restriction is an $`R`-linear isomorphism
+$`H_S^n(W, F) \simeq_{R} H_S^n(W', F)`.
 
-For closed subsets `Z ≤ S` the inclusions of pairs `(W, W ∖ S) ⟶ (W, W ∖ Z)` give maps
-`Q_S(W) ⟶ Q_Z(W)`, and since `(W ∖ Z) ∖ S = W ∖ S` the sequence
-`0 ⟶ Q_S(W ∖ Z) ⟶ Q_S(W) ⟶ Q_Z(W) ⟶ 0` is short exact. Its long exact `Ext` sequence is the long
-exact sequence of supports
+For closed subsets $`Z \le S` the inclusions of pairs
+$`(W, W \setminus S) \longrightarrow (W, W \setminus Z)` give maps $`Q_S(W) \longrightarrow Q_Z(W)`,
+and since $`(W \setminus Z) \setminus S = W \setminus S` the sequence
+$`0 \longrightarrow Q_S(W \setminus Z) \longrightarrow Q_S(W) \longrightarrow Q_Z(W) \longrightarrow 0`
+is short exact. Its long exact $`\operatorname{Ext}` sequence is the long exact sequence of supports
 
-`⋯ ⟶ H_Zⁿ(W, F) ⟶ H_Sⁿ(W, F) ⟶ H_Sⁿ(W ∖ Z, F) ⟶ H_Zⁿ⁺¹(W, F) ⟶ ⋯`,
+$`\cdots \longrightarrow H_Z^n(W, F) \longrightarrow H_S^n(W, F) \longrightarrow H_S^n(W \setminus Z, F) \longrightarrow H_Z^{n+1}(W, F) \longrightarrow \cdots`,
 
-whose first map enlarges the support and whose second map is restriction to `W ∖ Z`. Its
-connecting maps commute with restriction to smaller opens and with enlarging `Z` inside `S`
-(`CategoryTheory.Sheaf.supportedModuleHPresheafMap_app_supportedModuleHδ`). In degree zero,
-with `S` the whole space, it begins `0 ⟶ Γ_Z(W, F) ⟶ F(W) ⟶ F(W ∖ Z) ⟶ H_Z¹(W, F) ⟶ H¹(W, F)`,
-where `H¹(W, F)` is cohomology with supports in the whole space.
+whose first map enlarges the support and whose second map is restriction to $`W \setminus Z`. Its
+connecting maps commute with restriction to smaller opens and with enlarging $`Z` inside $`S`
+({forward}`CategoryTheory.Sheaf.supportedModuleHPresheafMap_app_supportedModuleHδ`). In degree zero,
+with $`S` the whole space, it begins
+$`0 \longrightarrow \Gamma_Z(W, F) \longrightarrow F(W) \longrightarrow F(W \setminus Z) \longrightarrow H_Z^1(W, F) \longrightarrow H^1(W, F)`,
+where $`H^1(W, F)` is cohomology with supports in the whole space.
 
-For an `Ext` class `α : Extⁿ(F, G)` between sheaves of `R`-modules, the Yoneda product defines a
-morphism `H_Sᵐ(-, F) ⟶ H_Sᵐ⁺ⁿ(-, G)` of supported cohomology presheaves
-(`CategoryTheory.Sheaf.supportedModuleHPresheafPostcomp`), compatible with open restriction,
-composition of `Ext` classes, and enlarging the closed support, and recovering
-`supportedModuleHPresheafFunctor` on `Ext.mk₀ f`. This is the `R`-linear counterpart of
-`CategoryTheory.Sheaf.supportedHPresheafPostcomp` and
-`CategoryTheory.Sheaf.isIso_supportedHPresheafPostcomp` in
-`TauCeti.Topology.Sheaves.SupportedCohomology`.
+For an $`\operatorname{Ext}` class $`\alpha : \operatorname{Ext}^n(F, G)` between sheaves of
+$`R`-modules, the Yoneda product defines a morphism $`H_S^m(-, F) \longrightarrow H_S^{m+n}(-, G)`
+of supported cohomology presheaves
+({forward}`CategoryTheory.Sheaf.supportedModuleHPresheafPostcomp`), compatible with open
+restriction, composition of $`\operatorname{Ext}` classes, and enlarging the closed support, and
+recovering
+{forward (full := CategoryTheory.Sheaf.supportedModuleHPresheafFunctor)}`supportedModuleHPresheafFunctor`
+on {name (full := CategoryTheory.Abelian.Ext.mk₀)}`Ext.mk₀` $`f`. This is the $`R`-linear
+counterpart of {name}`CategoryTheory.Sheaf.supportedHPresheafPostcomp` and
+{name}`CategoryTheory.Sheaf.isIso_supportedHPresheafPostcomp` in
+{module}`TauCeti.Topology.Sheaves.SupportedCohomology`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.supportedSubmodule F S W`: the `R`-submodule `Γ_S(W, F)`;
-* `TopologicalSpace.Closeds.supportedFreeModuleSheafFunctor R S`: the functor `W ↦ Q_S(W)`, and
-  `TopologicalSpace.Closeds.supportedFreeModuleSheafHomEquiv`, the `R`-linear equivalence
-  `(Q_S(W) ⟶ F) ≃ₗ[R] Γ_S(W, F)`, natural in `F` and compatible with restriction;
-* `CategoryTheory.Sheaf.supportedModuleH F S W n`: the `R`-module `H_Sⁿ(W, F)`, and
-  `CategoryTheory.Sheaf.supportedModuleHPresheaf F S n`, the presheaf of `R`-modules
-  `W ↦ H_Sⁿ(W, F)`;
-* `CategoryTheory.Sheaf.supportedModuleHZeroEquiv`: `H_S⁰(W, F) ≃ₗ[R] Γ_S(W, F)`, natural in `F`
-  and compatible with restriction;
-* `CategoryTheory.Sheaf.subsingleton_supportedModuleH_of_le_compl`: `H_Sⁿ(W, F) = 0` when `W` is
-  disjoint from `S`;
-* `CategoryTheory.Sheaf.existsUnique_mem_supportedSubmodule_map_eq`: excision for sections
-  supported in `S`;
-* `TopologicalSpace.Closeds.isIso_supportedFreeModuleSheafFunctor_map`: excision for the sheaves
-  `Q_S(W)`;
-* `CategoryTheory.Sheaf.supportedModuleHExcisionEquiv`: excision
-  `H_Sⁿ(W, F) ≃ₗ[R] H_Sⁿ(W', F)` when `S ∩ W ⊆ W'`;
-* `TopologicalSpace.Closeds.supportedFreeModuleSheafSequence_shortExact`: for `Z ≤ S`, the sequence
-  `0 ⟶ Q_S(W ∖ Z) ⟶ Q_S(W) ⟶ Q_Z(W) ⟶ 0` is short exact;
-* `CategoryTheory.Sheaf.supportedModuleHPresheafMap` and `CategoryTheory.Sheaf.supportedModuleHδ`:
-  for `Z ≤ S`, the morphism of presheaves `H_Zⁿ(-, F) ⟶ H_Sⁿ(-, F)` and the connecting map
-  `H_Sⁿ(W ∖ Z, F) ⟶ H_Zⁿ⁺¹(W, F)` of the long exact sequence of supports, whose exactness is
-  `CategoryTheory.Sheaf.exact_supportedModuleHPresheafMap_app_supportedModuleHPresheaf_map`,
-  `CategoryTheory.Sheaf.exact_supportedModuleHPresheaf_map_supportedModuleHδ` and
-  `CategoryTheory.Sheaf.exact_supportedModuleHδ_supportedModuleHPresheafMap_app`;
-* `CategoryTheory.Sheaf.supportedModuleHTopZeroEquiv`: `H⁰(W, F) ≃ₗ[R] F(W)` for supports in the
-  whole space, and `CategoryTheory.Sheaf.supportedModuleHSectionsδ`, the degree-zero connecting
-  map `F(W ∖ Z) ⟶ H_Z¹(W, F)`, whose exactness is
-  `CategoryTheory.Sheaf.exact_map_supportedModuleHSectionsδ` and
-  `CategoryTheory.Sheaf.exact_supportedModuleHSectionsδ_supportedModuleHPresheafMap_app`;
-* `CategoryTheory.Sheaf.supportedModuleHOneEquiv`: `F(W ∖ Z) / F(W) ≃ₗ[R] H_Z¹(W, F)` when
-  `H¹(W, F) = 0`;
-* `CategoryTheory.Sheaf.supportedModuleHPresheafPostcomp` and
-  `CategoryTheory.Sheaf.isIso_supportedModuleHPresheafPostcomp`: presheaf Yoneda postcomposition
-  by an `Ext` class, its compatibility with support enlargement and functoriality, and its
-  sectionwise bijectivity criterion for being an isomorphism.
+* {name}`CategoryTheory.Sheaf.supportedSubmodule` applied to $`F`, $`S`, $`W`: the $`R`-submodule
+  $`\Gamma_S(W, F)`;
+* {name}`TopologicalSpace.Closeds.supportedFreeModuleSheafFunctor` applied to $`R`, $`S`: the
+  functor $`W \mapsto Q_S(W)`, and
+  {forward}`TopologicalSpace.Closeds.supportedFreeModuleSheafHomEquiv`, the $`R`-linear equivalence
+  $`(Q_S(W) \longrightarrow F) \simeq_{R} \Gamma_S(W, F)`, natural in $`F` and compatible with
+  restriction;
+* {name}`CategoryTheory.Sheaf.supportedModuleH` applied to $`F`, $`S`, $`W`, $`n`: the $`R`-module
+  $`H_S^n(W, F)`, and {name}`CategoryTheory.Sheaf.supportedModuleHPresheaf` applied to $`F`, $`S`,
+  $`n`, the presheaf of $`R`-modules $`W \mapsto H_S^n(W, F)`;
+* {forward}`CategoryTheory.Sheaf.supportedModuleHZeroEquiv`:
+  $`H_S^0(W, F) \simeq_{R} \Gamma_S(W, F)`, natural in $`F` and compatible with restriction;
+* {forward}`CategoryTheory.Sheaf.subsingleton_supportedModuleH_of_le_compl`: $`H_S^n(W, F) = 0` when
+  $`W` is disjoint from $`S`;
+* {forward}`CategoryTheory.Sheaf.existsUnique_mem_supportedSubmodule_map_eq`: excision for sections
+  supported in $`S`;
+* {forward}`TopologicalSpace.Closeds.isIso_supportedFreeModuleSheafFunctor_map`: excision for the
+  sheaves $`Q_S(W)`;
+* {forward}`CategoryTheory.Sheaf.supportedModuleHExcisionEquiv`: excision
+  $`H_S^n(W, F) \simeq_{R} H_S^n(W', F)` when $`S \cap W \subseteq W'`;
+* {forward}`TopologicalSpace.Closeds.supportedFreeModuleSheafSequence_shortExact`: for $`Z \le S`,
+  the sequence
+  $`0 \longrightarrow Q_S(W \setminus Z) \longrightarrow Q_S(W) \longrightarrow Q_Z(W) \longrightarrow 0`
+  is short exact;
+* {forward}`CategoryTheory.Sheaf.supportedModuleHPresheafMap` and
+  {forward}`CategoryTheory.Sheaf.supportedModuleHδ`: for $`Z \le S`, the morphism of presheaves
+  $`H_Z^n(-, F) \longrightarrow H_S^n(-, F)` and the connecting map
+  $`H_S^n(W \setminus Z, F) \longrightarrow H_Z^{n+1}(W, F)` of the long exact sequence of supports,
+  whose exactness is
+  {forward}`CategoryTheory.Sheaf.exact_supportedModuleHPresheafMap_app_supportedModuleHPresheaf_map`,
+  {forward}`CategoryTheory.Sheaf.exact_supportedModuleHPresheaf_map_supportedModuleHδ` and
+  {forward}`CategoryTheory.Sheaf.exact_supportedModuleHδ_supportedModuleHPresheafMap_app`;
+* {forward}`CategoryTheory.Sheaf.supportedModuleHTopZeroEquiv`: $`H^0(W, F) \simeq_{R} F(W)` for
+  supports in the whole space, and {forward}`CategoryTheory.Sheaf.supportedModuleHSectionsδ`, the
+  degree-zero connecting map $`F(W \setminus Z) \longrightarrow H_Z^1(W, F)`, whose exactness is
+  {forward}`CategoryTheory.Sheaf.exact_map_supportedModuleHSectionsδ` and
+  {forward}`CategoryTheory.Sheaf.exact_supportedModuleHSectionsδ_supportedModuleHPresheafMap_app`;
+* {forward}`CategoryTheory.Sheaf.supportedModuleHOneEquiv`:
+  $`F(W \setminus Z) / F(W) \simeq_{R} H_Z^1(W, F)` when $`H^1(W, F) = 0`;
+* {forward}`CategoryTheory.Sheaf.supportedModuleHPresheafPostcomp` and
+  {forward}`CategoryTheory.Sheaf.isIso_supportedModuleHPresheafPostcomp`: presheaf Yoneda
+  postcomposition by an $`\operatorname{Ext}` class, its compatibility with support enlargement and
+  functoriality, and its sectionwise bijectivity criterion for being an isomorphism.
 
 ## References
 
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
-* M. Kashiwara and P. Schapira, *Sheaves on Manifolds*, §2.3 and §2.6.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
+* M. Kashiwara and P. Schapira, _Sheaves on Manifolds_, §2.3 and §2.6.
 -/
 
 public section
@@ -118,9 +137,10 @@ noncomputable section
 
 namespace TopologicalSpace.Closeds
 
-/-- The sheaf of `R`-modules `Q_S(W)`: the cokernel of the map `R_{W ∖ S} ⟶ R_W` of free sheaves of
-`R`-modules induced by the inclusion `W ∖ S ⟶ W`. Its functoriality in `W` is induced by the
-inclusions of pairs `(W', W' ∖ S) ⟶ (W, W ∖ S)`. -/
+/-- The sheaf of {lean}`R`-modules $`Q_S(W)`: the cokernel of the map
+$`R_{W \setminus S} \longrightarrow R_W` of free sheaves of {lean}`R`-modules induced by the
+inclusion $`W \setminus S \longrightarrow W`. Its functoriality in $`W` is induced by the inclusions
+of pairs $`(W', W' \setminus S) \longrightarrow (W, W \setminus S)`. -/
 @[expose]
 def supportedFreeModuleSheafFunctor (S : Closeds X) :
     Opens X ⥤ Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R) where
@@ -149,8 +169,8 @@ namespace CategoryTheory.Sheaf
 
 variable {R} (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))
 
-/-- The `R`-submodule `Γ_S(W, F)` of sections of `F` over `W` supported in the closed subset `S`,
-that is, whose restriction to `W ∖ S` vanishes. -/
+/-- The {lean}`R`-submodule $`\Gamma_S(W, F)` of sections of {lean}`F` over {lean}`W` supported in
+the closed subset {lean}`S`, that is, whose restriction to $`W \setminus S` vanishes. -/
 def supportedSubmodule (S : Closeds X) (W : Opens X) : Submodule R (F.obj.obj (op W)) :=
   LinearMap.ker (F.obj.map (S.complInclusion W).op).hom
 
@@ -159,22 +179,23 @@ lemma mem_supportedSubmodule_iff {S : Closeds X} {W : Opens X} {s : F.obj.obj (o
     s ∈ F.supportedSubmodule S W ↔ F.obj.map (S.complInclusion W).op s = 0 :=
   Iff.rfl
 
-/-- A section is supported in `S` exactly when its support, the set of points at which its germ
-is nonzero, lies in `S`. -/
+/-- A section is supported in {lean}`S` exactly when its support, the set of points at which its
+germ is nonzero, lies in {lean}`S`. -/
 lemma mem_supportedSubmodule_iff_sectionSupport_subset {S : Closeds X} {W : Opens X}
     {s : F.obj.obj (op W)} : s ∈ F.supportedSubmodule S W ↔
       TopCat.Presheaf.sectionSupport F.obj s ⊆ S :=
   TopCat.Presheaf.map_eq_zero_iff_sectionSupport_subset F S s
 
-/-- A morphism of sheaves of modules maps sections supported in `S` to sections supported
-in `S`. -/
+/-- A morphism of sheaves of modules maps sections supported in {lean}`S` to sections supported
+in {lean}`S`. -/
 lemma map_mem_supportedSubmodule {F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)}
     (f : F ⟶ G) {S : Closeds X} {W : Opens X} {s : F.obj.obj (op W)}
     (hs : s ∈ F.supportedSubmodule S W) : f.hom.app (op W) s ∈ G.supportedSubmodule S W := by
   rw [mem_supportedSubmodule_iff] at hs ⊢
   simp [← NatTrans.naturality_apply, hs]
 
-/-- The restriction of a section supported in `S` to a smaller open is supported in `S`. -/
+/-- The restriction of a section supported in {lean}`S` to a smaller open is supported in {lean}`S`.
+-/
 lemma map_mem_supportedSubmodule_of_le {S : Closeds X} {W' W : Opens X} (h : W' ≤ W)
     {s : F.obj.obj (op W)} (hs : s ∈ F.supportedSubmodule S W) :
     F.obj.map (homOfLE h).op s ∈ F.supportedSubmodule S W' := by
@@ -200,8 +221,8 @@ end CategoryTheory.Sheaf
 
 namespace TopologicalSpace.Closeds
 
-/-- Morphisms `Q_S(W) ⟶ F` are `R`-linearly equivalent to the sections of `F` over `W` supported
-in `S`. -/
+/-- Morphisms $`Q_S(W) \longrightarrow F` are {lean}`R`-linearly equivalent to the sections of
+{lean}`F` over {lean}`W` supported in {lean}`S`. -/
 def supportedFreeModuleSheafHomEquiv (S : Closeds X) (W : Opens X)
     (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) :
     ((supportedFreeModuleSheafFunctor R S).obj W ⟶ F) ≃ₗ[R] F.supportedSubmodule S W :=
@@ -215,7 +236,7 @@ lemma coe_supportedFreeModuleSheafHomEquiv_apply (S : Closeds X) (W : Opens X)
       relativeFreeModuleYonedaSheafHomEquiv _ R (S.complInclusion W) F g :=
   (rfl)
 
-/-- The equivalence `supportedFreeModuleSheafHomEquiv` is natural in the coefficient sheaf. -/
+/-- The equivalence {name}`supportedFreeModuleSheafHomEquiv` is natural in the coefficient sheaf. -/
 lemma coe_supportedFreeModuleSheafHomEquiv_comp (S : Closeds X) (W : Opens X)
     {F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)}
     (g : (supportedFreeModuleSheafFunctor R S).obj W ⟶ F) (f : F ⟶ G) :
@@ -223,8 +244,9 @@ lemma coe_supportedFreeModuleSheafHomEquiv_comp (S : Closeds X) (W : Opens X)
       f.hom.app (op W) (supportedFreeModuleSheafHomEquiv R S W F g) :=
   relativeFreeModuleYonedaSheafHomEquiv_naturality_right _ R _ g f
 
-/-- Under `supportedFreeModuleSheafHomEquiv`, precomposition with `Q_S(W') ⟶ Q_S(W)` is the
-restriction of supported sections from `W` to `W'`. -/
+/-- Under {name}`supportedFreeModuleSheafHomEquiv`, precomposition with
+$`Q_S(W') \longrightarrow Q_S(W)` is the restriction of supported sections from {lean}`W` to
+{lean}`W'`. -/
 lemma coe_supportedFreeModuleSheafHomEquiv_map_comp (S : Closeds X) {W' W : Opens X}
     (h : W' ⟶ W) (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))
     (g : (supportedFreeModuleSheafFunctor R S).obj W ⟶ F) :
@@ -233,7 +255,7 @@ lemma coe_supportedFreeModuleSheafHomEquiv_map_comp (S : Closeds X) {W' W : Open
       F.obj.map h.op (supportedFreeModuleSheafHomEquiv R S W F g) :=
   coe_relativeFreeModuleYonedaSheafHomEquiv_map_comp _ R _ _ _ _ _ F g
 
-/-- On an open `W` disjoint from `S`, the sheaf `Q_S(W)` is zero. -/
+/-- On an open {lean}`W` disjoint from {lean}`S`, the sheaf $`Q_S(W)` is zero. -/
 lemma isZero_supportedFreeModuleSheafFunctor_obj (S : Closeds X) {W : Opens X}
     (hW : W ≤ S.compl) : IsZero ((supportedFreeModuleSheafFunctor R S).obj W) :=
   haveI : IsIso (S.complInclusion W) :=
@@ -246,13 +268,13 @@ namespace CategoryTheory.Sheaf
 
 variable {R} (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))
 
-/-- The cohomology `H_Sⁿ(W, F)` of a sheaf of `R`-modules `F` on `W` with supports in the closed
-subset `S`: the `R`-module `Extⁿ(Q_S(W), F)`. -/
+/-- The cohomology $`H_S^n(W, F)` of a sheaf of {lean}`R`-modules {lean}`F` on {lean}`W` with
+supports in the closed subset {lean}`S`: the {lean}`R`-module $`\operatorname{Ext}^n(Q_S(W), F)`. -/
 abbrev supportedModuleH (S : Closeds X) (W : Opens X) (n : ℕ) : Type u :=
   Ext.{u} ((S.supportedFreeModuleSheafFunctor R).obj W) F n
 
-/-- The presheaf of `R`-modules `W ↦ H_Sⁿ(W, F)`, whose restriction maps are induced by the maps
-`Q_S(W') ⟶ Q_S(W)` for `W' ≤ W`. -/
+/-- The presheaf of {lean}`R`-modules $`W \mapsto H_S^n(W, F)`, whose restriction maps are induced
+by the maps $`Q_S(W') \longrightarrow Q_S(W)` for $`W' \le W`. -/
 @[expose]
 def supportedModuleHPresheaf (S : Closeds X) (n : ℕ) : TopCat.Presheaf (ModuleCat.{u} R) X :=
   (S.supportedFreeModuleSheafFunctor R).op ⋙ (linearExtFunctor.{u} R _ n).flip.obj F
@@ -262,8 +284,8 @@ lemma supportedModuleHPresheaf_obj (S : Closeds X) (n : ℕ) (W : (Opens X)ᵒ�
     (F.supportedModuleHPresheaf S n).obj W = ModuleCat.of R (F.supportedModuleH S W.unop n) :=
   (rfl)
 
-/-- The restriction maps of `supportedModuleHPresheaf` are precomposition with the maps
-`Q_S(W') ⟶ Q_S(W)`. -/
+/-- The restriction maps of {name}`supportedModuleHPresheaf` are precomposition with the maps
+$`Q_S(W') \longrightarrow Q_S(W)`. -/
 @[simp]
 lemma supportedModuleHPresheaf_map_apply (S : Closeds X) (n : ℕ) {W W' : (Opens X)ᵒᵖ}
     (h : W ⟶ W') (x : F.supportedModuleH S W.unop n) :
@@ -271,8 +293,8 @@ lemma supportedModuleHPresheaf_map_apply (S : Closeds X) (n : ℕ) {W W' : (Open
       (Ext.mk₀ ((S.supportedFreeModuleSheafFunctor R).map h.unop)).comp x (zero_add n) :=
   (rfl)
 
-/-- The functor `F ↦ (W ↦ H_Sⁿ(W, F))` from sheaves of `R`-modules to presheaves of
-`R`-modules. -/
+/-- The functor $`F \mapsto (W \mapsto H_S^n(W, F))` from sheaves of {lean}`R`-modules to presheaves
+of {lean}`R`-modules. -/
 @[expose]
 def supportedModuleHPresheafFunctor (S : Closeds X) (n : ℕ) :
     Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R) ⥤ TopCat.Presheaf (ModuleCat.{u} R) X :=
@@ -284,8 +306,8 @@ lemma supportedModuleHPresheafFunctor_obj (S : Closeds X) (n : ℕ) :
     (supportedModuleHPresheafFunctor S n).obj F = F.supportedModuleHPresheaf S n :=
   (rfl)
 
-/-- The maps of presheaves `H_Sⁿ(-, F) ⟶ H_Sⁿ(-, G)` induced by a morphism `f : F ⟶ G` are
-postcomposition with `f`. -/
+/-- The maps of presheaves $`H_S^n(-, F) \longrightarrow H_S^n(-, G)` induced by a morphism
+$`f : F \longrightarrow G` are postcomposition with {lean}`f`. -/
 @[simp]
 lemma supportedModuleHPresheafFunctor_map_app_apply (S : Closeds X) (n : ℕ)
     {F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} (f : F ⟶ G) (W : (Opens X)ᵒᵖ)
@@ -293,8 +315,9 @@ lemma supportedModuleHPresheafFunctor_map_app_apply (S : Closeds X) (n : ℕ)
     ((supportedModuleHPresheafFunctor S n).map f).app W x = x.comp (Ext.mk₀ f) (add_zero n) :=
   (rfl)
 
-/-- If the maps `H_Sⁿ(W, F) ⟶ H_Sⁿ(W, G)` induced by `f : F ⟶ G` are bijective for every open
-`W`, then `f` induces an isomorphism of presheaves `H_Sⁿ(-, F) ≅ H_Sⁿ(-, G)`. -/
+/-- If the maps $`H_S^n(W, F) \longrightarrow H_S^n(W, G)` induced by $`f : F \longrightarrow G` are
+bijective for every open $`W`, then {lean}`f` induces an isomorphism of presheaves
+$`H_S^n(-, F) \cong H_S^n(-, G)`. -/
 theorem isIso_supportedModuleHPresheafFunctor_map (S : Closeds X) (n : ℕ)
     {F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} (f : F ⟶ G)
     (h : ∀ W : Opens X, Function.Bijective ((Ext.mk₀ f).postcomp _ (add_zero n) :
@@ -322,13 +345,13 @@ instance additive_supportedModuleHPresheafFunctor (S : Closeds X) (n : ℕ) :
     exact (congrArg (fun a : Ext.{u} F G 0 ↦ x.comp a (add_zero n))
       (Ext.mk₀_add f g)).trans (Ext.comp_add x _ _ _)
 
-/-- Cohomology with supports in `S` vanishes on an open `W` disjoint from `S`. -/
+/-- Cohomology with supports in {lean}`S` vanishes on an open {lean}`W` disjoint from {lean}`S`. -/
 theorem subsingleton_supportedModuleH_of_le_compl (S : Closeds X) {W : Opens X}
     (hW : W ≤ S.compl) (n : ℕ) : Subsingleton (F.supportedModuleH S W n) :=
   TauCeti.subsingleton_ext_of_isZero_left (S.isZero_supportedFreeModuleSheafFunctor_obj R hW) F n
 
-/-- Degree-zero cohomology with supports in `S` is the module `Γ_S(W, F)` of sections supported
-in `S`. -/
+/-- Degree-zero cohomology with supports in {lean}`S` is the module $`\Gamma_S(W, F)` of sections
+supported in {lean}`S`. -/
 def supportedModuleHZeroEquiv (S : Closeds X) (W : Opens X) :
     F.supportedModuleH S W 0 ≃ₗ[R] F.supportedSubmodule S W :=
   relativeFreeModuleYonedaExtZeroEquiv _ R (S.complInclusion W) F
@@ -367,9 +390,10 @@ namespace CategoryTheory.Sheaf
 
 variable {R} (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))
 
-/-- Excision for sections with supports: if `W' ≤ W` and `S ∩ W ⊆ W'` (that is,
-`W ≤ W' ⊔ (X ∖ S)`), then every section over `W'` supported in `S` is the restriction of a unique
-section over `W` supported in `S`, namely the one gluing it with zero on `W ∖ S`. -/
+/-- Excision for sections with supports: if $`W' \le W` and $`S \cap W \subseteq W'` (that is,
+$`W \le W' \sqcup (X \setminus S)`), then every section over {lean}`W'` supported in {lean}`S` is
+the restriction of a unique section over {lean}`W` supported in {lean}`S`, namely the one gluing it
+with zero on $`W \setminus S`. -/
 theorem existsUnique_mem_supportedSubmodule_map_eq {S : Closeds X} {W' W : Opens X} (h : W' ≤ W)
     (hW : W ≤ W' ⊔ S.compl) {s : F.obj.obj (op W')} (hs : s ∈ F.supportedSubmodule S W') :
     ∃! t : F.obj.obj (op W), t ∈ F.supportedSubmodule S W ∧ F.obj.map (homOfLE h).op t = s := by
@@ -386,8 +410,9 @@ end CategoryTheory.Sheaf
 
 namespace TopologicalSpace.Closeds
 
-/-- Precomposing the map `Q_S(W') ⟶ Q_S(W)` with the quotient map `R_W' ⟶ Q_S(W')` is the
-quotient map `R_W ⟶ Q_S(W)` precomposed with the map `R_W' ⟶ R_W`. -/
+/-- Precomposing the map $`Q_S(W') \longrightarrow Q_S(W)` with the quotient map
+$`R_W' \longrightarrow Q_S(W')` is the quotient map $`R_W \longrightarrow Q_S(W)` precomposed with
+the map $`R_W' \longrightarrow R_W`. -/
 @[reassoc]
 lemma cokernel_π_supportedFreeModuleSheafFunctor_map (S : Closeds X) {W' W : Opens X}
     (h : W' ⟶ W) :
@@ -395,8 +420,8 @@ lemma cokernel_π_supportedFreeModuleSheafFunctor_map (S : Closeds X) {W' W : Op
       (freeModuleYonedaSheafFunctor _ R).map h ≫ cokernel.π _ :=
   cokernel_π_relativeFreeModuleYonedaSheafMap _ R _ _ _ _ _
 
-/-- Excision for the sheaves `Q_S(W)`: if `W' ≤ W` and `S ∩ W ⊆ W'` (that is,
-`W ≤ W' ⊔ (X ∖ S)`), the map `Q_S(W') ⟶ Q_S(W)` is an isomorphism. -/
+/-- Excision for the sheaves $`Q_S(W)`: if $`W' \le W` and $`S \cap W \subseteq W'` (that is,
+$`W \le W' \sqcup (X \setminus S)`), the map $`Q_S(W') \longrightarrow Q_S(W)` is an isomorphism. -/
 theorem isIso_supportedFreeModuleSheafFunctor_map (S : Closeds X) {W' W : Opens X} (h : W' ≤ W)
     (hW : W ≤ W' ⊔ S.compl) : IsIso ((S.supportedFreeModuleSheafFunctor R).map (homOfLE h)) :=
   (isIso_relativeFreeModuleYonedaSheafMap_iff _ R _ _ _ _ _).2 fun F _ hs ↦
@@ -408,9 +433,9 @@ namespace CategoryTheory.Sheaf
 
 variable {R} (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))
 
-/-- Excision for cohomology with supports: if `W' ≤ W` and `S ∩ W ⊆ W'` (that is,
-`W ≤ W' ⊔ (X ∖ S)`), restriction is an `R`-linear isomorphism
-`H_Sⁿ(W, F) ≃ₗ[R] H_Sⁿ(W', F)`. -/
+/-- Excision for cohomology with supports: if $`W' \le W` and $`S \cap W \subseteq W'` (that is,
+$`W \le W' \sqcup (X \setminus S)`), restriction is an {lean}`R`-linear isomorphism
+$`H_S^n(W, F) \simeq_{R} H_S^n(W', F)`. -/
 def supportedModuleHExcisionEquiv (S : Closeds X) {W' W : Opens X} (h : W' ≤ W)
     (hW : W ≤ W' ⊔ S.compl) (n : ℕ) :
     F.supportedModuleH S W n ≃ₗ[R] F.supportedModuleH S W' n :=
@@ -436,8 +461,8 @@ namespace TopologicalSpace.Closeds
 variable {R} {Z S : Closeds X}
 
 variable (R) in
-/-- For closed subsets `Z ≤ S`, the natural map `Q_S(W) ⟶ Q_Z(W)` induced by the inclusions of
-pairs `(W, W ∖ S) ⟶ (W, W ∖ Z)`. -/
+/-- For closed subsets $`Z \le S`, the natural map $`Q_S(W) \longrightarrow Q_Z(W)` induced by the
+inclusions of pairs $`(W, W \setminus S) \longrightarrow (W, W \setminus Z)`. -/
 def supportedFreeModuleSheafFunctorMap (hZS : Z ≤ S) :
     S.supportedFreeModuleSheafFunctor R ⟶ Z.supportedFreeModuleSheafFunctor R where
   app W := relativeFreeModuleYonedaSheafMap _ R (S.complInclusion W) (Z.complInclusion W)
@@ -469,8 +494,8 @@ lemma supportedFreeModuleSheafFunctorMap_comp {T : Closeds X} (hZS : Z ≤ S) (h
   NatTrans.ext <| funext fun W ↦ relativeFreeModuleYonedaSheafMap_comp _ R (S.complInclusion W)
     (Z.complInclusion W) _ (𝟙 W) rfl (T.complInclusion W) _ (𝟙 W) rfl
 
-/-- For closed subsets `Z ≤ S` and an open `W`, the composite `Q_S(W ∖ Z) ⟶ Q_S(W) ⟶ Q_Z(W)`
-vanishes. -/
+/-- For closed subsets $`Z \le S` and an open {lean}`W`, the composite
+$`Q_S(W \setminus Z) \longrightarrow Q_S(W) \longrightarrow Q_Z(W)` vanishes. -/
 @[reassoc]
 lemma supportedFreeModuleSheafFunctor_map_comp_supportedFreeModuleSheafFunctorMap_app
     (hZS : Z ≤ S) (W : Opens X) :
@@ -482,8 +507,9 @@ lemma supportedFreeModuleSheafFunctor_map_comp_supportedFreeModuleSheafFunctorMa
     (cokernel_π_supportedFreeModuleSheafFunctorMap_app hZS W)
 
 variable (R) in
-/-- For closed subsets `Z ≤ S` and an open `W`, the sequence `Q_S(W ∖ Z) ⟶ Q_S(W) ⟶ Q_Z(W)`, whose
-first map comes from the inclusion `W ∖ Z ⟶ W` and whose second map compares the supports. -/
+/-- For closed subsets $`Z \le S` and an open {lean}`W`, the sequence
+$`Q_S(W \setminus Z) \longrightarrow Q_S(W) \longrightarrow Q_Z(W)`, whose first map comes from the
+inclusion $`W \setminus Z \longrightarrow W` and whose second map compares the supports. -/
 abbrev supportedFreeModuleSheafSequence (hZS : Z ≤ S) (W : Opens X) :
     ShortComplex (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) :=
   ShortComplex.mk ((S.supportedFreeModuleSheafFunctor R).map (Z.complInclusion W))
@@ -491,9 +517,11 @@ abbrev supportedFreeModuleSheafSequence (hZS : Z ≤ S) (W : Opens X) :
     (supportedFreeModuleSheafFunctor_map_comp_supportedFreeModuleSheafFunctorMap_app hZS W)
 
 variable (R) in
-/-- For closed subsets `Z ≤ S` and an open `W`, the sequence
-`0 ⟶ Q_S(W ∖ Z) ⟶ Q_S(W) ⟶ Q_Z(W) ⟶ 0` is short exact. It is the sequence of relative free
-sheaves of the triple `(W ∖ Z) ∖ S ⟶ W ∖ Z ⟶ W`, as `(W ∖ Z) ∖ S = W ∖ S`. -/
+/-- For closed subsets $`Z \le S` and an open {lean}`W`, the sequence
+$`0 \longrightarrow Q_S(W \setminus Z) \longrightarrow Q_S(W) \longrightarrow Q_Z(W) \longrightarrow 0`
+is short exact. It is the sequence of relative free sheaves of the triple
+$`(W \setminus Z) \setminus S \longrightarrow W \setminus Z \longrightarrow W`, as
+$`(W \setminus Z) \setminus S = W \setminus S`. -/
 lemma supportedFreeModuleSheafSequence_shortExact (hZS : Z ≤ S) (W : Opens X) :
     (supportedFreeModuleSheafSequence R hZS W).ShortExact := by
   let P := freeModuleYonedaSheafFunctor (Opens.grothendieckTopology X) R
@@ -517,8 +545,9 @@ namespace CategoryTheory.Sheaf
 
 variable {R} (F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) {Z S : Closeds X}
 
-/-- For closed subsets `Z ≤ S`, the morphism of presheaves `H_Zⁿ(-, F) ⟶ H_Sⁿ(-, F)` enlarging
-the support, induced by the maps `Q_S(W) ⟶ Q_Z(W)`. -/
+/-- For closed subsets $`Z \le S`, the morphism of presheaves
+$`H_Z^n(-, F) \longrightarrow H_S^n(-, F)` enlarging the support, induced by the maps
+$`Q_S(W) \longrightarrow Q_Z(W)`. -/
 def supportedModuleHPresheafMap (hZS : Z ≤ S) (n : ℕ) :
     F.supportedModuleHPresheaf Z n ⟶ F.supportedModuleHPresheaf S n :=
   Functor.whiskerRight (NatTrans.op (Closeds.supportedFreeModuleSheafFunctorMap R hZS))
@@ -559,8 +588,8 @@ lemma supportedModuleHPresheafMap_comp {T : Closeds X} (hZS : Z ≤ S) (hST : S 
   ext W x
   exact F.supportedModuleHPresheafMap_app_supportedModuleHPresheafMap_app hZS hST n W x
 
-/-- Under `supportedModuleHZeroEquiv`, enlarging the support in degree zero is the inclusion of
-`Γ_Z(W, F)` in `Γ_S(W, F)`. -/
+/-- Under {name}`supportedModuleHZeroEquiv`, enlarging the support in degree zero is the inclusion
+of $`\Gamma_Z(W, F)` in $`\Gamma_S(W, F)`. -/
 lemma coe_supportedModuleHZeroEquiv_supportedModuleHPresheafMap_app (hZS : Z ≤ S) (W : Opens X)
     (x : F.supportedModuleH Z W 0) :
     (F.supportedModuleHZeroEquiv S W ((F.supportedModuleHPresheafMap hZS 0).app (op W) x) :
@@ -570,9 +599,11 @@ lemma coe_supportedModuleHZeroEquiv_supportedModuleHPresheafMap_app (hZS : Z ≤
     (Z.complInclusion W) _ (𝟙 W) rfl F x).trans <| by
     rw [op_id, F.obj.map_id, ModuleCat.id_apply, coe_supportedModuleHZeroEquiv_apply]
 
-/-- The connecting map `H_Sⁿ(W ∖ Z, F) ⟶ H_Zⁿ⁺¹(W, F)` of the long exact sequence of supports for
-closed subsets `Z ≤ S`: the Yoneda product with the extension class of the short exact sequence
-`0 ⟶ Q_S(W ∖ Z) ⟶ Q_S(W) ⟶ Q_Z(W) ⟶ 0`. -/
+/-- The connecting map $`H_S^n(W \setminus Z, F) \longrightarrow H_Z^{n+1}(W, F)` of the long exact
+sequence of supports for closed subsets $`Z \le S`: the Yoneda product with the extension class of
+the short exact sequence
+$`0 \longrightarrow Q_S(W \setminus Z) \longrightarrow Q_S(W) \longrightarrow Q_Z(W) \longrightarrow 0`.
+-/
 def supportedModuleHδ (hZS : Z ≤ S) (W : Opens X) {n₀ n₁ : ℕ} (h : 1 + n₀ = n₁) :
     F.supportedModuleH S (W ⊓ Z.compl) n₀ →ₗ[R] F.supportedModuleH Z W n₁ :=
   Ext.precompOfLinear (Closeds.supportedFreeModuleSheafSequence_shortExact R hZS W).extClass R F h
@@ -584,35 +615,35 @@ lemma supportedModuleHδ_apply (hZS : Z ≤ S) (W : Opens X) {n₀ n₁ : ℕ} (
   (rfl)
 
 /-- The long exact sequence of supports
-`⋯ ⟶ H_Zⁿ(W, F) ⟶ H_Sⁿ(W, F) ⟶ H_Sⁿ(W ∖ Z, F) ⟶ H_Zⁿ⁺¹(W, F) ⟶ ⋯` for closed subsets `Z ≤ S` is
-exact at `H_Sⁿ(W, F)`: a class with supports in `S` comes from a class with supports in `Z`
-exactly when it restricts to zero on `W ∖ Z`. -/
+$`\cdots \longrightarrow H_Z^n(W, F) \longrightarrow H_S^n(W, F) \longrightarrow H_S^n(W \setminus Z, F) \longrightarrow H_Z^{n+1}(W, F) \longrightarrow \cdots`
+for closed subsets $`Z \le S` is exact at $`H_S^n(W, F)`: a class with supports in {lean}`S` comes
+from a class with supports in {lean}`Z` exactly when it restricts to zero on $`W \setminus Z`. -/
 theorem exact_supportedModuleHPresheafMap_app_supportedModuleHPresheaf_map (hZS : Z ≤ S)
     (W : Opens X) (n : ℕ) :
     Function.Exact ((F.supportedModuleHPresheafMap hZS n).app (op W))
       ((F.supportedModuleHPresheaf S n).map (Z.complInclusion W).op) :=
   TauCeti.exact_precomp (Closeds.supportedFreeModuleSheafSequence_shortExact R hZS W) F n
 
-/-- The long exact sequence of supports for closed subsets `Z ≤ S` is exact at
-`H_Sⁿ(W ∖ Z, F)`: the kernel of the connecting map consists of the restrictions of classes on `W`
-with supports in `S`. -/
+/-- The long exact sequence of supports for closed subsets $`Z \le S` is exact at
+$`H_S^n(W \setminus Z, F)`: the kernel of the connecting map consists of the restrictions of classes
+on {lean}`W` with supports in {lean}`S`. -/
 theorem exact_supportedModuleHPresheaf_map_supportedModuleHδ (hZS : Z ≤ S) (W : Opens X)
     {n₀ n₁ : ℕ} (h : 1 + n₀ = n₁) :
     Function.Exact ((F.supportedModuleHPresheaf S n₀).map (Z.complInclusion W).op)
       (F.supportedModuleHδ hZS W h) :=
   TauCeti.exact_precomp₁ (Closeds.supportedFreeModuleSheafSequence_shortExact R hZS W) F n₀ n₁ h
 
-/-- The long exact sequence of supports for closed subsets `Z ≤ S` is exact at
-`H_Zⁿ⁺¹(W, F)`: a class with supports in `Z` becomes zero with supports in `S` exactly when it
-comes from `H_Sⁿ(W ∖ Z, F)` under the connecting map. -/
+/-- The long exact sequence of supports for closed subsets $`Z \le S` is exact at
+$`H_Z^{n+1}(W, F)`: a class with supports in {lean}`Z` becomes zero with supports in {lean}`S`
+exactly when it comes from $`H_S^n(W \setminus Z, F)` under the connecting map. -/
 theorem exact_supportedModuleHδ_supportedModuleHPresheafMap_app (hZS : Z ≤ S) (W : Opens X)
     {n₀ n₁ : ℕ} (h : 1 + n₀ = n₁) :
     Function.Exact (F.supportedModuleHδ hZS W h)
       ((F.supportedModuleHPresheafMap hZS n₁).app (op W)) :=
   TauCeti.exact_precomp₃ (Closeds.supportedFreeModuleSheafSequence_shortExact R hZS W) F n₀ n₁ h
 
-/-- The connecting maps `H_Sⁿ(W ∖ Z, F) ⟶ H_Zⁿ⁺¹(W, F)` of the long exact sequence of supports
-commute with restriction to a smaller open `W' ≤ W`. -/
+/-- The connecting maps $`H_S^n(W \setminus Z, F) \longrightarrow H_Z^{n+1}(W, F)` of the long exact
+sequence of supports commute with restriction to a smaller open $`W' \le W`. -/
 lemma supportedModuleHPresheaf_map_supportedModuleHδ (hZS : Z ≤ S) {W' W : Opens X} (h : W' ≤ W)
     {n₀ n₁ : ℕ} (hn : 1 + n₀ = n₁) (x : F.supportedModuleH S (W ⊓ Z.compl) n₀) :
     (F.supportedModuleHPresheaf Z n₁).map (homOfLE h).op (F.supportedModuleHδ hZS W hn x) =
@@ -635,9 +666,9 @@ lemma supportedModuleHPresheaf_map_supportedModuleHδ (hZS : Z ≤ S) {W' W : Op
       (Closeds.supportedFreeModuleSheafSequence_shortExact R hZS W) φ,
     Ext.comp_assoc_of_second_deg_zero]
 
-/-- The connecting maps of the long exact sequences of supports for `Z ≤ S` and for `Z' ≤ S`,
-where `Z ≤ Z'`, commute with enlarging the support from `Z` to `Z'` and restricting from `W ∖ Z`
-to `W ∖ Z'`. -/
+/-- The connecting maps of the long exact sequences of supports for $`Z \le S` and for $`Z' \le S`,
+where $`Z \le Z'`, commute with enlarging the support from {lean}`Z` to {lean}`Z'` and restricting
+from $`W \setminus Z` to $`W \setminus Z'`. -/
 lemma supportedModuleHPresheafMap_app_supportedModuleHδ {Z' : Closeds X} (hZZ' : Z ≤ Z')
     (hZ'S : Z' ≤ S) (W : Opens X) {n₀ n₁ : ℕ} (hn : 1 + n₀ = n₁)
     (x : F.supportedModuleH S (W ⊓ Z.compl) n₀) :
@@ -683,7 +714,7 @@ lemma supportedSubmodule_top (W : Opens X) : F.supportedSubmodule ⊤ W = ⊤ :=
   exact congr($(((TopCat.Sheaf.isTerminalOfEqEmpty F hW).isZero.eq_of_tgt
     (F.obj.map ((⊤ : Closeds X).complInclusion W).op) 0)) s)
 
-/-- Degree-zero cohomology with supports in the whole space is the module `F(W)` of all
+/-- Degree-zero cohomology with supports in the whole space is the module $`F(W)` of all
 sections. -/
 def supportedModuleHTopZeroEquiv (W : Opens X) :
     F.supportedModuleH ⊤ W 0 ≃ₗ[R] F.obj.obj (op W) :=
@@ -704,7 +735,7 @@ lemma supportedModuleHTopZeroEquiv_map {W W' : (Opens X)ᵒᵖ} (h : W ⟶ W')
   F.coe_supportedModuleHZeroEquiv_map ⊤ h x
 
 /-- Restriction of sections, read through the identification of degree-zero cohomology with
-supports in the whole space with the sections, is restriction of `H⁰`. -/
+supports in the whole space with the sections, is restriction of $`H^0`. -/
 lemma supportedModuleHTopZeroEquiv_symm_map {W W' : (Opens X)ᵒᵖ} (h : W ⟶ W')
     (s : F.obj.obj W) :
     (F.supportedModuleHPresheaf ⊤ 0).map h ((F.supportedModuleHTopZeroEquiv W.unop).symm s) =
@@ -712,11 +743,12 @@ lemma supportedModuleHTopZeroEquiv_symm_map {W W' : (Opens X)ᵒᵖ} (h : W ⟶ 
   (LinearEquiv.eq_symm_apply _).2 ((F.supportedModuleHTopZeroEquiv_map h _).trans
     (congrArg _ (LinearEquiv.apply_symm_apply _ s)))
 
-/-- The connecting map `F(W ∖ Z) ⟶ H_Z¹(W, F)` of the long exact sequence of supports
-`0 ⟶ Γ_Z(W, F) ⟶ F(W) ⟶ F(W ∖ Z) ⟶ H_Z¹(W, F) ⟶ H¹(W, F) ⟶ ⋯`: the connecting map
-`CategoryTheory.Sheaf.supportedModuleHδ` for the supports `Z ≤ ⊤`, read through the
-identification of `H⁰(W ∖ Z, F)` with the sections. Here `H¹(W, F)` is cohomology with supports in
-the whole space `⊤`. -/
+/-- The connecting map $`F(W \setminus Z) \longrightarrow H_Z^1(W, F)` of the long exact sequence of
+supports
+$`0 \longrightarrow \Gamma_Z(W, F) \longrightarrow F(W) \longrightarrow F(W \setminus Z) \longrightarrow H_Z^1(W, F) \longrightarrow H^1(W, F) \longrightarrow \cdots`:
+the connecting map {name}`CategoryTheory.Sheaf.supportedModuleHδ` for the supports $`Z \le \top`,
+read through the identification of $`H^0(W \setminus Z, F)` with the sections. Here $`H^1(W, F)` is
+cohomology with supports in the whole space {lean}`(⊤ : Closeds X)`. -/
 def supportedModuleHSectionsδ (Z : Closeds X) (W : Opens X) :
     F.obj.obj (op (W ⊓ Z.compl)) →ₗ[R] F.supportedModuleH Z W 1 :=
   F.supportedModuleHδ le_top W (add_zero 1) ∘ₗ
@@ -728,8 +760,9 @@ lemma supportedModuleHSectionsδ_apply (Z : Closeds X) (W : Opens X)
       F.supportedModuleHδ le_top W (add_zero 1) ((F.supportedModuleHTopZeroEquiv _).symm s) :=
   (rfl)
 
-/-- The long exact sequence of supports is exact at `F(W ∖ Z)`: a section on `W ∖ Z` has zero
-connecting image in `H_Z¹(W, F)` exactly when it extends to `W`. -/
+/-- The long exact sequence of supports is exact at $`F(W \setminus Z)`: a section on
+$`W \setminus Z` has zero connecting image in $`H_Z^1(W, F)` exactly when it extends to {lean}`W`.
+-/
 theorem exact_map_supportedModuleHSectionsδ (Z : Closeds X) (W : Opens X) :
     Function.Exact (F.obj.map (Z.complInclusion W).op) (F.supportedModuleHSectionsδ Z W) :=
   Function.Exact.of_ladder_linearEquiv_of_exact (e₁ := F.supportedModuleHTopZeroEquiv W)
@@ -743,8 +776,9 @@ theorem exact_map_supportedModuleHSectionsδ (Z : Closeds X) (W : Opens X) :
         ((F.supportedModuleHTopZeroEquiv _).symm_apply_apply x))
     (F.exact_supportedModuleHPresheaf_map_supportedModuleHδ le_top W (add_zero 1))
 
-/-- The long exact sequence of supports is exact at `H_Z¹(W, F)`: a class with supports in `Z`
-vanishes in `H¹(W, F)` exactly when it is the connecting image of a section on `W ∖ Z`. -/
+/-- The long exact sequence of supports is exact at $`H_Z^1(W, F)`: a class with supports in
+{lean}`Z` vanishes in $`H^1(W, F)` exactly when it is the connecting image of a section on
+$`W \setminus Z`. -/
 theorem exact_supportedModuleHSectionsδ_supportedModuleHPresheafMap_app (Z : Closeds X)
     (W : Opens X) :
     Function.Exact (F.supportedModuleHSectionsδ Z W)
@@ -754,18 +788,18 @@ theorem exact_supportedModuleHSectionsδ_supportedModuleHPresheafMap_app (Z : Cl
   refine ⟨fun ⟨y, hy⟩ ↦ ⟨F.supportedModuleHTopZeroEquiv _ y, ?_⟩, fun ⟨s, hs⟩ ↦ ⟨_, hs⟩⟩
   rw [supportedModuleHSectionsδ_apply, LinearEquiv.symm_apply_apply, hy]
 
-/-- If `H¹(W, F) = 0`, every class in `H_Z¹(W, F)` is the connecting image of a section of `F` on
-`W ∖ Z`. -/
+/-- If $`H^1(W, F) = 0`, every class in $`H_Z^1(W, F)` is the connecting image of a section of
+{lean}`F` on $`W \setminus Z`. -/
 theorem supportedModuleHSectionsδ_surjective (Z : Closeds X) (W : Opens X)
     [Subsingleton (F.supportedModuleH ⊤ W 1)] :
     Function.Surjective (F.supportedModuleHSectionsδ Z W) := fun x ↦
   (F.exact_supportedModuleHSectionsδ_supportedModuleHPresheafMap_app Z W x).1
     (Subsingleton.elim (α := F.supportedModuleH ⊤ W 1) _ _)
 
-/-- If `H¹(W, F) = 0`, cohomology with supports in `Z` in degree one is the module of sections of
-`F` on `W ∖ Z` modulo the restrictions of sections on `W`:
-`F(W ∖ Z) / F(W) ≃ₗ[R] H_Z¹(W, F)`, induced by the connecting map
-`CategoryTheory.Sheaf.supportedModuleHSectionsδ`. -/
+/-- If $`H^1(W, F) = 0`, cohomology with supports in {lean}`Z` in degree one is the module of
+sections of {lean}`F` on $`W \setminus Z` modulo the restrictions of sections on {lean}`W`:
+$`F(W \setminus Z) / F(W) \simeq_{R} H_Z^1(W, F)`, induced by the connecting map
+{name}`CategoryTheory.Sheaf.supportedModuleHSectionsδ`. -/
 def supportedModuleHOneEquiv (Z : Closeds X) (W : Opens X)
     [Subsingleton (F.supportedModuleH ⊤ W 1)] :
     (F.obj.obj (op (W ⊓ Z.compl)) ⧸ LinearMap.range (F.obj.map (Z.complInclusion W).op).hom)
@@ -786,7 +820,7 @@ lemma supportedModuleHOneEquiv_symm_supportedModuleHSectionsδ (Z : Closeds X) (
       Submodule.Quotient.mk s :=
   (F.exact_map_supportedModuleHSectionsδ Z W).linearEquivOfSurjective_symm_apply _ s
 
-/-- The degree-zero connecting maps commute with restriction to a smaller open `W' ≤ W`. -/
+/-- The degree-zero connecting maps commute with restriction to a smaller open $`W' \le W`. -/
 lemma supportedModuleHPresheaf_map_supportedModuleHSectionsδ (Z : Closeds X) {W' W : Opens X}
     (h : W' ≤ W) (s : F.obj.obj (op (W ⊓ Z.compl))) :
     (F.supportedModuleHPresheaf Z 1).map (homOfLE h).op (F.supportedModuleHSectionsδ Z W s) =
@@ -795,9 +829,9 @@ lemma supportedModuleHPresheaf_map_supportedModuleHSectionsδ (Z : Closeds X) {W
   rw [supportedModuleHSectionsδ_apply, supportedModuleHSectionsδ_apply,
     supportedModuleHPresheaf_map_supportedModuleHδ, supportedModuleHTopZeroEquiv_symm_map]
 
-/-- The degree-zero connecting maps commute with enlarging the support from `Z` to `S`: the
-connecting image in `H_Z¹(W, F)` of a section on `W ∖ Z`, viewed in `H_S¹(W, F)`, is the connecting
-image of its restriction to `W ∖ S`. -/
+/-- The degree-zero connecting maps commute with enlarging the support from {lean}`Z` to {lean}`S`:
+the connecting image in $`H_Z^1(W, F)` of a section on $`W \setminus Z`, viewed in $`H_S^1(W, F)`,
+is the connecting image of its restriction to $`W \setminus S`. -/
 lemma supportedModuleHPresheafMap_app_supportedModuleHSectionsδ (hZS : Z ≤ S) (W : Opens X)
     (s : F.obj.obj (op (W ⊓ Z.compl))) :
     (F.supportedModuleHPresheafMap hZS 1).app (op W) (F.supportedModuleHSectionsδ Z W s) =
@@ -815,7 +849,7 @@ namespace CategoryTheory.Sheaf
 variable {R} (S : Closeds X)
 
 /-- Extensionality for morphisms out of a supported cohomology presheaf, exposing the
-`CategoryTheory.Sheaf.supportedModuleH` carrier directly. -/
+{name}`CategoryTheory.Sheaf.supportedModuleH` carrier directly. -/
 lemma supportedModuleHPresheaf_hom_ext {S : Closeds X}
     {F : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} {m : ℕ}
     {P : TopCat.Presheaf (ModuleCat.{u} R) X}
@@ -849,11 +883,13 @@ lemma supportedModuleHPresheaf_comp_app_apply {S : Closeds X}
   exact CategoryTheory.comp_apply (φ.app W) (ψ.app W)
     (x : (F.supportedModuleHPresheaf S m).obj W)
 
-/-- The morphism of presheaves `H_Sᵐ(-, F) ⟶ H_Sᵏ(-, G)` given by the Yoneda
-product with an `Ext` class `α : Extⁿ(F, G)`, where `m + n = k`. For
-`α = Ext.mk₀ f` this is the map induced by a morphism of sheaves `f : F ⟶ G`,
-and for the extension class of a short exact sequence it is the connecting
-morphism `CategoryTheory.Sheaf.supportedModuleHPresheafδ`. -/
+/-- The morphism of presheaves $`H_S^m(-, F) \longrightarrow H_S^k(-, G)` given by the Yoneda
+product with an {name}`Ext` class $`\alpha : \operatorname{Ext}^n(F, G)`, where $`m + n = k`. For
+{lean}`α` equal to {name (full := CategoryTheory.Abelian.Ext.mk₀)}`Ext.mk₀` $`f` this is the map
+induced by a morphism of sheaves $`f : F \longrightarrow G`, and for the extension class of a short
+exact sequence it is the connecting morphism
+{name (scope := "TauCeti.Topology.Sheaves.SupportedCohomology.LongExactSequence")}`CategoryTheory.Sheaf.supportedModuleHPresheafδ`.
+-/
 def supportedModuleHPresheafPostcomp
     {F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} {m n k : ℕ}
     (α : Ext.{u} F G n) (hk : m + n = k) :
@@ -872,8 +908,8 @@ def supportedModuleHPresheafPostcomp
       Ext.bilinearComp_apply_apply, supportedModuleHPresheaf_map_apply]
     exact Ext.comp_assoc _ x α (zero_add m) hk (by omega)
 
-/-- Evaluating `CategoryTheory.Sheaf.supportedModuleHPresheafPostcomp` on an open `W` computes the
-Yoneda product with `α`. -/
+/-- Evaluating {name}`CategoryTheory.Sheaf.supportedModuleHPresheafPostcomp` on an open {lean}`W`
+computes the Yoneda product with {lean}`α`. -/
 @[simp]
 lemma supportedModuleHPresheafPostcomp_app_apply
     {F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} {m n k : ℕ}
@@ -882,7 +918,7 @@ lemma supportedModuleHPresheafPostcomp_app_apply
     (supportedModuleHPresheafPostcomp S α hk).app W x = x.comp α hk :=
   (rfl)
 
-/-- Yoneda postcomposition with the zero `Ext` class is the zero morphism of presheaves. -/
+/-- Yoneda postcomposition with the zero {name}`Ext` class is the zero morphism of presheaves. -/
 @[simp]
 lemma supportedModuleHPresheafPostcomp_zero
     (F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)) {m n k : ℕ}
@@ -892,7 +928,7 @@ lemma supportedModuleHPresheafPostcomp_zero
   rw [supportedModuleHPresheafPostcomp_app_apply, NatTrans.app_zero]
   exact Ext.comp_zero x _ _ _ hk
 
-/-- Yoneda postcomposition is additive in the `Ext` class. -/
+/-- Yoneda postcomposition is additive in the {name}`Ext` class. -/
 @[simp]
 lemma supportedModuleHPresheafPostcomp_add
     {F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} {m n k : ℕ}
@@ -903,8 +939,8 @@ lemma supportedModuleHPresheafPostcomp_add
   simp only [supportedModuleHPresheaf_add_app_apply, supportedModuleHPresheafPostcomp_app_apply]
   exact Ext.comp_add x α β hk
 
-/-- For a degree-zero class `Ext.mk₀ f`, Yoneda postcomposition is the map of
-supported cohomology presheaves induced by `f`. -/
+/-- For a degree-zero class {lean}`Ext.mk₀ f`, Yoneda postcomposition is the map of
+supported cohomology presheaves induced by {lean}`f`. -/
 @[simp]
 lemma supportedModuleHPresheafPostcomp_mk₀
     {F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} (f : F ⟶ G) (n : ℕ) :
@@ -914,8 +950,9 @@ lemma supportedModuleHPresheafPostcomp_mk₀
     (supportedModuleHPresheafPostcomp_app_apply S (Ext.mk₀ f) (add_zero n) W x).trans
       (supportedModuleHPresheafFunctor_map_app_apply S n f W x).symm
 
-/-- Successive Yoneda products with `α : Extⁿ(F, G)` and `β : Extⁿ'(G, H)` agree
-with the Yoneda product with `α.comp β : Extᵖ(F, H)`, where `n + n' = p`. -/
+/-- Successive Yoneda products with $`\alpha : \operatorname{Ext}^n(F, G)` and
+$`\beta : \operatorname{Ext}^{n'}(G, H)` agree with the Yoneda product with
+{lean}`α.comp β hp` in $`\operatorname{Ext}^p(F, H)`, where $`n + n' = p`. -/
 @[reassoc]
 lemma supportedModuleHPresheafPostcomp_comp
     {F G H : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} {m n n' k l p : ℕ}
@@ -928,7 +965,7 @@ lemma supportedModuleHPresheafPostcomp_comp
   exact Ext.comp_assoc x α β hk hp (by omega)
 
 variable {S} in
-/-- Enlarging the support from `Z` to `S` commutes with Yoneda postcomposition. -/
+/-- Enlarging the support from {lean}`Z` to {lean}`S` commutes with Yoneda postcomposition. -/
 @[reassoc]
 lemma supportedModuleHPresheafMap_supportedModuleHPresheafPostcomp {Z : Closeds X}
     (hZS : Z ≤ S) {F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)}
@@ -941,7 +978,7 @@ lemma supportedModuleHPresheafMap_supportedModuleHPresheafPostcomp {Z : Closeds 
   exact Ext.comp_assoc _ x α (zero_add m) hk (by omega)
 
 variable {S} in
-/-- Enlarging the support from `Z` to `S` is natural in the coefficient sheaf. -/
+/-- Enlarging the support from {lean}`Z` to {lean}`S` is natural in the coefficient sheaf. -/
 @[reassoc]
 lemma supportedModuleHPresheafMap_naturality {Z : Closeds X} (hZS : Z ≤ S)
     {F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} (f : F ⟶ G) (n : ℕ) :
@@ -952,9 +989,9 @@ lemma supportedModuleHPresheafMap_naturality {Z : Closeds X} (hZS : Z ≤ S)
   simp only [supportedModuleHPresheafPostcomp_mk₀] at h
   exact h
 
-/-- If the Yoneda products `H_Sᵐ(W, F) ⟶ H_Sᵏ(W, G)` with `α` are bijective for
-every open `W`, then `CategoryTheory.Sheaf.supportedModuleHPresheafPostcomp` is
-an isomorphism of presheaves. -/
+/-- If the Yoneda products $`H_S^m(W, F) \longrightarrow H_S^k(W, G)` with {lean}`α` are bijective
+for every open $`W`, then {name}`CategoryTheory.Sheaf.supportedModuleHPresheafPostcomp` is an
+isomorphism of presheaves. -/
 theorem isIso_supportedModuleHPresheafPostcomp
     {F G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} {m n k : ℕ}
     (α : Ext.{u} F G n) (hk : m + n = k)

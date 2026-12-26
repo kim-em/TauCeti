@@ -7,48 +7,56 @@ module
 
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Cofinal
 public import TauCeti.Topology.Sheaves.Cech.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology from arbitrary small covers, and finite covers of compact spaces
 
-The Čech cohomology `TauCeti.Topology.cechCohomology X A n` of presheaves on a topological space
-`X` is the colimit over the point-neighborhood covers of `X`. Every `u`-small open cover `U` of
-`X` is refined by a point-neighborhood cover, so it has a canonical map `toCechCohomology A n U hU`
-from its Čech cohomology to `TauCeti.Topology.cechCohomology X A n`, natural in the presheaf and
-with respect to refinements, and independent of the chosen refinement.
+The Čech cohomology {name}`TauCeti.Topology.cechCohomology` $`X` $`A` $`n` of presheaves on a
+topological space $`X` is the colimit over the point-neighborhood covers of $`X`. Every $`u`-small
+open cover $`U` of $`X` is refined by a point-neighborhood cover, so it has a canonical map
+{forward}`TauCeti.Topology.toCechCohomology` $`A` $`n` $`U` applied to the covering proof hU from
+its Čech cohomology to {name}`TauCeti.Topology.cechCohomology` $`X` $`A` $`n`, natural in the
+presheaf and with respect to refinements, and independent of the chosen refinement.
 
-On a compact space, the finite indexed covers `TauCeti.Topology.FiniteOpenCover X` form another
-cofinal system of covers. The colimit of the Čech cohomologies over them is canonically isomorphic
-to the Čech cohomology (`finiteCechCohomologyIso`), compatibly with the maps from every small open
-cover. No separation axiom is assumed.
+On a compact space, the finite indexed covers {name}`TauCeti.Topology.FiniteOpenCover` $`X` form
+another cofinal system of covers. The colimit of the Čech cohomologies over them is canonically
+isomorphic to the Čech cohomology
+({forward (full := TauCeti.Topology.finiteCechCohomologyIso)}`finiteCechCohomologyIso`), compatibly
+with the maps from every small open cover. No separation axiom is assumed.
 
 ## Main definitions
 
-* `TauCeti.Topology.toCechCohomology A n U hU`: the map to the Čech cohomology from the Čech
-  cohomology of a `u`-small open cover `U`.
-* `TauCeti.Topology.finiteCechCohomologyIso X A n`: on a compact space, the isomorphism between
-  the colimit over finite indexed covers and the Čech cohomology.
+* {forward}`TauCeti.Topology.toCechCohomology` $`A` $`n` $`U` applied to the covering proof hU:
+  the map to the Čech cohomology from the Čech cohomology of a $`u`-small open cover $`U`.
+* {forward}`TauCeti.Topology.finiteCechCohomologyIso` $`X` $`A` $`n`: on a compact space, the
+  isomorphism between the colimit over finite indexed covers and the Čech cohomology.
 
 ## Main results
 
-* `TauCeti.Topology.cechComplexHomologyMap_comp_toCechCohomology`: `toCechCohomology` is natural
-  with respect to refinements of open covers, and
-  `TauCeti.Topology.homologyMap_cechComplexMap_comp_toCechCohomology_app` is its component at a
-  presheaf.
-* `TauCeti.Topology.isIso_toCechCohomology_app_of_forall_isIso`: if every open cover is refined by
-  a finite cover of a given kind, and refinements between such covers induce isomorphisms on Čech
-  cohomology, then every such cover computes the Čech cohomology.
-* `TauCeti.Topology.isIso_toCechCohomology_app_zero`: for a sheaf, `toCechCohomology` is an
-  isomorphism in degree `0` for every cover; through the augmentation of the Čech complex of the
-  cover it is the identification of global sections with `H⁰(X, F)`
-  (`TauCeti.Topology.cechCohomologyZeroIso_hom_eq_toCechCohomology`).
-* `TauCeti.Topology.toCechCohomology_comp_finiteCechCohomologyIso_inv`: the inverse of
-  `finiteCechCohomologyIso` on the image of the Čech cohomology of a small open cover.
+* {forward}`TauCeti.Topology.cechComplexHomologyMap_comp_toCechCohomology`:
+  {forward (full := TauCeti.Topology.toCechCohomology)}`toCechCohomology` is natural with respect to
+  refinements of open covers, and
+  {forward}`TauCeti.Topology.homologyMap_cechComplexMap_comp_toCechCohomology_app` is its component
+  at a presheaf.
+* {forward}`TauCeti.Topology.isIso_toCechCohomology_app_of_forall_isIso`: if every open cover is
+  refined by a finite cover of a given kind, and refinements between such covers induce isomorphisms
+  on Čech cohomology, then every such cover computes the Čech cohomology.
+* {forward}`TauCeti.Topology.isIso_toCechCohomology_app_zero`: for a sheaf,
+  {forward (full := TauCeti.Topology.toCechCohomology)}`toCechCohomology` is an isomorphism in
+  degree $`0` for every cover; through the augmentation of the Čech complex of the cover it is the
+  identification of global sections with $`H^0(X, F)`
+  ({forward}`TauCeti.Topology.cechCohomologyZeroIso_hom_eq_toCechCohomology`).
+* {forward}`TauCeti.Topology.toCechCohomology_comp_finiteCechCohomologyIso_inv`: the inverse of
+  {forward (full := TauCeti.Topology.finiteCechCohomologyIso)}`finiteCechCohomologyIso` on the image
+  of the Čech cohomology of a small open cover.
 
 ## References
 
 * The Stacks Project, Cohomology of Sheaves, §20.15 (tag 09UY).
-* R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977,
+* R. Hartshorne, _Algebraic Geometry_, Graduate Texts in Mathematics 52, Springer, 1977,
   Exercise III.4.4.
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, arXiv:1309.2370v6, Appendix A: Definition A.4.3 and
@@ -69,25 +77,25 @@ namespace TauCeti.Topology
 variable {X : TopCat.{u}} (A : Type u') [Category.{v'} A] [Preadditive A] [HasProducts.{u} A]
   [CategoryWithHomology A] [HasColimitsOfShape (PointOpenCover X) A] (n : ℕ)
 
-/-- The map from the Čech cohomology `Hⁿ(Č(U, P))` of a `u`-small open cover `U` of `X` to the
-Čech cohomology of `P` on `X`, natural in the presheaf `P`: the map induced by a refinement of `U`
-by a point-neighborhood cover, followed by the structure map of the colimit. It depends on neither
-choice (`TauCeti.CategoryTheory.toCechCohomology_eq`). -/
+/-- The map from the Čech cohomology $`H^n(\check{C}(U, P))` of a $`u`-small open cover {lean}`U` of
+{lean}`X` to the Čech cohomology of $`P` on {lean}`X`, natural in the presheaf $`P`: the map induced
+by a refinement of {lean}`U` by a point-neighborhood cover, followed by the structure map of the
+colimit. It depends on neither choice ({name}`TauCeti.CategoryTheory.toCechCohomology_eq`). -/
 def toCechCohomology {ι : Type u} (U : ι → Opens X) (hU : IsOpenCover U) :
     cechComplexFunctor U ⋙ HomologicalComplex.homologyFunctor A _ n ⟶
       cechCohomology X A n :=
   TauCeti.CategoryTheory.toCechCohomology A _ _ n (FormalCoproduct.mk ι U)
     (PointOpenCover.exists_refinement U hU)
 
-/-- `toCechCohomology` is the map `TauCeti.CategoryTheory.toCechCohomology` to the colimit over
-the point-neighborhood cover system. -/
+/-- {name}`toCechCohomology` is the map {name}`TauCeti.CategoryTheory.toCechCohomology` to the
+colimit over the point-neighborhood cover system. -/
 theorem toCechCohomology_def {ι : Type u} (U : ι → Opens X) (hU : IsOpenCover U) :
     toCechCohomology A n U hU =
       TauCeti.CategoryTheory.toCechCohomology A PointOpenCover.toFormalCoproduct
         (fun _ _ h ↦ h) n (FormalCoproduct.mk ι U) (PointOpenCover.exists_refinement U hU) :=
   (rfl)
 
-/-- For a point-neighborhood cover, `toCechCohomology` is the structure map of the colimit. -/
+/-- For a point-neighborhood cover, {name}`toCechCohomology` is the structure map of the colimit. -/
 @[simp]
 theorem toCechCohomology_opens (V : PointOpenCover X) :
     toCechCohomology A n V.opens V.isOpenCover =
@@ -104,9 +112,9 @@ theorem toCechCohomology_eq {ι : Type u} (U : ι → Opens X) (hU : IsOpenCover
           (fun _ _ h ↦ h) n V :=
   TauCeti.CategoryTheory.toCechCohomology_eq A _ _ n _ V φ
 
-/-- **`toCechCohomology` is natural with respect to refinements.** If the open cover `V` refines
-the open cover `U` through `φ`, the map from the Čech cohomology of `U` to the Čech cohomology on
-`X` factors through the map induced by `φ`. -/
+/-- *{name}`toCechCohomology` is natural with respect to refinements.* If the open cover {lean}`V`
+refines the open cover {lean}`U` through {lean}`φ`, the map from the Čech cohomology of {lean}`U` to
+the Čech cohomology on {lean}`X` factors through the map induced by {lean}`φ`. -/
 @[reassoc]
 theorem cechComplexHomologyMap_comp_toCechCohomology {ι κ : Type u} {U : ι → Opens X}
     {V : κ → Opens X} (φ : FormalCoproduct.mk κ V ⟶ FormalCoproduct.mk ι U) (hU : IsOpenCover U)
@@ -115,9 +123,9 @@ theorem cechComplexHomologyMap_comp_toCechCohomology {ι κ : Type u} {U : ι �
       toCechCohomology A n U hU :=
   TauCeti.CategoryTheory.cechComplexHomologyMap_comp_toCechCohomology A _ _ n φ _
 
-/-- The component at a presheaf `P` of `cechComplexHomologyMap_comp_toCechCohomology`: the map on
-Čech cohomology induced by a refinement `φ` of the open cover `U` by the open cover `V`, followed
-by the structure map of `V`, is the structure map of `U`. -/
+/-- The component at a presheaf {lean}`P` of {name}`cechComplexHomologyMap_comp_toCechCohomology`:
+the map on Čech cohomology induced by a refinement {lean}`φ` of the open cover {lean}`U` by the open
+cover {lean}`V`, followed by the structure map of {lean}`V`, is the structure map of {lean}`U`. -/
 @[reassoc]
 theorem homologyMap_cechComplexMap_comp_toCechCohomology_app {ι κ : Type u} {U : ι → Opens X}
     {V : κ → Opens X} (φ : FormalCoproduct.mk κ V ⟶ FormalCoproduct.mk ι U) (hU : IsOpenCover U)
@@ -127,11 +135,12 @@ theorem homologyMap_cechComplexMap_comp_toCechCohomology_app {ι κ : Type u} {U
       (toCechCohomology A n U hU).app P :=
   TauCeti.CategoryTheory.homologyMap_cechComplexMap_comp_toCechCohomology_app A _ _ n φ _ P
 
-/-- **Covers computing Čech cohomology.** Let `L` be a property of opens such that every open
-cover of `X` is refined by a finite open cover whose members have `L`, and every refinement
-between two finite open covers whose members have `L` induces an isomorphism on the degree `n`
-Čech cohomology of `P`. Then for every finite open cover `U` whose members have `L`, the map from
-`Hⁿ(Č(U, P))` to the Čech cohomology of `P` is an isomorphism. -/
+/-- *Covers computing Čech cohomology.* Let {lean}`L` be a property of opens such that every open
+cover of {lean}`X` is refined by a finite open cover whose members have {lean}`L`, and every
+refinement between two finite open covers whose members have {lean}`L` induces an isomorphism on the
+degree {lean}`n` Čech cohomology of {lean}`P`. Then for every finite open cover {lean}`U` whose
+members have {lean}`L`, the map from $`H^n(\check{C}(U, P))` to the Čech cohomology of {lean}`P` is
+an isomorphism. -/
 theorem isIso_toCechCohomology_app_of_forall_isIso [HasColimitsOfSize.{u, u} A]
     (P : (Opens X)ᵒᵖ ⥤ A) (L : Opens X → Prop)
     (hL : ∀ {κ : Type u} (V : κ → Opens X), IsOpenCover V →
@@ -190,11 +199,11 @@ theorem isIso_toCechCohomology_app_of_forall_isIso [HasColimitsOfSize.{u, u} A]
       (inferInstance : IsIso ((TauCeti.CategoryTheory.cechCohomologyι E hE n j₀).app P))
       (inferInstance : IsIso (c.hom.app P)))
 
-/-- **`toCechCohomology` in degree `0` for a sheaf.** For a sheaf `F` and any `u`-small open cover
-`U`, the identification `cechCohomologyZeroIso` of the global sections `F(X)` with `H⁰(X, F)` is
-the map `F(X) ⟶ H⁰(Č(U, F))` induced by the augmentation of the Čech complex of `U`, followed by
-the map `H⁰(Č(U, F)) ⟶ H⁰(X, F)`. For a point-neighborhood cover this is
-`TauCeti.Topology.cechCohomologyZeroIso_hom`. -/
+/-- *{name}`toCechCohomology` in degree $`0` for a sheaf.* For a sheaf {lean}`F` and any $`u`-small
+open cover {lean}`U`, the identification {name}`cechCohomologyZeroIso` of the global sections
+$`F(X)` with $`H^0(X, F)` is the map $`F(X) \to H^0(\check{C}(U, F))` induced by the augmentation of
+the Čech complex of {lean}`U`, followed by the map $`H^0(\check{C}(U, F)) \to H^0(X, F)`. For a
+point-neighborhood cover this is {name}`TauCeti.Topology.cechCohomologyZeroIso_hom`. -/
 theorem cechCohomologyZeroIso_hom_eq_toCechCohomology [HasZeroObject A] {ι : Type u}
     (U : ι → Opens X) (hU : IsOpenCover U) (F : Sheaf (Opens.grothendieckTopology X) A) :
     (cechCohomologyZeroIso F).hom =
@@ -211,9 +220,9 @@ theorem cechCohomologyZeroIso_hom_eq_toCechCohomology [HasZeroObject A] {ι : Ty
     ← HomologicalComplex.homologyMap_comp_assoc,
     TauCeti.CategoryTheory.cechAugmentation_comp_cechComplexMap]
 
-/-- **Every cover computes degree `0` Čech cohomology of a sheaf.** For a sheaf `F` and any
-`u`-small open cover `U`, the map `H⁰(Č(U, F)) ⟶ H⁰(X, F)` to the cover-colimit Čech cohomology is
-an isomorphism: both sides are the global sections of `F`. -/
+/-- *Every cover computes degree $`0` Čech cohomology of a sheaf.* For a sheaf {lean}`F` and any
+$`u`-small open cover {lean}`U`, the map $`H^0(\check{C}(U, F)) \to H^0(X, F)` to the cover-colimit
+Čech cohomology is an isomorphism: both sides are the global sections of {lean}`F`. -/
 theorem isIso_toCechCohomology_app_zero [HasZeroObject A] {ι : Type u} (U : ι → Opens X)
     (hU : IsOpenCover U) (F : Sheaf (Opens.grothendieckTopology X) A) :
     IsIso ((toCechCohomology A 0 U hU).app F.obj) := by
@@ -228,7 +237,7 @@ theorem isIso_toCechCohomology_app_zero [HasZeroObject A] {ι : Type u} (U : ι 
 
 variable (X) [CompactSpace X] [HasColimitsOfShape (FiniteOpenCover X) A]
 
-/-- **Finite covers compute Čech cohomology on a compact space.** On a compact space, the colimit
+/-- *Finite covers compute Čech cohomology on a compact space.* On a compact space, the colimit
 of the Čech cohomologies over the finite indexed covers is canonically isomorphic to the Čech
 cohomology, naturally in the presheaf. No separation axiom is assumed. -/
 def finiteCechCohomologyIso :
@@ -238,8 +247,8 @@ def finiteCechCohomologyIso :
     (fun W ↦ PointOpenCover.exists_refinement W.opens W.isOpenCover)
     (fun V ↦ FiniteOpenCover.exists_refinement V.opens V.isOpenCover)
 
-/-- The isomorphism `finiteCechCohomologyIso` sends the structure map at a finite cover to the map
-`toCechCohomology` of that cover. -/
+/-- The isomorphism {name}`finiteCechCohomologyIso` sends the structure map at a finite cover to the
+map {name}`toCechCohomology` of that cover. -/
 @[reassoc (attr := simp)]
 theorem cechCohomologyι_comp_finiteCechCohomologyIso_hom (W : FiniteOpenCover X) :
     TauCeti.CategoryTheory.cechCohomologyι FiniteOpenCover.toFormalCoproduct (fun _ _ h ↦ h) n W ≫
@@ -248,8 +257,8 @@ theorem cechCohomologyι_comp_finiteCechCohomologyIso_hom (W : FiniteOpenCover X
   rw [finiteCechCohomologyIso, TauCeti.CategoryTheory.cechCohomologyIso_hom]
   exact TauCeti.CategoryTheory.cechCohomologyι_comp_cechCohomologyComparison A _ _ _ _ n _ W
 
-/-- The inverse of `finiteCechCohomologyIso` sends the image of the Čech cohomology of any
-`u`-small open cover to the map induced by a refinement by a finite indexed cover, followed by the
+/-- The inverse of {name}`finiteCechCohomologyIso` sends the image of the Čech cohomology of any
+$`u`-small open cover to the map induced by a refinement by a finite indexed cover, followed by the
 structure map at that finite cover. -/
 @[reassoc]
 theorem toCechCohomology_comp_finiteCechCohomologyIso_inv {ι : Type u} (U : ι → Opens X)

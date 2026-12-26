@@ -7,43 +7,47 @@ module
 
 public import TauCeti.Topology.VectorBundle.Associated.Basic
 public import TauCeti.Topology.FiberBundle.Principal.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear structure of associated bundles of an extended principal bundle
 
-Let `P` be a principal `G`-bundle, `ρ : G →* H` a continuous homomorphism, and `F` a normed space
-on which `G` and `H` act linearly, with `G` acting through `ρ`. The identification
-`TauCeti.PrincipalBundle.Extend.associatedEquiv` of `(P ×_ρ H) ×_H F` with `P ×_G F`,
-`[[p, h], v] ↦ [p, h v]`, is fibrewise a continuous linear equivalence
-(`TauCeti.PrincipalBundle.Extend.associatedContinuousLinearEquiv`), and it is continuous on total
-spaces in both directions.
+Let $`P` be a principal $`G`-bundle, $`\rho : G \to H` a continuous homomorphism, and $`F` a normed
+space on which $`G` and $`H` act linearly, with $`G` acting through $`\rho`. The identification
+{name}`TauCeti.PrincipalBundle.Extend.associatedEquiv` of $`(P \times_\rho H) \times_H F` with
+$`P \times_G F`, $`[[p, h], v] \mapsto [p, h v]`, is fibrewise a continuous linear equivalence
+({forward}`TauCeti.PrincipalBundle.Extend.associatedContinuousLinearEquiv`), and it is continuous on
+total spaces in both directions.
 
-More generally, a continuous semilinear equivalence `f : F ≃ F'` from a `G`-space to an `H`-space
-with `f (g v) = ρ(g) f v` induces the fibrewise continuous semilinear equivalence
-`P ×_G F ≃ (P ×_ρ H) ×_H F'`, `[p, v] ↦ [[p, 1], f v]`
-(`TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant`), continuous on total spaces in both
-directions. For conjugate-linear `f` this is the form of charge conjugation of spinors.
+More generally, a continuous semilinear equivalence $`f : F \simeq F'` from a $`G`-space to an
+$`H`-space with $`f(g v) = \rho(g) f(v)` induces the fibrewise continuous semilinear equivalence
+$`P \times_G F \simeq (P \times_\rho H) \times_H F'`, $`[p, v] \mapsto [[p, 1], f v]`
+({forward}`TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant`), continuous on total spaces
+in both directions. For conjugate-linear $`f` this is the form of charge conjugation of spinors.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.Extend.associatedContinuousLinearEquiv`: the fibrewise continuous linear
-  equivalence `(P ×_ρ H) ×_H F ≃L[𝕜] P ×_G F`.
-* `TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant`: the fibrewise continuous
-  semilinear equivalence `P ×_G F ≃ (P ×_ρ H) ×_H F'` induced by an equivariant model map.
+* {forward}`TauCeti.PrincipalBundle.Extend.associatedContinuousLinearEquiv`: the fibrewise
+  continuous linear equivalence $`(P \times_\rho H) \times_H F \simeq P \times_G F`.
+* {forward}`TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant`: the fibrewise continuous
+  semilinear equivalence $`P \times_G F \simeq (P \times_\rho H) \times_H F'` induced by an
+  equivariant model map.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.Extend.associatedContinuousLinearEquiv_inl`: it sends `[[p, 1], v]` to
-  `[p, v]`.
-* `TauCeti.PrincipalBundle.Extend.continuous_associatedContinuousLinearEquiv` and
-  `TauCeti.PrincipalBundle.Extend.continuous_associatedContinuousLinearEquiv_symm`: it and its
-  inverse are continuous on total spaces.
-* `TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant_mk` and
-  `TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant_symm_mk`: the formulas
-  `[p, v] ↦ [[p, 1], f v]` and `[[p, h], w] ↦ [p, f⁻¹ (h w)]`.
-* `TauCeti.PrincipalBundle.Extend.continuous_associatedEquivOfEquivariant` and
-  `TauCeti.PrincipalBundle.Extend.continuous_associatedEquivOfEquivariant_symm`: continuity on
-  total spaces.
+* {forward}`TauCeti.PrincipalBundle.Extend.associatedContinuousLinearEquiv_inl`: it sends
+  $`[[p, 1], v]` to $`[p, v]`.
+* {forward}`TauCeti.PrincipalBundle.Extend.continuous_associatedContinuousLinearEquiv` and
+  {forward}`TauCeti.PrincipalBundle.Extend.continuous_associatedContinuousLinearEquiv_symm`: it and
+  its inverse are continuous on total spaces.
+* {forward}`TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant_mk` and
+  {forward}`TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant_symm_mk`: the formulas
+  $`[p, v] \mapsto [[p, 1], f v]` and $`[[p, h], w] \mapsto [p, f^{-1}(h w)]`.
+* {forward}`TauCeti.PrincipalBundle.Extend.continuous_associatedEquivOfEquivariant` and
+  {forward}`TauCeti.PrincipalBundle.Extend.continuous_associatedEquivOfEquivariant_symm`: continuity
+  on total spaces.
 -/
 
 public section
@@ -64,7 +68,8 @@ variable {𝕜 B G H F : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace
   (ρ : G →* H) (hρ : Continuous ρ) (hF : ∀ (g : G) (v : F), g • v = ρ g • v)
 
 variable (𝕜) in
-/-- In the frames `[p, 1]` and `p`, `associatedEquiv` is the identity of the model `F`. -/
+/-- In the frames $`[p, 1]` and {lean}`p`, {name}`associatedEquiv` is the identity of the model
+{lean}`F`. -/
 private theorem associatedEquiv_eq {b : B} (p : P b) (z : AssociatedBundle H (Extend P ρ hρ) F b) :
     associatedEquiv ρ hρ hF b z = AssociatedBundle.mkContinuousLinearEquiv 𝕜 G p
       ((AssociatedBundle.mkContinuousLinearEquiv 𝕜 H (inl ρ hρ p)).symm z) := by
@@ -73,7 +78,7 @@ private theorem associatedEquiv_eq {b : B} (p : P b) (z : AssociatedBundle H (Ex
     AssociatedBundle.mkContinuousLinearEquiv_apply, associatedEquiv_inl]
 
 variable (𝕜) in
-/-- The inverse of `associatedEquiv` in the frames `p` and `[p, 1]`. -/
+/-- The inverse of {name}`associatedEquiv` in the frames {lean}`p` and $`[p, 1]`. -/
 private theorem associatedEquiv_symm_eq {b : B} (p : P b) (z : AssociatedBundle G P F b) :
     (associatedEquiv ρ hρ hF b).symm z =
       AssociatedBundle.mkContinuousLinearEquiv 𝕜 H (inl ρ hρ p)
@@ -82,9 +87,10 @@ private theorem associatedEquiv_symm_eq {b : B} (p : P b) (z : AssociatedBundle 
     ContinuousLinearEquiv.apply_symm_apply]
 
 variable (𝕜) in
-/-- **Associated vector bundle of an extended principal bundle**, at a fibre: when `G` acts on `F`
-through `ρ`, the identification `[[p, h], v] ↦ [p, h v]` of `(P ×_ρ H) ×_H F` with `P ×_G F`
-(`TauCeti.PrincipalBundle.Extend.associatedEquiv`) is a continuous linear equivalence. -/
+/-- *Associated vector bundle of an extended principal bundle*, at a fibre: when {lean}`G` acts on
+{lean}`F` through {lean}`ρ`, the identification $`[[p, h], v] \mapsto [p, h v]` of
+$`(P \times_\rho H) \times_H F` with $`P \times_G F`
+({name}`TauCeti.PrincipalBundle.Extend.associatedEquiv`) is a continuous linear equivalence. -/
 def associatedContinuousLinearEquiv (b : B) :
     AssociatedBundle H (Extend P ρ hρ) F b ≃L[𝕜] AssociatedBundle G P F b :=
   have := nonempty_fiber_of_nonempty G P b
@@ -118,32 +124,32 @@ theorem coe_associatedContinuousLinearEquiv_symm (b : B) :
       (associatedEquiv ρ hρ hF b).symm :=
   (rfl)
 
-/-- The identification sends `[[p, h], v]` to `[p, h v]`. -/
+/-- The identification sends $`[[p, h], v]` to $`[p, h v]`. -/
 theorem associatedContinuousLinearEquiv_mk {b : B} (p : P b) (h : H) (v : F) :
     associatedContinuousLinearEquiv 𝕜 ρ hρ hF b (AssociatedBundle.mk H (mk ρ hρ p h) v) =
       AssociatedBundle.mk G p (h • v) :=
   associatedEquiv_mk ρ hρ hF p h v
 
-/-- The identification sends `[[p, 1], v]` to `[p, v]`. -/
+/-- The identification sends $`[[p, 1], v]` to $`[p, v]`. -/
 theorem associatedContinuousLinearEquiv_inl {b : B} (p : P b) (v : F) :
     associatedContinuousLinearEquiv 𝕜 ρ hρ hF b (AssociatedBundle.mk H (inl ρ hρ p) v) =
       AssociatedBundle.mk G p v :=
   associatedEquiv_inl ρ hρ hF p v
 
-/-- The inverse identification sends `[p, v]` to `[[p, 1], v]`. -/
+/-- The inverse identification sends $`[p, v]` to $`[[p, 1], v]`. -/
 theorem associatedContinuousLinearEquiv_symm_mk {b : B} (p : P b) (v : F) :
     (associatedContinuousLinearEquiv 𝕜 ρ hρ hF b).symm (AssociatedBundle.mk G p v) =
       AssociatedBundle.mk H (inl ρ hρ p) v :=
   associatedEquiv_symm_mk ρ hρ hF p v
 
-/-- **The identification is continuous on total spaces**: it is the homeomorphism
-`TauCeti.PrincipalBundle.Extend.associatedHomeomorph`. -/
+/-- *The identification is continuous on total spaces*: it is the homeomorphism
+{name}`TauCeti.PrincipalBundle.Extend.associatedHomeomorph`. -/
 theorem continuous_associatedContinuousLinearEquiv :
     Continuous fun z : TotalSpace F (AssociatedBundle H (Extend P ρ hρ) F) ↦
       TotalSpace.mk' F z.proj (associatedContinuousLinearEquiv 𝕜 ρ hρ hF z.proj z.snd) :=
   (associatedHomeomorph ρ hρ hF).continuous.congr fun z ↦ associatedHomeomorph_apply ρ hρ hF z
 
-/-- **The inverse identification is continuous on total spaces**. -/
+/-- *The inverse identification is continuous on total spaces*. -/
 theorem continuous_associatedContinuousLinearEquiv_symm :
     Continuous fun z : TotalSpace F (AssociatedBundle G P F) ↦
       TotalSpace.mk' F z.proj ((associatedContinuousLinearEquiv 𝕜 ρ hρ hF z.proj).symm z.snd) :=
@@ -167,7 +173,8 @@ variable {𝕜 B G H F F' : Type*} [NontriviallyNormedField 𝕜] [TopologicalSp
   (hf : ∀ (g : G) (v : F), f (g • v) = ρ g • f v)
 
 include hf in
-/-- In the frames `p₀` and `[p₀, 1]`, the model map `f` sends `[p, v]` to `[[p, 1], f v]`. -/
+/-- In the frames {lean}`p₀` and $`[p_0, 1]`, the model map {lean}`f` sends $`[p, v]` to
+$`[[p, 1], f(v)]`. -/
 private theorem mkContinuousLinearEquiv_inl_apply_symm_mk {b : B} (p₀ p : P b) (v : F) :
     AssociatedBundle.mkContinuousLinearEquiv 𝕜 H (inl ρ hρ p₀)
         (f ((AssociatedBundle.mkContinuousLinearEquiv 𝕜 G p₀).symm (AssociatedBundle.mk G p v))) =
@@ -176,11 +183,11 @@ private theorem mkContinuousLinearEquiv_inl_apply_symm_mk {b : B} (p₀ p : P b)
     AssociatedBundle.mkContinuousLinearEquiv_apply, ← AssociatedBundle.mk_smul, ← inl_smul,
     PrincipalBundle.smul_division]
 
-/-- **The associated map of an equivariant model map**: a continuous semilinear equivalence
-`f : F ≃ F'` induces the fibrewise continuous semilinear equivalence
-`P ×_G F ≃ (P ×_ρ H) ×_H F'` for `f (g v) = ρ(g) f v`. It is defined in a chosen frame, and the
-equivariance makes it `[p, v] ↦ [[p, 1], f v]` in every frame
-(`TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant_mk`). -/
+/-- *The associated map of an equivariant model map*: a continuous semilinear equivalence
+$`f : F \simeq F'` induces the fibrewise continuous semilinear equivalence
+$`P \times_G F \simeq (P \times_\rho H) \times_H F'` for $`f(g v) = \rho(g) f(v)`. It is defined in
+a chosen frame, and the equivariance makes it $`[p, v] \mapsto [[p, 1], f v]` in every frame
+({forward}`TauCeti.PrincipalBundle.Extend.associatedEquivOfEquivariant_mk`). -/
 def associatedEquivOfEquivariant (_hf : ∀ (g : G) (v : F), f (g • v) = ρ g • f v) (b : B) :
     AssociatedBundle G P F b ≃SL[σ] AssociatedBundle H (Extend P ρ hρ) F' b :=
   have := nonempty_fiber_of_nonempty G P b
@@ -188,8 +195,8 @@ def associatedEquivOfEquivariant (_hf : ∀ (g : G) (v : F), f (g • v) = ρ g 
     (AssociatedBundle.mkContinuousLinearEquiv 𝕜 H (inl ρ hρ (Classical.arbitrary (P b))))
 
 include hf in
-/-- **The associated map in a frame**: `[p, v] ↦ [[p, 1], f v]` for every point `p` of `P` over
-`b`. -/
+/-- *The associated map in a frame*: $`[p, v] \mapsto [[p, 1], f v]` for every point {lean}`p` of
+{lean}`P` over {lean}`b`. -/
 @[simp]
 theorem associatedEquivOfEquivariant_mk {b : B} (p : P b) (v : F) :
     associatedEquivOfEquivariant ρ hρ f hf b (AssociatedBundle.mk G p v) =
@@ -197,7 +204,7 @@ theorem associatedEquivOfEquivariant_mk {b : B} (p : P b) (v : F) :
   mkContinuousLinearEquiv_inl_apply_symm_mk ρ hρ f hf _ p v
 
 include hf in
-/-- **The inverse associated map in a frame**: `[[p, h], w] ↦ [p, f⁻¹ (h w)]`. -/
+/-- *The inverse associated map in a frame*: $`[[p, h], w] \mapsto [p, f^{-1}(h w)]`. -/
 @[simp]
 theorem associatedEquivOfEquivariant_symm_mk {b : B} (p : P b) (h : H) (w : F') :
     (associatedEquivOfEquivariant ρ hρ f hf b).symm (AssociatedBundle.mk H (mk ρ hρ p h) w) =
@@ -206,7 +213,7 @@ theorem associatedEquivOfEquivariant_symm_mk {b : B} (p : P b) (h : H) (w : F') 
     ContinuousLinearEquiv.apply_symm_apply, ← AssociatedBundle.mk_smul, smul_inl]
 
 include hf in
-/-- **The associated map is continuous** on total spaces. -/
+/-- *The associated map is continuous* on total spaces. -/
 theorem continuous_associatedEquivOfEquivariant :
     Continuous fun z : TotalSpace F (AssociatedBundle G P F) ↦
       TotalSpace.mk' F' z.proj (associatedEquivOfEquivariant ρ hρ f hf z.proj z.snd) := by
@@ -221,7 +228,7 @@ theorem continuous_associatedEquivOfEquivariant :
     (congrArg (TotalSpace.mk _) (associatedEquivOfEquivariant_mk ρ hρ f hf y.1.snd y.2)).symm
 
 include hf in
-/-- **The inverse associated map is continuous** on total spaces. -/
+/-- *The inverse associated map is continuous* on total spaces. -/
 theorem continuous_associatedEquivOfEquivariant_symm :
     Continuous fun z : TotalSpace F' (AssociatedBundle H (Extend P ρ hρ) F') ↦
       TotalSpace.mk' F z.proj ((associatedEquivOfEquivariant ρ hρ f hf z.proj).symm z.snd) := by

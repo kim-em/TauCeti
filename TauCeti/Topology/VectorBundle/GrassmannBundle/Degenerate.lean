@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Topology.VectorBundle.GrassmannBundle.Basic
 import Mathlib.Topology.VectorBundle.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Grassmann bundles of `0`-planes and of full planes
+# The Grassmann bundles of $`0`-planes and of full planes
 
-Let `E → B` be a real vector bundle of finite rank `N` with continuous fibre norm. The Grassmann
-bundles `G_0(E)` and `G_N(E)` have a single point in each fibre, the projection `0` and the
-identity `1` of `E_b`, so the projection to the base is a homeomorphism in both cases
-(`TauCeti.grassmannBundle.projHomeomorphZero`, `TauCeti.grassmannBundle.projHomeomorphFinrank`):
-it is a continuous bijection, and closed because it is proper. For the tangent bundle of a
-Riemannian manifold `M` of dimension `N` this identifies `G_0(M)` and `G_N(M)` with `M`, by
-`x ↦ (x, 0)` and `x ↦ (x, 1)`.
+Let $`E \to B` be a real vector bundle of finite rank $`N` with continuous fibre norm. The Grassmann
+bundles $`G_0(E)` and $`G_N(E)` have a single point in each fibre, the projection $`0` and the
+identity $`1` of $`E_b`, so the projection to the base is a homeomorphism in both cases
+({forward}`TauCeti.grassmannBundle.projHomeomorphZero`,
+{forward}`TauCeti.grassmannBundle.projHomeomorphFinrank`): it is a continuous bijection, and closed
+because it is proper. For the tangent bundle of a Riemannian manifold $`M` of dimension $`N` this
+identifies $`G_0(M)` and $`G_N(M)` with $`M`, by $`x \mapsto (x, 0)` and $`x \mapsto (x, 1)`.
 
 ## Main declarations
 
-* `TauCeti.grassmannBundle.projHomeomorphOfForallEqSingleton`: the projection is a homeomorphism
-  when every fibre Grassmannian is a single point.
-* `TauCeti.grassmannBundle.projHomeomorphZero`: `G_0(E) ≃ₜ B`.
-* `TauCeti.grassmannBundle.projHomeomorphFinrank`: `G_N(E) ≃ₜ B` for `N` the rank of `E`.
+* {forward}`TauCeti.grassmannBundle.projHomeomorphOfForallEqSingleton`: the projection is a
+  homeomorphism when every fibre Grassmannian is a single point.
+* {forward}`TauCeti.grassmannBundle.projHomeomorphZero`: $`G_0(E) \simeq_{t} B`.
+* {forward}`TauCeti.grassmannBundle.projHomeomorphFinrank`: $`G_N(E) \simeq_{t} B` for $`N` the rank
+  of $`E`.
 -/
 
 public section
@@ -44,7 +48,7 @@ variable {B F : Type*} {E : B → Type*} [TopologicalSpace B]
 variable (F E)
 
 omit [FiniteDimensional ℝ F] [ContinuousFiberNorm F E] in
-/-- If every fibre Grassmannian `G(E_b, k)` is a single point, the projection `G_k(E) → B` is
+/-- If every fibre Grassmannian $`G(E_b, k)` is a single point, the projection $`G_k(E) \to B` is
 bijective. -/
 theorem proj_bijective_of_forall_eq_singleton {Q : ∀ b, E b →L[ℝ] E b}
     (hQ : ∀ b, Euclidean.grassmannian ℝ (E b) k = {Q b}) :
@@ -60,7 +64,7 @@ theorem proj_bijective_of_forall_eq_singleton {Q : ∀ b, E b →L[ℝ] E b}
   dsimp only at h₁ h₂ ⊢
   rw [h₁, h₂]
 
-/-- **The projection is a homeomorphism** when every fibre Grassmannian `G(E_b, k)` is a single
+/-- *The projection is a homeomorphism* when every fibre Grassmannian $`G(E_b, k)` is a single
 point: it is a continuous bijection, and closed because it is proper. -/
 def projHomeomorphOfForallEqSingleton {Q : ∀ b, E b →L[ℝ] E b}
     (hQ : ∀ b, Euclidean.grassmannian ℝ (E b) k = {Q b}) : grassmannBundle F E k ≃ₜ B :=
@@ -74,7 +78,8 @@ theorem coe_projHomeomorphOfForallEqSingleton {Q : ∀ b, E b →L[ℝ] E b}
     ⇑(projHomeomorphOfForallEqSingleton F E hQ) = proj := by
   simp [projHomeomorphOfForallEqSingleton]
 
-/-- The inverse of the projection sends `b` to the only point `(b, Q b)` over `b`. -/
+/-- The inverse of the projection sends {lean}`b` to the only point {lean}`(b, Q b)` over {lean}`b`.
+-/
 @[simp]
 theorem coe_projHomeomorphOfForallEqSingleton_symm_apply {Q : ∀ b, E b →L[ℝ] E b}
     (hQ : ∀ b, Euclidean.grassmannian ℝ (E b) k = {Q b}) (b : B) :
@@ -95,13 +100,14 @@ theorem grassmannian_finrank_fiber (b : B) :
   rw [← VectorBundle.finrank_eq ℝ F E b]
   exact Euclidean.grassmannian_finrank
 
-/-- **The bundle of `0`-planes is the base**: `G_0(E) ≃ₜ B`, with inverse `b ↦ (b, 0)`. -/
+/-- *The bundle of $`0`-planes is the base*: $`G_0(E) \simeq_{t} B`, with inverse
+$`b \mapsto (b, 0)`. -/
 def projHomeomorphZero : grassmannBundle F E 0 ≃ₜ B :=
   projHomeomorphOfForallEqSingleton F E (Q := fun _ ↦ 0) fun b ↦
     Euclidean.grassmannian_zero (E := E b)
 
-/-- **The bundle of full planes is the base**: `G_N(E) ≃ₜ B` for `N` the rank of `E`, with
-inverse `b ↦ (b, 1)`. -/
+/-- *The bundle of full planes is the base*: $`G_N(E) \simeq_{t} B` for $`N` the rank of {lean}`E`,
+with inverse $`b \mapsto (b, 1)`. -/
 def projHomeomorphFinrank : grassmannBundle F E (finrank ℝ F) ≃ₜ B :=
   projHomeomorphOfForallEqSingleton F E (Q := fun _ ↦ 1) (grassmannian_finrank_fiber F E)
 
@@ -113,13 +119,13 @@ theorem coe_projHomeomorphZero : ⇑(projHomeomorphZero F E) = proj :=
 theorem coe_projHomeomorphFinrank : ⇑(projHomeomorphFinrank F E) = proj :=
   coe_projHomeomorphOfForallEqSingleton F E _
 
-/-- The inverse of `G_0(E) ≃ₜ B` sends `b` to the zero projection of `E_b`. -/
+/-- The inverse of $`G_0(E) \simeq_{t} B` sends {lean}`b` to the zero projection of $`E_b`. -/
 @[simp]
 theorem coe_projHomeomorphZero_symm_apply (b : B) :
     ((projHomeomorphZero F E).symm b : TotalSpace (F →L[ℝ] F) fun b ↦ E b →L[ℝ] E b) = ⟨b, 0⟩ :=
   coe_projHomeomorphOfForallEqSingleton_symm_apply F E _ b
 
-/-- The inverse of `G_N(E) ≃ₜ B` sends `b` to the identity of `E_b`. -/
+/-- The inverse of $`G_N(E) \simeq_{t} B` sends {lean}`b` to the identity of $`E_b`. -/
 @[simp]
 theorem coe_projHomeomorphFinrank_symm_apply (b : B) :
     ((projHomeomorphFinrank F E).symm b : TotalSpace (F →L[ℝ] F) fun b ↦ E b →L[ℝ] E b) =

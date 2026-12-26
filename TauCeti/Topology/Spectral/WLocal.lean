@@ -16,6 +16,9 @@ import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.Spectral.ConnectedComponents
 import TauCeti.Topology.Spectral.PatchCriterion
 import TauCeti.Topology.Spectral.ProConstructible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split open covers and w-local spectral spaces
@@ -24,58 +27,66 @@ In perfectoid and diamond geometry, disconnected covers replace arbitrary spectr
 whose connected components behave like single valuation rings parametrized by a profinite base.
 Topologically, two conditions govern these covers:
 
-1. `TauCeti.OpenCoversSplit`: every open cover `𝒰` of `X` admits a locally constant choice of a
-   covering member `s x ∈ 𝒰` containing `x` (equivalently, the map `⨆_{U ∈ 𝒰} U → X` has a
-   continuous section). On a spectral space `X`, Fargues' criterion (`TauCeti.openCoversSplit_iff`)
-   characterizes this property purely in terms of connected components: every open cover splits if
-   and only if every connected component of `X` contains a unique closed point. The backward
-   implication pushes an open cover down to the profinite component quotient
-   `ConnectedComponents X` (`ConnectedComponents.t2Space_of_prespectralSpace`) and refines the
-   resulting cover there by pairwise disjoint clopens
-   (`TopologicalSpace.IsOpenCover.exists_finite_nonempty_disjoint_clopen_cover`).
-2. `TauCeti.IsWLocalSpace`: `X` is spectral, its open covers split, and the locus `closedPoints X`
-   of closed points is closed in `X`. Under these conditions the closed points form a canonical
-   profinite cross-section of the connected components: the restriction of `ConnectedComponents.mk`
-   to `closedPoints X` is a homeomorphism onto `ConnectedComponents X`
-   (`TauCeti.IsWLocalSpace.isHomeomorph_connectedComponentsMk`).
+1. {forward}`TauCeti.OpenCoversSplit`: every open cover $`\mathcal{U}` of $`X` admits a locally
+   constant choice of a covering member $`s x \in \mathcal{U}` containing $`x` (equivalently, the
+   map $`\bigsqcup_{U \in \mathcal{U}} U \to X` has a continuous section). On a spectral space $`X`,
+   Fargues' criterion ({forward}`TauCeti.openCoversSplit_iff`) characterizes this property purely in
+   terms of connected components: every open cover splits if and only if every connected component
+   of $`X` contains a unique closed point. The backward implication pushes an open cover down to the
+   profinite component quotient {name}`ConnectedComponents` of $`X`
+   ({name}`ConnectedComponents.t2Space_of_prespectralSpace`) and refines the resulting cover there
+   by pairwise disjoint clopens
+   ({name}`TopologicalSpace.IsOpenCover.exists_finite_nonempty_disjoint_clopen_cover`).
+2. {forward}`TauCeti.IsWLocalSpace`: $`X` is spectral, its open covers split, and the locus
+   $`\operatorname{closedPoints}(X)` of closed points is closed in $`X`. Under these conditions the
+   closed points form a canonical profinite cross-section of the connected components: the
+   restriction of {name}`ConnectedComponents.mk` to $`\operatorname{closedPoints}(X)` is a
+   homeomorphism onto {name}`ConnectedComponents` of $`X`
+   ({forward}`TauCeti.IsWLocalSpace.isHomeomorph_connectedComponentsMk`).
 
 ## Main definitions
 
-* `TauCeti.OpenCoversSplit`: every open cover of `X` admits a locally constant member choice.
-* `TauCeti.IsWLocalSpace`: `X` is spectral, `OpenCoversSplit X` holds, and `closedPoints X` is
-  closed.
-* `TauCeti.IsWLocalSpace.closedPointsHomeomorphConnectedComponents`: the canonical homeomorphism
-  from `closedPoints X` to `ConnectedComponents X` for a w-local space.
+* {forward}`TauCeti.OpenCoversSplit`: every open cover of $`X` admits a locally constant member
+  choice.
+* {forward}`TauCeti.IsWLocalSpace`: $`X` is spectral,
+  {forward (full := TauCeti.OpenCoversSplit)}`OpenCoversSplit` for $`X` holds, and
+  $`\operatorname{closedPoints}(X)` is closed.
+* {forward}`TauCeti.IsWLocalSpace.closedPointsHomeomorphConnectedComponents`: the canonical
+  homeomorphism from $`\operatorname{closedPoints}(X)` to {name}`ConnectedComponents` of $`X` for a
+  w-local space.
 
 ## Main results
 
-* `TauCeti.openCoversSplit_iff_isLocallyConstant`, `TauCeti.openCoversSplit_iff_iUnion`,
-  `TauCeti.OpenCoversSplit.exists_isLocallyConstant_index`: set-cover and indexed-cover
-  characterisations of `OpenCoversSplit` via `IsLocallyConstant`.
-* `Topology.IsClosedEmbedding.openCoversSplit`, `IsClosed.openCoversSplit`,
-  `Homeomorph.openCoversSplit`: splitting of open covers pulls back along closed embeddings (and in
-  particular passes to closed subspaces and transfers along homeomorphisms).
-* `TauCeti.OpenCoversSplit.of_zeroDimensionalSpace`: every compact zero-dimensional space (in
-  particular, every profinite space) has split open covers.
-* `TauCeti.OpenCoversSplit.eq_of_mem_connectedComponent`,
-  `TauCeti.OpenCoversSplit.existsUnique_isClosed_singleton`: in a space whose open covers split, a
-  connected component contains at most one closed point, and a unique closed point when the space is
-  compact T₀.
-* `TauCeti.openCoversSplit_iff`: Fargues' characterisation of `OpenCoversSplit X` on a spectral
-  space `X` by existence of a unique closed point in each connected component.
-* `TauCeti.IsWLocalSpace.of_zeroDimensionalSpace`: every compact T₀ zero-dimensional space (in
-  particular, every profinite space) is w-local.
-* `Topology.IsClosedEmbedding.isWLocalSpace`, `IsClosed.isWLocalSpace`, `Homeomorph.isWLocalSpace`:
-  w-locality pulls back along closed embeddings (in particular passing to closed subspaces and
-  transferring along homeomorphisms).
-* `TauCeti.IsWLocalSpace.isHomeomorph_connectedComponentsMk`: in a w-local space, `closedPoints X`
-  maps homeomorphically onto `ConnectedComponents X`.
+* {forward}`TauCeti.openCoversSplit_iff_isLocallyConstant`,
+  {forward}`TauCeti.openCoversSplit_iff_iUnion`,
+  {forward}`TauCeti.OpenCoversSplit.exists_isLocallyConstant_index`: set-cover and indexed-cover
+  characterisations of {forward (full := TauCeti.OpenCoversSplit)}`OpenCoversSplit` via
+  {name}`IsLocallyConstant`.
+* {forward}`Topology.IsClosedEmbedding.openCoversSplit`, {forward}`IsClosed.openCoversSplit`,
+  {forward}`Homeomorph.openCoversSplit`: splitting of open covers pulls back along closed embeddings
+  (and in particular passes to closed subspaces and transfers along homeomorphisms).
+* {forward}`TauCeti.OpenCoversSplit.of_zeroDimensionalSpace`: every compact zero-dimensional space
+  (in particular, every profinite space) has split open covers.
+* {forward}`TauCeti.OpenCoversSplit.eq_of_mem_connectedComponent`,
+  {forward}`TauCeti.OpenCoversSplit.existsUnique_isClosed_singleton`: in a space whose open covers
+  split, a connected component contains at most one closed point, and a unique closed point when the
+  space is compact T₀.
+* {forward}`TauCeti.openCoversSplit_iff`: Fargues' characterisation of
+  {forward (full := TauCeti.OpenCoversSplit)}`OpenCoversSplit` for $`X` on a spectral space $`X` by
+  existence of a unique closed point in each connected component.
+* {forward}`TauCeti.IsWLocalSpace.of_zeroDimensionalSpace`: every compact T₀ zero-dimensional space
+  (in particular, every profinite space) is w-local.
+* {forward}`Topology.IsClosedEmbedding.isWLocalSpace`, {forward}`IsClosed.isWLocalSpace`,
+  {forward}`Homeomorph.isWLocalSpace`: w-locality pulls back along closed embeddings (in particular
+  passing to closed subspaces and transferring along homeomorphisms).
+* {forward}`TauCeti.IsWLocalSpace.isHomeomorph_connectedComponentsMk`: in a w-local space,
+  $`\operatorname{closedPoints}(X)` maps homeomorphically onto {name}`ConnectedComponents` of $`X`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343, §7, Definition 7.1, Lemma 7.2, and
+* P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343, §7, Definition 7.1, Lemma 7.2, and
   Definition 7.4.
-* B. Bhatt and P. Scholze, *The pro-étale topology for schemes*, Astérisque 369 (2015), §2.1,
+* B. Bhatt and P. Scholze, _The pro-étale topology for schemes_, Astérisque 369 (2015), §2.1,
   Definition 2.1.1 and Lemma 2.1.4.
 -/
 
@@ -89,38 +100,38 @@ namespace TauCeti
 
 /-! ### Spaces whose open covers split -/
 
-/-- Every open cover of `X` splits: for every family `𝒰` of open subsets covering `X`, there is a
-locally constant choice `s : X → Set X` assigning to each `x : X` a member `s x ∈ 𝒰` with
-`x ∈ s x`. -/
+/-- Every open cover of {lean}`X` splits: for every family $`\mathcal{U}` of open subsets covering
+{lean}`X`, there is a locally constant choice $`s` of type {lean}`X → Set X` assigning to each
+$`x : X` a member $`s x \in \mathcal{U}` with $`x \in s x`. -/
 def OpenCoversSplit (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = Set.univ →
     ∃ s : X → Set X, (∀ x, s x ∈ 𝒰 ∧ x ∈ s x) ∧ ∀ U, IsOpen (s ⁻¹' {U})
 
-/-- Unfolding characterization of `OpenCoversSplit`. -/
+/-- Unfolding characterization of {name}`OpenCoversSplit`. -/
 theorem openCoversSplit_def (X : Type u) [TopologicalSpace X] :
     OpenCoversSplit X ↔
       ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = Set.univ →
         ∃ s : X → Set X, (∀ x, s x ∈ 𝒰 ∧ x ∈ s x) ∧ ∀ U, IsOpen (s ⁻¹' {U}) :=
   Iff.rfl
 
-/-- `OpenCoversSplit X` is equivalent to every open cover admitting a locally constant choice of
-covering member. -/
+/-- {lean}`OpenCoversSplit X` is equivalent to every open cover admitting a locally constant choice
+of covering member. -/
 theorem openCoversSplit_iff_isLocallyConstant (X : Type u) [TopologicalSpace X] :
     OpenCoversSplit X ↔
       ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = Set.univ →
         ∃ s : X → Set X, (∀ x, s x ∈ 𝒰 ∧ x ∈ s x) ∧ IsLocallyConstant s := by
   simp_rw [openCoversSplit_def, ← IsLocallyConstant.iff_isOpen_fiber]
 
-/-- Dot-notation elimination of `OpenCoversSplit` producing a locally constant member choice on a
-set-of-sets open cover. -/
+/-- Dot-notation elimination of {name}`OpenCoversSplit` producing a locally constant member choice
+on a set-of-sets open cover. -/
 theorem OpenCoversSplit.exists_isLocallyConstant {X : Type u} [TopologicalSpace X]
     (hX : OpenCoversSplit X) {𝒰 : Set (Set X)} (h𝒰o : ∀ U ∈ 𝒰, IsOpen U)
     (h𝒰c : ⋃₀ 𝒰 = Set.univ) :
     ∃ s : X → Set X, (∀ x, s x ∈ 𝒰 ∧ x ∈ s x) ∧ IsLocallyConstant s :=
   (openCoversSplit_iff_isLocallyConstant X).1 hX 𝒰 h𝒰o h𝒰c
 
-/-- Dot-notation elimination of `OpenCoversSplit` for an arbitrary indexed open cover
-`U : ι → Set X`, producing a locally constant index selection `g : X → ι`. -/
+/-- Dot-notation elimination of {name}`OpenCoversSplit` for an arbitrary indexed open cover
+{lean}`U : ι → Set X`, producing a locally constant index selection $`g : X \to \iota`. -/
 theorem OpenCoversSplit.exists_isLocallyConstant_index {X : Type u} [TopologicalSpace X]
     {ι : Type v} (hX : OpenCoversSplit X) {U : ι → Set X} (hUo : ∀ i, IsOpen (U i))
     (hUc : ⋃ i, U i = Set.univ) :
@@ -135,7 +146,7 @@ theorem OpenCoversSplit.exists_isLocallyConstant_index {X : Type u} [Topological
   choose φ hφ using fun W : Set.range U ↦ W.property
   exact ⟨φ ∘ s', fun x ↦ by simpa only [Function.comp_apply, hφ] using (hs x).2, hs'lc.comp φ⟩
 
-/-- Indexed-cover characterization of `OpenCoversSplit`. -/
+/-- Indexed-cover characterization of {name}`OpenCoversSplit`. -/
 theorem openCoversSplit_iff_iUnion (X : Type u) [TopologicalSpace X] :
     OpenCoversSplit X ↔
       ∀ (ι : Type u) (U : ι → Set X), (∀ i, IsOpen (U i)) → ⋃ i, U i = Set.univ →
@@ -147,9 +158,9 @@ theorem openCoversSplit_iff_iUnion (X : Type u) [TopologicalSpace X] :
     (by simpa only [sUnion_eq_iUnion] using h𝒰c)
   exact ⟨Subtype.val ∘ g, fun x ↦ ⟨(g x).property, hg x⟩, hglc.comp Subtype.val⟩
 
-/-- If `f : Y → X` is continuous, `X` has split open covers, and each member `W` of an open cover
-`𝒲` of `X` has preimage refining some member of `𝒰`, then `𝒰` admits a locally constant splitting on
-`Y`. -/
+/-- If $`f : Y \to X` is continuous, {lean}`X` has split open covers, and each member $`W` of an
+open cover {lean}`𝒲` of {lean}`X` has preimage refining some member of {lean}`𝒰`, then {lean}`𝒰`
+admits a locally constant splitting on {lean}`Y`. -/
 theorem OpenCoversSplit.exists_isLocallyConstant_of_continuous {X : Type u} {Y : Type v}
     [TopologicalSpace X] [TopologicalSpace Y] (hX : OpenCoversSplit X) {f : Y → X}
     (hf : Continuous f) {𝒲 : Set (Set X)} (h𝒲o : ∀ W ∈ 𝒲, IsOpen W)
@@ -212,7 +223,7 @@ theorem _root_.Homeomorph.openCoversSplit {X : Type u} {Y : Type v} [Topological
     [TopologicalSpace Y] (e : X ≃ₜ Y) (hX : OpenCoversSplit X) : OpenCoversSplit Y :=
   e.symm.isClosedEmbedding.openCoversSplit hX
 
-/-- Homeomorphic spaces have equivalent `OpenCoversSplit` predicates. -/
+/-- Homeomorphic spaces have equivalent {name}`OpenCoversSplit` predicates. -/
 theorem _root_.Homeomorph.openCoversSplit_iff {X : Type u} {Y : Type v} [TopologicalSpace X]
     [TopologicalSpace Y] (e : X ≃ₜ Y) :
     OpenCoversSplit X ↔ OpenCoversSplit Y :=
@@ -274,9 +285,9 @@ theorem OpenCoversSplit.existsUnique_isClosed_singleton {X : Type u} [Topologica
 
 /-! ### Fargues' characterisation on spectral spaces -/
 
-/-- **Fargues' characterisation** of spectral spaces whose open covers split: every open cover of a
-spectral space `X` splits if and only if every connected component of `X` contains a unique closed
-point. -/
+/-- *Fargues' characterisation* of spectral spaces whose open covers split: every open cover of a
+spectral space {lean}`X` splits if and only if every connected component of {lean}`X` contains a
+unique closed point. -/
 theorem openCoversSplit_iff (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
     OpenCoversSplit X ↔ ∀ x : X, ∃! y : X, y ∈ connectedComponent x ∧ IsClosed {y} := by
   refine ⟨fun hX ↦ hX.existsUnique_isClosed_singleton, fun h ↦ ?_⟩
@@ -304,12 +315,12 @@ theorem openCoversSplit_iff (X : Type u) [TopologicalSpace X] [SpectralSpace X] 
 
 /-! ### w-local spectral spaces -/
 
-/-- A *w-local* space is a spectral space all of whose open covers split and whose closed points
+/-- A _w-local_ space is a spectral space all of whose open covers split and whose closed points
 form a closed subset. -/
 def IsWLocalSpace (X : Type u) [TopologicalSpace X] : Prop :=
   SpectralSpace X ∧ OpenCoversSplit X ∧ IsClosed (closedPoints X)
 
-/-- Unfolding characterization of `IsWLocalSpace`. -/
+/-- Unfolding characterization of {name}`IsWLocalSpace`. -/
 theorem isWLocalSpace_def (X : Type u) [TopologicalSpace X] :
     IsWLocalSpace X ↔
       SpectralSpace X ∧ OpenCoversSplit X ∧ IsClosed (closedPoints X) :=
@@ -370,7 +381,7 @@ theorem _root_.Homeomorph.isWLocalSpace {X : Type u} {Y : Type v} [TopologicalSp
     [TopologicalSpace Y] (e : X ≃ₜ Y) (hX : IsWLocalSpace X) : IsWLocalSpace Y :=
   e.symm.isClosedEmbedding.isWLocalSpace hX
 
-/-- Homeomorphic spaces have equivalent `IsWLocalSpace` predicates. -/
+/-- Homeomorphic spaces have equivalent {name}`IsWLocalSpace` predicates. -/
 theorem _root_.Homeomorph.isWLocalSpace_iff {X : Type u} {Y : Type v} [TopologicalSpace X]
     [TopologicalSpace Y] (e : X ≃ₜ Y) :
     IsWLocalSpace X ↔ IsWLocalSpace Y :=
@@ -400,32 +411,34 @@ noncomputable def IsWLocalSpace.closedPointsHomeomorphConnectedComponents {X : T
     closedPoints X ≃ₜ ConnectedComponents X :=
   hX.isHomeomorph_connectedComponentsMk.homeomorph _
 
-/-- Applying `closedPointsHomeomorphConnectedComponents` sends a closed point to its connected
-component. -/
+/-- Applying
+{name (full := TauCeti.IsWLocalSpace.closedPointsHomeomorphConnectedComponents)}`closedPointsHomeomorphConnectedComponents`
+sends a closed point to its connected component. -/
 @[simp]
 theorem IsWLocalSpace.closedPointsHomeomorphConnectedComponents_apply {X : Type u}
     [TopologicalSpace X] (hX : IsWLocalSpace X) (x : closedPoints X) :
     hX.closedPointsHomeomorphConnectedComponents x = ConnectedComponents.mk (x : X) := by
   simp [closedPointsHomeomorphConnectedComponents]
 
-/-- `closedPointsHomeomorphConnectedComponents.symm` sends the component of a closed point back to
-that closed point. -/
+/-- {lean}`hX.closedPointsHomeomorphConnectedComponents.symm` sends the component of a closed point
+back to that closed point. -/
 @[simp]
 theorem IsWLocalSpace.closedPointsHomeomorphConnectedComponents_symm_mk {X : Type u}
     [TopologicalSpace X] (hX : IsWLocalSpace X) (x : closedPoints X) :
     hX.closedPointsHomeomorphConnectedComponents.symm (ConnectedComponents.mk (x : X)) = x := by
   rw [← hX.closedPointsHomeomorphConnectedComponents_apply, Homeomorph.symm_apply_apply]
 
-/-- The closed point selected for a component `c` projects back to `c` in
-`ConnectedComponents X`. -/
+/-- The closed point selected for a component {lean}`c` projects back to {lean}`c` in
+{lean}`ConnectedComponents X`. -/
 @[simp]
 theorem IsWLocalSpace.mk_closedPointsHomeomorphConnectedComponents_symm {X : Type u}
     [TopologicalSpace X] (hX : IsWLocalSpace X) (c : ConnectedComponents X) :
     ConnectedComponents.mk (hX.closedPointsHomeomorphConnectedComponents.symm c : X) = c := by
   rw [← hX.closedPointsHomeomorphConnectedComponents_apply, Homeomorph.apply_symm_apply]
 
-/-- For any `x : X`, `closedPointsHomeomorphConnectedComponents.symm (ConnectedComponents.mk x)`
-belongs to `connectedComponent x` (as the unique closed point of that component). -/
+/-- For any $`x : X`,
+{lean}`hX.closedPointsHomeomorphConnectedComponents.symm (ConnectedComponents.mk x)` belongs to
+{lean}`connectedComponent x` (as the unique closed point of that component). -/
 theorem IsWLocalSpace.closedPointsHomeomorphConnectedComponents_symm_mk_mem {X : Type u}
     [TopologicalSpace X] (hX : IsWLocalSpace X) (x : X) :
     (hX.closedPointsHomeomorphConnectedComponents.symm (ConnectedComponents.mk x) : X) ∈

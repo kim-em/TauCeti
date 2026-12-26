@@ -8,36 +8,43 @@ module
 public import TauCeti.Analysis.Normed.Operator.Splitting.ConstantRank
 public import TauCeti.Topology.VectorBundle.Subbundle
 public import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel and image bundles of bundle maps of constant rank
 
-Let `φ x : E₁ x →L[𝕜] E₂ x` be a continuous map between finite-rank vector bundles over a
-complete field, continuous as a section of Mathlib's Hom bundle. If its rank is the same number
-`r` at every point, then its kernels and its images have continuous local frames near every point
-(`TauCeti.hasLocalSubbundleFrames_ker` and `TauCeti.hasLocalSubbundleFrames_range`), with
-`finrank F₁ - r` and `r` members respectively. Over `ℝ` or `ℂ` the local frame criterion
-`TauCeti.HasLocalSubbundleFrames.vectorBundle` then makes the kernels and the images, with the
-subspace topologies of `E₁` and `E₂`, into vector bundles: subbundles of `E₁` and of `E₂`.
+Let $`\varphi(x)`, a continuous $`\Bbbk`-linear map from $`E_1(x)` to $`E_2(x)`, be a continuous map
+between finite-rank vector bundles over a complete field, continuous as a section of Mathlib's Hom
+bundle. If its rank is the same number $`r` at every point, then its kernels and its images have
+continuous local frames near every point ({forward}`TauCeti.hasLocalSubbundleFrames_ker` and
+{forward}`TauCeti.hasLocalSubbundleFrames_range`), with $`\operatorname{finrank}(F_1) - r` and $`r`
+members respectively. Over $`\mathbb{R}` or $`\mathbb{C}` the local frame criterion
+{name}`TauCeti.HasLocalSubbundleFrames.vectorBundle` then makes the kernels and the images, with the
+subspace topologies of $`E_1` and $`E_2`, into vector bundles: subbundles of $`E_1` and of $`E_2`.
 
-The frames are read off from the local matrices of `φ`, its expressions
-`ContinuousLinearMap.inCoordinates` in the trivializations of `E₁` and `E₂` at a point. These form
-a continuous family of operators (`TauCeti.continuousOn_inCoordinates`) of constant rank
-(`ContinuousLinearMap.finrank_range_inCoordinates`) between the model fibres, whose kernels and
-ranges move continuously by `ContinuousLinearMap.exists_continuousOn_ker_parametrization` and
-`ContinuousLinearMap.exists_continuousOn_range_parametrization`.
+The frames are read off from the local matrices of $`\varphi`, its expressions
+{name}`ContinuousLinearMap.inCoordinates` in the trivializations of $`E_1` and $`E_2` at a point.
+These form a continuous family of operators ({name}`TauCeti.continuousOn_inCoordinates`) of constant
+rank ({name}`ContinuousLinearMap.finrank_range_inCoordinates`) between the model fibres, whose
+kernels and ranges move continuously by
+{name}`ContinuousLinearMap.exists_continuousOn_ker_parametrization` and
+{name}`ContinuousLinearMap.exists_continuousOn_range_parametrization`.
 
-A fibrewise surjective map has constant rank `finrank F₂`, and a fibrewise injective map has
-constant rank `finrank F₁`. So the kernels of a fibrewise surjection and the images of a fibrewise
-injection have continuous local frames (`TauCeti.hasLocalSubbundleFrames_ker_of_surjective` and
-`TauCeti.hasLocalSubbundleFrames_range_of_injective`), and over `ℝ` or `ℂ` they form subbundles.
-In a short exact sequence of bundles these are the same family of subspaces, the image of the first
-map and the kernel of the second. A map whose rank is only locally constant has these frames on
-each clopen set where the rank takes a fixed value, by restricting the bundles to that set.
+A fibrewise surjective map has constant rank $`\operatorname{finrank}(F_2)`, and a fibrewise
+injective map has constant rank $`\operatorname{finrank}(F_1)`. So the kernels of a fibrewise
+surjection and the images of a fibrewise injection have continuous local frames
+({forward}`TauCeti.hasLocalSubbundleFrames_ker_of_surjective` and
+{forward}`TauCeti.hasLocalSubbundleFrames_range_of_injective`), and over $`\mathbb{R}` or
+$`\mathbb{C}` they form subbundles. In a short exact sequence of bundles these are the same family
+of subspaces, the image of the first map and the kernel of the second. A map whose rank is only
+locally constant has these frames on each clopen set where the rank takes a fixed value, by
+restricting the bundles to that set.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 10.34,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 10.34,
   for the smooth counterpart.
 -/
 
@@ -60,17 +67,18 @@ variable {𝕜 B F₁ F₂ : Type*} [NontriviallyNormedField 𝕜] [CompleteSpac
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁] [FiniteDimensional 𝕜 F₂]
   [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)] in
-/-- In the trivializations at `x₀`, the local matrices of a bundle map of constant rank `r` have
-rank `r` at every point of the common base set. -/
+/-- In the trivializations at {lean}`x₀`, the local matrices of a bundle map of constant rank
+{lean}`r` have rank {lean}`r` at every point of the common base set. -/
 private theorem finrank_range_inCoordinates_eq (hr : ∀ x, finrank 𝕜 (φ x).range = r) {x₀ x : B}
     (hx : x ∈ (trivializationAt F₁ E₁ x₀).baseSet ∩ (trivializationAt F₂ E₂ x₀).baseSet) :
     finrank 𝕜 (ContinuousLinearMap.inCoordinates F₁ E₁ F₂ E₂ x₀ x x₀ x (φ x)).range = r := by
   rw [ContinuousLinearMap.finrank_range_inCoordinates hx.1 hx.2, hr]
 
-/-- **Kernels of a bundle map of constant rank have local frames.** If a continuous bundle map
-`φ` between finite-rank vector bundles has rank `r` at every point, then its kernels have
-continuous local frames with `finrank F₁ - r` members near every point. Over `ℝ` or `ℂ` they
-therefore form a subbundle of `E₁` (`TauCeti.HasLocalSubbundleFrames.vectorBundle`). -/
+/-- *Kernels of a bundle map of constant rank have local frames.* If a continuous bundle map
+{lean}`φ` between finite-rank vector bundles has rank {lean}`r` at every point, then its kernels
+have continuous local frames with {lean}`finrank F₁ - r` members near every point. Over
+$`\mathbb{R}` or $`\mathbb{C}` they therefore form a subbundle of {lean}`E₁`
+({name}`TauCeti.HasLocalSubbundleFrames.vectorBundle`). -/
 theorem hasLocalSubbundleFrames_ker
     (hφ : Continuous fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) x (φ x))
     (hr : ∀ x, finrank 𝕜 (φ x).range = r) :
@@ -97,10 +105,11 @@ theorem hasLocalSubbundleFrames_ker
     (finBasisOfFinrankEq 𝕜 _ hdim) (fun x hx ↦ (hκU x hx).1) fun x hx v ↦ by
       rw [(hκU x hx).2, ContinuousLinearMap.mem_ker_inCoordinates_iff (hUW hx).1 (hUW hx).2]⟩
 
-/-- **Images of a bundle map of constant rank have local frames.** If a continuous bundle map
-`φ` between finite-rank vector bundles has rank `r` at every point, then its images have
-continuous local frames with `r` members near every point. Over `ℝ` or `ℂ` they therefore form a
-subbundle of `E₂` (`TauCeti.HasLocalSubbundleFrames.vectorBundle`). -/
+/-- *Images of a bundle map of constant rank have local frames.* If a continuous bundle map
+{lean}`φ` between finite-rank vector bundles has rank {lean}`r` at every point, then its images have
+continuous local frames with {lean}`r` members near every point. Over $`\mathbb{R}` or $`\mathbb{C}`
+they therefore form a subbundle of {lean}`E₂`
+({name}`TauCeti.HasLocalSubbundleFrames.vectorBundle`). -/
 theorem hasLocalSubbundleFrames_range
     (hφ : Continuous fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) x (φ x))
     (hr : ∀ x, finrank 𝕜 (φ x).range = r) :
@@ -124,8 +133,9 @@ theorem hasLocalSubbundleFrames_range
       rw [(hρU x hx).2, ContinuousLinearMap.mem_range_inCoordinates_iff (hUW hx).1 (hUW hx).2]⟩
 
 /-- The kernels of a continuous fibrewise surjective bundle map have continuous local frames with
-`finrank F₁ - finrank F₂` members near every point. Over `ℝ` or `ℂ` they therefore form a
-subbundle of `E₁` (`TauCeti.HasLocalSubbundleFrames.vectorBundle`). -/
+$`\operatorname{finrank}(F_1) - \operatorname{finrank}(F_2)` members near every point. Over
+$`\mathbb{R}` or $`\mathbb{C}` they therefore form a subbundle of {lean}`E₁`
+({name}`TauCeti.HasLocalSubbundleFrames.vectorBundle`). -/
 theorem hasLocalSubbundleFrames_ker_of_surjective
     (hφ : Continuous fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) x (φ x))
     (hsurj : ∀ x, Surjective (φ x)) :
@@ -136,8 +146,8 @@ theorem hasLocalSubbundleFrames_ker_of_surjective
         (FiberBundle.mem_baseSet_trivializationAt' x)).toLinearEquiv.finrank_eq]
 
 /-- The images of a continuous fibrewise injective bundle map have continuous local frames with
-`finrank F₁` members near every point. Over `ℝ` or `ℂ` they therefore form a subbundle of `E₂`
-(`TauCeti.HasLocalSubbundleFrames.vectorBundle`). -/
+{lean}`finrank F₁` members near every point. Over $`\mathbb{R}` or $`\mathbb{C}` they therefore form
+a subbundle of {lean}`E₂` ({name}`TauCeti.HasLocalSubbundleFrames.vectorBundle`). -/
 theorem hasLocalSubbundleFrames_range_of_injective
     (hφ : Continuous fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) x (φ x))
     (hinj : ∀ x, Injective (φ x)) :

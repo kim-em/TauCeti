@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.LongExactSequenc
 public import TauCeti.Topology.Sheaves.Cech.LocallyZero
 import TauCeti.CategoryTheory.Limits.Preserves.Shapes.Kernels
 
+set_option doc.verso true
+
 /-!
 # Sheafification invariance of Čech cohomology
 

@@ -11,48 +11,61 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of finite-rank point-indexed vector-bundle cores
 
-`FiniteRankBundleCore 𝕜 B` stores a natural-number rank and a Mathlib `VectorBundleCore`
-with model `Fin rank → 𝕜`, indexed by the base points, with the chart at `x` labelled by `x`.
-Its morphisms are `VectorBundleCore.CoordinateHom`: continuous chart operators satisfying
-transition compatibility, hence actual continuous fibrewise linear maps of the reconstructed
-bundles. Addition of chart operators makes this category preadditive. Every rank-zero core,
-in particular the trivial one, is a zero object. No nonemptiness or separation assumption on
-the base is required.
+$`\operatorname{FiniteRankBundleCore}(\Bbbk, B)` stores a natural-number rank and a Mathlib
+{name}`VectorBundleCore` with model $`\operatorname{Fin}(\mathrm{rank}) \to \Bbbk`, indexed by the
+base points, with the chart at $`x` labelled by $`x`. Its morphisms are
+{name}`VectorBundleCore.CoordinateHom`: continuous chart operators satisfying transition
+compatibility, hence actual continuous fibrewise linear maps of the reconstructed bundles. Addition
+of chart operators makes this category preadditive. Every rank-zero core, in particular the trivial
+one, is a zero object. No nonemptiness or separation assumption on the base is required.
 
-Objects here have constant rank. They provide the constituent categories on the clopen rank
-strata of a variable-rank bundle; no boundedness assertion about variable ranks is made.
-For real or complex scalars and `B : Type u`, both the objects and the morphisms live in
-`Type u`, independently of the universe of any original bundle's fibres.
-`ofBundle` obtains such an object from an actual bundle with the prescribed model by using
-`TauCeti.pointIndexedCore`; its reconstruction comparison is
-`TauCeti.pointIndexedCoreHomeomorph`.
+Objects here have constant rank. They provide the constituent categories on the clopen rank strata
+of a variable-rank bundle; no boundedness assertion about variable ranks is made. For real or
+complex scalars and $`B` in {forward_lean}`Type u`, both the objects and the morphisms live in
+{forward_lean}`Type u`, independently of the universe of any original bundle's fibres.
+{forward (full := TauCeti.FiniteRankBundleCore.ofBundle)}`ofBundle` obtains such an object from an
+actual bundle with the prescribed model by using {name}`TauCeti.pointIndexedCore`; its
+reconstruction comparison is {name}`TauCeti.pointIndexedCoreHomeomorph`.
 
-`fiberFunctor x` evaluates at a base point as a Mathlib module. The family of these functors
-jointly detects equality of morphisms. Over a complete scalar field, `isIso_iff_bijective`
-characterizes categorical isomorphisms exactly by fibrewise bijectivity: continuous inversion
-in finite-dimensional charts supplies the inverse bundle morphism. Consequently a continuous
-family of fibrewise linear equivalences between two cores yields an isomorphism
-(`isoOfContinuousEquiv`), and `ofBundleIso` together with
-`exists_continuousLinearEquiv_of_ofBundle_iso` (which needs no completeness assumption) relates
-isomorphisms between `ofBundle 𝕜 n E₀` and `ofBundle 𝕜 n E₁` to continuous families of fibrewise
-continuous linear equivalences.
+{forward}`TauCeti.FiniteRankBundleCore.fiberFunctor` at $`x` evaluates at a base point as a Mathlib
+module. The family of these functors jointly detects equality of morphisms. Over a complete scalar
+field, {forward (full := TauCeti.FiniteRankBundleCore.isIso_iff_bijective)}`isIso_iff_bijective`
+characterizes categorical isomorphisms exactly by fibrewise bijectivity: continuous inversion in
+finite-dimensional charts supplies the inverse bundle morphism. Consequently a continuous family of
+fibrewise linear equivalences between two cores yields an isomorphism
+({forward (full := TauCeti.FiniteRankBundleCore.isoOfContinuousEquiv)}`isoOfContinuousEquiv`), and
+{forward (full := TauCeti.FiniteRankBundleCore.ofBundleIso)}`ofBundleIso` together with
+{forward (full := TauCeti.FiniteRankBundleCore.exists_continuousLinearEquiv_of_ofBundle_iso)}`exists_continuousLinearEquiv_of_ofBundle_iso`
+(which needs no completeness assumption) relates isomorphisms between
+$`\operatorname{ofBundle}(\Bbbk, n, E_0)` and $`\operatorname{ofBundle}(\Bbbk, n, E_1)` to
+continuous families of fibrewise continuous linear equivalences.
 
 When the chart domains of one core lie in those of a second, a fixed coordinate operator
-intertwining their transition maps is a bundle map with that operator on every fibre (`constHom`);
-the same holds for maps in the reverse direction, from the second core to the first
-(`constHomOfSupset`). A fixed intertwining coordinate equivalence is an isomorphism (`constIso`).
+intertwining their transition maps is a bundle map with that operator on every fibre
+({forward (full := TauCeti.FiniteRankBundleCore.constHom)}`constHom`); the same holds for maps in
+the reverse direction, from the second core to the first
+({forward (full := TauCeti.FiniteRankBundleCore.constHomOfSupset)}`constHomOfSupset`). A fixed
+intertwining coordinate equivalence is an isomorphism
+({forward (full := TauCeti.FiniteRankBundleCore.constIso)}`constIso`).
 
-A map into the total space of `trivial 𝕜 B n` is continuous exactly when its base point and its
-coordinate vector in `Fin n → 𝕜` are (`continuous_trivial_iff`). Hence bundle maps into a trivial
-core are exactly the fibrewise linear maps to `Fin n → 𝕜` that are continuous on the source total
-space: `continuous_fiberMap_trivial` gives one direction, and over a complete scalar field
-`toTrivial` gives the other. For a map between trivial cores,
-`continuous_fiberMap_trivial_trivial` gives continuity in operator norm. The fibre map
-of a core automorphism has nonzero determinant.
+A map into the total space of $`\operatorname{trivial}(\Bbbk, B, n)` is continuous exactly when its
+base point and its coordinate vector in {forward_lean}`Fin n → 𝕜` are
+({forward (full := TauCeti.FiniteRankBundleCore.continuous_trivial_iff)}`continuous_trivial_iff`).
+Hence bundle maps into a trivial core are exactly the fibrewise linear maps to
+{forward_lean}`Fin n → 𝕜` that are continuous on the source total space:
+{forward (full := TauCeti.FiniteRankBundleCore.continuous_fiberMap_trivial)}`continuous_fiberMap_trivial`
+gives one direction, and over a complete scalar field
+{forward (full := TauCeti.FiniteRankBundleCore.toTrivial)}`toTrivial` gives the other. For a map
+between trivial cores,
+{forward (full := TauCeti.FiniteRankBundleCore.continuous_fiberMap_trivial_trivial)}`continuous_fiberMap_trivial_trivial`
+gives continuity in operator norm. The fibre map of a core automorphism has nonzero determinant.
 
 The construction uses Mathlib's vector-bundle cores and preadditive-category interfaces,
 and the coordinate descent and Hom-bundle inversion API in the imported modules.
@@ -94,7 +107,7 @@ theorem rankCongr_apply (𝕜 : Type*) [NontriviallyNormedField 𝕜] {m n : ℕ
   simp [rankCongr, ContinuousLinearEquiv.piCongrLeft, Equiv.piCongrLeft_apply_eq_cast]
 
 /-- To prove a property of point-indexed cores, one may assume the chosen index function
-is definitionally the identity. This avoids unpacking the fields of `VectorBundleCore`. -/
+is definitionally the identity. This avoids unpacking the fields of {name}`VectorBundleCore`. -/
 @[elab_as_elim] theorem induction_on {motive : FiniteRankBundleCore 𝕜 B → Prop}
     (A : FiniteRankBundleCore 𝕜 B)
     (h : ∀ (n : ℕ) (c : VectorBundleCore 𝕜 B (Fin n → 𝕜) B)
@@ -119,13 +132,15 @@ is definitionally the identity. This avoids unpacking the fields of `VectorBundl
   simpa only [A.indexAt_eq, ContinuousLinearMap.id_apply] using
     A.core.coordChange_self (A.core.indexAt x) x (A.core.mem_baseSet_at x) v
 
-/-- The preferred trivialization of `A.core` at `x` is the chart `A.core.localTriv x`. -/
+/-- The preferred trivialization of {lean}`A.core` at {lean}`x` is the chart
+{lean}`A.core.localTriv x`. -/
 theorem trivializationAt_core (A : FiniteRankBundleCore 𝕜 B) (x : B) :
     trivializationAt (Fin A.rank → 𝕜) A.core.Fiber x = A.core.localTriv x := by
   rw [A.core.trivializationAt, ← A.core.localTrivAt_def, A.indexAt_eq]
 
-/-- On the fibre over a point `x` of its domain, the preferred trivialization of `A.core` at `a`
-is the transition from the chart at `x` to the chart at `a`. -/
+/-- On the fibre over a point {lean}`x` of its domain, the preferred trivialization of
+{lean}`A.core` at {lean}`a` is the transition from the chart at {lean}`x` to the chart at {lean}`a`.
+-/
 theorem linearEquivAt_trivializationAt_core (A : FiniteRankBundleCore 𝕜 B) {a x : B}
     (h : x ∈ (trivializationAt (Fin A.rank → 𝕜) A.core.Fiber a).baseSet) :
     ((trivializationAt (Fin A.rank → 𝕜) A.core.Fiber a).linearEquivAt 𝕜 x h :
@@ -137,8 +152,8 @@ theorem linearEquivAt_trivializationAt_core (A : FiniteRankBundleCore 𝕜 B) {a
     (Trivialization.continuousLinearMapAt_apply_of_mem 𝕜 _ h u).symm.trans
       (DFunLike.congr_fun hc u)
 
-/-- Expressing a fibre map between point-indexed cores in charts `i` and `j` conjugates by the
-transitions through `x` without mentioning `indexAt`. -/
+/-- Expressing a fibre map between point-indexed cores in charts {lean}`i` and {lean}`j` conjugates
+by the transitions through {lean}`x` without mentioning {name}`indexAt`. -/
 theorem inChartCoordinates_core (A D : FiniteRankBundleCore 𝕜 B) (i j x : B)
     (ϕ : (Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜)) :
     A.core.inChartCoordinates D.core i j x ϕ =
@@ -148,7 +163,7 @@ theorem inChartCoordinates_core (A D : FiniteRankBundleCore 𝕜 B) (i j x : B)
   rw [inChartCoordinates_apply, A.indexAt_eq, D.indexAt_eq,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
 
-/-- Pointwise form of `inChartCoordinates_core`. -/
+/-- Pointwise form of {name}`inChartCoordinates_core`. -/
 theorem inChartCoordinates_core_apply (A D : FiniteRankBundleCore 𝕜 B) (i j x : B)
     (ϕ : (Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜)) (u : Fin A.rank → 𝕜) :
     A.core.inChartCoordinates D.core i j x ϕ u =
@@ -199,7 +214,8 @@ theorem _root_.CategoryTheory.Iso.det_fiberMap_hom_ne_zero (e : A ≅ A) (x : B)
     e.fiberMap_hom_inv_id_apply x
   exact fun hz ↦ (LinearMap.det_eq_zero_iff_ker_ne_bot.mp hz) (LinearMap.ker_eq_bot.mpr h.injective)
 
-/-- Evaluating the fibre map of `eqToHom h` casts the coordinate index along the rank equality. -/
+/-- Evaluating the fibre map of {lean}`eqToHom h` casts the coordinate index along the rank
+equality. -/
 @[simp] theorem fiberMap_eqToHom_apply (h : A = D) (x : B)
     (v : Fin A.rank → 𝕜) (i : Fin D.rank) :
     (eqToHom h).fiberMap x v i = v (Fin.cast (congrArg rank h).symm i) := by
@@ -241,7 +257,7 @@ instance : Preadditive (FiniteRankBundleCore 𝕜 B) where
        map_add' := fun g h ↦ fiberMap_add g h x } : (A ⟶ D) →+ _)
     f s
 
-/-- Evaluate a coordinate bundle and its morphisms on the fibre at `x`. -/
+/-- Evaluate a coordinate bundle and its morphisms on the fibre at {lean}`x`. -/
 @[expose, simps obj]
 def fiberFunctor (x : B) : FiniteRankBundleCore 𝕜 B ⥤ ModuleCat 𝕜 where
   obj A := ModuleCat.of 𝕜 (Fin A.rank → 𝕜)
@@ -274,7 +290,8 @@ theorem rank_eq_of_iso [Nonempty B] (e : A ≅ D) : A.rank = D.rank :=
     ((fiberFunctor (𝕜 := 𝕜) x).mapIso e).toLinearEquiv.finrank_eq.trans (Module.finrank_fin_fun 𝕜)
 
 variable (𝕜 B) in
-/-- The trivial point-indexed core of rank `n`. This construction also works on the empty base. -/
+/-- The trivial point-indexed core of rank {lean}`n`. This construction also works on the empty
+base. -/
 -- Expose the rank projection so the dependent fibre model reduces to `Fin n → 𝕜`.
 @[expose]
 def trivial (n : ℕ) : FiniteRankBundleCore 𝕜 B where
@@ -318,9 +335,9 @@ theorem continuous_trivial_snd :
     Continuous fun p : (trivial 𝕜 B n).core.TotalSpace ↦ (p.snd : Fin n → 𝕜) :=
   (continuous_trivial_iff.1 continuous_id).2
 
-/-- A bundle map `f` out of a trivial core applied to a fixed coordinate vector `v` is a continuous
-section `x ↦ f x v` of the target. In particular a bundle map out of the trivial line core
-`trivial 𝕜 B 1` is a continuous section, its value on the constant vector `1`. -/
+/-- A bundle map {lean}`f` out of a trivial core applied to a fixed coordinate vector {lean}`v` is a
+continuous section $`x \mapsto f x v` of the target. In particular a bundle map out of the trivial
+line core {lean}`trivial 𝕜 B 1` is a continuous section, its value on the constant vector $`1`. -/
 theorem continuous_mk_fiberMap_of_trivial (f : trivial 𝕜 B n ⟶ A) (v : Fin n → 𝕜) :
     Continuous fun x ↦ TotalSpace.mk' (Fin A.rank → 𝕜) (E := A.core.Fiber) x (f.fiberMap x v) :=
   (f.continuous_totalSpaceMap.comp (continuous_trivial_iff.2 ⟨continuous_id, continuous_const⟩)
@@ -367,8 +384,8 @@ theorem continuous_smul_trivial (f : B → 𝕜) (hf : Continuous f) :
 
 variable [CompleteSpace 𝕜]
 
-/-- A family of linear maps from the fibres of a core to `Fin n → 𝕜` which is continuous on the
-total space is a bundle map into the trivial core of rank `n`. -/
+/-- A family of linear maps from the fibres of a core to {lean}`Fin n → 𝕜` which is continuous on
+the total space is a bundle map into the trivial core of rank {lean}`n`. -/
 def toTrivial (f : B → (Fin A.rank → 𝕜) →L[𝕜] (Fin n → 𝕜))
     (hf : Continuous fun p : A.core.TotalSpace ↦ f p.proj p.snd) : A ⟶ trivial 𝕜 B n :=
   CoordinateHom.ofContinuous f <|
@@ -417,7 +434,7 @@ instance : HasZeroObject (FiniteRankBundleCore 𝕜 B) :=
   ⟨⟨trivial 𝕜 B 0, isZero_trivial_zero⟩⟩
 
 variable (𝕜) in
-/-- Present an actual vector bundle of rank `n` by its point-indexed core.
+/-- Present an actual vector bundle of rank {lean}`n` by its point-indexed core.
 The original fibre universe does not occur in the type of the result. -/
 -- Expose the rank projection so the dependent fibre model reduces to `Fin n → 𝕜`.
 @[expose, implicit_reducible]
@@ -442,9 +459,10 @@ noncomputable def ofBundle (n : ℕ) (E : B → Type*)
     [FiberBundle (Fin n → 𝕜) E] [VectorBundle 𝕜 (Fin n → 𝕜) E] :
     (ofBundle 𝕜 n E).core = pointIndexedCore 𝕜 (Fin n → 𝕜) E := (rfl)
 
-/-- The bundle map whose coordinate matrix is the same operator `T` at every point, from a core
-whose chart domains lie in those of the target, when `T` intertwines the transition maps. In the
-charts `i` and `j` it is represented by the target transition from `i` to `j` after `T`. -/
+/-- The bundle map whose coordinate matrix is the same operator {lean}`T` at every point, from a
+core whose chart domains lie in those of the target, when {lean}`T` intertwines the transition maps.
+In the charts $`i` and $`j` it is represented by the target transition from $`i` to $`j` after
+{lean}`T`. -/
 def constHom (hbase : ∀ i, A.core.baseSet i ⊆ D.core.baseSet i)
     (T : (Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜))
     (hT : ∀ i j x, x ∈ A.core.baseSet i → x ∈ A.core.baseSet j →
@@ -467,7 +485,8 @@ def constHom (hbase : ∀ i, A.core.baseSet i ⊆ D.core.baseSet i)
       _ = D.core.coordChange i' j' x (T (A.core.coordChange i i' x v)) := by
         rw [← ContinuousLinearMap.comp_apply T, hT i i' x hi hi', ContinuousLinearMap.comp_apply]
 
-/-- In charts `i` and `j`, a constant intertwining map is the target transition after `T`. -/
+/-- In charts {lean}`i` and {lean}`j`, a constant intertwining map is the target transition after
+{lean}`T`. -/
 @[simp] theorem operator_constHom (hbase : ∀ i, A.core.baseSet i ⊆ D.core.baseSet i)
     (T : (Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜))
     (hT : ∀ i j x, x ∈ A.core.baseSet i → x ∈ A.core.baseSet j →
@@ -479,7 +498,7 @@ def constHom (hbase : ∀ i, A.core.baseSet i ⊆ D.core.baseSet i)
           fun _ (hx : _ ∈ A.core.baseSet i ∩ D.core.baseSet j) ↦
             ⟨hbase i hx.1, hx.2⟩)).clm_comp_const T⟩ := (rfl)
 
-/-- A bundle map with constant coordinate matrix `T` is `T` on every fibre. -/
+/-- A bundle map with constant coordinate matrix {lean}`T` is {lean}`T` on every fibre. -/
 @[simp] theorem fiberMap_constHom (hbase : ∀ i, A.core.baseSet i ⊆ D.core.baseSet i)
     (T : (Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜))
     (hT : ∀ i j x, x ∈ A.core.baseSet i → x ∈ A.core.baseSet j →
@@ -506,10 +525,10 @@ theorem coordChange_intertwines_symm (e : (Fin A.rank → 𝕜) ≃L[𝕜] (Fin 
     ContinuousLinearEquiv.apply_symm_apply] at h ⊢
   exact h.symm
 
-/-- The bundle map whose coordinate matrix is the same operator `T` at every point, to a core whose
-chart domains lie in those of the source, when `T` intertwines the transition maps on the chart
-overlaps of the target. In the charts `i` and `j` it is represented by `T` after the source
-transition from `i` to `j`. -/
+/-- The bundle map whose coordinate matrix is the same operator {lean}`T` at every point, to a core
+whose chart domains lie in those of the source, when {lean}`T` intertwines the transition maps on
+the chart overlaps of the target. In the charts $`i` and $`j` it is represented by {lean}`T` after
+the source transition from $`i` to $`j`. -/
 def constHomOfSupset (hbase : ∀ i, D.core.baseSet i ⊆ A.core.baseSet i)
     (T : (Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜))
     (hT : ∀ i j x, x ∈ D.core.baseSet i → x ∈ D.core.baseSet j →
@@ -533,8 +552,8 @@ def constHomOfSupset (hbase : ∀ i, D.core.baseSet i ⊆ A.core.baseSet i)
       _ = T (A.core.coordChange i' j' x (A.core.coordChange i i' x v)) := by
           rw [A.core.coordChange_comp i i' j' x ⟨⟨hi, hi'⟩, hAj'⟩]
 
-/-- A bundle map with constant coordinate matrix `T` into a core with smaller chart domains is `T`
-on every fibre. -/
+/-- A bundle map with constant coordinate matrix {lean}`T` into a core with smaller chart domains is
+{lean}`T` on every fibre. -/
 @[simp] theorem fiberMap_constHomOfSupset (hbase : ∀ i, D.core.baseSet i ⊆ A.core.baseSet i)
     (T : (Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜))
     (hT : ∀ i j x, x ∈ D.core.baseSet i → x ∈ D.core.baseSet j →
@@ -545,9 +564,9 @@ on every fibre. -/
   simp only [constHomOfSupset, ContinuousMap.coe_mk, ContinuousLinearMap.comp_apply,
     A.indexAt_eq, D.indexAt_eq, coordChange_self, ContinuousLinearMap.id_apply]
 
-/-- A core whose chart domains lie in those of a second core, with transition maps intertwined by
-a fixed coordinate equivalence `e` on its own chart overlaps, is isomorphic to the second core by
-`e` on every fibre. -/
+/-- A core whose chart domains lie in those of a second core, with transition maps intertwined by a
+fixed coordinate equivalence {lean}`e` on its own chart overlaps, is isomorphic to the second core
+by {lean}`e` on every fibre. -/
 def constIso (hbase : ∀ i, A.core.baseSet i ⊆ D.core.baseSet i)
     (e : (Fin A.rank → 𝕜) ≃L[𝕜] (Fin D.rank → 𝕜))
     (he : ∀ i j x, x ∈ A.core.baseSet i → x ∈ A.core.baseSet j →
@@ -587,8 +606,8 @@ variable (A : FiniteRankBundleCore 𝕜 B) {r : ℕ}
     A.core.coordChange i j x = ContinuousLinearMap.id 𝕜 (Fin A.rank → 𝕜))
 
 /-- A core whose transition maps on chart overlaps are all the identity, equipped with a continuous
-linear equivalence of its model fibre with `Fin r → 𝕜`, is canonically isomorphic to `trivial 𝕜 B r`
-even when its chart domains are proper subsets of `B`. -/
+linear equivalence of its model fibre with {lean}`Fin r → 𝕜`, is canonically isomorphic to
+{lean}`trivial 𝕜 B r` even when its chart domains are proper subsets of {lean}`B`. -/
 def isoTrivialOfCoordChangeEqId : A ≅ trivial 𝕜 B r where
   hom :=
     { operator := fun _ _ ↦ ⟨fun _ ↦ e.toContinuousLinearMap, continuous_const⟩
@@ -696,7 +715,7 @@ variable {n : ℕ} {E₀ E₁ : B → Type*} [∀ x, AddCommMonoid (E₀ x)] [�
   [VectorBundle 𝕜 (Fin n → 𝕜) E₁] (Φ : ∀ x, E₀ x ≃L[𝕜] E₁ x)
   (hΦ : Continuous fun p : TotalSpace (Fin n → 𝕜) E₀ ↦
     TotalSpace.mk' (Fin n → 𝕜) (E := E₁) p.proj (Φ p.proj p.snd))
-/-- Continuous fibrewise continuous linear equivalences induce an iso of `ofBundle` cores. -/
+/-- Continuous fibrewise continuous linear equivalences induce an iso of {name}`ofBundle` cores. -/
 noncomputable def ofBundleIso : ofBundle 𝕜 n E₀ ≅ ofBundle 𝕜 n E₁ :=
   let h₀ := pointIndexedCoreHomeomorph 𝕜 (Fin n → 𝕜) E₀
   let h₁ := pointIndexedCoreHomeomorph 𝕜 (Fin n → 𝕜) E₁
@@ -721,7 +740,7 @@ noncomputable def ofBundleIso : ofBundle 𝕜 n E₀ ≅ ofBundle 𝕜 n E₁ :=
 end OfBundle
 end Isomorphisms
 
-/-- An iso between `ofBundle` cores yields a continuous family of fibrewise equivalences. -/
+/-- An iso between {name}`ofBundle` cores yields a continuous family of fibrewise equivalences. -/
 theorem exists_continuousLinearEquiv_of_ofBundle_iso {n : ℕ} {E₀ E₁ : B → Type*}
     [∀ x, AddCommMonoid (E₀ x)] [∀ x, Module 𝕜 (E₀ x)] [∀ x, TopologicalSpace (E₀ x)]
     [TopologicalSpace (TotalSpace (Fin n → 𝕜) E₀)] [FiberBundle (Fin n → 𝕜) E₀]

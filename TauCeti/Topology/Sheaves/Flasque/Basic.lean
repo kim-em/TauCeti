@@ -14,6 +14,9 @@ public import Mathlib.Topology.Sheaves.Flasque
 public import Mathlib.Topology.Sheaves.Skyscraper
 public import TauCeti.Topology.Sheaves.Cohomology.Instances
 import TauCeti.CategoryTheory.Sites.SheafCohomology.LongExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flasque sheaves are acyclic
@@ -23,42 +26,47 @@ surjective. This file proves that a flasque sheaf has no higher cohomology.
 
 ## Main declarations
 
-* `TauCeti.Topology.isFlasque_of_injective`: an injective object in the category of abelian
+* {forward}`TauCeti.Topology.isFlasque_of_injective`: an injective object in the category of abelian
   sheaves is flasque;
-* `TauCeti.Topology.subsingleton_H'_succ_of_isFlasque`: a flasque sheaf has vanishing
+* {forward}`TauCeti.Topology.subsingleton_H'_succ_of_isFlasque`: a flasque sheaf has vanishing
   cohomology in every positive degree over every open subset;
-* `TauCeti.Topology.subsingleton_H_succ_of_isFlasque`: the same statement for the cohomology
-  of the whole space;
-* `TauCeti.Topology.isFlasque_skyscraperSheaf`: skyscraper sheaves are flasque, and hence acyclic;
-* `TopCat.Presheaf.isFlasque_comp` and `TopCat.Presheaf.isFlasque_comp_iff`: flasqueness is
-  preserved by composing with a functor that preserves epimorphisms, and reflected when the
-  functor also reflects them, such as forgetting a module structure;
-* `TopCat.Sheaf.IsFlasque.epi_cokernel_π_app` and `TopCat.Sheaf.IsFlasque.exact_cokernel_π_app`:
-  if `0 ⟶ A ⟶ B ⟶ C` is exact with `A` and `B` flasque, then taking sections over an open `U`
-  gives an exact sequence `B(U) ⟶ C(U) ⟶ (coker (B ⟶ C))(U) ⟶ 0`.
+* {forward}`TauCeti.Topology.subsingleton_H_succ_of_isFlasque`: the same statement for the
+  cohomology of the whole space;
+* {forward}`TauCeti.Topology.isFlasque_skyscraperSheaf`: skyscraper sheaves are flasque, and hence
+  acyclic;
+* {forward}`TopCat.Presheaf.isFlasque_comp` and {forward}`TopCat.Presheaf.isFlasque_comp_iff`:
+  flasqueness is preserved by composing with a functor that preserves epimorphisms, and reflected
+  when the functor also reflects them, such as forgetting a module structure;
+* {forward}`TopCat.Sheaf.IsFlasque.epi_cokernel_π_app` and
+  {forward}`TopCat.Sheaf.IsFlasque.exact_cokernel_π_app`: if
+  $`0 \longrightarrow A \longrightarrow B \longrightarrow C` is exact with $`A` and $`B` flasque,
+  then taking sections over an open $`U` gives an exact sequence
+  $`B(U) \longrightarrow C(U) \longrightarrow (\operatorname{coker}(B \longrightarrow C))(U) \longrightarrow 0`.
 
-The proof is the classical dimension shift. Embedding a flasque sheaf `F` in an injective sheaf
-`I` gives a short exact sequence `0 ⟶ F ⟶ I ⟶ Q ⟶ 0`, and the covariant long exact sequence of
-`Ext` presents `Hⁿ⁺¹(U, F)` as a quotient of `Hⁿ(U, Q)`. In degree zero, the sections of `Q` over
-`U` lift to sections of `I` because `F` is flasque, so the quotient vanishes; in higher degrees
-`Q` is again flasque, because `I` is, and induction applies. That `I` is flasque is the point at
-which `TauCeti/CategoryTheory/Sites/SheafCohomology/FreeYoneda.lean` enters: an inclusion of open
-subsets induces a monomorphism of the free abelian sheaves they generate, and `Hom(-, I)` turns it
-into the restriction map of `I`.
+The proof is the classical dimension shift. Embedding a flasque sheaf $`F` in an injective sheaf
+$`I` gives a short exact sequence
+$`0 \longrightarrow F \longrightarrow I \longrightarrow Q \longrightarrow 0`, and the covariant long
+exact sequence of $`\operatorname{Ext}` presents $`H^{n+1}(U, F)` as a quotient of $`H^n(U, Q)`. In
+degree zero, the sections of $`Q` over $`U` lift to sections of $`I` because $`F` is flasque, so the
+quotient vanishes; in higher degrees $`Q` is again flasque, because $`I` is, and induction applies.
+That $`I` is flasque is the point at which
+{module}`TauCeti.CategoryTheory.Sites.SheafCohomology.FreeYoneda` enters: an inclusion of open
+subsets induces a monomorphism of the free abelian sheaves they generate, and
+$`\operatorname{Hom}(-, I)` turns it into the restriction map of $`I`.
 
 The acyclic skyscraper sheaves are the coefficients in which a Riemann-Roch induction over the
 points of a divisor reads the additivity of the Euler characteristic of
-`TauCeti/AlgebraicGeometry/Cohomology/EulerCharacteristic.lean`.
+{module -checked}`TauCeti.AlgebraicGeometry.Cohomology.EulerCharacteristic`.
 
 No formalization is vendored: flasqueness, the surjectivity of sections out of a flasque
 subsheaf, the stability of flasqueness under quotients and the flasqueness of skyscraper sheaves
-are Mathlib's `Mathlib/Topology/Sheaves/Flasque.lean`, and the long exact sequence is Mathlib's
-`CategoryTheory.Abelian.Ext.covariant_sequence_exact₁`.
+are Mathlib's {module}`Mathlib.Topology.Sheaves.Flasque`, and the long exact sequence is Mathlib's
+{name}`CategoryTheory.Abelian.Ext.covariant_sequence_exact₁`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III.2.4–2.5.
-* The Stacks Project, tag 09SY, Lemma 20.12.3, *Flasque sheaves*.
+* R. Hartshorne, _Algebraic Geometry_, III.2.4–2.5.
+* The Stacks Project, tag 09SY, Lemma 20.12.3, _Flasque sheaves_.
 -/
 
 public section
@@ -190,16 +198,17 @@ namespace TopCat.Sheaf.IsFlasque
 variable {X : TopCat.{u}}
   {E : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})}
 
-/-- If `0 ⟶ A ⟶ B ⟶ C` is an exact sequence of sheaves of abelian groups with `A` and `B` flasque,
-then every section of the cokernel of `B ⟶ C` lifts to a section of `C`. -/
+/-- If $`0 \longrightarrow A \longrightarrow B \longrightarrow C` is an exact sequence of sheaves of
+abelian groups with $`A` and $`B` flasque, then every section of the cokernel of
+$`B \longrightarrow C` lifts to a section of $`C`. -/
 theorem epi_cokernel_π_app (hE : E.Exact) [Mono E.f] [Presheaf.IsFlasque E.X₁.obj]
     [Presheaf.IsFlasque E.X₂.obj] (U : Opens X) : Epi ((cokernel.π E.g).hom.app (op U)) :=
   have := of_shortExact_of_isFlasque₁₂ hE.shortExact_factorThruImage
   epi_of_shortExact (ShortComplex.shortExact_image_ι_cokernel_π E.g)
 
-/-- If `0 ⟶ A ⟶ B ⟶ C` is an exact sequence of sheaves of abelian groups with `A` flasque, then a
-section of `C` maps to zero in the cokernel of `B ⟶ C` exactly when it comes from a section of
-`B`. -/
+/-- If $`0 \longrightarrow A \longrightarrow B \longrightarrow C` is an exact sequence of sheaves of
+abelian groups with $`A` flasque, then a section of $`C` maps to zero in the cokernel of
+$`B \longrightarrow C` exactly when it comes from a section of $`B`. -/
 theorem exact_cokernel_π_app (hE : E.Exact) [Mono E.f] [Presheaf.IsFlasque E.X₁.obj]
     (U : Opens X) :
     (ShortComplex.mk (E.g.hom.app (op U)) ((cokernel.π E.g).hom.app (op U)) (by

@@ -8,39 +8,44 @@ module
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import TauCeti.Topology.Sets.Compacts
 public import TauCeti.Topology.Sheaves.KSheaf.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of K-sheaves along injective maps
 
-A K-presheaf on a space `Y` (`TopCat.KPresheaf`) is a contravariant functor on the compact
-subsets of `Y`. A continuous map `f : X ⟶ Y` takes compact subsets of `X` to compact subsets of
-`Y` (`TopologicalSpace.Compacts.map`), so a K-presheaf `P` on `Y` pulls back to the K-presheaf
-`f^* P` on `X` with
+A K-presheaf on a space $`Y` ({name}`TopCat.KPresheaf`) is a contravariant functor on the compact
+subsets of $`Y`. A continuous map $`f : X \longrightarrow Y` takes compact subsets of $`X` to
+compact subsets of $`Y` ({name}`TopologicalSpace.Compacts.map`), so a K-presheaf $`P` on $`Y` pulls
+back to the K-presheaf $`f^* P` on $`X` with
 
-`(f^* P)(K) = P(f(K))`
+$`(f^* P)(K) = P(f(K))`
 
-(`TopCat.KPresheaf.pullback`). When `f` is injective, `X` is Hausdorff and locally compact and
-`Y` is Hausdorff, this pullback preserves K-sheaves (`TopCat.KPresheaf.IsKSheaf.pullback`), and,
-when `Y` is moreover weakly locally compact, homotopy K-sheaves of cochain complexes
-(`TopCat.KPresheaf.IsHomotopyKSheaf.pullback`), which is Pardon's Definition A.3.6.
+({forward}`TopCat.KPresheaf.pullback`). When $`f` is injective, $`X` is Hausdorff and locally
+compact and $`Y` is Hausdorff, this pullback preserves K-sheaves
+({forward}`TopCat.KPresheaf.IsKSheaf.pullback`), and, when $`Y` is moreover weakly locally compact,
+homotopy K-sheaves of cochain complexes ({forward}`TopCat.KPresheaf.IsHomotopyKSheaf.pullback`),
+which is Pardon's Definition A.3.6.
 
-Taking images preserves `⊥` and `⊔`, and, for an injective map, `⊓`; so the first two axioms for
-`f^* P` are those of `P` at the images. Injectivity is needed: for the map from a two-point
-discrete space `{a, b}` to a point, the pullback of the K-sheaf `ℤ` on the point takes the value
-`ℤ` on `{a}`, `{b}` and `{a, b}` and `0` on `∅`, and the diagonal `ℤ ⟶ ℤ ⊕ ℤ` is not onto the
-kernel of the map to the value `0` on `{a} ∩ {b} = ∅`.
+Taking images preserves $`\bot` and $`\sqcup`, and, for an injective map, $`\sqcap`; so the first
+two axioms for $`f^* P` are those of $`P` at the images. Injectivity is needed: for the map from a
+two-point discrete space $`\{a, b\}` to a point, the pullback of the K-sheaf $`\mathbb{Z}` on the
+point takes the value $`\mathbb{Z}` on $`\{a\}`, $`\{b\}` and $`\{a, b\}` and $`0` on $`\emptyset`,
+and the diagonal $`\mathbb{Z} \longrightarrow \mathbb{Z} \oplus \mathbb{Z}` is not onto the kernel
+of the map to the value $`0` on $`\{a\} \cap \{b\} = \emptyset`.
 
-The third axiom, that `(f^* P)(K)` is the colimit of `(f^* P)(K')` over the compact
-neighbourhoods `K'` of `K`, holds for every continuous `f` out of a Hausdorff, locally compact
-space as soon as `P` satisfies it
-(`TopCat.KPresheaf.nonempty_isColimit_coconeOfCompacts_pullback`). The images `f(K')` are not
-neighbourhoods of `f(K)`, so this is not a cofinality statement; instead, every
-compact neighbourhood `L` of `f(K)` is a neighbourhood of `f(K')` for some compact neighbourhood
-`K'` of `K` (`TopologicalSpace.Compacts.exists_mem_compactNhds_mem_compactNhds_map`), and the
-colimit property of `P` at `f(K)` and at the `f(K')` combine. For homotopy K-sheaves the colimit
-axiom is checked on cohomology, which commutes with filtered colimits.
+The third axiom, that $`(f^* P)(K)` is the colimit of $`(f^* P)(K')` over the compact neighbourhoods
+$`K'` of $`K`, holds for every continuous $`f` out of a Hausdorff, locally compact space as soon as
+$`P` satisfies it ({forward}`TopCat.KPresheaf.nonempty_isColimit_coconeOfCompacts_pullback`). The
+images $`f(K')` are not neighbourhoods of $`f(K)`, so this is not a cofinality statement; instead,
+every compact neighbourhood $`L` of $`f(K)` is a neighbourhood of $`f(K')` for some compact
+neighbourhood $`K'` of $`K`
+({name}`TopologicalSpace.Compacts.exists_mem_compactNhds_mem_compactNhds_map`), and the colimit
+property of $`P` at $`f(K)` and at the $`f(K')` combine. For homotopy K-sheaves the colimit axiom is
+checked on cohomology, which commutes with filtered colimits.
 
-Pullback of K-sheaves along an injective map is the functor `TopCat.KSheaf.pullback`.
+Pullback of K-sheaves along an injective map is the functor {forward}`TopCat.KSheaf.pullback`.
 
 ## References
 
@@ -60,10 +65,10 @@ variable {A : Type u} [Category.{v} A] {X Y : TopCat.{w}}
 
 namespace KPresheaf
 
-/-- The pullback of K-presheaves along a continuous map `f : X ⟶ Y`: the value of the pullback
-of `P` on a compact `K ⊆ X` is the value of `P` on the compact image `f(K)`. For injective `f`
-it preserves K-sheaves (`TopCat.KPresheaf.IsKSheaf.pullback`) and homotopy K-sheaves
-(`TopCat.KPresheaf.IsHomotopyKSheaf.pullback`). -/
+/-- The pullback of K-presheaves along a continuous map $`f : X \longrightarrow Y`: the value of the
+pullback of $`P` on a compact $`K \subseteq X` is the value of $`P` on the compact image $`f(K)`.
+For injective {lean}`f` it preserves K-sheaves ({forward}`TopCat.KPresheaf.IsKSheaf.pullback`) and
+homotopy K-sheaves ({forward}`TopCat.KPresheaf.IsHomotopyKSheaf.pullback`). -/
 @[expose] def pullback (f : X ⟶ Y) : KPresheaf A Y ⥤ KPresheaf A X :=
   (Functor.whiskeringLeft _ _ A).obj (Compacts.map_mono f f.hom.continuous).functor.op
 
@@ -95,9 +100,9 @@ lemma pullback_map_smul {R : Type*} [Semiring R] [Preadditive A] [Linear R A]
 variable [T2Space X]
 
 omit [T2Space X] in
-/-- For a cocone `s` over the values of `f^* P` on the compact neighbourhoods of `K`, its legs at
-two compact neighbourhoods `K₂ ⊆ K₁` of `K` agree after restriction from a compact set `L`
-containing `f(K₁)`. -/
+/-- For a cocone {lean}`s` over the values of $`f^* P` on the compact neighbourhoods of {lean}`K`,
+its legs at two compact neighbourhoods $`K_2 \subseteq K_1` of {lean}`K` agree after restriction
+from a compact set {lean}`L` containing $`f(K_1)`. -/
 private lemma map_comp_ι_eq_of_le (P : KPresheaf A Y) {K : Compacts X}
     (s : Cocone ((Set.subtypeVal_monotone K.compactNhds).functor.op ⋙ (pullback f).obj P))
     {K₁ K₂ : K.compactNhds} (h : K₂ ≤ K₁) {L : Compacts Y}
@@ -108,9 +113,9 @@ private lemma map_comp_ι_eq_of_le (P : KPresheaf A Y) {K : Compacts X}
   -- the leg of the diagram from `K₁` to `K₂` is the restriction of `P` from `f(K₁)` to `f(K₂)`
   exact (P.map_comp_assoc _ _ _).symm
 
-/-- For a cocone `s` over the values of `f^* P` on the compact neighbourhoods of `K`, its legs at
-any two compact neighbourhoods `K₁`, `K₂` of `K` agree after restriction from a compact set `L`
-containing `f(K₁)` and `f(K₂)`. -/
+/-- For a cocone {lean}`s` over the values of $`f^* P` on the compact neighbourhoods of {lean}`K`,
+its legs at any two compact neighbourhoods {lean}`K₁`, {lean}`K₂` of {lean}`K` agree after
+restriction from a compact set {lean}`L` containing $`f(K_1)` and $`f(K_2)`. -/
 private lemma map_comp_ι_eq (P : KPresheaf A Y) {K : Compacts X}
     (s : Cocone ((Set.subtypeVal_monotone K.compactNhds).functor.op ⋙ (pullback f).obj P))
     {K₁ K₂ : K.compactNhds} {L : Compacts Y} (h₁ : Compacts.map f f.hom.continuous K₁.val ≤ L)
@@ -121,10 +126,10 @@ private lemma map_comp_ι_eq (P : KPresheaf A Y) {K : Compacts X}
 
 variable [LocallyCompactSpace X]
 
-/-- **The colimit axiom for a pullback.** If `X` is Hausdorff and locally compact and `P` is a
-K-presheaf on `Y` whose value on every compact set is the colimit of its values on the compact
-neighbourhoods, then the same holds for its pullback `K ↦ P(f(K))` along any continuous map
-`f : X ⟶ Y`. -/
+/-- *The colimit axiom for a pullback.* If {lean}`X` is Hausdorff and locally compact and {lean}`P`
+is a K-presheaf on {lean}`Y` whose value on every compact set is the colimit of its values on the
+compact neighbourhoods, then the same holds for its pullback $`K \mapsto P(f(K))` along any
+continuous map $`f : X \longrightarrow Y`. -/
 theorem nonempty_isColimit_coconeOfCompacts_pullback {P : KPresheaf A Y}
     (hP : ∀ L : Compacts Y, Nonempty (IsColimit (P.coconeOfCompacts L))) (K : Compacts X) :
     Nonempty (IsColimit (((pullback f).obj P).coconeOfCompacts K)) := by
@@ -172,9 +177,10 @@ theorem nonempty_isColimit_coconeOfCompacts_pullback {P : KPresheaf A Y}
 
 variable {f} [T2Space Y]
 
-/-- **Pullback along an injective map preserves K-sheaves** (Pardon, Definition A.3.6). If `X`
-and `Y` are Hausdorff, `X` is locally compact and `P` is a K-sheaf on `Y`, then its pullback
-`K ↦ P(f(K))` along an injective continuous map `f : X ⟶ Y` is a K-sheaf on `X`. -/
+/-- *Pullback along an injective map preserves K-sheaves* (Pardon, Definition A.3.6). If {lean}`X`
+and {lean}`Y` are Hausdorff, {lean}`X` is locally compact and {lean}`P` is a K-sheaf on {lean}`Y`,
+then its pullback $`K \mapsto P(f(K))` along an injective continuous map $`f : X \longrightarrow Y`
+is a K-sheaf on {lean}`X`. -/
 theorem IsKSheaf.pullback (hf : Function.Injective f) {P : KPresheaf A Y} (hP : P.IsKSheaf) :
     ((KPresheaf.pullback f).obj P).IsKSheaf where
   nonempty_isTerminal := by
@@ -194,10 +200,11 @@ section Homotopy
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasFilteredColimitsOfSize.{w, w} C]
   [AB5OfSize.{w, w} C] [WeaklyLocallyCompactSpace Y]
 
-/-- **Pullback along an injective map preserves homotopy K-sheaves** (Pardon, Definition A.3.6).
-If `X` is Hausdorff and locally compact, `Y` is Hausdorff and weakly locally compact, and `F` is
-a homotopy K-sheaf of cochain complexes on `Y`, then its pullback `K ↦ F(f(K))` along an
-injective continuous map `f : X ⟶ Y` is a homotopy K-sheaf on `X`. -/
+/-- *Pullback along an injective map preserves homotopy K-sheaves* (Pardon, Definition A.3.6). If
+{lean}`X` is Hausdorff and locally compact, {lean}`Y` is Hausdorff and weakly locally compact, and
+{lean}`F` is a homotopy K-sheaf of cochain complexes on {lean}`Y`, then its pullback
+$`K \mapsto F(f(K))` along an injective continuous map $`f : X \longrightarrow Y` is a homotopy
+K-sheaf on {lean}`X`. -/
 theorem IsHomotopyKSheaf.pullback (hf : Function.Injective f)
     {F : KPresheaf (CochainComplex C ℤ) Y} (hF : F.IsHomotopyKSheaf) :
     ((KPresheaf.pullback f).obj F).IsHomotopyKSheaf where
@@ -247,8 +254,9 @@ namespace KSheaf
 
 variable [T2Space X] [LocallyCompactSpace X] [T2Space Y]
 
-/-- The pullback of K-sheaves along an injective continuous map `f : X ⟶ Y` of Hausdorff spaces
-with `X` locally compact: the K-sheaf `K ↦ P(f(K))` (`TopCat.KPresheaf.IsKSheaf.pullback`). -/
+/-- The pullback of K-sheaves along an injective continuous map $`f : X \longrightarrow Y` of
+Hausdorff spaces with {lean}`X` locally compact: the K-sheaf $`K \mapsto P(f(K))`
+({name}`TopCat.KPresheaf.IsKSheaf.pullback`). -/
 @[expose] def pullback (f : X ⟶ Y) (hf : Function.Injective f) : KSheaf A Y ⥤ KSheaf A X :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ KPresheaf.pullback f)
     fun P ↦ P.property.pullback hf

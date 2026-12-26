@@ -11,56 +11,70 @@ import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Topology.Compactification.OnePoint.Sphere
 import TauCeti.Topology.Compactification.OnePoint.FilledHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized Schoenflies theorem in finite-dimensional real normed spaces
 
-Let `E` be a finite-dimensional real normed space of dimension `d = finrank ℝ E` and let
-`f : sphere (0 : E) 1 → E` be an injective locally bicollared map (for instance, a locally flat
-embedding). Embedding `E` into the unit sphere `Sᵈ` of `EuclideanSpace ℝ (Fin (d + 1))` through the
-one-point compactification `onePointEquivSphereOfFinrankEq` turns `f` into an injective locally
-bicollared sphere `σ : S(E) → Sᵈ` missing the point at infinity `p∞`.
+Let $`E` be a finite-dimensional real normed space of dimension
+$`d = \operatorname{finrank}(\mathbb{R}, E)` and let $`f : \operatorname{sphere}(0 : E, 1) \to E` be
+an injective locally bicollared map (for instance, a locally flat embedding). Embedding $`E` into
+the unit sphere $`S^d` of {forward_lean}`EuclideanSpace ℝ (Fin (d + 1))` through the one-point
+compactification {name}`onePointEquivSphereOfFinrankEq` turns $`f` into an injective locally
+bicollared sphere $`\sigma : S(E) \to S^d` missing the point at infinity $`p_\infty`.
 
 By Brown's bicollaring and generalized Schoenflies theorems
-(`TauCeti.Topology.Schoenflies.LocallyFlat`), `σ` has a global bicollar and `(range σ)ᶜ` splits
-into two connected components: the component `U∞` of `p∞` and a second component `U₀` whose closure
-`U₀ ∪ range σ` avoids `p∞`. Pulling `U₀` and its closure back to `E` via
-`TauCeti.Topology.Compactification.OnePoint.FilledHull` identifies them with the bounded inside
-`filledHull (range f) \ range f` and with the filled hull `filledHull (range f)`, in every finite
-dimension `d ≥ 0` (including `d = 1`, where `(range f)ᶜ` in `E` has two unbounded rays glued at
-`p∞` into `U∞`, and `d = 0`, where `S(E) = ∅` and `filledHull ∅ = {0}`).
+({module}`TauCeti.Topology.Schoenflies.LocallyFlat`), $`\sigma` has a global bicollar and
+{forward_lean (ns := TauCeti.IsLocallyBicollared)}`(Set.range σ)ᶜ` splits into two connected
+components: the component $`U_\infty` of $`p_\infty` and a second component $`U_0` whose closure
+$`U_0 \cup \operatorname{range}(\sigma)` avoids $`p_\infty`. Pulling $`U_0` and its closure back to
+$`E` via {module}`TauCeti.Topology.Compactification.OnePoint.FilledHull` identifies them with the
+bounded inside
+$`\operatorname{filledHull}(\operatorname{range}(f)) \setminus \operatorname{range}(f)` and with the
+filled hull $`\operatorname{filledHull}(\operatorname{range}(f))`, in every finite dimension
+$`d \ge 0` (including $`d = 1`, where
+{forward_lean (ns := TauCeti.IsLocallyBicollared)}`(Set.range f)ᶜ` in $`E` has two unbounded rays
+glued at $`p_\infty` into $`U_\infty`, and $`d = 0`, where $`S(E) = \emptyset` and
+{forward_lean (ns := TauCeti.IsLocallyBicollared)}`filledHull ∅ = {0}`).
 
-Consequently `filledHull (range f)` is homeomorphic to `closedBall (0 : E) 1` by a homeomorphism
-inverting `f` on `range f` and sending `range f` onto `sphere (0 : E) 1`, and `f` extends to a
-closed embedding `closedBall (0 : E) 1 → E` carrying `ball (0 : E) 1` onto
-`filledHull (range f) \ range f`.
+Consequently $`\operatorname{filledHull}(\operatorname{range}(f))` is homeomorphic to
+$`\operatorname{closedBall}(0 : E, 1)` by a homeomorphism inverting $`f` on
+{forward_lean (ns := TauCeti.IsLocallyBicollared)}`Set.range f` and sending
+{forward_lean (ns := TauCeti.IsLocallyBicollared)}`Set.range f` onto
+$`\operatorname{sphere}(0 : E, 1)`, and $`f` extends to a closed embedding
+$`\operatorname{closedBall}(0 : E, 1) \to E` carrying $`\operatorname{ball}(0 : E, 1)` onto
+$`\operatorname{filledHull}(\operatorname{range}(f)) \setminus \operatorname{range}(f)`.
 
 ## Main results
 
-* `TauCeti.IsLocallyBicollared.exists_homeomorph_filledHull_range_closedBall` and
-  `TauCeti.IsLocallyBicollared.exists_isClosedEmbedding_closedBall_filledHull`: the generalized
-  Schoenflies theorem in `E` for injective locally bicollared spheres.
-* `TauCeti.IsLocallyBicollared.isPathConnected_filledHull_sdiff_range`,
-  `TauCeti.IsLocallyBicollared.isConnected_filledHull_sdiff_range`, and
-  `TauCeti.IsLocallyBicollared.nonempty_filledHull_sdiff_range`: the bounded inside
-  `filledHull (range f) \ range f` is path-connected, connected, and nonempty.
-* `TauCeti.IsLocallyBicollared.closure_filledHull_sdiff_range` and
-  `TauCeti.IsLocallyBicollared.frontier_filledHull_sdiff_range`: its closure is
-  `filledHull (range f)` and its frontier is `range f`.
-* `TauCeti.IsLocallyFlat.exists_homeomorph_filledHull_range_closedBall`,
-  `TauCeti.IsLocallyFlat.exists_isClosedEmbedding_closedBall_filledHull`,
-  `TauCeti.IsLocallyFlat.isPathConnected_filledHull_sdiff_range`,
-  `TauCeti.IsLocallyFlat.isConnected_filledHull_sdiff_range`,
-  `TauCeti.IsLocallyFlat.nonempty_filledHull_sdiff_range`,
-  `TauCeti.IsLocallyFlat.closure_filledHull_sdiff_range`, and
-  `TauCeti.IsLocallyFlat.frontier_filledHull_sdiff_range`: the corresponding statements for locally
-  flat embeddings `f : sphere (0 : E) 1 → E`.
+* {forward}`TauCeti.IsLocallyBicollared.exists_homeomorph_filledHull_range_closedBall` and
+  {forward}`TauCeti.IsLocallyBicollared.exists_isClosedEmbedding_closedBall_filledHull`: the
+  generalized Schoenflies theorem in $`E` for injective locally bicollared spheres.
+* {forward}`TauCeti.IsLocallyBicollared.isPathConnected_filledHull_sdiff_range`,
+  {forward}`TauCeti.IsLocallyBicollared.isConnected_filledHull_sdiff_range`, and
+  {forward}`TauCeti.IsLocallyBicollared.nonempty_filledHull_sdiff_range`: the bounded inside
+  $`\operatorname{filledHull}(\operatorname{range}(f)) \setminus \operatorname{range}(f)` is
+  path-connected, connected, and nonempty.
+* {forward}`TauCeti.IsLocallyBicollared.closure_filledHull_sdiff_range` and
+  {forward}`TauCeti.IsLocallyBicollared.frontier_filledHull_sdiff_range`: its closure is
+  $`\operatorname{filledHull}(\operatorname{range}(f))` and its frontier is
+  {forward_lean (ns := TauCeti.IsLocallyBicollared)}`Set.range f`.
+* {forward}`TauCeti.IsLocallyFlat.exists_homeomorph_filledHull_range_closedBall`,
+  {forward}`TauCeti.IsLocallyFlat.exists_isClosedEmbedding_closedBall_filledHull`,
+  {forward}`TauCeti.IsLocallyFlat.isPathConnected_filledHull_sdiff_range`,
+  {forward}`TauCeti.IsLocallyFlat.isConnected_filledHull_sdiff_range`,
+  {forward}`TauCeti.IsLocallyFlat.nonempty_filledHull_sdiff_range`,
+  {forward}`TauCeti.IsLocallyFlat.closure_filledHull_sdiff_range`, and
+  {forward}`TauCeti.IsLocallyFlat.frontier_filledHull_sdiff_range`: the corresponding statements for
+  locally flat embeddings $`f : \operatorname{sphere}(0 : E, 1) \to E`.
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76.
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341.
 -/
 
@@ -73,8 +87,8 @@ namespace TauCeti
 
 section OnePointBridge
 
-/-- Embed `E` into `Sᵈ` via `OnePoint E` and extract the global bicollar and inside component for an
-injective locally bicollared sphere `f : sphere (0 : E) 1 → E`. -/
+/-- Embed {lean}`E` into $`S^d` via {lean}`OnePoint E` and extract the global bicollar and inside
+component for an injective locally bicollared sphere {lean}`f : sphere (0 : E) 1 → E`. -/
 private lemma exists_isOpenEmbedding_sphere_filledHull
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {f : sphere (0 : E) 1 → E} (hf : IsLocallyBicollared f) (hinj : Injective f) :
@@ -117,17 +131,18 @@ private lemma exists_isOpenEmbedding_sphere_filledHull
 
 end OnePointBridge
 
-/-! ### The generalized Schoenflies theorem for locally bicollared spheres in `E` -/
+/-! ### The generalized Schoenflies theorem for locally bicollared spheres in $`E` -/
 
 namespace IsLocallyBicollared
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {f : sphere (0 : E) 1 → E}
 
-/-- **The generalized Schoenflies theorem in a finite-dimensional real normed space
-(local-bicollar form).** For any injective locally bicollared map `f : sphere (0 : E) 1 → E`, the
-filled hull `filledHull (range f)` is homeomorphic to `closedBall (0 : E) 1` by a homeomorphism
-inverting `f` on `range f` and carrying `range f` onto `sphere (0 : E) 1`. -/
+/-- *The generalized Schoenflies theorem in a finite-dimensional real normed space (local-bicollar
+form).* For any injective locally bicollared map {lean}`f : sphere (0 : E) 1 → E`, the filled hull
+{lean}`filledHull (range f)` is homeomorphic to {lean}`closedBall (0 : E) 1` by a homeomorphism
+inverting {lean}`f` on {lean}`range f` and carrying {lean}`range f` onto {lean}`sphere (0 : E) 1`.
+-/
 theorem exists_homeomorph_filledHull_range_closedBall (hf : IsLocallyBicollared f)
     (hinj : Injective f) :
     ∃ h : filledHull (range f) ≃ₜ closedBall (0 : E) 1,
@@ -147,10 +162,11 @@ theorem exists_homeomorph_filledHull_range_closedBall (hf : IsLocallyBicollared 
     rw [heD, range_comp]
     exact hψ.injective.mem_set_image
 
-/-- **Closed-ball extension form of the generalized Schoenflies theorem in `E`.** Every injective
-locally bicollared sphere `f : sphere (0 : E) 1 → E` in a finite-dimensional real normed space `E`
-extends to a closed embedding `g : closedBall (0 : E) 1 → E` with range `filledHull (range f)`
-carrying `ball (0 : E) 1` onto `filledHull (range f) \ range f`. -/
+/-- *Closed-ball extension form of the generalized Schoenflies theorem in {lean}`E`.* Every
+injective locally bicollared sphere {lean}`f : sphere (0 : E) 1 → E` in a finite-dimensional real
+normed space {lean}`E` extends to a closed embedding
+$`g : \operatorname{closedBall}(0 : E, 1) \to E` with range {lean}`filledHull (range f)` carrying
+{lean}`ball (0 : E) 1` onto {lean}`filledHull (range f) \ range f`. -/
 theorem exists_isClosedEmbedding_closedBall_filledHull (hf : IsLocallyBicollared f)
     (hinj : Injective f) :
     ∃ g : closedBall (0 : E) 1 → E, IsClosedEmbedding g ∧
@@ -177,7 +193,7 @@ theorem exists_isClosedEmbedding_closedBall_filledHull (hf : IsLocallyBicollared
     rw [hz_norm, hiff]
     exact ⟨fun hn ↦ ⟨(h.symm z).property, hn⟩, fun hz ↦ hz.2⟩
 
-/-- **The bounded inside `filledHull (range f) \ range f` is path-connected.** -/
+/-- *The bounded inside {lean}`filledHull (range f) \ range f` is path-connected.* -/
 theorem isPathConnected_filledHull_sdiff_range (hf : IsLocallyBicollared f) (hinj : Injective f) :
     IsPathConnected (filledHull (range f) \ range f) := by
   obtain ⟨g, hg_emb, -, hg_range, hg_ball⟩ := hf.exists_isClosedEmbedding_closedBall_filledHull hinj
@@ -196,17 +212,17 @@ theorem isPathConnected_filledHull_sdiff_range (hf : IsLocallyBicollared f) (hin
   rw [← hrange]
   exact isPathConnected_range (hg_emb.continuous.comp (continuous_inclusion ball_subset_closedBall))
 
-/-- **The bounded inside `filledHull (range f) \ range f` is connected.** -/
+/-- *The bounded inside {lean}`filledHull (range f) \ range f` is connected.* -/
 theorem isConnected_filledHull_sdiff_range (hf : IsLocallyBicollared f) (hinj : Injective f) :
     IsConnected (filledHull (range f) \ range f) :=
   (hf.isPathConnected_filledHull_sdiff_range hinj).isConnected
 
-/-- **An embedded locally bicollared sphere encloses a nonempty bounded inside.** -/
+/-- *An embedded locally bicollared sphere encloses a nonempty bounded inside.* -/
 theorem nonempty_filledHull_sdiff_range (hf : IsLocallyBicollared f) (hinj : Injective f) :
     (filledHull (range f) \ range f).Nonempty :=
   (hf.isPathConnected_filledHull_sdiff_range hinj).nonempty
 
-/-- **The closure of the bounded inside is `filledHull (range f)`.** -/
+/-- *The closure of the bounded inside is {lean}`filledHull (range f)`.* -/
 theorem closure_filledHull_sdiff_range (hf : IsLocallyBicollared f) (hinj : Injective f) :
     closure (filledHull (range f) \ range f) = filledHull (range f) := by
   obtain ⟨ψ, -, q₀, hψ, -, -, -, hpre_U₀, hpre_cl⟩ :=
@@ -214,7 +230,7 @@ theorem closure_filledHull_sdiff_range (hf : IsLocallyBicollared f) (hinj : Inje
   rw [← hpre_U₀, ← hpre_cl,
     (hψ.isOpenMap.preimage_closure_eq_closure_preimage hψ.continuous _).symm]
 
-/-- **The frontier of the bounded inside is `range f`.** -/
+/-- *The frontier of the bounded inside is {lean}`range f`.* -/
 theorem frontier_filledHull_sdiff_range (hf : IsLocallyBicollared f) (hinj : Injective f) :
     frontier (filledHull (range f) \ range f) = range f := by
   have hK : IsClosed (range f) := (isCompact_range hf.continuous).isClosed
@@ -226,27 +242,28 @@ theorem frontier_filledHull_sdiff_range (hf : IsLocallyBicollared f) (hinj : Inj
 
 end IsLocallyBicollared
 
-/-! ### The generalized Schoenflies theorem for locally flat spheres in `E` -/
+/-! ### The generalized Schoenflies theorem for locally flat spheres in $`E` -/
 
 namespace IsLocallyFlat
 
 variable {H E : Type*} [TopologicalSpace H] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {f : sphere (0 : E) 1 → E}
 
-/-- **The generalized Schoenflies theorem in a finite-dimensional real normed space.** Every
-locally flat embedding `f : sphere (0 : E) 1 → E` encloses a filled hull homeomorphic to
-`closedBall (0 : E) 1` by a homeomorphism inverting `f` on `range f` and sending `range f` onto
-`sphere (0 : E) 1`. -/
+/-- *The generalized Schoenflies theorem in a finite-dimensional real normed space.* Every locally
+flat embedding {lean}`f : sphere (0 : E) 1 → E` encloses a filled hull homeomorphic to
+{lean}`closedBall (0 : E) 1` by a homeomorphism inverting {lean}`f` on {lean}`range f` and sending
+{lean}`range f` onto {lean}`sphere (0 : E) 1`. -/
 theorem exists_homeomorph_filledHull_range_closedBall (hf : IsLocallyFlat H ℝ f) :
     ∃ h : filledHull (range f) ≃ₜ closedBall (0 : E) 1,
       (∀ (z : filledHull (range f)) x, (z : E) = f x → (h z : E) = x) ∧
       ∀ z : filledHull (range f), (h z : E) ∈ sphere (0 : E) 1 ↔ (z : E) ∈ range f :=
   hf.isLocallyBicollared.exists_homeomorph_filledHull_range_closedBall hf.injective
 
-/-- **Closed-ball extension form of the generalized Schoenflies theorem in `E`.** Every locally flat
-embedding `f : sphere (0 : E) 1 → E` in a finite-dimensional real normed space `E` extends to a
-closed embedding `g : closedBall (0 : E) 1 → E` with range `filledHull (range f)` carrying
-`ball (0 : E) 1` onto `filledHull (range f) \ range f`. -/
+/-- *Closed-ball extension form of the generalized Schoenflies theorem in {lean}`E`.* Every locally
+flat embedding {lean}`f : sphere (0 : E) 1 → E` in a finite-dimensional real normed space {lean}`E`
+extends to a closed embedding $`g : \operatorname{closedBall}(0 : E, 1) \to E` with range
+{lean}`filledHull (range f)` carrying {lean}`ball (0 : E) 1` onto
+{lean}`filledHull (range f) \ range f`. -/
 theorem exists_isClosedEmbedding_closedBall_filledHull (hf : IsLocallyFlat H ℝ f) :
     ∃ g : closedBall (0 : E) 1 → E, IsClosedEmbedding g ∧
       (∀ x : sphere (0 : E) 1, g ⟨x, sphere_subset_closedBall x.property⟩ = f x) ∧
@@ -255,30 +272,31 @@ theorem exists_isClosedEmbedding_closedBall_filledHull (hf : IsLocallyFlat H ℝ
         (z : E) ∈ ball (0 : E) 1 ↔ g z ∈ filledHull (range f) \ range f) :=
   hf.isLocallyBicollared.exists_isClosedEmbedding_closedBall_filledHull hf.injective
 
-/-- **The bounded inside `filledHull (range f) \ range f` of a locally flat sphere in `E` is
-path-connected.** -/
+/-- *The bounded inside {lean}`filledHull (range f) \ range f` of a locally flat sphere in {lean}`E`
+is path-connected.* -/
 theorem isPathConnected_filledHull_sdiff_range (hf : IsLocallyFlat H ℝ f) :
     IsPathConnected (filledHull (range f) \ range f) :=
   hf.isLocallyBicollared.isPathConnected_filledHull_sdiff_range hf.injective
 
-/-- **The bounded inside `filledHull (range f) \ range f` of a locally flat sphere in `E` is
-connected.** -/
+/-- *The bounded inside {lean}`filledHull (range f) \ range f` of a locally flat sphere in {lean}`E`
+is connected.* -/
 theorem isConnected_filledHull_sdiff_range (hf : IsLocallyFlat H ℝ f) :
     IsConnected (filledHull (range f) \ range f) :=
   hf.isLocallyBicollared.isConnected_filledHull_sdiff_range hf.injective
 
-/-- **A locally flat sphere in `E` encloses a nonempty bounded inside.** -/
+/-- *A locally flat sphere in {lean}`E` encloses a nonempty bounded inside.* -/
 theorem nonempty_filledHull_sdiff_range (hf : IsLocallyFlat H ℝ f) :
     (filledHull (range f) \ range f).Nonempty :=
   hf.isLocallyBicollared.nonempty_filledHull_sdiff_range hf.injective
 
-/-- **The closure of the bounded inside of a locally flat sphere in `E` is
-`filledHull (range f)`.** -/
+/-- *The closure of the bounded inside of a locally flat sphere in {lean}`E` is
+{lean}`filledHull (range f)`.* -/
 theorem closure_filledHull_sdiff_range (hf : IsLocallyFlat H ℝ f) :
     closure (filledHull (range f) \ range f) = filledHull (range f) :=
   hf.isLocallyBicollared.closure_filledHull_sdiff_range hf.injective
 
-/-- **The frontier of the bounded inside of a locally flat sphere in `E` is `range f`.** -/
+/-- *The frontier of the bounded inside of a locally flat sphere in {lean}`E` is {lean}`range f`.*
+-/
 theorem frontier_filledHull_sdiff_range (hf : IsLocallyFlat H ℝ f) :
     frontier (filledHull (range f) \ range f) = range f :=
   hf.isLocallyBicollared.frontier_filledHull_sdiff_range hf.injective

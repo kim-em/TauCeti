@@ -10,54 +10,60 @@ public import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
 public import TauCeti.Topology.VectorBundle.ContinuousSection.Action
 public import TauCeti.Topology.VectorBundle.Riemannian.Adjoint
 import Mathlib.Topology.VectorBundle.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant embeddings of vector bundles into trivial bundles
 
-Let a compact group `G` act continuously on a compact Hausdorff space `M`, and on a vector bundle
-`E → M` of finite rank by isometries of a continuous metric (`TauCeti.IsometricBundleAction`). This
-file shows that `E` is equivariantly a subbundle of a trivial bundle `M × V`, where `V` is a
-finite-dimensional unitary representation of `G` and `G` acts on `M × V` diagonally.
+Let a compact group $`G` act continuously on a compact Hausdorff space $`M`, and on a vector bundle
+$`E \to M` of finite rank by isometries of a continuous metric
+({name}`TauCeti.IsometricBundleAction`). This file shows that $`E` is equivariantly a subbundle of a
+trivial bundle $`M \times V`, where $`V` is a finite-dimensional unitary representation of $`G` and
+$`G` acts on $`M \times V` diagonally.
 
 The construction has two steps.
 
-* **A surjection `M × V → E`.** A finite-dimensional subrepresentation of the continuous sections
-  whose values fill every fibre (provided by
-  `TauCeti.IsometricBundleAction.exists_finiteDimensional_subrepresentation_forall_exists_apply_eq`)
-  is, after the unitarian trick, a unitary representation `σ` on `V = EuclideanSpace 𝕜 (Fin n)`,
-  and evaluation of sections is a bundle map `A y : V →L[𝕜] E y` which is surjective on every
-  fibre and intertwines `σ` with the action on `E`:
-  `A y (σ g v) = Φ g y (A (g⁻¹ • y) v)`
-  (`TauCeti.IsometricBundleAction.exists_surjective_equivariant_bundleMap`).
-* **Its adjoint `E → M × V`.** When the fibres of `E` carry inner products with a continuous norm,
-  the fibrewise adjoints `(A y)† : E y →L[𝕜] V` are again continuous in charts
-  (`TauCeti.IsContinuousBundleMap.adjoint`). Since `σ` is unitary and `G` acts on `E` by
-  isometries, they are equivariant (`TauCeti.IsometricBundleAction.adjoint_apply_apply`), and they
-  are injective because `A y` is surjective
-  (`TauCeti.IsometricBundleAction.exists_injective_equivariant_bundleMap`). By Mathlib's
-  `ContinuousLinearMap.orthogonal_ker`, and since `V` is finite-dimensional, the range of `(A y)†`
-  is the orthogonal complement of the kernel of `A y`: the embedding identifies `E` with the
-  Hermitian complement of the kernel of `M × V → E`, an invariant subbundle.
+* *A surjection $`M \times V \to E`.* A finite-dimensional subrepresentation of the continuous
+  sections whose values fill every fibre (provided by
+  {name}`TauCeti.IsometricBundleAction.exists_finiteDimensional_subrepresentation_forall_exists_apply_eq`)
+  is, after the unitarian trick, a unitary representation $`\sigma` on
+  {forward_lean}`V = EuclideanSpace 𝕜 (Fin n)`, and evaluation of sections is a bundle map
+  of continuous $`\Bbbk`-linear maps $`A(y) : V \to E(y)` which is surjective on every fibre
+  and intertwines $`\sigma` with the action on $`E`:
+  $`A(y)(\sigma(g)(v)) = \Phi(g, y)(A(g^{-1} \cdot y)(v))`
+  ({forward}`TauCeti.IsometricBundleAction.exists_surjective_equivariant_bundleMap`).
+* *Its adjoint $`E \to M \times V`.* When the fibres of $`E` carry inner products with a continuous
+  norm, the fibrewise adjoints $`A(y)^\dagger`, continuous $`\Bbbk`-linear maps from $`E(y)` to
+  $`V`, are again continuous in charts ({name}`TauCeti.IsContinuousBundleMap.adjoint`). Since
+  $`\sigma` is unitary and $`G` acts on $`E` by isometries, they are equivariant
+  ({forward}`TauCeti.IsometricBundleAction.adjoint_apply_apply`), and they are injective because
+  $`A(y)` is surjective
+  ({forward}`TauCeti.IsometricBundleAction.exists_injective_equivariant_bundleMap`). By Mathlib's
+  {name}`ContinuousLinearMap.orthogonal_ker`, and since $`V` is finite-dimensional, the range of
+  $`A(y)^\dagger` is the orthogonal complement of the kernel of $`A(y)`: the embedding identifies
+  $`E` with the Hermitian complement of the kernel of $`M \times V \to E`, an invariant subbundle.
 
-This is Segal's embedding of a `G`-vector bundle over a compact `G`-space into a trivial bundle
-with a representation as fibre; the representation `V` need not be trivial.
+This is Segal's embedding of a $`G`-vector bundle over a compact $`G`-space into a trivial bundle
+with a representation as fibre; the representation $`V` need not be trivial.
 
 ## Main results
 
-* `TauCeti.IsometricBundleAction.adjoint_apply_apply`: the adjoint of an equivariant bundle map
-  `M × V → E` is equivariant.
-* `TauCeti.IsometricBundleAction.exists_surjective_equivariant_bundleMap`: an equivariant bundle
-  map from a trivial bundle with a unitary representation as fibre onto `E`.
-* `TauCeti.IsometricBundleAction.exists_injective_equivariant_bundleMap`: an equivariant bundle map
-  from `E` into such a trivial bundle, injective on every fibre: the adjoint of such a surjection,
-  whose range is the orthogonal complement of its kernel.
+* {forward}`TauCeti.IsometricBundleAction.adjoint_apply_apply`: the adjoint of an equivariant bundle
+  map $`M \times V \to E` is equivariant.
+* {forward}`TauCeti.IsometricBundleAction.exists_surjective_equivariant_bundleMap`: an equivariant
+  bundle map from a trivial bundle with a unitary representation as fibre onto $`E`.
+* {forward}`TauCeti.IsometricBundleAction.exists_injective_equivariant_bundleMap`: an equivariant
+  bundle map from $`E` into such a trivial bundle, injective on every fibre: the adjoint of such a
+  surjection, whose range is the orthogonal complement of its kernel.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §2 (Proposition 2.4: a
-  `G`-vector bundle over a compact `G`-space embeds in a trivial bundle with a representation of
-  `G` as fibre).
-* M. F. Atiyah, *K-Theory*, Benjamin, 1967, §1.4 (the non-equivariant case, through the adjoint of
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §2 (Proposition 2.4: a
+  $`G`-vector bundle over a compact $`G`-space embeds in a trivial bundle with a representation of
+  $`G` as fibre).
+* M. F. Atiyah, _K-Theory_, Benjamin, 1967, §1.4 (the non-equivariant case, through the adjoint of
   evaluation of finitely many sections).
 -/
 
@@ -82,11 +88,13 @@ namespace IsometricBundleAction
 
 variable {G : Type*} [Group G] [MulAction G M] (Φ : IsometricBundleAction 𝕜 F E G)
 
-/-- **The adjoint of an equivariant bundle map is equivariant.** Let `σ` be a unitary
-representation of `G` on `V`, and let a bundle map `A y : V →L[𝕜] E y` from the trivial bundle
-`M × V` intertwine the diagonal action `g • (x, v) = (g • x, σ g v)` with an isometric action `Φ`
-on `E`: `A y (σ g v) = Φ g y (A (g⁻¹ • y) v)`. Then the fibrewise adjoints intertwine them in the
-other direction: `(A y)† (Φ g y u) = σ g ((A (g⁻¹ • y))† u)`. -/
+/-- *The adjoint of an equivariant bundle map is equivariant.* Let {lean}`σ` be a unitary
+representation of {lean}`G` on {lean}`V`, and let a bundle map {lean}`A y : V →L[𝕜] E y` from the
+trivial bundle $`M \times V` intertwine the diagonal action
+$`g \cdot (x, v) = (g \cdot x, \sigma g v)` with an isometric action {lean}`Φ` on {lean}`E`:
+$`A(y)(\sigma(g)(v)) = \Phi(g, y)(A(g^{-1} \cdot y)(v))`. Then the fibrewise adjoints intertwine
+them in the other direction:
+$`A(y)^\dagger(\Phi(g, y)(u)) = \sigma(g)(A(g^{-1} \cdot y)^\dagger(u))`. -/
 theorem adjoint_apply_apply {σ : ContRepresentation 𝕜 G V} (hσ : σ.IsUnitary)
     {A : ∀ y, V →L[𝕜] E y} (hA : ∀ g y v, A y (σ g v) = Φ g y (A (g⁻¹ • y) v)) (g : G) (y : M)
     (u : E (g⁻¹ • y)) :
@@ -113,13 +121,14 @@ variable {𝕜 M F : Type*} [RCLike 𝕜] [TopologicalSpace M] [CompactSpace M] 
   {G : Type*} [Group G] [MulAction G M] [ContinuousConstSMul G M] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G]
 
-/-- **An equivariant surjection from a trivial bundle with a unitary representation as fibre.**
-For a compact group acting continuously on a vector bundle `E` of finite rank over a compact
-Hausdorff space, by isometries of a continuous metric, there are a continuous unitary
-representation `σ` of `G` on some `EuclideanSpace 𝕜 (Fin n)` and a bundle map
-`A y : EuclideanSpace 𝕜 (Fin n) →L[𝕜] E y` from the trivial bundle, continuous in charts,
-surjective on every fibre, and intertwining the diagonal action `g • (x, v) = (g • x, σ g v)` with
-the action on `E`. The maps `A y` are evaluation at `y` of a finite-dimensional space of continuous
+/-- *An equivariant surjection from a trivial bundle with a unitary representation as fibre.* For a
+compact group acting continuously on a vector bundle {lean}`E` of finite rank over a compact
+Hausdorff space, by isometries of a continuous metric, there are a continuous unitary representation
+$`\sigma` of {lean}`G` on some {forward_lean}`EuclideanSpace 𝕜 (Fin n)` and a bundle map
+of continuous $`\Bbbk`-linear maps $`A(y)` from {forward_lean}`EuclideanSpace 𝕜 (Fin n)` to
+$`E(y)`, from the trivial bundle, continuous in charts, surjective on every fibre, and
+intertwining the diagonal action $`g \cdot (x, v) = (g \cdot x, \sigma g v)` with the action on
+{lean}`E`. The maps $`A(y)` are evaluation at $`y` of a finite-dimensional space of continuous
 sections. -/
 theorem exists_surjective_equivariant_bundleMap [∀ x, NormedSpace 𝕜 (E x)] [FiberBundle F E]
     [VectorBundle 𝕜 F E] [ContinuousFiberNorm F E] (Φ : IsometricBundleAction 𝕜 F E G)
@@ -151,17 +160,20 @@ theorem exists_surjective_equivariant_bundleMap [∀ x, NormedSpace 𝕜 (E x)] 
     exact ⟨e ⟨s, hs⟩, by simp⟩
   · simp [ρ, continuousSectionRepresentation_apply]
 
-/-- **The equivariant embedding of a vector bundle into a trivial bundle with a unitary
-representation as fibre.** For a compact group acting continuously on a vector bundle `E` of finite
-rank over a compact Hausdorff space, by isometries of a continuous Hermitian metric, there are a
-continuous unitary representation `σ` of `G` on some `EuclideanSpace 𝕜 (Fin n)`, an equivariant
-surjection `A` from the trivial bundle onto `E` as in `exists_surjective_equivariant_bundleMap`, and
-its fibrewise adjoint `j y = (A y)† : E y →L[𝕜] EuclideanSpace 𝕜 (Fin n)`, characterized by
-`⟪j y u, v⟫ = ⟪u, A y v⟫`. The bundle map `j` is
-continuous in charts, injective on every fibre, and intertwines the action on `E` with the diagonal
-action `g • (x, v) = (g • x, σ g v)`: `j y (Φ g y u) = σ g (j (g⁻¹ • y) u)`. Its range is the
-orthogonal complement of the kernel of `A y`, so `j` identifies `E` with the Hermitian complement of
-the kernel of `A`. -/
+/-- *The equivariant embedding of a vector bundle into a trivial bundle with a unitary
+representation as fibre.* For a compact group acting continuously on a vector bundle {lean}`E` of
+finite rank over a compact Hausdorff space, by isometries of a continuous Hermitian metric, there
+are a continuous unitary representation $`\sigma` of {lean}`G` on some
+{forward_lean}`EuclideanSpace 𝕜 (Fin n)`, an equivariant surjection $`A` from the trivial bundle
+onto {lean}`E` as in {name}`exists_surjective_equivariant_bundleMap`, and its fibrewise adjoint
+$`j(y) = A(y)^\dagger`, a continuous $`\Bbbk`-linear map from $`E(y)` to
+{forward_lean}`EuclideanSpace 𝕜 (Fin n)`,, characterized by
+$`\langle j(y)(u), v\rangle = \langle u, A(y)(v)\rangle`. The bundle map $`j` is continuous in
+charts, injective on every fibre, and intertwines the action on {lean}`E` with the diagonal action
+$`g \cdot (x, v) = (g \cdot x, \sigma g v)`:
+$`j(y)(\Phi(g, y)(u)) = \sigma(g)(j(g^{-1} \cdot y)(u))`. Its range is the orthogonal complement of
+the kernel of $`A(y)`, so $`j` identifies {lean}`E` with the Hermitian complement of the kernel of
+$`A`. -/
 theorem exists_injective_equivariant_bundleMap [∀ x, InnerProductSpace 𝕜 (E x)]
     [FiberBundle F E] [VectorBundle 𝕜 F E] [ContinuousFiberNorm F E]
     (Φ : IsometricBundleAction 𝕜 F E G)

@@ -10,54 +10,65 @@ public import TauCeti.Topology.Spectral.LocallyProConstructible
 import TauCeti.Topology.Sober
 import TauCeti.Topology.Spectral.Limits.Basic
 import TauCeti.Topology.Spectral.SurjectiveDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of spectral and locally spectral spaces by pro-constructible equivalence relations
 
-Let `X` be a spectral or locally spectral space and `r : Setoid X` an equivalence relation whose
-graph `{q : X × X | r q.1 q.2}` is pro-constructible or locally pro-constructible in `X × X`.
-Because the swap involution `Setoid.swapHomeomorph` is a homeomorphism of `{q : X × X // r q.1 q.2}`
-interchanging the two projections, spectrality, local spectrality, openness, and the generalizing
-property are symmetric between the first and second projections.
+Let $`X` be a spectral or locally spectral space and {forward_lean}`(r : Setoid X)` an equivalence
+relation whose graph {forward_lean}`{q : X × X | (r : Setoid X) q.1 q.2}` is pro-constructible or
+locally pro-constructible in $`X \times X`. Because the swap involution
+{name}`Setoid.swapHomeomorph` is a homeomorphism of
+{forward_lean}`{q : X × X // (r : Setoid X) q.1 q.2}` interchanging the two projections,
+spectrality, local spectrality, openness, and the generalizing property are symmetric between the
+first and second projections.
 
-When `X` is locally spectral, `{q : X × X | r q.1 q.2}` is locally pro-constructible, and the first
-projection from `{q : X × X // r q.1 q.2}` to `X` is generalizing:
-* every `r`-equivalence class is locally pro-constructible in `X`, hence locally spectral, sober,
+When $`X` is locally spectral, {forward_lean}`{q : X × X | (r : Setoid X) q.1 q.2}` is locally
+pro-constructible, and the first projection from
+{forward_lean}`{q : X × X // (r : Setoid X) q.1 q.2}` to $`X` is generalizing:
+* every $`r`-equivalence class is locally pro-constructible in $`X`, hence locally spectral, sober,
   and T₀;
-* the closure of any `r`-invariant locally pro-constructible subset of `X` remains `r`-invariant
-  (`TauCeti.IsLocallyProConstructible.preimage_image_quotientMk_closure`);
-* the quotient map `Quotient.mk r : X → Quotient r` is generalizing
-  (`TauCeti.generalizingMap_quotientMk`) and `Quotient r` is T₀ (`TauCeti.t0Space_quotient`),
-  without any global compactness or quasiseparatedness assumption on `X`.
+* the closure of any $`r`-invariant locally pro-constructible subset of $`X` remains $`r`-invariant
+  ({forward}`TauCeti.IsLocallyProConstructible.preimage_image_quotientMk_closure`);
+* the quotient map {forward_lean}`(Quotient.mk r : X → Quotient r)` is generalizing
+  ({forward}`TauCeti.generalizingMap_quotientMk`) and {forward_lean}`Quotient r` is T₀
+  ({forward}`TauCeti.t0Space_quotient`), without any global compactness or quasiseparatedness
+  assumption on $`X`.
 
-Assuming in addition that the first projection is quasi-compact (`IsSpectralMap`), `r`-saturations
-preserve local pro-constructibility (`TauCeti.IsLocallyProConstructible.preimage_image_quotientMk`).
-Taking complements of closures of saturations produces `r`-invariant open neighbourhoods between
-any `r`-invariant generalization-stable set and any open set containing it
-(`TauCeti.exists_isOpen_preimage_image_quotientMk_eq_between`), expressing the saturation of every
-quasi-compact open set as an intersection of `r`-invariant open neighbourhoods contained in
-quasi-compact opens (`TauCeti.preimage_image_quotientMk_eq_sInter`).
+Assuming in addition that the first projection is quasi-compact ({name}`IsSpectralMap`),
+$`r`-saturations preserve local pro-constructibility
+({forward}`TauCeti.IsLocallyProConstructible.preimage_image_quotientMk`). Taking complements of
+closures of saturations produces $`r`-invariant open neighbourhoods between any $`r`-invariant
+generalization-stable set and any open set containing it
+({forward}`TauCeti.exists_isOpen_preimage_image_quotientMk_eq_between`), expressing the saturation
+of every quasi-compact open set as an intersection of $`r`-invariant open neighbourhoods contained
+in quasi-compact opens ({forward}`TauCeti.preimage_image_quotientMk_eq_sInter`).
 
-Globally on a spectral space `X`, if `{q : X × X | r q.1 q.2}` is pro-constructible, the first
-projection is generalizing, and `Quotient r` admits a topological basis whose preimages under
-`Quotient.mk r` are quasi-compact, then `Quotient r` is spectral and `Quotient.mk r` is a
-generalizing spectral map (`TauCeti.spectralSpace_quotient`): the topology coinduced on
-`Quotient r` from the constructible topology of `X` is compact and makes each basis element clopen,
-so `TauCeti.spectralSpace_of_isClopen_generateFrom` applies.
+Globally on a spectral space $`X`, if {forward_lean}`{q : X × X | (r : Setoid X) q.1 q.2}` is
+pro-constructible, the first projection is generalizing, and {forward_lean}`Quotient r` admits a
+topological basis whose preimages under {forward_lean}`Quotient.mk r` are quasi-compact, then
+{forward_lean}`Quotient r` is spectral and {forward_lean}`Quotient.mk r` is a generalizing spectral
+map ({forward}`TauCeti.spectralSpace_quotient`): the topology coinduced on
+{forward_lean}`Quotient r` from the constructible topology of $`X` is compact and makes each basis
+element clopen, so {name}`TauCeti.spectralSpace_of_isClopen_generateFrom` applies.
 
-Finally, when the first projection from `{q : X × X // r q.1 q.2}` to `X` is an open map, it is
-automatically generalizing (`TauCeti.generalizingMap_fst_of_isOpenMap`). On a spectral space `X`
-this makes `Quotient r` spectral with spectral quotient map
-(`TauCeti.spectralSpace_quotient_of_isOpenMap`). On any locally spectral space `X`, restricting `r`
-to spectral open charts via `IsOpen.quotientComapHomeomorphImage` — without requiring the charts to
-be `r`-invariant — shows that `Quotient r` is locally spectral and quasiseparated and that
-`Quotient.mk r` is locally spectral (`TauCeti.isLocallySpectralSpace_quotient_of_isOpenMap`,
-`TauCeti.quasiSeparatedSpace_quotient_of_isOpenMap`,
-`TauCeti.isLocallySpectralMap_quotientMk_of_isOpenMap`).
+Finally, when the first projection from {forward_lean}`{q : X × X // (r : Setoid X) q.1 q.2}` to
+$`X` is an open map, it is automatically generalizing
+({forward}`TauCeti.generalizingMap_fst_of_isOpenMap`). On a spectral space $`X` this makes
+{forward_lean}`Quotient r` spectral with spectral quotient map
+({forward}`TauCeti.spectralSpace_quotient_of_isOpenMap`). On any locally spectral space $`X`,
+restricting $`r` to spectral open charts via {name}`IsOpen.quotientComapHomeomorphImage` — without
+requiring the charts to be $`r`-invariant — shows that {forward_lean}`Quotient r` is locally
+spectral and quasiseparated and that {forward_lean}`Quotient.mk r` is locally spectral
+({forward}`TauCeti.isLocallySpectralSpace_quotient_of_isOpenMap`,
+{forward}`TauCeti.quasiSeparatedSpace_quotient_of_isOpenMap`,
+{forward}`TauCeti.isLocallySpectralMap_quotientMk_of_isOpenMap`).
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343, §2, Lemmas 2.7, 2.9, and 2.10.
+* P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343, §2, Lemmas 2.7, 2.9, and 2.10.
 * [The Stacks Project, Tags 0APA and 0APB](https://stacks.math.columbia.edu/tag/0APA).
 -/
 
@@ -99,16 +110,16 @@ end Setoid
 
 namespace IsSpectralMap
 
-/-- If the first projection from `{q : X × X // r q.1 q.2}` is a spectral map, then the saturation
-of every quasi-compact open subset of `X` is quasi-compact. -/
+/-- If the first projection from {lean}`{q : X × X // r q.1 q.2}` is a spectral map, then the
+saturation of every quasi-compact open subset of {lean}`X` is quasi-compact. -/
 theorem isCompact_preimage_image_quotientMk {r : Setoid X}
     (hs : IsSpectralMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1) {W : Set X} (hWo : IsOpen W)
     (hWc : IsCompact W) : IsCompact (Quotient.mk r ⁻¹' (Quotient.mk r '' W)) := by
   rw [r.preimage_image_quotientMk]
   exact (hs.isCompact_preimage_of_isOpen hWo hWc).image (continuous_snd.comp continuous_subtypeVal)
 
-/-- On a prespectral space, if the first projection from `{q : X × X // r q.1 q.2}` is both a
-spectral map and an open map, then `Quotient.mk r : X → Quotient r` is a spectral map. -/
+/-- On a prespectral space, if the first projection from {lean}`{q : X × X // r q.1 q.2}` is both a
+spectral map and an open map, then {lean}`Quotient.mk r : X → Quotient r` is a spectral map. -/
 theorem isSpectralMap_quotientMk_of_isOpenMap [PrespectralSpace X] {r : Setoid X}
     (hs_qc : IsSpectralMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1)
     (hs_open : IsOpenMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1) :
@@ -132,9 +143,9 @@ theorem IsLocallyProConstructible.setOfPred_rel {r : Setoid X}
     (x : X) : IsLocallyProConstructible {y : X | r x y} :=
   hR.preimage_prodMk_right hX x
 
-/-- When `X` is locally spectral and the first projection from `{q : X × X // r q.1 q.2}` is
-generalizing, the closure of any `r`-invariant locally pro-constructible subset `F ⊆ X` is again
-`r`-invariant. -/
+/-- When {lean}`X` is locally spectral and the first projection from
+{lean}`{q : X × X // r q.1 q.2}` is generalizing, the closure of any {lean}`r`-invariant locally
+pro-constructible subset $`F \subseteq X` is again {lean}`r`-invariant. -/
 theorem IsLocallyProConstructible.preimage_image_quotientMk_closure {F : Set X}
     (hF : IsLocallyProConstructible F) (hX : IsLocallySpectralSpace X) {r : Setoid X}
     (hs : GeneralizingMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1)
@@ -164,9 +175,9 @@ private theorem exists_minimal_rel {r : Setoid X}
   have hspec : (⟨ξ, hξ⟩ : S) ⤳ η.val := IsInducing.subtypeVal.specializes_iff.mp hξη
   exact congrArg Subtype.val (mem_genericPoints_iff.mp η.property ⟨ξ, hξ⟩ hspec)
 
-/-- If `X` is locally spectral, `{q : X × X | r q.1 q.2}` is locally pro-constructible, and the
-first projection from `{q : X × X // r q.1 q.2}` is generalizing, then `Quotient.mk r` is a
-generalizing map. -/
+/-- If {lean}`X` is locally spectral, {lean}`{q : X × X | r q.1 q.2}` is locally pro-constructible,
+and the first projection from {lean}`{q : X × X // r q.1 q.2}` is generalizing, then
+{lean}`Quotient.mk r` is a generalizing map. -/
 theorem generalizingMap_quotientMk (hX : IsLocallySpectralSpace X) {r : Setoid X}
     (hR : IsLocallyProConstructible {q : X × X | r q.1 q.2})
     (hs : GeneralizingMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1) :
@@ -186,9 +197,10 @@ theorem generalizingMap_quotientMk (hX : IsLocallySpectralSpace X) {r : Setoid X
   obtain ⟨x, hax, hxy⟩ := hy_cl
   exact ⟨x, hxy, (Quotient.sound hax).symm⟩
 
-/-- If `X` is locally spectral, `{q : X × X | r q.1 q.2}` is locally pro-constructible, and the
-first projection from `{q : X × X // r q.1 q.2}` is generalizing, then `Quotient r` is a T₀ space
-(Scholze, *Étale cohomology of diamonds*, Lemma 2.7, first assertion). -/
+/-- If {lean}`X` is locally spectral, {lean}`{q : X × X | r q.1 q.2}` is locally pro-constructible,
+and the first projection from {lean}`{q : X × X // r q.1 q.2}` is generalizing, then
+{lean}`Quotient r` is a T₀ space (Scholze, _Étale cohomology of diamonds_, Lemma 2.7, first
+assertion). -/
 theorem t0Space_quotient (hX : IsLocallySpectralSpace X) {r : Setoid X}
     (hR : IsLocallyProConstructible {q : X × X | r q.1 q.2})
     (hs : GeneralizingMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1) :
@@ -212,9 +224,9 @@ theorem t0Space_quotient (hX : IsLocallySpectralSpace X) {r : Setoid X}
 
 /-! ### Invariant open neighbourhoods of saturations -/
 
-/-- When `X` is locally spectral, `{q : X × X | r q.1 q.2}` is locally pro-constructible, and the
-first projection is a spectral map, the `r`-saturation of every locally pro-constructible subset of
-`X` is locally pro-constructible. -/
+/-- When {lean}`X` is locally spectral, {lean}`{q : X × X | r q.1 q.2}` is locally
+pro-constructible, and the first projection is a spectral map, the {lean}`r`-saturation of every
+locally pro-constructible subset of {lean}`X` is locally pro-constructible. -/
 theorem IsLocallyProConstructible.preimage_image_quotientMk {F : Set X}
     (hF : IsLocallyProConstructible F) (hX : IsLocallySpectralSpace X) {r : Setoid X}
     (hR : IsLocallyProConstructible {q : X × X | r q.1 q.2})
@@ -225,8 +237,9 @@ theorem IsLocallyProConstructible.preimage_image_quotientMk {F : Set X}
     (hR.isLocallySpectralSpace (hX.prod hX)) (hR.isLocallySpectralMap_snd hX)
     (r.isSpectralMap_snd_iff_fst.mpr hs_qc)
 
-/-- Between any `r`-invariant generalization-stable subset `E ⊆ X` and any open subset `W' ⊇ E`,
-there is an `r`-invariant open subset `U` with `E ⊆ U ⊆ W'`. -/
+/-- Between any {lean}`r`-invariant generalization-stable subset $`E \subseteq X` and any open
+subset $`W' \supseteq E`, there is an {lean}`r`-invariant open subset $`U` with
+$`E \subseteq U \subseteq W'`. -/
 theorem exists_isOpen_preimage_image_quotientMk_eq_between (hX : IsLocallySpectralSpace X)
     {r : Setoid X} (hR : IsLocallyProConstructible {q : X × X | r q.1 q.2})
     (hs_gen : GeneralizingMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1)
@@ -255,11 +268,11 @@ theorem exists_isOpen_preimage_image_quotientMk_eq_between (hX : IsLocallySpectr
   · rw [compl_subset_comm]
     exact (subset_preimage_image (Quotient.mk r) W'ᶜ).trans subset_closure
 
-/-- **Scholze, *Étale cohomology of diamonds*, Lemma 2.7** (intersection form): on a locally
-spectral space `X`, when `{q : X × X | r q.1 q.2}` is locally pro-constructible and the first
-projection is generalizing and quasi-compact (`IsSpectralMap`), the `r`-saturation of any
-quasi-compact open subset `W ⊆ X` is the intersection of the `r`-invariant open subsets containing
-it that are themselves contained in quasi-compact opens. -/
+/-- *Scholze, _Étale cohomology of diamonds_, Lemma 2.7* (intersection form): on a locally spectral
+space {lean}`X`, when {lean}`{q : X × X | r q.1 q.2}` is locally pro-constructible and the first
+projection is generalizing and quasi-compact ({name}`IsSpectralMap`), the {lean}`r`-saturation of
+any quasi-compact open subset $`W \subseteq X` is the intersection of the {lean}`r`-invariant open
+subsets containing it that are themselves contained in quasi-compact opens. -/
 theorem preimage_image_quotientMk_eq_sInter (hX : IsLocallySpectralSpace X) {r : Setoid X}
     (hR : IsLocallyProConstructible {q : X × X | r q.1 q.2})
     (hs_gen : GeneralizingMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1)
@@ -285,9 +298,9 @@ theorem preimage_image_quotientMk_eq_sInter (hX : IsLocallySpectralSpace X) {r :
     exists_isOpen_preimage_image_quotientMk_eq_between hX hR hs_gen hs_qc hEinv hEgen hW'o hEW'
   exact hUW' (mem_sInter.mp hx U ⟨hUo, hUinv, hEU, W', hW'o, hW'c, hUW'⟩)
 
-/-- **Scholze, *Étale cohomology of diamonds*, Lemma 2.7** (sandwich form): every quasi-compact open
-`W ⊆ X` is contained in an `r`-invariant open subset `U` inside a quasi-compact open `W'` whose
-`r`-saturation is the intersection of all quasi-compact opens containing it. -/
+/-- *Scholze, _Étale cohomology of diamonds_, Lemma 2.7* (sandwich form): every quasi-compact open
+$`W \subseteq X` is contained in an {lean}`r`-invariant open subset $`U` inside a quasi-compact open
+$`W'` whose {lean}`r`-saturation is the intersection of all quasi-compact opens containing it. -/
 theorem exists_isOpen_preimage_image_quotientMk_subset_sInter (hX : IsLocallySpectralSpace X)
     {r : Setoid X} (hR : IsLocallyProConstructible {q : X × X | r q.1 q.2})
     (hs_gen : GeneralizingMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1)
@@ -319,11 +332,12 @@ theorem exists_isOpen_preimage_image_quotientMk_subset_sInter (hX : IsLocallySpe
 
 /-! ### Global spectral quotient criterion -/
 
-/-- **Scholze, *Étale cohomology of diamonds*, Lemma 2.9**: let `X` be a spectral space and
-`r : Setoid X` an equivalence relation whose graph `{q : X × X | r q.1 q.2}` is pro-constructible in
-`X × X` and whose first projection is generalizing. If `Quotient r` admits a topological basis `B`
-such that `Quotient.mk r ⁻¹' b` is quasi-compact for every `b ∈ B`, then `Quotient r` is a spectral
-space and `Quotient.mk r` is a generalizing spectral map. -/
+/-- *Scholze, _Étale cohomology of diamonds_, Lemma 2.9*: let {lean}`X` be a spectral space and
+{lean}`r : Setoid X` an equivalence relation whose graph {lean}`{q : X × X | r q.1 q.2}` is
+pro-constructible in $`X \times X` and whose first projection is generalizing. If {lean}`Quotient r`
+admits a topological basis {lean}`B` such that {forward_lean}`Quotient.mk r ⁻¹' b` is quasi-compact
+for every $`b \in B`, then {lean}`Quotient r` is a spectral space and {lean}`Quotient.mk r` is a
+generalizing spectral map. -/
 theorem spectralSpace_quotient [SpectralSpace X] {r : Setoid X}
     (hR : IsProConstructible {q : X × X | r q.1 q.2})
     (hs : GeneralizingMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1)
@@ -339,8 +353,8 @@ theorem spectralSpace_quotient [SpectralSpace X] {r : Setoid X}
 
 /-! ### Open-projection quotients -/
 
-/-- When `X` is locally spectral and `{q : X × X | r q.1 q.2}` is locally pro-constructible, an
-open first projection is automatically generalizing. -/
+/-- When {lean}`X` is locally spectral and {lean}`{q : X × X | r q.1 q.2}` is locally
+pro-constructible, an open first projection is automatically generalizing. -/
 theorem generalizingMap_fst_of_isOpenMap (hX : IsLocallySpectralSpace X) {r : Setoid X}
     (hR : IsLocallyProConstructible {q : X × X | r q.1 q.2})
     (hs_open : IsOpenMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1) :
@@ -360,9 +374,10 @@ theorem generalizingMap_fst_of_isOpenMap (hX : IsLocallySpectralSpace X) {r : Se
   obtain ⟨p, hpb, hpq⟩ := hq_cl
   exact ⟨p, hpq, hpb⟩
 
-/-- **Scholze, *Étale cohomology of diamonds*, Lemma 2.10** (global case): if `X` is spectral,
-`{q : X × X | r q.1 q.2}` is pro-constructible in `X × X`, and the first projection from
-`{q : X × X // r q.1 q.2}` to `X` is an open map, then `Quotient r` is a spectral space. -/
+/-- *Scholze, _Étale cohomology of diamonds_, Lemma 2.10* (global case): if {lean}`X` is spectral,
+{lean}`{q : X × X | r q.1 q.2}` is pro-constructible in $`X \times X`, and the first projection from
+{lean}`{q : X × X // r q.1 q.2}` to {lean}`X` is an open map, then {lean}`Quotient r` is a spectral
+space. -/
 theorem spectralSpace_quotient_of_isOpenMap [SpectralSpace X] {r : Setoid X}
     (hR : IsProConstructible {q : X × X | r q.1 q.2})
     (hs_open : IsOpenMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1) :
@@ -377,8 +392,8 @@ theorem spectralSpace_quotient_of_isOpenMap [SpectralSpace X] {r : Setoid X}
   rintro _ ⟨W, ⟨hWo, hWc⟩, rfl⟩
   exact hR.isSpectralMap_fst.isCompact_preimage_image_quotientMk hWo hWc
 
-/-- Restricting a locally pro-constructible equivalence relation to a spectral open subset `W ⊆ X`
-yields a pro-constructible equivalence relation on `W`. -/
+/-- Restricting a locally pro-constructible equivalence relation to a spectral open subset
+$`W \subseteq X` yields a pro-constructible equivalence relation on {lean}`W`. -/
 theorem IsLocallyProConstructible.isProConstructible_comap {r : Setoid X}
     (hR : IsLocallyProConstructible {q : X × X | r q.1 q.2}) {W : Set X} (hWo : IsOpen W)
     [SpectralSpace W] :
@@ -390,10 +405,10 @@ theorem IsLocallyProConstructible.isProConstructible_comap {r : Setoid X}
   ext ⟨w₁, w₂⟩
   simp [eWW, Setoid.comap_rel]
 
-/-- **Scholze, *Étale cohomology of diamonds*, Lemma 2.10** (local space assertion): if `X` is
-locally spectral, `{q : X × X | r q.1 q.2}` is locally pro-constructible in `X × X`, and the first
-projection from `{q : X × X // r q.1 q.2}` to `X` is an open map, then `Quotient r` is locally
-spectral. -/
+/-- *Scholze, _Étale cohomology of diamonds_, Lemma 2.10* (local space assertion): if {lean}`X` is
+locally spectral, {lean}`{q : X × X | r q.1 q.2}` is locally pro-constructible in $`X \times X`, and
+the first projection from {lean}`{q : X × X // r q.1 q.2}` to {lean}`X` is an open map, then
+{lean}`Quotient r` is locally spectral. -/
 theorem isLocallySpectralSpace_quotient_of_isOpenMap (hX : IsLocallySpectralSpace X)
     {r : Setoid X} (hR : IsLocallyProConstructible {q : X × X | r q.1 q.2})
     (hs_open : IsOpenMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1) :
@@ -410,10 +425,10 @@ theorem isLocallySpectralSpace_quotient_of_isOpenMap (hX : IsLocallySpectralSpac
   have : CompactSpace (Quotient.mk r '' W) := e.compactSpace
   exact ⟨Quotient.mk r '' W, hq_open W hWo, ⟨x, hxW, rfl⟩, e.symm.isOpenEmbedding.spectralSpace⟩
 
-/-- **Scholze, *Étale cohomology of diamonds*, Lemma 2.10** (local map assertion): if `X` is
-locally spectral, `{q : X × X | r q.1 q.2}` is locally pro-constructible in `X × X`, and the first
-projection from `{q : X × X // r q.1 q.2}` to `X` is an open map, then
-`Quotient.mk r : X → Quotient r` is locally spectral. -/
+/-- *Scholze, _Étale cohomology of diamonds_, Lemma 2.10* (local map assertion): if {lean}`X` is
+locally spectral, {lean}`{q : X × X | r q.1 q.2}` is locally pro-constructible in $`X \times X`, and
+the first projection from {lean}`{q : X × X // r q.1 q.2}` to {lean}`X` is an open map, then
+{lean}`Quotient.mk r : X → Quotient r` is locally spectral. -/
 theorem isLocallySpectralMap_quotientMk_of_isOpenMap (hX : IsLocallySpectralSpace X)
     {r : Setoid X} (hR : IsLocallyProConstructible {q : X × X | r q.1 q.2})
     (hs_open : IsOpenMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1) :
@@ -436,11 +451,11 @@ theorem isLocallySpectralMap_quotientMk_of_isOpenMap (hX : IsLocallySpectralSpac
   exact e.isProperMap.isSpectralMap.comp
     (hRW.isSpectralMap_fst.isSpectralMap_quotientMk_of_isOpenMap hsW)
 
-/-- **Scholze, *Étale cohomology of diamonds*, Lemma 2.10** (quasiseparatedness assertion): if `X`
-is locally spectral, `{q : X × X | r q.1 q.2}` is locally pro-constructible in `X × X`, and the
-first projection from `{q : X × X // r q.1 q.2}` to `X` is an open map, then `Quotient r` is
-quasiseparated, without any global quasiseparatedness or quasi-compactness assumption on `X` or the
-projections. -/
+/-- *Scholze, _Étale cohomology of diamonds_, Lemma 2.10* (quasiseparatedness assertion): if
+{lean}`X` is locally spectral, {lean}`{q : X × X | r q.1 q.2}` is locally pro-constructible in
+$`X \times X`, and the first projection from {lean}`{q : X × X // r q.1 q.2}` to {lean}`X` is an
+open map, then {lean}`Quotient r` is quasiseparated, without any global quasiseparatedness or
+quasi-compactness assumption on {lean}`X` or the projections. -/
 theorem quasiSeparatedSpace_quotient_of_isOpenMap (hX : IsLocallySpectralSpace X)
     {r : Setoid X} (hR : IsLocallyProConstructible {q : X × X | r q.1 q.2})
     (hs_open : IsOpenMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1) :

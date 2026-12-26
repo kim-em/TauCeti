@@ -8,61 +8,70 @@ module
 public import Mathlib.Topology.Perfect
 public import Mathlib.Topology.Constructions
 import TauCeti.Topology.DiscreteSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect sets and spaces: embeddings, homeomorphisms, products, and discrete subsets
 
 An embedding carries a set onto a preperfect set if and only if the set is preperfect
-(`Topology.IsEmbedding.preperfect_image`), and its range is preperfect if and only if its domain
-is a perfect space (`Topology.IsEmbedding.preperfect_range`). A closed embedding likewise
-preserves and reflects perfect sets (`Topology.IsClosedEmbedding.perfect_image`) and perfect spaces
-as ranges (`Topology.IsClosedEmbedding.perfect_range`). In particular, homeomorphisms preserve
-preperfect sets, perfect sets, and perfect spaces (`Homeomorph.preperfect_image`,
-`Homeomorph.perfect_image`, `Homeomorph.perfectSpace_iff`, `Homeomorph.perfectSpace`).
+({forward}`Topology.IsEmbedding.preperfect_image`), and its range is preperfect if and only if its
+domain is a perfect space ({forward}`Topology.IsEmbedding.preperfect_range`). A closed embedding
+likewise preserves and reflects perfect sets ({forward}`Topology.IsClosedEmbedding.perfect_image`)
+and perfect spaces as ranges ({forward}`Topology.IsClosedEmbedding.perfect_range`). In particular,
+homeomorphisms preserve preperfect sets, perfect sets, and perfect spaces
+({forward}`Homeomorph.preperfect_image`, {forward}`Homeomorph.perfect_image`,
+{forward}`Homeomorph.perfectSpace_iff`, {forward}`Homeomorph.perfectSpace`).
 
-In any topological space, removing a subset `S` whose trace `U ∩ S` is discrete from a preperfect
-set `U` leaves `U \ S` dense in `U` (`Preperfect.subset_closure_sdiff_of_isDiscrete`, specialized to
-open sets in perfect spaces by `IsOpen.subset_closure_sdiff_of_isDiscrete`), so continuous maps into
-a Hausdorff space are determined on `U` by their values on `U \ S`
-(`Preperfect.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete`,
-`IsOpen.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete`).
+In any topological space, removing a subset $`S` whose trace $`U \cap S` is discrete from a
+preperfect set $`U` leaves $`U \setminus S` dense in $`U`
+({forward}`Preperfect.subset_closure_sdiff_of_isDiscrete`, specialized to open sets in perfect
+spaces by {forward}`IsOpen.subset_closure_sdiff_of_isDiscrete`), so continuous maps into a Hausdorff
+space are determined on $`U` by their values on $`U \setminus S`
+({forward}`Preperfect.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete`,
+{forward}`IsOpen.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete`).
 
-A nonempty preperfect set is nontrivial (`Preperfect.nontrivial`), and in particular a nonempty
-space without isolated points is nontrivial (`PerfectSpace.nontrivial`). In a `T₁` space without
-isolated points every neighbourhood of a point is infinite, so the injective families indexed by a
-finite type are dense (`TauCeti.dense_setOf_injective`). A product `∀ i, π i` of topological
-spaces is perfect if and only if either infinitely many factors are nontrivial or some
-factor is itself a perfect space (`TauCeti.perfectSpace_pi_iff`), with no separation axiom needed.
-In particular, a product of infinitely many nontrivial spaces is perfect
-(`TauCeti.perfectSpace_pi`), covering Cantor space `ℕ → Bool` and Baire space `ℕ → ℕ`.
+A nonempty preperfect set is nontrivial ({forward}`Preperfect.nontrivial`), and in particular a
+nonempty space without isolated points is nontrivial ({forward}`PerfectSpace.nontrivial`). In a
+$`T_1` space without isolated points every neighbourhood of a point is infinite, so the injective
+families indexed by a finite type are dense ({forward}`TauCeti.dense_setOf_injective`). A product
+$`\prod_{i} \pi(i)` of topological spaces is perfect if and only if either infinitely many factors
+are nontrivial or some factor is itself a perfect space ({forward}`TauCeti.perfectSpace_pi_iff`),
+with no separation axiom needed. In particular, a product of infinitely many nontrivial spaces is
+perfect ({forward}`TauCeti.perfectSpace_pi`), covering Cantor space {lean}`ℕ → Bool` and Baire space
+$`\mathbb{N} \to \mathbb{N}`.
 
 ## Main results
 
-* `Topology.IsEmbedding.preperfect_image`, `Topology.IsEmbedding.preperfect_range`,
-  `Topology.IsClosedEmbedding.perfect_image`, `Topology.IsClosedEmbedding.perfect_range`:
-  preservation and reflection of preperfect sets, perfect sets, and perfect spaces along embeddings
-  and closed embeddings.
-* `Homeomorph.preperfect_image`, `Homeomorph.perfect_image`, `Homeomorph.perfectSpace_iff`,
-  `Homeomorph.perfectSpace`: preservation of preperfect sets, perfect sets, and perfect spaces
-  under homeomorphisms.
-* `Preperfect.subset_closure_sdiff_of_isDiscrete`,
-  `IsOpen.subset_closure_sdiff_of_isDiscrete`,
-  `Preperfect.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete`,
-  `IsOpen.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete`: density and continuous-extension
-  uniqueness across discrete subsets of preperfect sets and open sets in perfect spaces.
-* `Preperfect.nontrivial`, `PerfectSpace.nontrivial`: nonempty preperfect sets and nonempty perfect
-  spaces have at least two distinct points.
-* `TauCeti.dense_setOf_injective`: in a `T₁` perfect space, injective families over a finite
-  type are dense.
-* `TauCeti.perfectSpace_pi_iff`, `TauCeti.perfectSpace_pi`: exact characterization of perfect
-  product spaces, and the instance for infinite products of nontrivial spaces.
+* {forward}`Topology.IsEmbedding.preperfect_image`,
+  {forward}`Topology.IsEmbedding.preperfect_range`,
+  {forward}`Topology.IsClosedEmbedding.perfect_image`,
+  {forward}`Topology.IsClosedEmbedding.perfect_range`: preservation and reflection of preperfect
+  sets, perfect sets, and perfect spaces along embeddings and closed embeddings.
+* {forward}`Homeomorph.preperfect_image`, {forward}`Homeomorph.perfect_image`,
+  {forward}`Homeomorph.perfectSpace_iff`, {forward}`Homeomorph.perfectSpace`: preservation of
+  preperfect sets, perfect sets, and perfect spaces under homeomorphisms.
+* {forward}`Preperfect.subset_closure_sdiff_of_isDiscrete`,
+  {forward}`IsOpen.subset_closure_sdiff_of_isDiscrete`,
+  {forward}`Preperfect.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete`,
+  {forward}`IsOpen.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete`: density and
+  continuous-extension uniqueness across discrete subsets of preperfect sets and open sets in
+  perfect spaces.
+* {forward}`Preperfect.nontrivial`, {forward}`PerfectSpace.nontrivial`: nonempty preperfect sets and
+  nonempty perfect spaces have at least two distinct points.
+* {forward}`TauCeti.dense_setOf_injective`: in a $`T_1` perfect space, injective families over a
+  finite type are dense.
+* {forward}`TauCeti.perfectSpace_pi_iff`, {forward}`TauCeti.perfectSpace_pi`: exact characterization
+  of perfect product spaces, and the instance for infinite products of nontrivial spaces.
 
 ## References
 
-* The argument for Cantor space follows `accPt_univ_natBool` in
-  `cameronfreer/infinitary-logic` at commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
-  `InfinitaryLogic/Descriptive/PerfectAntichain.lean`; here it is stated as an exact
-  characterization of arbitrary products of topological spaces.
+* The argument for Cantor space follows accPt\_univ\_natBool in
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  [InfinitaryLogic/Descriptive/PerfectAntichain.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/PerfectAntichain.lean);
+  here it is stated as an exact characterization of arbitrary products of topological spaces.
 -/
 
 public section
@@ -122,7 +131,8 @@ section DiscreteSubset
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- Every preperfect set `U` is contained in the closure of `U \ S` whenever `U ∩ S` is discrete. -/
+/-- Every preperfect set {lean}`U` is contained in the closure of {lean}`U \ S` whenever $`U \cap S`
+is discrete. -/
 theorem Preperfect.subset_closure_sdiff_of_isDiscrete {U S : Set X} (hU : Preperfect U)
     (hS : IsDiscrete (U ∩ S)) : U ⊆ closure (U \ S) := fun x hx ↦ by
   by_cases hxS : x ∈ S
@@ -131,24 +141,24 @@ theorem Preperfect.subset_closure_sdiff_of_isDiscrete {U S : Set X} (hU : Preper
       (le_inf nhdsWithin_le_nhds (le_principal_iff.2 (hS.sdiff_mem_nhdsWithin hx hxS)))
   · exact subset_closure ⟨hx, hxS⟩
 
-/-- In a perfect space, every open set `U` is contained in the closure of `U \ S` whenever `U ∩ S`
-is discrete. -/
+/-- In a perfect space, every open set {lean}`U` is contained in the closure of {lean}`U \ S`
+whenever $`U \cap S` is discrete. -/
 theorem IsOpen.subset_closure_sdiff_of_isDiscrete [PerfectSpace X] {U S : Set X}
     (hU : IsOpen U) (hS : IsDiscrete (U ∩ S)) : U ⊆ closure (U \ S) :=
   hU.preperfect.subset_closure_sdiff_of_isDiscrete hS
 
-/-- **Uniqueness of continuous extensions across a discrete set.** If `U` is preperfect and `U ∩ S`
-is discrete, any two maps into a `T₂` space that are continuous on `U` and agree on `U \ S` agree on
-all of `U`. -/
+/-- *Uniqueness of continuous extensions across a discrete set.* If {lean}`U` is preperfect and
+$`U \cap S` is discrete, any two maps into a $`T_2` space that are continuous on {lean}`U` and agree
+on {lean}`U \ S` agree on all of {lean}`U`. -/
 theorem Preperfect.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete {Y : Type*}
     [TopologicalSpace Y] [T2Space Y] {g₁ g₂ : X → Y} {U S : Set X} (hU : Preperfect U)
     (hS : IsDiscrete (U ∩ S)) (hg₁ : ContinuousOn g₁ U) (hg₂ : ContinuousOn g₂ U)
     (heq : EqOn g₁ g₂ (U \ S)) : EqOn g₁ g₂ U :=
   heq.of_subset_closure hg₁ hg₂ sdiff_subset (hU.subset_closure_sdiff_of_isDiscrete hS)
 
-/-- **Uniqueness of continuous extensions across a discrete set in a perfect space.** If `U` is open
-in a perfect space and `U ∩ S` is discrete, any two maps into a `T₂` space that are continuous on
-`U` and agree on `U \ S` agree on all of `U`. -/
+/-- *Uniqueness of continuous extensions across a discrete set in a perfect space.* If {lean}`U` is
+open in a perfect space and $`U \cap S` is discrete, any two maps into a $`T_2` space that are
+continuous on {lean}`U` and agree on {lean}`U \ S` agree on all of {lean}`U`. -/
 theorem IsOpen.eqOn_of_continuousOn_of_eqOn_sdiff_of_isDiscrete [PerfectSpace X] {Y : Type*}
     [TopologicalSpace Y] [T2Space Y] {g₁ g₂ : X → Y} {U S : Set X} (hU : IsOpen U)
     (hS : IsDiscrete (U ∩ S)) (hg₁ : ContinuousOn g₁ U) (hg₂ : ContinuousOn g₂ U)
@@ -173,7 +183,7 @@ theorem PerfectSpace.nontrivial (X : Type*) [TopologicalSpace X] [PerfectSpace X
 
 namespace TauCeti
 
-/-- **Injective families are dense.** In a `T₁` space without isolated points, the injective
+/-- *Injective families are dense.* In a $`T_1` space without isolated points, the injective
 families indexed by a finite type are dense in the space of all families: near any family, its
 entries can be moved apart, since every neighbourhood of a point is infinite. -/
 theorem dense_setOf_injective {X : Type*} [TopologicalSpace X] [T1Space X] [PerfectSpace X]
@@ -202,8 +212,8 @@ theorem dense_setOf_injective {X : Type*} [TopologicalSpace X] [T1Space X] [Perf
   obtain ⟨w, hwV, hw⟩ := key Finset.univ
   exact ⟨w, hVU fun l _ ↦ hwV l, fun l l' h ↦ hw (by simp) (by simp) h⟩
 
-/-- **Characterization of perfect product spaces.** A product `∀ i, π i` of topological spaces is
-perfect if and only if either infinitely many factors are nontrivial or some factor is itself a
+/-- *Characterization of perfect product spaces.* A product {lean}`∀ i, π i` of topological spaces
+is perfect if and only if either infinitely many factors are nontrivial or some factor is itself a
 perfect space (which includes the case where some factor is empty). No separation assumption is
 needed on the factors. -/
 theorem perfectSpace_pi_iff {ι : Type*} {π : ι → Type*} [∀ i, TopologicalSpace (π i)] :
@@ -252,8 +262,9 @@ theorem perfectSpace_pi_iff {ι : Type*} {π : ι → Type*} [∀ i, Topological
     · rw [Function.update_of_ne hin]
       exact mem_of_mem_nhds (hV i)
 
-/-- **A product of infinitely many nontrivial spaces is perfect**, with no separation assumption on
-the factors. In particular Cantor space `ℕ → Bool` and Baire space `ℕ → ℕ` are perfect. -/
+/-- *A product of infinitely many nontrivial spaces is perfect*, with no separation assumption on
+the factors. In particular Cantor space {lean}`ℕ → Bool` and Baire space
+$`\mathbb{N} \to \mathbb{N}` are perfect. -/
 instance perfectSpace_pi {ι : Type*} {π : ι → Type*} [∀ i, TopologicalSpace (π i)]
     [Infinite ι] [∀ i, Nontrivial (π i)] : PerfectSpace (∀ i, π i) :=
   perfectSpace_pi_iff.2 (Or.inl (infinite_univ.mono fun _ _ ↦ inferInstance))

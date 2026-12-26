@@ -8,52 +8,61 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
 public import Mathlib.Topology.Separation.Hausdorff
 public import TauCeti.Topology.Sheaves.Stalks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of a direct image and the stalks over a fiber
 
-Let `f : X ⟶ Y` be a continuous map and `F` a presheaf on `X`. For every point `y : Y` there is a
-canonical map `fiberStalkMap C f F y : (f_* F)_y ⟶ ∏_{f x = y} F_x` from the stalk of the direct
-image at `y` to the product of the stalks of `F` at the points of the fiber over `y`. Its
-coordinate at `x` is Mathlib's pushforward stalk map `TopCat.Presheaf.stalkPushforward`, so it
-sends the germ at `y` of a section of `F` over `f⁻¹(V)` to the family of its germs at the points of
-the fiber (`TopCat.Presheaf.germ_fiberStalkMap_π`). The map needs no hypothesis on `f`.
+Let $`f : X \longrightarrow Y` be a continuous map and $`F` a presheaf on $`X`. For every point
+$`y : Y` there is a canonical map
+$`\operatorname{fiberStalkMap}(C, f, F, y) : (f_* F)_y \longrightarrow \prod_{f(x) = y} F_x` from
+the stalk of the direct image at $`y` to the product of the stalks of $`F` at the points of the
+fiber over $`y`. Its coordinate at $`x` is Mathlib's pushforward stalk map
+{name}`TopCat.Presheaf.stalkPushforward`, so it sends the germ at $`y` of a section of $`F` over
+$`f^{-1}(V)` to the family of its germs at the points of the fiber
+({forward}`TopCat.Presheaf.germ_fiberStalkMap_π`). The map needs no hypothesis on $`f`.
 
-For the identity map the fiber over `x` is `{x}` and the map is an isomorphism onto the product
-of the single stalk `F_x`. For a composite `f ≫ g` the fiber over `z` is the disjoint union of the
-fibers of `f` over the points of the fiber of `g` over `z`, and the map for `f ≫ g` is the map for
-`g` (applied to `f_* F`), followed by the product of the maps for `f`, followed by the reindexing of
-the iterated product `∏_{g y = z} ∏_{f x = y} F_x` as the product over the fiber of `f ≫ g`.
+For the identity map the fiber over $`x` is $`\{x\}` and the map is an isomorphism onto the product
+of the single stalk $`F_x`. For a composite $`f \gg g` the fiber over $`z` is the disjoint union of
+the fibers of $`f` over the points of the fiber of $`g` over $`z`, and the map for $`f \gg g` is the
+map for $`g` (applied to $`f_* F`), followed by the product of the maps for $`f`, followed by the
+reindexing of the iterated product $`\prod_{g y = z} \prod_{f x = y} F_x` as the product over the
+fiber of $`f \gg g`.
 
-For a sheaf `F` valued in a concrete category with the usual stalk hypotheses (for example sheaves
+For a sheaf $`F` valued in a concrete category with the usual stalk hypotheses (for example sheaves
 of modules or of abelian groups):
 
-* if `f` is a closed map, the map is injective: two germs at `y` that agree at every point of the
-  fiber are represented by sections agreeing on an open set `W` containing the fiber, and
-  `Y \ f(X \ W)` is an open neighbourhood of `y` whose preimage lies in `W`;
-* if moreover `X` is Hausdorff and the fiber over `y` is finite, the map is surjective: finitely
+* if $`f` is a closed map, the map is injective: two germs at $`y` that agree at every point of the
+  fiber are represented by sections agreeing on an open set $`W` containing the fiber, and
+  $`Y \setminus f(X \setminus W)` is an open neighbourhood of $`y` whose preimage lies in $`W`;
+* if moreover $`X` is Hausdorff and the fiber over $`y` is finite, the map is surjective: finitely
   many germs at the fiber points are represented on pairwise disjoint neighbourhoods, glue to a
-  section over their union `W`, and restrict to the preimage of `Y \ f(X \ W)`.
+  section over their union $`W`, and restrict to the preimage of $`Y \setminus f(X \setminus W)`.
 
 Hence the map is an isomorphism for a closed map with finite fibers from a Hausdorff space, and in
 particular for a proper map with finite fibers from a Hausdorff space, since proper maps are closed
-(`IsProperMap.isClosedMap`). No separation or local compactness of `Y`, and no local compactness of
-`X`, is needed. Hausdorffness of `X` cannot be dropped: for the line with two origins folded onto
-the real line and the constant sheaf, the map at `0` is the diagonal `ℤ ⟶ ℤ²`.
+({name (scope := "Mathlib.Topology.Maps.Proper.Basic")}`IsProperMap.isClosedMap`). No separation or
+local compactness of $`Y`, and no local compactness of $`X`, is needed. Hausdorffness of $`X` cannot
+be dropped: for the line with two origins folded onto the real line and the constant sheaf, the map
+at $`0` is the diagonal $`\mathbb{Z} \longrightarrow \mathbb{Z}^2`.
 
 ## Main definitions and results
 
-* `TopCat.Presheaf.fiberStalkMap C f F y`: the canonical map `(f_* F)_y ⟶ ∏_{f x = y} F_x`.
-* `TopCat.Presheaf.germ_fiberStalkMap_π`: its coordinates on germs.
-* `TopCat.Presheaf.fiberStalkMap_naturality`: naturality in the presheaf.
-* `TopCat.Presheaf.fiberStalkMap_id_π`, `TopCat.Presheaf.isIso_fiberStalkMap_id`,
-  `TopCat.Presheaf.inv_fiberStalkMap_id`: the map for the identity.
-* `TopCat.Presheaf.fiberStalkMap_comp_π`, `TopCat.Presheaf.fiberStalkMap_comp`: the map for a
-  composite, coordinatewise and as a factorization through the iterated product.
-* `TopCat.Presheaf.fiberStalkMap_injective`: injectivity for closed maps.
-* `TopCat.Presheaf.fiberStalkMap_surjective`: surjectivity for closed maps from a Hausdorff space
-  at points with finite fibers.
-* `TopCat.Presheaf.isIso_fiberStalkMap`: under both sets of hypotheses the map is an isomorphism.
+* {forward}`TopCat.Presheaf.fiberStalkMap` applied to $`C`, $`f`, $`F` and $`y`: the canonical map
+  $`(f_* F)_y \longrightarrow \prod_{f(x) = y} F_x`.
+* {forward}`TopCat.Presheaf.germ_fiberStalkMap_π`: its coordinates on germs.
+* {forward}`TopCat.Presheaf.fiberStalkMap_naturality`: naturality in the presheaf.
+* {forward}`TopCat.Presheaf.fiberStalkMap_id_π`, {forward}`TopCat.Presheaf.isIso_fiberStalkMap_id`,
+  {forward}`TopCat.Presheaf.inv_fiberStalkMap_id`: the map for the identity.
+* {forward}`TopCat.Presheaf.fiberStalkMap_comp_π`, {forward}`TopCat.Presheaf.fiberStalkMap_comp`:
+  the map for a composite, coordinatewise and as a factorization through the iterated product.
+* {forward}`TopCat.Presheaf.fiberStalkMap_injective`: injectivity for closed maps.
+* {forward}`TopCat.Presheaf.fiberStalkMap_surjective`: surjectivity for closed maps from a Hausdorff
+  space at points with finite fibers.
+* {forward}`TopCat.Presheaf.isIso_fiberStalkMap`: under both sets of hypotheses the map is an
+  isomorphism.
 
 ## References
 
@@ -77,25 +86,27 @@ namespace TopCat.Presheaf
 variable (C : Type u) [Category.{v} C] [HasColimits.{v} C] [HasProducts.{v} C]
   {X Y Z : TopCat.{v}}
 
-/-- The canonical map from the stalk at `y` of the direct image `f_* F` to the product of the
-stalks of `F` at the points of the fiber of `f` over `y`. Its coordinate at `x` is the pushforward
-stalk map `(f_* F)_{f x} ⟶ F_x`, transported along `f x = y`. -/
+/-- The canonical map from the stalk at {lean}`y` of the direct image $`f_* F` to the product of the
+stalks of {lean}`F` at the points of the fiber of {lean}`f` over {lean}`y`. Its coordinate at $`x`
+is the pushforward stalk map $`(f_* F)_{f(x)} \longrightarrow F_x`, transported along $`f(x) = y`.
+-/
 def fiberStalkMap (f : X ⟶ Y) (F : X.Presheaf C) (y : Y) :
     (f _* F).stalk y ⟶ ∏ᶜ fun x : { x : X // f x = y } ↦ F.stalk x.val :=
   Pi.lift fun x ↦ eqToHom (congrArg (f _* F).stalk x.property.symm) ≫ F.stalkPushforward C f x.val
 
 variable {C}
 
-/-- The coordinate of `fiberStalkMap` at a point `x` of the fiber is the pushforward stalk map,
-transported along `f x = y`. -/
+/-- The coordinate of {name}`fiberStalkMap` at a point {lean}`x` of the fiber is the pushforward
+stalk map, transported along {lean}`f x = y`. -/
 @[reassoc]
 theorem fiberStalkMap_π (f : X ⟶ Y) (F : X.Presheaf C) (y : Y) (x : { x : X // f x = y }) :
     fiberStalkMap C f F y ≫ Pi.π _ x =
       eqToHom (congrArg (f _* F).stalk x.property.symm) ≫ F.stalkPushforward C f x.val := by
   simp [fiberStalkMap]
 
-/-- `fiberStalkMap` sends the germ at `y` of a section of `f_* F` over `U`, that is, of a section
-of `F` over `f⁻¹(U)`, to its germs at the points of the fiber over `y`. -/
+/-- {name}`fiberStalkMap` sends the germ at {lean}`y` of a section of $`f_* F` over {lean}`U`, that
+is, of a section of {lean}`F` over $`f^{-1}(U)`, to its germs at the points of the fiber over
+{lean}`y`. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem germ_fiberStalkMap_π (f : X ⟶ Y) (F : X.Presheaf C) {y : Y} (U : Opens Y) (hy : y ∈ U)
     (x : { x : X // f x = y }) :
@@ -104,7 +115,7 @@ theorem germ_fiberStalkMap_π (f : X ⟶ Y) (F : X.Presheaf C) {y : Y} (U : Open
   obtain ⟨x, rfl⟩ := x
   simp [fiberStalkMap_π]
 
-/-- `fiberStalkMap` is natural in the presheaf. -/
+/-- {name}`fiberStalkMap` is natural in the presheaf. -/
 @[reassoc]
 theorem fiberStalkMap_naturality (f : X ⟶ Y) {F G : X.Presheaf C} (α : F ⟶ G) (y : Y) :
     (stalkFunctor C y).map ((pushforward C f).map α) ≫ fiberStalkMap C f G y =
@@ -123,8 +134,8 @@ theorem fiberStalkMap_naturality (f : X ⟶ Y) {F G : X.Presheaf C} (α : F ⟶ 
     (Pi.map_π (fun x' : { x' : X // f x' = f x } ↦ (stalkFunctor C x'.val).map α) ⟨x, rfl⟩)).trans
     ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ (stalkFunctor C x).map α) hF)))).symm
 
-/-- For the identity map, the coordinate of `fiberStalkMap` at the unique point `x` of the fiber
-over `x` is the identity of the stalk `F_x`. -/
+/-- For the identity map, the coordinate of {name}`fiberStalkMap` at the unique point {lean}`x` of
+the fiber over {lean}`x` is the identity of the stalk $`F_x`. -/
 @[reassoc]
 theorem fiberStalkMap_id_π (F : X.Presheaf C) (x : X) :
     fiberStalkMap C (𝟙 X) F x ≫ Pi.π _ ⟨x, rfl⟩ = 𝟙 (F.stalk x) := by
@@ -133,7 +144,8 @@ theorem fiberStalkMap_id_π (F : X.Presheaf C) (x : X) :
   -- morphisms are cancelled as terms.
   exact (Category.id_comp _).trans ((stalkFunctor C x).map_id _)
 
-/-- For the identity map, `fiberStalkMap` is an isomorphism: the fiber over `x` is `{x}`. -/
+/-- For the identity map, {name}`fiberStalkMap` is an isomorphism: the fiber over {lean}`x` is
+$`\{x\}`. -/
 instance isIso_fiberStalkMap_id (F : X.Presheaf C) (x : X) :
     IsIso (fiberStalkMap C (𝟙 X) F x) := by
   let : Unique { x' : X // (𝟙 X) x' = x } := ⟨⟨⟨x, rfl⟩⟩, fun x' ↦ Subtype.ext x'.property⟩
@@ -142,17 +154,17 @@ instance isIso_fiberStalkMap_id (F : X.Presheaf C) (x : X) :
   have : IsIso (fiberStalkMap C (𝟙 X) F x ≫ (productUniqueIso _).hom) := h ▸ IsIso.id _
   exact IsIso.of_isIso_comp_right _ (productUniqueIso _).hom
 
-/-- For the identity map, the inverse of `fiberStalkMap` is the projection to the stalk at the
-unique point `x` of the fiber over `x`. -/
+/-- For the identity map, the inverse of {name}`fiberStalkMap` is the projection to the stalk at the
+unique point {lean}`x` of the fiber over {lean}`x`. -/
 @[simp]
 theorem inv_fiberStalkMap_id (F : X.Presheaf C) (x : X) :
     inv (fiberStalkMap C (𝟙 X) F x) =
       Pi.π (fun x' : { x' : X // (𝟙 X) x' = x } ↦ F.stalk x'.val) ⟨x, rfl⟩ :=
   IsIso.inv_eq_of_hom_inv_id (fiberStalkMap_id_π F x)
 
-/-- The coordinate of `fiberStalkMap` for a composite `f ≫ g` at a point `x` of the fiber over `z`
-is the coordinate at `x` of the map for `f` over `f x`, after the coordinate at `f x` of the map
-for `g` applied to `f_* F`. -/
+/-- The coordinate of {name}`fiberStalkMap` for a composite $`f \gg g` at a point {lean}`x` of the
+fiber over {lean}`z` is the coordinate at {lean}`x` of the map for {lean}`f` over {lean}`f x`, after
+the coordinate at {lean}`f x` of the map for {lean}`g` applied to $`f_* F`. -/
 @[reassoc]
 theorem fiberStalkMap_comp_π (f : X ⟶ Y) (g : Y ⟶ Z) (F : X.Presheaf C) (z : Z)
     (x : { x : X // (f ≫ g) x = z }) :
@@ -167,10 +179,10 @@ theorem fiberStalkMap_comp_π (f : X ⟶ Y) (g : Y ⟶ Z) (F : X.Presheaf C) (z 
   -- former is cancelled against a composite starting at the stalk of the latter as a term.
   exact Category.id_comp _
 
-/-- `fiberStalkMap` for a composite `f ≫ g` factors as the map for `g` applied to `f_* F`, then the
-product over the fiber of `g` of the maps for `f`, then the reindexing of the iterated product
-`∏_{g y = z} ∏_{f x = y} F_x` as the product over the fiber of `f ≫ g`, which sends the
-coordinate `(f x, x)` to the coordinate `x`. -/
+/-- {name}`fiberStalkMap` for a composite $`f \gg g` factors as the map for {lean}`g` applied to
+$`f_* F`, then the product over the fiber of {lean}`g` of the maps for {lean}`f`, then the
+reindexing of the iterated product $`\prod_{g y = z} \prod_{f x = y} F_x` as the product over the
+fiber of $`f \gg g`, which sends the coordinate $`(f(x), x)` to the coordinate $`x`. -/
 theorem fiberStalkMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (F : X.Presheaf C) (z : Z) :
     fiberStalkMap C (f ≫ g) F z =
       fiberStalkMap C g (f _* F) z ≫
@@ -190,8 +202,8 @@ variable {FC : C → C → Type*} {CC : C → Type v} [∀ X Y, FunLike (FC X Y)
   [instCC : ConcreteCategory.{v} C FC] [PreservesFilteredColimits (forget C)] [HasLimits C]
   [PreservesLimits (forget C)] [(forget C).ReflectsIsomorphisms]
 
-/-- For a closed map `f`, two germs at `y` of the direct image of a sheaf that agree at every point
-of the fiber over `y` are equal. -/
+/-- For a closed map {lean}`f`, two germs at {lean}`y` of the direct image of a sheaf that agree at
+every point of the fiber over {lean}`y` are equal. -/
 theorem fiberStalkMap_injective (F : X.Sheaf C) {f : X ⟶ Y} (hf : IsClosedMap f) (y : Y) :
     Function.Injective (fiberStalkMap C f F.presheaf y) := by
   intro a b hab
@@ -217,8 +229,9 @@ theorem fiberStalkMap_injective (F : X.Sheaf C) {f : X ⟶ Y} (hf : IsClosedMap 
   obtain ⟨x, hzx⟩ := Opens.mem_iSup.mp (hV' _ hz.2 z rfl)
   simpa using congrArg (F.presheaf.germ (W x) z hzx) (heq x)
 
-/-- For a closed map `f` from a Hausdorff space, every family of germs of a sheaf at the finitely
-many points of a fiber over `y` is the image of a germ of the direct image at `y`. -/
+/-- For a closed map {lean}`f` from a Hausdorff space, every family of germs of a sheaf at the
+finitely many points of a fiber over {lean}`y` is the image of a germ of the direct image at
+{lean}`y`. -/
 theorem fiberStalkMap_surjective [T2Space X] (F : X.Sheaf C) {f : X ⟶ Y} (hf : IsClosedMap f)
     {y : Y} (hfin : (f ⁻¹' {y}).Finite) :
     Function.Surjective (fiberStalkMap C f F.presheaf y) := by
@@ -251,9 +264,10 @@ theorem fiberStalkMap_surjective [T2Space X] (F : X.Sheaf C) {f : X ⟶ Y} (hf :
   simpa [t'] using congrArg (F.presheaf.germ (O x) x.val (hxO x)) (hs x)
 
 include instCC in
-/-- For a closed map `f` from a Hausdorff space with finite fiber over `y`, the canonical map from
-the stalk at `y` of the direct image of a sheaf to the product of the stalks over the fiber is an
-isomorphism. This applies to proper maps with finite fibers, by `IsProperMap.isClosedMap`. -/
+/-- For a closed map {lean}`f` from a Hausdorff space with finite fiber over {lean}`y`, the
+canonical map from the stalk at {lean}`y` of the direct image of a sheaf to the product of the
+stalks over the fiber is an isomorphism. This applies to proper maps with finite fibers, by
+{name (scope := "Mathlib.Topology.Maps.Proper.Basic")}`IsProperMap.isClosedMap`. -/
 theorem isIso_fiberStalkMap [T2Space X] (F : X.Sheaf C) {f : X ⟶ Y} (hf : IsClosedMap f)
     {y : Y} (hfin : (f ⁻¹' {y}).Finite) :
     IsIso (fiberStalkMap C f F.presheaf y) :=

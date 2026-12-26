@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Topology.VectorBundle.BundleMap
 import TauCeti.Logic.Function.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric group actions on vector bundles
 
-Let a group `G` act on a space `M`, and on a vector bundle `E → M` by linear isometries of the
-fibres covering this action: an element `g` maps the fibre over `x` isometrically onto the fibre
-over `g • x`. Such an action (`TauCeti.IsometricBundleAction`) is recorded through the maps
-`Φ g y : E (g⁻¹ • y) →ₗᵢ[𝕜] E y`, from the fibre over `g⁻¹ • y` to the fibre over `y`, so that `g`
-moves a section `s` of `E` to the section `y ↦ Φ g y (s (g⁻¹ • y))`. The fibre maps are asked to be
-continuous in charts (`TauCeti.IsContinuousBundleMap`).
+Let a group $`G` act on a space $`M`, and on a vector bundle $`E \to M` by linear isometries of the
+fibres covering this action: an element $`g` maps the fibre over $`x` isometrically onto the fibre
+over $`g \cdot x`. Such an action ({forward}`TauCeti.IsometricBundleAction`) is recorded through the
+$`\Bbbk`-linear isometries $`\Phi g y : E(g^{-1} \cdot y) \to E(y)`, from the fibre over
+$`g^{-1} \cdot y` to the fibre over $`y`, so that $`g` moves a section $`s` of $`E` to the section
+$`y \mapsto \Phi g y (s (g^{-1} \cdot y))`.
+The fibre maps are asked to be continuous in charts ({name}`TauCeti.IsContinuousBundleMap`).
 
-On the trivial bundle `M × F`, a representation `σ` of `G` on `F` by linear isometric
-equivalences gives the action `g • (x, v) = (g • x, σ g v)`
-(`TauCeti.IsometricBundleAction.trivial`).
+On the trivial bundle $`M \times F`, a representation $`\sigma` of $`G` on $`F` by linear isometric
+equivalences gives the action $`g \cdot (x, v) = (g \cdot x, \sigma g v)`
+({forward}`TauCeti.IsometricBundleAction.trivial`).
 
 ## Main definitions
 
-* `TauCeti.IsometricBundleAction`: an action of a group on a vector bundle by fibrewise linear
-  isometries covering an action on the base, continuous in charts.
-* `TauCeti.IsometricBundleAction.trivial`: the action on a trivial bundle through a representation
-  on its fibre.
+* {forward}`TauCeti.IsometricBundleAction`: an action of a group on a vector bundle by fibrewise
+  linear isometries covering an action on the base, continuous in charts.
+* {forward}`TauCeti.IsometricBundleAction.trivial`: the action on a trivial bundle through a
+  representation on its fibre.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1 (`G`-vector bundles).
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1 ($`G`-vector bundles).
 -/
 
 public section
@@ -49,14 +53,16 @@ variable {𝕜 M F : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace M]
   {G : Type*} [Group G] [MulAction G M]
 
 variable (𝕜 F E G) in
-/-- An action of a group `G` on a vector bundle `E → M` by linear isometries of the fibres,
-covering an action of `G` on `M`. It is recorded through the maps
-`toFun g y : E (g⁻¹ • y) →ₗᵢ[𝕜] E y` from the fibre over `g⁻¹ • y` to the fibre over `y`, so that
-`g` moves a section `s` to `y ↦ toFun g y (s (g⁻¹ • y))`, and these maps are continuous in charts.
-The identity and composition laws are stated for the moved sections, which avoids identifying the
-fibres over the equal points `1⁻¹ • y` and `y`, or `(g * h)⁻¹ • y` and `h⁻¹ • g⁻¹ • y`. -/
+/-- An action of a group {lean}`G` on a vector bundle $`E \to M` by linear isometries of the fibres,
+covering an action of {lean}`G` on {lean}`M`. It is recorded through the
+$`\Bbbk`-linear isometries $`\operatorname{toFun}(g, y) : E(g^{-1} \cdot y) \to E(y)` from the
+fibre over $`g^{-1} \cdot y` to the fibre over $`y`, so that $`g` moves a section $`s` to
+$`y \mapsto \operatorname{toFun}(g, y)(s(g^{-1} \cdot y))`, and these maps are continuous in
+charts. The identity and composition laws are stated for the moved sections, which avoids
+identifying the fibres over the equal points $`1^{-1} \cdot y` and $`y`, or
+$`(g \cdot h)^{-1} \cdot y` and $`h^{-1} \cdot g^{-1} \cdot y`. -/
 structure IsometricBundleAction where
-  /-- The action of `g` from the fibre over `g⁻¹ • y` to the fibre over `y`. -/
+  /-- The action of {lean}`g` from the fibre over $`g^{-1} \cdot y` to the fibre over {lean}`y`. -/
   toFun (g : G) (y : M) : E (g⁻¹ • y) →ₗᵢ[𝕜] E y
   map_one' (s : ∀ x, E x) (y : M) : toFun 1 y (s (1⁻¹ • y)) = s y
   map_mul' (g h : G) (s : ∀ x, E x) (y : M) :
@@ -85,14 +91,15 @@ variable (Φ : IsometricBundleAction 𝕜 F E G)
 theorem map_one (s : ∀ x, E x) (y : M) : Φ 1 y (s (1⁻¹ • y)) = s y :=
   Φ.map_one' s y
 
-/-- Moving a section by `g * h` is moving it by `h` and then by `g`. -/
+/-- Moving a section by $`g \cdot h` is moving it by {lean}`h` and then by {lean}`g`. -/
 theorem map_mul (g h : G) (s : ∀ x, E x) (y : M) :
     Φ (g * h) y (s ((g * h)⁻¹ • y)) = Φ g y (Φ h (g⁻¹ • y) (s (h⁻¹ • g⁻¹ • y))) :=
   Φ.map_mul' g h s y
 
-/-- Moving a section by `g⁻¹` and then by `g` gives it back. The fibre over `y` is reached through
-the fibre over `g⁻¹ • y`, from the fibre over `g⁻¹⁻¹ • g⁻¹ • y`, which is the fibre over `y` only
-up to the equality of base points; so the identity is stated for a section. -/
+/-- Moving a section by $`g^{-1}` and then by {lean}`g` gives it back. The fibre over {lean}`y` is
+reached through the fibre over $`g^{-1} \cdot y`, from the fibre over
+$`g^{-1-1} \cdot g^{-1} \cdot y`, which is the fibre over {lean}`y` only up to the equality of base
+points; so the identity is stated for a section. -/
 theorem apply_inv_apply (g : G) (s : ∀ x, E x) (y : M) :
     Φ g y (Φ g⁻¹ (g⁻¹ • y) (s (g⁻¹⁻¹ • g⁻¹ • y))) = s y := by
   rw [← Φ.map_mul g g⁻¹ s y]
@@ -109,13 +116,13 @@ theorem isContinuousBundleMap (g : G) :
 
 /-! ### The laws on single vectors
 
-The identity and composition laws are stated for sections. On a single vector they compare
-vectors of the fibres over the equal points `1⁻¹ • y` and `y`, or `(g * h)⁻¹ • y` and
-`h⁻¹ • g⁻¹ • y`; these fibres agree only up to the equality of the points, so the two vectors are
-related by `HEq`. -/
+The identity and composition laws are stated for sections. On a single vector they compare vectors
+of the fibres over the equal points $`1^{-1} \cdot y` and $`y`, or $`(g \cdot h)^{-1} \cdot y` and
+$`h^{-1} \cdot g^{-1} \cdot y`; these fibres agree only up to the equality of the points, so the two
+vectors are related by {name}`HEq`. -/
 
-/-- **The identity on a vector.** The identity of `G` maps a vector `v` over `1⁻¹ • y` to the
-vector over `y` that it equals up to the equality of the points. -/
+/-- *The identity on a vector.* The identity of {lean}`G` maps a vector {lean}`v` over
+$`1^{-1} \cdot y` to the vector over {lean}`y` that it equals up to the equality of the points. -/
 theorem apply_one_eq_of_heq (y : M) {v : E (1⁻¹ • y)} {w : E y} (hvw : HEq v w) :
     Φ 1 y v = w := by
   classical
@@ -123,9 +130,9 @@ theorem apply_one_eq_of_heq (y : M) {v : E (1⁻¹ • y)} {w : E y} (hvw : HEq 
   rwa [Function.update_self, Function.update_apply_of_heq (0 : ∀ z, E z)
     (show (1 : G)⁻¹ • y = y by rw [inv_one, one_smul]) hvw] at h
 
-/-- **The composition law on a vector.** For vectors `v` over `(g * h)⁻¹ • y` and `w` over
-`h⁻¹ • g⁻¹ • y` that are equal up to the equality of the points, `g * h` maps `v` to the image of
-`w` under `h` and then `g`. -/
+/-- *The composition law on a vector.* For vectors {lean}`v` over $`(g \cdot h)^{-1} \cdot y` and
+{lean}`w` over $`h^{-1} \cdot g^{-1} \cdot y` that are equal up to the equality of the points,
+$`g \cdot h` maps {lean}`v` to the image of {lean}`w` under {lean}`h` and then {lean}`g`. -/
 theorem apply_mul_eq_of_heq (g h : G) (y : M) {v : E ((g * h)⁻¹ • y)} {w : E (h⁻¹ • g⁻¹ • y)}
     (hvw : HEq v w) : Φ (g * h) y v = Φ g y (Φ h (g⁻¹ • y) w) := by
   classical
@@ -136,9 +143,10 @@ theorem apply_mul_eq_of_heq (g h : G) (y : M) {v : E ((g * h)⁻¹ • y)} {w : 
 section Trivial
 
 variable (M) in
-/-- **The action on a trivial bundle through a representation on the fibre.** A representation `σ`
-of `G` on `F` by linear isometric equivalences and an action of `G` on `M` give the action
-`g • (x, v) = (g • x, σ g v)` on the trivial bundle `M × F`. -/
+/-- *The action on a trivial bundle through a representation on the fibre.* A representation
+{lean}`σ` of {lean}`G` on {lean}`F` by linear isometric equivalences and an action of {lean}`G` on
+{lean}`M` give the action $`g \cdot (x, v) = (g \cdot x, \sigma g v)` on the trivial bundle
+$`M \times F`. -/
 def trivial (σ : G →* F ≃ₗᵢ[𝕜] F) : IsometricBundleAction 𝕜 F (Trivial M F) G where
   toFun g _ := (σ g).toLinearIsometry
   map_one' s y := by

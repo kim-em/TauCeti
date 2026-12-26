@@ -12,70 +12,80 @@ public import TauCeti.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Topology.VectorBundle.Section
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import TauCeti.Topology.Homotopy.Monodromy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice families in vector bundles and their monodromy
 
-Let `E` be a real vector bundle over `B` with finite-dimensional model fibre `F`, and let
-`L b ≤ E b` be a family of additive subgroups. The points of the total space lying in these
-subgroups form the space `{v : TotalSpace F E // v.2 ∈ L v.proj}`, and the bundle projection
-restricts to a map `TauCeti.latticeProj F L` from it to `B`, whose fibre over `b` is `L b`
-(`TauCeti.latticeProjFiberEquiv`).
+Let $`E` be a real vector bundle over $`B` with finite-dimensional model fibre $`F`, and let
+$`L b \le E b` be a family of additive subgroups. The points of the total space lying in these
+subgroups form the space
+$`\{v \in \operatorname{TotalSpace}(F, E) \mid v_2 \in L(\operatorname{proj}(v))\}`, and the bundle
+projection restricts to a map {forward}`TauCeti.latticeProj` applied to $`F` and $`L` from it to
+$`B`, whose fibre over $`b` is $`L b` ({forward}`TauCeti.latticeProjFiberEquiv`).
 
-Suppose that `L` is locally a family of full lattices spanned by a continuous frame: every point
-of `B` has an open neighbourhood `U` with continuous sections `s₁, …, sₙ` over `U`, `n = dim F`,
-linearly independent at every point of `U`, such that `L b = ℤ s₁(b) + ⋯ + ℤ sₙ(b)` for `b ∈ U`.
-Then `latticeProj F L` is evenly covered over `U` with fibre `ℤⁿ`
-(`TauCeti.isEvenlyCovered_latticeProj`): in a trivialization of `E` the frame becomes a
-continuously varying basis of `F`, the coordinates of a lattice vector in this basis are integers,
-and they depend continuously, hence locally constantly, on the lattice vector. So `latticeProj F L`
-is a covering map (`TauCeti.isCoveringMap_latticeProj`).
+Suppose that $`L` is locally a family of full lattices spanned by a continuous frame: every point of
+$`B` has an open neighbourhood $`U` with continuous sections $`s_1, \ldots, s_n` over $`U`,
+$`n = \dim F`, linearly independent at every point of $`U`, such that
+$`L b = \mathbb{Z} s_1(b) + \cdots + \mathbb{Z} s_n(b)` for $`b \in U`. Then
+{forward}`TauCeti.latticeProj` applied to $`F` and $`L` is evenly covered over $`U` with fibre
+$`\mathbb{Z}^n` ({forward}`TauCeti.isEvenlyCovered_latticeProj`): in a trivialization of $`E` the
+frame becomes a continuously varying basis of $`F`, the coordinates of a lattice vector in this
+basis are integers, and they depend continuously, hence locally constantly, on the lattice vector.
+So {forward}`TauCeti.latticeProj` applied to $`F` and $`L` is a covering map
+({forward}`TauCeti.isCoveringMap_latticeProj`).
 
-Lifting paths in `B` to this covering transports lattice vectors along paths. The resulting
-monodromy of Mathlib's `IsCoveringMap.monodromy` is additive, since the fibrewise sum of two lifts
-of a path is again a lift: for a homotopy class of paths `γ` from `x` to `y` it is an isomorphism
-of groups `L x ≃+ L y` (`TauCeti.latticeMonodromy`), and around loops at `x` it is a
-representation of the fundamental group by automorphisms of the lattice `L x`
-(`TauCeti.latticeMonodromyHom`). For a family of full lattices of rank `n`, `AddAut (L x)` is
-`GL(n, ℤ)` after choosing a basis of `L x`: this is the **linear monodromy** of the lattice family.
-Transport is additive on the values of lattice vectors (`TauCeti.coe_latticeMonodromy_add`,
-`TauCeti.coe_latticeMonodromy_zsmul`, `TauCeti.coe_latticeMonodromy_add_zsmul`), and changing the
-base point of a loop `γ` along a path `P` conjugates transport around `γ` to transport around
-`P γ P⁻¹` (`TauCeti.latticeMonodromy_apply_latticeMonodromy`). Whether the linear monodromy is
+Lifting paths in $`B` to this covering transports lattice vectors along paths. The resulting
+monodromy of Mathlib's {name}`IsCoveringMap.monodromy` is additive, since the fibrewise sum of two
+lifts of a path is again a lift: for a homotopy class of paths $`\gamma` from $`x` to $`y` it is an
+isomorphism of groups $`L x \simeq_{+} L y` ({forward}`TauCeti.latticeMonodromy`), and around loops
+at $`x` it is a representation of the fundamental group by automorphisms of the lattice $`L x`
+({forward}`TauCeti.latticeMonodromyHom`). For a family of full lattices of rank $`n`, {name}`AddAut`
+$`(L x)` is $`\operatorname{GL}(n, \mathbb{Z})` after choosing a basis of $`L x`: this is the
+*linear monodromy* of the lattice family. Transport is additive on the values of lattice vectors
+({forward}`TauCeti.coe_latticeMonodromy_add`, {forward}`TauCeti.coe_latticeMonodromy_zsmul`,
+{forward}`TauCeti.coe_latticeMonodromy_add_zsmul`), and changing the base point of a loop $`\gamma`
+along a path $`P` conjugates transport around $`\gamma` to transport around $`P \gamma P^{-1}`
+({forward}`TauCeti.latticeMonodromy_apply_latticeMonodromy`). Whether the linear monodromy is
 faithful does not depend on the base point within a path component
-(`TauCeti.latticeMonodromyHom_injective_of_path`).
+({forward}`TauCeti.latticeMonodromyHom_injective_of_path`).
 
-A continuous section of `L` along a path is a lift of it, so monodromy carries its value at the
-start to its value at the end (`TauCeti.latticeMonodromy_mk_of_continuousOn`). More generally,
-transport follows every continuous lift of a path with values in `L`, which may take different
-values over a point that a loop visits twice (`TauCeti.latticeMonodromy_mk_of_continuous`).
-Consequently transport around a loop in a set `U` is trivial when finitely many sections which are
-continuous on `U` span `L` at every point of `U`
-(`TauCeti.latticeMonodromy_mk_eq_self_of_continuousOn`,
-`TauCeti.latticeMonodromyHom_fromPath_eq_one_of_continuousOn`), and a lattice family spanned by a
-global continuous frame has trivial monodromy (`TauCeti.latticeMonodromyHom_eq_one`).
+A continuous section of $`L` along a path is a lift of it, so monodromy carries its value at the
+start to its value at the end ({forward}`TauCeti.latticeMonodromy_mk_of_continuousOn`). More
+generally, transport follows every continuous lift of a path with values in $`L`, which may take
+different values over a point that a loop visits twice
+({forward}`TauCeti.latticeMonodromy_mk_of_continuous`). Consequently transport around a loop in a
+set $`U` is trivial when finitely many sections which are continuous on $`U` span $`L` at every
+point of $`U` ({forward}`TauCeti.latticeMonodromy_mk_eq_self_of_continuousOn`,
+{forward}`TauCeti.latticeMonodromyHom_fromPath_eq_one_of_continuousOn`), and a lattice family
+spanned by a global continuous frame has trivial monodromy
+({forward}`TauCeti.latticeMonodromyHom_eq_one`).
 
-Two continuous sections with values in `L` which agree at one point agree on every preconnected
-set on which they are continuous (`TauCeti.eqOn_of_continuousOn_of_mem_lattice`).
+Two continuous sections with values in $`L` which agree at one point agree on every preconnected
+set on which they are continuous ({forward}`TauCeti.eqOn_of_continuousOn_of_mem_lattice`).
 
 Conversely, over a path-connected, locally path-connected base, trivial monodromy gives global
-frames. If monodromy around every loop at `x` is trivial, the lifting criterion gives a continuous
-section of the lattice bundle through every vector of `L x`
-(`TauCeti.exists_continuous_section_of_latticeMonodromyHom_eq_one`). When every `L b` is a full
-lattice, spanned over `ℤ` by `n` linearly independent vectors, the sections through a basis of
-`L x` form a global continuous frame spanning `L` at every point: transport along a path from `x`
-to `b` is a group isomorphism `L x ≃+ L b` carrying the values of the sections at `x` to their
-values at `b` (`TauCeti.exists_frame_of_latticeMonodromyHom_eq_one`). So for a family of full
-lattices, the linear monodromy is trivial exactly when the family is spanned by a global
-continuous frame (`TauCeti.latticeMonodromyHom_eq_one_iff_exists_frame`).
+frames. If monodromy around every loop at $`x` is trivial, the lifting criterion gives a continuous
+section of the lattice bundle through every vector of $`L x`
+({forward}`TauCeti.exists_continuous_section_of_latticeMonodromyHom_eq_one`). When every $`L b` is a
+full lattice, spanned over $`\mathbb{Z}` by $`n` linearly independent vectors, the sections through
+a basis of $`L x` form a global continuous frame spanning $`L` at every point: transport along a
+path from $`x` to $`b` is a group isomorphism $`L x \simeq_{+} L b` carrying the values of the
+sections at $`x` to their values at $`b`
+({forward}`TauCeti.exists_frame_of_latticeMonodromyHom_eq_one`). So for a family of full lattices,
+the linear monodromy is trivial exactly when the family is spanned by a global continuous frame
+({forward}`TauCeti.latticeMonodromyHom_eq_one_iff_exists_frame`).
 
-The motivating example is the period lattice `Λ ⊆ T*B` of a regular Lagrangian torus fibration,
-which is locally spanned by the differentials of action coordinates; there `T*B/Λ` is the
-associated torus bundle, and nontrivial monodromy obstructs global action coordinates.
+The motivating example is the period lattice $`\Lambda \subseteq T\cdot B` of a regular Lagrangian
+torus fibration, which is locally spanned by the differentials of action coordinates; there
+$`T\cdot B/\Lambda` is the associated torus bundle, and nontrivial monodromy obstructs global action
+coordinates.
 
 ## References
 
-* J. J. Duistermaat, *On global action-angle coordinates*, Comm. Pure Appl. Math. 33 (1980),
+* J. J. Duistermaat, _On global action-angle coordinates_, Comm. Pure Appl. Math. 33 (1980),
   687–706, Section 2 (the period lattice bundle and its monodromy).
 -/
 
@@ -90,9 +100,10 @@ namespace TauCeti
 variable {B F : Type*} {E : B → Type*} [∀ b, AddCommGroup (E b)]
 
 variable (F) in
-/-- The bundle projection restricted to the points `v` of the total space whose fibre component
-lies in the subgroup `L v.proj`. For a family of lattices locally spanned by continuous frames,
-this is a covering map (`TauCeti.isCoveringMap_latticeProj`). -/
+/-- The bundle projection restricted to the points $`v` of the total space whose fibre component
+lies in the subgroup {lean}`L` at {name}`Bundle.TotalSpace.proj` $`v`. For a family of lattices
+locally spanned by continuous frames, this is a covering map
+({forward}`TauCeti.isCoveringMap_latticeProj`). -/
 def latticeProj (L : ∀ b, AddSubgroup (E b)) :
     {v : TotalSpace F E // v.snd ∈ L v.proj} → B :=
   fun v ↦ v.val.proj
@@ -103,7 +114,7 @@ theorem latticeProj_apply (L : ∀ b, AddSubgroup (E b))
   (rfl)
 
 variable (F) in
-/-- The fibre of `latticeProj F L` over `b` is the subgroup `L b`. -/
+/-- The fibre of {lean}`latticeProj F L` over {lean}`b` is the subgroup {lean}`L b`. -/
 def latticeProjFiberEquiv (L : ∀ b, AddSubgroup (E b)) (b : B) :
     latticeProj F L ⁻¹' {b} ≃ L b where
   toFun v := ⟨cast (congrArg E v.property) v.val.val.snd, by
@@ -144,7 +155,7 @@ private theorem fiberAdd_congr {u u' v v' : TotalSpace F E} (hu : u = u') (hv : 
   subst hu hv
   rfl
 
-/-- On the fibre over `b`, the fibrewise sum is the addition of `L b`. -/
+/-- On the fibre over {lean}`b`, the fibrewise sum is the addition of {lean}`L b`. -/
 private theorem latticeProjFiberEquiv_fiberAdd {L : ∀ b, AddSubgroup (E b)} {b : B}
     (u v : latticeProj F L ⁻¹' {b}) (h : u.val.val.proj = v.val.val.proj) :
     latticeProjFiberEquiv F L b ⟨⟨fiberAdd u.val.val v.val.val h,
@@ -155,8 +166,8 @@ private theorem latticeProjFiberEquiv_fiberAdd {L : ∀ b, AddSubgroup (E b)} {b
   obtain rfl : y = x := hy
   rfl
 
-/-- A point of the fibre over `b` which is the value at some `z` of a section `s` corresponds to
-`s b ∈ L b`. -/
+/-- A point of the fibre over {lean}`b` which is the value at some {lean}`z` of a section {lean}`s`
+corresponds to {lean}`s b ∈ L b`. -/
 theorem latticeProjFiberEquiv_eq_of_val_eq {L : ∀ b, AddSubgroup (E b)} {s : ∀ b, E b}
     {b z : B} (v : latticeProj F L ⁻¹' {b}) (hv : v.val.val = ⟨z, s z⟩) (hb : s b ∈ L b) :
     latticeProjFiberEquiv F L b v = ⟨s b, hb⟩ := by
@@ -178,10 +189,10 @@ theorem continuous_latticeProj (L : ∀ b, AddSubgroup (E b)) : Continuous (latt
 
 variable [VectorBundle ℝ F E] [FiniteDimensional ℝ F]
 
-/-- **Integer coordinates in a continuous frame.** Over the part of an open set `U` where a
-continuous frame spans `L`, lying in the base of the trivialization at `b₀`, the integer
+/-- *Integer coordinates in a continuous frame.* Over the part of an open set {lean}`U` where a
+continuous frame spans {lean}`L`, lying in the base of the trivialization at {lean}`b₀`, the integer
 coordinates of lattice vectors in the frame are unique and depend continuously on the lattice
-vector. In the trivialization the frame is a continuously varying basis of `F`, whose real
+vector. In the trivialization the frame is a continuously varying basis of {lean}`F`, whose real
 coordinate maps vary continuously. -/
 private theorem exists_continuous_intCoord {L : ∀ b, AddSubgroup (E b)} {ι : Type*} [Fintype ι]
     (hι : Fintype.card ι = finrank ℝ F) {s : ι → ∀ b, E b} {U : Set B}
@@ -235,12 +246,13 @@ private theorem exists_continuous_intCoord {L : ∀ b, AddSubgroup (E b)} {ι : 
   exact ((hWc.comp (((continuous_latticeProj F L).comp continuous_subtypeVal).subtype_mk
     fun v ↦ v.property)).clm_apply he).congr fun v ↦ hcoord v _ (hk v)
 
-/-- **A lattice family spanned by a continuous frame is evenly covered.** Let `sᵢ`, `i ∈ ι`, with
-`ι` of cardinality `dim F`, be sections of `E` continuous on an open set `U`, linearly independent
-at every point of `U`, and spanning `L b` over `ℤ` at every `b ∈ U`. Then every point of `U` is
-evenly covered by `latticeProj F L`, with fibre `ℤ^ι`: the integer coordinates in the frame
-identify the part of the lattice bundle over a neighbourhood with the product of that
-neighbourhood and `ℤ^ι`. -/
+/-- *A lattice family spanned by a continuous frame is evenly covered.* Let $`s_i`, $`i \in \iota`,
+with {lean}`ι` of cardinality $`\dim F`, be sections of {lean}`E` continuous on an open set
+{lean}`U`, linearly independent at every point of {lean}`U`, and spanning $`L b` over $`\mathbb{Z}`
+at every $`b \in U`. Then every point of {lean}`U` is evenly covered by {lean}`latticeProj F L`,
+with fibre $`\mathbb{Z}^{\iota}`: the integer coordinates in the frame identify the part of the
+lattice bundle over a neighbourhood with the product of that neighbourhood and
+$`\mathbb{Z}^{\iota}`. -/
 theorem isEvenlyCovered_latticeProj {L : ∀ b, AddSubgroup (E b)} {ι : Type*} [Fintype ι]
     (hι : Fintype.card ι = finrank ℝ F) {s : ι → ∀ b, E b} {U : Set B} (hU : IsOpen U)
     (hs : ∀ i, ContinuousOn (fun b ↦ TotalSpace.mk' F b (s i b)) U)
@@ -277,11 +289,11 @@ theorem isEvenlyCovered_latticeProj {L : ∀ b, AddSubgroup (E b)} {ι : Type*} 
     exact (ContinuousAt.sum_section ℝ (I := Finset.univ) fun i _ ↦ continuousAt_const.smul_section
       ((hs i).continuousAt (hU.mem_nhds hb.1))).continuousWithinAt
 
-/-- **A lattice family locally spanned by continuous frames is a covering space.** If every point
-of `B` has an open neighbourhood `U` with sections `sᵢ`, `i ∈ ι`, with `ι` of cardinality
-`dim F`, continuous on `U`,
-linearly independent at every point of `U`, and spanning `L b` over `ℤ` at every `b ∈ U`, then
-the projection `latticeProj F L` of the lattice bundle to `B` is a covering map. -/
+/-- *A lattice family locally spanned by continuous frames is a covering space.* If every point of
+{lean}`B` has an open neighbourhood $`U` with sections $`s_i`, $`i \in \iota`, with {lean}`ι` of
+cardinality $`\dim F`, continuous on $`U`, linearly independent at every point of $`U`, and spanning
+$`L b` over $`\mathbb{Z}` at every $`b \in U`, then the projection {lean}`latticeProj F L` of the
+lattice bundle to {lean}`B` is a covering map. -/
 theorem isCoveringMap_latticeProj (L : ∀ b, AddSubgroup (E b)) {ι : Type*} [Fintype ι]
     (hι : Fintype.card ι = finrank ℝ F)
     (hL : ∀ b₀, ∃ (s : ι → ∀ b, E b) (U : Set B), IsOpen U ∧ b₀ ∈ U ∧
@@ -349,9 +361,10 @@ private theorem latticeProjFiberEquiv_monodromy_add {x y : B} (γ : Path x y) (a
   rw [h1]
   exact latticeProjFiberEquiv_fiberAdd ma mc _
 
-/-- **Monodromy of a lattice family.** Transport along a homotopy class of paths `γ` from `x` to
-`y`, by lifting `γ` to the covering `latticeProj F L`, is an isomorphism of groups `L x ≃+ L y`:
-it is additive since the fibrewise sum of two lifts of `γ` is again a lift. -/
+/-- *Monodromy of a lattice family.* Transport along a homotopy class of paths {lean}`γ` from
+{lean}`x` to {lean}`y`, by lifting {lean}`γ` to the covering {lean}`latticeProj F L`, is an
+isomorphism of groups {lean}`L x ≃+ L y`: it is additive since the fibrewise sum of two lifts of
+{lean}`γ` is again a lift. -/
 def latticeMonodromy {x y : B} (γ : Path.Homotopic.Quotient x y) : L x ≃+ L y where
   toEquiv := ((latticeProjFiberEquiv F L x).symm.trans
     (Equiv.ofBijective _ (hL.monodromy_bijective γ))).trans (latticeProjFiberEquiv F L y)
@@ -373,8 +386,8 @@ theorem latticeMonodromy_trans {x y z : B} (γ : Path.Homotopic.Quotient x y)
     latticeMonodromy hL (γ.trans γ') a = latticeMonodromy hL γ' (latticeMonodromy hL γ a) := by
   simp only [latticeMonodromy_apply, hL.monodromy_trans_apply, Equiv.symm_apply_apply]
 
-/-- Transport is additive on the values of lattice vectors: it carries `a + c` to the sum of the
-transports of `a` and `c`. -/
+/-- Transport is additive on the values of lattice vectors: it carries $`a + c` to the sum of the
+transports of {lean}`a` and {lean}`c`. -/
 theorem coe_latticeMonodromy_add {x y : B} (γ : Path.Homotopic.Quotient x y) {a c : E x}
     (ha : a ∈ L x) (hc : c ∈ L x) :
     (latticeMonodromy hL γ ⟨a + c, add_mem ha hc⟩ : E y) =
@@ -382,8 +395,8 @@ theorem coe_latticeMonodromy_add {x y : B} (γ : Path.Homotopic.Quotient x y) {a
   rw [show (⟨a + c, add_mem ha hc⟩ : L x) = ⟨a, ha⟩ + ⟨c, hc⟩ from
     Subtype.ext (AddSubgroup.coe_add (L x) ⟨a, ha⟩ ⟨c, hc⟩).symm, map_add, AddSubgroup.coe_add]
 
-/-- Transport commutes with integer multiples on the values of lattice vectors: it carries `n c` to
-`n` times the transport of `c`. -/
+/-- Transport commutes with integer multiples on the values of lattice vectors: it carries
+{lean}`n • c` to {lean}`n` times the transport of {lean}`c`. -/
 theorem coe_latticeMonodromy_zsmul {x y : B} (γ : Path.Homotopic.Quotient x y) {c : E x}
     (hc : c ∈ L x) (n : ℤ) :
     (latticeMonodromy hL γ ⟨n • c, zsmul_mem hc n⟩ : E y) =
@@ -391,17 +404,17 @@ theorem coe_latticeMonodromy_zsmul {x y : B} (γ : Path.Homotopic.Quotient x y) 
   rw [show (⟨n • c, zsmul_mem hc n⟩ : L x) = n • ⟨c, hc⟩ from
     Subtype.ext (AddSubgroup.coe_zsmul (L x) ⟨c, hc⟩ n).symm, map_zsmul, AddSubgroup.coe_zsmul]
 
-/-- Transport carries `a + n c` to the transport of `a` plus `n` times the transport of `c`, on
-the values of lattice vectors. -/
+/-- Transport carries {lean}`a + n • c` to the transport of {lean}`a` plus {lean}`n` times the
+transport of {lean}`c`, on the values of lattice vectors. -/
 theorem coe_latticeMonodromy_add_zsmul {x y : B} (γ : Path.Homotopic.Quotient x y) {a c : E x}
     (ha : a ∈ L x) (hc : c ∈ L x) (n : ℤ) :
     (latticeMonodromy hL γ ⟨a + n • c, add_mem ha (zsmul_mem hc n)⟩ : E y) =
       latticeMonodromy hL γ ⟨a, ha⟩ + n • (latticeMonodromy hL γ ⟨c, hc⟩ : E y) := by
   rw [coe_latticeMonodromy_add hL γ ha (zsmul_mem hc n), coe_latticeMonodromy_zsmul hL γ hc n]
 
-/-- **Transport around a loop after a change of base point.** Transport around a loop `γ` at `y`
-after transport along `P` from `x` to `y` is transport around the conjugate loop `P γ P⁻¹` at `x`
-followed by transport along `P`. -/
+/-- *Transport around a loop after a change of base point.* Transport around a loop {lean}`γ` at
+{lean}`y` after transport along {lean}`P` from {lean}`x` to {lean}`y` is transport around the
+conjugate loop $`P \gamma P^{-1}` at {lean}`x` followed by transport along {lean}`P`. -/
 theorem latticeMonodromy_apply_latticeMonodromy {x y : B} (P : Path.Homotopic.Quotient x y)
     (γ : Path.Homotopic.Quotient y y) (a : L x) :
     latticeMonodromy hL γ (latticeMonodromy hL P a) =
@@ -410,10 +423,10 @@ theorem latticeMonodromy_apply_latticeMonodromy {x y : B} (P : Path.Homotopic.Qu
     Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
     Path.Homotopic.Quotient.trans_refl]
 
-/-- **The linear monodromy representation of a lattice family.** Transport around loops at `x`
-is a representation of the fundamental group of `B` at `x` on the lattice `L x`, by
-`ℤ`-linear automorphisms. For a lattice of rank `n`, a basis of `L x` identifies its target with
-`GL(n, ℤ)`. -/
+/-- *The linear monodromy representation of a lattice family.* Transport around loops at {lean}`x`
+is a representation of the fundamental group of {lean}`B` at {lean}`x` on the lattice {lean}`L x`,
+by $`\mathbb{Z}`-linear automorphisms. For a lattice of rank $`n`, a basis of {lean}`L x` identifies
+its target with $`\operatorname{GL}(n, \mathbb{Z})`. -/
 def latticeMonodromyHom (x : B) : FundamentalGroup B x →* LinearMap.GeneralLinearGroup ℤ (L x) :=
   (LinearMap.GeneralLinearGroup.generalLinearEquiv ℤ (L x)).symm.toMonoidHom.comp
     { toFun γ := (latticeMonodromy hL γ.asHom).toIntLinearEquiv
@@ -426,10 +439,10 @@ theorem latticeMonodromyHom_apply (x : B) (γ : FundamentalGroup B x) (a : L x) 
   rw [← LinearMap.GeneralLinearGroup.generalLinearEquiv_to_linearMap]
   simp [latticeMonodromyHom]
 
-/-- **Faithfulness of the linear monodromy does not depend on the base point.** If the linear
-monodromy of a lattice family is injective at `x`, it is injective at every point `y` joined to `x`
-by a path `p`: a loop `g` at `y` of trivial monodromy gives the loop `p g p⁻¹` at `x` of trivial
-monodromy, so `p g p⁻¹` and then `g` are trivial. -/
+/-- *Faithfulness of the linear monodromy does not depend on the base point.* If the linear
+monodromy of a lattice family is injective at {lean}`x`, it is injective at every point {lean}`y`
+joined to {lean}`x` by a path {lean}`p`: a loop $`g` at {lean}`y` of trivial monodromy gives the
+loop $`p g p^{-1}` at {lean}`x` of trivial monodromy, so $`p g p^{-1}` and then $`g` are trivial. -/
 theorem latticeMonodromyHom_injective_of_path {x y : B} (p : Path x y)
     (hx : Function.Injective (latticeMonodromyHom hL x)) :
     Function.Injective (latticeMonodromyHom hL y) := by
@@ -452,11 +465,11 @@ theorem latticeMonodromyHom_injective_of_path {x y : B} (p : Path x y)
     Path.Homotopic.Quotient.refl_trans] at h
   exact congrArg CategoryTheory.End.of h
 
-/-- **Monodromy follows continuous lifts.** If `s` is a continuous path in the total space over a
-path `γ` from `x` to `y` whose values lie in `L`, then transport along `γ` carries its value at
-the start to its value at the end. The lift need not come from a section over the base, so it may
-take two different values over a point which `γ` visits twice, as the transport of a lattice vector
-around a loop does. -/
+/-- *Monodromy follows continuous lifts.* If {lean}`s` is a continuous path in the total space over
+a path {lean}`γ` from {lean}`x` to {lean}`y` whose values lie in {lean}`L`, then transport along
+{lean}`γ` carries its value at the start to its value at the end. The lift need not come from a
+section over the base, so it may take two different values over a point which {lean}`γ` visits
+twice, as the transport of a lattice vector around a loop does. -/
 theorem latticeMonodromy_mk_of_continuous {x y : B} (γ : Path x y)
     {s : unitInterval → TotalSpace F E} (hs : Continuous s) (hsγ : ∀ t, (s t).proj = γ t)
     (hsL : ∀ t, (s t).snd ∈ L (s t).proj) {a : L x} {c : L y} (ha : s 0 = ⟨x, a⟩)
@@ -473,9 +486,10 @@ theorem latticeMonodromy_mk_of_continuous {x y : B} (γ : Path x y)
   rw [latticeMonodromy_apply, ← Equiv.eq_symm_apply]
   exact Subtype.ext ((hL.monodromy_eq_apply_one (Γ := Γ) (funext hsγ) hΓ0).trans hΓ1)
 
-/-- **Monodromy follows continuous sections.** If a section `s` of `E` is continuous on a set `U`
-and takes values in `L` there, then transport along a path `γ` in `U` carries `s` at the start of
-`γ` to `s` at its end: `t ↦ s (γ t)` is the lift of `γ`. -/
+/-- *Monodromy follows continuous sections.* If a section {lean}`s` of {lean}`E` is continuous on a
+set {lean}`U` and takes values in {lean}`L` there, then transport along a path {lean}`γ` in
+{lean}`U` carries {lean}`s` at the start of {lean}`γ` to {lean}`s` at its end:
+{lean}`fun t ↦ s (γ t)` is the lift of {lean}`γ`. -/
 theorem latticeMonodromy_mk_of_continuousOn {s : ∀ b, E b} {U : Set B}
     (hs : ContinuousOn (fun b ↦ TotalSpace.mk' F b (s b)) U) (hsL : ∀ b ∈ U, s b ∈ L b)
     {x y : B} (γ : Path x y) (hγ : ∀ t, γ t ∈ U) :
@@ -485,10 +499,11 @@ theorem latticeMonodromy_mk_of_continuousOn {s : ∀ b, E b} {U : Set B}
     (fun t ↦ hsL _ (hγ t)) (congrArg (fun z ↦ TotalSpace.mk' F z (s z)) γ.source)
     (congrArg (fun z ↦ TotalSpace.mk' F z (s z)) γ.target)
 
-/-- **A lattice family spanned by a continuous frame on a set has trivial monodromy around the
-loops in that set.** If finitely many sections of `E`, continuous on a set `U`, span `L b` over `ℤ`
-at every `b ∈ U`, then transport around every loop `γ` in `U` fixes every element of the lattice
-at its base point: transport follows each section of the frame. -/
+/-- *A lattice family spanned by a continuous frame on a set has trivial monodromy around the loops
+in that set.* If finitely many sections of {lean}`E`, continuous on a set {lean}`U`, span $`L b`
+over $`\mathbb{Z}` at every $`b \in U`, then transport around every loop {lean}`γ` in {lean}`U`
+fixes every element of the lattice at its base point: transport follows each section of the frame.
+-/
 theorem latticeMonodromy_mk_eq_self_of_continuousOn {ι : Type*} [Finite ι] {s : ι → ∀ b, E b}
     {U : Set B} (hs : ∀ i, ContinuousOn (fun b ↦ TotalSpace.mk' F b (s i b)) U)
     (hLs : ∀ b ∈ U, L b = AddSubgroup.closure (range fun i ↦ s i b)) {x : B} (γ : Path x x)
@@ -510,9 +525,9 @@ theorem latticeMonodromy_mk_eq_self_of_continuousOn {ι : Type*} [Finite ι] {s 
       rw [map_zsmul, latticeMonodromy_mk_of_continuousOn hL (hs i) (hsL i) γ hγ]
     _ = a := ha.symm
 
-/-- **A lattice family spanned by a continuous frame on a set has trivial monodromy around the
-loops in that set**, as an element of the linear monodromy representation: see
-`TauCeti.latticeMonodromy_mk_eq_self_of_continuousOn`. -/
+/-- *A lattice family spanned by a continuous frame on a set has trivial monodromy around the
+loops in that set*, as an element of the linear monodromy representation: see
+{name}`TauCeti.latticeMonodromy_mk_eq_self_of_continuousOn`. -/
 theorem latticeMonodromyHom_fromPath_eq_one_of_continuousOn {ι : Type*} [Finite ι]
     {s : ι → ∀ b, E b} {U : Set B} (hs : ∀ i, ContinuousOn (fun b ↦ TotalSpace.mk' F b (s i b)) U)
     (hLs : ∀ b ∈ U, L b = AddSubgroup.closure (range fun i ↦ s i b)) {x : B} (γ : Path x x)
@@ -521,7 +536,7 @@ theorem latticeMonodromyHom_fromPath_eq_one_of_continuousOn {ι : Type*} [Finite
   Units.ext (LinearMap.ext fun a ↦ (latticeMonodromyHom_apply hL x _ a).trans
     (latticeMonodromy_mk_eq_self_of_continuousOn hL hs hLs γ hγ a))
 
-/-- **A lattice family spanned by a global continuous frame has trivial monodromy.** -/
+/-- *A lattice family spanned by a global continuous frame has trivial monodromy.* -/
 theorem latticeMonodromyHom_eq_one {ι : Type*} [Finite ι] {s : ι → ∀ b, E b}
     (hs : ∀ i, Continuous fun b ↦ TotalSpace.mk' F b (s i b))
     (hLs : ∀ b, L b = AddSubgroup.closure (range fun i ↦ s i b)) (x : B) :
@@ -537,9 +552,9 @@ theorem latticeMonodromyHom_eq_one {ι : Type*} [Finite ι] {s : ι → ∀ b, E
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [∀ b, Module ℝ (E b)] [∀ b, TopologicalSpace (E b)]
   [FiberBundle F E] [VectorBundle ℝ F E] in
 include hL in
-/-- **Sections of a lattice family are rigid.** Two sections of `E` which are continuous on a
-preconnected set `U`, take values in `L` there and agree at one point of `U` agree on all of
-`U`. -/
+/-- *Sections of a lattice family are rigid.* Two sections of {lean}`E` which are continuous on a
+preconnected set {lean}`U`, take values in {lean}`L` there and agree at one point of {lean}`U` agree
+on all of {lean}`U`. -/
 theorem eqOn_of_continuousOn_of_mem_lattice {s t : ∀ b, E b} {U : Set B}
     (hU : IsPreconnected U) (hs : ContinuousOn (fun b ↦ TotalSpace.mk' F b (s b)) U)
     (ht : ContinuousOn (fun b ↦ TotalSpace.mk' F b (t b)) U) (hsL : ∀ b ∈ U, s b ∈ L b)
@@ -554,9 +569,9 @@ theorem eqOn_of_continuousOn_of_mem_lattice {s t : ∀ b, E b} {U : Set B}
     (Subtype.ext (congrArg (TotalSpace.mk' F b₀) hst))
   exact fun b hb ↦ TotalSpace.mk_inj.1 (congrArg Subtype.val (congrFun h ⟨b, hb⟩))
 
-/-- **Trivial monodromy gives global sections.** Over a path-connected, locally path-connected
-base, if the linear monodromy of a lattice family at `x` is trivial, then every vector `a ∈ L x`
-is the value at `x` of a continuous section of `E` with values in `L`. -/
+/-- *Trivial monodromy gives global sections.* Over a path-connected, locally path-connected base,
+if the linear monodromy of a lattice family at {lean}`x` is trivial, then every vector $`a \in L x`
+is the value at {lean}`x` of a continuous section of {lean}`E` with values in {lean}`L`. -/
 theorem exists_continuous_section_of_latticeMonodromyHom_eq_one [PathConnectedSpace B]
     [LocallyPathConnectedSpace B] {x : B} (hx : latticeMonodromyHom hL x = 1) (a : L x) :
     ∃ s : ∀ b, E b, Continuous (fun b ↦ TotalSpace.mk' F b (s b)) ∧ (∀ b, s b ∈ L b) ∧
@@ -576,11 +591,11 @@ theorem exists_continuous_section_of_latticeMonodromyHom_eq_one [PathConnectedSp
     rw [show (⟨s x, hproj x⟩ : latticeProj F L ⁻¹' {x}) = e from Subtype.ext hsx,
       Equiv.apply_symm_apply]
 
-/-- **Trivial monodromy gives a global frame.** Let `L` be a family of full lattices of rank
-`|ι|`: every `L b` is spanned over `ℤ` by a linearly independent family indexed by `ι`. Over a
-path-connected, locally path-connected base, if the linear monodromy at `x` is trivial, then there
-are continuous sections `sᵢ` of `E`, `i ∈ ι`, which at every point `b` are linearly independent
-and span `L b` over `ℤ`. -/
+/-- *Trivial monodromy gives a global frame.* Let {lean}`L` be a family of full lattices of rank
+$`|\iota|`: every $`L b` is spanned over $`\mathbb{Z}` by a linearly independent family indexed by
+{lean}`ι`. Over a path-connected, locally path-connected base, if the linear monodromy at {lean}`x`
+is trivial, then there are continuous sections $`s_i` of {lean}`E`, $`i \in \iota`, which at every
+point $`b` are linearly independent and span $`L b` over $`\mathbb{Z}`. -/
 theorem exists_frame_of_latticeMonodromyHom_eq_one [PathConnectedSpace B]
     [LocallyPathConnectedSpace B] {ι : Type*} [Finite ι]
     (hLb : ∀ b, ∃ t : ι → E b, LinearIndependent ℝ t ∧ L b = AddSubgroup.closure (range t))
@@ -625,10 +640,10 @@ theorem exists_frame_of_latticeMonodromyHom_eq_one [PathConnectedSpace B]
       (hclosure b).symm.trans ht'L]
   rw [linearIndependent_iff_card_eq_finrank_span, Set.finrank, hspan, finrank_span_eq_card ht']
 
-/-- **The linear monodromy of a family of full lattices is trivial exactly when the family has a
-global frame.** Over a path-connected, locally path-connected base, for a family of full lattices
-of rank `|ι|`, the linear monodromy at `x` is trivial if and only if there are continuous sections
-`sᵢ`, `i ∈ ι`, spanning `L b` over `ℤ` at every point `b`. -/
+/-- *The linear monodromy of a family of full lattices is trivial exactly when the family has a
+global frame.* Over a path-connected, locally path-connected base, for a family of full lattices of
+rank $`|\iota|`, the linear monodromy at {lean}`x` is trivial if and only if there are continuous
+sections $`s_i`, $`i \in \iota`, spanning $`L b` over $`\mathbb{Z}` at every point $`b`. -/
 theorem latticeMonodromyHom_eq_one_iff_exists_frame [PathConnectedSpace B]
     [LocallyPathConnectedSpace B] {ι : Type*} [Finite ι]
     (hLb : ∀ b, ∃ t : ι → E b, LinearIndependent ℝ t ∧ L b = AddSubgroup.closure (range t))

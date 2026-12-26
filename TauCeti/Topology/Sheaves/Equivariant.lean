@@ -9,21 +9,26 @@ public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.Geometry.RingedSpace.PresheafedSpace
 import TauCeti.CategoryTheory.Thin
 import TauCeti.Topology.Sheaves.Functors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct images of equivariant presheaves
 
-Let a group `Γ` act on a space `X` together with a presheaf `Q`, as a functor
-`E : SingleObj Γ ⥤ PresheafedSpace A`: each `g ∈ Γ` acts by a homeomorphism `g : X ⟶ X` and a
-coefficient morphism `Q ⟶ g_* Q`, compatibly with composition. This is a `Γ`-equivariant presheaf
-on `X`. Let `π : X ⟶ Y` be invariant, `g ≫ π = π` for every `g`, for instance the quotient map
-`X ⟶ X/Γ`. Then `Γ` acts on the direct image `π_* Q`, where `g` acts on the sections `Q(π⁻¹ V)`
-over the invariant open `π⁻¹ V` by the coefficient morphism of `g⁻¹`
-(`TauCeti.Topology.pushforwardAction`).
+Let a group $`\Gamma` act on a space $`X` together with a presheaf $`Q`, as a functor
+$`E : \operatorname{SingleObj}(\Gamma) \longrightarrow \operatorname{PresheafedSpace}(A)`: each
+$`g \in \Gamma` acts by a homeomorphism $`g : X \longrightarrow X` and a coefficient morphism
+$`Q \longrightarrow g_* Q`, compatibly with composition. This is a $`\Gamma`-equivariant presheaf on
+$`X`. Let $`\pi : X \longrightarrow Y` be invariant, $`g \gg \pi = \pi` for every $`g`, for instance
+the quotient map $`X \longrightarrow X/\Gamma`. Then $`\Gamma` acts on the direct image $`\pi_* Q`,
+where $`g` acts on the sections $`Q(\pi^{-1} V)` over the invariant open $`\pi^{-1} V` by the
+coefficient morphism of $`g^{-1}` ({forward}`TauCeti.Topology.pushforwardAction`).
 
-Mathlib's `AlgebraicGeometry.PresheafedSpace.pushforwardDiagramToColimit` builds the same direct
-images, valued in the opposite category, for the colimit of the underlying spaces only; here `π`
-is any invariant map.
+Mathlib's
+{name (scope := "Mathlib.Geometry.RingedSpace.PresheafedSpace.HasColimits")}`AlgebraicGeometry.PresheafedSpace.pushforwardDiagramToColimit`
+builds the same direct images, valued in the opposite category, for the colimit of the underlying
+spaces only; here $`\pi` is any invariant map.
 -/
 
 public section
@@ -41,11 +46,12 @@ variable {A : Type v} [Category.{w} A] {Γ : Type*} [Group Γ]
   {Y : TopCat.{u}} (π : (E.obj (SingleObj.star Γ)).carrier ⟶ Y)
   (hπ : ∀ g, (E.map g).base ≫ π = π)
 
-/-- **The action of a group on a direct image.** For an action `E` of `Γ` on a space `X` with a
-presheaf `Q`, given by homeomorphisms `g : X ⟶ X` with coefficient morphisms `Q ⟶ g_* Q`, and a map
-`π : X ⟶ Y` with `g ≫ π = π` for every `g`, the element `g` acts on `π_* Q`, whose sections over
-`V` are those of `Q` over the invariant open `π⁻¹ V`, by the coefficient morphism `Q ⟶ (g⁻¹)_* Q`
-of `g⁻¹`, followed by the identification `π_* (g⁻¹)_* Q = (g⁻¹ ≫ π)_* Q = π_* Q`. -/
+/-- *The action of a group on a direct image.* For an action {lean}`E` of {lean}`Γ` on a space $`X`
+with a presheaf $`Q`, given by homeomorphisms $`g : X \longrightarrow X` with coefficient morphisms
+$`Q \longrightarrow g_* Q`, and a map $`\pi : X \longrightarrow Y` with $`g \gg \pi = \pi` for every
+$`g`, the element $`g` acts on $`\pi_* Q`, whose sections over $`V` are those of $`Q` over the
+invariant open $`\pi^{-1} V`, by the coefficient morphism $`Q \longrightarrow (g^{-1})_* Q` of
+$`g^{-1}`, followed by the identification $`\pi_* (g^{-1})_* Q = (g^{-1} \gg \pi)_* Q = \pi_* Q`. -/
 @[expose, simps]
 def pushforwardAction : SingleObj Γ ⥤ Y.Presheaf A where
   obj _ := (TopCat.Presheaf.pushforward A π).obj (E.obj (SingleObj.star Γ)).presheaf
@@ -79,8 +85,9 @@ def pushforwardAction : SingleObj Γ ⥤ Y.Presheaf A where
     -- morphisms of opens are unique, so the remaining restrictions agree
     exact congrArg (_ ≫ _ ≫ ·) (Functor.map_comp_map_eq_map_comp_map _ _ _ _ _)
 
-/-- The action on the direct image on sections: `g` acts on `Q(π⁻¹ V)` by the coefficient
-morphism of `g⁻¹`, followed by the restriction along `π⁻¹ V = g ⁻¹' (π⁻¹ V)`. -/
+/-- The action on the direct image on sections: {lean}`g` acts on $`Q(\pi^{-1} V)` by the
+coefficient morphism of $`g^{-1}`, followed by the restriction along
+$`\pi^{-1} V = g^{-1}(\pi^{-1} V)`. -/
 theorem pushforwardAction_map_app (g : SingleObj.star Γ ⟶ SingleObj.star Γ) (V : (Opens Y)ᵒᵖ) :
     ((pushforwardAction E π hπ).map g).app V =
       (E.map (inv g)).c.app (op ((Opens.map π).obj V.unop)) ≫

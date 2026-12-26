@@ -10,21 +10,27 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The model `ℂⁿ` of a unitary representation
+# The model $`\mathbb{C}^n` of a unitary representation
 
-For a topological group `G` and a continuous homomorphism `ρ : G →ₜ* U(n)` into the unitary
-matrices, `TauCeti.UnitaryModel ρ` is the space `ℂⁿ` on which `G` acts by `g • z = ρ g *ᵥ z`. It is
-the model fibre of the complex vector bundles associated to principal `G`-bundles by `ρ`
-(`TauCeti.AssociatedBundle`). It is a type synonym carrying the action, so that different
-representations on `ℂⁿ` give different associated bundles.
+For a topological group $`G` and a continuous homomorphism $`\rho` from $`G` to $`U(n)` into the
+unitary matrices, {forward}`TauCeti.UnitaryModel` of $`\rho` is the space $`\mathbb{C}^n` on
+which $`G` acts by $`g \bullet z = \rho(g) z`. It is the model fibre of the complex vector bundles
+associated to principal $`G`-bundles by $`\rho`
+({name (scope := "TauCeti.Topology.FiberBundle.Associated.Basic")}`TauCeti.AssociatedBundle`). It is
+a type synonym carrying the action, so that different representations on $`\mathbb{C}^n` give
+different associated bundles.
 
 ## Main definitions
 
-* `TauCeti.UnitaryModel ρ`: the space `ℂⁿ` on which `G` acts by the unitary matrices `ρ g`.
-* `TauCeti.UnitaryModel.coords`: the model as `ℂⁿ`, on which `g` acts by `ρ g`
-  (`TauCeti.UnitaryModel.coords_smul`).
+* {forward}`TauCeti.UnitaryModel` of $`\rho`: the space $`\mathbb{C}^n` on which $`G` acts by the
+  unitary matrices $`\rho g`.
+* {forward}`TauCeti.UnitaryModel.coords`: the model as $`\mathbb{C}^n`, on which $`g` acts by
+  $`\rho g` ({forward}`TauCeti.UnitaryModel.coords_smul`).
 -/
 
 public section
@@ -38,10 +44,10 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [TopologicalSpace G] {n : ℕ}
 
-/-- The space `ℂⁿ` of complex coordinates, on which a topological group `G` acts through a
-continuous homomorphism `ρ : G →ₜ* U(n)` into the unitary matrices, `g • z = ρ g *ᵥ z`
-(`TauCeti.UnitaryModel.coords_smul`). It is the model fibre of the complex vector bundles
-associated to principal `G`-bundles by `ρ`. -/
+/-- The space $`\mathbb{C}^n` of complex coordinates, on which a topological group {lean}`G` acts
+through a continuous homomorphism $`\rho` from $`G` to $`U(n)` into the unitary matrices,
+$`g \bullet z = \rho(g) z` ({forward}`TauCeti.UnitaryModel.coords_smul`). It is the model fibre of
+the complex vector bundles associated to principal {lean}`G`-bundles by $`\rho`. -/
 @[expose] def UnitaryModel (_ρ : G →ₜ* Matrix.unitaryGroup (Fin n) ℂ) : Type := Fin n → ℂ
 
 namespace UnitaryModel
@@ -57,7 +63,7 @@ instance instNormedSpace : NormedSpace ℂ (UnitaryModel ρ) :=
 instance instFiniteDimensional : FiniteDimensional ℂ (UnitaryModel ρ) :=
   inferInstanceAs (FiniteDimensional ℂ (Fin n → ℂ))
 
-/-- `G` acts on the model by the unitary matrices `ρ g`. -/
+/-- {lean}`G` acts on the model by the unitary matrices $`\rho g`. -/
 instance instDistribMulAction : DistribMulAction G (UnitaryModel ρ) where
   smul g z := (ρ g : Matrix (Fin n) (Fin n) ℂ) *ᵥ (show Fin n → ℂ from z)
   -- The action `g • z` is `ρ g *ᵥ z` by the `smul` field above; `change` states it in that form so
@@ -74,11 +80,11 @@ instance instDistribMulAction : DistribMulAction G (UnitaryModel ρ) where
   smul_add g z w := Matrix.mulVec_add _ (show Fin n → ℂ from z) (show Fin n → ℂ from w)
 
 variable {ρ} in
-/-- The model as `ℂⁿ`. -/
+/-- The model as $`\mathbb{C}^n`. -/
 def coords : UnitaryModel ρ ≃L[ℂ] (Fin n → ℂ) :=
   ContinuousLinearEquiv.refl ℂ (Fin n → ℂ)
 
-/-- `g` acts on the coordinates by the unitary matrix `ρ g`. -/
+/-- {lean}`g` acts on the coordinates by the unitary matrix {lean}`ρ g`. -/
 @[simp]
 theorem coords_smul (g : G) (z : UnitaryModel ρ) :
     coords (g • z) = (ρ g : Matrix (Fin n) (Fin n) ℂ) *ᵥ coords z :=
@@ -93,13 +99,13 @@ instance instContinuousSMul : ContinuousSMul G (UnitaryModel ρ) where
     (((continuous_subtypeVal.comp ρ.continuous).comp continuous_fst).matrix_mulVec
       continuous_snd).congr fun _ ↦ (rfl)
 
-/-- The model has complex dimension `n`. -/
+/-- The model has complex dimension {lean}`n`. -/
 theorem finrank_eq : finrank ℂ (UnitaryModel ρ) = n :=
   coords.toLinearEquiv.finrank_eq.trans (finrank_fin_fun ℂ)
 
-/-- A real vector space of dimension four has twice the complex dimension of the model `ℂ²`, the
-dimension condition under which a continuous complex structure on a real bundle with that model
-fibre is a complex vector bundle with model `ℂ²`. -/
+/-- A real vector space of dimension four has twice the complex dimension of the model
+$`\mathbb{C}^2`, the dimension condition under which a continuous complex structure on a real bundle
+with that model fibre is a complex vector bundle with model $`\mathbb{C}^2`. -/
 instance instFactFinrank {ρ : G →ₜ* Matrix.unitaryGroup (Fin 2) ℂ} {F : Type*} [AddCommGroup F]
     [Module ℝ F] [Fact (finrank ℝ F = 4)] : Fact (finrank ℝ F = 2 * finrank ℂ (UnitaryModel ρ)) :=
   ⟨by rw [finrank_eq ρ, (Fact.out : finrank ℝ F = 4)]⟩

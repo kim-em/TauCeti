@@ -11,6 +11,9 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import TauCeti.Analysis.Normed.Module.Ball.Retraction
 
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise radial compression
@@ -20,11 +23,10 @@ its open unit ball. These maps preserve base points, fix the zero section, and h
 square-root formulas and inverse identities. They are the fibre maps used to parametrize
 bounded bundle neighbourhoods by an entire vector bundle.
 
-The construction uses Mathlib's `OpenPartialHomeomorph.univUnitBall`, by Yury Kudryashov
-and Oliver Nash, separately in each fibre. Regularity on a bundle total space additionally
-requires regularity of the fibre norm. For closed balls,
-`Continuous.radialRetraction_totalSpace` obtains continuity from the bounded rescaling lemma
-`Continuous.smul_totalSpace_of_norm_le`.
+The construction uses Mathlib's {name}`OpenPartialHomeomorph.univUnitBall`, by Yury Kudryashov and
+Oliver Nash, separately in each fibre. Regularity on a bundle total space additionally requires
+regularity of the fibre norm. For closed balls, {forward}`Continuous.radialRetraction_totalSpace`
+obtains continuity from the bounded rescaling lemma {name}`Continuous.smul_totalSpace_of_norm_le`.
 -/
 
 public noncomputable section
@@ -101,8 +103,9 @@ theorem radialInverse_apply (p : TotalSpace F V) :
 
 end Bundle.TotalSpace
 
-/-- The fibrewise `TauCeti.radialRetraction` of radius `r` is continuous along a continuous map
-`φ` into the bundle if the fibre norm is continuous along `φ` wherever the vector is nonzero. -/
+/-- The fibrewise {name}`TauCeti.radialRetraction` of radius {lean}`r` is continuous along a
+continuous map {lean}`φ` into the bundle if the fibre norm is continuous along {lean}`φ` wherever
+the vector is nonzero. -/
 theorem Continuous.radialRetraction_totalSpace
     {𝕜 B F X : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     [TopologicalSpace B] [TopologicalSpace X] [NormedAddCommGroup F] [NormedSpace 𝕜 F]

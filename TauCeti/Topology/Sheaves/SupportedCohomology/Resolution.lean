@@ -11,15 +11,17 @@ public import TauCeti.Topology.Sheaves.Flasque.Module
 public import TauCeti.Topology.Sheaves.Flasque.Locality
 import TauCeti.Topology.Sheaves.LocalCohomology.LongExactSequence
 
+set_option doc.verso true
+
 /-!
 # Flasque resolutions for supported sections
 
-For a closed subset `S` of a topological space, the functor sending a sheaf of
-modules `F` to its sheaf of sections supported in `S` is exact on short exact
+For a closed subset $`S` of a topological space, the functor sending a sheaf of
+modules $`F` to its sheaf of sections supported in $`S` is exact on short exact
 sequences with flasque kernel. The same holds after taking sections on any open
-`W`. Consequently flasque resolutions compute both right derived functors:
+$`W`. Consequently flasque resolutions compute both right derived functors:
 the sheaf-valued derived supported-section functor and the module-valued derived
-functor of sections on `W` supported in `S`.
+functor of sections on $`W` supported in $`S`.
 
 The comparisons are characterized through every augmentation-preserving map to
 an injective resolution. Thus they do not depend on a chosen comparison map.
@@ -28,7 +30,7 @@ sheafification of the supported Ext presheaves.
 
 ## References
 
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
 * The Stacks Project, Cohomology of Sheaves, tag 09SY, and Derived Categories,
   tag 05T8.
 -/
@@ -51,7 +53,7 @@ theorem shortExact_map_supportedSubmoduleFunctor_of_isFlasque
   shortExact_map_supportedSubmoduleFunctor S hT
     (isZero_supportedModuleHSheaf_succ_of_isFlasque S _ 0)
 
-/-- Taking sections supported in `S` on any open preserves short exact sequences
+/-- Taking sections supported in {lean}`S` on any open preserves short exact sequences
 with flasque kernel. -/
 theorem shortExact_map_supportedSubmoduleSectionsFunctor_of_isFlasque (W : Opens X)
     {T : ShortComplex (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))}
@@ -81,11 +83,12 @@ private lemma supported_exact_on_flasque
   have : TopCat.Presheaf.IsFlasque T.X₁.obj := isFlasque_iff.mp h₁
   shortExact_map_supportedSubmoduleFunctor_of_isFlasque S hT
 
-/-- Taking sections on `W` supported in `S` keeps a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0`
-with `F₁` in the class `isFlasque X (ModuleCat R)` short exact. This is
-`shortExact_map_supportedSubmoduleSectionsFunctor_of_isFlasque` in the form required of an adapted
-class by `CategoryTheory.Functor.rightDerivedObjIsoOfResolution`; the hypothesis that `F₂` is
-flasque belongs to that form and is not used. -/
+/-- Taking sections on {lean}`W` supported in {lean}`S` keeps a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` with $`F_1` in
+the class {lean}`isFlasque X (ModuleCat R)` short exact. This is
+{name}`shortExact_map_supportedSubmoduleSectionsFunctor_of_isFlasque` in the form required of an
+adapted class by {name}`CategoryTheory.Functor.rightDerivedObjIsoOfResolution`; the hypothesis that
+$`F_2` is flasque belongs to that form and is not used. -/
 theorem shortExact_map_supportedSubmoduleSectionsFunctor_of_mem_isFlasque (W : Opens X)
     (T : ShortComplex (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)))
     (hT : T.ShortExact) (h₁ : isFlasque X _ T.X₁) (_ : isFlasque X _ T.X₂) :
@@ -130,7 +133,7 @@ lemma rightDerivedSupportedSubmoduleObjIsoOfIsFlasque_hom_comp_homologyMap
     (fun n ↦ isFlasque_iff.mpr (hK n)) n I φ hφ
 
 include hK in
-/-- Applying sections on `W` supported in `S` to a comparison from a flasque
+/-- Applying sections on {lean}`W` supported in {lean}`S` to a comparison from a flasque
 resolution to an injective resolution gives a quasi-isomorphism. -/
 theorem quasiIso_map_supportedSubmoduleSectionsFunctor_of_isFlasque (W : Opens X)
     (I : InjectiveResolution F) (φ : K ⟶ I.cocomplex) (hφ : ι ≫ φ = I.ι) :
@@ -141,7 +144,7 @@ theorem quasiIso_map_supportedSubmoduleSectionsFunctor_of_isFlasque (W : Opens X
     (fun n ↦ isFlasque_iff.mpr (hK n)) I φ hφ
 
 /-- A flasque resolution computes the module-valued right derived functor of
-sections on `W` supported in `S`. -/
+sections on {lean}`W` supported in {lean}`S`. -/
 noncomputable def rightDerivedSupportedSubmoduleSectionsObjIsoOfIsFlasque
     (W : Opens X) (n : ℕ) :
     ((supportedSubmoduleSectionsFunctor S W).rightDerived n).obj F ≅
@@ -166,9 +169,9 @@ lemma rightDerivedSupportedSubmoduleSectionsObjIsoOfIsFlasque_hom_comp_homologyM
     (fun n ↦ isFlasque_iff.mpr (hK n)) n I φ hφ
 
 /-- The module-valued flasque comparison is the computation of the right derived functor by the
-resolution `K` in the adapted class `isFlasque X (ModuleCat R)`
-(`CategoryTheory.Functor.rightDerivedObjIsoOfResolution`), for any choice of the proofs that the
-class is adapted. -/
+resolution {lean}`K` in the adapted class {lean}`isFlasque X (ModuleCat R)`
+({name}`CategoryTheory.Functor.rightDerivedObjIsoOfResolution`), for any choice of the proofs that
+the class is adapted. -/
 lemma rightDerivedSupportedSubmoduleSectionsObjIsoOfIsFlasque_eq_rightDerivedObjIsoOfResolution
     (W : Opens X) (n : ℕ) (hinj : ∀ Y, Injective Y → isFlasque X (ModuleCat.{u} R) Y)
     (hP : ∀ T : ShortComplex (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)),

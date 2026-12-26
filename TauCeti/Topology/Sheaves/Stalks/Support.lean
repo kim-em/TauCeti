@@ -8,35 +8,43 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Topology.Sets.Closeds
 public import Mathlib.Topology.Sheaves.Stalks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support of a section of a sheaf
 
-Let `F` be a presheaf on a topological space `X`, valued in a concrete category whose objects
-carry a zero element preserved by the morphisms, such as abelian groups or modules. The support
-of a section `s` of `F` over an open set `U` is the set of points `x ∈ U` at which the germ of `s`
-does not vanish (`TopCat.Presheaf.sectionSupport`).
+Let $`F` be a presheaf on a topological space $`X`, valued in a concrete category whose objects
+carry a zero element preserved by the morphisms, such as abelian groups or modules. The support of a
+section $`s` of $`F` over an open set $`U` is the set of points $`x \in U` at which the germ of $`s`
+does not vanish ({forward}`TopCat.Presheaf.sectionSupport`).
 
 When the forgetful functor preserves filtered colimits, a germ vanishes exactly when the section
-vanishes on a neighbourhood of the point (`TopCat.Presheaf.germ_eq_zero_iff`), so the support is
-closed in `U`: its complement in `U` is open (`TopCat.Presheaf.isOpen_diff_sectionSupport`). Taking
-supports commutes with restriction to a smaller open set
-(`TopCat.Presheaf.sectionSupport_map`), so the support of a section is the union of the supports
-of its restrictions to the members of a cover (`TopCat.Presheaf.sectionSupport_eq_iUnion`).
+vanishes on a neighbourhood of the point ({forward}`TopCat.Presheaf.germ_eq_zero_iff`), so the
+support is closed in $`U`: its complement in $`U` is open
+({forward}`TopCat.Presheaf.isOpen_diff_sectionSupport`). Taking supports commutes with restriction
+to a smaller open set ({forward}`TopCat.Presheaf.sectionSupport_map`), so the support of a section
+is the union of the supports of its restrictions to the members of a cover
+({forward}`TopCat.Presheaf.sectionSupport_eq_iUnion`).
 
-For a sheaf, the support detects vanishing. A section restricts to zero on an open subset `V`
-exactly when `V` misses its support (`TopCat.Presheaf.map_eq_zero_iff_disjoint_sectionSupport`).
-In particular a section vanishes exactly when its support is empty, and its restriction to the
-complement `U ∖ S` of a closed set vanishes exactly when its support lies in `S`
-(`TopCat.Presheaf.map_eq_zero_iff_sectionSupport_subset`). This is the kernel criterion
-identifying the sections supported in `S` with the kernel of restriction to `U ∖ S`; in these terms
-the supported sections `CategoryTheory.Sheaf.supportedSections` and
-`CategoryTheory.Sheaf.supportedSubmodule` are the sections whose support lies in `S`.
+For a sheaf, the support detects vanishing. A section restricts to zero on an open subset $`V`
+exactly when $`V` misses its support
+({forward}`TopCat.Presheaf.map_eq_zero_iff_disjoint_sectionSupport`). In particular a section
+vanishes exactly when its support is empty, and its restriction to the complement $`U \setminus S`
+of a closed set vanishes exactly when its support lies in $`S`
+({forward}`TopCat.Presheaf.map_eq_zero_iff_sectionSupport_subset`). This is the kernel criterion
+identifying the sections supported in $`S` with the kernel of restriction to $`U \setminus S`; in
+these terms the supported sections
+{name (scope := "TauCeti.Topology.Sheaves.SupportedCohomology")}`CategoryTheory.Sheaf.supportedSections`
+and
+{name (scope := "TauCeti.Topology.Sheaves.SupportedCohomology.Module")}`CategoryTheory.Sheaf.supportedSubmodule`
+are the sections whose support lies in $`S`.
 
 ## References
 
-* R. Godement, *Topologie algébrique et théorie des faisceaux*, Hermann, 1958, II.2.2.
-* M. Kashiwara and P. Schapira, *Sheaves on Manifolds*, Springer, 1990, §2.3.
+* R. Godement, _Topologie algébrique et théorie des faisceaux_, Hermann, 1958, II.2.2.
+* M. Kashiwara and P. Schapira, _Sheaves on Manifolds_, Springer, 1990, §2.3.
 -/
 
 public section
@@ -59,8 +67,8 @@ section Presheaf
 
 variable (F : X.Presheaf C) {U V : Opens X} {x : X}
 
-/-- The support of a section `s` of `F` over `U`: the points of `U` at which the germ of `s` is
-nonzero. -/
+/-- The support of a section {lean}`s` of {lean}`F` over {lean}`U`: the points of {lean}`U` at which
+the germ of {lean}`s` is nonzero. -/
 def sectionSupport (s : ToType (F.obj (op U))) : Set X :=
   {x | ∃ hx : x ∈ U, F.germ U x hx s ≠ 0}
 
@@ -74,12 +82,12 @@ theorem notMem_sectionSupport_iff {s : ToType (F.obj (op U))} (hx : x ∈ U) :
     x ∉ F.sectionSupport s ↔ F.germ U x hx s = 0 := by
   simp [mem_sectionSupport_iff, hx]
 
-/-- The support of a section over `U` lies in `U`. -/
+/-- The support of a section over {lean}`U` lies in {lean}`U`. -/
 theorem sectionSupport_subset (s : ToType (F.obj (op U))) : F.sectionSupport s ⊆ U :=
   fun _ hx ↦ hx.1
 
-/-- **Supports and restriction.** The support of the restriction of a section to a smaller open
-set `V` is the part of its support in `V`. -/
+/-- *Supports and restriction.* The support of the restriction of a section to a smaller open
+set {lean}`V` is the part of its support in {lean}`V`. -/
 @[simp]
 theorem sectionSupport_map (i : V ⟶ U) (s : ToType (F.obj (op U))) :
     F.sectionSupport (F.map i.op s) = (V : Set X) ∩ F.sectionSupport s := by
@@ -108,8 +116,8 @@ theorem sectionSupport_app_subset {G : X.Presheaf C} (f : F ⟶ G) (s : ToType (
     G.sectionSupport (f.app (op U) s) ⊆ F.sectionSupport s := fun x ⟨hx, h⟩ ↦
   ⟨hx, fun h' ↦ h <| by rw [← stalkFunctor_map_germ_apply, h']; exact map_zero _⟩
 
-/-- A morphism of presheaves that is injective on the stalks at the points of `U` preserves the
-supports of sections over `U`. -/
+/-- A morphism of presheaves that is injective on the stalks at the points of {lean}`U` preserves
+the supports of sections over {lean}`U`. -/
 theorem sectionSupport_app {G : X.Presheaf C} (f : F ⟶ G)
     (hf : ∀ x ∈ U, Function.Injective ((stalkFunctor C x).map f)) (s : ToType (F.obj (op U))) :
     G.sectionSupport (f.app (op U) s) = F.sectionSupport s := by
@@ -128,7 +136,7 @@ theorem germ_eq_zero_iff (s : ToType (F.obj (op U))) (hx : x ∈ U) :
     exact ⟨W, iU, hxW, hW.trans (map_zero _)⟩
   · rw [← F.germ_res_apply i x hxV, hV, map_zero]
 
-/-- **The support is closed in `U`**: its complement in `U` is open. -/
+/-- *The support is closed in {lean}`U`*: its complement in {lean}`U` is open. -/
 theorem isOpen_diff_sectionSupport (s : ToType (F.obj (op U))) :
     IsOpen ((U : Set X) \ F.sectionSupport s) := by
   refine isOpen_iff_forall_mem_open.mpr fun x ⟨hxU, hx⟩ ↦ ?_
@@ -139,7 +147,7 @@ theorem isOpen_diff_sectionSupport (s : ToType (F.obj (op U))) :
     exact ⟨hyV, hy⟩
   simp [hV] at this
 
-/-- The support is closed in `U`: it contains every point of `U` in its closure. -/
+/-- The support is closed in {lean}`U`: it contains every point of {lean}`U` in its closure. -/
 theorem closure_sectionSupport_inter_subset (s : ToType (F.obj (op U))) :
     closure (F.sectionSupport s) ∩ U ⊆ F.sectionSupport s := by
   rintro x ⟨hcl, hxU⟩
@@ -160,8 +168,8 @@ variable [∀ A B, ZeroHomClass (FC A B) (CC A) (CC B)] [PreservesFilteredColimi
   [HasLimits C] [PreservesLimits (forget C)] [(forget C).ReflectsIsomorphisms]
   (F : TopCat.Sheaf C X) {U V : Opens X}
 
-/-- **The kernel criterion.** A section of a sheaf restricts to zero on an open subset `V` of `U`
-exactly when `V` is disjoint from its support. -/
+/-- *The kernel criterion.* A section of a sheaf restricts to zero on an open subset {lean}`V` of
+{lean}`U` exactly when {lean}`V` is disjoint from its support. -/
 theorem map_eq_zero_iff_disjoint_sectionSupport (i : V ⟶ U) (s : ToType (F.obj.obj (op U))) :
     F.presheaf.map i.op s = 0 ↔ Disjoint (V : Set X) (F.presheaf.sectionSupport s) := by
   refine ⟨fun h ↦ ?_, fun h ↦ section_ext F V _ _ fun x hx ↦ ?_⟩
@@ -179,8 +187,8 @@ theorem sectionSupport_eq_empty_iff {s : ToType (F.obj.obj (op U))} :
   have := (map_eq_zero_iff_disjoint_sectionSupport F (𝟙 U) s).mpr (by simp [h])
   simpa using this
 
-/-- **The kernel criterion for a closed set.** A section of a sheaf over `U` restricts to zero on
-`U ∖ S`, for a closed set `S`, exactly when its support lies in `S`. -/
+/-- *The kernel criterion for a closed set.* A section of a sheaf over {lean}`U` restricts to zero
+on $`U \setminus S`, for a closed set {lean}`S`, exactly when its support lies in {lean}`S`. -/
 theorem map_eq_zero_iff_sectionSupport_subset (S : Closeds X)
     (s : ToType (F.obj.obj (op U))) :
     F.presheaf.map (homOfLE (inf_le_left : U ⊓ S.compl ≤ U)).op s = 0 ↔

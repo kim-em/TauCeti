@@ -9,68 +9,75 @@ public import Mathlib.Topology.Algebra.Monoid.Defs
 public import TauCeti.Topology.CompactOpen
 public import TauCeti.Topology.PathSpace.Moore.Level
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of Moore paths parametrized by levels, and broken limits
 
-A path `γ : ℝ → X` with a strictly antitone level function `φ` along it, with limits `L₀` and
-`L₁` at `∓∞`, defines the Moore path `TauCeti.MoorePath.ofLevel` of length `L₀ - L₁` whose point at
-the time `L₀ - φ s` is `γ s`. This is how a trajectory of a gradient-like flow, parametrized by the
-values of the function that decreases along it (a Morse function, or the action of the loops of a
-Floer cylinder), becomes a Moore path. This file describes when a family `p k` of such Moore paths,
-for paths `γ k` and level functions `φ k`, converges along a filter to a Moore path `P`, and shows
-that limits in which the paths **break** give the concatenations of the Moore paths of the pieces.
+A path $`\gamma : \mathbb{R} \to X` with a strictly antitone level function $`\varphi` along it,
+with limits $`L_0` and $`L_1` at $`\mp\infty`, defines the Moore path
+{name}`TauCeti.MoorePath.ofLevel` of length $`L_0 - L_1` whose point at the time $`L_0 - \varphi s`
+is $`\gamma s`. This is how a trajectory of a gradient-like flow, parametrized by the values of the
+function that decreases along it (a Morse function, or the action of the loops of a Floer cylinder),
+becomes a Moore path. This file describes when a family $`p k` of such Moore paths, for paths
+$`\gamma k` and level functions $`\varphi k`, converges along a filter to a Moore path $`P`, and
+shows that limits in which the paths *break* give the concatenations of the Moore paths of the
+pieces.
 
-**The convergence criterion.** The Moore paths `p k` converge to `P` exactly when their lengths
-converge to the length of `P`, their end points to those of `P`, and, at every time `t` up to the
-length of `P`, every neighbourhood of `P t` eventually contains the points `γ k s` whose times
-`L₀ k - φ k s` are close to `t`, uniformly in `k` (`TauCeti.MoorePath.tendsto_ofLevel_iff`). The
-paths `γ k` themselves need not converge, and they are not reparametrized: only their points on
-the levels close to `L₀ k - t` are seen.
+*The convergence criterion.* The Moore paths $`p k` converge to $`P` exactly when their lengths
+converge to the length of $`P`, their end points to those of $`P`, and, at every time $`t` up to the
+length of $`P`, every neighbourhood of $`P t` eventually contains the points $`\gamma k s` whose
+times $`L_0 k - \varphi k s` are close to $`t`, uniformly in $`k`
+({forward}`TauCeti.MoorePath.tendsto_ofLevel_iff`). The paths $`\gamma k` themselves need not
+converge, and they are not reparametrized: only their points on the levels close to $`L_0 k - t` are
+seen.
 
-**Levels of a limit.** Suppose that the translates `s ↦ γ k (s + τ k)` converge locally uniformly
-to a path `g` (in the compact-open topology of `C(ℝ, X)`, which is the topology of locally uniform
-convergence when `X` is a uniform space), and the translated level functions `s ↦ φ k (s + τ k)`
-converge pointwise to a strictly antitone `ψ`. Then near each level `ψ s₀` the points of `γ k` are
-close to `g s₀`, uniformly in `k` (`TauCeti.exists_pos_eventually_forall_mem_of_tendsto_comp_add`):
-a point of `γ k` on a level close to `ψ s₀` is caught, by monotonicity, between two levels at which
-the translate is close to `g` on a compact window around `s₀`.
+*Levels of a limit.* Suppose that the translates $`s \mapsto \gamma k (s + \tau k)` converge locally
+uniformly to a path $`g` (in the compact-open topology of $`C(\mathbb{R}, X)`, which is the topology
+of locally uniform convergence when $`X` is a uniform space), and the translated level functions
+$`s \mapsto \varphi k (s + \tau k)` converge pointwise to a strictly antitone $`\psi`. Then near
+each level $`\psi s_0` the points of $`\gamma k` are close to $`g s_0`, uniformly in $`k`
+({forward}`TauCeti.exists_pos_eventually_forall_mem_of_tendsto_comp_add`): a point of $`\gamma k` on
+a level close to $`\psi s_0` is caught, by monotonicity, between two levels at which the translate
+is close to $`g` on a compact window around $`s_0`.
 
-**Broken limits.** A sequence of trajectories that breaks has several such limits `g j`, its
-*levels*, at shifts `τ j k` that drift apart. Consecutive levels are joined at points near which
-the trajectories spend longer and longer times while their levels change less and less (the necks
-of the breaking). If every time of `P` is the time of a level
-point of one of the `g j`, or a time near whose level the points of `γ k` are uniformly close to
-`P t` (as happens along the necks between consecutive levels, and at the two ends), then the Moore
-paths of the `γ k` converge to `P`
-(`TauCeti.MoorePath.tendsto_ofLevel_of_forall_tendsto_comp_add`). For a single level, `P` is the
-Moore path of the limit (`TauCeti.MoorePath.tendsto_ofLevel_ofLevel`); for two levels joined at a
-point, it is the concatenation of the Moore paths of the two levels
-(`TauCeti.MoorePath.tendsto_ofLevel_trans`). This is the continuity of the evaluation into Moore
-paths along a breaking sequence: the evaluation of a broken trajectory is the concatenation of the
-evaluations of its pieces.
+*Broken limits.* A sequence of trajectories that breaks has several such limits $`g j`, its
+_levels_, at shifts $`\tau j k` that drift apart. Consecutive levels are joined at points near which
+the trajectories spend longer and longer times while their levels change less and less (the necks of
+the breaking). If every time of $`P` is the time of a level point of one of the $`g j`, or a time
+near whose level the points of $`\gamma k` are uniformly close to $`P t` (as happens along the necks
+between consecutive levels, and at the two ends), then the Moore paths of the $`\gamma k` converge
+to $`P` ({forward}`TauCeti.MoorePath.tendsto_ofLevel_of_forall_tendsto_comp_add`). For a single
+level, $`P` is the Moore path of the limit ({forward}`TauCeti.MoorePath.tendsto_ofLevel_ofLevel`);
+for two levels joined at a point, it is the concatenation of the Moore paths of the two levels
+({forward}`TauCeti.MoorePath.tendsto_ofLevel_trans`). This is the continuity of the evaluation into
+Moore paths along a breaking sequence: the evaluation of a broken trajectory is the concatenation of
+the evaluations of its pieces.
 
 The uniform control near the ends and the junctions cannot be dropped, since it is necessary by the
 criterion. Translates converging on compact sets say nothing about what the paths do on the
-vanishing intervals of levels between the windows: if the paths `γ k` made an excursion away from
-the junction point while the level drops by `1 / k`, their Moore paths would contain that excursion
-on a time interval of length `1 / k`, and would not converge.
+vanishing intervals of levels between the windows: if the paths $`\gamma k` made an excursion away
+from the junction point while the level drops by $`1 / k`, their Moore paths would contain that
+excursion on a time interval of length $`1 / k`, and would not converge.
 
 ## Main results
 
-* `TauCeti.MoorePath.tendsto_ofLevel_iff`: the convergence criterion for Moore paths parametrized
-  by levels.
-* `TauCeti.exists_pos_eventually_forall_mem_of_tendsto_comp_add`: near a level of a limit of
-  translates, the points of the paths are uniformly close to the point of the limit.
-* `TauCeti.MoorePath.tendsto_ofLevel_of_forall_tendsto_comp_add`: convergence to a Moore path
-  covered by levels and junctions of a broken limit.
-* `TauCeti.MoorePath.tendsto_ofLevel_ofLevel`: convergence to the Moore path of a single level.
-* `TauCeti.MoorePath.tendsto_ofLevel_trans`: convergence of a sequence breaking once to the
+* {forward}`TauCeti.MoorePath.tendsto_ofLevel_iff`: the convergence criterion for Moore paths
+  parametrized by levels.
+* {forward}`TauCeti.exists_pos_eventually_forall_mem_of_tendsto_comp_add`: near a level of a limit
+  of translates, the points of the paths are uniformly close to the point of the limit.
+* {forward}`TauCeti.MoorePath.tendsto_ofLevel_of_forall_tendsto_comp_add`: convergence to a Moore
+  path covered by levels and junctions of a broken limit.
+* {forward}`TauCeti.MoorePath.tendsto_ofLevel_ofLevel`: convergence to the Moore path of a single
+  level.
+* {forward}`TauCeti.MoorePath.tendsto_ofLevel_trans`: convergence of a sequence breaking once to the
   concatenation of the Moore paths of its two levels.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722 (the evaluation of compactified spaces of trajectories into Moore
   paths, parametrized by the level function, and its compatibility with breaking).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
@@ -87,12 +94,12 @@ namespace TauCeti
 
 variable {ι X : Type*} [TopologicalSpace X] {l : Filter ι}
 
-/-- **Near a level of a limit of translates, the points of the paths are uniformly close to the
-point of the limit.** Let `γ k` be paths with strictly antitone level functions `φ k`, whose
-translates `s ↦ γ k (s + τ k)` converge locally uniformly to `g`, while the translated level
-functions `s ↦ φ k (s + τ k)` converge pointwise to a strictly antitone `ψ`. Then every
-neighbourhood of `g s₀` eventually contains every point `γ k s` whose level `φ k s` is close to
-`ψ s₀`. -/
+/-- *Near a level of a limit of translates, the points of the paths are uniformly close to the point
+of the limit.* Let $`\gamma k` be paths with strictly antitone level functions $`\varphi k`, whose
+translates $`s \mapsto \gamma k (s + \tau k)` converge locally uniformly to {lean}`g`, while the
+translated level functions $`s \mapsto \varphi k (s + \tau k)` converge pointwise to a strictly
+antitone {lean}`ψ`. Then every neighbourhood of {lean}`g s₀` eventually contains every point
+$`\gamma k s` whose level $`\varphi k s` is close to {lean}`ψ s₀`. -/
 theorem exists_pos_eventually_forall_mem_of_tendsto_comp_add {γ : ι → ℝ → X}
     (hγ : ∀ k, Continuous (γ k)) {φ : ι → ℝ → ℝ} (hφ : ∀ k, StrictAnti (φ k)) {τ : ι → ℝ}
     {g : C(ℝ, X)} {ψ : ℝ → ℝ} (hψ : StrictAnti ψ)
@@ -138,9 +145,10 @@ variable {γ : ι → ℝ → X} {φ : ι → ℝ → ℝ} {L₀ L₁ : ι → �
   (h₀ : ∀ k, Tendsto (φ k) atBot (𝓝 (L₀ k))) (h₁ : ∀ k, Tendsto (φ k) atTop (𝓝 (L₁ k)))
   (hγ₀ : ∀ k, Tendsto (γ k) atBot (𝓝 (x₀ k))) (hγ₁ : ∀ k, Tendsto (γ k) atTop (𝓝 (x₁ k)))
 
-/-- A set contains the point of the Moore path of `γ` parametrized by the values of `φ` at the time
-`t` as soon as it contains the point that the path can be at: `x₀` if `t = 0`, `x₁` if
-`t ≥ L₀ - L₁`, and otherwise the point of `γ` on the level `L₀ - t`. -/
+/-- A set contains the point of the Moore path of {lean}`γ` parametrized by the values of {lean}`φ`
+at the time {lean}`t` as soon as it contains the point that the path can be at: {lean}`x₀` if
+$`t = 0`, {lean}`x₁` if $`t \ge L_0 - L_1`, and otherwise the point of {lean}`γ` on the level
+$`L_0 - t`. -/
 private theorem ofLevel_apply_mem {γ : ℝ → X} {φ : ℝ → ℝ} {L₀ L₁ : ℝ} {x₀ x₁ : X}
     (hγ : Continuous γ) (hφ : StrictAnti φ) (hφc : Continuous φ) (h₀ : Tendsto φ atBot (𝓝 L₀))
     (h₁ : Tendsto φ atTop (𝓝 L₁)) (hγ₀ : Tendsto γ atBot (𝓝 x₀))
@@ -157,8 +165,8 @@ private theorem ofLevel_apply_mem {γ : ℝ → X} {φ : ℝ → ℝ} {L₀ L₁
   rw [hst]
   exact hU s hs
 
-/-- Beyond the length of `P`, the Moore paths of the `γ k` are eventually at their end points,
-uniformly near each time. -/
+/-- Beyond the length of {lean}`P`, the Moore paths of the $`\gamma k` are eventually at their end
+points, uniformly near each time. -/
 private theorem exists_mem_nhds_eventually_mapsTo_ofLevel_of_lt {P : MoorePath X} {t : ℝ≥0}
     (hlt : P.length < t) {U : Set X} (hU : U ∈ 𝓝 P.target)
     (hL : Tendsto (fun k ↦ L₀ k - L₁ k) l (𝓝 P.length)) (hx₁ : Tendsto x₁ l (𝓝 P.target)) :
@@ -177,8 +185,9 @@ private theorem exists_mem_nhds_eventually_mapsTo_ofLevel_of_lt {P : MoorePath X
   · have := (hφ k).lt_of_tendsto (h₁ k) s
     linarith
 
-/-- Up to the length of `P`, control of the points of the `γ k` at the times close to `t` makes
-the Moore paths of the `γ k` eventually close to `P t`, uniformly near `t`. -/
+/-- Up to the length of {lean}`P`, control of the points of the $`\gamma k` at the times close to
+{lean}`t` makes the Moore paths of the $`\gamma k` eventually close to {lean}`P t`, uniformly near
+{lean}`t`. -/
 private theorem exists_mem_nhds_eventually_mapsTo_ofLevel_of_le {P : MoorePath X} {t : ℝ≥0}
     (hle : t ≤ P.length) {U : Set X} (hU : U ∈ 𝓝 (P t))
     (hL : Tendsto (fun k ↦ L₀ k - L₁ k) l (𝓝 P.length)) (hx₀ : Tendsto x₀ l (𝓝 P.source))
@@ -216,11 +225,12 @@ private theorem exists_mem_nhds_eventually_mapsTo_ofLevel_of_le {P : MoorePath X
   rw [hs, ← NNReal.dist_eq]
   exact hτ.trans_le (min_le_left _ _)
 
-/-- **The convergence criterion for Moore paths parametrized by levels.** The Moore paths of the
-paths `γ k`, parametrized by the values of the level functions `φ k`, converge to a Moore path `P`
-exactly when their lengths `L₀ k - L₁ k` converge to the length of `P`, their end points converge
-to those of `P`, and at every time `t` up to the length of `P`, every neighbourhood of `P t`
-eventually contains every point `γ k s` whose time `L₀ k - φ k s` is close to `t`. -/
+/-- *The convergence criterion for Moore paths parametrized by levels.* The Moore paths of the paths
+$`\gamma k`, parametrized by the values of the level functions $`\varphi k`, converge to a Moore
+path {lean}`P` exactly when their lengths $`L_0 k - L_1 k` converge to the length of {lean}`P`,
+their end points converge to those of {lean}`P`, and at every time $`t` up to the length of
+{lean}`P`, every neighbourhood of $`P t` eventually contains every point $`\gamma k s` whose time
+$`L_0 k - \varphi k s` is close to $`t`. -/
 theorem tendsto_ofLevel_iff {P : MoorePath X} :
     Tendsto (fun k ↦ ofLevel (hγ k) (hφ k) (hφc k) (h₀ k) (h₁ k) (hγ₀ k) (hγ₁ k)) l (𝓝 P) ↔
       Tendsto (fun k ↦ L₀ k - L₁ k) l (𝓝 P.length) ∧ Tendsto x₀ l (𝓝 P.source) ∧
@@ -255,15 +265,15 @@ theorem tendsto_ofLevel_iff {P : MoorePath X} :
     · exact exists_mem_nhds_eventually_mapsTo_ofLevel_of_le hγ hφ hφc h₀ h₁ hγ₀ hγ₁ hle hU hL hx₀
         hx₁ (hP t hle U hU)
 
-/-- **Convergence to a Moore path covered by the levels and junctions of a broken limit.** Let the
-translates `s ↦ γ k (s + τ j k)` converge locally uniformly to paths `g j`, the levels of the
-limit, and the translated level functions converge pointwise to strictly antitone `ψ j`, with
-`L₀ k → a`. Let `P` be a Moore path whose length is the limit of the lengths `L₀ k - L₁ k`, whose
-end points are the limits of the end points of the `γ k`, and whose point at the time `a - ψ j s`
-is `g j s`. Suppose that every time `t` of `P` is the time `a - ψ j s` of a level point, or a
-junction time: every neighbourhood of `P t` eventually contains the points of `γ k` on the levels
-close to `a - t`. Then the Moore paths of the `γ k` parametrized by the values of the `φ k` converge
-to `P`. -/
+/-- *Convergence to a Moore path covered by the levels and junctions of a broken limit.* Let the
+translates $`s \mapsto \gamma k (s + \tau j k)` converge locally uniformly to paths $`g j`, the
+levels of the limit, and the translated level functions converge pointwise to strictly antitone
+$`\psi j`, with $`L_0 k \to a`. Let {lean}`P` be a Moore path whose length is the limit of the
+lengths $`L_0 k - L_1 k`, whose end points are the limits of the end points of the $`\gamma k`, and
+whose point at the time $`a - \psi j s` is $`g j s`. Suppose that every time $`t` of {lean}`P` is
+the time $`a - \psi j s` of a level point, or a junction time: every neighbourhood of $`P t`
+eventually contains the points of $`\gamma k` on the levels close to $`a - t`. Then the Moore paths
+of the $`\gamma k` parametrized by the values of the $`\varphi k` converge to {lean}`P`. -/
 theorem tendsto_ofLevel_of_forall_tendsto_comp_add {J : Type*} {τ : J → ι → ℝ} {g : J → C(ℝ, X)}
     {ψ : J → ℝ → ℝ} (hψ : ∀ j, StrictAnti (ψ j))
     (hg : ∀ j, Tendsto (fun k ↦ ContinuousMap.mk (fun s ↦ γ k (s + τ j k))
@@ -292,12 +302,14 @@ theorem tendsto_ofLevel_of_forall_tendsto_comp_add {J : Type*} {τ : J → ι �
     exact exists_pos_eventually_forall_mem_of_tendsto_comp_add hγ hφ (hψ j) (hg j) (hψl j) s₀
       (hPt ▸ hU)
 
-/-- **Convergence to the Moore path of a single level.** If the translates `s ↦ γ k (s + τ k)`
-converge locally uniformly to a path `g` from `y₀` to `y₁`, the translated level functions converge
-pointwise to a level function `ψ` of `g` with limits `a` and `b`, the levels `L₀ k`, `L₁ k` and end
-points of the `γ k` converge to `a`, `b`, `y₀` and `y₁`, and near the levels `a` and `b` the points
-of the `γ k` are uniformly close to `y₀` and `y₁`, then the Moore paths of the `γ k` parametrized by
-the values of the `φ k` converge to the Moore path of `g` parametrized by the values of `ψ`. -/
+/-- *Convergence to the Moore path of a single level.* If the translates
+$`s \mapsto \gamma k (s + \tau k)` converge locally uniformly to a path {lean}`g` from {lean}`y₀` to
+{lean}`y₁`, the translated level functions converge pointwise to a level function {lean}`ψ` of
+{lean}`g` with limits {lean}`a` and {lean}`b`, the levels $`L_0 k`, $`L_1 k` and end points of the
+$`\gamma k` converge to {lean}`a`, {lean}`b`, {lean}`y₀` and {lean}`y₁`, and near the levels
+{lean}`a` and {lean}`b` the points of the $`\gamma k` are uniformly close to {lean}`y₀` and
+{lean}`y₁`, then the Moore paths of the $`\gamma k` parametrized by the values of the $`\varphi k`
+converge to the Moore path of {lean}`g` parametrized by the values of {lean}`ψ`. -/
 theorem tendsto_ofLevel_ofLevel {τ : ι → ℝ} {g : C(ℝ, X)} {ψ : ℝ → ℝ} (hψ : StrictAnti ψ)
     (hψc : Continuous ψ) {a b : ℝ} (hψa : Tendsto ψ atBot (𝓝 a)) (hψb : Tendsto ψ atTop (𝓝 b))
     {y₀ y₁ : X} (hgy₀ : Tendsto g atBot (𝓝 y₀)) (hgy₁ : Tendsto g atTop (𝓝 y₁))
@@ -331,9 +343,10 @@ theorem tendsto_ofLevel_ofLevel {τ : ι → ℝ} {g : C(ℝ, X)} {ψ : ℝ → 
       exact ⟨by linarith, by linarith [NNReal.coe_pos.2 (pos_iff_ne_zero.2 ht₀)]⟩
     exact .inr ⟨(), s, hs⟩
 
-/-- The concatenation of the Moore paths of a path `g₀` with levels from `a` to `m` and of a path
-`g₁` with levels from `m` to `b` is parametrized by the levels of both: its point at the time
-`a - ψ₀ s` is `g₀ s`, and its point at the time `a - ψ₁ s` is `g₁ s`. -/
+/-- The concatenation of the Moore paths of a path {lean}`g₀` with levels from {lean}`a` to
+{lean}`m` and of a path {lean}`g₁` with levels from {lean}`m` to {lean}`b` is parametrized by the
+levels of both: its point at the time {lean}`a - ψ₀ s` is {lean}`g₀ s`, and its point at the time
+{lean}`a - ψ₁ s` is {lean}`g₁ s`. -/
 private theorem trans_ofLevel_apply_sub {g₀ g₁ : C(ℝ, X)} {ψ₀ ψ₁ : ℝ → ℝ} {a m b : ℝ}
     {y₀ y₁ y₁' y₂ : X} (hψ₀ : StrictAnti ψ₀) (hψ₀c : Continuous ψ₀)
     (hψ₀a : Tendsto ψ₀ atBot (𝓝 a)) (hψ₀m : Tendsto ψ₀ atTop (𝓝 m))
@@ -370,14 +383,16 @@ private theorem trans_ofLevel_apply_sub {g₀ g₁ : C(ℝ, X)} {ψ₀ ψ₁ : �
     rw [hs, trans_apply_length_add]
     exact ofLevel_apply_sub ..
 
-/-- **A sequence breaking once converges to the concatenation of the Moore paths of its two
-levels.** Let the translates `s ↦ γ k (s + τ₀ k)` and `s ↦ γ k (s + τ₁ k)` converge locally
-uniformly to paths `g₀` from `y₀` to `y₁` and `g₁` from `y₁` to `y₂`, the translated level
-functions converge pointwise to level functions `ψ₀` of `g₀` from `a` to `m` and `ψ₁` of `g₁` from
-`m` to `b`, and the levels and end points of the `γ k` converge to `a`, `b`, `y₀` and `y₂`. If near
-the levels `a`, `m` and `b` the points of the `γ k` are uniformly close to `y₀`, `y₁` and `y₂`,
-then the Moore paths of the `γ k` parametrized by the values of the `φ k` converge to the
-concatenation of the Moore paths of `g₀` and `g₁`. -/
+/-- *A sequence breaking once converges to the concatenation of the Moore paths of its two levels.*
+Let the translates $`s \mapsto \gamma k (s + \tau_0 k)` and $`s \mapsto \gamma k (s + \tau_1 k)`
+converge locally uniformly to paths {lean}`g₀` from {lean}`y₀` to {lean}`y₁` and {lean}`g₁` from
+{lean}`y₁` to {lean}`y₂`, the translated level functions converge pointwise to level functions
+{lean}`ψ₀` of {lean}`g₀` from {lean}`a` to {lean}`m` and {lean}`ψ₁` of {lean}`g₁` from {lean}`m` to
+{lean}`b`, and the levels and end points of the $`\gamma k` converge to {lean}`a`, {lean}`b`,
+{lean}`y₀` and {lean}`y₂`. If near the levels {lean}`a`, {lean}`m` and {lean}`b` the points of the
+$`\gamma k` are uniformly close to {lean}`y₀`, {lean}`y₁` and {lean}`y₂`, then the Moore paths of
+the $`\gamma k` parametrized by the values of the $`\varphi k` converge to the concatenation of the
+Moore paths of {lean}`g₀` and {lean}`g₁`. -/
 theorem tendsto_ofLevel_trans {τ₀ τ₁ : ι → ℝ} {g₀ g₁ : C(ℝ, X)} {ψ₀ ψ₁ : ℝ → ℝ}
     (hψ₀ : StrictAnti ψ₀) (hψ₀c : Continuous ψ₀) (hψ₁ : StrictAnti ψ₁) (hψ₁c : Continuous ψ₁)
     {a m b : ℝ} (hψ₀a : Tendsto ψ₀ atBot (𝓝 a)) (hψ₀m : Tendsto ψ₀ atTop (𝓝 m))

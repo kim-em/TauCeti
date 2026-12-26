@@ -14,67 +14,70 @@ import Mathlib.Geometry.RingedSpace.Stalks
 import TauCeti.Topology.Sheaves.Cech.LocallyZero
 import TauCeti.Topology.Sheaves.Cech.OpenSubspace
 import TauCeti.Topology.Sheaves.Stalks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shrinking the supports of Čech classes away from vanishing stalks
 
-Let `P` be a sheaf of modules on a paracompact Hausdorff space `X` whose stalks vanish at the
-points of a set `Z`. A Čech class of `P` with supports in a closed set `S` only sees `P` near `S`,
-and near `Z` there is nothing to see: this file shows that the supports of Čech classes, and of
-their vanishings, can be shrunk away from `Z`.
+Let $`P` be a sheaf of modules on a paracompact Hausdorff space $`X` whose stalks vanish at the
+points of a set $`Z`. A Čech class of $`P` with supports in a closed set $`S` only sees $`P` near
+$`S`, and near $`Z` there is nothing to see: this file shows that the supports of Čech classes, and
+of their vanishings, can be shrunk away from $`Z`.
 
-* **Cochains.** Every Čech cochain of the sections supported in `S`, after refinement of its cover,
-  is supported in `S ∖ N` for an open neighborhood `N` of `Z`
-  (`TauCeti.Topology.exists_cechComplexFunctor_map_f_apply_eq_cechComplexMap_f_apply`). The sections
-  of `P` vanish near every point of `Z`, and on a locally finite refinement the components of the
-  cochain vanish on the members at the points of `Z`
-  (`TauCeti.Topology.exists_cechComplexMap_f_map_eq_zero_of_locally_eq_zero_on`); by the sheaf
+* *Cochains.* Every Čech cochain of the sections supported in $`S`, after refinement of its cover,
+  is supported in $`S \setminus N` for an open neighborhood $`N` of $`Z`
+  ({forward}`TauCeti.Topology.exists_cechComplexFunctor_map_f_apply_eq_cechComplexMap_f_apply`). The
+  sections of $`P` vanish near every point of $`Z`, and on a locally finite refinement the
+  components of the cochain vanish on the members at the points of $`Z`
+  ({name}`TauCeti.Topology.exists_cechComplexMap_f_map_eq_zero_of_locally_eq_zero_on`); by the sheaf
   property a supported section vanishing on these members is supported off their union
-  (`TauCeti.Topology.exists_supportedSectionsMap_app_app_apply_eq_of_forall_map_eq_zero`).
-* **Classes.** Every class in `Hⁿ_S(X; P)` comes from `Hⁿ_{S'}(X; P)` for every closed `S' ⊆ S`
-  containing `S ∖ N`, for some open neighborhood `N` of `Z`
-  (`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq`): shrink a representing
-  cocycle, which stays a cocycle since support enlargement is injective on cochains
-  (`TauCeti.Topology.cechComplexFunctor_map_supportedSectionsMap_app_f_injective`).
-* **Vanishings.** If a class in `Hⁿ_S(X; P)` vanishes in `Hⁿ_{S₂}(X; P)` for a closed `S₂ ⊇ S`,
-  then it vanishes in `Hⁿ_{S₃}(X; P)` for every closed `S₃` containing `S` and `S₂ ∖ N`, for some
-  open neighborhood `N` of `Z`
-  (`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_zero`): shrink a primitive of
-  the cocycle on a refinement.
+  ({forward}`TauCeti.Topology.exists_supportedSectionsMap_app_app_apply_eq_of_forall_map_eq_zero`).
+* *Classes.* Every class in $`H^n_S(X; P)` comes from $`H^n_{S'}(X; P)` for every closed
+  $`S' \subseteq S` containing $`S \setminus N`, for some open neighborhood $`N` of $`Z`
+  ({forward}`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq`): shrink a
+  representing cocycle, which stays a cocycle since support enlargement is injective on cochains
+  ({name}`TauCeti.Topology.cechComplexFunctor_map_supportedSectionsMap_app_f_injective`).
+* *Vanishings.* If a class in $`H^n_S(X; P)` vanishes in $`H^n_{S_2}(X; P)` for a closed
+  $`S_2 \supseteq S`, then it vanishes in $`H^n_{S_3}(X; P)` for every closed $`S_3` containing $`S`
+  and $`S_2 \setminus N`, for some open neighborhood $`N` of $`Z`
+  ({forward}`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_zero`): shrink a
+  primitive of the cocycle on a refinement.
 
-**Pardon's Lemma A.4.7.** For a sheaf `P` whose stalks vanish outside an open set `W`, take `Z` the
-complement of `W`. A compact `K` of `X` minus an open neighborhood of `X ∖ W` is a compact subset of
-`W`, so the classes and vanishings in the colimit `Hⁿ_c(X; P)` over the compact subsets of `X` all
-come from the compact subsets of `W`. Hence extension by zero `Hⁿ_c(W; P|_W) ⟶ Hⁿ_c(X; P)` is an
-isomorphism (`TopologicalSpace.Opens.isIso_compactSupportCechCohomologyExtend`, in
-`TauCeti.Topology.Sheaves.Cech.ExtensionByZero`). For `P = j_! F` the extension by zero of a sheaf
-`F` on `W` this is Pardon's comparison `Hⁿ_c(W; F) ≅ Hⁿ_c(X; j_! F)`
-(`TopologicalSpace.Opens.isIso_compactSupportCechCohomologyExtendByZero`).
+*Pardon's Lemma A.4.7.* For a sheaf $`P` whose stalks vanish outside an open set $`W`, take $`Z` the
+complement of $`W`. A compact $`K` of $`X` minus an open neighborhood of $`X \setminus W` is a
+compact subset of $`W`, so the classes and vanishings in the colimit $`H^n_c(X; P)` over the compact
+subsets of $`X` all come from the compact subsets of $`W`. Hence extension by zero
+$`H^n_c(W; P|_W) \to H^n_c(X; P)` is an isomorphism
+({name (scope := "TauCeti.Topology.Sheaves.Cech.ExtensionByZero")}`TopologicalSpace.Opens.isIso_compactSupportCechCohomologyExtend`,
+in {module -checked}`TauCeti.Topology.Sheaves.Cech.ExtensionByZero`). For $`P = j_! F` the extension
+by zero of a sheaf $`F` on $`W` this is Pardon's comparison $`H^n_c(W; F) \cong H^n_c(X; j_! F)`
+({name (scope := "TauCeti.Topology.Sheaves.Cech.ExtensionByZero")}`TopologicalSpace.Opens.isIso_compactSupportCechCohomologyExtendByZero`).
 
-**Near the supports.** By excision only a neighborhood of the supports matters, so the shrinking
-also holds on a Hausdorff space that is not paracompact, as long as the supports lie in a
-paracompact open set `W`
-(`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_of_subset` and
-`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_zero_of_subset`). On a locally
-compact Hausdorff space every compact set has such a neighborhood, a σ-compact one, which is how
-Lemma A.4.7 holds on every locally compact Hausdorff space.
+*Near the supports.* By excision only a neighborhood of the supports matters, so the shrinking also
+holds on a Hausdorff space that is not paracompact, as long as the supports lie in a paracompact
+open set $`W` ({forward}`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_of_subset`
+and {forward}`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_zero_of_subset`). On
+a locally compact Hausdorff space every compact set has such a neighborhood, a σ-compact one, which
+is how Lemma A.4.7 holds on every locally compact Hausdorff space.
 
 ## Main results
 
-* `TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq`: the supports of Čech classes
-  shrink away from the points where the stalks vanish.
-* `TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_zero`: the same for the
+* {forward}`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq`: the supports of Čech
+  classes shrink away from the points where the stalks vanish.
+* {forward}`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_zero`: the same for the
   vanishing of a Čech class after enlarging its support.
-* `TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_of_subset` and
-  `TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_zero_of_subset`: the same on a
-  Hausdorff space, for supports in a paracompact open set.
+* {forward}`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_of_subset` and
+  {forward}`TauCeti.Topology.exists_supportedCechCohomology_map_app_apply_eq_zero_of_subset`: the
+  same on a Hausdorff space, for supports in a paracompact open set.
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), 779–1034, arXiv:1309.2370v6, Appendix A,
   Definition A.4.3 and Lemma A.4.7.
-* R. Godement, *Topologie algébrique et théorie des faisceaux*, Hermann, 1958, Chapter II, §5.10,
+* R. Godement, _Topologie algébrique et théorie des faisceaux_, Hermann, 1958, Chapter II, §5.10,
   for the shrinking argument on paracompact spaces.
 -/
 
@@ -90,10 +93,10 @@ namespace TauCeti.Topology
 
 variable {X : TopCat.{u}} {R : Type u} [Ring R]
 
-/-- **A supported section vanishing on some opens is supported off their union.** Let `s` be a
-section over `T` of a sheaf of modules `P`, supported in a closed set `S`, whose restrictions to
-the intersections of `T` with a family of opens `V i` vanish. Then `s` is supported in
-`S ∖ ⋃ i, V i`. -/
+/-- *A supported section vanishing on some opens is supported off their union.* Let {lean}`s` be a
+section over {lean}`T` of a sheaf of modules {lean}`P`, supported in a closed set {lean}`S`, whose
+restrictions to the intersections of {lean}`T` with a family of opens $`V_i` vanish. Then {lean}`s`
+is supported in $`S \setminus \bigcup i, V i`. -/
 theorem exists_supportedSectionsMap_app_app_apply_eq_of_forall_map_eq_zero
     {P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R} (hP : Presheaf.IsSheaf (Opens.grothendieckTopology X) P)
     {S : Closeds X} {T : Opens X} {ι : Type u} (V : ι → Opens X)
@@ -142,9 +145,10 @@ theorem exists_supportedSectionsMap_app_app_apply_eq_of_forall_map_eq_zero
   rw [← ConcreteCategory.comp_apply, supportedSectionsMap_app_app_comp_supportedSectionsι_app_app]
   exact ht
 
-/-- The class of a cocycle `z` on `V` with supports in `S` vanishes with supports in `S₃ ⊇ S` if,
-on a refinement `W` of `V`, the support enlargement to `S₂ ⊇ S` of the refined cocycle is the
-coboundary of a cochain supported in `S₂ ∖ N ⊆ S₃`. -/
+/-- The class of a cocycle {lean}`z` on {lean}`V` with supports in {lean}`S` vanishes with supports
+in $`S_3 \supseteq S` if, on a refinement {lean}`W` of {lean}`V`, the support enlargement to
+$`S_2 \supseteq S` of the refined cocycle is the coboundary of a cochain supported in
+$`S_2 \setminus N \subseteq S_3`. -/
 private theorem supportedCechCohomology_map_app_cechCohomologyι_app_homologyπ_eq_zero
     (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R) {S S₂ S₃ : Closeds X} {N : Opens X} (h : S ≤ S₂)
     (hS₃ : S ≤ S₃) (hS₂₃ : S₂ ⊓ N.compl ≤ S₃) (n : ℕ) {V W : PointOpenCover X}
@@ -207,10 +211,11 @@ variable [ParacompactSpace X] [NormalSpace X] (P : (Opens X)ᵒᵖ ⥤ ModuleCat
 
 include hP hZ
 
-/-- **Shrinking the support of a Čech cochain.** Let `P` be a sheaf of modules on a paracompact
-normal space whose stalks vanish at the points of a set `Z`. Every Čech cochain of the sections of
-`P` supported in a closed set `S`, for a small open cover, is on some point-neighborhood refinement
-supported in `S ∖ N`, for an open neighborhood `N` of `Z`. -/
+/-- *Shrinking the support of a Čech cochain.* Let {lean}`P` be a sheaf of modules on a paracompact
+normal space whose stalks vanish at the points of a set {lean}`Z`. Every Čech cochain of the
+sections of {lean}`P` supported in a closed set {lean}`S`, for a small open cover, is on some
+point-neighborhood refinement supported in $`S \setminus N`, for an open neighborhood $`N` of
+{lean}`Z`. -/
 theorem exists_cechComplexFunctor_map_f_apply_eq_cechComplexMap_f_apply (S : Closeds X)
     {ι : Type u} (U : ι → Opens X) (hU : IsOpenCover U) (n : ℕ)
     (c : ((cechComplexFunctor U).obj ((supportedSections _ S).obj P)).X n) :
@@ -250,10 +255,11 @@ theorem exists_cechComplexFunctor_map_f_apply_eq_cechComplexMap_f_apply (S : Clo
   exact (congrArg (((supportedSectionsMap _ inf_le_left).app P).app _).hom
     (Concrete.productEquiv_symm_apply_π _ t b)).trans (ht b)
 
-/-- **Shrinking the support of a Čech class.** Let `P` be a sheaf of modules on a paracompact
-normal space whose stalks vanish at the points of a set `Z`. Then for every Čech class `x` with
-supports in a closed set `S` there is an open neighborhood `N` of `Z` such that `x` comes from a
-class with supports in any closed `S' ⊆ S` containing `S ∖ N`. -/
+/-- *Shrinking the support of a Čech class.* Let {lean}`P` be a sheaf of modules on a paracompact
+normal space whose stalks vanish at the points of a set {lean}`Z`. Then for every Čech class
+{lean}`x` with supports in a closed set {lean}`S` there is an open neighborhood $`N` of {lean}`Z`
+such that {lean}`x` comes from a class with supports in any closed $`S' \subseteq S` containing
+$`S \setminus N`. -/
 theorem exists_supportedCechCohomology_map_app_apply_eq (S : Closeds X) (n : ℕ)
     (x : ((supportedCechCohomology X (ModuleCat.{u} R) n).obj S).obj P) :
     ∃ N : Opens X, Z ⊆ N ∧ ∀ (S' : Closeds X) (hS' : S' ≤ S), S ⊓ N.compl ≤ S' →
@@ -304,10 +310,10 @@ theorem exists_supportedCechCohomology_map_app_apply_eq (S : Closeds X) (n : ℕ
   rw [HomologicalComplex.moduleCat_homologyMap_homologyπ, hαz',
     TauCeti.CategoryTheory.cechCohomologyι_app_homologyπ_cyclesMap _ _ _ ((U.le_iff V).2 ⟨φ⟩) φ z]
 
-/-- A cocycle `z` with supports in `S` whose support enlargement to `S₂ ⊇ S` is the coboundary of
-a cochain `b` on a cover `V`: on a refinement `W` of `V`, the coboundary of a cochain supported in
-`S₂ ∖ N`, for an open neighborhood `N` of `Z`, is the support enlargement of the refined
-cocycle. -/
+/-- A cocycle {lean}`z` with supports in {lean}`S` whose support enlargement to $`S_2 \supseteq S`
+is the coboundary of a cochain {lean}`b` on a cover {lean}`V`: on a refinement $`W` of {lean}`V`,
+the coboundary of a cochain supported in $`S_2 \setminus N`, for an open neighborhood $`N` of
+{lean}`Z`, is the support enlargement of the refined cocycle. -/
 private theorem exists_d_apply_eq_of_d_apply_eq {S S₂ : Closeds X} (h : S ≤ S₂) (n : ℕ)
     (V : PointOpenCover X)
     (z : ((cechComplexFunctor V.opens).obj ((supportedSections _ S).obj P)).cycles n)
@@ -332,11 +338,11 @@ private theorem exists_d_apply_eq_of_d_apply_eq {S S₂ : Closeds X} (h : S ≤ 
   rw [hb', HomologicalComplex.Hom.comm_apply, hb,
     TauCeti.CategoryTheory.cechComplexMap_f_cechComplexFunctor_map_f_apply]
 
-/-- **Shrinking the support of a vanishing.** Let `P` be a sheaf of modules on a paracompact
-normal space whose stalks vanish at the points of a set `Z`. If a Čech class with supports in a
-closed set `S` vanishes once its support is enlarged to a closed set `S₂ ⊇ S`, then for some open
-neighborhood `N` of `Z` it already vanishes with supports in any closed set containing `S` and
-`S₂ ∖ N`. -/
+/-- *Shrinking the support of a vanishing.* Let {lean}`P` be a sheaf of modules on a paracompact
+normal space whose stalks vanish at the points of a set {lean}`Z`. If a Čech class with supports in
+a closed set {lean}`S` vanishes once its support is enlarged to a closed set $`S_2 \supseteq S`,
+then for some open neighborhood $`N` of {lean}`Z` it already vanishes with supports in any closed
+set containing {lean}`S` and $`S_2 \setminus N`. -/
 theorem exists_supportedCechCohomology_map_app_apply_eq_zero {S S₂ : Closeds X} (h : S ≤ S₂)
     (n : ℕ) (x : ((supportedCechCohomology X (ModuleCat.{u} R) n).obj S).obj P)
     (hx : ((supportedCechCohomology X (ModuleCat.{u} R) n).map (homOfLE h)).app P x = 0) :
@@ -377,13 +383,13 @@ section Local
 /-! ### Shrinking within a paracompact open neighborhood
 
 The supports of a class and of its vanishings only matter near the supports: by excision
-(`TopologicalSpace.Opens.supportedCechCohomologyRestrictIso`), the shrinking lemmas above apply on
-any space where the supports lie in a paracompact open subset `W`. On a locally compact Hausdorff
-space every compact set has such a neighborhood. -/
+({name}`TopologicalSpace.Opens.supportedCechCohomologyRestrictIso`), the shrinking lemmas above
+apply on any space where the supports lie in a paracompact open subset $`W`. On a locally compact
+Hausdorff space every compact set has such a neighborhood. -/
 
-/-- For a closed set `S` inside an open set `W`, an open neighborhood `N` in `W` of the points of
-`Z` in `W` gives the open neighborhood `j N ∪ (X ∖ S)` of `Z`, where `j : W → X` is the
-inclusion. -/
+/-- For a closed set {lean}`S` inside an open set {lean}`W`, an open neighborhood {lean}`N` in
+{lean}`W` of the points of {lean}`Z` in {lean}`W` gives the open neighborhood
+$`j N \cup (X \setminus S)` of {lean}`Z`, where $`j : W \to X` is the inclusion. -/
 private theorem subset_functor_obj_sup_compl {Z : Set X} {W : Opens X} {S : Closeds X}
     (hSW : (S : Set X) ⊆ W) {N : Opens ((Opens.toTopCat X).obj W)}
     (hZN : W.inclusion' ⁻¹' Z ⊆ N) :
@@ -392,8 +398,9 @@ private theorem subset_functor_obj_sup_compl {Z : Set X} {W : Opens X} {S : Clos
   · exact Or.inl ⟨⟨z, hSW hzS⟩, hZN hz, rfl⟩
   · exact Or.inr hzS
 
-/-- If a closed set `S'` contains `S ∖ (j N ∪ (X ∖ S))`, where `j : W → X` is the inclusion of an
-open set, then its trace on `W` contains the trace of `S` outside `N`. -/
+/-- If a closed set {lean}`S'` contains $`S \setminus (j N \cup (X \setminus S))`, where
+$`j : W \to X` is the inclusion of an open set, then its trace on {lean}`W` contains the trace of
+{lean}`S` outside {lean}`N`. -/
 private theorem preimage_inf_compl_le {W : Opens X} {S S' : Closeds X}
     {N : Opens ((Opens.toTopCat X).obj W)}
     (hS : S ⊓ (W.isOpenEmbedding.isOpenMap.functor.obj N ⊔ S.compl).compl ≤ S') :
@@ -408,8 +415,8 @@ variable [T2Space X] (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R)
 include hP hZ
 
 omit [T2Space X] [ParacompactSpace W] in
-/-- The restriction of `P` to an open set `W` is a sheaf whose stalks vanish at the points of
-`Z` in `W`. -/
+/-- The restriction of {lean}`P` to an open set {lean}`W` is a sheaf whose stalks vanish at the
+points of {lean}`Z` in {lean}`W`. -/
 private theorem isSheaf_restrict_and_isZero_stalk :
     TopCat.Presheaf.IsSheaf (W.isOpenEmbedding.isOpenMap.functor.op ⋙ P) ∧
       ∀ x ∈ W.inclusion' ⁻¹' Z,
@@ -417,11 +424,11 @@ private theorem isSheaf_restrict_and_isZero_stalk :
   ⟨TopCat.Presheaf.isSheaf_of_isOpenEmbedding W.isOpenEmbedding hP, fun x hx ↦ (hZ _ hx).of_iso
     (AlgebraicGeometry.PresheafedSpace.restrictStalkIso ⟨X, P⟩ W.isOpenEmbedding x)⟩
 
-/-- **Shrinking the support of a Čech class, near the support.** Let `P` be a sheaf of modules on
-a Hausdorff space whose stalks vanish at the points of a set `Z`, and let `x` be a Čech class with
-supports in a closed set `S` contained in a paracompact open set `W`. Then there is an open
-neighborhood `N` of `Z` such that `x` comes from a class with supports in any closed `S' ⊆ S`
-containing `S ∖ N`. -/
+/-- *Shrinking the support of a Čech class, near the support.* Let {lean}`P` be a sheaf of modules
+on a Hausdorff space whose stalks vanish at the points of a set {lean}`Z`, and let {lean}`x` be a
+Čech class with supports in a closed set {lean}`S` contained in a paracompact open set {lean}`W`.
+Then there is an open neighborhood $`N` of {lean}`Z` such that {lean}`x` comes from a class with
+supports in any closed $`S' \subseteq S` containing $`S \setminus N`. -/
 theorem exists_supportedCechCohomology_map_app_apply_eq_of_subset (S : Closeds X)
     (hSW : (S : Set X) ⊆ W) (n : ℕ)
     (x : ((supportedCechCohomology X (ModuleCat.{u} R) n).obj S).obj P) :
@@ -450,11 +457,12 @@ theorem exists_supportedCechCohomology_map_app_apply_eq_of_subset (S : Closeds X
       (S'.preimage W.inclusion'.hom.continuous) rfl P rfl (homOfLE hS') (homOfLE fun w hw ↦ hS' hw),
     ConcreteCategory.comp_apply, he, hy]
 
-/-- **Shrinking the support of a vanishing, near the supports.** Let `P` be a sheaf of modules on
-a Hausdorff space whose stalks vanish at the points of a set `Z`. If a Čech class with supports in
-a closed set `S` vanishes once its support is enlarged to a closed set `S₂ ⊇ S` contained in a
-paracompact open set `W`, then for some open neighborhood `N` of `Z` it already vanishes with
-supports in any closed set containing `S` and `S₂ ∖ N`. -/
+/-- *Shrinking the support of a vanishing, near the supports.* Let {lean}`P` be a sheaf of modules
+on a Hausdorff space whose stalks vanish at the points of a set {lean}`Z`. If a Čech class with
+supports in a closed set {lean}`S` vanishes once its support is enlarged to a closed set
+$`S_2 \supseteq S` contained in a paracompact open set {lean}`W`, then for some open neighborhood
+$`N` of {lean}`Z` it already vanishes with supports in any closed set containing {lean}`S` and
+$`S_2 \setminus N`. -/
 theorem exists_supportedCechCohomology_map_app_apply_eq_zero_of_subset {S S₂ : Closeds X}
     (h : S ≤ S₂) (hSW : (S₂ : Set X) ⊆ W) (n : ℕ)
     (x : ((supportedCechCohomology X (ModuleCat.{u} R) n).obj S).obj P)

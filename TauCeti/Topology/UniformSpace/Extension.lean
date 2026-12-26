@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import TauCeti.Topology.ContinuousOn.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending uniformly continuous maps to closures
 
-`UniformContinuousOn.exists_continuousOn_closure_eqOn` extends a uniformly continuous map
+{forward}`UniformContinuousOn.exists_continuousOn_closure_eqOn` extends a uniformly continuous map
 on a subset to a map continuous on its closure, with values in a complete Hausdorff uniform
-space. The proof uses Mathlib's `uniformContinuous_uniformly_extend` on the dense inclusion
-into the closure and `Continuous.continuousOn_extend_subtypeVal` for the ambient extension.
+space. The proof uses Mathlib's {name}`uniformContinuous_uniformly_extend` on the dense inclusion
+into the closure and {name}`Continuous.continuousOn_extend_subtypeVal` for the ambient extension.
 -/
 
 public section

@@ -17,63 +17,75 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
 import TauCeti.Algebra.Group.Units.UnitOrOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The general linear frame bundle of a vector bundle
 
-Let `E → B` be a topological vector bundle over a complete nontrivially normed field `𝕜` with
-model fibre `F`. A **frame** of `E` at `x : B` modelled on `𝕜ⁿ` is a continuous linear
-isomorphism `𝕜ⁿ ≃ E x`, that is, an ordered basis of `E x`. Frames are points of the total space of
-the bundle `Hom(B × 𝕜ⁿ, E)` of continuous linear maps from the trivial bundle with fibre `𝕜ⁿ` to
-`E`, namely those whose fibre component is invertible. These form an open set, since invertibility
-is an open condition along the continuous Hom-bundle section `v ↦ v`
-(`Continuous.isOpen_setOf_clm_bundle_isInvertible`), and the frame bundle
-`TauCeti.FrameBundle 𝕜 n F E` is this open subset, with the topology of an open subset of that
-total space. No other topology is put on frames.
+Let $`E \to B` be a topological vector bundle over a complete nontrivially normed field
+$`\mathbb{k}` with model fibre $`F`. A *frame* of $`E` at $`x : B` modelled on $`\mathbb{k}^n` is a
+continuous linear isomorphism $`\mathbb{k}^n \simeq E x`, that is, an ordered basis of $`E x`.
+Frames are points of the total space of the bundle $`\operatorname{Hom}(B \times \mathbb{k}^n, E)`
+of continuous linear maps from the trivial bundle with fibre $`\mathbb{k}^n` to $`E`, namely those
+whose fibre component is invertible. These form an open set, since invertibility is an open
+condition along the continuous Hom-bundle section $`v \mapsto v`
+({name}`Continuous.isOpen_setOf_clm_bundle_isInvertible`), and the frame bundle
+{forward}`TauCeti.FrameBundle` of $`\mathbb{k}`, $`n`, $`F` and $`E` is this open subset, with the
+topology of an open subset of that total space. No other topology is put on frames.
 
-The general linear group `GL n 𝕜 = Matrix.GeneralLinearGroup (Fin n) 𝕜` acts on frames on the
-right by precomposition, `f • g = f ∘ g`, where the matrix `g` acts on `𝕜ⁿ` by `Matrix.mulVec`.
+The general linear group $`\operatorname{GL} n \mathbb{k}`, that is
+{name}`Matrix.GeneralLinearGroup` of $`\operatorname{Fin} n` and $`\mathbb{k}` acts on frames on the
+right by precomposition, $`f \cdot g = f \circ g`, where the matrix $`g` acts on $`\mathbb{k}^n` by
+{name}`Matrix.mulVec`.
 
-A linear trivialization `e` of `E` and a continuous linear isomorphism `σ : F ≃ 𝕜ⁿ` give a local
-frame of `E` over the base set of `e`, the frame `σ⁻¹` read through `e`
-(`Bundle.Trivialization.frameAt`). Reading a frame `f` at `x` in this local frame gives the matrix
-of `σ ∘ e_x ∘ f` (`Bundle.Trivialization.matrixIn`), and this trivializes the frame bundle over the
-base set of `e` with fibre `GL n 𝕜` (`Bundle.Trivialization.frameBundle`). These trivializations
-intertwine the action with right multiplication (`Bundle.Trivialization.frameBundle_smul`). So,
-when `F` has dimension `n`, the fibres of the projection of the frame bundle form a principal
-`GL n 𝕜`-bundle presented by its total space (`TauCeti.FrameBundle.principalBundle`), through Tau
-Ceti's bundles given by their total space (`TauCeti.MapFiber.Atlas`).
+A linear trivialization $`e` of $`E` and a continuous linear isomorphism
+$`\sigma : F \simeq \mathbb{k}^n` give a local frame of $`E` over the base set of $`e`, the frame
+$`\sigma^{-1}` read through $`e` ({forward}`Bundle.Trivialization.frameAt`). Reading a frame $`f` at
+$`x` in this local frame gives the matrix of $`\sigma \circ e_x \circ f`
+({forward}`Bundle.Trivialization.matrixIn`), and this trivializes the frame bundle over the base set
+of $`e` with fibre $`\operatorname{GL} n \mathbb{k}` ({forward}`Bundle.Trivialization.frameBundle`).
+These trivializations intertwine the action with right multiplication
+({forward}`Bundle.Trivialization.frameBundle_smul`). So, when $`F` has dimension $`n`, the fibres of
+the projection of the frame bundle form a principal $`\operatorname{GL} n \mathbb{k}`-bundle
+presented by its total space ({forward}`TauCeti.FrameBundle.principalBundle`), through Tau Ceti's
+bundles given by their total space ({name}`TauCeti.MapFiber.Atlas`).
 
-The matrix algebra carries the `L∞` operator norm (`Matrix.linftyOpNormedRing`) and its topology
-`Matrix.linftyOpTopologicalSpace`, which is the entrywise topology by definition
-(`Matrix.linftyOpTopologicalSpace_eq`). This is the topology of the native Lie group structure of
-the units of a complete normed algebra, used in the smooth theory of this bundle.
+The matrix algebra carries the $`L^\infty` operator norm ({name}`Matrix.linftyOpNormedRing`) and its
+topology {name}`Matrix.linftyOpTopologicalSpace`, which is the entrywise topology by definition
+({name}`Matrix.linftyOpTopologicalSpace_eq`). This is the topology of the native Lie group structure
+of the units of a complete normed algebra, used in the smooth theory of this bundle.
 
 ## Main definitions
 
-* `TauCeti.FrameBundle 𝕜 n F E`: the frames of `E` modelled on `𝕜ⁿ`, an open subset of the total
-  space of `Hom(B × 𝕜ⁿ, E)`.
-* `TauCeti.FrameBundle.proj`: the base point of a frame.
-* `TauCeti.FrameBundle.mk`: the frame given by an isomorphism `𝕜ⁿ ≃ E x`.
-* `TauCeti.FrameBundle.frameEquiv`: the isomorphism `𝕜ⁿ ≃ E x` underlying a frame.
-* `Bundle.Trivialization.matrixIn`: the matrix of a frame in the local frame of a trivialization.
-* `Bundle.Trivialization.frameAt`: the local frame of a trivialization.
-* `Bundle.Trivialization.frameBundle`: the trivialization of the frame bundle induced by a
-  trivialization of `E`.
-* `TauCeti.FrameBundle.atlas`: the atlas of these trivializations.
+* {forward}`TauCeti.FrameBundle` of $`\mathbb{k}`, $`n`, $`F`, $`E`: the frames of $`E` modelled
+  on $`\mathbb{k}^n`, an open subset of the total space of
+  $`\operatorname{Hom}(B \times \mathbb{k}^n, E)`.
+* {forward}`TauCeti.FrameBundle.proj`: the base point of a frame.
+* {forward}`TauCeti.FrameBundle.mk`: the frame given by an isomorphism $`\mathbb{k}^n \simeq E x`.
+* {forward}`TauCeti.FrameBundle.frameEquiv`: the isomorphism $`\mathbb{k}^n \simeq E x` underlying a
+  frame.
+* {forward}`Bundle.Trivialization.matrixIn`: the matrix of a frame in the local frame of a
+  trivialization.
+* {forward}`Bundle.Trivialization.frameAt`: the local frame of a trivialization.
+* {forward}`Bundle.Trivialization.frameBundle`: the trivialization of the frame bundle induced by a
+  trivialization of $`E`.
+* {forward}`TauCeti.FrameBundle.atlas`: the atlas of these trivializations.
 
 ## Main results
 
-* `Bundle.Trivialization.smul_frameAt`: over the base set of a trivialization, a frame is the local
-  frame acted on by its matrix.
-* `Bundle.Trivialization.frameBundle_smul`: the trivializations are equivariant.
-* `TauCeti.FrameBundle.principalBundle`: the frame bundle is a principal `GL n 𝕜`-bundle.
+* {forward}`Bundle.Trivialization.smul_frameAt`: over the base set of a trivialization, a frame is
+  the local frame acted on by its matrix.
+* {forward}`Bundle.Trivialization.frameBundle_smul`: the trivializations are equivariant.
+* {forward}`TauCeti.FrameBundle.principalBundle`: the frame bundle is a principal
+  $`\operatorname{GL} n \mathbb{k}`-bundle.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience, 1963,
   Ch. I, §5, Example 5.2 (the bundle of linear frames).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §10.11 (the frame bundle of a vector bundle).
 -/
 
@@ -98,9 +110,10 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] (n :
   [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
   [VectorBundle 𝕜 F E] [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul 𝕜 (E x)]
 
-/-- The open set of frames of `E` modelled on `𝕜ⁿ`, in the total space of the bundle
-`Hom(B × 𝕜ⁿ, E)`: the points whose fibre component is invertible. It is open because
-invertibility is an open condition along the continuous Hom-bundle section `v ↦ v`. -/
+/-- The open set of frames of {lean}`E` modelled on $`\mathbb{k}^n`, in the total space of the
+bundle $`\operatorname{Hom}(B \times \mathbb{k}^n, E)`: the points whose fibre component is
+invertible. It is open because invertibility is an open condition along the continuous Hom-bundle
+section $`v \mapsto v`. -/
 def frameBundleOpens :
     Opens (TotalSpace ((Fin n → 𝕜) →L[𝕜] F) fun x ↦ Trivial B (Fin n → 𝕜) x →L[𝕜] E x) :=
   ⟨{v | v.snd.IsInvertible}, Continuous.isOpen_setOf_clm_bundle_isInvertible
@@ -108,9 +121,10 @@ def frameBundleOpens :
     (ϕ := fun v : TotalSpace ((Fin n → 𝕜) →L[𝕜] F) (fun x ↦ Trivial B (Fin n → 𝕜) x →L[𝕜] E x) ↦
       v.snd) continuous_id⟩
 
-/-- **The frame bundle.** A frame of `E` at `x : B` modelled on `𝕜ⁿ` is a continuous linear
-isomorphism `𝕜ⁿ ≃ E x`. The frames of `E` are the invertible points of the bundle
-`Hom(B × 𝕜ⁿ, E)`, an open subset of its total space, whose topology they carry. -/
+/-- *The frame bundle.* A frame of {lean}`E` at $`x : B` modelled on $`\mathbb{k}^n` is a continuous
+linear isomorphism $`\mathbb{k}^n \simeq E x`. The frames of {lean}`E` are the invertible points of
+the bundle $`\operatorname{Hom}(B \times \mathbb{k}^n, E)`, an open subset of its total space, whose
+topology they carry. -/
 abbrev FrameBundle : Type _ := frameBundleOpens 𝕜 n F E
 
 variable {𝕜 n F E} in
@@ -134,7 +148,7 @@ theorem continuous_proj : Continuous (proj : FrameBundle 𝕜 n F E → B) :=
 theorem isInvertible (v : FrameBundle 𝕜 n F E) : v.val.snd.IsInvertible :=
   v.property
 
-/-- The frame given by a continuous linear isomorphism `𝕜ⁿ ≃ E x`. -/
+/-- The frame given by a continuous linear isomorphism $`\mathbb{k}^n \simeq E x`. -/
 @[expose] def mk (x : B) (f : (Fin n → 𝕜) ≃L[𝕜] E x) : FrameBundle 𝕜 n F E :=
   ⟨⟨x, (f : (Fin n → 𝕜) →L[𝕜] E x)⟩, mem_frameBundleOpens.2 ContinuousLinearMap.isInvertible_equiv⟩
 
@@ -147,7 +161,7 @@ theorem mk_apply (x : B) (f : (Fin n → 𝕜) ≃L[𝕜] E x) (w : Fin n → �
     (mk x f : FrameBundle 𝕜 n F E).val.snd w = f w :=
   (rfl)
 
-/-- The isomorphism `𝕜ⁿ ≃ E x` underlying a frame at `x`. -/
+/-- The isomorphism $`\mathbb{k}^n \simeq E x` underlying a frame at $`x`. -/
 def frameEquiv (v : FrameBundle 𝕜 n F E) : (Fin n → 𝕜) ≃L[𝕜] E v.proj :=
   v.isInvertible.choose
 
@@ -196,7 +210,8 @@ theorem mk_inj {x : B} {f f' : (Fin n → 𝕜) ≃L[𝕜] E x} :
 
 /-! ### The action of the general linear group -/
 
-/-- The general linear group acts on frames on the right, by precomposition: `f • g = f ∘ g`. -/
+/-- The general linear group acts on frames on the right, by precomposition:
+$`f \cdot g = f \circ g`. -/
 instance : MulAction (GL (Fin n) 𝕜)ᵐᵒᵖ (FrameBundle 𝕜 n F E) where
   smul g v := ⟨⟨v.val.proj, v.val.snd ∘L
       (toContinuousLinearEquiv g.unop : (Fin n → 𝕜) →L[𝕜] (Fin n → 𝕜))⟩,
@@ -228,7 +243,7 @@ theorem smul_mk (g : (GL (Fin n) 𝕜)ᵐᵒᵖ) (x : B) (f : (Fin n → 𝕜) �
     g • (mk x f : FrameBundle 𝕜 n F E) = mk x ((toContinuousLinearEquiv g.unop).trans f) :=
   (rfl)
 
-/-- The isomorphism underlying `v • g` is that of `v` precomposed with `g`. -/
+/-- The isomorphism underlying $`v \cdot g` is that of {lean}`v` precomposed with {lean}`g`. -/
 @[simp]
 theorem frameEquiv_smul (g : (GL (Fin n) 𝕜)ᵐᵒᵖ) (v : FrameBundle 𝕜 n F E) :
     (g • v).frameEquiv = (toContinuousLinearEquiv g.unop).trans v.frameEquiv :=
@@ -255,12 +270,14 @@ section MatrixIn
 
 variable (e : Trivialization F (π F E)) [e.IsLinear 𝕜] (σ : F ≃L[𝕜] (Fin n → 𝕜))
 
-/-- The matrix of a frame `v` at `x` in the local frame determined by a linear trivialization `e`
-of `E` and an isomorphism `σ : F ≃ 𝕜ⁿ`: the matrix of `σ ∘ e_x ∘ v`. -/
+/-- The matrix of a frame {lean}`v` at $`x` in the local frame determined by a linear trivialization
+{lean}`e` of {lean}`E` and an isomorphism $`\sigma : F \simeq \mathbb{k}^n`: the matrix of
+$`\sigma \circ e_x \circ v`. -/
 def matrixIn (v : FrameBundle 𝕜 n F E) : Matrix (Fin n) (Fin n) 𝕜 :=
   σ.toMatrixCLE (e.continuousLinearMapAt 𝕜 v.proj ∘L v.val.snd)
 
-/-- Over the base set of `e`, the matrix of a frame in the local frame of `e` is invertible. -/
+/-- Over the base set of {lean}`e`, the matrix of a frame in the local frame of {lean}`e` is
+invertible. -/
 theorem isUnit_matrixIn {v : FrameBundle 𝕜 n F E} (hv : v.proj ∈ e.baseSet) :
     IsUnit (e.matrixIn σ v) := by
   have h := ContinuousLinearMap.isInvertible_equiv_comp
@@ -285,20 +302,20 @@ theorem matrixIn_smul (g : (GL (Fin n) 𝕜)ᵐᵒᵖ) (v : FrameBundle 𝕜 n F
   ext w
   simp
 
-/-- The matrix of a frame in the local frame of `e`, as a unit when invertible and `1` otherwise.
-It is invertible whenever the frame lies over the base set of `e`. -/
+/-- The matrix of a frame in the local frame of {lean}`e`, as a unit when invertible and $`1`
+otherwise. It is invertible whenever the frame lies over the base set of {lean}`e`. -/
 def unitIn (v : FrameBundle 𝕜 n F E) : GL (Fin n) 𝕜 :=
   Units.unitOrOne (e.matrixIn σ v)
 
-/-- Over the base set of `e`, the underlying matrix of `unitIn` is `matrixIn`. -/
+/-- Over the base set of {lean}`e`, the underlying matrix of {name}`unitIn` is {name}`matrixIn`. -/
 theorem coe_unitIn {v : FrameBundle 𝕜 n F E} (hv : v.proj ∈ e.baseSet) :
     (e.unitIn σ v : Matrix (Fin n) (Fin n) 𝕜) = e.matrixIn σ v := by
   rw [unitIn, Units.val_unitOrOne_of_isUnit (e.isUnit_matrixIn σ hv)]
 
 open Classical in
-/-- The local frame of `E` determined by `e` and `σ` at a point `x` of the base set of `e`: the
-frame `w ↦ e_x⁻¹ (σ⁻¹ w)`. Outside the base set it is the corresponding frame of the
-trivialization of `E` at `x`. -/
+/-- The local frame of {lean}`E` determined by {lean}`e` and {lean}`σ` at a point {lean}`x` of the
+base set of {lean}`e`: the frame $`w \mapsto e_x^{-1}(\sigma^{-1}(w))`. Outside the base set it is
+the corresponding frame of the trivialization of {lean}`E` at {lean}`x`. -/
 def frameAt (x : B) : FrameBundle 𝕜 n F E :=
   if hx : x ∈ e.baseSet then FrameBundle.mk x (σ.symm.trans (e.continuousLinearEquivAt 𝕜 x hx).symm)
   else FrameBundle.mk x (σ.symm.trans ((trivializationAt F E x).continuousLinearEquivAt 𝕜 x
@@ -321,7 +338,8 @@ theorem matrixIn_frameAt {x : B} (hx : x ∈ e.baseSet) :
   ext w
   simp [e.coe_linearMapAt_of_mem hx, e.apply_mk_symm hx]
 
-/-- A frame over the base set of `e` is the local frame of `e` acted on by its matrix. -/
+/-- A frame over the base set of {lean}`e` is the local frame of {lean}`e` acted on by its matrix.
+-/
 theorem smul_frameAt {v : FrameBundle 𝕜 n F E} (hv : v.proj ∈ e.baseSet) :
     op (e.unitIn σ v) • e.frameAt σ v.proj = v := by
   conv_rhs => rw [← mk_frameEquiv v]
@@ -337,16 +355,17 @@ section HomTrivialization
 
 variable (e : Trivialization F (π F E)) [MemTrivializationAtlas e] (σ : F ≃L[𝕜] (Fin n → 𝕜))
 
-/-- Frames over the base set of `e` lie in the source of the trivialization of the bundle
-`Hom(B × 𝕜ⁿ, E)` induced by `e`. -/
+/-- Frames over the base set of {lean}`e` lie in the source of the trivialization of the bundle
+$`\operatorname{Hom}(B \times \mathbb{k}^n, E)` induced by {lean}`e`. -/
 theorem mapsTo_coe_source_continuousLinearMap :
     MapsTo (Subtype.val : FrameBundle 𝕜 n F E → _) (proj ⁻¹' e.baseSet)
       ((Trivial.trivialization B (Fin n → 𝕜)).continuousLinearMap (RingHom.id 𝕜) e).source :=
   fun v hv ↦ by
     simpa [Trivialization.mem_source, Trivialization.baseSet_continuousLinearMap] using hv
 
-/-- Over the base set of `e`, the points with coordinate `w ↦ σ⁻¹ (g *ᵥ w)` lie in the target of
-the trivialization of the bundle `Hom(B × 𝕜ⁿ, E)` induced by `e`. -/
+/-- Over the base set of {lean}`e`, the points with coordinate $`w \mapsto \sigma^{-1}(g w)` lie in
+the target of the trivialization of the bundle $`\operatorname{Hom}(B \times \mathbb{k}^n, E)`
+induced by {lean}`e`. -/
 theorem mapsTo_toMatrixCLE_symm_target_continuousLinearMap :
     MapsTo (fun p : B × GL (Fin n) 𝕜 ↦ (p.1, σ.toMatrixCLE.symm p.2)) (e.baseSet ×ˢ univ)
       ((Trivial.trivialization B (Fin n → 𝕜)).continuousLinearMap (RingHom.id 𝕜) e).target :=
@@ -354,15 +373,16 @@ theorem mapsTo_toMatrixCLE_symm_target_continuousLinearMap :
     simpa [Trivialization.target_eq, Trivialization.baseSet_continuousLinearMap] using hp.1
 
 /-- The matrix of a frame is read off its coordinate in the trivialization of the bundle
-`Hom(B × 𝕜ⁿ, E)` induced by `e`. -/
+$`\operatorname{Hom}(B \times \mathbb{k}^n, E)` induced by {lean}`e`. -/
 theorem matrixIn_eq (v : FrameBundle 𝕜 n F E) :
     e.matrixIn σ v = σ.toMatrixCLE
       ((Trivial.trivialization B (Fin n → 𝕜)).continuousLinearMap (RingHom.id 𝕜) e v.val).2 := by
   rw [Trivialization.continuousLinearMap_apply, Trivial.symmL_trivialization,
     ContinuousLinearMap.comp_id, matrixIn]
 
-/-- Over the base set of `e`, the local frame of `e` acted on by `g` is the point of the bundle
-`Hom(B × 𝕜ⁿ, E)` with coordinate `w ↦ σ⁻¹ (g *ᵥ w)` in the trivialization induced by `e`. -/
+/-- Over the base set of {lean}`e`, the local frame of {lean}`e` acted on by {lean}`g` is the point
+of the bundle $`\operatorname{Hom}(B \times \mathbb{k}^n, E)` with coordinate
+$`w \mapsto \sigma^{-1}(g w)` in the trivialization induced by {lean}`e`. -/
 theorem coe_smul_frameAt {x : B} (hx : x ∈ e.baseSet) (g : GL (Fin n) 𝕜) :
     ((op g • e.frameAt σ x : FrameBundle 𝕜 n F E) :
       TotalSpace ((Fin n → 𝕜) →L[𝕜] F) fun x ↦ Trivial B (Fin n → 𝕜) x →L[𝕜] E x) =
@@ -380,8 +400,8 @@ theorem coe_smul_frameAt {x : B} (hx : x ∈ e.baseSet) (g : GL (Fin n) 𝕜) :
     (ContinuousLinearMap.ext fun w ↦ ?_)
   simp [e.symm_continuousLinearEquivAt_eq hx]
 
-/-- The invertible matrix of a frame in the local frame of `e` depends continuously on the frames
-over the base set of `e`. -/
+/-- The invertible matrix of a frame in the local frame of {lean}`e` depends continuously on the
+frames over the base set of {lean}`e`. -/
 theorem continuousOn_unitIn :
     ContinuousOn (e.unitIn σ : FrameBundle 𝕜 n F E → GL (Fin n) 𝕜) (proj ⁻¹' e.baseSet) := by
   rw [Units.isOpenEmbedding_val.isInducing.continuousOn_iff]
@@ -391,8 +411,8 @@ theorem continuousOn_unitIn :
   simp only [comp_apply, e.coe_unitIn σ hv]
   exact e.matrixIn_eq σ v
 
-/-- The local frame of `e` at `x` acted on by `g` depends continuously on `(x, g)` over the base
-set of `e`. -/
+/-- The local frame of {lean}`e` at {lean}`x` acted on by $`g` depends continuously on $`(x, g)`
+over the base set of {lean}`e`. -/
 theorem continuousOn_smul_frameAt :
     ContinuousOn (fun p : B × GL (Fin n) 𝕜 ↦ (op p.2 • e.frameAt σ p.1 : FrameBundle 𝕜 n F E))
       (e.baseSet ×ˢ univ) := by
@@ -409,10 +429,11 @@ end HomTrivialization
 
 variable (e : Trivialization F (π F E)) [MemTrivializationAtlas e] (σ : F ≃L[𝕜] (Fin n → 𝕜))
 
-/-- **The trivializations of the frame bundle.** A trivialization `e` of `E` and an isomorphism
-`σ : F ≃ 𝕜ⁿ` trivialize the frame bundle over the base set of `e` with fibre `GL n 𝕜`: a frame is
-sent to its base point and its matrix in the local frame `w ↦ e_x⁻¹ (σ⁻¹ w)`, and `(x, g)` is sent
-back to that local frame at `x` acted on by `g`. -/
+/-- *The trivializations of the frame bundle.* A trivialization {lean}`e` of {lean}`E` and an
+isomorphism $`\sigma : F \simeq \mathbb{k}^n` trivialize the frame bundle over the base set of
+{lean}`e` with fibre $`\operatorname{GL} n \mathbb{k}`: a frame is sent to its base point and its
+matrix in the local frame $`w \mapsto e_x^{-1}(\sigma^{-1}(w))`, and $`(x, g)` is sent back to that
+local frame at $`x` acted on by $`g`. -/
 def frameBundle : Trivialization (GL (Fin n) 𝕜) (proj : FrameBundle 𝕜 n F E → B) where
   toFun v := (v.proj, e.unitIn σ v)
   invFun p := op p.2 • e.frameAt σ p.1
@@ -483,7 +504,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {n :
 
 variable (E) in
 /-- The atlas of the frame bundle consisting of the trivializations induced by the trivializations
-of `E` at each point and an isomorphism `σ : F ≃ 𝕜ⁿ`. -/
+of {lean}`E` at each point and an isomorphism $`\sigma : F \simeq \mathbb{k}^n`. -/
 def atlas (σ : F ≃L[𝕜] (Fin n → 𝕜)) :
     MapFiber.Atlas (GL (Fin n) 𝕜) (proj : FrameBundle 𝕜 n F E → B) :=
   MapFiber.Atlas.ofTrivAt
@@ -497,16 +518,17 @@ theorem atlas_trivAt (σ : F ≃L[𝕜] (Fin n → 𝕜)) (b : B) :
     (atlas E σ).trivAt b = (trivializationAt F E b).frameBundle σ := by
   simp [atlas]
 
-/-- The charts of `atlas E σ` are the frame-bundle trivializations induced by
-`trivializationAt F E b` for `b : B`. -/
+/-- The charts of {lean}`atlas E σ` are the frame-bundle trivializations induced by
+$`\operatorname{trivializationAt}(F, E, b)` for $`b : B`. -/
 theorem atlas_charts (σ : F ≃L[𝕜] (Fin n → 𝕜)) :
     (atlas E σ).charts = range (fun b ↦ (trivializationAt F E b).frameBundle σ) :=
   MapFiber.Atlas.charts_ofTrivAt _ _
 
 variable (E) in
-/-- **The frame bundle is a principal bundle.** For an isomorphism `σ : F ≃ 𝕜ⁿ`, the fibres of the
-projection of the frame bundle, with the trivializations induced by those of `E`, form a principal
-`GL n 𝕜`-bundle for the action by precomposition. -/
+/-- *The frame bundle is a principal bundle.* For an isomorphism $`\sigma : F \simeq \mathbb{k}^n`,
+the fibres of the projection of the frame bundle, with the trivializations induced by those of
+{lean}`E`, form a principal $`\operatorname{GL} n \mathbb{k}`-bundle for the action by
+precomposition. -/
 theorem principalBundle (σ : F ≃L[𝕜] (Fin n → 𝕜)) :
     letI := (atlas E σ).fiberBundle
     letI := MapFiber.mulAction (M := (GL (Fin n) 𝕜)ᵐᵒᵖ) (proj_smul (F := F) (E := E))

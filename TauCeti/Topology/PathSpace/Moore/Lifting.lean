@@ -7,48 +7,54 @@ module
 
 public import TauCeti.Topology.Homotopy.HurewiczFibration.Basic
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting functions on Moore paths
 
-For a continuous map `p : E → B`, the space `MooreReplacement p` consists of the pairs `(e, γ)` of
-a point `e ∈ E` and a Moore path `γ` in `B` starting at `p e`, a subspace of `E × P B`.  It is the
-domain `E ×_B P B` of a lifting function, and also the total space of the Moore-path replacement of
-`p` (the later file `TauCeti.Topology.PathSpace.Moore.Replacement.Basic`).
+For a continuous map $`p : E \to B`, the space {forward}`TauCeti.MooreReplacement` of $`p` consists
+of the pairs $`(e, \gamma)` of a point $`e \in E` and a Moore path $`\gamma` in $`B` starting at
+$`p(e)`, a subspace of $`E \times P B`. It is the domain $`E \times_B P B` of a lifting function,
+and also the total space of the Moore-path replacement of $`p` (the later file
+{module -checked}`TauCeti.Topology.PathSpace.Moore.Replacement.Basic`).
 
-A **lifting function** for `p` on Moore paths is a continuous map `Φ : E ×_B P B → P E` such that
-`Φ (e, γ)` starts at `e` and lies over `γ`, `p ∘ Φ (e, γ) = γ` as Moore paths, so in particular of
-the length of `γ`.  A map with a lifting function has the homotopy lifting property with respect
-to every space, so it is a Hurewicz fibration (`TauCeti.MooreLiftingFunction.isHurewiczFibration`).
+A *lifting function* for $`p` on Moore paths is a continuous map $`\Phi : E \times_B P B \to P E`
+such that $`\Phi (e, \gamma)` starts at $`e` and lies over $`\gamma`,
+$`p \circ \Phi (e, \gamma) = \gamma` as Moore paths, so in particular of the length of $`\gamma`. A
+map with a lifting function has the homotopy lifting property with respect to every space, so it is
+a Hurewicz fibration ({forward}`TauCeti.MooreLiftingFunction.isHurewiczFibration`).
 
-A lifting function is **transitive** (`TauCeti.MooreLiftingFunction.IsTransitive`) when it lifts
-the constant paths of length zero to constant paths and lifts a concatenation `γ · δ` to the
-concatenation of the lift of `γ` with the lift of `δ` from the end point of the first lift.  A
-homotopy lifting property alone does not supply a transitive lifting function, and none is
-constructed from one here; transitive lifting functions are what make the action of the Moore loops
-on a fibre strict.
+A lifting function is *transitive* ({forward}`TauCeti.MooreLiftingFunction.IsTransitive`) when it
+lifts the constant paths of length zero to constant paths and lifts a concatenation
+$`\gamma \cdot \delta` to the concatenation of the lift of $`\gamma` with the lift of $`\delta` from
+the end point of the first lift. A homotopy lifting property alone does not supply a transitive
+lifting function, and none is constructed from one here; transitive lifting functions are what make
+the action of the Moore loops on a fibre strict.
 
 ## Main definitions
 
-* `TauCeti.MooreReplacement p`: the pairs `(e, γ)` with `γ` a Moore path starting at `p e`.
-* `TauCeti.MooreLiftingFunction p`: lifting functions for `p` on Moore paths, with
-  `TauCeti.MooreLiftingFunction.lift`.
-* `TauCeti.MooreLiftingFunction.IsTransitive`: transitivity of a lifting function.
-* `TauCeti.MooreLiftingFunction.fst`: the lifting function of a product projection.
+* {forward}`TauCeti.MooreReplacement` of $`p`: the pairs $`(e, \gamma)` with $`\gamma` a Moore path
+  starting at $`p(e)`.
+* {forward}`TauCeti.MooreLiftingFunction` of $`p`: lifting functions for $`p` on Moore paths, with
+  {forward}`TauCeti.MooreLiftingFunction.lift`.
+* {forward}`TauCeti.MooreLiftingFunction.IsTransitive`: transitivity of a lifting function.
+* {forward}`TauCeti.MooreLiftingFunction.fst`: the lifting function of a product projection.
 
 ## Main results
 
-* `TauCeti.MooreLiftingFunction.isHurewiczFibration`: a map with a lifting function is a Hurewicz
-  fibration.
-* `TauCeti.MooreLiftingFunction.isTransitive_fst`: the lifting function of a product projection is
-  transitive.
+* {forward}`TauCeti.MooreLiftingFunction.isHurewiczFibration`: a map with a lifting function is a
+  Hurewicz fibration.
+* {forward}`TauCeti.MooreLiftingFunction.isTransitive_fst`: the lifting function of a product
+  projection is transitive.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1 (transitive lifting functions,
   after Dold and Kamps).
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter I.7.
 -/
 
 public noncomputable section
@@ -62,9 +68,9 @@ namespace TauCeti
 
 variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B]
 
-/-- The pairs `(e, γ)` of a point `e ∈ E` and a Moore path `γ` in `B` starting at `p e`, a subspace
-of `E × P B`: the domain `E ×_B P B` of a lifting function, and the total space of the Moore-path
-replacement of `p`. -/
+/-- The pairs $`(e, \gamma)` of a point $`e \in E` and a Moore path $`\gamma` in {lean}`B` starting
+at $`p(e)`, a subspace of $`E \times P B`: the domain $`E \times_B P B` of a lifting function, and
+the total space of the Moore-path replacement of {lean}`p`. -/
 @[expose] def MooreReplacement (p : C(E, B)) : Type (max u v) :=
   {x : E × MoorePath B // x.2.source = p x.1}
 
@@ -75,15 +81,15 @@ variable {p : C(E, B)}
 instance : TopologicalSpace (MooreReplacement p) :=
   inferInstanceAs (TopologicalSpace {x : E × MoorePath B // x.2.source = p x.1})
 
-/-- The pair `(e, γ)`, for a Moore path `γ` starting at `p e`. -/
+/-- The pair $`(e, \gamma)`, for a Moore path {lean}`γ` starting at {lean}`p e`. -/
 def mk (e : E) (γ : MoorePath B) (h : γ.source = p e) : MooreReplacement p :=
   ⟨(e, γ), h⟩
 
-/-- The point of `E` of a pair `(e, γ)`. -/
+/-- The point of {lean}`E` of a pair $`(e, \gamma)`. -/
 def point (x : MooreReplacement p) : E :=
   x.val.1
 
-/-- The Moore path of a pair `(e, γ)`. -/
+/-- The Moore path of a pair $`(e, \gamma)`. -/
 def path (x : MooreReplacement p) : MoorePath B :=
   x.val.2
 
@@ -125,14 +131,15 @@ theorem continuous_mk {Y : Type*} [TopologicalSpace Y] {f : Y → E} {g : Y → 
 
 end MooreReplacement
 
-/-- A **lifting function** for `p : E → B` on Moore paths: a continuous map
-`Φ : E ×_B P B → P E` such that `Φ (e, γ)` starts at `e` and lies over `γ`. -/
+/-- A *lifting function* for $`p : E \to B` on Moore paths: a continuous map
+$`\Phi : E \times_B P B \to P E` such that $`\Phi (e, \gamma)` starts at $`e` and lies over
+$`\gamma`. -/
 structure MooreLiftingFunction (p : C(E, B)) where
   /-- The lifting function, as a continuous map. -/
   toContinuousMap : C(MooreReplacement p, MoorePath E)
-  /-- The lift of `(e, γ)` starts at `e`. -/
+  /-- The lift of $`(e, \gamma)` starts at $`e`. -/
   source_apply' : ∀ x, (toContinuousMap x).source = x.point
-  /-- The lift of `(e, γ)` lies over `γ`. -/
+  /-- The lift of $`(e, \gamma)` lies over $`\gamma`. -/
   map_apply' : ∀ x, (toContinuousMap x).map p = x.path
 
 namespace MooreLiftingFunction
@@ -147,7 +154,7 @@ theorem ext {Φ Ψ : MooreLiftingFunction p} (h : Φ.toContinuousMap = Ψ.toCont
   cases Ψ
   congr
 
-/-- The lift of a Moore path `γ` starting at `p e`, from `e`. -/
+/-- The lift of a Moore path {lean}`γ` starting at {lean}`p e`, from {lean}`e`. -/
 def lift (e : E) (γ : MoorePath B) (h : γ.source = p e) : MoorePath E :=
   Φ.toContinuousMap (.mk e γ h)
 
@@ -174,7 +181,8 @@ theorem lift_eq_refl_of_length_eq_zero (e : E) (γ : MoorePath B) (h : γ.source
     (hγ : γ.length = 0) : Φ.lift e γ h = .refl e := by
   rw [MoorePath.eq_refl_of_length_eq_zero (γ := Φ.lift e γ h) (by rwa [length_lift]), source_lift]
 
-/-- The constant path of length zero at `p e` lifts to the constant path of length zero at `e`. -/
+/-- The constant path of length zero at {lean}`p e` lifts to the constant path of length zero at
+{lean}`e`. -/
 @[simp]
 theorem lift_refl (e : E) (h : (MoorePath.refl (p e)).source = p e) :
     Φ.lift e (.refl (p e)) h = .refl e :=
@@ -197,10 +205,10 @@ theorem continuous_lift {Y : Type*} [TopologicalSpace Y] {f : Y → E} {g : Y �
     Continuous fun y ↦ Φ.lift (f y) (g y) (h y) :=
   Φ.toContinuousMap.continuous.comp (MooreReplacement.continuous_mk hf hg h)
 
-/-- A lifting function is **transitive** when it lifts a concatenation `γ · δ` from `e` to the lift
-of `γ` from `e` followed by the lift of `δ` from the end point of the first lift.  (Constant
-paths of length zero lift to constant paths for every lifting function,
-`MooreLiftingFunction.lift_eq_refl_of_length_eq_zero`.) -/
+/-- A lifting function is *transitive* when it lifts a concatenation $`\gamma \cdot \delta` from
+$`e` to the lift of $`\gamma` from $`e` followed by the lift of $`\delta` from the end point of the
+first lift. (Constant paths of length zero lift to constant paths for every lifting function,
+{name}`MooreLiftingFunction.lift_eq_refl_of_length_eq_zero`.) -/
 structure IsTransitive : Prop where
   /-- A concatenation lifts to the concatenation of the lifts. -/
   lift_trans : ∀ (e : E) (γ δ : MoorePath B) (hγ : γ.source = p e) (h : γ.target = δ.source),
@@ -236,8 +244,8 @@ section Fst
 
 variable (F : Type*) [TopologicalSpace F]
 
-/-- The lifting function of the projection `B × F → B`: the lift of `γ` from `(b, f)` is `γ`
-paired with the constant path at `f`. -/
+/-- The lifting function of the projection $`B \times F \to B`: the lift of $`\gamma` from $`(b, f)`
+is $`\gamma` paired with the constant path at $`f`. -/
 def fst : MooreLiftingFunction (ContinuousMap.fst : C(B × F, B)) where
   toContinuousMap :=
     { toFun x :=

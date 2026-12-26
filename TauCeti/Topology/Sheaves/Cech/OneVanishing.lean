@@ -9,37 +9,44 @@ public import Mathlib.Algebra.Category.ModuleCat.AB
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.LongExactSequence
 public import TauCeti.Topology.Sheaves.Cech.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of degree one Čech cohomology from a left exact sequence
 
-Let `0 ⟶ F ⟶ G ⟶ G'` be an exact sequence of presheaves of modules on a topological space `X`,
-with `G` and `G'` sheaves. If `G` has no degree one Čech cohomology and the map `G(X) ⟶ G'(X)` on
-global sections is surjective, then `F` has no degree one Čech cohomology either.
+Let $`0 \longrightarrow F \longrightarrow G \longrightarrow G'` be an exact sequence of presheaves
+of modules on a topological space $`X`, with $`G` and $`G'` sheaves. If $`G` has no degree one Čech
+cohomology and the map $`G(X) \longrightarrow G'(X)` on global sections is surjective, then $`F` has
+no degree one Čech cohomology either.
 
-This is the argument by which the Dolbeault lemma computes `H¹(X, 𝒪) = 0` on a disc: there `F` is
-the structure sheaf `𝒪`, `G = G'` is the fine sheaf `ℰ` of smooth functions, and `G ⟶ G'` is the
-Cauchy-Riemann operator. A degree one cocycle of `F` becomes a coboundary in `G`. The image of the
-cochain bounding it is a global section of `G'`, which lifts to a global section of `G`; correcting
-the cochain by this lift gives a cochain of `F` bounding the cocycle.
+This is the argument by which the Dolbeault lemma computes $`H^1(X, \mathcal{O}) = 0` on a disc:
+there $`F` is the structure sheaf $`\mathcal{O}`, $`G = G'` is the fine sheaf $`\mathcal{E}` of
+smooth functions, and $`G \longrightarrow G'` is the Cauchy-Riemann operator. A degree one cocycle
+of $`F` becomes a coboundary in $`G`. The image of the cochain bounding it is a global section of
+$`G'`, which lifts to a global section of $`G`; correcting the cochain by this lift gives a cochain
+of $`F` bounding the cocycle.
 
 The proof applies the long exact Čech cohomology sequence to the short exact sequence
-`0 ⟶ F ⟶ G ⟶ im (G ⟶ G') ⟶ 0` of presheaves. The connecting map
-`H⁰(im) ⟶ H¹(F)` is surjective, because `H¹(G) = 0`, and zero, because `H⁰(G) ⟶ H⁰(im)` is
-surjective. The last surjectivity holds since `H⁰(im) ⟶ H⁰(G')` is injective and the composite
-`H⁰(G) ⟶ H⁰(G')` is the surjection `G(X) ⟶ G'(X)` on global sections.
+$`0 \longrightarrow F \longrightarrow G \longrightarrow im (G \longrightarrow G') \longrightarrow 0`
+of presheaves. The connecting map $`H^0(im) \longrightarrow H^1(F)` is surjective, because
+$`H^1(G) = 0`, and zero, because $`H^0(G) \longrightarrow H^0(im)` is surjective. The last
+surjectivity holds since $`H^0(im) \longrightarrow H^0(G')` is injective and the composite
+$`H^0(G) \longrightarrow H^0(G')` is the surjection $`G(X) \longrightarrow G'(X)` on global
+sections.
 
 ## Main results
 
-* `TauCeti.Topology.epi_cechCohomology_zero_map_of_surjective`: a morphism of sheaves surjective
-  on global sections is surjective on degree `0` Čech cohomology.
-* `TauCeti.Topology.isZero_cechCohomology_one_of_exact`: the vanishing of `H¹(X, F)`.
-* `TauCeti.Topology.isZero_cechCohomology_one_kernel_of_surjective`: the case where `F` is the
-  kernel of `G ⟶ G'`.
+* {forward}`TauCeti.Topology.epi_cechCohomology_zero_map_of_surjective`: a morphism of sheaves
+  surjective on global sections is surjective on degree $`0` Čech cohomology.
+* {forward}`TauCeti.Topology.isZero_cechCohomology_one_of_exact`: the vanishing of $`H^1(X, F)`.
+* {forward}`TauCeti.Topology.isZero_cechCohomology_one_kernel_of_surjective`: the case where $`F` is
+  the kernel of $`G \longrightarrow G'`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   proof of Theorem 13.4.
 -/
 
@@ -55,8 +62,8 @@ namespace TauCeti.Topology
 
 variable {X : TopCat.{u}} {R : Type u} [Ring R]
 
-/-- A morphism of sheaves of modules which is surjective on global sections induces a surjection
-on degree `0` Čech cohomology: under the identifications `cechCohomologyZeroIso` of degree `0`
+/-- A morphism of sheaves of modules which is surjective on global sections induces a surjection on
+degree $`0` Čech cohomology: under the identifications {name}`cechCohomologyZeroIso` of degree $`0`
 Čech cohomology with global sections, the induced map is the map on global sections. -/
 theorem epi_cechCohomology_zero_map_of_surjective
     {G G' : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} (g : G ⟶ G')
@@ -66,10 +73,11 @@ theorem epi_cechCohomology_zero_map_of_surjective
   rw [← (Iso.inv_comp_eq _).2 (cechCohomologyZeroIso_hom_naturality _ g)]
   infer_instance
 
-/-- **Degree one Čech cohomology vanishes from a left exact sequence.** Let
-`0 ⟶ F ⟶ G ⟶ G'` be an exact sequence of presheaves of modules on `X`, with `G` and `G'`
-sheaves, such that `G` has zero degree one Čech cohomology and `G(X) ⟶ G'(X)` is surjective.
-Then `F` has zero degree one Čech cohomology. -/
+/-- *Degree one Čech cohomology vanishes from a left exact sequence.* Let
+$`0 \longrightarrow F \longrightarrow G \longrightarrow G'` be an exact sequence of presheaves of
+modules on {lean}`X`, with $`G` and $`G'` sheaves, such that $`G` has zero degree one Čech
+cohomology and $`G(X) \longrightarrow G'(X)` is surjective. Then $`F` has zero degree one Čech
+cohomology. -/
 theorem isZero_cechCohomology_one_of_exact (S : ShortComplex ((Opens X)ᵒᵖ ⥤ ModuleCat.{u} R))
     (hS : S.Exact) [Mono S.f] (hG : Presheaf.IsSheaf (Opens.grothendieckTopology X) S.X₂)
     (hG' : Presheaf.IsSheaf (Opens.grothendieckTopology X) S.X₃)
@@ -121,11 +129,12 @@ theorem isZero_cechCohomology_one_of_exact (S : ShortComplex ((Opens X)ᵒᵖ �
       (TauCeti.CategoryTheory.cechCohomology_exact₁ E hE hT' 0)
   exact IsZero.of_epi_eq_zero δ hδ₀
 
-/-- **Degree one Čech cohomology of a kernel.** Let `g : G ⟶ G'` be a morphism of sheaves of
-modules on `X`, surjective on global sections. If `G` has no degree one Čech cohomology, then
-neither does the kernel of `g`. For instance, when `G'` is the sheaf of values at a family of
-points (`TauCeti.Topology.pointValuesPresheaf`), the kernel is the sheaf of sections satisfying the
-conditions `g` imposes at the points. -/
+/-- *Degree one Čech cohomology of a kernel.* Let $`g : G \longrightarrow G'` be a morphism of
+sheaves of modules on {lean}`X`, surjective on global sections. If {lean}`G` has no degree one Čech
+cohomology, then neither does the kernel of {lean}`g`. For instance, when {lean}`G'` is the sheaf of
+values at a family of points
+({name (scope := "TauCeti.Topology.Sheaves.PointValues")}`TauCeti.Topology.pointValuesPresheaf`),
+the kernel is the sheaf of sections satisfying the conditions {lean}`g` imposes at the points. -/
 theorem isZero_cechCohomology_one_kernel_of_surjective {G G' : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R}
     (hG : Presheaf.IsSheaf (Opens.grothendieckTopology X) G)
     (hG' : Presheaf.IsSheaf (Opens.grothendieckTopology X) G') (g : G ⟶ G')

@@ -9,42 +9,51 @@ public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Plus.
 public import TauCeti.CategoryTheory.Abelian.AcyclicResolution
 public import TauCeti.Topology.Sheaves.Flasque.Locality
 public import TauCeti.Topology.Sheaves.Flasque.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flasque resolutions compute the derived functors of global sections
 
-Let `R` be a commutative ring and `X` a topological space. Flasque sheaves of `R`-modules form a
-class adapted to the global sections functor `Γ`, in the sense of
-`TauCeti/CategoryTheory/Abelian/AcyclicResolution.lean`: injective sheaves are flasque, the
-cokernel of a monomorphism between flasque sheaves is flasque, and `Γ` keeps a short exact sequence
-`0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` with `F₁` flasque exact
-(`CategoryTheory.ShortComplex.ShortExact.map_Γ_of_isFlasque`). Hence a
-flasque resolution `0 ⟶ F ⟶ K⁰ ⟶ K¹ ⟶ ⋯` computes the right derived functors of `Γ`:
-`RⁿΓ(F) ≅ Hⁿ(Γ(K))`. More generally, a bounded below complex `K` of flasque sheaves computes the
-bounded below right derived functor of `Γ`: the natural map `Γ(K) ⟶ RΓ(K)` is an isomorphism in
-the bounded below derived category of `R`-modules. No hypothesis is made on `X`.
+Let $`R` be a commutative ring and $`X` a topological space. Flasque sheaves of $`R`-modules form a
+class adapted to the global sections functor $`\Gamma`, in the sense of
+{module}`TauCeti.CategoryTheory.Abelian.AcyclicResolution`: injective sheaves are flasque, the
+cokernel of a monomorphism between flasque sheaves is flasque, and $`\Gamma` keeps a short exact
+sequence $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` with
+$`F_1` flasque exact ({name}`CategoryTheory.ShortComplex.ShortExact.map_Γ_of_isFlasque`). Hence a
+flasque resolution
+$`0 \longrightarrow F \longrightarrow K^0 \longrightarrow K^1 \longrightarrow \cdots` computes the
+right derived functors of $`\Gamma`: $`R^n\Gamma(F) \cong H^n(\Gamma(K))`. More generally, a bounded
+below complex $`K` of flasque sheaves computes the bounded below right derived functor of $`\Gamma`:
+the natural map $`\Gamma(K) \longrightarrow R\Gamma(K)` is an isomorphism in the bounded below
+derived category of $`R`-modules. No hypothesis is made on $`X`.
 
-The right derived functors of `Γ` are Mathlib's `CategoryTheory.Functor.rightDerived`, defined
-through injective resolutions, and its bounded below right derived functor is Mathlib's
-`CategoryTheory.Functor.rightDerivedFunctorPlus`. Additivity of `Γ`, which they require, and the
-existence of the derived categories are kept as instance arguments.
+The right derived functors of $`\Gamma` are Mathlib's {name}`CategoryTheory.Functor.rightDerived`,
+defined through injective resolutions, and its bounded below right derived functor is Mathlib's
+{name}`CategoryTheory.Functor.rightDerivedFunctorPlus`. Additivity of $`\Gamma`, which they require,
+and the existence of the derived categories are kept as instance arguments.
 
 ## Main definitions and results
 
-* `CategoryTheory.Sheaf.quasiIso_map_Γ_of_isFlasque`: for a flasque resolution `K` and a
-  comparison map `φ : K ⟶ I` to an injective resolution, `Γ(φ)` is a quasi-isomorphism.
-* `CategoryTheory.Sheaf.rightDerivedΓObjIsoOfIsFlasque`: `RⁿΓ(F) ≅ Hⁿ(Γ(K))` for a flasque
-  resolution `K` of `F`, characterized through any injective resolution and comparison map by
-  `CategoryTheory.Sheaf.rightDerivedΓObjIsoOfIsFlasque_hom_comp_homologyMap`, and in degree `0`
-  by `CategoryTheory.Sheaf.toRightDerivedZero_app_comp_rightDerivedΓObjIsoOfIsFlasque_hom`.
-* `CategoryTheory.Sheaf.rightDerivedΓIsoOfIsFlasque`: the natural isomorphism for a functorial
-  flasque resolution.
-* `CategoryTheory.Sheaf.isIso_rightDerivedFunctorPlusUnit_app_Γ_of_isFlasque`: for a bounded below
-  complex `K` of flasque sheaves, `Γ(K) ⟶ RΓ(K)` is an isomorphism in `D⁺(R)`.
+* {forward}`CategoryTheory.Sheaf.quasiIso_map_Γ_of_isFlasque`: for a flasque resolution $`K` and a
+  comparison map $`\varphi : K \longrightarrow I` to an injective resolution, $`\Gamma(\varphi)` is
+  a quasi-isomorphism.
+* {forward}`CategoryTheory.Sheaf.rightDerivedΓObjIsoOfIsFlasque`:
+  $`R^n\Gamma(F) \cong H^n(\Gamma(K))` for a flasque resolution $`K` of $`F`, characterized through
+  any injective resolution and comparison map by
+  {forward}`CategoryTheory.Sheaf.rightDerivedΓObjIsoOfIsFlasque_hom_comp_homologyMap`, and in degree
+  $`0` by
+  {forward}`CategoryTheory.Sheaf.toRightDerivedZero_app_comp_rightDerivedΓObjIsoOfIsFlasque_hom`.
+* {forward}`CategoryTheory.Sheaf.rightDerivedΓIsoOfIsFlasque`: the natural isomorphism for a
+  functorial flasque resolution.
+* {forward}`CategoryTheory.Sheaf.isIso_rightDerivedFunctorPlusUnit_app_Γ_of_isFlasque`: for a
+  bounded below complex $`K` of flasque sheaves, $`\Gamma(K) \longrightarrow R\Gamma(K)` is an
+  isomorphism in $`D^+(R)`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition III.1.2A and
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition III.1.2A and
   Lemma III.2.4.
 * The Stacks Project, Cohomology of Sheaves, Lemma 20.12.3 (tag 09SY), and Derived Categories,
   Lemma 13.15.6 (tag 05T8) and Lemma 13.16.7 (tag 015E).
@@ -73,10 +82,11 @@ private lemma shortExact_map_Γ_of_isFlasque
   hS.map_Γ_of_isFlasque
 
 include hK in
-/-- **Flasque resolutions compute the derived functors of global sections.** For a flasque
-resolution `ι : F[0] ⟶ K` of a sheaf of `R`-modules `F` and a morphism `φ : K ⟶ I` compatible
-with `ι` and an injective resolution `I` of `F`, the map of global sections `Γ(K) ⟶ Γ(I)` is a
-quasi-isomorphism. -/
+/-- *Flasque resolutions compute the derived functors of global sections.* For a flasque resolution
+$`\iota : F[0] \longrightarrow K` of a sheaf of {lean}`R`-modules {lean}`F` and a morphism
+$`\varphi : K \longrightarrow I` compatible with {lean}`ι` and an injective resolution {lean}`I` of
+{lean}`F`, the map of global sections $`\Gamma(K) \longrightarrow \Gamma(I)` is a quasi-isomorphism.
+-/
 theorem quasiIso_map_Γ_of_isFlasque (I : InjectiveResolution F) (φ : K ⟶ I.cocomplex)
     (hφ : ι ≫ φ = I.ι) :
     QuasiIso (((Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).mapHomologicalComplex _).map
@@ -87,9 +97,10 @@ theorem quasiIso_map_Γ_of_isFlasque (I : InjectiveResolution F) (φ : K ⟶ I.c
     (fun n ↦ isFlasque_iff.mpr (hK n)) I φ hφ
 
 include hK in
-/-- **`RⁿΓ(F) ≅ Hⁿ(Γ(K))` for a flasque resolution `K` of `F`.** The isomorphism is induced by
-global sections of any comparison map from `K` to an injective resolution of `F`
-(`CategoryTheory.Sheaf.rightDerivedΓObjIsoOfIsFlasque_hom_comp_homologyMap`). -/
+/-- *$`R^n\Gamma(F) \cong H^n(\Gamma(K))` for a flasque resolution {lean}`K` of {lean}`F`.* The
+isomorphism is induced by global sections of any comparison map from {lean}`K` to an injective
+resolution of {lean}`F`
+({forward}`CategoryTheory.Sheaf.rightDerivedΓObjIsoOfIsFlasque_hom_comp_homologyMap`). -/
 noncomputable def rightDerivedΓObjIsoOfIsFlasque (n : ℕ) :
     ((Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).rightDerived n).obj F ≅
       (HomologicalComplex.homologyFunctor _ _ n).obj
@@ -99,8 +110,9 @@ noncomputable def rightDerivedΓObjIsoOfIsFlasque (n : ℕ) :
     isFlasque_X₃_of_shortExact shortExact_map_Γ_of_isFlasque ι
     (fun n ↦ isFlasque_iff.mpr (hK n)) n
 
-/-- The isomorphism `rightDerivedΓObjIsoOfIsFlasque` is compatible with the identification of
-`RⁿΓ(F)` through any injective resolution `I` of `F` and any comparison map `φ : K ⟶ I`. -/
+/-- The isomorphism {name}`rightDerivedΓObjIsoOfIsFlasque` is compatible with the identification of
+$`R^n\Gamma(F)` through any injective resolution {lean}`I` of {lean}`F` and any comparison map
+$`\varphi : K \longrightarrow I`. -/
 @[reassoc]
 lemma rightDerivedΓObjIsoOfIsFlasque_hom_comp_homologyMap (n : ℕ) (I : InjectiveResolution F)
     (φ : K ⟶ I.cocomplex) (hφ : ι ≫ φ = I.ι) :
@@ -111,8 +123,8 @@ lemma rightDerivedΓObjIsoOfIsFlasque_hom_comp_homologyMap (n : ℕ) (I : Inject
   Functor.rightDerivedObjIsoOfResolution_hom_comp_homologyMap _ _ _ _ _ ι
     (fun n ↦ isFlasque_iff.mpr (hK n)) n I φ hφ
 
-/-- In degree `0`, the comparison `rightDerivedΓObjIsoOfIsFlasque` sends a global section of `F`,
-viewed in `R⁰Γ(F)`, to the cohomology class of its image in `Γ(K⁰)`. -/
+/-- In degree $`0`, the comparison {name}`rightDerivedΓObjIsoOfIsFlasque` sends a global section of
+{lean}`F`, viewed in $`R^0\Gamma(F)`, to the cohomology class of its image in $`\Gamma(K^0)`. -/
 @[reassoc]
 lemma toRightDerivedZero_app_comp_rightDerivedΓObjIsoOfIsFlasque_hom :
     (Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).toRightDerivedZero.app F ≫
@@ -159,10 +171,10 @@ lemma rightDerivedΓIsoOfIsFlasque_app
 variable [HasDerivedCategory (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R))]
   [HasDerivedCategory (ModuleCat.{u} R)]
 
-/-- **Bounded below flasque complexes compute the derived functor of global sections.** For a
-bounded below complex `L` of flasque sheaves of `R`-modules, the natural map `Γ(L) ⟶ RΓ(L)` to
-the bounded below right derived functor of global sections is an isomorphism in the bounded below
-derived category of `R`-modules. -/
+/-- *Bounded below flasque complexes compute the derived functor of global sections.* For a bounded
+below complex {lean}`L` of flasque sheaves of {lean}`R`-modules, the natural map
+$`\Gamma(L) \longrightarrow R\Gamma(L)` to the bounded below right derived functor of global
+sections is an isomorphism in the bounded below derived category of {lean}`R`-modules. -/
 theorem isIso_rightDerivedFunctorPlusUnit_app_Γ_of_isFlasque
     (L : CochainComplex.Plus (Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)))
     (hL : ∀ n, TopCat.Presheaf.IsFlasque (L.obj.X n).obj) :

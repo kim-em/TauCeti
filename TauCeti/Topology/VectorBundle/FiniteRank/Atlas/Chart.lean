@@ -8,43 +8,57 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.CoordinateHom
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Pullback
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart coordinates of variable-rank bundle atlases
 
-The preferred chart of `A : FiniteRankAtlas 𝕜 X` centred at a point `z` is the chart at `z` of the
-point-indexed core on the rank stratum of `z`. On the fibre over `x` it is read by the coordinate
-map `A.chartCLM z x : A.Fiber x →L[𝕜] (Fin (A.rank z) → 𝕜)`, the transition of the stratum core
-from the chart at `x` to the chart at `z`, with inverse `A.chartSymmCLM z x` over the chart domain
-`A.chartBaseSet z`. Both are `0` over points of another rank.
+The preferred chart of $`A`, an atlas {name}`TauCeti.FiniteRankAtlas` over $`\Bbbk` and $`X` centred
+at a point $`z` is the chart at $`z` of the point-indexed core on the rank stratum of $`z`. On the
+fibre over $`x` it is read by the continuous linear coordinate map
+$`\operatorname{chartCLM}_A(z, x) : \operatorname{Fiber}_A(x) \to \Bbbk^{\operatorname{rank}_A(z)}`
+(see {forward}`TauCeti.FiniteRankAtlas.chartCLM`), the transition of the stratum core from the
+chart at $`x` to the chart at $`z`, with inverse $`\operatorname{chartSymmCLM}_A(z, x)` (see
+{forward}`TauCeti.FiniteRankAtlas.chartSymmCLM`) over the chart domain
+$`\operatorname{chartBaseSet}_A(z)` (see {forward}`TauCeti.FiniteRankAtlas.chartBaseSet`). Both are
+$`0` over points of another rank.
 
 These coordinates describe the topology of the reconstructed total space: a map into it is
 continuous at a point exactly when its base map is, and its coordinates in the chart at the base
-point are (`FiniteRankAtlas.continuousAt_mk_iff`). Consequently a family of continuous linear maps
-between the fibres of two atlases is a bundle map exactly when, near each point `z`, it is given in
-the charts at `z` by a family of matrices continuous at `z`
-(`FiniteRankAtlas.continuous_totalSpaceMap_iff`). This recognizes bundle maps defined fibrewise by
-coordinate formulas, such as tensor products of bundle maps, and `FiniteRankAtlas.isoOfChart`
+point are
+({forward (full := TauCeti.FiniteRankAtlas.continuousAt_mk_iff)}`FiniteRankAtlas.continuousAt_mk_iff`).
+Consequently a family of continuous linear maps between the fibres of two atlases is a bundle map
+exactly when, near each point $`z`, it is given in the charts at $`z` by a family of matrices
+continuous at $`z`
+({forward (full := TauCeti.FiniteRankAtlas.continuous_totalSpaceMap_iff)}`FiniteRankAtlas.continuous_totalSpaceMap_iff`).
+This recognizes bundle maps defined fibrewise by coordinate formulas, such as tensor products of
+bundle maps, and {forward (full := TauCeti.FiniteRankAtlas.isoOfChart)}`FiniteRankAtlas.isoOfChart`
 builds the isomorphisms of atlases that are given near each point by a single matrix, the
-variable-rank form of `TauCeti.FiniteRankBundleCore.constIso`.
+variable-rank form of {name}`TauCeti.FiniteRankBundleCore.constIso`.
 
 ## Main definitions
 
-* `FiniteRankAtlas.chartCLM`, `FiniteRankAtlas.chartSymmCLM`: the coordinates in the preferred
-  charts and their inverses.
-* `FiniteRankAtlas.isoOfChart`: the isomorphism of atlases given near each point by a fixed matrix
-  in the charts at that point.
+* {forward (full := TauCeti.FiniteRankAtlas.chartCLM)}`FiniteRankAtlas.chartCLM`,
+  {forward (full := TauCeti.FiniteRankAtlas.chartSymmCLM)}`FiniteRankAtlas.chartSymmCLM`: the
+  coordinates in the preferred charts and their inverses.
+* {forward (full := TauCeti.FiniteRankAtlas.isoOfChart)}`FiniteRankAtlas.isoOfChart`: the
+  isomorphism of atlases given near each point by a fixed matrix in the charts at that point.
 
 ## Main results
 
-* `FiniteRankAtlas.continuousAt_mk_iff`: continuity into the total space, read in a chart.
-* `FiniteRankAtlas.continuous_totalSpaceMap_iff`: the local matrix criterion for bundle maps, and
-  `FiniteRankAtlas.Hom.exists_continuousAt_chartCLM_comp`, its form for atlas morphisms.
+* {forward (full := TauCeti.FiniteRankAtlas.continuousAt_mk_iff)}`FiniteRankAtlas.continuousAt_mk_iff`:
+  continuity into the total space, read in a chart.
+* {forward (full := TauCeti.FiniteRankAtlas.continuous_totalSpaceMap_iff)}`FiniteRankAtlas.continuous_totalSpaceMap_iff`:
+  the local matrix criterion for bundle maps, and
+  {forward (full := TauCeti.FiniteRankAtlas.Hom.exists_continuousAt_chartCLM_comp)}`FiniteRankAtlas.Hom.exists_continuousAt_chartCLM_comp`,
+  its form for atlas morphisms.
 
 ## References
 
-* A. Hatcher, *Vector Bundles and K-Theory*, version 2.2 (2017), §1.1.
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Springer GTM 20 (1994), Chapter 3.
+* A. Hatcher, _Vector Bundles and K-Theory_, version 2.2 (2017), §1.1.
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Springer GTM 20 (1994), Chapter 3.
 -/
 
 public section
@@ -58,19 +72,21 @@ universe u v w
 variable {𝕜 : Type v} [NontriviallyNormedField 𝕜] {X : Type u} [TopologicalSpace X]
   (A : FiniteRankAtlas 𝕜 X)
 
-/-- The coordinates of the fibre over `x` in the preferred chart of `A` centred at `z`: the
-transition of the stratum core from the chart at `x` to the chart at `z`, after reindexing the
-fibre along `A.rank x = A.rank z`. It is `0` when `x` and `z` have different ranks, and a linear
-isomorphism over the chart domain `A.chartBaseSet z`, with inverse `A.chartSymmCLM z x`. -/
+/-- The coordinates of the fibre over {lean}`x` in the preferred chart of {lean}`A` centred at
+{lean}`z`: the transition of the stratum core from the chart at {lean}`x` to the chart at {lean}`z`,
+after reindexing the fibre along {lean}`A.rank x = A.rank z`. It is $`0` when {lean}`x` and
+{lean}`z` have different ranks, and a linear isomorphism over the chart domain
+{lean}`A.chartBaseSet z`, with inverse {lean}`A.chartSymmCLM z x`. -/
 def chartCLM (z x : X) : A.Fiber x →L[𝕜] (Fin (A.rank z) → 𝕜) :=
   if h : A.rank x = A.rank z then
     ((A.charts (A.rank z)).coordChange ⟨x, h⟩ ⟨z, rfl⟩ ⟨x, h⟩).comp
       (A.stratumFiberEquiv h : A.Fiber x →L[𝕜] (Fin (A.rank z) → 𝕜))
   else 0
 
-/-- The inverse of the chart coordinates `A.chartCLM z x` over the chart domain
-`A.chartBaseSet z`: the transition of the stratum core from the chart at `z` to the chart at `x`,
-read on the fibre over `x`. It is `0` when `x` and `z` have different ranks. -/
+/-- The inverse of the chart coordinates {lean}`A.chartCLM z x` over the chart domain
+{lean}`A.chartBaseSet z`: the transition of the stratum core from the chart at {lean}`z` to the
+chart at {lean}`x`, read on the fibre over {lean}`x`. It is $`0` when {lean}`x` and {lean}`z` have
+different ranks. -/
 def chartSymmCLM (z x : X) : (Fin (A.rank z) → 𝕜) →L[𝕜] A.Fiber x :=
   if h : A.rank x = A.rank z then
     ((A.stratumFiberEquiv h).symm : (Fin (A.rank z) → 𝕜) →L[𝕜] A.Fiber x).comp
@@ -79,17 +95,18 @@ def chartSymmCLM (z x : X) : (Fin (A.rank z) → 𝕜) →L[𝕜] A.Fiber x :=
 
 variable {A}
 
-/-- Over a point of the rank of `z`, the chart coordinates are the reindexed stratum transition. -/
+/-- Over a point of the rank of {lean}`z`, the chart coordinates are the reindexed stratum
+transition. -/
 theorem chartCLM_of_rank_eq {z x : X} (h : A.rank x = A.rank z) :
     A.chartCLM z x = ((A.charts (A.rank z)).coordChange ⟨x, h⟩ ⟨z, rfl⟩ ⟨x, h⟩).comp
       (A.stratumFiberEquiv h : A.Fiber x →L[𝕜] (Fin (A.rank z) → 𝕜)) :=
   dite_eq_left h
 
-/-- Over a point of another rank than `z`, the chart coordinates vanish. -/
+/-- Over a point of another rank than {lean}`z`, the chart coordinates vanish. -/
 @[simp] theorem chartCLM_of_rank_ne {z x : X} (h : A.rank x ≠ A.rank z) : A.chartCLM z x = 0 :=
   dite_eq_right h
 
-/-- Over a point of the rank of `z`, the inverse chart coordinates are the stratum transition
+/-- Over a point of the rank of {lean}`z`, the inverse chart coordinates are the stratum transition
 followed by the reindexing. -/
 theorem chartSymmCLM_of_rank_eq {z x : X} (h : A.rank x = A.rank z) :
     A.chartSymmCLM z x =
@@ -97,12 +114,13 @@ theorem chartSymmCLM_of_rank_eq {z x : X} (h : A.rank x = A.rank z) :
         ((A.charts (A.rank z)).coordChange ⟨z, rfl⟩ ⟨x, h⟩ ⟨x, h⟩) :=
   dite_eq_left h
 
-/-- Over a point of another rank than `z`, the inverse chart coordinates vanish. -/
+/-- Over a point of another rank than {lean}`z`, the inverse chart coordinates vanish. -/
 @[simp] theorem chartSymmCLM_of_rank_ne {z x : X} (h : A.rank x ≠ A.rank z) :
     A.chartSymmCLM z x = 0 :=
   dite_eq_right h
 
-/-- Over the chart domain, `A.chartSymmCLM z x` undoes the chart coordinates `A.chartCLM z x`. -/
+/-- Over the chart domain, {lean}`A.chartSymmCLM z x` undoes the chart coordinates
+{lean}`A.chartCLM z x`. -/
 @[simp] theorem chartSymmCLM_comp_chartCLM {z x : X} (hx : x ∈ A.chartBaseSet z) :
     (A.chartSymmCLM z x).comp (A.chartCLM z x) = ContinuousLinearMap.id 𝕜 (A.Fiber x) := by
   obtain ⟨h, hmem⟩ := mem_chartBaseSet_iff.1 hx
@@ -115,7 +133,8 @@ theorem chartSymmCLM_of_rank_eq {z x : X} (h : A.rank x = A.rank z) :
     (Trivialization.symmL_continuousLinearMapAt _ hmem _)).trans
     ((A.stratumFiberEquiv h).symm_apply_apply v)
 
-/-- Over the chart domain, the chart coordinates `A.chartCLM z x` undo `A.chartSymmCLM z x`. -/
+/-- Over the chart domain, the chart coordinates {lean}`A.chartCLM z x` undo
+{lean}`A.chartSymmCLM z x`. -/
 @[simp] theorem chartCLM_comp_chartSymmCLM {z x : X} (hx : x ∈ A.chartBaseSet z) :
     (A.chartCLM z x).comp (A.chartSymmCLM z x) = ContinuousLinearMap.id 𝕜 _ := by
   obtain ⟨h, hmem⟩ := mem_chartBaseSet_iff.1 hx
@@ -129,8 +148,8 @@ theorem chartSymmCLM_of_rank_eq {z x : X} (h : A.rank x = A.rank z) :
 
 /-! ### Continuity in charts -/
 
-/-- The coordinates in the chart centred at the base point of `p` vary continuously near `p` in
-the reconstructed total space. -/
+/-- The coordinates in the chart centred at the base point of {lean}`p` vary continuously near
+{lean}`p` in the reconstructed total space. -/
 theorem continuousAt_chartCLM_apply (p : TotalSpace Unit A.Fiber) :
     ContinuousAt (fun q : TotalSpace Unit A.Fiber ↦ A.chartCLM p.proj q.proj q.snd) p := by
   have hS : IsOpen {q : TotalSpace Unit A.Fiber | A.rank q.proj = A.rank p.proj} :=
@@ -145,8 +164,8 @@ theorem continuousAt_chartCLM_apply (p : TotalSpace Unit A.Fiber) :
     ContinuousLinearEquiv.coe_coe]
   exact congrArg _ (funext fun i ↦ (A.stratumFiberEquiv_apply q.property _ i).symm)
 
-/-- Reading coordinates in the chart centred at `z` back into the fibres is continuous over the
-chart domain. -/
+/-- Reading coordinates in the chart centred at {lean}`z` back into the fibres is continuous over
+the chart domain. -/
 theorem continuousOn_mk_chartSymmCLM (z : X) :
     ContinuousOn (fun q : X × (Fin (A.rank z) → 𝕜) ↦
         (⟨q.1, A.chartSymmCLM z q.1 q.2⟩ : TotalSpace Unit A.Fiber))
@@ -175,9 +194,9 @@ theorem continuousOn_mk_chartSymmCLM (z : X) :
 
 variable {Y : Type w} [TopologicalSpace Y]
 
-/-- **Continuity in a chart.** A map into the reconstructed total space of `A` is continuous at
-`y₀` exactly when its base map is, and its coordinates in the chart of `A` centred at the base
-point over `y₀` are. -/
+/-- *Continuity in a chart.* A map into the reconstructed total space of {lean}`A` is continuous at
+{lean}`y₀` exactly when its base map is, and its coordinates in the chart of {lean}`A` centred at
+the base point over {lean}`y₀` are. -/
 theorem continuousAt_mk_iff {b : Y → X} {s : ∀ y, A.Fiber (b y)} {y₀ : Y} :
     ContinuousAt (fun y ↦ (⟨b y, s y⟩ : TotalSpace Unit A.Fiber)) y₀ ↔
       ContinuousAt b y₀ ∧ ContinuousAt (fun y ↦ A.chartCLM (b y₀) (b y) (s y)) y₀ := by
@@ -192,9 +211,9 @@ theorem continuousAt_mk_iff {b : Y → X} {s : ∀ y, A.Fiber (b y)} {y₀ : Y} 
 
 variable {D : FiniteRankAtlas 𝕜 X}
 
-/-- **Local matrix criterion for bundle maps.** Continuous linear maps between the fibres of two
-atlases induce a continuous map of total spaces exactly when, near each point `z`, they are given
-in the charts at `z` by a family of matrices continuous at `z`. -/
+/-- *Local matrix criterion for bundle maps.* Continuous linear maps between the fibres of two
+atlases induce a continuous map of total spaces exactly when, near each point $`z`, they are given
+in the charts at $`z` by a family of matrices continuous at $`z`. -/
 theorem continuous_totalSpaceMap_iff {φ : ∀ x, A.Fiber x →L[𝕜] D.Fiber x} :
     Continuous (fun p : TotalSpace Unit A.Fiber ↦
         (⟨p.proj, φ p.proj p.snd⟩ : TotalSpace Unit D.Fiber)) ↔
@@ -221,17 +240,17 @@ theorem continuous_totalSpaceMap_iff {φ : ∀ x, A.Fiber x →L[𝕜] D.Fiber x
     filter_upwards [(A.continuous_proj.tendsto p).eventually hev] with q hq
     exact (DFunLike.congr_fun hq q.snd).symm
 
-/-- Near each point `z`, an atlas morphism is given in the charts at `z` by a family of matrices
-continuous at `z`. -/
+/-- Near each point {lean}`z`, an atlas morphism is given in the charts at {lean}`z` by a family of
+matrices continuous at {lean}`z`. -/
 theorem Hom.exists_continuousAt_chartCLM_comp (f : A ⟶ D) (z : X) :
     ∃ T : X → (Fin (A.rank z) → 𝕜) →L[𝕜] (Fin (D.rank z) → 𝕜), ContinuousAt T z ∧
       ∀ᶠ x in 𝓝 z, (D.chartCLM z x).comp (f.fiberCLM x) = (T x).comp (A.chartCLM z x) :=
   continuous_totalSpaceMap_iff.1
     (f.continuous_totalSpaceMap.congr fun p ↦ by rw [Hom.fiberCLM_apply]) z
 
-/-- The isomorphism of atlases with the continuous linear fibre isomorphisms `e x`, when near each
-point `z` these are given in the charts at `z` by the single matrix `e z`. This is the
-variable-rank form of `TauCeti.FiniteRankBundleCore.constIso`. -/
+/-- The isomorphism of atlases with the continuous linear fibre isomorphisms $`e(x)`, when near each
+point $`z` these are given in the charts at $`z` by the single matrix $`e(z)`. This is the
+variable-rank form of {name}`TauCeti.FiniteRankBundleCore.constIso`. -/
 def isoOfChart (e : ∀ x, A.Fiber x ≃L[𝕜] D.Fiber x)
     (h : ∀ z, ∀ᶠ x in 𝓝 z, (D.chartCLM z x).comp (e x : A.Fiber x →L[𝕜] D.Fiber x) =
       (e z : (Fin (A.rank z) → 𝕜) →L[𝕜] (Fin (D.rank z) → 𝕜)).comp (A.chartCLM z x)) :
@@ -243,13 +262,14 @@ def isoOfChart (e : ∀ x, A.Fiber x ≃L[𝕜] D.Fiber x)
       fun x ↦ (e x).bijective).congr fun p ↦ congrArg (TotalSpace.mk p.proj)
         ((LinearEquiv.ofBijective _ _).symm_apply_eq.2 ((e p.proj).apply_symm_apply p.snd).symm))
 
-/-- The isomorphism `isoOfChart e h` is `e x` on the fibre over `x`. -/
+/-- The isomorphism {lean}`isoOfChart e h` is {lean}`e x` on the fibre over {lean}`x`. -/
 @[simp] theorem fiberCLM_isoOfChart_hom (e : ∀ x, A.Fiber x ≃L[𝕜] D.Fiber x) (h) (x : X) :
     (isoOfChart e h).hom.fiberCLM x = e x :=
   ContinuousLinearMap.ext fun v ↦ (Hom.fiberCLM_apply _ x v).trans
     (LinearMap.congr_fun (fiberMap_isoMk_hom (fun x ↦ (e x).toLinearEquiv) _ _ x) v)
 
-/-- The inverse of `isoOfChart e h` is the inverse of `e x` on the fibre over `x`. -/
+/-- The inverse of {lean}`isoOfChart e h` is the inverse of {lean}`e x` on the fibre over {lean}`x`.
+-/
 @[simp] theorem fiberCLM_isoOfChart_inv (e : ∀ x, A.Fiber x ≃L[𝕜] D.Fiber x) (h) (x : X) :
     (isoOfChart e h).inv.fiberCLM x = (e x).symm :=
   ContinuousLinearMap.ext fun v ↦ (Hom.fiberCLM_apply _ x v).trans

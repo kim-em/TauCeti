@@ -6,17 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.VectorBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating the coordinate expression of a fibre map
 
-Let `ϕ : V x → W y` be a continuous (semi)linear map between fibres of two vector bundles, read in
-the preferred trivializations at `x₀` and `y₀` as `ContinuousLinearMap.inCoordinates`. Over the
-base sets of these trivializations, the coordinate expression sends the coordinates of a fibre
-vector to the coordinates of its image: `ϕ (e.symm x v)` is the fibre vector with coordinates
-`inCoordinates … ϕ v` (`ContinuousLinearMap.symm_inCoordinates_apply`). This is the
-one-variable analogue of Mathlib's `ContinuousLinearMap.inCoordinates_apply_eq₂`, in the form
-used to move a fibre map past the inverse trivialization.
+Let $`\phi : V x \to W y` be a continuous (semi)linear map between fibres of two vector bundles,
+read in the preferred trivializations at $`x_0` and $`y_0` as
+{name}`ContinuousLinearMap.inCoordinates`. Over the base sets of these trivializations, the
+coordinate expression sends the coordinates of a fibre vector to the coordinates of its image:
+$`\phi(e^{-1}(x, v))` is the fibre vector with coordinates
+$`\operatorname{inCoordinates}(\ldots, \phi)(v)`
+({forward}`ContinuousLinearMap.symm_inCoordinates_apply`). This is the one-variable analogue of
+Mathlib's
+{name (scope := "Mathlib.Topology.VectorBundle.Hom")}`ContinuousLinearMap.inCoordinates_apply_eq₂`,
+in the form used to move a fibre map past the inverse trivialization.
 -/
 
 public section
@@ -36,9 +42,9 @@ variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormed
   [∀ x, TopologicalSpace (W x)] [TopologicalSpace (TotalSpace F' W)]
   [FiberBundle F' W] [VectorBundle 𝕜' F' W]
 
-/-- Over the base sets of the trivializations at `x₀` and `y₀`, the fibre vector whose coordinates
-are the coordinate expression of `ϕ` applied to `v` is the image under `ϕ` of the fibre vector
-with coordinates `v`. -/
+/-- Over the base sets of the trivializations at {lean}`x₀` and {lean}`y₀`, the fibre vector whose
+coordinates are the coordinate expression of {lean}`ϕ` applied to {lean}`v` is the image under
+{lean}`ϕ` of the fibre vector with coordinates {lean}`v`. -/
 theorem symm_inCoordinates_apply {x₀ x : B} {y₀ y : B'}
     (hx : x ∈ (trivializationAt F V x₀).baseSet) (hy : y ∈ (trivializationAt F' W y₀).baseSet)
     (ϕ : V x →SL[σ] W y) (v : F) :

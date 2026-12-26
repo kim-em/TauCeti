@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.UniformSpace.UniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform limits of uniformly Cauchy families into complete spaces
 
 A family of functions into a complete uniform space that is uniformly Cauchy on every set in a
-collection `𝔖` along a nontrivial filter `l` converges uniformly on every `s ∈ 𝔖` to a common limit
-function (`TauCeti.exists_forall_tendstoUniformlyOn_of_uniformCauchySeqOn`). Specializing to a
-single set gives `UniformCauchySeqOn.exists_tendstoUniformlyOn`.
+collection $`\mathfrak{S}` along a nontrivial filter $`l` converges uniformly on every
+$`s \in \mathfrak{S}` to a common limit function
+({forward}`TauCeti.exists_forall_tendstoUniformlyOn_of_uniformCauchySeqOn`). Specializing to a
+single set gives {forward}`UniformCauchySeqOn.exists_tendstoUniformlyOn`.
 -/
 
 public section
@@ -25,8 +29,8 @@ variable {ι α β : Type*} [UniformSpace β] {l : Filter ι} {F : ι → α →
 namespace TauCeti
 
 /-- A family of functions into a complete uniform space that is uniformly Cauchy on every set
-`s ∈ 𝔖` along a nontrivial filter `l` converges uniformly on every `s ∈ 𝔖` to a common limit
-function `f`. -/
+$`s \in \mathfrak{S}` along a nontrivial filter {lean}`l` converges uniformly on every
+$`s \in \mathfrak{S}` to a common limit function $`f`. -/
 theorem exists_forall_tendstoUniformlyOn_of_uniformCauchySeqOn [CompleteSpace β] [l.NeBot]
     {𝔖 : Set (Set α)} (hF : ∀ s ∈ 𝔖, UniformCauchySeqOn F l s) :
     ∃ f : α → β, ∀ s ∈ 𝔖, TendstoUniformlyOn F f l s := by
@@ -41,8 +45,8 @@ theorem exists_forall_tendstoUniformlyOn_of_uniformCauchySeqOn [CompleteSpace β
 
 end TauCeti
 
-/-- A uniformly Cauchy family of functions on `s` into a complete uniform space along a nontrivial
-filter `l` converges uniformly on `s` to some limit function `f`. -/
+/-- A uniformly Cauchy family of functions on {lean}`s` into a complete uniform space along a
+nontrivial filter {lean}`l` converges uniformly on {lean}`s` to some limit function $`f`. -/
 theorem UniformCauchySeqOn.exists_tendstoUniformlyOn [CompleteSpace β] [l.NeBot] {s : Set α}
     (hF : UniformCauchySeqOn F l s) :
     ∃ f : α → β, TendstoUniformlyOn F f l s := by

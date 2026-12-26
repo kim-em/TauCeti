@@ -15,113 +15,123 @@ public import TauCeti.Topology.VectorBundle.Complex.Structure
 public import TauCeti.Topology.VectorBundle.Contractible
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Topology.Subpath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The clutching number of a complex vector bundle over the second homotopy group
 
-Let `E` be a complex vector bundle over a space `X`, with finite-dimensional model fibre `F`, and
-let `x ∈ X`. A class of `π₂(X, x)` is represented by a sphere `p : Ω^ (Fin 2) X x`, a map
-`I² → X` sending the boundary of the square to `x`, that is, a map from `S² = I² / ∂I²`. This file
-attaches to `p` an integer, the **clutching number** `TauCeti.clutchingNumber F E p`, and shows
-that it is an additive homomorphism `π₂(X, x) → ℤ` (`TauCeti.clutchingNumberHom`). This is the
-clutching description of the first Chern number of `E` on the sphere `p` (Milnor–Stasheff, §14);
+Let $`E` be a complex vector bundle over a space $`X`, with finite-dimensional model fibre $`F`, and
+let $`x \in X`. A class of $`\pi_2(X, x)` is represented by a sphere
+$`p : \Omega^{\operatorname{Fin} 2}(X, x)`, a map $`I^2 \to X` sending the boundary of the square to
+$`x`, that is, a map from $`S^2 = I^2 / \partial I^2`. This file attaches to $`p` an integer, the
+*clutching number* $`\operatorname{clutchingNumber}(F, E, p)`, and shows that it is an additive
+homomorphism $`\pi_2(X, x) \to \mathbb{Z}` ({forward}`TauCeti.clutchingNumberHom`). This is the
+clutching description of the first Chern number of $`E` on the sphere $`p` (Milnor–Stasheff, §14);
 no comparison with a cohomological first Chern class is made here.
 
 The sphere is the union of the square, a disc, and a small disc around the collapsed boundary,
-where `p` is constant at `x`. The pullback of `E` to each piece is trivial:
+where $`p` is constant at $`x`. The pullback of $`E` to each piece is trivial:
 
-* over the square, by a **frame of `E` along `p`**, a family of complex-linear isomorphisms
-  `φ y : F ≃ E (p y)` for which `(y, v) ↦ φ y v` is continuous into the total space of `E`; it
-  exists because the square is contractible (`TauCeti.exists_continuous_frame`);
-* near the collapsed boundary, by a trivialization `e` of `E` near `x`.
+* over the square, by a *frame of $`E` along $`p`*, a family of complex-linear isomorphisms
+  $`\varphi(y) : F \simeq E(p(y))` for which $`(y, v) \mapsto \varphi y v` is continuous into the
+  total space of $`E`; it exists because the square is contractible
+  ({name}`TauCeti.exists_continuous_frame`);
+* near the collapsed boundary, by a trivialization $`e` of $`E` near $`x`.
 
-Along the boundary of the square the transition `g y = (e ∘ φ y)⁻¹ : F ≃ F` expresses the frame
-`e⁻¹` in the frame `φ y`, and the clutching number is the winding number of `det g` once
-counterclockwise around the boundary of the square: the degree around the boundary
-(`TauCeti.squareBoundaryDegree`) of the **clutching function**
-`TauCeti.clutchingFunction p φ e y = det g y / ‖det g y‖`.
+Along the boundary of the square the transition $`g y = (e \circ \varphi y)^{-1} : F \simeq F`
+expresses the frame $`e^{-1}` in the frame $`\varphi y`, and the clutching number is the winding
+number of $`\det g` once counterclockwise around the boundary of the square: the degree around the
+boundary ({name}`TauCeti.squareBoundaryDegree`) of the *clutching function*
+$`\operatorname{clutchingFunction}(p, \varphi, e)(y) = \det g(y) / \|\det g(y)\|`.
 
 The clutching function depends on the choices, but its degree does not:
 
-* **frames:** two frames along the same map differ by a continuous map from the domain to
-  `GL(F)`, so their clutching functions differ by a factor continuous on the whole square
-  (`TauCeti.clutchingFunction_eq_mul_normalizedDet_inv`,
-  `TauCeti.continuous_normalizedDet_trans_symm`), which has degree `0`;
-* **trivializations:** two trivializations near `x` change the clutching function on the boundary
-  by the constant factor of their coordinate change at `x`
-  (`TauCeti.clutchingFunction_eq_mul_coordChangeL`).
+* *frames:* two frames along the same map differ by a continuous map from the domain to
+  $`\operatorname{GL}(F)`, so their clutching functions differ by a factor continuous on the whole
+  square ({forward}`TauCeti.clutchingFunction_eq_mul_normalizedDet_inv`,
+  {forward}`TauCeti.continuous_normalizedDet_trans_symm`), which has degree $`0`;
+* *trivializations:* two trivializations near $`x` change the clutching function on the boundary
+  by the constant factor of their coordinate change at $`x`
+  ({forward}`TauCeti.clutchingFunction_eq_mul_coordChangeL`).
 
-So `TauCeti.clutchingNumber_eq_squareBoundaryDegree` computes the clutching number from any frame
-and any trivialization near `x`. It is additive under the concatenation `GenLoop.transAt 0` that
-defines the product of `π₂(X, x)`, because a frame along the concatenation restricts to frames
-along both halves (`TauCeti.clutchingNumber_transAt`).
+So {forward}`TauCeti.clutchingNumber_eq_squareBoundaryDegree` computes the clutching number from any
+frame and any trivialization near $`x`. It is additive under the concatenation
+{name}`GenLoop.transAt` at coordinate $`0` that defines the product of $`\pi_2(X, x)`, because a
+frame along the concatenation restricts to frames along both halves
+({forward}`TauCeti.clutchingNumber_transAt`).
 
-The clutching number is invariant under homotopies of spheres whose base points trace a path `γ`
-(`TauCeti.GenLoop.HomotopyAlong`). Restrict one frame along the whole homotopy to each time. Near
-a given time, read the slices in one trivialization around the corresponding point of `γ`; the
-change of trivialization at the moving base point is a constant factor on the boundary, so the
-clutching number of the slices is locally constant in time, hence constant
-(`TauCeti.clutchingNumber_eq_of_homotopyAlong`). For a constant path this is invariance under
-homotopies relative to the boundary (`TauCeti.clutchingNumber_eq_of_homotopic`). The clutching
-number does not depend on the base point: since the transport of a sphere along a path is joined
-to it by such a homotopy, transport does not change clutching numbers
-(`TauCeti.clutchingNumberHom_homotopyGroupTransport`), and the clutching number homomorphism is
-invariant under the action of the fundamental group on `π₂(X, x)`
-(`TauCeti.clutchingNumberHom_fundamentalGroup_smul`).
+The clutching number is invariant under homotopies of spheres whose base points trace a path
+$`\gamma` ({name}`TauCeti.GenLoop.HomotopyAlong`). Restrict one frame along the whole homotopy to
+each time. Near a given time, read the slices in one trivialization around the corresponding point
+of $`\gamma`; the change of trivialization at the moving base point is a constant factor on the
+boundary, so the clutching number of the slices is locally constant in time, hence constant
+({forward}`TauCeti.clutchingNumber_eq_of_homotopyAlong`). For a constant path this is invariance
+under homotopies relative to the boundary ({forward}`TauCeti.clutchingNumber_eq_of_homotopic`). The
+clutching number does not depend on the base point: since the transport of a sphere along a path is
+joined to it by such a homotopy, transport does not change clutching numbers
+({forward}`TauCeti.clutchingNumberHom_homotopyGroupTransport`), and the clutching number
+homomorphism is invariant under the action of the fundamental group on $`\pi_2(X, x)`
+({forward}`TauCeti.clutchingNumberHom_fundamentalGroup_smul`).
 
-A family of complex-linear isomorphisms `E x ≃ E' (f x)` covering a continuous map `f : X → Y`,
-continuous on total spaces, carries frames of `E` along a sphere `p` to frames of `E'` along
-`f ∘ p` and changes the clutching function on the boundary only by conjugation, so clutching
-numbers are natural: `E'` on `f ∘ p` has the clutching number of `E` on `p`
-(`TauCeti.clutchingNumber_map_of_continuousLinearEquiv`). For `f` the identity, isomorphic bundles
-have the same clutching numbers (`TauCeti.clutchingNumber_eq_of_continuousLinearEquiv`).
+A family of complex-linear isomorphisms $`E(x) \simeq E'(f(x))` covering a continuous map
+$`f : X \to Y`, continuous on total spaces, carries frames of $`E` along a sphere $`p` to frames of
+$`E'` along $`f \circ p` and changes the clutching function on the boundary only by conjugation, so
+clutching numbers are natural: $`E'` on $`f \circ p` has the clutching number of $`E` on $`p`
+({forward}`TauCeti.clutchingNumber_map_of_continuousLinearEquiv`). For $`f` the identity, isomorphic
+bundles have the same clutching numbers
+({forward}`TauCeti.clutchingNumber_eq_of_continuousLinearEquiv`).
 
-The bundle may be the tangent bundle `(TX, J)` of a manifold with an almost complex structure `J`,
+The bundle may be the tangent bundle $`(TX, J)` of a manifold with an almost complex structure $`J`,
 made a complex vector bundle by
-`TauCeti.ContMDiffAlmostComplexStructure.toContinuousComplexStructure`; this gives the clutching
-number of the almost complex tangent bundle on spheres. More generally, a continuous complex
-structure `J` on a real vector bundle `V` makes it a complex vector bundle `J.Fiber`. Two such
-structures `J₀` and `J₁` that are nowhere opposite, `J₁ v ≠ -J₀ v` for `v ≠ 0`, give isomorphic
-complex vector bundles, hence the same clutching numbers
-(`TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_eq_of_injective_add`); this is the
-case for any two almost complex structures tamed by a common symplectic form.
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ComplexTangentBundle")}`TauCeti.ContMDiffAlmostComplexStructure.toContinuousComplexStructure`;
+this gives the clutching number of the almost complex tangent bundle on spheres. More generally, a
+continuous complex structure $`J` on a real vector bundle $`V` makes it a complex vector bundle
+{name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber` of $`J`. Two such structures $`J_0` and
+$`J_1` that are nowhere opposite, $`J_1 v \ne -J_0 v` for $`v \ne 0`, give isomorphic complex vector
+bundles, hence the same clutching numbers
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_eq_of_injective_add`); this
+is the case for any two almost complex structures tamed by a common symplectic form.
 
 ## Main definitions
 
-* `TauCeti.clutchingFunction p φ e`: the normalized determinant of the transition between a frame
-  `φ` along `p` and a trivialization `e`.
-* `TauCeti.clutchingNumber F E p`: the clutching number of `E` on a based sphere `p`.
-* `TauCeti.clutchingNumberHom F E x`: the clutching number as a homomorphism `π₂(X, x) → ℤ`.
+* $`\operatorname{clutchingFunction}(p, \varphi, e)`: the normalized determinant of the transition
+  between a frame $`\varphi` along $`p` and a trivialization $`e`.
+* {forward}`TauCeti.clutchingNumber` applied to $`F`, $`E` and $`p`: the clutching number of $`E` on
+  a based sphere $`p`.
+* {forward}`TauCeti.clutchingNumberHom` applied to $`F`, $`E` and $`x`: the clutching number as a
+  homomorphism $`\pi_2(X, x) \to \mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.clutchingFunction_eq_of_mk_eq`: frames with the same points of the total space have
-  the same clutching function.
-* `TauCeti.clutchingNumber_eq_squareBoundaryDegree`: the clutching number may be computed from any
-  frame and any trivialization near `x`.
-* `TauCeti.clutchingNumber_trivial`, `TauCeti.clutchingNumberHom_trivial`: trivial bundles have
-  clutching number zero.
-* `TauCeti.clutchingNumber_eq_of_homotopic`: homotopy invariance.
-* `TauCeti.clutchingNumber_transAt`: additivity under concatenation.
-* `TauCeti.clutchingNumber_eq_of_homotopyAlong`: invariance under homotopies through spheres
-  whose base points move along a path.
-* `TauCeti.clutchingNumber_map_of_continuousLinearEquiv`,
-  `TauCeti.clutchingNumberHom_map_of_continuousLinearEquiv`: naturality under complex-linear
-  bundle maps covering a map of the bases.
-* `TauCeti.clutchingNumberHom_homotopyGroupTransport`,
-  `TauCeti.clutchingNumberHom_fundamentalGroup_smul`: independence of the base point.
-* `TauCeti.clutchingNumber_eq_of_continuousLinearEquiv`,
-  `TauCeti.clutchingNumberHom_eq_of_continuousLinearEquiv`: invariance under isomorphisms of
-  complex vector bundles.
-* `TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_eq_of_injective_add`: nowhere
-  opposite complex structures on a real vector bundle have the same clutching numbers.
+* {forward}`TauCeti.clutchingFunction_eq_of_mk_eq`: frames with the same points of the total space
+  have the same clutching function.
+* {forward}`TauCeti.clutchingNumber_eq_squareBoundaryDegree`: the clutching number may be computed
+  from any frame and any trivialization near $`x`.
+* {forward}`TauCeti.clutchingNumber_trivial`, {forward}`TauCeti.clutchingNumberHom_trivial`: trivial
+  bundles have clutching number zero.
+* {forward}`TauCeti.clutchingNumber_eq_of_homotopic`: homotopy invariance.
+* {forward}`TauCeti.clutchingNumber_transAt`: additivity under concatenation.
+* {forward}`TauCeti.clutchingNumber_eq_of_homotopyAlong`: invariance under homotopies through
+  spheres whose base points move along a path.
+* {forward}`TauCeti.clutchingNumber_map_of_continuousLinearEquiv`,
+  {forward}`TauCeti.clutchingNumberHom_map_of_continuousLinearEquiv`: naturality under
+  complex-linear bundle maps covering a map of the bases.
+* {forward}`TauCeti.clutchingNumberHom_homotopyGroupTransport`,
+  {forward}`TauCeti.clutchingNumberHom_fundamentalGroup_smul`: independence of the base point.
+* {forward}`TauCeti.clutchingNumber_eq_of_continuousLinearEquiv`,
+  {forward}`TauCeti.clutchingNumberHom_eq_of_continuousLinearEquiv`: invariance under isomorphisms
+  of complex vector bundles.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_eq_of_injective_add`:
+  nowhere opposite complex structures on a real vector bundle have the same clutching numbers.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 (Chern classes of complex vector bundles).
-* A. Hatcher, *Vector Bundles and K-Theory*, Section 1.2 (clutching functions).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* A. Hatcher, _Vector Bundles and K-Theory_, Section 1.2 (clutching functions).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a surface by clutching).
 -/
 
@@ -147,10 +157,11 @@ variable {f : B → X} {φ ψ : ∀ y, F ≃L[ℂ] E (f y)}
   {e e' : Trivialization F (π F E)} [e.IsLinear ℂ] [e'.IsLinear ℂ]
 
 open Classical in
-/-- The **clutching function** of a family `φ y : F ≃ E (f y)` of frames of `E` along a map `f`,
-read in a trivialization `e` of `E`: at a point `y` with `f y` in the base set of `e`, the
-normalized determinant of the transition `(e ∘ φ y)⁻¹ : F ≃ F`, which expresses the frame of `E`
-given by `e` in the frame `φ y`. It is `1` at the other points. -/
+/-- The *clutching function* of a family {lean}`φ y : F ≃ E (f y)` of frames of {lean}`E` along a
+map {lean}`f`, read in a trivialization {lean}`e` of {lean}`E`: at a point {lean}`y` with
+{lean}`f y` in the base set of {lean}`e`, the normalized determinant of the transition
+$`(e \circ \varphi y)^{-1} : F \simeq F`, which expresses the frame of {lean}`E` given by {lean}`e`
+in the frame {lean}`φ y`. It is $`1` at the other points. -/
 def clutchingFunction (f : B → X) (φ : ∀ y, F ≃L[ℂ] E (f y)) (e : Trivialization F (π F E))
     [e.IsLinear ℂ] (y : B) : Circle :=
   if hy : f y ∈ e.baseSet then
@@ -169,7 +180,7 @@ theorem clutchingFunction_of_notMem {y : B} (hy : f y ∉ e.baseSet) :
   dite_eq_right hy
 
 omit [TopologicalSpace B] in
-/-- The clutching function of a frame restricted along a map `k` is the restriction of the
+/-- The clutching function of a frame restricted along a map {lean}`k` is the restriction of the
 clutching function. -/
 @[simp]
 theorem clutchingFunction_comp {B' : Type*} (f : B → X) (k : B' → B) (φ : ∀ y, F ≃L[ℂ] E (f y))
@@ -178,9 +189,9 @@ theorem clutchingFunction_comp {B' : Type*} (f : B → X) (k : B' → B) (φ : �
   (rfl)
 
 omit [TopologicalSpace B] in
-/-- **Change of frame.** If `φ` and `ψ` are frames along the same map, their clutching functions
-in a trivialization differ by the inverse normalized determinant of the automorphism
-`(φ y)⁻¹ ∘ ψ y` of `F`. -/
+/-- *Change of frame.* If {lean}`φ` and {lean}`ψ` are frames along the same map, their clutching
+functions in a trivialization differ by the inverse normalized determinant of the automorphism
+$`(\varphi y)^{-1} \circ \psi y` of {lean}`F`. -/
 theorem clutchingFunction_eq_mul_normalizedDet_inv {y : B} (hy : f y ∈ e.baseSet) :
     clutchingFunction f ψ e y =
       clutchingFunction f φ e y * ((ψ y).trans (φ y).symm).normalizedDet⁻¹ := by
@@ -188,9 +199,9 @@ theorem clutchingFunction_eq_mul_normalizedDet_inv {y : B} (hy : f y ∈ e.baseS
     ← ContinuousLinearEquiv.normalizedDet_trans_symm_mul_trans (ψ y) (φ y), mul_inv, mul_comm]
 
 omit [TopologicalSpace B] in
-/-- **Change of trivialization.** At a point where two trivializations `e` and `e'` are both
-defined, the clutching functions of a frame in `e'` and in `e` differ by the inverse normalized
-determinant of the coordinate change from `e` to `e'`. -/
+/-- *Change of trivialization.* At a point where two trivializations {lean}`e` and {lean}`e'` are
+both defined, the clutching functions of a frame in {lean}`e'` and in {lean}`e` differ by the
+inverse normalized determinant of the coordinate change from {lean}`e` to {lean}`e'`. -/
 theorem clutchingFunction_eq_mul_coordChangeL {y : B} (hy : f y ∈ e.baseSet)
     (hy' : f y ∈ e'.baseSet) :
     clutchingFunction f φ e' y =
@@ -241,15 +252,16 @@ theorem continuousOn_clutchingFunction
   simp [A, clutchingFunction_of_mem hy, hy]
 
 /-- Two continuous frames along the same map differ by a continuous family of automorphisms of
-`F`, so the normalized determinant of `(φ y)⁻¹ ∘ ψ y` is continuous on the whole domain. -/
+{lean}`F`, so the normalized determinant of $`(\varphi y)^{-1} \circ \psi y` is continuous on the
+whole domain. -/
 theorem continuous_normalizedDet_trans_symm [VectorBundle ℂ F E]
     (hφ : Continuous fun q : B × F ↦ TotalSpace.mk' F (f q.1) (φ q.1 q.2))
     (hψ : Continuous fun q : B × F ↦ TotalSpace.mk' F (f q.1) (ψ q.1 q.2)) :
     Continuous fun y ↦ ((ψ y).trans (φ y).symm).normalizedDet :=
   (continuous_trans_symm_of_continuous_frame hψ hφ).normalizedDet
 
-/-- If `φ` and `ψ` are frames along `f` that are continuous over a set `s`, the normalized
-determinant of `(φ y)⁻¹ ∘ ψ y` is continuous on `s`. -/
+/-- If {lean}`φ` and {lean}`ψ` are frames along {lean}`f` that are continuous over a set {lean}`s`,
+the normalized determinant of $`(\varphi y)^{-1} \circ \psi y` is continuous on {lean}`s`. -/
 theorem continuousOn_normalizedDet_trans_symm [VectorBundle ℂ F E] {s : Set B}
     (hφ : ContinuousOn (fun q : B × F ↦ TotalSpace.mk' F (f q.1) (φ q.1 q.2)) (s ×ˢ univ))
     (hψ : ContinuousOn (fun q : B × F ↦ TotalSpace.mk' F (f q.1) (ψ q.1 q.2)) (s ×ˢ univ)) :
@@ -272,8 +284,8 @@ variable [VectorBundle ℂ F E] [∀ x, IsTopologicalAddGroup (E x)] [∀ x, Con
   [FiniteDimensional ℂ F] {x y : X}
 
 omit [VectorBundle ℂ F E] [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℂ (E x)] in
-/-- The clutching function of a continuous frame along a sphere based at `x`, read in a
-trivialization defined at `x`, is continuous on the boundary of the square. -/
+/-- The clutching function of a continuous frame along a sphere based at {lean}`x`, read in a
+trivialization defined at {lean}`x`, is continuous on the boundary of the square. -/
 theorem continuousOn_clutchingFunction_boundary (p : Ω^ (Fin 2) X x)
     {φ : ∀ y, F ≃L[ℂ] E (p y)}
     (hφ : Continuous fun q : (Fin 2 → I) × F ↦ TotalSpace.mk' F (p q.1) (φ q.1 q.2))
@@ -282,20 +294,21 @@ theorem continuousOn_clutchingFunction_boundary (p : Ω^ (Fin 2) X x)
   (continuousOn_clutchingFunction hφ e).mono fun y hy ↦ by simp [GenLoop.boundary p y hy, hx]
 
 variable (F E) in
-/-- The **clutching number** of a complex vector bundle `E` on a sphere `p : I² → X` based at `x`
-(sending the boundary of the square to `x`): the degree around the boundary of the square of the
-clutching function of a frame of `E` along `p`, read in the trivialization
-`trivializationAt F E x`. It does not depend on these choices
-(`TauCeti.clutchingNumber_eq_squareBoundaryDegree`). -/
+/-- The *clutching number* of a complex vector bundle {lean}`E` on a sphere $`p : I^2 \to X` based
+at {lean}`x` (sending the boundary of the square to {lean}`x`): the degree around the boundary of
+the square of the clutching function of a frame of {lean}`E` along {lean}`p`, read in the
+trivialization {lean}`trivializationAt F E x`. It does not depend on these choices
+({forward}`TauCeti.clutchingNumber_eq_squareBoundaryDegree`). -/
 def clutchingNumber (p : Ω^ (Fin 2) X x) : ℤ :=
   squareBoundaryDegree
     (clutchingFunction p
       (exists_continuous_frame (𝕜 := ℂ) (F := F) (E := E) (map_continuous p)).choose
       (trivializationAt F E x))
 
-/-- **The clutching number from any frame and any trivialization.** The clutching number of a
-sphere `p` based at `x` is the degree around the boundary of the square of the clutching function
-of any continuous frame along `p`, read in any trivialization of `E` around `x`. -/
+/-- *The clutching number from any frame and any trivialization.* The clutching number of a sphere
+{lean}`p` based at {lean}`x` is the degree around the boundary of the square of the clutching
+function of any continuous frame along {lean}`p`, read in any trivialization of {lean}`E` around
+{lean}`x`. -/
 theorem clutchingNumber_eq_squareBoundaryDegree (p : Ω^ (Fin 2) X x)
     (e : Trivialization F (π F E)) [e.IsLinear ℂ] (hx : x ∈ e.baseSet)
     {φ : ∀ y, F ≃L[ℂ] E (p y)}
@@ -326,8 +339,9 @@ theorem clutchingNumber_eq_squareBoundaryDegree (p : Ω^ (Fin 2) X x)
     clutchingNumber]
 
 variable (F) in
-/-- The trivial bundle `X × F` has clutching number zero on every sphere: the constant frame is
-defined over the whole of `X`, so its clutching function is continuous on the whole square. -/
+/-- The trivial bundle $`X \times F` has clutching number zero on every sphere: the constant frame
+is defined over the whole of {lean}`X`, so its clutching function is continuous on the whole square.
+-/
 @[simp]
 theorem clutchingNumber_trivial (p : Ω^ (Fin 2) X x) :
     clutchingNumber F (Bundle.Trivial X F) p = 0 := by
@@ -340,9 +354,10 @@ theorem clutchingNumber_trivial (p : Ω^ (Fin 2) X x) :
   exact squareBoundaryDegree_eq_zero_of_continuous
     (continuousOn_univ.1 (continuousOn_clutchingFunction hφ _))
 
-/-- **Restricting a frame.** If a sphere is `f ∘ k` for a continuous map `k` from the square into
-the domain of `f`, its clutching number is the degree around the boundary of the square of the
-clutching function of any continuous frame along `f`, restricted along `k`. -/
+/-- *Restricting a frame.* If a sphere is $`f \circ k` for a continuous map {lean}`k` from the
+square into the domain of {lean}`f`, its clutching number is the degree around the boundary of the
+square of the clutching function of any continuous frame along {lean}`f`, restricted along
+{lean}`k`. -/
 theorem clutchingNumber_eq_squareBoundaryDegree_comp {f : C(B, X)} {Ψ : ∀ y, F ≃L[ℂ] E (f y)}
     (hΨ : Continuous fun q : B × F ↦ TotalSpace.mk' F (f q.1) (Ψ q.1 q.2))
     (k : C(Fin 2 → I, B)) (hk : ∀ y ∈ Cube.boundary (Fin 2), f (k y) = x)
@@ -353,9 +368,10 @@ theorem clutchingNumber_eq_squareBoundaryDegree_comp {f : C(B, X)} {Ψ : ∀ y, 
   exact congrArg squareBoundaryDegree (funext fun y ↦ clutchingFunction_comp f k Ψ e y)
 
 omit [VectorBundle ℂ F E] [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℂ (E x)] in
-/-- Along a homotopy `H` of spheres whose base points trace a path `γ`, the clutching function of a
-frame along `H`, read in a trivialization `e` containing `γ` on the interval between two times `a`
-and `b`, has the same degree around the boundary of the square at the times `a` and `b`. -/
+/-- Along a homotopy {lean}`H` of spheres whose base points trace a path {lean}`γ`, the clutching
+function of a frame along {lean}`H`, read in a trivialization {lean}`e` containing {lean}`γ` on the
+interval between two times {lean}`a` and {lean}`b`, has the same degree around the boundary of the
+square at the times {lean}`a` and {lean}`b`. -/
 private theorem squareBoundaryDegree_clutchingFunction_eq_of_uIcc {H : I × (Fin 2 → I) → X}
     {γ : Path x y} (hHγ : ∀ t, ∀ z ∈ Cube.boundary (Fin 2), H (t, z) = γ t)
     {Θ : ∀ w, F ≃L[ℂ] E (H w)}
@@ -373,9 +389,9 @@ private theorem squareBoundaryDegree_clutchingFunction_eq_of_uIcc {H : I × (Fin
     exact hab _ (Path.range_subpathAux a b ▸ mem_range_self _)
   simpa using squareBoundaryDegree_eq_of_homotopy hc
 
-/-- **Invariance under free homotopy.** Spheres `p` at `x` and `q` at `y` joined by a homotopy
-through spheres whose base points trace a path `γ` from `x` to `y` have the same clutching
-number. -/
+/-- *Invariance under free homotopy.* Spheres {lean}`p` at {lean}`x` and {lean}`q` at {lean}`y`
+joined by a homotopy through spheres whose base points trace a path {lean}`γ` from {lean}`x` to
+{lean}`y` have the same clutching number. -/
 theorem clutchingNumber_eq_of_homotopyAlong {γ : Path x y} {p : Ω^ (Fin 2) X x}
     {q : Ω^ (Fin 2) X y} (h : GenLoop.HomotopyAlong γ p q) :
     clutchingNumber F E q = clutchingNumber F E p := by
@@ -415,14 +431,14 @@ theorem clutchingNumber_eq_of_homotopyAlong {γ : Path x y} {p : Ω^ (Fin 2) X x
   rw [hend 0 γ.source p h.apply_zero, hend 1 γ.target q h.apply_one]
   exact hloc.apply_eq_of_preconnectedSpace 1 0
 
-/-- **Homotopy invariance.** Spheres based at `x` that are homotopic relative to the boundary of
+/-- *Homotopy invariance.* Spheres based at {lean}`x` that are homotopic relative to the boundary of
 the square have the same clutching number. -/
 theorem clutchingNumber_eq_of_homotopic {p q : Ω^ (Fin 2) X x} (h : GenLoop.Homotopic p q) :
     clutchingNumber F E p = clutchingNumber F E q := by
   obtain ⟨H⟩ := h
   exact (clutchingNumber_eq_of_homotopyAlong (GenLoop.HomotopyAlong.ofHomotopyRel H)).symm
 
-/-- **Additivity.** The clutching number of the concatenation `GenLoop.transAt 0 q p` of two
+/-- *Additivity.* The clutching number of the concatenation {lean}`GenLoop.transAt 0 q p` of two
 spheres is the sum of their clutching numbers. -/
 theorem clutchingNumber_transAt (p q : Ω^ (Fin 2) X x) :
     clutchingNumber F E (GenLoop.transAt 0 q p) =
@@ -454,8 +470,9 @@ theorem clutchingNumber_transAt (p q : Ω^ (Fin 2) X x) :
   rfl
 
 variable (F E x) in
-/-- The **clutching number homomorphism** `π₂(X, x) → ℤ` of a finite-rank complex vector bundle
-`E` over `X`: the clutching number of any sphere representing the class. -/
+/-- The *clutching number homomorphism* $`\pi_2(X, x) \to \mathbb{Z}` of a finite-rank complex
+vector bundle {lean}`E` over {lean}`X`: the clutching number of any sphere representing the class.
+-/
 def clutchingNumberHom : Additive (π_ 2 X x) →+ ℤ :=
   AddMonoidHom.mk' (fun a ↦ Quotient.lift (fun p : Ω^ (Fin 2) X x ↦ clutchingNumber F E p)
     (fun _ _ ↦ clutchingNumber_eq_of_homotopic) a.toMul)
@@ -474,7 +491,7 @@ theorem clutchingNumberHom_apply_mk (p : Ω^ (Fin 2) X x) :
   (rfl)
 
 variable (F x) in
-/-- The clutching number homomorphism of the trivial bundle `X × F` is zero. -/
+/-- The clutching number homomorphism of the trivial bundle $`X \times F` is zero. -/
 @[simp]
 theorem clutchingNumberHom_trivial : clutchingNumberHom F (Bundle.Trivial X F) x = 0 :=
   AddMonoidHom.ext fun a ↦ by
@@ -484,16 +501,16 @@ theorem clutchingNumberHom_trivial : clutchingNumberHom F (Bundle.Trivial X F) x
 
 /-! ### Base-point change -/
 
-/-- **Base-point change.** Transporting a sphere along a path does not change its clutching
+/-- *Base-point change.* Transporting a sphere along a path does not change its clutching
 number. -/
 @[simp]
 theorem clutchingNumber_transport (γ : Path x y) (p : Ω^ (Fin 2) X x) :
     clutchingNumber F E (GenLoop.transport γ p) = clutchingNumber F E p :=
   clutchingNumber_eq_of_homotopyAlong (GenLoop.collarHomotopyAlong γ p)
 
-/-- **Base-point change.** The clutching number homomorphism at `y`, on the transport of a class of
-`π₂(X, x)` along a path from `x` to `y`, is the clutching number homomorphism at `x` on that
-class. -/
+/-- *Base-point change.* The clutching number homomorphism at {lean}`y`, on the transport of a class
+of $`\pi_2(X, x)` along a path from {lean}`x` to {lean}`y`, is the clutching number homomorphism at
+{lean}`x` on that class. -/
 @[simp]
 theorem clutchingNumberHom_homotopyGroupTransport (γ : Path x y) (a : π_ 2 X x) :
     clutchingNumberHom F E y (Additive.ofMul (homotopyGroupTransport γ a)) =
@@ -503,7 +520,7 @@ theorem clutchingNumberHom_homotopyGroupTransport (γ : Path x y) (a : π_ 2 X x
       clutchingNumberHom_apply_mk, clutchingNumber_transport]
 
 /-- The clutching number homomorphism is invariant under the action of the fundamental group on
-`π₂(X, x)`. -/
+$`\pi_2(X, x)`. -/
 theorem clutchingNumberHom_fundamentalGroup_smul (g : FundamentalGroup X x) (a : π_ 2 X x) :
     clutchingNumberHom F E x (Additive.ofMul (g • a)) =
       clutchingNumberHom F E x (Additive.ofMul a) := by
@@ -523,9 +540,9 @@ variable [VectorBundle ℂ F E] [∀ x, IsTopologicalAddGroup (E x)] [∀ x, Con
   [∀ y, TopologicalSpace (E' y)] [TopologicalSpace (TotalSpace F' E')] [FiberBundle F' E']
   [VectorBundle ℂ F' E'] [∀ y, IsTopologicalAddGroup (E' y)] [∀ y, ContinuousSMul ℂ (E' y)]
 
-/-- The clutching number of the image `f ∘ p` of a sphere `p` is the degree around the boundary of
-the clutching function of any continuous frame `ψ z : F' ≃ E' (f (p z))` along `p`, read in a
-trivialization containing the base point. -/
+/-- The clutching number of the image $`f \circ p` of a sphere {lean}`p` is the degree around the
+boundary of the clutching function of any continuous frame $`\psi(z) : F' \simeq E'(f(p(z)))` along
+{lean}`p`, read in a trivialization containing the base point. -/
 theorem clutchingNumber_map_eq_squareBoundaryDegree (f : C(X, Y)) (hfx : f x = y)
     (p : Ω^ (Fin 2) X x) (e' : Trivialization F' (π F' E')) [e'.IsLinear ℂ] (hy : y ∈ e'.baseSet)
     {ψ : ∀ z, F' ≃L[ℂ] E' (f (p z))}
@@ -538,10 +555,11 @@ theorem clutchingNumber_map_eq_squareBoundaryDegree (f : C(X, Y)) (hfx : f x = y
   rw [show GenLoop.map f rfl p = ⟨f.comp p, hk⟩ from Subtype.ext (GenLoop.coe_map f rfl p)]
   exact clutchingNumber_eq_squareBoundaryDegree _ e' hy hψ
 
-/-- **Naturality of clutching numbers.** Let `f : X → Y` be continuous and let
-`Φ x : E x ≃ E' (f x)` be a family of complex-linear isomorphisms, continuous as a map of total
-spaces covering `f`. Then the clutching number of `E'` on the image `f ∘ p` of a sphere `p` is the
-clutching number of `E` on `p`. The model fibres `F` and `F'` may differ. -/
+/-- *Naturality of clutching numbers.* Let $`f : X \to Y` be continuous and let
+{lean}`Φ x : E x ≃ E' (f x)` be a family of complex-linear isomorphisms, continuous as a map of
+total spaces covering {lean}`f`. Then the clutching number of {lean}`E'` on the image $`f \circ p`
+of a sphere {lean}`p` is the clutching number of {lean}`E` on {lean}`p`. The model fibres {lean}`F`
+and {lean}`F'` may differ. -/
 theorem clutchingNumber_map_of_continuousLinearEquiv (f : C(X, Y)) (Φ : ∀ x, E x ≃L[ℂ] E' (f x))
     (hΦ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' (f v.proj) (Φ v.proj v.snd))
     (hfx : f x = y) (p : Ω^ (Fin 2) X x) :
@@ -580,10 +598,10 @@ theorem clutchingNumber_map_of_continuousLinearEquiv (f : C(X, Y)) (Φ : ∀ x, 
   rw [clutchingFunction_of_mem (f := fun z ↦ f (p z)) h', clutchingFunction_of_mem h, hconj,
     ContinuousLinearEquiv.normalizedDet_trans_trans_symm]
 
-/-- **Naturality of clutching number homomorphisms.** For a family of complex-linear
-isomorphisms `Φ x : E x ≃ E' (f x)` continuous on total spaces and covering a continuous map
-`f : X → Y`, the clutching number of `E'` on the image `f_* a ∈ π₂(Y, f x)` of a class
-`a ∈ π₂(X, x)` is the clutching number of `E` on `a`. -/
+/-- *Naturality of clutching number homomorphisms.* For a family of complex-linear isomorphisms
+{lean}`Φ x : E x ≃ E' (f x)` continuous on total spaces and covering a continuous map
+$`f : X \to Y`, the clutching number of {lean}`E'` on the image $`f_* a \in \pi_2(Y, f(x))` of a
+class $`a \in \pi_2(X, x)` is the clutching number of {lean}`E` on {lean}`a`. -/
 theorem clutchingNumberHom_map_of_continuousLinearEquiv (f : C(X, Y))
     (Φ : ∀ x, E x ≃L[ℂ] E' (f x))
     (hΦ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' (f v.proj) (Φ v.proj v.snd))
@@ -595,9 +613,9 @@ theorem clutchingNumberHom_map_of_continuousLinearEquiv (f : C(X, Y))
     rw [HomotopyGroup.map_mk, clutchingNumberHom_apply_mk, clutchingNumberHom_apply_mk,
       clutchingNumber_map_of_continuousLinearEquiv f Φ hΦ hfx p]
 
-/-- **Isomorphic bundles have the same clutching numbers.** If `Φ x : E x ≃ E' x` is a family of
-complex-linear isomorphisms that is continuous on total spaces, then `E` and `E'` have the same
-clutching number on every sphere. The model fibres `F` and `F'` may differ. -/
+/-- *Isomorphic bundles have the same clutching numbers.* If {lean}`Φ x : E x ≃ E' x` is a family of
+complex-linear isomorphisms that is continuous on total spaces, then {lean}`E` and {lean}`E'` have
+the same clutching number on every sphere. The model fibres {lean}`F` and {lean}`F'` may differ. -/
 theorem clutchingNumber_eq_of_continuousLinearEquiv {E' : X → Type*} [∀ x, AddCommGroup (E' x)]
     [∀ x, Module ℂ (E' x)] [∀ x, TopologicalSpace (E' x)] [TopologicalSpace (TotalSpace F' E')]
     [FiberBundle F' E'] [VectorBundle ℂ F' E'] [∀ x, IsTopologicalAddGroup (E' x)]
@@ -607,9 +625,9 @@ theorem clutchingNumber_eq_of_continuousLinearEquiv {E' : X → Type*} [∀ x, A
   have h := clutchingNumber_map_of_continuousLinearEquiv (ContinuousMap.id X) Φ hΦ rfl p
   rwa [GenLoop.map_id] at h
 
-/-- **Isomorphic bundles have the same clutching number homomorphisms**: the clutching number
-homomorphisms of `E` and `E'` agree, for any family of complex-linear isomorphisms
-`Φ x : E x ≃ E' x` that is continuous on total spaces. -/
+/-- *Isomorphic bundles have the same clutching number homomorphisms*: the clutching number
+homomorphisms of {lean}`E` and {lean}`E'` agree, for any family of complex-linear isomorphisms
+{lean}`Φ x : E x ≃ E' x` that is continuous on total spaces. -/
 theorem clutchingNumberHom_eq_of_continuousLinearEquiv {E' : X → Type*}
     [∀ x, AddCommGroup (E' x)] [∀ x, Module ℂ (E' x)] [∀ x, TopologicalSpace (E' x)]
     [TopologicalSpace (TotalSpace F' E')] [FiberBundle F' E'] [VectorBundle ℂ F' E']
@@ -635,12 +653,12 @@ variable {F₀ : Type*} [NormedAddCommGroup F₀] [NormedSpace ℝ F₀] [Finite
   [FiniteDimensional ℂ F] [Fact (Module.finrank ℝ F₀ = 2 * Module.finrank ℂ F)]
 
 variable (F) in
-/-- **Nowhere opposite complex structures have the same clutching numbers.** If two continuous
-complex structures `J₀` and `J₁` on a real vector bundle `V` satisfy `J₁ b v ≠ -J₀ b v` for every
-nonzero `v`, the complex vector bundles they define have the same clutching number homomorphism,
-since `J₀ + J₁` is an isomorphism between them
-(`TauCeti.Bundle.ContinuousComplexStructure.fiberCongr`). This applies to any two almost complex
-structures tamed by a common symplectic form. -/
+/-- *Nowhere opposite complex structures have the same clutching numbers.* If two continuous complex
+structures {lean}`J₀` and {lean}`J₁` on a real vector bundle {lean}`V` satisfy
+$`J_1 b v \ne -J_0 b v` for every nonzero $`v`, the complex vector bundles they define have the same
+clutching number homomorphism, since $`J_0 + J_1` is an isomorphism between them
+({name}`TauCeti.Bundle.ContinuousComplexStructure.fiberCongr`). This applies to any two almost
+complex structures tamed by a common symplectic form. -/
 theorem Bundle.ContinuousComplexStructure.clutchingNumberHom_eq_of_injective_add
     (J₀ J₁ : Bundle.ContinuousComplexStructure F₀ V) (h : ∀ b, Function.Injective (J₀ b + J₁ b))
     (x : X) :

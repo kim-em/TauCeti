@@ -51,8 +51,8 @@ path space, an identity for constant paths ({forward}`Path.collaredTransHom_refl
 * {forward}`Path.collaredTransReparam`: the reparametrization of the unit interval.
 * {forward}`Path.collaredTrans` of $`\gamma_1` and $`\gamma_2`: the collared concatenation of two
   paths.
-* {forward}`Path.collaredTransHom` of $`\gamma_1` and $`\gamma_2`: the class joining the concatenation to the collared
-  concatenation in the fundamental groupoid of the path space.
+* {forward}`Path.collaredTransHom` of $`\gamma_1` and $`\gamma_2`: the class joining the
+  concatenation to the collared concatenation in the fundamental groupoid of the path space.
 -/
 
 public section
@@ -72,8 +72,9 @@ $`[0, 1/2]` and $`t \mapsto (1 + \beta (g (3 t - 2))) / 2` on $`(1/2, 1]`, where
 {forward}`Path.coe_transReparam_of_lt`): the curve concatenation {name}`TauCeti.curveConcat` of
 {lean}`fun r ↦ Real.smoothTransition (f r) / 2` and
 {lean}`fun r ↦ (1 + Real.smoothTransition (g r)) / 2`. Under it the concatenation
-{name}`Path.trans` of two paths $`\gamma_1` and $`\gamma_2` runs through $`\gamma_1` along $`\beta \circ f` and then through $`\gamma_2` along $`\beta \circ g`,
-each at triple speed. It is continuous and fixes $`0` and $`1` when $`\beta \circ f` rests at $`1`
+{name}`Path.trans` of two paths $`\gamma_1` and $`\gamma_2` runs through $`\gamma_1` along
+$`\beta \circ f` and then through $`\gamma_2` along $`\beta \circ g`, each at triple speed. It
+is continuous and fixes $`0` and $`1` when $`\beta \circ f` rests at $`1`
 from time $`1` on, $`\beta \circ g` rests at $`0` up to time $`0`, $`\beta (f 0) = 0` and
 $`\beta (g 1) = 1` ({forward}`Path.continuous_transReparam`, {forward}`Path.transReparam_zero`,
 {forward}`Path.transReparam_one`). -/
@@ -337,7 +338,8 @@ theorem collaredTrans_refl (a : X) : (refl a).collaredTrans (refl a) = refl a :=
 /-- The class of the straight-line path, in the space of paths from {lean}`a` to {lean}`c`, from the
 concatenation of two paths to their collared concatenation, through the paths
 $`t \mapsto \gamma((1 - r) t + r f(t))`, where $`\gamma` is the concatenation {lean}`γ₁.trans γ₂`
-and $`f` is the reparametrization of {name}`Path.collaredTrans`. It is an isomorphism in the fundamental groupoid of the path space. -/
+and $`f` is the reparametrization of {name}`Path.collaredTrans`. It is an isomorphism in the
+fundamental groupoid of the path space. -/
 def collaredTransHom (γ₁ : Path a b) (γ₂ : Path b c) :
     (⟨γ₁.trans γ₂⟩ : FundamentalGroupoid (Path a c)) ⟶ ⟨γ₁.collaredTrans γ₂⟩ :=
   Homotopic.Quotient.mk <| (reparamHomotopy collaredTransReparam continuous_collaredTransReparam

@@ -15,63 +15,70 @@ import TauCeti.CategoryTheory.Thin
 import TauCeti.Topology.Sheaves.Exact
 import TauCeti.Topology.Sheaves.Flasque.Basic
 import TauCeti.Topology.Sheaves.Presheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Soft sheaves are acyclic
 
-A sheaf of abelian groups `F` on a topological space `X` is *soft* (`TopCat.Sheaf.IsSoft`) if every
-section of `F` over an open neighbourhood of a closed set `S` agrees, on some smaller open
-neighbourhood of `S`, with a global section. On a paracompact space this is Demailly's condition
-that global sections map onto the sections over `S` (Demailly, Chapter IV, Definition (4.9)).
-Softness passes to retracts and to isomorphic sheaves (`TopCat.Sheaf.IsSoft.of_retract`,
-`TopCat.Sheaf.IsSoft.of_iso`).
+A sheaf of abelian groups $`F` on a topological space $`X` is _soft_
+({forward}`TopCat.Sheaf.IsSoft`) if every section of $`F` over an open neighbourhood of a closed set
+$`S` agrees, on some smaller open neighbourhood of $`S`, with a global section. On a paracompact
+space this is Demailly's condition that global sections map onto the sections over $`S` (Demailly,
+Chapter IV, Definition (4.9)). Softness passes to retracts and to isomorphic sheaves
+({forward}`TopCat.Sheaf.IsSoft.of_retract`, {forward}`TopCat.Sheaf.IsSoft.of_iso`).
 
-Flasque sheaves are soft (`TopCat.Sheaf.isSoft_of_isFlasque`; Demailly, Chapter IV,
-Example (4.10)), and so are fine sheaves (`TopCat.Sheaf.isSoft_of_isFine`): the member of a
-partition of unity subordinate to the cover of `X` by the domain of a section and the complement
-of `S` extends the section by zero, and acts as the identity near `S`. Hence the sheaf of smooth
+Flasque sheaves are soft ({forward}`TopCat.Sheaf.isSoft_of_isFlasque`; Demailly, Chapter IV,
+Example (4.10)), and so are fine sheaves ({forward}`TopCat.Sheaf.isSoft_of_isFine`): the member of a
+partition of unity subordinate to the cover of $`X` by the domain of a section and the complement
+of $`S` extends the section by zero, and acts as the identity near $`S`. Hence the sheaf of smooth
 functions on a manifold and every sheaf of modules over it, which are fine
-(`TauCeti/Geometry/Manifold/Sheaf/Smooth/Cohomology.lean`), are soft by instance search
+({module -checked}`TauCeti.Geometry.Manifold.Sheaf.Smooth.Cohomology`), are soft by instance search
 (Demailly, Chapter IV, Example (4.12) and Lemma (4.18)).
 
 On a paracompact normal space (for instance a paracompact Hausdorff space):
 
-* in a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` with `F₁` soft, a section of `F₃` over an open
-  neighbourhood of a closed set `T` lifts to `F₂` over a smaller open neighbourhood of `T`
-  (`TopCat.Sheaf.IsSoft.exists_lift_of_shortExact`), and global sections of `F₃` lift to global
-  sections of `F₂` (`TopCat.Sheaf.IsSoft.g_hom_app_top_surjective`);
-* if moreover `F₂` is soft, then so is `F₃` (`TopCat.Sheaf.IsSoft.of_shortExact_of_isSoft₁₂`;
-  Demailly, Chapter IV, Proposition (4.14));
-* a soft sheaf has vanishing cohomology `CategoryTheory.Sheaf.H` in every positive degree
-  (`TopCat.Sheaf.subsingleton_H_succ_of_isSoft`, `TopCat.Sheaf.IsSoft.subsingleton_H_of_pos`;
-  Demailly, Chapter IV, Theorem (4.15)).
+* in a short exact sequence
+  $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` with $`F_1`
+  soft, a section of $`F_3` over an open neighbourhood of a closed set $`T` lifts to $`F_2` over a
+  smaller open neighbourhood of $`T` ({forward}`TopCat.Sheaf.IsSoft.exists_lift_of_shortExact`), and
+  global sections of $`F_3` lift to global sections of $`F_2`
+  ({forward}`TopCat.Sheaf.IsSoft.g_hom_app_top_surjective`);
+* if moreover $`F_2` is soft, then so is $`F_3`
+  ({forward}`TopCat.Sheaf.IsSoft.of_shortExact_of_isSoft₁₂`; Demailly, Chapter IV, Proposition
+  (4.14));
+* a soft sheaf has vanishing cohomology {name}`CategoryTheory.Sheaf.H` in every positive degree
+  ({forward}`TopCat.Sheaf.subsingleton_H_succ_of_isSoft`,
+  {forward}`TopCat.Sheaf.IsSoft.subsingleton_H_of_pos`; Demailly, Chapter IV, Theorem (4.15)).
 
 ## Proof of the lifting property
 
-Lift the section `h` of `F₃` near every point of `T`, and refine these local lifts to a locally
-finite family of opens `Q i` with smaller opens `P i` (`closure (P i) ⊆ Q i`) and closed sets
-`K i ⊆ P i` that still cover `T`. A *partial lift* is a lift of `h` over an open neighbourhood of
-the union of the `K j` for `j` in a set of indices `J`. Partial lifts are preordered by requiring
-a larger one to agree with a smaller one away from the closures of the `P j` that it adds. By
-local finiteness, every chain of partial lifts has an upper bound, glued from the members of the
-chain away from the closures of the `P j` they do not cover. A partial lift extends to every
-further index `k`: over its overlap with `Q k` it differs from the local lift over `Q k` by a
-section of `F₁`, which softness extends to a global section near the intersection of the closed
-sets; a separation of closed sets in the normal space then glues the corrected local lift to the
-partial lift. A maximal partial lift, which exists by Zorn's lemma, therefore covers `T`. This
-is Godement's argument for soft sheaves, carried out with sections over open neighbourhoods
-instead of sections over closed sets; its Zorn step has the shape of Mathlib's proof of
-`TopCat.Sheaf.IsFlasque.epi_of_shortExact` for flasque sheaves.
+Lift the section $`h` of $`F_3` near every point of $`T`, and refine these local lifts to a locally
+finite family of opens $`Q(i)` with smaller opens $`P(i)`
+($`\operatorname{closure}(P(i)) \subseteq Q(i)`) and closed sets $`K i \subseteq P i` that still
+cover $`T`. A _partial lift_ is a lift of $`h` over an open neighbourhood of the union of the
+$`K(j)` for $`j` in a set of indices $`J`. Partial lifts are preordered by requiring a larger one to
+agree with a smaller one away from the closures of the $`P(j)` that it adds. By local finiteness,
+every chain of partial lifts has an upper bound, glued from the members of the chain away from the
+closures of the $`P(j)` they do not cover. A partial lift extends to every further index $`k`: over
+its overlap with $`Q(k)` it differs from the local lift over $`Q(k)` by a section of $`F_1`, which
+softness extends to a global section near the intersection of the closed sets; a separation of
+closed sets in the normal space then glues the corrected local lift to the partial lift. A maximal
+partial lift, which exists by Zorn's lemma, therefore covers $`T`. This is Godement's argument for
+soft sheaves, carried out with sections over open neighbourhoods instead of sections over closed
+sets; its Zorn step has the shape of Mathlib's proof of
+{name}`TopCat.Sheaf.IsFlasque.epi_of_shortExact` for flasque sheaves.
 
-The acyclicity follows by dimension shifting along the embedding of `F` into an injective sheaf
-`I`, as for flasque sheaves (`TauCeti.Topology.subsingleton_H_succ_of_isFlasque`): `I` is flasque
-(`TauCeti.Topology.isFlasque_of_injective`), hence soft, so the global sections of `I` map onto
-those of the quotient `I/F`, which is again soft.
+The acyclicity follows by dimension shifting along the embedding of $`F` into an injective sheaf
+$`I`, as for flasque sheaves ({name}`TauCeti.Topology.subsingleton_H_succ_of_isFlasque`): $`I` is
+flasque ({name}`TauCeti.Topology.isFlasque_of_injective`), hence soft, so the global sections of
+$`I` map onto those of the quotient $`I/F`, which is again soft.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter IV, §4, pp. 204–205.
-* R. Godement, *Topologie algébrique et théorie des faisceaux*, Hermann, 1958, Chapitre II, §3.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter IV, §4, pp. 204–205.
+* R. Godement, _Topologie algébrique et théorie des faisceaux_, Hermann, 1958, Chapitre II, §3.
 -/
 public section
 
@@ -85,16 +92,16 @@ section Definition
 
 variable {X : TopCat.{w}}
 
-/-- A sheaf of abelian groups `F` on `X` is *soft* if every section of `F` over an open
-neighbourhood `V` of a closed set `S` agrees, on some smaller open neighbourhood `W` of `S`, with a
-global section. -/
+/-- A sheaf of abelian groups {lean}`F` on {lean}`X` is _soft_ if every section of {lean}`F` over an
+open neighbourhood $`V` of a closed set $`S` agrees, on some smaller open neighbourhood $`W` of
+$`S`, with a global section. -/
 class IsSoft (F : X.Sheaf AddCommGrpCat.{v}) : Prop where
   exists_map_eq : ∀ ⦃S : Set X⦄, IsClosed S → ∀ ⦃V : Opens X⦄, S ⊆ V →
     ∀ s : ToType (F.obj.obj (op V)), ∃ (W : Opens X) (hWV : W ≤ V), S ⊆ W ∧
       ∃ t : ToType (F.obj.obj (op ⊤)),
         F.obj.map (homOfLE le_top).op t = F.obj.map (homOfLE hWV).op s
 
-/-- Unfolding `TopCat.Sheaf.IsSoft`. -/
+/-- Unfolding {name}`TopCat.Sheaf.IsSoft`. -/
 theorem isSoft_iff (F : X.Sheaf AddCommGrpCat.{v}) :
     F.IsSoft ↔ ∀ ⦃S : Set X⦄, IsClosed S → ∀ ⦃V : Opens X⦄, S ⊆ V →
       ∀ s : ToType (F.obj.obj (op V)), ∃ (W : Opens X) (hWV : W ≤ V), S ⊆ W ∧
@@ -186,8 +193,9 @@ section Lift
 
 variable {X : TopCat.{u}} {S : ShortComplex (X.Sheaf AddCommGrpCat.{u})}
 
-/-- If `S.g` sends a section `s` of `S.X₂` over `N ≤ V` to the restriction of a section `h` of
-`S.X₃` over `V`, then it sends every restriction of `s` to the corresponding restriction of `h`. -/
+/-- If {lean}`S.g` sends a section {lean}`s` of {lean}`S.X₂` over $`N \le V` to the restriction of a
+section {lean}`h` of {lean}`S.X₃` over {lean}`V`, then it sends every restriction of {lean}`s` to
+the corresponding restriction of {lean}`h`. -/
 theorem g_hom_app_map_eq {V N W : Opens X} {h : ToType (S.X₃.obj.obj (op V))} {hNV : N ≤ V}
     {s : ToType (S.X₂.obj.obj (op N))}
     (hs : S.g.hom.app (op N) s = S.X₃.obj.map (homOfLE hNV).op h) (i : op N ⟶ op W) :
@@ -195,16 +203,16 @@ theorem g_hom_app_map_eq {V N W : Opens X} {h : ToType (S.X₃.obj.obj (op V))} 
       S.X₃.obj.map (homOfLE (i.unop.le.trans hNV)).op h := by
   rw [NatTrans.naturality_apply S.g.hom, hs, Functor.map_map_apply]
 
-/-- The data of the lifting argument for a section `h` of `S.X₃` over `V`: a locally finite family
-of opens `closure (P i) ⊆ Q i ≤ V` with closed sets `K i ⊆ P i`, and lifts `ℓ i` of `h` over the
-`Q i`. -/
+/-- The data of the lifting argument for a section {lean}`h` of {lean}`S.X₃` over {lean}`V`: a
+locally finite family of opens $`\operatorname{closure}(P(i)) \subseteq Q(i) \le V` with closed sets
+$`K i \subseteq P i`, and lifts $`\mathcal{l} i` of {lean}`h` over the $`Q(i)`. -/
 structure LiftCover (S : ShortComplex (X.Sheaf AddCommGrpCat.{u})) {V : Opens X}
     (h : ToType (S.X₃.obj.obj (op V))) where
   /-- The index type of the cover. -/
   ι : Type u
   /-- The closed sets to be covered by a partial lift. -/
   K : ι → Set X
-  /-- The open neighbourhoods of the `K i` outside of which a lift is not modified. -/
+  /-- The open neighbourhoods of the $`K(i)` outside of which a lift is not modified. -/
   P : ι → Opens X
   /-- The domains of the local lifts. -/
   Q : ι → Opens X
@@ -232,14 +240,14 @@ theorem isClosed_biUnion_K (T : Set c.ι) : IsClosed (⋃ i ∈ T, c.K i) := by
   exact ((c.locallyFinite.subset fun i ↦ (c.K_subset i).trans subset_closure).comp_injective
     Subtype.val_injective).isClosed_iUnion fun i ↦ c.isClosed_K i
 
-/-- The open complement of the closures of the `P i` with `i ∈ T`. -/
+/-- The open complement of the closures of the $`P(i)` with $`i \in T`. -/
 def away (T : Set c.ι) : Opens X :=
   ⟨(⋃ i ∈ T, closure (c.P i : Set X))ᶜ, (c.isClosed_biUnion_closure T).isOpen_compl⟩
 
 theorem away_anti {T T' : Set c.ι} (hT : T ⊆ T') : c.away T' ≤ c.away T :=
   fun _ hx hxT ↦ hx (biUnion_subset_biUnion_left hT hxT)
 
-/-- A lift of `h` over an open neighbourhood `N` of the `K j` with `j ∈ J`. -/
+/-- A lift of {lean}`h` over an open neighbourhood $`N` of the $`K(j)` with $`j \in J`. -/
 structure PartialLift where
   /-- The indices whose closed sets are covered. -/
   J : Set c.ι
@@ -251,8 +259,8 @@ structure PartialLift where
   s : ToType (S.X₂.obj.obj (op N))
   g_s : S.g.hom.app (op N) s = S.X₃.obj.map (homOfLE le).op h
 
-/-- `c.Rel a b` when `b` covers the indices of `a` and agrees with `a` away from the closures of
-the `P j` for the indices `j` that `b` adds. -/
+/-- {lean}`c.Rel a b` when {lean}`b` covers the indices of {lean}`a` and agrees with {lean}`a` away
+from the closures of the $`P(j)` for the indices $`j` that {lean}`b` adds. -/
 def Rel (a b : c.PartialLift) : Prop :=
   a.J ⊆ b.J ∧ ∀ (W : Opens X) (hWa : W ≤ a.N), W ≤ c.away (b.J \ a.J) →
     ∃ hWb : W ≤ b.N, S.X₂.obj.map (homOfLE hWb).op b.s = S.X₂.obj.map (homOfLE hWa).op a.s
@@ -286,7 +294,7 @@ theorem exists_rel_of_finset {ch : Set c.PartialLift} (hch : IsChain c.Rel ch)
         simpa [hib'] using fun j hj ↦ hbb'.1 (hFb j hj)⟩
     · exact ⟨b, hb, hab, by simpa [hb'b.1 hib'] using hFb⟩
 
-/-- A point of a closed set `K j` covered by a member of a chain lies in the domain of the glued
+/-- A point of a closed set $`K(j)` covered by a member of a chain lies in the domain of the glued
 upper bound of the chain. -/
 theorem mem_iSup_of_mem_K {ch : Set c.PartialLift} (hch : IsChain c.Rel ch) {j : c.ι}
     (hj : j ∈ ⋃ a ∈ ch, a.J) {x : X} (hx : x ∈ c.K j) :
@@ -301,8 +309,8 @@ theorem mem_iSup_of_mem_K {ch : Set c.PartialLift} (hch : IsChain c.Rel ch) {j :
   obtain ⟨i, ⟨hiJ, hib⟩, hxi⟩ := mem_iUnion₂.1 hx'
   exact hib (hFb i (hfin'.mem_toFinset.2 ⟨⟨x, hxi, mem_of_mem_nhds ht⟩, hiJ⟩))
 
-/-- Every chain of partial lifts has an upper bound, glued from the members `a` of the chain away
-from the closures of the `P j` for the indices `j` that `a` does not cover. -/
+/-- Every chain of partial lifts has an upper bound, glued from the members $`a` of the chain away
+from the closures of the $`P(j)` for the indices $`j` that $`a` does not cover. -/
 theorem exists_upperBound (ch : Set c.PartialLift) (hch : IsChain c.Rel ch) :
     ∃ ub : c.PartialLift, ∀ a ∈ ch, c.Rel a ub := by
   let J : Set c.ι := ⋃ a ∈ ch, a.J
@@ -337,10 +345,11 @@ theorem exists_upperBound (ch : Set c.PartialLift) (hch : IsChain c.Rel ch) :
     rw [← Functor.map_map_apply S.X₂.obj (Opens.leISup O ⟨a, ha⟩).op (homOfLE hWO).op, hs,
       Functor.map_map_apply _ _ _ (homOfLE hWa).op]
 
-/-- Over the overlap of a partial lift `a` with `Q k`, the difference with the local lift `ℓ k`
-is a section of `S.X₁`, which softness extends to a global section near the closed set where
-`K k` meets the `K j` for `j ∈ a.J`. Correcting `ℓ k` by it gives a lift `φ` over `Q k` that
-agrees with `a` near that closed set. -/
+/-- Over the overlap of a partial lift {lean}`a` with $`Q(k)`, the difference with the local lift
+$`\mathcal{l} k` is a section of {lean}`S.X₁`, which softness extends to a global section near the
+closed set where $`K(k)` meets the $`K(j)` for $`j` in the index set of {lean}`a`. Correcting
+$`\mathcal{l} k` by it gives a lift $`\varphi` over $`Q(k)` that agrees with {lean}`a` near that
+closed set. -/
 theorem exists_correction [S.X₁.IsSoft] (hS : S.ShortExact) (a : c.PartialLift) (k : c.ι) :
     ∃ (M : Opens X) (hMN : M ≤ a.N) (hMQ : M ≤ c.Q k), (⋃ j ∈ a.J, c.K j) ∩ c.K k ⊆ M ∧
       ∃ φ : ToType (S.X₂.obj.obj (op (c.Q k))),
@@ -367,8 +376,9 @@ theorem exists_correction [S.X₁.IsSoft] (hS : S.ShortExact) (a : c.PartialLift
       ← NatTrans.naturality_apply S.f.hom, ← he', NatTrans.naturality_apply S.f.hom] at hO
     rw [hO, map_add, Functor.map_map_apply _ _ _ (homOfLE le_top).op, add_comm]
 
-/-- A partial lift extends to every further index `k`: glue it, away from a closed neighbourhood
-of `K k` inside `P k`, to the corrected local lift of `exists_correction`. -/
+/-- A partial lift extends to every further index {lean}`k`: glue it, away from a closed
+neighbourhood of $`K(k)` inside $`P(k)`, to the corrected local lift of {name}`exists_correction`.
+-/
 theorem exists_rel_mem [S.X₁.IsSoft] [NormalSpace X] (hS : S.ShortExact) (a : c.PartialLift)
     (k : c.ι) : ∃ b : c.PartialLift, c.Rel a b ∧ k ∈ b.J := by
   by_cases hk : k ∈ a.J
@@ -426,9 +436,11 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Set
 
 variable {X : TopCat.{u}} [ParacompactSpace X] [NormalSpace X]
 
-/-- In a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of sheaves of abelian groups on a
-paracompact normal space with `F₁` soft, a section of `F₃` over an open neighbourhood `V` of a
-closed set `T` lifts to `F₂` over a smaller open neighbourhood of `T`. -/
+/-- In a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of sheaves of
+abelian groups on a paracompact normal space with $`F_1` soft, a section of $`F_3` over an open
+neighbourhood {lean}`V` of a closed set {lean}`T` lifts to $`F_2` over a smaller open neighbourhood
+of {lean}`T`. -/
 theorem exists_lift_of_shortExact {S : ShortComplex (X.Sheaf AddCommGrpCat.{u})}
     (hS : S.ShortExact) [S.X₁.IsSoft] {T : Set X} (hT : IsClosed T) {V : Opens X} (hTV : T ⊆ V)
     (h : ToType (S.X₃.obj.obj (op V))) :
@@ -468,9 +480,10 @@ theorem exists_lift_of_shortExact {S : ShortComplex (X.Sheaf AddCommGrpCat.{u})}
   obtain ⟨i, hi⟩ := mem_iUnion.1 (hTw' hx)
   exact m.subset i (hJ i) (subset_closure hi)
 
-/-- In a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of sheaves of abelian groups on a
-paracompact normal space with `F₁` soft, every global section of `F₃` lifts to a global section
-of `F₂`. -/
+/-- In a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of sheaves of
+abelian groups on a paracompact normal space with $`F_1` soft, every global section of $`F_3` lifts
+to a global section of $`F_2`. -/
 theorem g_hom_app_top_surjective {S : ShortComplex (X.Sheaf AddCommGrpCat.{u})}
     (hS : S.ShortExact) [S.X₁.IsSoft] :
     Function.Surjective (S.g.hom.app (op (⊤ : Opens X))) := fun h ↦ by
@@ -478,8 +491,10 @@ theorem g_hom_app_top_surjective {S : ShortComplex (X.Sheaf AddCommGrpCat.{u})}
   refine ⟨S.X₂.obj.map (homOfLE fun x _ ↦ hW (mem_univ x)).op s, ?_⟩
   rw [g_hom_app_map_eq hs, Functor.map_apply_eq_self]
 
-/-- In a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of sheaves of abelian groups on a
-paracompact normal space with `F₁` and `F₂` soft, the quotient `F₃` is soft. -/
+/-- In a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of sheaves of
+abelian groups on a paracompact normal space with $`F_1` and $`F_2` soft, the quotient $`F_3` is
+soft. -/
 theorem of_shortExact_of_isSoft₁₂ {S : ShortComplex (X.Sheaf AddCommGrpCat.{u})} (hS : S.ShortExact)
     [S.X₁.IsSoft] [S.X₂.IsSoft] : S.X₃.IsSoft where
   exists_map_eq T hT V hTV h := by
@@ -494,9 +509,10 @@ namespace TopCat.Sheaf
 
 variable {X : TopCat.{u}} [ParacompactSpace X] [NormalSpace X]
 
-/-- Dimension-shifting induction along the embedding `0 ⟶ F ⟶ I ⟶ I/F ⟶ 0` of a soft sheaf into
-an injective sheaf: `I` is flasque, hence soft, so the global sections of `I` map onto those of
-`I/F`, which is again soft. -/
+/-- Dimension-shifting induction along the embedding
+$`0 \longrightarrow F \longrightarrow I \longrightarrow I/F \longrightarrow 0` of a soft sheaf into
+an injective sheaf: $`I` is flasque, hence soft, so the global sections of $`I` map onto those of
+$`I/F`, which is again soft. -/
 private theorem subsingleton_H_succ_of_isSoft_aux (n : ℕ) :
     ∀ F : X.Sheaf AddCommGrpCat.{u}, F.IsSoft →
       Subsingleton (_root_.CategoryTheory.Sheaf.H.{u} F (n + 1)) := by
@@ -516,13 +532,13 @@ private theorem subsingleton_H_succ_of_isSoft_aux (n : ℕ) :
       (ih _ (IsSoft.of_shortExact_of_isSoft₁₂ hS)) inferInstance
 
 /-- A soft sheaf of abelian groups on a paracompact normal space has vanishing cohomology
-`Sheaf.H` in every positive degree `n + 1`. -/
+{name (full := CategoryTheory.Sheaf.H)}`Sheaf.H` in every positive degree $`n + 1`. -/
 instance subsingleton_H_succ_of_isSoft (F : X.Sheaf AddCommGrpCat.{u}) [F.IsSoft] (n : ℕ) :
     Subsingleton (_root_.CategoryTheory.Sheaf.H.{u} F (n + 1)) :=
   subsingleton_H_succ_of_isSoft_aux n F inferInstance
 
 /-- A soft sheaf of abelian groups on a paracompact normal space has vanishing cohomology
-`Sheaf.H` in every positive degree `0 < n`. -/
+{name (full := CategoryTheory.Sheaf.H)}`Sheaf.H` in every positive degree $`0 < n`. -/
 theorem IsSoft.subsingleton_H_of_pos {F : X.Sheaf AddCommGrpCat.{u}} [F.IsSoft] (n : ℕ)
     (hn : 0 < n) : Subsingleton (_root_.CategoryTheory.Sheaf.H.{u} F n) := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'

@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import TauCeti.Topology.Sheaves.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for the locally constant module equivalence
 
-A ring homomorphism `φ : R →+* S` induces a morphism `R_X ⟶ S_X` of the sheaves of locally
-constant functions. The equivalence between sheaves of modules over a ring and modules over its
-locally constant ring sheaf commutes with these two restrictions of scalars. The comparison is
-the identity on sections, hence also on the underlying additive sheaves and on sections over
-the whole space. No flatness assumption is needed for restriction of scalars.
+A ring homomorphism $`\varphi` from $`R` to $`S` induces a morphism $`R_X \longrightarrow S_X` of
+the sheaves of locally constant functions. The equivalence between sheaves of modules over a ring
+and modules over its locally constant ring sheaf commutes with these two restrictions of scalars.
+The comparison is the identity on sections, hence also on the underlying additive sheaves and on
+sections over the whole space. No flatness assumption is needed for restriction of scalars.
 
-The substantive compatibility is `TopCat.Sheaf.restrictScalars_locallyConstant_smul`: gluing the
-actions of the values of an `R`-valued locally constant function after restricting scalars is
-the same as acting by the corresponding `S`-valued function. The natural isomorphism
-`TopCat.Sheaf.toLocallyConstantModuleRestrictScalarsIso` packages this compatibility for the
-native restriction-of-scalars functors.
+The substantive compatibility is {forward}`TopCat.Sheaf.restrictScalars_locallyConstant_smul`:
+gluing the actions of the values of an $`R`-valued locally constant function after restricting
+scalars is the same as acting by the corresponding $`S`-valued function. The natural isomorphism
+{forward}`TopCat.Sheaf.toLocallyConstantModuleRestrictScalarsIso` packages this compatibility for
+the native restriction-of-scalars functors.
 -/
 
 public section
@@ -40,8 +43,8 @@ namespace Sheaf
 
 variable {X} (F : X.Sheaf (ModuleCat.{u} S)) (φ : R →+* S)
 
-/-- After restriction of scalars, the action of a locally constant `R`-valued function is the
-action of its image under `φ`. -/
+/-- After restriction of scalars, the action of a locally constant {lean}`R`-valued function is the
+action of its image under {lean}`φ`. -/
 @[simp]
 lemma restrictScalars_locallyConstant_smul {U : Opens X} (f : LocallyConstant U R)
     (s : F.presheaf.obj (op U)) :
@@ -64,8 +67,9 @@ lemma restrictScalars_locallyConstant_smul {U : Opens X} (f : LocallyConstant U 
     ((congrArg (fun g : LocallyConstant V S ↦ g • F.presheaf.map i.op s) h).trans
       (const_smul F (φ r) _))
 
-/-- Restricting scalars on an `S`-module sheaf and then letting locally constant functions act
-agrees with restricting scalars along `R_X ⟶ S_X`. The comparison fixes every section. -/
+/-- Restricting scalars on an {lean}`S`-module sheaf and then letting locally constant functions act
+agrees with restricting scalars along $`R_X \longrightarrow S_X`. The comparison fixes every
+section. -/
 def toLocallyConstantModuleRestrictScalarsObjIso :
     toLocallyConstantModule
       ((sheafCompose (Opens.grothendieckTopology X) (ModuleCat.restrictScalars φ)).obj F) ≅
@@ -130,9 +134,9 @@ open TopCat
 
 variable (X : TopCat.{u}) {R S : Type u} [Ring R] [Ring S] (φ : R →+* S)
 
-/-- Restricting a module over `S_X` first to `R_X` and then to constant scalars agrees with
-restricting first to `S` and then along `φ : R →+* S`. This is the scalar-change comparison for
-the inverse of the constant-ring module equivalence. -/
+/-- Restricting a module over $`S_X` first to $`R_X` and then to constant scalars agrees with
+restricting first to {lean}`S` and then along {lean}`φ : R →+* S`. This is the scalar-change
+comparison for the inverse of the constant-ring module equivalence. -/
 def restrictToConstantsRestrictScalarsIso :
     restrictScalars (locallyConstantRingCatSheafMap X φ) ⋙ restrictToConstantsFunctor X R ≅
       restrictToConstantsFunctor X S ⋙

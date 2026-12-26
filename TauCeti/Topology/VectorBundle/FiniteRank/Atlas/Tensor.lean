@@ -9,44 +9,66 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Chart
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Combine
 public import TauCeti.Topology.VectorBundle.FiniteRank.Tensor
 public import TauCeti.Analysis.Normed.Operator.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of variable-rank bundle atlases
 
-The tensor product `FiniteRankAtlas.tensor A D` of two variable-rank bundle atlases has the
-locally constant rank `A.rank * D.rank` and the fibre `Fin (A.rank x * D.rank x) → 𝕜` over `x`,
-the coordinate pair `(i, j)` sitting at index `finProdFinEquiv (i, j)`. On a rank stratum of the
-product the ranks of the two factors may still vary between clopen pieces. On each piece it is the
-constant-rank tensor product `TauCeti.FiniteRankBundleCore.tensor` of the pulled-back stratum
-cores, and `FiniteRankAtlas.combineStratumCore` glues the pieces, as for the Whitney sum.
+The tensor product
+{name (full := TauCeti.FiniteRankAtlas.tensor)}`FiniteRankAtlas.tensor` of two variable-rank bundle
+atlases $`A` and $`D` has the locally constant rank
+$`\operatorname{rank}_A \cdot \operatorname{rank}_D` and the fibre
+$`\operatorname{Fin}(\operatorname{rank}_A(x) \cdot \operatorname{rank}_D(x)) \to \Bbbk` over $`x`,
+the coordinate pair $`(i, j)` sitting at index {forward_lean}`finProdFinEquiv (i, j)`. On a rank
+stratum of the product the ranks of the two factors may still vary between clopen pieces. On each
+piece it is the constant-rank tensor product {name}`TauCeti.FiniteRankBundleCore.tensor` of the
+pulled-back stratum cores, and
+{name (full := TauCeti.FiniteRankAtlas.combineStratumCore)}`FiniteRankAtlas.combineStratumCore`
+glues the pieces, as for the Whitney sum.
 
-Near every point the chart coordinates of the tensor product are the Kronecker products of those
-of the factors (`FiniteRankAtlas.chartCLM_tensor`). By the local matrix criterion for bundle maps,
-the Kronecker products of the fibre maps of two bundle maps therefore form a bundle map
-`FiniteRankAtlas.tensorHom`, which is functorial and additive in each variable, and the pullback of
-a tensor product is the tensor product of the pullbacks (`FiniteRankAtlas.pullbackTensorIso`), and
-trivial bundles multiply their ranks (`FiniteRankAtlas.tensorTrivialIso`).
-Ranks need not be bounded, the base is an arbitrary topological space, and the scalar field need
-not be complete.
+Near every point the chart coordinates of the tensor product are the Kronecker products of those of
+the factors
+({forward (full := TauCeti.FiniteRankAtlas.chartCLM_tensor)}`FiniteRankAtlas.chartCLM_tensor`). By
+the local matrix criterion for bundle maps, the Kronecker products of the fibre maps of two bundle
+maps therefore form a bundle map
+{forward (full := TauCeti.FiniteRankAtlas.tensorHom)}`FiniteRankAtlas.tensorHom`, which is
+functorial and additive in each variable, and the pullback of a tensor product is the tensor product
+of the pullbacks
+({forward (full := TauCeti.FiniteRankAtlas.pullbackTensorIso)}`FiniteRankAtlas.pullbackTensorIso`),
+and trivial bundles multiply their ranks
+({forward (full := TauCeti.FiniteRankAtlas.tensorTrivialIso)}`FiniteRankAtlas.tensorTrivialIso`).
+Ranks need not be bounded, the base is an arbitrary topological space, and the scalar field need not
+be complete.
 
 ## Main definitions
 
-* `FiniteRankAtlas.tensor`: the tensor product of two atlases.
-* `FiniteRankAtlas.tensorHom`: the tensor product of two bundle maps.
-* `FiniteRankAtlas.pullbackTensorIso`: pullback commutes with tensor products.
-* `FiniteRankAtlas.tensorTrivialIso`: the tensor product of the trivial atlases of ranks `r` and
-  `s` is the trivial atlas of rank `r * s`.
+* {forward (full := TauCeti.FiniteRankAtlas.tensor)}`FiniteRankAtlas.tensor`: the tensor product of
+  two atlases.
+* {forward (full := TauCeti.FiniteRankAtlas.tensorHom)}`FiniteRankAtlas.tensorHom`: the tensor
+  product of two bundle maps.
+* {forward (full := TauCeti.FiniteRankAtlas.pullbackTensorIso)}`FiniteRankAtlas.pullbackTensorIso`:
+  pullback commutes with tensor products.
+* {forward (full := TauCeti.FiniteRankAtlas.tensorTrivialIso)}`FiniteRankAtlas.tensorTrivialIso`:
+  the tensor product of the trivial atlases of ranks $`r` and $`s` is the trivial atlas of rank
+  $`r \cdot s`.
 
 ## Main results
 
-* `FiniteRankAtlas.chartCLM_tensor`, `FiniteRankAtlas.chartSymmCLM_tensor` and
-  `FiniteRankAtlas.chartBaseSet_tensor`: the charts of a tensor product.
-* `FiniteRankAtlas.id_tensorHom_id`, `FiniteRankAtlas.tensorHom_comp_tensorHom`: functoriality.
+* {forward (full := TauCeti.FiniteRankAtlas.chartCLM_tensor)}`FiniteRankAtlas.chartCLM_tensor`,
+  {forward (full := TauCeti.FiniteRankAtlas.chartSymmCLM_tensor)}`FiniteRankAtlas.chartSymmCLM_tensor`
+  and
+  {forward (full := TauCeti.FiniteRankAtlas.chartBaseSet_tensor)}`FiniteRankAtlas.chartBaseSet_tensor`:
+  the charts of a tensor product.
+* {forward (full := TauCeti.FiniteRankAtlas.id_tensorHom_id)}`FiniteRankAtlas.id_tensorHom_id`,
+  {forward (full := TauCeti.FiniteRankAtlas.tensorHom_comp_tensorHom)}`FiniteRankAtlas.tensorHom_comp_tensorHom`:
+  functoriality.
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, W. A. Benjamin (1967), §1.2.
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Princeton (1974), §3.
+* M. F. Atiyah, _K-Theory_, W. A. Benjamin (1967), §1.2.
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Princeton (1974), §3.
 -/
 
 public section
@@ -62,8 +84,9 @@ variable {𝕜 : Type v} [NontriviallyNormedField 𝕜] {X : Type u} [Topologica
 section Construction
 
 /-- The tensor product of two variable-rank bundle atlases, with locally constant rank
-`A.rank * D.rank` and fibre `Fin (A.rank x * D.rank x) → 𝕜` over `x`, the coordinate pair
-`(i, j)` sitting at index `finProdFinEquiv (i, j)`. -/
+{lean}`A.rank * D.rank` and fibre
+$`\operatorname{Fin}(\operatorname{rank}_A(x) \cdot \operatorname{rank}_D(x)) \to \Bbbk` over $`x`,
+the coordinate pair $`(i, j)` sitting at index {forward_lean}`finProdFinEquiv (i, j)`. -/
 -- Expose the rank so that `(tensor A D).Fiber x` reduces to `Fin (A.rank x * D.rank x) → 𝕜`, also
 -- during implicit matching of Kronecker products of fibre maps.
 @[expose, implicit_reducible]
@@ -85,8 +108,8 @@ factors. -/
     (mul_apply A.rank D.rank) FiniteRankBundleCore.tensor
     FiniteRankBundleCore.rank_tensor (fun _ _ _ ↦ rfl) z)
 
-/-- Over points where both factors have the ranks they have at `z`, the transitions of the tensor
-core are the Kronecker products of the transitions of the factors. -/
+/-- Over points where both factors have the ranks they have at {lean}`z`, the transitions of the
+tensor core are the Kronecker products of the transitions of the factors. -/
 private theorem coordChange_tensor_charts (A D : FiniteRankAtlas 𝕜 X) {z i j y : X}
     (hi : A.rank i = A.rank z ∧ D.rank i = D.rank z)
     (hj : A.rank j = A.rank z ∧ D.rank j = D.rank z)
@@ -121,8 +144,8 @@ private theorem coordChange_tensor_charts (A D : FiniteRankAtlas 𝕜 X) {z i j 
 
 end Construction
 
-/-- Reindexing the fibre of a tensor product along ranks `m * n` is the Kronecker product of the
-reindexings of the fibres of the factors along `m` and `n`. -/
+/-- Reindexing the fibre of a tensor product along ranks $`m \cdot n` is the Kronecker product of
+the reindexings of the fibres of the factors along {lean}`m` and {lean}`n`. -/
 theorem coe_stratumFiberEquiv_tensor (A D : FiniteRankAtlas 𝕜 X) {x : X} {m n : ℕ}
     (hA : A.rank x = m) (hD : D.rank x = n) :
     ((tensor A D).stratumFiberEquiv (congrArg₂ (· * ·) hA hD) :
@@ -153,9 +176,9 @@ theorem coe_stratumFiberEquiv_symm_tensor (A D : FiniteRankAtlas 𝕜 X) {x : X}
   -- Both sides read `v` at the index of the pair `(i, j)`.
   exact congrArg v (Fin.ext (by simp [hD]))
 
-/-- **Charts of a tensor product.** Over a point where both factors have the ranks they have at
-`z`, the coordinates in the chart of `tensor A D` centred at `z` are the Kronecker products of the
-coordinates of the factors. -/
+/-- *Charts of a tensor product.* Over a point where both factors have the ranks they have at
+{lean}`z`, the coordinates in the chart of {lean}`tensor A D` centred at {lean}`z` are the Kronecker
+products of the coordinates of the factors. -/
 theorem chartCLM_tensor (A D : FiniteRankAtlas 𝕜 X) {z x : X} (hA : A.rank x = A.rank z)
     (hD : D.rank x = D.rank z) :
     (tensor A D).chartCLM z x = (A.chartCLM z x).kronecker (D.chartCLM z x) := by
@@ -163,9 +186,9 @@ theorem chartCLM_tensor (A D : FiniteRankAtlas 𝕜 X) {z x : X} (hA : A.rank x 
     chartCLM_of_rank_eq hD, ← ContinuousLinearMap.kronecker_comp_kronecker,
     coordChange_tensor_charts A D ⟨hA, hD⟩ ⟨rfl, rfl⟩ ⟨hA, hD⟩, coe_stratumFiberEquiv_tensor]
 
-/-- **Inverse charts of a tensor product.** Over a point where both factors have the ranks they
-have at `z`, the inverse chart coordinates of `tensor A D` centred at `z` are the Kronecker
-products of the inverse chart coordinates of the factors. -/
+/-- *Inverse charts of a tensor product.* Over a point where both factors have the ranks they have
+at {lean}`z`, the inverse chart coordinates of {lean}`tensor A D` centred at {lean}`z` are the
+Kronecker products of the inverse chart coordinates of the factors. -/
 theorem chartSymmCLM_tensor (A D : FiniteRankAtlas 𝕜 X) {z x : X} (hA : A.rank x = A.rank z)
     (hD : D.rank x = D.rank z) :
     (tensor A D).chartSymmCLM z x = (A.chartSymmCLM z x).kronecker (D.chartSymmCLM z x) := by
@@ -250,8 +273,8 @@ section Pullback
 
 variable {Y : Type w} [TopologicalSpace Y]
 
-/-- Pullback commutes with tensor products: the pullback of `tensor A D` is the tensor product of
-the pullbacks, by the identity on every fibre. -/
+/-- Pullback commutes with tensor products: the pullback of {lean}`tensor A D` is the tensor product
+of the pullbacks, by the identity on every fibre. -/
 noncomputable def pullbackTensorIso (f : C(X, Y)) (A D : FiniteRankAtlas 𝕜 Y) :
     tensor (A.pullback f) (D.pullback f) ≅ (tensor A D).pullback f :=
   isoOfChart (fun x ↦ ContinuousLinearEquiv.refl 𝕜 _) fun z ↦ by
@@ -262,12 +285,12 @@ noncomputable def pullbackTensorIso (f : C(X, Y)) (A D : FiniteRankAtlas 𝕜 Y)
     -- The identities cancel between fibre types that agree after unfolding `pullback`.
     exact (ContinuousLinearMap.comp_id _).trans (ContinuousLinearMap.id_comp _).symm
 
-/-- The comparison `pullbackTensorIso` is the identity on every fibre. -/
+/-- The comparison {name}`pullbackTensorIso` is the identity on every fibre. -/
 @[simp] theorem fiberCLM_pullbackTensorIso_hom (f : C(X, Y)) (A D : FiniteRankAtlas 𝕜 Y)
     (x : X) : (pullbackTensorIso f A D).hom.fiberCLM x = ContinuousLinearMap.id 𝕜 _ :=
   fiberCLM_isoOfChart_hom _ _ x
 
-/-- The inverse comparison `pullbackTensorIso` is the identity on every fibre. -/
+/-- The inverse comparison {name}`pullbackTensorIso` is the identity on every fibre. -/
 @[simp] theorem fiberCLM_pullbackTensorIso_inv (f : C(X, Y)) (A D : FiniteRankAtlas 𝕜 Y)
     (x : X) : (pullbackTensorIso f A D).inv.fiberCLM x = ContinuousLinearMap.id 𝕜 _ :=
   fiberCLM_isoOfChart_inv _ _ x
@@ -276,8 +299,9 @@ end Pullback
 
 section Trivial
 
-/-- The tensor product of the trivial atlases of ranks `r` and `s` is the trivial atlas of rank
-`r * s`, by the identity on every fibre: both fibres over `x` are `Fin (r x * s x) → 𝕜`. -/
+/-- The tensor product of the trivial atlases of ranks {lean}`r` and {lean}`s` is the trivial atlas
+of rank $`r \cdot s`, by the identity on every fibre: both fibres over $`x` are
+$`\operatorname{Fin}(r(x) \cdot s(x)) \to \Bbbk`. -/
 noncomputable def tensorTrivialIso (r s : LocallyConstant X ℕ) :
     tensor (trivial 𝕜 X r) (trivial 𝕜 X s) ≅ trivial 𝕜 X (r * s) :=
   -- The two fibres over `x` agree after unfolding `(r * s) x` to `r x * s x`.
@@ -296,12 +320,12 @@ noncomputable def tensorTrivialIso (r s : LocallyConstant X ℕ) :
         (stratumFiberEquiv_apply (trivial 𝕜 X (r * s)) hrs v k)).trans
       ((congrArg (fun T ↦ T v k) hT).trans (stratumFiberEquiv_apply _ hrs v k)).symm
 
-/-- The comparison `tensorTrivialIso` is the identity on every fibre. -/
+/-- The comparison {name}`tensorTrivialIso` is the identity on every fibre. -/
 @[simp] theorem fiberCLM_tensorTrivialIso_hom (r s : LocallyConstant X ℕ) (x : X) :
     (tensorTrivialIso (𝕜 := 𝕜) r s).hom.fiberCLM x = ContinuousLinearMap.id 𝕜 _ :=
   fiberCLM_isoOfChart_hom _ _ x
 
-/-- The inverse comparison `tensorTrivialIso` is the identity on every fibre. -/
+/-- The inverse comparison {name}`tensorTrivialIso` is the identity on every fibre. -/
 @[simp] theorem fiberCLM_tensorTrivialIso_inv (r s : LocallyConstant X ℕ) (x : X) :
     (tensorTrivialIso (𝕜 := 𝕜) r s).inv.fiberCLM x = ContinuousLinearMap.id 𝕜 _ :=
   fiberCLM_isoOfChart_inv _ _ x

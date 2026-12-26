@@ -7,64 +7,71 @@ module
 
 public import TauCeti.Topology.VectorBundle.Complex.Clutching
 public import TauCeti.Topology.VectorBundle.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clutching numbers of complex vector bundles with a real structure
 
-A complex vector bundle `E` over `X` has a **real structure** if it carries a continuous map of
-total spaces covering the identity of `X` that is a conjugate-linear automorphism `κ x` of each
-fibre, for instance the conjugation `z ⊗ v ↦ conj z ⊗ v` of the complexification `ℂ ⊗[ℝ] V` of a
-real vector bundle `V`. Such a bundle is isomorphic to its own conjugate, whose first Chern number
-is the negative of that of `E`, so its first Chern number vanishes on every sphere. This file proves
-this for the clutching number of `TauCeti.Topology.VectorBundle.Complex.Clutching`
-(`TauCeti.clutchingNumber_eq_zero_of_conjugateLinear`,
-`TauCeti.clutchingNumberHom_eq_zero_of_conjugateLinear`), and in particular for the
-complexification of a real vector bundle (`TauCeti.clutchingNumber_complexification_eq_zero`,
-`TauCeti.clutchingNumberHom_complexification_eq_zero`).
+A complex vector bundle $`E` over $`X` has a *real structure* if it carries a continuous map of
+total spaces covering the identity of $`X` that is a conjugate-linear automorphism $`\kappa x` of
+each fibre, for instance the conjugation $`z \otimes v \mapsto \operatorname{conj}(z) \otimes v` of
+the complexification $`\mathbb{C} \otimes_{\mathbb{R}} V` of a real vector bundle $`V`. Such a
+bundle is isomorphic to its own conjugate, whose first Chern number is the negative of that of $`E`,
+so its first Chern number vanishes on every sphere. This file proves this for the clutching number
+of {module}`TauCeti.Topology.VectorBundle.Complex.Clutching`
+({forward}`TauCeti.clutchingNumber_eq_zero_of_conjugateLinear`,
+{forward}`TauCeti.clutchingNumberHom_eq_zero_of_conjugateLinear`), and in particular for the
+complexification of a real vector bundle
+({forward}`TauCeti.clutchingNumber_complexification_eq_zero`,
+{forward}`TauCeti.clutchingNumberHom_complexification_eq_zero`).
 
 Both follow from the behaviour of clutching numbers under conjugate-linear bundle maps. Let
-`Φ x : E x ≃ E' (f x)` be conjugate-linear isomorphisms covering a continuous map `f : X → Y`,
-continuous on total spaces. Then `E'` on `f ∘ p` has the negative of the clutching number of `E` on
-`p` (`TauCeti.clutchingNumber_map_of_conjugateLinear`); a real structure is the case `f = id`,
-`E' = E`, in which the clutching number is its own negative. The proof compares two frames. If `φ`
-is a frame of `E` along a sphere `p : I² → X` based at `x`, and `e`, `e'` are trivializations near
-`x` and `f x`, read `Φ x` in `e` and `e'` as a conjugate-linear isomorphism `K` of the model fibres
-and put `ψ y = Φ ∘ φ y ∘ K⁻¹`, a continuous complex-linear frame of `E'` along `f ∘ p`. On the
-boundary of the square `p` is the base point, so the transition `e' ∘ ψ y` of the new frame is the
-conjugate `K ∘ (e ∘ φ y) ∘ K⁻¹` of the old one by `K`. Conjugation by a conjugate-linear
-isomorphism conjugates determinants (`LinearMap.det_conjₛₗ`), so the clutching function of `ψ` is
-the inverse of that of `φ` on the boundary, and its degree is the negative one
-(`TauCeti.squareBoundaryDegree_inv`).
+$`\Phi(x) : E(x) \simeq E'(f(x))` be conjugate-linear isomorphisms covering a continuous map
+$`f : X \to Y`, continuous on total spaces. Then $`E'` on $`f \circ p` has the negative of the
+clutching number of $`E` on $`p` ({forward}`TauCeti.clutchingNumber_map_of_conjugateLinear`); a real
+structure is the case $`f = \operatorname{id}`, $`E' = E`, in which the clutching number is its own
+negative. The proof compares two frames. If $`\varphi` is a frame of $`E` along a sphere
+$`p : I^2 \to X` based at $`x`, and $`e`, $`e'` are trivializations near $`x` and $`f(x)`, read
+$`\Phi x` in $`e` and $`e'` as a conjugate-linear isomorphism $`K` of the model fibres and put
+$`\psi y = \Phi \circ \varphi y \circ K^{-1}`, a continuous complex-linear frame of $`E'` along
+$`f \circ p`. On the boundary of the square $`p` is the base point, so the transition
+$`e' \circ \psi y` of the new frame is the conjugate $`K \circ (e \circ \varphi y) \circ K^{-1}` of
+the old one by $`K`. Conjugation by a conjugate-linear isomorphism conjugates determinants
+({name}`LinearMap.det_conjₛₗ`), so the clutching function of $`\psi` is the inverse of that of
+$`\varphi` on the boundary, and its degree is the negative one
+({name}`TauCeti.squareBoundaryDegree_inv`).
 
-For example, along the zero section the tangent bundle of a cotangent bundle `T*Q` is the
-complexification `TQ ⊗ ℂ` of `TQ`, so its first Chern number vanishes on spheres there; this is the
-Chern half of the symplectic asphericity of cotangent bundles used in Floer theory. The vanishing on
-all of `T*Q` is proved instead with the anti-symplectic fibre negation, a conjugate-linear map of
-tangent bundles covering a map homotopic to the identity
-(`TauCeti.CotangentBundle.firstChernHom_symplecticForm_eq_zero`).
+For example, along the zero section the tangent bundle of a cotangent bundle $`T\cdot Q` is the
+complexification $`TQ \otimes \mathbb{C}` of $`TQ`, so its first Chern number vanishes on spheres
+there; this is the Chern half of the symplectic asphericity of cotangent bundles used in Floer
+theory. The vanishing on all of $`T\cdot Q` is proved instead with the anti-symplectic fibre
+negation, a conjugate-linear map of tangent bundles covering a map homotopic to the identity
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Chern")}`TauCeti.CotangentBundle.firstChernHom_symplecticForm_eq_zero`).
 
 ## Main results
 
-* `TauCeti.clutchingNumber_map_of_conjugateLinear`,
-  `TauCeti.clutchingNumberHom_map_of_conjugateLinear`: a conjugate-linear bundle map covering a map
-  of the bases reverses clutching numbers.
-* `TauCeti.clutchingNumber_eq_zero_of_conjugateLinear`: a complex vector bundle with a real
-  structure has clutching number `0` on every sphere.
-* `TauCeti.clutchingNumberHom_eq_zero_of_conjugateLinear`: its clutching number homomorphism
-  `π₂(X, x) → ℤ` vanishes.
-* `TauCeti.clutchingNumber_complexification_eq_zero`,
-  `TauCeti.clutchingNumberHom_complexification_eq_zero`: the same for the complexification of a
-  finite-rank real vector bundle.
+* {forward}`TauCeti.clutchingNumber_map_of_conjugateLinear`,
+  {forward}`TauCeti.clutchingNumberHom_map_of_conjugateLinear`: a conjugate-linear bundle map
+  covering a map of the bases reverses clutching numbers.
+* {forward}`TauCeti.clutchingNumber_eq_zero_of_conjugateLinear`: a complex vector bundle with a real
+  structure has clutching number $`0` on every sphere.
+* {forward}`TauCeti.clutchingNumberHom_eq_zero_of_conjugateLinear`: its clutching number
+  homomorphism $`\pi_2(X, x) \to \mathbb{Z}` vanishes.
+* {forward}`TauCeti.clutchingNumber_complexification_eq_zero`,
+  {forward}`TauCeti.clutchingNumberHom_complexification_eq_zero`: the same for the complexification
+  of a finite-rank real vector bundle.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14, Lemma 14.9 (the first Chern class of the conjugate bundle is the negative
   one), and §15 (a complexified real bundle is isomorphic to its own conjugate, so its odd Chern
-  classes, in particular `c₁`, are of order at most two).
+  classes, in particular $`c_1`, are of order at most two).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.2 (the canonical grading of the Floer
-  homology of `T*Q`).
+  homology of $`T\cdot Q`).
 -/
 
 public section
@@ -90,10 +97,11 @@ variable {Y : Type*} [TopologicalSpace Y] {y : Y}
   [∀ y, TopologicalSpace (E' y)] [TopologicalSpace (TotalSpace F' E')] [FiberBundle F' E']
   [VectorBundle ℂ F' E'] [∀ y, IsTopologicalAddGroup (E' y)] [∀ y, ContinuousSMul ℂ (E' y)]
 
-/-- **Conjugate-linear bundle maps reverse clutching numbers.** Let `f : X → Y` be continuous and
-let `Φ x : E x ≃ E' (f x)` be a family of conjugate-linear isomorphisms, continuous as a map of
-total spaces covering `f`. Then the clutching number of `E'` on the image `f ∘ p` of a sphere `p` is
-the negative of the clutching number of `E` on `p`. The model fibres `F` and `F'` may differ. -/
+/-- *Conjugate-linear bundle maps reverse clutching numbers.* Let $`f : X \to Y` be continuous and
+let {lean}`Φ x : E x ≃ E' (f x)` be a family of conjugate-linear isomorphisms, continuous as a map
+of total spaces covering {lean}`f`. Then the clutching number of {lean}`E'` on the image
+$`f \circ p` of a sphere {lean}`p` is the negative of the clutching number of {lean}`E` on
+{lean}`p`. The model fibres {lean}`F` and {lean}`F'` may differ. -/
 theorem clutchingNumber_map_of_conjugateLinear (f : C(X, Y)) (Φ : ∀ x, E x ≃L⋆[ℂ] E' (f x))
     (hΦ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' (f v.proj) (Φ v.proj v.snd))
     (hfx : f x = y) (p : Ω^ (Fin 2) X x) :
@@ -135,10 +143,12 @@ theorem clutchingNumber_map_of_conjugateLinear (f : C(X, Y)) (Φ : ∀ x, E x �
   rw [squareBoundaryDegree_congr heq, squareBoundaryDegree_inv, ← h₁] at h₂
   exact h₂
 
-/-- **Conjugate-linear bundle maps reverse clutching number homomorphisms.** For a family of
-conjugate-linear isomorphisms `Φ x : E x ≃ E' (f x)` continuous on total spaces and covering a
-continuous map `f : X → Y`, the clutching number of `E'` on the image `f_* a ∈ π₂(Y, f x)` of a
-class `a ∈ π₂(X, x)` is the negative of the clutching number of `E` on `a`. -/
+/-- *Conjugate-linear bundle maps reverse clutching number homomorphisms.* For a family of
+conjugate-linear isomorphisms {lean}`Φ x : E x ≃ E' (f x)` continuous on total spaces and covering a
+continuous map $`f : X \to Y`, the clutching number of {lean}`E'` on the image
+$`f_* a \in \pi_2(Y, f(x))` of a class $`a \in \pi_2(X, x)` is the negative of the clutching number
+of {lean}`E` on {lean}`a`.
+-/
 theorem clutchingNumberHom_map_of_conjugateLinear (f : C(X, Y)) (Φ : ∀ x, E x ≃L⋆[ℂ] E' (f x))
     (hΦ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F' (f v.proj) (Φ v.proj v.snd))
     (hfx : f x = y) (a : π_ 2 X x) :
@@ -151,9 +161,9 @@ theorem clutchingNumberHom_map_of_conjugateLinear (f : C(X, Y)) (Φ : ∀ x, E x
 
 end Map
 
-/-- **A complex vector bundle with a real structure has clutching number zero.** If `κ x` is a
-conjugate-linear automorphism of each fibre `E x`, continuous as a map of total spaces, then the
-clutching number of `E` vanishes on every sphere. -/
+/-- *A complex vector bundle with a real structure has clutching number zero.* If {lean}`κ x` is a
+conjugate-linear automorphism of each fibre {lean}`E x`, continuous as a map of total spaces, then
+the clutching number of {lean}`E` vanishes on every sphere. -/
 theorem clutchingNumber_eq_zero_of_conjugateLinear (κ : ∀ x, E x ≃L⋆[ℂ] E x)
     (hκ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F v.proj (κ v.proj v.snd))
     (p : Ω^ (Fin 2) X x) : clutchingNumber F E p = 0 := by
@@ -162,8 +172,8 @@ theorem clutchingNumber_eq_zero_of_conjugateLinear (κ : ∀ x, E x ≃L⋆[ℂ]
     rwa [GenLoop.map_id] at h
   omega
 
-/-- The clutching number homomorphism `π₂(X, x) → ℤ` of a complex vector bundle with a real
-structure is zero. -/
+/-- The clutching number homomorphism $`\pi_2(X, x) \to \mathbb{Z}` of a complex vector bundle with
+a real structure is zero. -/
 theorem clutchingNumberHom_eq_zero_of_conjugateLinear (κ : ∀ x, E x ≃L⋆[ℂ] E x)
     (hκ : Continuous fun v : TotalSpace F E ↦ TotalSpace.mk' F v.proj (κ v.proj v.snd)) (x : X) :
     clutchingNumberHom F E x = 0 := by
@@ -180,16 +190,17 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimension
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [∀ x, TopologicalSpace (ℂ ⊗[ℝ] V x)] [∀ x, IsComplexificationTopology (V x)]
 
-/-- **The complexification of a real vector bundle has clutching number zero.** The fibrewise
-conjugation `z ⊗ v ↦ conj z ⊗ v` is a real structure on `ℂ ⊗[ℝ] V`. -/
+/-- *The complexification of a real vector bundle has clutching number zero.* The fibrewise
+conjugation $`z \otimes v \mapsto \operatorname{conj}(z) \otimes v` is a real structure on
+$`\mathbb{C} \otimes_{\mathbb{R}} V`. -/
 @[simp]
 theorem clutchingNumber_complexification_eq_zero (p : Ω^ (Fin 2) X x) :
     clutchingNumber (Complexification G) (fun x ↦ ℂ ⊗[ℝ] V x) p = 0 :=
   clutchingNumber_eq_zero_of_conjugateLinear (fun x ↦ tmulConjCLE (V x))
     ((tmulConjHomeomorph G V).continuous.congr fun v ↦ by simp) p
 
-/-- The clutching number homomorphism `π₂(X, x) → ℤ` of the complexification of a real vector bundle
-is zero. -/
+/-- The clutching number homomorphism $`\pi_2(X, x) \to \mathbb{Z}` of the complexification of a
+real vector bundle is zero. -/
 @[simp]
 theorem clutchingNumberHom_complexification_eq_zero (x : X) :
     clutchingNumberHom (Complexification G) (fun x ↦ ℂ ⊗[ℝ] V x) x = 0 :=

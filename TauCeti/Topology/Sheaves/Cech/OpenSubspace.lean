@@ -8,79 +8,89 @@ module
 public import TauCeti.Topology.Category.TopCat.Opens
 public import TauCeti.Topology.Sheaves.Cech.Excision
 public import TauCeti.Topology.Sets.Compacts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology with supports on an open subspace
 
-Let `W` be an open subset of a topological space `X`, with inclusion `j : W ⟶ X`, and let `P` be
-a presheaf on `X`, with restriction `P|_W = j⁻¹ P` to `W` (the presheaf `V ↦ P(j V)`). For a closed
-subset `S` of `X` and the closed subset `T = j⁻¹ S` of `W`, a section of `P` over an open `V ⊆ W`
-is supported in `S` exactly when, as a section of `P|_W`, it is supported in `T`: both conditions
-say that it vanishes on `V ∖ S = V ∖ T`. So restricting the presheaf of sections supported in `S`
-to `W` gives the presheaf of sections of `P|_W` supported in `T`,
+Let $`W` be an open subset of a topological space $`X`, with inclusion $`j : W \longrightarrow X`,
+and let $`P` be a presheaf on $`X`, with restriction $`P|_W = j^{-1} P` to $`W` (the presheaf
+$`V \mapsto P(j V)`). For a closed subset $`S` of $`X` and the closed subset $`T = j^{-1} S` of
+$`W`, a section of $`P` over an open $`V \subseteq W` is supported in $`S` exactly when, as a
+section of $`P|_W`, it is supported in $`T`: both conditions say that it vanishes on
+$`V \setminus S = V \setminus T`. So restricting the presheaf of sections supported in $`S` to $`W`
+gives the presheaf of sections of $`P|_W` supported in $`T`,
 
-`(Γ_S P)|_W ≅ Γ_T (P|_W)`
+$`(\Gamma_S P)|_W \cong \Gamma_T (P|_W)`
 
-(`TopologicalSpace.Opens.supportedSectionsRestrictIso`), compatibly with the inclusions into
-`P|_W`, with support enlargement and with maps of presheaves.
+({forward}`TopologicalSpace.Opens.supportedSectionsRestrictIso`), compatibly with the inclusions
+into $`P|_W`, with support enlargement and with maps of presheaves.
 
-Combined with restriction to `W` on Čech cohomology this gives a map from the Čech cohomology of
-`X` with supports in `S` to that of `W` with supports in `T`,
+Combined with restriction to $`W` on Čech cohomology this gives a map from the Čech cohomology of
+$`X` with supports in $`S` to that of $`W` with supports in $`T`,
 
-`Hⁿ_S(X; P) ⟶ Hⁿ_T(W; P|_W)`
+$`H^n_S(X; P) \longrightarrow H^n_T(W; P|_W)`
 
-(`TopologicalSpace.Opens.supportedCechCohomologyRestrict`), natural in the supports and in `P`.
-When `S ⊆ W` it is an isomorphism (`TopologicalSpace.Opens.supportedCechCohomologyRestrictIso`):
-this is excision (`TauCeti.Topology.isIso_cechCohomologyRestrict_supportedSections`) read on `W`.
-So the cohomology of `X` with supports in a closed subset of `W` is computed by `P|_W` alone.
+({forward}`TopologicalSpace.Opens.supportedCechCohomologyRestrict`), natural in the supports and in
+$`P`. When $`S \subseteq W` it is an isomorphism
+({forward}`TopologicalSpace.Opens.supportedCechCohomologyRestrictIso`): this is excision
+({name}`TauCeti.Topology.isIso_cechCohomologyRestrict_supportedSections`) read on $`W`. So the
+cohomology of $`X` with supports in a closed subset of $`W` is computed by $`P|_W` alone.
 
-On a Hausdorff space, a compact subset `K` of `W` is a compact subset `j K` of `X` with
-`j⁻¹ (j K) = K`. Composing the inverse of the isomorphism `Hⁿ_{j K}(X; P) ≅ Hⁿ_K(W; P|_W)` with
-the structure map of the colimit defining compact supports, over all compact `K ⊆ W`, gives the
-**extension by zero** map on Čech cohomology with compact supports,
+On a Hausdorff space, a compact subset $`K` of $`W` is a compact subset $`j(K)` of $`X` with
+$`j^{-1}(j(K)) = K`. Composing the inverse of the isomorphism
+$`H^n_{j(K)}(X; P) \cong H^n_K(W; P|_W)` with the structure map of the colimit defining compact
+supports, over all compact $`K \subseteq W`, gives the *extension by zero* map on Čech cohomology
+with compact supports,
 
-`Hⁿ_c(W; P|_W) ⟶ Hⁿ_c(X; P)`
+$`H^n_c(W; P|_W) \longrightarrow H^n_c(X; P)`
 
-(`TopologicalSpace.Opens.compactSupportCechCohomologyExtend`). In Pardon's theory of virtual
-fundamental cycles it is the comparison `Hⁿ_c(W; F) ⟶ Hⁿ_c(X; j_! F)` for a sheaf `F` on `W`, read
-through `(j_! F)|_W ≅ F`, and Pardon's Lemma A.4.7 says that it is then an isomorphism; on a
-locally compact Hausdorff space it is, for every sheaf of modules whose stalks vanish outside `W`
-(`TopologicalSpace.Opens.isIso_compactSupportCechCohomologyExtend`). It is not an isomorphism for
-an arbitrary presheaf `P`: the compact subsets of `X` meeting `X ∖ W` contribute to `Hⁿ_c(X; P)`
-and not to `Hⁿ_c(W; P|_W)`. For the constant sheaf `ℤ` on `X = [0, 1]` and `W = (0, 1)`, the
-source is `ℤ` in degree `1` and the target is `ℤ` in degree `0`.
+({forward}`TopologicalSpace.Opens.compactSupportCechCohomologyExtend`). In Pardon's theory of
+virtual fundamental cycles it is the comparison $`H^n_c(W; F) \longrightarrow H^n_c(X; j_! F)` for a
+sheaf $`F` on $`W`, read through $`(j_! F)|_W \cong F`, and Pardon's Lemma A.4.7 says that it is
+then an isomorphism; on a locally compact Hausdorff space it is, for every sheaf of modules whose
+stalks vanish outside $`W`
+({name (scope := "TauCeti.Topology.Sheaves.Cech.ExtensionByZero")}`TopologicalSpace.Opens.isIso_compactSupportCechCohomologyExtend`).
+It is not an isomorphism for an arbitrary presheaf $`P`: the compact subsets of $`X` meeting
+$`X \setminus W` contribute to $`H^n_c(X; P)` and not to $`H^n_c(W; P|_W)`. For the constant sheaf
+$`\mathbb{Z}` on $`X = [0, 1]` and $`W = (0, 1)`, the source is $`\mathbb{Z}` in degree $`1` and the
+target is $`\mathbb{Z}` in degree $`0`.
 
 ## Main definitions
 
-* `TopologicalSpace.Opens.supportedSectionsRestrictIso`: `(Γ_S P)|_W ≅ Γ_T (P|_W)` for
-  `T = j⁻¹ S`.
-* `TopologicalSpace.Opens.supportedCechCohomologyRestrict`: the restriction
-  `Hⁿ_S(X; P) ⟶ Hⁿ_T(W; P|_W)`, and `TopologicalSpace.Opens.supportedCechCohomologyRestrictIso`,
-  the same map as an isomorphism when `S ⊆ W`.
-* `TopologicalSpace.Opens.compactSupportCechCohomologyExtend`: the extension by zero
-  `Hⁿ_c(W; P|_W) ⟶ Hⁿ_c(X; P)`.
+* {forward}`TopologicalSpace.Opens.supportedSectionsRestrictIso`:
+  $`(\Gamma_S P)|_W \cong \Gamma_T (P|_W)` for $`T = j^{-1} S`.
+* {forward}`TopologicalSpace.Opens.supportedCechCohomologyRestrict`: the restriction
+  $`H^n_S(X; P) \longrightarrow H^n_T(W; P|_W)`, and
+  {forward}`TopologicalSpace.Opens.supportedCechCohomologyRestrictIso`, the same map as an
+  isomorphism when $`S \subseteq W`.
+* {forward}`TopologicalSpace.Opens.compactSupportCechCohomologyExtend`: the extension by zero
+  $`H^n_c(W; P|_W) \longrightarrow H^n_c(X; P)`.
 
 ## Main results
 
-* `TopologicalSpace.Opens.isIso_supportedCechCohomologyRestrict`: excision with supports, read on
-  `W`: `Hⁿ_S(X; P) ≅ Hⁿ_T(W; P|_W)` when `S ⊆ W`.
-* `TopologicalSpace.Opens.supportedCechCohomology_map_app_comp_supportedCechCohomologyRestrict`:
+* {forward}`TopologicalSpace.Opens.isIso_supportedCechCohomologyRestrict`: excision with supports,
+  read on $`W`: $`H^n_S(X; P) \cong H^n_T(W; P|_W)` when $`S \subseteq W`.
+* {forward}`TopologicalSpace.Opens.supportedCechCohomology_map_app_comp_supportedCechCohomologyRestrict`:
   restriction commutes with support enlargement.
-* `compactSupportCechCohomologyι_app_comp_compactSupportCechCohomologyExtend` (in the namespace
-  `TopologicalSpace.Opens`): on the classes supported in a compact `K ⊆ W`, extension by zero is
-  the inverse of restriction followed by the structure map of `j K`.
-* `supportedCechCohomology_map_app_comp_supportedCechCohomologyRestrictIso_inv` (in the
-  namespace `TopologicalSpace.Opens`): for compact subsets `K ⊆ K'` of `W`, enlarging the support
-  from `K` to `K'` on `W` is enlarging it from `j K` to `j K'` on `X`.
-* `TopologicalSpace.Opens.compactSupportCechCohomologyExtend_naturality`: extension by zero is
-  natural in the presheaf.
+* {forward (full := TopologicalSpace.Opens.compactSupportCechCohomologyι_app_comp_compactSupportCechCohomologyExtend)}`compactSupportCechCohomologyι_app_comp_compactSupportCechCohomologyExtend`
+  (in the namespace {name}`TopologicalSpace.Opens`): on the classes supported in a compact
+  $`K \subseteq W`, extension by zero is the inverse of restriction followed by the structure map of
+  $`j(K)`.
+* {forward (full := TopologicalSpace.Opens.supportedCechCohomology_map_app_comp_supportedCechCohomologyRestrictIso_inv)}`supportedCechCohomology_map_app_comp_supportedCechCohomologyRestrictIso_inv`
+  (in the namespace {name}`TopologicalSpace.Opens`): for compact subsets $`K \subseteq K'` of $`W`,
+  enlarging the support from $`K` to $`K'` on $`W` is enlarging it from $`j(K)` to $`j(K')` on $`X`.
+* {forward}`TopologicalSpace.Opens.compactSupportCechCohomologyExtend_naturality`: extension by zero
+  is natural in the presheaf.
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), 779–1034, arXiv:1309.2370v6, Appendix A,
   Definitions A.3.5 and A.4.3 and Lemma A.4.7.
-* M. Kashiwara and P. Schapira, *Sheaves on Manifolds*, §2.3 and §2.6, for sections with supports,
+* M. Kashiwara and P. Schapira, _Sheaves on Manifolds_, §2.3 and §2.6, for sections with supports,
   extension by zero and their restriction to open subsets.
 -/
 
@@ -104,8 +114,8 @@ section Sections
 variable (S : Closeds X) (T : Closeds ((Opens.toTopCat X).obj W))
   (hT : (T : Set ((Opens.toTopCat X).obj W)) = W.inclusion' ⁻¹' S) (P : (Opens X)ᵒᵖ ⥤ A)
 
-/-- The restriction to `W` of a section of `P` supported in `S`, as a section of `P|_W` supported
-in `T = j⁻¹ S`. -/
+/-- The restriction to {lean}`W` of a section of {lean}`P` supported in {lean}`S`, as a section of
+$`P|_W` supported in $`T = j^{-1} S`. -/
 private def supportedSectionsRestrictHom :
     W.isOpenEmbedding.isOpenMap.functor.op ⋙ (supportedSections A S).obj P ⟶
       (supportedSections A T).obj (W.isOpenEmbedding.isOpenMap.functor.op ⋙ P) :=
@@ -148,11 +158,12 @@ private theorem isIso_supportedSectionsRestrictHom_app (V : Opens ((Opens.toTopC
   · rw [← cancel_mono (((supportedSectionsι A T).app (Φ.op ⋙ P)).app (op V)), Category.assoc, hι,
       hl, Category.id_comp]
 
-/-- **Sections with supports restrict to sections with supports.** For a closed subset `S` of `X`
-and `T = j⁻¹ S` its trace on the open subspace `W`, the restriction to `W` of the presheaf `Γ_S P`
-of sections of `P` supported in `S` is the presheaf `Γ_T (P|_W)` of sections of `P|_W` supported
-in `T`: over an open `V` of `W`, both are the sections of `P` over `j V` vanishing on
-`j V ∖ S = j (V ∖ T)`. -/
+/-- *Sections with supports restrict to sections with supports.* For a closed subset {lean}`S` of
+{lean}`X` and $`T = j^{-1} S` its trace on the open subspace {lean}`W`, the restriction to {lean}`W`
+of the presheaf $`\Gamma_S P` of sections of {lean}`P` supported in {lean}`S` is the presheaf
+$`\Gamma_T (P|_W)` of sections of $`P|_W` supported in {lean}`T`: over an open $`V` of {lean}`W`,
+both are the sections of {lean}`P` over $`j(V)` vanishing on $`j V \setminus S = j (V \setminus T)`.
+-/
 def supportedSectionsRestrictIso :
     W.isOpenEmbedding.isOpenMap.functor.op ⋙ (supportedSections A S).obj P ≅
       (supportedSections A T).obj (W.isOpenEmbedding.isOpenMap.functor.op ⋙ P) :=
@@ -160,7 +171,8 @@ def supportedSectionsRestrictIso :
   have := NatIso.isIso_of_isIso_app (supportedSectionsRestrictHom W S T hT P)
   asIso (supportedSectionsRestrictHom W S T hT P)
 
-/-- The isomorphism `(Γ_S P)|_W ≅ Γ_T (P|_W)` commutes with the inclusions into `P|_W`. -/
+/-- The isomorphism $`(\Gamma_S P)|_W \cong \Gamma_T (P|_W)` commutes with the inclusions into
+$`P|_W`. -/
 @[reassoc (attr := simp)]
 theorem supportedSectionsRestrictIso_hom_comp_supportedSectionsι :
     (W.supportedSectionsRestrictIso S T hT P).hom ≫
@@ -169,7 +181,8 @@ theorem supportedSectionsRestrictIso_hom_comp_supportedSectionsι :
         ((supportedSectionsι A S).app P) :=
   supportedSectionsRestrictHom_comp_supportedSectionsι W S T hT P
 
-/-- The inverse of `(Γ_S P)|_W ≅ Γ_T (P|_W)` commutes with the inclusions into `P|_W`. -/
+/-- The inverse of $`(\Gamma_S P)|_W \cong \Gamma_T (P|_W)` commutes with the inclusions into
+$`P|_W`. -/
 @[reassoc (attr := simp)]
 theorem supportedSectionsRestrictIso_inv_comp_whiskerLeft_supportedSectionsι :
     (W.supportedSectionsRestrictIso S T hT P).inv ≫
@@ -178,7 +191,8 @@ theorem supportedSectionsRestrictIso_inv_comp_whiskerLeft_supportedSectionsι :
       (supportedSectionsι A T).app (W.isOpenEmbedding.isOpenMap.functor.op ⋙ P) := by
   rw [Iso.inv_comp_eq, supportedSectionsRestrictIso_hom_comp_supportedSectionsι]
 
-/-- The isomorphism `(Γ_S P)|_W ≅ Γ_T (P|_W)` is natural in the presheaf `P`. -/
+/-- The isomorphism $`(\Gamma_S P)|_W \cong \Gamma_T (P|_W)` is natural in the presheaf {lean}`P`.
+-/
 @[reassoc]
 theorem supportedSectionsRestrictIso_hom_naturality {Q : (Opens X)ᵒᵖ ⥤ A} (α : P ⟶ Q) :
     Functor.whiskerLeft W.isOpenEmbedding.isOpenMap.functor.op
@@ -190,7 +204,8 @@ theorem supportedSectionsRestrictIso_hom_naturality {Q : (Opens X)ᵒᵖ ⥤ A} 
   simp [← cancel_mono ((supportedSectionsι A T).app (W.isOpenEmbedding.isOpenMap.functor.op ⋙ Q)),
     ← Functor.whiskerLeft_comp]
 
-/-- The isomorphism `(Γ_S P)|_W ≅ Γ_T (P|_W)` is compatible with support enlargement. -/
+/-- The isomorphism $`(\Gamma_S P)|_W \cong \Gamma_T (P|_W)` is compatible with support enlargement.
+-/
 @[reassoc]
 theorem supportedSectionsRestrictIso_hom_comp_supportedSectionsMap {S' : Closeds X}
     {T' : Closeds ((Opens.toTopCat X).obj W)}
@@ -212,10 +227,10 @@ variable [HasProducts.{u} A] [CategoryWithHomology A] [HasColimitsOfShape (Point
   (S : Closeds X) (T : Closeds ((Opens.toTopCat X).obj W))
   (hT : (T : Set ((Opens.toTopCat X).obj W)) = W.inclusion' ⁻¹' S) (P : (Opens X)ᵒᵖ ⥤ A)
 
-/-- **Restriction of Čech cohomology with supports to an open subspace.** For a closed subset `S`
-of `X` and its trace `T = j⁻¹ S` on the open subspace `W`, the map
-`Hⁿ_S(X; P) ⟶ Hⁿ_T(W; P|_W)`: restriction to `W` of the Čech cohomology of `Γ_S P`, read through
-`(Γ_S P)|_W ≅ Γ_T (P|_W)`. -/
+/-- *Restriction of Čech cohomology with supports to an open subspace.* For a closed subset
+{lean}`S` of {lean}`X` and its trace $`T = j^{-1} S` on the open subspace {lean}`W`, the map
+$`H^n_S(X; P) \longrightarrow H^n_T(W; P|_W)`: restriction to {lean}`W` of the Čech cohomology of
+$`\Gamma_S P`, read through $`(\Gamma_S P)|_W \cong \Gamma_T (P|_W)`. -/
 def supportedCechCohomologyRestrict :
     ((supportedCechCohomology X A n).obj S).obj P ⟶
       ((supportedCechCohomology ((Opens.toTopCat X).obj W) A n).obj T).obj
@@ -231,9 +246,9 @@ theorem supportedCechCohomologyRestrict_def :
           (W.supportedSectionsRestrictIso S T hT P).hom :=
   (rfl)
 
-/-- **Excision with supports, read on the open subspace.** If the closed subset `S` lies in `W`,
-then restriction `Hⁿ_S(X; P) ⟶ Hⁿ_T(W; P|_W)` is an isomorphism, for `T = j⁻¹ S` and every
-presheaf `P`. -/
+/-- *Excision with supports, read on the open subspace.* If the closed subset {lean}`S` lies in
+{lean}`W`, then restriction $`H^n_S(X; P) \longrightarrow H^n_T(W; P|_W)` is an isomorphism, for
+$`T = j^{-1} S` and every presheaf {lean}`P`. -/
 theorem isIso_supportedCechCohomologyRestrict (hSW : (S : Set X) ⊆ W) :
     IsIso (W.supportedCechCohomologyRestrict n S T hT P) := by
   have := isIso_cechCohomologyRestrict_supportedSections W n hSW P
@@ -241,8 +256,8 @@ theorem isIso_supportedCechCohomologyRestrict (hSW : (S : Set X) ⊆ W) :
   exact IsIso.comp_isIso' this
     ((cechCohomology _ A n).mapIso (W.supportedSectionsRestrictIso S T hT P)).isIso_hom
 
-/-- Restriction `Hⁿ_S(X; P) ≅ Hⁿ_T(W; P|_W)` as an isomorphism, for a closed subset `S ⊆ W` and
-its trace `T = j⁻¹ S` on `W`. -/
+/-- Restriction $`H^n_S(X; P) \cong H^n_T(W; P|_W)` as an isomorphism, for a closed subset
+$`S \subseteq W` and its trace $`T = j^{-1} S` on {lean}`W`. -/
 def supportedCechCohomologyRestrictIso (hSW : (S : Set X) ⊆ W) :
     ((supportedCechCohomology X A n).obj S).obj P ≅
       ((supportedCechCohomology ((Opens.toTopCat X).obj W) A n).obj T).obj
@@ -256,9 +271,9 @@ theorem supportedCechCohomologyRestrictIso_hom (hSW : (S : Set X) ⊆ W) :
       W.supportedCechCohomologyRestrict n S T hT P :=
   (rfl)
 
-/-- **Restriction commutes with support enlargement**: for closed subsets `S ≤ S'` of `X` with
-traces `T ≤ T'` on `W`, enlarging the support from `S` to `S'` and restricting agrees with
-restricting and enlarging the support from `T` to `T'`. -/
+/-- *Restriction commutes with support enlargement*: for closed subsets $`S \le S'` of {lean}`X`
+with traces $`T \le T'` on {lean}`W`, enlarging the support from {lean}`S` to {lean}`S'` and
+restricting agrees with restricting and enlarging the support from {lean}`T` to {lean}`T'`. -/
 @[reassoc]
 theorem supportedCechCohomology_map_app_comp_supportedCechCohomologyRestrict {S' : Closeds X}
     {T' : Closeds ((Opens.toTopCat X).obj W)}
@@ -279,7 +294,7 @@ theorem supportedCechCohomology_map_app_comp_supportedCechCohomologyRestrict {S'
     hT' (leOfHom f) (leOfHom g), Functor.map_comp]
   exact (Category.assoc _ _ _).symm
 
-/-- **Restriction is natural in the presheaf.** -/
+/-- *Restriction is natural in the presheaf.* -/
 @[reassoc]
 theorem supportedCechCohomologyRestrict_naturality {Q : (Opens X)ᵒᵖ ⥤ A} (α : P ⟶ Q) :
     ((supportedCechCohomology X A n).obj S).map α ≫ W.supportedCechCohomologyRestrict n S T hT Q =
@@ -298,8 +313,9 @@ section CompactSupports
 
 variable [T2Space X]
 
-/-- For compact subsets `K ⊆ K'` of `W`, enlarging the support from `K` to `K'` on `W` is
-enlarging it from `j K` to `j K'` on `X`, through the restriction isomorphisms. -/
+/-- For compact subsets $`K \subseteq K'` of {lean}`W`, enlarging the support from {lean}`K` to
+{lean}`K'` on {lean}`W` is enlarging it from $`j(K)` to $`j(K')` on {lean}`X`, through the
+restriction isomorphisms. -/
 @[reassoc]
 theorem supportedCechCohomology_map_app_comp_supportedCechCohomologyRestrictIso_inv
     {K K' : Compacts ((Opens.toTopCat X).obj W)} (h : K ⟶ K') :
@@ -322,10 +338,10 @@ theorem supportedCechCohomology_map_app_comp_supportedCechCohomologyRestrictIso_
 variable [HasColimitsOfShape (Compacts X) A]
   [HasColimitsOfShape (Compacts ((Opens.toTopCat X).obj W)) A]
 
-/-- **Extension by zero on Čech cohomology with compact supports.** The map
-`Hⁿ_c(W; P|_W) ⟶ Hⁿ_c(X; P)` which on the classes supported in a compact subset `K` of `W` is the
-inverse of the excision isomorphism `Hⁿ_{j K}(X; P) ≅ Hⁿ_K(W; P|_W)` followed by the structure map
-of `j K`. -/
+/-- *Extension by zero on Čech cohomology with compact supports.* The map
+$`H^n_c(W; P|_W) \longrightarrow H^n_c(X; P)` which on the classes supported in a compact subset
+$`K` of {lean}`W` is the inverse of the excision isomorphism
+$`H^n_{j(K)}(X; P) \cong H^n_K(W; P|_W)` followed by the structure map of $`j(K)`. -/
 def compactSupportCechCohomologyExtend :
     (compactSupportCechCohomology ((Opens.toTopCat X).obj W) A n).obj
         (W.isOpenEmbedding.isOpenMap.functor.op ⋙ P) ⟶
@@ -339,9 +355,9 @@ def compactSupportCechCohomologyExtend :
       rw [supportedCechCohomology_map_app_comp_supportedCechCohomologyRestrictIso_inv_assoc,
         supportedCechCohomology_map_app_comp_compactSupportCechCohomologyι_app]
 
-/-- On the classes supported in a compact subset `K` of `W`, extension by zero is the inverse of
-the excision isomorphism `Hⁿ_{j K}(X; P) ≅ Hⁿ_K(W; P|_W)` followed by the structure map of the
-compact subset `j K` of `X`. -/
+/-- On the classes supported in a compact subset {lean}`K` of {lean}`W`, extension by zero is the
+inverse of the excision isomorphism $`H^n_{j(K)}(X; P) \cong H^n_K(W; P|_W)` followed by the
+structure map of the compact subset $`j(K)` of {lean}`X`. -/
 @[reassoc (attr := simp), elementwise nosimp]
 theorem compactSupportCechCohomologyι_app_comp_compactSupportCechCohomologyExtend
     (K : Compacts ((Opens.toTopCat X).obj W)) :
@@ -354,7 +370,7 @@ theorem compactSupportCechCohomologyι_app_comp_compactSupportCechCohomologyExte
           (K.map W.inclusion' (map_continuous _))).app P :=
   compactSupportCechCohomologyι_app_comp_compactSupportCechCohomologyDesc _ _ _ _
 
-/-- **Extension by zero is natural in the presheaf.** -/
+/-- *Extension by zero is natural in the presheaf.* -/
 @[reassoc]
 theorem compactSupportCechCohomologyExtend_naturality {Q : (Opens X)ᵒᵖ ⥤ A} (α : P ⟶ Q) :
     (compactSupportCechCohomology ((Opens.toTopCat X).obj W) A n).map

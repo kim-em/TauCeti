@@ -12,42 +12,46 @@ public import Mathlib.Algebra.Category.Grp.Colimits
 public import Mathlib.Topology.Sheaves.Sheafify
 public import Mathlib.Topology.Sheaves.Stalks
 public import TauCeti.CategoryTheory.Limits.ConcreteCategory.ZeroObjects
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from stalks and change of coefficients
 
-Compatible additive maps on sections of an additive-group-valued presheaf induce an additive
-map from each stalk. Its value on a germ is the prescribed value of the section map.
-The canonical map `(f_* F)_{f(x)} ⟶ F_x` is natural in the presheaf
-(`TopCat.Presheaf.stalkPushforward_naturality`), permitting transport of complexes through the
-stalk comparison for an embedding.
+Compatible additive maps on sections of an additive-group-valued presheaf induce an additive map
+from each stalk. Its value on a germ is the prescribed value of the section map. The canonical map
+$`(f_* F)_{f(x)} \longrightarrow F_x` is natural in the presheaf
+({forward}`TopCat.Presheaf.stalkPushforward_naturality`), permitting transport of complexes through
+the stalk comparison for an embedding.
 
-For a presheaf valued in a concrete category whose forgetful functor preserves filtered
-colimits, the points at which two sections have the same germ form an open set
-(`TopCat.Presheaf.isOpen_setOf_germ_eq`). For a presheaf valued in a concrete category whose
-objects carry a zero preserved by the morphisms (such as abelian groups or modules), the stalk at
-`x` vanishes exactly when every section over a neighbourhood of `x` restricts to zero on a smaller
-neighbourhood of `x`
-(`TopCat.Presheaf.isZero_stalk_iff`). If a morphism of presheaves valued in a category with zero
-morphisms vanishes on all opens inside `V`, its induced map on stalks vanishes at every point of `V`
-(`TopCat.Presheaf.stalkFunctor_map_eq_zero_of_app_eq_zero`). A sheaf valued in a concrete
+For a presheaf valued in a concrete category whose forgetful functor preserves filtered colimits,
+the points at which two sections have the same germ form an open set
+({forward}`TopCat.Presheaf.isOpen_setOf_germ_eq`). For a presheaf valued in a concrete category
+whose objects carry a zero preserved by the morphisms (such as abelian groups or modules), the stalk
+at $`x` vanishes exactly when every section over a neighbourhood of $`x` restricts to zero on a
+smaller neighbourhood of $`x` ({forward}`TopCat.Presheaf.isZero_stalk_iff`). If a morphism of
+presheaves valued in a category with zero morphisms vanishes on all opens inside $`V`, its induced
+map on stalks vanishes at every point of $`V`
+({forward}`TopCat.Presheaf.stalkFunctor_map_eq_zero_of_app_eq_zero`). A sheaf valued in a concrete
 category with zero morphisms, whose forgetful functor preserves limits and filtered colimits,
-vanishes exactly when all its stalks do (`TopCat.Sheaf.isZero_iff_forall_isZero_stalk`); no zero
-on the underlying types is needed. Sheafification does not change stalks
-(`TopCat.Presheaf.isIso_stalkFunctor_map_toSheafify`, needing only weak sheafification), so the
-sheafification of a presheaf valued in a concrete category with zero morphisms whose objects carry
-a zero preserved by the morphisms vanishes exactly when every section is locally zero
-(`TopCat.Presheaf.isZero_presheafToSheaf_obj_iff`).
+vanishes exactly when all its stalks do ({forward}`TopCat.Sheaf.isZero_iff_forall_isZero_stalk`); no
+zero on the underlying types is needed. Sheafification does not change stalks
+({forward}`TopCat.Presheaf.isIso_stalkFunctor_map_toSheafify`, needing only weak sheafification), so
+the sheafification of a presheaf valued in a concrete category with zero morphisms whose objects
+carry a zero preserved by the morphisms vanishes exactly when every section is locally zero
+({forward}`TopCat.Presheaf.isZero_presheafToSheaf_obj_iff`).
 
-Taking stalks commutes with a coefficient functor preserving the neighborhood colimit,
-even after sheafifying the composed presheaf
-(`CategoryTheory.Functor.stalkComposeAndSheafifyIso`). The comparison is natural in the
-sheaf, inverts the stalk map of the sheafification unit up to the coefficient functor's colimit
-comparison
-(`CategoryTheory.Functor.stalkFunctor_map_toSheafify_comp_stalkComposeAndSheafifyIso_hom_app`),
-and is characterized on germs. In particular it applies to scalar extension of module
-sheaves, since Mathlib's `ModuleCat.extendScalars` is a left adjoint. The construction uses
-Mathlib's invariance of stalks under sheafification and `preservesColimitNatIso`.
+Taking stalks commutes with a coefficient functor preserving the neighborhood colimit, even after
+sheafifying the composed presheaf ({forward}`CategoryTheory.Functor.stalkComposeAndSheafifyIso`).
+The comparison is natural in the sheaf, inverts the stalk map of the sheafification unit up to the
+coefficient functor's colimit comparison
+({forward}`CategoryTheory.Functor.stalkFunctor_map_toSheafify_comp_stalkComposeAndSheafifyIso_hom_app`),
+and is characterized on germs. In particular it applies to scalar extension of module sheaves, since
+Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.extendScalars` is a
+left adjoint. The construction uses Mathlib's invariance of stalks under sheafification and
+{name (full := CategoryTheory.preservesColimitNatIso)}`preservesColimitNatIso`.
 -/
 
 public section
@@ -63,7 +67,7 @@ namespace TopCat.Presheaf
 section ZeroMorphisms
 
 /-- A morphism of presheaves valued in a category with zero morphisms that vanishes on all opens
-inside `V` induces the zero map on stalks at every point of `V`. -/
+inside {lean}`V` induces the zero map on stalks at every point of {lean}`V`. -/
 theorem stalkFunctor_map_eq_zero_of_app_eq_zero
     {C : Type*} [Category.{u} C] [HasZeroMorphisms C] [HasColimits C]
     {X : TopCat.{u}} {F G : X.Presheaf C} (α : F ⟶ G) {V : Opens X}
@@ -113,9 +117,9 @@ section Sheafify
 variable {C : Type*} [Category.{u} C] [HasColimits C]
   [HasWeakSheafify (Opens.grothendieckTopology X) C] (P : X.Presheaf C)
 
-/-- The stalk map of the sheafification unit `P ⟶ sheafify P` is an isomorphism: sheafification
-does not change stalks. Unlike Mathlib's `stalkFunctor_map_unit_toSheafify_isIso`, this needs no
-`HasTerminal C` hypothesis. -/
+/-- The stalk map of the sheafification unit $`P \longrightarrow \operatorname{sheafify}(P)` is an
+isomorphism: sheafification does not change stalks. Unlike Mathlib's
+{name}`stalkFunctor_map_unit_toSheafify_isIso`, this needs no {lean}`HasTerminal C` hypothesis. -/
 theorem isIso_stalkFunctor_map_toSheafify :
     IsIso ((stalkFunctor C x).map (CategoryTheory.toSheafify (Opens.grothendieckTopology X) P)) :=
   have : HasTerminal C := (TopCat.Sheaf.isTerminalOfEmpty
@@ -147,9 +151,9 @@ theorem isOpen_setOf_germ_eq (P : X.Presheaf C) {U : Opens X} (s t : ToType (P.o
   refine ⟨W, fun z hz ↦ ⟨iU.le hz, ?_⟩, W.isOpen, hyW⟩
   rw [← P.germ_res_apply iU z hz s, e, Subsingleton.elim iV iU, P.germ_res_apply]
 
-/-- The stalk at `x` of a presheaf valued in a concrete category whose objects carry a zero
-preserved by the morphisms vanishes if and only if every section over a neighbourhood of `x`
-restricts to zero on some smaller neighbourhood of `x`. The category needs zero morphisms, and
+/-- The stalk at {lean}`x` of a presheaf valued in a concrete category whose objects carry a zero
+preserved by the morphisms vanishes if and only if every section over a neighbourhood of {lean}`x`
+restricts to zero on some smaller neighbourhood of {lean}`x`. The category needs zero morphisms, and
 its forgetful functor must preserve filtered colimits and the terminal object. -/
 theorem isZero_stalk_iff [∀ A, Zero (CC A)] [∀ A B, ZeroHomClass (FC A B) (CC A) (CC B)]
     [HasZeroMorphisms C] [PreservesLimit (Functor.empty.{0} C) (forget C)]
@@ -168,8 +172,8 @@ theorem isZero_stalk_iff [∀ A, Zero (CC A)] [∀ A B, ZeroHomClass (FC A B) (C
 
 /-- A sheaf valued in a concrete category with zero morphisms, whose forgetful functor preserves
 limits and filtered colimits, vanishes if and only if all its stalks vanish. Unlike Mathlib's
-`TopCat.Sheaf.isZero_iff_stalkFunctor_obj_isZero`, this needs neither `Abelian C` nor
-`HasLimits C`. -/
+{name (scope := "Mathlib.Topology.Sheaves.Abelian")}`TopCat.Sheaf.isZero_iff_stalkFunctor_obj_isZero`,
+this needs neither an abelian structure on $`C` nor {lean}`HasLimits C`. -/
 theorem _root_.TopCat.Sheaf.isZero_iff_forall_isZero_stalk [HasZeroMorphisms C]
     [PreservesLimits (forget C)] (Q : TopCat.Sheaf C X) :
     IsZero Q ↔ ∀ x : X, IsZero (Q.presheaf.stalk x) := by
@@ -250,7 +254,7 @@ open TopCat.Presheaf
 
 /-- Taking stalks commutes with a coefficient functor preserving the neighborhood colimit,
 even after sheafifying the composed presheaf. The isomorphism is natural in the sheaf and
-characterized on germs by `germ_stalkComposeAndSheafifyIso_hom_app`. -/
+characterized on germs by {forward}`germ_stalkComposeAndSheafifyIso_hom_app`. -/
 def stalkComposeAndSheafifyIso :
     Sheaf.composeAndSheafify (Opens.grothendieckTopology X) G ⋙
         sheafToPresheaf _ B ⋙ stalkFunctor B x ≅

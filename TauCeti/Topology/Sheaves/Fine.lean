@@ -18,82 +18,93 @@ import TauCeti.Topology.Sheaves.Cohomology.Restriction
 import TauCeti.Topology.Sheaves.Exact
 import TauCeti.Topology.Sheaves.Flasque.Basic
 import TauCeti.Topology.Sheaves.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fine sheaves are acyclic
 
-A sheaf `F` on a topological space `X`, valued in a preadditive category, is *fine*
-(`TopCat.Sheaf.IsFine`) if every open cover `U` of `X` admits a *sheaf partition of unity*
-(`TopCat.Sheaf.IsPartitionOfUnity`): a family of sheaf endomorphisms `η i : F ⟶ F` such that each
-`η i` vanishes on all opens inside an open `complSupport i` satisfying `U i ⊔ complSupport i = ⊤`,
-and every point of `X` has an open neighbourhood `N` on which all `η i` outside a finite set `s`
-vanish while `∑ i ∈ s, η i` acts as the identity on all opens inside `N`.
+A sheaf $`F` on a topological space $`X`, valued in a preadditive category, is _fine_
+({forward}`TopCat.Sheaf.IsFine`) if every open cover $`U` of $`X` admits a _sheaf partition of
+unity_ ({forward}`TopCat.Sheaf.IsPartitionOfUnity`): a family of sheaf endomorphisms
+$`\eta i : F \longrightarrow F` such that each $`\eta i` vanishes on all opens inside an open
+$`\operatorname{complSupport}(i)` satisfying $`U(i) \sqcup \operatorname{complSupport}(i) = \top`,
+and every point of $`X` has an open neighbourhood $`N` on which all $`\eta i` outside a finite set
+$`s` vanish while $`\sum_{i \in s} \eta i` acts as the identity on all opens inside $`N`.
 
-For sheaves of abelian groups on any topological space `X` (with no separation or paracompactness
-assumptions on `X`), every fine sheaf has vanishing sheaf cohomology `CategoryTheory.Sheaf.H` in
-every positive degree (`TopCat.Sheaf.subsingleton_H_succ_of_isFine`,
-`TopCat.Sheaf.IsFine.subsingleton_H_of_pos`). For sheaves of modules over a commutative ring `R`,
-fineness likewise forces the right derived global-section functors `RⁿΓ(F)` to vanish in every
-positive degree (`TopCat.Sheaf.IsFine.isZero_rightDerived_Γ_succ`,
-`TopCat.Sheaf.IsFine.isZero_rightDerived_Γ_of_pos`).
+For sheaves of abelian groups on any topological space $`X` (with no separation or paracompactness
+assumptions on $`X`), every fine sheaf has vanishing sheaf cohomology {name}`CategoryTheory.Sheaf.H`
+in every positive degree ({forward}`TopCat.Sheaf.subsingleton_H_succ_of_isFine`,
+{forward}`TopCat.Sheaf.IsFine.subsingleton_H_of_pos`). For sheaves of modules over a commutative
+ring $`R`, fineness likewise forces the right derived global-section functors $`R^n\Gamma(F)` to
+vanish in every positive degree ({forward}`TopCat.Sheaf.IsFine.isZero_rightDerived_Γ_succ`,
+{forward}`TopCat.Sheaf.IsFine.isZero_rightDerived_Γ_of_pos`).
 
 ## Mathematical overview
 
-Embed a sheaf `F` valued in an abelian category `C` (with colimits, products, and sheafification)
-into its Godement sheaf `G⁰(F) = (godement C X).obj F` (`TauCeti.Topology.toGodement`), with
-cokernel sheaf `Z¹(F)`. The Godement functor is additive (`TauCeti.Topology.additive_godement`) and
-local (`TauCeti.Topology.godement_map_app_eq_zero_of_app_eq_zero`), so any sheaf partition of unity
-on `F` pushes forward to `G⁰(F)` (`TauCeti.Topology.isPartitionOfUnity_godement_map`). By
-naturality of `F ⟶ G⁰(F)` and the universal property of the cokernel, each of these endomorphisms
-of `G⁰(F)` descends to an endomorphism of `Z¹(F)`. Since the cokernel projection restricts to an
-epimorphism over every open, the local vanishing and sum-to-identity conditions descend too
-(`CategoryTheory.Sheaf.app_eq_zero_of_epi_comp`), so these endomorphisms form a partition of unity
-on `Z¹(F)`. In particular `Z¹(F)` is again fine when `F` is
-(`TauCeti.Topology.isFine_cokernel_toGodement_app`).
+Embed a sheaf $`F` valued in an abelian category $`C` (with colimits, products, and sheafification)
+into its Godement sheaf $`G^0(F)`, the image of $`F` under {name}`TauCeti.Topology.godement` for
+$`C` and $`X` ({name}`TauCeti.Topology.toGodement`), with cokernel sheaf $`Z^1(F)`. The Godement
+functor is additive ({name}`TauCeti.Topology.additive_godement`) and local
+({name}`TauCeti.Topology.godement_map_app_eq_zero_of_app_eq_zero`), so any sheaf partition of unity
+on $`F` pushes forward to $`G^0(F)` ({forward}`TauCeti.Topology.isPartitionOfUnity_godement_map`).
+By naturality of $`F \longrightarrow G^0(F)` and the universal property of the cokernel, each of
+these endomorphisms of $`G^0(F)` descends to an endomorphism of $`Z^1(F)`. Since the cokernel
+projection restricts to an epimorphism over every open, the local vanishing and sum-to-identity
+conditions descend too ({name}`CategoryTheory.Sheaf.app_eq_zero_of_epi_comp`), so these
+endomorphisms form a partition of unity on $`Z^1(F)`. In particular $`Z^1(F)` is again fine when
+$`F` is ({forward}`TauCeti.Topology.isFine_cokernel_toGodement_app`).
 
-Moreover, for sheaves of abelian groups, global sections `G⁰(F)(⊤) ⟶ Z¹(F)(⊤)` are surjective
-whenever `F` is fine: any global section `z` of `Z¹(F)` lifts locally to `G⁰(F)`, extends from each
-local neighbourhood to `⊤` because `G⁰(F)` is flasque (`TauCeti.Topology.isFlasque_godement_obj`),
-and is reassembled by the induced partition of unity on `G⁰(F)`
-(`TopCat.Sheaf.exists_gluing_finset_sum`, `TauCeti.Topology.surjective_cokernel_π_toGodement_top`).
-Since `G⁰(F)` has no higher cohomology (`TauCeti.Topology.subsingleton_H_succ_of_isFlasque`),
-dimension shifting along `0 ⟶ F ⟶ G⁰(F) ⟶ Z¹(F) ⟶ 0` proves `H¹(X, F) = 0` and inductively
-`Hⁿ⁺²(X, F) ≅ Hⁿ⁺¹(X, Z¹(F)) = 0`.
+Moreover, for sheaves of abelian groups, global sections
+$`G^0(F)(\top) \longrightarrow Z^1(F)(\top)` are surjective whenever $`F` is fine: any global
+section $`z` of $`Z^1(F)` lifts locally to $`G^0(F)`, extends from each local neighbourhood to
+$`\top` because $`G^0(F)` is flasque ({name}`TauCeti.Topology.isFlasque_godement_obj`), and is
+reassembled by the induced partition of unity on $`G^0(F)`
+({name}`TopCat.Sheaf.exists_gluing_finset_sum`,
+{forward}`TauCeti.Topology.surjective_cokernel_π_toGodement_top`). Since $`G^0(F)` has no higher
+cohomology ({name}`TauCeti.Topology.subsingleton_H_succ_of_isFlasque`), dimension shifting along
+$`0 \longrightarrow F \longrightarrow G^0(F) \longrightarrow Z^1(F) \longrightarrow 0` proves
+$`H^1(X, F) = 0` and inductively $`H^{n+2}(X, F) \cong H^{n+1}(X, Z^1(F)) = 0`.
 
 ## Main definitions
 
-* `TopCat.Sheaf.IsPartitionOfUnity`: a sheaf partition of unity on `F` subordinate to an open
-  cover `U`.
-* `TopCat.Sheaf.IsFine`: class asserting that `F` admits a sheaf partition of unity subordinate to
-  every open cover of `X`.
+* {forward}`TopCat.Sheaf.IsPartitionOfUnity`: a sheaf partition of unity on $`F` subordinate to an
+  open cover $`U`.
+* {forward}`TopCat.Sheaf.IsFine`: class asserting that $`F` admits a sheaf partition of unity
+  subordinate to every open cover of $`X`.
 
 ## Main results
 
-* `TopCat.Sheaf.sum_sub_id_app_eq_zero_iff`: sectionwise evaluation of `∑ i ∈ s, η i - 𝟙 F`.
-* `TopCat.Sheaf.IsFine.of_retract`, `TopCat.Sheaf.IsFine.of_iso`, and
-  `TopCat.Sheaf.IsFine.of_isZero`: fineness is preserved by retracts and isomorphisms and holds for
-  zero sheaves.
-* `TopCat.Sheaf.isFine_sheafCompose`: postcomposing with an additive sheaf-preserving functor (such
-  as forgetting an `R`-module structure) preserves fineness.
-* `TauCeti.Topology.isFine_godement_obj` and `TauCeti.Topology.isFine_cokernel_toGodement_app`:
-  for a fine sheaf `F`, both `G⁰(F)` and `Z¹(F)` are fine.
-* `TopCat.Sheaf.subsingleton_H_succ_of_isFine` and `TopCat.Sheaf.IsFine.subsingleton_H_of_pos`:
-  every fine abelian sheaf has vanishing cohomology `Sheaf.H` in positive degrees.
-* `TopCat.Sheaf.IsFine.g_hom_app_top_surjective` and
-  `TopCat.Sheaf.IsFine.shortExact_map_sheafSections_top`: global sections are exact on short exact
-  sequences with fine kernel.
-* `TopCat.Sheaf.IsFine.subsingleton_H'_of_sheafRestrict_of_pos`: positive-degree cohomology over an
-  open subset `U` vanishes when `U.sheafRestrict.obj F` is fine.
-* `TopCat.Sheaf.IsFine.isZero_rightDerived_Γ_succ` and
-  `TopCat.Sheaf.IsFine.isZero_rightDerived_Γ_of_pos`: every fine sheaf of `R`-modules has vanishing
-  derived global sections in positive degrees.
+* {forward}`TopCat.Sheaf.sum_sub_id_app_eq_zero_iff`: sectionwise evaluation of
+  $`\sum_{i \in s} \eta i - \mathbb{1}_F`.
+* {forward}`TopCat.Sheaf.IsFine.of_retract`, {forward}`TopCat.Sheaf.IsFine.of_iso`, and
+  {forward}`TopCat.Sheaf.IsFine.of_isZero`: fineness is preserved by retracts and isomorphisms and
+  holds for zero sheaves.
+* {forward}`TopCat.Sheaf.isFine_sheafCompose`: postcomposing with an additive sheaf-preserving
+  functor (such as forgetting an $`R`-module structure) preserves fineness.
+* {forward}`TauCeti.Topology.isFine_godement_obj` and
+  {forward}`TauCeti.Topology.isFine_cokernel_toGodement_app`: for a fine sheaf $`F`, both $`G^0(F)`
+  and $`Z^1(F)` are fine.
+* {forward}`TopCat.Sheaf.subsingleton_H_succ_of_isFine` and
+  {forward}`TopCat.Sheaf.IsFine.subsingleton_H_of_pos`: every fine abelian sheaf has vanishing
+  cohomology {name (full := CategoryTheory.Sheaf.H)}`Sheaf.H` in positive degrees.
+* {forward}`TopCat.Sheaf.IsFine.g_hom_app_top_surjective` and
+  {forward}`TopCat.Sheaf.IsFine.shortExact_map_sheafSections_top`: global sections are exact on
+  short exact sequences with fine kernel.
+* {forward}`TopCat.Sheaf.IsFine.subsingleton_H'_of_sheafRestrict_of_pos`: positive-degree cohomology
+  over an open subset $`U` vanishes when the image of $`F` under
+  {name}`TopologicalSpace.Opens.sheafRestrict` for $`U` is fine.
+* {forward}`TopCat.Sheaf.IsFine.isZero_rightDerived_Γ_succ` and
+  {forward}`TopCat.Sheaf.IsFine.isZero_rightDerived_Γ_of_pos`: every fine sheaf of $`R`-modules has
+  vanishing derived global sections in positive degrees.
 
 ## References
 
-* R. Godement, *Topologie algébrique et théorie des faisceaux*, Hermann, 1958, §3.7 and §4.4.
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Graduate Texts in
+* R. Godement, _Topologie algébrique et théorie des faisceaux_, Hermann, 1958, §3.7 and §4.4.
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Graduate Texts in
   Mathematics 65, Springer, 2008, Chapter II, §3.
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., World Scientific, 2021,
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., World Scientific, 2021,
   Example 7.5.31 and Proposition 7.5.32, p. 327.
 -/
 
@@ -109,11 +120,13 @@ section Preadditive
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {X : TopCat.{w}}
 
-/-- A family of endomorphisms `η : ι → (F ⟶ F)` of a sheaf `F` on `X` is a *sheaf partition of
-unity* subordinate to an indexed family of opens `U : ι → Opens X` if each `η i` vanishes on all
-opens contained in an open `complSupport i` satisfying `U i ⊔ complSupport i = ⊤`, and every point
-`x : X` has an open neighbourhood `N` on which all `η i` outside a finite set `s` vanish while
-`∑ i ∈ s, η i` restricts to the identity on all opens contained in `N`. -/
+/-- A family of endomorphisms $`\eta : \iota \to (F \longrightarrow F)` of a sheaf {lean}`F` on
+{lean}`X` is a *sheaf partition of unity* subordinate to an indexed family of opens
+{lean}`U : ι → Opens X` if each $`\eta i` vanishes on all opens contained in an open
+$`\operatorname{complSupport}(i)` satisfying $`U(i) \sqcup \operatorname{complSupport}(i) = \top`,
+and every point $`x : X` has an open neighbourhood $`N` on which all $`\eta i` outside a finite set
+$`s` vanish while $`\sum_{i \in s} \eta i` restricts to the identity on all opens contained in $`N`.
+-/
 def IsPartitionOfUnity (F : X.Sheaf C) {ι : Type*} (U : ι → Opens X) (η : ι → (F ⟶ F)) : Prop :=
   ∃ complSupport : ι → Opens X,
     (∀ i, U i ⊔ complSupport i = ⊤) ∧
@@ -122,7 +135,7 @@ def IsPartitionOfUnity (F : X.Sheaf C) {ι : Type*} (U : ι → Opens X) (η : �
       (∀ i, i ∉ s → N ≤ complSupport i) ∧
       ∀ ⦃W : Opens X⦄, W ≤ N → ∑ i ∈ s, (η i).hom.app (op W) = 𝟙 (F.obj.obj (op W))
 
-/-- Unfolding `TopCat.Sheaf.IsPartitionOfUnity`. -/
+/-- Unfolding {name}`TopCat.Sheaf.IsPartitionOfUnity`. -/
 theorem isPartitionOfUnity_iff {F : X.Sheaf C} {ι : Type*} {U : ι → Opens X}
     {η : ι → (F ⟶ F)} :
     F.IsPartitionOfUnity U η ↔
@@ -134,14 +147,14 @@ theorem isPartitionOfUnity_iff {F : X.Sheaf C} {ι : Type*} {U : ι → Opens X}
           ∀ ⦃W : Opens X⦄, W ≤ N → ∑ i ∈ s, (η i).hom.app (op W) = 𝟙 (F.obj.obj (op W)) :=
   Iff.rfl
 
-/-- A *fine sheaf* on a topological space `X` is a sheaf admitting a sheaf partition of unity
-subordinate to every open cover of `X`. -/
+/-- A _fine sheaf_ on a topological space {lean}`X` is a sheaf admitting a sheaf partition of unity
+subordinate to every open cover of {lean}`X`. -/
 class IsFine (F : X.Sheaf C) : Prop where
   exists_isPartitionOfUnity :
     ∀ ⦃ι : Type w⦄ (U : ι → Opens X), ⨆ i, U i = ⊤ →
       ∃ η : ι → (F ⟶ F), F.IsPartitionOfUnity U η
 
-/-- Unfolding `TopCat.Sheaf.IsFine`. -/
+/-- Unfolding {name}`TopCat.Sheaf.IsFine`. -/
 theorem isFine_iff (F : X.Sheaf C) :
     F.IsFine ↔ ∀ ⦃ι : Type w⦄ (U : ι → Opens X), ⨆ i, U i = ⊤ →
       ∃ η : ι → (F ⟶ F), F.IsPartitionOfUnity U η :=
@@ -241,9 +254,9 @@ instance isFine_sheafCompose {D : Type*} [Category* D] [Preadditive D] (G : C �
     obtain ⟨η, hη⟩ := IsFine.exists_isPartitionOfUnity (F := F) U hU
     exact ⟨_, hη.sheafCompose G⟩
 
-/-- For a finite family of endomorphisms `η` of a sheaf `F` valued in a preadditive category,
-`(∑ i ∈ s, η i) - 𝟙 F` vanishes on `W` if and only if `∑ i ∈ s, (η i).hom.app (op W)` is the
-identity on `F(W)`. -/
+/-- For a finite family of endomorphisms {lean}`η` of a sheaf {lean}`F` valued in a preadditive
+category, {lean}`(∑ i ∈ s, η i) - 𝟙 F` vanishes on {lean}`W` if and only if
+{lean}`∑ i ∈ s, (η i).hom.app (op W)` is the identity on $`F(W)`. -/
 theorem sum_sub_id_app_eq_zero_iff {F : X.Sheaf C} {ι : Type*} (s : Finset ι) (η : ι → (F ⟶ F))
     (W : Opens X) :
     ((∑ i ∈ s, η i) - 𝟙 F).hom.app (op W) = 0 ↔
@@ -264,8 +277,8 @@ section Abelian
 variable {C : Type*} [Category.{u} C] [Abelian C] [HasColimits C] [HasProducts.{u} C]
   {X : TopCat.{u}}
 
-/-- The Godement functor carries any sheaf partition of unity on `F` to a sheaf partition of unity
-on `(godement C X).obj F`. -/
+/-- The Godement functor carries any sheaf partition of unity on {lean}`F` to a sheaf partition of
+unity on {lean}`(godement C X).obj F`. -/
 theorem isPartitionOfUnity_godement_map {F : X.Sheaf C} {ι : Type*}
     {U : ι → Opens X} {η : ι → (F ⟶ F)} (hη : F.IsPartitionOfUnity U η) :
     ((godement C X).obj F).IsPartitionOfUnity U
@@ -294,9 +307,9 @@ section Sheafify
 
 variable [HasSheafify (Opens.grothendieckTopology X) C]
 
-/-- Given a sheaf partition of unity on `F`, its induced endomorphisms on the cokernel sheaf
-`Z¹(F) = cokernel ((toGodement C X).app F)` form a sheaf partition of unity with the same support
-complements and local neighbourhoods, compatible with the Godement partition of unity. -/
+/-- Given a sheaf partition of unity on {lean}`F`, its induced endomorphisms on the cokernel sheaf
+$`Z^1(F)` = {lean}`cokernel ((toGodement C X).app F)` form a sheaf partition of unity with the same
+support complements and local neighbourhoods, compatible with the Godement partition of unity. -/
 private theorem exists_cokernel_toGodement_partitionOfUnity
     {F : X.Sheaf C} {ι : Type*} {U : ι → Opens X} {η : ι → (F ⟶ F)}
     (hη : F.IsPartitionOfUnity U η) :
@@ -339,8 +352,8 @@ private theorem exists_cokernel_toGodement_partitionOfUnity
   exact ⟨N, hxN, s, hsV, hsumG,
     fun W hW ↦ (TopCat.Sheaf.sum_sub_id_app_eq_zero_iff s ζ W).1 (hδZ hW)⟩
 
-/-- The cokernel `Z¹(F)` of the canonical embedding `F ⟶ G⁰(F)` of a fine sheaf valued in an
-abelian category into its Godement sheaf is again fine. -/
+/-- The cokernel $`Z^1(F)` of the canonical embedding $`F \longrightarrow G^0(F)` of a fine sheaf
+valued in an abelian category into its Godement sheaf is again fine. -/
 instance isFine_cokernel_toGodement_app (F : X.Sheaf C) [F.IsFine] :
     (cokernel ((toGodement C X).app F)).IsFine where
   exists_isPartitionOfUnity _ U hU := by
@@ -356,8 +369,8 @@ end Abelian
 
 variable {X : TopCat.{u}}
 
-/-- When `F` is a fine abelian sheaf, global sections of `G⁰(F)` map onto global sections of
-`Z¹(F) = cokernel ((toGodement AddCommGrpCat X).app F)`. -/
+/-- When {lean}`F` is a fine abelian sheaf, global sections of $`G^0(F)` map onto global sections of
+$`Z^1(F)` = {lean}`cokernel ((toGodement AddCommGrpCat.{u} X).app F)`. -/
 theorem surjective_cokernel_π_toGodement_top (F : X.Sheaf AddCommGrpCat.{u}) [F.IsFine] :
     Function.Surjective
       ((cokernel.π ((toGodement AddCommGrpCat.{u} X).app F)).hom.app (op ⊤)) := by
@@ -407,8 +420,9 @@ theorem surjective_cokernel_π_toGodement_top (F : X.Sheaf AddCommGrpCat.{u}) [F
       (fun x ↦ (ζ x).hom.app (op (N y))) (S y)).symm
   rw [hsum_apply, hsumZ y le_rfl, AddCommGrpCat.id_apply]
 
-/-- Dimension-shifting induction along `0 ⟶ F ⟶ G⁰(F) ⟶ Z¹(F) ⟶ 0`: every fine abelian sheaf has
-vanishing cohomology `Sheaf.H` in positive degrees. -/
+/-- Dimension-shifting induction along
+$`0 \longrightarrow F \longrightarrow G^0(F) \longrightarrow Z^1(F) \longrightarrow 0`: every fine
+abelian sheaf has vanishing cohomology {name}`Sheaf.H` in positive degrees. -/
 private theorem subsingleton_H_succ_of_isFine_aux (n : ℕ) :
     ∀ (F : X.Sheaf AddCommGrpCat.{u}), F.IsFine →
       Subsingleton (_root_.CategoryTheory.Sheaf.H.{u} F (n + 1)) := by
@@ -440,29 +454,30 @@ namespace TopCat.Sheaf
 
 variable {X : TopCat.{u}}
 
-/-- Every fine sheaf of abelian groups has vanishing cohomology `Sheaf.H` in every positive degree
-`n + 1`. -/
+/-- Every fine sheaf of abelian groups has vanishing cohomology {name}`Sheaf.H` in every positive
+degree $`n + 1`. -/
 instance subsingleton_H_succ_of_isFine (F : X.Sheaf AddCommGrpCat.{u}) [F.IsFine] (n : ℕ) :
     Subsingleton (_root_.CategoryTheory.Sheaf.H.{u} F (n + 1)) :=
   TauCeti.Topology.subsingleton_H_succ_of_isFine_aux n F inferInstance
 
 namespace IsFine
 
-/-- Every fine sheaf of abelian groups has vanishing cohomology `Sheaf.H` in every positive degree
-`0 < n`. -/
+/-- Every fine sheaf of abelian groups has vanishing cohomology {name}`Sheaf.H` in every positive
+degree $`0 < n`. -/
 theorem subsingleton_H_of_pos {F : X.Sheaf AddCommGrpCat.{u}} [F.IsFine] (n : ℕ)
     (hn : 0 < n) : Subsingleton (_root_.CategoryTheory.Sheaf.H.{u} F n) := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
   exact subsingleton_H_succ_of_isFine F k
 
-/-- Every fine sheaf of abelian groups has vanishing cohomology `Sheaf.H' _ _ ⊤` over the whole
-space in every positive degree `0 < n`. -/
+/-- Every fine sheaf of abelian groups has vanishing cohomology $`H'(F, n, \top)` over the whole
+space in every positive degree $`0 < n`. -/
 theorem subsingleton_H'_top_of_pos {F : X.Sheaf AddCommGrpCat.{u}} [F.IsFine] (n : ℕ)
     (hn : 0 < n) : Subsingleton (_root_.CategoryTheory.Sheaf.H'.{u} F n (⊤ : Opens X)) :=
   (F.subsingleton_H_iff_subsingleton_H' n isTerminalTop).1 (subsingleton_H_of_pos n hn)
 
-/-- In a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of abelian sheaves with `F₁` fine, every
-global section of `F₃` lifts to a global section of `F₂`. -/
+/-- In a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of abelian
+sheaves with $`F_1` fine, every global section of $`F_3` lifts to a global section of $`F_2`. -/
 theorem g_hom_app_top_surjective
     {S : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})}
     (hS : S.ShortExact) [IsFine S.X₁] :
@@ -470,8 +485,11 @@ theorem g_hom_app_top_surjective
   Sheaf.H'.g_hom_app_surjective hS (⊤ : Opens X)
     (subsingleton_H'_top_of_pos 1 Nat.zero_lt_one)
 
-/-- In a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of abelian sheaves with `F₁` fine, the
-sequence of global sections `0 ⟶ F₁(⊤) ⟶ F₂(⊤) ⟶ F₃(⊤) ⟶ 0` is short exact. -/
+/-- In a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of abelian
+sheaves with $`F_1` fine, the sequence of global sections
+$`0 \longrightarrow F_1(\top) \longrightarrow F_2(\top) \longrightarrow F_3(\top) \longrightarrow 0`
+is short exact. -/
 theorem shortExact_map_sheafSections_top
     {S : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})}
     (hS : S.ShortExact) [IsFine S.X₁] :
@@ -480,9 +498,10 @@ theorem shortExact_map_sheafSections_top
   Sheaf.H'.shortExact_map_sheafSections hS (⊤ : Opens X)
     (subsingleton_H'_top_of_pos 1 Nat.zero_lt_one)
 
-/-- If the restriction `U.sheafRestrict.obj F` of an abelian sheaf `F` to an open subset `U` is
-fine (an open subset of a space with partitions of unity need not inherit paracompactness unless
-assumed separately), then `F` has vanishing cohomology over `U` in every positive degree. -/
+/-- If the restriction {lean}`U.sheafRestrict.obj F` of an abelian sheaf {lean}`F` to an open subset
+{lean}`U` is fine (an open subset of a space with partitions of unity need not inherit
+paracompactness unless assumed separately), then {lean}`F` has vanishing cohomology over {lean}`U`
+in every positive degree. -/
 theorem subsingleton_H'_of_sheafRestrict_of_pos {F : X.Sheaf AddCommGrpCat.{u}} {U : Opens X}
     [IsFine (X := TopCat.of U) (U.sheafRestrict.obj F)] (n : ℕ) (hn : 0 < n) :
     Subsingleton (_root_.CategoryTheory.Sheaf.H'.{u} F n U) := by
@@ -490,8 +509,8 @@ theorem subsingleton_H'_of_sheafRestrict_of_pos {F : X.Sheaf AddCommGrpCat.{u}} 
   exact (U.cohomologyPresheafObjIsoSheafRestrictH F n).addCommGroupIsoToAddEquiv
     |>.toEquiv.subsingleton
 
-/-- Every fine sheaf of `R`-modules has vanishing right derived global sections in degree
-`n + 1`. -/
+/-- Every fine sheaf of {lean}`R`-modules has vanishing right derived global sections in degree
+$`n + 1`. -/
 theorem isZero_rightDerived_Γ_succ {R : Type u} [CommRing R]
     {F : X.Sheaf (ModuleCat.{u} R)} [F.IsFine] (n : ℕ) :
     IsZero (((Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).rightDerived (n + 1)).obj
@@ -505,8 +524,8 @@ theorem isZero_rightDerived_Γ_succ {R : Type u} [CommRing R]
   rw [G.map_id, G.map_zero]
   exact hAb.eq_of_src _ _
 
-/-- Every fine sheaf of `R`-modules has vanishing right derived global sections in every positive
-degree `0 < n`. -/
+/-- Every fine sheaf of {lean}`R`-modules has vanishing right derived global sections in every
+positive degree $`0 < n`. -/
 theorem isZero_rightDerived_Γ_of_pos {R : Type u} [CommRing R]
     {F : X.Sheaf (ModuleCat.{u} R)} [F.IsFine] (n : ℕ) (hn : 0 < n) :
     IsZero (((Sheaf.Γ (Opens.grothendieckTopology X) (ModuleCat.{u} R)).rightDerived n).obj F) := by
@@ -515,8 +534,8 @@ theorem isZero_rightDerived_Γ_of_pos {R : Type u} [CommRing R]
 
 end IsFine
 
-/-- If the restriction `U.sheafRestrict.obj F` of an abelian sheaf `F` to an open subset `U` is
-fine, then `F` has vanishing cohomology over `U` in degree `n + 1`. -/
+/-- If the restriction {lean}`U.sheafRestrict.obj F` of an abelian sheaf {lean}`F` to an open subset
+{lean}`U` is fine, then {lean}`F` has vanishing cohomology over {lean}`U` in degree $`n + 1`. -/
 instance subsingleton_H'_succ_of_isFine_sheafRestrict (F : X.Sheaf AddCommGrpCat.{u})
     (U : Opens X) [IsFine (X := TopCat.of U) (U.sheafRestrict.obj F)] (n : ℕ) :
     Subsingleton (_root_.CategoryTheory.Sheaf.H'.{u} F (n + 1) U) :=

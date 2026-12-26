@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Sheaves.Stalks
 
+set_option doc.verso true
+
 /-!
 # Common representatives for finite families of germs
 

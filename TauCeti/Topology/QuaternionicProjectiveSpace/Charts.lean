@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Topology.QuaternionicProjectiveSpace.Basic
 public import TauCeti.Analysis.Normed.Module.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous-coordinate charts on quaternionic projective space
 
-On the open set where the homogeneous coordinate `k` is nonzero, the right ratios
-`X_j X_k⁻¹` give a homeomorphism with quaternionic affine space `ℍⁿ`. Since scalars act on the
-right, `(X_j q) (X_k q)⁻¹ = X_j X_k⁻¹` for every nonzero quaternion `q`, so these ratios are
-well defined on the sphere quotient. The inverse inserts a coordinate equal to one and
-normalizes the resulting vector to unit length. The other coordinates may vanish.
+On the open set where the homogeneous coordinate $`k` is nonzero, the right ratios $`X_j X_k^{-1}`
+give a homeomorphism with quaternionic affine space $`\mathbb{H}^n`. Since scalars act on the right,
+$`(X_j q) (X_k q)^{-1} = X_j X_k^{-1}` for every nonzero quaternion $`q`, so these ratios are well
+defined on the sphere quotient. The inverse inserts a coordinate equal to one and normalizes the
+resulting vector to unit length. The other coordinates may vanish.
 
 The chart sources cover projective space, including in dimension zero. Their overlap functions
-are the usual homogeneous ratios, which provide the smooth atlas of `HPⁿ`.
+are the usual homogeneous ratios, which provide the smooth atlas of $`HP^n`.
 
 ## Main declarations
 
-* `TauCeti.QuaternionicProjectiveSpace.ratio`: the homogeneous ratio `X_j X_k⁻¹`.
-* `TauCeti.QuaternionicProjectiveSpace.affineOpen`: the open set where `X_k ≠ 0`.
-* `TauCeti.QuaternionicProjectiveSpace.affineChart`: the chart `affineOpen k ≃ ℍⁿ`.
-* `TauCeti.QuaternionicProjectiveSpace.affineChart_transition`: the transition maps between
+* {forward}`TauCeti.QuaternionicProjectiveSpace.ratio`: the homogeneous ratio $`X_j X_k^{-1}`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.affineOpen`: the open set where $`X_k \ne 0`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.affineChart`: the chart
+  $`\operatorname{affineOpen}(k) \simeq \mathbb{H}^n`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.affineChart_transition`: the transition maps between
   these charts are homogeneous ratios.
 
 ## References
 
 * The charts follow Tau Ceti's charts on complex projective space in
-  `TauCeti/Topology/ComplexProjectiveSpace/Charts.lean`, with the ratios taken on the right.
+  {module -checked}`TauCeti.Topology.ComplexProjectiveSpace.Charts`, with the ratios taken on the
+  right.
 -/
 
 public section
@@ -45,8 +50,8 @@ noncomputable section
 
 variable {n : ℕ}
 
-/-- The homogeneous ratio `X_j X_k⁻¹`. Outside the chart `X_k ≠ 0` it is zero, following
-the convention for inverses in `ℍ`. -/
+/-- The homogeneous ratio $`X_j X_k^{-1}`. Outside the chart $`X_k \ne 0` it is zero, following
+the convention for inverses in $`\mathbb{H}`. -/
 def ratio (k j : Fin (n + 1)) : QuaternionicProjectiveSpace n → ℍ :=
   QuaternionicProjectiveSpace.lift n (fun v ↦ v.val j * (v.val k)⁻¹) fun q v ↦ by
     simp only [Sphere.coe_op_sphere_smul, PiLp.smul_apply, op_smul_eq_mul, unop_op, mul_inv_rev,
@@ -58,7 +63,7 @@ theorem ratio_mk (k j : Fin (n + 1)) (v : sphere (0 : PiLp 2 fun _ : Fin (n + 1)
     ratio k j (mk n v) = v.val j * (v.val k)⁻¹ :=
   QuaternionicProjectiveSpace.lift_mk n _ _ v
 
-/-- The standard affine open where the `k`th homogeneous coordinate is nonzero. -/
+/-- The standard affine open where the {lean}`k`th homogeneous coordinate is nonzero. -/
 def affineOpen (k : Fin (n + 1)) : Set (QuaternionicProjectiveSpace n) :=
   {p | ratio k k p ≠ 0}
 
@@ -67,8 +72,8 @@ def affineOpen (k : Fin (n + 1)) : Set (QuaternionicProjectiveSpace n) :=
 theorem mem_affineOpen_iff (k : Fin (n + 1)) (p : QuaternionicProjectiveSpace n) :
     p ∈ affineOpen k ↔ ratio k k p ≠ 0 := Iff.rfl
 
-/-- The class of a unit vector lies in the `k`th affine open exactly when its `k`th coordinate is
-nonzero. -/
+/-- The class of a unit vector lies in the {lean}`k`th affine open exactly when its {lean}`k`th
+coordinate is nonzero. -/
 theorem mk_mem_affineOpen_iff (k : Fin (n + 1))
     (v : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) :
     mk n v ∈ affineOpen k ↔ v.val k ≠ 0 := by
@@ -129,8 +134,8 @@ private def affineSphere (k : Fin (n + 1)) :
     C((Fin n → ℍ), sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) :=
   normalizeToSphere (affineVector k) (continuous_affineVector k) (affineVector_ne_zero k)
 
-/-- The projective point whose `k`th coordinate is one and whose remaining coordinates are `z`.
-The representative is normalized only to meet the unit-sphere carrier. -/
+/-- The projective point whose {lean}`k`th coordinate is one and whose remaining coordinates are
+{lean}`z`. The representative is normalized only to meet the unit-sphere carrier. -/
 def affineParam (k : Fin (n + 1)) (z : Fin n → ℍ) : QuaternionicProjectiveSpace n :=
   mk n (affineSphere k z)
 

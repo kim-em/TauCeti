@@ -10,90 +10,98 @@ public import TauCeti.AlgebraicTopology.Cohomology.DirectedUnion
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
 import TauCeti.Topology.FiberBundle.Trivialization
 import TauCeti.Topology.VectorBundle.ModelFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thom-pair vanishing and gluing over arbitrary bases
 
-For a finite-dimensional real vector bundle `E → B` of rank `r`, the relative singular
-homology of its total space modulo the nonzero vectors vanishes in degrees below `r`,
+For a finite-dimensional real vector bundle $`E \to B` of rank $`r`, the relative singular
+homology of its total space modulo the nonzero vectors vanishes in degrees below $`r`,
 with coefficients in an abelian category with exact filtered colimits.
 No compactness, separation or paracompactness of the base and no orientation of the bundle
 is needed.
 
 Finite unions of trivializing open sets already have this vanishing by
-`TauCeti.isZero_singularHomology_thomPairOver_biUnion`. Their Thom pairs form a filtered
-diagram. Every compact subset of the total space, or of its nonzero subspace, projects
-into finitely many trivializing sets. Thus `TopPair.isColimitMapCoconeSingularHomology`
-identifies the homology of the whole Thom pair with a filtered colimit of zero objects.
-The diagram, cocone and homology colimit presentation are available in every degree, for a model
-fibre in the universe of the base. Universal coefficients then gives the same vanishing for
-relative cohomology with projective chain coefficients. The vanishing and the characteristic-two
-Thom class below hold for a model fibre in any universe, by reading the bundle with the model fibre
-`ULift (Fin r → ℝ)` (`VectorBundle.exists_modelFiber_of_continuousLinearEquiv`) along the
-isomorphism of Thom pairs `TauCeti.thomPairModelFiberIso`.
+{name}`TauCeti.isZero_singularHomology_thomPairOver_biUnion`. Their Thom pairs form a filtered
+diagram. Every compact subset of the total space, or of its nonzero subspace, projects into finitely
+many trivializing sets. Thus {name}`TopPair.isColimitMapCoconeSingularHomology` identifies the
+homology of the whole Thom pair with a filtered colimit of zero objects. The diagram, cocone and
+homology colimit presentation are available in every degree, for a model fibre in the universe of
+the base. Universal coefficients then gives the same vanishing for relative cohomology with
+projective chain coefficients. The vanishing and the characteristic-two Thom class below hold for a
+model fibre in any universe, by reading the bundle with the model fibre
+{forward_lean}`ULift (Fin r → ℝ)` ({name}`VectorBundle.exists_modelFiber_of_continuousLinearEquiv`)
+along the isomorphism of Thom pairs {name}`TauCeti.thomPairModelFiberIso`.
 
-This is the below-rank vanishing used in constructing Thom classes from local fibre
-generators. In the degree of the rank the same colimit presentation shows that the fibre pairs
-`(E_b, E_b ∖ {0})` generate the homology of the Thom pair: a morphism out of it is determined by
-its composites with the fibre inclusions (`TauCeti.singularHomology_thomPair_hom_ext`).
+This is the below-rank vanishing used in constructing Thom classes from local fibre generators. In
+the degree of the rank the same colimit presentation shows that the fibre pairs
+$`(E_b, E_b \setminus \{0\})` generate the homology of the Thom pair: a morphism out of it is
+determined by its composites with the fibre inclusions
+({forward}`TauCeti.singularHomology_thomPair_hom_ext`).
 
-For an arbitrary trivializing open cover, compatible top-degree classes glue uniquely over the
-union (`TauCeti.existsUnique_singularCohomology_thomPairOver_iUnion`). Compact subsets of both
+For an arbitrary trivializing open cover, compatible top-degree classes glue uniquely over the union
+({forward}`TauCeti.existsUnique_singularCohomology_thomPairOver_iUnion`). Compact subsets of both
 spaces of the Thom pair are absorbed by finite subfamilies. Relative homology colimits and the
-universal coefficient theorem then extend the compatible finite-union classes, without assuming
-that cohomology commutes with unions. The base need not be compact, Hausdorff or paracompact.
-For a cover of the whole base this gives a unique class of the Thom pair `(E, E₀)` with prescribed
-fibre restrictions (`TauCeti.existsUnique_singularCohomology_thomPair_of_iUnion_eq_univ`); in
-particular a top-degree class of `(E, E₀)` is determined by its restrictions to the fibres
-(`TauCeti.singularCohomology_thomPair_ext`), and local classes realizing prescribed fibre classes
-near every point glue to a class of `(E, E₀)` (`TauCeti.exists_singularCohomology_thomPair_fiber`).
+universal coefficient theorem then extend the compatible finite-union classes, without assuming that
+cohomology commutes with unions. The base need not be compact, Hausdorff or paracompact. For a cover
+of the whole base this gives a unique class of the Thom pair $`(E, E_0)` with prescribed fibre
+restrictions ({forward}`TauCeti.existsUnique_singularCohomology_thomPair_of_iUnion_eq_univ`); in
+particular a top-degree class of $`(E, E_0)` is determined by its restrictions to the fibres
+({forward}`TauCeti.singularCohomology_thomPair_ext`), and local classes realizing prescribed fibre
+classes near every point glue to a class of $`(E, E_0)`
+({forward}`TauCeti.exists_singularCohomology_thomPair_fiber`).
 
-Two linear trivializations read a class of `(F, F ∖ {0})` as classes of a fibre pair differing by
-a sign, so with coefficients in a commutative ring `K` in which `2 = 0` they read it as the same
-class (`Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_of_two_eq_zero`). The
-local classes over trivializing sets pulled back from a class `g` of `Hʳ(F, F ∖ {0})` then have the
-same restriction to every fibre, and glue to a unique class of the Thom pair
-(`TauCeti.existsUnique_singularCohomology_thomPair_fiber_of_two_eq_zero`). For a generator `g` this
-is a Thom class: in characteristic two every real vector bundle has a Thom class, with no
-orientation (`TauCeti.exists_isThomClass_of_two_eq_zero`). When `1` is the only unit of `K`, as
-for `ZMod 2`, a module isomorphic to `K` has a single generator
-(`LinearEquiv.eq_of_span_singleton_eq_top`), so the Thom class is unique
-(`TauCeti.existsUnique_isThomClass_of_subsingleton_units`). With integral coefficients the fibre
-generators have to be chosen compatibly, which is what an orientation of the bundle provides
-(`TauCeti.VectorBundleOrientation.exists_isThomClass`).
+Two linear trivializations read a class of $`(F, F \setminus \{0\})` as classes of a fibre pair
+differing by a sign, so with coefficients in a commutative ring $`K` in which $`2 = 0` they read it
+as the same class
+({name}`Bundle.Trivialization.singularCohomologyMap_complZeroPairIso_hom_eq_of_two_eq_zero`). The
+local classes over trivializing sets pulled back from a class $`g` of $`H^r(F, F \setminus \{0\})`
+then have the same restriction to every fibre, and glue to a unique class of the Thom pair
+({forward}`TauCeti.existsUnique_singularCohomology_thomPair_fiber_of_two_eq_zero`). For a generator
+$`g` this is a Thom class: in characteristic two every real vector bundle has a Thom class, with no
+orientation ({forward}`TauCeti.exists_isThomClass_of_two_eq_zero`). When $`1` is the only unit of
+$`K`, as for {lean}`ZMod 2`, a module isomorphic to $`K` has a single generator
+({name}`LinearEquiv.eq_of_span_singleton_eq_top`), so the Thom class is unique
+({forward}`TauCeti.existsUnique_isThomClass_of_subsingleton_units`). With integral coefficients the
+fibre generators have to be chosen compatibly, which is what an orientation of the bundle provides
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.ThomClass")}`TauCeti.VectorBundleOrientation.exists_isThomClass`).
 
 ## Main results
 
-* `TauCeti.isZero_singularHomology_thomPair`, `TauCeti.isZero_singularCohomology_thomPair`: the
-  relative (co)homology of the Thom pair vanishes below the rank.
-* `TauCeti.injective_singularCohomologyMap_zeroSectionComplProjHom`: below the rank, pullback from
-  the base to the nonzero vectors is injective on cohomology.
-* `TauCeti.baseFiniteTrivializingUnionDiagram`, `TauCeti.baseFiniteTrivializingUnionCocone`,
-  `TauCeti.isColimitMapCoconeSingularHomologyBaseFiniteTrivializingUnion`: filtered colimit
+* {forward}`TauCeti.isZero_singularHomology_thomPair`,
+  {forward}`TauCeti.isZero_singularCohomology_thomPair`: the relative (co)homology of the Thom pair
+  vanishes below the rank.
+* {forward}`TauCeti.injective_singularCohomologyMap_zeroSectionComplProjHom`: below the rank,
+  pullback from the base to the nonzero vectors is injective on cohomology.
+* {forward}`TauCeti.baseFiniteTrivializingUnionDiagram`,
+  {forward}`TauCeti.baseFiniteTrivializingUnionCocone`,
+  {forward}`TauCeti.isColimitMapCoconeSingularHomologyBaseFiniteTrivializingUnion`: filtered colimit
   presentation of the singular homology of the base by finite unions of trivializing open sets.
-* `TauCeti.singularHomology_thomPair_hom_ext`: morphisms out of the top-degree homology of the Thom
-  pair are determined on the fibres.
-* `TauCeti.existsUnique_singularCohomology_thomPairOver_iUnion`: compatible top-degree classes
-  over an arbitrary trivializing open cover glue uniquely over its union.
-* `TauCeti.existsUnique_singularCohomology_thomPair_of_iUnion_eq_univ`,
-  `TauCeti.singularCohomology_thomPair_ext`: the same for a cover of the base, stated on the Thom
-  pair `(E, E₀)` and on fibres.
-* `TauCeti.exists_singularCohomology_thomPair_fiber`: local classes realizing prescribed fibre
-  classes near every point glue to a class of the Thom pair `(E, E₀)`.
-* `TauCeti.existsUnique_singularCohomology_thomPair_fiber_of_two_eq_zero`: when `2 = 0` in the
-  coefficients, every class of `(F, F ∖ {0})` spreads uniquely to a class of `(E, E₀)` restricting
-  on each fibre to its pull-back along every linear trivialization.
-* `TauCeti.exists_isThomClass_of_two_eq_zero`: every real vector bundle has a Thom class with
-  coefficients in a ring in which `2 = 0`, such as a field of characteristic two.
-* `TauCeti.existsUnique_isThomClass_of_subsingleton_units`: every real vector bundle has a unique
-  Thom class with coefficients in a ring whose only unit is `1`, such as `ZMod 2`.
+* {forward}`TauCeti.singularHomology_thomPair_hom_ext`: morphisms out of the top-degree homology of
+  the Thom pair are determined on the fibres.
+* {forward}`TauCeti.existsUnique_singularCohomology_thomPairOver_iUnion`: compatible top-degree
+  classes over an arbitrary trivializing open cover glue uniquely over its union.
+* {forward}`TauCeti.existsUnique_singularCohomology_thomPair_of_iUnion_eq_univ`,
+  {forward}`TauCeti.singularCohomology_thomPair_ext`: the same for a cover of the base, stated on
+  the Thom pair $`(E, E_0)` and on fibres.
+* {forward}`TauCeti.exists_singularCohomology_thomPair_fiber`: local classes realizing prescribed
+  fibre classes near every point glue to a class of the Thom pair $`(E, E_0)`.
+* {forward}`TauCeti.existsUnique_singularCohomology_thomPair_fiber_of_two_eq_zero`: when $`2 = 0` in
+  the coefficients, every class of $`(F, F \setminus \{0\})` spreads uniquely to a class of
+  $`(E, E_0)` restricting on each fibre to its pull-back along every linear trivialization.
+* {forward}`TauCeti.exists_isThomClass_of_two_eq_zero`: every real vector bundle has a Thom class
+  with coefficients in a ring in which $`2 = 0`, such as a field of characteristic two.
+* {forward}`TauCeti.existsUnique_isThomClass_of_subsingleton_units`: every real vector bundle has a
+  unique Thom class with coefficients in a ring whose only unit is $`1`, such as {lean}`ZMod 2`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, §10, Lemma 10.3 and
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, §10, Lemma 10.3 and
   the proof of Theorem 10.4 (finite trivializing unions and directed unions of chains).
-* A. Hatcher, *Algebraic Topology*, §4.D, Theorem 4D.10 and its proof, which also covers
-  `ℤ/2` coefficients for bundles without an orientation.
+* A. Hatcher, _Algebraic Topology_, §4.D, Theorem 4D.10 and its proof, which also covers
+  $`\mathbb{Z}/2` coefficients for bundles without an orientation.
 -/
 
 public noncomputable section
@@ -218,8 +226,8 @@ def isColimitMapCoconeSingularHomologyThomPairFiniteTrivializingUnion
         exact h⟩⟩)
 
 /-- Each leg of the homology cocone of finite trivializing unions is, up to the identifications
-`TopPair.singularHomologyFunctor_obj`, the map induced by the restriction from the union to the
-whole Thom pair. -/
+{name}`TopPair.singularHomologyFunctor_obj`, the map induced by the restriction from the union to
+the whole Thom pair. -/
 @[reassoc]
 theorem singularHomologyFunctor_mapCocone_thomPairFiniteTrivializingUnionCocone_ι_app
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C] [CategoryWithHomology C]
@@ -235,8 +243,9 @@ theorem singularHomologyFunctor_mapCocone_thomPairFiniteTrivializingUnionCocone_
             (thomPairOverUnivIso F E).hom) R n := by
   simp [TopPair.singularHomologyMap_comp]
 
-/-- Applying `TopPair.singularHomologyFunctor` to `thomPairFiniteTrivializingUnionDiagram` at `s`
-gives the singular homology of `thomPairOver` over that finite trivializing union. -/
+/-- Applying {name}`TopPair.singularHomologyFunctor` to
+{name}`thomPairFiniteTrivializingUnionDiagram` at {lean}`s` gives the singular homology of
+{name}`thomPairOver` over that finite trivializing union. -/
 theorem singularHomologyFunctor_obj_thomPairFiniteTrivializingUnionDiagram_obj
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C] [CategoryWithHomology C]
     (R : C) (n : ℕ) (s : Finset B) :
@@ -245,8 +254,9 @@ theorem singularHomologyFunctor_obj_thomPairFiniteTrivializingUnionDiagram_obj
       (thomPairOver F E (⋃ b ∈ s, (trivializationAt F E b).baseSet)).singularHomology R n := by
   rw [thomPairFiniteTrivializingUnionDiagram_obj, TopPair.singularHomologyFunctor_obj]
 
-/-- Applying `TopPair.singularHomologyFunctor` to the cocone point of
-`thomPairFiniteTrivializingUnionCocone` gives the singular homology of `thomPair F E`. -/
+/-- Applying {name}`TopPair.singularHomologyFunctor` to the cocone point of
+{name}`thomPairFiniteTrivializingUnionCocone` gives the singular homology of {lean}`thomPair F E`.
+-/
 theorem singularHomologyFunctor_obj_thomPairFiniteTrivializingUnionCocone_pt
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C] [CategoryWithHomology C]
     (R : C) (n : ℕ) :
@@ -260,19 +270,19 @@ section BaseDirectedUnion
 omit [∀ b, Zero (E b)]
 variable (F E)
 
-/-- Filtered diagram of finite unions of the chosen trivializing open sets in `B`. -/
+/-- Filtered diagram of finite unions of the chosen trivializing open sets in {lean}`B`. -/
 def baseFiniteTrivializingUnionDiagram : Finset B ⥤ TopCat.{w} where
   obj s := TopCat.of ↥(⋃ b ∈ s, (trivializationAt F E b).baseSet)
   map f := TopCat.ofHom
     (ContinuousMap.inclusion (biUnion_subset_biUnion_left (Finset.coe_subset.2 f.le)))
 
-/-- The object of `TauCeti.baseFiniteTrivializingUnionDiagram` at `s`. -/
+/-- The object of {name}`TauCeti.baseFiniteTrivializingUnionDiagram` at {lean}`s`. -/
 @[simp]
 theorem baseFiniteTrivializingUnionDiagram_obj (s : Finset B) :
     (baseFiniteTrivializingUnionDiagram (B := B) F E).obj s =
       TopCat.of ↥(⋃ b ∈ s, (trivializationAt F E b).baseSet) := (rfl)
 
-/-- Morphisms in `TauCeti.baseFiniteTrivializingUnionDiagram` are subspace inclusions. -/
+/-- Morphisms in {name}`TauCeti.baseFiniteTrivializingUnionDiagram` are subspace inclusions. -/
 @[simp]
 theorem baseFiniteTrivializingUnionDiagram_map {s t : Finset B} (f : s ⟶ t) :
     (baseFiniteTrivializingUnionDiagram (B := B) F E).map f =
@@ -283,18 +293,19 @@ theorem baseFiniteTrivializingUnionDiagram_map {s t : Finset B} (f : s ⟶ t) :
   (conj_eqToHom_iff_heq _ _ (baseFiniteTrivializingUnionDiagram_obj F E s)
     (baseFiniteTrivializingUnionDiagram_obj F E t)).2 HEq.rfl
 
-/-- Cocone of inclusions from finite unions of the chosen trivializing open sets into `B`. -/
+/-- Cocone of inclusions from finite unions of the chosen trivializing open sets into {lean}`B`. -/
 def baseFiniteTrivializingUnionCocone :
     Cocone (baseFiniteTrivializingUnionDiagram (B := B) F E) where
   pt := TopCat.of B
   ι := { app _ := TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩ }
 
-/-- The cocone point of `TauCeti.baseFiniteTrivializingUnionCocone` is `TopCat.of B`. -/
+/-- The cocone point of {name}`TauCeti.baseFiniteTrivializingUnionCocone` is {lean}`TopCat.of B`. -/
 @[simp]
 theorem baseFiniteTrivializingUnionCocone_pt :
     (baseFiniteTrivializingUnionCocone (B := B) F E).pt = TopCat.of B := (rfl)
 
-/-- The `s`-coprojection of `TauCeti.baseFiniteTrivializingUnionCocone` is `Subtype.val`. -/
+/-- The {lean}`s`-coprojection of {name}`TauCeti.baseFiniteTrivializingUnionCocone` is
+{name}`Subtype.val`. -/
 @[simp]
 theorem baseFiniteTrivializingUnionCocone_ι_app (s : Finset B) :
     (baseFiniteTrivializingUnionCocone (B := B) F E).ι.app s =
@@ -305,8 +316,8 @@ theorem baseFiniteTrivializingUnionCocone_ι_app (s : Finset B) :
     (baseFiniteTrivializingUnionDiagram_obj F E s)
     (baseFiniteTrivializingUnionCocone_pt (B := B) F E)).2 HEq.rfl
 
-/-- Singular homology of `B` is the filtered colimit over finite unions of the chosen trivializing
-open sets, for coefficients with exact filtered colimits. -/
+/-- Singular homology of {lean}`B` is the filtered colimit over finite unions of the chosen
+trivializing open sets, for coefficients with exact filtered colimits. -/
 def isColimitMapCoconeSingularHomologyBaseFiniteTrivializingUnion
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
     [HasFilteredColimitsOfSize.{w, w} C] [AB5OfSize.{w, w} C] (R : C) (p : ℕ) :
@@ -391,8 +402,9 @@ private theorem existsUnique_thomCover
       (fun i _ ↦ hWo i) (fun i _ ↦ hWe i) hm) v (fun f ↦ hv f.le)
 
 /-- Compatible top-degree classes over an arbitrary trivializing open cover glue uniquely.
-Compatibility need only be checked after restricting to the fibre over each point of an
-overlap. Coefficients are `Hom(C(-; R), M)` over any commutative ring, with `R` projective. -/
+Compatibility need only be checked after restricting to the fibre over each point of an overlap.
+Coefficients are $`\operatorname{Hom}(C(-; R), M)` over any commutative ring, with {lean}`R`
+projective. -/
 theorem existsUnique_singularCohomology_thomPairOver_iUnion
     {k : Type*} [CommRing k] [Linear k (ModuleCat.{w} k)] (R M : ModuleCat.{w} k)
     [Module.Projective k R]
@@ -481,12 +493,12 @@ private theorem singularCohomology_thomPair_ext_of_iUnion_eq_univ
     exact (h b).symm
   rw [← hψ x, hxy, hψ]
 
-/-- **Compatible local classes over a trivializing open cover glue uniquely to the Thom pair.**
-Let the open sets `W i` cover the base, each lying in the base set of a linear trivialization, and
-let `u i ∈ Hʳ(E|_{W i}, E₀|_{W i}; R, M)`, `r = dim F` and `R` projective, have the same restriction
-to the fibre pair `(E_b, E_b ∖ {0})` over every point `b` lying in two of the sets. Then there is a
-unique class of `Hʳ(E, E₀; R, M)` whose restriction to the fibre over each `b ∈ W i` is that of
-`u i`. The base need not be compact, Hausdorff or paracompact. -/
+/-- *Compatible local classes over a trivializing open cover glue uniquely to the Thom pair.* Let
+the open sets $`W(i)` cover the base, each lying in the base set of a linear trivialization, and let
+$`u(i) \in H^r(E|_{W(i)}, E_0|_{W(i)}; R, M)`, $`r = \dim F` and {lean}`R` projective, have the same
+restriction to the fibre pair $`(E_b, E_b \setminus \{0\})` over every point $`b` lying in two of
+the sets. Then there is a unique class of $`H^r(E, E_0; R, M)` whose restriction to the fibre over
+each $`b \in W i` is that of $`u(i)`. The base need not be compact, Hausdorff or paracompact. -/
 theorem existsUnique_singularCohomology_thomPair_of_iUnion_eq_univ
     {k : Type*} [CommRing k] [Linear k (ModuleCat.{w} k)] (R M : ModuleCat.{w} k)
     [Module.Projective k R]
@@ -517,12 +529,12 @@ theorem existsUnique_singularCohomology_thomPair_of_iUnion_eq_univ
   obtain ⟨i, hi⟩ := mem_iUnion.1 (hW.ge (mem_univ b))
   rw [hz i b hi, hx i b hi]
 
-/-- **Local classes with prescribed fibre restrictions glue**: if every point has an open
-neighbourhood `W`, lying in the base set of a linear trivialization, over which some class of
-`Hʳ(E|_W, E₀|_W; R, M)`, `r = dim F` and `R` projective, restricts on the fibre pair over each
-`b ∈ W` to a prescribed class `g b ∈ Hʳ(E_b, E_b ∖ {0}; R, M)`, then some class of
-`Hʳ(E, E₀; R, M)` restricts to `g b` on the fibre pair over every point `b`. The base is
-arbitrary; by `TauCeti.singularCohomology_thomPair_ext` the class is unique. -/
+/-- *Local classes with prescribed fibre restrictions glue*: if every point has an open
+neighbourhood $`W`, lying in the base set of a linear trivialization, over which some class of
+$`H^r(E|_W, E_0|_W; R, M)`, $`r = \dim F` and {lean}`R` projective, restricts on the fibre pair over
+each $`b \in W` to a prescribed class $`g(b) \in H^r(E_b, E_b \setminus \{0\}; R, M)`, then some
+class of $`H^r(E, E_0; R, M)` restricts to $`g(b)` on the fibre pair over every point $`b`. The base
+is arbitrary; by {forward}`TauCeti.singularCohomology_thomPair_ext` the class is unique. -/
 theorem exists_singularCohomology_thomPair_fiber
     {k : Type*} [CommRing k] [Linear k (ModuleCat.{w} k)] {R M : ModuleCat.{w} k}
     [Module.Projective k R]
@@ -549,7 +561,8 @@ variable {B : Type w} [TopologicalSpace B] {F : Type w}
   [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
 /-- The homology of the Thom pair of a real vector bundle vanishes below the rank, for a model fibre
-in the universe of the base: `TauCeti.isZero_singularHomology_thomPair` for such model fibres. -/
+in the universe of the base: {forward}`TauCeti.isZero_singularHomology_thomPair` for such model
+fibres. -/
 private theorem isZero_singularHomology_thomPair_sameUniverse
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
     [HasFilteredColimitsOfSize.{w, w} C] [AB5OfSize.{w, w} C]
@@ -579,11 +592,11 @@ theorem isZero_singularHomology_thomPair {F : Type*} [NormedAddCommGroup F] [Nor
   exact (isZero_singularHomology_thomPair_sameUniverse R (by simpa using hn)).of_iso
     ((thomPair F E).singularHomologyMapIso R (thomPairModelFiberIso h_ind).symm n)
 
-/-- **Morphisms out of the top-degree homology of the Thom pair are determined on the fibres**:
-two morphisms out of `Hᵣ(E, E₀)`, `r = dim F`, which agree after the inclusion of the fibre pair
-`(E_b, E_b ∖ {0})` over every point `b`, are equal. Equivalently, the images of the fibre pairs
-generate `Hᵣ(E, E₀)`. The base is arbitrary; the coefficients lie in an abelian category with exact
-filtered colimits. -/
+/-- *Morphisms out of the top-degree homology of the Thom pair are determined on the fibres*: two
+morphisms out of $`H_r(E, E_0)`, $`r = \dim F`, which agree after the inclusion of the fibre pair
+$`(E_b, E_b \setminus \{0\})` over every point $`b`, are equal. Equivalently, the images of the
+fibre pairs generate $`H_r(E, E_0)`. The base is arbitrary; the coefficients lie in an abelian
+category with exact filtered colimits. -/
 theorem singularHomology_thomPair_hom_ext
     {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
     [HasFilteredColimitsOfSize.{w, w} C] [AB5OfSize.{w, w} C] {R T : C}
@@ -618,10 +631,10 @@ theorem isZero_singularCohomology_thomPair {F : Type*} [NormedAddCommGroup F] [N
   TopPair.isZero_singularCohomology_of_isZero_singularHomology _ R M n fun _ hj ↦
     isZero_singularHomology_thomPair R (hj.trans_lt hn)
 
-/-- **Pullback to the nonzero vectors is injective below the rank.** For a real vector bundle of
-rank `r` over an arbitrary base and `n < r`, the pullback `Hⁿ(B) ⟶ Hⁿ(E₀)` along the restriction
-`π₀ : E₀ → B` of the projection is injective, with projective chain coefficients: its kernel is the
-image of the Euler class map out of `Hⁿ(E, E₀)`, which vanishes. -/
+/-- *Pullback to the nonzero vectors is injective below the rank.* For a real vector bundle of rank
+$`r` over an arbitrary base and $`n < r`, the pullback $`H^n(B) \longrightarrow H^n(E_0)` along the
+restriction $`\pi_0 : E_0 \to B` of the projection is injective, with projective chain coefficients:
+its kernel is the image of the Euler class map out of $`H^n(E, E_0)`, which vanishes. -/
 theorem injective_singularCohomologyMap_zeroSectionComplProjHom {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle ℝ F E] {k : Type*}
@@ -635,7 +648,7 @@ theorem injective_singularCohomologyMap_zeroSectionComplProjHom {F : Type*}
   rw [(ModuleCat.isZero_iff_subsingleton.1 (isZero_singularCohomology_thomPair R M hn)).elim u 0,
     map_zero]
 
-/-- **A top-degree class of the Thom pair is determined by its restrictions to the fibres**, over
+/-- *A top-degree class of the Thom pair is determined by its restrictions to the fibres*, over
 an arbitrary base, with projective chain coefficients. -/
 theorem singularCohomology_thomPair_ext
     {k : Type*} [CommRing k] [Linear k (ModuleCat.{w} k)] {R M : ModuleCat.{w} k}
@@ -648,13 +661,15 @@ theorem singularCohomology_thomPair_ext
     (fun b ↦ (trivializationAt F E b).open_baseSet)
     (fun b ↦ ⟨trivializationAt F E b, inferInstance, subset_rfl⟩) h
 
-/-- **In characteristic two, every class of the model fibre pair spreads to the Thom pair.** If
-`2 = 0` in the commutative ring `K`, then for every class `g ∈ Hʳ(F, F ∖ {0}; R, M)`, `r = dim F`
-and `R` projective, there is a unique class of `Hʳ(E, E₀; R, M)` whose restriction to the fibre
-pair `(E_b, E_b ∖ {0})` over every point `b` is the pull-back of `g` along every linear
-trivialization whose base set contains `b`. No orientation of the bundle is needed, and the base is
-arbitrary. With an orientation instead of `2 = 0`, the analogous statement is
-`TauCeti.VectorBundleOrientation.existsUnique_singularCohomology_thomPair_fiber`. -/
+/-- *In characteristic two, every class of the model fibre pair spreads to the Thom pair.* If
+$`2 = 0` in the commutative ring {lean}`K`, then for every class
+$`g \in H^r(F, F \setminus \{0\}; R, M)`, $`r = \dim F` and {lean}`R` projective, there is a unique
+class of $`H^r(E, E_0; R, M)` whose restriction to the fibre pair $`(E_b, E_b \setminus \{0\})` over
+every point $`b` is the pull-back of {lean}`g` along every linear trivialization whose base set
+contains $`b`. No orientation of the bundle is needed, and the base is arbitrary. With an
+orientation instead of $`2 = 0`, the analogous statement is
+{name (scope := "TauCeti.Topology.VectorBundle.Orientation.ThomClass")}`TauCeti.VectorBundleOrientation.existsUnique_singularCohomology_thomPair_fiber`.
+-/
 theorem existsUnique_singularCohomology_thomPair_fiber_of_two_eq_zero {K : Type*} [CommRing K]
     (h2 : (2 : K) = 0) {R M : ModuleCat.{w} K} [Module.Projective K R]
     (g : (TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularCohomology R K M
@@ -689,7 +704,7 @@ theorem existsUnique_singularCohomology_thomPair_fiber_of_two_eq_zero {K : Type*
   exact (hy (trivializationAt F E b) b hb).trans (hx' (trivializationAt F E b) b hb).symm
 
 /-- In characteristic two a real vector bundle whose model fibre lies in the universe of the base
-has a Thom class: `TauCeti.exists_isThomClass_of_two_eq_zero` for such model fibres. -/
+has a Thom class: {forward}`TauCeti.exists_isThomClass_of_two_eq_zero` for such model fibres. -/
 private theorem exists_isThomClass_of_two_eq_zero_sameUniverse (K : Type w) [CommRing K]
     (h2 : (2 : K) = 0) :
     ∃ u : (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K)
@@ -706,13 +721,13 @@ private theorem exists_isThomClass_of_two_eq_zero_sameUniverse (K : Type w) [Com
       (mem_baseSet_trivializationAt F E b)).complZeroPairIso.op
         ).toLinearEquiv.span_singleton_apply_eq_top_iff.2 hg
 
-/-- **In characteristic two every real vector bundle has a Thom class**: if `2 = 0` in the
-commutative ring `K`, for instance for every field of characteristic two, then there is a class
-of `Hʳ(E, E₀; K, K)`, `r = dim F`, restricting to a generator of `Hʳ(E_b, E_b ∖ {0}; K, K) ≅ K` on
-every fibre. No orientation of the bundle is needed, the base is arbitrary, and the model fibre may
-lie in any universe. It is unique when `1` is the only unit of `K`
-(`TauCeti.existsUnique_isThomClass_of_subsingleton_units`); in general any unit multiple of it is
-again a Thom class. -/
+/-- *In characteristic two every real vector bundle has a Thom class*: if $`2 = 0` in the
+commutative ring {lean}`K`, for instance for every field of characteristic two, then there is a
+class of $`H^r(E, E_0; K, K)`, $`r = \dim F`, restricting to a generator of
+$`H^r(E_b, E_b \setminus \{0\}; K, K) \cong K` on every fibre. No orientation of the bundle is
+needed, the base is arbitrary, and the model fibre may lie in any universe. It is unique when $`1`
+is the only unit of {lean}`K` ({forward}`TauCeti.existsUnique_isThomClass_of_subsingleton_units`);
+in general any unit multiple of it is again a Thom class. -/
 theorem exists_isThomClass_of_two_eq_zero {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E]
     [VectorBundle ℝ F E] (K : Type w) [CommRing K] (h2 : (2 : K) = 0) :
@@ -728,19 +743,20 @@ section SubsingletonUnits
 
 variable (K : Type w) [CommRing K] [Subsingleton Kˣ]
 
-/-- With coefficients in a ring whose only unit is `1`, the top-degree cohomology of a fibre pair,
-being isomorphic to `K`, has a single generator. -/
+/-- With coefficients in a ring whose only unit is $`1`, the top-degree cohomology of a fibre pair,
+being isomorphic to {lean}`K`, has a single generator. -/
 private theorem eq_of_span_fiber_eq_top {b : B}
     {x y : (TopPair.ofSubset (X := TopCat.of (E b)) ({0}ᶜ : Set (E b))).singularCohomology
       (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ F)}
     (hx : Submodule.span K {x} = ⊤) (hy : Submodule.span K {y} = ⊤) : x = y :=
   LinearEquiv.eq_of_span_singleton_eq_top (fiberCohomologyEquivSelf F E K b) hx hy
 
-/-- **Every real vector bundle has a unique Thom class** with coefficients in a commutative ring
-`K` whose only unit is `1`, such as `ZMod 2`: there is exactly one class of `Hʳ(E, E₀; K, K)`,
-`r = dim F`, restricting to a generator of `Hʳ(E_b, E_b ∖ {0}; K, K) ≅ K` on every fibre. No
-orientation of the bundle is needed, and the base is arbitrary; for `K = ZMod 2` this is the
-mod `2` Thom class. -/
+/-- *Every real vector bundle has a unique Thom class* with coefficients in a commutative ring
+{lean}`K` whose only unit is $`1`, such as {lean}`ZMod 2`: there is exactly one class of
+$`H^r(E, E_0; K, K)`, $`r = \dim F`, restricting to a generator of
+$`H^r(E_b, E_b \setminus \{0\}; K, K) \cong K` on every fibre. No orientation of the bundle is
+needed, and the base is arbitrary; for {forward_lean}`K = ZMod 2` this is the mod $`2` Thom class.
+-/
 theorem existsUnique_isThomClass_of_subsingleton_units :
     ∃! u : (thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K)
       (finrank ℝ F), IsThomClass F E u := by

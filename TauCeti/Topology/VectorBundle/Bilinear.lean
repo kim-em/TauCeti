@@ -12,6 +12,9 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.VectorBundle.Section
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity and comparison in bilinear bundles
@@ -28,18 +31,18 @@ or choice of norms on the fibres is required.
 
 The file also records that pulling back a fixed bilinear form on the model fibre along a
 trivialization gives a bilinear field continuous on its base set
-(`TauCeti.continuousOn_trivializationAt_pullbackForm`), the local building block for continuous
-Riemannian metrics. Conversely, a field of bilinear forms is continuous as soon as its entries
-read in every preferred trivialization are continuous on its base set
-(`TauCeti.continuous_totalSpaceMk_bilinear_of_continuousOn`).
+({forward}`TauCeti.continuousOn_trivializationAt_pullbackForm`), the local building block for
+continuous Riemannian metrics. Conversely, a field of bilinear forms is continuous as soon as its
+entries read in every preferred trivialization are continuous on its base set
+({forward}`TauCeti.continuous_totalSpaceMk_bilinear_of_continuousOn`).
 
-`IsCompact.exists_pos_eventually_mul_bilinear_apply_self_le_and_le_mul` gives quantitative openness:
-two families positive at one parameter on a compact set have uniform positive two-sided
+{forward}`IsCompact.exists_pos_eventually_mul_bilinear_apply_self_le_and_le_mul` gives quantitative
+openness: two families positive at one parameter on a compact set have uniform positive two-sided
 comparison constants for nearby parameters. Neither symmetry nor a background metric is needed.
 
 The openness proof uses the matrix-cone openness theorem
-`TauCeti.isOpen_setOfPred_re_dotProduct_pos`, transported through a basis and the native
-iterated hom-bundle trivializations.
+{name (scope := "TauCeti.Analysis.Matrix.PosDef")}`TauCeti.isOpen_setOfPred_re_dotProduct_pos`,
+transported through a basis and the native iterated hom-bundle trivializations.
 -/
 
 public section
@@ -78,9 +81,9 @@ theorem forall_inCoordinates_bilinear_apply_self_pos_iff {x₀ x : B}
   · intro h v hv
     exact h (e.symm v) (by simpa using hv)
 
-/-- The field of bilinear forms `b ↦ φ (e b ·) (e b ·)` obtained by pulling back a fixed bilinear
-form `φ` on the model fibre along the preferred trivialization `e` at `x` is continuous on the base
-set of `e`. -/
+/-- The field of bilinear forms $`b \mapsto \varphi(e(b)(\cdot), e(b)(\cdot))` obtained by pulling
+back a fixed bilinear form {lean}`φ` on the model fibre along the preferred trivialization $`e` at
+{lean}`x` is continuous on the base set of $`e`. -/
 theorem continuousOn_trivializationAt_pullbackForm (φ : F →L[ℝ] F →L[ℝ] ℝ) (x : B) :
     ContinuousOn
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) b
@@ -98,9 +101,9 @@ theorem continuousOn_trivializationAt_pullbackForm (φ : F →L[ℝ] F →L[ℝ]
 
 variable [FiniteDimensional ℝ F]
 
-/-- A field `A` of bilinear forms on the fibres is continuous, as a section of the bundle of
-bilinear forms, when for each preferred trivialization `e` and all `v w` in the model fibre the
-entry `b ↦ A b (e⁻¹ v) (e⁻¹ w)` is continuous on the base set of `e`. -/
+/-- A field {lean}`A` of bilinear forms on the fibres is continuous, as a section of the bundle of
+bilinear forms, when for each preferred trivialization $`e` and all $`v, w` in the model fibre the
+entry $`b \mapsto A(b)(e^{-1}(v), e^{-1}(w))` is continuous on the base set of $`e`. -/
 theorem continuous_totalSpaceMk_bilinear_of_continuousOn {A : ∀ b, V b →L[ℝ] V b →L[ℝ] ℝ}
     (hA : ∀ (x : B) (v w : F), ContinuousOn
       (fun b ↦ A b ((trivializationAt F V x).symm b v) ((trivializationAt F V x).symm b w))
@@ -169,10 +172,10 @@ variable {B : Type*} [TopologicalSpace B]
   {P : Type*} [TopologicalSpace P] {p₀ : P} {K : Set B}
   {b b₀ : P → ∀ x : K, V x →L[ℝ] V x →L[ℝ] ℝ}
 
-/-- In a finite-rank real vector bundle, if `b` is positive at `p₀` over the compact set `K`,
-then a single positive multiple of `b₀` is bounded above by `b` on `K` for all parameters near
-`p₀`. Both families need only be continuous at points over `p₀` in the product with `K`;
-`b₀` need not be positive. -/
+/-- In a finite-rank real vector bundle, if {lean}`b` is positive at {lean}`p₀` over the compact set
+{lean}`K`, then a single positive multiple of {lean}`b₀` is bounded above by {lean}`b` on {lean}`K`
+for all parameters near {lean}`p₀`. Both families need only be continuous at points over {lean}`p₀`
+in the product with {lean}`K`; {lean}`b₀` need not be positive. -/
 theorem IsCompact.exists_pos_eventually_mul_bilinear_apply_self_le (hK : IsCompact K)
     (hb : ∀ x : K, ContinuousAt (fun q : P × K ↦
       TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) (E := fun y ↦ V y →L[ℝ] V y →L[ℝ] ℝ)
@@ -216,9 +219,9 @@ theorem IsCompact.exists_pos_eventually_mul_bilinear_apply_self_le (hK : IsCompa
     simp only [add_apply, smul_apply, smul_eq_mul, neg_mul] at hle
     linarith
 
-/-- In a finite-rank real vector bundle, two families of bilinear fields positive at `p₀` over
-a compact set admit uniform positive two-sided comparison bounds for all parameters near `p₀`.
-Continuity is only required at points over `p₀` in the product of the parameter space with the
+/-- In a finite-rank real vector bundle, two families of bilinear fields positive at {lean}`p₀` over
+a compact set admit uniform positive two-sided comparison bounds for all parameters near {lean}`p₀`.
+Continuity is only required at points over {lean}`p₀` in the product of the parameter space with the
 compact subset. The bounds do not require symmetry or a background fibre norm. -/
 theorem IsCompact.exists_pos_eventually_mul_bilinear_apply_self_le_and_le_mul (hK : IsCompact K)
     (hb : ∀ x : K, ContinuousAt (fun q : P × K ↦

@@ -10,67 +10,79 @@ public import Mathlib.Topology.Separation.Regular
 public import TauCeti.Topology.Sets.KuratowskiLimit
 import TauCeti.Logic.Function.Extend
 import TauCeti.Order.Filter.Cofinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Outer and inner limits of families of sets
 
-For a family of sets `C : ι → Set X` in a topological space, indexed along a filter `l`, the
-*outer limit* is the set of points every neighbourhood of which frequently meets `C i` along `l`,
-and the *inner limit* is the set of points every neighbourhood of which eventually meets `C i`.
-For a sequence `C : ℕ → Set X` along `atTop` these are the points every neighbourhood of which
-meets `C n` for infinitely many `n`, respectively for all large `n`. The family converges to `D`
-in the Painlevé–Kuratowski sense, `TauCeti.IsKuratowskiLimit l C D`, exactly when the outer limit
-lies in `D` and `D` in the inner limit
-(`TauCeti.isKuratowskiLimit_iff_outerLimit_subset_and_subset_innerLimit`); since along a
-nontrivial filter the inner limit lies in the outer limit, both limits are then `D`.
+For a family of sets {forward_lean (ns := TauCeti)}`(C : ι → Set X)` in a topological space, indexed
+along a filter $`l`, the _outer limit_ is the set of points every neighbourhood of which frequently
+meets $`C(i)` along $`l`, and the _inner limit_ is the set of points every neighbourhood of which
+eventually meets $`C(i)`. For a sequence {forward_lean (ns := TauCeti)}`(C : ℕ → Set X)` along
+{name (full := Filter.atTop)}`atTop` these are the points every neighbourhood of which meets $`C(n)`
+for infinitely many $`n`, respectively for all large $`n`. The family converges to $`D` in the
+Painlevé–Kuratowski sense, {forward}`TauCeti.IsKuratowskiLimit` of $`l`, $`C`, $`D`, exactly when
+the outer limit lies in $`D` and $`D` in the inner limit
+({forward}`TauCeti.isKuratowskiLimit_iff_outerLimit_subset_and_subset_innerLimit`); since along a
+nontrivial filter the inner limit lies in the outer limit, both limits are then $`D`.
 
-This is the convergence of sets under which variational analysis takes its limits: epigraphs
-of functions (epi-convergence), graphs of set-valued maps such as subdifferentials (graphical
+This is the convergence of sets under which variational analysis takes its limits: epigraphs of
+functions (epi-convergence), graphs of set-valued maps such as subdifferentials (graphical
 convergence), and regular normals (limiting normal cones) are all compared through outer and inner
-limits. The limits are defined through neighbourhoods, so that they make sense in every
-topological space; in a space where the neighbourhoods of the point are countably generated they
-are described by sequences, which is the form in which Rockafellar and Wets define them in `ℝⁿ`.
+limits. The limits are defined through neighbourhoods, so that they make sense in every topological
+space; in a space where the neighbourhoods of the point are countably generated they are described
+by sequences, which is the form in which Rockafellar and Wets define them in $`\mathbb{R}^n`.
 
-Mathlib's ω-limit `omegaLimit l ϕ s` of a family of maps is the outer limit of the images
-`ϕ i '' s` (compare `mem_omegaLimit_iff_frequently₂`); here the sets `C i` are arbitrary, possibly
-empty, and need not be images of one set.
+Mathlib's ω-limit $`\operatorname{omegaLimit}(l, \phi, s)` of a family of maps is the outer limit of
+the images $`\phi i '' s` (compare
+{name (scope := "Mathlib.Dynamics.OmegaLimit")}`mem_omegaLimit_iff_frequently₂`); here the sets
+$`C(i)` are arbitrary, possibly empty, and need not be images of one set.
 
 ## Main definitions
 
-* `TauCeti.outerLimit l C` and `TauCeti.innerLimit l C`: the outer and inner limits of `C`
-  along `l`.
+* {forward}`TauCeti.outerLimit` and {forward}`TauCeti.innerLimit` of $`l` and $`C`: the outer
+  and inner limits of $`C` along $`l`.
 
 ## Main results
 
-* `TauCeti.outerLimit_eq_iInter_closure_iUnion`,
-  `TauCeti.outerLimit_atTop_eq_iInter_closure_iUnion`: the outer limit is
-  `⋂ s ∈ l, closure (⋃ i ∈ s, C i)`, and along `atTop` it is `⋂ N, closure (⋃ n ≥ N, C n)`.
-* `TauCeti.isClosed_outerLimit`, `TauCeti.isClosed_innerLimit`: both limits are closed.
-* `TauCeti.innerLimit_subset_outerLimit`: along a nontrivial filter the inner limit lies in the
-  outer limit.
-* `TauCeti.outerLimit_closure`, `TauCeti.innerLimit_closure`: neither limit changes when every
-  `C i` is replaced by its closure.
-* `TauCeti.mem_outerLimit_iff_exists_seq`, `TauCeti.mem_innerLimit_iff_exists_seq`: when the
-  neighbourhood filter of `x` is countably generated, `x` is in the outer limit of a sequence
-  exactly when it is the limit of points `u k ∈ C (φ k)` along a strictly increasing `φ`, and in
-  the inner limit exactly when it is the limit of points `u n ∈ C n` for all large `n`.
-* `TauCeti.continuousOn_of_tendsto_on_innerLimit` gives continuity of the limit of a sequence
-  of maps on varying domains when their values converge along all converging choices of points.
-* `TauCeti.isKuratowskiLimit_iff_outerLimit_subset_and_subset_innerLimit`,
-  `TauCeti.IsKuratowskiLimit.outerLimit_eq`, `TauCeti.IsKuratowskiLimit.innerLimit_eq`: a family
-  converges to `D` in the sense of Kuratowski exactly when its outer limit lies in `D` and `D` in
-  its inner limit, and then, along a nontrivial filter, both limits equal `D`.
-* `Monotone.isKuratowskiLimit_closure_iUnion`, `Antitone.isKuratowskiLimit_iInter_closure`: an
-  increasing family of sets indexed by a preorder converges along `atTop` to the closure of its
-  union, and a decreasing one to the intersection of the closures.
+* {forward}`TauCeti.outerLimit_eq_iInter_closure_iUnion`,
+  {forward}`TauCeti.outerLimit_atTop_eq_iInter_closure_iUnion`: the outer limit is
+  $`\bigcap_{s \in l} \operatorname{closure}\left(\bigcup_{i \in s} C(i)\right)`, and along
+  {name (full := Filter.atTop)}`atTop` it is
+  $`\bigcap_{N} \operatorname{closure}\left(\bigcup_{n \ge N} C(n)\right)`.
+* {forward}`TauCeti.isClosed_outerLimit`, {forward}`TauCeti.isClosed_innerLimit`: both limits are
+  closed.
+* {forward}`TauCeti.innerLimit_subset_outerLimit`: along a nontrivial filter the inner limit lies in
+  the outer limit.
+* {forward}`TauCeti.outerLimit_closure`, {forward}`TauCeti.innerLimit_closure`: neither limit
+  changes when every $`C(i)` is replaced by its closure.
+* {forward}`TauCeti.mem_outerLimit_iff_exists_seq`,
+  {forward}`TauCeti.mem_innerLimit_iff_exists_seq`: when the neighbourhood filter of $`x` is
+  countably generated, $`x` is in the outer limit of a sequence exactly when it is the limit of
+  points $`u(k) \in C(\varphi(k))` along a strictly increasing $`\varphi`, and in the inner limit
+  exactly when it is the limit of points $`u n \in C n` for all large $`n`.
+* {forward}`TauCeti.continuousOn_of_tendsto_on_innerLimit` gives continuity of the limit of a
+  sequence of maps on varying domains when their values converge along all converging choices of
+  points.
+* {forward}`TauCeti.isKuratowskiLimit_iff_outerLimit_subset_and_subset_innerLimit`,
+  {forward}`TauCeti.IsKuratowskiLimit.outerLimit_eq`,
+  {forward}`TauCeti.IsKuratowskiLimit.innerLimit_eq`: a family converges to $`D` in the sense of
+  Kuratowski exactly when its outer limit lies in $`D` and $`D` in its inner limit, and then, along
+  a nontrivial filter, both limits equal $`D`.
+* {forward}`Monotone.isKuratowskiLimit_closure_iUnion`,
+  {forward}`Antitone.isKuratowskiLimit_iInter_closure`: an increasing family of sets indexed by a
+  preorder converges along {name (full := Filter.atTop)}`atTop` to the closure of its union, and a
+  decreasing one to the intersection of the closures.
 
 Closedness and uniqueness of the limit, its stability under subsequences, and the compactness
-of the convergence in second-countable spaces are proved for `TauCeti.IsKuratowskiLimit` in
-`TauCeti.Topology.Sets.KuratowskiLimit`.
+of the convergence in second-countable spaces are proved for {name}`TauCeti.IsKuratowskiLimit` in
+{module}`TauCeti.Topology.Sets.KuratowskiLimit`.
 
 ## References
 
-* R. T. Rockafellar and R. J.-B. Wets, *Variational Analysis*, Grundlehren 317, Springer, 1998,
+* R. T. Rockafellar and R. J.-B. Wets, _Variational Analysis_, Grundlehren 317, Springer, 1998,
   Chapter 4: Definition 4.1 (p. 109), Exercise 4.3 (p. 111) and Proposition 4.4 (p. 111).
 -/
 
@@ -83,13 +95,13 @@ namespace TauCeti
 variable {X ι κ : Type*} [TopologicalSpace X] {l : Filter ι} {C C' : ι → Set X} {D : Set X}
   {x : X}
 
-/-- The *outer limit* of a family of sets along a filter `l`: the points every neighbourhood of
-which frequently meets `C i` along `l`. -/
+/-- The _outer limit_ of a family of sets along a filter {lean}`l`: the points every neighbourhood
+of which frequently meets $`C(i)` along {lean}`l`. -/
 def outerLimit (l : Filter ι) (C : ι → Set X) : Set X :=
   {x | ∀ U ∈ 𝓝 x, ∃ᶠ i in l, (C i ∩ U).Nonempty}
 
-/-- The *inner limit* of a family of sets along a filter `l`: the points every neighbourhood of
-which eventually meets `C i` along `l`. -/
+/-- The _inner limit_ of a family of sets along a filter {lean}`l`: the points every neighbourhood
+of which eventually meets $`C(i)` along {lean}`l`. -/
 def innerLimit (l : Filter ι) (C : ι → Set X) : Set X :=
   {x | ∀ U ∈ 𝓝 x, ∀ᶠ i in l, (C i ∩ U).Nonempty}
 
@@ -115,8 +127,8 @@ theorem _root_.Filter.HasBasis.mem_innerLimit_iff {ι' : Sort*} {p : ι' → Pro
   obtain ⟨j, hj, hjU⟩ := h.mem_iff.1 hU
   exact (hx j hj).mono fun _ hi => hi.mono (inter_subset_inter_right _ hjU)
 
-/-- Given a basis `s` of the filter `l`, the outer limit of `C` along `l` is the intersection
-over the basis sets `s j` of the closures of `⋃ i ∈ s j, C i`. -/
+/-- Given a basis {lean}`s` of the filter {lean}`l`, the outer limit of {lean}`C` along {lean}`l` is
+the intersection over the basis sets $`s(j)` of the closures of $`\bigcup i \in s j, C i`. -/
 theorem _root_.Filter.HasBasis.outerLimit_eq_iInter_closure_iUnion {ι' : Sort*} {p : ι' → Prop}
     {s : ι' → Set ι} (hl : l.HasBasis p s) (C : ι → Set X) :
     outerLimit l C = ⋂ (j) (_ : p j), closure (⋃ i ∈ s j, C i) := by
@@ -125,14 +137,14 @@ theorem _root_.Filter.HasBasis.outerLimit_eq_iInter_closure_iUnion {ι' : Sort*}
     inter_iUnion₂, nonempty_iUnion, inter_comm _ (C _), exists_prop]
   exact ⟨fun h j hj U hU => h U hU j hj, fun h U hU j hj => h j hj U hU⟩
 
-/-- The outer limit of `C` along `l` is the intersection over `s ∈ l` of the closures of
-`⋃ i ∈ s, C i`. -/
+/-- The outer limit of {lean}`C` along {lean}`l` is the intersection over $`s \in l` of the closures
+of $`\bigcup i \in s, C i`. -/
 theorem outerLimit_eq_iInter_closure_iUnion (l : Filter ι) (C : ι → Set X) :
     outerLimit l C = ⋂ s ∈ l, closure (⋃ i ∈ s, C i) :=
   l.basis_sets.outerLimit_eq_iInter_closure_iUnion C
 
-/-- The outer limit of `C` along `atTop` is the intersection over `N` of the closures of the
-tails `⋃ n ≥ N, C n`. -/
+/-- The outer limit of {lean}`C` along {name}`atTop` is the intersection over $`N` of the closures
+of the tails $`\bigcup n \ge N, C n`. -/
 theorem outerLimit_atTop_eq_iInter_closure_iUnion [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     (C : ι → Set X) : outerLimit atTop C = ⋂ N, closure (⋃ n ≥ N, C n) := by
   simp only [atTop_basis.outerLimit_eq_iInter_closure_iUnion, mem_Ici, iInter_true, ge_iff_le]
@@ -192,23 +204,24 @@ theorem innerLimit_subset_innerLimit_comp (C : ι → Set X) {l' : Filter κ} {�
 
 /-! ### Sequential description -/
 
-/-- The limit along `l` of points `u i ∈ C i`, for `i` eventually in `l`, is in the inner limit
-of `C`. -/
+/-- The limit along {lean}`l` of points $`u i \in C i`, for $`i` eventually in {lean}`l`, is in the
+inner limit of {lean}`C`. -/
 theorem mem_innerLimit_of_tendsto {u : ι → X} (hu : ∀ᶠ i in l, u i ∈ C i)
     (hux : Tendsto u l (𝓝 x)) : x ∈ innerLimit l C :=
   fun _ hU => (hu.and (hux hU)).mono fun i hi => ⟨u i, hi⟩
 
-/-- The limit along a nontrivial filter `l'` of points `u k ∈ C (φ k)`, for `k` eventually in `l'`,
-along a reindexing `φ` tending to `l` is in the outer limit of `C` along `l`. -/
+/-- The limit along a nontrivial filter {lean}`l'` of points $`u(k) \in C(\varphi(k))`, for $`k`
+eventually in {lean}`l'`, along a reindexing {lean}`φ` tending to {lean}`l` is in the outer limit of
+{lean}`C` along {lean}`l`. -/
 theorem mem_outerLimit_of_tendsto {l' : Filter κ} [l'.NeBot] {φ : κ → ι} (hφ : Tendsto φ l' l)
     {u : κ → X} (hu : ∀ᶠ k in l', u k ∈ C (φ k)) (hux : Tendsto u l' (𝓝 x)) :
     x ∈ outerLimit l C :=
   outerLimit_comp_subset C hφ <|
     innerLimit_subset_outerLimit _ (mem_innerLimit_of_tendsto (C := C ∘ φ) hu hux)
 
-/-- **Sequential description of the outer limit.** When the neighbourhood filter of `x` is
-countably generated, `x` is in the outer limit of a sequence `C` exactly when it is the limit of
-points `u k ∈ C (φ k)` along a strictly increasing `φ`. -/
+/-- *Sequential description of the outer limit.* When the neighbourhood filter of {lean}`x` is
+countably generated, {lean}`x` is in the outer limit of a sequence {lean}`C` exactly when it is the
+limit of points $`u(k) \in C(\varphi(k))` along a strictly increasing $`\varphi`. -/
 theorem mem_outerLimit_iff_exists_seq {C : ℕ → Set X} [(𝓝 x).IsCountablyGenerated] :
     x ∈ outerLimit atTop C ↔ ∃ φ : ℕ → ℕ, StrictMono φ ∧
       ∃ u : ℕ → X, (∀ k, u k ∈ C (φ k)) ∧ Tendsto u atTop (𝓝 x) := by
@@ -219,9 +232,9 @@ theorem mem_outerLimit_iff_exists_seq {C : ℕ → Set X} [(𝓝 x).IsCountablyG
   choose u hu using hφU
   exact ⟨φ, hφ, u, fun k => (hu k).1, hU.tendsto fun k => (hu k).2⟩
 
-/-- **Sequential description of the inner limit.** When the neighbourhood filter of `x` is
-countably generated, `x` is in the inner limit of a sequence `C` exactly when it is the limit of
-points `u n ∈ C n` for all large `n`. -/
+/-- *Sequential description of the inner limit.* When the neighbourhood filter of {lean}`x` is
+countably generated, {lean}`x` is in the inner limit of a sequence {lean}`C` exactly when it is the
+limit of points $`u n \in C n` for all large $`n`. -/
 theorem mem_innerLimit_iff_exists_seq {C : ℕ → Set X} [(𝓝 x).IsCountablyGenerated] :
     x ∈ innerLimit atTop C ↔
       ∃ u : ℕ → X, (∀ᶠ n in atTop, u n ∈ C n) ∧ Tendsto u atTop (𝓝 x) := by
@@ -262,9 +275,9 @@ theorem exists_seq_of_mem_innerLimit [(𝓝 x).IsCountablyGenerated]
     · exact (hne n).some_mem
   · filter_upwards [hu] with n hn using (ite_eq_left hn).symm
 
-/-- Suppose every sequence of points in the varying domains converging to `x` has images
-converging to `y`. If `x` is in the inner limit of the domains and in the outer limit of the
-preimages of a closed set, then `y` belongs to that closed set. -/
+/-- Suppose every sequence of points in the varying domains converging to {lean}`x` has images
+converging to {lean}`y`. If {lean}`x` is in the inner limit of the domains and in the outer limit of
+the preimages of a closed set, then {lean}`y` belongs to that closed set. -/
 theorem mem_of_mem_outerLimit_inter_preimage [(𝓝 x).IsCountablyGenerated]
     (hne : ∀ n, (A n).Nonempty) (hx : x ∈ innerLimit atTop A) {y : Y}
     (hg : ∀ u : ℕ → X, (∀ n, u n ∈ A n) → Tendsto u atTop (𝓝 x) →
@@ -318,8 +331,8 @@ theorem IsKuratowskiLimit.innerLimit_eq [l.NeBot] (h : IsKuratowskiLimit l C D) 
     innerLimit l C = D :=
   (Set.ext fun _ => h.mem_iff_eventually).symm
 
-/-- A family of sets converges to `D` in the sense of Kuratowski exactly when its outer limit is
-contained in `D` and `D` in its inner limit. -/
+/-- A family of sets converges to {lean}`D` in the sense of Kuratowski exactly when its outer limit
+is contained in {lean}`D` and {lean}`D` in its inner limit. -/
 theorem isKuratowskiLimit_iff_outerLimit_subset_and_subset_innerLimit :
     IsKuratowskiLimit l C D ↔ outerLimit l C ⊆ D ∧ D ⊆ innerLimit l C := by
   refine ⟨fun h => ⟨fun x hx => ?_, fun x hx => h.eventually_inter_nonempty x hx⟩,
@@ -333,8 +346,8 @@ theorem isKuratowskiLimit_iff_outerLimit_subset_and_subset_innerLimit :
       mt (@hout x) hx
   exact ⟨U, hU, hCU.mono fun _ hi => disjoint_iff_inter_eq_empty.2 (not_nonempty_iff_eq_empty.1 hi)⟩
 
-/-- Along a nontrivial filter, a family of sets converges to `D` exactly when its outer and inner
-limits are both `D`. -/
+/-- Along a nontrivial filter, a family of sets converges to {lean}`D` exactly when its outer and
+inner limits are both {lean}`D`. -/
 theorem isKuratowskiLimit_iff_outerLimit_eq_and_innerLimit_eq [l.NeBot] :
     IsKuratowskiLimit l C D ↔ outerLimit l C = D ∧ innerLimit l C = D :=
   ⟨fun h => ⟨h.outerLimit_eq, h.innerLimit_eq⟩, fun h =>
@@ -369,8 +382,8 @@ theorem innerLimit_const [l.NeBot] (s : Set X) : innerLimit l (fun _ => s) = clo
 
 /-! ### Monotone families -/
 
-/-- An increasing family of sets indexed by a preorder converges along `atTop` to the closure of
-its union. -/
+/-- An increasing family of sets indexed by a preorder converges along {name}`atTop` to the closure
+of its union. -/
 theorem _root_.Monotone.isKuratowskiLimit_closure_iUnion [Preorder ι] (hC : Monotone C) :
     IsKuratowskiLimit atTop C (closure (⋃ i, C i)) := by
   refine isKuratowskiLimit_iff_outerLimit_subset_and_subset_innerLimit.2
@@ -381,8 +394,8 @@ theorem _root_.Monotone.isKuratowskiLimit_closure_iUnion [Preorder ι] (hC : Mon
     obtain ⟨m, hm⟩ := mem_iUnion.1 hy
     exact (eventually_ge_atTop m).mono fun n hn => ⟨y, hC hn hm, hyU⟩
 
-/-- A decreasing family of sets indexed by a preorder converges along `atTop` to the intersection
-of the closures of its members. -/
+/-- A decreasing family of sets indexed by a preorder converges along {name}`atTop` to the
+intersection of the closures of its members. -/
 theorem _root_.Antitone.isKuratowskiLimit_iInter_closure [Preorder ι] (hC : Antitone C) :
     IsKuratowskiLimit atTop C (⋂ i, closure (C i)) := by
   refine isKuratowskiLimit_iff_outerLimit_subset_and_subset_innerLimit.2 ⟨fun x hx =>

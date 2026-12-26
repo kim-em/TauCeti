@@ -16,50 +16,58 @@ import TauCeti.Topology.Sheaves.Exact
 import TauCeti.Topology.Sheaves.Flasque.Basic
 import TauCeti.Topology.Sheaves.InjectiveImage
 import TauCeti.CategoryTheory.Limits.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan's criterion: Čech acyclicity on a basis implies cohomological acyclicity
 
-Let `X` be a topological space and `B` a set of opens of `X` which is closed under binary
+Let $`X` be a topological space and $`B` a set of opens of $`X` which is closed under binary
 intersections, consists of quasi-compact opens, and is a basis of the topology inside each of its
-members. Let `F` be a sheaf of abelian groups on `X` which is Čech acyclic for the finite covers of
-members of `B` by members of `B`: for every finite nonempty family `U i` in `B` and every `Y ∈ B`
-contained in their union, the augmented Čech complex of `V ↦ F(Y ∩ V)` for `U`, that is, of the
-cover of `Y` by the opens `Y ∩ U i`, is exact (`TauCeti.Topology.IsCechAcyclicOn`). Then `F` has
-no cohomology in positive degrees on the members of `B`
-(`TauCeti.Topology.subsingleton_H'_succ_of_isCechAcyclicOn`).
+members. Let $`F` be a sheaf of abelian groups on $`X` which is Čech acyclic for the finite covers
+of members of $`B` by members of $`B`: for every finite nonempty family $`U(i)` in $`B` and every
+$`Y \in B` contained in their union, the augmented Čech complex of $`V \mapsto F(Y \cap V)` for
+$`U`, that is, of the cover of $`Y` by the opens $`Y \cap U i`, is exact
+({forward}`TauCeti.Topology.IsCechAcyclicOn`). Then $`F` has no cohomology in positive degrees on
+the members of $`B` ({forward}`TauCeti.Topology.subsingleton_H'_succ_of_isCechAcyclicOn`).
 
 This is how the vanishing of the higher cohomology of a quasi-coherent sheaf on an affine scheme is
-deduced from the exactness of the Čech complexes of standard covers, with `B` the basic opens.
+deduced from the exactness of the Čech complexes of standard covers, with $`B` the basic opens.
 
-The proof is by dimension shifting along the chosen embedding `0 ⟶ F ⟶ I ⟶ Q ⟶ 0` of `F` into an
+The proof is by dimension shifting along the chosen embedding
+$`0 \longrightarrow F \longrightarrow I \longrightarrow Q \longrightarrow 0` of $`F` into an
 injective sheaf, which is flasque, so that its Čech complexes are exact for all finite covers
-(`TopCat.Sheaf.quasiIso_cechAugmentation_prod_of_isFlasque`).
+({name}`TopCat.Sheaf.quasiIso_cechAugmentation_prod_of_isFlasque`).
 
-* On every `Y ∈ B`, the map `I(Y) ⟶ Q(Y)` is onto. A section `s` of `Q` over `Y` lifts locally,
-  hence, `Y` being quasi-compact, on a finite cover of `Y` by members of `B`. The image presheaf
-  `G` of `I ⟶ Q` sits in a sequence `0 ⟶ F ⟶ I ⟶ G ⟶ 0` of presheaves which is exact on every
-  open, so the Čech complexes of the cover form a short exact sequence, and `G` is Čech acyclic
-  for the cover because `F` and `I` are (`quasiIso_cechAugmentation_X₃_of_shortExact`). In degree
-  `0` this is the sheaf condition for `G`, so the local lifts of `s` glue to a section of `G`
-  over `Y`, which comes from `I(Y)` and maps to `s`.
-* Hence `H¹(Y, F) = 0` for `Y ∈ B`, and the sequence `0 ⟶ F ⟶ I ⟶ Q ⟶ 0` is exact on the
-  members of `B`, which are closed under finite intersections. Its Čech complexes for covers by
-  members of `B` are then short exact, so `Q` is Čech acyclic on `B` as well.
-* Finally `Hⁿ⁺²(Y, F) ≅ Hⁿ⁺¹(Y, Q)`, and induction on the degree, for all sheaves at once,
-  concludes.
+* On every $`Y \in B`, the map $`I(Y) \longrightarrow Q(Y)` is onto. A section $`s` of $`Q` over
+  $`Y` lifts locally, hence, $`Y` being quasi-compact, on a finite cover of $`Y` by members of $`B`.
+  The image presheaf $`G` of $`I \longrightarrow Q` sits in a sequence
+  $`0 \longrightarrow F \longrightarrow I \longrightarrow G \longrightarrow 0` of presheaves which
+  is exact on every open, so the Čech complexes of the cover form a short exact sequence, and $`G`
+  is Čech acyclic for the cover because $`F` and $`I` are
+  ({name (full := TauCeti.CategoryTheory.quasiIso_cechAugmentation_X₃_of_shortExact)}`quasiIso_cechAugmentation_X₃_of_shortExact`).
+  In degree $`0` this is the sheaf condition for $`G`, so the local lifts of $`s` glue to a section
+  of $`G` over $`Y`, which comes from $`I(Y)` and maps to $`s`.
+* Hence $`H^1(Y, F) = 0` for $`Y \in B`, and the sequence
+  $`0 \longrightarrow F \longrightarrow I \longrightarrow Q \longrightarrow 0` is exact on the
+  members of $`B`, which are closed under finite intersections. Its Čech complexes for covers by
+  members of $`B` are then short exact, so $`Q` is Čech acyclic on $`B` as well.
+* Finally $`H^{n+2}(Y, F) \cong H^{n+1}(Y, Q)`, and induction on the degree, for all sheaves at
+  once, concludes.
 
 ## Main definitions
 
-* `TauCeti.Topology.IsCechAcyclicOn B F`: `F` is Čech acyclic for the finite covers of members of
-  `B` by members of `B`.
+* {forward_lean}`TauCeti.Topology.IsCechAcyclicOn B F`: $`F` is Čech acyclic for the finite covers
+  of members of $`B` by members of $`B`.
 
 ## Main results
 
-* `TauCeti.Topology.subsingleton_H'_succ_of_isCechAcyclicOn`: Cartan's criterion, `Hⁿ⁺¹(Y, F) = 0`
-  for every member `Y` of `B`.
-* `TauCeti.Topology.prod_pi_mem_of_inf_mem`: a set of opens closed under binary intersections
-  contains the finite intersections `Y ∩ U (a 0) ∩ ⋯ ∩ U (a n)` of its members.
+* {forward}`TauCeti.Topology.subsingleton_H'_succ_of_isCechAcyclicOn`: Cartan's criterion,
+  $`H^{n+1}(Y, F) = 0` for every member $`Y` of $`B`.
+* {forward}`TauCeti.Topology.prod_pi_mem_of_inf_mem`: a set of opens closed under binary
+  intersections contains the finite intersections $`Y \cap U(a(0)) \cap \cdots \cap U(a(n))` of its
+  members.
 
 ## References
 
@@ -79,10 +87,11 @@ namespace TauCeti.Topology
 
 variable {X : TopCat.{u}}
 
-/-- A sheaf `F` of abelian groups on `X` is *Čech acyclic on* a set `B` of opens if for every
-finite nonempty family `U i` of members of `B` and every member `Y` of `B` contained in their union,
-the augmented Čech complex `0 ⟶ F(Y) ⟶ Č⁰(U, F(Y ∩ -)) ⟶ Č¹(U, F(Y ∩ -)) ⟶ ⋯` of the cover of `Y`
-by the opens `Y ∩ U i` is exact. -/
+/-- A sheaf {lean}`F` of abelian groups on {lean}`X` is _Čech acyclic on_ a set {lean}`B` of opens
+if for every finite nonempty family $`U(i)` of members of {lean}`B` and every member $`Y` of
+{lean}`B` contained in their union, the augmented Čech complex
+$`0 \longrightarrow F(Y) \longrightarrow \check{C}^0(U, F(Y \cap -)) \longrightarrow \check{C}^1(U, F(Y \cap -)) \longrightarrow \cdots`
+of the cover of $`Y` by the opens $`Y \cap U i` is exact. -/
 def IsCechAcyclicOn (B : Set (Opens X))
     (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) : Prop :=
   ∀ ⦃ι : Type u⦄ [Finite ι] [Nonempty ι] (U : ι → Opens X) (Y : Opens X), Y ∈ B →
@@ -91,8 +100,8 @@ def IsCechAcyclicOn (B : Set (Opens X))
 
 variable {B : Set (Opens X)}
 
-/-- Unfolding `IsCechAcyclicOn`: Čech acyclicity on `B` is the exactness of the augmented Čech
-complexes of the finite covers of members of `B` by members of `B`. -/
+/-- Unfolding {name}`IsCechAcyclicOn`: Čech acyclicity on {lean}`B` is the exactness of the
+augmented Čech complexes of the finite covers of members of {lean}`B` by members of {lean}`B`. -/
 theorem isCechAcyclicOn_iff {F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}} :
     IsCechAcyclicOn B F ↔
       ∀ ⦃ι : Type u⦄ [Finite ι] [Nonempty ι] (U : ι → Opens X) (Y : Opens X), Y ∈ B →
@@ -102,8 +111,9 @@ theorem isCechAcyclicOn_iff {F : Sheaf (Opens.grothendieckTopology X) AddCommGrp
 
 variable {F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
 
-/-- For `F` Čech acyclic on `B`, the image presheaf of `I ⟶ Q` is Čech acyclic for the finite
-covers of members of `B` by members of `B`, like `F` and the flasque sheaf `I`. -/
+/-- For {lean}`F` Čech acyclic on {lean}`B`, the image presheaf of $`I \longrightarrow Q` is Čech
+acyclic for the finite covers of members of {lean}`B` by members of {lean}`B`, like {lean}`F` and
+the flasque sheaf $`I`. -/
 private lemma quasiIso_cechAugmentation_image (hF : IsCechAcyclicOn B F) {ι : Type u} [Finite ι]
     [Nonempty ι] (U : ι → Opens X) {Y : Opens X} (hY : Y ∈ B) (hU : ∀ i, U i ∈ B)
     (hYU : Y ≤ ⨆ i, U i) :
@@ -118,11 +128,11 @@ private lemma quasiIso_cechAugmentation_image (hF : IsCechAcyclicOn B F) {ι : T
     (fun _ _ ↦ F.injectiveImageSequence_map_shortExact _) (hF U Y hY hU hYU)
     (TopCat.Sheaf.quasiIso_cechAugmentation_prod_of_isFlasque (Injective.under F) U Y hYU)
 
-/-- Let `π : F₂ ⟶ F₃` be a morphism of sheaves, `G` its image presheaf, and `U i` opens covering
-`Y`. If `G` satisfies the sheaf condition for this cover, in the form of the exactness of its
-augmented Čech complex in degree `0`, then sections `x i` of `G` over the opens `Y ⨯ U i`, whose
-images in `F₃` are restrictions of a single section `s` of `F₃` over `Y`, glue to a section of `G`
-over `Y ⨯ ⊤`. -/
+/-- Let $`\pi : F_2 \longrightarrow F_3` be a morphism of sheaves, $`G` its image presheaf, and
+$`U(i)` opens covering {lean}`Y`. If $`G` satisfies the sheaf condition for this cover, in the form
+of the exactness of its augmented Čech complex in degree $`0`, then sections $`x(i)` of $`G` over
+the opens $`Y \times U(i)`, whose images in {lean}`F₃` are restrictions of a single section
+{lean}`s` of {lean}`F₃` over {lean}`Y`, glue to a section of $`G` over {lean}`Y ⨯ ⊤`. -/
 private lemma exists_map_eq_of_cover
     {F₂ F₃ : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}} (π : F₂ ⟶ F₃) {ι : Type u}
     (U : ι → Opens X) {Y : Opens X}
@@ -151,10 +161,10 @@ private lemma exists_map_eq_of_cover
   exact ⟨g, fun i r ↦ (congrArg (fun f ↦ (Limits.image π.hom).map (Quiver.Hom.op f) g)
     (Subsingleton.elim r ((prod.functor.obj Y).map (homOfLE le_top)))).trans (hg i)⟩
 
-/-- Let `π : F₂ ⟶ F₃` be a morphism of sheaves, and let `U i` be opens covering `Y`. If the image
-presheaf of `π` satisfies the sheaf condition for this cover, in the form of the exactness of its
-augmented Čech complex in degree `0`, then a section of `F₃` over `Y` whose restrictions to the
-`U i` lift to `F₂` lifts to `F₂` itself. -/
+/-- Let $`\pi : F_2 \longrightarrow F_3` be a morphism of sheaves, and let $`U(i)` be opens covering
+{lean}`Y`. If the image presheaf of {lean}`π` satisfies the sheaf condition for this cover, in the
+form of the exactness of its augmented Čech complex in degree $`0`, then a section of {lean}`F₃`
+over {lean}`Y` whose restrictions to the $`U(i)` lift to {lean}`F₂` lifts to {lean}`F₂` itself. -/
 private lemma exists_eq_of_cover {F₂ F₃ : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
     (π : F₂ ⟶ F₃) {ι : Type u} (U : ι → Opens X) {Y : Opens X}
     (hUY : ∀ i, U i ≤ Y) (hYU : Y ≤ ⨆ i, U i)
@@ -216,9 +226,9 @@ private lemma inf_finsetInf_mem {ι : Type u} {U : ι → Opens X} (hU : ∀ i, 
     exact hinf _ (hU a) _ ih
 
 include hinf in
-/-- If a set `B` of opens is closed under binary intersections, then the product of a member `Y`
-with finitely many members `U (a 0), …, U (a n)`, which in the poset of opens is their
-intersection, is again a member. -/
+/-- If a set {lean}`B` of opens is closed under binary intersections, then the product of a member
+{lean}`Y` with finitely many members $`U(a(0)), \ldots, U(a(n))`, which in the poset of opens is
+their intersection, is again a member. -/
 theorem prod_pi_mem_of_inf_mem {ι : Type u} {U : ι → Opens X} (hU : ∀ i, U i ∈ B) {Y : Opens X}
     (hY : Y ∈ B) (n : ℕ) (a : Fin (n + 1) → ι) : (Y ⨯ ∏ᶜ fun j ↦ U (a j)) ∈ B := by
   classical
@@ -226,8 +236,8 @@ theorem prod_pi_mem_of_inf_mem {ι : Type u} {U : ι → Opens X} (hU : ∀ i, U
   exact Finset.inf_image Finset.univ a U ▸ inf_finsetInf_mem hinf hU hY _
 
 include hcpt hbasis in
-/-- For `F` Čech acyclic on `B`, sections of the cokernel `Q` of the chosen embedding `F ⟶ I` into
-an injective sheaf lift to `I` over every member of `B`. -/
+/-- For {lean}`F` Čech acyclic on {lean}`B`, sections of the cokernel $`Q` of the chosen embedding
+$`F \longrightarrow I` into an injective sheaf lift to $`I` over every member of {lean}`B`. -/
 private lemma surjective_app_cokernel_π (hF : IsCechAcyclicOn B F) {Y : Opens X} (hY : Y ∈ B) :
     Function.Surjective ((cokernel.π (Injective.ι F)).hom.app (op Y)) := by
   intro s
@@ -257,7 +267,8 @@ private lemma surjective_app_cokernel_π (hF : IsCechAcyclicOn B F) {Y : Opens X
     (fun x ↦ ht x)
 
 include hcpt hbasis in
-/-- A sheaf which is Čech acyclic on `B` has no degree one cohomology on the members of `B`. -/
+/-- A sheaf which is Čech acyclic on {lean}`B` has no degree one cohomology on the members of
+{lean}`B`. -/
 private lemma subsingleton_H'_one (hF : IsCechAcyclicOn B F) {Y : Opens X} (hY : Y ∈ B) :
     Subsingleton (F.H' 1 Y) :=
   Sheaf.H'.subsingleton_X₁_one (injectiveCokernelSequence_shortExact F) Y
@@ -265,8 +276,8 @@ private lemma subsingleton_H'_one (hF : IsCechAcyclicOn B F) {Y : Opens X} (hY :
     (subsingleton_H'_succ_of_isFlasque (Injective.under F) 0 Y)
 
 include hinf hcpt hbasis in
-/-- The cokernel `Q` of the chosen embedding of a sheaf `F` which is Čech acyclic on `B` into an
-injective sheaf is again Čech acyclic on `B`. -/
+/-- The cokernel $`Q` of the chosen embedding of a sheaf {lean}`F` which is Čech acyclic on
+{lean}`B` into an injective sheaf is again Čech acyclic on {lean}`B`. -/
 private lemma isCechAcyclicOn_cokernel (hF : IsCechAcyclicOn B F) :
     IsCechAcyclicOn B (cokernel (Injective.ι F)) := by
   intro ι _ _ U Y hY hU hYU
@@ -283,10 +294,11 @@ private lemma isCechAcyclicOn_cokernel (hF : IsCechAcyclicOn B F) :
     (TopCat.Sheaf.quasiIso_cechAugmentation_prod_of_isFlasque (Injective.under F) U Y hYU)
 
 include hinf hcpt hbasis in
-/-- **Cartan's criterion.** Let `B` be a set of quasi-compact opens of `X` which is closed under
-binary intersections and contains, inside each of its members, a basis of the topology of that
-member. A sheaf of abelian groups which is Čech acyclic for the finite covers of members of `B` by
-members of `B` has no cohomology in positive degrees on the members of `B`. -/
+/-- *Cartan's criterion.* Let {lean}`B` be a set of quasi-compact opens of {lean}`X` which is closed
+under binary intersections and contains, inside each of its members, a basis of the topology of that
+member. A sheaf of abelian groups which is Čech acyclic for the finite covers of members of
+{lean}`B` by members of {lean}`B` has no cohomology in positive degrees on the members of {lean}`B`.
+-/
 theorem subsingleton_H'_succ_of_isCechAcyclicOn (hF : IsCechAcyclicOn B F) {Y : Opens X}
     (hY : Y ∈ B) (n : ℕ) : Subsingleton (F.H' (n + 1) Y) := by
   induction n generalizing F with

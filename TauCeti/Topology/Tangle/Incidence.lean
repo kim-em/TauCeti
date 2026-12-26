@@ -10,32 +10,38 @@ public import TauCeti.Logic.Equiv.Set
 public import TauCeti.Logic.Equiv.Trace
 public import Mathlib.Logic.Embedding.Set
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Incidence of finite directed tangle diagrams
 
-The combinatorial data underlying a drawing consist of coupons with ordered input and output
-ports, boundary vertices, oriented interval edges and vertex-free circles. Following the
-source-to-target convention of `TauCeti.WebWithBoundary`, an interval edge is indexed by
-its source. Here both arities of each coupon are arbitrary, including zero. The coupon
-and circle sets are separate from the wiring, so even cells with no endpoints survive.
+The combinatorial data underlying a drawing consist of coupons with ordered input and output ports,
+boundary vertices, oriented interval edges and vertex-free circles. Following the source-to-target
+convention of
+{name (scope := "TauCeti.KnotTheory.Foam.WebWithBoundary.Basic")}`TauCeti.WebWithBoundary`, an
+interval edge is indexed by its source. Here both arities of each coupon are arbitrary, including
+zero. The coupon and circle sets are separate from the wiring, so even cells with no endpoints
+survive.
 
 The two boundary types classify points by the direction of the incident edge. For instance,
 an upward bottom point and a downward top point both belong to the source type. Positions,
 labels, embeddings and restrictions such as progressiveness are additional data. In
 particular, the incidence alone does not determine a planar drawing.
 
-As in the stacking of webs in `TauCeti.KnotTheory.Foam.WebWithBoundary.Composition`,
-matching boundary points uses `Equiv.trace`. This also allows sewing two ends of a single
-diagram, including the case when the last two endpoints of a component disappear. The circles
-created in this way are indexed by `Equiv.TraceCycle`.
+As in the stacking of webs in
+{module -checked}`TauCeti.KnotTheory.Foam.WebWithBoundary.Composition`, matching boundary points
+uses {name}`Equiv.trace`. This also allows sewing two ends of a single diagram, including the case
+when the last two endpoints of a component disappear. The circles created in this way are indexed by
+{name}`Equiv.TraceCycle`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A finite directed diagram with boundary sources `S` and boundary targets `T`.
+/-- A finite directed diagram with boundary sources {lean}`S` and boundary targets {lean}`T`.
 The two lists of ports on a coupon are numbered separately in their reading order.
 The bijection uses every port and every boundary point exactly once. -/
 structure TangleIncidence (S T : Type) [Finite S] [Finite T] where
@@ -98,7 +104,7 @@ def wires (e : S ≃ T) (C : Type) [Finite C] : TangleIncidence S T where
     Nat.card (wires e C).Edge = Nat.card S + Nat.card C := by
   simp [Edge, Tail, Ends, wires, Nat.card_sum]
 
-/-- One coupon with straight attachments to its ordered boundary. For `m = n = 0`
+/-- One coupon with straight attachments to its ordered boundary. For $`m = n = 0`
 this is an isolated coupon. -/
 @[expose, simps Coupon Circle inputs outputs]
 def coupon (m n : ℕ) : TangleIncidence (Fin m) (Fin n) where
@@ -131,7 +137,7 @@ variable {V C : Type} (D : TangleIncidence S T)
 /-- Rename the finite indexing types by giving the old name for each new name.
 Within each coupon the port numbers are unchanged. The circle bijection witnesses that
 the replacement circle type indexes exactly the old circles. The induced correspondence
-on all edges is given by `relabelEdgeEquiv`. -/
+on all edges is given by {forward}`relabelEdgeEquiv`. -/
 @[expose, implicit_reducible, simps Coupon Circle inputs outputs]
 def relabel (v : V ≃ D.Coupon) (c : C ≃ D.Circle) (s : S' ≃ S) (t : T' ≃ T) :
     TangleIncidence S' T' where
@@ -281,9 +287,9 @@ def inputEdge (hi : ∀ v : V, ∀ i : Fin (D.inputs v), D.next.symm (.inl ⟨v.
 @[simp] theorem inputEdge_val (v : V) (i : Fin (D.inputs v)) :
     (D.inputEdge V E hi ⟨v, i⟩).val = D.next.symm (.inl ⟨v.val, i⟩) := (rfl)
 
-/-- Keep the coupons in `V`, the intervals in `E` and the circles in `K`. Every port
-of a retained coupon must keep its interval. An endpoint at a discarded coupon becomes
-a boundary vertex, just like a retained endpoint on the old boundary. -/
+/-- Keep the coupons in {lean}`V`, the intervals in {lean}`E` and the circles in {lean}`K`. Every
+port of a retained coupon must keep its interval. An endpoint at a discarded coupon becomes a
+boundary vertex, just like a retained endpoint on the old boundary. -/
 @[expose, simps Coupon Circle inputs outputs]
 noncomputable def restrict (K : Set D.Circle)
     (ho : ∀ v : V, ∀ i : Fin (D.outputs v), Sum.inl ⟨v.val, i⟩ ∈ E)
@@ -317,8 +323,8 @@ section Glue
 variable (D : TangleIncidence (S ⊕ U) (T ⊕ U))
 
 /-- Separate the matched boundary points from the external endpoints on both sides
-of the wiring. The two copies of `U` specify which targets to sew to which sources.
-Use `relabel` first for a matching given by other decompositions of the boundary. -/
+of the wiring. The two copies of {lean}`U` specify which targets to sew to which sources.
+Use {name}`relabel` first for a matching given by other decompositions of the boundary. -/
 def glueEquiv : Ends D.outputs S ⊕ U ≃ Ends D.inputs T ⊕ U :=
   ((Equiv.sumAssoc _ _ _).trans D.next).trans (Equiv.sumAssoc _ _ _).symm
 
@@ -501,7 +507,7 @@ private abbrev compDiagram : TangleIncidence (S ⊕ U) (T ⊕ U) :=
 
 /-- Stack two diagrams when the entire target boundary of the first is the source
 boundary of the second. Every middle edge runs from the first diagram to the second.
-For a boundary with both orientations, use `glue` on a relabelled disjoint union. -/
+For a boundary with both orientations, use {name}`glue` on a relabelled disjoint union. -/
 @[expose, implicit_reducible] noncomputable def comp : TangleIncidence S T :=
   ((D.sum F).relabel (Equiv.refl _) (Equiv.refl _) (Equiv.refl _) (Equiv.sumComm T U)).glue
 

@@ -7,29 +7,35 @@ module
 
 public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre homotopy equivalences and the fibres of Moore-path replacements
 
-A map `h : E → E'` over `B` induces the map `(e, γ) ↦ (h e, γ)` of the fibres `F'` of the
-Moore-path replacements over each point `b` (`TauCeti.MooreReplacement.Fiber.map`). This file
-shows that this construction respects homotopies through maps over `B`: such a homotopy `H`
-induces the homotopy `(s, (e, γ)) ↦ (H (s, e), γ)` of the maps of fibres
-(`TauCeti.MooreReplacement.Fiber.mapHomotopy`). Consequently a fibre homotopy equivalence from
-`p` to `q` induces a homotopy equivalence `F'_p ≃ₕ F'_q` of the fibres of the replacements over
-every point (`TauCeti.FiberHomotopyEquiv.mooreReplacementFiberHomotopyEquiv`), whose forward map
-commutes strictly with the right actions of the Moore loops at `b`.
+A map $`h : E \to E'` over $`B` induces the map $`(e, \gamma) \mapsto (h e, \gamma)` of the fibres
+$`F'` of the Moore-path replacements over each point $`b`
+({name}`TauCeti.MooreReplacement.Fiber.map`). This file shows that this construction respects
+homotopies through maps over $`B`: such a homotopy $`H` induces the homotopy
+$`(s, (e, \gamma)) \mapsto (H (s, e), \gamma)` of the maps of fibres
+({forward}`TauCeti.MooreReplacement.Fiber.mapHomotopy`). Consequently a fibre homotopy equivalence
+from $`p` to $`q` induces a homotopy equivalence $`F'_p \simeq_{h} F'_q` of the fibres of the
+replacements over every point
+({forward}`TauCeti.FiberHomotopyEquiv.mooreReplacementFiberHomotopyEquiv`), whose forward map
+commutes strictly with the right actions of the Moore loops at $`b`.
 
-So the fibre `F'`, with its strict action, is an invariant of `p` up to fibre homotopy
+So the fibre $`F'`, with its strict action, is an invariant of $`p` up to fibre homotopy
 equivalence. For instance, a Hurewicz fibration is fibre homotopy equivalent to its own Moore-path
-replacement (`TauCeti.MooreReplacement.fiberHomotopyEquiv`).
+replacement
+({name (scope := "TauCeti.Topology.PathSpace.Moore.Replacement.Equiv")}`TauCeti.MooreReplacement.fiberHomotopyEquiv`).
 
 ## Main definitions
 
-* `TauCeti.MooreReplacement.Fiber.mapHomotopy`: the homotopy of maps of fibres induced by a
-  homotopy through maps over `B`.
-* `TauCeti.FiberHomotopyEquiv.mooreReplacementFiberHomotopyEquiv`: the homotopy equivalence of the
-  fibres of the Moore-path replacements induced by a fibre homotopy equivalence.
+* {forward}`TauCeti.MooreReplacement.Fiber.mapHomotopy`: the homotopy of maps of fibres induced by a
+  homotopy through maps over $`B`.
+* {forward}`TauCeti.FiberHomotopyEquiv.mooreReplacementFiberHomotopyEquiv`: the homotopy equivalence
+  of the fibres of the Moore-path replacements induced by a fibre homotopy equivalence.
 
 ## References
 
@@ -53,8 +59,9 @@ private theorem source_path_eq_apply_homotopyWith {h₀ h₁ : C(E, E')}
     y.2.val.path.source = q (H (y.1, y.2.val.point)) :=
   (source_path _).trans congr($(H.prop' y.1) y.2.val.point).symm
 
-/-- A homotopy `H` through maps `E → E'` over `B` induces a homotopy of the maps of the fibres of
-the Moore-path replacements over `b`: `(s, (e, γ)) ↦ (H (s, e), γ)`. -/
+/-- A homotopy {lean}`H` through maps $`E \to E'` over {lean}`B` induces a homotopy of the maps of
+the fibres of the Moore-path replacements over {lean}`b`:
+$`(s, (e, \gamma)) \mapsto (H (s, e), \gamma)`. -/
 def mapHomotopy {h₀ h₁ : C(E, E')} (H : HomotopyWith h₀ h₁ fun h ↦ q.comp h = p)
     (hh₀ : q.comp h₀ = p) (hh₁ : q.comp h₁ = p) :
     Homotopy (map (b := b) h₀ hh₀) (map h₁ hh₁) where
@@ -94,9 +101,10 @@ open MooreReplacement
 variable {E E' B : Type*} [TopologicalSpace E] [TopologicalSpace E'] [TopologicalSpace B]
   {p : C(E, B)} {q : C(E', B)}
 
-/-- A fibre homotopy equivalence from `p` to `q` induces a **homotopy equivalence of the fibres of
-the Moore-path replacements** over each point `b`, `(e, γ) ↦ (Φ e, γ)`, with homotopy inverse
-`(e', γ) ↦ (Φ⁻¹ e', γ)`. -/
+/-- A fibre homotopy equivalence from {lean}`p` to {lean}`q` induces a *homotopy equivalence of the
+fibres of the Moore-path replacements* over each point {lean}`b`,
+$`(e, \gamma) \mapsto (\Phi e, \gamma)`, with homotopy inverse
+$`(e', \gamma) \mapsto (\Phi^{-1} e', \gamma)`. -/
 def mooreReplacementFiberHomotopyEquiv (Φ : FiberHomotopyEquiv p q) (b : B) :
     HomotopyEquiv (Fiber p b) (Fiber q b) where
   toFun := Fiber.map Φ.toFun Φ.comp_toFun

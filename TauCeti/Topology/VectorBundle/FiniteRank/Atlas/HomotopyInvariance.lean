@@ -10,34 +10,41 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Pullback
 public import TauCeti.Topology.VectorBundle.FiniteRank.HomotopyInvariance
 public import TauCeti.Topology.Homotopy.Homotopic.PathComponent
 public import TauCeti.Topology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of pullbacks of variable-rank bundle atlases
 
-Over a paracompact R₁ base `X`, for instance a paracompact Hausdorff space, the pullbacks of a
-variable-rank atlas `A : FiniteRankAtlas 𝕜 Y` along homotopic maps `f₀ f₁ : C(X, Y)` are isomorphic
-(`TauCeti.FiniteRankAtlas.nonempty_pullback_iso_pullback_of_homotopic`). The scalars `𝕜` form a
-complete normed `ℝ`-algebra, such as `ℝ` or `ℂ`. No bounded-rank, finite-cover or compactness
-hypothesis is needed.
+Over a paracompact R₁ base $`X`, for instance a paracompact Hausdorff space, the pullbacks of a
+variable-rank atlas $`A`, a {name}`TauCeti.FiniteRankAtlas` over $`\mathbb{k}` on $`Y` along
+homotopic maps $`f_0 f_1 : C(X, Y)` are isomorphic
+({forward}`TauCeti.FiniteRankAtlas.nonempty_pullback_iso_pullback_of_homotopic`). The scalars
+$`\mathbb{k}` form a complete normed $`\mathbb{R}`-algebra, such as $`\mathbb{R}` or $`\mathbb{C}`.
+No bounded-rank, finite-cover or compactness hypothesis is needed.
 
-The rank of `A` is locally constant, so it is constant along each track `t ↦ H (t, x)` of a
-homotopy `H` from `f₀` to `f₁`. Hence on the clopen locus of `X` where both pulled-back ranks equal
-`n`, the homotopy restricts to a homotopy of maps into the rank-`n` stratum of `Y`, and the
-constant-rank theorem `TauCeti.FiniteRankBundleCore.nonempty_pullback_iso_pullback_of_homotopic`
-applies to the rank-`n` stratum core of `A`, the clopen locus being again paracompact. These
-stratumwise isomorphisms assemble by `TauCeti.FiniteRankAtlas.ofStratumCoordinateHom` into a bundle
-map which is bijective on every fibre, hence an isomorphism
-(`TauCeti.FiniteRankAtlas.isIso_iff_bijective`).
+The rank of $`A` is locally constant, so it is constant along each track $`t \mapsto H (t, x)` of a
+homotopy $`H` from $`f_0` to $`f_1`. Hence on the clopen locus of $`X` where both pulled-back ranks
+equal $`n`, the homotopy restricts to a homotopy of maps into the rank-$`n` stratum of $`Y`, and the
+constant-rank theorem
+{name}`TauCeti.FiniteRankBundleCore.nonempty_pullback_iso_pullback_of_homotopic` applies to the
+rank-$`n` stratum core of $`A`, the clopen locus being again paracompact. These stratumwise
+isomorphisms assemble by {name}`TauCeti.FiniteRankAtlas.ofStratumCoordinateHom` into a bundle map
+which is bijective on every fibre, hence an isomorphism
+({name}`TauCeti.FiniteRankAtlas.isIso_iff_bijective`).
 
 The same criterion shows that a pulled-back bundle map is an isomorphism exactly when the original
-map is bijective on the fibres over the image (`TauCeti.FiniteRankAtlas.isIso_pullbackMap_iff`,
-`TauCeti.FiniteRankAtlas.pullbackIsoOfBijective`). Two isomorphisms `σ₀ σ₁ : A ≅ D` of atlases over
-`X` are *homotopic through isomorphisms* (`CategoryTheory.Iso.FiniteRankAtlasHomotopic`) when they
-are the ends of an isomorphism between the pullbacks of `A` and `D` to `X × [0, 1]`.
+map is bijective on the fibres over the image
+({forward}`TauCeti.FiniteRankAtlas.isIso_pullbackMap_iff`,
+{forward}`TauCeti.FiniteRankAtlas.pullbackIsoOfBijective`). Two isomorphisms
+$`\sigma_0 \sigma_1 : A \cong D` of atlases over $`X` are _homotopic through isomorphisms_
+({forward}`CategoryTheory.Iso.FiniteRankAtlasHomotopic`) when they are the ends of an isomorphism
+between the pullbacks of $`A` and $`D` to $`X \times [0, 1]`.
 
 ## References
 
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.2, Theorem 1.6.
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.2, Theorem 1.6.
 -/
 
 public section
@@ -60,8 +67,8 @@ theorem isIso_pullbackMap_iff (g : A ⟶ D) :
   -- `pullback` is exposed for this), so the two sides agree after unfolding it.
   exact Iff.rfl
 
-/-- The isomorphism `A.pullback f ≅ D.pullback f` given by a bundle morphism `g : A ⟶ D` that is
-bijective on every fibre over the image of `f`. -/
+/-- The isomorphism {lean}`A.pullback f ≅ D.pullback f` given by a bundle morphism
+$`g : A \longrightarrow D` that is bijective on every fibre over the image of {lean}`f`. -/
 noncomputable def pullbackIsoOfBijective (g : A ⟶ D)
     (hg : ∀ x', Function.Bijective (g.fiberMap (f x'))) : A.pullback f ≅ D.pullback f :=
   haveI := (isIso_pullbackMap_iff f g).2 hg
@@ -88,10 +95,10 @@ open TauCeti
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {X : Type*} [TopologicalSpace X]
   {A D : FiniteRankAtlas 𝕜 X}
 
-/-- Two isomorphisms `σ₀ σ₁ : A ≅ D` of bundle atlases over `X` are *homotopic through
-isomorphisms* when they are the two ends of a continuous path of isomorphisms: an isomorphism of
-the pullbacks of `A` and `D` to `X × [0, 1]` whose fibre maps over `(x, 0)` and `(x, 1)` are
-those of `σ₀` and `σ₁`. -/
+/-- Two isomorphisms $`\sigma_0 \sigma_1 : A \cong D` of bundle atlases over {lean}`X` are
+*homotopic through isomorphisms* when they are the two ends of a continuous path of isomorphisms: an
+isomorphism of the pullbacks of {lean}`A` and {lean}`D` to $`X \times [0, 1]` whose fibre maps over
+$`(x, 0)` and $`(x, 1)` are those of {lean}`σ₀` and {lean}`σ₁`. -/
 -- Expose the definition so that a homotopy can be built and destructured as an existential.
 @[expose]
 def FiniteRankAtlasHomotopic (σ₀ σ₁ : A ≅ D) : Prop :=
@@ -116,8 +123,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 variable [NormedAlgebra ℝ 𝕜] [CompleteSpace 𝕜] [R1Space X] [ParacompactSpace X]
 
-/-- On the locus where both pulled-back ranks are `n`, the pullbacks of the rank-`n` stratum core
-of `A` along the two ends of a homotopy are isomorphic. -/
+/-- On the locus where both pulled-back ranks are {lean}`n`, the pullbacks of the rank-{lean}`n`
+stratum core of {lean}`A` along the two ends of a homotopy are isomorphic. -/
 private theorem nonempty_stratumIso (H : f₀.Homotopy f₁) (n : ℕ) :
     Nonempty (((A.pullback f₀).stratumCore n).pullback
         (stratumPairFst (A.pullback f₀) (A.pullback f₁) n n) ≅
@@ -148,8 +155,8 @@ private noncomputable def stratumHom (H : f₀.Homotopy f₁) (m n : ℕ) :
     StratumCoordinateHom (A.pullback f₀) (A.pullback f₁) m n :=
   if h : m = n then by subst h; exact (A.nonempty_stratumIso H m).some.hom else 0
 
-/-- The coordinate morphisms `stratumHom` are bijective on every fibre: the joint rank strata off
-the diagonal are empty, and on the diagonal they are isomorphisms. -/
+/-- The coordinate morphisms {name}`stratumHom` are bijective on every fibre: the joint rank strata
+off the diagonal are empty, and on the diagonal they are isomorphisms. -/
 private theorem bijective_fiberMap_stratumHom (H : f₀.Homotopy f₁) (m n : ℕ)
     (x : StratumPair (A.pullback f₀) (A.pullback f₁) m n) :
     Function.Bijective ((A.stratumHom H m n).fiberMap x) := by
@@ -160,7 +167,7 @@ private theorem bijective_fiberMap_stratumHom (H : f₀.Homotopy f₁) (m n : �
   simp only [stratumHom, ↓reduceDIte]
   exact (FiniteRankBundleCore.isIso_iff_bijective _).1 inferInstance x
 
-/-- **Homotopy invariance of variable-rank bundles.** Over a paracompact R₁ base, the pullbacks of
+/-- *Homotopy invariance of variable-rank bundles.* Over a paracompact R₁ base, the pullbacks of
 a variable-rank atlas along homotopic maps are isomorphic. -/
 theorem nonempty_pullback_iso_pullback_of_homotopic (h : f₀.Homotopic f₁) :
     Nonempty (A.pullback f₀ ≅ A.pullback f₁) := by

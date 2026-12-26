@@ -9,38 +9,43 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Data.EReal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semicontinuity of suprema, series, and locally constant sums
 
-A function of the form `x ↦ ⨆ s ∈ 𝓝 x, G s`, for an arbitrary `G : Set X → β` with values in a
-complete linear order, is lower semicontinuous (`TauCeti.lowerSemicontinuous_iSup_nhds`): a strict
-lower bound witnessed by a neighbourhood of `x` is witnessed by the same set at every point of its
-interior. Lower envelopes and lower and upper Γ-limits are of this form.
+A function of the form $`x \mapsto \sup_{s \in \mathcal{N}(x)} G(s)`, for an arbitrary
+$`G \colon \operatorname{Set}(X) \to \beta` with values in a complete linear order, is lower
+semicontinuous ({forward}`TauCeti.lowerSemicontinuous_iSup_nhds`): a strict lower bound witnessed by
+a neighbourhood of $`x` is witnessed by the same set at every point of its interior. Lower envelopes
+and lower and upper Γ-limits are of this form.
 
-A lower semicontinuous subadditive function `A` with values in `ℝ≥0∞` and `A 0 = 0`, such as a
-lower semicontinuous extended seminorm, satisfies the triangle inequality for convergent series:
-`A (∑ f) ≤ ∑' b, A (f b)` (`LowerSemicontinuous.le_tsum_of_hasSum`). No continuity of `A` is needed,
-because the bound on the partial sums passes to their limit through the closed sublevel set.
-In the same way, a bound `g (u i) ≤ c + ε i` along a family `u`, with errors `ε i` tending to `0`,
-passes to every cluster point of `u` (`MapClusterPt.le_of_eventually_le_add`).
+A lower semicontinuous subadditive function $`A` with values in $`\mathbb{R}\ge0\infty` and
+$`A(0) = 0`, such as a lower semicontinuous extended seminorm, satisfies the triangle inequality for
+convergent series: $`A\left(\sum f\right) \le \sum'_{b} A(f(b))`
+({forward}`LowerSemicontinuous.le_tsum_of_hasSum`). No continuity of $`A` is needed, because the
+bound on the partial sums passes to their limit through the closed sublevel set. In the same way, a
+bound $`g(u(i)) \le c + \varepsilon(i)` along a family $`u`, with errors $`\varepsilon i` tending to
+$`0`, passes to every cluster point of $`u` ({forward}`MapClusterPt.le_of_eventually_le_add`).
 
-Two upper semicontinuous functions with values in `ℕ` whose sum is locally constant are each
-locally constant (`UpperSemicontinuous.isLocallyConstant_of_isLocallyConstant_add`): near a point
-neither can increase, so neither can decrease. This is how constancy of a sum of fibre dimensions
-forces constancy of each summand.
+Two upper semicontinuous functions with values in $`\mathbb{N}` whose sum is locally constant are
+each locally constant ({forward}`UpperSemicontinuous.isLocallyConstant_of_isLocallyConstant_add`):
+near a point neither can increase, so neither can decrease. This is how constancy of a sum of fibre
+dimensions forces constancy of each summand.
 
-A function lower semicontinuous on a closed set `K` and redefined to be `⊤` off `K` is lower
-semicontinuous everywhere (`LowerSemicontinuousOn.lowerSemicontinuous_piecewise_top`), so results
-about globally lower semicontinuous functions apply to it.
+A function lower semicontinuous on a closed set $`K` and redefined to be $`\top` off $`K` is lower
+semicontinuous everywhere ({forward}`LowerSemicontinuousOn.lowerSemicontinuous_piecewise_top`), so
+results about globally lower semicontinuous functions apply to it.
 
-If `f` and `g` are lower semicontinuous on a compact set `K`, with `f ≥ 0` on `K` and `g > 0` at
-the zeros of `f` in `K`, then `t f + g` is positive on `K` for every sufficiently large `t`
-(`IsCompact.eventually_forall_mul_add_pos`).
+If $`f` and $`g` are lower semicontinuous on a compact set $`K`, with $`f \ge 0` on $`K` and
+$`g > 0` at the zeros of $`f` in $`K`, then $`t f + g` is positive on $`K` for every sufficiently
+large $`t` ({forward}`IsCompact.eventually_forall_mul_add_pos`).
 
-An upper semicontinuous extended-real function that never takes the value `⊤` on a compact set is
-bounded above there by a real number (`UpperSemicontinuousOn.exists_forall_le_coe`), since it
-attains its supremum.
+An upper semicontinuous extended-real function that never takes the value $`\top` on a compact set
+is bounded above there by a real number ({forward}`UpperSemicontinuousOn.exists_forall_le_coe`),
+since it attains its supremum.
 -/
 
 public section
@@ -57,7 +62,7 @@ theorem UpperSemicontinuous.isOpen_lt {X β : Type*} [TopologicalSpace X] [Linea
   filter_upwards [hf x a ha, hg x b hb] with y hy hy' using hlt _ hy _ hy'
 
 /-- A function lower semicontinuous on a closed set becomes lower semicontinuous everywhere when
-it is redefined to be `⊤` off that set. -/
+it is redefined to be $`\top` off that set. -/
 theorem LowerSemicontinuousOn.lowerSemicontinuous_piecewise_top {X β : Type*}
     [TopologicalSpace X] [Preorder β] [OrderTop β] {f : X → β} {K : Set X}
     [DecidablePred (· ∈ K)] (hK : IsClosed K) (hf : LowerSemicontinuousOn f K) :
@@ -79,7 +84,7 @@ namespace TauCeti
 
 variable {X β : Type*} [TopologicalSpace X] [CompleteLinearOrder β]
 
-/-- A function of the form `x ↦ ⨆ s ∈ 𝓝 x, G s` is lower semicontinuous. -/
+/-- A function of the form $`x \mapsto \sup_{s \in \mathcal{N}(x)} G(s)` is lower semicontinuous. -/
 theorem lowerSemicontinuous_iSup_nhds (G : Set X → β) :
     LowerSemicontinuous fun x ↦ ⨆ s ∈ 𝓝 x, G s := by
   intro x c hc
@@ -96,8 +101,8 @@ namespace LowerSemicontinuous
 
 variable {E β : Type*} [AddCommMonoid E] [TopologicalSpace E] {A : E → ℝ≥0∞}
 
-/-- A lower semicontinuous subadditive function with values in `ℝ≥0∞` vanishing at zero bounds
-the sum of a convergent series by the sum of its values on the terms. -/
+/-- A lower semicontinuous subadditive function with values in $`\mathbb{R}\ge0\infty` vanishing at
+zero bounds the sum of a convergent series by the sum of its values on the terms. -/
 theorem le_tsum_of_hasSum (hA : LowerSemicontinuous A) (h0 : A 0 = 0)
     (hadd : ∀ x y, A (x + y) ≤ A x + A y) {f : β → E} {s : E} (hf : HasSum f s) :
     A s ≤ ∑' b, A (f b) :=
@@ -113,9 +118,10 @@ open Filter
 variable {X β ι : Type*} [TopologicalSpace X] [AddCommGroup β] [LinearOrder β]
   [IsOrderedAddMonoid β] [DenselyOrdered β] [TopologicalSpace β] [OrderTopology β]
 
-/-- **Bounds with vanishing errors pass to cluster points.** If a lower semicontinuous `g`
-satisfies `g (u i) ≤ c + ε i` eventually along `l`, with errors `ε i` tending to `0`, then
-`g x ≤ c` at every cluster point `x` of `u` along `l`. -/
+/-- *Bounds with vanishing errors pass to cluster points.* If a lower semicontinuous {lean}`g`
+satisfies $`g(u(i)) \le c + \varepsilon(i)` eventually along {lean}`l`, with errors $`\varepsilon i`
+tending to $`0`, then {lean}`g x ≤ c` at every cluster point {lean}`x` of {lean}`u` along {lean}`l`.
+-/
 theorem le_of_eventually_le_add {l : Filter ι} {u : ι → X} {x : X} (hx : MapClusterPt x l u)
     {g : X → β} (hg : LowerSemicontinuous g) {c : β} {ε : ι → β} (hε : Tendsto ε l (𝓝 0))
     (hu : ∀ᶠ i in l, g (u i) ≤ c + ε i) : g x ≤ c := by
@@ -126,11 +132,11 @@ theorem le_of_eventually_le_add {l : Filter ι} {u : ι → X} {x : X} (hx : Map
 end MapClusterPt
 
 open Filter in
-/-- **Eventual positivity of `t f + g` on a compact set.** Let `f` and `g` be lower semicontinuous
-on a compact set `K`, with `f ≥ 0` on `K` and `g > 0` at the points of `K` where `f` vanishes.
-Then for every sufficiently large `t`, `t f + g` is positive on all of `K`. For continuous `f` and
-`g` this is the scalar form of the case of Finsler's lemma where the first form is positive
-semidefinite. -/
+/-- *Eventual positivity of $`t f + g` on a compact set.* Let {lean}`f` and {lean}`g` be lower
+semicontinuous on a compact set {lean}`K`, with $`f \ge 0` on {lean}`K` and $`g > 0` at the points
+of {lean}`K` where {lean}`f` vanishes. Then for every sufficiently large $`t`, $`t f + g` is
+positive on all of {lean}`K`. For continuous {lean}`f` and {lean}`g` this is the scalar form of the
+case of Finsler's lemma where the first form is positive semidefinite. -/
 theorem IsCompact.eventually_forall_mul_add_pos {X 𝕜 : Type*} [TopologicalSpace X] [Field 𝕜]
     [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {K : Set X} (hK : IsCompact K) {f g : X → 𝕜}
     (hf : LowerSemicontinuousOn f K) (hg : LowerSemicontinuousOn g K)
@@ -168,8 +174,8 @@ namespace UpperSemicontinuous
 
 variable {X : Type*} [TopologicalSpace X] {u v : X → ℕ}
 
-/-- If two upper semicontinuous functions with values in `ℕ` have a locally constant sum, then the
-first is locally constant. -/
+/-- If two upper semicontinuous functions with values in $`\mathbb{N}` have a locally constant sum,
+then the first is locally constant. -/
 theorem isLocallyConstant_of_isLocallyConstant_add (hu : UpperSemicontinuous u)
     (hv : UpperSemicontinuous v) (h : IsLocallyConstant fun x ↦ u x + v x) :
     IsLocallyConstant u := by
@@ -180,8 +186,8 @@ theorem isLocallyConstant_of_isLocallyConstant_add (hu : UpperSemicontinuous u)
 
 end UpperSemicontinuous
 
-/-- An upper semicontinuous extended-real function that never takes the value `⊤` on a compact set
-is bounded above there by a real number. -/
+/-- An upper semicontinuous extended-real function that never takes the value $`\top` on a compact
+set is bounded above there by a real number. -/
 theorem UpperSemicontinuousOn.exists_forall_le_coe {X : Type*} [TopologicalSpace X]
     {u : X → EReal} {K : Set X} (hu : UpperSemicontinuousOn u K) (hK : IsCompact K)
     (htop : ∀ x ∈ K, u x ≠ ⊤) : ∃ C : ℝ, ∀ x ∈ K, u x ≤ C := by

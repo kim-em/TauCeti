@@ -9,27 +9,30 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import TauCeti.Analysis.Normed.Module.Ball.Radial.OrderIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing a compact subset of a sphere towards a point
 
-Let `K` be a compact subset of the unit sphere of a finite-dimensional real inner product space,
-missing a point `p`, and let `N` be a neighbourhood of a point `y ≠ p`. Reading the complement of
-`p` in the stereographic chart from `p`, a radial squeeze about the image of `y`
-(`TauCeti.exists_homeomorph_eqOn_closedBall_mapsTo_closedBall`) gives a map of the sphere,
-continuous and injective off `p`, which is the identity near `y` and carries `K` into `N`. This is
-the replacement for the homeomorphism `h` in M. Brown's proof of the generalized Schoenflies
+Let $`K` be a compact subset of the unit sphere of a finite-dimensional real inner product space,
+missing a point $`p`, and let $`N` be a neighbourhood of a point $`y \ne p`. Reading the complement
+of $`p` in the stereographic chart from $`p`, a radial squeeze about the image of $`y`
+({name}`TauCeti.exists_homeomorph_eqOn_closedBall_mapsTo_closedBall`) gives a map of the sphere,
+continuous and injective off $`p`, which is the identity near $`y` and carries $`K` into $`N`. This
+is the replacement for the homeomorphism $`h` in M. Brown's proof of the generalized Schoenflies
 theorem.
 
 ## Main results
 
-* `TauCeti.exists_continuousOn_injOn_mapsTo_sphere`: a map of the sphere, continuous and injective
-  off a point `p`, which is the identity near `y` and pushes a compact set missing `p` into a given
-  neighbourhood of `y`.
+* {forward}`TauCeti.exists_continuousOn_injOn_mapsTo_sphere`: a map of the sphere, continuous and
+  injective off a point $`p`, which is the identity near $`y` and pushes a compact set missing $`p`
+  into a given neighbourhood of $`y`.
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76.
 -/
 
@@ -41,10 +44,11 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **Pushing a compact subset of a sphere towards a point.** Let `K` be a compact subset of the
-unit sphere of a finite-dimensional real inner product space, missing a point `p`, and let `N` be a
-neighbourhood of a point `y ≠ p`. There is a map `k` of the sphere, continuous and injective on the
-complement of `p`, which is the identity near `y` and maps `K` into `N`. -/
+/-- *Pushing a compact subset of a sphere towards a point.* Let {lean}`K` be a compact subset of the
+unit sphere of a finite-dimensional real inner product space, missing a point {lean}`p`, and let
+{lean}`N` be a neighbourhood of a point $`y \ne p`. There is a map $`k` of the sphere, continuous
+and injective on the complement of {lean}`p`, which is the identity near {lean}`y` and maps
+{lean}`K` into {lean}`N`. -/
 theorem exists_continuousOn_injOn_mapsTo_sphere [FiniteDimensional ℝ F] {p y : sphere (0 : F) 1}
     (hyp : y ≠ p) {K N : Set (sphere (0 : F) 1)} (hK : IsCompact K) (hpK : p ∉ K) (hN : N ∈ 𝓝 y) :
     ∃ k : sphere (0 : F) 1 → sphere (0 : F) 1, ContinuousOn k {p}ᶜ ∧ InjOn k {p}ᶜ ∧

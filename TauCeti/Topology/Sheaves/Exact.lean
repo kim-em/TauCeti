@@ -12,39 +12,45 @@ import Mathlib.Topology.Sheaves.AddCommGrpCat
 public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.Topology.Sheaves.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of sheaves of abelian groups on a basis
 
-A sequence `F₁ ⟶ F₂ ⟶ F₃` of sheaves of abelian groups on a topological space is exact as soon as
-the sequences of sections `F₁(V) ⟶ F₂(V) ⟶ F₃(V)` are exact for the members `V` of a basis of the
-topology (`TopCat.Sheaf.exact_of_isBasis`). Exactness of sheaves is exactness on stalks
-(`TopCat.Sheaf.exact_iff_stalkFunctor_map_exact`), and every stalk is a filtered colimit of
+A sequence $`F_1 \longrightarrow F_2 \longrightarrow F_3` of sheaves of abelian groups on a
+topological space is exact as soon as the sequences of sections
+$`F_1(V) \longrightarrow F_2(V) \longrightarrow F_3(V)` are exact for the members $`V` of a basis of
+the topology ({forward}`TopCat.Sheaf.exact_of_isBasis`). Exactness of sheaves is exactness on stalks
+({name}`TopCat.Sheaf.exact_iff_stalkFunctor_map_exact`), and every stalk is a filtered colimit of
 sections over basic open neighbourhoods. The converse fails in general: exactness of sheaves only
-says that a section of `F₂` killed by `F₂ ⟶ F₃` comes from `F₁` locally. It does hold when
-`F₁ ⟶ F₂` is a monomorphism: then the sections of `F₁` over every open are exactly the sections of
-`F₂` killed by `F₂ ⟶ F₃` (`TopCat.Sheaf.range_app_eq_ker_app`), and a map `F ⟶ F₂` is killed by
-`F₂ ⟶ F₃` exactly when its sections over every open are sections of `F₁`
-(`TopCat.Sheaf.comp_eq_zero_iff_range_le`).
+says that a section of $`F_2` killed by $`F_2 \longrightarrow F_3` comes from $`F_1` locally. It
+does hold when $`F_1 \longrightarrow F_2` is a monomorphism: then the sections of $`F_1` over every
+open are exactly the sections of $`F_2` killed by $`F_2 \longrightarrow F_3`
+({forward}`TopCat.Sheaf.range_app_eq_ker_app`), and a map $`F \longrightarrow F_2` is killed by
+$`F_2 \longrightarrow F_3` exactly when its sections over every open are sections of $`F_1`
+({forward}`TopCat.Sheaf.comp_eq_zero_iff_range_le`).
 
 This is how a sheaf defined as the homology of a complex of sheaves is shown to vanish, for
 instance a higher direct image computed from an injective resolution: it suffices that the
 complexes of sections are exact over a basis, where they compute sheaf cohomology.
 
 In the other direction, an epimorphism of sheaves is only locally surjective on sections: a section
-of the target over an open `Y` lifts near every point, on a member of any set of opens which
-contains a basis of the topology of `Y` (`TopCat.Sheaf.exists_mem_lift_of_epi`). This holds for
-sheaves valued in any concrete category satisfying the hypotheses of Mathlib's
-`CategoryTheory.Sheaf.isLocallySurjective_iff_epi'`, such as sets, abelian groups or modules.
-Conversely, a map of such sheaves which is surjective on the sections over the members of a basis
-is an epimorphism (`TopCat.Sheaf.epi_of_isBasis`).
+of the target over an open $`Y` lifts near every point, on a member of any set of opens which
+contains a basis of the topology of $`Y` ({forward}`TopCat.Sheaf.exists_mem_lift_of_epi`). This
+holds for sheaves valued in any concrete category satisfying the hypotheses of Mathlib's
+{name}`CategoryTheory.Sheaf.isLocallySurjective_iff_epi'`, such as sets, abelian groups or modules.
+Conversely, a map of such sheaves which is surjective on the sections over the members of a basis is
+an epimorphism ({forward}`TopCat.Sheaf.epi_of_isBasis`).
 
-For sheaves of modules, a map `F ⟶ G` which is injective over every open, with image the kernel
-of `G ⟶ H` over every open, is a kernel of `G ⟶ H` (`TopCat.Sheaf.isLimitKernelForkOfApp`).
+For sheaves of modules, a map $`F \longrightarrow G` which is injective over every open, with image
+the kernel of $`G \longrightarrow H` over every open, is a kernel of $`G \longrightarrow H`
+({forward}`TopCat.Sheaf.isLimitKernelForkOfApp`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Exercise II.1.2.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Exercise II.1.2.
 -/
 
 public section
@@ -62,8 +68,8 @@ variable {X : TopCat.{u}}
   {B : Set (Opens X)}
 
 /-- A sequence of sheaves of abelian groups is exact when the sequences of its sections over the
-members of a basis of the topology are exact: every section of `F₂` over a basic open killed by
-`F₂ ⟶ F₃` comes from a section of `F₁`. -/
+members of a basis of the topology are exact: every section of $`F_2` over a basic open killed by
+$`F_2 \longrightarrow F_3` comes from a section of $`F_1`. -/
 theorem exact_of_isBasis (hB : Opens.IsBasis B)
     (h : ∀ V ∈ B, ∀ s : S.X₂.obj.obj (op V), S.g.hom.app (op V) s = 0 →
       ∃ t : S.X₁.obj.obj (op V), S.f.hom.app (op V) t = s) :
@@ -89,9 +95,10 @@ theorem exact_of_isBasis (hB : Opens.IsBasis B)
   refine ⟨Presheaf.germ S.X₁.obj W x hxW t, ?_⟩
   rw [Presheaf.stalkFunctor_map_germ_apply, ht, Presheaf.germ_res_apply]
 
-/-- In an exact sequence `F₁ ⟶ F₂ ⟶ F₃` of sheaves of abelian groups whose first map is a
-monomorphism, the sections of `F₁` are the sections of `F₂` killed by `F₂ ⟶ F₃`: over every open
-`U`, the image of `F₁(U) → F₂(U)` is the kernel of `F₂(U) → F₃(U)`. -/
+/-- In an exact sequence $`F_1 \longrightarrow F_2 \longrightarrow F_3` of sheaves of abelian groups
+whose first map is a monomorphism, the sections of $`F_1` are the sections of $`F_2` killed by
+$`F_2 \longrightarrow F_3`: over every open {lean}`U`, the image of $`F_1(U) \to F_2(U)` is the
+kernel of $`F_2(U) \to F_3(U)`. -/
 theorem range_app_eq_ker_app (hS : S.Exact) [Mono S.f] (U : Opens X) :
     (S.f.hom.app (op U)).hom.range = (S.g.hom.app (op U)).hom.ker := by
   ext s
@@ -102,10 +109,10 @@ theorem range_app_eq_ker_app (hS : S.Exact) [Mono S.f] (U : Opens X) :
   -- the zero morphism of sheaves has the zero map of abelian groups as its components
   rfl
 
-/-- In an exact sequence `F₁ ⟶ F₂ ⟶ F₃` of sheaves of abelian groups whose first map is a
-monomorphism, a map `F ⟶ F₂` is killed by `F₂ ⟶ F₃` exactly when, over every open, its sections
-are sections of `F₁`. This is the sectionwise way to lift a map through `F₁`, the kernel of
-`F₂ ⟶ F₃`. -/
+/-- In an exact sequence $`F_1 \longrightarrow F_2 \longrightarrow F_3` of sheaves of abelian groups
+whose first map is a monomorphism, a map $`F \longrightarrow F_2` is killed by
+$`F_2 \longrightarrow F_3` exactly when, over every open, its sections are sections of $`F_1`. This
+is the sectionwise way to lift a map through $`F_1`, the kernel of $`F_2 \longrightarrow F_3`. -/
 theorem comp_eq_zero_iff_range_le (hS : S.Exact) [Mono S.f]
     {F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}} (f : F ⟶ S.X₂) :
     f ≫ S.g = 0 ↔
@@ -128,10 +135,11 @@ variable {X : TopCat.{u}} {B : Set (Opens X)}
   [(Opens.grothendieckTopology X).HasSheafCompose (CategoryTheory.forget A)]
   [Balanced (CategoryTheory.Sheaf (Opens.grothendieckTopology X) A)]
 
-/-- Let `B` be a set of opens containing a basis of the topology of an open `Y`. Along an
-epimorphism of sheaves `π : F ⟶ G` valued in a concrete category `A` satisfying the hypotheses of
-`CategoryTheory.Sheaf.isLocallySurjective_iff_epi'` (for instance sets, abelian groups or modules),
-a section of `G` over `Y` lifts, near every point of `Y`, on a member of `B` contained in `Y`. -/
+/-- Let {lean}`B` be a set of opens containing a basis of the topology of an open {lean}`Y`. Along
+an epimorphism of sheaves $`\pi : F \longrightarrow G` valued in a concrete category {lean}`A`
+satisfying the hypotheses of {name}`CategoryTheory.Sheaf.isLocallySurjective_iff_epi'` (for instance
+sets, abelian groups or modules), a section of {lean}`G` over {lean}`Y` lifts, near every point of
+{lean}`Y`, on a member of {lean}`B` contained in {lean}`Y`. -/
 theorem exists_mem_lift_of_epi {Y : Opens X}
     (hbasis : ∀ V : Opens X, V ≤ Y → ∀ x ∈ V, ∃ W ∈ B, x ∈ W ∧ W ≤ V)
     {F G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) A} (π : F ⟶ G) [Epi π]
@@ -148,9 +156,10 @@ theorem exists_mem_lift_of_epi {Y : Opens X}
     ← ConcreteCategory.comp_apply, ← G.obj.map_comp]
   rfl
 
-/-- Conversely to `TopCat.Sheaf.exists_mem_lift_of_epi`, a map `π : F ⟶ G` of sheaves valued in a
-concrete category `A` as above (for instance sets, abelian groups or modules) is an epimorphism as
-soon as it is surjective on the sections over the members of a basis `B` of the topology. -/
+/-- Conversely to {name}`TopCat.Sheaf.exists_mem_lift_of_epi`, a map $`\pi : F \longrightarrow G` of
+sheaves valued in a concrete category {lean}`A` as above (for instance sets, abelian groups or
+modules) is an epimorphism as soon as it is surjective on the sections over the members of a basis
+{lean}`B` of the topology. -/
 theorem epi_of_isBasis (hB : Opens.IsBasis B)
     {F G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) A} (π : F ⟶ G)
     (h : ∀ V ∈ B, Function.Surjective (π.hom.app (op V))) : Epi π := by
@@ -166,10 +175,10 @@ section Modules
 
 variable {X : TopCat.{u}} {R : Type v'} [Ring R] {F G H : TopCat.Sheaf (ModuleCat.{w} R) X}
 
-/-- A map `f : F ⟶ G` of sheaves of modules with `f ≫ g = 0` is a kernel of `g : G ⟶ H` as soon
-as, over every open `U`, the map `F(U) → G(U)` is injective with image the kernel of
-`G(U) → H(U)`. Limits of sheaves are computed sectionwise, where this is
-`ModuleCat.isLimitKernelFork`. -/
+/-- A map $`f : F \longrightarrow G` of sheaves of modules with $`f \gg g = 0` is a kernel of
+$`g : G \longrightarrow H` as soon as, over every open $`U`, the map $`F(U) \to G(U)` is injective
+with image the kernel of $`G(U) \to H(U)`. Limits of sheaves are computed sectionwise, where this is
+{name}`ModuleCat.isLimitKernelFork`. -/
 noncomputable def isLimitKernelForkOfApp (f : F ⟶ G) (g : G ⟶ H) (w : f ≫ g = 0)
     (hex : ∀ U : Opens X, Function.Exact (f.hom.app (op U)) (g.hom.app (op U)))
     (hinj : ∀ U : Opens X, Function.Injective (f.hom.app (op U))) :

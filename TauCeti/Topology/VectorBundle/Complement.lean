@@ -12,6 +12,9 @@ public import TauCeti.Topology.FiberBundle.TotalSpace
 public import TauCeti.Topology.VectorBundle.IdempotentRange
 public import TauCeti.Topology.VectorBundle.Hom
 public import TauCeti.Analysis.InnerProductSpace.RangeProjection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements of bundle embeddings
@@ -21,22 +24,25 @@ finite-dimensional inner product space has continuously varying orthogonal range
 projections. The ranges of the complementary projections therefore form a vector
 bundle, with the subspace topology inherited from the ambient trivial bundle.
 
-Use `bundleComplementProjection` for the complementary projections, whose continuity
-also holds in possibly infinite-dimensional ambient spaces. In finite dimension,
-install `bundleComplementFiberBundle` and `bundleComplementVectorBundle` locally to
+Use {forward (full := TauCeti.bundleComplementProjection)}`bundleComplementProjection` for the
+complementary projections, whose continuity also holds in possibly infinite-dimensional ambient
+spaces. In finite dimension, install
+{forward (full := TauCeti.bundleComplementFiberBundle)}`bundleComplementFiberBundle` and
+{forward (full := TauCeti.bundleComplementVectorBundle)}`bundleComplementVectorBundle` locally to
 work with the complementary bundle. The total-space homeomorphism
-`bundleComplementHomeomorph` identifies its sum with the original bundle with the
-ambient trivial bundle, linearly on each fibre. No norm or metric on the original
-fibres is required. This applies to compact-base finite trivial embeddings after
-transporting their ambient coordinate space to `EuclideanSpace`; no compactness
-is needed once the embedding is supplied.
+{forward (full := TauCeti.bundleComplementHomeomorph)}`bundleComplementHomeomorph` identifies its
+sum with the original bundle with the ambient trivial bundle, linearly on each fibre. No norm or
+metric on the original fibres is required. This applies to compact-base finite trivial embeddings
+after transporting their ambient coordinate space to {name}`EuclideanSpace`; no compactness is
+needed once the embedding is supplied.
 
-Once two splittings are given, `bundleComplementStableHomeomorph` exchanges
-the complements by reassociating and permuting the summands. The continuity
-of the exchange is provided by `Continuous.whitneySum_exchange`.
+Once two splittings are given,
+{forward (full := TauCeti.bundleComplementStableHomeomorph)}`bundleComplementStableHomeomorph`
+exchanges the complements by reassociating and permuting the summands. The continuity of the
+exchange is provided by {name}`Continuous.whitneySum_exchange`.
 
 This is the orthogonal-complement construction in Hatcher, *Vector Bundles and
-K-Theory*, Proposition 1.4, and Atiyah, *K-Theory*, Chapter I, §1.4.
+K-Theory*, Proposition 1.4, and Atiyah, _K-Theory_, Chapter I, §1.4.
 -/
 
 public section
@@ -151,7 +157,7 @@ private def complementModelEquiv (x : B) :
     rw [Module.finrank_fin_fun, finrank_bundleComplementProjection (F := F) j hinj])
 
 /-- The orthogonal complements of the embedded fibres form a fibre bundle. Its total
-space carries the subspace topology from `B × V`. Install this as a local instance. -/
+space carries the subspace topology from $`B \times V`. Install this as a local instance. -/
 @[instance_reducible]
 def bundleComplementFiberBundle :
     FiberBundle (Fin (Module.finrank 𝕜 V - Module.finrank 𝕜 F) → 𝕜)
@@ -221,7 +227,7 @@ theorem bundleComplementFiberEquiv_symm_apply_snd (x : B) (v : V) :
 include hj hinj in
 /-- The embedded bundle plus its orthogonal complement is the ambient trivial bundle.
 This isomorphism covers the identity of the base and is linear on each fibre via
-`bundleComplementFiberEquiv`. -/
+{name}`bundleComplementFiberEquiv`. -/
 def bundleComplementHomeomorph :
     letI := bundleComplementFiberBundle (F := F) j hj hinj
     letI := bundleComplementVectorBundle (F := F) j hj hinj
@@ -290,9 +296,10 @@ variable
     (hA_apply : ∀ x v, hA ⟨x, v⟩ = ⟨x, eA x v⟩)
     (hC_apply : ∀ x v, hC ⟨x, v⟩ = ⟨x, eC x v⟩)
 
-/-- If `D ⊕ A ≃ V'` and `D ⊕ C ≃ W` by bundle isomorphisms, then `A ⊕ W ≃ C ⊕ V'`
-by a homeomorphism linear on fibres. Taking `V'` and `W` trivial gives stable independence of
-the two complements, without compactness or rank assumptions once the splittings are given. -/
+/-- If $`D \oplus A \simeq V'` and $`D \oplus C \simeq W` by bundle isomorphisms, then
+$`A \oplus W \simeq C \oplus V'` by a homeomorphism linear on fibres. Taking {lean}`V'` and
+{lean}`W` trivial gives stable independence of the two complements, without compactness or rank
+assumptions once the splittings are given. -/
 def bundleComplementStableHomeomorph :
     TotalSpace (FA × FW) (A ×ᵇ W) ≃ₜ TotalSpace (FC × FV) (C ×ᵇ V') :=
   let h₁ := hA.continuous_totalSpaceMap_of_apply (e := fun x ↦ (eA x).toEquiv) hA_apply
@@ -313,7 +320,7 @@ def bundleComplementStableHomeomorph :
         h₂.1.whitneySum_exchange (f := fun x ↦ eC x) (g := fun x ↦ (eA x).symm) h₁.2 }
 
 /-- The stable complement homeomorphism fixes the base point and acts by
-`LinearEquiv.complementExchange` on its fibre. -/
+{name}`LinearEquiv.complementExchange` on its fibre. -/
 @[simp]
 theorem bundleComplementStableHomeomorph_apply
     (p : TotalSpace (FA × FW) (A ×ᵇ W)) :

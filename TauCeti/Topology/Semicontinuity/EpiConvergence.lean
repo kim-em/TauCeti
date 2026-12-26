@@ -9,27 +9,30 @@ public import TauCeti.Analysis.Convex.KuratowskiLimit
 public import TauCeti.Data.EReal.Epigraph
 public import TauCeti.Topology.Semicontinuity.GammaConvergence
 public import TauCeti.Topology.Semicontinuity.Regularization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epi-convergence
 
-A sequence of extended-real functions epi-converges when its real epigraphs converge in the
-sense of Painlevé and Kuratowski. The outer limit of the epigraphs is the epigraph of the
-lower Γ-limit, and the inner limit is the epigraph of the upper Γ-limit. These identities
-hold on any topological space, including at points where the limiting epigraph has an empty
-vertical section (value `⊤`) or contains the entire vertical line (value `⊥`).
+A sequence of extended-real functions epi-converges when its real epigraphs converge in the sense of
+Painlevé and Kuratowski. The outer limit of the epigraphs is the epigraph of the lower Γ-limit, and
+the inner limit is the epigraph of the upper Γ-limit. These identities hold on any topological
+space, including at points where the limiting epigraph has an empty vertical section (value
+{lean}`(⊤ : EReal)`) or contains the entire vertical line (value {lean}`(⊥ : EReal)`).
 
-* `TauCeti.epiTendsto_iff` identifies epi-convergence with sequential Γ-convergence on
+* {forward}`TauCeti.epiTendsto_iff` identifies epi-convergence with sequential Γ-convergence on
   first-countable spaces, making the convergence theorems for infima and minimizers in
-  `TauCeti.Topology.Semicontinuity.GammaConvergence` available for epi-limits.
-* `TauCeti.exists_strictMono_epiTendsto` gives an epi-convergent subsequence on any
+  {module}`TauCeti.Topology.Semicontinuity.GammaConvergence` available for epi-limits.
+* {forward}`TauCeti.exists_strictMono_epiTendsto` gives an epi-convergent subsequence on any
   second-countable space.
-* `Antitone.epiTendsto` and `Monotone.epiTendsto` compute monotone epi-limits using lower
-  semicontinuous regularization.
+* {forward}`Antitone.epiTendsto` and {forward}`Monotone.epiTendsto` compute monotone epi-limits
+  using lower semicontinuous regularization.
 
 ## References
 
-* R. T. Rockafellar and R. J.-B. Wets, *Variational Analysis*, Grundlehren 317, Springer,
+* R. T. Rockafellar and R. J.-B. Wets, _Variational Analysis_, Grundlehren 317, Springer,
   1998, Definition 7.1, Propositions 7.2 and 7.4 and Theorem 7.6 (pp. 240–245),
   and Theorem 7.17 (p. 252).
 -/
@@ -42,8 +45,8 @@ namespace TauCeti
 
 variable {X : Type*} {f g : X → EReal} [TopologicalSpace X] {F : ℕ → X → EReal}
 
-/-- A sequence of functions *epi-converges* to `f` if its real epigraphs converge to the
-real epigraph of `f` in the sense of Painlevé and Kuratowski. -/
+/-- A sequence of functions _epi-converges_ to {lean}`f` if its real epigraphs converge to the
+real epigraph of {lean}`f` in the sense of Painlevé and Kuratowski. -/
 def EpiTendsto (F : ℕ → X → EReal) (f : X → EReal) : Prop :=
   IsKuratowskiLimit atTop (fun n ↦ {p : X × ℝ | F n p.1 ≤ p.2}) {p : X × ℝ | f p.1 ≤ p.2}
 

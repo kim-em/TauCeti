@@ -9,21 +9,25 @@ public import Mathlib.Topology.ContinuousMap.CompactlySupported
 public import Mathlib.Topology.Metrizable.Basic
 import TauCeti.Topology.Semicontinuity.Approximation
 import TauCeti.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating a lower semicontinuous function by compactly supported functions
 
-On a locally compact, `σ`-compact, pseudometrizable space, an `ℝ≥0∞`-valued lower semicontinuous
-function is the pointwise supremum of an increasing sequence of compactly supported continuous
-`ℝ≥0`-valued functions. This is the compactly supported version of
-`LowerSemicontinuous.exists_boundedContinuous_monotone_iSup_eq`: the bounded continuous
+On a locally compact, $`\sigma`-compact, pseudometrizable space, an $`\mathbb{R}\ge0\infty`-valued
+lower semicontinuous function is the pointwise supremum of an increasing sequence of compactly
+supported continuous $`\mathbb{R}\ge0`-valued functions. This is the compactly supported version of
+{name}`LowerSemicontinuous.exists_boundedContinuous_monotone_iSup_eq`: the bounded continuous
 approximations given there are multiplied by the increasing Urysohn cutoffs
-`CompactExhaustion.exists_monotone_cutoff` along a compact exhaustion.
+{name}`CompactExhaustion.exists_monotone_cutoff` along a compact exhaustion.
 
 ## Main results
 
-* `LowerSemicontinuous.exists_compactlySupported_monotone_iSup_eq`: a lower semicontinuous
-  `f : X → ℝ≥0∞` is the pointwise supremum of a monotone sequence in `C_c(X, ℝ≥0)`.
+* {forward}`LowerSemicontinuous.exists_compactlySupported_monotone_iSup_eq`: a lower semicontinuous
+  $`f : X \to \mathbb{R}\ge0\infty` is the pointwise supremum of a monotone sequence in
+  $`C_c(X, \mathbb{R}\ge0)`.
 -/
 
 public section
@@ -33,9 +37,9 @@ open scoped ENNReal NNReal CompactlySupported
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- On a locally compact, `σ`-compact, pseudometrizable space, a lower semicontinuous
-`f : X → ℝ≥0∞` is the pointwise supremum of a monotone sequence of compactly supported
-continuous `ℝ≥0`-valued functions. -/
+/-- On a locally compact, $`\sigma`-compact, pseudometrizable space, a lower semicontinuous
+$`f : X \to \mathbb{R}\ge0\infty` is the pointwise supremum of a monotone sequence of compactly
+supported continuous $`\mathbb{R}\ge0`-valued functions. -/
 theorem LowerSemicontinuous.exists_compactlySupported_monotone_iSup_eq [PseudoMetrizableSpace X]
     [WeaklyLocallyCompactSpace X] [SigmaCompactSpace X] {f : X → ℝ≥0∞}
     (hf : LowerSemicontinuous f) :

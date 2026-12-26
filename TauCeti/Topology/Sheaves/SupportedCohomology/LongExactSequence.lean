@@ -10,38 +10,42 @@ public import TauCeti.Topology.Sheaves.SupportedCohomology.Sections
 import TauCeti.Algebra.Homology.ShortComplex.FunctorCategory
 import TauCeti.CategoryTheory.Abelian.DiagramLemmas.Four
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient sequence for module-valued supported cohomology
 
-A short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of sheaves of `R`-modules gives a
-connecting morphism `H_Sⁿ(-, F₃) ⟶ H_Sⁿ⁺¹(-, F₁)` of supported cohomology
-presheaves (`CategoryTheory.Sheaf.supportedModuleHPresheafδ`), defined as Yoneda
-postcomposition (`CategoryTheory.Sheaf.supportedModuleHPresheafPostcomp`, from
-`TauCeti.Topology.Sheaves.SupportedCohomology.Module`) with its extension class.
-This is the `R`-linear counterpart of the abelian-group connecting-morphism and
-flasque-isomorphism API (`CategoryTheory.Sheaf.supportedHPresheafδ`,
-`CategoryTheory.Sheaf.isIso_supportedHPresheafPostcomp_extClass`,
-`CategoryTheory.Sheaf.isIso_supportedHPresheafPostcomp_mk₀_g`, and
-`CategoryTheory.Sheaf.relativeH'.mk₀_g_postcomp_bijective_of_isFlasque`) in
-`TauCeti.Topology.Sheaves.SupportedCohomology`.
+A short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of sheaves of
+$`R`-modules gives a connecting morphism $`H_S^n(-, F_3) \longrightarrow H_S^{n+1}(-, F_1)` of
+supported cohomology presheaves ({forward}`CategoryTheory.Sheaf.supportedModuleHPresheafδ`), defined
+as Yoneda postcomposition ({name}`CategoryTheory.Sheaf.supportedModuleHPresheafPostcomp`, from
+{module}`TauCeti.Topology.Sheaves.SupportedCohomology.Module`) with its extension class. This is the
+$`R`-linear counterpart of the abelian-group connecting-morphism and flasque-isomorphism API
+({name}`CategoryTheory.Sheaf.supportedHPresheafδ`,
+{name}`CategoryTheory.Sheaf.isIso_supportedHPresheafPostcomp_extClass`,
+{name}`CategoryTheory.Sheaf.isIso_supportedHPresheafPostcomp_mk₀_g`, and
+{name}`CategoryTheory.Sheaf.relativeH'.mk₀_g_postcomp_bijective_of_isFlasque`) in
+{module}`TauCeti.Topology.Sheaves.SupportedCohomology`.
 
-These maps commute with enlarging the closed support and with morphisms of short
-exact sequences, and give an exact coefficient sequence. A flasque middle term
-makes the positive-degree connecting maps dimension-shift isomorphisms and all
-connecting maps epimorphisms; a flasque kernel makes the positive-degree quotient
-maps isomorphisms. Read through the identification of degree-zero supported
+These maps commute with enlarging the closed support and with morphisms of short exact sequences,
+and give an exact coefficient sequence. A flasque middle term makes the positive-degree connecting
+maps dimension-shift isomorphisms and all connecting maps epimorphisms; a flasque kernel makes the
+positive-degree quotient maps isomorphisms. Read through the identification of degree-zero supported
 cohomology with supported sections, the degree-zero connecting map
-`Γ_S(-, F₃) ⟶ H_S¹(-, F₁)` is exact after `Γ_S(-, F₂) ⟶ Γ_S(-, F₃)`, and
-surjective when the middle term is flasque.
+$`\Gamma_S(-, F_3) \longrightarrow H_S^1(-, F_1)` is exact after
+$`\Gamma_S(-, F_2) \longrightarrow \Gamma_S(-, F_3)`, and surjective when the middle term is
+flasque.
 
 Sheafification of this sequence is treated in
-`TauCeti.Topology.Sheaves.LocalCohomology.LongExactSequence`.
+{module -checked}`TauCeti.Topology.Sheaves.LocalCohomology.LongExactSequence`.
 
 ## References
 
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
-* M. Kashiwara and P. Schapira, *Sheaves on Manifolds*, §2.6.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
+* M. Kashiwara and P. Schapira, _Sheaves on Manifolds_, §2.6.
 -/
 
 public section
@@ -57,8 +61,9 @@ variable {X : TopCat.{u}} {R : Type u} [CommRing R] (S : Closeds X)
 
 noncomputable section
 
-/-- If `F₂` is flasque, the connecting morphism `H_Sᵃ⁺¹(-, F₃) ⟶ H_Sᵏ(-, F₁)`,
-for `k = a + 2`, is an isomorphism of presheaves. -/
+/-- If $`F_2` is flasque, the connecting morphism
+$`H_S^{a+1}(-, F_3) \longrightarrow H_S^k(-, F_1)`, for $`k = a + 2`, is an isomorphism of
+presheaves. -/
 theorem isIso_supportedModuleHPresheafPostcomp_extClass (hT : T.ShortExact)
     [TopCat.Presheaf.IsFlasque T.X₂.obj] {a k : ℕ} (hk : a + 1 + 1 = k) :
     IsIso (supportedModuleHPresheafPostcomp S hT.extClass hk) :=
@@ -73,7 +78,7 @@ def supportedModuleHPresheafδ (hT : T.ShortExact) (n : ℕ) :
   supportedModuleHPresheafPostcomp S hT.extClass rfl
 
 /-- For the extension class of a short exact sequence, Yoneda postcomposition is the
-connecting morphism `CategoryTheory.Sheaf.supportedModuleHPresheafδ`. -/
+connecting morphism {name}`CategoryTheory.Sheaf.supportedModuleHPresheafδ`. -/
 @[simp]
 lemma supportedModuleHPresheafPostcomp_extClass (hT : T.ShortExact) (n : ℕ) :
     supportedModuleHPresheafPostcomp S hT.extClass rfl = supportedModuleHPresheafδ S hT n :=
@@ -86,7 +91,7 @@ lemma supportedModuleHPresheafδ_app_apply (hT : T.ShortExact) (n : ℕ)
   supportedModuleHPresheafPostcomp_app_apply S hT.extClass rfl W x
 
 variable {S} in
-/-- Enlarging the support from `Z` to `S` commutes with the connecting morphisms
+/-- Enlarging the support from {lean}`Z` to {lean}`S` commutes with the connecting morphisms
 of a short exact sequence of coefficients. -/
 @[reassoc]
 lemma supportedModuleHPresheafMap_δ {Z : Closeds X} (hZS : Z ≤ S) (hT : T.ShortExact) (n : ℕ) :
@@ -131,8 +136,8 @@ lemma supportedModuleHPresheafδ_map_f (hT : T.ShortExact) (n : ℕ) :
   simp only [supportedModuleHPresheafPostcomp_mk₀, supportedModuleHPresheafPostcomp_extClass] at h
   exact h
 
-/-- Exactness of a short complex of supported cohomology presheaves follows from pointwise
-exactness of the induced `Ext` postcomposition maps on `CategoryTheory.Sheaf.supportedModuleH`. -/
+/-- Exactness of a short complex of supported cohomology presheaves follows from pointwise exactness
+of the induced {name}`Ext` postcomposition maps on {name}`CategoryTheory.Sheaf.supportedModuleH`. -/
 private lemma exact_supportedModuleHPresheaf_of_exact_postcomp
     {F₁ F₂ F₃ : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)} {n₁ n₂ n₃ m₁₂ m₂₃ : ℕ}
     {α : Ext.{u} F₁ F₂ m₁₂} {β : Ext.{u} F₂ F₃ m₂₃}
@@ -192,8 +197,9 @@ instance isIso_supportedModuleHPresheafδ_succ (hT : T.ShortExact)
     IsIso (supportedModuleHPresheafδ S hT (n + 1)) :=
   isIso_supportedModuleHPresheafPostcomp_extClass S hT rfl
 
-/-- A flasque first term makes the positive-degree map `H_Sⁿ⁺¹(-, F₂) ⟶ H_Sⁿ⁺¹(-, F₃)` induced
-by `F₂ ⟶ F₃` an isomorphism of supported cohomology presheaves. -/
+/-- A flasque first term makes the positive-degree map
+$`H_S^{n+1}(-, F_2) \longrightarrow H_S^{n+1}(-, F_3)` induced by $`F_2 \longrightarrow F_3` an
+isomorphism of supported cohomology presheaves. -/
 theorem isIso_supportedModuleHPresheafFunctor_map_g (hT : T.ShortExact)
     [TopCat.Presheaf.IsFlasque T.X₁.obj] (n : ℕ) :
     IsIso ((supportedModuleHPresheafFunctor S (n + 1)).map T.g) :=
@@ -203,9 +209,9 @@ theorem isIso_supportedModuleHPresheafFunctor_map_g (hT : T.ShortExact)
       rw [Subsingleton.elim z 0, Ext.zero_comp],
     fun x ↦ Ext.covariant_sequence_exact₃ _ hT x rfl (Subsingleton.elim _ _)⟩
 
-/-- The degree-zero connecting morphism `Γ_S(-, F₃) ⟶ H_S¹(-, F₁)` of a short exact sequence
-`0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0`, read through the identification of degree-zero supported cohomology
-with supported sections. -/
+/-- The degree-zero connecting morphism $`\Gamma_S(-, F_3) \longrightarrow H_S^1(-, F_1)` of a short
+exact sequence $`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0`,
+read through the identification of degree-zero supported cohomology with supported sections. -/
 def supportedModuleHPresheafδZero (hT : T.ShortExact) :
     (T.X₃.supportedSubmoduleSheaf S).obj ⟶ T.X₁.supportedModuleHPresheaf S 1 :=
   (T.X₃.supportedModuleHPresheafZeroIso S).inv ≫ supportedModuleHPresheafδ S hT 0
@@ -220,8 +226,8 @@ lemma supportedModuleHPresheafδZero_app_apply (hT : T.ShortExact) (W : (Opens X
     congrArg (Ext.comp · hT.extClass _)
       (supportedModuleHPresheafZeroIso_inv_app_apply S T.X₃ W s)
 
-/-- Under `CategoryTheory.Sheaf.supportedModuleHZeroEquiv`, the image of a supported section of
-`F₂` in `F₃` corresponds to the image of its class. -/
+/-- Under {name}`CategoryTheory.Sheaf.supportedModuleHZeroEquiv`, the image of a supported section
+of $`F_2` in $`F_3` corresponds to the image of its class. -/
 private lemma supportedModuleHZeroEquiv_symm_map_g (W : (Opens X)ᵒᵖ)
     (s : T.X₂.supportedSubmodule S W.unop) :
     (T.X₃.supportedModuleHZeroEquiv S W.unop).symm
@@ -231,7 +237,7 @@ private lemma supportedModuleHZeroEquiv_symm_map_g (W : (Opens X)ᵒᵖ)
   rw [coe_supportedModuleHZeroEquiv_naturality_right, LinearEquiv.apply_symm_apply]
   exact coe_supportedSubmoduleFunctor_map_hom_app_apply S T.g W s
 
-/-- The degree-zero connecting morphism vanishes on the supported sections coming from `F₂`. -/
+/-- The degree-zero connecting morphism vanishes on the supported sections coming from $`F_2`. -/
 @[reassoc (attr := simp)]
 lemma supportedSubmoduleFunctor_map_g_hom_supportedModuleHPresheafδZero (hT : T.ShortExact) :
     ((supportedSubmoduleFunctor S).map T.g).hom ≫ supportedModuleHPresheafδZero S hT = 0 := by
@@ -242,8 +248,9 @@ lemma supportedSubmoduleFunctor_map_g_hom_supportedModuleHPresheafδZero (hT : T
   rw [Ext.comp_assoc_of_second_deg_zero, hT.comp_extClass, Ext.comp_zero]
   rfl
 
-/-- The sequence `Γ_S(W, F₂) ⟶ Γ_S(W, F₃) ⟶ H_S¹(W, F₁)` of a short exact sequence
-`0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` is exact. -/
+/-- The sequence $`\Gamma_S(W, F_2) \longrightarrow \Gamma_S(W, F_3) \longrightarrow H_S^1(W, F_1)`
+of a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` is exact. -/
 theorem exact_supportedModuleHPresheafδZero_app (hT : T.ShortExact) (W : (Opens X)ᵒᵖ) :
     (ShortComplex.mk (((supportedSubmoduleFunctor S).map T.g).hom.app W)
       ((supportedModuleHPresheafδZero S hT).app W) (by
@@ -259,7 +266,7 @@ theorem exact_supportedModuleHPresheafδZero_app (hT : T.ShortExact) (W : (Opens
   exact hz
 
 /-- A flasque middle term makes the degree-zero connecting morphism
-`Γ_S(W, F₃) ⟶ H_S¹(W, F₁)` surjective. -/
+$`\Gamma_S(W, F_3) \longrightarrow H_S^1(W, F_1)` surjective. -/
 instance epi_supportedModuleHPresheafδZero_app (hT : T.ShortExact)
     [TopCat.Presheaf.IsFlasque T.X₂.obj] (W : (Opens X)ᵒᵖ) :
     Epi ((supportedModuleHPresheafδZero S hT).app W) := by
@@ -271,7 +278,8 @@ instance epi_supportedModuleHPresheafδZero_app (hT : T.ShortExact)
     (by rw [LinearEquiv.symm_apply_apply])
 
 /-- A flasque middle term makes the connecting morphism
-`H_Sⁿ(-, F₃) ⟶ H_Sⁿ⁺¹(-, F₁)` an epimorphism of presheaves in every degree `n`. -/
+$`H_S^n(-, F_3) \longrightarrow H_S^{n+1}(-, F_1)` an epimorphism of presheaves in every degree
+{lean}`n`. -/
 instance epi_supportedModuleHPresheafδ (hT : T.ShortExact)
     [TopCat.Presheaf.IsFlasque T.X₂.obj] (n : ℕ) :
     Epi (supportedModuleHPresheafδ S hT n) := by
@@ -283,9 +291,10 @@ instance epi_supportedModuleHPresheafδ (hT : T.ShortExact)
     rwa [supportedModuleHPresheafδZero, Iso.hom_inv_id_assoc] at this
   · infer_instance
 
-/-- Given a morphism `φ : T ⟶ T'` of short exact sequences of sheaves with flasque middle
-terms, if `φ.τ₂` induces an epimorphism and `φ.τ₃` induces an isomorphism on degree-`n` supported
-cohomology, then `φ.τ₁` induces an isomorphism on degree-`(n + 1)` supported cohomology. -/
+/-- Given a morphism $`\varphi : T \longrightarrow T'` of short exact sequences of sheaves with
+flasque middle terms, if {lean}`φ.τ₂` induces an epimorphism and {lean}`φ.τ₃` induces an isomorphism
+on degree-{lean}`n` supported cohomology, then {lean}`φ.τ₁` induces an isomorphism on
+degree-$`(n + 1)` supported cohomology. -/
 theorem isIso_supportedModuleHPresheafFunctor_map_τ₁_succ
     (hT : T.ShortExact) (hT' : T'.ShortExact)
     [TopCat.Presheaf.IsFlasque T.X₂.obj] [TopCat.Presheaf.IsFlasque T'.X₂.obj]

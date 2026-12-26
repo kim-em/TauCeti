@@ -13,66 +13,72 @@ public import TauCeti.Topology.VectorBundle.RestrictScalars
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous bundle homomorphisms and their inverses
 
-For a bundle with finite-dimensional model source, continuity of a fibrewise linear map
-on total spaces is equivalent to continuity as a section of Mathlib's Hom bundle. This rests on
-continuity in coordinates: read in linear trivializations, a fibrewise continuous linear map over
-a map of bases, with finite-dimensional model source and continuous total-space map, is a
-continuous family of linear maps between the model fibres
-(`TauCeti.continuousOn_continuousLinearMapAt_comp_symmL`).
-Consequently a continuous fibrewise linear equivalence, or one whose underlying continuous linear
-maps form a continuous Hom-bundle section, gives a homeomorphism of total spaces
-(`TauCeti.bundleHomeomorph`, `TauCeti.bundleHomeomorphOfHom`): continuity of the inverse need not
-be supplied separately. So a section is continuous exactly when its image under a continuous
-fibrewise linear equivalence is (`TauCeti.continuous_totalSpaceMk_iff_bundleHomeomorph`), and the
-inverse equivalence carries continuous sections to continuous sections
-(`TauCeti.continuous_totalSpaceMk_bundle_symm`).
+For a bundle with finite-dimensional model source, continuity of a fibrewise linear map on total
+spaces is equivalent to continuity as a section of Mathlib's Hom bundle. This rests on continuity in
+coordinates: read in linear trivializations, a fibrewise continuous linear map over a map of bases,
+with finite-dimensional model source and continuous total-space map, is a continuous family of
+linear maps between the model fibres
+({forward}`TauCeti.continuousOn_continuousLinearMapAt_comp_symmL`). Consequently a continuous
+fibrewise linear equivalence, or one whose underlying continuous linear maps form a continuous
+Hom-bundle section, gives a homeomorphism of total spaces ({forward}`TauCeti.bundleHomeomorph`,
+{forward}`TauCeti.bundleHomeomorphOfHom`): continuity of the inverse need not be supplied
+separately. So a section is continuous exactly when its image under a continuous fibrewise linear
+equivalence is ({forward}`TauCeti.continuous_totalSpaceMk_iff_bundleHomeomorph`), and the inverse
+equivalence carries continuous sections to continuous sections
+({forward}`TauCeti.continuous_totalSpaceMk_bundle_symm`).
 
-We also prove local continuity of inversion for Hom-bundle sections with a Banach model
-source. This local result does not require finite rank or invertibility away from the
-point under consideration. The inverse is Mathlib's `ContinuousLinearMap.inverse`,
-which is zero at noninvertible maps. In the same generality, invertibility of the fibre
-maps is an open condition along a continuous Hom-bundle section, composition of
-continuous Hom-bundle sections is continuous, and a `σ`-semilinear Hom-bundle section whose
-preferred-frame coordinate expression is locally constant around each frame centre is continuous
-(`TauCeti.continuous_hom_bundle_of_inCoordinates_eq_const`). Read in the trivializations at a
-fixed point, a continuous Hom-bundle section is a continuous family of operators on their common
-base set (`TauCeti.continuousOn_inCoordinates`).
+We also prove local continuity of inversion for Hom-bundle sections with a Banach model source. This
+local result does not require finite rank or invertibility away from the point under consideration.
+The inverse is Mathlib's {name}`ContinuousLinearMap.inverse`, which is zero at noninvertible maps.
+In the same generality, invertibility of the fibre maps is an open condition along a continuous
+Hom-bundle section, composition of continuous Hom-bundle sections is continuous, and a
+$`\sigma`-semilinear Hom-bundle section whose preferred-frame coordinate expression is locally
+constant around each frame centre is continuous
+({forward}`TauCeti.continuous_hom_bundle_of_inCoordinates_eq_const`). Read in the trivializations at
+a fixed point, a continuous Hom-bundle section is a continuous family of operators on their common
+base set ({forward}`TauCeti.continuousOn_inCoordinates`).
 
-Real-linear Hom bundles, and more generally Hom bundles over a normed field extension, carry
-the larger scalar field on their values whenever the target bundle does.
-`Bundle.ContinuousLinearMap.vectorBundleOfNormedAlgebra` registers this structure on the existing
-Hom atlas; the source bundle needs only the smaller field. Restricting scalars from `𝕝` to `𝕜`
-commutes with the Hom-bundle coordinate change `continuousLinearMapCoordChange`
-(`Bundle.Pretrivialization.restrictScalars_continuousLinearMapCoordChange_apply`).
+Real-linear Hom bundles, and more generally Hom bundles over a normed field extension, carry the
+larger scalar field on their values whenever the target bundle does.
+{forward}`Bundle.ContinuousLinearMap.vectorBundleOfNormedAlgebra` registers this structure on the
+existing Hom atlas; the source bundle needs only the smaller field. Restricting scalars from
+$`\mathbb{l}` to $`\mathbb{k}` commutes with the Hom-bundle coordinate change
+{name (full := Bundle.Pretrivialization.continuousLinearMapCoordChange)}`continuousLinearMapCoordChange`
+({forward}`Bundle.Pretrivialization.restrictScalars_continuousLinearMapCoordChange_apply`).
 
-For two vector bundle cores, a section of Mathlib's Hom bundle between them is continuous
-exactly when it is continuous in every pair of a source chart and a target chart, on their
-common domain, with chart expressions `VectorBundleCore.inChartCoordinates`
-(`VectorBundleCore.continuous_hom_bundle_iff_forall_continuousOn`). Both directions read the
-section through the local trivializations of the two charts
-(`VectorBundleCore.inChartCoordinates_eq_localTriv_comp` in
-`TauCeti.Topology.VectorBundle.Coordinates`).
+For two vector bundle cores, a section of Mathlib's Hom bundle between them is continuous exactly
+when it is continuous in every pair of a source chart and a target chart, on their common domain,
+with chart expressions {name}`VectorBundleCore.inChartCoordinates`
+({forward}`VectorBundleCore.continuous_hom_bundle_iff_forall_continuousOn`). Both directions read
+the section through the local trivializations of the two charts
+({name}`VectorBundleCore.inChartCoordinates_eq_localTriv_comp` in
+{module}`TauCeti.Topology.VectorBundle.Coordinates`).
 
 In the trivializations at a point, the coordinate expression of a bilinear fibre map evaluated on
 the coordinates of two fibre vectors is the coordinate of its value on them
-(`ContinuousLinearMap.inCoordinates_apply_continuousLinearMapAt₂`); for a bilinear fibre map with
-values in a fixed space this is its value on the two fibre vectors
-(`ContinuousLinearMap.inCoordinates_apply_continuousLinearMapAt₂_eq_apply`). Conversely, the
-Hom-bundle vector with coordinates `T` in these trivializations sends a fibre vector to the vector
-whose coordinates are `T` applied to its coordinates (`TauCeti.hom_trivializationAt_symm_apply`).
+({forward}`ContinuousLinearMap.inCoordinates_apply_continuousLinearMapAt₂`); for a bilinear fibre
+map with values in a fixed space this is its value on the two fibre vectors
+({forward}`ContinuousLinearMap.inCoordinates_apply_continuousLinearMapAt₂_eq_apply`). Conversely,
+the Hom-bundle vector with coordinates $`T` in these trivializations sends a fibre vector to the
+vector whose coordinates are $`T` applied to its coordinates
+({forward}`TauCeti.hom_trivializationAt_symm_apply`).
 
-Read in the trivializations of a fibrewise product bundle `E₂ ×ᵇ E₃`, a linear map into the
-product is the `prod` of the readings of its two components, at every point of both base sets
-(`ContinuousLinearMap.inCoordinates_prod_eq`, `ContinuousLinearMap.inCoordinates_prod`).
+Read in the trivializations of a fibrewise product bundle $`E_2 \times^b E_3`, a linear map into the
+product is the {name (full := ContinuousLinearMap.prod)}`prod` of the readings of its two
+components, at every point of both base sets ({forward}`ContinuousLinearMap.inCoordinates_prod_eq`,
+{forward}`ContinuousLinearMap.inCoordinates_prod`).
 
-The coordinate argument uses `ContinuousLinearMap.inCoordinates_inverse` and parallels
-the smooth inverse argument in `TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic`.
+The coordinate argument uses {name}`ContinuousLinearMap.inCoordinates_inverse` and parallels
+the smooth inverse argument in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic`.
 For the classical finite-rank bundle-isomorphism criterion see Hatcher,
-*Vector Bundles and K-Theory*, §1.1.
+_Vector Bundles and K-Theory_, §1.1.
 -/
 
 public section
@@ -113,13 +119,14 @@ end Bundle.Pretrivialization
 
 section OfInCoordinates
 
-/-! ### Fibre maps between moving base points
+/-! ## Fibre maps between moving base points
 
-A family of fibre maps `ϕ m : V (b₁ m) →L[𝕜] W (b₂ m)` over two base maps is read through the
-preferred trivializations centred at `b₁ m₀` and `b₂ m₀`, as in Mathlib's
-`ContinuousAt.clm_apply_of_inCoordinates`. Continuity of this coordinate expression within a set
-at `m₀` is preserved by composition and inversion, and makes invertibility an open condition at
-`m₀` relative to the set. The Hom-bundle lemmas below are the case of a single base map. -/
+A family of fibre maps $`\phi(m)`, a continuous $`\mathbb{k}`-linear map from $`V(b_1(m))` to
+$`W(b_2(m))`, over two base maps is read through the preferred trivializations centred at $`b_1 m_0`
+and $`b_2 m_0`, as in Mathlib's {name}`ContinuousAt.clm_apply_of_inCoordinates`. Continuity of this
+coordinate expression within a set at $`m_0` is preserved by composition and inversion, and makes
+invertibility an open condition at $`m_0` relative to the set. The Hom-bundle lemmas below are the
+case of a single base map. -/
 
 open ContinuousLinearMap
 
@@ -138,8 +145,9 @@ variable {𝕜 M B B' B'' F F' F'' : Type*} [NontriviallyNormedField 𝕜] [Topo
   [FiberBundle F'' U] [VectorBundle 𝕜 F'' U]
   {b₁ : M → B} {b₂ : M → B'} {b₃ : M → B''} {s : Set M} {m₀ : M}
 
-/-- If two families of fibre maps are continuous within `s` at `m₀` in coordinates, so is their
-composite, provided the intermediate base map is continuous within `s` at `m₀`. -/
+/-- If two families of fibre maps are continuous within {lean}`s` at {lean}`m₀` in coordinates, so
+is their composite, provided the intermediate base map is continuous within {lean}`s` at {lean}`m₀`.
+-/
 theorem ContinuousWithinAt.inCoordinates_clm_comp {ψ : ∀ m, W (b₂ m) →L[𝕜] U (b₃ m)}
     {ϕ : ∀ m, V (b₁ m) →L[𝕜] W (b₂ m)}
     (hψ : ContinuousWithinAt
@@ -155,8 +163,8 @@ theorem ContinuousWithinAt.inCoordinates_clm_comp {ψ : ∀ m, W (b₂ m) →L[�
     ((trivializationAt F' W (b₂ m₀)).open_baseSet.mem_nhds h₂)] with m hm
   exact inCoordinates_comp _ _ hm
 
-/-- If two families of fibre maps are continuous at `m₀` in coordinates, so is their composite,
-provided the intermediate base map is continuous at `m₀`. -/
+/-- If two families of fibre maps are continuous at {lean}`m₀` in coordinates, so is their
+composite, provided the intermediate base map is continuous at {lean}`m₀`. -/
 theorem ContinuousAt.inCoordinates_clm_comp {ψ : ∀ m, W (b₂ m) →L[𝕜] U (b₃ m)}
     {ϕ : ∀ m, V (b₁ m) →L[𝕜] W (b₂ m)}
     (hψ : ContinuousAt
@@ -170,9 +178,9 @@ theorem ContinuousAt.inCoordinates_clm_comp {ψ : ∀ m, W (b₂ m) →L[𝕜] U
 
 variable [CompleteSpace F] {ϕ : ∀ m, V (b₁ m) →L[𝕜] W (b₂ m)}
 
-/-- Along a family of fibre maps continuous within `s` at `m₀` in coordinates and invertible at
-`m₀`, the fibre maps at nearby points of `s` are invertible, provided both base maps are
-continuous within `s` at `m₀`. -/
+/-- Along a family of fibre maps continuous within {lean}`s` at {lean}`m₀` in coordinates and
+invertible at {lean}`m₀`, the fibre maps at nearby points of {lean}`s` are invertible, provided both
+base maps are continuous within {lean}`s` at {lean}`m₀`. -/
 theorem ContinuousWithinAt.eventually_isInvertible_of_inCoordinates
     (hϕ : ContinuousWithinAt
       (fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) s m₀)
@@ -189,8 +197,9 @@ theorem ContinuousWithinAt.eventually_isInvertible_of_inCoordinates
     with m hm hm₁ hm₂
   exact (isInvertible_inCoordinates_iff hm₁ hm₂).1 hm
 
-/-- Along a family of fibre maps continuous at `m₀` in coordinates and invertible at `m₀`, the
-fibre maps at nearby points are invertible, provided both base maps are continuous at `m₀`. -/
+/-- Along a family of fibre maps continuous at {lean}`m₀` in coordinates and invertible at
+{lean}`m₀`, the fibre maps at nearby points are invertible, provided both base maps are continuous
+at {lean}`m₀`. -/
 theorem ContinuousAt.eventually_isInvertible_of_inCoordinates
     (hϕ : ContinuousAt (fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) m₀)
     (hb₁ : ContinuousAt b₁ m₀) (hb₂ : ContinuousAt b₂ m₀) (hm₀ : (ϕ m₀).IsInvertible) :
@@ -198,9 +207,9 @@ theorem ContinuousAt.eventually_isInvertible_of_inCoordinates
   rw [← continuousWithinAt_univ] at hϕ hb₁ hb₂
   simpa only [nhdsWithin_univ] using hϕ.eventually_isInvertible_of_inCoordinates hb₁ hb₂ hm₀
 
-/-- Inversion preserves continuity within `s` at `m₀` in coordinates of a family of fibre maps
-invertible at `m₀`. No continuity of the base maps is needed. Only the model source must be
-complete. -/
+/-- Inversion preserves continuity within {lean}`s` at {lean}`m₀` in coordinates of a family of
+fibre maps invertible at {lean}`m₀`. No continuity of the base maps is needed. Only the model source
+must be complete. -/
 theorem ContinuousWithinAt.inCoordinates_clm_inverse
     (hϕ : ContinuousWithinAt
       (fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) s m₀)
@@ -217,8 +226,8 @@ theorem ContinuousWithinAt.inCoordinates_clm_inverse
     |>.congr_of_eventuallyEq (.of_forall fun m ↦ inCoordinates_inverse (ϕ m))
       (inCoordinates_inverse (ϕ m₀))
 
-/-- Inversion preserves continuity at `m₀` in coordinates of a family of fibre maps invertible at
-`m₀`. No continuity of the base maps is needed. Only the model source must be complete. -/
+/-- Inversion preserves continuity at {lean}`m₀` in coordinates of a family of fibre maps invertible
+at {lean}`m₀`. No continuity of the base maps is needed. Only the model source must be complete. -/
 theorem ContinuousAt.inCoordinates_clm_inverse
     (hϕ : ContinuousAt (fun m ↦ inCoordinates F V F' W (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) m₀)
     (hm₀ : (ϕ m₀).IsInvertible) :
@@ -244,11 +253,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ b, Module 𝕜 (E' b)] [∀ b, TopologicalSpace (E' b)] [FiberBundle F' E']
   {g : B' → B} {φ : ∀ b', E' b' →L[𝕜] E (g b')}
 
-/-- **A fibrewise linear map is continuous in coordinates.** Let the model fibre `F'` of `E'` be
-finite-dimensional over a complete field `𝕜`. Read in linear trivializations `e'` of `E'` and `e`
-of `E`, a family of continuous linear maps `φ b' : E'_{b'} → E_{g b'}` over a map of bases `g`,
-with continuous total-space map, is a continuous family of linear maps `F' → F` on the set of
-points `x` of the base set of `e'` with `g x` in the base set of `e`. -/
+/-- *A fibrewise linear map is continuous in coordinates.* Let the model fibre {lean}`F'` of
+{lean}`E'` be finite-dimensional over a complete field {lean}`𝕜`. Read in linear trivializations
+{lean}`e'` of {lean}`E'` and {lean}`e` of {lean}`E`, a family of continuous linear maps
+$`\varphi b' : E'_{b'} \to E_{g b'}` over a map of bases {lean}`g`, with continuous total-space map,
+is a continuous family of linear maps $`F' \to F` on the set of points {lean}`x` of the base set of
+{lean}`e'` with {lean}`g x` in the base set of {lean}`e`. -/
 theorem continuousOn_continuousLinearMapAt_comp_symmL [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F']
     (hφ : Continuous fun v : TotalSpace F' E' ↦ TotalSpace.mk' F (g v.proj) (φ v.proj v.snd))
     (e : Trivialization F (π F E)) [e.IsLinear 𝕜] (e' : Trivialization F' (π F' E'))
@@ -340,7 +350,7 @@ theorem continuous_hom_bundle_iff [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F
     exact ⟨continuousAt_id,
       (continuousOn_continuousLinearMapAt_comp_symmL (g := id) hϕ e₂ e₁).continuousAt hx⟩
 
-/-- On the common base set of the trivializations at `x₀`, the coordinate expressions of a
+/-- On the common base set of the trivializations at {lean}`x₀`, the coordinate expressions of a
 continuous Hom-bundle section in these fixed trivializations form a continuous family of
 operators. -/
 theorem continuousOn_inCoordinates {ϕ : ∀ x, E₁ x →L[𝕜] E₂ x}
@@ -546,8 +556,9 @@ theorem bundleHomeomorph_symm_apply (e : ∀ x, E₁ x ≃L[𝕜] E₂ x)
     (p : TotalSpace F₂ E₂) : (bundleHomeomorph e he).symm p = ⟨p.proj, (e p.proj).symm p.snd⟩ :=
   (rfl)
 
-/-- **Sections through a continuous fibrewise linear equivalence**: a section `ψ` of `E₁` is
-continuous exactly when its image `x ↦ e x (ψ x)` is a continuous section of `E₂`. -/
+/-- *Sections through a continuous fibrewise linear equivalence*: a section {lean}`ψ` of {lean}`E₁`
+is continuous exactly when its image {lean}`fun x ↦ e x (ψ x)` is a continuous section of
+{lean}`E₂`. -/
 theorem continuous_totalSpaceMk_iff_bundleHomeomorph (e : ∀ x, E₁ x ≃L[𝕜] E₂ x)
     (he : Continuous (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ p.proj (e p.proj p.snd)))
     {ψ : ∀ x, E₁ x} :
@@ -555,8 +566,9 @@ theorem continuous_totalSpaceMk_iff_bundleHomeomorph (e : ∀ x, E₁ x ≃L[�
       Continuous (fun x ↦ TotalSpace.mk' F₂ x (e x (ψ x))) :=
   (bundleHomeomorph e he).comp_continuous_iff.symm
 
-/-- **Inverse images of continuous sections**: for a continuous fibrewise linear equivalence `e`,
-a continuous section `φ` of `E₂` gives the continuous section `x ↦ (e x).symm (φ x)` of `E₁`. -/
+/-- *Inverse images of continuous sections*: for a continuous fibrewise linear equivalence
+{lean}`e`, a continuous section {lean}`φ` of {lean}`E₂` gives the continuous section
+{lean}`fun x ↦ (e x).symm (φ x)` of {lean}`E₁`. -/
 theorem continuous_totalSpaceMk_bundle_symm (e : ∀ x, E₁ x ≃L[𝕜] E₂ x)
     (he : Continuous (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ p.proj (e p.proj p.snd)))
     {φ : ∀ x, E₂ x} (hφ : Continuous (fun x ↦ TotalSpace.mk' F₂ x (φ x))) :
@@ -675,9 +687,11 @@ variable {𝕜₁ 𝕜₂ B F₁ F₂ : Type*} [NontriviallyNormedField 𝕜₁]
   [TopologicalSpace (TotalSpace F₁ E₁)] [FiberBundle F₁ E₁] [VectorBundle 𝕜₁ F₁ E₁]
   [TopologicalSpace (TotalSpace F₂ E₂)] [FiberBundle F₂ E₂] [VectorBundle 𝕜₂ F₂ E₂]
 
-/-- A section of the `σ`-semilinear Hom bundle is continuous whenever its coordinate expression in
-each preferred frame pair is locally constant around the frame centre. Topological counterpart of
-`TauCeti.contMDiff_hom_bundle_of_inCoordinates_eq_const`. -/
+/-- A section of the {lean}`σ`-semilinear Hom bundle is continuous whenever its coordinate
+expression in each preferred frame pair is locally constant around the frame centre. Topological
+counterpart of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic")}`TauCeti.contMDiff_hom_bundle_of_inCoordinates_eq_const`.
+-/
 theorem continuous_hom_bundle_of_inCoordinates_eq_const
     {ϕ : ∀ x, E₁ x →SL[σ] E₂ x} {c : B → F₁ →SL[σ] F₂}
     (hϕ : ∀ a x, x ∈ (trivializationAt F₁ E₁ a).baseSet →
@@ -712,7 +726,7 @@ variable {𝕜 B F₁ F₂ F₃ : Type*} [NontriviallyNormedField 𝕜] [Topolog
   [FiberBundle F₃ E₃] [VectorBundle 𝕜 F₃ E₃]
   [∀ x, IsTopologicalAddGroup (E₃ x)] [∀ x, ContinuousSMul 𝕜 (E₃ x)]
 
-/-- Over the base sets of the source trivializations at `x₀`, the coordinate expression of a
+/-- Over the base sets of the source trivializations at {lean}`x₀`, the coordinate expression of a
 bilinear fibre map, evaluated on the coordinates of two fibre vectors, is the coordinate of the
 value of the fibre map on them. Outside the base set of the target trivialization both sides
 vanish. -/
@@ -732,7 +746,7 @@ theorem ContinuousLinearMap.inCoordinates_apply_continuousLinearMapAt₂ {x₀ x
       Trivialization.linearMapAt_def_of_notMem _ hhom,
       Trivialization.linearMapAt_def_of_notMem _ h₃]
 
-/-- Over the base sets of the source trivializations at `x₀`, the coordinate expression of a
+/-- Over the base sets of the source trivializations at {lean}`x₀`, the coordinate expression of a
 bilinear fibre map with values in a fixed space, evaluated on the coordinates of two fibre vectors,
 is the value of the fibre map on them. -/
 theorem ContinuousLinearMap.inCoordinates_apply_continuousLinearMapAt₂_eq_apply {x₀ x : B}
@@ -771,8 +785,8 @@ theorem Bundle.Trivialization.continuousLinearEquivAt_continuousLinearMap (e : T
   rw [e.symmL_apply hx.1, Trivialization.continuousLinearEquivAt_symm_apply]
   simp [Trivialization.continuousLinearMapAt_apply_of_mem 𝕜 d hx.2]
 
-/-- Read in the preferred trivializations at `x₀`, the value at `v ∈ V x` of the Hom-bundle vector
-with coordinates `T` is `T` applied to the coordinates of `v`. -/
+/-- Read in the preferred trivializations at {lean}`x₀`, the value at $`v \in V x` of the Hom-bundle
+vector with coordinates {lean}`T` is {lean}`T` applied to the coordinates of {lean}`v`. -/
 theorem TauCeti.hom_trivializationAt_symm_apply {x₀ x : B}
     (hV : x ∈ (trivializationAt F V x₀).baseSet) (hL : x ∈ (trivializationAt G L x₀).baseSet)
     (T : F →L[𝕜] G) (v : V x) :
@@ -862,8 +876,8 @@ theorem ContinuousLinearMap.inCoordinates_prod_eq {x₀ x : B} {y₀ y : B'}
   simp only [he, Trivialization.continuousLinearEquivAt_prod]
   ext v <;> simp
 
-/-- Read in the trivializations of a fibrewise product bundle, the `prod` of two linear maps is the
-pair of their readings, at every point of both base sets. -/
+/-- Read in the trivializations of a fibrewise product bundle, the {lean}`prod` of two linear maps
+is the pair of their readings, at every point of both base sets. -/
 theorem ContinuousLinearMap.inCoordinates_prod {x₀ x : B} {y₀ y : B'}
     (hy₂ : y ∈ (trivializationAt F₂ E₂ y₀).baseSet)
     (hy₃ : y ∈ (trivializationAt F₃ E₃ y₀).baseSet) (ϕ : E₁ x →L[𝕜] E₂ y)

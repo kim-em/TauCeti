@@ -9,36 +9,40 @@ public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 public import Mathlib.Topology.Sheaves.Skyscraper
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import TauCeti.Topology.Category.TopCat.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skyscraper sheaves: restriction maps and the stalk adjunction unit
 
-Let `A` be an object of a category with a terminal object `⊤_ C`, and suppose that the unique
-morphism `A ⟶ ⊤_ C` is a split epimorphism, that is, that there is some morphism `⊤_ C ⟶ A`. This
-holds for every `A` when `C` has a zero object. Then every restriction map of a skyscraper
-presheaf with value `A` is a split epimorphism
-(`TauCeti.Topology.isSplitEpi_skyscraperPresheaf_map`): it is an identity when its target
+Let $`A` be an object of a category with a terminal object $`\top_C`, and suppose that the unique
+morphism $`A \to \top_C` is a split epimorphism, that is, that there is some morphism
+$`\top_C \to A`. This holds for every $`A` when $`C` has a zero object. Then every restriction map
+of a skyscraper presheaf with value $`A` is a split epimorphism
+({forward}`TauCeti.Topology.isSplitEpi_skyscraperPresheaf_map`): it is an identity when its target
 contains the point, and a morphism to a terminal object otherwise. Mathlib's
-`isFlasque_skyscraperSheaf_of_epi_from` proves the weaker statement that these maps are
-epimorphisms; split epimorphisms are moreover preserved by products of any size, which is what
-makes products of skyscraper sheaves, such as Godement sheaves, flasque. A restriction map
-from `U` to `V ≤ U` is moreover an isomorphism when `V` contains the point whenever `U` does
-(`TauCeti.Topology.isIso_skyscraperPresheaf_map`). Over an open not containing the point, a
-skyscraper sheaf of modules has only the zero section
-(`TauCeti.Topology.subsingleton_skyscraperSheaf_obj_of_notMem`).
+{name (scope := "Mathlib.Topology.Sheaves.Flasque")}`isFlasque_skyscraperSheaf_of_epi_from` proves
+the weaker statement that these maps are epimorphisms; split epimorphisms are moreover preserved by
+products of any size, which is what makes products of skyscraper sheaves, such as Godement sheaves,
+flasque. A restriction map from $`U` to $`V \le U` is moreover an isomorphism when $`V` contains the
+point whenever $`U` does ({forward}`TauCeti.Topology.isIso_skyscraperPresheaf_map`). Over an open
+not containing the point, a skyscraper sheaf of modules has only the zero section
+({forward}`TauCeti.Topology.subsingleton_skyscraperSheaf_obj_of_notMem`).
 
-The unit of Mathlib's adjunction `stalkSkyscraperSheafAdjunction x` between the stalk at `x` and
-the skyscraper sheaf at `x` sends a section over an open containing `x` to its germ at `x`
-(`TauCeti.Topology.stalkSkyscraperSheafAdjunction_unit_app_hom_app`), and on an open containing
-`p₀`, `skyscraperSheafFunctor p₀` acts on a morphism by conjugating it with the canonical
-identifications of the section objects
-(`TauCeti.Topology.skyscraperSheafFunctor_map_hom_app_of_mem`).
+The unit of Mathlib's adjunction $`\operatorname{stalkSkyscraperSheafAdjunction}(x)` between the
+stalk at $`x` and the skyscraper sheaf at $`x` sends a section over an open containing $`x` to its
+germ at $`x` ({forward}`TauCeti.Topology.stalkSkyscraperSheafAdjunction_unit_app_hom_app`), and on
+an open containing $`p_0`, $`\operatorname{skyscraperSheafFunctor}(p_0)` acts on a morphism by
+conjugating it with the canonical identifications of the section objects
+({forward}`TauCeti.Topology.skyscraperSheafFunctor_map_hom_app_of_mem`).
 
-Restricting the skyscraper presheaf at `f y` along an injective open map `f` gives the
-skyscraper presheaf at `y`, naturally in its coefficient object
-(`IsOpenMap.skyscraperPresheafFunctorCompWhiskeringLeftIso`). In particular, the restriction to
-an open subset `U` of the skyscraper sheaf at a point `x` of `U` is the skyscraper sheaf at `x`
-on `U` (`TopologicalSpace.Opens.skyscraperSheafFunctorCompSheafRestrictIso`). Together with the
+Restricting the skyscraper presheaf at $`f(y)` along an injective open map $`f` gives the skyscraper
+presheaf at $`y`, naturally in its coefficient object
+({forward}`IsOpenMap.skyscraperPresheafFunctorCompWhiskeringLeftIso`). In particular, the
+restriction to an open subset $`U` of the skyscraper sheaf at a point $`x` of $`U` is the skyscraper
+sheaf at $`x` on $`U`
+({forward}`TopologicalSpace.Opens.skyscraperSheafFunctorCompSheafRestrictIso`). Together with the
 adjunction between stalks and skyscraper sheaves, this computes the stalks of a left adjoint of
 restriction, such as extension by zero.
 -/
@@ -51,14 +55,15 @@ universe u
 
 namespace TauCeti.Topology
 
-/-- Global sections of the skyscraper sheaf at `p₀` are its coefficient object. -/
+/-- Global sections of the skyscraper sheaf at {lean}`p₀` are its coefficient object. -/
 noncomputable def skyscraperSheafGlobalSectionsIso {X : TopCat} (p₀ : X)
     [∀ U : Opens X, Decidable (p₀ ∈ U)] {C : Type*} [Category* C] [HasTerminal C] (A : C) :
     (skyscraperSheaf p₀ A).obj.obj (op ⊤) ≅ A :=
   eqToIso ((skyscraperSheaf_obj_obj p₀ A (op ⊤)).trans
     (ite_eq_left (show p₀ ∈ (⊤ : Opens X) from trivial)))
 
-/-- The global-section identification is the canonical transport from the value on `⊤`. -/
+/-- The global-section identification is the canonical transport from the value on
+{lean}`(⊤ : Opens X)`. -/
 @[simp]
 theorem skyscraperSheafGlobalSectionsIso_hom {X : TopCat} (p₀ : X)
     [∀ U : Opens X, Decidable (p₀ ∈ U)] {C : Type*} [Category* C] [HasTerminal C] (A : C) :
@@ -66,8 +71,9 @@ theorem skyscraperSheafGlobalSectionsIso_hom {X : TopCat} (p₀ : X)
       eqToHom ((skyscraperSheaf_obj_obj p₀ A (op ⊤)).trans
         (ite_eq_left (show p₀ ∈ (⊤ : Opens X) from trivial))) := by rfl
 
-/-- On an open set `U` containing `p₀`, the skyscraper sheaf functor acts on a morphism `f : A ⟶ B`
-by `f` conjugated by the canonical identifications with `A` and `B`. -/
+/-- On an open set {lean}`U` containing {lean}`p₀`, the skyscraper sheaf functor acts on a morphism
+$`f : A \longrightarrow B` by {lean}`f` conjugated by the canonical identifications with {lean}`A`
+and {lean}`B`. -/
 @[simp]
 theorem skyscraperSheafFunctor_map_hom_app_of_mem {X : TopCat} (p₀ : X)
     [∀ U : Opens X, Decidable (p₀ ∈ U)] {C : Type*} [Category* C] [HasTerminal C]
@@ -81,9 +87,9 @@ theorem skyscraperSheafFunctor_map_hom_app_of_mem {X : TopCat} (p₀ : X)
   -- `SkyscraperPresheafFunctor.map' p₀ f`.
   (SkyscraperPresheafFunctor.map'_app p₀ f (op U)).trans (dite_eq_left hU)
 
-/-- If the unique morphism `A ⟶ ⊤_ C` is a split epimorphism, then the restriction maps of a
-skyscraper presheaf with value `A` are split epimorphisms: each is an identity or a morphism to a
-terminal object. -/
+/-- If the unique morphism {lean}`A ⟶ ⊤_ C` is a split epimorphism, then the restriction maps of a
+skyscraper presheaf with value {lean}`A` are split epimorphisms: each is an identity or a morphism
+to a terminal object. -/
 instance isSplitEpi_skyscraperPresheaf_map {X : TopCat} (p₀ : X)
     [∀ U : Opens X, Decidable (p₀ ∈ U)] {C : Type*} [Category* C] [HasTerminal C] (A : C)
     [IsSplitEpi (terminalIsTerminal.from A)] {U V : (Opens X)ᵒᵖ} (i : U ⟶ V) :
@@ -114,16 +120,16 @@ theorem isIso_skyscraperPresheaf_map {X : TopCat} (p₀ : X) [∀ U : Opens X, D
   · exact isIso_of_isTerminal ((ite_eq_right (mt h hV)).symm.ndrec terminalIsTerminal)
       ((ite_eq_right hV).symm.ndrec terminalIsTerminal) _
 
-/-- Over an open not containing `p₀`, the skyscraper sheaf at `p₀` with value a module `A` has
-only the zero section: its sections there form a terminal, hence zero, module. -/
+/-- Over an open not containing {lean}`p₀`, the skyscraper sheaf at {lean}`p₀` with value a module
+{lean}`A` has only the zero section: its sections there form a terminal, hence zero, module. -/
 theorem subsingleton_skyscraperSheaf_obj_of_notMem {X : TopCat} (p₀ : X)
     [∀ U : Opens X, Decidable (p₀ ∈ U)] {R : Type*} [Ring R] (A : ModuleCat R) {U : Opens X}
     (hU : p₀ ∉ U) : Subsingleton ((skyscraperSheaf p₀ A).obj.obj (op U)) :=
   ModuleCat.isZero_iff_subsingleton.mp
     (isTerminalSkyscraperSheafObjObjOfNotMem (p₀ := p₀) (A := A) (U := op U) hU).isZero
 
-/-- The unit of the adjunction between the stalk at `x` and the skyscraper sheaf at `x` sends a
-section over an open `U` containing `x` to its germ at `x`. -/
+/-- The unit of the adjunction between the stalk at {lean}`x` and the skyscraper sheaf at {lean}`x`
+sends a section over an open {lean}`U` containing {lean}`x` to its germ at {lean}`x`. -/
 @[simp]
 theorem stalkSkyscraperSheafAdjunction_unit_app_hom_app {C : Type*}
     [Category.{u} C] [HasTerminal C] [HasColimits C] {X : TopCat.{u}} (x : X)
@@ -147,8 +153,8 @@ variable {X Y : TopCat.{u}} {f : Y ⟶ X} (hf : IsOpenMap f) (hf' : Function.Inj
   [∀ V : Opens X, Decidable (f y ∈ V)] [∀ V : Opens Y, Decidable (y ∈ V)]
 
 variable (C) in
-/-- Restricting the skyscraper presheaf at `f y` along an injective open map `f` gives the
-skyscraper presheaf at `y`, naturally in the coefficient object. -/
+/-- Restricting the skyscraper presheaf at {lean}`f y` along an injective open map {lean}`f` gives
+the skyscraper presheaf at {lean}`y`, naturally in the coefficient object. -/
 noncomputable def skyscraperPresheafFunctorCompWhiskeringLeftIso :
     skyscraperPresheafFunctor (C := C) (f y) ⋙ (Functor.whiskeringLeft _ _ C).obj hf.functor.op ≅
       skyscraperPresheafFunctor y :=
@@ -180,8 +186,8 @@ noncomputable def skyscraperPresheafFunctorCompWhiskeringLeftIso :
           (eqToHom_trans_assoc _ _ _).symm
       · exact ((ite_eq_right hV).symm.ndrec terminalIsTerminal).hom_ext _ _)
 
-/-- The components of `IsOpenMap.skyscraperPresheafFunctorCompWhiskeringLeftIso` are the canonical
-identifications of the section objects. -/
+/-- The components of {name}`IsOpenMap.skyscraperPresheafFunctorCompWhiskeringLeftIso` are the
+canonical identifications of the section objects. -/
 @[simp]
 theorem skyscraperPresheafFunctorCompWhiskeringLeftIso_hom_app_app (M : C) (V : (Opens Y)ᵒᵖ) :
     ((hf.skyscraperPresheafFunctorCompWhiskeringLeftIso hf' y C).hom.app M).app V =
@@ -201,8 +207,8 @@ private lemma isOpenMap_ofHom_val :
     IsOpenMap (TopCat.ofHom (X := U) (Y := X) ⟨Subtype.val, continuous_subtypeVal⟩) :=
   U.isOpenEmbedding'.isOpenMap
 
-/-- The restriction to an open subset `U` of the skyscraper sheaf at a point `x` of `U` is the
-skyscraper sheaf at `x` on `U`, naturally in the coefficient object. -/
+/-- The restriction to an open subset {lean}`U` of the skyscraper sheaf at a point {lean}`x` of
+{lean}`U` is the skyscraper sheaf at {lean}`x` on {lean}`U`, naturally in the coefficient object. -/
 noncomputable def skyscraperSheafFunctorCompSheafRestrictIso :
     skyscraperSheafFunctor (C := C) (x : X) ⋙ U.sheafRestrict ≅
       skyscraperSheafFunctor (X := TopCat.of U) x :=
@@ -215,8 +221,8 @@ noncomputable def skyscraperSheafFunctorCompSheafRestrictIso :
       exact (U.isOpenMap_ofHom_val.skyscraperPresheafFunctorCompWhiskeringLeftIso
         Subtype.val_injective x C).hom.naturality g)
 
-/-- The components of `TopologicalSpace.Opens.skyscraperSheafFunctorCompSheafRestrictIso` are the
-canonical identifications of the section objects. -/
+/-- The components of {name}`TopologicalSpace.Opens.skyscraperSheafFunctorCompSheafRestrictIso` are
+the canonical identifications of the section objects. -/
 @[simp]
 theorem skyscraperSheafFunctorCompSheafRestrictIso_hom_app_hom_app (M : C) (V : (Opens U)ᵒᵖ) :
     ((U.skyscraperSheafFunctorCompSheafRestrictIso C x).hom.app M).hom.app V =

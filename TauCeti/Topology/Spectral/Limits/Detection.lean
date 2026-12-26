@@ -9,6 +9,8 @@ public import TauCeti.Topology.Spectral.ProConstructible
 public import TauCeti.Topology.Category.TopCat.Limits.Compact
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso true
+
 /-!
 # Finite-stage detection in spectral limits
 
@@ -25,7 +27,7 @@ when constructing maps out of spectral limits.
 ## References
 
 * The Stacks Project, Tags 0A2Y and 0A30.
-* P. Scholze, *Perfectoid spaces*, §6, Lemma 6.13(iv).
+* P. Scholze, _Perfectoid spaces_, §6, Lemma 6.13(iv).
 -/
 
 public section

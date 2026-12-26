@@ -9,22 +9,25 @@ public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 public import TauCeti.Topology.Sheaves.KSheaf.Basic
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 import TauCeti.Topology.Sets.Compacts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local vanishing for K-presheaves of modules
 
-For a K-presheaf `G` of modules on a Hausdorff space whose values are colimits over compact
-neighbourhoods (`TopCat.KPresheaf.coconeOfCompacts`), a class on a compact set vanishes near any
-point where `G` vanishes. This is the local step behind the stalkwise vanishing theorems for
+For a K-presheaf $`G` of modules on a Hausdorff space whose values are colimits over compact
+neighbourhoods ({name}`TopCat.KPresheaf.coconeOfCompacts`), a class on a compact set vanishes near
+any point where $`G` vanishes. This is the local step behind the stalkwise vanishing theorems for
 homotopy K-sheaves and for compact-cover Čech cohomology.
 
 ## Main results
 
-* `TopCat.KPresheaf.exists_le_map_eq_zero`: if `G(K')` is zero, a class on a compact
-  neighbourhood of `K'` vanishes on a smaller compact neighbourhood of `K'`.
-* `TopCat.KPresheaf.exists_mem_nhds_map_inf_eq_zero`: if moreover `G(∅) = 0` and the stalk
-  `G({p})` vanishes, a class on a compact set `K` restricts to zero on `K ∩ M` for some compact
-  neighbourhood `M` of `p`.
+* {forward}`TopCat.KPresheaf.exists_le_map_eq_zero`: if $`G(K')` is zero, a class on a compact
+  neighbourhood of $`K'` vanishes on a smaller compact neighbourhood of $`K'`.
+* {forward}`TopCat.KPresheaf.exists_mem_nhds_map_inf_eq_zero`: if moreover $`G(\emptyset) = 0` and
+  the stalk $`G(\{p\})` vanishes, a class on a compact set $`K` restricts to zero on $`K \cap M` for
+  some compact neighbourhood $`M` of $`p`.
 -/
 
 public section
@@ -37,9 +40,9 @@ namespace TopCat.KPresheaf
 
 variable {X : TopCat.{w}} [T2Space X] [WeaklyLocallyCompactSpace X] {R : Type w} [Ring R]
 
-/-- If `G(K')` is the colimit of `G` over the compact neighbourhoods of `K'` and is subsingleton,
-then a class on a compact neighbourhood `L` of `K'` vanishes on a smaller compact neighbourhood
-of `K'`. -/
+/-- If $`G(K')` is the colimit of {lean}`G` over the compact neighbourhoods of {lean}`K'` and is
+subsingleton, then a class on a compact neighbourhood {lean}`L` of {lean}`K'` vanishes on a smaller
+compact neighbourhood of {lean}`K'`. -/
 theorem exists_le_map_eq_zero {G : KPresheaf (ModuleCat.{w} R) X} {K' L : Compacts X}
     (hc : IsColimit (G.coconeOfCompacts K')) (hz : Subsingleton (G.obj (op K')))
     (hL : L ∈ K'.compactNhds) (y : G.obj (op L)) :
@@ -52,11 +55,12 @@ theorem exists_le_map_eq_zero {G : KPresheaf (ModuleCat.{w} R) X} {K' L : Compac
   rw [mono_coe_functor_op_comp_map] at hfg
   simpa using hfg
 
-/-- **Classes vanish near a point with zero stalk.** Let `G` be a K-presheaf of modules which
-vanishes at `∅` and whose values are colimits over compact neighbourhoods. If the stalk `G({p})`
-vanishes, then every class on a compact set `K` restricts to zero on `K ∩ M` for some compact
-neighbourhood `M` of `p`. For `p ∈ K` this is the vanishing of the class in the stalk; for `p ∉ K`
-any compact neighbourhood of `p` disjoint from `K` will do. -/
+/-- *Classes vanish near a point with zero stalk.* Let {lean}`G` be a K-presheaf of modules which
+vanishes at $`\emptyset` and whose values are colimits over compact neighbourhoods. If the stalk
+$`G(\{p\})` vanishes, then every class on a compact set {lean}`K` restricts to zero on $`K \cap M`
+for some compact neighbourhood $`M` of {lean}`p`. For $`p \in K` this is the vanishing of the class
+in the stalk; for $`p \notin K` any compact neighbourhood of {lean}`p` disjoint from {lean}`K` will
+do. -/
 theorem exists_mem_nhds_map_inf_eq_zero {G : KPresheaf (ModuleCat.{w} R) X}
     (hbot : IsZero (G.obj (op ⊥)))
     (hcolim : ∀ K : Compacts X, Nonempty (IsColimit (G.coconeOfCompacts K))) {p : X}

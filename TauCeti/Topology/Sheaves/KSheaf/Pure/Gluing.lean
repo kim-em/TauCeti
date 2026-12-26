@@ -7,44 +7,49 @@ module
 
 public import Mathlib.Order.SupClosed
 public import TauCeti.Topology.Sheaves.KSheaf.IntervalDiagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Purity of a total glued along a family of subsets
 
-Let `S` be a finite partially ordered set and `F` a K-presheaf on `X` of interval diagrams on `S`
-of chain complexes, whose values `K ↦ F(K)[s, t]`, read in cochain degrees `N - •`, are pure
-homotopy K-sheaves (`TopCat.KPresheaf.IsPure`). Its flag total `K ↦ Tot F(K)` is the finite
-homotopy colimit that glues them. In Pardon's pure gluing (Lemma A.8.2) the values are attached
-to a family of subsets `U s` of `X` indexed by `S`: away from `U s ∩ U t` the value `F[s, t]` has
-no stalk cohomology, and over `U s ∩ U t` all values carry the same stalk cohomology, so the
-arrows of the diagram are quasi-isomorphisms on stalks there. This file shows that the total is
-then again pure, provided the family has the shape of Pardon's covers.
+Let $`S` be a finite partially ordered set and $`F` a K-presheaf on $`X` of interval diagrams on
+$`S` of chain complexes, whose values $`K \mapsto F(K)[s, t]`, read in cochain degrees $`N - \cdot`,
+are pure homotopy K-sheaves ({name}`TopCat.KPresheaf.IsPure`). Its flag total
+$`K \mapsto \operatorname{Tot} F(K)` is the finite homotopy colimit that glues them. In Pardon's
+pure gluing (Lemma A.8.2) the values are attached to a family of subsets $`U s` of $`X` indexed by
+$`S`: away from $`U s \cap U t` the value $`F[s, t]` has no stalk cohomology, and over
+$`U s \cap U t` all values carry the same stalk cohomology, so the arrows of the diagram are
+quasi-isomorphisms on stalks there. This file shows that the total is then again pure, provided the
+family has the shape of Pardon's covers.
 
-* `TopCat.KPresheaf.isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_of_isGreatest`:
-  suppose that `U s ∩ U u ⊆ U t` for `s ≤ t ≤ u`, and that the indices `s` with `x ∈ U s` have a
-  greatest element at every point `x` lying in some `U s`. If the stalk `F({x})[s, t]` is
-  acyclic for `x ∉ U s ∩ U t`, and every arrow `F({x})[s, t] ⟶ F({x})[s, t']` shrinking an
-  interval at its upper end is a quasi-isomorphism for `x ∈ U s ∩ U t`, then the total is pure.
-* `TopCat.KPresheaf.isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_of_inter_subset_sup`:
-  the same conclusion for Pardon's covers. If `S` has binary suprema and
-  `U s ∩ U t ⊆ U (s ⊔ t)`, then the indices at each point of some `U s` have a greatest element.
-  For the subsets of a finite index set ordered by inclusion these are the hypotheses of
-  Lemma A.8.2; the `U s` need not cover `X`.
+* {forward}`TopCat.KPresheaf.isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_of_isGreatest`:
+  suppose that $`U s \cap U u \subseteq U t` for $`s \le t \le u`, and that the indices $`s` with
+  $`x \in U s` have a greatest element at every point $`x` lying in some $`U s`. If the stalk
+  $`F(\{x\})[s, t]` is acyclic for $`x \notin U s \cap U t`, and every arrow
+  $`F(\{x\})[s, t] \to F(\{x\})[s, t']` shrinking an interval at its upper end is a
+  quasi-isomorphism for $`x \in U s \cap U t`, then the total is pure.
+* {forward}`TopCat.KPresheaf.isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_of_inter_subset_sup`:
+  the same conclusion for Pardon's covers. If $`S` has binary suprema and
+  $`U s \cap U t \subseteq U (s \sqcup t)`, then the indices at each point of some $`U s` have a
+  greatest element. For the subsets of a finite index set ordered by inclusion these are the
+  hypotheses of Lemma A.8.2; the $`U s` need not cover $`X`.
 
-At a point `x` outside every `U s` all values of the stalk diagram `F({x})` are acyclic, and so is
-the stalk of the total (`TauCeti.IntervalDiagram.exactAt_extend_total`). Otherwise the indices `s`
-with `x ∈ U s` form an order-connected set `T` with a greatest element `m`, and the stalk diagram
-`F({x})` is acyclic on the intervals not contained in `T`. By Pardon's Lemma A.7.3, relative to
-`T` (`TauCeti.IntervalDiagram.quasiIso_vertexι`), the inclusion of the stalk `F({x})[m, m]` in the
-stalk of the total is a quasi-isomorphism. So the stalk cohomology of the
-total is that of `F[m, m]`, which vanishes outside degree `0`. This is the only condition of purity
-that does not pass from the values to the total by itself
-(`TopCat.KPresheaf.isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_iff`).
+At a point $`x` outside every $`U s` all values of the stalk diagram $`F(\{x\})` are acyclic, and so
+is the stalk of the total ({name}`TauCeti.IntervalDiagram.exactAt_extend_total`). Otherwise the
+indices $`s` with $`x \in U s` form an order-connected set $`T` with a greatest element $`m`, and
+the stalk diagram $`F(\{x\})` is acyclic on the intervals not contained in $`T`. By Pardon's Lemma
+A.7.3, relative to $`T` ({name}`TauCeti.IntervalDiagram.quasiIso_vertexι`), the inclusion of the
+stalk $`F(\{x\})[m, m]` in the stalk of the total is a quasi-isomorphism. So the stalk cohomology of
+the total is that of $`F[m, m]`, which vanishes outside degree $`0`. This is the only condition of
+purity that does not pass from the values to the total by itself
+({name}`TopCat.KPresheaf.isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_iff`).
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
-  pseudo-holomorphic curves*, Geom. Topol. **20** (2016), 779–1034, Appendix A.5 (pure homotopy
+  pseudo-holomorphic curves*, Geom. Topol. *20* (2016), 779–1034, Appendix A.5 (pure homotopy
   K-sheaves, Definition A.5.1), Appendix A.7 (Lemma A.7.3) and Appendix A.8 (Lemma A.8.2).
 -/
 
@@ -64,15 +69,17 @@ section PartialOrder
 
 variable [PartialOrder S] (F : KPresheaf (IntervalDiagram S (ChainComplex C ℕ)) X) {N : ℤ}
 
-/-- **The total of pure homotopy K-sheaves supported along an order-connected family is pure.**
-Let `S` be a finite partially ordered set and `F` a K-presheaf of interval diagrams on `S` of chain
-complexes whose values `K ↦ F(K)[I]`, read in cochain degrees `N - •`, are pure homotopy
-K-sheaves. Let `U : S → Set X` satisfy `U s ∩ U u ⊆ U t` for `s ≤ t ≤ u`, and suppose that at
-every point `x` lying in some `U s` the indices `s` with `x ∈ U s` have a greatest element. If
-the stalk `F({x})[s, t]` is acyclic whenever `x ∉ U s ∩ U t`, and every arrow
-`F({x})[s, t] ⟶ F({x})[s, t']` shrinking an interval at its upper end is a quasi-isomorphism
-whenever `x ∈ U s ∩ U t`, then the flag totals `K ↦ Tot F(K)`, read in cochain degrees `N - •`,
-form a pure homotopy K-sheaf. -/
+/-- *The total of pure homotopy K-sheaves supported along an order-connected family is pure.* Let
+{lean}`S` be a finite partially ordered set and {lean}`F` a K-presheaf of interval diagrams on
+{lean}`S` of chain complexes whose values $`K \mapsto F(K)[I]`, read in cochain degrees
+$`N - \cdot`, are pure homotopy K-sheaves. Let {lean}`U : S → Set X` satisfy
+$`U s \cap U u \subseteq U t` for $`s \le t \le u`, and suppose that at every point $`x` lying in
+some $`U s` the indices $`s` with $`x \in U s` have a greatest element. If the stalk
+$`F(\{x\})[s, t]` is acyclic whenever $`x \notin U s \cap U t`, and every arrow
+$`F(\{x\})[s, t] \to F(\{x\})[s, t']` shrinking an interval at its upper end is a quasi-isomorphism
+whenever $`x \in U s \cap U t`, then the flag totals $`K \mapsto \operatorname{Tot} F(K)`, read in
+cochain degrees $`N - \cdot`, form a pure homotopy K-sheaf.
+-/
 theorem isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_of_isGreatest
     (hF : ∀ I : NonemptyInterval S,
       IsPure (F ⋙ (evaluation _ _).obj (op I) ⋙ (embeddingUpIntLE N).extendFunctor C))
@@ -107,15 +114,16 @@ section SemilatticeSup
 
 variable [SemilatticeSup S] (F : KPresheaf (IntervalDiagram S (ChainComplex C ℕ)) X) {N : ℤ}
 
-/-- **The total of pure homotopy K-sheaves glued along a sup-closed family is pure** (the purity
-in Pardon's Lemma A.8.2). Let `S` be a finite join-semilattice, such as the subsets of a finite
-index set, and `F` a K-presheaf of interval diagrams on `S` of chain complexes whose values
-`K ↦ F(K)[I]`, read in cochain degrees `N - •`, are pure homotopy K-sheaves. Let
-`U : S → Set X` satisfy `U s ∩ U u ⊆ U t` for `s ≤ t ≤ u` and `U s ∩ U t ⊆ U (s ⊔ t)`; the `U s`
-need not cover `X`. If the stalk `F({x})[s, t]` is acyclic whenever `x ∉ U s ∩ U t`, and every arrow
-`F({x})[s, t] ⟶ F({x})[s, t']` shrinking an interval at its upper end is a quasi-isomorphism
-whenever `x ∈ U s ∩ U t`, then the flag totals `K ↦ Tot F(K)`, read in cochain degrees `N - •`,
-form a pure homotopy K-sheaf. -/
+/-- *The total of pure homotopy K-sheaves glued along a sup-closed family is pure* (the purity in
+Pardon's Lemma A.8.2). Let {lean}`S` be a finite join-semilattice, such as the subsets of a finite
+index set, and {lean}`F` a K-presheaf of interval diagrams on {lean}`S` of chain complexes whose
+values $`K \mapsto F(K)[I]`, read in cochain degrees $`N - \cdot`, are pure homotopy K-sheaves. Let
+{lean}`U : S → Set X` satisfy $`U s \cap U u \subseteq U t` for $`s \le t \le u` and
+$`U s \cap U t \subseteq U (s \sqcup t)`; the $`U s` need not cover {lean}`X`. If the stalk
+$`F(\{x\})[s, t]` is acyclic whenever $`x \notin U s \cap U t`, and every arrow
+$`F(\{x\})[s, t] \to F(\{x\})[s, t']` shrinking an interval at its upper end is a quasi-isomorphism
+whenever $`x \in U s \cap U t`, then the flag totals $`K \mapsto \operatorname{Tot} F(K)`, read in
+cochain degrees $`N - \cdot`, form a pure homotopy K-sheaf. -/
 theorem isPure_comp_intervalDiagramTotalFunctor_comp_extendFunctor_of_inter_subset_sup
     (hF : ∀ I : NonemptyInterval S,
       IsPure (F ⋙ (evaluation _ _).obj (op I) ⋙ (embeddingUpIntLE N).extendFunctor C))

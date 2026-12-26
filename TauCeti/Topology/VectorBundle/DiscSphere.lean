@@ -9,21 +9,22 @@ public import TauCeti.Topology.VectorBundle.Riemannian.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 import TauCeti.Topology.FiberBundle.Prod
 
+set_option doc.verso true
+
 /-!
 # Closed fibre discs and the frontier of their images
 
-In a continuous Riemannian vector bundle, a positive continuous radius gives the closed
-fibre discs as the closure of the open fibre discs. Over a compact base with finite-dimensional
-model fibre, the closed discs are compact. Consequently a partial homeomorphism defined on
-these closed discs takes the sphere bundle precisely onto the frontier of the open disc image.
-The fibre spheres are compact as well, which makes, for instance, the unit tangent bundle of a
-compact Riemannian manifold compact, and so are the closed tubes `‖u‖² + ‖v‖² ≤ r` of a Whitney
-sum over a compact base.
-This gives the topological boundary calculation for closed tubular neighbourhoods.
+In a continuous Riemannian vector bundle, a positive continuous radius gives the closed fibre discs
+as the closure of the open fibre discs. Over a compact base with finite-dimensional model fibre, the
+closed discs are compact. Consequently a partial homeomorphism defined on these closed discs takes
+the sphere bundle precisely onto the frontier of the open disc image. The fibre spheres are compact
+as well, which makes, for instance, the unit tangent bundle of a compact Riemannian manifold
+compact, and so are the closed tubes $`\|u\|^2 + \|v\|^2 \le r` of a Whitney sum over a compact
+base. This gives the topological boundary calculation for closed tubular neighbourhoods.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3 (disc tubular neighbourhoods).
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3 (disc tubular neighbourhoods).
 -/
 
 public section
@@ -77,9 +78,9 @@ theorem isCompact_setOf_norm_eq_bundle [CompactSpace B] [FiniteDimensional ℝ F
     (isClosed_eq (TauCeti.continuous_norm_bundle F V) (hr.comp (FiberBundle.continuous_proj F V)))
     fun _ hp => le_of_eq hp
 
-/-- The closed tube `‖u‖² + ‖v‖² ≤ r` of continuous radius of a Whitney sum `V₁ ×ᵇ V₂` of
-continuous Riemannian bundles with finite-dimensional model fibres over a compact base is
-compact. -/
+/-- The closed tube $`\|u\|^2 + \|v\|^2 \le r` of continuous radius of a Whitney sum
+{lean}`V₁ ×ᵇ V₂` of continuous Riemannian bundles with finite-dimensional model fibres over a
+compact base is compact. -/
 theorem isCompact_setOf_norm_sq_add_norm_sq_le_prod_bundle [CompactSpace B]
     {F₁ F₂ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] [FiniteDimensional ℝ F₁]
     [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] [FiniteDimensional ℝ F₂]

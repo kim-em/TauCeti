@@ -7,45 +7,52 @@ module
 
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infima of a lower semicontinuous function over a compact factor
 
 A lower semicontinuous function on a nonempty compact space attains its infimum, and the partial
-infimum `y ↦ ⨅ x, f (x, y)` of a jointly lower semicontinuous function over a compact first factor
-is again lower semicontinuous.
+infimum $`y \mapsto \inf_x f(x, y)` of a jointly lower semicontinuous function over a compact first
+factor is again lower semicontinuous.
 
-The first statement is recorded as an equation for the infimum rather than as `IsMinOn`, the form
-in which an infimum is rewritten to a value of `f`; attainment is also what turns a strict lower
-bound valid at every point of the compact factor into a strict lower bound for the infimum itself.
-Only lower semicontinuity of `f` is used, so no continuity, metrizability or countability
-hypothesis appears. The order `β` carries no topology of its own and need only be conditionally
+The first statement is recorded as an equation for the infimum rather than as {name}`IsMinOn`, the
+form in which an infimum is rewritten to a value of $`f`; attainment is also what turns a strict
+lower bound valid at every point of the compact factor into a strict lower bound for the infimum
+itself. Only lower semicontinuity of $`f` is used, so no continuity, metrizability or countability
+hypothesis appears. The order $`\beta` carries no topology of its own and need only be conditionally
 complete, so real-valued functions are covered as well as extended-real ones.
 
-Mathlib has `LowerSemicontinuousOn.exists_isMinOn`, the extreme value theorem for lower
+Mathlib has {name}`LowerSemicontinuousOn.exists_isMinOn`, the extreme value theorem for lower
 semicontinuous functions, but nothing about infima over a compact factor of a product: its
 semicontinuity operations combine functions on a fixed domain, and the corresponding
-`lowerSemicontinuous_iInf` is false without compactness: arbitrary infima do not preserve lower
-semicontinuity. What an infimum does preserve is upper semicontinuity, of upper semicontinuous
-and in particular of continuous functions, which is `upperSemicontinuous_iInf`.
+{lit}`lowerSemicontinuous_iInf` is false without compactness: arbitrary infima do not preserve
+lower semicontinuity. What an infimum does preserve is upper semicontinuity, of
+upper semicontinuous and in particular of continuous functions, which is
+{name}`upperSemicontinuous_iInf`.
 
 ## Main results
 
-* `LowerSemicontinuous.exists_iInf_eq`: on a nonempty compact space, a lower
+* {forward}`LowerSemicontinuous.exists_iInf_eq`: on a nonempty compact space, a lower
   semicontinuous function attains its infimum.
-* `LowerSemicontinuous.lt_ciInf_iff`: on a nonempty compact space, a strict lower bound holds for
-  the infimum of a lower semicontinuous function if and only if it holds pointwise.
-* `LowerSemicontinuous.iInf_of_compactSpace`: the partial infimum of a jointly lower
+* {forward}`LowerSemicontinuous.lt_ciInf_iff`: on a nonempty compact space, a strict lower bound
+  holds for the infimum of a lower semicontinuous function if and only if it holds pointwise.
+* {forward}`LowerSemicontinuous.iInf_of_compactSpace`: the partial infimum of a jointly lower
   semicontinuous function over a compact first factor is lower semicontinuous.
-* `Continuous.iInf_of_compactSpace`, `Continuous.iSup_of_compactSpace`: the partial infimum and
-  supremum of a jointly continuous function over a compact first factor are continuous.
-* `Continuous.iInf_apply_of_compactSpace`, `Continuous.iSup_apply_of_compactSpace`: the same for a
-  curried function `f : Y → X → β`, as `y ↦ ⨅ x, f y x` and `y ↦ ⨆ x, f y x`.
-* `Continuous.bddAbove_range_of_compactSpace`, `Continuous.le_ciSup_of_compactSpace`: a continuous
-  function `g` on a compact space is bounded above, so `g x ≤ ⨆ x', g x'`.
-* `TauCeti.exists_continuous_pos_le_smul_eq`: for a continuous action of a compact group, a
+* {forward}`Continuous.iInf_of_compactSpace`, {forward}`Continuous.iSup_of_compactSpace`: the
+  partial infimum and supremum of a jointly continuous function over a compact first factor are
+  continuous.
+* {forward}`Continuous.iInf_apply_of_compactSpace`,
+  {forward}`Continuous.iSup_apply_of_compactSpace`: the same for a curried function
+  $`f : Y \to X \to \beta`, as $`y \mapsto \inf_x f(y, x)` and $`y \mapsto \sup_x f(y, x)`.
+* {forward}`Continuous.bddAbove_range_of_compactSpace`,
+  {forward}`Continuous.le_ciSup_of_compactSpace`: a continuous function $`g` on a compact space is
+  bounded above, so $`g(x) \le \sup_{x'} g(x')`.
+* {forward}`TauCeti.exists_continuous_pos_le_smul_eq`: for a continuous action of a compact group, a
   positive continuous real function bounds a positive continuous function constant on the orbits;
-  the witness constructed is its infimum `y ↦ ⨅ k, r (k • y)` over each orbit.
+  the witness constructed is its infimum $`y \mapsto \inf_k r(k \cdot y)` over each orbit.
 -/
 
 public section
@@ -123,14 +130,16 @@ namespace Continuous
 
 variable [CompactSpace X] [TopologicalSpace β] [OrderTopology β] {f : Y → X → β}
 
-/-- The infimum `y ↦ ⨅ x, f y x` of a jointly continuous curried function over a compact factor is
-continuous; this is `Continuous.iInf_of_compactSpace` for `f : Y → X → β`. -/
+/-- The infimum $`y \mapsto \inf_x f(y, x)` of a jointly continuous curried function over a compact
+factor is continuous; this is {name}`Continuous.iInf_of_compactSpace` for $`f : Y \to X \to \beta`.
+-/
 theorem iInf_apply_of_compactSpace (hf : Continuous (Function.uncurry f)) :
     Continuous fun y => ⨅ x, f y x :=
   Continuous.iInf_of_compactSpace (hf.comp continuous_swap)
 
-/-- The supremum `y ↦ ⨆ x, f y x` of a jointly continuous curried function over a compact factor is
-continuous; this is `Continuous.iSup_of_compactSpace` for `f : Y → X → β`. -/
+/-- The supremum $`y \mapsto \sup_x f(y, x)` of a jointly continuous curried function over a compact
+factor is continuous; this is {name}`Continuous.iSup_of_compactSpace` for $`f : Y \to X \to \beta`.
+-/
 theorem iSup_apply_of_compactSpace (hf : Continuous (Function.uncurry f)) :
     Continuous fun y => ⨆ x, f y x :=
   Continuous.iSup_of_compactSpace (hf.comp continuous_swap)
@@ -138,13 +147,13 @@ theorem iSup_apply_of_compactSpace (hf : Continuous (Function.uncurry f)) :
 end Continuous
 
 /-- A continuous function on a compact space, with values in a nonempty linear order whose closed
-intervals `Ici a` are closed, is bounded above. -/
+intervals {name}`Set.Ici` $`a` are closed, is bounded above. -/
 theorem Continuous.bddAbove_range_of_compactSpace [CompactSpace X] {γ : Type*} [LinearOrder γ]
     [TopologicalSpace γ] [ClosedIciTopology γ] [Nonempty γ] {g : X → γ} (hg : Continuous g) :
     BddAbove (range g) :=
   (isCompact_range hg).bddAbove
 
-/-- A continuous function `g` on a compact space satisfies `g x ≤ ⨆ x', g x'`. -/
+/-- A continuous function {lean}`g` on a compact space satisfies {lean}`g x ≤ ⨆ x', g x'`. -/
 theorem Continuous.le_ciSup_of_compactSpace [CompactSpace X] [TopologicalSpace β]
     [ClosedIciTopology β] {g : X → β} (hg : Continuous g) (x : X) : g x ≤ ⨆ x', g x' :=
   le_ciSup hg.bddAbove_range_of_compactSpace x
@@ -154,9 +163,10 @@ namespace TauCeti
 variable (K : Type*) [Group K] [TopologicalSpace K] [CompactSpace K] [MulAction K Y]
   [ContinuousSMul K Y]
 
-/-- **Orbit infima.** For a continuous action of a compact group `K` on `Y`, every positive
-continuous function `r` on `Y` bounds from above a positive continuous function constant on the
-orbits of `K`. The witness constructed is the infimum over each orbit, `y ↦ ⨅ k, r (k • y)`. -/
+/-- *Orbit infima.* For a continuous action of a compact group {lean}`K` on {lean}`Y`, every
+positive continuous function {lean}`r` on {lean}`Y` bounds from above a positive continuous function
+constant on the orbits of {lean}`K`. The witness constructed is the infimum over each orbit,
+$`y \mapsto \inf_k r(k \cdot y)`. -/
 theorem exists_continuous_pos_le_smul_eq {r : Y → ℝ} (hr : Continuous r) (hpos : ∀ y, 0 < r y) :
     ∃ r' : Y → ℝ, Continuous r' ∧ (∀ y, 0 < r' y) ∧ (∀ y, r' y ≤ r y) ∧
       ∀ (k : K) y, r' (k • y) = r' y := by

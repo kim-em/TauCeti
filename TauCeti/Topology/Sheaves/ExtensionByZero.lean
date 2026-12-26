@@ -12,47 +12,52 @@ public import TauCeti.CategoryTheory.Sites.ExtensionByZero.Basic
 public import TauCeti.CategoryTheory.Sites.ExtensionByZero.Restrict
 public import TauCeti.Topology.Sheaves.Over
 public import TauCeti.Topology.Sheaves.Skyscraper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by zero along an open subset
 
-Let `U` be an open subset of a topological space `X`. Extension by zero `j_!` is the left adjoint
-of restriction to `U`. It exists whenever the coefficients have an initial object and admit
-sheafification on `X`, for example for sheaves of sets. For sheaves of modules, its stalks
-agree with the original stalks at points of `U` and are zero elsewhere.
+Let $`U` be an open subset of a topological space $`X`. Extension by zero $`j_!` is the left adjoint
+of restriction to $`U`. It exists whenever the coefficients have an initial object and admit
+sheafification on $`X`, for example for sheaves of sets. For sheaves of modules, its stalks
+agree with the original stalks at points of $`U` and are zero elsewhere.
 
-Mathlib's `TopologicalSpace.Opens.sheafEquivOver` identifies sheaves on `U` with sheaves on the
-slice `Over U` of the site of open subsets of `X`, and `TopologicalSpace.Opens.extendByZero`
-is this identification followed by the canonical sheaf pullback along `Over.forget U`.
-With a zero object and zero morphisms it is also the sheafification of the presheaf extension
-`TauCeti.CategoryTheory.PresheafExtensionByZero.functor`
-(`TopologicalSpace.Opens.extendByZeroIsoSheafify`). With a zero object, finite limits and
+Mathlib's {name}`TopologicalSpace.Opens.sheafEquivOver` identifies sheaves on $`U` with sheaves on
+the slice {name}`CategoryTheory.Over` $`U` of the site of open subsets of $`X`, and
+{forward}`TopologicalSpace.Opens.extendByZero` is this identification followed by the canonical
+sheaf pullback along {name}`CategoryTheory.Over.forget` $`U`. With a zero object and zero morphisms
+it is also the sheafification of the presheaf extension
+{name}`TauCeti.CategoryTheory.PresheafExtensionByZero.functor`
+({forward}`TopologicalSpace.Opens.extendByZeroIsoSheafify`). With a zero object, finite limits and
 left exact sheafification, extension by zero preserves finite limits.
 
 ## Main declarations
 
-* `TopologicalSpace.Opens.extendByZero`: extension by zero of sheaves from `U` to `X`.
-* `TopologicalSpace.Opens.extendByZeroIsoSheafPullback`: extension by zero is the sheaf pullback
-  along `Over.forget U` after the identification `TopologicalSpace.Opens.sheafEquivOver`.
-* `TopologicalSpace.Opens.extendByZeroAdjunction`: extension by zero is left adjoint to
-  `TopologicalSpace.Opens.sheafRestrict`. In particular it preserves all colimits.
-* `TopologicalSpace.Opens.extendByZeroIsoSheafify`: extension by zero is the sheafification of the
-  presheaf extension by zero.
-* `TopologicalSpace.Opens.preservesFiniteLimits_extendByZero`: left exactness transfers from
-  the extension on the slice site.
-* `TopologicalSpace.Opens.isIso_extendByZeroAdjunction_unit`,
-  `TopologicalSpace.Opens.extendByZeroCompSheafRestrictIso`: the unit of
-  `TopologicalSpace.Opens.extendByZeroAdjunction` is an isomorphism, so restricting the extension by
-  zero of `F` back to `U` recovers `F`.
-* `TopologicalSpace.Opens.extendByZeroCompStalkFunctorIso`: at a point of `U`, the stalk of the
-  extension by zero of `F` is naturally the stalk of `F`.
-* `TopologicalSpace.Opens.isZero_stalk_extendByZero_obj`: for coefficients with a zero object,
-  the stalk outside `U` is zero.
+* {forward}`TopologicalSpace.Opens.extendByZero`: extension by zero of sheaves from $`U` to $`X`.
+* {forward}`TopologicalSpace.Opens.extendByZeroIsoSheafPullback`: extension by zero is the sheaf
+  pullback along {name}`CategoryTheory.Over.forget` $`U` after the identification
+  {name}`TopologicalSpace.Opens.sheafEquivOver`.
+* {forward}`TopologicalSpace.Opens.extendByZeroAdjunction`: extension by zero is left adjoint to
+  {name}`TopologicalSpace.Opens.sheafRestrict`. In particular it preserves all colimits.
+* {forward}`TopologicalSpace.Opens.extendByZeroIsoSheafify`: extension by zero is the sheafification
+  of the presheaf extension by zero.
+* {forward}`TopologicalSpace.Opens.preservesFiniteLimits_extendByZero`: left exactness transfers
+  from the extension on the slice site.
+* {forward}`TopologicalSpace.Opens.isIso_extendByZeroAdjunction_unit`,
+  {forward}`TopologicalSpace.Opens.extendByZeroCompSheafRestrictIso`: the unit of
+  {forward}`TopologicalSpace.Opens.extendByZeroAdjunction` is an isomorphism, so restricting the
+  extension by zero of $`F` back to $`U` recovers $`F`.
+* {forward}`TopologicalSpace.Opens.extendByZeroCompStalkFunctorIso`: at a point of $`U`, the stalk
+  of the extension by zero of $`F` is naturally the stalk of $`F`.
+* {forward}`TopologicalSpace.Opens.isZero_stalk_extendByZero_obj`: for coefficients with a zero
+  object, the stalk outside $`U` is zero.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.1.19.
-* P. Scholze, *Étale cohomology of diamonds*, proof of Theorem 16.1 and Lemma 20.4.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.1.19.
+* P. Scholze, _Étale cohomology of diamonds_, proof of Theorem 16.1 and Lemma 20.4.
 -/
 
 public section
@@ -73,22 +78,22 @@ section Adjunction
 
 variable [((Opens.grothendieckTopology X).overPullback A U).IsRightAdjoint]
 
-/-- Extension by zero of sheaves with values in `A` along the inclusion of an open subset `U`.
-It is the identification of sheaves on `U` with sheaves on the slice site `Over U`, followed by the
-sheaf pullback along `Over.forget U`. -/
+/-- Extension by zero of sheaves with values in {lean}`A` along the inclusion of an open subset
+{lean}`U`. It is the identification of sheaves on {lean}`U` with sheaves on the slice site
+{lean}`Over U`, followed by the sheaf pullback along {lean}`Over.forget U`. -/
 noncomputable def extendByZero :
     Sheaf (Opens.grothendieckTopology U) A ⥤ X.Sheaf A :=
   U.sheafEquivOver.inverse ⋙ (Over.forget U).sheafPullback A
     ((Opens.grothendieckTopology X).over U) (Opens.grothendieckTopology X)
 
-/-- Extension by zero is the identification of sheaves on `U` with sheaves on the slice site
-`Over U`, followed by the sheaf pullback along `Over.forget U`. -/
+/-- Extension by zero is the identification of sheaves on {lean}`U` with sheaves on the slice site
+{lean}`Over U`, followed by the sheaf pullback along {lean}`Over.forget U`. -/
 noncomputable def extendByZeroIsoSheafPullback :
     U.extendByZero A ≅ U.sheafEquivOver.inverse ⋙ (Over.forget U).sheafPullback A
       ((Opens.grothendieckTopology X).over U) (Opens.grothendieckTopology X) :=
   Iso.refl _
 
-/-- Extension by zero is left adjoint to restriction to the open subset `U`. -/
+/-- Extension by zero is left adjoint to restriction to the open subset {lean}`U`. -/
 noncomputable def extendByZeroAdjunction : U.extendByZero A ⊣ U.sheafRestrict :=
   (U.sheafEquivOver.symm.toAdjunction.comp
     ((Over.forget U).sheafAdjunctionContinuous A _ _)).ofNatIsoRight
@@ -106,7 +111,7 @@ instance preservesFiniteLimits_extendByZero
     PreservesFiniteLimits (U.extendByZero A) :=
   preservesFiniteLimits_of_natIso (U.extendByZeroIsoSheafPullback A).symm
 
-/-- The unit `F ⟶ (j_! F)|_U` of the adjunction between extension by zero and restriction is an
+/-- The unit $`F \to (j_! F)|_U` of the adjunction between extension by zero and restriction is an
 isomorphism: extension by zero is fully faithful. -/
 instance isIso_extendByZeroAdjunction_unit : IsIso (U.extendByZeroAdjunction A).unit :=
   -- extension by zero is an equivalence followed by a sheaf pullback with invertible unit
@@ -116,14 +121,14 @@ instance isIso_extendByZeroAdjunction_unit : IsIso (U.extendByZeroAdjunction A).
   have := hU.faithful
   inferInstance
 
-/-- **Restricting the extension by zero recovers the sheaf.** The restriction to `U` of the
-extension by zero of a sheaf `F` on `U` is naturally isomorphic to `F`, by the inverse of the unit
-of `TopologicalSpace.Opens.extendByZeroAdjunction`. -/
+/-- *Restricting the extension by zero recovers the sheaf.* The restriction to {lean}`U` of the
+extension by zero of a sheaf $`F` on {lean}`U` is naturally isomorphic to $`F`, by the inverse of
+the unit of {name}`TopologicalSpace.Opens.extendByZeroAdjunction`. -/
 noncomputable def extendByZeroCompSheafRestrictIso : U.extendByZero A ⋙ U.sheafRestrict ≅ 𝟭 _ :=
   (asIso (U.extendByZeroAdjunction A).unit).symm
 
-/-- The inverse of `TopologicalSpace.Opens.extendByZeroCompSheafRestrictIso` is the unit of
-`TopologicalSpace.Opens.extendByZeroAdjunction`. -/
+/-- The inverse of {name}`TopologicalSpace.Opens.extendByZeroCompSheafRestrictIso` is the unit of
+{name}`TopologicalSpace.Opens.extendByZeroAdjunction`. -/
 @[simp]
 theorem extendByZeroCompSheafRestrictIso_inv_app (F : Sheaf (Opens.grothendieckTopology U) A) :
     (U.extendByZeroCompSheafRestrictIso A).inv.app F = (U.extendByZeroAdjunction A).unit.app F := by
@@ -132,7 +137,7 @@ theorem extendByZeroCompSheafRestrictIso_inv_app (F : Sheaf (Opens.grothendieckT
 end Adjunction
 
 /-- Extension by zero is the sheafification of the presheaf extension by zero outside the lower
-interval of `U`. -/
+interval of {lean}`U`. -/
 noncomputable def extendByZeroIsoSheafify [HasZeroObject A] [HasZeroMorphisms A]
     [HasWeakSheafify (Opens.grothendieckTopology X) A] :
     U.extendByZero A ≅ U.sheafEquivOver.inverse ⋙ sheafToPresheaf _ A ⋙
@@ -147,8 +152,8 @@ section Stalks
 variable {A : Type*} [Category.{u} A] [HasColimits A]
   [((Opens.grothendieckTopology X).overPullback A U).IsRightAdjoint]
 
-/-- At a point `x` of `U`, the stalk of the extension by zero of a sheaf `F` on `U` is the stalk
-of `F` at `x`, naturally in `F`. -/
+/-- At a point {lean}`x` of {lean}`U`, the stalk of the extension by zero of a sheaf $`F` on
+{lean}`U` is the stalk of $`F` at {lean}`x`, naturally in $`F`. -/
 noncomputable def extendByZeroCompStalkFunctorIso (x : U) :
     U.extendByZero A ⋙ TopCat.Sheaf.forget A X ⋙ TopCat.Presheaf.stalkFunctor A (x : X) ≅
       TopCat.Sheaf.forget A (TopCat.of U) ⋙
@@ -164,7 +169,8 @@ noncomputable def extendByZeroCompStalkFunctorIso (x : U) :
   · have := not_nonempty_iff.mp h
     exact Functor.isEmptyExt _ _
 
-/-- At a point outside `U`, the stalk of the extension by zero of any sheaf on `U` is zero. -/
+/-- At a point outside {lean}`U`, the stalk of the extension by zero of any sheaf on {lean}`U` is
+zero. -/
 theorem isZero_stalk_extendByZero_obj [HasZeroObject A]
     (F : Sheaf (Opens.grothendieckTopology U) A) {x : X}
     (hx : x ∉ U) : IsZero (((U.extendByZero A).obj F).presheaf.stalk x) := by

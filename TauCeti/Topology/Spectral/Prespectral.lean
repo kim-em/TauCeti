@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Topology.Spectral.Prespectral
 public import Mathlib.Topology.InductiveDimension.Classes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally compact zero-dimensional spaces are prespectral
 
-A space is *prespectral* when its compact open sets form a basis of the topology. A locally compact
+A space is _prespectral_ when its compact open sets form a basis of the topology. A locally compact
 zero-dimensional space is prespectral: inside a compact neighbourhood of a point, the point has a
 clopen neighbourhood, which is compact as a closed subset of a compact set. In particular this
-applies to *l-spaces* (Hausdorff, locally compact and totally disconnected), the spaces of `p`-adic
+applies to _l-spaces_ (Hausdorff, locally compact and totally disconnected), the spaces of $`p`-adic
 representation theory.
 
 ## Main results
 
-* `IsCompact.exists_isCompact_open_superset`: every compact subset of a prespectral space
+* {forward}`IsCompact.exists_isCompact_open_superset`: every compact subset of a prespectral space
   lies in a compact open subset.
 
-* `PrespectralSpace.of_locallyCompactSpace_of_zeroDimensionalSpace`: locally compact
+* {forward}`PrespectralSpace.of_locallyCompactSpace_of_zeroDimensionalSpace`: locally compact
   zero-dimensional spaces are prespectral.
 -/
 

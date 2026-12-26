@@ -10,40 +10,47 @@ public import Mathlib.Topology.FiberBundle.Constructions
 public import Mathlib.Topology.VectorBundle.Basic
 public import TauCeti.Analysis.Normed.Module.Conjugate
 import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugate of a complex vector bundle
 
-For a complex vector bundle `E` with model fibre `F`, the conjugate bundle
-`TauCeti.ConjugateBundle E` has fibres `Conjugate (E x)`: the same real vector spaces with complex
-scalars acting through complex conjugation. Its total space carries the topology of the total space
-of `E`, and its trivializations are those of `E`, read with model fibre `Conjugate F`
-(`Trivialization.conjugate`). Every trivialization of `E` that is complex-linear stays
-complex-linear for the conjugated actions, and the coordinate changes become their conjugates
-(`Trivialization.coordChangeL_conjugate`), so the conjugate is again a complex vector bundle
-(`TauCeti.ConjugateBundle.instVectorBundleComplex`). Its real vector bundle structure is that of
-`E` (`TauCeti.ConjugateBundle.instVectorBundleReal`).
+For a complex vector bundle $`E` with model fibre $`F`, the conjugate bundle
+{forward_lean}`TauCeti.ConjugateBundle E` has fibres $`\operatorname{Conjugate}(E(x))`: the same
+real vector spaces with complex scalars acting through complex conjugation. Its total space carries
+the topology of the total space of $`E`, and its trivializations are those of $`E`, read with model
+fibre {forward_lean (ns := TauCeti.ConjugateBundle)}`Conjugate F`
+({forward (full := Bundle.Trivialization.conjugate)}`Trivialization.conjugate`). Every
+trivialization of $`E` that is complex-linear stays complex-linear for the conjugated actions, and
+the coordinate changes become their conjugates
+({forward (full := Bundle.Trivialization.coordChangeL_conjugate)}`Trivialization.coordChangeL_conjugate`),
+so the conjugate is again a complex vector bundle
+({forward}`TauCeti.ConjugateBundle.instVectorBundleComplex`). Its real vector bundle structure is
+that of $`E` ({forward}`TauCeti.ConjugateBundle.instVectorBundleReal`).
 
-The identity of total spaces is a homeomorphism `TotalSpace F E ≃ₜ TotalSpace (Conjugate F) _`
+The identity of total spaces is a homeomorphism
+$`\operatorname{TotalSpace}(F, E) \simeq_t \operatorname{TotalSpace}(\operatorname{Conjugate}(F), \overline{E})`
 covering the identity of the base, conjugate-linear on each fibre
-(`TauCeti.ConjugateBundle.toConjHomeomorph`). Conjugating twice gives back `E`, by a homeomorphism
-that is complex-linear on each fibre (`TauCeti.ConjugateBundle.doubleConjugateHomeomorph`), and
-the conjugate of a direct sum is the direct sum of the conjugates
-(`TauCeti.ConjugateBundle.prodHomeomorph`). Pullback commutes with conjugation through
-`TauCeti.ConjugateBundle.pullbackHomeomorph`, which preserves every base point and fibre entry.
-A continuous fibrewise conjugate-linear equivalence of complex vector bundles with
-finite-dimensional model source has a continuous inverse on total spaces
-(`TauCeti.continuous_bundle_symm_of_conjLinear`).
+({forward}`TauCeti.ConjugateBundle.toConjHomeomorph`). Conjugating twice gives back $`E`, by a
+homeomorphism that is complex-linear on each fibre
+({forward}`TauCeti.ConjugateBundle.doubleConjugateHomeomorph`), and the conjugate of a direct sum is
+the direct sum of the conjugates ({forward}`TauCeti.ConjugateBundle.prodHomeomorph`). Pullback
+commutes with conjugation through {forward}`TauCeti.ConjugateBundle.pullbackHomeomorph`, which
+preserves every base point and fibre entry. A continuous fibrewise conjugate-linear equivalence of
+complex vector bundles with finite-dimensional model source has a continuous inverse on total spaces
+({forward}`TauCeti.continuous_bundle_symm_of_conjLinear`).
 
 The conjugate bundle is the second piece of the doubled bundle of a bundle pair over a bordered
-Riemann surface: `E` over the surface is glued to its conjugate over the reflected copy, along the
-complex-linear identification `LinearMap.toConjugate` of the conjugation fixing the totally real
-boundary condition.
+Riemann surface: $`E` over the surface is glued to its conjugate over the reflected copy, along the
+complex-linear identification {name}`LinearMap.toConjugate` of the conjugation fixing the totally
+real boundary condition.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3.
 -/
 
 public section
@@ -56,19 +63,20 @@ namespace TauCeti
 
 variable {B : Type*}
 
-/-- The conjugate of a bundle of complex vector spaces: the fibre over `x` is `Conjugate (E x)`. -/
+/-- The conjugate of a bundle of complex vector spaces: the fibre over {lean}`x` is
+{lean}`Conjugate (E x)`. -/
 abbrev ConjugateBundle (E : B → Type*) (x : B) : Type _ := Conjugate (E x)
 
 namespace ConjugateBundle
 
 variable (F : Type*) (E : B → Type*) [TopologicalSpace (TotalSpace F E)]
 
-/-- The total space of the conjugate bundle carries the topology of the total space of `E`. -/
+/-- The total space of the conjugate bundle carries the topology of the total space of {lean}`E`. -/
 instance instTopologicalSpaceTotalSpace :
     TopologicalSpace (TotalSpace (Conjugate F) (ConjugateBundle E)) :=
   ‹TopologicalSpace (TotalSpace F E)›
 
-/-- The identity of total spaces, `E → ConjugateBundle E`, as a homeomorphism covering the
+/-- The identity of total spaces, $`E` → {lean}`ConjugateBundle E`, as a homeomorphism covering the
 identity of the base. -/
 def toConjHomeomorph :
     TotalSpace F E ≃ₜ TotalSpace (Conjugate F) (ConjugateBundle E) where
@@ -90,8 +98,8 @@ variable {F E}
 theorem proj_toConjHomeomorph (p : TotalSpace F E) :
     (toConjHomeomorph F E p).proj = p.proj := (rfl)
 
-/-- On each fibre, the identity `E → ConjugateBundle E` is the conjugate-linear equivalence
-`TauCeti.Conjugate.toConjL`. -/
+/-- On each fibre, the identity $`E` → {lean}`ConjugateBundle E` is the conjugate-linear equivalence
+{name}`TauCeti.Conjugate.toConjL`. -/
 theorem toConjHomeomorph_mk [∀ x, AddCommGroup (E x)] [∀ x, Module ℂ (E x)]
     [∀ x, TopologicalSpace (E x)] (x : B) (v : E x) :
     toConjHomeomorph F E ⟨x, v⟩ = ⟨x, toConjL v⟩ := by
@@ -133,8 +141,8 @@ namespace ConjugateBundle
 variable [TopologicalSpace B] {F : Type*} [TopologicalSpace F] {E : B → Type*}
   [TopologicalSpace (TotalSpace F E)]
 
-/-- A trivialization of `E`, read as a trivialization of the conjugate bundle with model fibre
-`Conjugate F`. -/
+/-- A trivialization of {lean}`E`, read as a trivialization of the conjugate bundle with model fibre
+{lean}`Conjugate F`. -/
 def _root_.Bundle.Trivialization.conjugate (e : Trivialization F (π F E)) :
     Trivialization (Conjugate F) (π (Conjugate F) (ConjugateBundle E)) :=
   e
@@ -146,16 +154,17 @@ def _root_.Bundle.Trivialization.conjugate (e : Trivialization F (π F E)) :
     e.conjugate.source = toConjHomeomorph F E '' e.source :=
   (Equiv.image_eq_preimage_symm _ _).symm ▸ rfl
 
-/-- Evaluation of a conjugated trivialization: apply the trivialization of `E` and read the fibre
-coordinate in `Conjugate F`. -/
+/-- Evaluation of a conjugated trivialization: apply the trivialization of {lean}`E` and read the
+fibre coordinate in {lean}`Conjugate F`. -/
 theorem _root_.Bundle.Trivialization.conjugate_apply (e : Trivialization F (π F E))
     (p : TotalSpace (Conjugate F) (ConjugateBundle E)) :
     e.conjugate p =
       ((e ((toConjHomeomorph F E).symm p)).1, toConj (e ((toConjHomeomorph F E).symm p)).2) :=
   (rfl)
 
-/-- Evaluation of the inverse of a conjugated trivialization: read the fibre coordinate in `F`,
-apply the inverse of the trivialization of `E`, and read the result in the conjugate bundle. -/
+/-- Evaluation of the inverse of a conjugated trivialization: read the fibre coordinate in
+{lean}`F`, apply the inverse of the trivialization of {lean}`E`, and read the result in the
+conjugate bundle. -/
 theorem _root_.Bundle.Trivialization.conjugate_symm_apply (e : Trivialization F (π F E))
     (q : B × Conjugate F) :
     e.conjugate.toOpenPartialHomeomorph.symm q =
@@ -166,7 +175,8 @@ theorem _root_.Bundle.Trivialization.conjugate_injective :
     Function.Injective (Trivialization.conjugate : Trivialization F (π F E) → _) :=
   fun _ _ h ↦ h
 
-/-- Every trivialization of the conjugate bundle is the conjugate of a trivialization of `E`. -/
+/-- Every trivialization of the conjugate bundle is the conjugate of a trivialization of {lean}`E`.
+-/
 theorem _root_.Bundle.Trivialization.exists_conjugate_eq
     (e : Trivialization (Conjugate F) (π (Conjugate F) (ConjugateBundle E))) :
     ∃ e' : Trivialization F (π F E), e'.conjugate = e :=
@@ -175,8 +185,8 @@ theorem _root_.Bundle.Trivialization.exists_conjugate_eq
 variable [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
 
 variable (F E) in
-/-- The conjugate bundle is a fibre bundle with model fibre `Conjugate F`, with the trivializations
-of `E`. -/
+/-- The conjugate bundle is a fibre bundle with model fibre {lean}`Conjugate F`, with the
+trivializations of {lean}`E`. -/
 instance instFiberBundle : FiberBundle (Conjugate F) (ConjugateBundle E) :=
   inferInstanceAs (FiberBundle F E)
 
@@ -206,7 +216,7 @@ section TopologicalModule
 variable {F : Type*} [AddCommGroup F] [Module ℂ F] [TopologicalSpace F]
   [TopologicalSpace (TotalSpace F E)]
 
-/-- A complex-linear trivialization of `E` is complex-linear for the conjugated actions. -/
+/-- A complex-linear trivialization of {lean}`E` is complex-linear for the conjugated actions. -/
 instance _root_.Bundle.Trivialization.instIsLinearConjugate (e : Trivialization F (π F E))
     [e.IsLinear ℂ] : e.conjugate.IsLinear ℂ where
   linear b hb :=
@@ -215,7 +225,7 @@ instance _root_.Bundle.Trivialization.instIsLinearConjugate (e : Trivialization 
         simp only [Trivialization.conjugate_apply, toConjHomeomorph_symm_apply, ofConj_smul,
           (e.linear ℂ hb).map_smul, toConj_smul, Complex.conj_conj] }
 
-/-- The coordinate changes of the conjugate bundle are the conjugates of those of `E`. -/
+/-- The coordinate changes of the conjugate bundle are the conjugates of those of {lean}`E`. -/
 theorem _root_.Bundle.Trivialization.coordChangeL_conjugate (e e' : Trivialization F (π F E))
     [e.IsLinear ℂ] [e'.IsLinear ℂ] {b : B} (hb : b ∈ e.baseSet ∩ e'.baseSet) :
     (Trivialization.coordChangeL ℂ e.conjugate e'.conjugate b :
@@ -262,7 +272,7 @@ instance instVectorBundleComplex [VectorBundle ℂ F E] :
 variable [NormedSpace ℝ F] [∀ x, Module ℝ (E x)]
 
 variable (F E) in
-/-- The real vector bundle structure of the conjugate bundle is that of `E`. -/
+/-- The real vector bundle structure of the conjugate bundle is that of {lean}`E`. -/
 instance instVectorBundleReal [VectorBundle ℝ F E] :
     VectorBundle ℝ (Conjugate F) (ConjugateBundle E) :=
   inferInstanceAs (VectorBundle ℝ F E)
@@ -297,8 +307,8 @@ variable {F E}
 @[simp] theorem doubleConjugateHomeomorph_symm_apply (p : TotalSpace F E) :
     (doubleConjugateHomeomorph F E).symm p = ⟨p.proj, toConj (toConj p.snd)⟩ := (rfl)
 
-/-- On each fibre, the identification of the double conjugate with `E` is the complex-linear
-equivalence `TauCeti.Conjugate.doubleConjugateL`. -/
+/-- On each fibre, the identification of the double conjugate with {lean}`E` is the complex-linear
+equivalence {name}`TauCeti.Conjugate.doubleConjugateL`. -/
 theorem doubleConjugateHomeomorph_mk [∀ x, AddCommGroup (E x)] [∀ x, Module ℂ (E x)]
     [∀ x, TopologicalSpace (E x)] (x : B) (v : Conjugate (Conjugate (E x))) :
     doubleConjugateHomeomorph F E ⟨x, v⟩ = ⟨x, doubleConjugateL v⟩ := by
@@ -334,7 +344,7 @@ variable {F₁ E₁ F₂ E₂}
     (prodHomeomorph F₁ E₁ F₂ E₂).symm p = ⟨p.proj, toConj (ofConj p.snd.1, ofConj p.snd.2)⟩ := (rfl)
 
 /-- On each fibre, the identification of the conjugate of a direct sum is the complex-linear
-equivalence `TauCeti.Conjugate.prodL`. -/
+equivalence {name}`TauCeti.Conjugate.prodL`. -/
 theorem prodHomeomorph_mk [∀ x, AddCommGroup (E₁ x)] [∀ x, Module ℂ (E₁ x)]
     [∀ x, TopologicalSpace (E₁ x)] [∀ x, AddCommGroup (E₂ x)] [∀ x, Module ℂ (E₂ x)]
     [∀ x, TopologicalSpace (E₂ x)] (x : B) (v : Conjugate (E₁ x × E₂ x)) :
@@ -359,7 +369,7 @@ variable [TopologicalSpace B]
 
 /-- A continuous fibrewise conjugate-linear equivalence of complex vector bundles with
 finite-dimensional model source has a continuous inverse on total spaces: the conjugate-linear
-version of `TauCeti.continuous_bundle_symm`. -/
+version of {name}`TauCeti.continuous_bundle_symm`. -/
 theorem continuous_bundle_symm_of_conjLinear (e : ∀ x, E₁ x ≃L⋆[ℂ] E₂ x)
     (he : Continuous (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ p.proj (e p.proj p.snd))) :
     Continuous (fun p : TotalSpace F₂ E₂ ↦ TotalSpace.mk' F₁ p.proj ((e p.proj).symm p.snd)) := by

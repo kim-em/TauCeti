@@ -9,22 +9,25 @@ public import Mathlib.Topology.Compactification.OnePoint.Sphere
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.BoundarySphere
 public import TauCeti.Topology.Triangulable.Vertices
 import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangulations of spheres
 
-The boundary of the standard `(n + 1)`-simplex triangulates the unit `n`-sphere, and hence every
-sphere of positive radius in a real normed space of dimension `n + 1`. Through the
+The boundary of the standard $`(n + 1)`-simplex triangulates the unit $`n`-sphere, and hence every
+sphere of positive radius in a real normed space of dimension $`n + 1`. Through the
 stereographic homeomorphism, the one-point compactification of a finite-dimensional real vector
-space is therefore triangulable. For instance the Riemann sphere `OnePoint ℂ` is triangulated
+space is therefore triangulable. For instance the Riemann sphere {lean}`OnePoint ℂ` is triangulated
 as the boundary of a tetrahedron.
 
 ## Main results
 
-* `TauCeti.isTriangulable_sphere`: every sphere in a finite-dimensional real normed space is
-  triangulable.
-* `TauCeti.isTriangulable_onePoint`: the one-point compactification of a finite-dimensional real
-  vector space is triangulable.
+* {forward}`TauCeti.isTriangulable_sphere`: every sphere in a finite-dimensional real normed space
+  is triangulable.
+* {forward}`TauCeti.isTriangulable_onePoint`: the one-point compactification of a finite-dimensional
+  real vector space is triangulable.
 -/
 
 public section
@@ -35,16 +38,16 @@ universe u v
 
 namespace TauCeti
 
-/-- The unit `n`-sphere of Euclidean space is triangulable, by the boundary of the standard
-`(n + 1)`-simplex. -/
+/-- The unit {lean}`n`-sphere of Euclidean space is triangulable, by the boundary of the standard
+$`(n + 1)`-simplex. -/
 private theorem isTriangulable_sphere_euclideanSpace (n : ℕ) :
     IsTriangulable.{v} (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :=
   ((realizationStandardSuccSimplexBoundaryHomeomorphSphere n).isTriangulable_iff.1
     (standardSuccSimplexBoundary n).isTriangulable_realization).lift_of_compactSpace
 
 /-- Every sphere in a finite-dimensional real normed space is triangulable. A sphere of positive
-radius in a space of dimension `n + 1` is triangulated by the boundary of the standard
-`(n + 1)`-simplex; every other sphere has at most one point. -/
+radius in a space of dimension $`n + 1` is triangulated by the boundary of the standard
+$`(n + 1)`-simplex; every other sphere has at most one point. -/
 theorem isTriangulable_sphere {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (x : E) (r : ℝ) : IsTriangulable.{v} (sphere x r) := by
   rcases le_or_gt r 0 with hr | hr

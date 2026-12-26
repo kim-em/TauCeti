@@ -9,77 +9,82 @@ public import TauCeti.Geometry.Symplectic.Cayley.Smooth
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
 public import TauCeti.Topology.VectorBundle.Complex.Structure
 import TauCeti.Geometry.Symplectic.Cayley.Bundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cayley paths of complex structures on symplectic vector bundles
 
-Let `V → B` be a real vector bundle of finite rank carrying a field `σ` of symplectic forms on its
-fibres, let `J₀` be a continuous complex structure on `V` compatible with `σ` on every fibre and
-let `J₁` be one tamed by `σ` on every fibre. At each point `b`, the Cayley chart based at the
-compatible structure `J₀ b` identifies the `σ b`-tame complex structures on `V b` with a balanced
-convex ball containing `0`, and the linear Cayley path
-`TauCeti.SymplecticForm.Compatible.cayleyPath` joins `J₀ b` to `J₁ b` by scaling the Cayley
-coordinate of `J₁ b` with `smoothTransition t`. This file assembles these pointwise paths into
-the family of continuous complex structures
+Let $`V \to B` be a real vector bundle of finite rank carrying a field $`\sigma` of symplectic forms
+on its fibres, let $`J_0` be a continuous complex structure on $`V` compatible with $`\sigma` on
+every fibre and let $`J_1` be one tamed by $`\sigma` on every fibre. At each point $`b`, the Cayley
+chart based at the compatible structure $`J_0 b` identifies the $`\sigma b`-tame complex structures
+on $`V b` with a balanced convex ball containing $`0`, and the linear Cayley path
+{name}`TauCeti.SymplecticForm.Compatible.cayleyPath` joins $`J_0 b` to $`J_1 b` by scaling the
+Cayley coordinate of $`J_1 b` with $`\operatorname{smoothTransition}(t)`. This file assembles these
+pointwise paths into the family of continuous complex structures
 
-`J_t = TauCeti.Bundle.ContinuousComplexStructure.cayleyPath h₀ h₁ t`
+$`J_t` = {forward_lean}`TauCeti.Bundle.ContinuousComplexStructure.cayleyPath h₀ h₁ t`
 
-on `V` (`h₀` and `h₁` are the fibrewise compatibility and tameness hypotheses). Each `J_t` is
-tamed by `σ`, and is compatible with `σ` when `J₁` is; `J_t = J₀` for `t ≤ 0` and `J_t = J₁` for
-`t ≥ 1`; and the path from a compatible structure to itself is constant. Read backwards,
-`t ↦ J_{1 - t}` is the linear contraction of the tame complex structures of each fibre onto `J₀`,
-carried out simultaneously over the base.
+on $`V` ($`h_0` and $`h_1` are the fibrewise compatibility and tameness hypotheses). Each $`J_t` is
+tamed by $`\sigma`, and is compatible with $`\sigma` when $`J_1` is; $`J_t = J_0` for $`t \le 0` and
+$`J_t = J_1` for $`t \ge 1`; and the path from a compatible structure to itself is constant. Read
+backwards, $`t \mapsto J_{1 - t}` is the linear contraction of the tame complex structures of each
+fibre onto $`J_0`, carried out simultaneously over the base.
 
-The value of `J_t` at `b` is the rational expression `J₀ (1 + β C) (1 - β C)⁻¹` in `J₀ b` and
-`J₁ b`, where `C = -(1 + J₀ J₁)(1 - J₀ J₁)⁻¹` is the Cayley coordinate of `J₁ b` and
-`β = smoothTransition t` (`TauCeti.cayleyPathFormula`). It does not depend on any choice. Both
-inverses exist because `J₀ b` is compatible and `J₁ b` is tame; this, and the properties of the
-path, are checked by transporting the fibre to the model fibre `F` along a trivialization, since
-the linear Cayley chart is stated on normed spaces. The expression is continuous as a section of
-the endomorphism bundle along any continuous base map wherever its two denominators are
-invertible (`ContinuousAt.cayleyPathFormula_hom_bundle`, in
-`TauCeti.Geometry.Symplectic.Cayley.Bundle.Basic`). Hence the path is jointly continuous in
-the time and the base point (`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath`),
-so it is a homotopy of continuous complex structures. This also holds for continuous families
-of endpoints and times over a parameter space
-(`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family`). The `C^n` regularity
-of the path for `C^n` endpoints over a manifold is in
-`TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Cayley`.
+The value of $`J_t` at $`b` is the rational expression $`J_0 (1 + \beta C) (1 - \beta C)^{-1}` in
+$`J_0 b` and $`J_1 b`, where $`C = -(1 + J_0 J_1)(1 - J_0 J_1)^{-1}` is the Cayley coordinate of
+$`J_1 b` and $`\beta = \operatorname{smoothTransition}(t)` ({name}`TauCeti.cayleyPathFormula`). It
+does not depend on any choice. Both inverses exist because $`J_0 b` is compatible and $`J_1 b` is
+tame; this, and the properties of the path, are checked by transporting the fibre to the model fibre
+$`F` along a trivialization, since the linear Cayley chart is stated on normed spaces. The
+expression is continuous as a section of the endomorphism bundle along any continuous base map
+wherever its two denominators are invertible ({name}`ContinuousAt.cayleyPathFormula_hom_bundle`, in
+{module}`TauCeti.Geometry.Symplectic.Cayley.Bundle.Basic`). Hence the path is jointly continuous in
+the time and the base point
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath`), so it is a homotopy of
+continuous complex structures. This also holds for continuous families of endpoints and times over a
+parameter space ({forward}`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family`).
+The $`C^n` regularity of the path for $`C^n` endpoints over a manifold is in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Cayley`.
 
 For the tangent bundle of a manifold, the Cayley path of smooth almost complex structures is
-`TauCeti.SmoothTwoForm.Compatible.cayleyPath`. The bundle version applies to symplectic vector
-bundles that are not tangent bundles, such as the symplectic normal bundle of a symplectic
-submanifold or the vertical bundle of a symplectic mapping torus, on which compatible complex
-structures exist by `TauCeti.Bundle.exists_compatible_contMDiff`. No compactness of the base and
-no smoothness of `σ` is used.
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Path")}`TauCeti.SmoothTwoForm.Compatible.cayleyPath`.
+The bundle version applies to symplectic vector bundles that are not tangent bundles, such as the
+symplectic normal bundle of a symplectic submanifold or the vertical bundle of a symplectic mapping
+torus, on which compatible complex structures exist by
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Polar")}`TauCeti.Bundle.exists_compatible_contMDiff`.
+No compactness of the base and no smoothness of $`\sigma` is used.
 
 ## Main definitions
 
-* `TauCeti.Bundle.ContinuousComplexStructure.cayleyPath h₀ h₁ t`: the Cayley path at time `t`
-  from a compatible complex structure to a tame one on a symplectic vector bundle.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.cayleyPath` applied to h₀, h₁ and $`t`: the
+  Cayley path at time $`t` from a compatible complex structure to a tame one on a symplectic vector
+  bundle.
 
 ## Main results
 
-* `TauCeti.Bundle.ContinuousComplexStructure.isUnit_one_sub_mul_of_tames`,
-  `TauCeti.Bundle.ContinuousComplexStructure.isUnit_one_sub_smul_cayleyFormula`: the two
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.isUnit_one_sub_mul_of_tames`,
+  {forward}`TauCeti.Bundle.ContinuousComplexStructure.isUnit_one_sub_smul_cayleyFormula`: the two
   denominators of the Cayley path expression in a compatible and a tame structure are invertible.
-* `TauCeti.Bundle.ContinuousComplexStructure.cayley_almostComplexStructureAt_cayleyPath`: at each
-  point, the Cayley coordinate of `J_t` relative to `J₀` is `smoothTransition t` times that of
-  `J₁`.
-* `TauCeti.Bundle.ContinuousComplexStructure.tames_cayleyPath`,
-  `TauCeti.Bundle.ContinuousComplexStructure.compatible_cayleyPath`: the path consists of tame
-  structures, and of compatible ones for a compatible endpoint.
-* `TauCeti.Bundle.ContinuousComplexStructure.cayleyPath_of_nonpos`,
-  `TauCeti.Bundle.ContinuousComplexStructure.cayleyPath_of_one_le`,
-  `TauCeti.Bundle.ContinuousComplexStructure.cayleyPath_self`: the path is constant on both
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.cayley_almostComplexStructureAt_cayleyPath`:
+  at each point, the Cayley coordinate of $`J_t` relative to $`J_0` is
+  $`\operatorname{smoothTransition}(t)` times that of $`J_1`.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.tames_cayleyPath`,
+  {forward}`TauCeti.Bundle.ContinuousComplexStructure.compatible_cayleyPath`: the path consists of
+  tame structures, and of compatible ones for a compatible endpoint.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.cayleyPath_of_nonpos`,
+  {forward}`TauCeti.Bundle.ContinuousComplexStructure.cayleyPath_of_one_le`,
+  {forward}`TauCeti.Bundle.ContinuousComplexStructure.cayleyPath_self`: the path is constant on both
   collars, and constant when its endpoints agree.
-* `TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath`,
-  `TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family`: joint continuity in
-  the time and the base point.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath`,
+  {forward}`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family`: joint
+  continuity in the time and the base point.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.5 (the Cayley chart on compatible and tame complex structures)
   and Section 2.6 (contractibility of the spaces of compatible and tame complex structures on a
   symplectic vector bundle).
@@ -110,8 +115,8 @@ variable {b : B} (K : V b ≃L[ℝ] F)
 variable (h₀ : (σ b).Compatible (J₀.almostComplexStructureAt b))
   (h₁ : (σ b).Tames (J₁.almostComplexStructureAt b))
 
-/-- Transported to the model fibre, the Cayley path expression in `J₀ b` and `J₁ b` is the linear
-Cayley path between the transported structures. -/
+/-- Transported to the model fibre, the Cayley path expression in {lean}`J₀ b` and {lean}`J₁ b` is
+the linear Cayley path between the transported structures. -/
 private theorem conj_cayleyPathFormula (t : ℝ) :
     K.conjContinuousAlgEquiv (cayleyPathFormula (smoothTransition t) (J₀ b) (J₁ b)) =
       LinearMap.toContinuousLinearMap ((h₀.transport K.toLinearEquiv).cayleyPath
@@ -120,8 +125,8 @@ private theorem conj_cayleyPathFormula (t : ℝ) :
     (h₀.transport K.toLinearEquiv) (h₁.transport K.toLinearEquiv) t
     (J₀.toLinearMap_conjContinuousAlgEquiv K) (J₁.toLinearMap_conjContinuousAlgEquiv K)]
 
-/-- The Cayley path expression in `J₀ b` and `J₁ b` is the linear Cayley path between the
-transported structures, read back through `K`. -/
+/-- The Cayley path expression in {lean}`J₀ b` and {lean}`J₁ b` is the linear Cayley path between
+the transported structures, read back through {lean}`K`. -/
 private theorem cayleyPathFormula_apply_eq (t : ℝ) (v : V b) :
     cayleyPathFormula (smoothTransition t) (J₀ b) (J₁ b) v =
       K.symm ((h₀.transport K.toLinearEquiv).cayleyPath (h₁.transport K.toLinearEquiv) t
@@ -133,8 +138,8 @@ private theorem cayleyPathFormula_apply_eq (t : ℝ) (v : V b) :
 
 end Fiber
 
-/-- The identification of the fibre `V b` with the model fibre `F` by the preferred trivialization
-at `b`, along which the linear Cayley chart is applied. -/
+/-- The identification of the fibre {lean}`V b` with the model fibre {lean}`F` by the preferred
+trivialization at {lean}`b`, along which the linear Cayley chart is applied. -/
 private def fiberModelEquiv (b : B) : V b ≃L[ℝ] F :=
   (trivializationAt F V b).continuousLinearEquivAt ℝ b (mem_baseSet_trivializationAt F V b)
 
@@ -142,8 +147,8 @@ section Denominators
 
 variable {b : B}
 
-/-- For complex structures `J₀` and `J₁` both tamed by `σ` at `b`, the first denominator
-`1 - J₀ b * J₁ b` of the Cayley path expression is invertible. -/
+/-- For complex structures {lean}`J₀` and {lean}`J₁` both tamed by {lean}`σ` at {lean}`b`, the first
+denominator {lean}`1 - J₀ b * J₁ b` of the Cayley path expression is invertible. -/
 theorem isUnit_one_sub_mul_of_tames (h₀ : (σ b).Tames (J₀.almostComplexStructureAt b))
     (h₁ : (σ b).Tames (J₁.almostComplexStructureAt b)) : IsUnit (1 - J₀ b * J₁ b) :=
   let K : V b ≃L[ℝ] F := fiberModelEquiv b
@@ -152,9 +157,10 @@ theorem isUnit_one_sub_mul_of_tames (h₀ : (σ b).Tames (J₀.almostComplexStru
       (h₁.transport K.toLinearEquiv) (J₀.toLinearMap_conjContinuousAlgEquiv K)
       (J₁.toLinearMap_conjContinuousAlgEquiv K))
 
-/-- For a complex structure `J₀` compatible with `σ` at `b`, a complex structure `J₁` tamed by
-`σ` at `b` and `|c| ≤ 1`, the second denominator `1 - c C` of the Cayley path expression is
-invertible, where `C` is the Cayley coordinate of `J₁ b` relative to `J₀ b`. -/
+/-- For a complex structure {lean}`J₀` compatible with {lean}`σ` at {lean}`b`, a complex structure
+{lean}`J₁` tamed by {lean}`σ` at {lean}`b` and $`|c| \le 1`, the second denominator $`1 - c C` of
+the Cayley path expression is invertible, where $`C` is the Cayley coordinate of {lean}`J₁ b`
+relative to {lean}`J₀ b`. -/
 theorem isUnit_one_sub_smul_cayleyFormula (h₀ : (σ b).Compatible (J₀.almostComplexStructureAt b))
     (h₁ : (σ b).Tames (J₁.almostComplexStructureAt b)) {c : ℝ} (hc : |c| ≤ 1) :
     IsUnit (1 - c • cayleyFormula (J₀ b) (J₁ b)) :=
@@ -169,12 +175,12 @@ end Denominators
 variable (h₀ : ∀ b, (σ b).Compatible (J₀.almostComplexStructureAt b))
   (h₁ : ∀ b, (σ b).Tames (J₁.almostComplexStructureAt b))
 
-/-- **The Cayley path of complex structures on a symplectic vector bundle.** For a complex
-structure `J₀` compatible with `σ` and a complex structure `J₁` tamed by `σ` on every fibre, the
-Cayley path at time `t` is the continuous complex structure whose value at `b` is the linear
-Cayley path from `J₀ b` to `J₁ b` at time `t`: the tame structure whose Cayley coordinate
-relative to `J₀ b` is `smoothTransition t` times that of `J₁ b`. It is `J₀` for `t ≤ 0` and `J₁`
-for `1 ≤ t`. -/
+/-- *The Cayley path of complex structures on a symplectic vector bundle.* For a complex structure
+{lean}`J₀` compatible with {lean}`σ` and a complex structure {lean}`J₁` tamed by {lean}`σ` on every
+fibre, the Cayley path at time {lean}`t` is the continuous complex structure whose value at $`b` is
+the linear Cayley path from $`J_0 b` to $`J_1 b` at time {lean}`t`: the tame structure whose Cayley
+coordinate relative to $`J_0 b` is {lean}`smoothTransition t` times that of $`J_1 b`. It is
+{lean}`J₀` for $`t \le 0` and {lean}`J₁` for $`1 \le t`. -/
 def cayleyPath (h₀ : ∀ b, (σ b).Compatible (J₀.almostComplexStructureAt b))
     (h₁ : ∀ b, (σ b).Tames (J₁.almostComplexStructureAt b)) (t : ℝ) :
     ContinuousComplexStructure F V where
@@ -189,23 +195,24 @@ def cayleyPath (h₀ : ∀ b, (σ b).Compatible (J₀.almostComplexStructureAt b
       (isUnit_one_sub_mul_of_tames (h₀ b).tames (h₁ b))
       (isUnit_one_sub_smul_cayleyFormula (h₀ b) (h₁ b) (smoothTransition.abs_le_one t))
 
-/-- The value of the Cayley path at `b` is the Cayley path expression in `J₀ b` and `J₁ b`. -/
+/-- The value of the Cayley path at {lean}`b` is the Cayley path expression in {lean}`J₀ b` and
+{lean}`J₁ b`. -/
 @[simp]
 theorem cayleyPath_apply (t : ℝ) (b : B) :
     cayleyPath h₀ h₁ t b = cayleyPathFormula (smoothTransition t) (J₀ b) (J₁ b) :=
   (rfl)
 
-/-- Transported to the model fibre along any identification `K`, the Cayley path at `b` is the
-linear Cayley path between the transported endpoints. -/
+/-- Transported to the model fibre along any identification {lean}`K`, the Cayley path at {lean}`b`
+is the linear Cayley path between the transported endpoints. -/
 theorem transport_almostComplexStructureAt_cayleyPath (t : ℝ) (b : B) (K : V b ≃L[ℝ] F) :
     ((cayleyPath h₀ h₁ t).almostComplexStructureAt b).transport K.toLinearEquiv =
       ((h₀ b).transport K.toLinearEquiv).cayleyPath ((h₁ b).transport K.toLinearEquiv) t := by
   refine AlmostComplexStructure.ext fun w ↦ ?_
   simp [cayleyPathFormula_apply_eq K (h₀ b) (h₁ b)]
 
-/-- At every point, the Cayley coordinate of `J_t` relative to `J₀` is the Cayley coordinate of
-`J₁` scaled by `smoothTransition t`. Since tame structures are determined by their Cayley
-coordinate relative to a compatible structure, this characterizes the path. -/
+/-- At every point, the Cayley coordinate of $`J_t` relative to {lean}`J₀` is the Cayley coordinate
+of {lean}`J₁` scaled by {lean}`smoothTransition t`. Since tame structures are determined by their
+Cayley coordinate relative to a compatible structure, this characterizes the path. -/
 @[simp]
 theorem cayley_almostComplexStructureAt_cayleyPath (t : ℝ) (b : B) :
     (J₀.almostComplexStructureAt b).cayley ((cayleyPath h₀ h₁ t).almostComplexStructureAt b) =
@@ -226,14 +233,14 @@ theorem cayley_almostComplexStructureAt_cayleyPath (t : ℝ) (b : B) :
   rw [map_smul, hcayley, hcayley, transport_almostComplexStructureAt_cayleyPath]
   exact SymplecticForm.Compatible.cayley_cayleyPath _ _ t
 
-/-- Every structure on the Cayley path is tamed by `σ`. -/
+/-- Every structure on the Cayley path is tamed by {lean}`σ`. -/
 theorem tames_cayleyPath (t : ℝ) (b : B) :
     (σ b).Tames ((cayleyPath h₀ h₁ t).almostComplexStructureAt b) := by
   rw [← SymplecticForm.tames_transport_iff _ _ (fiberModelEquiv (F := F) b).toLinearEquiv,
     transport_almostComplexStructureAt_cayleyPath]
   exact SymplecticForm.Compatible.tames_cayleyPath _ _ t
 
-/-- For a compatible endpoint, every structure on the Cayley path is compatible with `σ`. -/
+/-- For a compatible endpoint, every structure on the Cayley path is compatible with {lean}`σ`. -/
 theorem compatible_cayleyPath (h₁ : ∀ b, (σ b).Compatible (J₁.almostComplexStructureAt b))
     (t : ℝ) (b : B) :
     (σ b).Compatible ((cayleyPath h₀ (fun b ↦ (h₁ b).tames) t).almostComplexStructureAt b) := by
@@ -241,7 +248,7 @@ theorem compatible_cayleyPath (h₁ : ∀ b, (σ b).Compatible (J₁.almostCompl
     transport_almostComplexStructureAt_cayleyPath]
   exact SymplecticForm.Compatible.compatible_cayleyPath _ ((h₁ b).transport _) t
 
-/-- The Cayley path agrees with `J₀` on the whole incoming collar `t ≤ 0`. -/
+/-- The Cayley path agrees with {lean}`J₀` on the whole incoming collar $`t \le 0`. -/
 @[simp]
 theorem cayleyPath_of_nonpos {t : ℝ} (ht : t ≤ 0) : cayleyPath h₀ h₁ t = J₀ :=
   ext fun b v ↦ by
@@ -249,7 +256,7 @@ theorem cayleyPath_of_nonpos {t : ℝ} (ht : t ≤ 0) : cayleyPath h₀ h₁ t =
       SymplecticForm.Compatible.cayleyPath_of_nonpos _ _ ht]
     simp
 
-/-- The Cayley path agrees with `J₁` on the whole outgoing collar `1 ≤ t`. -/
+/-- The Cayley path agrees with {lean}`J₁` on the whole outgoing collar $`1 \le t`. -/
 @[simp]
 theorem cayleyPath_of_one_le {t : ℝ} (ht : 1 ≤ t) : cayleyPath h₀ h₁ t = J₁ :=
   ext fun b v ↦ by
@@ -265,8 +272,9 @@ theorem cayleyPath_self (t : ℝ) : cayleyPath h₀ (fun b ↦ (h₀ b).tames) t
       SymplecticForm.Compatible.cayleyPath_self]
     simp
 
-/-- **The Cayley path is constant where its endpoints agree.** At a point `b` where `J₁ b = J₀ b`,
-every structure on the Cayley path from `J₀` to `J₁` takes the value `J₀ b`. -/
+/-- *The Cayley path is constant where its endpoints agree.* At a point {lean}`b` where
+{lean}`J₁ b = J₀ b`, every structure on the Cayley path from {lean}`J₀` to {lean}`J₁` takes the
+value {lean}`J₀ b`. -/
 theorem cayleyPath_apply_of_apply_eq {b : B} (hb : J₁ b = J₀ b) (t : ℝ) :
     cayleyPath h₀ h₁ t b = J₀ b := by
   rw [cayleyPath_apply, hb, ← cayleyPath_apply h₀ fun b ↦ (h₀ b).tames, cayleyPath_self]
@@ -277,12 +285,13 @@ section Continuity
 
 variable {P : Type*} [TopologicalSpace P]
 
-/-- **Continuous families of Cayley paths.** For families `K₀ p` of complex structures compatible
-with `σ` and `K₁ p` of complex structures tamed by `σ`, depending continuously on a parameter `p`
-in the sense that `(p, b) ↦ K₀ p b` and `(p, b) ↦ K₁ p b` are continuous sections of the
-endomorphism bundle along the projection `P × B → B`, and a continuous time `τ p`, the Cayley
-paths `(p, b) ↦ cayleyPath (K₀ p) (K₁ p) (τ p) b` form a continuous section along the same
-projection. -/
+/-- *Continuous families of Cayley paths.* For families $`K_0 p` of complex structures compatible
+with {lean}`σ` and $`K_1 p` of complex structures tamed by {lean}`σ`, depending continuously on a
+parameter $`p` in the sense that $`(p, b) \mapsto K_0 p b` and $`(p, b) \mapsto K_1 p b` are
+continuous sections of the endomorphism bundle along the projection $`P \times B \to B`, and a
+continuous time $`\tau p`, the Cayley paths
+$`(p, b) \mapsto \operatorname{cayleyPath}(K_0 p, K_1 p, \tau p, b)` form a continuous section along
+the same projection. -/
 theorem continuous_cayleyPath_family {K₀ K₁ : P → ContinuousComplexStructure F V}
     (hc₀ : ∀ p b, (σ b).Compatible ((K₀ p).almostComplexStructureAt b))
     (hc₁ : ∀ p b, (σ b).Tames ((K₁ p).almostComplexStructureAt b))
@@ -301,9 +310,9 @@ theorem continuous_cayleyPath_family {K₀ K₁ : P → ContinuousComplexStructu
       (isUnit_one_sub_smul_cayleyFormula (hc₀ q₀.1 q₀.2) (hc₁ q₀.1 q₀.2)
         (smoothTransition.abs_le_one (τ q₀.1)))
 
-/-- **The Cayley path is jointly continuous.** `(t, b) ↦ J_t b` is a continuous section of the
-endomorphism bundle of `V` along the projection `ℝ × B → B`, so the Cayley path is a homotopy of
-continuous complex structures from `J₀` to `J₁`. -/
+/-- *The Cayley path is jointly continuous.* $`(t, b) \mapsto J_t b` is a continuous section of the
+endomorphism bundle of {lean}`V` along the projection $`\mathbb{R} \times B \to B`, so the Cayley
+path is a homotopy of continuous complex structures from {lean}`J₀` to {lean}`J₁`. -/
 theorem continuous_cayleyPath :
     Continuous fun p : ℝ × B ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun b ↦ V b →L[ℝ] V b) p.2
       (cayleyPath h₀ h₁ p.1 p.2) :=

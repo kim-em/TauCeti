@@ -8,28 +8,39 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Preadditive
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import Mathlib.Topology.LocallyConstant.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial variable-rank bundle atlases and categorical zero objects
 
-Given a locally constant rank function `r : LocallyConstant X ℕ`, `FiniteRankAtlas.trivial 𝕜 X r`
-places the constant-rank trivial core on each clopen rank stratum `{x : X // r x = n}`, with
-identity transition maps everywhere. `FiniteRankAtlas.continuous_mk_trivial_iff` characterizes
-continuity of maps into its reconstructed total space in terms of continuity of coordinate vectors
-on each clopen rank stratum, and `FiniteRankAtlas.trivialConstTotalSpaceHomeomorph` identifies the
-reconstructed total space of a constant-rank trivial atlas with `X × (Fin n → 𝕜)`.
+Given a locally constant rank function $`r : X \to \mathbb{N}` locally constant,
+{name (full := TauCeti.FiniteRankAtlas.trivial)}`FiniteRankAtlas.trivial` applied to 𝕜, $`X` and
+$`r` places the constant-rank trivial core on each clopen rank stratum $`\{x : X \mid r(x) = n\}`,
+with identity transition maps everywhere.
+{forward (full := TauCeti.FiniteRankAtlas.continuous_mk_trivial_iff)}`FiniteRankAtlas.continuous_mk_trivial_iff`
+characterizes continuity of maps into its reconstructed total space in terms of continuity of
+coordinate vectors on each clopen rank stratum, and
+{forward (full := TauCeti.FiniteRankAtlas.trivialConstTotalSpaceHomeomorph)}`FiniteRankAtlas.trivialConstTotalSpaceHomeomorph`
+identifies the reconstructed total space of a constant-rank trivial atlas with
+{forward_lean}`X × (Fin n → 𝕜)`.
 
-`FiniteRankAtlas.isZero_iff_rank_eq_zero` proves unconditionally (including when `X` is empty) that
-a variable-rank atlas `A` is a categorical zero object in `FiniteRankAtlas 𝕜 X` if and only if
-`A.rank = 0`, supplying `HasZeroObject (FiniteRankAtlas 𝕜 X)`.
+{forward (full := TauCeti.FiniteRankAtlas.isZero_iff_rank_eq_zero)}`FiniteRankAtlas.isZero_iff_rank_eq_zero`
+proves unconditionally (including when $`X` is empty) that a variable-rank atlas $`A` is a
+categorical zero object in {name (full := TauCeti.FiniteRankAtlas)}`FiniteRankAtlas` over 𝕜 and $`X`
+if and only if {name (full := TauCeti.FiniteRankAtlas.rank)}`rank` of $`A` equals $`0`, supplying
+{name (full := CategoryTheory.Limits.HasZeroObject)}`HasZeroObject` for
+{name (full := TauCeti.FiniteRankAtlas)}`FiniteRankAtlas` over 𝕜 and $`X`.
 
 Over a base with at most one point every atlas is trivial:
-`FiniteRankAtlas.isoTrivialOfSubsingleton` identifies it with the trivial atlas of its rank.
+{forward (full := TauCeti.FiniteRankAtlas.isoTrivialOfSubsingleton)}`FiniteRankAtlas.isoTrivialOfSubsingleton`
+identifies it with the trivial atlas of its rank.
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, W. A. Benjamin (1967), §1.1.
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Springer GTM 20 (1994), Chapter 3.
+* M. F. Atiyah, _K-Theory_, W. A. Benjamin (1967), §1.1.
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Springer GTM 20 (1994), Chapter 3.
 -/
 
 public section
@@ -44,8 +55,8 @@ variable {𝕜 : Type v} [NontriviallyNormedField 𝕜]
   {X : Type u} [TopologicalSpace X]
 
 variable (𝕜 X) in
-/-- The trivial variable-rank atlas of locally constant rank `r`, with identity coordinate changes
-on each clopen rank stratum. -/
+/-- The trivial variable-rank atlas of locally constant rank {lean}`r`, with identity coordinate
+changes on each clopen rank stratum. -/
 -- Expose the rank projection so `(trivial 𝕜 X r).Fiber x` reduces to `Fin (r x) → 𝕜`.
 @[expose]
 def trivial (r : LocallyConstant X ℕ) : FiniteRankAtlas 𝕜 X where
@@ -53,23 +64,24 @@ def trivial (r : LocallyConstant X ℕ) : FiniteRankAtlas 𝕜 X where
   charts n := (FiniteRankBundleCore.trivial 𝕜 {x : X // r x = n} n).core
   indexAt_eq _ _ := rfl
 
-/-- Rank function of `trivial 𝕜 X r`. -/
+/-- Rank function of {lean}`trivial 𝕜 X r`. -/
 @[simp]
 theorem rank_trivial (r : LocallyConstant X ℕ) :
     (trivial 𝕜 X r).rank = r := (rfl)
 
-/-- Rank-`n` stratum coordinate core of `trivial 𝕜 X r`. -/
+/-- Rank-{lean}`n` stratum coordinate core of {lean}`trivial 𝕜 X r`. -/
 @[simp]
 theorem charts_trivial (r : LocallyConstant X ℕ) (n : ℕ) :
     (trivial 𝕜 X r).charts n = (FiniteRankBundleCore.trivial 𝕜 {x : X // r x = n} n).core := (rfl)
 
-/-- Packaged rank-`n` `FiniteRankBundleCore` of `trivial 𝕜 X r`. -/
+/-- Packaged rank-{lean}`n` {name}`FiniteRankBundleCore` of {lean}`trivial 𝕜 X r`. -/
 @[simp]
 theorem stratumCore_trivial (r : LocallyConstant X ℕ) (n : ℕ) :
     (trivial 𝕜 X r).stratumCore n = FiniteRankBundleCore.trivial 𝕜 {x : X // r x = n} n := (rfl)
 
-/-- A map into the reconstructed total space of `trivial 𝕜 X r` over a continuous base map `b` is
-continuous if and only if its coordinate vector is continuous on every clopen rank stratum. -/
+/-- A map into the reconstructed total space of {lean}`trivial 𝕜 X r` over a continuous base map
+{lean}`b` is continuous if and only if its coordinate vector is continuous on every clopen rank
+stratum. -/
 theorem continuous_mk_trivial_iff {Y : Type*} [TopologicalSpace Y]
     {r : LocallyConstant X ℕ} {b : Y → X} (hb : Continuous b)
     (s : ∀ y, (trivial 𝕜 X r).Fiber (b y)) :
@@ -104,7 +116,7 @@ theorem continuous_mk_trivial_const_iff {Y : Type*} [TopologicalSpace Y]
       exact continuous_of_discreteTopology
 
 /-- The reconstructed total space of a constant-rank trivial atlas is homeomorphic to
-`X × (Fin n → 𝕜)`. -/
+{lean}`X × (Fin n → 𝕜)`. -/
 def trivialConstTotalSpaceHomeomorph (n : ℕ) :
     TotalSpace Unit (trivial 𝕜 X (LocallyConstant.const X n)).Fiber ≃ₜ X × (Fin n → 𝕜) where
   toFun p := (p.proj, p.snd)
@@ -119,19 +131,19 @@ def trivialConstTotalSpaceHomeomorph (n : ℕ) :
   continuous_invFun :=
     (continuous_mk_trivial_const_iff (𝕜 := 𝕜) (X := X) (n := n)).2 ⟨continuous_fst, continuous_snd⟩
 
-/-- Forward evaluation of `trivialConstTotalSpaceHomeomorph`. -/
+/-- Forward evaluation of {name}`trivialConstTotalSpaceHomeomorph`. -/
 @[simp]
 theorem trivialConstTotalSpaceHomeomorph_apply (n : ℕ)
     (p : TotalSpace Unit (trivial 𝕜 X (LocallyConstant.const X n)).Fiber) :
     trivialConstTotalSpaceHomeomorph (𝕜 := 𝕜) (X := X) n p = (p.proj, p.snd) := (rfl)
 
-/-- Inverse evaluation of `trivialConstTotalSpaceHomeomorph`. -/
+/-- Inverse evaluation of {name}`trivialConstTotalSpaceHomeomorph`. -/
 @[simp]
 theorem trivialConstTotalSpaceHomeomorph_symm_apply (n : ℕ) (p : X × (Fin n → 𝕜)) :
     (trivialConstTotalSpaceHomeomorph (𝕜 := 𝕜) (X := X) n).symm p = ⟨p.1, p.2⟩ := (rfl)
 
 /-- A variable-rank bundle atlas is a categorical zero object if and only if its locally constant
-rank vanishes identically. This holds unconditionally, including when `X` is empty. -/
+rank vanishes identically. This holds unconditionally, including when {lean}`X` is empty. -/
 theorem isZero_iff_rank_eq_zero {A : FiniteRankAtlas 𝕜 X} :
     IsZero A ↔ A.rank = 0 := by
   rw [IsZero.iff_id_eq_zero]
@@ -157,12 +169,12 @@ theorem isZero_trivial_zero : IsZero (trivial 𝕜 X 0) :=
 theorem isZero_of_isEmpty [IsEmpty X] (A : FiniteRankAtlas 𝕜 X) : IsZero A :=
   isZero_iff_rank_eq_zero.2 (LocallyConstant.ext isEmptyElim)
 
-/-- Variable-rank bundle atlases have a categorical zero object given by `trivial 𝕜 X 0`. -/
+/-- Variable-rank bundle atlases have a categorical zero object given by {lean}`trivial 𝕜 X 0`. -/
 instance : HasZeroObject (FiniteRankAtlas 𝕜 X) :=
   ⟨⟨trivial 𝕜 X 0, isZero_trivial_zero⟩⟩
 
 open ZeroObject in
-/-- The categorical zero object in `FiniteRankAtlas 𝕜 X` has rank zero. -/
+/-- The categorical zero object in {lean}`FiniteRankAtlas 𝕜 X` has rank zero. -/
 @[simp]
 theorem rank_zero : (0 : FiniteRankAtlas 𝕜 X).rank = 0 :=
   isZero_iff_rank_eq_zero.1 (isZero_zero _)
@@ -189,7 +201,7 @@ private theorem continuous_snd_charts_of_subsingleton (A : FiniteRankAtlas 𝕜 
 
 /-- Over a subsingleton base, a map into a stratum core total space is continuous exactly when its
 coordinate vector is: every point lies over the only base point, so the map factors through the
-fibre inclusion `FiberBundle.totalSpaceMk` there. -/
+fibre inclusion $`v \mapsto (b, v)` there. -/
 private theorem continuous_charts_iff_of_subsingleton (A : FiniteRankAtlas 𝕜 X) (n : ℕ)
     {Y : Type*} [TopologicalSpace Y] {f : Y → (A.charts n).TotalSpace} :
     Continuous f ↔ Continuous (fun y => ((f y).snd : Fin n → 𝕜)) := by

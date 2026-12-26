@@ -10,44 +10,47 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 import Mathlib.Topology.Compactness.LocallyCompact
 import Mathlib.Topology.UniformSpace.Compact
 import TauCeti.Topology.UniformSpace.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equicontinuous families: points, compact injections and chart pullbacks
 
-Equicontinuity at a point is insensitive to finitely many members of a family, provided each of
-them is continuous there (`equicontinuousAt_finite`). For a sequence `F : ℕ → X → α` this means
-that equicontinuity at `x₀` of a tail `n ↦ F (n + N)` and continuity at `x₀` of the first `N`
-members give equicontinuity at `x₀` of the whole sequence
-(`TauCeti.equicontinuousAt_of_equicontinuousAt_add`). Local arguments often control a sequence
-only from some index on, with the index depending on the point; this lemma assembles such local
-control into equicontinuity of the original sequence.
+Equicontinuity at a point is insensitive to finitely many members of a family, provided each of them
+is continuous there ({name}`equicontinuousAt_finite`). For a sequence
+$`F : \mathbb{N} \to X \to \alpha` this means that equicontinuity at $`x_0` of a tail
+$`n \mapsto F (n + N)` and continuity at $`x_0` of the first $`N` members give equicontinuity at
+$`x_0` of the whole sequence ({forward}`TauCeti.equicontinuousAt_of_equicontinuousAt_add`). Local
+arguments often control a sequence only from some index on, with the index depending on the point;
+this lemma assembles such local control into equicontinuity of the original sequence.
 
-Equicontinuity within a neighbourhood of `x₀` is equicontinuity at `x₀`
-(`EquicontinuousWithinAt.equicontinuousAt`), as for continuity.
+Equicontinuity within a neighbourhood of $`x_0` is equicontinuity at $`x_0`
+({forward}`EquicontinuousWithinAt.equicontinuousAt`), as for continuity.
 
-`EquicontinuousOn.of_injOn_comp` transfers equicontinuity through a continuous map injective
-on a common compact image, using that such a map is uniformly inducing on the image
-(`Continuous.isUniformInducing_of_injective`). Equicontinuity of maps read in the target
+{forward}`EquicontinuousOn.of_injOn_comp` transfers equicontinuity through a continuous map
+injective on a common compact image, using that such a map is uniformly inducing on the image
+({name}`Continuous.isUniformInducing_of_injective`). Equicontinuity of maps read in the target
 coordinates of an open partial homeomorphism pulls back to the corresponding part of its source
-(`OpenPartialHomeomorph.equicontinuousOn_source_inter_preimage`).
+({forward}`OpenPartialHomeomorph.equicontinuousOn_source_inter_preimage`).
 
 If a family is equicontinuous on a set of indices belonging to a filter and its centre values
 lie eventually in a compact set, finitely many members of an open target cover suffice on
 one compact source neighbourhood. The selected target window depends only on the centre
 value. The neighbourhood may also be taken inside each corresponding source window
-(`TauCeti.exists_finset_isCompact_mem_nhds_eventually_mapsTo_of_equicontinuousAt`).
+({forward}`TauCeti.exists_finset_isCompact_mem_nhds_eventually_mapsTo_of_equicontinuousAt`).
 
-A constant family is uniformly equicontinuous (`TauCeti.uniformEquicontinuous_const`), and
+A constant family is uniformly equicontinuous ({forward}`TauCeti.uniformEquicontinuous_const`), and
 composing every member of a uniformly equicontinuous family on the left with one uniformly
 continuous map keeps it uniformly equicontinuous
-(`UniformContinuous.comp_uniformEquicontinuous`).
+({forward}`UniformContinuous.comp_uniformEquicontinuous`).
 
-An equicontinuous family `F t` whose values `F t x` depend continuously on `t` is jointly
-continuous in `t` and `x` (`Equicontinuous.continuousOn_uncurry`).
+An equicontinuous family $`F(t)` whose values $`F(t, x)` depend continuously on $`t` is jointly
+continuous in $`t` and $`x` ({forward}`Equicontinuous.continuousOn_uncurry`).
 
-Finally, uniform equicontinuity on a totally bounded set `s` (even restricted to a filter member
-`S ∈ l`) upgrades pointwise convergence on `s` to uniform convergence on `s`
-(`TauCeti.tendstoUniformlyOn_of_uniformEquicontinuousOn`).
+Finally, uniform equicontinuity on a totally bounded set $`s` (even restricted to a filter member
+$`S \in l`) upgrades pointwise convergence on $`s` to uniform convergence on $`s`
+({forward}`TauCeti.tendstoUniformlyOn_of_uniformEquicontinuousOn`).
 -/
 
 public section
@@ -58,7 +61,8 @@ open scoped Uniformity
 
 variable {ι X α : Type*} [TopologicalSpace X] [UniformSpace α]
 
-/-- A family equicontinuous at `x₀` within a neighbourhood of `x₀` is equicontinuous at `x₀`. -/
+/-- A family equicontinuous at {lean}`x₀` within a neighbourhood of {lean}`x₀` is equicontinuous at
+{lean}`x₀`. -/
 theorem EquicontinuousWithinAt.equicontinuousAt {F : ι → X → α} {S : Set X} {x₀ : X}
     (hF : EquicontinuousWithinAt F S x₀) (hS : S ∈ 𝓝 x₀) : EquicontinuousAt F x₀ := by
   rwa [EquicontinuousWithinAt, nhdsWithin_eq_nhds.2 hS] at hF
@@ -99,9 +103,9 @@ theorem UniformContinuous.comp_uniformEquicontinuous {β γ : Type*} [UniformSpa
     (hF : UniformEquicontinuous F) : UniformEquicontinuous fun i ↦ g ∘ F i :=
   fun _ hU ↦ hF _ (hg hU)
 
-/-- **Joint continuity of an equicontinuous family.** Let `F t`, for `t ∈ S`, be an equicontinuous
-family of maps. If `F t x` is continuous in `t ∈ S` for every `x`, then `F` is jointly continuous
-on `S ×ˢ univ`. -/
+/-- *Joint continuity of an equicontinuous family.* Let $`F(t)`, for $`t \in S`, be an
+equicontinuous family of maps. If $`F(t, x)` is continuous in $`t \in S` for every {lean}`x`, then
+{lean}`F` is jointly continuous on {lean}`S ×ˢ univ`. -/
 theorem Equicontinuous.continuousOn_uncurry {T : Type*} [TopologicalSpace T] {S : Set T}
     {F : T → X → α} (hF : Equicontinuous fun t : S ↦ F t) (hc : ∀ x, ContinuousOn (F · x) S) :
     ContinuousOn (Function.uncurry F) (S ×ˢ univ) := by
@@ -121,8 +125,8 @@ theorem uniformEquicontinuous_const {β : Type*} [UniformSpace β] (c : α) :
     UniformEquicontinuous fun (_ : ι) (_ : β) ↦ c :=
   fun _ hU ↦ Filter.Eventually.of_forall fun _ _ ↦ refl_mem_uniformity hU
 
-/-- A sequence of functions is equicontinuous at `x₀` if one of its tails `n ↦ F (n + N)` is,
-and its first `N` members are continuous at `x₀`. -/
+/-- A sequence of functions is equicontinuous at {lean}`x₀` if one of its tails
+$`n \mapsto F (n + N)` is, and its first {lean}`N` members are continuous at {lean}`x₀`. -/
 theorem equicontinuousAt_of_equicontinuousAt_add {F : ℕ → X → α} {x₀ : X} (N : ℕ)
     (hF : EquicontinuousAt (fun n ↦ F (n + N)) x₀) (hc : ∀ n < N, ContinuousAt (F n) x₀) :
     EquicontinuousAt F x₀ := by
@@ -135,11 +139,11 @@ theorem equicontinuousAt_of_equicontinuousAt_add {F : ℕ → X → α} {x₀ : 
   · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
     exact htail k
 
-/-- Suppose that a family is equicontinuous at `x₀` on a set of indices belonging to a filter,
-and that its values at `x₀` eventually lie in a compact set `K`. From open target windows
-covering `K`, choose finitely many and a single compact source neighbourhood `P`. For every
-eventual index the window selected by the centre value contains the image of all of `P`.
-The neighbourhood lies in the prescribed `Q` and in every selected source window `V i`. -/
+/-- Suppose that a family is equicontinuous at {lean}`x₀` on a set of indices belonging to a filter,
+and that its values at {lean}`x₀` eventually lie in a compact set {lean}`K`. From open target
+windows covering {lean}`K`, choose finitely many and a single compact source neighbourhood $`P`. For
+every eventual index the window selected by the centre value contains the image of all of $`P`. The
+neighbourhood lies in the prescribed {lean}`Q` and in every selected source window $`V(i)`. -/
 theorem exists_finset_isCompact_mem_nhds_eventually_mapsTo_of_equicontinuousAt
     {κ : Type*} [LocallyCompactSpace X] {l : Filter κ} {F : κ → X → α} {x₀ : X}
     (hF : ∃ s ∈ l, EquicontinuousAt (fun k : s ↦ F k) x₀)
@@ -166,9 +170,10 @@ theorem exists_finset_isCompact_mem_nhds_eventually_mapsTo_of_equicontinuousAt
   · filter_upwards [hcentre, hs] with k hk hks
     exact ⟨hk, fun _ hz ↦ hselect ⟨F k x₀, hk⟩ ((hSub hz).2 ⟨k, hks⟩)⟩
 
-/-- If a family `F : ι → β → α` between uniform spaces restricts on a set `S ∈ l` to a family
-uniformly equicontinuous on a totally bounded set `s`, and converges pointwise to `f` on `s`, then
-`F` converges uniformly to `f` on `s` along `l`. -/
+/-- If a family $`F : \iota \to \beta \to \alpha` between uniform spaces restricts on a set
+$`S \in l` to a family uniformly equicontinuous on a totally bounded set {lean}`s`, and converges
+pointwise to {lean}`f` on {lean}`s`, then {lean}`F` converges uniformly to {lean}`f` on {lean}`s`
+along {lean}`l`. -/
 theorem tendstoUniformlyOn_of_uniformEquicontinuousOn {ι β α : Type*} [UniformSpace β]
     [UniformSpace α] {l : Filter ι} {F : ι → β → α} {f : β → α} {s : Set β} {S : Set ι}
     (hS : S ∈ l) (hF : UniformEquicontinuousOn (fun j : S ↦ F j.val) s) (hs : TotallyBounded s)

@@ -9,11 +9,13 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.EMetricSpace.Basic
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Uniform convergence through the supremum of the extended norm
 
-A family of maps into a seminormed group converges uniformly on `s` exactly when the supremum
-over `s` of the extended norm of the difference tends to zero. This file records the forward
+A family of maps into a seminormed group converges uniformly on $`s` exactly when the supremum
+over $`s` of the extended norm of the difference tends to zero. This file records the forward
 direction, the form in which uniform convergence enters bounds on lower Lebesgue integrals.
 -/
 
@@ -25,8 +27,8 @@ open scoped ENNReal Topology
 variable {ι α X : Type*} [SeminormedAddCommGroup X] {l : Filter ι} {f : ι → α → X} {f₀ : α → X}
   {s : Set α}
 
-/-- Uniform convergence on `s` makes the supremum over `s` of the extended norm of the difference
-tend to zero. -/
+/-- Uniform convergence on {lean}`s` makes the supremum over {lean}`s` of the extended norm of the
+difference tend to zero. -/
 theorem TendstoUniformlyOn.tendsto_iSup_enorm_sub (h : TendstoUniformlyOn f f₀ l s) :
     Tendsto (fun i => ⨆ x ∈ s, ‖f i x - f₀ x‖ₑ) l (𝓝 0) := by
   refine ENNReal.tendsto_nhds_zero.2 fun ε hε => ?_

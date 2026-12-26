@@ -9,32 +9,36 @@ public import Mathlib.Topology.VectorBundle.Basic
 
 import TauCeti.Topology.VectorBundle.Smul
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of line bundles from local frames
 
-Let `E` be a topological vector bundle over `B` with model fibre a nontrivially normed field `𝕜`,
-`E'` any topological vector bundle over `B`, and `Φ b : E b →ₗ[𝕜] E' b` a family of linear maps of
-the fibres. Continuity of `Φ` on total spaces is a local question, and since `E` is a line it is
-decided by a single local frame: if near every point `b₀` the map `Φ` carries some section `σ` of
-`E`, continuous at `b₀` and nonzero there, to a section `σ'` of `E'` continuous at `b₀`, then `Φ`
-is continuous on total spaces
-(`TauCeti.VectorBundle.continuous_totalSpaceMk_of_eventually_apply_eq`). Indeed near `b₀` every
-vector is `c • σ` with a coefficient `c` continuous on the total space, read off in a
-trivialization, and `Φ` sends it to `c • σ'`. For a family of continuous linear equivalences the
-inverse is then continuous as well (`TauCeti.continuous_bundle_symm`), so `Φ` is an isomorphism of
-line bundles.
+Let $`E` be a topological vector bundle over $`B` with model fibre a nontrivially normed field
+$`\mathbb{k}`, $`E'` any topological vector bundle over $`B`, and $`\Phi(b) : E(b) \to E'(b)`
+($`\mathbb{k}`-linear) a family of linear maps of the fibres. Continuity of $`\Phi` on total spaces
+is a local question, and since $`E` is a line it is decided by a single local frame: if near every
+point $`b_0` the map $`\Phi` carries some section $`\sigma` of $`E`, continuous at $`b_0` and
+nonzero there, to a section $`\sigma'` of $`E'` continuous at $`b_0`, then $`\Phi` is continuous on
+total spaces ({forward}`TauCeti.VectorBundle.continuous_totalSpaceMk_of_eventually_apply_eq`).
+Indeed near $`b_0` every vector is $`c \cdot \sigma` with a coefficient $`c` continuous on the total
+space, read off in a trivialization, and $`\Phi` sends it to $`c \cdot \sigma'`. For a family of
+continuous linear equivalences the inverse is then continuous as well
+({name (scope := "TauCeti.Topology.VectorBundle.Hom")}`TauCeti.continuous_bundle_symm`), so $`\Phi`
+is an isomorphism of line bundles.
 
 This is how two line bundles are identified by clutching: over each set of an open cover one
 exhibits a frame of each bundle and checks that the fibrewise map carries one to the other. It is
 used to identify a complex line carrying a section with prescribed zeros with the line bundle of the
-zero divisor (`TauCeti.Geometry.Manifold.PontryaginThom.DivisorLine`).
+zero divisor ({module -checked}`TauCeti.Geometry.Manifold.PontryaginThom.DivisorLine`).
 
 ## Main results
 
-* `TauCeti.VectorBundle.continuous_totalSpaceMk_of_eventually_apply_eq`: a family of linear maps
-  out of a line bundle carrying local frames to continuous local sections is continuous on total
-  spaces.
+* {forward}`TauCeti.VectorBundle.continuous_totalSpaceMk_of_eventually_apply_eq`: a family of linear
+  maps out of a line bundle carrying local frames to continuous local sections is continuous on
+  total spaces.
 -/
 
 public section
@@ -50,11 +54,12 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] {E' : B → 
   [∀ b, AddCommGroup (E' b)] [∀ b, Module 𝕜 (E' b)] [∀ b, TopologicalSpace (E' b)]
   [TopologicalSpace (TotalSpace F' E')] [FiberBundle F' E'] [VectorBundle 𝕜 F' E']
 
-/-- **A linear map out of a line bundle carrying a local frame to continuous sections is
-continuous.** Let `E` be a vector bundle with model fibre `𝕜`, `E'` any vector bundle, and
-`Φ b : E b →ₗ[𝕜] E' b` linear maps. Suppose that near every point `b₀` some section `σ` of `E`,
-continuous at `b₀` and nonzero there, is carried by `Φ` to a section `σ'` of `E'` continuous at
-`b₀`. Then `Φ` is continuous on total spaces. -/
+/-- *A linear map out of a line bundle carrying a local frame to continuous sections is continuous.*
+Let {lean}`E` be a vector bundle with model fibre {lean}`𝕜`, {lean}`E'` any vector bundle, and
+{lean}`(Φ : ∀ b, E b →ₗ[𝕜] E' b)` a family of linear maps. Suppose that near every point $`b_0`
+some section $`\sigma` of {lean}`E`, continuous at $`b_0` and nonzero there, is carried by
+{lean}`Φ` to a section $`\sigma'` of {lean}`E'` continuous at $`b_0`. Then {lean}`Φ` is
+continuous on total spaces. -/
 theorem continuous_totalSpaceMk_of_eventually_apply_eq (Φ : ∀ b, E b →ₗ[𝕜] E' b)
     (hΦ : ∀ b₀, ∃ σ : ∀ b, E b, ∃ σ' : ∀ b, E' b,
       ContinuousAt (fun b ↦ TotalSpace.mk' 𝕜 b (σ b)) b₀ ∧

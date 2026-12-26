@@ -7,54 +7,64 @@ module
 
 public import TauCeti.Topology.VectorBundle.Complex.Clutching
 public import TauCeti.Topology.VectorBundle.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clutching numbers of direct sums and tensor products
 
-Let `E₁` and `E₂` be complex vector bundles over a space `X`, with finite-dimensional model fibres
-`F₁` and `F₂` of dimensions `n₁` and `n₂`, and let `p : Ω^ (Fin 2) X x` be a sphere. The clutching
-number `c(E) = TauCeti.clutchingNumber F E p`, the first Chern number of `E` on `p`, satisfies the
-laws of the first Chern class under the operations on bundles:
+Let $`E_1` and $`E_2` be complex vector bundles over a space $`X`, with finite-dimensional model
+fibres $`F_1` and $`F_2` of dimensions $`n_1` and $`n_2`, and let
+$`p : \Omega^{\operatorname{Fin}(2)}(X, x)` be a sphere. The clutching number $`c(E)` =
+{forward_lean (ns := TauCeti)}`TauCeti.clutchingNumber F E p`, the first Chern number of $`E` on
+$`p`, satisfies the laws of the first Chern class under the operations on bundles:
 
-* **Whitney sum formula:** `c(E₁ ⊕ E₂) = c(E₁) + c(E₂)` (`TauCeti.clutchingNumber_prod`), for the
-  direct sum `E₁ ×ᵇ E₂`;
-* **tensor product formula:** `c(E₁ ⊗ E₂) = n₂ c(E₁) + n₁ c(E₂)`
-  (`TauCeti.clutchingNumber_tensorProduct`), for the tensor product bundle `x ↦ E₁ x ⊗ E₂ x` of
-  `TauCeti.Topology.VectorBundle.TensorProduct.Basic`. For line bundles this is
-  `c(E₁ ⊗ E₂) = c(E₁) + c(E₂)` (`TauCeti.clutchingNumber_tensorProduct_of_finrank_eq_one`).
+* *Whitney sum formula:* $`c(E_1 \oplus E_2) = c(E_1) + c(E_2)`
+  ({forward}`TauCeti.clutchingNumber_prod`), for the direct sum $`E_1 \times^{b} E_2`;
+* *tensor product formula:* $`c(E_1 \otimes E_2) = n_2 c(E_1) + n_1 c(E_2)`
+  ({forward}`TauCeti.clutchingNumber_tensorProduct`), for the tensor product bundle
+  $`x \mapsto E_1 x \otimes E_2 x` of {module}`TauCeti.Topology.VectorBundle.TensorProduct.Basic`.
+  For line bundles this is $`c(E_1 \otimes E_2) = c(E_1) + c(E_2)`
+  ({forward}`TauCeti.clutchingNumber_tensorProduct_of_finrank_eq_one`).
 
 Both are proved by computing the clutching function, the normalized determinant of the transition
-between a frame along `p` and a trivialization near `x`. Frames `φ₁` of `E₁` and `φ₂` of `E₂` along
-`p` give the frames `φ₁ × φ₂` of `E₁ ⊕ E₂` (`TauCeti.prodFrame`) and `φ₁ ⊗ φ₂` of `E₁ ⊗ E₂`
-(`TauCeti.tensorProductFrame`), continuous when `φ₁` and `φ₂` are
-(`TauCeti.continuous_prodFrame`, `TauCeti.continuous_tensorProductFrame`). Read in the product
-and tensor product trivializations, their transitions are `g₁ × g₂` and `g₁ ⊗ g₂`, where `g₁` and
-`g₂` are the transitions of the factors. Since `det (g₁ × g₂) = det g₁ det g₂` and
-`det (g₁ ⊗ g₂) = (det g₁) ^ n₂ (det g₂) ^ n₁` (`LinearMap.det_tensorProductMap`,
-`ContinuousLinearEquiv.normalizedDet_eq_pow_mul_pow_of_apply_tmul`), the clutching functions are
-`Γ₁ Γ₂` and `Γ₁ ^ n₂ Γ₂ ^ n₁` (`TauCeti.clutchingFunction_prodFrame`,
-`TauCeti.clutchingFunction_tensorProductFrame`), whose degrees around the boundary of the square
-are `deg Γ₁ + deg Γ₂` and `n₂ deg Γ₁ + n₁ deg Γ₂`.
+between a frame along $`p` and a trivialization near $`x`. Frames $`\varphi_1` of $`E_1` and
+$`\varphi_2` of $`E_2` along $`p` give the frames $`\varphi_1 \times \varphi_2` of $`E_1 \oplus E_2`
+({forward}`TauCeti.prodFrame`) and $`\varphi_1 \otimes \varphi_2` of $`E_1 \otimes E_2`
+({forward}`TauCeti.tensorProductFrame`), continuous when $`\varphi_1` and $`\varphi_2` are
+({forward}`TauCeti.continuous_prodFrame`, {forward}`TauCeti.continuous_tensorProductFrame`). Read in
+the product and tensor product trivializations, their transitions are $`g_1 \times g_2` and
+$`g_1 \otimes g_2`, where $`g_1` and $`g_2` are the transitions of the factors. Since
+$`\det (g_1 \times g_2) = \det g_1 \det g_2` and
+$`\det (g_1 \otimes g_2) = (\det g_1)^n_2 (\det g_2)^n_1` ({name}`LinearMap.det_tensorProductMap`,
+{name}`ContinuousLinearEquiv.normalizedDet_eq_pow_mul_pow_of_apply_tmul`), the clutching functions
+are $`\Gamma_1 \Gamma_2` and $`\Gamma_1^{n_2} \Gamma_2^{n_1}`
+({forward}`TauCeti.clutchingFunction_prodFrame`,
+{forward}`TauCeti.clutchingFunction_tensorProductFrame`), whose degrees around the boundary of the
+square are $`\deg \Gamma_1 + \deg \Gamma_2` and $`n_2 \deg \Gamma_1 + n_1 \deg \Gamma_2`.
 
-These are the sphere forms of the identities `c₁(E₁ ⊕ E₂) = c₁(E₁) + c₁(E₂)` and
-`c₁(L₁ ⊗ L₂) = c₁(L₁) + c₁(L₂)`, as used for instance for an embedded pseudoholomorphic sphere
-`C` in an almost complex four-manifold `X`, where `TX|_C = TC ⊕ N_C` gives
-`c₁(TX)[C] = c₁(TC)[C] + c₁(N_C)[C]`, and for the comparison of universal line bundles
-`D ≃ E ⊗ U` in Taubes's correspondence between Seiberg–Witten solutions and pseudoholomorphic
-curves.
+These are the sphere forms of the identities $`c_1(E_1 \oplus E_2) = c_1(E_1) + c_1(E_2)` and
+$`c_1(L_1 \otimes L_2) = c_1(L_1) + c_1(L_2)`, as used for instance for an embedded
+pseudoholomorphic sphere $`C` in an almost complex four-manifold $`X`, where
+$`TX|_C = TC \oplus N_C` gives $`c_1(TX)[C] = c_1(TC)[C] + c_1(N_C)[C]`, and for the comparison of
+universal line bundles $`D \simeq E \otimes U` in Taubes's correspondence between Seiberg–Witten
+solutions and pseudoholomorphic curves.
 
 ## Main results
 
-* `TauCeti.clutchingNumber_prod`, `TauCeti.clutchingNumberHom_prod`: the Whitney sum formula.
-* `TauCeti.clutchingNumber_tensorProduct`, `TauCeti.clutchingNumberHom_tensorProduct`: the tensor
-  product formula, and `TauCeti.clutchingNumber_tensorProduct_of_finrank_eq_one` for line bundles.
+* {forward}`TauCeti.clutchingNumber_prod`, {forward}`TauCeti.clutchingNumberHom_prod`: the Whitney
+  sum formula.
+* {forward}`TauCeti.clutchingNumber_tensorProduct`,
+  {forward}`TauCeti.clutchingNumberHom_tensorProduct`: the tensor product formula, and
+  {forward}`TauCeti.clutchingNumber_tensorProduct_of_finrank_eq_one` for line bundles.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, §14.
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.2 (clutching functions) and §3.1.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.2 (clutching functions) and §3.1.
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -79,7 +89,8 @@ section Prod
 
 variable {f : B → X} {φ₁ : ∀ y, F₁ ≃L[ℂ] E₁ (f y)} {φ₂ : ∀ y, F₂ ≃L[ℂ] E₂ (f y)}
 
-/-- The product frame of `E₁ ×ᵇ E₂` along `f`, made of two frames of `E₁` and `E₂`. -/
+/-- The product frame of {lean}`E₁ ×ᵇ E₂` along {lean}`f`, made of two frames of {lean}`E₁` and
+{lean}`E₂`. -/
 def prodFrame (φ₁ : ∀ y, F₁ ≃L[ℂ] E₁ (f y)) (φ₂ : ∀ y, F₂ ≃L[ℂ] E₂ (f y)) (y : B) :
     (F₁ × F₂) ≃L[ℂ] (E₁ ×ᵇ E₂) (f y) :=
   (φ₁ y).prodCongr (φ₂ y)
@@ -131,13 +142,13 @@ variable [FiniteDimensional ℂ F₁] [FiniteDimensional ℂ F₂]
   [∀ x, TopologicalSpace (E₁ x ⊗[ℂ] E₂ x)] [∀ x, IsModuleTopology ℂ (E₁ x ⊗[ℂ] E₂ x)]
   {f : B → X} {φ₁ : ∀ y, F₁ ≃L[ℂ] E₁ (f y)} {φ₂ : ∀ y, F₂ ≃L[ℂ] E₂ (f y)}
 
-/-- The finite-dimensional model fibre `F₁ ⊗ F₂` carries the module topology, so that linear
-equivalences out of it are continuous. -/
+/-- The finite-dimensional model fibre $`F_1 \otimes F_2` carries the module topology, so that
+linear equivalences out of it are continuous. -/
 private local instance : IsModuleTopology ℂ (ProjectiveTensor ℂ F₁ F₂) :=
   isModuleTopologyOfFiniteDimensional
 
-/-- The tensor product frame of `E₁ ⊗ E₂` along `f`, made of two frames of `E₁` and `E₂`: it sends
-`v ⊗ w` to `φ₁ y v ⊗ φ₂ y w`. -/
+/-- The tensor product frame of $`E_1 \otimes E_2` along {lean}`f`, made of two frames of {lean}`E₁`
+and {lean}`E₂`: it sends $`v \otimes w` to $`\varphi_1 y v \otimes \varphi_2 y w`. -/
 noncomputable def tensorProductFrame (φ₁ : ∀ y, F₁ ≃L[ℂ] E₁ (f y)) (φ₂ : ∀ y, F₂ ≃L[ℂ] E₂ (f y))
     (y : B) :
     ProjectiveTensor ℂ F₁ F₂ ≃L[ℂ] E₁ (f y) ⊗[ℂ] E₂ (f y) :=
@@ -154,7 +165,7 @@ theorem tensorProductFrame_apply_tmul (y : B) (v : F₁) (w : F₂) :
 
 variable [VectorBundle ℂ F₁ E₁] [VectorBundle ℂ F₂ E₂]
 
-/-- The tensor product of two continuous frames is a continuous frame of `E₁ ⊗ E₂`. -/
+/-- The tensor product of two continuous frames is a continuous frame of $`E_1 \otimes E_2`. -/
 theorem continuous_tensorProductFrame
     (hφ₁ : Continuous fun q : B × F₁ ↦ TotalSpace.mk' F₁ (f q.1) (φ₁ q.1 q.2))
     (hφ₂ : Continuous fun q : B × F₂ ↦ TotalSpace.mk' F₂ (f q.1) (φ₂ q.1 q.2)) :
@@ -197,8 +208,8 @@ variable (e₁ : Trivialization F₁ (π F₁ E₁)) [MemTrivializationAtlas e�
 
 omit [TopologicalSpace B] in
 /-- The clutching function of a tensor product frame in a tensor product trivialization is
-`Γ₁ ^ dim F₂ * Γ₂ ^ dim F₁`, where `Γ₁` and `Γ₂` are the clutching functions of the factors,
-wherever both trivializations are defined. -/
+$`\Gamma_1^{\dim F_2} \cdot \Gamma_2^{\dim F_1}`, where $`\Gamma_1` and $`\Gamma_2` are the
+clutching functions of the factors, wherever both trivializations are defined. -/
 theorem clutchingFunction_tensorProductFrame {y : B} (hy₁ : f y ∈ e₁.baseSet)
     (hy₂ : f y ∈ e₂.baseSet) :
     clutchingFunction f (tensorProductFrame φ₁ φ₂) (e₁.tensorProduct ℂ e₂) y =
@@ -219,7 +230,7 @@ variable [VectorBundle ℂ F₁ E₁] [∀ x, IsTopologicalAddGroup (E₁ x)] [�
   [FiniteDimensional ℂ F₁] [VectorBundle ℂ F₂ E₂] [∀ x, IsTopologicalAddGroup (E₂ x)]
   [∀ x, ContinuousSMul ℂ (E₂ x)] [FiniteDimensional ℂ F₂] {x : X}
 
-/-- **Whitney sum formula.** The clutching number of a direct sum of complex vector bundles on a
+/-- *Whitney sum formula.* The clutching number of a direct sum of complex vector bundles on a
 sphere is the sum of their clutching numbers. -/
 theorem clutchingNumber_prod (p : Ω^ (Fin 2) X x) :
     clutchingNumber (F₁ × F₂) (E₁ ×ᵇ E₂) p = clutchingNumber F₁ E₁ p + clutchingNumber F₂ E₂ p := by
@@ -242,7 +253,7 @@ theorem clutchingNumber_prod (p : Ω^ (Fin 2) X x) :
   exact clutchingFunction_prodFrame e₁ e₂ (mem_of_eq_of_mem hpy hx₁) (mem_of_eq_of_mem hpy hx₂)
 
 variable (F₁ E₁ F₂ E₂ x) in
-/-- **Whitney sum formula** for the clutching number homomorphisms `π₂(X, x) → ℤ`. -/
+/-- *Whitney sum formula* for the clutching number homomorphisms $`\pi_2(X, x) \to \mathbb{Z}`. -/
 theorem clutchingNumberHom_prod :
     clutchingNumberHom (F₁ × F₂) (E₁ ×ᵇ E₂) x =
       clutchingNumberHom F₁ E₁ x + clutchingNumberHom F₂ E₂ x := by
@@ -256,9 +267,9 @@ section TensorProduct
 
 variable [∀ x, TopologicalSpace (E₁ x ⊗[ℂ] E₂ x)] [∀ x, IsModuleTopology ℂ (E₁ x ⊗[ℂ] E₂ x)]
 
-/-- **Tensor product formula.** The clutching number of a tensor product `E₁ ⊗ E₂` of complex
-vector bundles of ranks `n₁` and `n₂` on a sphere is `n₂ c(E₁) + n₁ c(E₂)`, where `c(E₁)` and
-`c(E₂)` are the clutching numbers of the factors. -/
+/-- *Tensor product formula.* The clutching number of a tensor product $`E_1 \otimes E_2` of complex
+vector bundles of ranks $`n_1` and $`n_2` on a sphere is $`n_2 c(E_1) + n_1 c(E_2)`, where $`c(E_1)`
+and $`c(E_2)` are the clutching numbers of the factors. -/
 theorem clutchingNumber_tensorProduct (p : Ω^ (Fin 2) X x) :
     clutchingNumber (ProjectiveTensor ℂ F₁ F₂) (fun x ↦ E₁ x ⊗[ℂ] E₂ x) p =
       finrank ℂ F₂ * clutchingNumber F₁ E₁ p + finrank ℂ F₁ * clutchingNumber F₂ E₂ p := by
@@ -285,7 +296,7 @@ theorem clutchingNumber_tensorProduct (p : Ω^ (Fin 2) X x) :
   exact clutchingFunction_tensorProductFrame e₁ e₂ (mem_of_eq_of_mem hpy hx₁)
     (mem_of_eq_of_mem hpy hx₂)
 
-/-- **Tensor product formula for line bundles.** The clutching number of a tensor product of
+/-- *Tensor product formula for line bundles.* The clutching number of a tensor product of
 complex line bundles on a sphere is the sum of their clutching numbers. -/
 theorem clutchingNumber_tensorProduct_of_finrank_eq_one (h₁ : finrank ℂ F₁ = 1)
     (h₂ : finrank ℂ F₂ = 1) (p : Ω^ (Fin 2) X x) :
@@ -294,7 +305,8 @@ theorem clutchingNumber_tensorProduct_of_finrank_eq_one (h₁ : finrank ℂ F₁
   rw [clutchingNumber_tensorProduct, h₁, h₂, Nat.cast_one, one_mul, one_mul]
 
 variable (F₁ E₁ F₂ E₂ x) in
-/-- **Tensor product formula** for the clutching number homomorphisms `π₂(X, x) → ℤ`. -/
+/-- *Tensor product formula* for the clutching number homomorphisms $`\pi_2(X, x) \to \mathbb{Z}`.
+-/
 theorem clutchingNumberHom_tensorProduct :
     clutchingNumberHom (ProjectiveTensor ℂ F₁ F₂) (fun x ↦ E₁ x ⊗[ℂ] E₂ x) x =
       finrank ℂ F₂ • clutchingNumberHom F₁ E₁ x + finrank ℂ F₁ • clutchingNumberHom F₂ E₂ x := by

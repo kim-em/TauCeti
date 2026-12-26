@@ -12,40 +12,43 @@ import TauCeti.Topology.FiberBundle.Pullback
 import TauCeti.Topology.Homotopy.CylinderSubdivision
 import TauCeti.Topology.VectorBundle.Hom
 import TauCeti.Topology.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of vector bundles over paracompact bases
 
-Let `X` be a paracompact R₁ space, for instance a paracompact Hausdorff space, and let `E` be a
-vector bundle over the cylinder `X × I` whose model fibre is a Banach space over a normed field
-`𝕜` which is a normed `ℝ`-algebra, such as `ℝ` or `ℂ`.
-`TauCeti.exists_continuousLinearEquiv_cylinder` identifies `E` with the pullback of its restriction
-to `X × {0}` along `(x, t) ↦ (x, 0)`. The identification consists of continuous linear
-equivalences `E (x, 0) ≃L[𝕜] E (x, t)` which are the identity at time `0`, and it is continuous on
-total spaces together with its inverse. Consequently the pullbacks of a vector bundle along
-homotopic maps out of `X` are isomorphic
-(`ContinuousMap.Homotopic.exists_continuousLinearEquiv_pullback`), so that isomorphism classes of
-pulled-back bundles depend only on the homotopy class of the map, as homotopy invariance of
-topological K-theory requires.
+Let $`X` be a paracompact R₁ space, for instance a paracompact Hausdorff space, and let $`E` be a
+vector bundle over the cylinder $`X \times I` whose model fibre is a Banach space over a normed
+field $`\mathbb{k}` which is a normed $`\mathbb{R}`-algebra, such as $`\mathbb{R}` or $`\mathbb{C}`.
+{forward}`TauCeti.exists_continuousLinearEquiv_cylinder` identifies $`E` with the pullback of its
+restriction to $`X \times \{0\}` along $`(x, t) \mapsto (x, 0)`. The identification consists of
+continuous linear equivalences from $`E(x, 0)` to $`E(x, t)` over $`\mathbb{k}` which are the
+identity at time $`0`, and it is continuous on total spaces together with its inverse. Consequently
+the pullbacks of a vector bundle along homotopic maps out of $`X` are isomorphic
+({forward}`ContinuousMap.Homotopic.exists_continuousLinearEquiv_pullback`), so that isomorphism
+classes of pulled-back bundles depend only on the homotopy class of the map, as homotopy invariance
+of topological K-theory requires.
 
-No finite cover, bounded rank or compactness of `X` is assumed. The proof transports fibres along
+No finite cover, bounded rank or compactness of $`X` is assumed. The proof transports fibres along
 the time direction in three steps.
 
-* On `X × I × I`, a partition of unity subordinate to the chart domains of `E`, with sum one on the
-  closed diagonal `s = t`, averages the chart transports `E (x, s) → E (x, t)` into a family
-  `T (x, s, t)` which is continuous in coordinates and is the identity on the diagonal. The
+* On $`X \times I \times I`, a partition of unity subordinate to the chart domains of $`E`, with sum
+  one on the closed diagonal $`s = t`, averages the chart transports $`E (x, s) \to E (x, t)` into a
+  family $`T(x, s, t)` which is continuous in coordinates and is the identity on the diagonal. The
   average is not claimed to be invertible everywhere: invertibility is an open condition along such
   a family, so it holds on a neighbourhood of the diagonal.
-* The locally terminating subdivision `TauCeti.exists_continuous_cylinder_subdivision` of this
-  neighbourhood supplies a positive continuous step size `δ` on `X` and times
-  `τ n (x, t) = min t (n * δ x / 2)`, with consecutive times in the neighbourhood.
-* The transport from time `0` to time `t` composes the maps `T` between consecutive times. Near
+* The locally terminating subdivision {name}`TauCeti.exists_continuous_cylinder_subdivision` of this
+  neighbourhood supplies a positive continuous step size $`\delta` on $`X` and times
+  $`\tau(n, (x, t)) = \min(t, n \cdot \delta(x) / 2)`, with consecutive times in the neighbourhood.
+* The transport from time $`0` to time $`t` composes the maps $`T` between consecutive times. Near
   each base point a fixed number of steps reaches every time, after which all factors are
   identities, so locally the transport is a fixed finite composite.
 
 ## References
 
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.2, Theorem 1.6, for homotopy invariance of
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.2, Theorem 1.6, for homotopy invariance of
   pullbacks over paracompact bases, proved there by a different argument.
 -/
 
@@ -66,7 +69,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [FiberBundle F E] [VectorBundle 𝕜 F E]
 
 variable (𝕜 F E) in
-/-- The transport from time `s` to time `t` over `x` given by one trivialization of `E`. -/
+/-- The transport from time $`s` to time $`t` over $`x` given by one trivialization of {lean}`E`. -/
 private noncomputable def chartTransport (z : X × I) (p : X × I × I) :
     E (p.1, p.2.1) →L[𝕜] E (p.1, p.2.2) :=
   ((trivializationAt F E z).symmL 𝕜 (p.1, p.2.2)).comp
@@ -81,8 +84,8 @@ private theorem inCoordinates_chartTransport (z : X × I) {p : X × I × I}
   simp [inCoordinates, chartTransport, Trivialization.continuousLinearMapAt_symmL _ ha,
     Trivialization.continuousLinearMapAt_symmL _ hb]
 
-/-- In coordinates centred at `p₀`, a chart transport is continuous at every point of the region
-where its chart is defined. -/
+/-- In coordinates centred at {lean}`p₀`, a chart transport is continuous at every point of the
+region where its chart is defined. -/
 private theorem continuousAt_inCoordinates_chartTransport (z : X × I) {p₀ : X × I × I}
     (ha : (p₀.1, p₀.2.1) ∈ (trivializationAt F E z).baseSet)
     (hb : (p₀.1, p₀.2.2) ∈ (trivializationAt F E z).baseSet) :
@@ -113,9 +116,9 @@ private theorem continuousAt_inCoordinates_chartTransport (z : X × I) {p₀ : X
 
 variable [NormedAlgebra ℝ 𝕜] [R1Space X] [ParacompactSpace X]
   [∀ q, IsTopologicalAddGroup (E q)] [∀ q, ContinuousSMul 𝕜 (E q)] in
-/-- **Transport near the diagonal.** There is a continuous family of fibre maps from time `s` to
-time `t` over each point of `X`, equal to the identity whenever `s = t`. It is a partition-of-unity
-average of chart transports. -/
+/-- *Transport near the diagonal.* There is a continuous family of fibre maps from time $`s` to time
+$`t` over each point of {lean}`X`, equal to the identity whenever $`s = t`. It is a
+partition-of-unity average of chart transports. -/
 private theorem exists_diagonalTransport :
     ∃ T : ∀ p : X × I × I, E (p.1, p.2.1) →L[𝕜] E (p.1, p.2.2),
       (∀ p₀ : X × I × I, ContinuousAt (fun p : X × I × I ↦ inCoordinates F E F E
@@ -168,13 +171,13 @@ section Chain
 
 variable (T : ∀ p : X × I × I, E (p.1, p.2.1) →L[𝕜] E (p.1, p.2.2)) (τ : ℕ → C(X × I, I))
 
-/-- The composite of the transports from time `0` through the subdivision times `τ 0`, …,
-`τ n`. -/
+/-- The composite of the transports from time $`0` through the subdivision times {lean}`τ 0`, …,
+{lean}`τ n`. -/
 private noncomputable def chain : (n : ℕ) → ∀ q : X × I, E (q.1, 0) →L[𝕜] E (q.1, τ n q)
   | 0, q => T (q.1, 0, τ 0 q)
   | n + 1, q => (T (q.1, τ n q, τ (n + 1) q)).comp (chain n q)
 
-/-- The transport from time `0` to time `t` through the first `n + 1` subdivision times. -/
+/-- The transport from time $`0` to time $`t` through the first $`n + 1` subdivision times. -/
 private noncomputable def transport (n : ℕ) (q : X × I) : E (q.1, 0) →L[𝕜] E q :=
   (T (q.1, τ n q, q.2)).comp (chain T τ n q)
 
@@ -205,7 +208,7 @@ private theorem transport_eq_of_forall {q : X × I} {n m : ℕ} (hnm : n ≤ m)
     rw [comp_eq_of_eq hdiag _ ((h m hm).trans (h (m + 1) (by omega)).symm) (h (m + 1) (by omega)),
       ih]
 
-/-- Once the subdivision times have reached `t`, further steps do not change the transport. -/
+/-- Once the subdivision times have reached $`t`, further steps do not change the transport. -/
 private theorem transport_eq_transport {q : X × I} {n m : ℕ} (hn : ∀ k, n ≤ k → τ k q = q.2)
     (hm : ∀ k, m ≤ k → τ k q = q.2) :
     transport T τ n q = transport T τ m q := by
@@ -215,7 +218,7 @@ private theorem transport_eq_transport {q : X × I} {n m : ℕ} (hn : ∀ k, n �
   rw [transport_eq_of_forall hdiag (min_le_left n m) h,
     transport_eq_of_forall hdiag (min_le_right n m) h]
 
-/-- At time `0`, when all subdivision times are `0`, the transport is the identity. -/
+/-- At time $`0`, when all subdivision times are $`0`, the transport is the identity. -/
 private theorem transport_time_zero (x : X) (h : ∀ k, τ k (x, 0) = 0) (n : ℕ) :
     transport T τ n (x, 0) = ContinuousLinearMap.id 𝕜 (E (x, 0)) := by
   rw [transport_eq_of_forall hdiag (Nat.zero_le n) fun k _ ↦ h k]
@@ -265,9 +268,10 @@ end Chain
 variable [NormedAlgebra ℝ 𝕜] [R1Space X] [ParacompactSpace X]
   [∀ q, IsTopologicalAddGroup (E q)] [∀ q, ContinuousSMul 𝕜 (E q)]
 
-/-- **Cylinder transport.** There is a family of invertible fibre maps
-`E (x, 0) →L[𝕜] E (x, t)`, continuous in coordinates and equal to the identity at time `0`. It is
-the composite of transports near the diagonal along a locally terminating subdivision of `[0, t]`.
+/-- *Cylinder transport.* There is a family of invertible fibre maps
+{lean}`∀ (x : X) (t : I), E (x, 0) →L[𝕜] E (x, t)`, continuous in coordinates and equal to the
+identity at time $`0`. It is the composite of transports near the diagonal along a locally
+terminating subdivision of $`[0, t]`.
 -/
 private theorem exists_cylinderTransport [CompleteSpace F] :
     ∃ Φ : ∀ q : X × I, E (q.1, 0) →L[𝕜] E q, (∀ q, (Φ q).IsInvertible) ∧
@@ -294,11 +298,12 @@ private theorem exists_cylinderTransport [CompleteSpace F] :
   · refine transport_time_zero hTd x (fun k ↦ Subtype.ext ?_) _
     rw [hτ, Icc.coe_zero, min_eq_left (by have := (hδ x).1; positivity)]
 
-/-- **Homotopy invariance of vector bundles over a cylinder.** Let `X` be paracompact and R₁, for
-instance paracompact Hausdorff. A vector bundle `E` over `X × I` is isomorphic to the pullback of
-its restriction to `X × {0}` along `(x, t) ↦ (x, 0)`: there are fibrewise continuous linear
-equivalences `Φ (x, t) : E (x, 0) ≃L[𝕜] E (x, t)`, equal to the identity at time `0`, such that `Φ`
-and its inverse are continuous on total spaces. The model fibre `F` may be any Banach space. -/
+/-- *Homotopy invariance of vector bundles over a cylinder.* Let {lean}`X` be paracompact and R₁,
+for instance paracompact Hausdorff. A vector bundle {lean}`E` over $`X \times I` is isomorphic to
+the pullback of its restriction to $`X \times \{0\}` along $`(x, t) \mapsto (x, 0)`: there are
+fibrewise continuous linear equivalences $`\Phi(x, t)` from $`E(x, 0)` to $`E(x, t)` over
+$`\mathbb{k}`, equal to the identity at time $`0`, such that $`\Phi` and its inverse are continuous
+on total spaces. The model fibre {lean}`F` may be any Banach space. -/
 theorem exists_continuousLinearEquiv_cylinder [CompleteSpace F] :
     ∃ Φ : ∀ q : X × I, E (q.1, 0) ≃L[𝕜] E q,
       Continuous (fun v : TotalSpace F ((fun q : X × I ↦ (q.1, (0 : I))) *ᵖ E) ↦
@@ -348,9 +353,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [FiberBundle F E] [VectorBundle 𝕜 F E]
   [∀ y, IsTopologicalAddGroup (E y)] [∀ y, ContinuousSMul 𝕜 (E y)]
 
-/-- The endpoint form of the cylinder theorem: for a continuous `G : X × I → Y`, the pullbacks of
-`E` along `G (·, 0)` and `G (·, 1)` are isomorphic. The two maps are given by functions `g₀`, `g₁`
-equal to them. -/
+/-- The endpoint form of the cylinder theorem: for a continuous $`G : X \times I \to Y`, the
+pullbacks of {lean}`E` along $`G (\cdot, 0)` and $`G (\cdot, 1)` are isomorphic. The two maps are
+given by functions {lean}`g₀`, {lean}`g₁` equal to them. -/
 private theorem exists_continuousLinearEquiv_pullback_of_eq (G : C(X × I, Y)) {g₀ g₁ : X → Y}
     (h₀ : ∀ x, G (x, 0) = g₀ x) (h₁ : ∀ x, G (x, 1) = g₁ x) :
     ∃ Φ : ∀ x, E (g₀ x) ≃L[𝕜] E (g₁ x),
@@ -387,11 +392,12 @@ private theorem exists_continuousLinearEquiv_pullback_of_eq (G : C(X × I, Y)) {
     simp only [comp_def, Pullback.lift_mk] at h ⊢
     exact h
 
-/-- **Homotopy invariance of vector bundles.** Over a paracompact R₁ space `X`, for instance a
-paracompact Hausdorff space, the pullbacks of a vector bundle `E` along homotopic maps
-`f₀ f₁ : C(X, Y)` are isomorphic: there are fibrewise continuous linear equivalences
-`E (f₀ x) ≃L[𝕜] E (f₁ x)`, continuous on total spaces together with their inverses. Here `𝕜` is a
-normed `ℝ`-algebra, such as `ℝ` or `ℂ`, and the model fibre `F` may be any Banach space. -/
+/-- *Homotopy invariance of vector bundles.* Over a paracompact R₁ space {lean}`X`, for instance a
+paracompact Hausdorff space, the pullbacks of a vector bundle {lean}`E` along homotopic maps
+$`f_0 f_1 : C(X, Y)` are isomorphic: there are fibrewise continuous linear equivalences
+{lean}`∀ x, E (f₀ x) ≃L[𝕜] E (f₁ x)`, continuous on total spaces together with their inverses. Here
+{lean}`𝕜` is a normed $`\mathbb{R}`-algebra, such as $`\mathbb{R}` or $`\mathbb{C}`, and the model
+fibre {lean}`F` may be any Banach space. -/
 theorem _root_.ContinuousMap.Homotopic.exists_continuousLinearEquiv_pullback {f₀ f₁ : C(X, Y)}
     (h : f₀.Homotopic f₁) :
     ∃ Φ : ∀ x, E (f₀ x) ≃L[𝕜] E (f₁ x),

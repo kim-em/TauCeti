@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.Augmentation
 public import TauCeti.Topology.Sheaves.Cech.Hypercohomology
 
+set_option doc.verso true
+
 /-!
 # Global-section comparison for Čech hypercohomology
 
@@ -94,7 +96,7 @@ private lemma isIso_augmentation_finiteRange
   infer_instance
 
 /-- On a compact space, if every finite cover computes the cohomology of global
-sections in degree `n`, then so does the colimit over all point-neighborhood covers. -/
+sections in degree {lean}`n`, then so does the colimit over all point-neighborhood covers. -/
 theorem isIso_cechHypercohomologyAugmentation_of_finite [CompactSpace X]
     (hfinite : ∀ (ι : Type u) [Finite ι] (U : ι → Opens X), IsOpenCover U →
       IsIso (HomologicalComplex.homologyMap

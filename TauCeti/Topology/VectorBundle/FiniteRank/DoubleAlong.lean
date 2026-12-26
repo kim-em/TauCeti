@@ -7,51 +7,65 @@ module
 
 public import TauCeti.Topology.Constructions.DoubleAlong.ConjExtend
 public import TauCeti.Topology.VectorBundle.FiniteRank.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Doubling a complex bundle core along a subset
 
-Let `C` be a complex point-indexed finite-rank core over `X` and `A ⊆ X` a subset. Suppose
-that the transitions of `C` are *real at the points of `A`*: each transition at a point of `A`
-commutes with coordinatewise complex conjugation (`FiniteRankBundleCore.IsRealAlong`, characterized
-by `FiniteRankBundleCore.isRealAlong_iff_coordChange_star`). Then the real subspaces `ℝⁿ ⊆ ℂⁿ` of
-the charts at the points of `A` agree, so they form a subbundle `F` of `C` over `A`. It is a
-maximal totally real subbundle, and conversely a core real along `A` is the way such a pair
-`(C, F)` is encoded here.
+Let $`C` be a complex point-indexed finite-rank core over $`X` and $`A \subseteq X` a subset.
+Suppose that the transitions of $`C` are _real at the points of $`A`_: each transition at a point of
+$`A` commutes with coordinatewise complex conjugation
+({forward (full := TauCeti.FiniteRankBundleCore.IsRealAlong)}`FiniteRankBundleCore.IsRealAlong`,
+characterized by
+{forward (full := TauCeti.FiniteRankBundleCore.isRealAlong_iff_coordChange_star)}`FiniteRankBundleCore.isRealAlong_iff_coordChange_star`).
+Then the real subspaces $`\mathbb{R}^n \subseteq \mathbb{C}^n` of the charts at the points of $`A`
+agree, so they form a subbundle $`F` of $`C` over $`A`. It is a maximal totally real subbundle, and
+conversely a core real along $`A` is the way such a pair $`(C, F)` is encoded here.
 
-`FiniteRankBundleCore.doubleAlong` glues `C` on the first sheet of `TauCeti.DoubleAlong A` to the
-conjugate core on the second sheet. Its transition between charts at `z` and `w` is the transition
-of `C` at the folded points on the first sheet and its intrinsic conjugate on the second sheet
-(`TauCeti.DoubleAlong.conjExtend`, the extension of an operator-valued function by conjugation);
-the two agree on the common image of `A` because `C` is real there. In terms of the bundles, the
-fibre of `C` at a point of `A` is identified with the fibre of the conjugate bundle by the
-antilinear involution of `C` over `A` with fixed set `F`, which in the coordinates of the conjugate
-core is the identity.
+{forward (full := TauCeti.FiniteRankBundleCore.doubleAlong)}`FiniteRankBundleCore.doubleAlong` glues
+$`C` on the first sheet of {name}`TauCeti.DoubleAlong` $`A` to the conjugate core on the second
+sheet. Its transition between charts at $`z` and $`w` is the transition of $`C` at the folded points
+on the first sheet and its intrinsic conjugate on the second sheet
+({name}`TauCeti.DoubleAlong.conjExtend`, the extension of an operator-valued function by
+conjugation); the two agree on the common image of $`A` because $`C` is real there. In terms of the
+bundles, the fibre of $`C` at a point of $`A` is identified with the fibre of the conjugate bundle
+by the antilinear involution of $`C` over $`A` with fixed set $`F`, which in the coordinates of the
+conjugate core is the identity.
 
-The restrictions of the double to the two sheets are `C` (`doubleAlongInlIso`) and its conjugate
-(`doubleAlongInrIso`), by the identity in coordinates. Coordinatewise conjugation covering the
-sheet swap `TauCeti.DoubleAlong.swap` is a homeomorphism of the total space of the double
-(`doubleAlongSwap`). It is a conjugate-linear involution on fibres, and its fixed points are
-exactly the vectors with real coordinates over the image of `A` (`doubleAlongSwap_mk_eq_self_iff`,
-`doubleAlongSwap_mk_inl_eq_self_iff`). The trivial core is real along every subset, and its
-double is again trivial (`doubleAlongTrivialIso`); there the involution is
-`(z, v) ↦ (swap z, conj v)`.
+The restrictions of the double to the two sheets are $`C`
+({forward (full := TauCeti.FiniteRankBundleCore.doubleAlongInlIso)}`doubleAlongInlIso`) and its
+conjugate ({forward (full := TauCeti.FiniteRankBundleCore.doubleAlongInrIso)}`doubleAlongInrIso`),
+by the identity in coordinates. Coordinatewise conjugation covering the sheet swap
+{name}`TauCeti.DoubleAlong.swap` is a homeomorphism of the total space of the double
+({forward (full := TauCeti.FiniteRankBundleCore.doubleAlongSwap)}`doubleAlongSwap`). It is a
+conjugate-linear involution on fibres, and its fixed points are exactly the vectors with real
+coordinates over the image of $`A`
+({forward (full := TauCeti.FiniteRankBundleCore.doubleAlongSwap_mk_eq_self_iff)}`doubleAlongSwap_mk_eq_self_iff`,
+{forward (full := TauCeti.FiniteRankBundleCore.doubleAlongSwap_mk_inl_eq_self_iff)}`doubleAlongSwap_mk_inl_eq_self_iff`).
+The trivial core is real along every subset, and its double is again trivial
+({forward (full := TauCeti.FiniteRankBundleCore.doubleAlongTrivialIso)}`doubleAlongTrivialIso`);
+there the involution is $`(z, v) \mapsto (\operatorname{swap}(z), \operatorname{conj}(v))`.
 
-Doubling is functorial for bundle maps whose fibre maps over `A` commute with coordinatewise
+Doubling is functorial for bundle maps whose fibre maps over $`A` commute with coordinatewise
 conjugation, that is, which carry the real subbundle of the source into that of the target:
-`doubleAlongMap` is the bundle map on the first sheet and its intrinsic conjugate on the second
-sheet. It preserves identities and composites (`doubleAlongMap_id`, `doubleAlongMap_comp`),
-commutes with the lifted swaps (`doubleAlongMap_totalSpaceMap_doubleAlongSwap`), restricts to the
-given map and its conjugate on the two sheets, and doubles isomorphisms to isomorphisms
-(`doubleAlongIso`).
+{forward (full := TauCeti.FiniteRankBundleCore.doubleAlongMap)}`doubleAlongMap` is the bundle map on
+the first sheet and its intrinsic conjugate on the second sheet. It preserves identities and
+composites ({forward (full := TauCeti.FiniteRankBundleCore.doubleAlongMap_id)}`doubleAlongMap_id`,
+{forward (full := TauCeti.FiniteRankBundleCore.doubleAlongMap_comp)}`doubleAlongMap_comp`), commutes
+with the lifted swaps
+({forward (full := TauCeti.FiniteRankBundleCore.doubleAlongMap_totalSpaceMap_doubleAlongSwap)}`doubleAlongMap_totalSpaceMap_doubleAlongSwap`),
+restricts to the given map and its conjugate on the two sheets, and doubles isomorphisms to
+isomorphisms ({forward (full := TauCeti.FiniteRankBundleCore.doubleAlongIso)}`doubleAlongIso`).
 
-No closedness of `A` is needed. For the boundary of a Riemann surface with boundary this is the
+No closedness of $`A` is needed. For the boundary of a Riemann surface with boundary this is the
 topological doubled bundle over the Schottky double. Smoothness of the double via collars is not
 treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.3, the doubled bundle.
 -/
 
@@ -65,25 +79,25 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- The transitions of a complex core are *real along* `A` when every transition at a point of
-`A`, between charts containing that point, commutes with coordinatewise conjugation. The real
-coordinate subspaces of the charts over `A` then form a maximal totally real subbundle.
-The native `IsSelfAdjoint` condition uses the intrinsic star on `WithConv` operators. -/
+/-- The transitions of a complex core are _real along_ {lean}`A` when every transition at a point of
+{lean}`A`, between charts containing that point, commutes with coordinatewise conjugation. The real
+coordinate subspaces of the charts over {lean}`A` then form a maximal totally real subbundle.
+The native {name}`IsSelfAdjoint` condition uses the intrinsic star on {name}`WithConv` operators. -/
 def IsRealAlong (C : FiniteRankBundleCore ℂ X) (A : Set X) : Prop :=
   ∀ i j x, x ∈ A → x ∈ C.core.baseSet i → x ∈ C.core.baseSet j →
     IsSelfAdjoint (toConv (C.core.coordChange i j x))
 
 variable {A : Set X}
 
-/-- A complex core is real along `A` if and only if each transition at a point of `A` commutes
-with coordinatewise conjugation. -/
+/-- A complex core is real along {lean}`A` if and only if each transition at a point of {lean}`A`
+commutes with coordinatewise conjugation. -/
 theorem isRealAlong_iff_coordChange_star {C : FiniteRankBundleCore ℂ X} :
     C.IsRealAlong A ↔ ∀ i j x, x ∈ A → x ∈ C.core.baseSet i → x ∈ C.core.baseSet j →
       ∀ v, C.core.coordChange i j x (star v) = star (C.core.coordChange i j x v) := by
   simp only [IsRealAlong, ContinuousLinearMap.IntrinsicStar.isSelfAdjoint_iff_map_star]
 
-/-- A transition of a core real along `A`, at a point of `A`, commutes with coordinatewise
-conjugation. -/
+/-- A transition of a core real along {lean}`A`, at a point of {lean}`A`, commutes with
+coordinatewise conjugation. -/
 theorem IsRealAlong.coordChange_star {C : FiniteRankBundleCore ℂ X} (hC : C.IsRealAlong A)
     {i j x : X} (hx : x ∈ A) (hi : x ∈ C.core.baseSet i) (hj : x ∈ C.core.baseSet j)
     (v : Fin C.rank → ℂ) :
@@ -94,13 +108,13 @@ theorem IsRealAlong.coordChange_star {C : FiniteRankBundleCore ℂ X} (hC : C.Is
 theorem isRealAlong_trivial (n : ℕ) (A : Set X) : (trivial ℂ X n).IsRealAlong A :=
   isRealAlong_iff_coordChange_star.2 fun _ _ _ _ _ _ _ => rfl
 
-/-- The transitions of the doubled core: those of `C` at the folded points on the first sheet, and
-their intrinsic conjugates elsewhere (`DoubleAlong.conjExtend`). -/
+/-- The transitions of the doubled core: those of {lean}`C` at the folded points on the first sheet,
+and their intrinsic conjugates elsewhere ({name}`DoubleAlong.conjExtend`). -/
 noncomputable def doubleAlongCoordChange (C : FiniteRankBundleCore ℂ X) (A : Set X)
     (i j : DoubleAlong A) : DoubleAlong A → (Fin C.rank → ℂ) →L[ℂ] (Fin C.rank → ℂ) :=
   DoubleAlong.conjExtend A (C.core.coordChange (DoubleAlong.fold A i) (DoubleAlong.fold A j))
 
-/-- The doubled transition is the conjugate extension of the folded transition of `C`. -/
+/-- The doubled transition is the conjugate extension of the folded transition of {lean}`C`. -/
 theorem doubleAlongCoordChange_def (C : FiniteRankBundleCore ℂ X) (A : Set X)
     (i j : DoubleAlong A) :
     doubleAlongCoordChange C A i j =
@@ -114,7 +128,7 @@ theorem doubleAlongCoordChange_def (C : FiniteRankBundleCore ℂ X) (A : Set X)
   DoubleAlong.conjExtend_inl A _ x
 
 /-- On the second sheet, away from the glued set, the doubled transition is the conjugate
-transition of `C`; no realness of `C` is needed there. -/
+transition of {lean}`C`; no realness of {lean}`C` is needed there. -/
 theorem doubleAlongCoordChange_inr_of_notMem (C : FiniteRankBundleCore ℂ X) (i j : DoubleAlong A)
     {x : X} (hx : x ∉ A) :
     doubleAlongCoordChange C A i j (DoubleAlong.inr A x) =
@@ -122,8 +136,8 @@ theorem doubleAlongCoordChange_inr_of_notMem (C : FiniteRankBundleCore ℂ X) (i
         (C.core.coordChange (DoubleAlong.fold A i) (DoubleAlong.fold A j) x))).ofConv :=
   DoubleAlong.conjExtend_inr_of_notMem A _ hx
 
-/-- On the second sheet the doubled transition is the conjugate transition of `C`, at points of the
-two charts. -/
+/-- On the second sheet the doubled transition is the conjugate transition of {lean}`C`, at points
+of the two charts. -/
 theorem doubleAlongCoordChange_inr {C : FiniteRankBundleCore ℂ X} (hC : C.IsRealAlong A)
     {i j : DoubleAlong A} {x : X} (hi : x ∈ C.core.baseSet (DoubleAlong.fold A i))
     (hj : x ∈ C.core.baseSet (DoubleAlong.fold A j)) :
@@ -176,9 +190,9 @@ theorem continuousOn_doubleAlongCoordChange {C : FiniteRankBundleCore ℂ X}
     ((C.core.isOpen_baseSet _).inter (C.core.isOpen_baseSet _))
     (C.core.continuousOn_coordChange _ _) fun x hx => hC _ _ x hx.1 hx.2.1 hx.2.2
 
-/-- The double of a complex core along a subset `A` on which its transitions are real:
-`C` on the first sheet and its conjugate on the second sheet, glued along `A` by the identity in
-coordinates. The chart at `z` lies over the chart of `C` at the folded point. -/
+/-- The double of a complex core along a subset {lean}`A` on which its transitions are real:
+{lean}`C` on the first sheet and its conjugate on the second sheet, glued along {lean}`A` by the
+identity in coordinates. The chart at $`z` lies over the chart of {lean}`C` at the folded point. -/
 -- Expose the rank projection so the dependent fibre model reduces to `Fin C.rank → ℂ`.
 @[expose]
 noncomputable def doubleAlong (C : FiniteRankBundleCore ℂ X) (hC : C.IsRealAlong A) :
@@ -198,7 +212,7 @@ noncomputable def doubleAlong (C : FiniteRankBundleCore ℂ X) (hC : C.IsRealAlo
   indexAt_eq := fun _ => rfl
 
 /-- Any core over the double has the same restriction to the glued subset through either sheet,
-since the two sheet inclusions agree there (`DoubleAlong.inl_comp_subtypeVal`). -/
+since the two sheet inclusions agree there ({name}`DoubleAlong.inl_comp_subtypeVal`). -/
 theorem pullback_inl_subtypeVal_eq_inr {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     (D : FiniteRankBundleCore 𝕜 (DoubleAlong A)) :
     (D.pullback (DoubleAlong.inl A)).pullback (ContinuousMap.subtypeVal A) =
@@ -348,7 +362,7 @@ private theorem continuous_doubleAlongSwapFun : Continuous (doubleAlongSwapFun C
   exact (doubleAlongCoordChange_swap C hC (D.mem_baseSet_self q.proj) hq q.snd).symm
 
 /-- The lift of the sheet swap to the double: coordinatewise conjugation on fibres, covering
-`DoubleAlong.swap`. It is a homeomorphism of total spaces and an involution. -/
+{name}`DoubleAlong.swap`. It is a homeomorphism of total spaces and an involution. -/
 noncomputable def doubleAlongSwap :
     (C.doubleAlong hC).core.TotalSpace ≃ₜ (C.doubleAlong hC).core.TotalSpace where
   toFun := doubleAlongSwapFun C hC
@@ -359,7 +373,8 @@ noncomputable def doubleAlongSwap :
   continuous_invFun := continuous_doubleAlongSwapFun C hC
 
 /-- The lifted swap conjugates coordinates and swaps the sheets. Coordinatewise conjugation is the
-conjugate-linear equivalence `starL ℂ`, so the lift is conjugate-linear on fibres. -/
+conjugate-linear equivalence $`\operatorname{starL}(\mathbb{C})`, so the lift is conjugate-linear on
+fibres. -/
 @[simp] theorem doubleAlongSwap_mk (z : DoubleAlong A) (v : Fin C.rank → ℂ) :
     C.doubleAlongSwap hC ⟨z, v⟩ = ⟨DoubleAlong.swap A z, (star v : Fin C.rank → ℂ)⟩ := (rfl)
 
@@ -380,15 +395,15 @@ conjugate-linear equivalence `starL ℂ`, so the lift is conjugate-linear on fib
     (C.doubleAlongSwap hC).symm = C.doubleAlongSwap hC := (rfl)
 
 /-- A point of the double's total space is fixed by the lifted swap exactly when it lies over the
-image of `A` and its coordinates are real. -/
+image of {lean}`A` and its coordinates are real. -/
 theorem doubleAlongSwap_mk_eq_self_iff (z : DoubleAlong A) (v : Fin C.rank → ℂ) :
     C.doubleAlongSwap hC ⟨z, v⟩ = ⟨z, v⟩ ↔ DoubleAlong.fold A z ∈ A ∧ star v = v := by
   rw [doubleAlongSwap_mk]
   exact (C.doubleAlong hC).core.mk_eq_mk_iff.trans
     (and_congr (DoubleAlong.swap_eq_self_iff A z) .rfl)
 
-/-- Over a point of `A`, the fixed vectors of the lifted swap are exactly the real coordinate
-vectors: the fixed set is the totally real subbundle `ℝⁿ` encoded by `C`. -/
+/-- Over a point of {lean}`A`, the fixed vectors of the lifted swap are exactly the real coordinate
+vectors: the fixed set is the totally real subbundle $`\mathbb{R}^n` encoded by {lean}`C`. -/
 theorem doubleAlongSwap_mk_inl_eq_self_iff {a : X} (ha : a ∈ A) (v : Fin C.rank → ℂ) :
     C.doubleAlongSwap hC ⟨DoubleAlong.inl A a, v⟩ = ⟨DoubleAlong.inl A a, v⟩ ↔
       ∃ r : Fin C.rank → ℝ, v = fun k => (r k : ℂ) := by
@@ -398,8 +413,8 @@ theorem doubleAlongSwap_mk_inl_eq_self_iff {a : X} (ha : a ∈ A) (v : Fin C.ran
 
 end Double
 
-/-- The common chart domain of the doubles of two cores at `i` and `j` is the preimage under the
-fold of the common chart domain of the cores at the folded points. -/
+/-- The common chart domain of the doubles of two cores at {lean}`i` and {lean}`j` is the preimage
+under the fold of the common chart domain of the cores at the folded points. -/
 theorem baseSet_inter_baseSet_doubleAlong {C C' : FiniteRankBundleCore ℂ X}
     (hC : C.IsRealAlong A) (hC' : C'.IsRealAlong A) (i j : DoubleAlong A) :
     (C.doubleAlong hC).core.baseSet i ∩ (C'.doubleAlong hC').core.baseSet j =
@@ -410,8 +425,8 @@ theorem baseSet_inter_baseSet_doubleAlong {C C' : FiniteRankBundleCore ℂ X}
     Set.mem_inter_iff]
 
 /-- The double of a trivial core is trivial, by the identity in coordinates. Under this
-identification the lifted swap `doubleAlongSwap` is `(z, v) ↦ (swap z, conj v)`
-(`doubleAlongSwap_mk`). -/
+identification the lifted swap {name}`doubleAlongSwap` is
+$`(z, v) \mapsto (\operatorname{swap}(z), \operatorname{conj}(v))` ({name}`doubleAlongSwap_mk`). -/
 noncomputable def doubleAlongTrivialIso (n : ℕ) :
     (trivial ℂ X n).doubleAlong (isRealAlong_trivial n A) ≅ trivial ℂ (DoubleAlong A) n :=
   constIso (fun _ => Set.preimage_univ.le) (ContinuousLinearEquiv.refl ℂ (Fin n → ℂ))
@@ -456,8 +471,9 @@ theorem _root_.CategoryTheory.Iso.fiberMap_inv_star {C C' : FiniteRankBundleCore
     e.inv.fiberMap a (star v) = star (e.inv.fiberMap a v) := by
   conv_lhs => rw [← e.fiberMap_inv_hom_id_apply a v, ← he, e.fiberMap_hom_inv_id_apply]
 
-/-- For cores `C` and `C'` real along `A`, the chart expression of a bundle map `C ⟶ C'` whose fibre
-maps over `A` commute with conjugation is real at the points of `A`. -/
+/-- For cores {lean}`C` and {lean}`C'` real along {lean}`A`, the chart expression of a bundle map
+$`C \longrightarrow C'` whose fibre maps over {lean}`A` commute with conjugation is real at the
+points of {lean}`A`. -/
 theorem isSelfAdjoint_inChartCoordinates {C C' : FiniteRankBundleCore ℂ X} (hC : C.IsRealAlong A)
     (hC' : C'.IsRealAlong A) (φ : C ⟶ C')
     (hφ : ∀ a ∈ A, ∀ v, φ.fiberMap a (star v) = star (φ.fiberMap a v)) {i j a : X} (ha : a ∈ A)
@@ -490,7 +506,7 @@ theorem inChartCoordinates_doubleAlong_conjExtend (φ : C ⟶ C') (i j y : Doubl
     exact DoubleAlong.conjExtend_congr A (inChartCoordinates_core C C' _ _ _ _).symm
   exact h
 
-/-- The conjugation extension of the fibre maps of a bundle map real over `A` is a continuous
+/-- The conjugation extension of the fibre maps of a bundle map real over {lean}`A` is a continuous
 section of the Hom bundle of the doubles. -/
 private theorem continuous_conjExtend_fiberMap (φ : C ⟶ C')
     (hφ : ∀ a ∈ A, ∀ v, φ.fiberMap a (star v) = star (φ.fiberMap a v)) :
@@ -507,9 +523,9 @@ private theorem continuous_conjExtend_fiberMap (φ : C ⟶ C')
     fun a ha => isSelfAdjoint_inChartCoordinates hC hC' φ hφ ha.1 ha.2.1 ha.2.2).congr fun y _ => ?_
   exact inChartCoordinates_doubleAlong_conjExtend hC hC' φ i j y
 
-/-- The double of a bundle map `φ : C ⟶ C'` whose fibre maps over `A` commute with coordinatewise
-conjugation: `φ` on the first sheet and its intrinsic conjugate on the second sheet. These agree
-over `A`, where `φ` preserves the real subbundles. -/
+/-- The double of a bundle map $`\varphi : C \longrightarrow C'` whose fibre maps over {lean}`A`
+commute with coordinatewise conjugation: {lean}`φ` on the first sheet and its intrinsic conjugate on
+the second sheet. These agree over {lean}`A`, where {lean}`φ` preserves the real subbundles. -/
 noncomputable def doubleAlongMap (φ : C ⟶ C')
     (hφ : ∀ a ∈ A, ∀ v, φ.fiberMap a (star v) = star (φ.fiberMap a v)) :
     C.doubleAlong hC ⟶ C'.doubleAlong hC' :=
@@ -518,7 +534,7 @@ noncomputable def doubleAlongMap (φ : C ⟶ C')
 
 variable (φ : C ⟶ C') (hφ : ∀ a ∈ A, ∀ v, φ.fiberMap a (star v) = star (φ.fiberMap a v))
 
-/-- The fibre maps of the doubled bundle map are the conjugation extension of those of `φ`. -/
+/-- The fibre maps of the doubled bundle map are the conjugation extension of those of {lean}`φ`. -/
 theorem fiberMap_doubleAlongMap (y : DoubleAlong A) :
     (doubleAlongMap hC hC' φ hφ).fiberMap y = DoubleAlong.conjExtend A φ.fiberMap y := by
   rw [doubleAlongMap]
@@ -528,7 +544,7 @@ theorem fiberMap_doubleAlongMap (y : DoubleAlong A) :
     (doubleAlongMap hC hC' φ hφ).fiberMap (DoubleAlong.inl A x) = φ.fiberMap x := by
   rw [fiberMap_doubleAlongMap, DoubleAlong.conjExtend_inl]
 
-/-- On the second sheet the doubled bundle map is the intrinsic conjugate of `φ`. -/
+/-- On the second sheet the doubled bundle map is the intrinsic conjugate of {lean}`φ`. -/
 @[simp] theorem fiberMap_doubleAlongMap_inr (x : X) :
     (doubleAlongMap hC hC' φ hφ).fiberMap (DoubleAlong.inr A x) =
       (star (toConv (φ.fiberMap x))).ofConv := by
@@ -566,7 +582,7 @@ theorem doubleAlongMap_comp (ψ : C' ⟶ C'')
       exact DoubleAlong.conjExtend_congr A (fiberMap_comp φ ψ _)
     exact h
 
-/-- The doubled bundle map commutes with the lifted sheet swaps `doubleAlongSwap`. -/
+/-- The doubled bundle map commutes with the lifted sheet swaps {name}`doubleAlongSwap`. -/
 theorem doubleAlongMap_totalSpaceMap_doubleAlongSwap (p : (C.doubleAlong hC).core.TotalSpace) :
     (doubleAlongMap hC hC' φ hφ).totalSpaceMap (C.doubleAlongSwap hC p) =
       C'.doubleAlongSwap hC' ((doubleAlongMap hC hC' φ hφ).totalSpaceMap p) := by
@@ -585,8 +601,8 @@ theorem doubleAlongMap_totalSpaceMap_doubleAlongSwap (p : (C.doubleAlong hC).cor
   -- by definition (`rank_doubleAlong`), where `h` is stated.
   exact h v
 
-/-- On the first sheet the doubled bundle map is `φ`, under the identifications
-`doubleAlongInlIso`. -/
+/-- On the first sheet the doubled bundle map is {lean}`φ`, under the identifications
+{name}`doubleAlongInlIso`. -/
 @[reassoc] theorem pullbackMap_doubleAlongMap_inl_comp_doubleAlongInlIso_hom :
     pullbackMap (doubleAlongMap hC hC' φ hφ) (DoubleAlong.inl A) ≫ (C'.doubleAlongInlIso hC').hom =
       (C.doubleAlongInlIso hC).hom ≫ φ :=
@@ -601,8 +617,8 @@ theorem doubleAlongMap_totalSpaceMap_doubleAlongSwap (p : (C.doubleAlong hC).cor
       rw [ContinuousLinearMap.id_comp, ContinuousLinearMap.comp_id]
     exact h
 
-/-- On the second sheet the doubled bundle map is the conjugate of `φ`, under the identifications
-`doubleAlongInrIso`. -/
+/-- On the second sheet the doubled bundle map is the conjugate of {lean}`φ`, under the
+identifications {name}`doubleAlongInrIso`. -/
 @[reassoc] theorem pullbackMap_doubleAlongMap_inr_comp_doubleAlongInrIso_hom :
     pullbackMap (doubleAlongMap hC hC' φ hφ) (DoubleAlong.inr A) ≫ (C'.doubleAlongInrIso hC').hom =
       (C.doubleAlongInrIso hC).hom ≫ (conjugate X).map φ :=
@@ -619,9 +635,9 @@ theorem doubleAlongMap_totalSpaceMap_doubleAlongSwap (p : (C.doubleAlong hC).cor
       rw [ContinuousLinearMap.id_comp, ContinuousLinearMap.comp_id]
     exact h
 
-/-- The double of an isomorphism `e : C ≅ C'` whose fibre maps over `A` commute with
-coordinatewise conjugation: an isomorphism of the doubles, `e` on the first sheet and its conjugate
-on the second sheet. -/
+/-- The double of an isomorphism $`e : C \cong C'` whose fibre maps over {lean}`A` commute with
+coordinatewise conjugation: an isomorphism of the doubles, {lean}`e` on the first sheet and its
+conjugate on the second sheet. -/
 noncomputable def doubleAlongIso (e : C ≅ C')
     (he : ∀ a ∈ A, ∀ v, e.hom.fiberMap a (star v) = star (e.hom.fiberMap a v)) :
     C.doubleAlong hC ≅ C'.doubleAlong hC' where

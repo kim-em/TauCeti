@@ -7,40 +7,48 @@ module
 
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.Topology.Sym.Incidence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered configurations as a principal covering of unordered ones
 
-For a Hausdorff space `α`, the tuples `(z₁, …, zₙ)` of pairwise distinct points of `α` form the
-*ordered configuration space* `PConf_n(α)`, the open subset `TauCeti.injectiveTupleOpens α n` of
-`αⁿ`. The unordered tuples without repeated points form the *unordered configuration space*
-`Conf_n(α)`, the open subset `TauCeti.nodupSymOpens α n` of the symmetric power `Sym α n`.
+For a Hausdorff space $`\alpha`, the tuples $`(z_1, \ldots, z_n)` of pairwise distinct points of
+$`\alpha` form the _ordered configuration space_ $`\operatorname{PConf}_n(\alpha)`, the open subset
+{name}`TauCeti.injectiveTupleOpens` of $`\alpha^n`. The unordered tuples without repeated points
+form the _unordered configuration space_ $`\operatorname{Conf}_n(\alpha)`, the open subset
+{name}`TauCeti.nodupSymOpens` of the symmetric power $`\operatorname{Sym} \alpha n`.
 
-The symmetric group acts on `PConf_n(α)` on the left by relabelling the points,
-`(σ • z) i = z (σ⁻¹ i)`, so that `σ • (τ • z) = (σ * τ) • z`; each permutation acts by a
-homeomorphism (`Homeomorph.smul`). Forgetting the order of the points,
-`TauCeti.ofFnNodup : PConf_n(α) → Conf_n(α)`, is the quotient map of this action, and it is a
-covering map. The points of a configuration `z` have pairwise disjoint open neighbourhoods `Vᵢ`,
-and a nontrivial permutation moves every configuration with its `i`-th point in `Vᵢ` for all `i`
-out of that set of configurations. In particular `Conf_n(α)` carries the quotient topology of
-`PConf_n(α)` by the symmetric group, and the action is free and simply transitive on each fibre
-(`IsQuotientCoveringMap.isCancelSMul`, `IsQuotientCoveringMap.fiberEquivGroup`).
+The symmetric group acts on $`\operatorname{PConf}_n(\alpha)` on the left by relabelling the points,
+$`(\sigma \cdot z)(i) = z(\sigma^{-1}(i))`, so that
+$`\sigma \cdot (\tau \cdot z) = (\sigma \cdot \tau) \cdot z`; each permutation acts by a
+homeomorphism ({name}`Homeomorph.smul`). Forgetting the order of the points,
+{name}`TauCeti.ofFnNodup` from $`\operatorname{PConf}_n(\alpha)` to
+$`\operatorname{Conf}_n(\alpha)`, is the quotient map of this action, and it is a covering map. The
+points of a configuration $`z` have pairwise disjoint open neighbourhoods $`V_i`, and a nontrivial
+permutation moves every configuration with its $`i`-th point in $`V_i` for all $`i` out of that set
+of configurations. In particular $`\operatorname{Conf}_n(\alpha)` carries the quotient topology of
+$`\operatorname{PConf}_n(\alpha)` by the symmetric group, and the action is free and simply
+transitive on each fibre ({name}`IsQuotientCoveringMap.isCancelSMul`,
+{name}`IsQuotientCoveringMap.fiberEquivGroup`).
 
 ## Main declarations
 
-* `TauCeti.instMulActionPermInjectiveTupleOpens`: the left action of the symmetric group on the
-  tuples of distinct points, with `TauCeti.coe_smul_injectiveTupleOpens` computing it.
-* `TauCeti.instContinuousConstSMulPermInjectiveTupleOpens`: each permutation acts continuously.
-* `TauCeti.ofFnNodup_smul`: forgetting the order is invariant under the action.
-* `TauCeti.ofFnNodup_eq_ofFnNodup_iff_mem_orbit`: its fibres are exactly the orbits.
-* `TauCeti.isQuotientCoveringMap_ofFnNodup`: it is the quotient covering map of the action.
-* `TauCeti.isCoveringMap_ofFnNodup`: it is a covering map.
+* {forward}`TauCeti.instMulActionPermInjectiveTupleOpens`: the left action of the symmetric group on
+  the tuples of distinct points, with {forward}`TauCeti.coe_smul_injectiveTupleOpens` computing it.
+* {forward}`TauCeti.instContinuousConstSMulPermInjectiveTupleOpens`: each permutation acts
+  continuously.
+* {forward}`TauCeti.ofFnNodup_smul`: forgetting the order is invariant under the action.
+* {forward}`TauCeti.ofFnNodup_eq_ofFnNodup_iff_mem_orbit`: its fibres are exactly the orbits.
+* {forward}`TauCeti.isQuotientCoveringMap_ofFnNodup`: it is the quotient covering map of the action.
+* {forward}`TauCeti.isCoveringMap_ofFnNodup`: it is a covering map.
 
 ## References
 
-* E. Fadell, L. Neuwirth, *Configuration spaces*, Math. Scand. **10** (1962), 111–118.
+* E. Fadell, L. Neuwirth, _Configuration spaces_, Math. Scand. *10* (1962), 111–118.
 * J. S. Ellenberg, A. Venkatesh, C. Westerland, *Homological stability for Hurwitz spaces and the
-  Cohen–Lenstra conjecture over function fields*, Ann. of Math. **183** (2016), 729–786, §2.1.
+  Cohen–Lenstra conjecture over function fields*, Ann. of Math. *183* (2016), 729–786, §2.1.
 -/
 
 public section
@@ -52,7 +60,7 @@ namespace TauCeti
 variable {α : Type*} [TopologicalSpace α] [T2Space α] {n : ℕ}
 
 /-- The symmetric group acts on the left on tuples of distinct points by relabelling them:
-point `i` of `σ • z` is point `σ⁻¹ i` of `z`. -/
+point $`i` of $`\sigma \cdot z` is point $`\sigma^{-1} i` of $`z`. -/
 instance instMulActionPermInjectiveTupleOpens :
     MulAction (Equiv.Perm (Fin n)) (injectiveTupleOpens α n) where
   smul σ z := ⟨(z : Fin n → α) ∘ ⇑σ⁻¹,
@@ -60,7 +68,7 @@ instance instMulActionPermInjectiveTupleOpens :
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-/-- Relabelling a tuple of distinct points by `σ` precomposes it with `σ⁻¹`. -/
+/-- Relabelling a tuple of distinct points by {lean}`σ` precomposes it with $`\sigma^{-1}`. -/
 @[simp]
 theorem coe_smul_injectiveTupleOpens (σ : Equiv.Perm (Fin n)) (z : injectiveTupleOpens α n) :
     ((σ • z : injectiveTupleOpens α n) : Fin n → α) = (z : Fin n → α) ∘ ⇑σ⁻¹ :=
@@ -89,8 +97,8 @@ theorem ofFnNodup_eq_ofFnNodup_iff_mem_orbit {z w : injectiveTupleOpens α n} :
   exact ⟨σ, Subtype.ext <| funext fun i => by simp [← hσ]⟩
 
 /-- Every tuple of distinct points has a neighbourhood which each nontrivial relabelling moves off
-itself: the tuples whose `i`-th point lies in `V (z i)`, for pairwise disjoint neighbourhoods
-`V (z i)` of the points of `z`. -/
+itself: the tuples whose $`i`-th point lies in $`V(z(i))`, for pairwise disjoint neighbourhoods
+$`V(z(i))` of the points of {lean}`z`. -/
 private theorem exists_mem_nhds_smul_inter_nonempty_eq_one (z : injectiveTupleOpens α n) :
     ∃ U ∈ 𝓝 z, ∀ σ : Equiv.Perm (Fin n), ((σ • ·) '' U ∩ U).Nonempty → σ = 1 := by
   have hz : Injective (z : Fin n → α) := mem_injectiveTupleOpens.1 z.property
@@ -106,9 +114,9 @@ private theorem exists_mem_nhds_smul_inter_nonempty_eq_one (z : injectiveTupleOp
   exact disjoint_left.1 (hdisj (mem_range_self _) (mem_range_self _) (hz.ne h)) h₁
     (hw i (mem_univ _))
 
-/-- **Ordered configurations are a principal covering of unordered ones.** In a Hausdorff space,
-forgetting the order of `n` distinct points is the quotient map of the relabelling action of the
-symmetric group, whose fibres are the orbits, and every tuple has a neighbourhood which each
+/-- *Ordered configurations are a principal covering of unordered ones.* In a Hausdorff space,
+forgetting the order of {lean}`n` distinct points is the quotient map of the relabelling action of
+the symmetric group, whose fibres are the orbits, and every tuple has a neighbourhood which each
 nontrivial relabelling moves off itself. -/
 theorem isQuotientCoveringMap_ofFnNodup :
     IsQuotientCoveringMap (ofFnNodup : injectiveTupleOpens α n → nodupSymOpens α n)
@@ -125,9 +133,9 @@ theorem isQuotientCoveringMap_ofFnNodup :
   apply_eq_iff_mem_orbit := ofFnNodup_eq_ofFnNodup_iff_mem_orbit
   disjoint := exists_mem_nhds_smul_inter_nonempty_eq_one
 
-/-- **Ordered configurations cover unordered ones.** In a Hausdorff space, forgetting the order of
-`n` distinct points is a covering map from the tuples of distinct points to the unordered tuples
-without repeated points. -/
+/-- *Ordered configurations cover unordered ones.* In a Hausdorff space, forgetting the order of
+{lean}`n` distinct points is a covering map from the tuples of distinct points to the unordered
+tuples without repeated points. -/
 theorem isCoveringMap_ofFnNodup :
     IsCoveringMap (ofFnNodup : injectiveTupleOpens α n → nodupSymOpens α n) :=
   isQuotientCoveringMap_ofFnNodup.isCoveringMap

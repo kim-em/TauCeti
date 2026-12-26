@@ -11,10 +11,12 @@ public import TauCeti.Topology.PiCurry
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Linear
 
+set_option doc.verso true
+
 /-!
 # Analytic regrouping of finite families
 
-The regrouping homeomorphisms from `TauCeti.Topology.PiCurry` are coordinate projections and
+The regrouping homeomorphisms from {module}`TauCeti.Topology.PiCurry` are coordinate projections and
 finite products, so they and their inverses are analytic. These facts are kept here, beside the
 homeomorphisms, so applications can reuse them without importing a root or polynomial development.
 -/

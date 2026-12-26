@@ -8,41 +8,47 @@ module
 public import TauCeti.Topology.FiberBundle.Associated.Map
 public import TauCeti.Topology.VectorBundle.Associated.Basic
 public import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps of associated bundles
 
-An equivariant continuous linear map `L : F₁ →L[𝕜] F₂` between two representations of `G`
-induces a continuous linear map on the fibres of the associated bundles,
-`[p, v] ↦ [p, L v]` (`TauCeti.AssociatedBundle.continuousLinearMap`), whatever principal frame `p`
-is used (`TauCeti.AssociatedBundle.continuousLinearMap_mk`). Its underlying function is the
-equivariant fibre map `TauCeti.AssociatedBundle.map` of `L`
-(`TauCeti.AssociatedBundle.coe_continuousLinearMap`), from which it inherits its frame formula,
-functoriality (`TauCeti.AssociatedBundle.continuousLinearMap_id`,
-`TauCeti.AssociatedBundle.continuousLinearMap_comp`) and chart formula. In the preferred charts of
-the associated bundles it is the model map `L` itself
-(`TauCeti.AssociatedBundle.trivializationAt_continuousLinearMap_snd`,
-`TauCeti.AssociatedBundle.continuousLinearMap_symmL`,
-`TauCeti.AssociatedBundle.inCoordinates_continuousLinearMap`), so it preserves continuous families
-(`Continuous.associatedBundleContinuousLinearMap`) and is a continuous section of the Hom bundle
-(`TauCeti.AssociatedBundle.continuous_continuousLinearMap`). By functoriality, an equivariant
-continuous linear equivalence descends to a continuous linear equivalence of the fibres
-(`TauCeti.AssociatedBundle.continuousLinearEquiv`), given with its inverse in a frame by
-`TauCeti.AssociatedBundle.continuousLinearEquiv_symm_mk`.
+An equivariant continuous linear map $`L : F_1 \to F_2` (a {name}`ContinuousLinearMap` over $`𝕜`)
+between two representations of $`G` induces a continuous linear map on the fibres of the associated
+bundles, $`[p, v] \mapsto [p, L v]`
+({forward}`TauCeti.AssociatedBundle.continuousLinearMap`), whatever principal frame $`p` is used
+({forward}`TauCeti.AssociatedBundle.continuousLinearMap_mk`). Its underlying function is the
+equivariant fibre map {name}`TauCeti.AssociatedBundle.map` of $`L`
+({forward}`TauCeti.AssociatedBundle.coe_continuousLinearMap`), from which it inherits its frame
+formula, functoriality ({forward}`TauCeti.AssociatedBundle.continuousLinearMap_id`,
+{forward}`TauCeti.AssociatedBundle.continuousLinearMap_comp`) and chart formula. In the preferred
+charts of the associated bundles it is the model map $`L` itself
+({forward}`TauCeti.AssociatedBundle.trivializationAt_continuousLinearMap_snd`,
+{forward}`TauCeti.AssociatedBundle.continuousLinearMap_symmL`,
+{forward}`TauCeti.AssociatedBundle.inCoordinates_continuousLinearMap`), so it preserves continuous
+families ({forward}`Continuous.associatedBundleContinuousLinearMap`) and is a continuous section of
+the Hom bundle ({forward}`TauCeti.AssociatedBundle.continuous_continuousLinearMap`). By
+functoriality, an equivariant continuous linear equivalence descends to a continuous linear
+equivalence of the fibres ({forward}`TauCeti.AssociatedBundle.continuousLinearEquiv`), given with
+its inverse in a frame by {forward}`TauCeti.AssociatedBundle.continuousLinearEquiv_symm_mk`.
 
-This is the one-variable counterpart of `TauCeti.AssociatedBundle.bilinearMap`. It descends
-fibrewise operators built from the frames of a principal bundle, such as the Hodge star of the
-bundle of two-vectors of a `Spinᶜ` structure.
+It descends fibrewise operators built from the frames of a principal bundle, such as the Hodge star
+of the bundle of two-vectors of a $`\operatorname{Spin}^c` structure, and is the one-variable
+counterpart of
+{name (scope := "TauCeti.Topology.VectorBundle.Associated.Bilinear")}`TauCeti.AssociatedBundle.bilinearMap`
 
-More generally, any continuous linear map `φ` of associated fibres over a point of the base set of
-a preferred chart is expressed in the preferred charts as `v ↦ [p, -]⁻¹ (φ [p, v])`, for the point
-`p` of the principal fibre with coordinate `1` in that chart
-(`TauCeti.AssociatedBundle.inCoordinates_apply_eq`). This reads the smoothness of a section of
-the Hom bundle as the smoothness of its expression in the moving frame `p`.
+More generally, any continuous linear map $`\varphi` of associated fibres over a point of the base
+set of a preferred chart is expressed in the preferred charts as
+$`v \mapsto [p, -]^{-1} (\varphi [p, v])`, for the point $`p` of the principal fibre with coordinate
+$`1` in that chart ({forward}`TauCeti.AssociatedBundle.inCoordinates_apply_eq`). This reads the
+smoothness of a section of the Hom bundle as the smoothness of its expression in the moving frame
+$`p`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §10.7.
 -/
 
@@ -67,9 +73,10 @@ variable {𝕜 B G F₁ F₂ F₃ : Type*} [NontriviallyNormedField 𝕜]
   (L : F₁ →L[𝕜] F₂) (hL : ∀ (g : G) v, L (g • v) = g • L v)
 
 /-- The continuous linear map on associated fibres induced by an equivariant continuous linear map
-of the models. Its underlying function is the equivariant fibre map `TauCeti.AssociatedBundle.map`
-of `L` (`TauCeti.AssociatedBundle.coe_continuousLinearMap`), so it is characterized in every
-principal frame by `TauCeti.AssociatedBundle.continuousLinearMap_mk`. -/
+of the models. Its underlying function is the equivariant fibre map
+{name}`TauCeti.AssociatedBundle.map` of {lean}`L`
+({forward}`TauCeti.AssociatedBundle.coe_continuousLinearMap`), so it is characterized in every
+principal frame by {forward}`TauCeti.AssociatedBundle.continuousLinearMap_mk`. -/
 def continuousLinearMap (hL : ∀ (g : G) v, L (g • v) = g • L v) (b : B) :
     AssociatedBundle G P F₁ b →L[𝕜] AssociatedBundle G P F₂ b :=
   -- Linearity and continuity are read in one frame, where the map is `L` itself.
@@ -82,13 +89,13 @@ def continuousLinearMap (hL : ∀ (g : G) v, L (g • v) = g • L v) (b : B) :
         mkContinuousLinearEquiv_apply, mkContinuousLinearEquiv_apply]
       exact map_mk _ p u
 
-/-- The descended linear map is the equivariant fibre map of `L`. -/
+/-- The descended linear map is the equivariant fibre map of {lean}`L`. -/
 theorem coe_continuousLinearMap (b : B) :
     ⇑(continuousLinearMap (P := P) L hL b) = map (⟨L, hL⟩ : F₁ →[G] F₂) :=
   (rfl)
 
-/-- **The descended map in a frame**: `[p, v] ↦ [p, L v]` for every point `p` of the principal
-fibre. -/
+/-- *The descended map in a frame*: $`[p, v] \mapsto [p, L v]` for every point {lean}`p` of the
+principal fibre. -/
 @[simp]
 theorem continuousLinearMap_mk {b : B} (p : P b) (v : F₁) :
     continuousLinearMap L hL b (mk G p v) = mk G p (L v) := by
@@ -111,8 +118,8 @@ theorem continuousLinearMap_comp (L' : F₂ →L[𝕜] F₃) (hL' : ∀ (g : G) 
   ext v
   exact map_comp (⟨L, hL⟩ : F₁ →[G] F₂) ⟨L', hL'⟩ v
 
-/-- On total spaces, the descended map is the map `TauCeti.AssociatedBundle.totalSpaceMap`
-induced by `L`. -/
+/-- On total spaces, the descended map is the map {name}`TauCeti.AssociatedBundle.totalSpaceMap`
+induced by {lean}`L`. -/
 theorem totalSpaceMap_eq_continuousLinearMap {b : B} (v : AssociatedBundle G P F₁ b) :
     totalSpaceMap (⟨L, hL⟩ : F₁ →[G] F₂) ⟨b, v⟩ = ⟨b, continuousLinearMap L hL b v⟩ := by
   obtain ⟨p, w, rfl⟩ := exists_mk v
@@ -146,8 +153,8 @@ theorem continuousLinearMap_symmL [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F
     trivializationAt_continuousLinearMap_snd L hL hb, Trivialization.apply_mk_symm _ hb₁]
 
 /-- The continuous linear equivalence on associated fibres induced by an equivariant continuous
-linear equivalence `e` of the models, `[p, v] ↦ [p, e v]`: the descended maps of `e` and `e⁻¹` are
-mutually inverse by functoriality of descent. -/
+linear equivalence {lean}`e` of the models, $`[p, v] \mapsto [p, e v]`: the descended maps of
+{lean}`e` and $`e^{-1}` are mutually inverse by functoriality of descent. -/
 def continuousLinearEquiv (e : F₁ ≃L[𝕜] F₂) (he : ∀ (g : G) v, e (g • v) = g • e v) (b : B) :
     AssociatedBundle G P F₁ b ≃L[𝕜] AssociatedBundle G P F₂ b :=
   have he' : ∀ (g : G) v, (e : F₁ →L[𝕜] F₂) (g • v) = g • (e : F₁ →L[𝕜] F₂) v := he
@@ -169,16 +176,16 @@ theorem coe_continuousLinearEquiv (e : F₁ ≃L[𝕜] F₂) (he : ∀ (g : G) v
       continuousLinearMap (e : F₁ →L[𝕜] F₂) he b :=
   (rfl)
 
-/-- **The descended equivalence in a frame**: `[p, v] ↦ [p, e v]` for every point `p` of the
-principal fibre. -/
+/-- *The descended equivalence in a frame*: $`[p, v] \mapsto [p, e v]` for every point {lean}`p` of
+the principal fibre. -/
 @[simp]
 theorem continuousLinearEquiv_mk (e : F₁ ≃L[𝕜] F₂) (he : ∀ (g : G) v, e (g • v) = g • e v)
     {b : B} (p : P b) (v : F₁) :
     continuousLinearEquiv e he b (mk G p v) = mk G p (e v) :=
   continuousLinearMap_mk (e : F₁ →L[𝕜] F₂) he p v
 
-/-- **The inverse of the descended equivalence in a frame**: `[p, w] ↦ [p, e⁻¹ w]` for every
-point `p` of the principal fibre. -/
+/-- *The inverse of the descended equivalence in a frame*: $`[p, w] \mapsto [p, e^{-1} w]` for every
+point {lean}`p` of the principal fibre. -/
 @[simp]
 theorem continuousLinearEquiv_symm_mk (e : F₁ ≃L[𝕜] F₂) (he : ∀ (g : G) v, e (g • v) = g • e v)
     {b : B} (p : P b) (w : F₂) :
@@ -203,9 +210,10 @@ theorem inCoordinates_continuousLinearMap {b b' : B}
   simp [Trivialization.apply_mk_symm, hb, baseSet_trivializationAt]
 
 omit [SMulCommClass G 𝕜 F₁] in
-/-- **Hom-bundle coordinates in a principal frame.** Over a point `b` of the base set of the
-preferred chart at `b'`, the expression of a fibre map `φ` in the preferred charts at `b'` is `φ`
-read in the point `p` of `P` with coordinate `1` in that chart: `v ↦ [p, -]⁻¹ (φ [p, v])`. -/
+/-- *Hom-bundle coordinates in a principal frame.* Over a point {lean}`b` of the base set of the
+preferred chart at {lean}`b'`, the expression of a fibre map {lean}`φ` in the preferred charts at
+{lean}`b'` is {lean}`φ` read in the point $`p` of {lean}`P` with coordinate $`1` in that chart:
+$`v \mapsto [p, -]^{-1} (\varphi [p, v])`. -/
 theorem inCoordinates_apply_eq [∀ b, Nonempty (P b)] {b' b : B}
     (hb : b ∈ (trivializationAt G P b').baseSet)
     (φ : AssociatedBundle G P F₁ b →L[𝕜] AssociatedBundle G P F₂ b) (v : F₁) :

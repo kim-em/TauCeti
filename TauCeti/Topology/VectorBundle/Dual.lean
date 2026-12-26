@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import Mathlib.Topology.VectorBundle.Hom
 public import Mathlib.Topology.VectorBundle.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual vector-bundle charts
@@ -17,9 +20,9 @@ original bundle chart, and pairs with the original bundle chart by evaluation. T
 Mathlib's hom-bundle chart formula and its inverse law.
 
 Continuous linear functionals separate the points of every fibre of a vector bundle whose model
-fibre has this property (`TauCeti.separatingDual_fiber`), since a trivialization identifies each
-fibre over its base set with the model fibre by a continuous linear equivalence. So a vector in a
-fibre is determined by its values under all continuous linear functionals, the way in which an
+fibre has this property ({forward}`TauCeti.separatingDual_fiber`), since a trivialization identifies
+each fibre over its base set with the model fibre by a continuous linear equivalence. So a vector in
+a fibre is determined by its values under all continuous linear functionals, the way in which an
 integral with values in a fibre, which carries no norm, is read weakly.
 -/
 
@@ -35,15 +38,16 @@ variable {𝕜 M F : Type*} [NontriviallyNormedField 𝕜]
   [∀ x, TopologicalSpace (V x)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle 𝕜 F V]
 
-/-- The preferred dual-bundle chart at `a` has the same base set as the preferred chart of `V`
-at `a`. -/
+/-- The preferred dual-bundle chart at {lean}`a` has the same base set as the preferred chart of
+{lean}`V` at {lean}`a`. -/
 theorem mem_dual_trivializationAt_baseSet (a : M) {x : M} :
     x ∈ (trivializationAt (StrongDual 𝕜 F) (fun y ↦ StrongDual 𝕜 (V y)) a).baseSet ↔
       x ∈ (trivializationAt F V a).baseSet := by
   simp [hom_trivializationAt_baseSet, Trivial.eq_trivialization]
 
-/-- The preferred dual-bundle chart at `a` reads a functional `ψ` on `V x` as `ψ` precomposed with
-the inverse, at `x`, of the preferred chart of `V` at `a`. -/
+/-- The preferred dual-bundle chart at {lean}`a` reads a functional {lean}`ψ` on {lean}`V x` as
+{lean}`ψ` precomposed with the inverse, at {lean}`x`, of the preferred chart of {lean}`V` at
+{lean}`a`. -/
 @[simp]
 theorem dual_trivializationAt_apply_snd (a : M) {x : M} (ψ : StrongDual 𝕜 (V x)) :
     (trivializationAt (StrongDual 𝕜 F) (fun y ↦ StrongDual 𝕜 (V y)) a ⟨x, ψ⟩).2 =
@@ -69,10 +73,10 @@ theorem dual_trivializationAt_symm_apply (a : M) {x : M}
   -- The scalar target chart is the identity, so evaluating this equality at v gives the claim.
   simpa [Trivial.eq_trivialization, hx] using congrArg (fun f : StrongDual 𝕜 F ↦ f v) hφ
 
-/-- **Continuous linear functionals separate the points of a fibre.** If the continuous linear
-functionals on the model fibre `F` separate its points, then those on each fibre `V x` separate
-its points: the preferred trivialization at `x` is a continuous linear equivalence from `V x` onto
-`F`. -/
+/-- *Continuous linear functionals separate the points of a fibre.* If the continuous linear
+functionals on the model fibre {lean}`F` separate its points, then those on each fibre {lean}`V x`
+separate its points: the preferred trivialization at {lean}`x` is a continuous linear equivalence
+from {lean}`V x` onto {lean}`F`. -/
 theorem separatingDual_fiber [SeparatingDual 𝕜 F] (x : M) : SeparatingDual 𝕜 (V x) := by
   have hx : x ∈ (trivializationAt F V x).baseSet := FiberBundle.mem_baseSet_trivializationAt' x
   refine ⟨fun v hv ↦ ?_⟩

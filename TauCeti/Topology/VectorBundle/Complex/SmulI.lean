@@ -10,16 +10,21 @@ public import TauCeti.Topology.Algebra.Module.ComplexSmulI
 public import TauCeti.Topology.VectorBundle.Hom
 public import TauCeti.Topology.VectorBundle.RestrictScalars
 public import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complex structures and multiplication by `i` on topological vector bundles
+# Complex structures and multiplication by $`i` on topological vector bundles
 
-Any real vector bundle `[VectorBundle ℝ G W]` over an arbitrary topological base `B` whose atlas
-trivializations commute with `Complex.I • ·` carries a compatible `VectorBundle ℂ G W` structure
-(`Bundle.Trivialization.isLinear_complex_of_map_I_smul`, `VectorBundle.ofMapISmul`). Fibrewise
-multiplication by `Complex.I` acts on any complex vector bundle as a total-space homeomorphism
-(`TauCeti.smulIHomeomorph`) and, when accompanied by a compatible `VectorBundle ℝ G W` structure, as
-a continuous section of the real endomorphism bundle (`TauCeti.continuous_smulIEquiv_bundle`).
+Any real vector bundle (an instance of {name}`VectorBundle` ℝ $`G` $`W`) over an arbitrary
+topological base $`B` whose atlas trivializations commute with
+{lean}`fun v : ℂ => Complex.I • v` carries a compatible {name}`VectorBundle` ℂ $`G` $`W` structure
+({forward}`Bundle.Trivialization.isLinear_complex_of_map_I_smul`,
+{forward}`VectorBundle.ofMapISmul`). Fibrewise multiplication by {name}`Complex.I` acts on any
+complex vector bundle as a total-space homeomorphism ({forward}`TauCeti.smulIHomeomorph`) and, when
+accompanied by a compatible {name}`VectorBundle` ℝ $`G` $`W` structure, as a continuous section of
+the real endomorphism bundle ({forward}`TauCeti.continuous_smulIEquiv_bundle`).
 -/
 
 public section
@@ -31,7 +36,7 @@ open Bundle FiberBundle
 namespace Bundle.Trivialization
 
 /-- A real-linear trivialization of a bundle of complex vector spaces that commutes with
-`Complex.I • ·` on every fibre over its base set is `ℂ`-linear. -/
+{lean}`fun v : ℂ => Complex.I • v` on every fibre over its base set is $`\mathbb{C}`-linear. -/
 theorem isLinear_complex_of_map_I_smul {B F : Type*} {E : B → Type*} [TopologicalSpace B]
     [TopologicalSpace F] [TopologicalSpace (TotalSpace F E)]
     [AddCommGroup F] [Module ℝ F] [Module ℂ F] [IsScalarTower ℝ ℂ F]
@@ -47,9 +52,9 @@ theorem isLinear_complex_of_map_I_smul {B F : Type*} {E : B → Type*} [Topologi
 
 end Bundle.Trivialization
 
-/-- A real vector bundle `[VectorBundle ℝ G W]` whose atlas trivializations commute with
-multiplication by `Complex.I` carries a compatible `VectorBundle ℂ G W` structure, with no complex
-structure assumed on the base `B`. -/
+/-- A real vector bundle {lean}`[VectorBundle ℝ G W]` whose atlas trivializations commute with
+multiplication by {name}`Complex.I` carries a compatible {lean}`VectorBundle ℂ G W` structure, with
+no complex structure assumed on the base {lean}`B`. -/
 theorem VectorBundle.ofMapISmul {B : Type*} [TopologicalSpace B] (G : Type*) [NormedAddCommGroup G]
     [NormedSpace ℝ G] [NormedSpace ℂ G] [IsScalarTower ℝ ℂ G] (W : B → Type*)
     [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, Module ℂ (W x)]
@@ -70,8 +75,8 @@ variable (G : Type*) [NormedAddCommGroup G] [NormedSpace ℂ G] (W : B → Type*
   [∀ x, AddCommGroup (W x)] [∀ x, Module ℂ (W x)] [∀ x, TopologicalSpace (W x)]
   [TopologicalSpace (TotalSpace G W)] [FiberBundle G W] [VectorBundle ℂ G W]
 
-/-- Multiplication by `Complex.I` on the fibres of a complex vector bundle as a homeomorphism of
-its total space, with no finite-rank assumption. -/
+/-- Multiplication by {name}`Complex.I` on the fibres of a complex vector bundle as a homeomorphism
+of its total space, with no finite-rank assumption. -/
 def smulIHomeomorph : TotalSpace G W ≃ₜ TotalSpace G W where
   toFun p := ⟨p.proj, Complex.I • p.snd⟩
   invFun p := ⟨p.proj, -Complex.I • p.snd⟩
@@ -97,8 +102,8 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedSpace ℂ
   [∀ x, ContinuousConstSMul ℂ (W x)] [TopologicalSpace (TotalSpace G W)] [FiberBundle G W]
   [VectorBundle ℂ G W] [VectorBundle ℝ G W]
 
-/-- Read in any preferred trivialization, fibrewise multiplication by `Complex.I`
-(`Complex.smulIEquiv (W x)`) is the constant model operator `Complex.smulIEquiv G`. -/
+/-- Read in any preferred trivialization, fibrewise multiplication by {name}`Complex.I`
+({lean}`Complex.smulIEquiv (W x)`) is the constant model operator {lean}`Complex.smulIEquiv G`. -/
 @[simp] theorem inCoordinates_smulIEquiv (a : B) {x : B}
     (hx : x ∈ (trivializationAt G W a).baseSet) :
     ContinuousLinearMap.inCoordinates G W G W a x a x
@@ -108,8 +113,8 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedSpace ℂ
   rw [hW, hG, ContinuousLinearMap.inCoordinates_smul _ _,
     ContinuousLinearMap.inCoordinates_id hx]
 
-/-- Read in any preferred trivialization, `(Complex.smulIEquiv (W x)).symm` is
-`(Complex.smulIEquiv G).symm`. -/
+/-- Read in any preferred trivialization, {lean}`(Complex.smulIEquiv (W x)).symm` is
+{lean}`(Complex.smulIEquiv G).symm`. -/
 @[simp] theorem inCoordinates_smulIEquiv_symm (a : B) {x : B}
     (hx : x ∈ (trivializationAt G W a).baseSet) :
     ContinuousLinearMap.inCoordinates G W G W a x a x
@@ -123,13 +128,15 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedSpace ℂ
 
 variable [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul ℝ (W x)]
 
-/-- Fibrewise multiplication by `Complex.I` is a continuous section of `fun x ↦ W x →L[ℝ] W x`. -/
+/-- Fibrewise multiplication by {name}`Complex.I` is a continuous section of
+{lean}`fun x ↦ W x →L[ℝ] W x`. -/
 theorem continuous_smulIEquiv_bundle :
     Continuous (fun x ↦ TotalSpace.mk' (G →L[ℝ] G)
       (E := fun y ↦ W y →L[ℝ] W y) x (Complex.smulIEquiv (W x) : W x →L[ℝ] W x)) :=
   continuous_hom_bundle_of_inCoordinates_eq_const fun a _ hx _ ↦ inCoordinates_smulIEquiv a hx
 
-/-- Fibrewise multiplication by `-Complex.I` is a continuous section of `fun x ↦ W x →L[ℝ] W x`. -/
+/-- Fibrewise multiplication by {lean}`-Complex.I` is a continuous section of
+{lean}`fun x ↦ W x →L[ℝ] W x`. -/
 theorem continuous_smulIEquiv_symm_bundle :
     Continuous (fun x ↦ TotalSpace.mk' (G →L[ℝ] G)
       (E := fun y ↦ W y →L[ℝ] W y) x ((Complex.smulIEquiv (W x)).symm : W x →L[ℝ] W x)) :=

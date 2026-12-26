@@ -16,69 +16,73 @@ import TauCeti.CategoryTheory.Limits.Preserves.Shapes.Kernels
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Total.MappingCone
 import TauCeti.Topology.Sheaves.KSheaf.Kernel
 import TauCeti.Topology.Sheaves.KSheaf.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact-cover Čech cohomology of K-presheaves with zero stalks
 
-On a compact Hausdorff space `X`, the compact-cover Čech cohomology of a K-presheaf
-(`TauCeti.Topology.compactCoverCechCohomology`, Pardon, Definition A.4.10) is a colimit over finite
-compact covers, so a Čech class vanishes as soon as it dies on some finer cover. This file shows
-that for a K-presheaf of modules `G` which vanishes at `∅`, whose values are colimits over compact
-neighbourhoods (the first and third K-sheaf axioms) and whose stalks `G({x})` vanish, every Čech
-cochain already dies on a finer cover
-(`TopCat.KPresheaf.exists_cechComplexMap_f_apply_eq_zero`). Each coordinate of the cochain is a
-class on a compact set, which vanishes near every point
-(`TopCat.KPresheaf.exists_mem_nhds_map_inf_eq_zero`). Near a point `p` one compact neighbourhood
-`N p` serves for the finitely many coordinates. By compactness finitely many of the `N p` cover
-`X`, and the pieces `U i ∩ N p` form the finer cover. Hence the compact-cover Čech cohomology of
-`G` vanishes in every degree
-(`TopCat.KPresheaf.isZero_compactCoverCechCohomology_obj_of_forall_isZero_singleton`).
+On a compact Hausdorff space $`X`, the compact-cover Čech cohomology of a K-presheaf
+({name}`TauCeti.Topology.compactCoverCechCohomology`, Pardon, Definition A.4.10) is a colimit over
+finite compact covers, so a Čech class vanishes as soon as it dies on some finer cover. This file
+shows that for a K-presheaf of modules $`G` which vanishes at $`\emptyset`, whose values are
+colimits over compact neighbourhoods (the first and third K-sheaf axioms) and whose stalks
+$`G(\{x\})` vanish, every Čech cochain already dies on a finer cover
+({forward}`TopCat.KPresheaf.exists_cechComplexMap_f_apply_eq_zero`). Each coordinate of the cochain
+is a class on a compact set, which vanishes near every point
+({name}`TopCat.KPresheaf.exists_mem_nhds_map_inf_eq_zero`). Near a point $`p` one compact
+neighbourhood $`N(p)` serves for the finitely many coordinates. By compactness finitely many of the
+$`N(p)` cover $`X`, and the pieces $`U i \cap N p` form the finer cover. Hence the compact-cover
+Čech cohomology of $`G` vanishes in every degree
+({forward}`TopCat.KPresheaf.isZero_compactCoverCechCohomology_obj_of_forall_isZero_singleton`).
 
-For a K-presheaf `F` of cochain complexes of modules whose terms vanish below a common degree, with
-`F(∅)` acyclic and satisfying the third homotopy K-sheaf axiom, the cohomology presheaves
-`K ↦ H^q(F(K))` satisfy these hypotheses as soon as the stalks `F({x})` are acyclic, since
+For a K-presheaf $`F` of cochain complexes of modules whose terms vanish below a common degree, with
+$`F(\emptyset)` acyclic and satisfying the third homotopy K-sheaf axiom, the cohomology presheaves
+$`K \mapsto H^q(F(K))` satisfy these hypotheses as soon as the stalks $`F(\{x\})` are acyclic, since
 cohomology commutes with filtered colimits of modules. The compact-cover Čech hypercohomology of
-`F` is filtered by these cohomology presheaves, so it vanishes in every degree
-(`TopCat.KPresheaf.isZero_compactCoverCechHypercohomology_obj_of_forall_acyclic_singleton`).
+$`F` is filtered by these cohomology presheaves, so it vanishes in every degree
+({forward}`TopCat.KPresheaf.isZero_compactCoverCechHypercohomology_obj_of_forall_acyclic_singleton`).
 
-Passing to mapping cones gives the Čech half of Pardon's Proposition A.4.18: a morphism `τ : F ⟶ G`
-of such K-presheaves of complexes which is a quasi-isomorphism on every stalk `F({x}) ⟶ G({x})`
-and on `F(∅) ⟶ G(∅)` induces isomorphisms on compact-cover Čech hypercohomology in every degree
-(`TopCat.KPresheaf.isIso_compactCoverCechHypercohomology_map_of_forall_quasiIso_app_singleton`).
-The mapping cone `K ↦ cone (τ_K)` satisfies the third homotopy K-sheaf axiom
-(`TopCat.KPresheaf.exists_isColimit_quasiIso_desc_mappingConeFunctor`), is acyclic at `∅` and on
-every stalk, and is bounded below, so it has no Čech hypercohomology, and Čech hypercohomology
-inverts morphisms whose mapping cone has none
-(`TauCeti.CategoryTheory.isIso_cechHypercohomology_map_of_isZero_mappingConeFunctor`). The
-condition at `∅` cannot be dropped: the Čech complexes of a cover by two disjoint compact sets see
-the values on their empty intersection.
+Passing to mapping cones gives the Čech half of Pardon's Proposition A.4.18: a morphism
+$`\tau : F \longrightarrow G` of such K-presheaves of complexes which is a quasi-isomorphism on
+every stalk $`F(\{x\}) \longrightarrow G(\{x\})` and on $`F(\emptyset) \longrightarrow G(\emptyset)`
+induces isomorphisms on compact-cover Čech hypercohomology in every degree
+({forward}`TopCat.KPresheaf.isIso_compactCoverCechHypercohomology_map_of_forall_quasiIso_app_singleton`).
+The mapping cone $`K \mapsto \operatorname{cone}(\tau_K)` satisfies the third homotopy K-sheaf axiom
+({name}`TopCat.KPresheaf.exists_isColimit_quasiIso_desc_mappingConeFunctor`), is acyclic at
+$`\emptyset` and on every stalk, and is bounded below, so it has no Čech hypercohomology, and Čech
+hypercohomology inverts morphisms whose mapping cone has none
+({name}`TauCeti.CategoryTheory.isIso_cechHypercohomology_map_of_isZero_mappingConeFunctor`). The
+condition at $`\emptyset` cannot be dropped: the Čech complexes of a cover by two disjoint compact
+sets see the values on their empty intersection.
 
-For a morphism `τ : F ⟶ G` of K-presheaves of modules satisfying the colimit axiom which is an
-isomorphism on every stalk and at `∅`, the kernel and the cokernel of `τ` satisfy the colimit axiom
-(`TopCat.KPresheaf.nonempty_isColimit_coconeOfCompacts_kernel` and its cokernel analogue) and have
-zero stalks, so they have no Čech cohomology, and `τ` induces isomorphisms on compact-cover Čech
-cohomology
-(`TopCat.KPresheaf.isIso_compactCoverCechCohomology_map_of_forall_isIso_app_singleton`).
+For a morphism $`\tau : F \longrightarrow G` of K-presheaves of modules satisfying the colimit axiom
+which is an isomorphism on every stalk and at $`\emptyset`, the kernel and the cokernel of $`\tau`
+satisfy the colimit axiom ({name}`TopCat.KPresheaf.nonempty_isColimit_coconeOfCompacts_kernel` and
+its cokernel analogue) and have zero stalks, so they have no Čech cohomology, and $`\tau` induces
+isomorphisms on compact-cover Čech cohomology
+({forward}`TopCat.KPresheaf.isIso_compactCoverCechCohomology_map_of_forall_isIso_app_singleton`).
 
 The argument chases elements through filtered colimits, so it is stated for modules over a ring.
 
 ## Main results
 
-* `TopCat.KPresheaf.exists_cechComplexMap_f_apply_eq_zero`: Čech cochains of a K-presheaf of
-  modules with zero stalks die on a finer finite compact cover.
-* `TopCat.KPresheaf.isZero_compactCoverCechCohomology_obj_of_forall_isZero_singleton`: its
+* {forward}`TopCat.KPresheaf.exists_cechComplexMap_f_apply_eq_zero`: Čech cochains of a K-presheaf
+  of modules with zero stalks die on a finer finite compact cover.
+* {forward}`TopCat.KPresheaf.isZero_compactCoverCechCohomology_obj_of_forall_isZero_singleton`: its
   compact-cover Čech cohomology vanishes.
-* `TopCat.KPresheaf.isZero_compactCoverCechHypercohomology_obj_of_forall_acyclic_singleton`: the
-  compact-cover Čech hypercohomology of a bounded-below K-presheaf of complexes with acyclic stalks
-  vanishes.
-* `TopCat.KPresheaf.isIso_compactCoverCechHypercohomology_map_of_forall_quasiIso_app_singleton`:
+* {forward}`TopCat.KPresheaf.isZero_compactCoverCechHypercohomology_obj_of_forall_acyclic_singleton`:
+  the compact-cover Čech hypercohomology of a bounded-below K-presheaf of complexes with acyclic
+  stalks vanishes.
+* {forward}`TopCat.KPresheaf.isIso_compactCoverCechHypercohomology_map_of_forall_quasiIso_app_singleton`:
   a morphism of bounded-below K-presheaves of complexes satisfying the colimit axiom which is a
-  quasi-isomorphism on all stalks and at `∅` induces isomorphisms on compact-cover Čech
+  quasi-isomorphism on all stalks and at $`\emptyset` induces isomorphisms on compact-cover Čech
   hypercohomology (Pardon, Proposition A.4.18, Čech half).
-* `TopCat.KPresheaf.isIso_compactCoverCechCohomology_map_of_forall_isIso_app_singleton`: a
+* {forward}`TopCat.KPresheaf.isIso_compactCoverCechCohomology_map_of_forall_isIso_app_singleton`: a
   morphism of K-presheaves of modules satisfying the colimit axiom which is an isomorphism on all
-  stalks and at `∅` induces isomorphisms on compact-cover Čech cohomology (Pardon, Proposition
-  A.4.18, Čech half, for K-presheaves).
+  stalks and at $`\emptyset` induces isomorphisms on compact-cover Čech cohomology (Pardon,
+  Proposition A.4.18, Čech half, for K-presheaves).
 
 ## References
 
@@ -99,10 +103,10 @@ namespace TopCat.KPresheaf
 variable {X : TopCat.{u}} [CompactSpace X] [T2Space X] {R : Type u} [Ring R]
   {G : KPresheaf (ModuleCat.{u} R) X}
 
-/-- **Čech cochains die on a finer cover.** Let `G` be a K-presheaf of modules on a compact
-Hausdorff space which vanishes at `∅`, whose values are colimits over compact neighbourhoods, and
-whose stalks `G({x})` vanish. Then every Čech cochain of a finite compact cover `U` is sent to zero
-by the refinement map to some finite compact cover. -/
+/-- *Čech cochains die on a finer cover.* Let {lean}`G` be a K-presheaf of modules on a compact
+Hausdorff space which vanishes at $`\emptyset`, whose values are colimits over compact
+neighbourhoods, and whose stalks $`G(\{x\})` vanish. Then every Čech cochain of a finite compact
+cover {lean}`U` is sent to zero by the refinement map to some finite compact cover. -/
 theorem exists_cechComplexMap_f_apply_eq_zero (hbot : IsZero (G.obj (op ⊥)))
     (hcolim : ∀ K : Compacts X, Nonempty (IsColimit (G.coconeOfCompacts K)))
     (hstalk : ∀ x : X, IsZero (G.obj (op {x}))) (U : FiniteCompactCover X) (n : ℕ)
@@ -148,10 +152,10 @@ theorem exists_cechComplexMap_f_apply_eq_zero (hbot : IsZero (G.obj (op ⊥)))
   refine (map_opHomOfLE_comp_map_opHomOfLE_apply G inf_le_left hle (c' (ψ.f ∘ b))).symm.trans ?_
   rw [hMc, map_zero]
 
-/-- **Compact-cover Čech cohomology vanishes for zero stalks** (the K-presheaf case of the Čech
-half of Pardon, Proposition A.4.18). Let `G` be a K-presheaf of modules on a compact Hausdorff space
-which vanishes at `∅`, whose values are colimits over compact neighbourhoods, and whose stalks
-`G({x})` vanish. Then its compact-cover Čech cohomology vanishes in every degree. -/
+/-- *Compact-cover Čech cohomology vanishes for zero stalks* (the K-presheaf case of the Čech half
+of Pardon, Proposition A.4.18). Let {lean}`G` be a K-presheaf of modules on a compact Hausdorff
+space which vanishes at $`\emptyset`, whose values are colimits over compact neighbourhoods, and
+whose stalks $`G(\{x\})` vanish. Then its compact-cover Čech cohomology vanishes in every degree. -/
 theorem isZero_compactCoverCechCohomology_obj_of_forall_isZero_singleton
     (hbot : IsZero (G.obj (op ⊥)))
     (hcolim : ∀ K : Compacts X, Nonempty (IsColimit (G.coconeOfCompacts K)))
@@ -162,12 +166,13 @@ theorem isZero_compactCoverCechCohomology_obj_of_forall_isZero_singleton
   obtain ⟨V, φ, hφ⟩ := exists_cechComplexMap_f_apply_eq_zero hbot hcolim hstalk U n c
   exact ⟨V, ⟨φ⟩, φ, hφ⟩
 
-/-- **Compact-cover Čech hypercohomology vanishes for acyclic stalks** (the Čech half of Pardon,
-Proposition A.4.18, for the zero map out of `F`). Let `F` be a K-presheaf of cochain complexes of
-modules on a compact Hausdorff space whose terms all vanish below a common degree `b`, with `F(∅)`
-acyclic and satisfying the third homotopy K-sheaf axiom: the map to `F(K)` from a colimit of the
-`F(K')` over the compact neighbourhoods `K'` of `K` is a quasi-isomorphism. If every stalk `F({x})`
-is acyclic, then the compact-cover Čech hypercohomology of `F` vanishes in every degree. -/
+/-- *Compact-cover Čech hypercohomology vanishes for acyclic stalks* (the Čech half of Pardon,
+Proposition A.4.18, for the zero map out of {lean}`F`). Let {lean}`F` be a K-presheaf of cochain
+complexes of modules on a compact Hausdorff space whose terms all vanish below a common degree
+{lean}`b`, with $`F(\emptyset)` acyclic and satisfying the third homotopy K-sheaf axiom: the map to
+$`F(K)` from a colimit of the $`F(K')` over the compact neighbourhoods $`K'` of $`K` is a
+quasi-isomorphism. If every stalk $`F(\{x\})` is acyclic, then the compact-cover Čech
+hypercohomology of {lean}`F` vanishes in every degree. -/
 theorem isZero_compactCoverCechHypercohomology_obj_of_forall_acyclic_singleton
     {F : KPresheaf (CochainComplex (ModuleCat.{u} R) ℤ) X} (b : ℤ)
     (hb : ∀ K q, q < b → IsZero ((F.obj K).X q)) (hbot : (F.obj (op ⊥)).Acyclic)
@@ -183,12 +188,14 @@ theorem isZero_compactCoverCechHypercohomology_obj_of_forall_acyclic_singleton
   obtain ⟨_, hc, _⟩ := hcolim K
   exact F.nonempty_isColimit_coconeOfCompacts_homology K hc q
 
-/-- **Pardon, Proposition A.4.18, Čech half.** Let `τ : F ⟶ G` be a morphism of K-presheaves of
-cochain complexes of modules on a compact Hausdorff space, whose terms all vanish below a common
-degree `b`, and which satisfy the third homotopy K-sheaf axiom: the map to `F(K)` from a colimit
-of the `F(K')` over the compact neighbourhoods `K'` of `K` is a quasi-isomorphism, and likewise
-for `G`. If `τ` is a quasi-isomorphism `F({x}) ⟶ G({x})` on every stalk and `F(∅) ⟶ G(∅)` at the
-empty set, then it induces isomorphisms on compact-cover Čech hypercohomology in every degree. -/
+/-- *Pardon, Proposition A.4.18, Čech half.* Let $`\tau : F \longrightarrow G` be a morphism of
+K-presheaves of cochain complexes of modules on a compact Hausdorff space, whose terms all vanish
+below a common degree {lean}`b`, and which satisfy the third homotopy K-sheaf axiom: the map to
+$`F(K)` from a colimit of the $`F(K')` over the compact neighbourhoods $`K'` of $`K` is a
+quasi-isomorphism, and likewise for {lean}`G`. If {lean}`τ` is a quasi-isomorphism
+$`F(\{x\}) \longrightarrow G(\{x\})` on every stalk and $`F(\emptyset) \longrightarrow G(\emptyset)`
+at the empty set, then it induces isomorphisms on compact-cover Čech hypercohomology in every
+degree. -/
 theorem isIso_compactCoverCechHypercohomology_map_of_forall_quasiIso_app_singleton
     {F G : KPresheaf (CochainComplex (ModuleCat.{u} R) ℤ) X} (τ : F ⟶ G) (b : ℤ)
     (hF : ∀ K q, q < b → IsZero ((F.obj K).X q)) (hG : ∀ K q, q < b → IsZero ((G.obj K).X q))
@@ -209,10 +216,11 @@ theorem isIso_compactCoverCechHypercohomology_map_of_forall_quasiIso_app_singlet
       (fun K ↦ exists_isColimit_quasiIso_desc_mappingConeFunctor τ K (hFcolim K) (hGcolim K))
       (fun x ↦ (CochainComplex.quasiIso_iff_acyclic_mappingCone _).1 (hstalk x))) n
 
-/-- **Pardon, Proposition A.4.18, Čech half, for K-presheaves.** Let `τ : F ⟶ G` be a morphism of
-K-presheaves of modules on a compact Hausdorff space whose values are colimits over compact
-neighbourhoods. If `τ` is an isomorphism `F({x}) ≅ G({x})` on every stalk and `F(∅) ≅ G(∅)` at the
-empty set, then it induces isomorphisms on compact-cover Čech cohomology in every degree. -/
+/-- *Pardon, Proposition A.4.18, Čech half, for K-presheaves.* Let $`\tau : F \longrightarrow G` be
+a morphism of K-presheaves of modules on a compact Hausdorff space whose values are colimits over
+compact neighbourhoods. If {lean}`τ` is an isomorphism $`F(\{x\}) \cong G(\{x\})` on every stalk and
+$`F(\emptyset) \cong G(\emptyset)` at the empty set, then it induces isomorphisms on compact-cover
+Čech cohomology in every degree. -/
 theorem isIso_compactCoverCechCohomology_map_of_forall_isIso_app_singleton
     {F G : KPresheaf (ModuleCat.{u} R) X} (τ : F ⟶ G)
     (hF : ∀ K : Compacts X, Nonempty (IsColimit (F.coconeOfCompacts K)))

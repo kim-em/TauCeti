@@ -10,75 +10,87 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
 public import TauCeti.Topology.PathSpace.Moore.Comparison.HomotopyGroup
 public import TauCeti.Topology.QuaternionicProjectiveSpace.Hopf.Exact
 import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The loop space of `HPⁿ` splits as `S³ × ΩS⁴ⁿ⁺³`
+# The loop space of $`HP^n` splits as $`S^3 \times \Omega S^{4n+3}`
 
-Let `q : S⁴ⁿ⁺³ → HPⁿ` be the quaternionic Hopf fibration and `v` a unit vector of `ℍⁿ⁺¹`.
-Given a based map `j : S³ → ΩHPⁿ` from the unit quaternions to the Moore loop space at `[v]`, the
-**based Hopf product** (`TauCeti.QuaternionicProjectiveSpace.hopfProduct`) is
+Let $`q : S^{4n+3} \to HP^n` be the quaternionic Hopf fibration and $`v` a unit vector of
+$`\mathbb{H}^{n+1}`. Given a based map $`j : S^3 \to \Omega HP^n` from the unit quaternions to the
+Moore loop space at $`[v]`, the *based Hopf product*
+({forward}`TauCeti.QuaternionicProjectiveSpace.hopfProduct`) is
 
-`j ⋆ Ωq : S³ × ΩS⁴ⁿ⁺³ → ΩHPⁿ`, `(u, γ) ↦ j u * Ωq γ`,
+$`j \star \Omega q : S^3 \times \Omega S^{4n+3} \to \Omega HP^n`,
+$`(u, \gamma) \mapsto j(u) \cdot \Omega q(\gamma)`,
 
-the Moore concatenation of the loop `j u` with the image of the loop `γ` at `v`. This file shows
-that it is a weak homotopy equivalence when `j` splits the boundary map of the Hopf fibration
-(`TauCeti.QuaternionicProjectiveSpace.isWeakHomotopyEquivalence_hopfProduct`), and that for
-`n ≥ 1` such maps `j` exist
-(`TauCeti.QuaternionicProjectiveSpace.exists_isWeakHomotopyEquivalence_hopfProduct`).
+the Moore concatenation of the loop $`j(u)` with the image of the loop $`\gamma` at $`v`. This file
+shows that it is a weak homotopy equivalence when $`j` splits the boundary map of the Hopf fibration
+({forward}`TauCeti.QuaternionicProjectiveSpace.isWeakHomotopyEquivalence_hopfProduct`), and that for
+$`n \ge 1` such maps $`j` exist
+({forward}`TauCeti.QuaternionicProjectiveSpace.exists_isWeakHomotopyEquivalence_hopfProduct`).
 
-Unlike the complex case `S¹ × ΩS²ⁿ⁺¹ → ΩCPⁿ`, the fibre `S³` has nontrivial homotopy groups in
-infinitely many degrees, so `j` must split the boundary map in every degree, not only on `π₁`.
-Write `∂ : π_{k+1}(ΩHPⁿ) ≅ π_{k+2}(HPⁿ) → π_{k+1}(S³)` for the Moore loop-space shift followed by
-the boundary map (`TauCeti.QuaternionicProjectiveSpace.hopfLoopBoundaryHom`). The exact homotopy
-sequence of the Hopf fibration shows that `(Ωq)_*` maps `π_{k+1}(ΩS⁴ⁿ⁺³)` onto the kernel of `∂`
-(`TauCeti.QuaternionicProjectiveSpace.ker_hopfLoopBoundaryHom`), and it is injective as soon as `∂`
-is onto in the next degree, because the fibre inclusion is then trivial on homotopy groups
-(`TauCeti.QuaternionicProjectiveSpace.injective_homotopyGroupMap_mooreLoopSpaceMap`). If
-`∂ ∘ j_*` is bijective in every degree, then `(j ⋆ Ωq)_* (a × b) = j_* a * (Ωq)_* b` is bijective
-(`HomotopyGroup.bijective_map_mul_of_bijective_comp`).
+Unlike the complex case $`S^1 \times \Omega S^{2n+1} \to \Omega CP^n`, the fibre $`S^3` has
+nontrivial homotopy groups in infinitely many degrees, so $`j` must split the boundary map in every
+degree, not only on $`\pi_1`. Write
+$`\partial : \pi_{k+1}(\Omega HP^n) \cong \pi_{k+2}(HP^n) \to \pi_{k+1}(S^3)` for the Moore
+loop-space shift followed by the boundary map
+({forward}`TauCeti.QuaternionicProjectiveSpace.hopfLoopBoundaryHom`). The exact homotopy sequence of
+the Hopf fibration shows that $`(\Omega q)_*` maps $`\pi_{k+1}(\Omega S^{4n+3})` onto the kernel of
+$`\partial` ({forward}`TauCeti.QuaternionicProjectiveSpace.ker_hopfLoopBoundaryHom`), and it is
+injective as soon as $`\partial` is onto in the next degree, because the fibre inclusion is then
+trivial on homotopy groups
+({forward}`TauCeti.QuaternionicProjectiveSpace.injective_homotopyGroupMap_mooreLoopSpaceMap`). If
+$`\partial \circ j_*` is bijective in every degree, then
+$`(j \star \Omega q)_*(a \times b) = j_*(a) \cdot (\Omega q)_*(b)` is bijective
+({name}`HomotopyGroup.bijective_map_mul_of_bijective_comp`).
 
-The splitting map is built from a based null-homotopy of the fibre inclusion `u ↦ v u` in
-`S⁴ⁿ⁺³`: for a unit vector `w` orthogonal to the quaternionic line of `v` (which exists as soon
-as `n ≥ 1`), put `α = (1 - s) + s u` and normalize
+The splitting map is built from a based null-homotopy of the fibre inclusion $`u \mapsto v u` in
+$`S^{4n+3}`: for a unit vector $`w` orthogonal to the quaternionic line of $`v` (which exists as
+soon as $`n \ge 1`), put $`\alpha = (1 - s) + s u` and normalize
 
-`v α + (1 - ‖α‖²) w`, `s ∈ [0, 1]`,
+$`v \alpha + (1 - \|\alpha\|^2) w`, $`s \in [0, 1]`,
 
-which runs from `v` to `v u` and never vanishes, since the second coefficient is `1` when
-`α = 0`. Its image in `HPⁿ` is a loop at `[v]` for each `u`, run as a Moore loop of length
-`‖u - 1‖` so that `u = 1` gives the unit loop. The family of lifts starting at `v` computes the
-boundary map, which therefore sends `j_* a` back to `a`.
+which runs from $`v` to $`v u` and never vanishes, since the second coefficient is $`1` when
+$`\alpha = 0`. Its image in $`HP^n` is a loop at $`[v]` for each $`u`, run as a Moore loop of length
+$`\|u - 1\|` so that $`u = 1` gives the unit loop. The family of lifts starting at $`v` computes the
+boundary map, which therefore sends $`j_*(a)` back to $`a`.
 
 Since weak homotopy equivalences induce isomorphisms on singular homology, the splitting reduces
-the integral homology of `ΩHPⁿ` to that of `S³ × ΩS⁴ⁿ⁺³`.
+the integral homology of $`\Omega HP^n` to that of $`S^3 \times \Omega S^{4n+3}`.
 
 ## Main definitions
 
-* `TauCeti.QuaternionicProjectiveSpace.hopfProduct`: the based Hopf product `j ⋆ Ωq`.
-* `TauCeti.QuaternionicProjectiveSpace.hopfLoopBoundaryHom`: the homomorphism
-  `π_{k+1}(ΩHPⁿ, 1) → π_{k+1}(S³, 1)`, the Moore loop-space shift followed by the boundary map of
-  the Hopf fibration.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.hopfProduct`: the based Hopf product
+  $`j \star \Omega q`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.hopfLoopBoundaryHom`: the homomorphism
+  $`\pi_{k+1}(\Omega HP^n, 1) \to \pi_{k+1}(S^3, 1)`, the Moore loop-space shift followed by the
+  boundary map of the Hopf fibration.
 
 ## Main results
 
-* `TauCeti.QuaternionicProjectiveSpace.hopfProduct_comp_prodMk_const_one`: the restriction of
-  `j ⋆ Ωq` to `{1} × ΩS⁴ⁿ⁺³` is `Ωq`.
-* `TauCeti.QuaternionicProjectiveSpace.map_hopfProduct_prod`:
-  `(j ⋆ Ωq)_* (a × b) = j_* a * (Ωq)_* b`.
-* `TauCeti.QuaternionicProjectiveSpace.hopfLoopBoundaryHom_eq_one_iff`,
-  `TauCeti.QuaternionicProjectiveSpace.ker_hopfLoopBoundaryHom`: the kernel of `∂` is the image
-  of `(Ωq)_*`.
-* `TauCeti.QuaternionicProjectiveSpace.injective_homotopyGroupMap_mooreLoopSpaceMap`: `(Ωq)_*` is
-  injective on `π_{k+1}` when `∂` is onto in the next degree.
-* `TauCeti.QuaternionicProjectiveSpace.isWeakHomotopyEquivalence_hopfProduct`: `j ⋆ Ωq` is a
-  weak homotopy equivalence whenever `∂ ∘ j_*` is bijective in every positive degree.
-* `TauCeti.QuaternionicProjectiveSpace.exists_hopfLoopBoundaryHom_map_eq`: for `n ≥ 1` there is a
-  based map `j : S³ → ΩHPⁿ` with `∂ (j_* a) = a` in every positive degree.
-* `TauCeti.QuaternionicProjectiveSpace.exists_isWeakHomotopyEquivalence_hopfProduct`: for
-  `n ≥ 1` there is a based map `j` for which `j ⋆ Ωq` is a weak homotopy equivalence.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.hopfProduct_comp_prodMk_const_one`: the restriction
+  of $`j \star \Omega q` to $`\{1\} \times \Omega S^{4n+3}` is $`\Omega q`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.map_hopfProduct_prod`:
+  $`(j \star \Omega q)_*(a \times b) = j_*(a) \cdot (\Omega q)_*(b)`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.hopfLoopBoundaryHom_eq_one_iff`,
+  {forward}`TauCeti.QuaternionicProjectiveSpace.ker_hopfLoopBoundaryHom`: the kernel of $`\partial`
+  is the image of $`(\Omega q)_*`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.injective_homotopyGroupMap_mooreLoopSpaceMap`:
+  $`(\Omega q)_*` is injective on $`\pi_{k+1}` when $`\partial` is onto in the next degree.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.isWeakHomotopyEquivalence_hopfProduct`:
+  $`j \star \Omega q` is a weak homotopy equivalence whenever $`\partial \circ j_*` is bijective in
+  every positive degree.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.exists_hopfLoopBoundaryHom_map_eq`: for $`n \ge 1`
+  there is a based map $`j : S^3 \to \Omega HP^n` with $`\partial(j_*(a)) = a` in every positive
+  degree.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.exists_isWeakHomotopyEquivalence_hopfProduct`: for
+  $`n \ge 1` there is a based map $`j` for which $`j \star \Omega q` is a weak homotopy equivalence.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorem 4.41 and the Hopf bundles of §4.2.
+* A. Hatcher, _Algebraic Topology_, Theorem 4.41 and the Hopf bundles of §4.2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4.
 -/
@@ -94,9 +106,10 @@ namespace TauCeti.QuaternionicProjectiveSpace
 
 variable {n : ℕ} (v : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1)
 
-/-- The **based Hopf product** `j ⋆ Ωq : S³ × ΩS⁴ⁿ⁺³ → ΩHPⁿ`, `(u, γ) ↦ j u * Ωq γ`: the Moore
-concatenation of the loop `j u` of `HPⁿ` with the image of the loop `γ` of `S⁴ⁿ⁺³` under the
-quaternionic Hopf fibration `q`. -/
+/-- The *based Hopf product* $`j \star \Omega q : S^3 \times \Omega S^{4n+3} \to \Omega HP^n`,
+$`(u, \gamma) \mapsto j(u) \cdot \Omega q(\gamma)`: the Moore concatenation of the loop $`j(u)` of
+$`HP^n` with the image of the loop $`\gamma` of $`S^{4n+3}` under the quaternionic Hopf fibration
+$`q`. -/
 def hopfProduct
     (j : C(sphere (0 : ℍ) 1, MooreLoopSpace (QuaternionicProjectiveSpace n) (mk n v))) :
     C(sphere (0 : ℍ) 1 × MooreLoopSpace (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) v,
@@ -112,8 +125,8 @@ theorem hopfProduct_apply
     hopfProduct v j p = j p.1 * MooreLoopSpace.map ⟨mk n, continuous_mk n⟩ rfl p.2 :=
   (rfl)
 
-/-- The based Hopf product `j ⋆ Ωq`, restricted to `{1} × ΩS⁴ⁿ⁺³`, is the looped Hopf map `Ωq`
-when `j 1` is the unit. -/
+/-- The based Hopf product $`j \star \Omega q`, restricted to $`\{1\} \times \Omega S^{4n+3}`, is
+the looped Hopf map $`\Omega q` when {lean}`j 1` is the unit. -/
 theorem hopfProduct_comp_prodMk_const_one
     {j : C(sphere (0 : ℍ) 1, MooreLoopSpace (QuaternionicProjectiveSpace n) (mk n v))}
     (hj : j 1 = 1) :
@@ -123,7 +136,8 @@ theorem hopfProduct_comp_prodMk_const_one
   ext1 γ
   simp [hj]
 
-/-- The based Hopf product acts on homotopy groups by `(j ⋆ Ωq)_* (a × b) = j_* a * (Ωq)_* b`. -/
+/-- The based Hopf product acts on homotopy groups by
+$`(j \star \Omega q)_*(a \times b) = j_*(a) \cdot (\Omega q)_*(b)`. -/
 @[simp]
 theorem map_hopfProduct_prod {N : Type*} [DecidableEq N] [Nonempty N]
     {j : C(sphere (0 : ℍ) 1, MooreLoopSpace (QuaternionicProjectiveSpace n) (mk n v))}
@@ -135,10 +149,11 @@ theorem map_hopfProduct_prod {N : Type*} [DecidableEq N] [Nonempty N]
           (map_one (MooreLoopSpace.map _ _)) b :=
   HomotopyGroup.map_mul_prod _ _ hj (map_one (MooreLoopSpace.map _ _)) a b
 
-/-- The **boundary map on the loop space** `π_{k+1}(ΩHPⁿ, 1) → π_{k+1}(S³, 1)` of the
-quaternionic Hopf fibration: the Moore loop-space shift `π_{k+1}(ΩHPⁿ, 1) ≅ π_{k+2}(HPⁿ, [v])`,
-followed by the boundary map `π_{k+2}(HPⁿ, [v]) → π_{k+1}(S³, 1)`. The loop coordinate, the last
-cube direction of the shift, is the direction in which the boundary map lifts. -/
+/-- The *boundary map on the loop space* $`\pi_{k+1}(\Omega HP^n, 1) \to \pi_{k+1}(S^3, 1)` of the
+quaternionic Hopf fibration: the Moore loop-space shift
+$`\pi_{k+1}(\Omega HP^n, 1) \cong \pi_{k+2}(HP^n, [v])`, followed by the boundary map
+$`\pi_{k+2}(HP^n, [v]) \to \pi_{k+1}(S^3, 1)`. The loop coordinate, the last cube direction of the
+shift, is the direction in which the boundary map lifts. -/
 def hopfLoopBoundaryHom (k : ℕ) :
     π_ (k + 1) (MooreLoopSpace (QuaternionicProjectiveSpace n) (mk n v)) 1 →*
       π_ (k + 1) (sphere (0 : ℍ) 1) 1 :=
@@ -155,8 +170,10 @@ theorem hopfLoopBoundaryHom_apply (k : ℕ)
 
 /-! ### The splitting criterion -/
 
-/-- **Exactness at `π_{k+1}(ΩHPⁿ)`.** A class of `π_{k+1}(ΩHPⁿ, 1)` comes from `ΩS⁴ⁿ⁺³` under the
-Moore loop map `Ωq` of the Hopf fibration exactly when its boundary in `π_{k+1}(S³)` is trivial. -/
+/-- *Exactness at $`\pi_{k+1}(\Omega HP^n)`.* A class of $`\pi_{k+1}(\Omega HP^n, 1)` comes from
+$`\Omega S^{4n+3}` under the Moore loop map $`\Omega q` of the Hopf fibration exactly when its
+boundary in $`\pi_{k+1}(S^3)` is trivial.
+-/
 theorem hopfLoopBoundaryHom_eq_one_iff (k : ℕ)
     (c : π_ (k + 1) (MooreLoopSpace (QuaternionicProjectiveSpace n) (mk n v)) 1) :
     hopfLoopBoundaryHom v k c = 1 ↔
@@ -176,7 +193,7 @@ theorem hopfLoopBoundaryHom_eq_one_iff (k : ℕ)
     exact ⟨HomotopyGroup.congrEquiv finSuccEquivLast (MooreLoopSpace.homotopyGroupMulEquiv v k b),
       by rw [HomotopyGroup.map_congrEquiv, MooreLoopSpace.homotopyGroupMulEquiv_map]⟩
 
-/-- The boundary map kills the image of the Moore loop map `Ωq` of the Hopf fibration. -/
+/-- The boundary map kills the image of the Moore loop map $`\Omega q` of the Hopf fibration. -/
 @[simp]
 theorem hopfLoopBoundaryHom_homotopyGroupMap_mooreLoopSpaceMap (k : ℕ)
     (b : π_ (k + 1) (MooreLoopSpace (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) v) 1) :
@@ -185,8 +202,8 @@ theorem hopfLoopBoundaryHom_homotopyGroupMap_mooreLoopSpaceMap (k : ℕ)
       (map_one (MooreLoopSpace.map _ _)) b) = 1 :=
   (hopfLoopBoundaryHom_eq_one_iff v k _).2 ⟨b, rfl⟩
 
-/-- **Exactness at `π_{k+1}(ΩHPⁿ)`**, as an equality of subgroups: the kernel of the boundary map
-is the image of the Moore loop map `Ωq` of the Hopf fibration. -/
+/-- *Exactness at $`\pi_{k+1}(\Omega HP^n)`*, as an equality of subgroups: the kernel of the
+boundary map is the image of the Moore loop map $`\Omega q` of the Hopf fibration. -/
 theorem ker_hopfLoopBoundaryHom (k : ℕ) :
     (hopfLoopBoundaryHom v k).ker = (HomotopyGroup.mapHom (N := Fin (k + 1))
       (MooreLoopSpace.map (x := v) ⟨mk n, continuous_mk n⟩ rfl).toContinuousMap
@@ -195,9 +212,9 @@ theorem ker_hopfLoopBoundaryHom (k : ℕ) :
   rw [MonoidHom.mem_ker, hopfLoopBoundaryHom_eq_one_iff, MonoidHom.mem_range]
   simp [HomotopyGroup.mapHom_apply]
 
-/-- **The Moore loop map of the Hopf fibration is injective on `π_{k+1}`** when the boundary map
-`π_{k+3}(HPⁿ) → π_{k+2}(S³)` is onto: then the fibre inclusion is trivial on `π_{k+2}(S³)`, so
-`q_*` is injective on `π_{k+2}(S⁴ⁿ⁺³)`. -/
+/-- *The Moore loop map of the Hopf fibration is injective on $`\pi_{k+1}`* when the boundary map
+$`\pi_{k+3}(HP^n) \to \pi_{k+2}(S^3)` is onto: then the fibre inclusion is trivial on
+$`\pi_{k+2}(S^3)`, so $`q_*` is injective on $`\pi_{k+2}(S^{4n+3})`. -/
 theorem injective_homotopyGroupMap_mooreLoopSpaceMap (k : ℕ)
     (hk : Function.Surjective (hopfBoundary v (Fin (k + 2)))) :
     Function.Injective (HomotopyGroup.map (N := Fin (k + 1))
@@ -216,10 +233,11 @@ theorem injective_homotopyGroupMap_mooreLoopSpaceMap (k : ℕ)
   rw [← MooreLoopSpace.homotopyGroupMulEquiv_map, ← MooreLoopSpace.homotopyGroupMulEquiv_map]
   exact congrArg _ hab
 
-/-- **The loop space of `HPⁿ` splits as `S³ × ΩS⁴ⁿ⁺³`.** If a based map `j : S³ → ΩHPⁿ` splits
-the boundary map of the Hopf fibration, in the sense that `∂ ∘ j_* : π_{k+1}(S³) → π_{k+1}(S³)` is
-bijective for every `k`, then the based Hopf product `j ⋆ Ωq : S³ × ΩS⁴ⁿ⁺³ → ΩHPⁿ`,
-`(u, γ) ↦ j u * Ωq γ`, is a weak homotopy equivalence. -/
+/-- *The loop space of $`HP^n` splits as $`S^3 \times \Omega S^{4n+3}`.* If a based map
+$`j : S^3 \to \Omega HP^n` splits the boundary map of the Hopf fibration, in the sense that
+$`\partial \circ j_* : \pi_{k+1}(S^3) \to \pi_{k+1}(S^3)` is bijective for every $`k`, then the
+based Hopf product $`j \star \Omega q : S^3 \times \Omega S^{4n+3} \to \Omega HP^n`,
+$`(u, \gamma) \mapsto j(u) \cdot \Omega q(\gamma)`, is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_hopfProduct
     {j : C(sphere (0 : ℍ) 1, MooreLoopSpace (QuaternionicProjectiveSpace n) (mk n v))}
     (hj : j 1 = 1)
@@ -253,21 +271,22 @@ section Splitting
 variable {v} {w : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ}
 
 variable (v w) in
-/-- The vector `v α + (1 - ‖α‖²) w` with `α = (1 - s) + s u`, which normalizes to a null-homotopy
-of the fibre inclusion `u ↦ v u` of the Hopf fibration. -/
+/-- The vector $`v \alpha + (1 - \|\alpha\|^2) w` with $`\alpha = (1 - s) + s u`, which normalizes
+to a null-homotopy of the fibre inclusion $`u \mapsto v u` of the Hopf fibration. -/
 private def liftVector (u : sphere (0 : ℍ) 1) (s : I) : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ :=
   op (AffineMap.lineMap 1 (u : ℍ) (s : ℝ)) • (v : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) +
     (1 - ‖AffineMap.lineMap 1 (u : ℍ) (s : ℝ)‖ ^ 2) • w
 
-/-- The vector `liftVector` is `v α` when `α = (1 - s) + s u` is a unit quaternion. -/
+/-- The vector {name}`liftVector` is $`v \alpha` when $`\alpha = (1 - s) + s u` is a unit
+quaternion. -/
 private theorem liftVector_of_norm_eq_one {u : sphere (0 : ℍ) 1} {s : I}
     (h : ‖AffineMap.lineMap 1 (u : ℍ) (s : ℝ)‖ = 1) :
     liftVector v w u s =
       op (AffineMap.lineMap 1 (u : ℍ) (s : ℝ)) • (v : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) := by
   simp [liftVector, h]
 
-/-- The vector `liftVector` never vanishes: its `w`-component is `1 - ‖α‖²`, which is `1` when
-its `v`-component `v α` vanishes. -/
+/-- The vector {name}`liftVector` never vanishes: its {lean}`w`-component is $`1 - \|\alpha\|^2`,
+which is $`1` when its {lean}`v`-component $`v \alpha` vanishes. -/
 private theorem liftVector_ne_zero (hw : ‖w‖ = 1)
     (hvw : ∀ a : ℍ, inner ℝ (op a • (v : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ)) w = 0)
     (u : sphere (0 : ℍ) 1) (s : I) : liftVector v w u s ≠ 0 := by
@@ -289,9 +308,9 @@ variable (hw : ‖w‖ = 1)
 include hw hvw
 
 variable (v w) in
-/-- A based null-homotopy of the fibre inclusion `u ↦ v u` of the Hopf fibration: the
-normalization of `liftVector`, which runs from `v` at `s = 0` to `v u` at `s = 1`, and is constantly
-`v` for `u = 1`. -/
+/-- A based null-homotopy of the fibre inclusion $`u \mapsto v u` of the Hopf fibration: the
+normalization of {name}`liftVector`, which runs from {lean}`v` at $`s = 0` to $`v u` at $`s = 1`,
+and is constantly {lean}`v` for $`u = 1`. -/
 private def hopfLift :
     C(sphere (0 : ℍ) 1 × I, sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) where
   toFun p := ⟨‖liftVector v w p.1 p.2‖⁻¹ • liftVector v w p.1 p.2,
@@ -339,7 +358,8 @@ private theorem nnNorm_sub_one_ne_zero {u : sphere (0 : ℍ) 1} (hu : u ≠ 1) :
   nnNorm_ne_zero_iff.2 <| sub_ne_zero.2 fun h ↦ hu <| Subtype.ext <| by rw [h, unitSphere.coe_one]
 
 variable (v w) in
-/-- The loops `s ↦ [hopfLift (u, s)]` of `HPⁿ` at `[v]`, on the unit interval. -/
+/-- The loops $`s \mapsto [\operatorname{hopfLift}(u, s)]` of $`HP^n` at $`[v]`, on the unit
+interval. -/
 private def hopfUnitLoop : C(sphere (0 : ℍ) 1, C(I, QuaternionicProjectiveSpace n)) :=
   ((⟨mk n, continuous_mk n⟩ : C(_, QuaternionicProjectiveSpace n)).comp
     (hopfLift v w hw hvw)).curry
@@ -349,13 +369,14 @@ private theorem hopfUnitLoop_apply (u : sphere (0 : ℍ) 1) (s : I) :
   (rfl)
 
 variable (v w) in
-/-- The loop `s ↦ [hopfLift (u, s)]` of `HPⁿ` at `[v]`, run as a Moore path of length `‖u - 1‖`.
-For `u = 1` it is the constant path of length zero. -/
+/-- The loop $`s \mapsto [\operatorname{hopfLift}(u, s)]` of $`HP^n` at $`[v]`, run as a Moore path
+of length $`\|u - 1\|`. For $`u = 1` it is the constant path of length zero. -/
 private def hopfLoopPath (u : sphere (0 : ℍ) 1) : MoorePath (QuaternionicProjectiveSpace n) :=
   (MoorePath.ofUnitPath (hopfUnitLoop v w hw hvw u)).rescale ‖(u : ℍ) - 1‖₊
 
 variable (v w) in
-/-- The splitting map `j : S³ → ΩHPⁿ`: the Moore loop `hopfLoopPath u` at `[v]`. -/
+/-- The splitting map $`j : S^3 \to \Omega HP^n`: the Moore loop $`\operatorname{hopfLoopPath}(u)`
+at $`[v]`. -/
 private def hopfLoop : C(sphere (0 : ℍ) 1, MooreLoopSpace (QuaternionicProjectiveSpace n) (mk n v))
     where
   toFun u :=
@@ -409,7 +430,8 @@ private theorem hopfLoop_one : hopfLoop v w hw hvw 1 = 1 :=
     rw [← MooreLoopSpace.length_toMoorePath, toMoorePath_hopfLoop, hopfLoopPath,
       MoorePath.length_rescale, unitSphere.coe_one, sub_self, nnNorm_zero]
 
-/-- The splitting loop at `u`, normalized to the unit interval, is `s ↦ [hopfLift (u, s)]`. -/
+/-- The splitting loop at {lean}`u`, normalized to the unit interval, is
+$`s \mapsto [\operatorname{hopfLift}(u, s)]`. -/
 private theorem toPath_hopfLoop (u : sphere (0 : ℍ) 1) (s : I) :
     (hopfLoop v w hw hvw u).toPath s = mk n (hopfLift v w hw hvw (u, s)) := by
   rw [MooreLoopSpace.toPath_apply, toMoorePath_hopfLoop, hopfLoopPath, MoorePath.length_rescale,
@@ -420,9 +442,10 @@ private theorem toPath_hopfLoop (u : sphere (0 : ℍ) 1) (s : I) :
     rw [hopfLift_one_left, hopfLift_one_left]
   · rw [mul_div_cancel_left₀ _ (nnNorm_sub_one_ne_zero hu), unitInterval.coe_toNNReal, projIcc_val]
 
-/-- **The splitting loop splits the boundary map**: `∂ (j_* a) = a` for every class `a` of
-`π_{k+1}(S³, 1)`. The family of lifts `(s, t) ↦ hopfLift (a t, s)` of the shifted loops starts
-at `v` and ends at the fibre loop `t ↦ v (a t)`, which is `a` read in `S³`. -/
+/-- *The splitting loop splits the boundary map*: $`\partial(j_*(a)) = a` for every class {lean}`a`
+of $`\pi_{k+1}(S^3, 1)`. The family of lifts $`(s, t) \mapsto \operatorname{hopfLift}(a(t), s)` of
+the shifted loops starts at {lean}`v` and ends at the fibre loop $`t \mapsto v(a(t))`, which is
+{lean}`a` read in $`S^3`. -/
 private theorem hopfLoopBoundaryHom_map_hopfLoop (k : ℕ)
     (a : π_ (k + 1) (sphere (0 : ℍ) 1) 1) :
     hopfLoopBoundaryHom v k (HomotopyGroup.map (hopfLoop v w hw hvw) (hopfLoop_one hw hvw) a) =
@@ -457,10 +480,10 @@ private theorem hopfLoopBoundaryHom_map_hopfLoop (k : ℕ)
 
 end Splitting
 
-/-- **The boundary map of the Hopf fibration splits on the loop space.** For `n ≥ 1` there is a
-based map `j : S³ → ΩHPⁿ` such that `∂ (j_* a) = a` for every class `a` of `π_{k+1}(S³, 1)`,
-where `∂ : π_{k+1}(ΩHPⁿ, 1) → π_{k+1}(S³, 1)` is the loop-space shift followed by the boundary
-map. -/
+/-- *The boundary map of the Hopf fibration splits on the loop space.* For $`n \ge 1` there is a
+based map $`j : S^3 \to \Omega HP^n` such that $`\partial(j_*(a)) = a` for every class $`a` of
+$`\pi_{k+1}(S^3, 1)`, where $`\partial : \pi_{k+1}(\Omega HP^n, 1) \to \pi_{k+1}(S^3, 1)` is the
+loop-space shift followed by the boundary map. -/
 theorem exists_hopfLoopBoundaryHom_map_eq (hn : n ≠ 0) :
     ∃ (j : C(sphere (0 : ℍ) 1, MooreLoopSpace (QuaternionicProjectiveSpace n) (mk n v)))
       (hj : j 1 = 1),
@@ -471,8 +494,9 @@ theorem exists_hopfLoopBoundaryHom_map_eq (hn : n ≠ 0) :
       exact_mod_cast (by omega : 4 < 4 * (n + 1))) v
   exact ⟨hopfLoop v w hw hvw, hopfLoop_one hw hvw, hopfLoopBoundaryHom_map_hopfLoop hw hvw⟩
 
-/-- **The based Hopf product realizes the splitting.** For `n ≥ 1` there is a based map
-`j : S³ → ΩHPⁿ` for which `j ⋆ Ωq : S³ × ΩS⁴ⁿ⁺³ → ΩHPⁿ` is a weak homotopy equivalence. -/
+/-- *The based Hopf product realizes the splitting.* For $`n \ge 1` there is a based map
+$`j : S^3 \to \Omega HP^n` for which
+$`j \star \Omega q : S^3 \times \Omega S^{4n+3} \to \Omega HP^n` is a weak homotopy equivalence. -/
 theorem exists_isWeakHomotopyEquivalence_hopfProduct (hn : n ≠ 0) :
     ∃ j : C(sphere (0 : ℍ) 1, MooreLoopSpace (QuaternionicProjectiveSpace n) (mk n v)),
       j 1 = 1 ∧ (hopfProduct v j).IsWeakHomotopyEquivalence := by

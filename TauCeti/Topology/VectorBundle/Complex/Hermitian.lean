@@ -9,71 +9,87 @@ public import TauCeti.Topology.VectorBundle.Complex.Structure
 public import Mathlib.Topology.VectorBundle.Riemannian
 import TauCeti.Analysis.Calculus.Bilinear
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermitian fibre metric of the complex bundle of a complex structure
 
-Let `V` be a real vector bundle whose fibres carry inner products, and let `J` be a continuous
-complex structure on `V` (`TauCeti.Bundle.ContinuousComplexStructure`), so that the fibres of `V`
-with `J` as multiplication by `i` form the complex vector bundle `J.Fiber`. The inner product of
-`V` need not make `J` orthogonal, but its average over `J`,
+Let $`V` be a real vector bundle whose fibres carry inner products, and let $`J` be a continuous
+complex structure on $`V` ({name}`TauCeti.Bundle.ContinuousComplexStructure`), so that the fibres of
+$`V` with $`J` as multiplication by $`i` form the complex vector bundle
+{name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber` of $`J`. The inner product of $`V` need not
+make $`J` orthogonal, but its average over $`J`,
 
-`⟪u, v⟫_J = (⟪u, v⟫ + ⟪J u, J v⟫) / 2`,
+$`\langle u, v\rangle_J = (\langle u, v\rangle + \langle J(u), J(v)\rangle) / 2`,
 
-does: since `J² = -1`, `⟪J u, J v⟫_J = ⟪u, v⟫_J`. This file makes `⟪·, ·⟫_J` the fibre metric of
-`J.Fiber` (`TauCeti.Bundle.ContinuousComplexStructure.riemannianMetric`, registered as a
-`RiemannianBundle` instance), so that multiplication by `i` is orthogonal on every fibre
-(`TauCeti.Bundle.ContinuousComplexStructure.inner_I_smul_I_smul`). When `J` is already orthogonal
-for the inner product of `V`, as for a structure compatible with a symplectic form and its metric,
-the average is that inner product
-(`TauCeti.Bundle.ContinuousComplexStructure.inner_eq_inner_fiberEquiv`).
+does: since $`J^2 = -1`, $`\langle J(u), J(v)\rangle_J = \langle u, v\rangle_J`. This file makes
+$`\langle \cdot, \cdot \rangle_J` the fibre metric of
+{name (full := TauCeti.Bundle.ContinuousComplexStructure.Fiber)}`Fiber` of $`J`
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.riemannianMetric`, registered as a
+{name}`Bundle.RiemannianBundle` instance), so that multiplication by $`i` is orthogonal on every
+fibre ({forward}`TauCeti.Bundle.ContinuousComplexStructure.inner_I_smul_I_smul`). When $`J` is
+already orthogonal for the inner product of $`V`, as for a structure compatible with a symplectic
+form and its metric, the average is that inner product
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.inner_eq_inner_fiberEquiv`).
 
 This is the form in which a complex vector bundle built from a real one, such as the pullback
-`f^*(TN, J)` of the tangent bundle of an almost complex manifold along a pseudoholomorphic curve,
-meets the analysis of real Cauchy–Riemann operators on Hermitian bundles: their adjoints, `L²`
+$`f^*(TN, J)` of the tangent bundle of an almost complex manifold along a pseudoholomorphic curve,
+meets the analysis of real Cauchy–Riemann operators on Hermitian bundles: their adjoints, $`L^2`
 duality and the unique continuation of their cokernels are stated for complex bundles whose fibre
-metric makes multiplication by `i` orthogonal.
+metric makes multiplication by $`i` orthogonal.
 
-The metric depends continuously on the base point when the inner products of `V` do
-(`TauCeti.Bundle.ContinuousComplexStructure.isContinuousRiemannianBundle_fiber`). Read in the
-trivialization of `J.Fiber` at `b₀`, it is the pullback along `A b ∘ M` of the average
-`(g + J'^* g) / 2`, where `g` and `J'` are the inner product and `J` read in the trivialization
-of `V` at `b₀`, `A b = (1 - J' b ∘ J' b₀) / 2` is the complex linear part of the identity, and
-`M` identifies the model fibre with `F`
-(`TauCeti.Bundle.ContinuousComplexStructure.inCoordinates_riemannianMetric_inner`). Its regularity
-on a manifold is in `TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Hermitian`.
+The metric depends continuously on the base point when the inner products of $`V` do
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.isContinuousRiemannianBundle_fiber`). Read in
+the trivialization of
+{name (full := TauCeti.Bundle.ContinuousComplexStructure.Fiber)}`Fiber` of $`J` at $`b_0`, it is
+the pullback along $`A b \circ M` of the average
+$`(g + J'^* g) / 2`, where $`g` and $`J'` are the inner product and $`J` read in the trivialization
+of $`V` at $`b_0`, $`A b = (1 - J' b \circ J' b_0) / 2` is the complex linear part of the identity,
+and $`M` identifies the model fibre with $`F`
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.inCoordinates_riemannianMetric_inner`). Its
+regularity on a manifold is in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Hermitian`.
 
-On a manifold, the same average of a `C^n` metric is
-`Bundle.ContMDiffRiemannianMetric.hermitianAverage` (an instance of
-`Bundle.ContMDiffRiemannianMetric.pullbackAverage`), through which the regularity is proved. Those
-constructions take a `C^n` metric and a `C^n` field of automorphisms, so they cannot define the
-metric here, where `V` and `J` are only continuous and the metric is needed as a
-`RiemannianBundle` instance.
+On a manifold, the same average of a $`C^n` metric is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Hermitian")}`Bundle.ContMDiffRiemannianMetric.hermitianAverage`
+(an instance of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Pullback.Average")}`Bundle.ContMDiffRiemannianMetric.pullbackAverage`),
+through which the regularity is proved. Those constructions take a $`C^n` metric and a $`C^n` field
+of automorphisms, so they cannot define the metric here, where $`V` and $`J` are only continuous and
+the metric is needed as a {name}`Bundle.RiemannianBundle` instance.
 
 ## Main definitions
 
-* `TauCeti.Bundle.ContinuousComplexStructure.riemannianMetric`: the average
-  `(⟪u, v⟫ + ⟪J u, J v⟫) / 2` of the inner products of `V`, as a fibre metric of `J.Fiber`.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.riemannianMetric`: the average
+  $`(\langle u, v\rangle + \langle J(u), J(v)\rangle) / 2` of the inner products of $`V`, as a fibre
+  metric of
+  {name (full := TauCeti.Bundle.ContinuousComplexStructure.Fiber)}`Fiber` of $`J`.
 
 ## Main results
 
-* `TauCeti.Bundle.ContinuousComplexStructure.inner_almostComplexStructureAt_apply`: agreement
-  with a linear isometry on a fibre gives orthogonality for its original inner product.
-* `TauCeti.Bundle.ContinuousComplexStructure.inner_def`: the inner product of `J.Fiber`.
-* `TauCeti.Bundle.ContinuousComplexStructure.inner_I_smul_I_smul`: multiplication by `i` is
-  orthogonal.
-* `TauCeti.Bundle.ContinuousComplexStructure.inner_eq_inner_fiberEquiv`: if `J` is
-  orthogonal for the inner product of `V`, the inner product of `J.Fiber` is that of `V`.
-* `TauCeti.Bundle.ContinuousComplexStructure.inCoordinates_riemannianMetric_inner`: the metric
-  read in the trivializations of `J.Fiber`.
-* `TauCeti.Bundle.ContinuousComplexStructure.isContinuousRiemannianBundle_fiber`: `J.Fiber` is a
-  continuous Riemannian bundle when `V` is.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.inner_almostComplexStructureAt_apply`:
+  agreement with a linear isometry on a fibre gives orthogonality for its original inner product.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.inner_def`: the inner product of
+  {name (full := TauCeti.Bundle.ContinuousComplexStructure.Fiber)}`Fiber` of $`J`.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.inner_I_smul_I_smul`: multiplication by $`i`
+  is orthogonal.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.inner_eq_inner_fiberEquiv`: if $`J` is
+  orthogonal for the inner product of $`V`, the inner product of
+  {name (full := TauCeti.Bundle.ContinuousComplexStructure.Fiber)}`Fiber` of $`J` is that of $`V`.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.inCoordinates_riemannianMetric_inner`: the
+  metric read in the trivializations of
+  {name (full := TauCeti.Bundle.ContinuousComplexStructure.Fiber)}`Fiber` of $`J`.
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.isContinuousRiemannianBundle_fiber`:
+  {name (full := TauCeti.Bundle.ContinuousComplexStructure.Fiber)}`Fiber` of $`J`
+  is a continuous Riemannian bundle when $`V` is.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford (2017),
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford (2017),
   Section 2.6 (complex structures and Hermitian metrics on symplectic vector bundles).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   (2012), Appendix C.1 (real Cauchy–Riemann operators on Hermitian bundles).
 -/
 
@@ -108,7 +124,8 @@ variable {V : B → Type*} [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProduc
 
 /-! ### The averaged inner product -/
 
-/-- The inner product of `V b` averaged over `J b`, `(u, v) ↦ (⟪u, v⟫ + ⟪J u, J v⟫) / 2`. -/
+/-- The inner product of {lean}`V b` averaged over {lean}`J b`,
+$`(u, v) \mapsto (\langle u, v\rangle + \langle J(u), J(v)\rangle) / 2`. -/
 private def averageInner (b : B) : V b →L[ℝ] V b →L[ℝ] ℝ :=
   let g : V b →L[ℝ] V b →L[ℝ] ℝ := innerSL ℝ
   (2⁻¹ : ℝ) • (g + g.bilinearComp (J b) (J b))
@@ -119,8 +136,10 @@ private theorem averageInner_apply (b : B) (u v : V b) :
     smul_eq_mul]
   rw [innerSL_apply_apply, innerSL_apply_apply]
 
-/-- The **fibre metric of the complex bundle** `J.Fiber`: the inner product of `V` averaged over
-`J`, `⟪u, v⟫_J = (⟪u, v⟫ + ⟪J u, J v⟫) / 2`, for which `J`, multiplication by `i`, is orthogonal. -/
+/-- The *fibre metric of the complex bundle* {lean}`J.Fiber`: the inner product of {lean}`V`
+averaged over {lean}`J`,
+$`\langle u, v\rangle_J = (\langle u, v\rangle + \langle J(u), J(v)\rangle) / 2`, for which
+{lean}`J`, multiplication by $`i`, is orthogonal. -/
 def riemannianMetric : _root_.Bundle.RiemannianMetric J.Fiber where
   inner b := (ContinuousLinearMap.precomp ℝ (J.fiberEquiv b : J.Fiber b →L[ℝ] V b)).comp
     ((J.averageInner b).comp (J.fiberEquiv b : J.Fiber b →L[ℝ] V b))
@@ -151,13 +170,14 @@ def riemannianMetric : _root_.Bundle.RiemannianMetric J.Fiber where
     have h₂ := real_inner_self_nonneg (x := J b (J.fiberEquiv b v))
     exact Real.sqrt_lt_sqrt real_inner_self_nonneg (by linarith)
 
-/-- The complex bundle `J.Fiber` carries the fibre metric
-`TauCeti.Bundle.ContinuousComplexStructure.riemannianMetric`, the average of the inner products of
-`V` over `J`. -/
+/-- The complex bundle {lean}`J.Fiber` carries the fibre metric
+{name}`TauCeti.Bundle.ContinuousComplexStructure.riemannianMetric`, the average of the inner
+products of {lean}`V` over {lean}`J`. -/
 instance instRiemannianBundleFiber : _root_.Bundle.RiemannianBundle J.Fiber :=
   ⟨J.riemannianMetric⟩
 
-/-- The fibre metric of `J.Fiber` is `(⟪u, v⟫ + ⟪J u, J v⟫) / 2`, read in `V`. -/
+/-- The fibre metric of {lean}`J.Fiber` is $`(\langle u, v\rangle + \langle J(u), J(v)\rangle) / 2`,
+read in {lean}`V`. -/
 @[simp]
 theorem riemannianMetric_inner_apply (b : B) (u v : J.Fiber b) :
     J.riemannianMetric.inner b u v =
@@ -171,29 +191,29 @@ section Inner
 
 open scoped _root_.Bundle
 
-/-- The inner product of `J.Fiber` is its fibre metric
-`TauCeti.Bundle.ContinuousComplexStructure.riemannianMetric`. -/
+/-- The inner product of {lean}`J.Fiber` is its fibre metric
+{name}`TauCeti.Bundle.ContinuousComplexStructure.riemannianMetric`. -/
 theorem inner_eq_riemannianMetric_inner (b : B) (u v : J.Fiber b) :
     inner ℝ u v = J.riemannianMetric.inner b u v :=
   -- The inner product of a `RiemannianBundle` is its metric by definition.
   (rfl)
 
-/-- **The inner product of `J.Fiber`** is the inner product of `V` averaged over `J`:
-`⟪u, v⟫_J = (⟪u, v⟫ + ⟪J u, J v⟫) / 2`. -/
+/-- *The inner product of {lean}`J.Fiber`* is the inner product of {lean}`V` averaged over
+{lean}`J`: $`\langle u, v\rangle_J = (\langle u, v\rangle + \langle J(u), J(v)\rangle) / 2`. -/
 theorem inner_def (b : B) (u v : J.Fiber b) :
     inner ℝ u v = 2⁻¹ * (inner ℝ (J.fiberEquiv b u) (J.fiberEquiv b v) +
       inner ℝ (J b (J.fiberEquiv b u)) (J b (J.fiberEquiv b v))) :=
   (J.inner_eq_riemannianMetric_inner b u v).trans (J.riemannianMetric_inner_apply b u v)
 
-/-- **Multiplication by `i` is orthogonal** for the inner product of `J.Fiber`. -/
+/-- *Multiplication by $`i` is orthogonal* for the inner product of {lean}`J.Fiber`. -/
 @[simp]
 theorem inner_I_smul_I_smul (b : B) (u v : J.Fiber b) :
     inner ℝ (Complex.I • u) (Complex.I • v) = inner ℝ u v := by
   rw [inner_def, inner_def, fiberEquiv_I_smul, fiberEquiv_I_smul, apply_apply, apply_apply,
     inner_neg_neg, add_comm]
 
-/-- If `J` is orthogonal for the inner product of `V` at `b`, the inner product of `J.Fiber b` is
-that of `V b`. -/
+/-- If {lean}`J` is orthogonal for the inner product of {lean}`V` at {lean}`b`, the inner product of
+{lean}`J.Fiber b` is that of {lean}`V b`. -/
 theorem inner_eq_inner_fiberEquiv {b : B}
     (hJ : ∀ u v : V b, inner ℝ (J b u) (J b v) = inner ℝ u v) (u v : J.Fiber b) :
     inner ℝ u v = inner ℝ (J.fiberEquiv b u) (J.fiberEquiv b v) := by
@@ -210,11 +230,12 @@ variable [FiniteDimensional ℝ F]
   (G : Type*) [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ F = 2 * finrank ℂ G)]
 
-/-- **The metric of `J.Fiber` in its trivialization at `b₀`.** Over `J.unitSet b₀`, the fibre
-metric of `J.Fiber` read in its trivialization at `b₀` is the pullback, along
-`A b ∘ M = J.complexLinearPart b₀ b ∘ J.modelEquiv G b₀`, of the average
-`(g b + J' b^* (g b)) / 2` of the inner product `g b` of `V` read in the trivialization of `V` at
-`b₀`, where `J' b = J.coord b₀ b` is `J` read in that trivialization. -/
+/-- *The metric of {lean}`J.Fiber` in its trivialization at {lean}`b₀`.* Over {lean}`J.unitSet b₀`,
+the fibre metric of {lean}`J.Fiber` read in its trivialization at {lean}`b₀` is the pullback, along
+$`A b \circ M` = {lean}`J.complexLinearPart b₀ b ∘ J.modelEquiv G b₀`, of the average
+$`(g(b) + J'(b)^* (g(b))) / 2` of the inner product $`g(b)` of {lean}`V` read in the trivialization
+of {lean}`V` at {lean}`b₀`, where $`J'(b)` = {lean}`J.coord b₀ b` is {lean}`J` read in that
+trivialization. -/
 theorem inCoordinates_riemannianMetric_inner {b₀ b : B} (hb : b ∈ J.unitSet b₀) :
     letI := VectorBundle.restrictScalars ℝ ℂ G J.Fiber
     ContinuousLinearMap.inCoordinates G J.Fiber (G →L[ℝ] ℝ) (fun b ↦ J.Fiber b →L[ℝ] ℝ)
@@ -246,9 +267,9 @@ theorem inCoordinates_riemannianMetric_inner {b₀ b : B} (hb : b ∈ J.unitSet 
   rw [innerSL_apply_apply, innerSL_apply_apply]
 
 open scoped _root_.Bundle in
-/-- **The complex bundle `J.Fiber` is a continuous Riemannian bundle** when the inner products of
-`V` depend continuously on the base point: its fibre metric, the average of the inner product of
-`V` over `J`, does too. -/
+/-- *The complex bundle {lean}`J.Fiber` is a continuous Riemannian bundle* when the inner products
+of {lean}`V` depend continuously on the base point: its fibre metric, the average of the inner
+product of {lean}`V` over {lean}`J`, does too. -/
 theorem isContinuousRiemannianBundle_fiber [IsContinuousRiemannianBundle F V] :
     letI := VectorBundle.restrictScalars ℝ ℂ G J.Fiber
     IsContinuousRiemannianBundle G J.Fiber := by

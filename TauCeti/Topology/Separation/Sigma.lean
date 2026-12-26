@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Separation.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation properties of disjoint unions
 
-Mathlib proves that a disjoint union `Σ i, X i` of Hausdorff spaces is Hausdorff
-(`Sigma.t2Space`). This file adds that a disjoint union of `T₁` spaces is `T₁`
-(`Sigma.t1Space`), which Mathlib does not provide, that a disjoint union of regular spaces is
-regular (`Sigma.regularSpace`), so that a disjoint union of `T₃` spaces is `T₃`, and that a
-disjoint union of normal spaces is normal (`Sigma.normalSpace`). Each summand is an open and
-closed subspace, so separating open or closed neighbourhoods constructed inside each summand stay
-open or closed in the disjoint union.
+Mathlib proves that a disjoint union $`\Sigma i, X i` of Hausdorff spaces is Hausdorff
+({name}`Sigma.t2Space`). This file adds that a disjoint union of $`T_1` spaces is $`T_1`
+({forward}`Sigma.t1Space`), which Mathlib does not provide, that a disjoint union of regular spaces
+is regular ({forward}`Sigma.regularSpace`), so that a disjoint union of $`T_3` spaces is $`T_3`, and
+that a disjoint union of normal spaces is normal ({forward}`Sigma.normalSpace`). Each summand is an
+open and closed subspace, so separating open or closed neighbourhoods constructed inside each
+summand stay open or closed in the disjoint union.
 
 Disjoint unions of disks are the spaces along which cells are attached to a cell complex, and
 their regularity and normality are used to separate points and closed subsets across attached
@@ -28,7 +31,7 @@ public section
 
 open Set Topology
 
-/-- A disjoint union of `T₁` spaces is `T₁`. -/
+/-- A disjoint union of $`T_1` spaces is $`T_1`. -/
 instance Sigma.t1Space {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
     [∀ i, T1Space (X i)] : T1Space (Σ i, X i) := by
   refine ⟨?_⟩

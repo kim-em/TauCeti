@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Topology.UniformSpace.Equicontinuity
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform equicontinuity of pairs, differences and slices
 
 This file records three ways of producing uniformly equicontinuous families.
 
-* Two uniformly equicontinuous families `F` and `G` with the same index set give the uniformly
-  equicontinuous family of pairs `i ↦ (b ↦ (F i b, G i b))` (`UniformEquicontinuous.prodMk`), and,
-  in a uniform group, the family of quotients `i ↦ F i / G i` (`UniformEquicontinuous.div`), or of
-  differences `i ↦ F i - G i` in a uniform additive group (`UniformEquicontinuous.sub`).
-* The slices `a ↦ (b ↦ f (a, b))` of a uniformly continuous map `f` on a product form a uniformly
-  equicontinuous family (`UniformContinuous.uniformEquicontinuous_curry`): two points of the second
-  factor that are close stay close after pairing them with the same point of the first factor,
-  whatever that point is. A continuous map with compact support on a product of metric spaces,
-  for instance, is uniformly continuous.
+* Two uniformly equicontinuous families $`F` and $`G` with the same index set give the uniformly
+  equicontinuous family of pairs $`i \mapsto (b \mapsto (F i b, G i b))`
+  ({forward}`UniformEquicontinuous.prodMk`), and, in a uniform group, the family of quotients
+  $`i \mapsto F i / G i` ({forward}`UniformEquicontinuous.div`), or of differences
+  $`i \mapsto F i - G i` in a uniform additive group ({forward}`UniformEquicontinuous.sub`).
+* The slices $`a \mapsto (b \mapsto f (a, b))` of a uniformly continuous map $`f` on a product form
+  a uniformly equicontinuous family ({forward}`UniformContinuous.uniformEquicontinuous_curry`): two
+  points of the second factor that are close stay close after pairing them with the same point of
+  the first factor, whatever that point is. A continuous map with compact support on a product of
+  metric spaces, for instance, is uniformly continuous.
 -/
 
 public section
@@ -32,8 +36,9 @@ open scoped Uniformity
 
 variable {ι α β γ : Type*} [UniformSpace α] [UniformSpace β] [UniformSpace γ]
 
-/-- **Pairs of uniformly equicontinuous families.** If `F` and `G` are uniformly equicontinuous
-families indexed by the same set, so is the family of pairs `b ↦ (F i b, G i b)`. -/
+/-- *Pairs of uniformly equicontinuous families.* If {lean}`F` and {lean}`G` are uniformly
+equicontinuous families indexed by the same set, so is the family of pairs
+$`b \mapsto (F i b, G i b)`. -/
 theorem UniformEquicontinuous.prodMk {F : ι → β → α} {G : ι → β → γ}
     (hF : UniformEquicontinuous F) (hG : UniformEquicontinuous G) :
     UniformEquicontinuous fun i b ↦ (F i b, G i b) := by
@@ -45,19 +50,19 @@ theorem UniformEquicontinuous.prodMk {F : ι → β → α} {G : ι → β → �
   filter_upwards [hF A hA, hG B hB] with xy h₁ h₂ i
   exact ⟨hAt (h₁ i), hBt (h₂ i)⟩
 
-/-- **Quotients of uniformly equicontinuous families.** In a uniform group, the quotient
-`b ↦ F i b / G i b` of two uniformly equicontinuous families is uniformly equicontinuous. -/
-@[to_additive /-- **Differences of uniformly equicontinuous families.** In a uniform additive
-group, the difference `b ↦ F i b - G i b` of two uniformly equicontinuous families is uniformly
+/-- *Quotients of uniformly equicontinuous families.* In a uniform group, the quotient
+$`b \mapsto F i b / G i b` of two uniformly equicontinuous families is uniformly equicontinuous. -/
+@[to_additive /-- *Differences of uniformly equicontinuous families.* In a uniform additive group,
+the difference $`b \mapsto F i b - G i b` of two uniformly equicontinuous families is uniformly
 equicontinuous. -/]
 theorem UniformEquicontinuous.div {E : Type*} [UniformSpace E] [Group E] [IsUniformGroup E]
     {F G : ι → β → E} (hF : UniformEquicontinuous F) (hG : UniformEquicontinuous G) :
     UniformEquicontinuous fun i b ↦ F i b / G i b :=
   fun _ hU ↦ hF.prodMk hG _ (uniformContinuous_div hU)
 
-/-- **The slices of a uniformly continuous map are uniformly equicontinuous.** If `f` is
-uniformly continuous on `α × β`, then the maps `b ↦ f (a, b)`, for `a ∈ α`, form a uniformly
-equicontinuous family. -/
+/-- *The slices of a uniformly continuous map are uniformly equicontinuous.* If {lean}`f` is
+uniformly continuous on $`\alpha \times \beta`, then the maps $`b \mapsto f (a, b)`, for
+$`a \in \alpha`, form a uniformly equicontinuous family. -/
 theorem UniformContinuous.uniformEquicontinuous_curry {f : α × β → γ} (hf : UniformContinuous f) :
     UniformEquicontinuous (Function.curry f) := by
   intro U hU

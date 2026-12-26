@@ -10,15 +10,17 @@ public import TauCeti.Topology.Sheaves.LocalCohomology.Basic
 import TauCeti.CategoryTheory.Sites.Limits
 import TauCeti.Topology.Sheaves.Flasque.Locality
 
+set_option doc.verso true
+
 /-!
 # The sheaf of supported sections of a sheaf of modules
 
-For a closed subset `S`, the modules `Γ_S(W, F)` form a sheaf of modules, not merely a
-presheaf. This file constructs this sheaf and its functorial inclusion into `F`, together
+For a closed subset $`S`, the modules $`\Gamma_S(W, F)` form a sheaf of modules, not merely a
+presheaf. This file constructs this sheaf and its functorial inclusion into $`F`, together
 with the factorization property of that inclusion. Forgetting scalars identifies it with
-`CategoryTheory.Sheaf.supportedSectionsSheaf` of the underlying abelian sheaf.
+{name}`CategoryTheory.Sheaf.supportedSectionsSheaf` of the underlying abelian sheaf.
 The comparison is natural
-in `F` and respects the inclusion, so abelian supported-section constructions can be used
+in $`F` and respects the inclusion, so abelian supported-section constructions can be used
 without discarding the module structure. In particular, the supported-section functor is
 additive and left exact.
 
@@ -29,8 +31,8 @@ module-valued local cohomology.
 
 ## References
 
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
-* M. Kashiwara and P. Schapira, *Sheaves on Manifolds*, §2.3 and §2.6.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
+* M. Kashiwara and P. Schapira, _Sheaves on Manifolds_, §2.3 and §2.6.
 -/
 
 public section
@@ -46,7 +48,8 @@ variable {X : TopCat.{u}} {R : Type u} [CommRing R]
 
 noncomputable section
 
-/-- The presheaf of `R`-modules of sections supported in `S`, with the restriction maps of `F`. -/
+/-- The presheaf of {lean}`R`-modules of sections supported in {lean}`S`, with the restriction maps
+of {lean}`F`. -/
 @[expose]
 def supportedSubmodulePresheaf : TopCat.Presheaf (ModuleCat.{u} R) X where
   obj W := ModuleCat.of R (F.supportedSubmodule S W.unop)
@@ -87,7 +90,7 @@ private def supportedSubmodulePresheafForgetIso :
       right_inv _ := rfl
       map_add' _ _ := rfl }) (fun _ ↦ rfl)
 
-/-- Sections supported in a closed subset form a sheaf of `R`-modules. -/
+/-- Sections supported in a closed subset form a sheaf of {lean}`R`-modules. -/
 theorem isSheaf_supportedSubmodulePresheaf : (F.supportedSubmodulePresheaf S).IsSheaf :=
   (TopCat.Presheaf.isSheaf_iff_isSheaf_comp
     (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}) _).2 <|
@@ -95,7 +98,7 @@ theorem isSheaf_supportedSubmodulePresheaf : (F.supportedSubmodulePresheaf S).Is
         (isSheaf_supportedSectionsPresheaf
           ((sheafCompose _ (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})).obj F) S)
 
-/-- The sheaf `Γ_S(F)` of `R`-module sections supported in `S`. -/
+/-- The sheaf $`\Gamma_S(F)` of {lean}`R`-module sections supported in {lean}`S`. -/
 @[expose]
 def supportedSubmoduleSheaf : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R) :=
   ⟨F.supportedSubmodulePresheaf S, F.isSheaf_supportedSubmodulePresheaf S⟩
@@ -105,7 +108,7 @@ lemma supportedSubmoduleSheaf_obj :
     (F.supportedSubmoduleSheaf S).obj = F.supportedSubmodulePresheaf S :=
   (rfl)
 
-/-- Support of a section of `Γ_S(F)` can be checked in `F`. -/
+/-- Support of a section of $`\Gamma_S(F)` can be checked in {lean}`F`. -/
 @[simp]
 lemma mem_supportedSubmodule_supportedSubmoduleSheaf_iff (T : Closeds X) (W : Opens X)
     (s : F.supportedSubmodule S W) :
@@ -144,7 +147,8 @@ instance mono_supportedSubmoduleι : Mono (F.supportedSubmoduleι S) := by
   exact Sheaf.Hom.mono_of_presheaf_mono _ _ _
 
 variable {F S} in
-/-- A morphism into `F` whose sections are supported in `S` factors through `Γ_S(F)`. -/
+/-- A morphism into {lean}`F` whose sections are supported in {lean}`S` factors through
+$`\Gamma_S(F)`. -/
 def supportedSubmoduleLift {G : Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R)}
     (φ : G ⟶ F) (h : ∀ W s, φ.hom.app W s ∈ F.supportedSubmodule S W.unop) :
     G ⟶ F.supportedSubmoduleSheaf S :=
@@ -212,7 +216,7 @@ instance isFlasque_supportedSubmoduleSheaf [TopCat.Presheaf.IsFlasque F.obj] :
     (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})).1
       (TopCat.Presheaf.IsFlasque.of_iso (F.supportedSubmodulePresheafForgetIso S).symm)
 
-/-- The functor taking a sheaf of modules to its sheaf of sections supported in `S`. -/
+/-- The functor taking a sheaf of modules to its sheaf of sections supported in {lean}`S`. -/
 abbrev supportedSubmoduleFunctor (S : Closeds X) :
     Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R) ⥤
       Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R) where
@@ -257,7 +261,7 @@ lemma coe_supportedSubmoduleFunctor_map_ι_hom_app_apply (Z S : Closeds X)
 instance additive_supportedSubmoduleFunctor : (supportedSubmoduleFunctor (R := R) S).Additive where
   map_add {F G f g} := (cancel_mono (G.supportedSubmoduleι S)).1 (by simp)
 
-/-- The functor `F ↦ Γ_S(W,F)` of sections on `W` supported in `S`. -/
+/-- The functor $`F \mapsto \Gamma_S(W,F)` of sections on {lean}`W` supported in {lean}`S`. -/
 abbrev supportedSubmoduleSectionsFunctor (W : Opens X) :
     Sheaf (Opens.grothendieckTopology X) (ModuleCat.{u} R) ⥤ ModuleCat.{u} R :=
   supportedSubmoduleFunctor S ⋙ (sheafSections _ _).obj (op W)

@@ -9,83 +9,93 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Equivalence
 public import TauCeti.AlgebraicTopology.Singular.Twisted.MayerVietoris.Pair
 public import TauCeti.AlgebraicTopology.Singular.Twisted.ProdThomPair
 public import TauCeti.Topology.VectorBundle.MayerVietoris.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence of Thom pairs with local coefficients
 
-Let `E → B` be a real vector bundle with model fibre `F`, `E₀` the complement of its zero section,
-and `L` a local coefficient system on the total space `E`, with arbitrary module fibres over an
-arbitrary ring. For a subset `W` of the base, write `Hₙ(E|_W, E₀|_W; L)` for the relative homology
-of the Thom pair over `W` (`TauCeti.thomPairOver`) with `L` restricted to `E|_W`
-(`TauCeti.thomPairOverTwistedHomology`). For `W ⊆ W'` the inclusion of pairs induces a map
-`Hₙ(E|_W, E₀|_W; L) ⟶ Hₙ(E|_{W'}, E₀|_{W'}; L)` (`TauCeti.thomPairOverTwistedHomologyMap`).
+Let $`E \to B` be a real vector bundle with model fibre $`F`, $`E_0` the complement of its zero
+section, and $`L` a local coefficient system on the total space $`E`, with arbitrary module fibres
+over an arbitrary ring. For a subset $`W` of the base, write $`H_n(E|_W, E_0|_W; L)` for the
+relative homology of the Thom pair over $`W` ({name}`TauCeti.thomPairOver`) with $`L` restricted to
+$`E|_W` ({forward}`TauCeti.thomPairOverTwistedHomology`). For $`W \subseteq W'` the inclusion of
+pairs induces a map $`H_n(E|_W, E_0|_W; L) \longrightarrow H_n(E|_{W'}, E_0|_{W'}; L)`
+({forward}`TauCeti.thomPairOverTwistedHomologyMap`).
 
-For open sets `U` and `V` of the base this file constructs the Mayer–Vietoris long exact sequence
+For open sets $`U` and $`V` of the base this file constructs the Mayer–Vietoris long exact sequence
 
 ```
 ⋯ ⟶ Hₙ(E|_{U ∩ V}, E₀|_{U ∩ V}; L) ⟶ Hₙ(E|_U, E₀|_U; L) ⊞ Hₙ(E|_V, E₀|_V; L)
   ⟶ Hₙ(E|_{U ∪ V}, E₀|_{U ∪ V}; L) ⟶ Hₙ₋₁(E|_{U ∩ V}, E₀|_{U ∩ V}; L) ⟶ ⋯
 ```
 
-(`TauCeti.thomPairOverTwistedMayerVietoris_exact₁`, `thomPairOverTwistedMayerVietoris_exact₂` and
-`thomPairOverTwistedMayerVietoris_exact₃`), whose maps are the restrictions, with a sign on the
-second component of the first map. It is the Mayer–Vietoris sequence of the pairs `(E|_U, E₀|_U)`
-and `(E|_V, E₀|_V)` of subspaces of `E`
-(`TauCeti.LocalCoefficientSystem.pairTwistedMayerVietorisδ`), read on the pairs over `U ∩ V` and
-`U ∪ V`, which are the intersection and the union of these pairs.
+({forward}`TauCeti.thomPairOverTwistedMayerVietoris_exact₁`,
+{forward (full := TauCeti.thomPairOverTwistedMayerVietoris_exact₂)}`thomPairOverTwistedMayerVietoris_exact₂`
+and
+{forward (full := TauCeti.thomPairOverTwistedMayerVietoris_exact₃)}`thomPairOverTwistedMayerVietoris_exact₃`),
+whose maps are the restrictions, with a sign on the second component of the first map. It is the
+Mayer–Vietoris sequence of the pairs $`(E|_U, E_0|_U)` and $`(E|_V, E_0|_V)` of subspaces of $`E`
+({name}`TauCeti.LocalCoefficientSystem.pairTwistedMayerVietorisδ`), read on the pairs over
+$`U \cap V` and $`U \cup V`, which are the intersection and the union of these pairs.
 
-Over a subset `W` of the base set of a linear trivialization the Thom pair is that of the product
-bundle `W × F` (`Bundle.Trivialization.thomPairOverIso`), whose homology with any local
-coefficients vanishes below the rank `r = dim F` (`TauCeti.isZero_twistedHomology_prodThomPair`);
-so does `Hₙ(E|_W, E₀|_W; L)` (`Bundle.Trivialization.isZero_thomPairOverTwistedHomology`). The
-Mayer–Vietoris sequence propagates this vanishing to finite unions of trivializing open sets
-(`TauCeti.isZero_thomPairOverTwistedHomology_biUnion`). Its map onto the homology over `U ∪ V` is
-an epimorphism when the homology over `U ∩ V` vanishes one degree lower
-(`TauCeti.epi_thomPairOverTwistedMayerVietorisFromBiprod_of_isZero`), so that morphisms out of
-`Hₙ(E|_{U ∪ V}, E₀|_{U ∪ V}; L)` are then determined over `U` and over `V`
-(`TauCeti.thomPairOverTwistedHomology_union_hom_ext`). Up to the rank degree, morphisms out of the
-homology over a finite union of trivializing open sets are therefore determined over the sets
-(`TauCeti.thomPairOverTwistedHomology_biUnion_hom_ext`).
+Over a subset $`W` of the base set of a linear trivialization the Thom pair is that of the product
+bundle $`W \times F` ({name}`Bundle.Trivialization.thomPairOverIso`), whose homology with any local
+coefficients vanishes below the rank $`r = \dim F`
+({name}`TauCeti.isZero_twistedHomology_prodThomPair`); so does $`H_n(E|_W, E_0|_W; L)`
+({forward}`Bundle.Trivialization.isZero_thomPairOverTwistedHomology`). The Mayer–Vietoris sequence
+propagates this vanishing to finite unions of trivializing open sets
+({forward}`TauCeti.isZero_thomPairOverTwistedHomology_biUnion`). Its map onto the homology over
+$`U \cup V` is an epimorphism when the homology over $`U \cap V` vanishes one degree lower
+({forward}`TauCeti.epi_thomPairOverTwistedMayerVietorisFromBiprod_of_isZero`), so that morphisms out
+of $`H_n(E|_{U \cup V}, E_0|_{U \cup V}; L)` are then determined over $`U` and over $`V`
+({forward}`TauCeti.thomPairOverTwistedHomology_union_hom_ext`). Up to the rank degree, morphisms out
+of the homology over a finite union of trivializing open sets are therefore determined over the sets
+({forward}`TauCeti.thomPairOverTwistedHomology_biUnion_hom_ext`).
 
 These are the inputs of the inductive proof of the Thom isomorphism with local coefficients,
-`Hₙ₊ᵣ(E, E₀; L) ≅ Hₙ(B; o(E) ⊗ s^*L)` with `o(E)` the orientation local system and `s` the zero
-section, over finite unions of trivializing open sets (Milnor–Stasheff, Lemma 10.3 and the proof of
-Theorem 10.4, for constant coefficients; Spanier, Chapter 5, Section 7, for local coefficients).
-For constant coefficients the corresponding statements are in
-`TauCeti.Topology.VectorBundle.MayerVietoris.Basic`.
+$`H_{n+r}(E, E_0; L) \cong H_n(B; o(E) \otimes s^*L)` with $`o(E)` the orientation local system and
+$`s` the zero section, over finite unions of trivializing open sets (Milnor–Stasheff, Lemma 10.3 and
+the proof of Theorem 10.4, for constant coefficients; Spanier, Chapter 5, Section 7, for local
+coefficients). For constant coefficients the corresponding statements are in
+{module}`TauCeti.Topology.VectorBundle.MayerVietoris.Basic`.
 
 ## Main definitions
 
-* `TauCeti.thomPairOverTwistedHomology`: `Hₙ(E|_W, E₀|_W; L)`.
-* `TauCeti.thomPairOverTwistedHomologyMap`: the map induced by an inclusion `W ⊆ W'`.
-* `TauCeti.thomPairOverTwistedMayerVietorisToBiprod`,
-  `TauCeti.thomPairOverTwistedMayerVietorisFromBiprod`,
-  `TauCeti.thomPairOverTwistedMayerVietorisδ`: the maps of the Mayer–Vietoris sequence.
-* `TauCeti.thomPairOverTwistedHomologyInterIso`, `TauCeti.thomPairOverTwistedHomologyUnionIso`:
-  the homology over `U ∩ V` and over `U ∪ V` is that of the intersection and of the union of the
-  pairs over `U` and over `V`.
+* {forward}`TauCeti.thomPairOverTwistedHomology`: $`H_n(E|_W, E_0|_W; L)`.
+* {forward}`TauCeti.thomPairOverTwistedHomologyMap`: the map induced by an inclusion
+  $`W \subseteq W'`.
+* {forward}`TauCeti.thomPairOverTwistedMayerVietorisToBiprod`,
+  {forward}`TauCeti.thomPairOverTwistedMayerVietorisFromBiprod`,
+  {forward}`TauCeti.thomPairOverTwistedMayerVietorisδ`: the maps of the Mayer–Vietoris sequence.
+* {forward}`TauCeti.thomPairOverTwistedHomologyInterIso`,
+  {forward}`TauCeti.thomPairOverTwistedHomologyUnionIso`: the homology over $`U \cap V` and over
+  $`U \cup V` is that of the intersection and of the union of the pairs over $`U` and over $`V`.
 
 ## Main results
 
-* `TauCeti.thomPairOverTwistedMayerVietoris_exact₁`, `thomPairOverTwistedMayerVietoris_exact₂`,
-  `thomPairOverTwistedMayerVietoris_exact₃`: exactness of the Mayer–Vietoris sequence.
-* `TauCeti.isZero_thomPairOverTwistedHomology_union`: vanishing over `U ∪ V` from vanishing over
-  `U`, `V` and, one degree lower, `U ∩ V`.
-* `Bundle.Trivialization.isZero_thomPairOverTwistedHomology`,
-  `TauCeti.isZero_thomPairOverTwistedHomology_biUnion`: vanishing below the rank over a
+* {forward}`TauCeti.thomPairOverTwistedMayerVietoris_exact₁`,
+  {forward (full := TauCeti.thomPairOverTwistedMayerVietoris_exact₂)}`thomPairOverTwistedMayerVietoris_exact₂`,
+  {forward (full := TauCeti.thomPairOverTwistedMayerVietoris_exact₃)}`thomPairOverTwistedMayerVietoris_exact₃`:
+  exactness of the Mayer–Vietoris sequence.
+* {forward}`TauCeti.isZero_thomPairOverTwistedHomology_union`: vanishing over $`U \cup V` from
+  vanishing over $`U`, $`V` and, one degree lower, $`U \cap V`.
+* {forward}`Bundle.Trivialization.isZero_thomPairOverTwistedHomology`,
+  {forward}`TauCeti.isZero_thomPairOverTwistedHomology_biUnion`: vanishing below the rank over a
   trivializing set and over a finite union of trivializing open sets.
-* `TauCeti.epi_thomPairOverTwistedMayerVietorisFromBiprod_of_isZero`,
-  `TauCeti.thomPairOverTwistedHomology_union_hom_ext`: the sequence is onto the homology over
-  `U ∪ V` when the homology over `U ∩ V` vanishes one degree lower.
-* `TauCeti.thomPairOverTwistedHomology_biUnion_hom_ext`: up to the rank degree, morphisms out of
-  the homology over a finite union of trivializing open sets are determined over the sets.
+* {forward}`TauCeti.epi_thomPairOverTwistedMayerVietorisFromBiprod_of_isZero`,
+  {forward}`TauCeti.thomPairOverTwistedHomology_union_hom_ext`: the sequence is onto the homology
+  over $`U \cup V` when the homology over $`U \cap V` vanishes one degree lower.
+* {forward}`TauCeti.thomPairOverTwistedHomology_biUnion_hom_ext`: up to the rank degree, morphisms
+  out of the homology over a finite union of trivializing open sets are determined over the sets.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, Lemma 10.3 and the proof of Theorem 10.4.
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill (1966), Chapter 5, Section 7.
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficients) and Section 4.D, the proof of
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill (1966), Chapter 5, Section 7.
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficients) and Section 4.D, the proof of
   Theorem 4D.10.
 -/
 
@@ -105,30 +115,31 @@ variable {R : Type u} [Ring R] {B : Type w} {F : Type*} {E : B → Type w}
   [TopologicalSpace (TotalSpace F E)] [∀ b, Zero (E b)]
   (L : LocalCoefficientSystem.{u, w, max w w'} R (TopCat.of (TotalSpace F E)))
 
-/-- The relative homology `Hₙ(E|_W, E₀|_W; L)` of the Thom pair over a subset `W` of the base, with
-coefficients in the restriction of a local coefficient system `L` on the total space. -/
+/-- The relative homology $`H_n(E|_W, E_0|_W; L)` of the Thom pair over a subset {lean}`W` of the
+base, with coefficients in the restriction of a local coefficient system {lean}`L` on the total
+space. -/
 abbrev thomPairOverTwistedHomology (W : Set B) (n : ℕ) : ModuleCat.{max w w'} R :=
   (thomPairOver F E W).twistedHomology ((LocalCoefficientSystem.pullback
     (X := TopCat.of ↥(π F E ⁻¹' W)) (ContinuousMap.subtypeVal (π F E ⁻¹' W))).obj L) n
 
-/-- The map `Hₙ(E|_W, E₀|_W; L) ⟶ Hₙ(E|_{W'}, E₀|_{W'}; L)` induced by an inclusion `W ⊆ W'` of
-subsets of the base. -/
+/-- The map $`H_n(E|_W, E_0|_W; L) \longrightarrow H_n(E|_{W'}, E_0|_{W'}; L)` induced by an
+inclusion $`W \subseteq W'` of subsets of the base. -/
 def thomPairOverTwistedHomologyMap {W W' : Set B} (h : W ⊆ W') (n : ℕ) :
     thomPairOverTwistedHomology L W n ⟶ thomPairOverTwistedHomology L W' n :=
   HomologicalComplex.homologyMap (subsetPairTwistedChainComplexMap L inter_subset_left
     inter_subset_left (preimage_mono h) (inter_subset_inter_left _ (preimage_mono h))) n
 
-/-- The map induced by an inclusion `W ⊆ W'` is induced by the map of relative twisted chains of
-the inclusion of the pairs of subsets of the total space. -/
+/-- The map induced by an inclusion $`W \subseteq W'` is induced by the map of relative twisted
+chains of the inclusion of the pairs of subsets of the total space. -/
 theorem thomPairOverTwistedHomologyMap_def {W W' : Set B} (h : W ⊆ W') (n : ℕ) :
     thomPairOverTwistedHomologyMap L h n =
       HomologicalComplex.homologyMap (subsetPairTwistedChainComplexMap L inter_subset_left
         inter_subset_left (preimage_mono h) (inter_subset_inter_left _ (preimage_mono h))) n :=
   (rfl)
 
-/-- The restriction map on twisted homology of Thom pairs over `W ⊆ W'` is the change of
-coefficients identifying the two restrictions of `L` to `E|_W`, followed by the map induced by
-`TauCeti.thomPairOverMap`. -/
+/-- The restriction map on twisted homology of Thom pairs over $`W \subseteq W'` is the change of
+coefficients identifying the two restrictions of {lean}`L` to $`E|_W`, followed by the map induced
+by {name}`TauCeti.thomPairOverMap`. -/
 theorem thomPairOverTwistedHomologyMap_eq {W W' : Set B} (h : W ⊆ W') (n : ℕ) :
     thomPairOverTwistedHomologyMap L h n =
       (thomPairOver F E W).twistedHomologyCoefficientMap
@@ -189,9 +200,9 @@ theorem isZero_thomPairOverTwistedHomology_empty (n : ℕ) :
 
 variable (U V : Set B)
 
-/-- The pair over `U ∩ V` is the intersection of the pairs over `U` and over `V`: the twisted
-homology of the Thom pair over `U ∩ V` is that of the intersection of the pairs `(E|_U, E₀|_U)` and
-`(E|_V, E₀|_V)` of subspaces of `E`. -/
+/-- The pair over $`U \cap V` is the intersection of the pairs over {lean}`U` and over {lean}`V`:
+the twisted homology of the Thom pair over $`U \cap V` is that of the intersection of the pairs
+$`(E|_U, E_0|_U)` and $`(E|_V, E_0|_V)` of subspaces of {lean}`E`. -/
 def thomPairOverTwistedHomologyInterIso (n : ℕ) :
     thomPairOverTwistedHomology L (U ∩ V) n ≅
       (TopPair.ofInclusion (X := TopCat.of (TotalSpace F E))
@@ -203,9 +214,9 @@ def thomPairOverTwistedHomologyInterIso (n : ℕ) :
     (inter_subset_inter inter_subset_left inter_subset_left) preimage_inter
     (by rw [preimage_inter, inter_inter_distrib_right])) n
 
-/-- The pair over `U ∪ V` is the union of the pairs over `U` and over `V`: the twisted homology of
-the Thom pair over `U ∪ V` is that of the union of the pairs `(E|_U, E₀|_U)` and `(E|_V, E₀|_V)` of
-subspaces of `E`. -/
+/-- The pair over $`U \cup V` is the union of the pairs over {lean}`U` and over {lean}`V`: the
+twisted homology of the Thom pair over $`U \cup V` is that of the union of the pairs
+$`(E|_U, E_0|_U)` and $`(E|_V, E_0|_V)` of subspaces of {lean}`E`. -/
 def thomPairOverTwistedHomologyUnionIso (n : ℕ) :
     thomPairOverTwistedHomology L (U ∪ V) n ≅
       (TopPair.ofInclusion (X := TopCat.of (TotalSpace F E))
@@ -217,7 +228,7 @@ def thomPairOverTwistedHomologyUnionIso (n : ℕ) :
     (union_subset_union inter_subset_left inter_subset_left) preimage_union
     (by rw [preimage_union, union_inter_distrib_right])) n
 
-/-- The identification of the homology over `U ∩ V` is induced by the inclusion of pairs. -/
+/-- The identification of the homology over $`U \cap V` is induced by the inclusion of pairs. -/
 @[simp]
 theorem thomPairOverTwistedHomologyInterIso_hom (n : ℕ) :
     (thomPairOverTwistedHomologyInterIso L U V n).hom =
@@ -227,7 +238,8 @@ theorem thomPairOverTwistedHomologyInterIso_hom (n : ℕ) :
   rw [thomPairOverTwistedHomologyInterIso, HomologicalComplex.homologyMapIso_hom,
     subsetPairTwistedChainComplexIsoOfEq_hom]
 
-/-- The inverse of the identification of the homology over `U ∩ V` is induced by an inclusion. -/
+/-- The inverse of the identification of the homology over $`U \cap V` is induced by an inclusion.
+-/
 @[simp]
 theorem thomPairOverTwistedHomologyInterIso_inv (n : ℕ) :
     (thomPairOverTwistedHomologyInterIso L U V n).inv =
@@ -237,7 +249,7 @@ theorem thomPairOverTwistedHomologyInterIso_inv (n : ℕ) :
   rw [thomPairOverTwistedHomologyInterIso, HomologicalComplex.homologyMapIso_inv,
     subsetPairTwistedChainComplexIsoOfEq_inv]
 
-/-- The identification of the homology over `U ∪ V` is induced by the inclusion of pairs. -/
+/-- The identification of the homology over $`U \cup V` is induced by the inclusion of pairs. -/
 @[simp]
 theorem thomPairOverTwistedHomologyUnionIso_hom (n : ℕ) :
     (thomPairOverTwistedHomologyUnionIso L U V n).hom =
@@ -247,7 +259,8 @@ theorem thomPairOverTwistedHomologyUnionIso_hom (n : ℕ) :
   rw [thomPairOverTwistedHomologyUnionIso, HomologicalComplex.homologyMapIso_hom,
     subsetPairTwistedChainComplexIsoOfEq_hom]
 
-/-- The inverse of the identification of the homology over `U ∪ V` is induced by an inclusion. -/
+/-- The inverse of the identification of the homology over $`U \cup V` is induced by an inclusion.
+-/
 @[simp]
 theorem thomPairOverTwistedHomologyUnionIso_inv (n : ℕ) :
     (thomPairOverTwistedHomologyUnionIso L U V n).inv =
@@ -257,9 +270,10 @@ theorem thomPairOverTwistedHomologyUnionIso_inv (n : ℕ) :
   rw [thomPairOverTwistedHomologyUnionIso, HomologicalComplex.homologyMapIso_inv,
     subsetPairTwistedChainComplexIsoOfEq_inv]
 
-/-- The first map `Hₙ(E|_{U ∩ V}, E₀|_{U ∩ V}; L) ⟶ Hₙ(E|_U, E₀|_U; L) ⊞ Hₙ(E|_V, E₀|_V; L)` of the
-Mayer–Vietoris sequence of the Thom pairs over `U` and over `V`: the restriction to `U` and minus
-the restriction to `V`. -/
+/-- The first map
+$`H_n(E|_{U \cap V}, E_0|_{U \cap V}; L) \longrightarrow H_n(E|_U, E_0|_U; L) \boxplus H_n(E|_V, E_0|_V; L)`
+of the Mayer–Vietoris sequence of the Thom pairs over {lean}`U` and over {lean}`V`: the restriction
+to {lean}`U` and minus the restriction to {lean}`V`. -/
 def thomPairOverTwistedMayerVietorisToBiprod (n : ℕ) :
     thomPairOverTwistedHomology L (U ∩ V) n ⟶
       thomPairOverTwistedHomology L U n ⊞ thomPairOverTwistedHomology L V n :=
@@ -267,7 +281,7 @@ def thomPairOverTwistedMayerVietorisToBiprod (n : ℕ) :
     (-thomPairOverTwistedHomologyMap L inter_subset_right n)
 
 /-- The first map of the Mayer–Vietoris sequence of Thom pairs is the biproduct lift of the
-restriction to `U` and minus the restriction to `V`. -/
+restriction to {lean}`U` and minus the restriction to {lean}`V`. -/
 theorem thomPairOverTwistedMayerVietorisToBiprod_def (n : ℕ) :
     thomPairOverTwistedMayerVietorisToBiprod L U V n =
       biprod.lift (thomPairOverTwistedHomologyMap L inter_subset_left n)
@@ -286,8 +300,10 @@ theorem thomPairOverTwistedMayerVietorisToBiprod_snd (n : ℕ) :
       -thomPairOverTwistedHomologyMap L inter_subset_right n :=
   biprod.lift_snd _ _
 
-/-- The second map `Hₙ(E|_U, E₀|_U; L) ⊞ Hₙ(E|_V, E₀|_V; L) ⟶ Hₙ(E|_{U ∪ V}, E₀|_{U ∪ V}; L)` of the
-Mayer–Vietoris sequence of the Thom pairs over `U` and over `V`: the sum of the restrictions. -/
+/-- The second map
+$`H_n(E|_U, E_0|_U; L) \boxplus H_n(E|_V, E_0|_V; L) \longrightarrow H_n(E|_{U \cup V}, E_0|_{U \cup V}; L)`
+of the Mayer–Vietoris sequence of the Thom pairs over {lean}`U` and over {lean}`V`: the sum of the
+restrictions. -/
 def thomPairOverTwistedMayerVietorisFromBiprod (n : ℕ) :
     thomPairOverTwistedHomology L U n ⊞ thomPairOverTwistedHomology L V n ⟶
       thomPairOverTwistedHomology L (U ∪ V) n :=
@@ -295,7 +311,7 @@ def thomPairOverTwistedMayerVietorisFromBiprod (n : ℕ) :
     (thomPairOverTwistedHomologyMap L subset_union_right n)
 
 /-- The second map of the Mayer–Vietoris sequence of Thom pairs is the biproduct desc of the
-restrictions from `U` and from `V`. -/
+restrictions from {lean}`U` and from {lean}`V`. -/
 theorem thomPairOverTwistedMayerVietorisFromBiprod_def (n : ℕ) :
     thomPairOverTwistedMayerVietorisFromBiprod L U V n =
       biprod.desc (thomPairOverTwistedHomologyMap L subset_union_left n)
@@ -315,15 +331,15 @@ theorem inr_thomPairOverTwistedMayerVietorisFromBiprod (n : ℕ) :
   biprod.inr_desc _ _
 
 /-- The first two maps of the Mayer–Vietoris sequence compose to zero: both composites are the
-restriction from `U ∩ V` to `U ∪ V`. -/
+restriction from $`U \cap V` to $`U \cup V`. -/
 @[reassoc (attr := simp)]
 theorem thomPairOverTwistedMayerVietorisToBiprod_fromBiprod (n : ℕ) :
     thomPairOverTwistedMayerVietorisToBiprod L U V n ≫
       thomPairOverTwistedMayerVietorisFromBiprod L U V n = 0 := by
   simp [thomPairOverTwistedMayerVietorisToBiprod, thomPairOverTwistedMayerVietorisFromBiprod]
 
-/-- The first map of the Mayer–Vietoris sequence of the Thom pairs is that of the pairs over `U`
-and over `V`, read on the pair over `U ∩ V`. -/
+/-- The first map of the Mayer–Vietoris sequence of the Thom pairs is that of the pairs over
+{lean}`U` and over {lean}`V`, read on the pair over $`U \cap V`. -/
 @[reassoc]
 theorem thomPairOverTwistedHomologyInterIso_hom_pairTwistedMayerVietorisToBiprod (n : ℕ) :
     (thomPairOverTwistedHomologyInterIso L U V n).hom ≫ pairTwistedMayerVietorisToBiprod L
@@ -337,8 +353,8 @@ theorem thomPairOverTwistedHomologyInterIso_hom_pairTwistedMayerVietorisToBiprod
       ← HomologicalComplex.homologyMap_comp,
       subsetPairTwistedChainComplexMap_comp_subsetPairTwistedChainComplexMap]
 
-/-- The second map of the Mayer–Vietoris sequence of the Thom pairs is that of the pairs over `U`
-and over `V`, read on the pair over `U ∪ V`. -/
+/-- The second map of the Mayer–Vietoris sequence of the Thom pairs is that of the pairs over
+{lean}`U` and over {lean}`V`, read on the pair over $`U \cup V`. -/
 @[reassoc]
 theorem thomPairOverTwistedMayerVietorisFromBiprod_thomPairOverTwistedHomologyUnionIso_hom
     (n : ℕ) :
@@ -357,11 +373,13 @@ theorem thomPairOverTwistedMayerVietorisFromBiprod_thomPairOverTwistedHomologyUn
 variable [TopologicalSpace B] [TopologicalSpace F] [∀ b, TopologicalSpace (E b)]
   [FiberBundle F E] {U V}
 
-/-- The connecting morphism `Hₙ(E|_{U ∪ V}, E₀|_{U ∪ V}; L) ⟶ Hₘ(E|_{U ∩ V}, E₀|_{U ∩ V}; L)`,
-`m + 1 = n`, of the Mayer–Vietoris sequence of the Thom pairs over open sets `U` and `V` of the
-base: the connecting morphism of the Mayer–Vietoris sequence of the pairs `(E|_U, E₀|_U)` and
-`(E|_V, E₀|_V)` of subspaces of `E` (`TauCeti.LocalCoefficientSystem.pairTwistedMayerVietorisδ`),
-read on the pairs over `U ∪ V` and over `U ∩ V`. -/
+/-- The connecting morphism
+$`H_n(E|_{U \cup V}, E_0|_{U \cup V}; L) \longrightarrow H_m(E|_{U \cap V}, E_0|_{U \cap V}; L)`,
+$`m + 1 = n`, of the Mayer–Vietoris sequence of the Thom pairs over open sets {lean}`U` and
+{lean}`V` of the base: the connecting morphism of the Mayer–Vietoris sequence of the pairs
+$`(E|_U, E_0|_U)` and $`(E|_V, E_0|_V)` of subspaces of {lean}`E`
+({name}`TauCeti.LocalCoefficientSystem.pairTwistedMayerVietorisδ`), read on the pairs over
+$`U \cup V` and over $`U \cap V`. -/
 def thomPairOverTwistedMayerVietorisδ (hU : IsOpen U) (hV : IsOpen V) (n m : ℕ)
     (h : m + 1 = n := by lia) :
     thomPairOverTwistedHomology L (U ∪ V) n ⟶ thomPairOverTwistedHomology L (U ∩ V) m :=
@@ -373,7 +391,7 @@ def thomPairOverTwistedMayerVietorisδ (hU : IsOpen U) (hV : IsOpen V) (n m : �
     (thomPairOverTwistedHomologyInterIso L U V m).inv
 
 /-- The connecting morphism of the Mayer–Vietoris sequence of the Thom pairs is that of the pairs
-`(E|_U, E₀|_U)` and `(E|_V, E₀|_V)`, read on the pairs over `U ∪ V` and over `U ∩ V`. -/
+$`(E|_U, E_0|_U)` and $`(E|_V, E_0|_V)`, read on the pairs over $`U \cup V` and over $`U \cap V`. -/
 theorem thomPairOverTwistedMayerVietorisδ_def (hU : IsOpen U) (hV : IsOpen V) (n m : ℕ)
     (h : m + 1 = n) :
     thomPairOverTwistedMayerVietorisδ L hU hV n m h =
@@ -406,8 +424,8 @@ theorem thomPairOverTwistedMayerVietorisFromBiprod_δ (hU : IsOpen U) (hV : IsOp
     thomPairOverTwistedMayerVietorisFromBiprod_thomPairOverTwistedHomologyUnionIso_hom_assoc,
     pairTwistedMayerVietorisFromBiprod_δ_assoc L _ _ _ _ _ _ n m h, zero_comp]
 
-/-- **Exactness of the Mayer–Vietoris sequence of Thom pairs with local coefficients at
-`Hₘ(E|_{U ∩ V}, E₀|_{U ∩ V}; L)`**, for open sets `U` and `V` of the base. -/
+/-- *Exactness of the Mayer–Vietoris sequence of Thom pairs with local coefficients at
+$`H_m(E|_{U \cap V}, E_0|_{U \cap V}; L)`*, for open sets {lean}`U` and {lean}`V` of the base. -/
 theorem thomPairOverTwistedMayerVietoris_exact₁ (hU : IsOpen U) (hV : IsOpen V) (n m : ℕ)
     (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (thomPairOverTwistedMayerVietorisδ_toBiprod L hU hV n m h)).Exact := by
@@ -428,8 +446,9 @@ theorem thomPairOverTwistedMayerVietoris_exact₁ (hU : IsOpen U) (hV : IsOpen V
       rw [Iso.refl_hom, Category.comp_id,
         thomPairOverTwistedHomologyInterIso_hom_pairTwistedMayerVietorisToBiprod])
 
-/-- **Exactness of the Mayer–Vietoris sequence of Thom pairs with local coefficients at
-`Hₙ(E|_U, E₀|_U; L) ⊞ Hₙ(E|_V, E₀|_V; L)`**, for open sets `U` and `V` of the base. -/
+/-- *Exactness of the Mayer–Vietoris sequence of Thom pairs with local coefficients at
+$`H_n(E|_U, E_0|_U; L) \boxplus H_n(E|_V, E_0|_V; L)`*, for open sets {lean}`U` and {lean}`V` of the
+base. -/
 theorem thomPairOverTwistedMayerVietoris_exact₂ (hU : IsOpen U) (hV : IsOpen V) (n : ℕ) :
     (ShortComplex.mk _ _ (thomPairOverTwistedMayerVietorisToBiprod_fromBiprod L U V n)).Exact := by
   obtain ⟨hA, hB, hC, hD⟩ := isOpen_thomPairOver_mayerVietoris (F := F) (E := E) hU hV
@@ -446,8 +465,8 @@ theorem thomPairOverTwistedMayerVietoris_exact₂ (hU : IsOpen U) (hV : IsOpen V
       rw [Iso.refl_hom, Category.id_comp,
         thomPairOverTwistedMayerVietorisFromBiprod_thomPairOverTwistedHomologyUnionIso_hom])
 
-/-- **Exactness of the Mayer–Vietoris sequence of Thom pairs with local coefficients at
-`Hₙ(E|_{U ∪ V}, E₀|_{U ∪ V}; L)`**, for open sets `U` and `V` of the base. -/
+/-- *Exactness of the Mayer–Vietoris sequence of Thom pairs with local coefficients at
+$`H_n(E|_{U \cup V}, E_0|_{U \cup V}; L)`*, for open sets {lean}`U` and {lean}`V` of the base. -/
 theorem thomPairOverTwistedMayerVietoris_exact₃ (hU : IsOpen U) (hV : IsOpen V) (n m : ℕ)
     (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (thomPairOverTwistedMayerVietorisFromBiprod_δ L hU hV n m h)).Exact := by
@@ -466,9 +485,11 @@ theorem thomPairOverTwistedMayerVietoris_exact₃ (hU : IsOpen U) (hV : IsOpen V
       rw [thomPairOverTwistedMayerVietorisδ_def, Category.assoc, Category.assoc, Iso.inv_hom_id,
         Category.comp_id])
 
-/-- **The end of the Mayer–Vietoris sequence of Thom pairs with local coefficients**: for open sets
-`U` and `V` of the base, if `Hₙ₋₁(E|_{U ∩ V}, E₀|_{U ∩ V}; L)` vanishes (or `n = 0`), every class
-over `U ∪ V` is a sum of restrictions of classes over `U` and over `V`. -/
+/-- *The end of the Mayer–Vietoris sequence of Thom pairs with local coefficients*: for open sets
+{lean}`U` and {lean}`V` of the base, if $`H_{n-1}(E|_{U \cap V}, E_0|_{U \cap V}; L)` vanishes (or
+$`n = 0`), every class over $`U \cup V` is a sum of restrictions of classes over {lean}`U` and over
+{lean}`V`.
+-/
 theorem epi_thomPairOverTwistedMayerVietorisFromBiprod_of_isZero (hU : IsOpen U) (hV : IsOpen V)
     {n : ℕ} (hUV : ∀ m, m + 1 = n → IsZero (thomPairOverTwistedHomology L (U ∩ V) m)) :
     Epi (thomPairOverTwistedMayerVietorisFromBiprod L U V n) := by
@@ -484,10 +505,10 @@ theorem epi_thomPairOverTwistedMayerVietorisFromBiprod_of_isZero (hU : IsOpen U)
     exact (thomPairOverTwistedMayerVietoris_exact₃ L hU hV (m + 1) m).epi_f
       ((hUV m rfl).eq_of_tgt _ _)
 
-/-- **Vanishing propagates along the Mayer–Vietoris sequence of Thom pairs**: for open sets `U` and
-`V` of the base, if `Hₙ(E|_U, E₀|_U; L)` and `Hₙ(E|_V, E₀|_V; L)` vanish, and so does
-`Hₙ₋₁(E|_{U ∩ V}, E₀|_{U ∩ V}; L)` when `n` is positive, then `Hₙ(E|_{U ∪ V}, E₀|_{U ∪ V}; L)`
-vanishes. -/
+/-- *Vanishing propagates along the Mayer–Vietoris sequence of Thom pairs*: for open sets {lean}`U`
+and {lean}`V` of the base, if $`H_n(E|_U, E_0|_U; L)` and $`H_n(E|_V, E_0|_V; L)` vanish, and so
+does $`H_{n-1}(E|_{U \cap V}, E_0|_{U \cap V}; L)` when {lean}`n` is positive, then
+$`H_n(E|_{U \cup V}, E_0|_{U \cup V}; L)` vanishes. -/
 theorem isZero_thomPairOverTwistedHomology_union (hU : IsOpen U) (hV : IsOpen V) {n : ℕ}
     (hUn : IsZero (thomPairOverTwistedHomology L U n))
     (hVn : IsZero (thomPairOverTwistedHomology L V n))
@@ -498,9 +519,10 @@ theorem isZero_thomPairOverTwistedHomology_union (hU : IsOpen U) (hV : IsOpen V)
     (((biprod_isZero_iff _ _).2 ⟨hUn, hVn⟩).eq_of_src _ _)
 
 variable {L} in
-/-- **Morphisms out of the homology over `U ∪ V` are determined over `U` and over `V`** when
-`Hₙ₋₁(E|_{U ∩ V}, E₀|_{U ∩ V}; L)` vanishes (or `n = 0`): the Mayer–Vietoris sequence of the Thom
-pairs over the open sets `U` and `V` is then onto `Hₙ(E|_{U ∪ V}, E₀|_{U ∪ V}; L)`. -/
+/-- *Morphisms out of the homology over $`U \cup V` are determined over {lean}`U` and over
+{lean}`V`* when $`H_{n-1}(E|_{U \cap V}, E_0|_{U \cap V}; L)` vanishes (or $`n = 0`): the
+Mayer–Vietoris sequence of the Thom pairs over the open sets {lean}`U` and {lean}`V` is then onto
+$`H_n(E|_{U \cup V}, E_0|_{U \cup V}; L)`. -/
 theorem thomPairOverTwistedHomology_union_hom_ext (hU : IsOpen U) (hV : IsOpen V) {n : ℕ}
     (hUV : ∀ m, m + 1 = n → IsZero (thomPairOverTwistedHomology L (U ∩ V) m))
     {T : ModuleCat.{max w w'} R} {g g' : thomPairOverTwistedHomology L (U ∪ V) n ⟶ T}
@@ -530,9 +552,9 @@ variable {R : Type u} [Ring R] {B : Type w} [TopologicalSpace B] {F : Type w}
   [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommMonoid (E b)] [∀ b, Module ℝ (E b)]
   (L : LocalCoefficientSystem.{u, w, max w w'} R (TopCat.of (TotalSpace F E)))
 
-/-- **The relative homology of the Thom pair over a trivializing set vanishes below the rank, with
-any local coefficients**: for `W` contained in the base set of a linear trivialization,
-`Hₙ(E|_W, E₀|_W; L) = 0` for `n < dim F`. -/
+/-- *The relative homology of the Thom pair over a trivializing set vanishes below the rank, with
+any local coefficients*: for {lean}`W` contained in the base set of a linear trivialization,
+$`H_n(E|_W, E_0|_W; L) = 0` for $`n < \dim F`. -/
 theorem isZero_thomPairOverTwistedHomology (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     {W : Set B} (hW : W ⊆ e.baseSet) {n : ℕ} (hn : n < finrank ℝ F) :
     IsZero (thomPairOverTwistedHomology L W n) :=
@@ -551,9 +573,9 @@ variable {R : Type u} [Ring R] {B : Type w} [TopologicalSpace B] {F : Type w}
   (L : LocalCoefficientSystem.{u, w, max w w'} R (TopCat.of (TotalSpace F E)))
 
 omit [FiniteDimensional ℝ F] [∀ b, TopologicalSpace (E b)] [FiberBundle F E] in
-/-- Intersecting a family of trivializing open sets with an open set `W₀` of the base gives a family
-of trivializing open sets: the sets `W₀ ∩ W i`, `i ∈ s`, are open and lie in base sets of linear
-trivializations. -/
+/-- Intersecting a family of trivializing open sets with an open set {lean}`W₀` of the base gives a
+family of trivializing open sets: the sets $`W_0 \cap W i`, $`i \in s`, are open and lie in base
+sets of linear trivializations. -/
 private theorem isOpen_inter_and_subset_baseSet {ι : Type*} {s : Finset ι} {W₀ : Set B}
     {W : ι → Set B} (hW₀ : IsOpen W₀) (hWo : ∀ i ∈ s, IsOpen (W i))
     (hWe : ∀ i ∈ s, ∃ (e : Trivialization F (π F E)) (_ : e.IsLinear ℝ), W i ⊆ e.baseSet) :
@@ -562,10 +584,10 @@ private theorem isOpen_inter_and_subset_baseSet {ι : Type*} {s : Finset ι} {W�
   ⟨fun i hi ↦ hW₀.inter (hWo i hi), fun i hi ↦
     (hWe i hi).imp fun _ ⟨he, hi'⟩ ↦ ⟨he, inter_subset_right.trans hi'⟩⟩
 
-/-- **The relative homology of the Thom pair over a finite union of trivializing open sets vanishes
-below the rank, with any local coefficients**: if each of the finitely many open sets `W i`,
-`i ∈ s`, lies in the base set of a linear trivialization, then `Hₙ(E|_W, E₀|_W; L) = 0` for
-`n < dim F`, where `W` is their union. -/
+/-- *The relative homology of the Thom pair over a finite union of trivializing open sets vanishes
+below the rank, with any local coefficients*: if each of the finitely many open sets $`W(i)`,
+$`i \in s`, lies in the base set of a linear trivialization, then $`H_n(E|_W, E_0|_W; L) = 0` for
+$`n < \dim F`, where {lean}`W` is their union. -/
 theorem isZero_thomPairOverTwistedHomology_biUnion {ι : Type*} (s : Finset ι) {W : ι → Set B}
     (hWo : ∀ i ∈ s, IsOpen (W i))
     (hWe : ∀ i ∈ s, ∃ (e : Trivialization F (π F E)) (_ : e.IsLinear ℝ), W i ⊆ e.baseSet)
@@ -590,10 +612,12 @@ theorem isZero_thomPairOverTwistedHomology_biUnion {ι : Type*} (s : Finset ι) 
     exact ih hinter.1 hinter.2 (by omega)
 
 variable {L} in
-/-- **Morphisms out of the homology over a finite union of trivializing open sets are determined
-over the sets**, up to the rank degree: if each of the finitely many open sets `W i`, `i ∈ s`, lies
-in the base set of a linear trivialization, `W` is their union and `n ≤ dim F`, then two morphisms
-out of `Hₙ(E|_W, E₀|_W; L)` which agree after the restriction from every `W i` are equal. -/
+/-- *Morphisms out of the homology over a finite union of trivializing open sets are determined over
+the sets*, up to the rank degree: if each of the finitely many open sets $`W(i)`, $`i \in s`, lies
+in the base set of a linear trivialization, {lean}`W` is their union and $`n \le \dim F`, then two
+morphisms out of $`H_n(E|_W, E_0|_W; L)` which agree after the restriction from every $`W(i)` are
+equal.
+-/
 theorem thomPairOverTwistedHomology_biUnion_hom_ext {ι : Type*} (s : Finset ι) {W : ι → Set B}
     (hWo : ∀ i ∈ s, IsOpen (W i))
     (hWe : ∀ i ∈ s, ∃ (e : Trivialization F (π F E)) (_ : e.IsLinear ℝ), W i ⊆ e.baseSet)

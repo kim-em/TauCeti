@@ -12,64 +12,78 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Extension
 public import TauCeti.Topology.Sphere.TangentSections.Basic
 
 import Mathlib.Algebra.Star.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced complexification and explicit unitary trivialization of sphere tangent sections
 
-Although the continuous real tangent-section module `P = TauCeti.tangentSections (Fin 3) ℝ` over
-`R = C(S², ℝ)` is not free (`TauCeti.not_free_tangentSections_fin_three`), extending scalars from
-`ℝ` to `ℂ` resolves the topological obstruction: over `R_ℂ = C(S², ℂ)`, the complexified tangent
-module `P_ℂ = TauCeti.tangentSections (Fin 3) ℂ` is free of rank two.
+Although the continuous real tangent-section module
+{forward_lean}`P = TauCeti.tangentSections (Fin 3) ℝ` over $`R = C(S^2, \mathbb{R})` is not free
+({name}`TauCeti.not_free_tangentSections_fin_three`), extending scalars from $`\mathbb{R}` to
+$`\mathbb{C}` resolves the topological obstruction: over $`R_{\mathbb{C}} = C(S^2, \mathbb{C})`, the
+complexified tangent module $`P_{\mathbb{C}}` = {lean}`TauCeti.tangentSections (Fin 3) ℂ` is free of
+rank two.
 
 This file establishes both halves of that phenomenon:
 
-1. **Balanced scalar extension (`TauCeti.tangentSectionsExtendEquiv`,
-   `TauCeti.tangentSectionsComplexifyEquiv`).** For any finite index type `ι` and any continuous
-   `ℝ`-algebra homomorphism `φ : R →ₐ[ℝ] S`, post-composition induces a ring homomorphism
-   `f : C(S_ι, R) →+* C(S_ι, S)`, and the balanced scalar extension
-   `TauCeti.BalancedExtension f (tangentSections ι R)` is canonically `C(S_ι, S)`-linearly
-   isomorphic to `tangentSections ι S`. Specializing to `ℝ → ℂ` identifies the balanced
-   complexification `R_ℂ ⊗_R P` with `P_ℂ`.
+1. *Balanced scalar extension ({forward}`TauCeti.tangentSectionsExtendEquiv`,
+   {forward}`TauCeti.tangentSectionsComplexifyEquiv`).* For any finite index type $`\iota` and any
+   continuous $`\mathbb{R}`-algebra homomorphism $`\varphi` from $`R` to $`S`, post-composition
+   induces a ring homomorphism $`f` from $`C(S_{\iota}, R)` to $`C(S_{\iota}, S)`, and the balanced
+   scalar extension $`\operatorname{BalancedExtension}(f, \operatorname{tangentSections}(\iota, R))`
+   is canonically $`C(S_{\iota}, S)`-linearly isomorphic to
+   $`\operatorname{tangentSections}(\iota, S)`. Specializing to $`\mathbb{R} \to \mathbb{C}`
+   identifies the balanced complexification $`R_{\mathbb{C}} \otimes_R P` with $`P_{\mathbb{C}}`.
 
-2. **Explicit continuous unitary frame on `S²` and rank-two freeness over `C(S², ℂ)`.** On
-   `S² ⊂ ℝ³`, projecting the constant complex vector `(1, i, 0)` orthogonally onto the complexified
-   tangent plane gives `w(x) = (1, i, 0) - (x₀ + i x₁) x`, whose pointwise Hermitian squared norm is
-   `1 + x₂² ≥ 1`. Dividing by `√(1 + x₂²)` produces a continuous unit section
-   `u = TauCeti.sphereComplexFrameFst`, and setting `v = x ⨯₃ star u`
-   (`TauCeti.sphereComplexFrameSnd`) completes `(u, v, x)` to a `3 × 3` unitary matrix
-   `TauCeti.sphereComplexFrameMatrix ∈ Matrix.unitaryGroup (Fin 3) C(S², ℂ)`. Its first two columns
-   form an explicit Hermitian-orthonormal `C(S², ℂ)`-basis
-   `TauCeti.tangentSectionsSphereTwoComplexBasis` of `tangentSections (Fin 3) ℂ`, rendering
-   `tangentSections (Fin 3) ℂ` free of rank two.
+2. *Explicit continuous unitary frame on $`S^2` and rank-two freeness over $`C(S^2, \mathbb{C})`.*
+   On $`S^2 \subset \mathbb{R}^3`, projecting the constant complex vector $`(1, i, 0)` orthogonally
+   onto the complexified tangent plane gives $`w(x) = (1, i, 0) - (x_0 + i x_1) x`, whose pointwise
+   Hermitian squared norm is $`1 + x_2^2 \ge 1`. Dividing by $`\sqrt{1 + x_2^2}` produces a
+   continuous unit section {forward_lean}`u = TauCeti.sphereComplexFrameFst`, and setting
+   $`v = x \times_3 \operatorname{star}(u)` ({forward}`TauCeti.sphereComplexFrameSnd`) completes
+   $`(u, v, x)` to a $`3 \times 3` unitary matrix
+   $`\operatorname{sphereComplexFrameMatrix} \in \operatorname{unitaryGroup}(\operatorname{Fin}(3), C(S^2, \mathbb{C}))`.
+   Its first two columns form an explicit Hermitian-orthonormal $`C(S^2, \mathbb{C})`-basis
+   {forward}`TauCeti.tangentSectionsSphereTwoComplexBasis` of
+   {forward_lean (ns := TauCeti)}`tangentSections (Fin 3) ℂ`, rendering
+   {forward_lean (ns := TauCeti)}`tangentSections (Fin 3) ℂ` free of rank two.
 
 ## Main definitions
 
-* `TauCeti.tangentSectionsExtendEquiv`: balanced scalar extension
-  `BalancedExtension ((φ : R →+* S).compLeftContinuous _ hφ) (tangentSections ι R) ≃ₗ[C(S_ι, S)]
-  tangentSections ι S`.
-* `TauCeti.tangentSectionsComplexifyEquiv`: balanced complexification
-  `R_ℂ ⊗_R tangentSections ι ℝ ≃ₗ[R_ℂ] tangentSections ι ℂ`.
-* `TauCeti.sphereComplexUnnormVec`: the unnormalized nowhere-vanishing complex tangent field
-  `w(x) = (1, i, 0) - (x₀ + i x₁) x` on `S²`.
-* `TauCeti.sphereComplexNormInv`, `TauCeti.sphereComplexNormInvComplex`: the `ℝ`- and `ℂ`-valued
-  normalizing factors `x ↦ (√(1 + x₂²))⁻¹` on `S²`.
-* `TauCeti.sphereComplexFrameFst`, `TauCeti.sphereComplexFrameSnd`: the explicit nowhere-vanishing
-  Hermitian-orthonormal complex tangent fields on `S²`.
-* `TauCeti.sphereComplexFrameMatrix`: the `3 × 3` matrix with columns `(u, v, x)` in
-  `Matrix.unitaryGroup (Fin 3) C(S², ℂ)`.
-* `TauCeti.tangentSectionsSphereTwoComplexEquiv`, `TauCeti.tangentSectionsSphereTwoComplexBasis`,
-  `TauCeti.tangentSectionsSphereTwoComplexTrivializationEquiv`: the rank-two `C(S², ℂ)`-linear
-  trivialization and basis of `tangentSections (Fin 3) ℂ`, together with the composite isomorphism
-  `R_ℂ ⊗_R P ≃ₗ[R_ℂ] R_ℂ²`.
+* {forward}`TauCeti.tangentSectionsExtendEquiv`: balanced scalar extension a
+  $`C(S_{\iota}, S)`-linear isomorphism between
+  $`\operatorname{BalancedExtension}(\operatorname{compLeftContinuous}(\varphi, h\varphi), \operatorname{tangentSections}(\iota, R))`
+  and $`\operatorname{tangentSections}(\iota, S)`.
+* {forward}`TauCeti.tangentSectionsComplexifyEquiv`: balanced complexification an
+  $`R_{\mathbb{C}}`-linear isomorphism between
+  $`R_{\mathbb{C}} \otimes_R \operatorname{tangentSections}(\iota, \mathbb{R})` and
+  $`\operatorname{tangentSections}(\iota, \mathbb{C})`.
+* {forward}`TauCeti.sphereComplexUnnormVec`: the unnormalized nowhere-vanishing complex tangent
+  field $`w(x) = (1, i, 0) - (x_0 + i x_1) x` on $`S^2`.
+* {forward}`TauCeti.sphereComplexNormInv`, {forward}`TauCeti.sphereComplexNormInvComplex`: the
+  $`\mathbb{R}`- and $`\mathbb{C}`-valued normalizing factors $`x \mapsto (\sqrt{1 + x_2^2})^{-1}`
+  on $`S^2`.
+* {forward}`TauCeti.sphereComplexFrameFst`, {forward}`TauCeti.sphereComplexFrameSnd`: the explicit
+  nowhere-vanishing Hermitian-orthonormal complex tangent fields on $`S^2`.
+* {forward}`TauCeti.sphereComplexFrameMatrix`: the $`3 \times 3` matrix with columns $`(u, v, x)` in
+  $`\operatorname{unitaryGroup}(\operatorname{Fin}(3), C(S^2, \mathbb{C}))`.
+* {forward}`TauCeti.tangentSectionsSphereTwoComplexEquiv`,
+  {forward}`TauCeti.tangentSectionsSphereTwoComplexBasis`,
+  {forward}`TauCeti.tangentSectionsSphereTwoComplexTrivializationEquiv`: the rank-two
+  $`C(S^2, \mathbb{C})`-linear trivialization and basis of
+  {forward_lean (ns := TauCeti)}`tangentSections (Fin 3) ℂ`, together with the composite isomorphism
+  from $`R_{\mathbb{C}} \otimes_R P` to $`R_{\mathbb{C}}^2`, linear over $`R_{\mathbb{C}}`.
 
 ## References
 
-* R. G. Swan, *Vector bundles and projective modules*, Trans. Amer. Math. Soc. **105** (1962),
+* R. G. Swan, _Vector bundles and projective modules_, Trans. Amer. Math. Soc. *105* (1962),
   264–277, Example 1 (for the continuous tangent-section module on spheres).
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Graduate Studies in
   Mathematics 145, American Mathematical Society (2013), Chapter I, Example 1.2.2 and Chapter II,
   §2.8 and Example 2.8.1 (for the real sphere example and scalar extension of projective modules;
-  the explicit unitary frame `(u, v, x)` above is a direct elementary construction).
+  the explicit unitary frame $`(u, v, x)` above is a direct elementary construction).
 -/
 
 public section
@@ -89,11 +103,12 @@ variable {ι : Type*} [Fintype ι]
   {S : Type*} [CommRing S] [TopologicalSpace S] [IsTopologicalRing S]
   [Algebra ℝ S] [ContinuousSMul ℝ S]
 
-/-- **Balanced scalar extension of continuous tangent sections.** For a continuous `ℝ`-algebra
-homomorphism `φ : R →ₐ[ℝ] S` with induced ring homomorphism
-`f = (φ : R →+* S).compLeftContinuous _ hφ : C(S_ι, R) →+* C(S_ι, S)`, the balanced tensor product
-`BalancedExtension f (tangentSections ι R)` is canonically isomorphic as a `C(S_ι, S)`-module to
-`tangentSections ι S`, sending `c ⊗ v` to `i ↦ c * f (v i)`. -/
+/-- *Balanced scalar extension of continuous tangent sections.* For a continuous
+$`\mathbb{R}`-algebra homomorphism {lean}`φ : R →ₐ[ℝ] S` with induced ring homomorphism
+$`f : C(S_{\iota}, R) \to_{+*} C(S_{\iota}, S)` given by {name}`RingHom.compLeftContinuous` applied
+to {lean}`(φ : R →+* S)` and {lean}`hφ`, the balanced tensor product {name}`BalancedExtension`
+$`f` ({lean}`tangentSections ι R`) is canonically isomorphic as a $`C(S_{\iota}, S)`-module to
+{lean}`tangentSections ι S`, sending $`c \otimes v` to $`i \mapsto c \cdot f(v(i))`. -/
 def tangentSectionsExtendEquiv (φ : R →ₐ[ℝ] S) (hφ : Continuous φ) :
     BalancedExtension
       ((φ : R →+* S).compLeftContinuous (sphere (0 : EuclideanSpace ℝ ι) 1) hφ)
@@ -123,9 +138,9 @@ theorem coe_tangentSectionsExtendEquiv_tmul (φ : R →ₐ[ℝ] S) (hφ : Contin
   simp only [tangentSectionsExtendEquiv, LinearEquiv.trans_apply, BalancedExtension.congr_tmul,
     LinearEquiv.coe_ofEq_apply, BalancedExtension.coe_rangeVecMulLinearEquiv_tmul]
 
-/-- Explicit formula for the inverse of `tangentSectionsExtendEquiv` through the rows of the
-orthogonal-projection matrix `1 - x xᵀ`: a tangent field `w` over `S` maps to
-`∑ i, wᵢ ⊗ (1 - x xᵀ)ᵢ`. -/
+/-- Explicit formula for the inverse of {name}`tangentSectionsExtendEquiv` through the rows of the
+orthogonal-projection matrix $`1 - x x^T`: a tangent field {lean}`w` over {lean}`S` maps to
+$`\sum_i w_i \otimes (1 - x x^T)_i`. -/
 theorem tangentSectionsExtendEquiv_symm_apply [inst : DecidableEq ι] (φ : R →ₐ[ℝ] S)
     (hφ : Continuous φ) (w : tangentSections ι S) :
     (tangentSectionsExtendEquiv φ hφ).symm w =
@@ -144,9 +159,11 @@ theorem tangentSectionsExtendEquiv_symm_apply [inst : DecidableEq ι] (φ : R �
     congrArg _ (Subtype.ext (LinearEquiv.coe_ofEq_apply _ _))
 
 variable (ι) in
-/-- **Balanced complexification of continuous tangent sections.** Extending scalars along the
-inclusion `C(S_ι, ℝ) →+* C(S_ι, ℂ)` identifies the balanced tensor product
-`C(S_ι, ℂ) ⊗_{C(S_ι, ℝ)} tangentSections ι ℝ` with `tangentSections ι ℂ`. -/
+/-- *Balanced complexification of continuous tangent sections.* Extending scalars along the
+inclusion ring homomorphism from $`C(S_{\iota}, \mathbb{R})` to $`C(S_{\iota}, \mathbb{C})`
+identifies the balanced tensor product
+$`C(S_{\iota}, \mathbb{C}) \otimes_{C(S_{\iota}, \mathbb{R})}` {lean}`tangentSections ι ℝ` with
+{lean}`tangentSections ι ℂ`. -/
 def tangentSectionsComplexifyEquiv :
     BalancedExtension
       ((algebraMap ℝ ℂ).compLeftContinuous (sphere (0 : EuclideanSpace ℝ ι) 1)
@@ -170,14 +187,14 @@ end ScalarExtension
 
 section ComplexFrame
 
-/-- The constant complex ambient vector `(1, i, 0)` in `C(S², ℂ)³` whose tangential projection
-furnishes a nowhere-vanishing complex tangent section on `S²`. -/
+/-- The constant complex ambient vector $`(1, i, 0)` in $`C(S^2, \mathbb{C})^3` whose tangential
+projection furnishes a nowhere-vanishing complex tangent section on $`S^2`. -/
 private def sphereComplexSeed :
     Fin 3 → C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ) :=
   ![1, ContinuousMap.const _ Complex.I, 0]
 
 /-- The unnormalized nowhere-vanishing complex tangent vector field
-`w(x) = (1, i, 0) - (x₀ + i x₁) x` on `S² ⊂ ℝ³`. -/
+$`w(x) = (1, i, 0) - (x_0 + i x_1) x` on $`S^2 \subset \mathbb{R}^3`. -/
 def sphereComplexUnnormVec :
     Fin 3 → C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ) :=
   sphereComplexSeed - (sphereCoord ℂ ⬝ᵥ sphereComplexSeed) • sphereCoord ℂ
@@ -200,7 +217,8 @@ theorem dotProduct_sphereCoord_sphereComplexUnnormVec :
     sphereCoord ℂ ⬝ᵥ sphereComplexUnnormVec = 0 :=
   mem_tangentSections_iff.mp sphereComplexUnnormVec_mem_tangentSections
 
-/-- The Hermitian squared norm of `w(x) = (1, i, 0) - (x₀ + i x₁) x` on `S²` is `1 + x₂²`. -/
+/-- The Hermitian squared norm of $`w(x) = (1, i, 0) - (x_0 + i x_1) x` on $`S^2` is $`1 + x_2^2`.
+-/
 @[simp]
 theorem star_sphereComplexUnnormVec_dotProduct_self :
     star sphereComplexUnnormVec ⬝ᵥ sphereComplexUnnormVec =
@@ -225,7 +243,8 @@ theorem star_sphereComplexUnnormVec_dotProduct_self :
     (sphereCoord ℂ (0 : Fin 3) ^ 2 - cI ^ 2 * sphereCoord ℂ (1 : Fin 3) ^ 2 - 1) * hsq +
     (sphereCoord ℂ (1 : Fin 3) ^ 2 - 1) * hcI_sq
 
-/-- The strictly positive continuous normalizing factor `x ↦ (√(1 + x₂²))⁻¹` on `S²`. -/
+/-- The strictly positive continuous normalizing factor $`x \mapsto (\sqrt{1 + x_2^2})^{-1}` on
+$`S^2`. -/
 def sphereComplexNormInv : C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℝ) where
   toFun x := (Real.sqrt (1 + ((x : EuclideanSpace ℝ (Fin 3)) 2) ^ 2))⁻¹
   continuous_toFun := by
@@ -248,7 +267,8 @@ theorem sphereComplexNormInv_sq_mul :
     one_apply, sphereComplexNormInv_apply, sphereCoord_apply,
     Algebra.algebraMap_self, RingHom.id_apply, inv_pow, Real.sq_sqrt hpos, inv_mul_cancel₀ hne]
 
-/-- The `ℂ`-valued normalizing factor `x ↦ ((√(1 + x₂²))⁻¹ : ℂ)` in `C(S², ℂ)`. -/
+/-- The $`\mathbb{C}`-valued normalizing factor $`x \mapsto ((\sqrt{1 + x_2^2})^{-1} : \mathbb{C})`
+in $`C(S^2, \mathbb{C})`. -/
 def sphereComplexNormInvComplex : C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ) :=
   (algebraMap ℝ ℂ).compLeftContinuous _ Complex.continuous_ofReal sphereComplexNormInv
 
@@ -264,7 +284,8 @@ theorem star_sphereComplexNormInvComplex :
   ext x
   exact Complex.conj_ofReal (sphereComplexNormInv x)
 
-/-- Over `C(S², ℂ)`, the square of `sphereComplexNormInvComplex` is the inverse of `1 + x₂²`. -/
+/-- Over $`C(S^2, \mathbb{C})`, the square of {name}`sphereComplexNormInvComplex` is the inverse of
+$`1 + x_2^2`. -/
 theorem sphereComplexNormInvComplex_sq_mul :
     sphereComplexNormInvComplex ^ 2 * (1 + sphereCoord ℂ (2 : Fin 3) ^ 2) = 1 := by
   rw [sphereComplexNormInvComplex]
@@ -277,8 +298,8 @@ theorem sphereComplexNormInvComplex_sq_mul :
     compLeftContinuous_sphereCoord (Algebra.ofId ℝ ℂ) Complex.continuous_ofReal (2 : Fin 3)
   simpa only [map_mul, map_pow, map_add, map_one, hc] using h
 
-/-- First vector of the continuous unitary tangent frame on `S²`:
-`u(x) = (1 + x₂²)⁻¹/² ((1, i, 0) - (x₀ + i x₁) x)`. -/
+/-- First vector of the continuous unitary tangent frame on $`S^2`:
+$`u(x) = (1 + x_2^2)^{-1/2} ((1, i, 0) - (x_0 + i x_1) x)`. -/
 def sphereComplexFrameFst :
     Fin 3 → C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ) :=
   sphereComplexNormInvComplex • sphereComplexUnnormVec
@@ -287,7 +308,8 @@ theorem sphereComplexFrameFst_def :
     sphereComplexFrameFst = sphereComplexNormInvComplex • sphereComplexUnnormVec :=
   (rfl)
 
-/-- Second vector of the continuous unitary tangent frame on `S²`: `v(x) = x ⨯₃ star (u(x))`. -/
+/-- Second vector of the continuous unitary tangent frame on $`S^2`:
+$`v(x) = x \times_3 \operatorname{star}(u(x))`. -/
 def sphereComplexFrameSnd :
     Fin 3 → C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ) :=
   sphereCoord ℂ ⨯₃ star sphereComplexFrameFst
@@ -358,8 +380,8 @@ theorem star_sphereComplexFrameSnd_dotProduct_self :
     star_sphereComplexFrameFst_dotProduct_self, dotProduct_comm sphereComplexFrameFst,
     dotProduct_sphereCoord_sphereComplexFrameFst, mul_zero, sub_zero, mul_one]
 
-/-- The continuous `3 × 3` matrix over `C(S², ℂ)` with columns
-`(sphereComplexFrameFst, sphereComplexFrameSnd, sphereCoord ℂ)`. -/
+/-- The continuous $`3 \times 3` matrix over $`C(S^2, \mathbb{C})` with columns
+{lean}`(sphereComplexFrameFst, sphereComplexFrameSnd, sphereCoord (ι := Fin 3) ℂ)`. -/
 def sphereComplexFrameMatrix :
     Matrix (Fin 3) (Fin 3) C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ) :=
   (Matrix.of ![sphereComplexFrameFst, sphereComplexFrameSnd, sphereCoord ℂ])ᵀ
@@ -387,8 +409,9 @@ theorem conjTranspose_mul_sphereComplexFrameMatrix :
   rw [hmul]
   fin_cases i <;> fin_cases j <;> simp
 
-/-- `(sphereComplexFrameFst, sphereComplexFrameSnd, sphereCoord ℂ)` defines an element of the
-unitary group `U₃(C(S², ℂ))`. -/
+/-- The triple
+{lean}`(sphereComplexFrameFst, sphereComplexFrameSnd, sphereCoord (ι := Fin 3) ℂ)`
+defines an element of the unitary group $`U_3(C(S^2, \mathbb{C}))`. -/
 theorem sphereComplexFrameMatrix_mem_unitaryGroup :
     sphereComplexFrameMatrix ∈
       Matrix.unitaryGroup (Fin 3) C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ) :=
@@ -399,8 +422,8 @@ theorem sphereComplexFrameMatrix_mul_conjTranspose :
     sphereComplexFrameMatrix * sphereComplexFrameMatrixᴴ = 1 :=
   Matrix.mem_unitaryGroup_iff.mp sphereComplexFrameMatrix_mem_unitaryGroup
 
-/-- Orthonormal expansion of any ambient complex field `z : C(S², ℂ)³` along the unitary frame
-`(sphereComplexFrameFst, sphereComplexFrameSnd, sphereCoord ℂ)`. -/
+/-- Orthonormal expansion of any ambient complex field $`z : C(S^2, \mathbb{C})^3` along the unitary
+frame {lean}`(sphereComplexFrameFst, sphereComplexFrameSnd, sphereCoord (ι := Fin 3) ℂ)`. -/
 theorem sphereComplexFrame_reconstruct
     (z : Fin 3 → C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ)) :
     (star sphereComplexFrameFst ⬝ᵥ z) • sphereComplexFrameFst +
@@ -428,8 +451,8 @@ theorem sphereComplexFrame_reconstruct
   rw [hcols, h0, h1, h2] at hmul
   exact hmul
 
-/-- Every complex tangent section on `S²` expands uniquely along `sphereComplexFrameFst` and
-`sphereComplexFrameSnd`. -/
+/-- Every complex tangent section on $`S^2` expands uniquely along {name}`sphereComplexFrameFst` and
+{name}`sphereComplexFrameSnd`. -/
 theorem sphereComplexFrame_reconstruct_of_mem_tangentSections
     {z : Fin 3 → C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ)}
     (hz : z ∈ tangentSections (Fin 3) ℂ) :
@@ -441,9 +464,10 @@ theorem sphereComplexFrame_reconstruct_of_mem_tangentSections
     funext fun _ ↦ zero_mul _
   rwa [mem_tangentSections_iff.mp hz, h0, add_zero] at h
 
-/-- **Explicit rank-two trivialization of `tangentSections (Fin 3) ℂ` over `C(S², ℂ)`.**
-Sends `(c₀, c₁)` to `c₀ • sphereComplexFrameFst + c₁ • sphereComplexFrameSnd`, with inverse
-`z ↦ (star sphereComplexFrameFst ⬝ᵥ z, star sphereComplexFrameSnd ⬝ᵥ z)`. -/
+/-- *Explicit rank-two trivialization of {lean}`tangentSections (Fin 3) ℂ` over
+$`C(S^2, \mathbb{C})`.* Sends $`(c_0, c_1)` to
+$`c_0 \cdot \operatorname{sphereComplexFrameFst} + c_1 \cdot \operatorname{sphereComplexFrameSnd}`,
+with inverse {lean}`fun z ↦ (star sphereComplexFrameFst ⬝ᵥ z, star sphereComplexFrameSnd ⬝ᵥ z)`. -/
 def tangentSectionsSphereTwoComplexEquiv :
     (Fin 2 → C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ)) ≃ₗ[
       C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ)]
@@ -483,8 +507,8 @@ theorem tangentSectionsSphereTwoComplexEquiv_symm_apply
       ![star sphereComplexFrameFst ⬝ᵥ z.val, star sphereComplexFrameSnd ⬝ᵥ z.val] :=
   (rfl)
 
-/-- `tangentSectionsSphereTwoComplexEquiv` is unitary with respect to the `C(S², ℂ)`-valued
-Hermitian pairing `star a ⬝ᵥ b`. -/
+/-- {name}`tangentSectionsSphereTwoComplexEquiv` is unitary with respect to the
+$`C(S^2, \mathbb{C})`-valued Hermitian pairing $`\operatorname{star}(a) \cdot_v b`. -/
 theorem star_tangentSectionsSphereTwoComplexEquiv_dotProduct
     (c d : Fin 2 → C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ)) :
     star (tangentSectionsSphereTwoComplexEquiv c : Fin 3 → _) ⬝ᵥ
@@ -498,8 +522,8 @@ theorem star_tangentSectionsSphereTwoComplexEquiv_dotProduct
   simp only [dotProduct, Fin.sum_univ_two, Pi.star_apply]
   ring
 
-/-- The explicit `C(S², ℂ)`-basis `(sphereComplexFrameFst, sphereComplexFrameSnd)` of
-`tangentSections (Fin 3) ℂ`. -/
+/-- The explicit $`C(S^2, \mathbb{C})`-basis {lean}`(sphereComplexFrameFst, sphereComplexFrameSnd)`
+of {lean}`tangentSections (Fin 3) ℂ`. -/
 def tangentSectionsSphereTwoComplexBasis :
     Module.Basis (Fin 2) C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ)
       (tangentSections (Fin 3) ℂ) :=
@@ -507,10 +531,12 @@ def tangentSectionsSphereTwoComplexBasis :
     (Pi.basisFun C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ) (Fin 2))
     tangentSectionsSphereTwoComplexEquiv
 
-/-- The first vector of `tangentSectionsSphereTwoComplexBasis` is `sphereComplexFrameFst`.
+/-- The first vector of {name}`tangentSectionsSphereTwoComplexBasis` is
+{name}`sphereComplexFrameFst`.
 
-Not a `simp` lemma, unlike `coe_tangentSectionsSphereTwoComplexBasis_one`: `simp` tries `map_zero`
-on the basis applied to `0`, whose `ZeroHomClass` search times out in large environments. -/
+Not a {tactic}`simp` lemma, unlike {forward}`coe_tangentSectionsSphereTwoComplexBasis_one`:
+{tactic}`simp` tries {name}`map_zero` on the basis applied to $`0`, whose {name}`ZeroHomClass`
+search times out in large environments. -/
 theorem coe_tangentSectionsSphereTwoComplexBasis_zero :
     (tangentSectionsSphereTwoComplexBasis 0 :
       Fin 3 → C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ)) =
@@ -530,10 +556,12 @@ instance : Module.Free C(sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ℂ)
     (tangentSections (Fin 3) ℂ) :=
   Module.Free.of_basis tangentSectionsSphereTwoComplexBasis
 
-/-- **Balanced complexification trivializes the tangent-section module on `S²`.** Composing
-`tangentSectionsComplexifyEquiv (Fin 3)` with `tangentSectionsSphereTwoComplexEquiv.symm` identifies
-the balanced scalar extension `C(S², ℂ) ⊗_{C(S², ℝ)} tangentSections (Fin 3) ℝ` with the free
-rank-two module `C(S², ℂ)²` (contrast with `not_free_tangentSections_fin_three`). -/
+/-- *Balanced complexification trivializes the tangent-section module on $`S^2`.* Composing
+{lean}`tangentSectionsComplexifyEquiv (Fin 3)` with
+{lean}`tangentSectionsSphereTwoComplexEquiv.symm` identifies the balanced scalar extension
+$`C(S^2, \mathbb{C}) \otimes_{C(S^2, \mathbb{R})}` {lean}`tangentSections (Fin 3) ℝ` with the free
+rank-two module $`C(S^2, \mathbb{C})^2` (contrast with {name}`not_free_tangentSections_fin_three`).
+-/
 def tangentSectionsSphereTwoComplexTrivializationEquiv :
     BalancedExtension
       ((algebraMap ℝ ℂ).compLeftContinuous (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)

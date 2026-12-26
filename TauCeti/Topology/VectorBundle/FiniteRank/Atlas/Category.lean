@@ -9,24 +9,29 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of variable-rank bundle atlases
 
-The objects `FiniteRankAtlas 𝕜 X` form a category whose morphisms are fibrewise linear
-maps continuous on the reconstructed total spaces. The ranks of the source and target
-may differ and need not be bounded. Neither compactness nor separation assumptions on
-the base are needed.
+The objects {name (full := TauCeti.FiniteRankAtlas)}`FiniteRankAtlas` over $`\Bbbk` and $`X` form a
+category whose morphisms are fibrewise linear maps continuous on the reconstructed total
+spaces. The ranks of the source and target may differ and need not be bounded. Neither
+compactness nor separation assumptions on the base are needed.
 
-`totalSpaceFunctor` faithfully realizes these morphisms as continuous maps, while
-`fiberFunctor` evaluates them as linear maps. `isoMk` constructs bundle isomorphisms
-from fibrewise linear equivalences with continuous forward and inverse total-space
-maps. Conversely, applying these functors to an isomorphism gives a native
-`ModuleCat` linear equivalence and a `TopCat` homeomorphism. In particular such an
-isomorphism preserves rank.
+{forward (full := TauCeti.FiniteRankAtlas.totalSpaceFunctor)}`totalSpaceFunctor` faithfully realizes
+these morphisms as continuous maps, while
+{forward (full := TauCeti.FiniteRankAtlas.fiberFunctor)}`fiberFunctor` evaluates them as linear
+maps. {forward (full := TauCeti.FiniteRankAtlas.isoMk)}`isoMk` constructs bundle isomorphisms from
+fibrewise linear equivalences with continuous forward and inverse total-space maps. Conversely,
+applying these functors to an isomorphism gives a native {name}`ModuleCat` linear equivalence and a
+{name}`TopCat` homeomorphism. In particular such an isomorphism preserves rank.
 
 The topology used here is the glued native vector-bundle-core topology from
-`FiniteRankAtlas.totalSpaceHomeomorph`, not the product topology on the coordinates.
+{name (full := TauCeti.FiniteRankAtlas.totalSpaceHomeomorph)}`FiniteRankAtlas.totalSpaceHomeomorph`,
+not the product topology on the coordinates.
 -/
 
 public section
@@ -67,7 +72,7 @@ def totalSpaceMap (f : Hom A D) : C(TotalSpace Unit A.Fiber, TotalSpace Unit D.F
 end Hom
 
 /-- The category of small variable-rank atlases with genuine continuous linear
-bundle maps. For real or complex scalars both objects and morphisms lie in `Type u`. -/
+bundle maps. For real or complex scalars both objects and morphisms lie in {lean}`Type u`. -/
 instance : Category (FiniteRankAtlas 𝕜 X) where
   Hom := Hom
   id A :=
@@ -101,13 +106,14 @@ variable {A D C : FiniteRankAtlas 𝕜 X}
 
 namespace Hom
 
-/-- Every fibre map of an atlas morphism is continuous, without assuming completeness of `𝕜`. -/
+/-- Every fibre map of an atlas morphism is continuous, without assuming completeness of {lean}`𝕜`.
+-/
 @[continuity, fun_prop]
 theorem continuous_fiberMap (f : A ⟶ D) (x : X) : Continuous (f.fiberMap x) :=
   (D.isInducing_mk x).continuous_iff.2 <|
     f.continuous_totalSpaceMap.comp (A.isInducing_mk x).continuous
 
-/-- The continuous linear map on the fibre at `x` induced by an atlas morphism. -/
+/-- The continuous linear map on the fibre at {lean}`x` induced by an atlas morphism. -/
 def fiberCLM (f : A ⟶ D) (x : X) : A.Fiber x →L[𝕜] D.Fiber x :=
   ⟨f.fiberMap x, f.continuous_fiberMap x⟩
 

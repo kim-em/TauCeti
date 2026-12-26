@@ -9,39 +9,46 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Normed.Lp.ProdLp.Sphere
 public import TauCeti.Analysis.Normed.Module.Normalize
 public import TauCeti.Topology.Constructions.UnreducedSuspension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unreduced suspension of a sphere is a sphere
 
-For a real normed space `E`, the map `[x, t] ↦ (2 √(t (1 - t)) • x, 1 - 2 t)` sends the unreduced
-suspension of the unit sphere of `E` into the unit sphere of the `L²` product `WithLp 2 (E × ℝ)`,
-since `4 t (1 - t) + (1 - 2 t)² = 1`. The end `t = 0` goes to the pole `(0, 1)` and the end
-`t = 1` to the pole `(0, -1)`. The map is always injective, and surjective when the sphere of `E`
-is nonempty, that is when `E` is nontrivial. When `E` is finite dimensional the suspension is
-compact and the sphere is Hausdorff, so this bijection is a homeomorphism. For Euclidean spheres
-this is `SSⁿ ≅ Sⁿ⁺¹`, with the suspension coordinate last.
+For a real normed space $`E`, the map $`[x, t] \mapsto (2 \sqrt{t (1 - t)} \cdot x, 1 - 2 t)` sends
+the unreduced suspension of the unit sphere of $`E` into the unit sphere of the $`L^2` product
+{forward_lean}`WithLp 2 (E × ℝ)`, since $`4 t (1 - t) + (1 - 2 t)^2 = 1`. The end $`t = 0` goes to
+the pole $`(0, 1)` and the end $`t = 1` to the pole $`(0, -1)`. The map is always injective, and
+surjective when the sphere of $`E` is nonempty, that is when $`E` is nontrivial. When $`E` is finite
+dimensional the suspension is compact and the sphere is Hausdorff, so this bijection is a
+homeomorphism. For Euclidean spheres this is $`SS^n \cong S^{n+1}`, with the suspension coordinate
+last.
 
-The coordinates are chosen to match `TauCeti.sphereJoinHomeomorph`: a point of the join of two
-spheres with join coordinate `t` has squared norms `1 - t` and `t` in its two components, and the
-Hopf construction keeps `t`, so the last coordinate `1 - 2 t` of its image is the difference of
-these squared norms (`TauCeti.coe_sphereHopfMap`).
+The coordinates are chosen to match
+{name (scope := "TauCeti.Topology.Sphere.Join")}`TauCeti.sphereJoinHomeomorph`: a point of the join
+of two spheres with join coordinate $`t` has squared norms $`1 - t` and $`t` in its two components,
+and the Hopf construction keeps $`t`, so the last coordinate $`1 - 2 t` of its image is the
+difference of these squared norms
+({name (scope := "TauCeti.Topology.Sphere.HopfConstruction")}`TauCeti.coe_sphereHopfMap`).
 
 ## Main declarations
 
-* `TauCeti.sphereUnreducedSuspensionMap`: the continuous map
-  `UnreducedSuspension (sphere (0 : E) 1) → sphere (0 : WithLp 2 (E × ℝ)) 1`.
-* `TauCeti.sphereUnreducedSuspensionMap_injective`,
-  `TauCeti.sphereUnreducedSuspensionMap_surjective`: it is bijective.
-* `TauCeti.sphereUnreducedSuspensionHomeomorph`: for finite-dimensional `E`, the homeomorphism of
-  the unreduced suspension of the unit sphere with the unit sphere of `WithLp 2 (E × ℝ)`; its
-  inverse is given by `TauCeti.sphereUnreducedSuspensionHomeomorph_symm_apply`.
-* `TauCeti.euclideanSphereUnreducedSuspensionHomeomorph`: the homeomorphism `SSⁿ ≃ₜ Sⁿ⁺¹` of unit
-  spheres in Euclidean spaces.
+* {forward}`TauCeti.sphereUnreducedSuspensionMap`: the continuous map from the unreduced suspension
+  of the unit sphere of $`E` to the unit sphere of {forward_lean}`WithLp 2 (E × ℝ)`.
+* {forward}`TauCeti.sphereUnreducedSuspensionMap_injective`,
+  {forward}`TauCeti.sphereUnreducedSuspensionMap_surjective`: it is bijective.
+* {forward}`TauCeti.sphereUnreducedSuspensionHomeomorph`: for finite-dimensional $`E`, the
+  homeomorphism of the unreduced suspension of the unit sphere with the unit sphere of
+  {forward_lean}`WithLp 2 (E × ℝ)`; its inverse is given by
+  {forward}`TauCeti.sphereUnreducedSuspensionHomeomorph_symm_apply`.
+* {forward}`TauCeti.euclideanSphereUnreducedSuspensionHomeomorph`: the homeomorphism
+  $`SS^n \simeq_t S^{n+1}` of unit spheres in Euclidean spaces.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0, *Operations on Spaces*, the suspension `SX` and `SSⁿ = Sⁿ⁺¹`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Chapter 0, _Operations on Spaces_, the suspension $`SX` and $`SS^n = S^{n+1}`.
 -/
 
 public section
@@ -54,15 +61,15 @@ open Metric unitInterval WithLp
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The squared norms `4 t (1 - t)` and `(1 - 2 t)²` of the two components of the image of
-`[x, t]` add up to `1`. -/
+/-- The squared norms $`4 t (1 - t)` and $`(1 - 2 t)^2` of the two components of the image of
+$`[x, t]` add up to $`1`. -/
 private lemma two_mul_sqrt_mul_one_sub_sq_add_sq (t : I) :
     (2 * √((t : ℝ) * (1 - t))) ^ 2 + (1 - 2 * (t : ℝ)) ^ 2 = 1 := by
   rw [mul_pow, Real.sq_sqrt (mul_nonneg (nonneg t) (sub_nonneg.2 (le_one t)))]
   ring
 
-/-- The map `(x, t) ↦ (2 √(t (1 - t)) • x, 1 - 2 t)` from `Sᴱ × I` to the unit sphere of the `L²`
-product, before passing to the unreduced suspension. -/
+/-- The map $`(x, t) \mapsto (2 \sqrt{t (1 - t)} \cdot x, 1 - 2 t)` from $`S^E \times I` to the unit
+sphere of the $`L^2` product, before passing to the unreduced suspension. -/
 private def sphereUnreducedSuspensionMapAux :
     C(sphere (0 : E) 1 × I, sphere (0 : WithLp 2 (E × ℝ)) 1) where
   toFun p := ⟨toLp 2 ((2 * √((p.2 : ℝ) * (1 - p.2))) • (p.1 : E), 1 - 2 * (p.2 : ℝ)), by
@@ -75,9 +82,10 @@ private def sphereUnreducedSuspensionMapAux :
     refine Continuous.subtype_mk ((prod_continuous_toLp 2 E ℝ).comp ?_) _
     fun_prop
 
-/-- The map `[x, t] ↦ (2 √(t (1 - t)) • x, 1 - 2 t)` from the unreduced suspension of the unit
-sphere of `E` to the unit sphere of `WithLp 2 (E × ℝ)`. It is a homeomorphism when `E` is
-nontrivial and finite dimensional (`TauCeti.sphereUnreducedSuspensionHomeomorph`). -/
+/-- The map $`[x, t] \mapsto (2 \sqrt{t (1 - t)} \cdot x, 1 - 2 t)` from the unreduced suspension of
+the unit sphere of {lean}`E` to the unit sphere of {lean}`WithLp 2 (E × ℝ)`. It is a homeomorphism
+when {lean}`E` is nontrivial and finite dimensional
+({forward}`TauCeti.sphereUnreducedSuspensionHomeomorph`). -/
 def sphereUnreducedSuspensionMap :
     C(UnreducedSuspension (sphere (0 : E) 1), sphere (0 : WithLp 2 (E × ℝ)) 1) :=
   UnreducedSuspension.lift sphereUnreducedSuspensionMapAux
@@ -90,8 +98,8 @@ theorem coe_sphereUnreducedSuspensionMap_mk (x : sphere (0 : E) 1) (t : I) :
       toLp 2 ((2 * √((t : ℝ) * (1 - t))) • (x : E), 1 - 2 * (t : ℝ)) := by
   simp [sphereUnreducedSuspensionMap, sphereUnreducedSuspensionMapAux]
 
-/-- The map from the unreduced suspension of a sphere to the sphere of the `L²` product with `ℝ`
-is injective. -/
+/-- The map from the unreduced suspension of a sphere to the sphere of the $`L^2` product with
+$`\mathbb{R}` is injective. -/
 theorem sphereUnreducedSuspensionMap_injective :
     Function.Injective (sphereUnreducedSuspensionMap (E := E)) := by
   intro a b hab
@@ -109,8 +117,8 @@ theorem sphereUnreducedSuspensionMap_injective :
     (sub_pos.2 (lt_of_le_of_ne (le_one s) fun h => hs₁ (Subtype.ext h)))
 
 omit [NormedSpace ℝ E] in
-/-- The suspension coordinate `(1 - c) / 2` of a unit vector `(a, c)` of the `L²` product with `ℝ`
-lies in the unit interval. -/
+/-- The suspension coordinate $`(1 - c) / 2` of a unit vector $`(a, c)` of the $`L^2` product with
+$`\mathbb{R}` lies in the unit interval. -/
 theorem one_sub_snd_div_two_mem_unitInterval (p : sphere (0 : WithLp 2 (E × ℝ)) 1) :
     (1 - (p : WithLp 2 (E × ℝ)).snd) / 2 ∈ I := by
   have hn := sq_norm_fst_add_sq_norm_snd_eq_one p
@@ -120,9 +128,9 @@ theorem one_sub_snd_div_two_mem_unitInterval (p : sphere (0 : WithLp 2 (E × ℝ
     by nlinarith [sq_nonneg ‖(p : WithLp 2 (E × ℝ)).fst‖,
       sq_nonneg ((p : WithLp 2 (E × ℝ)).snd - 1)]⟩
 
-/-- A unit vector `(a, c)` of the `L²` product with `ℝ` is the image of the point
-`[a / ‖a‖, (1 - c) / 2]` of the unreduced suspension, where the direction of `a` is
-`TauCeti.sphereDirection` with any fallback unit vector `e`. -/
+/-- A unit vector $`(a, c)` of the $`L^2` product with $`\mathbb{R}` is the image of the point
+$`[a / \|a\|, (1 - c) / 2]` of the unreduced suspension, where the direction of $`a` is
+{name}`TauCeti.sphereDirection` with any fallback unit vector {lean}`e`. -/
 theorem sphereUnreducedSuspensionMap_mk_sphereDirection (e : sphere (0 : E) 1)
     (p : sphere (0 : WithLp 2 (E × ℝ)) 1) :
     sphereUnreducedSuspensionMap (UnreducedSuspension.mk _
@@ -142,7 +150,7 @@ theorem sphereUnreducedSuspensionMap_mk_sphereDirection (e : sphere (0 : E) 1)
   rfl
 
 /-- The map from the unreduced suspension of the unit sphere of a nontrivial space to the sphere
-of the `L²` product with `ℝ` is surjective. -/
+of the $`L^2` product with $`\mathbb{R}` is surjective. -/
 theorem sphereUnreducedSuspensionMap_surjective [Nontrivial E] :
     Function.Surjective (sphereUnreducedSuspensionMap (E := E)) := by
   obtain ⟨e⟩ := (NormedSpace.sphere_nonempty (x := (0 : E)) (r := 1)).2 zero_le_one |>.coe_sort
@@ -155,9 +163,11 @@ theorem sphereUnreducedSuspensionMap_bijective [Nontrivial E] :
 variable [Nontrivial E] [FiniteDimensional ℝ E]
 
 variable (E) in
-/-- **The unreduced suspension of a sphere is a sphere.** For a nontrivial finite-dimensional real
-normed space `E`, the map `[x, t] ↦ (2 √(t (1 - t)) • x, 1 - 2 t)` is a homeomorphism from the
-unreduced suspension of the unit sphere of `E` to the unit sphere of `WithLp 2 (E × ℝ)`. -/
+/-- *The unreduced suspension of a sphere is a sphere.* For a nontrivial finite-dimensional real
+normed space {lean}`E`, the map $`[x, t] \mapsto (2 \sqrt{t (1 - t)} \cdot x, 1 - 2 t)` is a
+homeomorphism from the unreduced suspension of the unit sphere of {lean}`E` to the unit sphere of
+{lean}`WithLp 2 (E × ℝ)`.
+-/
 def sphereUnreducedSuspensionHomeomorph :
     UnreducedSuspension (sphere (0 : E) 1) ≃ₜ sphere (0 : WithLp 2 (E × ℝ)) 1 :=
   sphereUnreducedSuspensionMap.continuous.homeoOfEquivCompactToT2
@@ -173,9 +183,9 @@ theorem sphereUnreducedSuspensionHomeomorph_symm_sphereUnreducedSuspensionMap
     (sphereUnreducedSuspensionHomeomorph E).symm (sphereUnreducedSuspensionMap z) = z :=
   (sphereUnreducedSuspensionHomeomorph E).symm_apply_apply z
 
-/-- The inverse of `TauCeti.sphereUnreducedSuspensionHomeomorph` sends a unit vector `(a, c)` to
-the point `[a / ‖a‖, (1 - c) / 2]` of the unreduced suspension, where the direction of `a` is
-`TauCeti.sphereDirection` with any fallback unit vector `e`. -/
+/-- The inverse of {name}`TauCeti.sphereUnreducedSuspensionHomeomorph` sends a unit vector $`(a, c)`
+to the point $`[a / \|a\|, (1 - c) / 2]` of the unreduced suspension, where the direction of $`a` is
+{name}`TauCeti.sphereDirection` with any fallback unit vector {lean}`e`. -/
 theorem sphereUnreducedSuspensionHomeomorph_symm_apply (e : sphere (0 : E) 1)
     (p : sphere (0 : WithLp 2 (E × ℝ)) 1) :
     (sphereUnreducedSuspensionHomeomorph E).symm p =
@@ -184,9 +194,9 @@ theorem sphereUnreducedSuspensionHomeomorph_symm_apply (e : sphere (0 : E) 1)
   (sphereUnreducedSuspensionHomeomorph E).symm_apply_eq.2
     (sphereUnreducedSuspensionMap_mk_sphereDirection e p).symm
 
-/-- **The unreduced suspension `SSⁿ` is `Sⁿ⁺¹`.** The homeomorphism sends `[x, t]` to the unit
-vector of `ℝⁿ⁺²` whose first `n + 1` coordinates are those of `2 √(t (1 - t)) • x` and whose last
-coordinate is `1 - 2 t`. -/
+/-- *The unreduced suspension $`SS^n` is $`S^{n+1}`.* The homeomorphism sends $`[x, t]` to the unit
+vector of $`\mathbb{R}^{n+2}` whose first $`n + 1` coordinates are those of
+$`2 \sqrt{t (1 - t)} \cdot x` and whose last coordinate is $`1 - 2 t`. -/
 def euclideanSphereUnreducedSuspensionHomeomorph (n : ℕ) :
     UnreducedSuspension (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) ≃ₜ
       sphere (0 : EuclideanSpace ℝ (Fin (n + 1 + 1))) 1 :=
@@ -200,8 +210,8 @@ def euclideanSphereUnreducedSuspensionHomeomorph (n : ℕ) :
       fun z => by simp only [mem_sphere_zero_iff_norm, LinearIsometryEquiv.coe_toHomeomorph,
         LinearIsometryEquiv.norm_map]
 
-/-- The first `n + 1` coordinates of the image of `[x, t]` in `Sⁿ⁺¹` are those of
-`2 √(t (1 - t)) • x`. -/
+/-- The first $`n + 1` coordinates of the image of $`[x, t]` in $`S^{n+1}` are those of
+$`2 \sqrt{t (1 - t)} \cdot x`. -/
 @[simp]
 theorem euclideanSphereUnreducedSuspensionHomeomorph_apply_castSucc (n : ℕ)
     (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (t : I) (i : Fin (n + 1)) :
@@ -210,7 +220,7 @@ theorem euclideanSphereUnreducedSuspensionHomeomorph_apply_castSucc (n : ℕ)
       2 * √((t : ℝ) * (1 - t)) * (x : EuclideanSpace ℝ (Fin (n + 1))) i := by
   simp [euclideanSphereUnreducedSuspensionHomeomorph]
 
-/-- The last coordinate of the image of `[x, t]` in `Sⁿ⁺¹` is `1 - 2 t`. -/
+/-- The last coordinate of the image of $`[x, t]` in $`S^{n+1}` is $`1 - 2 t`. -/
 @[simp]
 theorem euclideanSphereUnreducedSuspensionHomeomorph_apply_last (n : ℕ)
     (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (t : I) :

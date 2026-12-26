@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Topology.Sym.Basic
 
+set_option doc.verso true
+
 /-!
 # The unordered tuples through a fixed point
 
-For a point `a` of a topological space `α`, adjoining `a` is a map `Sym α n → Sym α (n + 1)` whose
-range is the set `Sym.basepointDivisor a` of unordered tuples containing `a`
-(`Sym.range_cons`). This
-file shows that the map is continuous and, as soon as the points of `α` are closed, a closed
-embedding. The unordered `(n + 1)`-tuples through `a` therefore form a closed subset of the
-symmetric power, homeomorphic to `Sym α n`.
+For a point $`a` of a topological space $`\alpha`, adjoining $`a` (that is, {name}`Sym.cons`) is a
+map $`\operatorname{Sym}^n(\alpha) \to \operatorname{Sym}^{n+1}(\alpha)` whose range is the set
+{name}`Sym.basepointDivisor` of unordered tuples containing $`a` ({name}`Sym.range_cons`). This
+file shows that the map is continuous and, as soon as the points of $`\alpha` are closed, a closed
+embedding. The unordered $`(n + 1)`-tuples through $`a` therefore form a closed subset of the
+symmetric power, homeomorphic to $`\operatorname{Sym}^n(\alpha)`.
 
-For a surface `Σ` with a basepoint `z` this subset of `Sym^g(Σ)` is the divisor
-`V_z = {z} × Sym^{g-1}(Σ)` of Ozsváth--Szabó, through which the basepoint enters Heegaard Floer
-homology: the multiplicity `n_z(φ)` of a Whitney disk `φ` is its intersection number with `V_z`.
-That `V_z` misses the tori of a Heegaard diagram when `z` lies off the attaching curves is
-`Sym.disjoint_basepointDivisor_pi`. It is cut out by a single affine equation in every
-elementary symmetric chart it meets, as shown by
-`TauCeti.exists_continuousLinearMap_ne_zero_mem_iff_symChartAt`.
+For a surface $`\Sigma` with a basepoint $`z` this subset of $`\operatorname{Sym}^g(\Sigma)` is the
+divisor $`V_z = \{z\} \times \operatorname{Sym}^{g-1}(\Sigma)` of Ozsváth--Szabó, through which the
+basepoint enters Heegaard Floer homology: the multiplicity $`n_z(\varphi)` of a Whitney disk
+$`\varphi` is its intersection number with $`V_z`. That $`V_z` misses the tori of a Heegaard diagram
+when $`z` lies off the attaching curves is
+{name (scope := "TauCeti.Data.Sym.Pi")}`Sym.disjoint_basepointDivisor_pi`
+It is cut out by a single affine equation in every elementary symmetric chart it meets, as shown by
+{name (scope := "TauCeti.Geometry.Manifold.SymmetricPower")}`TauCeti.exists_continuousLinearMap_ne_zero_mem_iff_symChartAt`
 
 ## Main declarations
 
-* `Sym.continuous_cons`: adjoining a point is continuous.
-* `Sym.isClosedMap_cons` and `Sym.isClosedEmbedding_cons`: in a `T₁` space it is
-  a closed map, hence a closed embedding.
-* `Sym.isClosed_basepointDivisor`: in a `T₁` space the unordered tuples through a point
+* {forward}`Sym.continuous_cons`: adjoining a point is continuous.
+* {forward}`Sym.isClosedMap_cons` and {forward}`Sym.isClosedEmbedding_cons`: in a $`T_1` space it
+  is a closed map, hence a closed embedding.
+* {forward}`Sym.isClosed_basepointDivisor`: in a $`T_1` space the unordered tuples through a point
   form a closed set.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004), [arXiv:math/0101206](
-  https://arxiv.org/abs/math/0101206), §2.1 and §2.4.
+  three-manifolds*, Ann. of Math. *159* (2004), [arXiv:math/0101206][arXiv], §2.1 and §2.4.
+
+[arXiv]: https://arxiv.org/abs/math/0101206
 -/
 
 public section
@@ -76,8 +80,9 @@ theorem isClosedMap_cons [T1Space α] (a : α) :
   refine isClosedMap_ofFn _ ((isClosed_singleton.preimage (continuous_apply 0)).inter ?_)
   exact (hC.preimage continuous_ofFn).preimage (continuous_pi fun i => continuous_apply i.succ)
 
-/-- In a space whose points are closed, adjoining a point is a closed embedding of `Sym α n` into
-`Sym α (n + 1)`, with range the unordered tuples through that point (`Sym.range_cons`). -/
+/-- In a space whose points are closed, adjoining a point is a closed embedding of {lean}`Sym α n`
+into {lean}`Sym α (n + 1)`, with range the unordered tuples through that point
+({name}`Sym.range_cons`). -/
 theorem isClosedEmbedding_cons [T1Space α] (a : α) :
     IsClosedEmbedding (Sym.cons a : Sym α n → Sym α (n + 1)) :=
   .of_continuous_injective_isClosedMap (continuous_cons a)

@@ -11,19 +11,21 @@ public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
 import TauCeti.Topology.VectorBundle.Smul
 
+set_option doc.verso true
+
 /-!
 # Additive structure on variable-rank bundle atlases
 
-Continuous fibrewise-linear maps between `TauCeti.FiniteRankAtlas` objects form abelian
+Continuous fibrewise-linear maps between {name}`TauCeti.FiniteRankAtlas` objects form abelian
 groups under pointwise operations, and composition is bilinear. Thus these
 variable-rank bundle atlases form a preadditive category, without a bounded-rank or
 finite-cover hypothesis on the base.
 
-The continuity criterion `TauCeti.FiniteRankAtlas.continuous_mk_iff_rankStrata` reduces a map
+The continuity criterion {name}`TauCeti.FiniteRankAtlas.continuous_mk_iff_rankStrata` reduces a map
 into a reconstructed total space to maps into its native vector-bundle cores on the
 clopen rank strata. Fibrewise arithmetic is continuous by this criterion and the
 native bundle trivializations. Evaluation at any base point is an additive
-functor to `ModuleCat`.
+functor to {name}`ModuleCat`.
 -/
 
 public section

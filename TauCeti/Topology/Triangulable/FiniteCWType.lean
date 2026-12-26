@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Triangulable.Vertices
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.EulerCharacteristic
 
+set_option doc.verso true
+
 /-!
 # Finite CW type of compact triangulable spaces
 
@@ -22,7 +24,7 @@ It does not construct a triangulation or assert that deleting points preserves f
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 and Appendix A, Proposition A.1
+* A. Hatcher, _Algebraic Topology_, Chapter 0 and Appendix A, Proposition A.1
   (simplicial CW structures and compact subsets of weak complexes).
 -/
 

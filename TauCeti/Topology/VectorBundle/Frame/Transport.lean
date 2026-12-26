@@ -8,66 +8,74 @@ module
 public import TauCeti.Topology.VectorBundle.Contractible
 public import TauCeti.Topology.VectorBundle.Orientation.Cover.Transport
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear transport along a frame
 
-A vector bundle `E → B` carries no canonical linear isomorphism between two of its fibres: only
+A vector bundle $`E \to B` carries no canonical linear isomorphism between two of its fibres: only
 orientations can be transported canonically along a path, by lifting it to the orientation double
-cover (`TauCeti.VectorBundleOrientationCover.orientationTransport`). Linear transport needs a
-choice. This file makes that choice a **frame along a map** `f : X → B`, a family of linear
-isomorphisms `φ x : F ≃ E (f x)` from the model fibre whose values depend continuously on `x` in
-the total space, and records how the resulting transport depends on it.
+cover ({name}`TauCeti.VectorBundleOrientationCover.orientationTransport`). Linear transport needs a
+choice. This file makes that choice a *frame along a map* $`f : X \to B`, a family of linear
+isomorphisms $`\varphi(x) : F \simeq E(f(x))` from the model fibre whose values depend continuously
+on $`x` in the total space, and records how the resulting transport depends on it.
 
-The **frame transport** from `s` to `t` is `φ t ∘ (φ s)⁻¹ : E (f s) ≃ E (f t)`
-(`TauCeti.frameTransport`). It is the identity from `s` to `s`, reversing the direction inverts it,
-and transports compose (`TauCeti.frameTransport_self`, `TauCeti.frameTransport_symm`,
-`TauCeti.frameTransport_trans`). Frames exist along every continuous map from a contractible
-paracompact space, in particular along every path (`TauCeti.exists_continuous_frame`).
+The *frame transport* from $`s` to $`t` is
+$`\varphi t \circ (\varphi s)^{-1} : E (f s) \simeq E (f t)` ({forward}`TauCeti.frameTransport`). It
+is the identity from $`s` to $`s`, reversing the direction inverts it, and transports compose
+({forward}`TauCeti.frameTransport_self`, {forward}`TauCeti.frameTransport_symm`,
+{forward}`TauCeti.frameTransport_trans`). Frames exist along every continuous map from a
+contractible paracompact space, in particular along every path
+({name}`TauCeti.exists_continuous_frame`).
 
-**Change of frame.** Two frames `φ` and `ψ` along `f` differ by automorphisms
-`A x = (φ x)⁻¹ ∘ ψ x` of `F`, which depend continuously on `x` when `F` is finite-dimensional
-(`TauCeti.continuous_trans_symm_of_continuous_frame`). The transport of `ψ` is the transport of
-`φ` twisted by them, `φ t ∘ A t ∘ (A s)⁻¹ ∘ (φ s)⁻¹`
-(`TauCeti.frameTransport_eq_of_forall_eq_trans`), so it is unchanged by a constant change of frame
-(`TauCeti.frameTransport_eq_of_forall_eq_trans_const`) but in general depends on the frame. Over
-the reals and a preconnected parameter space the determinants of the `A x` all have one sign
-(`TauCeti.det_mul_det_pos_of_continuous_frame`). For a line bundle the `A x` are scalars, so the
-transports of any two frames differ by a positive scalar
-(`TauCeti.exists_pos_forall_frameTransport_eq_smul`): this is the change-of-choice law of linear
-transport, and it is why only the orientation of the transport is independent of the choice.
+*Change of frame.* Two frames $`\varphi` and $`\psi` along $`f` differ by automorphisms
+$`A x = (\varphi x)^{-1} \circ \psi x` of $`F`, which depend continuously on $`x` when $`F` is
+finite-dimensional ({name}`TauCeti.continuous_trans_symm_of_continuous_frame`). The transport of
+$`\psi` is the transport of $`\varphi` twisted by them,
+$`\varphi t \circ A t \circ (A s)^{-1} \circ (\varphi s)^{-1}`
+({forward}`TauCeti.frameTransport_eq_of_forall_eq_trans`), so it is unchanged by a constant change
+of frame ({forward}`TauCeti.frameTransport_eq_of_forall_eq_trans_const`) but in general depends on
+the frame. Over the reals and a preconnected parameter space the determinants of the $`A(x)` all
+have one sign ({forward}`TauCeti.det_mul_det_pos_of_continuous_frame`). For a line bundle the
+$`A(x)` are scalars, so the transports of any two frames differ by a positive scalar
+({forward}`TauCeti.exists_pos_forall_frameTransport_eq_smul`): this is the change-of-choice law of
+linear transport, and it is why only the orientation of the transport is independent of the choice.
 
-**Orientations.** Frame transport along a path induces orientation transport: for every
-continuous frame `φ` along a path `γ` of the base, the orientation transport along `γ` sends an
-orientation `o` of `E (γ 0)` to its image under the linear isomorphism `φ 1 ∘ (φ 0)⁻¹`
-(`TauCeti.orientationTransport_eq_map_frameTransport`). The frame turns each basis of `F` into a
-continuously varying basis of the fibres along `γ`, whose orientations form a lift of `γ` to the
-orientation double cover.
+*Orientations.* Frame transport along a path induces orientation transport: for every continuous
+frame $`\varphi` along a path $`\gamma` of the base, the orientation transport along $`\gamma` sends
+an orientation $`o` of $`E (\gamma 0)` to its image under the linear isomorphism
+$`\varphi 1 \circ (\varphi 0)^{-1}` ({forward}`TauCeti.orientationTransport_eq_map_frameTransport`).
+The frame turns each basis of $`F` into a continuously varying basis of the fibres along $`\gamma`,
+whose orientations form a lift of $`\gamma` to the orientation double cover.
 
 For instance, the determinant lines of a continuous path of real Fredholm operators form a line
-bundle (`TauCeti.FredholmDetLine.vectorBundle`), so a frame of it along the path gives a linear
-isomorphism between the determinant lines at the ends. That isomorphism is determined by the frame
-only up to a positive scalar, and it carries orientations as orientation transport does.
+bundle
+({name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.Bundle")}`TauCeti.FredholmDetLine.vectorBundle`),
+so a frame of it along the path gives a linear isomorphism between the determinant lines at the
+ends. That isomorphism is determined by the frame only up to a positive scalar, and it carries
+orientations as orientation transport does.
 
 ## Main definitions
 
-* `TauCeti.frameTransport`: the linear transport between the fibres along a frame.
+* {forward}`TauCeti.frameTransport`: the linear transport between the fibres along a frame.
 
 ## Main results
 
-* `TauCeti.frameTransport_eq_of_forall_eq_trans`: the change-of-frame law.
-* `TauCeti.det_mul_det_pos_of_continuous_frame`: two continuous frames along a map from a
+* {forward}`TauCeti.frameTransport_eq_of_forall_eq_trans`: the change-of-frame law.
+* {forward}`TauCeti.det_mul_det_pos_of_continuous_frame`: two continuous frames along a map from a
   preconnected space differ by automorphisms whose determinants have one sign.
-* `TauCeti.exists_pos_forall_frameTransport_eq_smul`: in a line bundle, the transports of two
-  continuous frames differ by a positive scalar.
-* `TauCeti.orientationTransport_eq_map_frameTransport`: frame transport along a path induces
-  orientation transport.
+* {forward}`TauCeti.exists_pos_forall_frameTransport_eq_smul`: in a line bundle, the transports of
+  two continuous frames differ by a positive scalar.
+* {forward}`TauCeti.orientationTransport_eq_map_frameTransport`: frame transport along a path
+  induces orientation transport.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (orientations of determinant line bundles).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton, 1974, §12 (orientations of vector bundles).
 -/
 
@@ -87,9 +95,10 @@ variable {𝕜 : Type*} [Semiring 𝕜] {X B : Type*}
   {E : B → Type*} [∀ b, AddCommMonoid (E b)] [∀ b, Module 𝕜 (E b)] [∀ b, TopologicalSpace (E b)]
   {f : X → B}
 
-/-- The **linear transport along a frame**: for linear isomorphisms `φ x : F ≃ E (f x)` from the
-model fibre to the fibres along `f`, the isomorphism `φ t ∘ (φ s)⁻¹` from the fibre over `f s` to
-the fibre over `f t`. It depends on the frame, not only on `f`. -/
+/-- The *linear transport along a frame*: for linear isomorphisms $`\varphi(x) : F \simeq E(f(x))`
+from the model fibre to the fibres along {lean}`f`, the isomorphism
+$`\varphi t \circ (\varphi s)^{-1}` from the fibre over {lean}`f s` to the fibre over {lean}`f t`.
+It depends on the frame, not only on {lean}`f`. -/
 def frameTransport (φ : ∀ x, F ≃L[𝕜] E (f x)) (s t : X) : E (f s) ≃L[𝕜] E (f t) :=
   (φ s).symm.trans (φ t)
 
@@ -114,16 +123,16 @@ theorem frameTransport_trans :
   ext v
   simp
 
-/-- **Change of frame.** If `ψ x = φ x ∘ A x` for automorphisms `A x` of the model fibre, the
-transport of `ψ` from `s` to `t` is the transport of `φ` twisted by the change of frame,
-`φ t ∘ A t ∘ (A s)⁻¹ ∘ (φ s)⁻¹`. -/
+/-- *Change of frame.* If $`\psi x = \varphi x \circ A x` for automorphisms $`A(x)` of the model
+fibre, the transport of {lean}`ψ` from {lean}`s` to {lean}`t` is the transport of {lean}`φ` twisted
+by the change of frame, $`\varphi t \circ A t \circ (A s)^{-1} \circ (\varphi s)^{-1}`. -/
 theorem frameTransport_eq_of_forall_eq_trans {A : X → F ≃L[𝕜] F}
     (hA : ∀ x, ψ x = (A x).trans (φ x)) :
     frameTransport ψ s t = (φ s).symm.trans (((A s).symm.trans (A t)).trans (φ t)) := by
   ext v
   simp [hA]
 
-/-- **Constant changes of frame.** Frames that differ by one fixed automorphism of the model fibre
+/-- *Constant changes of frame.* Frames that differ by one fixed automorphism of the model fibre
 have the same transport. -/
 theorem frameTransport_eq_of_forall_eq_trans_const {A : F ≃L[𝕜] F}
     (hA : ∀ x, ψ x = A.trans (φ x)) : frameTransport ψ s t = frameTransport φ s t := by
@@ -140,9 +149,10 @@ variable {X B : Type*} [TopologicalSpace X] [TopologicalSpace B]
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle ℝ F E]
   {f : X → B} {φ ψ : ∀ x, F ≃L[ℝ] E (f x)}
 
-/-- **Changes of frame have determinants of one sign.** Two continuous frames `φ` and `ψ` along a
-map from a preconnected space differ by the automorphisms `(φ x)⁻¹ ∘ ψ x` of the model fibre, and
-the determinants of these automorphisms at any two points have the same sign. -/
+/-- *Changes of frame have determinants of one sign.* Two continuous frames {lean}`φ` and {lean}`ψ`
+along a map from a preconnected space differ by the automorphisms $`(\varphi x)^{-1} \circ \psi x`
+of the model fibre, and the determinants of these automorphisms at any two points have the same
+sign. -/
 theorem det_mul_det_pos_of_continuous_frame [PreconnectedSpace X]
     (hφ : Continuous fun q : X × F ↦ TotalSpace.mk' F (f q.1) (φ q.1 q.2))
     (hψ : Continuous fun q : X × F ↦ TotalSpace.mk' F (f q.1) (ψ q.1 q.2)) (s t : X) :
@@ -158,7 +168,7 @@ theorem det_mul_det_pos_of_continuous_frame [PreconnectedSpace X]
   · exact mul_pos_of_neg_of_neg hs (sign_eq_neg_one_iff.1 (h ▸ sign_neg hs))
   · exact mul_pos hs (sign_eq_one_iff.1 (h ▸ sign_pos hs))
 
-/-- **Change of frame in a line bundle.** In a vector bundle of rank one, the linear transports of
+/-- *Change of frame in a line bundle.* In a vector bundle of rank one, the linear transports of
 two continuous frames along a map from a preconnected space differ by a positive scalar. So the
 transport is not determined by the map alone, but its orientation is. -/
 theorem exists_pos_forall_frameTransport_eq_smul [PreconnectedSpace X] (hF : finrank ℝ F = 1)
@@ -182,10 +192,10 @@ theorem exists_pos_forall_frameTransport_eq_smul [PreconnectedSpace X] (hF : fin
       simp [hψφ, smul_smul, hds]
     simp [hsymm, hψφ, smul_smul, div_eq_mul_inv]
 
-/-- **Frame transport induces orientation transport.** Let `φ` be a continuous frame along a path
-`γ` of the base. Orientation transport along `γ`, the monodromy of the orientation double cover,
-sends each orientation `o` of the fibre over `γ 0` to its image under the linear isomorphism
-`φ 1 ∘ (φ 0)⁻¹` between the fibres at the ends. -/
+/-- *Frame transport induces orientation transport.* Let {lean}`φ` be a continuous frame along a
+path {lean}`γ` of the base. Orientation transport along {lean}`γ`, the monodromy of the orientation
+double cover, sends each orientation {lean}`o` of the fibre over {lean}`γ 0` to its image under the
+linear isomorphism $`\varphi 1 \circ (\varphi 0)^{-1}` between the fibres at the ends. -/
 theorem orientationTransport_eq_map_frameTransport {ι : Type*} [Fintype ι]
     (hι : Fintype.card ι = finrank ℝ F) (γ : C(I, B)) {φ : ∀ t : I, F ≃L[ℝ] E (γ t)}
     (hφ : Continuous fun q : I × F ↦ TotalSpace.mk' F (γ q.1) (φ q.1 q.2))

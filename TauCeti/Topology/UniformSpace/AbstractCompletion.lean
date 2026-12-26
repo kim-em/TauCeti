@@ -7,17 +7,22 @@ module
 
 public import Mathlib.Topology.UniformSpace.Completion
 public import Mathlib.Topology.UniformSpace.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of abstract completions
 
-A product of uniform inducing maps is uniform inducing (`IsUniformInducing.piMap`), so the product
-of a family of abstract completions is an abstract completion of the product
-(`AbstractCompletion.pi`). This is the indexed analogue of Mathlib's `AbstractCompletion.prod`.
+A product of uniform inducing maps is uniform inducing ({forward}`IsUniformInducing.piMap`), so the
+product of a family of abstract completions is an abstract completion of the product
+({forward}`AbstractCompletion.pi`). This is the indexed analogue of Mathlib's
+{name}`AbstractCompletion.prod`.
 
-Combined with `AbstractCompletion.compareEquiv`, it identifies the separated completion of a
-product with the product of the separated completions (`UniformSpace.Completion.piEquiv`), which
-is how completions of free modules `ι → A` are compared with `ι → Completion A`.
+Combined with {name}`AbstractCompletion.compareEquiv`, it identifies the separated completion of a
+product with the product of the separated completions ({forward}`UniformSpace.Completion.piEquiv`),
+which is how completions of free modules $`\iota \to A` are compared with
+$`\iota \to \operatorname{Completion}(A)`.
 -/
 
 public section
@@ -39,9 +44,9 @@ attribute [local instance]
 
 variable {ι : Type*} {α : ι → Type*} [∀ i, UniformSpace (α i)]
 
-/-- **Products of completions.** The product of abstract completions of the factors is an abstract
+/-- *Products of completions.* The product of abstract completions of the factors is an abstract
 completion of the product, with the product of the completion maps. The body is exposed so that
-the completion space is definitionally the product `∀ i, (pkg i).space`. -/
+the completion space is definitionally the product {lean}`∀ i, (pkg i).space`. -/
 @[expose]
 protected def pi (pkg : ∀ i, AbstractCompletion (α i)) : AbstractCompletion (∀ i, α i) where
   space := ∀ i, (pkg i).space
@@ -64,7 +69,8 @@ noncomputable def piEquiv : Completion (∀ i, α i) ≃ᵤ ∀ i, Completion (�
 
 variable {α}
 
-/-- The comparison `piEquiv` sends the image of `x` to the family of images of its coordinates. -/
+/-- The comparison {name}`piEquiv` sends the image of {lean}`x` to the family of images of its
+coordinates. -/
 @[simp]
 theorem piEquiv_coe (x : ∀ i, α i) : piEquiv α x = fun i ↦ (x i : Completion (α i)) :=
   cPkg.compare_coe _ x

@@ -12,45 +12,73 @@ public import Mathlib.CategoryTheory.Preadditive.Biproducts
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 import TauCeti.Topology.LocallyConstant.Fiber
 import Mathlib.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Whitney-sum binary and finite biproducts of variable-rank bundle atlases
 
 This file constructs the Whitney sum of variable-rank bundle atlases and equips
-`TauCeti.FiniteRankAtlas 𝕜 X` with binary and finite biproducts over an arbitrary topological space
-`X` and nontrivially normed scalar field `𝕜`. Neither compactness nor separation of `X`, nor
-completeness of `𝕜`, nor boundedness of the locally constant ranks is assumed.
+the category {name}`TauCeti.FiniteRankAtlas` with binary and finite biproducts over an arbitrary
+topological space $`X` and nontrivially normed scalar field $`\mathbb{k}`. Neither
+compactness nor separation of $`X`, nor completeness of $`\mathbb{k}`, nor boundedness of the
+locally constant ranks is assumed.
 
-For two variable-rank atlases `A` and `D`, the sum `A.rank + D.rank` is locally constant, while on a
-single stratum `B_n := {x : X // (A.rank + D.rank) x = n}` the individual summand ranks
-`(A.rank x, D.rank x)` may still vary across clopen components. Because the rank-splitting map
-`B_n → {pq : ℕ × ℕ // pq.1 + pq.2 = n}` is locally constant, pulling back the stratum cores of `A`
-and `D` to each clopen fibre, forming `FiniteRankBundleCore.whitneySum`, transporting the model
-`Fin (p + q) → 𝕜` along `finCongr`, and gluing via
-`IsLocallyConstant.pointIndexedVectorBundleCore` (`FiniteRankAtlas.combineStratumCore`) yields the
-point-indexed variable-rank Whitney sum `FiniteRankAtlas.whitneySum A D`.
+For two variable-rank atlases $`A` and $`D`, the sum
+$`\operatorname{rank}_A + \operatorname{rank}_D` is locally constant, while on a single stratum
+$`B_n := \{x \in X \mid (\operatorname{rank}_A + \operatorname{rank}_D)(x) = n\}` the individual
+summand ranks $`(\operatorname{rank}_A(x), \operatorname{rank}_D(x))` may still vary across clopen
+components. Because the rank-splitting map
+$`B_n \to \{(p, q) \in \mathbb{N} \times \mathbb{N} \mid p + q = n\}` is locally constant, pulling
+back the stratum cores of $`A` and $`D` to each clopen fibre, forming
+{name (full := TauCeti.FiniteRankBundleCore.whitneySum)}`FiniteRankBundleCore.whitneySum`,
+transporting the model {forward_lean}`Fin (p + q) → 𝕜` along {name}`finCongr`, and gluing via
+{name}`IsLocallyConstant.pointIndexedVectorBundleCore`
+({name (full := TauCeti.FiniteRankAtlas.combineStratumCore)}`FiniteRankAtlas.combineStratumCore`)
+yields the point-indexed variable-rank Whitney sum
+{forward (full := TauCeti.FiniteRankAtlas.whitneySum)}`FiniteRankAtlas.whitneySum` of $`A` and $`D`.
 
-`FiniteRankAtlas.continuous_mk_whitneySum_iff` proves that a map into the reconstructed total space
-of `whitneySum A D` is continuous if and only if its two coordinate blocks under
-`TauCeti.splitCoords` define continuous maps into the reconstructed total spaces of `A` and `D`.
-From this criterion we obtain:
-* the canonical projections and inclusions `whitneyFst`, `whitneySnd`, `whitneyInl`, `whitneyInr`,
-  the bicone `whitneyBicone`, its bilimit witness `whitneyBiconeIsBilimit`, and the instances
-  `HasBinaryBiproducts (FiniteRankAtlas 𝕜 X)` and `HasFiniteBiproducts (FiniteRankAtlas 𝕜 X)`,
-  the comparison `biprodIsoWhitneySum` of the chosen biproduct with the Whitney sum, and rank
-  additivity `rank_biprod` and `rank_biproduct`;
+{forward (full := TauCeti.FiniteRankAtlas.continuous_mk_whitneySum_iff)}`FiniteRankAtlas.continuous_mk_whitneySum_iff`
+proves that a map into the reconstructed total space of
+{forward}`TauCeti.FiniteRankAtlas.whitneySum` of $`A` and $`D` is continuous if and only if its two
+coordinate blocks under {name}`TauCeti.splitCoords` define continuous maps into the reconstructed
+total spaces of $`A` and $`D`. From this criterion we obtain:
+* the canonical projections and inclusions
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyFst)}`whitneyFst`,
+  {forward (full := TauCeti.FiniteRankAtlas.whitneySnd)}`whitneySnd`,
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyInl)}`whitneyInl`,
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyInr)}`whitneyInr`, the bicone
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyBicone)}`whitneyBicone`, its bilimit witness
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyBiconeIsBilimit)}`whitneyBiconeIsBilimit`, and
+  the instances the instance {name}`CategoryTheory.Limits.HasBinaryBiproducts` for the category
+  {name}`TauCeti.FiniteRankAtlas` over $`X` with scalars $`\mathbb{k}` and
+  {name}`CategoryTheory.Limits.HasFiniteBiproducts` for the same category, the comparison
+  {forward (full := TauCeti.FiniteRankAtlas.biprodIsoWhitneySum)}`biprodIsoWhitneySum` of the chosen
+  biproduct with the Whitney sum, and rank additivity
+  {forward (full := TauCeti.FiniteRankAtlas.rank_biprod)}`rank_biprod` and
+  {forward (full := TauCeti.FiniteRankAtlas.rank_biproduct)}`rank_biproduct`;
 * concrete pairing, copairing, functoriality, symmetry, associativity, unit, and trivial-atlas sum
-  isomorphisms (`whitneyLift`, `whitneyDesc`, `whitneyMap`, `whitneyMapIso`, `whitneyCommIso`,
-  `whitneyAssocIso`, `whitneyZeroLeftIso`, `whitneyZeroRightIso`, `trivialAddIso`);
-* the global homeomorphism `whitneySumFiberedProdHomeomorph` identifying the reconstructed total
-  space of `whitneySum A D` with the topological fibered product of the total spaces of `A` and `D`
-  over `X`.
+  isomorphisms ({forward (full := TauCeti.FiniteRankAtlas.whitneyLift)}`whitneyLift`,
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyDesc)}`whitneyDesc`,
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyMap)}`whitneyMap`,
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyMapIso)}`whitneyMapIso`,
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyCommIso)}`whitneyCommIso`,
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyAssocIso)}`whitneyAssocIso`,
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyZeroLeftIso)}`whitneyZeroLeftIso`,
+  {forward (full := TauCeti.FiniteRankAtlas.whitneyZeroRightIso)}`whitneyZeroRightIso`,
+  {forward (full := TauCeti.FiniteRankAtlas.trivialAddIso)}`trivialAddIso`);
+* the global homeomorphism
+  {forward (full := TauCeti.FiniteRankAtlas.whitneySumFiberedProdHomeomorph)}`whitneySumFiberedProdHomeomorph`
+  identifying the reconstructed total space of
+  {forward}`TauCeti.FiniteRankAtlas.whitneySum` of $`A` and $`D` with the topological fibered
+  product of the total spaces of $`A` and $`D` over $`X`.
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, W. A. Benjamin (1967), §1.1–1.2.
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.1.
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Springer GTM 20 (1994), Chapter 3.
+* M. F. Atiyah, _K-Theory_, W. A. Benjamin (1967), §1.1–1.2.
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.1.
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Springer GTM 20 (1994), Chapter 3.
 -/
 
 public section
@@ -67,9 +95,10 @@ variable {𝕜 : Type v} [NontriviallyNormedField 𝕜]
 section WhitneySum
 
 /-- The Whitney sum of two variable-rank bundle atlases, with locally constant rank
-`A.rank + D.rank` and concatenated coordinate fibres `Fin (A.rank x + D.rank x) → 𝕜`. On each rank
-stratum it glues the constant-rank Whitney sums of the pieces where the ranks of `A` and `D` are
-constant (`FiniteRankAtlas.combineStratumCore`). -/
+{lean}`A.rank + D.rank` and concatenated coordinate fibres
+$`\operatorname{Fin}(\operatorname{rank}_A(x) + \operatorname{rank}_D(x)) \to \mathbb{k}`. On each
+rank stratum it glues the constant-rank Whitney sums of the pieces where the ranks of {lean}`A` and
+{lean}`D` are constant ({name}`FiniteRankAtlas.combineStratumCore`). -/
 -- Expose the rank projection so `(whitneySum A D).Fiber x` reduces to
 -- `Fin (A.rank x + D.rank x) → 𝕜`.
 @[expose]
@@ -79,11 +108,11 @@ noncomputable def whitneySum (A D : FiniteRankAtlas 𝕜 X) : FiniteRankAtlas �
     FiniteRankBundleCore.whitneySum FiniteRankBundleCore.rank_whitneySum
   indexAt_eq := indexAt_combineStratumCore _ _ _
 
-/-- The rank function of `whitneySum A D` is the sum `A.rank + D.rank`. -/
+/-- The rank function of {lean}`whitneySum A D` is the sum {lean}`A.rank + D.rank`. -/
 @[simp] theorem rank_whitneySum (A D : FiniteRankAtlas 𝕜 X) :
     (whitneySum A D).rank = A.rank + D.rank := (rfl)
 
-/-- Stratum coordinate core of `whitneySum A D` on the rank-`n` clopen stratum. -/
+/-- Stratum coordinate core of {lean}`whitneySum A D` on the rank-{lean}`n` clopen stratum. -/
 @[simp] theorem charts_whitneySum (A D : FiniteRankAtlas 𝕜 X) (n : ℕ) :
     (whitneySum A D).charts n = combineStratumCore (add_apply A.rank D.rank)
       FiniteRankBundleCore.whitneySum FiniteRankBundleCore.rank_whitneySum n := (rfl)
@@ -135,10 +164,10 @@ private theorem continuous_whitneySumPiece_iff {Z : Type*} [TopologicalSpace Z]
   replace hg : Continuous g := continuous_induced_rng.2 (continuous_induced_rng.2 hg)
   exact ⟨⟨hg, h.1⟩, hg, h.2⟩
 
-/-- **Whitney-sum continuity at a fixed pair of ranks.** Over a map `w` into the points where `A`
-and `D` have ranks `p` and `q`, the coordinates of `s` in the Whitney-sum core of the piece of
-`(p, q)` are continuous exactly when its two coordinate blocks, read in the charts of `A` of rank
-`p` and of `D` of rank `q`, are. -/
+/-- *Whitney-sum continuity at a fixed pair of ranks.* Over a map {lean}`w` into the points where
+{lean}`A` and {lean}`D` have ranks {lean}`p` and {lean}`q`, the coordinates of {lean}`s` in the
+Whitney-sum core of the piece of $`(p, q)` are continuous exactly when its two coordinate blocks,
+read in the charts of {lean}`A` of rank {lean}`p` and of {lean}`D` of rank {lean}`q`, are. -/
 private theorem continuous_whitneySum_pair_iff {Y Z : Type*} [TopologicalSpace Z]
     {A D : FiniteRankAtlas 𝕜 X} {b : Y → X} (s : ∀ y, (whitneySum A D).Fiber (b y)) {p q : ℕ}
     {w : Z → Y} (hp : ∀ z, A.rank (b (w z)) = p) (hq : ∀ z, D.rank (b (w z)) = q) :
@@ -167,9 +196,10 @@ private theorem continuous_whitneySum_pair_iff {Y Z : Type*} [TopologicalSpace Z
     (continuous_congr fun z => TotalSpace.ext (Subtype.ext (by simp)) <| heq_of_eq <|
       splitCoords_cast_snd (hq z).symm _ (s (w z)))
 
-/-- **Continuity into a variable-rank Whitney sum.** A map into the reconstructed total space of
-`whitneySum A D` is continuous if and only if its two coordinate blocks under `splitCoords` define
-continuous maps into the reconstructed total spaces of `A` and `D`. -/
+/-- *Continuity into a variable-rank Whitney sum.* A map into the reconstructed total space of
+{lean}`whitneySum A D` is continuous if and only if its two coordinate blocks under
+{name}`splitCoords` define continuous maps into the reconstructed total spaces of {lean}`A` and
+{lean}`D`. -/
 theorem continuous_mk_whitneySum_iff {Y : Type*} [TopologicalSpace Y]
     {A D : FiniteRankAtlas 𝕜 X} {b : Y → X} {s : ∀ y, (whitneySum A D).Fiber (b y)} :
     Continuous (fun y => (⟨b y, s y⟩ : TotalSpace Unit (whitneySum A D).Fiber)) ↔
@@ -270,53 +300,55 @@ noncomputable def whitneyInr (A D : FiniteRankAtlas 𝕜 X) : D ⟶ whitneySum A
     · exact TotalSpace.mk_inj.mpr <| congrArg Prod.snd
         ((splitCoords (𝕜 := 𝕜) (M := 𝕜) (A.rank x) (D.rank x)).apply_symm_apply (0, w)).symm
 
-/-- Fibrewise linear action of `whitneyFst A D` at `x : X`. -/
+/-- Fibrewise linear action of {lean}`whitneyFst A D` at $`x : X`. -/
 @[simp] theorem fiberMap_whitneyFst (A D : FiniteRankAtlas 𝕜 X) (x : X) :
     (whitneyFst A D).fiberMap x =
       (LinearMap.fst 𝕜 (A.Fiber x) (D.Fiber x)).comp
         (splitCoords (𝕜 := 𝕜) (A.rank x) (D.rank x)).toLinearMap := (rfl)
 
-/-- Fibrewise linear action of `whitneySnd A D` at `x : X`. -/
+/-- Fibrewise linear action of {lean}`whitneySnd A D` at $`x : X`. -/
 @[simp] theorem fiberMap_whitneySnd (A D : FiniteRankAtlas 𝕜 X) (x : X) :
     (whitneySnd A D).fiberMap x =
       (LinearMap.snd 𝕜 (A.Fiber x) (D.Fiber x)).comp
         (splitCoords (𝕜 := 𝕜) (A.rank x) (D.rank x)).toLinearMap := (rfl)
 
-/-- Fibrewise linear action of `whitneyInl A D` at `x : X`. -/
+/-- Fibrewise linear action of {lean}`whitneyInl A D` at $`x : X`. -/
 @[simp] theorem fiberMap_whitneyInl (A D : FiniteRankAtlas 𝕜 X) (x : X) :
     (whitneyInl A D).fiberMap x =
       (splitCoords (𝕜 := 𝕜) (A.rank x) (D.rank x)).symm.toLinearMap.comp
         (LinearMap.inl 𝕜 (A.Fiber x) (D.Fiber x)) := (rfl)
 
-/-- Fibrewise linear action of `whitneyInr A D` at `x : X`. -/
+/-- Fibrewise linear action of {lean}`whitneyInr A D` at $`x : X`. -/
 @[simp] theorem fiberMap_whitneyInr (A D : FiniteRankAtlas 𝕜 X) (x : X) :
     (whitneyInr A D).fiberMap x =
       (splitCoords (𝕜 := 𝕜) (A.rank x) (D.rank x)).symm.toLinearMap.comp
         (LinearMap.inr 𝕜 (A.Fiber x) (D.Fiber x)) := (rfl)
 
-/-- Fibrewise form of `whitneyInl_fst`: the first block of an included first-summand vector is the
-vector itself. -/
+/-- Fibrewise form of {forward}`whitneyInl_fst`: the first block of an included first-summand vector
+is the vector itself. -/
 theorem fiberMap_whitneyFst_fiberMap_whitneyInl (A D : FiniteRankAtlas 𝕜 X) (x : X)
     (v : A.Fiber x) : (whitneyFst A D).fiberMap x ((whitneyInl A D).fiberMap x v) = v :=
   congrArg Prod.fst ((splitCoords (𝕜 := 𝕜) (M := 𝕜) (A.rank x) (D.rank x)).apply_symm_apply (v, 0))
 
-/-- Fibrewise form of `whitneyInl_snd`: an included first-summand vector has zero second block. -/
+/-- Fibrewise form of {forward}`whitneyInl_snd`: an included first-summand vector has zero second
+block. -/
 theorem fiberMap_whitneySnd_fiberMap_whitneyInl (A D : FiniteRankAtlas 𝕜 X) (x : X)
     (v : A.Fiber x) : (whitneySnd A D).fiberMap x ((whitneyInl A D).fiberMap x v) = 0 :=
   congrArg Prod.snd ((splitCoords (𝕜 := 𝕜) (M := 𝕜) (A.rank x) (D.rank x)).apply_symm_apply (v, 0))
 
-/-- Fibrewise form of `whitneyInr_fst`: an included second-summand vector has zero first block. -/
+/-- Fibrewise form of {forward}`whitneyInr_fst`: an included second-summand vector has zero first
+block. -/
 theorem fiberMap_whitneyFst_fiberMap_whitneyInr (A D : FiniteRankAtlas 𝕜 X) (x : X)
     (w : D.Fiber x) : (whitneyFst A D).fiberMap x ((whitneyInr A D).fiberMap x w) = 0 :=
   congrArg Prod.fst ((splitCoords (𝕜 := 𝕜) (M := 𝕜) (A.rank x) (D.rank x)).apply_symm_apply (0, w))
 
-/-- Fibrewise form of `whitneyInr_snd`: the second block of an included second-summand vector is
-the vector itself. -/
+/-- Fibrewise form of {forward}`whitneyInr_snd`: the second block of an included second-summand
+vector is the vector itself. -/
 theorem fiberMap_whitneySnd_fiberMap_whitneyInr (A D : FiniteRankAtlas 𝕜 X) (x : X)
     (w : D.Fiber x) : (whitneySnd A D).fiberMap x ((whitneyInr A D).fiberMap x w) = w :=
   congrArg Prod.snd ((splitCoords (𝕜 := 𝕜) (M := 𝕜) (A.rank x) (D.rank x)).apply_symm_apply (0, w))
 
-/-- Composing the first inclusion with the first projection is the identity on `A`. -/
+/-- Composing the first inclusion with the first projection is the identity on {lean}`A`. -/
 @[reassoc (attr := simp)] theorem whitneyInl_fst (A D : FiniteRankAtlas 𝕜 X) :
     whitneyInl A D ≫ whitneyFst A D = 𝟙 A :=
   hom_ext fun x ↦ LinearMap.ext (fiberMap_whitneyFst_fiberMap_whitneyInl A D x)
@@ -331,7 +363,7 @@ theorem fiberMap_whitneySnd_fiberMap_whitneyInr (A D : FiniteRankAtlas 𝕜 X) (
     whitneyInr A D ≫ whitneyFst A D = 0 :=
   hom_ext fun x ↦ LinearMap.ext (fiberMap_whitneyFst_fiberMap_whitneyInr A D x)
 
-/-- Composing the second inclusion with the second projection is the identity on `D`. -/
+/-- Composing the second inclusion with the second projection is the identity on {lean}`D`. -/
 @[reassoc (attr := simp)] theorem whitneyInr_snd (A D : FiniteRankAtlas 𝕜 X) :
     whitneyInr A D ≫ whitneySnd A D = 𝟙 D :=
   hom_ext fun x ↦ LinearMap.ext (fiberMap_whitneySnd_fiberMap_whitneyInr A D x)
@@ -350,27 +382,28 @@ noncomputable def whitneyBicone (A D : FiniteRankAtlas 𝕜 X) : BinaryBicone A 
   inr_fst := whitneyInr_fst A D
   inr_snd := whitneyInr_snd A D
 
-/-- Underlying object of `whitneyBicone A D`. -/
+/-- Underlying object of {lean}`whitneyBicone A D`. -/
 @[simp] theorem whitneyBicone_pt (A D : FiniteRankAtlas 𝕜 X) :
     (whitneyBicone A D).pt = whitneySum A D := (rfl)
 
-/-- First projection of `whitneyBicone A D`. -/
+/-- First projection of {lean}`whitneyBicone A D`. -/
 @[simp] theorem whitneyBicone_fst (A D : FiniteRankAtlas 𝕜 X) :
     (whitneyBicone A D).fst = whitneyFst A D := (rfl)
 
-/-- Second projection of `whitneyBicone A D`. -/
+/-- Second projection of {lean}`whitneyBicone A D`. -/
 @[simp] theorem whitneyBicone_snd (A D : FiniteRankAtlas 𝕜 X) :
     (whitneyBicone A D).snd = whitneySnd A D := (rfl)
 
-/-- First inclusion of `whitneyBicone A D`. -/
+/-- First inclusion of {lean}`whitneyBicone A D`. -/
 @[simp] theorem whitneyBicone_inl (A D : FiniteRankAtlas 𝕜 X) :
     (whitneyBicone A D).inl = whitneyInl A D := (rfl)
 
-/-- Second inclusion of `whitneyBicone A D`. -/
+/-- Second inclusion of {lean}`whitneyBicone A D`. -/
 @[simp] theorem whitneyBicone_inr (A D : FiniteRankAtlas 𝕜 X) :
     (whitneyBicone A D).inr = whitneyInr A D := (rfl)
 
-/-- The two coordinate-block projections and inclusions resolve the identity on `whitneySum A D`. -/
+/-- The two coordinate-block projections and inclusions resolve the identity on
+{lean}`whitneySum A D`. -/
 @[simp] theorem whitney_total (A D : FiniteRankAtlas 𝕜 X) :
     whitneyFst A D ≫ whitneyInl A D + whitneySnd A D ≫ whitneyInr A D =
       𝟙 (whitneySum A D) := by
@@ -379,8 +412,8 @@ noncomputable def whitneyBicone (A D : FiniteRankAtlas 𝕜 X) : BinaryBicone A 
   exact (e.symm.map_add ((e v).1, 0) (0, (e v).2)).symm.trans <|
     (congrArg e.symm (Prod.ext (add_zero _) (zero_add _))).trans (e.symm_apply_apply v)
 
-/-- Fibrewise form of `whitney_total`: a vector of a Whitney sum is the sum of the inclusions of
-its two blocks. -/
+/-- Fibrewise form of {name}`whitney_total`: a vector of a Whitney sum is the sum of the inclusions
+of its two blocks. -/
 theorem whitney_total_apply (A D : FiniteRankAtlas 𝕜 X) (x : X) (v : (whitneySum A D).Fiber x) :
     (whitneyInl A D).fiberMap x ((whitneyFst A D).fiberMap x v) +
       (whitneyInr A D).fiberMap x ((whitneySnd A D).fiberMap x v) = v := by
@@ -413,57 +446,65 @@ instance : HasBinaryBiproducts (FiniteRankAtlas 𝕜 X) where
 instance : HasFiniteBiproducts (FiniteRankAtlas 𝕜 X) :=
   hasFiniteBiproducts_of_hasBinaryBiproducts
 
-/-- The chosen categorical binary biproduct `A ⊞ D` is the Whitney sum. -/
+/-- The chosen categorical binary biproduct {lean}`A ⊞ D` is the Whitney sum. -/
 noncomputable def biprodIsoWhitneySum (A D : FiniteRankAtlas 𝕜 X) :
     A ⊞ D ≅ whitneySum A D :=
   (biprod.uniqueUpToIso A D (whitneyBiconeIsBilimit A D)).symm
 
-/-- The comparison `biprodIsoWhitneySum` carries the inclusion `biprod.inl` to `whitneyInl`. -/
+/-- The comparison {name}`biprodIsoWhitneySum` carries the inclusion {name}`biprod.inl` to
+{name}`whitneyInl`. -/
 @[reassoc (attr := simp)] theorem biprod_inl_biprodIsoWhitneySum_hom (A D : FiniteRankAtlas 𝕜 X) :
     biprod.inl ≫ (biprodIsoWhitneySum A D).hom = whitneyInl A D :=
   biprod.inl_desc _ _
 
-/-- The comparison `biprodIsoWhitneySum` carries the inclusion `biprod.inr` to `whitneyInr`. -/
+/-- The comparison {name}`biprodIsoWhitneySum` carries the inclusion {name}`biprod.inr` to
+{name}`whitneyInr`. -/
 @[reassoc (attr := simp)] theorem biprod_inr_biprodIsoWhitneySum_hom (A D : FiniteRankAtlas 𝕜 X) :
     biprod.inr ≫ (biprodIsoWhitneySum A D).hom = whitneyInr A D :=
   biprod.inr_desc _ _
 
-/-- The comparison `biprodIsoWhitneySum` carries the projection `whitneyFst` to `biprod.fst`. -/
+/-- The comparison {name}`biprodIsoWhitneySum` carries the projection {name}`whitneyFst` to
+{name}`biprod.fst`. -/
 @[reassoc (attr := simp)] theorem biprodIsoWhitneySum_hom_whitneyFst (A D : FiniteRankAtlas 𝕜 X) :
     (biprodIsoWhitneySum A D).hom ≫ whitneyFst A D = biprod.fst := by
   apply biprod.hom_ext' <;> simp
 
-/-- The comparison `biprodIsoWhitneySum` carries the projection `whitneySnd` to `biprod.snd`. -/
+/-- The comparison {name}`biprodIsoWhitneySum` carries the projection {name}`whitneySnd` to
+{name}`biprod.snd`. -/
 @[reassoc (attr := simp)] theorem biprodIsoWhitneySum_hom_whitneySnd (A D : FiniteRankAtlas 𝕜 X) :
     (biprodIsoWhitneySum A D).hom ≫ whitneySnd A D = biprod.snd := by
   apply biprod.hom_ext' <;> simp
 
-/-- The inverse of `biprodIsoWhitneySum` carries `whitneyInl` to the inclusion `biprod.inl`. -/
+/-- The inverse of {name}`biprodIsoWhitneySum` carries {name}`whitneyInl` to the inclusion
+{name}`biprod.inl`. -/
 @[reassoc (attr := simp)] theorem whitneyInl_biprodIsoWhitneySum_inv (A D : FiniteRankAtlas 𝕜 X) :
     whitneyInl A D ≫ (biprodIsoWhitneySum A D).inv = biprod.inl := by
   rw [Iso.comp_inv_eq, biprod_inl_biprodIsoWhitneySum_hom]
 
-/-- The inverse of `biprodIsoWhitneySum` carries `whitneyInr` to the inclusion `biprod.inr`. -/
+/-- The inverse of {name}`biprodIsoWhitneySum` carries {name}`whitneyInr` to the inclusion
+{name}`biprod.inr`. -/
 @[reassoc (attr := simp)] theorem whitneyInr_biprodIsoWhitneySum_inv (A D : FiniteRankAtlas 𝕜 X) :
     whitneyInr A D ≫ (biprodIsoWhitneySum A D).inv = biprod.inr := by
   rw [Iso.comp_inv_eq, biprod_inr_biprodIsoWhitneySum_hom]
 
-/-- The inverse of `biprodIsoWhitneySum` carries the projection `biprod.fst` to `whitneyFst`. -/
+/-- The inverse of {name}`biprodIsoWhitneySum` carries the projection {name}`biprod.fst` to
+{name}`whitneyFst`. -/
 @[reassoc (attr := simp)] theorem biprodIsoWhitneySum_inv_fst (A D : FiniteRankAtlas 𝕜 X) :
     (biprodIsoWhitneySum A D).inv ≫ biprod.fst = whitneyFst A D := by
   rw [Iso.inv_comp_eq, biprodIsoWhitneySum_hom_whitneyFst]
 
-/-- The inverse of `biprodIsoWhitneySum` carries the projection `biprod.snd` to `whitneySnd`. -/
+/-- The inverse of {name}`biprodIsoWhitneySum` carries the projection {name}`biprod.snd` to
+{name}`whitneySnd`. -/
 @[reassoc (attr := simp)] theorem biprodIsoWhitneySum_inv_snd (A D : FiniteRankAtlas 𝕜 X) :
     (biprodIsoWhitneySum A D).inv ≫ biprod.snd = whitneySnd A D := by
   rw [Iso.inv_comp_eq, biprodIsoWhitneySum_hom_whitneySnd]
 
-/-- Rank additivity for the categorical binary biproduct `A ⊞ D`. -/
+/-- Rank additivity for the categorical binary biproduct {lean}`A ⊞ D`. -/
 @[simp] theorem rank_biprod (A D : FiniteRankAtlas 𝕜 X) :
     (A ⊞ D).rank = A.rank + D.rank :=
   (biprodIsoWhitneySum A D).finiteRankAtlas_rank_eq
 
-/-- Rank additivity for finite categorical biproducts `⨁ f`. -/
+/-- Rank additivity for finite categorical biproducts $`\bigoplus f`. -/
 @[simp] theorem rank_biproduct.{w} {J : Type w} [Fintype J] (f : J → FiniteRankAtlas 𝕜 X) :
     (⨁ f).rank = ∑ j, (f j).rank := by
   suffices ∀ (n : ℕ) {K : Type w} [Fintype K] (g : K → FiniteRankAtlas 𝕜 X),
@@ -508,16 +549,17 @@ variable {A A' A'' D D' D'' C E : FiniteRankAtlas 𝕜 X}
 noncomputable def whitneyLift (f : E ⟶ A) (g : E ⟶ D) : E ⟶ whitneySum A D :=
   f ≫ whitneyInl A D + g ≫ whitneyInr A D
 
-/-- Explicit expansion of `whitneyLift f g` in terms of `whitneyInl` and `whitneyInr`. -/
+/-- Explicit expansion of {lean}`whitneyLift f g` in terms of {name}`whitneyInl` and
+{name}`whitneyInr`. -/
 theorem whitneyLift_def (f : E ⟶ A) (g : E ⟶ D) :
     whitneyLift f g = f ≫ whitneyInl A D + g ≫ whitneyInr A D := (rfl)
 
-/-- Composing `whitneyLift f g` with the first projection recovers `f`. -/
+/-- Composing {lean}`whitneyLift f g` with the first projection recovers {lean}`f`. -/
 @[reassoc (attr := simp)] theorem whitneyLift_fst (f : E ⟶ A) (g : E ⟶ D) :
     whitneyLift f g ≫ whitneyFst A D = f := by
   simp [whitneyLift, Preadditive.add_comp]
 
-/-- Composing `whitneyLift f g` with the second projection recovers `g`. -/
+/-- Composing {lean}`whitneyLift f g` with the second projection recovers {lean}`g`. -/
 @[reassoc (attr := simp)] theorem whitneyLift_snd (f : E ⟶ A) (g : E ⟶ D) :
     whitneyLift f g ≫ whitneySnd A D = g := by
   simp [whitneyLift, Preadditive.add_comp]
@@ -534,17 +576,17 @@ theorem whitneySum_hom_ext {h₁ h₂ : E ⟶ whitneySum A D}
     (hsnd : h₁ ≫ whitneySnd A D = h₂ ≫ whitneySnd A D) : h₁ = h₂ := by
   rw [eq_whitneyLift h₁, eq_whitneyLift h₂, hfst, hsnd]
 
-/-- Precomposition distributes into `whitneyLift`. -/
+/-- Precomposition distributes into {name}`whitneyLift`. -/
 @[reassoc] theorem comp_whitneyLift (h : C ⟶ E) (f : E ⟶ A) (g : E ⟶ D) :
     h ≫ whitneyLift f g = whitneyLift (h ≫ f) (h ≫ g) := by
   simp only [whitneyLift, Preadditive.comp_add, Category.assoc]
 
-/-- Pairing the two canonical projections gives the identity on `whitneySum A D`. -/
+/-- Pairing the two canonical projections gives the identity on {lean}`whitneySum A D`. -/
 @[simp] theorem whitneyLift_fst_snd (A D : FiniteRankAtlas 𝕜 X) :
     whitneyLift (whitneyFst A D) (whitneySnd A D) = 𝟙 (whitneySum A D) :=
   whitney_total A D
 
-/-- Fibrewise linear action of `whitneyLift f g` at `x : X`. -/
+/-- Fibrewise linear action of {lean}`whitneyLift f g` at $`x : X`. -/
 @[simp] theorem fiberMap_whitneyLift (f : E ⟶ A) (g : E ⟶ D) (x : X) :
     (whitneyLift f g).fiberMap x =
       (splitCoords (𝕜 := 𝕜) (A.rank x) (D.rank x)).symm.toLinearMap.comp
@@ -554,7 +596,7 @@ theorem whitneySum_hom_ext {h₁ h₂ : E ⟶ whitneySum A D}
   exact (e.symm.map_add (f.fiberMap x v, 0) (0, g.fiberMap x v)).symm.trans
     (congrArg e.symm (Prod.ext (add_zero _) (zero_add _)))
 
-/-- Coordinate blocks of `(whitneyLift f g).fiberMap x v` under `splitCoords`. -/
+/-- Coordinate blocks of {lean}`(whitneyLift f g).fiberMap x v` under {name}`splitCoords`. -/
 theorem splitCoords_fiberMap_whitneyLift (f : E ⟶ A) (g : E ⟶ D) (x : X) (v : E.Fiber x) :
     splitCoords (𝕜 := 𝕜) (A.rank x) (D.rank x) ((whitneyLift f g).fiberMap x v) =
       (f.fiberMap x v, g.fiberMap x v) := by
@@ -566,19 +608,20 @@ theorem splitCoords_fiberMap_whitneyLift (f : E ⟶ A) (g : E ⟶ D) (x : X) (v 
 noncomputable def whitneyDesc (f : A ⟶ E) (g : D ⟶ E) : whitneySum A D ⟶ E :=
   whitneyFst A D ≫ f + whitneySnd A D ≫ g
 
-/-- Explicit expansion of `whitneyDesc f g` in terms of `whitneyFst` and `whitneySnd`. -/
+/-- Explicit expansion of {lean}`whitneyDesc f g` in terms of {name}`whitneyFst` and
+{name}`whitneySnd`. -/
 theorem whitneyDesc_def (f : A ⟶ E) (g : D ⟶ E) :
     whitneyDesc f g = whitneyFst A D ≫ f + whitneySnd A D ≫ g := (rfl)
 
-/-- Restricting `whitneyDesc f g` along `whitneyInl` recovers `f`. -/
+/-- Restricting {lean}`whitneyDesc f g` along {name}`whitneyInl` recovers {lean}`f`. -/
 @[reassoc (attr := simp)] theorem whitneyInl_desc (f : A ⟶ E) (g : D ⟶ E) :
     whitneyInl A D ≫ whitneyDesc f g = f := by simp [whitneyDesc, Preadditive.comp_add]
 
-/-- Restricting `whitneyDesc f g` along `whitneyInr` recovers `g`. -/
+/-- Restricting {lean}`whitneyDesc f g` along {name}`whitneyInr` recovers {lean}`g`. -/
 @[reassoc (attr := simp)] theorem whitneyInr_desc (f : A ⟶ E) (g : D ⟶ E) :
     whitneyInr A D ≫ whitneyDesc f g = g := by simp [whitneyDesc, Preadditive.comp_add]
 
-/-- Composing a pairing `whitneyLift f g` with a copairing `whitneyDesc h k`. -/
+/-- Composing a pairing {lean}`whitneyLift f g` with a copairing {lean}`whitneyDesc h k`. -/
 @[reassoc (attr := simp)] theorem whitneyLift_desc (f : E ⟶ A) (g : E ⟶ D) (h : A ⟶ C) (k : D ⟶ C) :
     whitneyLift f g ≫ whitneyDesc h k = f ≫ h + g ≫ k := by
   simp [whitneyLift, whitneyDesc, Preadditive.add_comp, Preadditive.comp_add]
@@ -595,24 +638,24 @@ theorem whitneySum_hom_ext' {h₁ h₂ : whitneySum A D ⟶ E}
     (hinr : whitneyInr A D ≫ h₁ = whitneyInr A D ≫ h₂) : h₁ = h₂ := by
   rw [eq_whitneyDesc h₁, eq_whitneyDesc h₂, hinl, hinr]
 
-/-- Postcomposition distributes into `whitneyDesc`. -/
+/-- Postcomposition distributes into {name}`whitneyDesc`. -/
 @[reassoc] theorem whitneyDesc_comp (f : A ⟶ E) (g : D ⟶ E) (h : E ⟶ C) :
     whitneyDesc f g ≫ h = whitneyDesc (f ≫ h) (g ≫ h) := by
   simp only [whitneyDesc, Preadditive.add_comp, Category.assoc]
 
-/-- Copairing the two canonical inclusions gives the identity on `whitneySum A D`. -/
+/-- Copairing the two canonical inclusions gives the identity on {lean}`whitneySum A D`. -/
 @[simp] theorem whitneyDesc_inl_inr (A D : FiniteRankAtlas 𝕜 X) :
     whitneyDesc (whitneyInl A D) (whitneyInr A D) = 𝟙 (whitneySum A D) :=
   whitney_total A D
 
-/-- Fibrewise linear action of `whitneyDesc f g` at `x : X`. -/
+/-- Fibrewise linear action of {lean}`whitneyDesc f g` at $`x : X`. -/
 @[simp] theorem fiberMap_whitneyDesc (f : A ⟶ E) (g : D ⟶ E) (x : X) :
     (whitneyDesc f g).fiberMap x =
       ((f.fiberMap x).coprod (g.fiberMap x)).comp
         (splitCoords (𝕜 := 𝕜) (A.rank x) (D.rank x)).toLinearMap := by
   apply LinearMap.ext; intro _; rfl
 
-/-- Pointwise formula for `(whitneyDesc f g).fiberMap x` in terms of `splitCoords`. -/
+/-- Pointwise formula for {lean}`(whitneyDesc f g).fiberMap x` in terms of {name}`splitCoords`. -/
 theorem fiberMap_whitneyDesc_apply (f : A ⟶ E) (g : D ⟶ E) (x : X)
     (v : (whitneySum A D).Fiber x) :
     (whitneyDesc f g).fiberMap x v =
@@ -626,43 +669,43 @@ theorem fiberMap_whitneyDesc_apply (f : A ⟶ E) (g : D ⟶ E) (x : X)
 noncomputable def whitneyMap (f : A ⟶ A') (g : D ⟶ D') : whitneySum A D ⟶ whitneySum A' D' :=
   whitneyLift (whitneyFst A D ≫ f) (whitneySnd A D ≫ g)
 
-/-- Explicit expansion of `whitneyMap f g` as a `whitneyLift`. -/
+/-- Explicit expansion of {lean}`whitneyMap f g` as a {name}`whitneyLift`. -/
 theorem whitneyMap_def (f : A ⟶ A') (g : D ⟶ D') :
     whitneyMap f g = whitneyLift (whitneyFst A D ≫ f) (whitneySnd A D ≫ g) := (rfl)
 
-/-- First projection of `whitneyMap f g`. -/
+/-- First projection of {lean}`whitneyMap f g`. -/
 @[reassoc (attr := simp)] theorem whitneyMap_fst (f : A ⟶ A') (g : D ⟶ D') :
     whitneyMap f g ≫ whitneyFst A' D' = whitneyFst A D ≫ f := whitneyLift_fst _ _
 
-/-- Second projection of `whitneyMap f g`. -/
+/-- Second projection of {lean}`whitneyMap f g`. -/
 @[reassoc (attr := simp)] theorem whitneyMap_snd (f : A ⟶ A') (g : D ⟶ D') :
     whitneyMap f g ≫ whitneySnd A' D' = whitneySnd A D ≫ g := whitneyLift_snd _ _
 
-/-- Naturality of `whitneyInl` with respect to `whitneyMap`. -/
+/-- Naturality of {name}`whitneyInl` with respect to {name}`whitneyMap`. -/
 @[reassoc (attr := simp)] theorem whitneyInl_map (f : A ⟶ A') (g : D ⟶ D') :
     whitneyInl A D ≫ whitneyMap f g = f ≫ whitneyInl A' D' :=
   whitneySum_hom_ext (by simp) (by simp)
 
-/-- Naturality of `whitneyInr` with respect to `whitneyMap`. -/
+/-- Naturality of {name}`whitneyInr` with respect to {name}`whitneyMap`. -/
 @[reassoc (attr := simp)] theorem whitneyInr_map (f : A ⟶ A') (g : D ⟶ D') :
     whitneyInr A D ≫ whitneyMap f g = g ≫ whitneyInr A' D' :=
   whitneySum_hom_ext (by simp) (by simp)
 
-/-- `whitneyMap` preserves identity morphisms. -/
+/-- {name}`whitneyMap` preserves identity morphisms. -/
 @[simp] theorem whitneyMap_id (A D : FiniteRankAtlas 𝕜 X) :
     whitneyMap (𝟙 A) (𝟙 D) = 𝟙 (whitneySum A D) := by simp [whitneyMap_def]
 
-/-- `whitneyMap` sends a pair of zero morphisms to zero. -/
+/-- {name}`whitneyMap` sends a pair of zero morphisms to zero. -/
 @[simp] theorem whitneyMap_zero (A A' D D' : FiniteRankAtlas 𝕜 X) :
     whitneyMap (0 : A ⟶ A') (0 : D ⟶ D') = 0 :=
   whitneySum_hom_ext (by simp) (by simp)
 
-/-- `whitneyMap` preserves composition in both arguments. -/
+/-- {name}`whitneyMap` preserves composition in both arguments. -/
 @[simp] theorem whitneyMap_comp (f₁ : A ⟶ A') (f₂ : A' ⟶ A'') (g₁ : D ⟶ D') (g₂ : D' ⟶ D'') :
     whitneyMap (f₁ ≫ f₂) (g₁ ≫ g₂) = whitneyMap f₁ g₁ ≫ whitneyMap f₂ g₂ :=
   whitneySum_hom_ext (by simp) (by simp)
 
-/-- Fibrewise linear action of `whitneyMap f g` at `x : X`. -/
+/-- Fibrewise linear action of {lean}`whitneyMap f g` at $`x : X`. -/
 @[simp] theorem fiberMap_whitneyMap (f : A ⟶ A') (g : D ⟶ D') (x : X) :
     (whitneyMap f g).fiberMap x =
       (splitCoords (𝕜 := 𝕜) (A'.rank x) (D'.rank x)).symm.toLinearMap.comp
@@ -672,7 +715,7 @@ theorem whitneyMap_def (f : A ⟶ A') (g : D ⟶ D') :
     fiberMap_whitneySnd]
   apply LinearMap.ext; intro _; rfl
 
-/-- Coordinate blocks of `(whitneyMap f g).fiberMap x v` under `splitCoords`. -/
+/-- Coordinate blocks of {lean}`(whitneyMap f g).fiberMap x v` under {name}`splitCoords`. -/
 theorem splitCoords_fiberMap_whitneyMap (f : A ⟶ A') (g : D ⟶ D') (x : X)
     (v : (whitneySum A D).Fiber x) :
     splitCoords (𝕜 := 𝕜) (A'.rank x) (D'.rank x) ((whitneyMap f g).fiberMap x v) =
@@ -689,11 +732,11 @@ noncomputable def whitneyMapIso (e₁ : A ≅ A') (e₂ : D ≅ D') :
   hom_inv_id := by rw [← whitneyMap_comp, e₁.hom_inv_id, e₂.hom_inv_id, whitneyMap_id]
   inv_hom_id := by rw [← whitneyMap_comp, e₁.inv_hom_id, e₂.inv_hom_id, whitneyMap_id]
 
-/-- Forward morphism of `whitneyMapIso e₁ e₂`. -/
+/-- Forward morphism of {lean}`whitneyMapIso e₁ e₂`. -/
 @[simp] theorem whitneyMapIso_hom (e₁ : A ≅ A') (e₂ : D ≅ D') :
     (whitneyMapIso e₁ e₂).hom = whitneyMap e₁.hom e₂.hom := (rfl)
 
-/-- Inverse morphism of `whitneyMapIso e₁ e₂`. -/
+/-- Inverse morphism of {lean}`whitneyMapIso e₁ e₂`. -/
 @[simp] theorem whitneyMapIso_inv (e₁ : A ≅ A') (e₂ : D ≅ D') :
     (whitneyMapIso e₁ e₂).inv = whitneyMap e₁.inv e₂.inv := (rfl)
 
@@ -709,15 +752,16 @@ noncomputable def whitneyCommIso (A D : FiniteRankAtlas 𝕜 X) :
   hom_inv_id := whitneySum_hom_ext (by simp) (by simp)
   inv_hom_id := whitneySum_hom_ext (by simp) (by simp)
 
-/-- Forward morphism of `whitneyCommIso A D`. -/
+/-- Forward morphism of {lean}`whitneyCommIso A D`. -/
 @[simp] theorem whitneyCommIso_hom (A D : FiniteRankAtlas 𝕜 X) :
     (whitneyCommIso A D).hom = whitneyLift (whitneySnd A D) (whitneyFst A D) := (rfl)
 
-/-- Inverse morphism of `whitneyCommIso A D`. -/
+/-- Inverse morphism of {lean}`whitneyCommIso A D`. -/
 @[simp] theorem whitneyCommIso_inv (A D : FiniteRankAtlas 𝕜 X) :
     (whitneyCommIso A D).inv = whitneyLift (whitneySnd D A) (whitneyFst D A) := (rfl)
 
-/-- Naturality of the symmetry isomorphism `whitneyCommIso` with respect to `whitneyMap`. -/
+/-- Naturality of the symmetry isomorphism {name}`whitneyCommIso` with respect to
+{name}`whitneyMap`. -/
 @[reassoc] theorem whitneyMap_commIso_hom {A A' D D' : FiniteRankAtlas 𝕜 X}
     (f : A ⟶ A') (g : D ⟶ D') :
     whitneyMap f g ≫ (whitneyCommIso A' D').hom =
@@ -734,19 +778,20 @@ noncomputable def whitneyAssocIso (A D C : FiniteRankAtlas 𝕜 X) :
   hom_inv_id := whitneySum_hom_ext (whitneySum_hom_ext (by simp) (by simp)) (by simp)
   inv_hom_id := whitneySum_hom_ext (by simp) (whitneySum_hom_ext (by simp) (by simp))
 
-/-- Forward morphism of `whitneyAssocIso A D C`. -/
+/-- Forward morphism of {lean}`whitneyAssocIso A D C`. -/
 @[simp] theorem whitneyAssocIso_hom (A D C : FiniteRankAtlas 𝕜 X) :
     (whitneyAssocIso A D C).hom =
       whitneyLift (whitneyFst _ _ ≫ whitneyFst A D)
         (whitneyLift (whitneyFst _ _ ≫ whitneySnd A D) (whitneySnd _ _)) := (rfl)
 
-/-- Inverse morphism of `whitneyAssocIso A D C`. -/
+/-- Inverse morphism of {lean}`whitneyAssocIso A D C`. -/
 @[simp] theorem whitneyAssocIso_inv (A D C : FiniteRankAtlas 𝕜 X) :
     (whitneyAssocIso A D C).inv =
       whitneyLift (whitneyLift (whitneyFst _ _) (whitneySnd _ _ ≫ whitneyFst D C))
         (whitneySnd _ _ ≫ whitneySnd D C) := (rfl)
 
-/-- Naturality of the associativity isomorphism `whitneyAssocIso` with respect to `whitneyMap`. -/
+/-- Naturality of the associativity isomorphism {name}`whitneyAssocIso` with respect to
+{name}`whitneyMap`. -/
 @[reassoc] theorem whitneyMap_assocIso_hom {A A' D D' C C' : FiniteRankAtlas 𝕜 X}
     (f : A ⟶ A') (g : D ⟶ D') (h : C ⟶ C') :
     whitneyMap (whitneyMap f g) h ≫ (whitneyAssocIso A' D' C').hom =
@@ -761,15 +806,15 @@ noncomputable def whitneyZeroLeftIso (A : FiniteRankAtlas 𝕜 X) :
   hom_inv_id := whitneySum_hom_ext' (isZero_trivial_zero.eq_of_src _ _) (by simp)
   inv_hom_id := whitneyInr_snd (trivial 𝕜 X 0) A
 
-/-- Forward morphism of `whitneyZeroLeftIso A`. -/
+/-- Forward morphism of {lean}`whitneyZeroLeftIso A`. -/
 @[simp] theorem whitneyZeroLeftIso_hom (A : FiniteRankAtlas 𝕜 X) :
     (whitneyZeroLeftIso A).hom = whitneySnd (trivial 𝕜 X 0) A := (rfl)
 
-/-- Inverse morphism of `whitneyZeroLeftIso A`. -/
+/-- Inverse morphism of {lean}`whitneyZeroLeftIso A`. -/
 @[simp] theorem whitneyZeroLeftIso_inv (A : FiniteRankAtlas 𝕜 X) :
     (whitneyZeroLeftIso A).inv = whitneyInr (trivial 𝕜 X 0) A := (rfl)
 
-/-- Naturality of `whitneyZeroLeftIso` with respect to `whitneyMap`. -/
+/-- Naturality of {name}`whitneyZeroLeftIso` with respect to {name}`whitneyMap`. -/
 @[reassoc] theorem whitneyMap_zeroLeftIso_hom {A A' : FiniteRankAtlas 𝕜 X}
     (g : trivial 𝕜 X 0 ⟶ trivial 𝕜 X 0) (f : A ⟶ A') :
     whitneyMap g f ≫ (whitneyZeroLeftIso A').hom = (whitneyZeroLeftIso A).hom ≫ f :=
@@ -783,15 +828,15 @@ noncomputable def whitneyZeroRightIso (A : FiniteRankAtlas 𝕜 X) :
   hom_inv_id := whitneySum_hom_ext' (by simp) (isZero_trivial_zero.eq_of_src _ _)
   inv_hom_id := whitneyInl_fst A (trivial 𝕜 X 0)
 
-/-- Forward morphism of `whitneyZeroRightIso A`. -/
+/-- Forward morphism of {lean}`whitneyZeroRightIso A`. -/
 @[simp] theorem whitneyZeroRightIso_hom (A : FiniteRankAtlas 𝕜 X) :
     (whitneyZeroRightIso A).hom = whitneyFst A (trivial 𝕜 X 0) := (rfl)
 
-/-- Inverse morphism of `whitneyZeroRightIso A`. -/
+/-- Inverse morphism of {lean}`whitneyZeroRightIso A`. -/
 @[simp] theorem whitneyZeroRightIso_inv (A : FiniteRankAtlas 𝕜 X) :
     (whitneyZeroRightIso A).inv = whitneyInl A (trivial 𝕜 X 0) := (rfl)
 
-/-- Naturality of `whitneyZeroRightIso` with respect to `whitneyMap`. -/
+/-- Naturality of {name}`whitneyZeroRightIso` with respect to {name}`whitneyMap`. -/
 @[reassoc] theorem whitneyMap_zeroRightIso_hom {A A' : FiniteRankAtlas 𝕜 X}
     (f : A ⟶ A') (g : trivial 𝕜 X 0 ⟶ trivial 𝕜 X 0) :
     whitneyMap f g ≫ (whitneyZeroRightIso A').hom = (whitneyZeroRightIso A).hom ≫ f :=
@@ -895,12 +940,12 @@ noncomputable def trivialAddIso (r₁ r₂ : LocallyConstant X ℕ) :
         (trivial 𝕜 X (r₁ + r₂)).Fiber x))
     (continuous_trivialAdd_hom r₁ r₂) (continuous_trivialAdd_inv r₁ r₂)
 
-/-- Forward fibrewise action of `trivialAddIso r₁ r₂` is the identity. -/
+/-- Forward fibrewise action of {lean}`trivialAddIso (𝕜 := 𝕜) r₁ r₂` is the identity. -/
 @[simp] theorem fiberMap_trivialAddIso_hom (r₁ r₂ : LocallyConstant X ℕ) (x : X) :
     (trivialAddIso (𝕜 := 𝕜) r₁ r₂).hom.fiberMap x = LinearMap.id :=
   fiberMap_isoMk_hom _ _ _ x
 
-/-- Inverse fibrewise action of `trivialAddIso r₁ r₂` is the identity. -/
+/-- Inverse fibrewise action of {lean}`trivialAddIso (𝕜 := 𝕜) r₁ r₂` is the identity. -/
 @[simp] theorem fiberMap_trivialAddIso_inv (r₁ r₂ : LocallyConstant X ℕ) (x : X) :
     (trivialAddIso (𝕜 := 𝕜) r₁ r₂).inv.fiberMap x = LinearMap.id :=
   fiberMap_isoMk_inv _ _ _ x
@@ -921,8 +966,9 @@ private noncomputable def fiberedProdInvFun (A D : FiniteRankAtlas 𝕜 X)
     (splitCoords (𝕜 := 𝕜) (A.rank pq.val.1.proj) (D.rank pq.val.1.proj)).symm
       (pq.val.1.snd, cast (congrArg D.Fiber pq.property.symm) pq.val.2.snd)⟩
 
-/-- Global homeomorphism between the reconstructed total space of `whitneySum A D` and the
-topological fibered product over `X` of the reconstructed total spaces of `A` and `D`. -/
+/-- Global homeomorphism between the reconstructed total space of {lean}`whitneySum A D` and the
+topological fibered product over {lean}`X` of the reconstructed total spaces of {lean}`A` and
+{lean}`D`. -/
 noncomputable def whitneySumFiberedProdHomeomorph (A D : FiniteRankAtlas 𝕜 X) :
     TotalSpace Unit (whitneySum A D).Fiber ≃ₜ
       {pq : TotalSpace Unit A.Fiber × TotalSpace Unit D.Fiber // pq.1.proj = pq.2.proj} where
@@ -961,19 +1007,21 @@ noncomputable def whitneySumFiberedProdHomeomorph (A D : FiniteRankAtlas 𝕜 X)
       exact TotalSpace.mk_inj.mpr (congrArg Prod.snd
         ((splitCoords (𝕜 := 𝕜) (M := 𝕜) (A.rank x₁) (D.rank x₁)).apply_symm_apply (u, w))).symm
 
-/-- First component of `whitneySumFiberedProdHomeomorph A D` is `(whitneyFst A D).totalSpaceMap`. -/
+/-- First component of {lean}`whitneySumFiberedProdHomeomorph A D` is
+{lean}`(whitneyFst A D).totalSpaceMap`. -/
 @[simp] theorem whitneySumFiberedProdHomeomorph_apply_fst (A D : FiniteRankAtlas 𝕜 X)
     (p : TotalSpace Unit (whitneySum A D).Fiber) :
     (whitneySumFiberedProdHomeomorph A D p).val.1 = (whitneyFst A D).totalSpaceMap p := (rfl)
 
-/-- Second component of `whitneySumFiberedProdHomeomorph A D` is
-`(whitneySnd A D).totalSpaceMap`. -/
+/-- Second component of {lean}`whitneySumFiberedProdHomeomorph A D` is
+{lean}`(whitneySnd A D).totalSpaceMap`. -/
 @[simp] theorem whitneySumFiberedProdHomeomorph_apply_snd (A D : FiniteRankAtlas 𝕜 X)
     (p : TotalSpace Unit (whitneySum A D).Fiber) :
     (whitneySumFiberedProdHomeomorph A D p).val.2 = (whitneySnd A D).totalSpaceMap p := (rfl)
 
-/-- `whitneySumFiberedProdHomeomorph` intertwines `whitneyMap f g` on total spaces with the
-componentwise action `(f.totalSpaceMap, g.totalSpaceMap)` on the fibered product over `X`. -/
+/-- {name}`whitneySumFiberedProdHomeomorph` intertwines {lean}`whitneyMap f g` on total spaces with
+the componentwise action {lean}`(f.totalSpaceMap, g.totalSpaceMap)` on the fibered product over
+{lean}`X`. -/
 theorem whitneySumFiberedProdHomeomorph_naturality {A A' D D' : FiniteRankAtlas 𝕜 X}
     (f : A ⟶ A') (g : D ⟶ D') (p : TotalSpace Unit (whitneySum A D).Fiber) :
     whitneySumFiberedProdHomeomorph A' D' ((whitneyMap f g).totalSpaceMap p) =

@@ -7,24 +7,31 @@ module
 
 public import TauCeti.Topology.VectorBundle.Complex.Structure
 public import Mathlib.Topology.FiberBundle.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex linear isomorphisms out of a sum of complex vector bundles
 
-Let `J₁` and `J₂` be continuous complex structures on real vector bundles `V₁` and `V₂` over `B`,
-and `K` one on a real vector bundle `W` over `B'`. A family of real linear isomorphisms
-`e b : V₁ b × V₂ b ≃ W (f b)` over a map `f : B → B'` that intertwines `J₁ b × J₂ b` with
-`K (f b)` is a family of complex linear isomorphisms
-`J₁.Fiber b × J₂.Fiber b ≃ K.Fiber (f b)` from the fibres of the sum `J₁.Fiber ×ᵇ J₂.Fiber` of the
-complex vector bundles (`TauCeti.Bundle.ContinuousComplexStructure.prodFiberEquivOfIntertwines`).
-It is continuous on total spaces as soon as `e` is continuous on the total space of the real sum
-`V₁ ×ᵇ V₂` (`TauCeti.Bundle.ContinuousComplexStructure.continuous_prodFiberEquivOfIntertwines`),
-since the total space of `J₁.Fiber ×ᵇ J₂.Fiber` is that of `V₁ ×ᵇ V₂`
-(`TauCeti.Bundle.ContinuousComplexStructure.continuous_totalSpaceMk_prod_fiberEquiv`). This is the
-two-summand form of `TauCeti.Bundle.ContinuousComplexStructure.fiberEquivOfIntertwines`; with the
-naturality of the first Chern class it compares `c₁(J₁.Fiber ⊕ J₂.Fiber)` with `f^* c₁(K.Fiber)`,
-for instance for the splitting of the restricted tangent bundle of an almost complex submanifold
-into its tangent and normal bundles.
+Let $`J_1` and $`J_2` be continuous complex structures on real vector bundles $`V_1` and $`V_2` over
+$`B`, and $`K` one on a real vector bundle $`W` over $`B'`. A family of real linear isomorphisms
+$`e_b : V_1(b) \times V_2(b) \simeq W(f(b))` over a map $`f : B \to B'` that intertwines
+$`J_1 b \times J_2 b` with $`K(f(b))` is a family of complex linear isomorphisms
+$`\operatorname{Fiber}(J_1)_b \times \operatorname{Fiber}(J_2)_b \simeq \operatorname{Fiber}(K)_{f(b)}`
+from the fibres of the sum $`\operatorname{Fiber}(J_1) \times^b \operatorname{Fiber}(J_2)` of the
+complex vector bundles
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.prodFiberEquivOfIntertwines`). It is continuous
+on total spaces as soon as $`e` is continuous on the total space of the real sum $`V_1 \times^b V_2`
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.continuous_prodFiberEquivOfIntertwines`), since
+the total space of $`\operatorname{Fiber}(J_1) \times^b \operatorname{Fiber}(J_2)` is that of
+$`V_1 \times^b V_2`
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.continuous_totalSpaceMk_prod_fiberEquiv`). This
+is the two-summand form of
+{name}`TauCeti.Bundle.ContinuousComplexStructure.fiberEquivOfIntertwines`; with the naturality of
+the first Chern class it compares $`c_1(\operatorname{Fiber}(J_1) \oplus \operatorname{Fiber}(J_2))`
+with $`f^* c_1(\operatorname{Fiber}(K))`, for instance for the splitting of the restricted tangent
+bundle of an almost complex submanifold into its tangent and normal bundles.
 -/
 
 public section
@@ -53,8 +60,9 @@ variable {B : Type*} [TopologicalSpace B]
   (K : ContinuousComplexStructure F' W) {f : B → B'} (e : ∀ b, (V₁ b × V₂ b) ≃L[ℝ] W (f b))
   (he : ∀ b v₁ v₂, e b (J₁ b v₁, J₂ b v₂) = K (f b) (e b (v₁, v₂)))
 
-/-- A family of real linear isomorphisms `e b : V₁ b × V₂ b ≃ W (f b)` intertwining `J₁ b × J₂ b`
-with `K (f b)`, as complex linear isomorphisms `J₁.Fiber b × J₂.Fiber b ≃ K.Fiber (f b)`. -/
+/-- A family of real linear isomorphisms {lean}`e b : V₁ b × V₂ b ≃ W (f b)` intertwining
+$`J_1 b \times J_2 b` with {lean}`K (f b)`, as complex linear isomorphisms
+{lean}`J₁.Fiber b × J₂.Fiber b ≃ K.Fiber (f b)`. -/
 def prodFiberEquivOfIntertwines (b : B) : (J₁.Fiber b × J₂.Fiber b) ≃L[ℂ] K.Fiber (f b) where
   toFun v := (K.fiberEquiv (f b)).symm (e b (J₁.fiberEquiv b v.1, J₂.fiberEquiv b v.2))
   invFun w := ((J₁.fiberEquiv b).symm (((e b).symm (K.fiberEquiv (f b) w)).1),
@@ -78,14 +86,14 @@ def prodFiberEquivOfIntertwines (b : B) : (J₁.Fiber b × J₂.Fiber b) ≃L[�
     ((J₂.fiberEquiv b).symm.continuous.comp (continuous_snd.comp ((e b).symm.continuous.comp
       (K.fiberEquiv (f b)).continuous)))
 
-/-- The complex linear isomorphism `J₁.prodFiberEquivOfIntertwines J₂ K e he b` is `e b` on the
-underlying vectors. -/
+/-- The complex linear isomorphism {lean}`J₁.prodFiberEquivOfIntertwines J₂ K e he b` is {lean}`e b`
+on the underlying vectors. -/
 theorem prodFiberEquivOfIntertwines_apply (b : B) (v : J₁.Fiber b × J₂.Fiber b) :
     J₁.prodFiberEquivOfIntertwines J₂ K e he b v =
       (K.fiberEquiv (f b)).symm (e b (J₁.fiberEquiv b v.1, J₂.fiberEquiv b v.2)) :=
   (rfl)
 
-/-- Read in `W`, the complex linear isomorphism is `e b`. -/
+/-- Read in {lean}`W`, the complex linear isomorphism is {lean}`e b`. -/
 @[simp]
 theorem fiberEquiv_prodFiberEquivOfIntertwines (b : B) (v : J₁.Fiber b × J₂.Fiber b) :
     K.fiberEquiv (f b) (J₁.prodFiberEquivOfIntertwines J₂ K e he b v) =
@@ -102,8 +110,8 @@ variable [FiniteDimensional ℝ F₁] [FiniteDimensional ℝ F₂] [FiniteDimens
   (G' : Type*) [NormedAddCommGroup G'] [NormedSpace ℂ G'] [FiniteDimensional ℂ G']
   [Fact (finrank ℝ F' = 2 * finrank ℂ G')]
 
-/-- The identity of the fibres, from the total space of `J₁.Fiber ×ᵇ J₂.Fiber` to that of
-`V₁ ×ᵇ V₂`, is continuous. -/
+/-- The identity of the fibres, from the total space of {lean}`J₁.Fiber ×ᵇ J₂.Fiber` to that of
+{lean}`V₁ ×ᵇ V₂`, is continuous. -/
 theorem continuous_totalSpaceMk_prod_fiberEquiv :
     Continuous fun p : TotalSpace (G₁ × G₂) (J₁.Fiber ×ᵇ J₂.Fiber) ↦
       (⟨p.proj, (J₁.fiberEquiv p.proj p.snd.1, J₂.fiberEquiv p.proj p.snd.2)⟩ :
@@ -114,8 +122,8 @@ theorem continuous_totalSpaceMk_prod_fiberEquiv :
     ((J₂.totalSpaceHomeomorph G₂).continuous.comp (continuous_snd.comp hd))).congr fun p ↦ by
       simp
 
-/-- The complex linear isomorphisms `J₁.prodFiberEquivOfIntertwines J₂ K e he` are continuous on
-total spaces whenever the real linear isomorphisms `e` are. -/
+/-- The complex linear isomorphisms {lean}`J₁.prodFiberEquivOfIntertwines J₂ K e he` are continuous
+on total spaces whenever the real linear isomorphisms {lean}`e` are. -/
 theorem continuous_prodFiberEquivOfIntertwines
     (hc : Continuous fun p : TotalSpace (F₁ × F₂) (V₁ ×ᵇ V₂) ↦
       TotalSpace.mk' F' (f p.proj) (e p.proj p.snd)) :

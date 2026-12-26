@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Sheaves.EtaleSpace
 
+set_option doc.verso true
+
 /-!
 # Local charts on the étalé space of a presheaf
 
@@ -16,10 +18,11 @@ of its germs.  This range is open and gives a local chart.  Consequently, the pr
 the étalé space to its base is a local homeomorphism.
 
 The construction extends the étalé-space topology and germ API in
-`Mathlib.Topology.Sheaves.EtaleSpace`.  It is the topological prerequisite for applying
-Mathlib's abstract `IsLocalHomeomorph.monodromy_theorem` to analytic continuation: the remaining
-analytic input is separatedness of the projection, supplied by the identity theorem for
-holomorphic functions.
+{module}`Mathlib.Topology.Sheaves.EtaleSpace`. It is the topological prerequisite for applying
+Mathlib's abstract
+{name (scope := "Mathlib.Topology.Homotopy.Lifting")}`IsLocalHomeomorph.monodromy_theorem` to
+analytic continuation: the remaining analytic input is separatedness of the projection, supplied by
+the identity theorem for holomorphic functions.
 -/
 
 public section
@@ -42,9 +45,10 @@ noncomputable def germSection (F : X.Presheaf C) (U : Opens X)
     U → F.EtaleSpace :=
   fun x ↦ ⟨x, F.germ U x x.property s⟩
 
-/-- The germ section written out: over `x`, it is the pair of `x` and the germ of `s` at `x`.
-This is the characteristic property of `TopCat.Presheaf.EtaleSpace.germSection`, and the
-form in which a concrete germ map is identified with it. -/
+/-- The germ section written out: over {lean}`x`, it is the pair of {lean}`x` and the germ of
+{lean}`s` at {lean}`x`. This is the characteristic property of
+{name}`TopCat.Presheaf.EtaleSpace.germSection`, and the form in which a concrete germ map is
+identified with it. -/
 @[simp]
 theorem germSection_apply (U : Opens X) (s : ToType (F.obj (Opposite.op U))) (x : U) :
     germSection F U s x = ⟨x, F.germ U x x.property s⟩ :=
@@ -129,8 +133,8 @@ theorem isOpenEmbedding_germSection (U : Opens X) (s : ToType (F.obj (Opposite.o
 
 /-- The local chart on the étalé space determined by a section of a presheaf.
 
-On `sectionRange F U s`, the chart is the étalé projection to `U`; its inverse sends a point
-to the germ of `s` at that point. -/
+On {lean}`sectionRange F U s`, the chart is the étalé projection to {lean}`U`; its inverse sends a
+point to the germ of {lean}`s` at that point. -/
 private noncomputable def sectionOpenPartialHomeomorph (F : X.Presheaf C) (U : Opens X)
     (s : ToType (F.obj (Opposite.op U))) (x₀ : U) :
     OpenPartialHomeomorph F.EtaleSpace X := by

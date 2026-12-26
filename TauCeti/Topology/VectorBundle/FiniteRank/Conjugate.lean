@@ -9,28 +9,37 @@ public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Analysis.Normed.Operator.IntrinsicStar
 public import TauCeti.Topology.VectorBundle.FiniteRank.CoordinateFunctor
 public import TauCeti.Topology.VectorBundle.FiniteRank.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of complex finite-rank bundle cores
 
 Conjugating the transition matrices of a complex bundle gives its conjugate bundle.
-`CoordinateFunctor.conjugate` uses Mathlib's intrinsic star of operators, not the
-adjoint: its value on `f` is `v ↦ conj (f (conj v))`, coordinatewise.
-The resulting `FiniteRankBundleCore.conjugate` is an additive functor on actual
-point-indexed vector-bundle cores, with no hypothesis on the base.
+{forward (full := TauCeti.CoordinateFunctor.conjugate)}`CoordinateFunctor.conjugate` uses Mathlib's
+intrinsic star of operators, not the adjoint: its value on $`f` is
+$`v \mapsto \operatorname{conj}(f(\operatorname{conj}(v)))`, coordinatewise. The resulting
+{forward (full := TauCeti.FiniteRankBundleCore.conjugate)}`FiniteRankBundleCore.conjugate` is an
+additive functor on actual point-indexed vector-bundle cores, with no hypothesis on the base.
 
-`doubleConjugateIso` and `doubleConjugateNatIso` identify double conjugation with
-the identity, by the identity map on every fibre. Conjugation commutes with
-pullback by `conjugatePullbackIso`, naturally in bundle maps. It preserves trivial
-bundles by `CoordinateFunctor.mapCoreTrivialIso`, and, being additive, preserves
-Whitney biproducts. All constructions include rank zero and empty bases.
+{forward (full := TauCeti.FiniteRankBundleCore.doubleConjugateIso)}`doubleConjugateIso` and
+{forward (full := TauCeti.FiniteRankBundleCore.doubleConjugateNatIso)}`doubleConjugateNatIso`
+identify double conjugation with the identity, by the identity map on every fibre. Conjugation
+commutes with pullback by
+{forward (full := TauCeti.FiniteRankBundleCore.conjugatePullbackIso)}`conjugatePullbackIso`,
+naturally in bundle maps. It preserves trivial bundles by
+{name (full := TauCeti.CoordinateFunctor.mapCoreTrivialIso)}`CoordinateFunctor.mapCoreTrivialIso`,
+and, being additive, preserves Whitney biproducts. All constructions include rank zero and empty
+bases.
 
-The chartwise construction uses `CoordinateFunctor.mapCore` and Mathlib's
-intrinsic star on `WithConv` continuous linear maps.
+The chartwise construction uses
+{name (full := TauCeti.CoordinateFunctor.mapCore)}`CoordinateFunctor.mapCore` and Mathlib's
+intrinsic star on {name}`WithConv` continuous linear maps.
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, §1.2, conjugate bundles.
+* M. F. Atiyah, _K-Theory_, §1.2, conjugate bundles.
 -/
 
 public section

@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Separating points of open subspaces of `T₁` type
+# Separating points of open subspaces of $`T_1` type
 
-Let `j : X → Y` be an open embedding of a `T₁` space `X`. Then every point `j x` of the open
-subspace is separated from every other point `q` of `Y` by an open set containing `j x` and not `q`
-(`Topology.IsOpenEmbedding.exists_isOpen_mem_notMem`): the image of `X ∖ {j⁻¹ q}` when `q` lies in
-the subspace, and the subspace itself otherwise. `Y` need not be `T₁`, but a space covered by open
-subspaces of this kind is `T₁` by `t1Space_iff_exists_open`; this is how the connected sum of two
-`T₁` spaces is shown to be `T₁`.
+Let $`j : X \to Y` be an open embedding of a $`T_1` space $`X`. Then every point $`j(x)` of the open
+subspace is separated from every other point $`q` of $`Y` by an open set containing $`j(x)` and not
+$`q` ({forward}`Topology.IsOpenEmbedding.exists_isOpen_mem_notMem`): the image of
+$`X \setminus \{j^{-1}(q)\}` when $`q` lies in the subspace, and the subspace itself otherwise. $`Y`
+need not be $`T_1`, but a space covered by open subspaces of this kind is $`T_1` by
+{name}`t1Space_iff_exists_open`; this is how the connected sum of two $`T_1` spaces is shown to be
+$`T_1`.
 -/
 
 public section
@@ -24,7 +28,7 @@ open Set
 
 namespace Topology.IsOpenEmbedding
 
-/-- A point of an open subspace given by an open embedding of a `T₁` space is separated from
+/-- A point of an open subspace given by an open embedding of a $`T_1` space is separated from
 every other point of the space by an open set. -/
 theorem exists_isOpen_mem_notMem {X Y : Type*} [TopologicalSpace X] [T1Space X]
     [TopologicalSpace Y] {j : X → Y} (hj : IsOpenEmbedding j) {x : X} {q : Y} (hq : q ≠ j x) :

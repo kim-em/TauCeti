@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Topology.Defs.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of two sets
 
-Two sets `U` and `V` give a family `![U, V]` indexed by `Fin 2`, the form in which a cover by two
-sets is passed to results about covers indexed by an arbitrary type. This file shows that the
-family consists of open sets when `U` and `V` are open (`IsOpen.vecCons`).
+Two sets $`U` and $`V` give a family {forward_lean}`![U, V]` indexed by {lean}`Fin 2`, the form in
+which a cover by two sets is passed to results about covers indexed by an arbitrary type. This file
+shows that the family consists of open sets when $`U` and $`V` are open ({forward}`IsOpen.vecCons`).
 -/
 
 public section
 
 variable {X : Type*} [TopologicalSpace X] {U V : Set X}
 
-/-- Two open sets form a family `![U, V]` of open sets. -/
+/-- Two open sets form a family {lean}`![U, V]` of open sets. -/
 theorem IsOpen.vecCons (hU : IsOpen U) (hV : IsOpen V) : ∀ i, IsOpen (![U, V] i) := by
   simp [Fin.forall_fin_two, hU, hV]
