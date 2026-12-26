@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.StrictHenselization.MaximalIdeal
 public import TauCeti.RingTheory.AdicCompletion.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Completed strict henselizations
 
-Let `R` be a local ring with a local map to a field `Ω`. If the maximal ideal of `R` is
-finitely generated, the completion of the colimit of pointed étale neighbourhoods of `R → Ω`
+Let $`R` be a local ring with a local map to a field $`\Omega`. If the maximal ideal of $`R` is
+finitely generated, the completion of the colimit of pointed étale neighbourhoods of $`R \to \Omega`
 is Noetherian. In particular, over a Noetherian base the completed strict henselization is a
 Noetherian complete local ring, and its completion map is local.
 

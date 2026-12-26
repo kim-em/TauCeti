@@ -11,37 +11,42 @@ public import TauCeti.RingTheory.MvPolynomial.DiagonalForm
 import TauCeti.Data.Fin.VecNotation
 import TauCeti.RingTheory.Ideal.Cotangent.LinearIndependent
 import TauCeti.RingTheory.RegularLocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anisotropic forms over regular local rings
 
-Let `R` be a regular local ring with maximal ideal `𝔪`, residue field `k` and fraction field `K`. A
-form over `R` whose reduction to `k` has no nontrivial zero has none over `K`. For diagonal forms
-more is true: if `t j ∈ 𝔪` are part of a regular system of parameters, that is, if their classes in
-the cotangent space `𝔪 ⧸ 𝔪 ^ 2` are linearly independent over `k`, then multiplying the form
-`⟨a⟩_n` by the Pfister form `⟨⟨t⟩⟩_n` preserves anisotropy over `K`.
+Let $`R` be a regular local ring with maximal ideal $`\mathfrak{m}`, residue field $`k` and fraction
+field $`K`. A form over $`R` whose reduction to $`k` has no nontrivial zero has none over $`K`. For
+diagonal forms more is true: if $`t j \in \mathfrak{m}` are part of a regular system of parameters,
+that is, if their classes in the cotangent space $`\mathfrak{m} / \mathfrak{m}^2` are linearly
+independent over $`k`, then multiplying the form $`\langle a\rangle_n` by the Pfister form
+$`\langle\langle t\rangle\rangle_n` preserves anisotropy over $`K`.
 
-So if `K` is the fraction field of a regular local ring of dimension `d` whose residue field has an
-element that is not an `n`-th power, then some form `⟨1, -b⟩_n ⊗ ⟨⟨t₁, …, t_d⟩⟩_n` is anisotropic
-over `K`.
+So if $`K` is the fraction field of a regular local ring of dimension $`d` whose residue field has
+an element that is not an $`n`-th power, then some form
+$`\langle1, -b\rangle_n \otimes \langle\langle t_1, \ldots, t_d\rangle\rangle_n` is anisotropic over
+$`K`.
 
-The proof is by induction on the number of parameters. The quotient `R ⧸ (t₀)` is again a regular
-local ring, in which the other `t j` are still part of a regular system of parameters, and one slot
-is added by `TauCeti.anisotropic_diagonalForm_mul_pfisterCoeff_cons`. No coefficient field is used,
-and no separability of `k` over a ground field.
+The proof is by induction on the number of parameters. The quotient $`R / (t_0)` is again a regular
+local ring, in which the other $`t_j` are still part of a regular system of parameters, and one slot
+is added by {name}`TauCeti.anisotropic_diagonalForm_mul_pfisterCoeff_cons`. No coefficient field is
+used, and no separability of $`k` over a ground field.
 
 ## Main declarations
 
-* `MvPolynomial.IsHomogeneous.anisotropic_of_map_residue`: a form over a regular local ring that is
-  anisotropic over the residue field is anisotropic.
-* `TauCeti.anisotropic_diagonalForm_mul_pfisterCoeff_of_residue`: the Pfister multiple of a diagonal
-  form by part of a regular system of parameters is anisotropic over the fraction field.
-* `TauCeti.anisotropic_diagonalForm_one_neg_mul_pfisterCoeff_of_residue`: the case of `⟨1, -b⟩_n`,
-  where the residue of `b` is not an `n`-th power.
+* {forward}`MvPolynomial.IsHomogeneous.anisotropic_of_map_residue`: a form over a regular local ring
+  that is anisotropic over the residue field is anisotropic.
+* {forward}`TauCeti.anisotropic_diagonalForm_mul_pfisterCoeff_of_residue`: the Pfister multiple of a
+  diagonal form by part of a regular system of parameters is anisotropic over the fraction field.
+* {forward}`TauCeti.anisotropic_diagonalForm_one_neg_mul_pfisterCoeff_of_residue`: the case of
+  $`\langle1, -b\rangle_n`, where the residue of $`b` is not an $`n`-th power.
 
 ## References
 
-* B. Poonen, *Uniform first-order definitions in finitely generated fields*, Duke Math. J. 138
+* B. Poonen, _Uniform first-order definitions in finitely generated fields_, Duke Math. J. 138
   (2007), 1–21, Appendix A, Lemma A.5 (numbering of the first arXiv version).
 -/
 
@@ -76,7 +81,7 @@ namespace TauCeti
 
 variable {ι κ : Type*} [Fintype ι] {n : ℕ} {R : Type u} [CommRing R] [IsRegularLocalRing R]
 
-/-- The case of a family of parameters indexed by `Fin d`, over the local ring itself. -/
+/-- The case of a family of parameters indexed by {lean}`Fin d`, over the local ring itself. -/
 private theorem anisotropic_diagonalForm_mul_pfisterCoeff_fin {d : ℕ} {a : ι → R}
     (h : (diagonalForm n fun i ↦ residue R (a i)).Anisotropic) {t : Fin d → maximalIdeal R}
     (ht : LinearIndependent (ResidueField R) fun j ↦ (maximalIdeal R).toCotangent (t j)) :
@@ -108,11 +113,12 @@ private theorem anisotropic_diagonalForm_mul_pfisterCoeff_fin {d : ℕ} {a : ι 
       Fin.cons_self_tail fun j ↦ (t j : R)
     rwa [hcons] at this
 
-/-- **Anisotropy at a regular point.** Let `R` be a regular local ring with fraction field `K`, and
-let `t j` be part of a regular system of parameters: elements of the maximal ideal `𝔪` whose classes
-in `𝔪 ⧸ 𝔪 ^ 2` are linearly independent over the residue field. If the reduction of the diagonal
-form `⟨a⟩_n` to the residue field has no nontrivial zero, then `⟨a⟩_n ⊗ ⟨⟨t⟩⟩_n` has no nontrivial
-zero over `K`. -/
+/-- *Anisotropy at a regular point.* Let {lean}`R` be a regular local ring with fraction field
+{lean}`K`, and let $`t_j` be part of a regular system of parameters: elements of the maximal ideal
+$`\mathfrak{m}` whose classes in $`\mathfrak{m} / \mathfrak{m}^2` are linearly independent over the
+residue field. If the reduction of the diagonal form $`\langle a\rangle_n` to the residue field has
+no nontrivial zero, then $`\langle a\rangle_n \otimes \langle\langle t\rangle\rangle_n` has no
+nontrivial zero over {lean}`K`. -/
 theorem anisotropic_diagonalForm_mul_pfisterCoeff_of_residue [Fintype κ] [DecidableEq κ]
     (K : Type*) [CommRing K] [Algebra R K] [IsFractionRing R K] {a : ι → R}
     (h : (diagonalForm n fun i ↦ residue R (a i)).Anisotropic) {t : κ → maximalIdeal R}
@@ -129,9 +135,10 @@ theorem anisotropic_diagonalForm_mul_pfisterCoeff_of_residue [Fintype κ] [Decid
   congr! 2 with p
   simp [pfisterCoeff_def, ← e.prod_comp]
 
-/-- Let `R` be a regular local ring with fraction field `K`, let `t j` be part of a regular system
-of parameters, and let `b` be an element of `R` whose residue is not an `n`-th power. Then
-`⟨1, -b⟩_n ⊗ ⟨⟨t⟩⟩_n` has no nontrivial zero over `K`. -/
+/-- Let {lean}`R` be a regular local ring with fraction field {lean}`K`, let $`t_j` be part of a
+regular system of parameters, and let {lean}`b` be an element of {lean}`R` whose residue is not an
+{lean}`n`-th power. Then $`\langle1, -b\rangle_n \otimes \langle\langle t\rangle\rangle_n` has no
+nontrivial zero over {lean}`K`. -/
 theorem anisotropic_diagonalForm_one_neg_mul_pfisterCoeff_of_residue [Fintype κ] [DecidableEq κ]
     (K : Type*) [CommRing K] [Algebra R K] [IsFractionRing R K] {b : R}
     (hb : ∀ c : ResidueField R, c ^ n ≠ residue R b) {t : κ → maximalIdeal R}

@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.Pure.Basic
 import TauCeti.Algebra.Module.Injective.Envelope.Existence
 import TauCeti.RingTheory.MatlisDuality.Finite
 
+set_option doc.verso true
+
 /-!
 # Pure embeddings from finite modules over complete local rings
 

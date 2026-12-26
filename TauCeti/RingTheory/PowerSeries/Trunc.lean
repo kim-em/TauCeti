@@ -9,74 +9,93 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 public import Mathlib.RingTheory.PowerSeries.Order
 public import Mathlib.RingTheory.PowerSeries.Trunc
 public import TauCeti.RingTheory.MvPowerSeries.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncations and finite expansions of power series
 
-This file collects facts used to compare power series to a finite order `m`:
-* the truncation `trunc m φ` vanishes exactly when `φ` has order at least `m`,
-* two power series have equal `m`-truncations if and only if their coefficients agree below `m`,
-  and they are equal once they agree modulo every power of `X`; a series is congruent to its
-  `m`-truncation modulo `X ^ m`, and truncation commutes with the Euler operator `X * d⁄dX`,
-* the `m`-truncations of products, finite products, powers, `inv.aux a φ`, `invOfUnit φ u`, `φ⁻¹`,
-  integer powers `u ^ k`, and products `(u ^ k) * d⁄dX u` of a unit `u : R⟦X⟧ˣ` depend only on a
-  finite truncation of the input,
-* the coefficients of a finite expansion `∑_{i < m} aᵢ Xⁱ` are the `aᵢ`, read as zero from degree
-  `m` on,
+This file collects facts used to compare power series to a finite order $`m`:
+* the truncation $`\operatorname{trunc}(m, \varphi)` vanishes exactly when $`\varphi` has order at
+  least $`m`,
+* two power series have equal $`m`-truncations if and only if their coefficients agree below $`m`,
+  and they are equal once they agree modulo every power of $`X`; a series is congruent to its
+  $`m`-truncation modulo $`X^m`, and truncation commutes with the Euler operator
+  $`X \cdot \frac{d}{dX}`,
+* the $`m`-truncations of products, finite products, powers,
+  {name (full := PowerSeries.inv.aux)}`inv.aux` applied to $`a` and $`\varphi`,
+  $`\operatorname{invOfUnit}(\varphi, u)`, $`\varphi^{-1}`, integer powers $`u^k`, and products
+  $`u^k \cdot \frac{d}{dX} u` of a unit $`u \in R[[X]]^\times` depend only on a finite truncation of
+  the input,
+* the coefficients of a finite expansion $`\sum_{i < m} a_i X^i` are the $`a_i`, read as zero from
+  degree $`m` on,
 * the coefficients of a polynomial times a power series expand along the polynomial monomials,
   and
-* evaluating the `n`-truncation at an element with `x ^ n = 0` sees only the coefficients
-  below `n`.
+* evaluating the $`n`-truncation at an element with $`x^n = 0` sees only the coefficients
+  below $`n`.
 
 ## Main results
 
-* `PowerSeries.trunc_eq_zero_iff_le_order`: `trunc m φ = 0 ↔ m ≤ order φ`.
-* `PowerSeries.trunc_eq_trunc_iff`: `trunc m φ = trunc m ψ ↔ ∀ n < m, coeff n φ = coeff n ψ`.
-* `PowerSeries.coe_trunc_eq_self_of_coeff_eq_zero`: a series vanishing from degree `m` on is its
-  `m`-truncation.
-* `PowerSeries.exists_coe_eq_iff`: a series is a polynomial exactly when its coefficients vanish
-  from some degree on.
-* `PowerSeries.coeff_mul_coe_eq_zero`: if the coefficients of `φ` vanish from degree `b` on and
-  `p` is a polynomial of degree at most `c`, those of `φ * p` vanish from degree `b + c` on.
-* `PowerSeries.trunc_mul_eq_of_trunc_eq`, `PowerSeries.trunc_pow_eq_of_trunc_eq`,
-  `PowerSeries.trunc_prod_eq_of_trunc_eq`: the `m`-th truncation of a product, power, or finite
-  product depends only on `trunc m` of the factors.
-* `PowerSeries.trunc_inv_aux_eq_of_trunc_eq`, `PowerSeries.trunc_invOfUnit_eq_of_trunc_eq`,
-  `PowerSeries.trunc_inv_eq_of_trunc_eq`, `PowerSeries.trunc_val_inv_eq_of_trunc_eq`: the `m`-th
-  truncation of an inverse power series depends only on `trunc m`.
-* `PowerSeries.eq_of_forall_X_pow_dvd_sub`: two power series that agree modulo every `X ^ (n + 1)`
-  are equal.
-* `PowerSeries.X_pow_dvd_sub_trunc`: a power series is congruent to its `n`-truncation modulo
-  `X ^ n`.
-* `PowerSeries.X_mul_derivative_trunc`: truncation commutes with the Euler operator `X * d⁄dX`.
-* `PowerSeries.constantCoeff_val_zpow`: the constant coefficient of `u ^ k` for a unit
-  `u : R⟦X⟧ˣ` and `k : ℤ` is the `k`-th power of the constant coefficient of `u`.
-* `PowerSeries.trunc_val_zpow_eq_of_trunc_eq` and
-  `PowerSeries.trunc_val_zpow_mul_derivative_eq_of_trunc_eq`: the finite jets of `u ^ k` and
-  `(u ^ k) * d⁄dX u` for a unit `u : R⟦X⟧ˣ` depend only on `trunc m u` and `trunc (m + 1) u`.
-* `PowerSeries.coeff_sum_C_mul_X_pow`: the coefficients of `∑ i : Fin m, C (a i) * X ^ i`.
-* `PowerSeries.coeff_sum_finset_C_mul_X_pow`: the coefficients of `∑ j ∈ s, C (c j) * X ^ j`.
-* `PowerSeries.trunc_eq_trunc_sum_C_mul_X_pow`: a series has the `m`-truncation of its finite
-  expansion along its own coefficients.
-* `PowerSeries.trunc_map_sum_mul_eq`: the truncation of a combination of finite expansions, under
-  a ring homomorphism to power series.
-* `PowerSeries.coeff_coe_mul_eq_sum`: `coeff n (p * g) = ∑_{i < N} pᵢ coeff n (Xⁱ g)` for a
-  polynomial `p` of degree less than `N`.
-* `PowerSeries.mk_span_X_pow_eq_sum`: modulo `X ^ n`, a series is `∑_{k < n} cₖ Xᵏ`.
-* `PowerSeries.eval_trunc`, `PowerSeries.aeval_trunc`: the value of the truncation below `n` at
-  `x` is the partial sum `∑_{i < n} cᵢ xⁱ`.
-* `Polynomial.exists_natDegree_le_forall_coeff_eq`: every polynomial agrees up to index `m` with
-  one of degree at most `m`.
-* `PowerSeries.aeval_trunc_eq_aeval_of_pow_eq_zero`: at an element with a vanishing `n`th power,
-  the truncation below `n` evaluates like any polynomial with the same coefficients below `n`.
-* `PowerSeries.coeff_eval_trunc`: low coefficients of `Q.eval (trunc N f)` agree with those of
-  `Polynomial.aeval f Q`.
-* `PowerSeries.coeff_pow_eq_coeff_trunc_pow_add`: the coefficient of degree `n ≠ 0` of `f ^ m`
-  through the truncation of `f` below `n`.
-* `PowerSeries.coeff_eq_of_eq_trunc_add_X_pow_mul`: coefficient formula for a truncation-plus-tail
-  decomposition `f = trunc N f + X ^ N * (C g₀ + u)`.
-* `PowerSeries.exists_mul_toPowerSeries_shift`: shifting the starting index of a generating series
-  preserves polynomiality after right multiplication by a fixed polynomial.
+* {forward}`PowerSeries.trunc_eq_zero_iff_le_order`:
+  $`\operatorname{trunc}(m, \varphi) = 0 \leftrightarrow m \le \operatorname{order}(\varphi)`.
+* {forward}`PowerSeries.trunc_eq_trunc_iff`:
+  $`\operatorname{trunc}(m, \varphi) = \operatorname{trunc}(m, \psi) \leftrightarrow \forall n < m, \operatorname{coeff}(n, \varphi) = \operatorname{coeff}(n, \psi)`.
+* {forward}`PowerSeries.coe_trunc_eq_self_of_coeff_eq_zero`: a series vanishing from degree $`m` on
+  is its $`m`-truncation.
+* {forward}`PowerSeries.exists_coe_eq_iff`: a series is a polynomial exactly when its coefficients
+  vanish from some degree on.
+* {forward}`PowerSeries.coeff_mul_coe_eq_zero`: if the coefficients of $`\varphi` vanish from degree
+  $`b` on and $`p` is a polynomial of degree at most $`c`, those of $`\varphi \cdot p` vanish from
+  degree $`b + c` on.
+* {forward}`PowerSeries.trunc_mul_eq_of_trunc_eq`, {forward}`PowerSeries.trunc_pow_eq_of_trunc_eq`,
+  {forward}`PowerSeries.trunc_prod_eq_of_trunc_eq`: the $`m`-th truncation of a product, power, or
+  finite product depends only on $`\operatorname{trunc}(m)` of the factors.
+* {forward}`PowerSeries.trunc_inv_aux_eq_of_trunc_eq`,
+  {forward}`PowerSeries.trunc_invOfUnit_eq_of_trunc_eq`,
+  {forward}`PowerSeries.trunc_inv_eq_of_trunc_eq`,
+  {forward}`PowerSeries.trunc_val_inv_eq_of_trunc_eq`: the $`m`-th truncation of an inverse power
+  series depends only on $`\operatorname{trunc}(m)`.
+* {forward}`PowerSeries.eq_of_forall_X_pow_dvd_sub`: two power series that agree modulo every
+  $`X^{n + 1}` are equal.
+* {forward}`PowerSeries.X_pow_dvd_sub_trunc`: a power series is congruent to its $`n`-truncation
+  modulo $`X^n`.
+* {forward}`PowerSeries.X_mul_derivative_trunc`: truncation commutes with the Euler operator
+  $`X \cdot \frac{d}{dX}`.
+* {forward}`PowerSeries.constantCoeff_val_zpow`: the constant coefficient of $`u^k` for a unit
+  $`u \in R[[X]]^\times` and $`k : \mathbb{Z}` is the $`k`-th power of the constant coefficient of
+  $`u`.
+* {forward}`PowerSeries.trunc_val_zpow_eq_of_trunc_eq` and
+  {forward}`PowerSeries.trunc_val_zpow_mul_derivative_eq_of_trunc_eq`: the finite jets of $`u^k` and
+  $`u^k \cdot \frac{d}{dX} u` for a unit $`u \in R[[X]]^\times` depend only on
+  $`\operatorname{trunc}(m, u)` and $`\operatorname{trunc}(m + 1, u)`.
+* {forward}`PowerSeries.coeff_sum_C_mul_X_pow`: the coefficients of
+  $`\sum_{i : \operatorname{Fin}(m)} C(a(i)) \cdot X^i`.
+* {forward}`PowerSeries.coeff_sum_finset_C_mul_X_pow`: the coefficients of
+  $`\sum_{j \in s} C(c(j)) \cdot X^j`.
+* {forward}`PowerSeries.trunc_eq_trunc_sum_C_mul_X_pow`: a series has the $`m`-truncation of its
+  finite expansion along its own coefficients.
+* {forward}`PowerSeries.trunc_map_sum_mul_eq`: the truncation of a combination of finite expansions,
+  under a ring homomorphism to power series.
+* {forward}`PowerSeries.coeff_coe_mul_eq_sum`:
+  $`\operatorname{coeff}(n, p \cdot g) = \sum_{i < N} p_i \operatorname{coeff}(n, X^i g)` for a
+  polynomial $`p` of degree less than $`N`.
+* {forward}`PowerSeries.mk_span_X_pow_eq_sum`: modulo $`X^n`, a series is $`\sum_{k < n} c_k X^k`.
+* {forward}`PowerSeries.eval_trunc`, {forward}`PowerSeries.aeval_trunc`: the value of the truncation
+  below $`n` at $`x` is the partial sum $`\sum_{i < n} c_i x^i`.
+* {forward}`Polynomial.exists_natDegree_le_forall_coeff_eq`: every polynomial agrees up to index
+  $`m` with one of degree at most $`m`.
+* {forward}`PowerSeries.aeval_trunc_eq_aeval_of_pow_eq_zero`: at an element with a vanishing $`n`th
+  power, the truncation below $`n` evaluates like any polynomial with the same coefficients below
+  $`n`.
+* {forward}`PowerSeries.coeff_eval_trunc`: low coefficients of $`Q(\operatorname{trunc}(N, f))`
+  agree with those of $`\operatorname{aeval}(f, Q)`.
+* {forward}`PowerSeries.coeff_pow_eq_coeff_trunc_pow_add`: the coefficient of degree $`n \ne 0` of
+  $`f^m` through the truncation of $`f` below $`n`.
+* {forward}`PowerSeries.coeff_eq_of_eq_trunc_add_X_pow_mul`: coefficient formula for a
+  truncation-plus-tail decomposition $`f = \operatorname{trunc}(N, f) + X^N \cdot (C(g_0) + u)`.
+* {forward}`PowerSeries.exists_mul_toPowerSeries_shift`: shifting the starting index of a generating
+  series preserves polynomiality after right multiplication by a fixed polynomial.
 -/
 
 public section
@@ -87,8 +106,8 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- The truncation below degree `m` of a power series vanishes exactly when the series has
-order at least `m`. -/
+/-- The truncation below degree {lean}`m` of a power series vanishes exactly when the series has
+order at least {lean}`m`. -/
 theorem trunc_eq_zero_iff_le_order {m : ℕ} {φ : R⟦X⟧} : trunc m φ = 0 ↔ (m : ℕ∞) ≤ φ.order := by
   rw [nat_le_order_iff]
   refine ⟨fun h i hi ↦ ?_, fun h ↦ AddMonoidAlgebra.ext <| Finsupp.ext fun i ↦ ?_⟩
@@ -97,15 +116,15 @@ theorem trunc_eq_zero_iff_le_order {m : ℕ} {φ : R⟦X⟧} : trunc m φ = 0 �
     split_ifs with hi
     exacts [h i hi, rfl]
 
-/-- Two power series with the same `m`-truncation have the same `n`-th coefficient for every
-`n < m`. -/
+/-- Two power series with the same {lean}`m`-truncation have the same {lean}`n`-th coefficient for
+every $`n < m`. -/
 theorem coeff_eq_of_trunc_eq {n m : ℕ} {φ ψ : R⟦X⟧} (h : trunc m φ = trunc m ψ) (hn : n < m) :
     coeff n φ = coeff n ψ := by
   have hc := congrArg (fun p : Polynomial R ↦ p.coeff n) h
   rwa [coeff_trunc, coeff_trunc, ite_eq_left hn, ite_eq_left hn] at hc
 
-/-- Two power series have the same `m`-truncation if and only if their coefficients agree in all
-degrees `< m`. -/
+/-- Two power series have the same {lean}`m`-truncation if and only if their coefficients agree in
+all degrees $`< m`. -/
 theorem trunc_eq_trunc_iff {m : ℕ} {φ ψ : R⟦X⟧} :
     trunc m φ = trunc m ψ ↔ ∀ n < m, coeff n φ = coeff n ψ := by
   refine ⟨fun h n hn ↦ coeff_eq_of_trunc_eq h hn,
@@ -114,7 +133,8 @@ theorem trunc_eq_trunc_iff {m : ℕ} {φ ψ : R⟦X⟧} :
   split_ifs with hn
   exacts [h n hn, rfl]
 
-/-- A power series whose coefficients vanish from degree `m` on is its `m`-truncation. -/
+/-- A power series whose coefficients vanish from degree {lean}`m` on is its {lean}`m`-truncation.
+-/
 theorem coe_trunc_eq_self_of_coeff_eq_zero {m : ℕ} {φ : R⟦X⟧} (h : ∀ n, m ≤ n → coeff n φ = 0) :
     (trunc m φ : R⟦X⟧) = φ := by
   ext n
@@ -131,8 +151,9 @@ theorem exists_coe_eq_iff {φ : R⟦X⟧} :
   exact ⟨p.natDegree + 1, fun n hn ↦ by
     rw [Polynomial.coeff_coe, Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]⟩
 
-/-- If the coefficients of `φ` vanish from degree `b` on and the polynomial `p` has degree at
-most `c`, then the coefficients of `φ * p` vanish from degree `b + c` on. -/
+/-- If the coefficients of {lean}`φ` vanish from degree {lean}`b` on and the polynomial {lean}`p`
+has degree at most {lean}`c`, then the coefficients of $`\varphi \cdot p` vanish from degree
+$`b + c` on. -/
 theorem coeff_mul_coe_eq_zero {φ : R⟦X⟧} {p : Polynomial R} {b c n : ℕ}
     (hφ : ∀ k, b ≤ k → coeff k φ = 0) (hp : p.natDegree ≤ c) (hn : b + c ≤ n) :
     coeff n (φ * (p : R⟦X⟧)) = 0 := by
@@ -144,12 +165,13 @@ theorem coeff_mul_coe_eq_zero {φ : R⟦X⟧} {p : Polynomial R} {b c n : ℕ}
       mul_zero]
   · rw [hφ ij.1 (by omega), zero_mul]
 
-/-- Equality of truncations at `m` implies equality of truncations at any `n ≤ m`. -/
+/-- Equality of truncations at {lean}`m` implies equality of truncations at any $`n \le m`. -/
 theorem trunc_eq_of_trunc_eq_of_le {n m : ℕ} {φ ψ : R⟦X⟧} (h : trunc m φ = trunc m ψ)
     (hnm : n ≤ m) : trunc n φ = trunc n ψ :=
   trunc_eq_trunc_iff.mpr fun _ hi ↦ coeff_eq_of_trunc_eq h (hi.trans_le hnm)
 
-/-- The `m`-truncation of a product depends only on the `m`-truncations of the factors. -/
+/-- The {lean}`m`-truncation of a product depends only on the {lean}`m`-truncations of the factors.
+-/
 theorem trunc_mul_eq_of_trunc_eq {m : ℕ} {f₁ f₂ g₁ g₂ : R⟦X⟧} (hf : trunc m f₁ = trunc m f₂)
     (hg : trunc m g₁ = trunc m g₂) : trunc m (f₁ * g₁) = trunc m (f₂ * g₂) := by
   rw [trunc_eq_trunc_iff]
@@ -160,15 +182,15 @@ theorem trunc_mul_eq_of_trunc_eq {m : ℕ} {f₁ f₂ g₁ g₂ : R⟦X⟧} (hf 
   rw [coeff_eq_of_trunc_eq hf ((Nat.le_add_right x.1 x.2).trans_lt (hx ▸ hn)),
     coeff_eq_of_trunc_eq hg ((Nat.le_add_left x.2 x.1).trans_lt (hx ▸ hn))]
 
-/-- The `m`-truncation of a power depends only on the `m`-truncation of the base. -/
+/-- The {lean}`m`-truncation of a power depends only on the {lean}`m`-truncation of the base. -/
 theorem trunc_pow_eq_of_trunc_eq {m : ℕ} {f g : R⟦X⟧} (h : trunc m f = trunc m g) (k : ℕ) :
     trunc m (f ^ k) = trunc m (g ^ k) := by
   induction k with
   | zero => simp
   | succ k ih => rw [pow_succ, pow_succ, trunc_mul_eq_of_trunc_eq ih h]
 
-/-- The coefficients of the finite expansion `∑_{i < m} aᵢ Xⁱ` are the `aᵢ`, and vanish from
-degree `m` on. -/
+/-- The coefficients of the finite expansion $`\sum_{i < m} a_i X^i` are the $`a_i`, and vanish from
+degree {lean}`m` on. -/
 theorem coeff_sum_C_mul_X_pow {m : ℕ} (a : Fin m → R) (n : ℕ) :
     coeff n (∑ i : Fin m, C (a i) * X ^ (i : ℕ)) = if h : n < m then a ⟨n, h⟩ else 0 := by
   simp only [map_sum, coeff_C_mul_X_pow]
@@ -181,8 +203,8 @@ theorem coeff_sum_C_mul_X_pow {m : ℕ} (a : Fin m → R) (n : ℕ) :
     have hni : n ≠ (i : ℕ) := (i.isLt.trans_le (not_lt.mp h)).ne'
     simp [hni]
 
-/-- The coefficients of the finite expansion `∑ j ∈ s, C (c j) * X ^ j` are `c a` for `a ∈ s`,
-and vanish outside `s`. -/
+/-- The coefficients of the finite expansion {lean}`∑ j ∈ s, C (c j) * X ^ j` are {lean}`c a` for
+$`a \in s`, and vanish outside {lean}`s`. -/
 theorem coeff_sum_finset_C_mul_X_pow (s : Finset ℕ) (c : ℕ → R) (a : ℕ) :
     coeff a (∑ j ∈ s, C (c j) * X ^ j) = if a ∈ s then c a else 0 := by
   classical
@@ -190,35 +212,37 @@ theorem coeff_sum_finset_C_mul_X_pow (s : Finset ℕ) (c : ℕ → R) (a : ℕ) 
   simp only [coeff_C_mul_X_pow]
   exact Finset.sum_ite_eq s a c
 
-/-- A power series has the same `m`-truncation as its finite expansion `∑_{i < m} aᵢ Xⁱ` along its
-own coefficients `aᵢ`. -/
+/-- A power series has the same {lean}`m`-truncation as its finite expansion $`\sum_{i < m} a_i X^i`
+along its own coefficients $`a_i`. -/
 theorem trunc_eq_trunc_sum_C_mul_X_pow (m : ℕ) (φ : R⟦X⟧) :
     trunc m φ = trunc m (∑ i : Fin m, C (coeff i φ) * X ^ (i : ℕ)) := by
   ext n
   rw [coeff_trunc, coeff_trunc, coeff_sum_C_mul_X_pow]
   split_ifs <;> rfl
 
-/-- The coefficients of the product of a polynomial `p` and a power series `g`, expanded along the
-monomials of `p` below any bound `N` on its degree. -/
+/-- The coefficients of the product of a polynomial {lean}`p` and a power series {lean}`g`, expanded
+along the monomials of {lean}`p` below any bound {lean}`N` on its degree. -/
 theorem coeff_coe_mul_eq_sum (p : Polynomial R) (g : R⟦X⟧) {N : ℕ} (hN : p.natDegree < N)
     (n : ℕ) : coeff n ((p : R⟦X⟧) * g) = ∑ i ∈ Finset.range N, p.coeff i * coeff n (X ^ i * g) := by
   rw [← Polynomial.eval₂_C_X_eq_coe, Polynomial.eval₂_eq_sum_range' _ hN, Finset.sum_mul,
     map_sum]
   simp [mul_assoc, coeff_C_mul]
 
-/-- The constant coefficient of an integer power of a unit `u` of `R⟦X⟧` is the same power of
-the constant coefficient of `u`, as a unit of `R`. -/
+/-- The constant coefficient of an integer power of a unit {lean}`u` of {lean}`R⟦X⟧` is the same
+power of the constant coefficient of {lean}`u`, as a unit of {lean}`R`. -/
 theorem constantCoeff_val_zpow (u : R⟦X⟧ˣ) (k : ℤ) :
     constantCoeff (↑(u ^ k) : R⟦X⟧) =
       (↑(Units.map ((constantCoeff : R⟦X⟧ →+* R) : R⟦X⟧ →* R) u ^ k) : R) := by
   rw [← map_zpow, Units.coe_map, MonoidHom.coe_ofClass]
 
-/-- The value at `x` of the truncation below degree `n` is the partial sum of the series. -/
+/-- The value at {lean}`x` of the truncation below degree {lean}`n` is the partial sum of the
+series. -/
 theorem eval_trunc (n : ℕ) (f : R⟦X⟧) (x : R) :
     (trunc n f).eval x = ∑ i ∈ Finset.range n, coeff i f * x ^ i := by
   simp only [Polynomial.eval, eval₂_trunc_eq_sum_range, RingHom.id_apply]
 
-/-- Coefficient formula for `f = (trunc N f : R⟦X⟧) + X ^ N * (C g₀ + u)` with `coeff 0 u = 0`. -/
+/-- Coefficient formula for {lean}`f = (trunc N f : R⟦X⟧) + X ^ N * (C g₀ + u)` with
+{lean}`coeff 0 u = 0`. -/
 theorem coeff_eq_of_eq_trunc_add_X_pow_mul {f u : R⟦X⟧} {N : ℕ} {g₀ : R}
     (hfg : f = (trunc N f : R⟦X⟧) + X ^ N * (C g₀ + u)) (hu₀ : coeff 0 u = 0) (n : ℕ) :
     coeff n f = if n < N then (trunc N f).coeff n else if n = N then g₀ else coeff (n - N) u := by
@@ -239,7 +263,8 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- For `n < m`, the `n`-th coefficient of `PowerSeries.inv.aux a φ` depends only on `trunc m φ`. -/
+/-- For $`n < m`, the {lean}`n`-th coefficient of {lean}`PowerSeries.inv.aux a φ` depends only on
+{lean}`trunc m φ`. -/
 theorem coeff_inv_aux_eq_of_trunc_eq {n m : ℕ} (a : R) {φ ψ : R⟦X⟧} (h : trunc m φ = trunc m ψ)
     (hn : n < m) : coeff n (PowerSeries.inv.aux a φ) = coeff n (PowerSeries.inv.aux a ψ) := by
   induction n using Nat.strong_induction_on with | ind n ih =>
@@ -254,18 +279,19 @@ theorem coeff_inv_aux_eq_of_trunc_eq {n m : ℕ} (a : R) {φ ψ : R⟦X⟧} (h :
       rw [coeff_eq_of_trunc_eq h hx1, ih x.2 hlt (hlt.trans hn)]
     · rfl
 
-/-- The `m`-truncation of `PowerSeries.inv.aux a φ` depends only on `trunc m φ`. -/
+/-- The {lean}`m`-truncation of {lean}`PowerSeries.inv.aux a φ` depends only on {lean}`trunc m φ`.
+-/
 theorem trunc_inv_aux_eq_of_trunc_eq {m : ℕ} (a : R) {φ ψ : R⟦X⟧} (h : trunc m φ = trunc m ψ) :
     trunc m (PowerSeries.inv.aux a φ) = trunc m (PowerSeries.inv.aux a ψ) :=
   trunc_eq_trunc_iff.mpr fun _ hn ↦ coeff_inv_aux_eq_of_trunc_eq a h hn
 
-/-- The `m`-truncation of `invOfUnit φ u` depends only on `trunc m φ`. -/
+/-- The {lean}`m`-truncation of {lean}`invOfUnit φ u` depends only on {lean}`trunc m φ`. -/
 theorem trunc_invOfUnit_eq_of_trunc_eq {m : ℕ} {φ ψ : R⟦X⟧} (u : Rˣ) (h : trunc m φ = trunc m ψ) :
     trunc m (invOfUnit φ u) = trunc m (invOfUnit ψ u) :=
   trunc_inv_aux_eq_of_trunc_eq (↑u⁻¹ : R) h
 
-/-- The `m`-truncation of the inverse of a unit power series depends only on the `m`-truncation of
-the unit. -/
+/-- The {lean}`m`-truncation of the inverse of a unit power series depends only on the
+{lean}`m`-truncation of the unit. -/
 theorem trunc_val_inv_eq_of_trunc_eq {m : ℕ} {u v : R⟦X⟧ˣ}
     (h : trunc m (u : R⟦X⟧) = trunc m (v : R⟦X⟧)) :
     trunc m (↑u⁻¹ : R⟦X⟧) = trunc m (↑v⁻¹ : R⟦X⟧) := by
@@ -278,8 +304,8 @@ theorem trunc_val_inv_eq_of_trunc_eq {m : ℕ} {u v : R⟦X⟧ˣ}
     rw [val_inv_eq_invOfUnit, val_inv_eq_invOfUnit, hu]
     exact trunc_invOfUnit_eq_of_trunc_eq _ h
 
-/-- The `m`-truncation of an integer power `u ^ k` of a unit `u : R⟦X⟧ˣ` depends only on
-`trunc m u`. -/
+/-- The {lean}`m`-truncation of an integer power $`u^k` of a unit {lean}`u : R⟦X⟧ˣ` depends only on
+$`\operatorname{trunc}(m, u)`. -/
 theorem trunc_val_zpow_eq_of_trunc_eq {m : ℕ} {u v : R⟦X⟧ˣ}
     (h : trunc m (u : R⟦X⟧) = trunc m (v : R⟦X⟧)) (k : ℤ) :
     trunc m (↑(u ^ k) : R⟦X⟧) = trunc m (↑(v ^ k) : R⟦X⟧) := by
@@ -289,14 +315,14 @@ theorem trunc_val_zpow_eq_of_trunc_eq {m : ℕ} {u v : R⟦X⟧ˣ}
       Units.val_pow_eq_pow_val]
     exact trunc_pow_eq_of_trunc_eq (trunc_val_inv_eq_of_trunc_eq h) (n + 1)
 
-/-- Two power series that agree modulo every power of `X` are equal. -/
+/-- Two power series that agree modulo every power of {name}`X` are equal. -/
 theorem eq_of_forall_X_pow_dvd_sub {a b : R⟦X⟧} (h : ∀ n : ℕ, X ^ (n + 1) ∣ a - b) : a = b := by
   ext n
   rw [← sub_eq_zero, ← map_sub]
   exact X_pow_dvd_iff.1 (h n) n (Nat.lt_succ_self n)
 
 /-- Shifting the starting index of a generating series preserves polynomiality after right
-multiplication by any fixed polynomial `q`. -/
+multiplication by any fixed polynomial {lean}`q`. -/
 theorem exists_mul_toPowerSeries_shift {f : ℤ → R} (q : Polynomial R) {d₁ : ℤ} {h : Polynomial R}
     (hh : (mk fun n : ℕ ↦ f (d₁ + n)) * q.toPowerSeries = h.toPowerSeries) (d₀ : ℤ) :
     ∃ h' : Polynomial R, (mk fun n : ℕ ↦ f (d₀ + n)) * q.toPowerSeries = h'.toPowerSeries := by
@@ -343,7 +369,7 @@ theorem exists_mul_toPowerSeries_shift {f : ℤ → R} (q : Polynomial R) {d₁ 
     rw [hcoeff]
     exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
 
-/-- A power series is congruent to its truncation below degree `n` modulo `X ^ n`. -/
+/-- A power series is congruent to its truncation below degree {lean}`n` modulo $`X^n`. -/
 theorem X_pow_dvd_sub_trunc (n : ℕ) (φ : R⟦X⟧) : X ^ n ∣ φ - (trunc n φ : R⟦X⟧) :=
   ⟨_, sub_eq_iff_eq_add.2 (eq_X_pow_mul_shift_add_trunc n φ)⟩
 
@@ -353,7 +379,8 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The `m`-truncation of a finite product depends only on the `m`-truncations of the factors. -/
+/-- The {lean}`m`-truncation of a finite product depends only on the {lean}`m`-truncations of the
+factors. -/
 theorem trunc_prod_eq_of_trunc_eq {ι : Type*} (s : Finset ι) {m : ℕ} {f g : ι → R⟦X⟧}
     (h : ∀ i ∈ s, trunc m (f i) = trunc m (g i)) :
     trunc m (∏ i ∈ s, f i) = trunc m (∏ i ∈ s, g i) := by
@@ -365,15 +392,15 @@ theorem trunc_prod_eq_of_trunc_eq {ι : Type*} (s : Finset ι) {m : ℕ} {f g : 
     exact trunc_mul_eq_of_trunc_eq (h i (Finset.mem_insert_self i s))
       (ih fun j hj ↦ h j (Finset.mem_insert_of_mem hj))
 
-/-- The value of the truncation below degree `n` at an element `x` of an `R`-algebra is the
-partial sum `∑_{i < n} cᵢ • xⁱ` of the series. -/
+/-- The value of the truncation below degree {lean}`n` at an element {lean}`x` of an
+{lean}`R`-algebra is the partial sum $`\sum_{i < n} c_i \cdot x^i` of the series. -/
 theorem aeval_trunc {A : Type*} [Semiring A] [Algebra R A] (n : ℕ) (f : R⟦X⟧) (x : A) :
     Polynomial.aeval x (trunc n f) = ∑ i ∈ Finset.range n, coeff i f • x ^ i := by
   simp [Polynomial.aeval_def, eval₂_trunc_eq_sum_range, Algebra.smul_def]
 
-/-- Evaluation at an element `x` of a possibly noncommutative `R`-algebra with `x ^ n = 0` sees a
-power series only through its coefficients below `n`: any polynomial with the same coefficients
-below `n` has the same value as the truncation. -/
+/-- Evaluation at an element {lean}`x` of a possibly noncommutative {lean}`R`-algebra with
+$`x^n = 0` sees a power series only through its coefficients below {lean}`n`: any polynomial with
+the same coefficients below {lean}`n` has the same value as the truncation. -/
 theorem aeval_trunc_eq_aeval_of_pow_eq_zero {A : Type*} [Semiring A] [Algebra R A] {x : A}
     {n : ℕ} (hx : x ^ n = 0) {f : R⟦X⟧} {p : Polynomial R}
     (h : ∀ d < n, coeff d f = p.coeff d) :
@@ -390,7 +417,7 @@ theorem aeval_trunc_eq_aeval_of_pow_eq_zero {A : Type*} [Semiring A] [Algebra R 
     rw [Finset.mem_range] at hd
     simp [coeff_trunc, hd, h d hd]
 
-/-- Truncation commutes with the Euler operator `θ = X d/dX`. -/
+/-- Truncation commutes with the Euler operator $`\theta = X \frac{d}{dX}`. -/
 theorem X_mul_derivative_trunc (n : ℕ) (φ : R⟦X⟧) :
     Polynomial.X * Polynomial.derivative (trunc n φ) = trunc n (X * d⁄dX φ) := by
   ext (_ | m)
@@ -405,8 +432,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The `m`-truncation of `(u ^ k) * d⁄dX u` for a unit `u : R⟦X⟧ˣ` depends only on
-`trunc (m + 1) u`. -/
+/-- The {lean}`m`-truncation of $`u^k \cdot \frac{d}{dX} u` for a unit {lean}`u : R⟦X⟧ˣ` depends
+only on $`\operatorname{trunc}(m + 1, u)`. -/
 theorem trunc_val_zpow_mul_derivative_eq_of_trunc_eq {m : ℕ} {u v : R⟦X⟧ˣ}
     (h : trunc (m + 1) (u : R⟦X⟧) = trunc (m + 1) (v : R⟦X⟧)) (k : ℤ) :
     trunc m ((↑(u ^ k) : R⟦X⟧) * d⁄dX (u : R⟦X⟧)) =
@@ -415,7 +442,7 @@ theorem trunc_val_zpow_mul_derivative_eq_of_trunc_eq {m : ℕ} {u v : R⟦X⟧ˣ
     (trunc_val_zpow_eq_of_trunc_eq (trunc_eq_of_trunc_eq_of_le h (Nat.le_succ m)) k)
     (by rw [trunc_derivative, trunc_derivative, h])
 
-/-- Modulo `X ^ n`, a power series is the sum of its first `n` monomials. -/
+/-- Modulo $`X^n`, a power series is the sum of its first {lean}`n` monomials. -/
 theorem mk_span_X_pow_eq_sum (n : ℕ) (p : R⟦X⟧) :
     Ideal.Quotient.mk (Ideal.span {(X ^ n : R⟦X⟧)}) p =
       ∑ k : Fin n, coeff k p • Ideal.Quotient.mk _ (X ^ (k : ℕ)) := by
@@ -424,8 +451,8 @@ theorem mk_span_X_pow_eq_sum (n : ℕ) (p : R⟦X⟧) :
   intro m hm
   simp [Fin.sum_univ_eq_sum_range (fun k ↦ coeff k p • (X ^ k : R⟦X⟧)), coeff_X_pow, hm]
 
-/-- Low coefficients of `Q.eval (trunc N f)` agree with those of `Polynomial.aeval f Q` for
-`i < N`. -/
+/-- Low coefficients of {lean}`Q.eval (trunc N f)` agree with those of {lean}`Polynomial.aeval f Q`
+for $`i < N`. -/
 theorem coeff_eval_trunc (Q : Polynomial (Polynomial R)) (f : R⟦X⟧) {N i : ℕ} (hi : i < N) :
     (Q.eval (trunc N f)).coeff i = coeff i (Polynomial.aeval f Q) := by
   have hdvd : X ^ N ∣ Polynomial.aeval f Q - ((Q.eval (trunc N f) : Polynomial R) : R⟦X⟧) := by
@@ -442,8 +469,9 @@ theorem coeff_eval_trunc (Q : Polynomial (Polynomial R)) (f : R⟦X⟧) {N i : �
   rw [map_sub, Polynomial.coeff_coe, sub_eq_zero] at h0
   exact h0.symm
 
-/-- For `n ≠ 0`, the coefficient of degree `n` of `f ^ m` is that of `t ^ m`, where `t` is the
-truncation of `f` below `n`, plus `m f(0) ^ (m - 1)` times the coefficient of degree `n` of `f`. -/
+/-- For $`n \ne 0`, the coefficient of degree {lean}`n` of $`f^m` is that of $`t^m`, where $`t` is
+the truncation of {lean}`f` below {lean}`n`, plus $`m f(0)^{m - 1}` times the coefficient of degree
+{lean}`n` of {lean}`f`. -/
 theorem coeff_pow_eq_coeff_trunc_pow_add (f : R⟦X⟧) {n : ℕ} (hn : n ≠ 0) (m : ℕ) :
     coeff n (f ^ m) = coeff n (((trunc n f : Polynomial R) : R⟦X⟧) ^ m) +
       m * constantCoeff f ^ (m - 1) * coeff n f := by
@@ -466,7 +494,7 @@ section Field
 
 variable {k : Type*} [Field k]
 
-/-- Over a field, the `m`-truncation of `φ⁻¹` depends only on `trunc m φ`. -/
+/-- Over a field, the {lean}`m`-truncation of $`\varphi^{-1}` depends only on {lean}`trunc m φ`. -/
 theorem trunc_inv_eq_of_trunc_eq {m : ℕ} {φ ψ : k⟦X⟧} (h : trunc m φ = trunc m ψ) :
     trunc m φ⁻¹ = trunc m ψ⁻¹ := by
   rcases m with _ | m
@@ -483,10 +511,11 @@ section Expansion
 variable {k A S K : Type*} [CommSemiring k] [CommSemiring A] [CommSemiring S] [CommSemiring K]
   [Algebra k A] [Algebra A S] [Algebra k K]
 
-/-- **Truncation of a combination of finite expansions.** Let `Φ : S →+* K⟦X⟧` send the constants
-`c : k` to `C c` and an element `x` to `X`. If `b j` has the `m`-truncation of the constant `β j`,
-then the combination `∑ j, (∑ i, cⱼᵢ xⁱ) b j` with `cⱼᵢ : k` has the `m`-truncation of the finite
-expansion `∑ i, (∑ j, cⱼᵢ βⱼ) Xⁱ`. -/
+/-- *Truncation of a combination of finite expansions.* Let {lean}`Φ : S →+* K⟦X⟧` send the
+constants $`c : k` to {lean}`C c` and an element {lean}`x` to {name}`X`. If $`b(j)` has the
+{lean}`m`-truncation of the constant $`\beta j`, then the combination
+$`\sum_j \left(\sum_i c_{ji} x^i\right) b(j)` with $`c_{ji} : k` has the {lean}`m`-truncation of the
+finite expansion $`\sum_i \left(\sum_j c_{ji} \beta_j\right) X^i`. -/
 theorem trunc_map_sum_mul_eq (Φ : S →+* K⟦X⟧) {x : A}
     (hΦk : ∀ c : k, Φ (algebraMap A S (algebraMap k A c)) = C (algebraMap k K c))
     (hΦx : Φ (algebraMap A S x) = X) {m n : ℕ} {b : Fin n → S} {β : Fin n → K}
@@ -512,7 +541,7 @@ end PowerSeries
 
 namespace Polynomial
 
-/-- Every polynomial agrees up to index `m` with one of degree at most `m`. -/
+/-- Every polynomial agrees up to index {lean}`m` with one of degree at most {lean}`m`. -/
 theorem exists_natDegree_le_forall_coeff_eq {R : Type*} [Semiring R] (B : R[X]) (m : ℕ) :
     ∃ B' : R[X], B'.natDegree ≤ m ∧ ∀ i ≤ m, B.coeff i = B'.coeff i :=
   ⟨PowerSeries.trunc (m + 1) (B : PowerSeries R),

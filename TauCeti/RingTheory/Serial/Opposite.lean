@@ -10,6 +10,8 @@ import Mathlib.RingTheory.Finiteness.Small
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import TauCeti.RingTheory.Uniserial.Basic
 
+set_option doc.verso true
+
 /-!
 # Seriality under ring isomorphisms and passage to the opposite
 

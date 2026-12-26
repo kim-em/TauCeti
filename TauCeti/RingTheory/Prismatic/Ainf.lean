@@ -11,49 +11,53 @@ public import TauCeti.RingTheory.Perfectoid.Integral.Tilt
 public import TauCeti.RingTheory.Prismatic.Prism
 import TauCeti.RingTheory.Prismatic.Orientation
 import TauCeti.RingTheory.WittVector.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The perfect prism `(A_inf(A), ker θ)` of an integral perfectoid ring
+# The perfect prism $`(A_{\inf}(A), \ker \theta)` of an integral perfectoid ring
 
-For a perfect ring `k` of characteristic `p`, the `δ`-structure on `W(k)` whose Frobenius lift is
-the Witt vector Frobenius (`TauCeti.instDeltaRingWittVector`) has `(δ x)₀ = x₁`
-(`TauCeti.coeff_zero_delta_wittVector`), so an element of `W(k)` is distinguished as an element of
-a `δ`-ring (`δ x` a unit) exactly when its first Witt coordinate is a unit
-(`TauCeti.DeltaRing.isDistinguished_iff_isDistinguished_wittVector`, both in
-`TauCeti.RingTheory.DeltaRing.WittVector`), the notion `WittVector.IsDistinguished` used for
-Fontaine's map.
+For a perfect ring $`k` of characteristic $`p`, the $`\delta`-structure on $`W(k)` whose Frobenius
+lift is the Witt vector Frobenius ({name}`TauCeti.instDeltaRingWittVector`) has
+$`(\delta x)_0 = x_1` ({name}`TauCeti.coeff_zero_delta_wittVector`), so an element of $`W(k)` is
+distinguished as an element of a $`\delta`-ring ($`\delta x` a unit) exactly when its first Witt
+coordinate is a unit ({name}`TauCeti.DeltaRing.isDistinguished_iff_isDistinguished_wittVector`, both
+in {module}`TauCeti.RingTheory.DeltaRing.WittVector`), the notion {name}`WittVector.IsDistinguished`
+used for Fontaine's map.
 
-For an integral perfectoid ring `A` in which `p` is not a unit, with tilt `A♭`, the pair
-`(A_inf(A), ker θ) = (W(A♭), ker θ)` is a prism (Bhatt and Scholze, Theorem 3.10 and
-Lemma 4.8; `TauCeti.Prism.ainf`), perfect since `W(A♭)` is a perfect `δ`-ring
-(`TauCeti.isPerfect_wittVector`). The prism conditions come from a distinguished generator `ξ` of
-`ker θ`
-(`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_isDistinguished_ker_fontaineTheta_eq_span`):
+For an integral perfectoid ring $`A` in which $`p` is not a unit, with tilt $`A^\flat`, the pair
+$`(A_{\inf}(A), \ker \theta) = (W(A^\flat), \ker \theta)` is a prism (Bhatt and Scholze, Theorem
+3.10 and Lemma 4.8; {forward}`TauCeti.Prism.ainf`), perfect since $`W(A^\flat)` is a perfect
+$`\delta`-ring ({name}`TauCeti.isPerfect_wittVector`). The prism conditions come from a
+distinguished generator $`\xi` of $`\ker \theta`
+({name}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_isDistinguished_ker_fontaineTheta_eq_span`):
 
-* `ξ` is a nonzerodivisor, so `ker θ = (ξ)` is invertible;
-* `ξ` is distinguished, so `p ∈ (ξ, φ ξ)`;
-* `A♭` is `ξ₀`-adically complete, so `W(A♭)` is `(p, [ξ₀])`-adically complete, and both `p` and
-  `ξ` lie in `(p, [ξ₀])`: `W(A♭)` is derived `(p, ξ)`-complete.
+* $`\xi` is a nonzerodivisor, so $`\ker \theta = (\xi)` is invertible;
+* $`\xi` is distinguished, so $`p \in (\xi, \varphi \xi)`;
+* $`A^\flat` is $`\xi_0`-adically complete, so $`W(A^\flat)` is $`(p, [\xi_0])`-adically complete,
+  and both $`p` and $`\xi` lie in $`(p, [\xi_0])`: $`W(A^\flat)` is derived $`(p, \xi)`-complete.
 
-So `(W(A♭), (ξ))` is the oriented prism `TauCeti.Prism.ofIsDistinguished` of `ξ`, whose ideal is
-`ker θ`.
+So $`(W(A^\flat), (\xi))` is the oriented prism {name}`TauCeti.Prism.ofIsDistinguished` of $`\xi`,
+whose ideal is $`\ker \theta`.
 
-The prism is orientable, and bounded: `W(A♭) ⧸ ker θ ≃ A` and the `p`-power torsion of `A` is
-killed by `p`
-(`TauCeti.Perfectoid.IsIntegralPerfectoid.natCast_mul_eq_zero_of_natCast_pow_mul_eq_zero`).
+The prism is orientable, and bounded: $`W(A^\flat) / \ker \theta \simeq A` and the $`p`-power
+torsion of $`A` is killed by $`p`
+({name}`TauCeti.Perfectoid.IsIntegralPerfectoid.natCast_mul_eq_zero_of_natCast_pow_mul_eq_zero`).
 
 ## Main definitions
 
-* `TauCeti.Prism.ainf`: the prism `(A_inf(A), ker θ)`.
+* {forward}`TauCeti.Prism.ainf`: the prism $`(A_{\inf}(A), \ker \theta)`.
 
 ## Main results
 
-* `TauCeti.Prism.ainf_ideal`, `TauCeti.Prism.isOrientable_ainf`, `TauCeti.Prism.isBounded_ainf`:
-  the ideal is `ker θ`, and the prism is orientable and bounded.
+* {forward}`TauCeti.Prism.ainf_ideal`, {forward}`TauCeti.Prism.isOrientable_ainf`,
+  {forward}`TauCeti.Prism.isBounded_ainf`: the ideal is $`\ker \theta`, and the prism is orientable
+  and bounded.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Theorem 3.10 and Lemma 4.8.
 -/
 
@@ -72,7 +76,8 @@ open Perfectoid.IsIntegralPerfectoid
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [Perfectoid.IsIntegralPerfectoid p A]
   [Fact ¬IsUnit (p : A)]
 
-/-- `ker θ` is the ideal of the oriented prism `(W(A♭), (g))` of a distinguished generator `g`. -/
+/-- $`\ker \theta` is the ideal of the oriented prism $`(W(A^\flat), (g))` of a distinguished
+generator $`g`. -/
 private theorem exists_ideal_eq_ker_fontaineTheta :
     ∃ P : Prism p (WittVector p (PreTilt A p)),
       P.ideal = RingHom.ker (WittVector.fontaineTheta A p) := by
@@ -89,10 +94,10 @@ private theorem exists_ideal_eq_ker_fontaineTheta :
     WittVector.mem_span_p_teichmuller_iff.mpr dvd_rfl⟩
 
 variable (p A) in
-/-- **The perfect prism `(A_inf(A), ker θ)`** of an integral perfectoid ring `A` in which `p` is
-not a unit: `A_inf(A) = W(A♭)` with Fontaine's map `θ : W(A♭) → A` (Bhatt and Scholze,
-Theorem 3.10 and Lemma 4.8). It is the oriented prism `(W(A♭), (g))` of a distinguished
-generator `g` of `ker θ`. -/
+/-- *The perfect prism $`(A_{\inf}(A), \ker \theta)`* of an integral perfectoid ring {lean}`A` in
+which {lean}`p` is not a unit: $`A_{\inf}(A) = W(A^\flat)` with Fontaine's map
+$`\theta : W(A^\flat) \to A` (Bhatt and Scholze, Theorem 3.10 and Lemma 4.8). It is the oriented
+prism $`(W(A^\flat), (g))` of a distinguished generator $`g` of $`\ker \theta`. -/
 def ainf : Prism p (WittVector p (PreTilt A p)) where
   ideal := RingHom.ker (WittVector.fontaineTheta A p)
   invertible := by
@@ -105,18 +110,18 @@ def ainf : Prism p (WittVector p (PreTilt A p)) where
     obtain ⟨P, hP⟩ := exists_ideal_eq_ker_fontaineTheta (p := p) (A := A)
     exact hP ▸ P.natCast_mem_sup
 
-/-- The ideal of the prism `(A_inf(A), ker θ)` is `ker θ`. -/
+/-- The ideal of the prism $`(A_{\inf}(A), \ker \theta)` is $`\ker \theta`. -/
 @[simp]
 theorem ainf_ideal : (ainf p A).ideal = RingHom.ker (WittVector.fontaineTheta A p) :=
   (rfl)
 
-/-- The prism `(A_inf(A), ker θ)` is orientable: `ker θ` is principal. -/
+/-- The prism $`(A_{\inf}(A), \ker \theta)` is orientable: $`\ker \theta` is principal. -/
 theorem isOrientable_ainf : (ainf p A).IsOrientable := by
   rw [isOrientable_iff, ainf_ideal]
   exact isPrincipal_ker_fontaineTheta
 
-/-- **The prism `(A_inf(A), ker θ)` is bounded**: `W(A♭) ⧸ ker θ ≃ A`, whose `p`-power torsion
-is killed by `p`. -/
+/-- *The prism $`(A_{\inf}(A), \ker \theta)` is bounded*: $`W(A^\flat) / \ker \theta \simeq A`,
+whose {lean}`p`-power torsion is killed by {lean}`p`. -/
 theorem isBounded_ainf : (ainf p A).IsBounded := by
   refine (isBounded_iff _).2 ⟨1, fun x ⟨m, hm⟩ ↦ ?_⟩
   let e : WittVector p (PreTilt A p) ⧸ (ainf p A).ideal ≃+* A :=

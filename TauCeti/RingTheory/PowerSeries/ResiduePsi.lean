@@ -10,18 +10,20 @@ public import Mathlib.RingTheory.PowerSeries.PiTopology
 public import Mathlib.Topology.Instances.ZMod
 import Mathlib.Algebra.Polynomial.Eval.Degree
 
+set_option doc.verso true
+
 /-!
 # Residue averaging on power series
 
-The residue averaging operator on `𝔽_p⟦X⟧` is the alternating sum of the `p` Cartier
+The residue averaging operator on $`\mathbb{F}_p[[X]]` is the alternating sum of the $`p` Cartier
 components. It is linear and continuous for the coefficientwise topology, and is a left
-inverse of Frobenius. Its semilinearity computes it on every natural power of `1 + X`:
-only powers divisible by `p` survive.
+inverse of Frobenius. Its semilinearity computes it on every natural power of $`1 + X`:
+only powers divisible by $`p` survive.
 
 The operator and its identities follow Rodrigues Jacinto–Williams, *An Introduction to
-$p$-adic $L$-functions*, §3.5.3–5 and Lemma 12.13. Its Cartier presentation follows
-Rowland–Stipulanti–Yassawi, *An elementary proof of Bridy's theorem*, Section 3
-(<https://arxiv.org/html/2308.10977v2>), and uses `PowerSeries.cartier`.
+$`p`-adic $`L`-functions*, §3.5.3–5 and Lemma 12.13. Its Cartier presentation follows
+Rowland–Stipulanti–Yassawi, _An elementary proof of Bridy's theorem_, Section 3
+({url}`https://arxiv.org/html/2308.10977v2`), and uses {name}`PowerSeries.cartier`.
 -/
 
 public section
@@ -30,7 +32,7 @@ namespace TauCeti.IwasawaResidue
 
 open PowerSeries
 
-/-- Residue averaging modulo `p`, the alternating sum of the Cartier components. -/
+/-- Residue averaging modulo {lean}`p`, the alternating sum of the Cartier components. -/
 noncomputable def residuePsi (p : ℕ) :
     PowerSeries (ZMod p) →ₗ[ZMod p] PowerSeries (ZMod p) :=
   ∑ i ∈ Finset.range p, (-1 : ZMod p) ^ i • cartier (ZMod p) p i
@@ -64,7 +66,7 @@ theorem continuous_residuePsi (p : ℕ) : Continuous (residuePsi p) := by
   exact tendsto_finsetSum _ fun i _ ↦
     tendsto_const_nhds.mul (WithPiTopology.continuous_coeff (ZMod p) (p * n + i)).continuousAt
 
-/-- Below degree `p`, residue averaging is evaluation at `-1`, as a constant series. -/
+/-- Below degree {lean}`p`, residue averaging is evaluation at $`-1`, as a constant series. -/
 theorem residuePsi_coe_polynomial_of_natDegree_lt (p : ℕ) (P : Polynomial (ZMod p))
     (hP : P.natDegree < p) :
     residuePsi p (P : PowerSeries (ZMod p)) = C (P.eval (-1)) := by
@@ -102,7 +104,7 @@ theorem residuePsi_monomial (m : ℕ) (a : ZMod p) :
 theorem residuePsi_C (a : ZMod p) : residuePsi p (C a) = C a := by
   simpa using residuePsi_monomial (p := p) 0 a
 
-/-- A power of `X` retains its quotient exponent, weighted by the parity of its residue. -/
+/-- A power of {name}`X` retains its quotient exponent, weighted by the parity of its residue. -/
 @[simp]
 theorem residuePsi_X_pow (n : ℕ) :
     residuePsi p ((X : PowerSeries (ZMod p)) ^ n) =
@@ -114,7 +116,7 @@ theorem residuePsi_X_pow (n : ℕ) :
 theorem residuePsi_one : residuePsi p 1 = 1 := by
   simpa using residuePsi_monomial (p := p) 0 1
 
-/-- Multiplication by a series expanded by `p` passes through residue averaging. -/
+/-- Multiplication by a series expanded by {lean}`p` passes through residue averaging. -/
 theorem residuePsi_expand_mul (F G : PowerSeries (ZMod p)) :
     residuePsi p (expand p (NeZero.ne p) F * G) =
       F * residuePsi p G := by
@@ -125,7 +127,7 @@ theorem residuePsi_expand_mul (F G : PowerSeries (ZMod p)) :
   rw [cartier_expand_mul p i (NeZero.ne p) (Finset.mem_range.mp hi)]
   exact (mul_smul_comm _ _ _).symm
 
-/-- Residue averaging is a left inverse to expansion by `p`. -/
+/-- Residue averaging is a left inverse to expansion by {lean}`p`. -/
 @[simp]
 theorem residuePsi_expand (F : PowerSeries (ZMod p)) :
     residuePsi p (expand p (NeZero.ne p) F) = F := by
@@ -135,7 +137,7 @@ end Nonzero
 
 variable [Fact p.Prime]
 
-/-- Residue averaging sends `X` to minus one. -/
+/-- Residue averaging sends {name}`X` to minus one. -/
 @[simp]
 theorem residuePsi_X : residuePsi p (X : PowerSeries (ZMod p)) = -1 := by
   simpa [Nat.mod_eq_of_lt (Fact.out : p.Prime).one_lt,
@@ -154,7 +156,7 @@ theorem residuePsi_pow_mul (F G : PowerSeries (ZMod p)) :
 theorem residuePsi_pow (F : PowerSeries (ZMod p)) : residuePsi p (F ^ p) = F := by
   simpa using residuePsi_pow_mul F 1
 
-/-- Among the powers of `1 + X` with exponent below `p`, only the constant survives. -/
+/-- Among the powers of $`1 + X` with exponent below {lean}`p`, only the constant survives. -/
 @[simp]
 theorem residuePsi_one_add_X_pow_of_lt (i : ℕ) (hi : i < p) :
     residuePsi p ((1 + X : PowerSeries (ZMod p)) ^ i) = if i = 0 then 1 else 0 := by
@@ -163,7 +165,7 @@ theorem residuePsi_one_add_X_pow_of_lt (i : ℕ) (hi : i < p) :
   simpa [zero_pow_eq] using residuePsi_coe_polynomial_of_natDegree_lt p
     ((1 + Polynomial.X : Polynomial (ZMod p)) ^ i) hdeg
 
-/-- Residue averaging divides an exponent of `1 + X` by `p` when divisible, and is zero
+/-- Residue averaging divides an exponent of $`1 + X` by {lean}`p` when divisible, and is zero
 otherwise. -/
 @[simp]
 theorem residuePsi_one_add_X_pow (n : ℕ) :

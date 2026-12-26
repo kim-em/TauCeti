@@ -9,26 +9,30 @@ public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.LocalProperties.FinitePresentation
 import Mathlib.RingTheory.LocalProperties.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite flat modules of locally constant rank are projective
 
-A finite projective module over a commutative ring `R` is free at every prime, and its rank
-`Module.rankAtStalk` is locally constant on `Spec R`. This file proves the converse for finite
-modules, without assuming them finitely presented: a module that is free at every prime is flat,
-and a finite flat module of locally constant rank is finitely presented, hence projective.
+A finite projective module over a commutative ring $`R` is free at every prime, and its rank
+{name}`Module.rankAtStalk` is locally constant on $`\operatorname{Spec} R`. This file proves the
+converse for finite modules, without assuming them finitely presented: a module that is free at
+every prime is flat, and a finite flat module of locally constant rank is finitely presented, hence
+projective.
 
-The condition on the rank cannot be dropped. Let `R` be an infinite product of fields and `I` the
-ideal of finitely supported families. Every `R`-module is flat, so `R ⧸ I` is finite and flat, but
-it is not finitely presented, because `I` is not finitely generated.
+The condition on the rank cannot be dropped. Let $`R` be an infinite product of fields and $`I` the
+ideal of finitely supported families. Every $`R`-module is flat, so $`R / I` is finite and flat, but
+it is not finitely presented, because $`I` is not finitely generated.
 
 ## Main results
 
-* `Module.flat_of_freeLocus_eq_univ`: a module that is free at every prime is flat.
-* `Module.FinitePresentation.of_isLocallyConstant_rankAtStalk`: a finite flat module of locally
-  constant rank is finitely presented.
-* `Module.projective_iff_isLocallyConstant_rankAtStalk`: a finite flat module is projective if and
-  only if its rank is locally constant.
+* {forward}`Module.flat_of_freeLocus_eq_univ`: a module that is free at every prime is flat.
+* {forward}`Module.FinitePresentation.of_isLocallyConstant_rankAtStalk`: a finite flat module of
+  locally constant rank is finitely presented.
+* {forward}`Module.projective_iff_isLocallyConstant_rankAtStalk`: a finite flat module is projective
+  if and only if its rank is locally constant.
 
 ## References
 
@@ -70,7 +74,7 @@ theorem FinitePresentation.of_isLocallyConstant_rankAtStalk
   exact hg _ ((localization_away_comap_range (Localization.Away g) g).subset ⟨_, rfl⟩)
 
 variable (R M) in
-/-- **A finite flat module is projective if and only if its rank is locally constant**
+/-- *A finite flat module is projective if and only if its rank is locally constant*
 (Stacks, Tag 00NX). -/
 theorem projective_iff_isLocallyConstant_rankAtStalk :
     Module.Projective R M ↔ IsLocallyConstant (rankAtStalk (R := R) M) := by

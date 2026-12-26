@@ -12,37 +12,40 @@ import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.RingTheory.Localization.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artinian fibres, residue fields, and maximal spectra of quasi-finite algebras
 
-For a prime `q` at which `S` is quasi-finite over `R`, the local-ring localization equivalence
-identifies the fibre `S_q ⧸ (q.under R) S_q` with an Artinian quotient of the localization of
-`S_q` at its maximal ideal.
+For a prime $`q` at which $`S` is quasi-finite over $`R`, the local-ring localization equivalence
+identifies the fibre $`S_q / \operatorname{under}_R(q) S_q` with an Artinian quotient of the
+localization of $`S_q` at its maximal ideal.
 
-For a quasi-finite local homomorphism `R → S` of local rings, the residue field of `S` is a finite
-extension of the residue field of `R`. More generally, an integral quasi-finite algebra over a ring
-with finitely many maximal ideals itself has finitely many maximal ideals.
+For a quasi-finite local homomorphism $`R \to S` of local rings, the residue field of $`S` is a
+finite extension of the residue field of $`R`. More generally, an integral quasi-finite algebra over
+a ring with finitely many maximal ideals itself has finitely many maximal ideals.
 
-A quasi-finite algebra `S` over `R` which is a domain contracts every nonzero ideal to a nonzero
-ideal of `R`, as integral extensions of domains do. This is what makes a proper closed subset of
-an integral affine scheme quasi-finite over `Spec R` map into the zero locus of a single nonzero
-element of `R`.
+A quasi-finite algebra $`S` over $`R` which is a domain contracts every nonzero ideal to a nonzero
+ideal of $`R`, as integral extensions of domains do. This is what makes a proper closed subset of an
+integral affine scheme quasi-finite over $`\operatorname{Spec} R` map into the zero locus of a
+single nonzero element of $`R`.
 
-A quasi-finite algebra over a domain `R` is algebraic over `R`, with no flatness or finite type
-hypothesis: its generic fibre is finite over the fraction field of `R`.
+A quasi-finite algebra over a domain $`R` is algebraic over $`R`, with no flatness or finite type
+hypothesis: its generic fibre is finite over the fraction field of $`R`.
 
 ## Main results
 
-* `Ideal.isArtinianRing_quotient_of_quasiFiniteAt`: the local fibre at a quasi-finite prime is
-  Artinian.
-* `Algebra.QuasiFinite.under_ne_bot`: a nonzero ideal of a quasi-finite algebra which is a domain
-  contracts to a nonzero ideal.
-* `Algebra.QuasiFinite.isAlgebraic`: a quasi-finite algebra over a domain is algebraic.
-* `IsLocalRing.ResidueField.finite_of_quasiFinite`: the residue field extension of a quasi-finite
-  local homomorphism of local rings is finite.
-* `TauCeti.finite_maximalSpectrum_of_isIntegral_of_quasiFinite`: an integral quasi-finite algebra
-  over a ring with finitely many maximal ideals has finitely many maximal ideals.
+* {forward}`Ideal.isArtinianRing_quotient_of_quasiFiniteAt`: the local fibre at a quasi-finite prime
+  is Artinian.
+* {forward}`Algebra.QuasiFinite.under_ne_bot`: a nonzero ideal of a quasi-finite algebra which is a
+  domain contracts to a nonzero ideal.
+* {forward}`Algebra.QuasiFinite.isAlgebraic`: a quasi-finite algebra over a domain is algebraic.
+* {forward}`IsLocalRing.ResidueField.finite_of_quasiFinite`: the residue field extension of a
+  quasi-finite local homomorphism of local rings is finite.
+* {forward}`TauCeti.finite_maximalSpectrum_of_isIntegral_of_quasiFinite`: an integral quasi-finite
+  algebra over a ring with finitely many maximal ideals has finitely many maximal ideals.
 
 ## References
 
@@ -55,8 +58,8 @@ namespace Ideal
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- If `S` is quasi-finite over `R` at a prime `q`, the quotient of `S_q` by the extension of
-`q.under R` is an Artinian ring. -/
+/-- If {lean}`S` is quasi-finite over {lean}`R` at a prime {lean}`q`, the quotient of $`S_q` by the
+extension of {lean}`q.under R` is an Artinian ring. -/
 instance isArtinianRing_quotient_of_quasiFiniteAt (q : Ideal S) [q.IsPrime]
     [Algebra.QuasiFiniteAt R q] :
     IsArtinianRing (Localization.AtPrime q ⧸
@@ -80,9 +83,10 @@ namespace Algebra.QuasiFinite
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 variable (R) in
-/-- **Nonzero ideals of a quasi-finite domain contract to nonzero ideals.** If `S` is a domain and
-quasi-finite over `R`, then every nonzero ideal `I` of `S` has `I.under R ≠ ⊥`. This is the
-quasi-finite counterpart of Mathlib's `Ideal.IsIntegral.under_ne_bot`. -/
+/-- *Nonzero ideals of a quasi-finite domain contract to nonzero ideals.* If {lean}`S` is a domain
+and quasi-finite over {lean}`R`, then every nonzero ideal {lean}`I` of {lean}`S` has
+{lean}`I.under R ≠ ⊥`. This is the quasi-finite counterpart of Mathlib's
+{name}`Ideal.IsIntegral.under_ne_bot`. -/
 theorem under_ne_bot [IsDomain S] [QuasiFinite R S] {I : Ideal S} (hI : I ≠ ⊥) :
     I.under R ≠ ⊥ := by
   intro hIR
@@ -113,9 +117,9 @@ open Polynomial
 open scoped _root_.TensorProduct
 
 variable (R S) in
-/-- **Quasi-finite algebras over a domain are algebraic.** If `R` is a domain and `S` is
-quasi-finite over `R`, every element of `S` is a root of a nonzero polynomial over `R`. Neither
-flatness nor finite type is assumed, and `R → S` need not be injective. -/
+/-- *Quasi-finite algebras over a domain are algebraic.* If {lean}`R` is a domain and {lean}`S` is
+quasi-finite over {lean}`R`, every element of {lean}`S` is a root of a nonzero polynomial over
+{lean}`R`. Neither flatness nor finite type is assumed, and $`R \to S` need not be injective. -/
 instance isAlgebraic [IsDomain R] [QuasiFinite R S] : Algebra.IsAlgebraic R S := by
   let K := FractionRing R
   -- The generic fibre `K ⊗[R] S` is quasi-finite over the field `K`, hence finite.
@@ -140,11 +144,12 @@ namespace IsLocalRing.ResidueField
 variable {R S : Type*} [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S] [Algebra R S]
   [IsLocalHom (algebraMap R S)]
 
-/-- **The residue field extension of a quasi-finite local homomorphism is finite.** If `R → S` is
-a local homomorphism of local rings and `S` is quasi-finite over `R`, then the residue field of
-`S` is a finite extension of the residue field of `R`. Stacks, Lemma 00PK. The proof follows that
-of Mathlib's instance `Module.Finite P.ResidueField Q.ResidueField` for primes of a quasi-finite
-algebra in `Mathlib/RingTheory/QuasiFinite/Basic.lean`. -/
+/-- *The residue field extension of a quasi-finite local homomorphism is finite.* If $`R \to S` is a
+local homomorphism of local rings and {lean}`S` is quasi-finite over {lean}`R`, then the residue
+field of {lean}`S` is a finite extension of the residue field of {lean}`R`. Stacks, Lemma 00PK. The
+proof follows that of Mathlib's instance in {module}`Mathlib.RingTheory.QuasiFinite.Basic` that, for
+a prime $`Q` lying over a prime $`P` in a quasi-finite algebra, the residue field of $`Q` is
+{name}`Module.Finite` over the residue field of $`P`. -/
 instance finite_of_quasiFinite [Algebra.QuasiFinite R S] :
     Module.Finite (ResidueField R) (ResidueField S) :=
   -- `ResidueField S` is by definition the quotient `S ⧸ maximalIdeal S`, so Mathlib's instance
@@ -158,9 +163,9 @@ end IsLocalRing.ResidueField
 
 namespace TauCeti
 
-/-- **An integral quasi-finite algebra over a semilocal ring is semilocal**: if `R` has finitely
-many maximal ideals and `B` is an integral quasi-finite `R`-algebra (in particular, a module-finite
-`R`-algebra), then `B` has finitely many maximal ideals. -/
+/-- *An integral quasi-finite algebra over a semilocal ring is semilocal*: if {lean}`R` has finitely
+many maximal ideals and {lean}`B` is an integral quasi-finite {lean}`R`-algebra (in particular, a
+module-finite {lean}`R`-algebra), then {lean}`B` has finitely many maximal ideals. -/
 theorem finite_maximalSpectrum_of_isIntegral_of_quasiFinite (R : Type*) {B : Type*} [CommRing R]
     [Finite (MaximalSpectrum R)] [CommRing B] [Algebra R B] [Algebra.IsIntegral R B]
     [Algebra.QuasiFinite R B] : Finite (MaximalSpectrum B) := by

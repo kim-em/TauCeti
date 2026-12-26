@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Jacobson.Radical
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
 public import TauCeti.RingTheory.SimpleModule.Socle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniserial modules
@@ -19,15 +22,15 @@ A module is uniserial when its submodules are totally ordered. We express this b
 
 * Submodules and quotients of uniserial modules inherit totality of the submodule order
   by typeclass inference.
-* `Submodule.le_jacobson_of_ne_top_of_total` places every proper submodule of a uniserial module
-  inside its Jacobson radical.
-* `TauCeti.isSimpleModule_quotient_jacobson_of_total` and
-  `TauCeti.isSimpleModule_socle_of_total` give the simple top and socle of a nonzero
+* {forward}`Submodule.le_jacobson_of_ne_top_of_total` places every proper submodule of a uniserial
+  module inside its Jacobson radical.
+* {forward}`TauCeti.isSimpleModule_quotient_jacobson_of_total` and
+  {forward}`TauCeti.isSimpleModule_socle_of_total` give the simple top and socle of a nonzero
   finite-length uniserial module.
 
 ## References
 
-* W. Crawley-Boevey, *Representations of Algebras* (2025), Section 1.11, Lemma (3)(i).
+* W. Crawley-Boevey, _Representations of Algebras_ (2025), Section 1.11, Lemma (3)(i).
 -/
 
 public section
@@ -38,7 +41,7 @@ variable {R S M N : Type*} [Semiring R] [Semiring S] [AddCommMonoid M] [Module R
   [AddCommMonoid N] [Module S N] {σ : R →+* S}
 
 /-- The source of an injective semilinear map into a uniserial module is uniserial when the
-scalar homomorphism `σ` is surjective. -/
+scalar homomorphism {lean}`σ` is surjective. -/
 theorem submodule_le_total_of_injective [RingHomSurjective σ]
     [Std.Total (α := Submodule S N) (· ≤ ·)]
     (f : M →ₛₗ[σ] N) (hf : Function.Injective f) :
@@ -78,7 +81,8 @@ instance instTotalSubmodule {R M : Type*} [Semiring R] [AddCommMonoid M] [Module
     (U : Submodule R M) : Std.Total (α := Submodule R U) (· ≤ ·) :=
   U.subtype.submodule_le_total_of_injective U.subtype_injective
 
-/-- A submodule of `P` is uniserial precisely when its image in the ambient module is uniserial. -/
+/-- A submodule of {lean}`P` is uniserial precisely when its image in the ambient module is
+uniserial. -/
 @[simp]
 theorem submodule_le_total_map_subtype_iff {R M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] {P : Submodule R M} (W : Submodule R P) :

@@ -11,10 +11,12 @@ public import Mathlib.RingTheory.RingHom.FinitePresentation
 public import Mathlib.RingTheory.LocalProperties.Invertible
 public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Finite locally free ring maps of constant rank
 
-A ring map is finite locally free of rank `d` when it is finite, flat and has rank `d` at every
+A ring map is finite locally free of rank $`d` when it is finite, flat and has rank $`d` at every
 prime. Finite presentation follows from constant rank. This property is invariant under
 isomorphism of its target.
 -/
@@ -25,7 +27,7 @@ namespace RingHom
 
 variable {A B B' : Type*} [CommRing A] [CommRing B] [CommRing B']
 
-/-- A finite locally free ring map of constant rank `d`. -/
+/-- A finite locally free ring map of constant rank {lean}`d`. -/
 def IsFiniteLocallyFreeOfRank (d : ℕ) (f : A →+* B) : Prop :=
   f.Finite ∧ f.Flat ∧ ∀ p, f.finrank p = d
 
@@ -68,8 +70,8 @@ theorem isFiniteLocallyFreeOfRank_ringEquiv_comp_iff {d : ℕ} (f : A →+* B) (
   ext
   simp
 
-/-- An algebra is finite locally free of rank `d` exactly when its underlying module is finite
-and flat and its stalk rank is constantly `d`. -/
+/-- An algebra is finite locally free of rank {lean}`d` exactly when its underlying module is finite
+and flat and its stalk rank is constantly {lean}`d`. -/
 theorem isFiniteLocallyFreeOfRank_algebraMap_iff {d : ℕ} [Algebra A B] :
     IsFiniteLocallyFreeOfRank d (algebraMap A B) ↔ Module.Finite A B ∧ Module.Flat A B ∧
       ∀ p, Module.rankAtStalk (R := A) B p = d := by

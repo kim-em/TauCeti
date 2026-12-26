@@ -10,11 +10,13 @@ public import Mathlib.RingTheory.Smooth.StandardSmooth
 import Mathlib.RingTheory.Smooth.Flat
 import TauCeti.RingTheory.Smooth.KrullDimension
 
+set_option doc.verso true
+
 /-!
 # Standard smooth algebras are standard syntomic
 
-A standard smooth algebra of relative dimension `n` is standard syntomic of relative dimension
-`n`. Thus smooth local charts are also syntomic local charts, with the same dimension. This
+A standard smooth algebra of relative dimension $`n` is standard syntomic of relative dimension
+$`n`. Thus smooth local charts are also syntomic local charts, with the same dimension. This
 comparison supplies the complete-intersection condition for smooth families of curves.
 
 A submersive presentation has an injection from its relations to its variables, so its dimension
@@ -26,9 +28,9 @@ nonempty fibre. No Noetherian or nontriviality assumption on the base or algebra
 
 * [Stacks Project, Lemma 10.137.9, Tag 00TA](https://stacks.math.columbia.edu/tag/00TA):
   smooth ring maps are syntomic.
-* The construction uses Mathlib's `Algebra.SubmersivePresentation` and
-  `Algebra.IsStandardSmoothOfRelativeDimension` by Jung Tao Cheng, Christian Merten and
-  Andrew Yang, and the existing `TauCeti.ringKrullDim_eq_of_isStandardSmoothOfRelativeDimension`.
+* The construction uses Mathlib's {name}`Algebra.SubmersivePresentation` and
+  {name}`Algebra.IsStandardSmoothOfRelativeDimension` by Jung Tao Cheng, Christian Merten and Andrew
+  Yang, and the existing {name}`TauCeti.ringKrullDim_eq_of_isStandardSmoothOfRelativeDimension`.
 -/
 
 public section

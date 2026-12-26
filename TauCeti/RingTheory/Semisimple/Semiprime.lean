@@ -7,43 +7,47 @@ module
 
 public import Mathlib.RingTheory.Artinian.Module
 import TauCeti.RingTheory.Semisimple.NilpotentIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semiprime semiprimary rings are semisimple
 
-A ring `R` is *semiprime* when no nonzero `x : R` has `x * y * x = 0` for every `y : R`, that is,
-when `R` has no nonzero two-sided ideal of square zero. For a semiprimary ring, one whose Jacobson
-radical is nilpotent with semisimple quotient, in particular for an Artinian ring, this condition
-is equivalent to semisimplicity:
+A ring $`R` is _semiprime_ when no nonzero $`x : R` has $`x \cdot y \cdot x = 0` for every $`y : R`,
+that is, when $`R` has no nonzero two-sided ideal of square zero. For a semiprimary ring, one whose
+Jacobson radical is nilpotent with semisimple quotient, in particular for an Artinian ring, this
+condition is equivalent to semisimplicity:
 
-* a semisimple ring is semiprime: if `x * y * x = 0` for all `y`, the left ideal `R x` has
-  square zero, and a semisimple ring has no nonzero nil left ideal;
-* a semiprime semiprimary ring is semisimple: its Jacobson radical `J` is nilpotent, and if
-  `J ^ (n + 2) = 0` then every `x ∈ J ^ (n + 1)` has `x * y * x ∈ J ^ (n + 2) = 0`, so descending
-  in `n` gives `J = 0`, and then `R = R ⧸ J` is semisimple.
+* a semisimple ring is semiprime: if $`x \cdot y \cdot x = 0` for all $`y`, the left ideal $`R x`
+  has square zero, and a semisimple ring has no nonzero nil left ideal;
+* a semiprime semiprimary ring is semisimple: its Jacobson radical $`J` is nilpotent, and if
+  $`J^{n + 2} = 0` then every $`x \in J^{n + 1}` has $`x \cdot y \cdot x \in J^{n + 2} = 0`, so
+  descending in $`n` gives $`J = 0`, and then $`R = R / J` is semisimple.
 
-The condition is stated elementwise because it is the form in which it is verified on the span of
-a representation, where it reads `x * ρ g * x = 0` for all `g`. For commutative rings it is
-reducedness, and the second statement extends `IsArtinianRing.isSemisimpleRing_of_isReduced`.
+The condition is stated elementwise because it is the form in which it is verified on the span of a
+representation, where it reads $`x \cdot \rho(g) \cdot x = 0` for all $`g`. For commutative rings it
+is reducedness, and the second statement extends
+{name}`IsArtinianRing.isSemisimpleRing_of_isReduced`.
 
 ## Main results
 
-* `IsSemisimpleRing.eq_zero_of_forall_mul_mul_eq_zero`: a semisimple ring is semiprime.
-* `IsSemiprimaryRing.isSemisimpleRing_of_forall_eq_zero_of_forall_mul_mul_eq_zero`: a semiprime
-  semiprimary ring, for instance a semiprime Artinian ring, is semisimple.
-* `IsSemiprimaryRing.isSemisimpleRing_iff_forall_eq_zero_of_forall_mul_mul_eq_zero`: the two
-  together.
+* {forward}`IsSemisimpleRing.eq_zero_of_forall_mul_mul_eq_zero`: a semisimple ring is semiprime.
+* {forward}`IsSemiprimaryRing.isSemisimpleRing_of_forall_eq_zero_of_forall_mul_mul_eq_zero`: a
+  semiprime semiprimary ring, for instance a semiprime Artinian ring, is semisimple.
+* {forward}`IsSemiprimaryRing.isSemisimpleRing_iff_forall_eq_zero_of_forall_mul_mul_eq_zero`: the
+  two together.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, second edition, §10 (semiprime rings).
+* T. Y. Lam, _A First Course in Noncommutative Rings_, second edition, §10 (semiprime rings).
 -/
 
 public section
 
 variable {R : Type*} [Ring R]
 
-/-- **A semisimple ring is semiprime.** If `x * y * x = 0` for every `y`, then `x = 0`. -/
+/-- *A semisimple ring is semiprime.* If $`x \cdot y \cdot x = 0` for every $`y`, then $`x = 0`. -/
 theorem IsSemisimpleRing.eq_zero_of_forall_mul_mul_eq_zero [IsSemisimpleRing R] {x : R}
     (h : ∀ y, x * y * x = 0) : x = 0 := by
   -- The left ideal `R x` has square zero: `(a * x) * (a * x) = a * (x * a * x) = 0`.
@@ -55,9 +59,9 @@ theorem IsSemisimpleRing.eq_zero_of_forall_mul_mul_eq_zero [IsSemisimpleRing R] 
 
 namespace IsSemiprimaryRing
 
-/-- **A semiprime semiprimary ring is semisimple.** If no nonzero `x` has `x * y * x = 0` for
-every `y`, then the Jacobson radical, which is nilpotent, vanishes. This applies to every Artinian
-ring. -/
+/-- *A semiprime semiprimary ring is semisimple.* If no nonzero $`x` has $`x \cdot y \cdot x = 0`
+for every $`y`, then the Jacobson radical, which is nilpotent, vanishes. This applies to every
+Artinian ring. -/
 theorem isSemisimpleRing_of_forall_eq_zero_of_forall_mul_mul_eq_zero [IsSemiprimaryRing R]
     (h : ∀ x : R, (∀ y, x * y * x = 0) → x = 0) : IsSemisimpleRing R := by
   set J := Ring.jacobson R
@@ -86,8 +90,8 @@ theorem isSemisimpleRing_of_forall_eq_zero_of_forall_mul_mul_eq_zero [IsSemiprim
   -- `R ⧸ J` is semisimple, and `R ⧸ J = R ⧸ ⊥ ≃ R`.
   exact ((Ideal.quotEquivOfEq hJ).trans (RingEquiv.quotientBot R)).isSemisimpleRing
 
-/-- **A semiprimary ring, for instance an Artinian ring, is semisimple exactly when it is
-semiprime**: when no nonzero `x` has `x * y * x = 0` for every `y`. -/
+/-- *A semiprimary ring, for instance an Artinian ring, is semisimple exactly when it is
+semiprime*: when no nonzero $`x` has $`x \cdot y \cdot x = 0` for every $`y`. -/
 theorem isSemisimpleRing_iff_forall_eq_zero_of_forall_mul_mul_eq_zero [IsSemiprimaryRing R] :
     IsSemisimpleRing R ↔ ∀ x : R, (∀ y, x * y * x = 0) → x = 0 :=
   ⟨fun _ _ ↦ IsSemisimpleRing.eq_zero_of_forall_mul_mul_eq_zero,

@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.PowerSeries.Map
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.DivMod
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Preparation
 
+set_option doc.verso true
+
 /-!
 # Coefficient maps and Weierstrass theory
 
@@ -26,12 +28,13 @@ bounded homomorphism need not preserve multiplicative units in general.
 
 The comparison of given prepared factorizations uses only uniqueness and needs no completeness.
 Completeness of the target suffices to show that a mapped factorization has the preparation
-normalizations. These results apply in particular to isometric extensions of complete
-ultrametric fields: `IsMulDistinguished.map` supplies the image distinguishedness.
+normalizations. These results apply in particular to isometric extensions of complete ultrametric
+fields: {name (full := TauCeti.PowerSeries.IsMulDistinguished.map)}`IsMulDistinguished.map` supplies
+the image distinguishedness.
 
 ## References
 
-* F. Martin, *Overconvergent subanalytic subsets in the framework of Berkovich spaces*,
+* F. Martin, _Overconvergent subanalytic subsets in the framework of Berkovich spaces_,
   J. Eur. Math. Soc. 18 (2016), Proposition 1.27 and Corollary 1.28, for the division and
   preparation theorems whose uniqueness gives these compatibilities.
 -/
@@ -108,10 +111,10 @@ theorem IsMulDistinguished.eq_and_eq_map_of_mul_eq_map_mul
     (congrArg₂ (· * ·) (coe_restrictedMap_powerSeries φ hφ e).symm
       Polynomial.polynomial_map_coe.symm))
 
-/-- If the image series is multiplicatively distinguished of degree `s`, mapping any
-factorization into a restricted unit and a monic degree-`s` polynomial gives a prepared
+/-- If the image series is multiplicatively distinguished of degree {lean}`s`, mapping any
+factorization into a restricted unit and a monic degree-{lean}`s` polynomial gives a prepared
 factorization: the mapped unit is multiplicative and the mapped polynomial has Gauss norm
-`c ^ s`. Completeness is required only of the target coefficient ring. -/
+$`c^s`. Completeness is required only of the target coefficient ring. -/
 theorem IsMulDistinguished.isNormMulUnit_restrictedMap_and_gaussNorm_map_eq_of_mul_eq
     [CompleteSpace S] [Fact (0 < c)]
     {g : PowerSeries R} (hg' : IsMulDistinguished c s (PowerSeries.map φ g))

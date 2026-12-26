@@ -11,62 +11,67 @@ public import TauCeti.RingTheory.Node.Localization
 public import TauCeti.RingTheory.RegularLocalRing.Basic
 public import TauCeti.RingTheory.Smooth.Regular
 import Mathlib.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regularity of the local model `xy = πⁿ` of a node
+# Regularity of the local model $`xy = \pi^n` of a node
 
-Let `R` be a regular local ring with maximal ideal `𝔪_R`, for instance a discrete valuation ring,
-and let `π ∈ 𝔪_R \ 𝔪_R²`, for instance a uniformizer. The ring `R[x, y] ⧸ (xy - πⁿ)` is the local
-model of a node in a family of curves over `R`: its special fibre `xy = 0` is the union of two
-lines meeting transversally at the origin, while for `n ≥ 1` its generic fibre over a discrete
-valuation ring is smooth. This file determines when its total space is regular at the singular
-point `(𝔪_R, x, y)` of the special fibre: exactly when `n = 1`.
+Let $`R` be a regular local ring with maximal ideal $`\mathfrak{m}_R`, for instance a discrete
+valuation ring, and let $`\pi \in \mathfrak{m}_R \setminus \mathfrak{m}_R^2`, for instance a
+uniformizer. The ring $`R[x, y] / (xy - \pi^n)` is the local model of a node in a family of curves
+over $`R`: its special fibre $`xy = 0` is the union of two lines meeting transversally at the
+origin, while for $`n \ge 1` its generic fibre over a discrete valuation ring is smooth. This file
+determines when its total space is regular at the singular point $`(\mathfrak{m}_R, x, y)` of the
+special fibre: exactly when $`n = 1`.
 
-Write `P = R[x, y]` and `𝔪 = (𝔪_R, x, y)`, the ideal of polynomials whose constant coefficient
-lies in `𝔪_R`. The localization `P_𝔪` is a regular local ring, and the local ring in question is
-`P_𝔪 ⧸ (xy - πⁿ)`. For `n ≥ 1` the equation lies in `𝔪`, and a quotient of a regular local ring
-by a nonzero element of its maximal ideal is regular exactly when the element does not lie in the
-square of the maximal ideal (`TauCeti.IsRegularLocalRing.quotient_span_singleton_iff`). For
-`n ≥ 2` the equation lies in `𝔪²`, so the quotient is not regular. For `n = 1` its constant
-coefficient `-π` does not lie in `𝔪_R²`, so the quotient is regular. For `n = 0`
-the point `(𝔪_R, x, y)` does not lie on the model at all, since `xy = 1` there.
+Write $`P = R[x, y]` and $`\mathfrak{m} = (\mathfrak{m}_R, x, y)`, the ideal of polynomials whose
+constant coefficient lies in $`\mathfrak{m}_R`. The localization $`P_{\mathfrak{m}}` is a regular
+local ring, and the local ring in question is $`P_{\mathfrak{m}} / (xy - \pi^n)`. For $`n \ge 1` the
+equation lies in $`\mathfrak{m}`, and a quotient of a regular local ring by a nonzero element of its
+maximal ideal is regular exactly when the element does not lie in the square of the maximal ideal
+({name}`TauCeti.IsRegularLocalRing.quotient_span_singleton_iff`). For $`n \ge 2` the equation lies
+in $`\mathfrak{m}^2`, so the quotient is not regular. For $`n = 1` its constant coefficient $`-\pi`
+does not lie in $`\mathfrak{m}_R^2`, so the quotient is regular. For $`n = 0` the point
+$`(\mathfrak{m}_R, x, y)` does not lie on the model at all, since $`xy = 1` there.
 
 Away from the origin, that is at a prime not containing both coordinates, the model is smooth over
-`R`, hence regular whenever `R` is a regular ring. Over a discrete valuation ring with uniformizer
-`π`, the origin is the only prime of `R[x, y] ⧸ (xy - πⁿ)` containing both coordinates. So the
-model is regular away from its origin, and the whole ring `R[x, y] ⧸ (xy - πⁿ)` is regular
-exactly when `n ≤ 1`.
+$`R`, hence regular whenever $`R` is a regular ring. Over a discrete valuation ring with uniformizer
+$`\pi`, the origin is the only prime of $`R[x, y] / (xy - \pi^n)` containing both coordinates. So
+the model is regular away from its origin, and the whole ring $`R[x, y] / (xy - \pi^n)` is regular
+exactly when $`n \le 1`.
 
 This is the regularity statement behind the resolution of the singularities of a nodal model of a
-curve over a discrete valuation ring by repeated blowups, each of which replaces `n` by `n - 2`,
+curve over a discrete valuation ring by repeated blowups, each of which replaces $`n` by $`n - 2`,
 until the thickness of every node is at most one.
 
 ## Main results
 
-* `TauCeti.isRegularLocalRing_quotient_X_mul_X_sub_C_pow_iff`: the ring
-  `R[x, y]_𝔪 ⧸ (xy - πⁿ)` is a regular local ring exactly when `n = 1`.
-* `TauCeti.isRegularLocalRing_localization_quotient_X_mul_X_sub_C_pow_iff`: the local ring of
-  `R[x, y] ⧸ (xy - πⁿ)` at the image of `𝔪` is regular exactly when `n = 1`.
-* `TauCeti.isRegularLocalRing_localization_quotient_X_mul_X_sub_C_pow_iff_of_irreducible`: the
-  same statement for a uniformizer `π` of a discrete valuation ring.
-* `TauCeti.NodeAlgebra.isRegularLocalRing_localization_of_coord_notMem`: over a regular ring,
-  `R[x, y] ⧸ (xy - a)` is regular at every prime not containing both coordinates.
-* `TauCeti.NodeAlgebra.isRegularLocalRing_localization_of_ne`: for a uniformizer `π` of a
-  discrete valuation ring, `R[x, y] ⧸ (xy - πⁿ)` is regular at every prime other than the origin;
-  for `n ≥ 2` it is singular exactly at the origin
-  (`TauCeti.NodeAlgebra.isRegularLocalRing_localization_iff_ne`).
-* `TauCeti.NodeAlgebra.isRegularRing_of_isUnit`: over a regular ring, `R[x, y] ⧸ (xy - a)` is a
-  regular ring when `a` is a unit.
-* `TauCeti.NodeAlgebra.isRegularRing_pow_iff`: for a uniformizer `π` of a discrete valuation
-  ring, `R[x, y] ⧸ (xy - πⁿ)` is a regular ring exactly when `n ≤ 1`.
+* {forward}`TauCeti.isRegularLocalRing_quotient_X_mul_X_sub_C_pow_iff`: the ring
+  $`R[x, y]_{\mathfrak{m}} / (xy - \pi^n)` is a regular local ring exactly when $`n = 1`.
+* {forward}`TauCeti.isRegularLocalRing_localization_quotient_X_mul_X_sub_C_pow_iff`: the local ring
+  of $`R[x, y] / (xy - \pi^n)` at the image of $`\mathfrak{m}` is regular exactly when $`n = 1`.
+* {forward}`TauCeti.isRegularLocalRing_localization_quotient_X_mul_X_sub_C_pow_iff_of_irreducible`:
+  the same statement for a uniformizer $`\pi` of a discrete valuation ring.
+* {forward}`TauCeti.NodeAlgebra.isRegularLocalRing_localization_of_coord_notMem`: over a regular
+  ring, $`R[x, y] / (xy - a)` is regular at every prime not containing both coordinates.
+* {forward}`TauCeti.NodeAlgebra.isRegularLocalRing_localization_of_ne`: for a uniformizer $`\pi` of
+  a discrete valuation ring, $`R[x, y] / (xy - \pi^n)` is regular at every prime other than the
+  origin; for $`n \ge 2` it is singular exactly at the origin
+  ({forward}`TauCeti.NodeAlgebra.isRegularLocalRing_localization_iff_ne`).
+* {forward}`TauCeti.NodeAlgebra.isRegularRing_of_isUnit`: over a regular ring, $`R[x, y] / (xy - a)`
+  is a regular ring when $`a` is a unit.
+* {forward}`TauCeti.NodeAlgebra.isRegularRing_pow_iff`: for a uniformizer $`\pi` of a discrete
+  valuation ring, $`R[x, y] / (xy - \pi^n)` is a regular ring exactly when $`n \le 1`.
 
 ## Implementation notes
 
-The base ring `R` is assumed to be a local ring satisfying `IsRegularRing`. This gives regularity
-of `R[x, y]` via `MvPolynomial.isRegularRing_of_isRegularRing`, and hence of its localization
-`R[x, y]_𝔪`. Discrete valuation rings satisfy this hypothesis through the Dedekind-domain
-instance. The point `(𝔪_R, x, y)` is written as the preimage of `𝔪_R` under the constant
-coefficient, so that it is visibly a prime ideal of `R[x, y]`.
+The base ring $`R` is assumed to be a local ring satisfying {name}`IsRegularRing`. This gives
+regularity of $`R[x, y]` via {name}`MvPolynomial.isRegularRing_of_isRegularRing`, and hence of its
+localization $`R[x, y]_{\mathfrak{m}}`. Discrete valuation rings satisfy this hypothesis through the
+Dedekind-domain instance. The point $`(\mathfrak{m}_R, x, y)` is written as the preimage of
+$`\mathfrak{m}_R` under the constant coefficient, so that it is visibly a prime ideal of $`R[x, y]`.
 
 ## References
 
@@ -85,10 +90,10 @@ variable {R : Type*} [CommRing R] [IsLocalRing R]
 
 variable [IsRegularRing R] {π : R}
 
-/-- **The local model `xy = πⁿ` of a node is regular at the origin exactly when `n = 1`.**
-For `π ∈ 𝔪_R \ 𝔪_R²` in a regular local ring `R` and `𝔪 = (𝔪_R, x, y)`, the ring
-`R[x, y]_𝔪 ⧸ (xy - πⁿ)` is a regular local ring exactly when `n = 1`. For `n = 0` it is the zero
-ring. -/
+/-- *The local model $`xy = \pi^n` of a node is regular at the origin exactly when $`n = 1`.* For
+$`\pi \in \mathfrak{m}_R \setminus \mathfrak{m}_R^2` in a regular local ring {lean}`R` and
+$`\mathfrak{m} = (\mathfrak{m}_R, x, y)`, the ring $`R[x, y]_{\mathfrak{m}} / (xy - \pi^n)` is a
+regular local ring exactly when $`n = 1`. For $`n = 0` it is the zero ring. -/
 theorem isRegularLocalRing_quotient_X_mul_X_sub_C_pow_iff (hπ : π ∈ maximalIdeal R)
     (hπ2 : π ∉ maximalIdeal R ^ 2) (n : ℕ) :
     IsRegularLocalRing (Localization.AtPrime ((maximalIdeal R).comap (constantCoeff (σ := Fin 2))) ⧸
@@ -128,10 +133,11 @@ theorem isRegularLocalRing_quotient_X_mul_X_sub_C_pow_iff (hπ : π ∈ maximalI
     rintro rfl
     exact algebraMap_notMem_maximalIdeal_pow (f := constantCoeff) (by simpa using hπ2)
 
-/-- **The local ring of `R[x, y] ⧸ (xy - πⁿ)` at the origin of its special fibre is regular exactly
-when `n = 1`.** Here `π ∈ 𝔪_R \ 𝔪_R²` for a regular local ring `R`, and the origin is the image of
-`𝔪 = (𝔪_R, x, y)`, which is a prime ideal exactly when `n ≠ 0`
-(`TauCeti.isPrime_map_quotient_X_mul_X_sub_C_pow_iff`). -/
+/-- *The local ring of $`R[x, y] / (xy - \pi^n)` at the origin of its special fibre is regular
+exactly when $`n = 1`.* Here $`\pi \in \mathfrak{m}_R \setminus \mathfrak{m}_R^2` for a regular
+local ring {lean}`R`, and the origin is the image of $`\mathfrak{m} = (\mathfrak{m}_R, x, y)`, which
+is a prime ideal exactly when $`n \ne 0`
+({name}`TauCeti.isPrime_map_quotient_X_mul_X_sub_C_pow_iff`). -/
 theorem isRegularLocalRing_localization_quotient_X_mul_X_sub_C_pow_iff
     (hπ2 : π ∉ maximalIdeal R ^ 2) (n : ℕ)
     [(((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map
@@ -158,9 +164,10 @@ section IsDiscreteValuationRing
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {π : R}
 
-/-- **The local model `xy = πⁿ` of a node over a discrete valuation ring is regular at the origin
-exactly when `n = 1`.** For a uniformizer `π` of a discrete valuation ring `R`, the local ring of
-`R[x, y] ⧸ (xy - πⁿ)` at the image of `(π, x, y)` is regular exactly when `n = 1`. -/
+/-- *The local model $`xy = \pi^n` of a node over a discrete valuation ring is regular at the origin
+exactly when $`n = 1`.* For a uniformizer {lean}`π` of a discrete valuation ring {lean}`R`, the
+local ring of $`R[x, y] / (xy - \pi^n)` at the image of $`(\pi, x, y)` is regular exactly when
+$`n = 1`. -/
 theorem isRegularLocalRing_localization_quotient_X_mul_X_sub_C_pow_iff_of_irreducible
     (hπ : Irreducible π) (n : ℕ)
     [(((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map
@@ -186,16 +193,16 @@ section IsRegularRing
 
 variable {R : Type*} [CommRing R] [IsRegularRing R]
 
-/-- **The node `xy = a` is regular away from its origin.** Over a regular ring `R`, the local ring
-of `R[x, y] ⧸ (xy - a)` at a prime not containing both coordinates is regular, since `xy = a` is
-smooth over `R` there. -/
+/-- *The node $`xy = a` is regular away from its origin.* Over a regular ring {lean}`R`, the local
+ring of $`R[x, y] / (xy - a)` at a prime not containing both coordinates is regular, since $`xy = a`
+is smooth over {lean}`R` there. -/
 theorem isRegularLocalRing_localization_of_coord_notMem (a : R) (p : Ideal (NodeAlgebra R a))
     [p.IsPrime] (h : ∃ i, coord a i ∉ p) : IsRegularLocalRing (Localization.AtPrime p) :=
   have := isSmoothAt_of_coord_notMem a p h
   isRegularLocalRing_localization_of_isSmoothAt (R := R) p
 
-/-- If `a` is a unit of a regular ring `R`, then `R[x, y] ⧸ (xy - a)` is a regular ring, since it
-is smooth over `R`. -/
+/-- If {lean}`a` is a unit of a regular ring {lean}`R`, then $`R[x, y] / (xy - a)` is a regular
+ring, since it is smooth over {lean}`R`. -/
 theorem isRegularRing_of_isUnit {a : R} (ha : IsUnit a) : IsRegularRing (NodeAlgebra R a) :=
   have := (isStandardSmoothOfRelativeDimension_of_isUnit a ha).isStandardSmooth
   IsRegularRing.of_smooth (R := R)
@@ -206,8 +213,8 @@ section IsDiscreteValuationRing
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {π : R}
 
-/-- Over a discrete valuation ring with uniformizer `π`, the only prime of `R[x, y] ⧸ (xy - πⁿ)`
-containing both coordinates is the origin, the image of `(π, x, y)`. -/
+/-- Over a discrete valuation ring with uniformizer {lean}`π`, the only prime of
+$`R[x, y] / (xy - \pi^n)` containing both coordinates is the origin, the image of $`(\pi, x, y)`. -/
 private theorem map_eq_of_coord_mem (hπ : Irreducible π) {n : ℕ}
     (P : Ideal (NodeAlgebra R (π ^ n))) [hP : P.IsPrime] (h : ∀ i, coord (π ^ n) i ∈ P) :
     ((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map
@@ -244,9 +251,9 @@ private theorem map_eq_of_coord_mem (hπ : Irreducible π) {n : ℕ}
     exact add_mem (hvars hX) (P.mul_mem_left _ hπP)
   exact (isMaximal_map_quotient_X_mul_X_sub_C hπn).eq_of_le hP.ne_top hle
 
-/-- **The node `xy = πⁿ` is regular away from its origin.** For a uniformizer `π` of a discrete
-valuation ring `R`, the local ring of `R[x, y] ⧸ (xy - πⁿ)` at every prime other than the origin,
-the image of `(π, x, y)`, is regular. -/
+/-- *The node $`xy = \pi^n` is regular away from its origin.* For a uniformizer {lean}`π` of a
+discrete valuation ring {lean}`R`, the local ring of $`R[x, y] / (xy - \pi^n)` at every prime other
+than the origin, the image of $`(\pi, x, y)`, is regular. -/
 theorem isRegularLocalRing_localization_of_ne (hπ : Irreducible π) (n : ℕ)
     (P : Ideal (NodeAlgebra R (π ^ n))) [P.IsPrime]
     (hP : P ≠ ((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map
@@ -258,9 +265,10 @@ theorem isRegularLocalRing_localization_of_ne (hπ : Irreducible π) (n : ℕ)
   simp only [not_exists, not_not] at h
   exact absurd (map_eq_of_coord_mem hπ P h).symm hP
 
-/-- **The singular locus of the node `xy = πⁿ` is its origin for `n ≥ 2`.** For a uniformizer `π`
-of a discrete valuation ring `R` and `n ≥ 2`, the local ring of `R[x, y] ⧸ (xy - πⁿ)` at a prime
-is regular exactly when the prime is not the origin, the image of `(π, x, y)`. -/
+/-- *The singular locus of the node $`xy = \pi^n` is its origin for $`n \ge 2`.* For a uniformizer
+{lean}`π` of a discrete valuation ring {lean}`R` and $`n \ge 2`, the local ring of
+$`R[x, y] / (xy - \pi^n)` at a prime is regular exactly when the prime is not the origin, the image
+of $`(\pi, x, y)`. -/
 theorem isRegularLocalRing_localization_iff_ne (hπ : Irreducible π) {n : ℕ} (hn : 2 ≤ n)
     (P : Ideal (NodeAlgebra R (π ^ n))) [P.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime P) ↔
@@ -271,10 +279,10 @@ theorem isRegularLocalRing_localization_iff_ne (hπ : Irreducible π) {n : ℕ} 
   have := (isRegularLocalRing_localization_quotient_X_mul_X_sub_C_pow_iff_of_irreducible hπ n).mp h
   omega
 
-/-- **The node `xy = πⁿ` over a discrete valuation ring is regular exactly when `n ≤ 1`.** For a
-uniformizer `π` of a discrete valuation ring `R`, every local ring of `R[x, y] ⧸ (xy - πⁿ)` is
-regular exactly when `n ≤ 1`; for `n ≥ 2` the local ring at the origin `(π, x, y)` is not
-regular. -/
+/-- *The node $`xy = \pi^n` over a discrete valuation ring is regular exactly when $`n \le 1`.* For
+a uniformizer {lean}`π` of a discrete valuation ring {lean}`R`, every local ring of
+$`R[x, y] / (xy - \pi^n)` is regular exactly when $`n \le 1`; for $`n \ge 2` the local ring at the
+origin $`(\pi, x, y)` is not regular. -/
 theorem isRegularRing_pow_iff (hπ : Irreducible π) (n : ℕ) :
     IsRegularRing (NodeAlgebra R (π ^ n)) ↔ n ≤ 1 := by
   have hπm : π ∈ maximalIdeal R := hπ.not_isUnit

@@ -18,7 +18,8 @@ A power series whose weighted coefficient norms $`\|a_n\| R_0^n` are bounded lie
 of radius $`R_0`, so the bounded series of {module}`TauCeti.RingTheory.PowerSeries.Bounded` sit
 between their two neighbouring coefficient algebras:
 
-`IsRestricted.subring R₀ ≤ HasGaussNorm.subring R R₀ ≤ OnOpenDisc.subring R R₀`.
+{name}`PowerSeries.IsRestricted.subring` $`\le` {name}`PowerSeries.HasGaussNorm.subring` $`\le`
+{name}`PowerSeries.OnOpenDisc.subring`, all at the radius $`R_0`.
 
 The second inclusion is uniformly continuous for the topology of the Gauss norms at all radii below
 $`R_0`, each of which is bounded by the Gauss norm at $`R_0`. Composing with evaluation of series on

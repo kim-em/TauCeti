@@ -12,34 +12,40 @@ public import Mathlib.RingTheory.RingHom.Flat
 import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.Tactic.Algebraize
 import TauCeti.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free ring homomorphisms
 
-A ring homomorphism `f : R →+* S` is *free* when `S` is a free `R`-module through `f`, in the
-same way that `RingHom.Flat` and `RingHom.Finite` transport `Module.Flat` and `Module.Finite`
-to ring homomorphisms. Phrasing freeness for a ring homomorphism rather than an algebra keeps the
-module structure of `f.toAlgebra` apart from the multiplication of `R` on itself when `f` is an
-endomorphism `R →+* R`, such as the Frobenius of a ring of characteristic `p`. Saying that `R` is
-free over the image of an injective endomorphism `σ` is then `σ.Free`.
+A ring homomorphism $`f` from $`R` to $`S` is _free_ when $`S` is a free $`R`-module through $`f`,
+in the same way that {name}`RingHom.Flat` and {name}`RingHom.Finite` transport {name}`Module.Flat`
+and {name}`Module.Finite` to ring homomorphisms. Phrasing freeness for a ring homomorphism rather
+than an algebra keeps the module structure given by {name}`RingHom.toAlgebra` of $`f` apart from
+the multiplication of $`R` on itself when $`f` is an endomorphism of $`R`, such as the Frobenius of
+a ring of characteristic $`p`. Saying that $`R` is free over the image of an injective endomorphism
+$`\sigma` is then {name}`RingHom.Free` of $`\sigma`.
 
 ## Main definitions
 
-* `RingHom.Free f`: `S` is a free `R`-module through `f : R →+* S`.
+* {name}`RingHom.Free` $`f`: $`S` is a free $`R`-module through $`f` from $`R` to $`S`.
 
 ## Main results
 
-* `RingHom.free_algebraMap_iff`: for an `R`-algebra `S`, `(algebraMap R S).Free` is
-  `Module.Free R S`.
-* `RingHom.Free.comp`: free ring homomorphisms compose.
-* `RingHom.Free.pow`: every iterate of a free endomorphism is free.
-* `RingHom.Free.of_bijective`: a ring isomorphism is free.
-* `RingHom.Free.of_bijective_sum_mul`: `f : R →+* S` is free if some finite family `v` in `S`
-  writes every element uniquely as `∑ i, v i * f (a i)`.
-* `RingHom.Free.flat`: a free ring homomorphism is flat.
-* `RingHom.Free.of_flat_of_finite`: over a local ring, a finite flat ring homomorphism is free.
-* `RingHom.Free.exists_addMonoidHom_eq_one`: if `f : R →+* S` is free with `R` local, every
-  `y ∉ f(𝔪) S` is sent to `1` by an additive map `S → R` that is linear along `f`.
+* {forward}`RingHom.free_algebraMap_iff`: for an $`R`-algebra $`S`, {name}`RingHom.Free` for
+  {name}`algebraMap` from $`R` to $`S` is {name}`Module.Free` for $`S` over $`R`.
+* {forward}`RingHom.Free.comp`: free ring homomorphisms compose.
+* {forward}`RingHom.Free.pow`: every iterate of a free endomorphism is free.
+* {forward}`RingHom.Free.of_bijective`: a ring isomorphism is free.
+* {forward}`RingHom.Free.of_bijective_sum_mul`: $`f` from $`R` to $`S` is free if some finite family
+  $`v` in $`S` writes every element uniquely as $`\sum_i v(i) \cdot f(a(i))`.
+* {forward}`RingHom.Free.flat`: a free ring homomorphism is flat.
+* {forward}`RingHom.Free.of_flat_of_finite`: over a local ring, a finite flat ring homomorphism is
+  free.
+* {forward}`RingHom.Free.exists_addMonoidHom_eq_one`: if $`f` from $`R` to $`S` is free with $`R`
+  local, every $`y \notin f(\mathfrak{m}) S` is sent to $`1` by an additive map $`S \to R` that is
+  linear along $`f`.
 -/
 
 public section
@@ -48,16 +54,19 @@ namespace RingHom
 
 variable {R S T : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring T]
 
-/-- A ring homomorphism `f : R →+* S` is free if `S` is a free `R`-module through `f`. -/
+/-- A ring homomorphism {lean}`f : R →+* S` is free if {lean}`S` is a free {lean}`R`-module through
+{lean}`f`. -/
 def Free (f : R →+* S) : Prop :=
   letI := f.toAlgebra
   Module.Free R S
 
-/-- Unfolding `RingHom.Free`: `f` is free when `S` is a free `R`-module through `f`. -/
+/-- Unfolding {name}`RingHom.Free`: {lean}`f` is free when {lean}`S` is a free {lean}`R`-module
+through {lean}`f`. -/
 theorem free_iff (f : R →+* S) : f.Free ↔ letI := f.toAlgebra; Module.Free R S :=
   Iff.rfl
 
-/-- For an `R`-algebra `S`, the structure map is free exactly when `S` is a free `R`-module. -/
+/-- For an {lean}`R`-algebra {lean}`S`, the structure map is free exactly when {lean}`S` is a free
+{lean}`R`-module. -/
 @[simp]
 theorem free_algebraMap_iff [Algebra R S] : (algebraMap R S).Free ↔ Module.Free R S := by
   rw [RingHom.Free, toAlgebra_algebraMap]
@@ -69,29 +78,31 @@ variable (R) in
 theorem id : (RingHom.id R).Free :=
   Module.Free.self R
 
-/-- Free ring homomorphisms compose: if `S` is free over `R` through `f` and `T` is free over
-`S` through `g`, then `T` is free over `R` through `g.comp f`. -/
+/-- Free ring homomorphisms compose: if {lean}`S` is free over {lean}`R` through {lean}`f` and
+{lean}`T` is free over {lean}`S` through {lean}`g`, then {lean}`T` is free over {lean}`R` through
+{lean}`g.comp f`. -/
 theorem comp {f : R →+* S} {g : S →+* T} (hf : f.Free) (hg : g.Free) : (g.comp f).Free := by
   algebraize [f, g, g.comp f]
   have : Module.Free R S := hf
   have : Module.Free S T := hg
   exact Module.Free.trans (S := S)
 
-/-- Every iterate `f ^ n` of a free endomorphism `f` is free. -/
+/-- Every iterate $`f^n` of a free endomorphism {lean}`f` is free. -/
 theorem pow {f : R →+* R} (hf : f.Free) (n : ℕ) : (f ^ n).Free := by
   induction n with
   | zero => exact id R
   | succ n ih => rw [pow_succ, RingHom.mul_def]; exact hf.comp ih
 
-/-- A bijective ring homomorphism is free: through it, `S` is free of rank one on `1`. -/
+/-- A bijective ring homomorphism is free: through it, {lean}`S` is free of rank one on $`1`. -/
 theorem of_bijective {f : R →+* S} (hf : Function.Bijective f) : f.Free := by
   algebraize [f]
   exact .of_equiv (LinearEquiv.ofBijective (Algebra.linearMap R S) hf)
 
-/-- A ring homomorphism `f : R →+* S` is free if, for some finite family `v` in `S`, every
-element of `S` is uniquely of the form `∑ i, v i * f (a i)`: then `v` is a basis of `S` over `R`
-through `f`. Since `R` and `S` are different types here, this also applies to an endomorphism
-`f : R →+* R` without confusing the module structure through `f` with multiplication. -/
+/-- A ring homomorphism {lean}`f : R →+* S` is free if, for some finite family {lean}`v` in
+{lean}`S`, every element of {lean}`S` is uniquely of the form $`\sum_i v(i) \cdot f(a(i))`: then
+{lean}`v` is a basis of {lean}`S` over {lean}`R` through {lean}`f`. Since {lean}`R` and {lean}`S`
+are different types here, this also applies to an endomorphism {lean}`f : R →+* R` without confusing
+the module structure through {lean}`f` with multiplication. -/
 theorem of_bijective_sum_mul {ι : Type*} [Fintype ι] {f : R →+* S} (v : ι → S)
     (hv : Function.Bijective fun a : ι → R ↦ ∑ i, v i * f (a i)) : f.Free := by
   algebraize [f]
@@ -105,10 +116,11 @@ theorem of_bijective_sum_mul {ι : Type*} [Fintype ι] {f : R →+* S} (v : ι �
 end Free
 
 open IsLocalRing in
-/-- Let `f : R →+* S` be free with `R` local. An element `y ∉ f(𝔪) S` is sent to `1` by an
-additive map `μ : S → R` that is linear along `f`, that is `μ (f a * x) = a * μ x`: in a basis of
-`S` over `R`, some coordinate of `y` is a unit. For an endomorphism `f : R →+* R` this is a
-functional on `R` over the image of `f`. -/
+/-- Let {lean}`f : R →+* S` be free with {lean}`R` local. An element $`y \notin f(\mathfrak{m}) S`
+is sent to $`1` by an additive map $`\mu : S \to R` that is linear along {lean}`f`, that is
+$`\mu(f(a) \cdot x) = a \cdot \mu(x)`: in a basis of {lean}`S` over {lean}`R`, some coordinate of
+{lean}`y` is a unit. For an endomorphism {lean}`f : R →+* R` this is a functional on {lean}`R` over
+the image of {lean}`f`. -/
 theorem Free.exists_addMonoidHom_eq_one [IsLocalRing R] {f : R →+* S} (hf : f.Free) {y : S}
     (hy : y ∉ (maximalIdeal R).map f) :
     ∃ μ : S →+ R, (∀ a x, μ (f a * x) = a * μ x) ∧ μ y = 1 := by

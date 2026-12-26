@@ -9,30 +9,36 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Star.Orthogonal
 public import TauCeti.Algebra.Star.Basic
 public import TauCeti.RingTheory.Semisimple.CenterDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper involutions preserve the simple factors of a semisimple ring
 
-Let `R` be a semisimple ring with a proper involution: a `StarRing` structure with `star x * x = 0`
-only for `x = 0` (Mathlib's `IsProperStar`). The involution preserves every isotypic component `c`
-of `R` as a left module over itself (the simple factors of `R`). The preimage of `c` under the
-involution is a two-sided ideal, hence a sum of isotypic components; for an isotypic component
-`c' ≠ c` contained in it and `y ∈ c'`, the product `y* y` lies in `c c' = 0`, so `y = 0`.
+Let $`R` be a semisimple ring with a proper involution: a {name}`StarRing` structure with
+{forward_lean}`star x * x = 0` only for $`x = 0` (Mathlib's {name}`IsProperStar`). The involution
+preserves every isotypic component $`c` of $`R` as a left module over itself (the simple factors of
+$`R`). The preimage of $`c` under the involution is a two-sided ideal, hence a sum of isotypic
+components; for an isotypic component $`c' \ne c` contained in it and $`y \in c'`, the product
+$`y^* y` lies in $`c c' = 0`, so $`y = 0`.
 
-Consequently `x x*` splits along the simple factors: writing `x = ∑_c x_c` with `x_c ∈ c`
-(`TauCeti.exists_sum_eq_of_isotypicComponents`), `x x* = ∑_c x_c x_c*`, and an additive map `t`
-with values in an ordered monoid is positive on all nonzero `x x*` exactly when it is positive on
-the nonzero `y y*` with `y` in one simple factor.
+Consequently $`x x^*` splits along the simple factors: writing $`x = \sum_c x_c` with $`x_c \in c`
+({name}`TauCeti.exists_sum_eq_of_isotypicComponents`), $`x x^* = \sum_c x_c x_c^*`, and an additive
+map $`t` with values in an ordered monoid is positive on all nonzero $`x x^*` exactly when it is
+positive on the nonzero $`y y^*` with $`y` in one simple factor.
 
 ## Main results
 
-* `TauCeti.star_mem_of_mem_isotypicComponents`: on a semisimple ring, a proper involution preserves
-  every isotypic component of the regular module.
-* `TauCeti.sum_mul_star_sum_of_isotypicComponents`: `(∑_c x_c)(∑_c x_c)* = ∑_c x_c x_c*`.
-* `TauCeti.forall_pos_mul_star_iff_of_isotypicComponents`: positivity on all `x x*` is positivity
-  on the `y y*` with `y` in one isotypic component.
-* `TauCeti.forall_pos_mul_star_of_isotypicComponents`: positivity on all `x x*` transfers from one
-  additive map to another that is positive wherever the first is, on each isotypic component.
+* {forward}`TauCeti.star_mem_of_mem_isotypicComponents`: on a semisimple ring, a proper involution
+  preserves every isotypic component of the regular module.
+* {forward}`TauCeti.sum_mul_star_sum_of_isotypicComponents`:
+  $`(\sum_c x_c)(\sum_c x_c)^* = \sum_c x_c x_c^*`.
+* {forward}`TauCeti.forall_pos_mul_star_iff_of_isotypicComponents`: positivity on all $`x x^*` is
+  positivity on the $`y y^*` with $`y` in one isotypic component.
+* {forward}`TauCeti.forall_pos_mul_star_of_isotypicComponents`: positivity on all $`x x^*` transfers
+  from one additive map to another that is positive wherever the first is, on each isotypic
+  component.
 -/
 
 public section
@@ -45,8 +51,9 @@ section IsProperStar
 
 variable [IsProperStar R] [IsSemisimpleRing R]
 
-/-- **A proper involution preserves the simple factors.** On a semisimple ring with a proper
-involution, the involution maps every isotypic component `c` of the regular module into itself. -/
+/-- *A proper involution preserves the simple factors.* On a semisimple ring with a proper
+involution, the involution maps every isotypic component {lean}`c` of the regular module into
+itself. -/
 theorem star_mem_of_mem_isotypicComponents {c : Ideal R} (hc : c ∈ isotypicComponents R R)
     {b : R} (hb : b ∈ c) : star b ∈ c := by
   have := isTwoSided_of_mem_isotypicComponents hc
@@ -76,8 +83,9 @@ theorem star_mem_of_mem_isotypicComponents {c : Ideal R} (hc : c ∈ isotypicCom
       exact c.zero_mem
   exact hJc ((hmemJ _).mpr (by rwa [star_star]))
 
-/-- **`x x*` splits along the simple factors**: if `x = ∑_{c ∈ s} x_c` with `x_c` in the
-isotypic component `c` and `s` a set of isotypic components, then `x x* = ∑_{c ∈ s} x_c x_c*`. -/
+/-- *$`x x^*` splits along the simple factors*: if $`x = \sum_{c \in s} x_c` with $`x_c` in the
+isotypic component $`c` and {lean}`s` a set of isotypic components, then
+$`x x^* = \sum_{c \in s} x_c x_c^*`. -/
 theorem sum_mul_star_sum_of_isotypicComponents {s : Finset (Ideal R)}
     (hs : ∀ c ∈ s, c ∈ isotypicComponents R R) {μ : Ideal R → R} (hμ : ∀ c ∈ s, μ c ∈ c) :
     (∑ c ∈ s, μ c) * star (∑ c ∈ s, μ c) = ∑ c ∈ s, μ c * star (μ c) := by
@@ -86,10 +94,10 @@ theorem sum_mul_star_sum_of_isotypicComponents {s : Finset (Ideal R)}
   exact ⟨mul_eq_zero_of_mem_isotypicComponents (hs c hc) (hs c' hc') (Ne.symm hne) (hμ c hc) hy,
     mul_eq_zero_of_mem_isotypicComponents (hs c' hc') (hs c hc) hne hy (hμ c hc)⟩
 
-/-- **Positivity of `x x*` can be checked on the simple factors.** For an additive map `t` from a
-semisimple ring with a proper involution to an ordered cancellative monoid, `t (x x*) > 0` for
-every `x ≠ 0` exactly when `t (y y*) > 0` for every nonzero `y` in an isotypic component of the
-regular module. -/
+/-- *Positivity of $`x x^*` can be checked on the simple factors.* For an additive map {lean}`t`
+from a semisimple ring with a proper involution to an ordered cancellative monoid, $`t(x x^*) > 0`
+for every $`x \ne 0` exactly when $`t(y y^*) > 0` for every nonzero $`y` in an isotypic component of
+the regular module. -/
 theorem forall_pos_mul_star_iff_of_isotypicComponents {M : Type*} [AddCommMonoid M]
     [PartialOrder M] [IsOrderedCancelAddMonoid M] (t : R →+ M) :
     (∀ x : R, x ≠ 0 → 0 < t (x * star x)) ↔
@@ -111,10 +119,11 @@ end IsProperStar
 
 variable [IsSemisimpleRing R]
 
-/-- **Positivity of `x x*` transfers along the simple factors.** Let `t` be an additive map that is
-positive on every nonzero `x x*`, so that the involution is proper. If on each isotypic component
-`c` of the regular module `t (y y*) > 0` implies `u (y y*) > 0` for `y ∈ c`, then the additive map
-`u` to an ordered cancellative monoid is positive on every nonzero `x x*`. -/
+/-- *Positivity of $`x x^*` transfers along the simple factors.* Let {lean}`t` be an additive map
+that is positive on every nonzero $`x x^*`, so that the involution is proper. If on each isotypic
+component $`c` of the regular module $`t(y y^*) > 0` implies $`u(y y^*) > 0` for $`y \in c`, then
+the additive map {lean}`u` to an ordered cancellative monoid is positive on every nonzero $`x x^*`.
+-/
 theorem forall_pos_mul_star_of_isotypicComponents {M N : Type*} [AddMonoid M] [Preorder M]
     [AddCommMonoid N] [PartialOrder N] [IsOrderedCancelAddMonoid N] (t : R →+ M) (u : R →+ N)
     (ht : ∀ x : R, x ≠ 0 → 0 < t (x * star x))

@@ -14,42 +14,46 @@ import TauCeti.RingTheory.Etale.Weakly
 import TauCeti.RingTheory.Flat.LocalCriterion
 import TauCeti.RingTheory.Flat.Noetherian
 import TauCeti.RingTheory.StrictHenselization.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noetherianity of the strict henselization
 
-Let `R` be a local ring with maximal ideal `𝔪`, and let `R^{sh}` be the colimit of the étale
-neighbourhoods of `R` pointed in a field `Ω` through a local map `R → Ω`. For a separable closure
-`Ω` of the residue field this is the strict henselization of `R`. This file shows that `R^{sh}` is
-Noetherian exactly when `R` is.
+Let $`R` be a local ring with maximal ideal $`\mathfrak{m}`, and let $`R^{sh}` be the colimit of the
+étale neighbourhoods of $`R` pointed in a field $`\Omega` through a local map $`R \to \Omega`. For a
+separable closure $`\Omega` of the residue field this is the strict henselization of $`R`. This file
+shows that $`R^{sh}` is Noetherian exactly when $`R` is.
 
-One direction is descent: `R → R^{sh}` is flat and local, hence faithfully flat. For the other,
-let `R` be Noetherian and let `(R^{sh})^∧` be the completion of `R^{sh}` along its maximal ideal
-`𝔪 R^{sh}`. Unlike for the ordinary henselization, this completion is not the completion of `R`
-(for `R = ℤ_(p)` and `Ω` a separable closure of `𝔽_p` it is the ring of Witt vectors `W(Ω)`), so
-it is studied directly.
+One direction is descent: $`R \to R^{sh}` is flat and local, hence faithfully flat. For the other,
+let $`R` be Noetherian and let $`(R^{sh})^\wedge` be the completion of $`R^{sh}` along its maximal
+ideal $`\mathfrak{m} R^{sh}`. Unlike for the ordinary henselization, this completion is not the
+completion of $`R` (for $`R = \mathbb{Z}_p` and $`\Omega` a separable closure of $`\mathbb{F}_p` it
+is the ring of Witt vectors $`W(\Omega)`), so it is studied directly.
 
-* `(R^{sh})^∧` is Noetherian: it is complete along the finitely generated ideal `𝔪 (R^{sh})^∧`,
-  modulo which it is a field.
-* `(R^{sh})^∧` is flat over `R`, by the infinitesimal form of the local criterion for flatness
-  (`Module.Flat.of_forall_flat_quotient_pow`): modulo `𝔪 ^ n` it is `R^{sh} ⧸ 𝔪 ^ n R^{sh}`, which
-  is flat over `R ⧸ 𝔪 ^ n` because `R^{sh}` is flat over `R`.
-* `(R^{sh})^∧` is therefore flat over `R^{sh}`, which is weakly étale over `R`. As a completion
-  along the maximal ideal of the local ring `R^{sh}`, it is even faithfully flat, and
-  Noetherianity descends to `R^{sh}`.
+* $`(R^{sh})^\wedge` is Noetherian: it is complete along the finitely generated ideal
+  $`\mathfrak{m} (R^{sh})^\wedge`, modulo which it is a field.
+* $`(R^{sh})^\wedge` is flat over $`R`, by the infinitesimal form of the local criterion for
+  flatness ({name}`Module.Flat.of_forall_flat_quotient_pow`): modulo $`\mathfrak{m}^n` it is
+  $`R^{sh} / \mathfrak{m}^n R^{sh}`, which is flat over $`R / \mathfrak{m}^n` because $`R^{sh}` is
+  flat over $`R`.
+* $`(R^{sh})^\wedge` is therefore flat over $`R^{sh}`, which is weakly étale over $`R`. As a
+  completion along the maximal ideal of the local ring $`R^{sh}`, it is even faithfully flat, and
+  Noetherianity descends to $`R^{sh}`.
 
 ## Main results
 
-* `TauCeti.StrictHenselization.isNoetherianRing_algebra_iff`: the pointed étale colimit is
-  Noetherian if and only if `R` is.
-* `TauCeti.StrictHenselization.isNoetherianRing`: the strict henselization of a Noetherian local
-  ring is Noetherian.
+* {forward}`TauCeti.StrictHenselization.isNoetherianRing_algebra_iff`: the pointed étale colimit is
+  Noetherian if and only if $`R` is.
+* {forward}`TauCeti.StrictHenselization.isNoetherianRing`: the strict henselization of a Noetherian
+  local ring is Noetherian.
 
 ## References
 
 * [Stacks Project, Tag 06LJ](https://stacks.math.columbia.edu/tag/06LJ), Noetherianity of the
   strict henselization.
-* H. Matsumura, *Commutative Ring Theory*, Theorem 22.3, the local criterion for flatness.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 22.3, the local criterion for flatness.
 -/
 
 public section
@@ -63,9 +67,9 @@ namespace TauCeti.StrictHenselization
 variable (R Ω : Type u) [CommRing R] [IsLocalRing R] [Field Ω] [Algebra R Ω]
   [IsLocalHom (algebraMap R Ω)]
 
-/-- For a Noetherian local ring `R`, the completion of the pointed étale colimit `S` along its
-maximal ideal is flat over `R`. Modulo `𝔪 ^ n` the completion is `S ⧸ 𝔪 ^ n S`, which is flat over
-`R ⧸ 𝔪 ^ n`. -/
+/-- For a Noetherian local ring {lean}`R`, the completion of the pointed étale colimit $`S` along
+its maximal ideal is flat over {lean}`R`. Modulo $`\mathfrak{m}^n` the completion is
+$`S / \mathfrak{m}^n S`, which is flat over $`R / \mathfrak{m}^n`. -/
 private theorem flat_adicCompletion [IsNoetherianRing R] :
     Module.Flat R (AdicCompletion (maximalIdeal (algebra R Ω)) (algebra R Ω)) := by
   set S := algebra R Ω
@@ -93,9 +97,10 @@ private theorem flat_adicCompletion [IsNoetherianRing R] :
         Submodule.Quotient.restrictScalarsEquiv R _).symm
     exact .of_linearEquiv (e.extendScalarsOfSurjective Ideal.Quotient.mk_surjective)
 
-/-- The colimit of the étale neighbourhoods of a local ring `R` pointed in a field `Ω`, through a
-local map `R → Ω`, is Noetherian if and only if `R` is. For a separable closure `Ω` of the residue
-field of `R`, this says that the strict henselization of `R` is Noetherian exactly when `R` is. -/
+/-- The colimit of the étale neighbourhoods of a local ring {lean}`R` pointed in a field {lean}`Ω`,
+through a local map $`R \to \Omega`, is Noetherian if and only if {lean}`R` is. For a separable
+closure {lean}`Ω` of the residue field of {lean}`R`, this says that the strict henselization of
+{lean}`R` is Noetherian exactly when {lean}`R` is. -/
 @[stacks 06LJ "strict henselization"]
 theorem isNoetherianRing_algebra_iff : IsNoetherianRing (algebra R Ω) ↔ IsNoetherianRing R := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ ?_⟩

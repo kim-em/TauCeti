@@ -9,6 +9,8 @@ public import TauCeti.Analysis.StarAlgebra.GNS.Basic
 public import TauCeti.RingTheory.Ideal.Quotient.Star
 public import TauCeti.RingTheory.TraceFunctional.Star
 
+set_option doc.verso true
+
 /-!
 # Positive trace quotients
 
@@ -17,11 +19,11 @@ the null space of its positive semidefinite form. The quotient by this radical i
 a star algebra with a faithful positive trace, without any norm or finite-dimensionality
 assumption. A trace-preserving star representation into an algebra with a faithful positive
 functional has kernel exactly this radical; surjectivity is not required. These are the
-algebraic steps preceding the C*-norm on positive Jones quotients.
+algebraic steps preceding the C\*-norm on positive Jones quotients.
 
 ## References
 
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Chapter 4, Sections 4.4–4.5,
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Chapter 4, Sections 4.4–4.5,
   for the positive trace quotients of Temperley–Lieb algebras.
 -/
 

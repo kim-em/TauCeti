@@ -10,23 +10,28 @@ public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.RingTheory.SimpleRing.Defs
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.RingTheory.TwoSidedIdeal.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subspaces of a simple algebra stable under a spanning set
 
-Let `A` be a simple algebra over a commutative ring `K` and `S ⊆ A` a set spanning `A` over `K`.
-A `K`-submodule `N` of `A` with `s * a * t ∈ N` for all `s, t ∈ S` and `a ∈ N` is stable under
-multiplication by all of `A` on either side, hence a two-sided ideal, and so is `⊥` or `⊤`.
+Let $`A` be a simple algebra over a commutative ring $`K` and $`S \subseteq A` a set spanning $`A`
+over $`K`. A $`K`-submodule $`N` of $`A` with $`s \cdot a \cdot t \in N` for all $`s, t \in S` and
+$`a \in N` is stable under multiplication by all of $`A` on either side, hence a two-sided ideal,
+and so is $`\bot` or $`\top`.
 
-For `A = End_K(V)` and `S` the operators by which a group acts on an absolutely irreducible
-representation `V`, this says that a subspace of `V ⊗ V^*` stable under `T ↦ ρ(g₂) ∘ T ∘ ρ(g₁)`
-for all `g₁, g₂ ∈ G` is `0` or everything: `V ⊗ V^*` is irreducible under the action of `G × G`
-by `T ↦ ρ(g₂) ∘ T ∘ ρ(g₁)⁻¹`.
+For $`A = \operatorname{End}_K(V)` and $`S` the operators by which a group acts on an absolutely
+irreducible representation $`V`, this says that a subspace of $`V \otimes V^*` stable under
+$`T \mapsto \rho(g_2) \circ T \circ \rho(g_1)` for all $`g_1, g_2 \in G` is $`0` or everything:
+$`V \otimes V^*` is irreducible under the action of $`G \times G` by
+$`T \mapsto \rho(g_2) \circ T \circ \rho(g_1)^{-1}`.
 
 ## Main results
 
-* `IsSimpleRing.eq_bot_or_eq_top_of_mul_mul_mem`: a submodule of a simple algebra stable under
-  two-sided multiplication by a spanning set is `⊥` or `⊤`.
+* {forward}`IsSimpleRing.eq_bot_or_eq_top_of_mul_mul_mem`: a submodule of a simple algebra stable
+  under two-sided multiplication by a spanning set is $`\bot` or $`\top`.
 -/
 
 public section
@@ -37,9 +42,10 @@ variable {K A : Type*} [CommRing K] [Ring A] [Module K A] [IsScalarTower K A A]
   [SMulCommClass K A A]
   [IsSimpleRing A]
 
-/-- **Subspaces of a simple algebra stable under a spanning set.** In a simple `K`-algebra `A`, a
-`K`-submodule `N` with `s * a * t ∈ N` for all `a ∈ N` and all `s, t` in a set `S` spanning `A`
-over `K` is `⊥` or `⊤`. -/
+/-- *Subspaces of a simple algebra stable under a spanning set.* In a simple {lean}`K`-algebra
+{lean}`A`, a {lean}`K`-submodule {lean}`N` with $`s \cdot a \cdot t \in N` for all $`a \in N` and
+all $`s, t` in a set {lean}`S` spanning {lean}`A` over {lean}`K` is {lean}`(⊥ : Submodule K A)` or
+{lean}`(⊤ : Submodule K A)`. -/
 theorem eq_bot_or_eq_top_of_mul_mul_mem {S : Set A} (hS : Submodule.span K S = ⊤)
     (N : Submodule K A) (hN : ∀ s ∈ S, ∀ t ∈ S, ∀ a ∈ N, s * a * t ∈ N) : N = ⊥ ∨ N = ⊤ := by
   -- First let the left factor range over the span of `S`, then the right factor.

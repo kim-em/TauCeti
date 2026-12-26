@@ -11,39 +11,44 @@ public import Mathlib.RingTheory.RegularLocalRing.Defs
 import TauCeti.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.RegularLocalRing.DimensionTwo
 import TauCeti.RingTheory.Splinter.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The direct summand theorem in dimension at most two
 
-Let `A` be a regular local ring of dimension at most two. Every finite `A`-algebra `S` whose
-structure map is injective is split: some `A`-linear map `S → A` takes `1` to `1`. Consequently
-every regular ring of dimension at most two is a splinter. This holds in every characteristic; in
-higher dimension it is the direct summand theorem of Hochster, Heitmann and André.
+Let $`A` be a regular local ring of dimension at most two. Every finite $`A`-algebra $`S` whose
+structure map is injective is split: some $`A`-linear map $`S \to A` takes $`1` to $`1`.
+Consequently every regular ring of dimension at most two is a splinter. This holds in every
+characteristic; in higher dimension it is the direct summand theorem of Hochster, Heitmann and
+André.
 
-The proof reduces to the case where `S` is a domain, by passing to `S ⧸ q` for a prime `q` lying
-over `0`. Then the reflexive hull `S**` of `S` in its fraction field (`TauCeti.reflexiveHull`) is a
-finite `A`-algebra containing `S`, and a regular sequence `x, y` generating the maximal ideal of
-`A` is weakly regular on it, as on every dual module. Such a module is free
-(`TauCeti.IsRegularLocalRing.free_of_ringKrullDim_le_two`); in dimension at most one `A` is a
-discrete valuation ring or a field and `S**` is free because it is torsion free. A nonzero finite
-free algebra is split, and a splitting of `S**` restricts to one of `S`.
+The proof reduces to the case where $`S` is a domain, by passing to $`S / q` for a prime $`q` lying
+over $`0`. Then the reflexive hull $`S\cdot\cdot` of $`S` in its fraction field
+({name}`TauCeti.reflexiveHull`) is a finite $`A`-algebra containing $`S`, and a regular sequence
+$`x, y` generating the maximal ideal of $`A` is weakly regular on it, as on every dual module. Such
+a module is free ({name}`TauCeti.IsRegularLocalRing.free_of_ringKrullDim_le_two`); in dimension at
+most one $`A` is a discrete valuation ring or a field and $`S\cdot\cdot` is free because it is
+torsion free. A nonzero finite free algebra is split, and a splitting of $`S\cdot\cdot` restricts to
+one of $`S`.
 
 ## Main results
 
-* `TauCeti.IsRegularLocalRing.free_reflexiveHull`: over a regular local ring of dimension at most
-  two, the reflexive hull of a finite extension domain is free.
-* `TauCeti.IsRegularLocalRing.splitAlgebra_of_ringKrullDim_le_two`: **the direct summand theorem
-  in dimension at most two**, every finite algebra with injective structure map over a regular
-  local ring of dimension at most two is split.
-* `TauCeti.Splinter.of_isRegularRing_of_ringKrullDim_le_two`: a regular ring of dimension at most
-  two is a splinter.
+* {forward}`TauCeti.IsRegularLocalRing.free_reflexiveHull`: over a regular local ring of dimension
+  at most two, the reflexive hull of a finite extension domain is free.
+* {forward}`TauCeti.IsRegularLocalRing.splitAlgebra_of_ringKrullDim_le_two`: *the direct summand
+  theorem in dimension at most two*, every finite algebra with injective structure map over a
+  regular local ring of dimension at most two is split.
+* {forward}`TauCeti.Splinter.of_isRegularRing_of_ringKrullDim_le_two`: a regular ring of dimension
+  at most two is a splinter.
 
 ## References
 
-* Y. André, *La conjecture du facteur direct*, Publ. Math. IHÉS 127 (2018), §0.2.
-* B. Bhatt, *On the direct summand conjecture and its derived variant*, Invent. Math. 212
+* Y. André, _La conjecture du facteur direct_, Publ. Math. IHÉS 127 (2018), §0.2.
+* B. Bhatt, _On the direct summand conjecture and its derived variant_, Invent. Math. 212
   (2018), §1.
-* M. Hochster, *Contracted ideals from integral extensions of regular rings*, Nagoya Math. J. 51
+* M. Hochster, _Contracted ideals from integral extensions of regular rings_, Nagoya Math. J. 51
   (1973), 25–43.
 -/
 
@@ -57,8 +62,8 @@ namespace IsRegularLocalRing
 
 variable {A : Type*} [CommRing A] [IsRegularLocalRing A]
 
-/-- Over a regular local ring `A` of dimension at most two, the reflexive hull of a finite
-extension domain `S` of `A` is a free `A`-module. -/
+/-- Over a regular local ring {lean}`A` of dimension at most two, the reflexive hull of a finite
+extension domain {lean}`S` of {lean}`A` is a free {lean}`A`-module. -/
 theorem free_reflexiveHull (hdim : ringKrullDim A ≤ 2) (K S L : Type*) [Field K] [Algebra A K]
     [IsFractionRing A K] [CommRing S] [IsDomain S] [Algebra A S] [FaithfulSMul A S]
     [Module.Finite A S] [Field L] [Algebra S L] [IsFractionRing S L] [Algebra A L]
@@ -76,9 +81,9 @@ private theorem splitAlgebra_of_isDomain (hdim : ringKrullDim A ≤ 2) {S : Type
   have := free_reflexiveHull hdim (FractionRing A) S (FractionRing S)
   exact splitAlgebra_of_free.of_algHom (toReflexiveHull A (FractionRing A) S (FractionRing S))
 
-/-- **The direct summand theorem in dimension at most two.** Over a regular local ring `A` of
-dimension at most two, every finite `A`-algebra `S` whose structure map is injective is split:
-some `A`-linear map `S → A` takes `1` to `1`. -/
+/-- *The direct summand theorem in dimension at most two.* Over a regular local ring {lean}`A` of
+dimension at most two, every finite {lean}`A`-algebra {lean}`S` whose structure map is injective is
+split: some {lean}`A`-linear map $`S \to A` takes $`1` to $`1`. -/
 theorem splitAlgebra_of_ringKrullDim_le_two (hdim : ringKrullDim A ≤ 2) {S : Type*} [CommRing S]
     [Algebra A S] [Module.Finite A S] (h : Function.Injective (algebraMap A S)) :
     SplitAlgebra A S := by
@@ -87,7 +92,7 @@ theorem splitAlgebra_of_ringKrullDim_le_two (hdim : ringKrullDim A ≤ 2) {S : T
 
 end IsRegularLocalRing
 
-/-- **Regular rings of dimension at most two are splinters.** Splitting of a finite injective
+/-- *Regular rings of dimension at most two are splinters.* Splitting of a finite injective
 algebra is checked at the maximal ideals, where it is the direct summand theorem in dimension at
 most two. -/
 theorem Splinter.of_isRegularRing_of_ringKrullDim_le_two {R : Type*} [CommRing R]

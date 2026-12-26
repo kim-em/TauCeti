@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.LinearAlgebra.Isomorphisms
 import TauCeti.RingTheory.Ideal.Quotient.Defs
 
+set_option doc.verso true
+
 /-!
 # Cyclic presentations in short exact sequences over a principal ideal domain
 
@@ -19,9 +21,9 @@ induces a factorization of that generator. The factors present the two outer mod
 
 public section
 
-/-- A short exact sequence of left `D`-modules whose middle term is presented by a nonzero
-operator `P` induces a factorization `P = R * Q` presenting the submodule by `R` and the
-quotient by `Q`. -/
+/-- A short exact sequence of left {lean}`D`-modules whose middle term is presented by a nonzero
+operator {lean}`P` induces a factorization $`P = R \cdot Q` presenting the submodule by $`R` and the
+quotient by $`Q`. -/
 theorem IsPrincipalIdealRing.exists_factor_presentations_of_exact
     {D : Type*} [Ring D] [IsRightCancelMulZero D] [IsPrincipalIdealRing D]
     {M' M M'' : Type*} [AddCommGroup M'] [Module D M']

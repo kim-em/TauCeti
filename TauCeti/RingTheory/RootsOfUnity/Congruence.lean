@@ -18,56 +18,60 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NoncommRing
 import TauCeti.Algebra.Ring.GeomSum
 import TauCeti.Data.Nat.Prime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elements of finite order congruent to `1` modulo `p ^ k`
+# Elements of finite order congruent to $`1` modulo $`p^k`
 
-Let `p` be a prime and `A` a ring, not necessarily commutative, with no `p`-torsion and with
-`⋂ⱼ pʲ A = 0`. This file proves **Serre's lemma**: an element of finite order of `A` that is
-congruent to `1` modulo `p ^ k`, with `p ^ k ≥ 3`, is equal to `1`. Minkowski proved the case
-`A = Mₙ(ℤ)`. The bound is sharp: `-1` has order `2` and is congruent to `1` modulo `2`.
+Let $`p` be a prime and $`A` a ring, not necessarily commutative, with no $`p`-torsion and with
+$`\bigcap_j p^j A = 0`. This file proves *Serre's lemma*: an element of finite order of $`A` that is
+congruent to $`1` modulo $`p^k`, with $`p^k \ge 3`, is equal to $`1`. Minkowski proved the case
+$`A = M_n(\mathbb{Z})`. The bound is sharp: $`-1` has order $`2` and is congruent to $`1` modulo
+$`2`.
 
-The typical ring is the endomorphism ring of a Tate module `T_ℓ E`. Then the lemma says that an
-automorphism of `T_ℓ E` of finite order acting trivially on `E[ℓ ^ k]`, with `ℓ ^ k ≥ 3`, is the
-identity. In the criterion of Néron, Ogg and Shafarevich, this lets one pass from unramified
-torsion `E[ℓ ^ k]` to an unramified Tate module once inertia is known to act through a finite
-quotient.
+The typical ring is the endomorphism ring of a Tate module $`T_{\mathcal{l}} E`. Then the lemma says
+that an automorphism of $`T_{\mathcal{l}} E` of finite order acting trivially on
+$`E[\mathcal{l}^k]`, with $`\mathcal{l}^k \ge 3`, is the identity. In the criterion of Néron, Ogg
+and Shafarevich, this lets one pass from unramified torsion $`E[\mathcal{l}^k]` to an unramified
+Tate module once inertia is known to act through a finite quotient.
 
-The same conclusion holds for congruences modulo an integer `n` with `|n| ≥ 3`, as long as the
-quotient `(ζ - 1) / n` is integral over `ℤ` and the ring has no additive torsion. In a field of
-characteristic zero: a root of unity `ζ = 1 + n π` with `π` an algebraic integer and `n ≥ 3` is
-`1`. Integrality cannot be dropped, since `-1 = 1 + 3 · (-2/3)` in `ℚ`. This is the form used
-for eigenvalues of endomorphisms of abelian varieties congruent to `1` modulo `n`, in the proofs
-that polarized automorphisms acting trivially on `A[n]` are trivial and that geometric
-homomorphisms are defined over the `n`-torsion field.
+The same conclusion holds for congruences modulo an integer $`n` with $`|n| \ge 3`, as long as the
+quotient $`(\zeta - 1) / n` is integral over $`\mathbb{Z}` and the ring has no additive torsion. In
+a field of characteristic zero: a root of unity $`\zeta = 1 + n \pi` with $`\pi` an algebraic
+integer and $`n \ge 3` is $`1`. Integrality cannot be dropped, since $`-1 = 1 + 3 \cdot (-2/3)` in
+$`\mathbb{Q}`. This is the form used for eigenvalues of endomorphisms of abelian varieties congruent
+to $`1` modulo $`n`, in the proofs that polarized automorphisms acting trivially on $`A[n]` are
+trivial and that geometric homomorphisms are defined over the $`n`-torsion field.
 
 ## Main results
 
-* `TauCeti.eq_one_of_isOfFinOrder_of_pow_dvd_sub_one`: an element of finite order congruent to
-  `1` modulo `p ^ k`, with `p ^ k ≥ 3`, is `1`.
-* `TauCeti.eq_one_of_isOfFinOrder_of_sub_one_eq_intCast_mul`: in a ring without additive
-  torsion, an element `ζ` of finite order with `ζ - 1 = n π`, where `3 ≤ |n|` and `π` is
-  integral over `ℤ`, is `1`.
+* {forward}`TauCeti.eq_one_of_isOfFinOrder_of_pow_dvd_sub_one`: an element of finite order congruent
+  to $`1` modulo $`p^k`, with $`p^k \ge 3`, is $`1`.
+* {forward}`TauCeti.eq_one_of_isOfFinOrder_of_sub_one_eq_intCast_mul`: in a ring without additive
+  torsion, an element $`\zeta` of finite order with $`\zeta - 1 = n \pi`, where $`3 \le |n|` and
+  $`\pi` is integral over $`\mathbb{Z}`, is $`1`.
 
 ## Implementation notes
 
-The proof reduces to an element `b` of prime order `r`. Write `b - 1 = pʲ c` with `c` not divisible
-by `p`, where `j ≥ k`. Then `0 = bʳ - 1 = (b - 1) ∑_{i < r} bⁱ`, and
-`∑_{i < r} bⁱ = r + C(r, 2) (b - 1) + (b - 1)² w`. Cancelling `pʲ` gives
-`r c + C(r, 2) pʲ c² + p²ʲ c³ w = 0`. If `r ≠ p`, then `p` divides `r c`, hence `c`. If `r = p`,
-then `p²` divides `C(p, 2) pʲ`, as `p ∣ C(p, 2)` for odd `p` and `j ≥ 2` for `p = 2`. So `p²`
-divides `p c`, and `p` divides `c`. Both cases contradict the choice of `j`. The integer `p` is
-central in `A`, which is all the noncommutative manipulations need.
+The proof reduces to an element $`b` of prime order $`r`. Write $`b - 1 = p^j c` with $`c` not
+divisible by $`p`, where $`j \ge k`. Then $`0 = b^r - 1 = (b - 1) \sum_{i < r} b^i`, and
+$`\sum_{i < r} b^i = r + C(r, 2) (b - 1) + (b - 1)^2 w`. Cancelling $`p^j` gives
+$`r c + C(r, 2) p^j c^2 + p^{2j} c^3 w = 0`. If $`r \ne p`, then $`p` divides $`r c`, hence $`c`. If
+$`r = p`, then $`p^2` divides $`C(p, 2) p^j`, as $`p \mid C(p, 2)` for odd $`p` and $`j \ge 2` for
+$`p = 2`. So $`p^2` divides $`p c`, and $`p` divides $`c`. Both cases contradict the choice of $`j`.
+The integer $`p` is central in $`A`, which is all the noncommutative manipulations need.
 
 ## References
 
-* J.-P. Serre, *Rigidité du foncteur de Jacobi d'échelon n ≥ 3*, appendix to exposé 17 of
-  *Séminaire Henri Cartan* 13 (1960/61).
-* J.-P. Serre and J. Tate, *Good reduction of abelian varieties*, Ann. of Math. 88 (1968),
+* J.-P. Serre, _Rigidité du foncteur de Jacobi d'échelon n ≥ 3_, appendix to exposé 17 of
+  _Séminaire Henri Cartan_ 13 (1960/61).
+* J.-P. Serre and J. Tate, _Good reduction of abelian varieties_, Ann. of Math. 88 (1968),
   492–517.
-* J. S. Milne, *Abelian Varieties* (2008), Lemma 14.5, for roots of unity `1 + n π` with `π` an
-  algebraic integer.
-* J. Tsimerman, *The André–Oort conjecture for `A_g`*, Ann. of Math. 187 (2018), proof of
+* J. S. Milne, _Abelian Varieties_ (2008), Lemma 14.5, for roots of unity $`1 + n \pi` with $`\pi`
+  an algebraic integer.
+* J. Tsimerman, _The André–Oort conjecture for $`A_g`_, Ann. of Math. 187 (2018), proof of
   Lemma 4.1.
 -/
 
@@ -77,8 +81,8 @@ namespace TauCeti
 
 variable {A : Type*} [Ring A]
 
-/-- If `bʳ = 1` and `b - 1 = pʲ c`, then `r c + C(r, 2) pʲ c² + p²ʲ c³ w = 0` for some `w`: expand
-`0 = bʳ - 1 = (b - 1) ∑_{i < r} bⁱ` and cancel `pʲ`. -/
+/-- If $`b^r = 1` and $`b - 1 = p^j c`, then $`r c + C(r, 2) p^j c^2 + p^{2j} c^3 w = 0` for some
+$`w`: expand $`0 = b^r - 1 = (b - 1) \sum_{i < r} b^i` and cancel $`p^j`. -/
 private theorem exists_mul_add_eq_zero_of_pow_eq_one {p : ℕ} (hreg : IsLeftRegular (p : A))
     {r : ℕ} {b : A} (hb : b ^ r = 1) {j : ℕ} {c : A} (hc : b - 1 = (p : A) ^ j * c) :
     ∃ w : A, (r : A) * c + ((r.choose 2 * p ^ j : ℕ) : A) * (c * c) +
@@ -95,7 +99,7 @@ private theorem exists_mul_add_eq_zero_of_pow_eq_one {p : ℕ} (hreg : IsLeftReg
   rw [← Nat.cast_pow]
   simp only [mul_add, sq, Nat.cast_mul, mul_assoc, h₁, h₂]
 
-/-- The case of prime order of `eq_one_of_isOfFinOrder_of_pow_dvd_sub_one`. -/
+/-- The case of prime order of {forward}`eq_one_of_isOfFinOrder_of_pow_dvd_sub_one`. -/
 private theorem eq_one_of_pow_prime_eq_one_of_pow_dvd_sub_one {p : ℕ} (hp : p.Prime)
     (hreg : IsLeftRegular (p : A)) (hsep : ∀ x : A, (∀ j, (p : A) ^ j ∣ x) → x = 0) {k : ℕ}
     (hk : 3 ≤ p ^ k) {r : ℕ} (hr : r.Prime) {b : A} (hb : b ^ r = 1)
@@ -152,9 +156,9 @@ private theorem eq_one_of_pow_prime_eq_one_of_pow_dvd_sub_one {p : ℕ} (hp : p.
         rw [hrc, mul_add, (Int.cast_commute u (p : A)).left_comm,
           (Int.cast_commute v (p : A)).left_comm]
 
-/-- **Serre's lemma.** Let `p` be a prime and `A` a ring with no `p`-torsion in which only `0` is
-divisible by every power of `p`. An element of finite order of `A` that is congruent to `1` modulo
-`p ^ k`, with `p ^ k ≥ 3`, is equal to `1`. -/
+/-- *Serre's lemma.* Let {lean}`p` be a prime and {lean}`A` a ring with no {lean}`p`-torsion in
+which only $`0` is divisible by every power of {lean}`p`. An element of finite order of {lean}`A`
+that is congruent to $`1` modulo $`p^k`, with $`p^k \ge 3`, is equal to $`1`. -/
 theorem eq_one_of_isOfFinOrder_of_pow_dvd_sub_one {p : ℕ} (hp : p.Prime)
     (hreg : IsLeftRegular (p : A)) (hsep : ∀ x : A, (∀ j, (p : A) ^ j ∣ x) → x = 0) {k : ℕ}
     (hk : 3 ≤ p ^ k) {a : A} (ha : IsOfFinOrder a) (hdvd : (p : A) ^ k ∣ a - 1) : a = 1 := by
@@ -166,13 +170,14 @@ theorem eq_one_of_isOfFinOrder_of_pow_dvd_sub_one {p : ℕ} (hp : p.Prime)
     (hb ▸ pow_orderOf_eq_one _) (hdvd.trans (sub_one_dvd_pow_sub_one a _))
   exact hr.one_lt.ne' (by rw [← hb, hb1, orderOf_one])
 
-/-- **Roots of unity congruent to `1` modulo `n ≥ 3`.** Let `A` be a ring without additive
-torsion, `π ∈ A` integral over `ℤ`, and `n` an integer with `3 ≤ |n|`. An element `ζ` of finite
-order with `ζ - 1 = n π` is equal to `1`.
+/-- *Roots of unity congruent to $`1` modulo $`n \ge 3`.* Let {lean}`A` be a ring without additive
+torsion, $`\pi \in A` integral over $`\mathbb{Z}`, and {lean}`n` an integer with $`3 \le |n|`. An
+element {lean}`ζ` of finite order with $`\zeta - 1 = n \pi` is equal to $`1`.
 
-In a field of characteristic zero this says that a root of unity of the form `1 + n π`, with `π`
-an algebraic integer and `n ≥ 3`, is `1`. The bound on `n` is sharp, since `-1 = 1 + 2 · (-1)`,
-and integrality of `π` is needed, since `-1 = 1 + 3 · (-2/3)` in `ℚ`. -/
+In a field of characteristic zero this says that a root of unity of the form $`1 + n \pi`, with
+{lean}`π` an algebraic integer and $`n \ge 3`, is $`1`. The bound on {lean}`n` is sharp, since
+$`-1 = 1 + 2 \cdot (-1)`, and integrality of {lean}`π` is needed, since $`-1 = 1 + 3 \cdot (-2/3)`
+in $`\mathbb{Q}`. -/
 theorem eq_one_of_isOfFinOrder_of_sub_one_eq_intCast_mul [Module.IsTorsionFree ℤ A] {ζ π : A}
     (hπ : IsIntegral ℤ π) {n : ℤ} (hn : 3 ≤ |n|) (hζ : IsOfFinOrder ζ) (h : ζ - 1 = n * π) :
     ζ = 1 := by

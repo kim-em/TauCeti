@@ -7,23 +7,26 @@ module
 
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of unity do not leave an integrally closed subring
 
-If `R` is integrally closed in `A`, then `R` and `A` have the same `n`-th roots of unity for every
-`n ≠ 0`: an `n`-th root of unity `x` of `A` is a root of the monic polynomial `X ^ n - 1`, so it is
-integral over `R` and therefore comes from `R`.
+If $`R` is integrally closed in $`A`, then $`R` and $`A` have the same $`n`-th roots of unity for
+every $`n \ne 0`: an $`n`-th root of unity $`x` of $`A` is a root of the monic polynomial
+$`X^n - 1`, so it is integral over $`R` and therefore comes from $`R`.
 
-The typical use is `R` a valuation ring and `A` its fraction field, where it says that all roots of
-unity of the field are already units of the valuation ring.
+The typical use is $`R` a valuation ring and $`A` its fraction field, where it says that all roots
+of unity of the field are already units of the valuation ring.
 
 ## Main results
 
-* `TauCeti.restrictRootsOfUnity_bijective`: the inclusion `R → A` induces a bijection on
-  `n`-th roots of unity.
-* `TauCeti.rootsOfUnityMulEquiv`: the inclusion `R → A` restricts to an
-  isomorphism `μ_n(R) ≃* μ_n(A)`.
+* {forward}`TauCeti.restrictRootsOfUnity_bijective`: the inclusion $`R \to A` induces a bijection on
+  $`n`-th roots of unity.
+* {forward}`TauCeti.rootsOfUnityMulEquiv`: the inclusion $`R \to A` restricts to an
+  isomorphism $`\mu_n(R) \simeq_{*} \mu_n(A)`.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace TauCeti
 variable (R A : Type*) [CommRing R] [CommRing A] [Algebra R A] [IsIntegrallyClosedIn R A]
 variable (n : ℕ) [NeZero n]
 
-/-- If `R` is integrally closed in `A` and `n ≠ 0`, restricting the inclusion `R → A` to `n`-th
-roots of unity is a bijection `μ_n(R) → μ_n(A)`. -/
+/-- If {lean}`R` is integrally closed in {lean}`A` and $`n \ne 0`, restricting the inclusion
+$`R \to A` to {lean}`n`-th roots of unity is a bijection $`\mu_n(R) \to \mu_n(A)`. -/
 theorem restrictRootsOfUnity_bijective :
     Function.Bijective (restrictRootsOfUnity (algebraMap R A) n) := by
   have hinj : Function.Injective (algebraMap R A) := IsIntegralClosure.algebraMap_injective R R A
@@ -45,8 +48,8 @@ theorem restrictRootsOfUnity_bijective :
   have hyn : y ^ n = 1 := hinj (by rw [map_pow, hy, hξ, map_one])
   exact ⟨rootsOfUnity.mkOfPowEq y hyn, by ext; simpa using hy⟩
 
-/-- If `R` is integrally closed in `A`, the inclusion `R → A` identifies the `n`-th roots of unity
-of `R` with those of `A`. -/
+/-- If {lean}`R` is integrally closed in {lean}`A`, the inclusion $`R \to A` identifies the
+{lean}`n`-th roots of unity of {lean}`R` with those of {lean}`A`. -/
 noncomputable def rootsOfUnityMulEquiv : rootsOfUnity n R ≃* rootsOfUnity n A :=
   MulEquiv.ofBijective (restrictRootsOfUnity (algebraMap R A) n)
     (restrictRootsOfUnity_bijective R A n)
@@ -55,8 +58,8 @@ noncomputable def rootsOfUnityMulEquiv : rootsOfUnity n R ≃* rootsOfUnity n A 
     ((rootsOfUnityMulEquiv R A n x : Aˣ) : A) = algebraMap R A ((x : Rˣ) : R) := by
   simp [rootsOfUnityMulEquiv]
 
-/-- The inverse of `rootsOfUnityMulEquiv`, read in `A`: the root of unity of `R` that an `n`-th
-root of unity `x` of `A` comes from maps back to `x`. -/
+/-- The inverse of {name}`rootsOfUnityMulEquiv`, read in {lean}`A`: the root of unity of {lean}`R`
+that an {lean}`n`-th root of unity {lean}`x` of {lean}`A` comes from maps back to {lean}`x`. -/
 @[simp] theorem algebraMap_rootsOfUnityMulEquiv_symm_apply (x : rootsOfUnity n A) :
     algebraMap R A (((rootsOfUnityMulEquiv R A n).symm x : Rˣ) : R) = ((x : Aˣ) : A) := by
   rw [← coe_rootsOfUnityMulEquiv, MulEquiv.apply_symm_apply]

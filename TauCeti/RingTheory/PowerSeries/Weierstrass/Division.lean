@@ -14,88 +14,90 @@ import TauCeti.Algebra.Polynomial.Degree.IsMonicOfDegree
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.GaussNorm.InfiniteSum
 import TauCeti.RingTheory.PowerSeries.TateAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass division for restricted power series
 
-Let `f` be a power series which is distinguished of degree `s` at the radius `c`: its
-positive Gauss norm is attained in degree `s`, and every later weighted coefficient norm is
-strictly smaller. A *Weierstrass division* by `f` writes a power series as
+Let $`f` be a power series which is distinguished of degree $`s` at the radius $`c`: its
+positive Gauss norm is attained in degree $`s`, and every later weighted coefficient norm is
+strictly smaller. A _Weierstrass division_ by $`f` writes a power series as
 
-```text
+```
 q * f + r,    q restricted,    r vanishing in every degree ≥ s
 ```
 
-— that is, with `r` a polynomial of degree less than `s`. This file first proves the two facts
+— that is, with $`r` a polynomial of degree less than $`s`. This file first proves the two facts
 about such a decomposition which need no completeness: the norm identity
 
-```text
-‖q * f + r‖ = max (‖q‖ * ‖f‖) ‖r‖
-```
+$$`\|q f + r\| = \max(\|q\| \cdot \|f\|, \|r\|)`
 
-for the Gauss norm at `c`, and, as a consequence, that `q` and `r` are determined by the series
+for the Gauss norm at $`c`, and, as a consequence, that $`q` and $`r` are determined by the series
 they sum to. Neither needs the norm of the coefficient ring to be multiplicative: it suffices that
-multiplication by the coefficient of `f` in degree `s` scales norms exactly. This holds when the
-norm is multiplicative, and over a commutative ring when `f` is multiplicatively distinguished
-(`TauCeti.PowerSeries.IsMulDistinguished`), which is the form the estimate takes for divisors over
-Banach rings.
+multiplication by the coefficient of $`f` in degree $`s` scales norms exactly. This holds when the
+norm is multiplicative, and over a commutative ring when $`f` is multiplicatively distinguished
+({name}`TauCeti.PowerSeries.IsMulDistinguished`), which is the form the estimate takes for divisors
+over Banach rings.
 
 It then proves existence over a complete ultrametric normed commutative ring, for a restricted
-divisor `g` which is multiplicatively distinguished. The norm of the coefficient ring need not be
+divisor $`g` which is multiplicatively distinguished. The norm of the coefficient ring need not be
 multiplicative, and the ring may have nilpotents, as coefficient algebras of families do. The unit
-condition on the distinguished coefficient is what makes the polynomial part `g⁻ = g.trunc (s + 1)`
-a unit multiple of a monic polynomial, so that a truncation of the dividend can be divided by it as
-an ordinary division of polynomials. Since that coefficient is a multiplicative unit, the norm
-identity bounds the polynomial quotient and remainder by the dividend. The division leaves a defect
-built from the tail `g - g⁻`, whose Gauss norm is strictly smaller than that of `g`; bounding its
-product with the quotient needs only submultiplicativity of the Gauss norm. Each step therefore
-shrinks the dividend by a fixed factor, and the resulting series of quotients and remainders
-converges coefficientwise. Over a ring with multiplicative norm a distinguished series is
-multiplicatively distinguished as soon as its distinguished coefficient is a unit, which is
-automatic over a field.
+condition on the distinguished coefficient is what makes the polynomial part $`g^-`, the truncation
+{name}`PowerSeries.trunc` of $`g` with bound $`s + 1` a unit multiple of a monic polynomial, so that
+a truncation of the dividend can be divided by it as an ordinary division of polynomials. Since that
+coefficient is a multiplicative unit, the norm identity bounds the polynomial quotient and remainder
+by the dividend. The division leaves a defect built from the tail $`g - g^-`, whose Gauss norm is
+strictly smaller than that of $`g`; bounding its product with the quotient needs only
+submultiplicativity of the Gauss norm. Each step therefore shrinks the dividend by a fixed factor,
+and the resulting series of quotients and remainders converges coefficientwise. Over a ring with
+multiplicative norm a distinguished series is multiplicatively distinguished as soon as its
+distinguished coefficient is a unit, which is automatic over a field.
 
 The coefficient ring is allowed to be a ring, rather than a field, for the noetherianity of Tate
-algebras in several variables: the Tate algebra in `n` variables is a ring of restricted series in
-one variable over the Tate algebra in `n - 1` variables, whose Gauss norm is multiplicative, and
+algebras in several variables: the Tate algebra in $`n` variables is a ring of restricted series in
+one variable over the Tate algebra in $`n - 1` variables, whose Gauss norm is multiplicative, and
 Bosch–Güntzer–Remmert divide there by series whose dominant coefficient is a unit.
 
-Since the quotient and the remainder are themselves restricted at `c`, the division is also
-recorded inside the subring `PowerSeries.IsRestricted.subring c` of `R⟦X⟧`, which is the form
-its ideal-theoretic consequences use.
+Since the quotient and the remainder are themselves restricted at $`c`, the division is also
+recorded inside the subring {name}`PowerSeries.IsRestricted.subring` at $`c` of $`R[\![X]\!]`, which
+is the form its ideal-theoretic consequences use.
 
 ## Main results
 
-* `TauCeti.PowerSeries.IsDistinguished.gaussNorm_mul_add_eq_max` and
-  `TauCeti.PowerSeries.IsMulDistinguished.gaussNorm_mul_add_eq_max`: the norm identity, for a
-  divisor whose distinguished coefficient scales norms, and for a multiplicatively distinguished
+* {forward}`TauCeti.PowerSeries.IsDistinguished.gaussNorm_mul_add_eq_max` and
+  {forward}`TauCeti.PowerSeries.IsMulDistinguished.gaussNorm_mul_add_eq_max`: the norm identity, for
+  a divisor whose distinguished coefficient scales norms, and for a multiplicatively distinguished
   divisor over a commutative ring.
-* `TauCeti.PowerSeries.IsDistinguished.eq_and_eq_of_mul_add_eq_mul_add` and
-  `TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_add_eq_mul_add`: the quotient and the
-  remainder of a Weierstrass division are unique.
-* `TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq` and
-  `TauCeti.PowerSeries.IsMulDistinguished.existsUnique_mul_add_eq`: over a complete ultrametric
-  normed commutative ring, every restricted power series has a unique Weierstrass division by a
-  restricted multiplicatively distinguished series.
-* `TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq_subring` and
-  `TauCeti.PowerSeries.IsMulDistinguished.existsUnique_mul_add_eq_subring`: the same division read
-  inside the subring `PowerSeries.IsRestricted.subring c` of series restricted at `c`, where
-  quotient and remainder are elements of that subring.
+* {forward}`TauCeti.PowerSeries.IsDistinguished.eq_and_eq_of_mul_add_eq_mul_add` and
+  {forward}`TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_add_eq_mul_add`: the quotient
+  and the remainder of a Weierstrass division are unique.
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq` and
+  {forward}`TauCeti.PowerSeries.IsMulDistinguished.existsUnique_mul_add_eq`: over a complete
+  ultrametric normed commutative ring, every restricted power series has a unique Weierstrass
+  division by a restricted multiplicatively distinguished series.
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq_subring` and
+  {forward}`TauCeti.PowerSeries.IsMulDistinguished.existsUnique_mul_add_eq_subring`: the same
+  division read inside the subring {name}`PowerSeries.IsRestricted.subring` at $`c` of series
+  restricted at $`c`, where quotient and remainder are elements of that subring.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.1, Theorem 2, whose norm identity,
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.1, Theorem 2, whose norm identity,
   uniqueness assertion and existence assertion these are; the statements there are for the unit
   radius.
-* F. Martin, *Overconvergent subanalytic subsets in the framework of Berkovich spaces*,
+* F. Martin, _Overconvergent subanalytic subsets in the framework of Berkovich spaces_,
   J. Eur. Math. Soc. 18 (2016), Lemma 1.26 and Proposition 1.27, for division by a
   multiplicatively distinguished series over a Banach ring.
 
-Mathlib's `PowerSeries.IsWeierstrassDivisionAt` is a different division theorem, for a different
-notion of divisor: there the divisor is measured by the order of its image modulo an ideal `I` of an
-`I`-adically complete coefficient ring, and both dividend and quotient range over all of `R⟦X⟧`.
-Here the divisor is measured by a Gauss norm at a radius, and the quotient is restricted at that
-radius; the resulting series `q * f + r` need not be restricted. Neither statement implies the
-other.
+Mathlib's
+{name (scope := "Mathlib.RingTheory.PowerSeries.WeierstrassPreparation")}`PowerSeries.IsWeierstrassDivisionAt`
+is a different division theorem, for a different notion of divisor: there the divisor is measured by
+the order of its image modulo an ideal $`I` of an $`I`-adically complete coefficient ring, and both
+dividend and quotient range over all of $`R[\![X]\!]`. Here the divisor is measured by a Gauss norm
+at a radius, and the quotient is restricted at that radius; the resulting series $`q \cdot f + r`
+need not be restricted. Neither statement implies the other.
 -/
 
 public section
@@ -108,10 +110,11 @@ variable {R : Type*} [NormedRing R] {c : ℝ} {s : ℕ} {f q r : PowerSeries R}
 
 variable [IsUltrametricDist R]
 
-/-- **The Weierstrass lower bound for the quotient.** In a decomposition `q * f + r` by a
-distinguished series `f` of degree `s`, with `r` vanishing in every degree `≥ s`, the Gauss norm of
-the sum is at least the product of the Gauss norms of `q` and `f`, provided right multiplication by
-the coefficient of `f` in degree `s` scales norms exactly. -/
+/-- *The Weierstrass lower bound for the quotient.* In a decomposition $`q \cdot f + r` by a
+distinguished series {lean}`f` of degree {lean}`s`, with {lean}`r` vanishing in every degree
+$`\ge s`, the Gauss norm of the sum is at least the product of the Gauss norms of {lean}`q` and
+{lean}`f`, provided right multiplication by the coefficient of {lean}`f` in degree {lean}`s` scales
+norms exactly. -/
 theorem IsDistinguished.le_gaussNorm_mul_add (hf : IsDistinguished c s f) (hc : 0 < c)
     (hmul : ∀ x, ‖x * f.coeff s‖ = ‖x‖ * ‖f.coeff s‖)
     (hq : q.IsRestricted c) (hr : ∀ m, s ≤ m → r.coeff m = 0) :
@@ -135,10 +138,10 @@ theorem IsDistinguished.le_gaussNorm_mul_add (hf : IsDistinguished c s f) (hc : 
     _ ≤ (q * f + r).gaussNorm norm c :=
         PowerSeries.le_gaussNorm norm c _ hsum _
 
-/-- **The Weierstrass lower bound for the remainder.** In a decomposition `q * f + r` by a
-distinguished series `f` of degree `s`, with `r` vanishing in every degree `≥ s`, the Gauss norm of
-the sum is at least the Gauss norm of `r`, provided right multiplication by the coefficient of `f`
-in degree `s` scales norms exactly. -/
+/-- *The Weierstrass lower bound for the remainder.* In a decomposition $`q \cdot f + r` by a
+distinguished series {lean}`f` of degree {lean}`s`, with {lean}`r` vanishing in every degree
+$`\ge s`, the Gauss norm of the sum is at least the Gauss norm of {lean}`r`, provided right
+multiplication by the coefficient of {lean}`f` in degree {lean}`s` scales norms exactly. -/
 theorem IsDistinguished.gaussNorm_le_gaussNorm_mul_add (hf : IsDistinguished c s f) (hc : 0 < c)
     (hmul : ∀ x, ‖x * f.coeff s‖ = ‖x‖ * ‖f.coeff s‖)
     (hq : q.IsRestricted c) (hr : ∀ m, s ≤ m → r.coeff m = 0) :
@@ -155,15 +158,14 @@ theorem IsDistinguished.gaussNorm_le_gaussNorm_mul_add (hf : IsDistinguished c s
   have hsub := gaussNorm_sub_le_of_le hc.le hbsum hbqf le_rfl hqf
   rwa [add_sub_cancel_left] at hsub
 
-/-- **The Weierstrass division estimate** (Bosch–Güntzer–Remmert §5.2.1, Theorem 2). If `f` is
-distinguished of degree `s` at the radius `c`, right multiplication by its coefficient in degree
-`s` scales norms exactly, `q` is restricted, and `r` vanishes in every degree `≥ s`, then
+/-- *The Weierstrass division estimate* (Bosch–Güntzer–Remmert §5.2.1, Theorem 2). If {lean}`f` is
+distinguished of degree {lean}`s` at the radius {lean}`c`, right multiplication by its coefficient
+in degree {lean}`s` scales norms exactly, {lean}`q` is restricted, and {lean}`r` vanishes in every
+degree $`\ge s`, then
 
-```text
-‖q * f + r‖ = max (‖q‖ * ‖f‖) ‖r‖
-```
+$$`\|q f + r\| = \max(\|q\| \cdot \|f\|, \|r\|)`
 
-for the Gauss norm at `c`. No cancellation occurs in a Weierstrass decomposition. The norm
+for the Gauss norm at {lean}`c`. No cancellation occurs in a Weierstrass decomposition. The norm
 condition on the distinguished coefficient holds whenever the norm of the coefficient ring is
 multiplicative. -/
 theorem IsDistinguished.gaussNorm_mul_add_eq_max (hf : IsDistinguished c s f) (hc : 0 < c)
@@ -181,10 +183,10 @@ theorem IsDistinguished.gaussNorm_mul_add_eq_max (hf : IsDistinguished c s f) (h
     (hasGaussNorm_of_isRestricted (isRestricted_of_forall_coeff_eq_zero hr))).trans
       (max_le_max hqf le_rfl)
 
-/-- **Uniqueness in Weierstrass division** (Bosch–Güntzer–Remmert §5.2.1, Theorem 2). Any power
-series has at most one decomposition `q * f + r` with `q` restricted and `r` vanishing in every
-degree `≥ s`, for `f` distinguished of degree `s` such that right multiplication by its
-coefficient in degree `s` scales norms exactly. -/
+/-- *Uniqueness in Weierstrass division* (Bosch–Güntzer–Remmert §5.2.1, Theorem 2). Any power series
+has at most one decomposition $`q \cdot f + r` with {lean}`q` restricted and {lean}`r` vanishing in
+every degree $`\ge s`, for {lean}`f` distinguished of degree {lean}`s` such that right
+multiplication by its coefficient in degree {lean}`s` scales norms exactly. -/
 theorem IsDistinguished.eq_and_eq_of_mul_add_eq_mul_add (hf : IsDistinguished c s f) (hc : 0 < c)
     (hmul : ∀ x, ‖x * f.coeff s‖ = ‖x‖ * ‖f.coeff s‖)
     {q' r' : PowerSeries R} (hq : q.IsRestricted c)
@@ -227,17 +229,16 @@ section MulDistinguished
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c : ℝ} {s : ℕ}
   {f g q r : PowerSeries R}
 
-/-- **The Weierstrass division estimate for a multiplicatively distinguished divisor.** Over an
-ultrametric normed commutative ring, if `g` is multiplicatively distinguished of degree `s` at the
-radius `c`, `q` is restricted, and `r` vanishes in every degree `≥ s`, then
+/-- *The Weierstrass division estimate for a multiplicatively distinguished divisor.* Over an
+ultrametric normed commutative ring, if {lean}`g` is multiplicatively distinguished of degree
+{lean}`s` at the radius {lean}`c`, {lean}`q` is restricted, and {lean}`r` vanishes in every degree
+$`\ge s`, then
 
-```text
-‖g * q + r‖ = max (‖g‖ * ‖q‖) ‖r‖
-```
+$$`\|g q + r\| = \max(\|g\| \cdot \|q\|, \|r\|)`
 
-for the Gauss norm at `c`. The norm of the coefficient ring need not be multiplicative. In a
-Weierstrass division `f = g * q + r` it bounds the quotient by `‖f‖ / ‖g‖` and the remainder by
-`‖f‖`. -/
+for the Gauss norm at {lean}`c`. The norm of the coefficient ring need not be multiplicative. In a
+Weierstrass division $`f = g \cdot q + r` it bounds the quotient by $`\|f\| / \|g\|` and the
+remainder by $`\|f\|`. -/
 theorem IsMulDistinguished.gaussNorm_mul_add_eq_max (hg : IsMulDistinguished c s g) (hc : 0 < c)
     (hq : q.IsRestricted c) (hr : ∀ m, s ≤ m → r.coeff m = 0) :
     (g * q + r).gaussNorm norm c =
@@ -246,10 +247,10 @@ theorem IsMulDistinguished.gaussNorm_mul_add_eq_max (hg : IsMulDistinguished c s
   exact hg.toIsDistinguished.gaussNorm_mul_add_eq_max hc
     hg.norm_mul_coeff hq hr
 
-/-- **Uniqueness in Weierstrass division by a multiplicatively distinguished series.** Over an
-ultrametric normed commutative ring, a power series has at most one decomposition `g * q + r`
-with `q` restricted and `r` vanishing in every degree `≥ s`, for `g` multiplicatively
-distinguished of degree `s`. -/
+/-- *Uniqueness in Weierstrass division by a multiplicatively distinguished series.* Over an
+ultrametric normed commutative ring, a power series has at most one decomposition $`g \cdot q + r`
+with {lean}`q` restricted and {lean}`r` vanishing in every degree $`\ge s`, for {lean}`g`
+multiplicatively distinguished of degree {lean}`s`. -/
 theorem IsMulDistinguished.eq_and_eq_of_mul_add_eq_mul_add (hg : IsMulDistinguished c s g)
     (hc : 0 < c) {q' r' : PowerSeries R} (hq : q.IsRestricted c) (hq' : q'.IsRestricted c)
     (hr : ∀ m, s ≤ m → r.coeff m = 0) (hr' : ∀ m, s ≤ m → r'.coeff m = 0)
@@ -259,9 +260,9 @@ theorem IsMulDistinguished.eq_and_eq_of_mul_add_eq_mul_add (hg : IsMulDistinguis
     hg.norm_mul_coeff hq hq' hr hr' h
 
 omit [IsUltrametricDist R] in
-/-- Division of a polynomial `P` by the polynomial part `g⁻` of a multiplicatively distinguished
-series `g` of degree `s`: `g⁻` has degree `s` and a unit leading coefficient, so after scaling by
-the inverse of that unit it is monic. -/
+/-- Division of a polynomial {lean}`P` by the polynomial part $`g^-` of a multiplicatively
+distinguished series {lean}`g` of degree {lean}`s`: $`g^-` has degree {lean}`s` and a unit leading
+coefficient, so after scaling by the inverse of that unit it is monic. -/
 private theorem exists_trunc_mul_add_of_isMulDistinguished (hg : IsMulDistinguished c s g)
     (P : Polynomial R) :
     ∃ Qp rp : Polynomial R, P = (g.trunc (s + 1) : Polynomial R) * Qp + rp ∧
@@ -284,9 +285,9 @@ private theorem exists_trunc_mul_add_of_isMulDistinguished (hg : IsMulDistinguis
   · exact hPm.degree_modByMonic_lt P
 
 /-- One step of the Weierstrass division algorithm. Dividing a sufficiently long truncation of
-`f` by the polynomial part of `g` — an ordinary division of polynomials by one whose leading
-coefficient is a unit — leaves a defect whose Gauss norm has shrunk by the factor `θ` measuring
-the tail of `g`. -/
+{lean}`f` by the polynomial part of {lean}`g` — an ordinary division of polynomials by one whose
+leading coefficient is a unit — leaves a defect whose Gauss norm has shrunk by the factor {lean}`θ`
+measuring the tail of {lean}`g`. -/
 private theorem exists_gaussNorm_sub_mul_add_le (hg : IsMulDistinguished c s g) (hc : 0 < c)
     (hgr : g.IsRestricted c) {θ : ℝ} (hθ : 0 < θ)
     (hθg : (g - ((g.trunc (s + 1) : Polynomial R) : PowerSeries R)).gaussNorm norm c
@@ -363,10 +364,10 @@ private theorem exists_gaussNorm_sub_mul_add_le (hg : IsMulDistinguished c s g) 
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left ((le_max_left _ _).trans hmax) hθ.le
 
-/-- The successive defects of Weierstrass division steps. Starting from a restricted series `f`,
-repeated division steps give quotients `Q n` and remainders `Rr n` and defects `G n` with
-`G (n + 1) = G n - (g * Q n + Rr n)`, whose Gauss norms contract by the factor `θ` at every
-step. -/
+/-- The successive defects of Weierstrass division steps. Starting from a restricted series
+{lean}`f`, repeated division steps give quotients $`Q(n)` and remainders $`\operatorname{Rr}(n)` and
+defects $`G(n)` with $`G(n + 1) = G(n) - (g \cdot Q(n) + \operatorname{Rr}(n))`, whose Gauss norms
+contract by the factor {lean}`θ` at every step. -/
 private theorem exists_defect_sequence (hg : IsMulDistinguished c s g) (hc : 0 < c)
     (hgr : g.IsRestricted c) {θ : ℝ} (hθ0 : 0 < θ)
     (hθg : (g - ((g.trunc (s + 1) : Polynomial R) : PowerSeries R)).gaussNorm norm c
@@ -415,10 +416,11 @@ private theorem exists_defect_sequence (hg : IsMulDistinguished c s g) (hc : 0 <
   obtain ⟨h1, h2, h3, h4, -⟩ := hF (G n) (hGr n)
   exact ⟨hGr n, h1, h2, h3, h4, hGn n⟩
 
-/-- Summing a sequence of Weierstrass division steps coefficientwise. If the defects `G n` satisfy
-`G (n + 1) = G n - (g * Q n + Rr n)`, with restricted quotients `Q n`, remainders `Rr n` vanishing
-in degrees `≥ s`, summable Gauss norms of both, and coefficients of `G n` tending to zero, then
-`G 0 = g * q + r` for the coefficientwise sums `q` of the quotients and `r` of the remainders. -/
+/-- Summing a sequence of Weierstrass division steps coefficientwise. If the defects $`G(n)` satisfy
+$`G(n + 1) = G(n) - (g \cdot Q(n) + \operatorname{Rr}(n))`, with restricted quotients $`Q(n)`,
+remainders $`\operatorname{Rr}(n)` vanishing in degrees $`\ge s`, summable Gauss norms of both, and
+coefficients of $`G(n)` tending to zero, then $`G(0) = g \cdot q + r` for the coefficientwise sums
+$`q` of the quotients and $`r` of the remainders. -/
 private theorem exists_mul_add_eq_of_tendsto [CompleteSpace R] (hc : 0 < c)
     (Q Rr G : ℕ → PowerSeries R) (hQ : ∀ k, (Q k).IsRestricted c)
     (hRr : ∀ k m, s ≤ m → (Rr k).coeff m = 0) (hsQ : Summable fun k ↦ (Q k).gaussNorm norm c)
@@ -469,19 +471,19 @@ private theorem exists_mul_add_eq_of_tendsto [CompleteSpace R] (hc : 0 < c)
       simpa using tendsto_const_nhds.sub (hGlim n)
     exact hstepSum.unique htel
 
-/-- **Weierstrass division over a Banach ring** (Martin, Proposition 1.27). Over a complete
-ultrametric normed commutative ring, a restricted series `g` multiplicatively distinguished of
-degree `s` at a positive radius `c` divides every restricted series `f`:
+/-- *Weierstrass division over a Banach ring* (Martin, Proposition 1.27). Over a complete
+ultrametric normed commutative ring, a restricted series {lean}`g` multiplicatively distinguished of
+degree {lean}`s` at a positive radius {lean}`c` divides every restricted series {lean}`f`:
 
-```text
+```
 f = g * q + r,    q restricted,    r a polynomial of degree less than s.
 ```
 
-The norm of the coefficient ring need not be multiplicative, and the ring may have nilpotents:
-only the distinguished coefficient of `g` is asked to scale norms exactly. The decomposition is
-unique by `TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_add_eq_mul_add`, and its
+The norm of the coefficient ring need not be multiplicative, and the ring may have nilpotents: only
+the distinguished coefficient of {lean}`g` is asked to scale norms exactly. The decomposition is
+unique by {name}`TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_add_eq_mul_add`, and its
 quotient and remainder obey the norm identity
-`TauCeti.PowerSeries.IsMulDistinguished.gaussNorm_mul_add_eq_max`. -/
+{name}`TauCeti.PowerSeries.IsMulDistinguished.gaussNorm_mul_add_eq_max`. -/
 theorem IsMulDistinguished.exists_mul_add_eq [CompleteSpace R] (hg : IsMulDistinguished c s g)
     (hc : 0 < c) (hgr : g.IsRestricted c) (hf : f.IsRestricted c) :
     ∃ q r : PowerSeries R, q.IsRestricted c ∧ (∀ m, s ≤ m → r.coeff m = 0) ∧
@@ -519,11 +521,11 @@ theorem IsMulDistinguished.exists_mul_add_eq [CompleteSpace R] (hg : IsMulDistin
   simpa only [hG0] using exists_mul_add_eq_of_tendsto hc Q Rr G (fun k ↦ (hG k).2.1)
     (fun k ↦ (hG k).2.2.1) hsQ hsr hGsucc hGlim
 
-/-- **Weierstrass division over a Banach ring** (Martin, Proposition 1.27), in its
-unique-existence form: over a complete ultrametric normed commutative ring, a restricted series
-`g` multiplicatively distinguished of degree `s` at a positive radius divides every restricted
-series `f` in exactly one way, with a restricted quotient and a remainder that is a polynomial
-of degree less than `s`. -/
+/-- *Weierstrass division over a Banach ring* (Martin, Proposition 1.27), in its unique-existence
+form: over a complete ultrametric normed commutative ring, a restricted series {lean}`g`
+multiplicatively distinguished of degree {lean}`s` at a positive radius divides every restricted
+series {lean}`f` in exactly one way, with a restricted quotient and a remainder that is a polynomial
+of degree less than {lean}`s`. -/
 theorem IsMulDistinguished.existsUnique_mul_add_eq [CompleteSpace R]
     (hg : IsMulDistinguished c s g) (hc : 0 < c) (hgr : g.IsRestricted c)
     (hf : f.IsRestricted c) :
@@ -541,19 +543,19 @@ section Subring
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
   {c : ℝ} {s : ℕ}
 
-/-- **Weierstrass division inside the ring of restricted power series.** Over a complete
-ultrametric normed commutative ring, a member `f` of the ring of series restricted at a positive
-radius `c` which is distinguished of degree `s`, with a multiplicative-unit coefficient
-in degree `s`, divides every member `g` with remainder:
+/-- *Weierstrass division inside the ring of restricted power series.* Over a complete ultrametric
+normed commutative ring, a member {lean}`f` of the ring of series restricted at a positive radius
+{lean}`c` which is distinguished of degree {lean}`s`, with a multiplicative-unit coefficient in
+degree {lean}`s`, divides every member {lean}`g` with remainder:
 
-```text
+```
 g = q * f + r,    r a polynomial of degree less than s,
 ```
 
-with `q` and `r` again restricted at `c`; the remainder `r` is in general nonzero. This is
-`TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq` read in the ring of restricted series,
-which is the form ideal-theoretic arguments use. The pair `(q, r)` is unique, by
-`TauCeti.PowerSeries.IsMulDistinguished.existsUnique_mul_add_eq_subring`. -/
+with $`q` and $`r` again restricted at {lean}`c`; the remainder $`r` is in general nonzero. This is
+{name}`TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq` read in the ring of restricted
+series, which is the form ideal-theoretic arguments use. The pair $`(q, r)` is unique, by
+{forward}`TauCeti.PowerSeries.IsMulDistinguished.existsUnique_mul_add_eq_subring`. -/
 theorem IsMulDistinguished.exists_mul_add_eq_subring (hc : 0 < c)
     {f : PowerSeries.IsRestricted.subring (R := R) c}
     (hf : IsMulDistinguished c s (f : PowerSeries R))
@@ -566,11 +568,12 @@ theorem IsMulDistinguished.exists_mul_add_eq_subring (hc : 0 < c)
   -- coercions, so `hqr` is literally the required equation of underlying series
   exact ⟨⟨q, hq⟩, ⟨r, isRestricted_of_forall_coeff_eq_zero hr⟩, hr, Subtype.ext hqr⟩
 
-/-- **Weierstrass division inside the ring of restricted power series is unique.** The quotient and
-remainder of `TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq_subring` are the only ones: a
-member `g` of the ring of series restricted at a positive radius `c` is written as `q * f + r`,
-with `r` a polynomial of degree less than the distinguished degree `s` of `f`, in exactly one way.
-This is `TauCeti.PowerSeries.IsMulDistinguished.existsUnique_mul_add_eq` read in that ring. -/
+/-- *Weierstrass division inside the ring of restricted power series is unique.* The quotient and
+remainder of {name}`TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq_subring` are the only
+ones: a member {lean}`g` of the ring of series restricted at a positive radius {lean}`c` is written
+as $`q \cdot f + r`, with $`r` a polynomial of degree less than the distinguished degree {lean}`s`
+of {lean}`f`, in exactly one way. This is
+{name}`TauCeti.PowerSeries.IsMulDistinguished.existsUnique_mul_add_eq` read in that ring. -/
 theorem IsMulDistinguished.existsUnique_mul_add_eq_subring (hc : 0 < c)
     {f : PowerSeries.IsRestricted.subring (R := R) c}
     (hf : IsMulDistinguished c s (f : PowerSeries R))

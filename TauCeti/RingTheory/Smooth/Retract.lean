@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.RingHom.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Retracts of formally smooth algebras
 
-An `R`-algebra `A` is a retract of an `R`-algebra `C` if there are `R`-algebra homomorphisms
-`α : A →ₐ[R] C` and `β : C →ₐ[R] A` with `β ∘ α = id`. If `C` is formally smooth over `R`, then
-so is `A`: an infinitesimal lifting problem for `A` becomes one for `C` after composing with `β`,
-and a solution for `C` gives one for `A` after composing with `α`.
+An $`R`-algebra $`A` is a retract of an $`R`-algebra $`C` if there are $`R`-algebra homomorphisms
+$`\alpha` from $`A` to $`C` and $`\beta` from $`C` to $`A` with $`\beta \circ \alpha = id`. If $`C`
+is formally smooth over $`R`, then so is $`A`: an infinitesimal lifting problem for $`A` becomes one
+for $`C` after composing with $`\beta`, and a solution for $`C` gives one for $`A` after composing
+with $`\alpha`.
 
 Geometrically, a retract of a formally smooth scheme over a base is formally smooth over it. This
 is the local input to the stability of smooth morphisms of schemes under retracts.
 
 ## Main results
 
-* `Algebra.FormallySmooth.of_retract`: a retract of a formally smooth algebra is formally smooth.
-* `RingHom.FormallySmooth.of_retract`: the same statement for ring homomorphisms.
+* {forward}`Algebra.FormallySmooth.of_retract`: a retract of a formally smooth algebra is formally
+  smooth.
+* {forward}`RingHom.FormallySmooth.of_retract`: the same statement for ring homomorphisms.
 
 ## References
 
@@ -35,9 +40,9 @@ namespace Algebra.FormallySmooth
 
 variable {R A C : Type*} [CommRing R] [CommRing A] [CommRing C] [Algebra R A] [Algebra R C]
 
-/-- **A retract of a formally smooth algebra is formally smooth.** If `A` is a retract of a
-formally smooth `R`-algebra `C`, through `α : A →ₐ[R] C` and `β : C →ₐ[R] A` with `β ∘ α = id`,
-then `A` is formally smooth over `R`. -/
+/-- *A retract of a formally smooth algebra is formally smooth.* If {lean}`A` is a retract of a
+formally smooth {lean}`R`-algebra {lean}`C`, through {lean}`α : A →ₐ[R] C` and {lean}`β : C →ₐ[R] A`
+with $`\beta \circ \alpha = id`, then {lean}`A` is formally smooth over {lean}`R`. -/
 theorem of_retract [FormallySmooth R C] (α : A →ₐ[R] C) (β : C →ₐ[R] A)
     (h : β.comp α = AlgHom.id R A) : FormallySmooth R A := by
   refine iff_comp_surjective.mpr fun B _ _ I hI g ↦ ?_
@@ -51,9 +56,9 @@ namespace RingHom.FormallySmooth
 
 variable {R A C : Type*} [CommRing R] [CommRing A] [CommRing C]
 
-/-- **A retract of a formally smooth ring homomorphism is formally smooth.** Let `φ : R →+* A`,
-and let `α : A →+* C` and `β : C →+* A` satisfy `β ∘ α = id`. If `α ∘ φ` is formally smooth,
-then so is `φ`. -/
+/-- *A retract of a formally smooth ring homomorphism is formally smooth.* Let {lean}`φ : R →+* A`,
+and let {lean}`α : A →+* C` and {lean}`β : C →+* A` satisfy $`\beta \circ \alpha = id`. If
+$`\alpha \circ \varphi` is formally smooth, then so is {lean}`φ`. -/
 theorem of_retract {φ : R →+* A} (α : A →+* C) (β : C →+* A) (h : β.comp α = RingHom.id A)
     (hφ : (α.comp φ).FormallySmooth) : φ.FormallySmooth := by
   algebraize [φ, α.comp φ]

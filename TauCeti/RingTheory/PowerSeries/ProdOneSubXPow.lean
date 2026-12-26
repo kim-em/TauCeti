@@ -9,35 +9,42 @@ public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.RingTheory.PowerSeries.Inverse
 public import TauCeti.RingTheory.PowerSeries.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of the series `1 - X ^ d`
+# Products of the series $`1 - X^d`
 
-For a finite family of positive integers `d i`, the product `∏ i, (1 - X ^ d i)` is invertible in
-`R⟦X⟧`, and its inverse `∏ i, (1 - X ^ d i)⁻¹` counts the solutions of `∑ i, e i * d i = n` in
-natural numbers: its `n`-th coefficient is the number of `e : ι →₀ ℕ` of weight `n` for the
-weights `d` (`Finsupp.weight d e = n`). This is the Hilbert series of a polynomial algebra whose
-generators have the degrees `d i`.
+For a finite family of positive integers $`d_i`, the product $`\prod_i (1 - X^{d_i})` is invertible
+in $`R[\![X]\!]`, and its inverse $`\prod_i (1 - X^{d_i})^{-1}` counts the solutions of
+$`\sum_i e_i d_i = n` in natural numbers: its $`n`-th coefficient is the number of finitely
+supported $`e : \iota \to \mathbb{N}` of weight $`n` for the weights $`d` ({name}`Finsupp.weight` of
+$`d` and $`e` equal to $`n`). This is the Hilbert series of a polynomial algebra whose generators
+have the degrees $`d_i`.
 
-Conversely, the product `∏ i, (1 - X ^ d i)` determines the multiset of the positive integers
-`d i`, over any coefficient ring of characteristic zero. If every exponent is at least `n > 0`, the
-coefficient of `X ^ n` in the product is minus the number of exponents equal to `n`; applied to
-the least exponent occurring in either of two equal products, this lets one cancel a common
-factor and induct. So the counting functions `n ↦ #{e | Finsupp.weight d e = n}` determine the
-multiset of the weights `d i`.
+Conversely, the product $`\prod_i (1 - X^{d_i})` determines the multiset of the positive integers
+$`d_i`, over any coefficient ring of characteristic zero. If every exponent is at least $`n > 0`,
+the coefficient of $`X^n` in the product is minus the number of exponents equal to $`n`; applied to
+the least exponent occurring in either of two equal products, this lets one cancel a common factor
+and induct. So the counting functions $`n \mapsto \#\{e \mid \operatorname{weight}_d(e) = n\}`
+determine the multiset of the weights $`d_i`.
 
 ## Main results
 
-* `PowerSeries.isUnit_one_sub_X_pow`: for `n ≠ 0`, `1 - X ^ n` is a unit in `R⟦X⟧`.
-* `PowerSeries.coeff_prod_expand_mk_one`: the `n`-th coefficient of `∏ c ∈ s, (1 - X ^ m c)⁻¹`,
-  written as the product of the expanded geometric series, is the size of the weighted
-  antidiagonal.
-* `PowerSeries.mk_natCard_weight_mul_prod_one_sub_X_pow`: the series counting the
-  `e : ι →₀ ℕ` of each weight for positive weights `d` is the inverse of `∏ i, (1 - X ^ d i)`.
-* `Multiset.eq_of_prod_map_one_sub_X_pow_eq`: the product `∏ d ∈ s, (1 - X ^ d)` over a
-  multiset `s` of positive integers determines `s`, in characteristic zero.
-* `Multiset.map_univ_eq_of_natCard_weight_eq`: the counting functions of the weights determine
-  the multiset of the weights.
+* {forward}`PowerSeries.isUnit_one_sub_X_pow`: for $`n \ne 0`, $`1 - X^n` is a unit in
+  $`R[\![X]\!]`.
+* {forward}`PowerSeries.coeff_prod_expand_mk_one`: the $`n`-th coefficient of
+  $`\prod_{c \in s} (1 - X^{m(c)})^{-1}`, written as the product of the expanded geometric series,
+  is the size of the weighted antidiagonal.
+* {forward}`PowerSeries.mk_natCard_weight_mul_prod_one_sub_X_pow`: the series counting the finitely
+  supported $`e : \iota \to \mathbb{N}` of each weight for positive weights $`d` is the inverse of
+  $`\prod_i (1 - X^{d_i})`.
+* {forward}`Multiset.eq_of_prod_map_one_sub_X_pow_eq`: the product
+  {forward_lean}`∏ d ∈ s, (1 - X ^ d)` over a multiset $`s` of positive integers determines $`s`, in
+  characteristic zero.
+* {forward}`Multiset.map_univ_eq_of_natCard_weight_eq`: the counting functions of the weights
+  determine the multiset of the weights.
 -/
 
 public section
@@ -46,29 +53,29 @@ open Finset
 
 namespace PowerSeries
 
-/-- For `n ≠ 0`, the power series `1 - X ^ n` is a unit in `R⟦X⟧`. -/
+/-- For $`n \ne 0`, the power series $`1 - X^n` is a unit in {lean}`R⟦X⟧`. -/
 theorem isUnit_one_sub_X_pow {R : Type*} [Ring R] {n : ℕ} (hn : n ≠ 0) :
     IsUnit (1 - (X : R⟦X⟧) ^ n) :=
   isUnit_iff_constantCoeff.mpr (by simp [hn])
 
 variable {R : Type*} [CommRing R]
 
-/-- **The expanded geometric series.** `∑ X ^ (p * k)` inverts `1 - X ^ p`. -/
+/-- *The expanded geometric series.* $`\sum_k X^{p k}` inverts $`1 - X^p`. -/
 theorem expand_mk_one_mul_one_sub_X_pow (p : ℕ) (hp : p ≠ 0) :
     expand p hp (mk 1 : R⟦X⟧) * (1 - X ^ p) = 1 := by
   simpa using congrArg (expand p hp) (mk_one_mul_one_sub_eq_one (S := R))
 
-/-- The `n`-th coefficient of the product of the expanded geometric series `∑ X ^ (m c * k)`,
-that is of `∏ c ∈ s, (1 - X ^ m c)⁻¹`, is the number of `l` supported in `s` with
-`∑ c ∈ s, m c * l c = n`. -/
+/-- The {lean}`n`-th coefficient of the product of the expanded geometric series
+$`\sum_k X^{m(c) k}`, that is of $`\prod_{c \in s} (1 - X^{m(c)})^{-1}`, is the number of $`l`
+supported in {lean}`s` with $`\sum_{c \in s} m(c)\, l(c) = n`. -/
 theorem coeff_prod_expand_mk_one {ι : Type*} (s : Finset ι) (m : ι → ℕ+) (n : ℕ) :
     coeff n (∏ c ∈ s, expand (m c) (m c).ne_zero (mk 1 : R⟦X⟧)) =
       #(s.weightedFinsuppAntidiag m n) := by
   simp [coeff_prod_expand]
 
-/-- **Counting solutions of `∑ i, e i * d i = n`.** For positive weights `d i`, the series whose
-`n`-th coefficient is the number of `e : ι →₀ ℕ` of weight `n` is the inverse of
-`∏ i, (1 - X ^ d i)`. -/
+/-- *Counting solutions of $`\sum_i e_i d_i = n`.* For positive weights $`d_i`, the series whose
+$`n`-th coefficient is the number of finitely supported $`e : \iota \to \mathbb{N}` of weight $`n`
+is the inverse of $`\prod_i (1 - X^{d_i})`. -/
 theorem mk_natCard_weight_mul_prod_one_sub_X_pow {ι : Type*} [Fintype ι] {d : ι → ℕ}
     (hd : ∀ i, d i ≠ 0) :
     mk (fun n ↦ (Nat.card {e : ι →₀ ℕ // Finsupp.weight d e = n} : R)) *
@@ -87,8 +94,9 @@ theorem mk_natCard_weight_mul_prod_one_sub_X_pow {ι : Type*} [Fintype ι] {d : 
   rw [hmk, ← prod_mul_distrib]
   exact prod_eq_one fun i _ ↦ expand_mk_one_mul_one_sub_X_pow (m i) _
 
-/-- If every exponent in the multiset `s` is at least `n > 0`, the coefficient of `X ^ n` in
-`∏ d ∈ s, (1 - X ^ d)` is minus the number of exponents equal to `n`. -/
+/-- If every exponent in the multiset {lean}`s` is at least $`n > 0`, the coefficient of $`X^n` in
+{forward_lean (ns := Multiset)}`∏ d ∈ s, (1 - X ^ d)` is minus the number of exponents equal to
+{lean}`n`. -/
 theorem coeff_prod_map_one_sub_X_pow_of_le {n : ℕ} (hn : n ≠ 0) {s : Multiset ℕ}
     (hs : ∀ d ∈ s, n ≤ d) :
     coeff n (s.map fun d ↦ (1 - X ^ d : R⟦X⟧)).prod = -(s.count n : R) := by
@@ -119,8 +127,8 @@ open PowerSeries
 
 variable {R : Type*} [CommRing R] [CharZero R]
 
-/-- **The exponents of `∏ (1 - X ^ d)`.** Over a coefficient ring of characteristic zero, the
-product `∏ d ∈ s, (1 - X ^ d)` determines the multiset `s` of positive integers. -/
+/-- *The exponents of $`\prod (1 - X^d)`.* Over a coefficient ring of characteristic zero, the
+product $`\prod_{d \in s} (1 - X^d)` determines the multiset {lean}`s` of positive integers. -/
 theorem eq_of_prod_map_one_sub_X_pow_eq {s t : Multiset ℕ} (hs : 0 ∉ s) (ht : 0 ∉ t)
     (h : (s.map fun d ↦ (1 - X ^ d : R⟦X⟧)).prod = (t.map fun d ↦ (1 - X ^ d : R⟦X⟧)).prod) :
     s = t := by
@@ -157,8 +165,8 @@ theorem eq_of_prod_map_one_sub_X_pow_eq {s t : Multiset ℕ} (hs : 0 ∉ s) (ht 
   rw [ih (card s' + card t') (by simp; omega) (fun h0 ↦ hs (mem_cons_of_mem h0))
     (fun h0 ↦ ht (mem_cons_of_mem h0)) h rfl]
 
-/-- **Weights from their counting functions.** If two finite families of positive weights have
-the same number of `e` of each weight `n`, then they have the same multiset of weights. -/
+/-- *Weights from their counting functions.* If two finite families of positive weights have
+the same number of $`e` of each weight $`n`, then they have the same multiset of weights. -/
 theorem map_univ_eq_of_natCard_weight_eq {ι κ : Type*} [Fintype ι] [Fintype κ] {d : ι → ℕ}
     {d' : κ → ℕ} (hd : ∀ i, d i ≠ 0) (hd' : ∀ i, d' i ≠ 0)
     (h : ∀ n, Nat.card {e : ι →₀ ℕ // Finsupp.weight d e = n} =

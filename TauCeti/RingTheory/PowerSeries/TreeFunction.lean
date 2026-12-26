@@ -9,35 +9,39 @@ public import Mathlib.RingTheory.PowerSeries.Exp
 public import TauCeti.RingTheory.PowerSeries.Lagrange.Solution
 import TauCeti.Data.Nat.Factorial.Field
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tree function
 
-Over a commutative `ℚ`-algebra `A`, the tree function is the power series
-`T = ∑_{n ≥ 1} nⁿ⁻¹ Xⁿ / n!`, the exponential generating function of rooted labelled trees. It
-is the unique solution of `T = X e^T`, so it is the solution `PowerSeries.lagrangeSolution` of
-`f = X φ(f)` for `φ = exp`, and Lagrange inversion computes the coefficients of its powers and
-of the series `e^(aT)`.
+Over a commutative $`\mathbb{Q}`-algebra $`A`, the tree function is the power series
+$`T = \sum_{n \ge 1} n^{n-1} X^n / n!`, the exponential generating function of rooted labelled
+trees. It is the unique solution of $`T = X e^T`, so it is the solution
+{name}`PowerSeries.lagrangeSolution` of $`f = X \varphi(f)` for $`\varphi = \exp`, and Lagrange
+inversion computes the coefficients of its powers and of the series $`e^{aT}`.
 
 ## Main definitions
 
-* `PowerSeries.treeFunction A`: the series `∑_{n ≥ 1} nⁿ⁻¹ Xⁿ / n!` over `A`.
+* {forward}`PowerSeries.treeFunction` $`A`: the series $`\sum_{n \ge 1} n^{n-1} X^n / n!` over $`A`.
 
 ## Main results
 
-* `PowerSeries.lagrangeSolution_exp`: the solution of `f = X e^f` is the tree function.
-* `PowerSeries.treeFunction_eq`, `PowerSeries.eq_treeFunction`: `T = X e^T`, and `T` is its only
-  solution.
-* `PowerSeries.natCast_mul_coeff_treeFunction_pow`: `n [Xⁿ] Tᵏ = k nⁿ⁻ᵏ / (n - k)!` for `k ≤ n`.
-* `PowerSeries.coeff_rescale_exp_subst_treeFunction`: `[Xⁿ] e^(aT) = a (a + n)ⁿ⁻¹ / n!` for
-  `n ≥ 1` and every `a ∈ A`.
+* {forward}`PowerSeries.lagrangeSolution_exp`: the solution of $`f = X e^f` is the tree function.
+* {forward}`PowerSeries.treeFunction_eq`, {forward}`PowerSeries.eq_treeFunction`: $`T = X e^T`, and
+  $`T` is its only solution.
+* {forward}`PowerSeries.natCast_mul_coeff_treeFunction_pow`: $`n [X^n] T^k = k n^{n-k} / (n - k)!`
+  for $`k \le n`.
+* {forward}`PowerSeries.coeff_rescale_exp_subst_treeFunction`:
+  $`[X^n]\, e^{aT} = a (a + n)^{n-1} / n!` for $`n \ge 1` and every $`a \in A`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Vol. 2, Cambridge University Press, 1999,
+* R. P. Stanley, _Enumerative Combinatorics_, Vol. 2, Cambridge University Press, 1999,
   Proposition 5.3.1 and Example 5.4.4.
-* R. L. Graham, D. E. Knuth and O. Patashnik, *Concrete Mathematics*, 2nd ed., Addison-Wesley,
-  1994, (5.60), for the series `e^(aT)`.
+* R. L. Graham, D. E. Knuth and O. Patashnik, _Concrete Mathematics_, 2nd ed., Addison-Wesley,
+  1994, (5.60), for the series $`e^{aT}`.
 -/
 
 public section
@@ -46,15 +50,15 @@ namespace PowerSeries
 
 variable (A : Type*) [CommRing A] [Algebra ℚ A]
 
-/-- The tree function `T = ∑_{n ≥ 1} nⁿ⁻¹ Xⁿ / n!`, the exponential generating function of rooted
-labelled trees. -/
+/-- The tree function $`T = \sum_{n \ge 1} n^{n-1} X^n / n!`, the exponential generating function of
+rooted labelled trees. -/
 def treeFunction : A⟦X⟧ :=
   mk fun n ↦ if n = 0 then 0 else algebraMap ℚ A ((n : ℚ) ^ (n - 1) / n.factorial)
 
 variable {A}
 
-/-- The coefficient of `Xⁿ` in the tree function is `nⁿ⁻¹ / n!` for `n ≥ 1`, and `0` for
-`n = 0`. -/
+/-- The coefficient of $`X^n` in the tree function is $`n^{n-1} / n!` for $`n \ge 1`, and $`0` for
+$`n = 0`. -/
 @[simp]
 theorem coeff_treeFunction (n : ℕ) :
     coeff n (treeFunction A) =
@@ -65,14 +69,14 @@ theorem coeff_treeFunction (n : ℕ) :
 theorem constantCoeff_treeFunction : constantCoeff (treeFunction A) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_treeFunction, ite_eq_left rfl]
 
-/-- The tree function has constant coefficient `0`, so it can be substituted into any power
+/-- The tree function has constant coefficient $`0`, so it can be substituted into any power
 series. -/
 @[simp]
 theorem HasSubst.treeFunction : HasSubst (treeFunction A) :=
   .of_constantCoeff_zero' constantCoeff_treeFunction
 
 variable (A) in
-/-- The solution of `f = X e^f` is the tree function. -/
+/-- The solution of $`f = X e^f` is the tree function. -/
 @[simp]
 theorem lagrangeSolution_exp : lagrangeSolution (exp A) = treeFunction A := by
   ext n
@@ -86,18 +90,18 @@ theorem lagrangeSolution_exp : lagrangeSolution (exp A) = treeFunction A := by
   simp only [div_eq_mul_inv, one_mul, map_mul, map_pow, map_natCast]
 
 variable (A) in
-/-- **The tree function** (Stanley EC2, Proposition 5.3.1): `T = X e^T`. -/
+/-- *The tree function* (Stanley EC2, Proposition 5.3.1): $`T = X e^T`. -/
 theorem treeFunction_eq : treeFunction A = X * (exp A).subst (treeFunction A) := by
   rw [← lagrangeSolution_exp]
   exact lagrangeSolution_eq _
 
-/-- The tree function is the only solution of `f = X e^f`. -/
+/-- The tree function is the only solution of $`f = X e^f`. -/
 theorem eq_treeFunction {f : A⟦X⟧} (h : f = X * (exp A).subst f) : f = treeFunction A := by
   rw [← lagrangeSolution_exp]
   exact eq_lagrangeSolution h
 
-/-- **The powers of the tree function** (Stanley EC2, Example 5.4.4, (5.66)): for `k ≤ n`,
-`n [Xⁿ] Tᵏ = k nⁿ⁻ᵏ / (n - k)!`. -/
+/-- *The powers of the tree function* (Stanley EC2, Example 5.4.4, (5.66)): for $`k \le n`,
+$`n [X^n] T^k = k n^{n-k} / (n - k)!`. -/
 theorem natCast_mul_coeff_treeFunction_pow {k n : ℕ} (hkn : k ≤ n) :
     (n : A) * coeff n (treeFunction A ^ k) =
       algebraMap ℚ A ((k : ℚ) * (n : ℚ) ^ (n - k) / (n - k).factorial) := by
@@ -105,8 +109,9 @@ theorem natCast_mul_coeff_treeFunction_pow {k n : ℕ} (hkn : k ≤ n) :
     exp_pow_eq_rescale_exp, coeff_rescale, coeff_exp]
   simp only [div_eq_mul_inv, one_mul, map_mul, map_pow, map_natCast, mul_assoc]
 
-/-- The series `e^(aT)` (Graham–Knuth–Patashnik, (5.60), at `t = 1`): for `n ≥ 1` and every
-`a ∈ A`, `[Xⁿ] e^(aT) = a (a + n)ⁿ⁻¹ / n!`. Here `e^(aX)` is `rescale a (exp A)`. -/
+/-- The series $`e^{aT}` (Graham–Knuth–Patashnik, (5.60), at $`t = 1`): for $`n \ge 1` and every
+$`a \in A`, $`[X^n]\, e^{aT} = a (a + n)^{n-1} / n!`. Here $`e^{aX}` is {lean}`rescale a (exp A)`.
+-/
 theorem coeff_rescale_exp_subst_treeFunction (a : A) {n : ℕ} (hn : 1 ≤ n) :
     coeff n ((rescale a (exp A)).subst (treeFunction A)) =
       a * (a + n) ^ (n - 1) * algebraMap ℚ A (1 / n.factorial) := by

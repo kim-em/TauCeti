@@ -7,35 +7,39 @@ module
 
 public import Mathlib.RingTheory.Bezout
 public import Mathlib.RingTheory.FractionalIdeal.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prüfer domains
 
-A Prüfer domain is an integral domain `R` in which every nonzero finitely generated ideal is
-invertible, as a fractional ideal of the fraction field of `R`. This file defines the class and
-shows that Bézout domains, so in particular fields, principal ideal domains and valuation rings,
-are Prüfer domains. The invertibility of finitely generated fractional ideals is in
-`TauCeti/RingTheory/PruferDomain/FractionalIdeal.lean`, the characterizations by ideals with two
-generators and by localizations are in `TauCeti/RingTheory/PruferDomain/Localization.lean`, those
-by ideal arithmetic are in `TauCeti/RingTheory/PruferDomain/Ideal.lean`, and the comparison with
-Dedekind domains is in `TauCeti/RingTheory/PruferDomain/Dedekind.lean`.
+A Prüfer domain is an integral domain $`R` in which every nonzero finitely generated ideal is
+invertible, as a fractional ideal of the fraction field of $`R`. This file defines the class and
+shows that Bézout domains, so in particular fields, principal ideal domains and valuation rings, are
+Prüfer domains. The invertibility of finitely generated fractional ideals is in
+{module -checked}`TauCeti.RingTheory.PruferDomain.FractionalIdeal`, the characterizations by ideals
+with two generators and by localizations are in
+{module -checked}`TauCeti.RingTheory.PruferDomain.Localization`, those by ideal arithmetic are in
+{module -checked}`TauCeti.RingTheory.PruferDomain.Ideal`, and the comparison with Dedekind domains
+is in {module -checked}`TauCeti.RingTheory.PruferDomain.Dedekind`.
 
 ## Main definitions
 
-* `TauCeti.IsPruferDomain R`: every nonzero finitely generated ideal of `R` is a unit in
-  `FractionalIdeal R⁰ (FractionRing R)`.
+* {forward}`TauCeti.IsPruferDomain` of $`R`: every nonzero finitely generated ideal of $`R` is a
+  unit in $`\operatorname{FractionalIdeal}(R^0, \operatorname{FractionRing}(R))`.
 
 ## Main statements
 
-* `TauCeti.isPruferDomain_iff`: the definition for an arbitrary fraction ring `K` of `R`.
-* `TauCeti.IsPruferDomain.coeIdeal_mul_inv`: `I * I⁻¹ = 1` for a nonzero finitely generated
-  ideal `I`.
-* `TauCeti.IsPruferDomain.of_isBezout`: Bézout domains are Prüfer domains.
+* {forward}`TauCeti.isPruferDomain_iff`: the definition for an arbitrary fraction ring $`K` of $`R`.
+* {forward}`TauCeti.IsPruferDomain.coeIdeal_mul_inv`: $`I \cdot I^{-1} = 1` for a nonzero finitely
+  generated ideal $`I`.
+* {forward}`TauCeti.IsPruferDomain.of_isBezout`: Bézout domains are Prüfer domains.
 
 ## References
 
-* F. Gotti, *Ideal theory and Prüfer domains: Prüfer domains I*, lecture notes, MIT,
-  [author's page](https://math.mit.edu/~fgotti/docs/Courses/B.%20Ideal%20Theory/14.%20Prufer%20Domains%20I/Prufer%20Domain%20I.pdf):
+* F. Gotti, _Ideal theory and Prüfer domains: Prüfer domains I_, lecture notes, MIT, [author's
+  page](https://math.mit.edu/~fgotti/docs/Courses/B.%20Ideal%20Theory/14.%20Prufer%20Domains%20I/Prufer%20Domain%20I.pdf):
   Definition 1.
 -/
 
@@ -45,8 +49,8 @@ open scoped nonZeroDivisors
 
 namespace TauCeti
 
-/-- A Prüfer domain is an integral domain in which every nonzero finitely generated ideal `I` is
-invertible: its image in the fractional ideals of `FractionRing R` is a unit. -/
+/-- A Prüfer domain is an integral domain in which every nonzero finitely generated ideal $`I` is
+invertible: its image in the fractional ideals of {lean}`FractionRing R` is a unit. -/
 class IsPruferDomain (R : Type*) [CommRing R] [IsDomain R] : Prop where
   /-- Every nonzero finitely generated ideal is an invertible fractional ideal. -/
   isUnit_coeIdeal : ∀ I : Ideal R, I.FG → I ≠ ⊥ →
@@ -55,7 +59,7 @@ class IsPruferDomain (R : Type*) [CommRing R] [IsDomain R] : Prop where
 variable {R : Type*} [CommRing R] [IsDomain R]
 
 variable (R) in
-/-- The definition of a Prüfer domain, for an arbitrary fraction ring `K` of `R`. -/
+/-- The definition of a Prüfer domain, for an arbitrary fraction ring {lean}`K` of {lean}`R`. -/
 theorem isPruferDomain_iff (K : Type*) [CommRing K] [Algebra R K] [IsFractionRing R K] :
     IsPruferDomain R ↔ ∀ I : Ideal R, I.FG → I ≠ ⊥ → IsUnit (I : FractionalIdeal R⁰ K) := by
   have (I : Ideal R) : IsUnit (I : FractionalIdeal R⁰ K) ↔
@@ -65,8 +69,8 @@ theorem isPruferDomain_iff (K : Type*) [CommRing K] [Algebra R K] [IsFractionRin
   simp only [this]
   exact ⟨fun h => h.isUnit_coeIdeal, fun h => ⟨h⟩⟩
 
-/-- In a Prüfer domain, a nonzero finitely generated ideal `I` satisfies `I * I⁻¹ = 1` as a
-fractional ideal of any fraction field `K`. -/
+/-- In a Prüfer domain, a nonzero finitely generated ideal {lean}`I` satisfies $`I \cdot I^{-1} = 1`
+as a fractional ideal of any fraction field {lean}`K`. -/
 theorem IsPruferDomain.coeIdeal_mul_inv (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
     [IsPruferDomain R] {I : Ideal R} (hI : I.FG) (h0 : I ≠ ⊥) :
     (I : FractionalIdeal R⁰ K) * (I : FractionalIdeal R⁰ K)⁻¹ = 1 :=

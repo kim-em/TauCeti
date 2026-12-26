@@ -11,29 +11,34 @@ import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # G-rings
 
-A ring `R` is a *G-ring* if it is Noetherian and, for every prime `p` of `R`, the completion map
-`R_p → R̂_p` of the local ring `R_p` at its maximal ideal is a regular ring map (Stacks,
-Definition 15.51.1). Since `R̂_p` is flat over the Noetherian ring `R_p`, this says that the
-*formal fibres* `κ(q) ⊗[R_p] R̂_p`, for `q` a prime of `R_p`, are geometrically regular. Being a
-G-ring is the first half of quasi-excellence; the second is the J-2 condition on regular loci.
+A ring $`R` is a _G-ring_ if it is Noetherian and, for every prime $`p` of $`R`, the completion map
+$`R_p \to \hat{R}_p` of the local ring $`R_p` at its maximal ideal is a regular ring map (Stacks,
+Definition 15.51.1). Since $`\hat{R}_p` is flat over the Noetherian ring $`R_p`, this says that the
+_formal fibres_ $`\kappa(q) \otimes_{R_p} \hat{R}_p`, for $`q` a prime of $`R_p`, are geometrically
+regular. Being a G-ring is the first half of quasi-excellence; the second is the J-2 condition on
+regular loci.
 
 ## Main definitions and results
 
-* `TauCeti.Excellence.IsGRing R`: `R` is a G-ring.
-* `TauCeti.Excellence.isGRing_iff`: a Noetherian ring is a G-ring if and only if all its formal
-  fibres are geometrically regular; flatness of the completions is automatic.
-* `TauCeti.Excellence.IsGRing.of_ringEquiv`: being a G-ring is invariant under ring isomorphisms.
-* `TauCeti.Excellence.IsGRing.of_isLocalization`: a localization of a G-ring is a G-ring.
-* `TauCeti.Excellence.IsGRing.of_isArtinianRing`: an Artinian ring is a G-ring, as each of its
-  local rings is its own completion. This covers fields, the zero ring and the dual numbers.
-* `TauCeti.Excellence.IsGRing.of_isAdicComplete`: a complete Noetherian local ring of dimension at
-  most one is a G-ring, for instance a complete discrete valuation ring such as `k⟦X⟧` or `ℤ_[p]`.
-  The Stacks Project shows that every complete Noetherian local ring is a G-ring; that is not proved
-  here.
+* {forward}`TauCeti.Excellence.IsGRing` of $`R`: $`R` is a G-ring.
+* {forward}`TauCeti.Excellence.isGRing_iff`: a Noetherian ring is a G-ring if and only if all its
+  formal fibres are geometrically regular; flatness of the completions is automatic.
+* {forward}`TauCeti.Excellence.IsGRing.of_ringEquiv`: being a G-ring is invariant under ring
+  isomorphisms.
+* {forward}`TauCeti.Excellence.IsGRing.of_isLocalization`: a localization of a G-ring is a G-ring.
+* {forward}`TauCeti.Excellence.IsGRing.of_isArtinianRing`: an Artinian ring is a G-ring, as each of
+  its local rings is its own completion. This covers fields, the zero ring and the dual numbers.
+* {forward}`TauCeti.Excellence.IsGRing.of_isAdicComplete`: a complete Noetherian local ring of
+  dimension at most one is a G-ring, for instance a complete discrete valuation ring such as
+  $`k[[X]]` or $`\mathbb{Z}_p`. The Stacks Project shows that every complete Noetherian local ring
+  is a G-ring; that is not proved here.
 
 ## References
 
@@ -48,9 +53,9 @@ open IsLocalRing PowerSeries
 
 namespace TauCeti.Excellence
 
-/-- A ring `R` is a *G-ring* if it is Noetherian and for every prime `p` of `R` the completion
-`R_p → R̂_p` of the local ring at `p` along its maximal ideal is a regular ring map, that is, `R_p`
-has geometrically regular formal fibres (Stacks, Definition 15.51.1). -/
+/-- A ring {lean}`R` is a _G-ring_ if it is Noetherian and for every prime $`p` of {lean}`R` the
+completion $`R_p \to \hat{R}_p` of the local ring at $`p` along its maximal ideal is a regular ring
+map, that is, $`R_p` has geometrically regular formal fibres (Stacks, Definition 15.51.1). -/
 class IsGRing (R : Type u) [CommRing R] : Prop where
   /-- A G-ring is Noetherian. -/
   isNoetherianRing : IsNoetherianRing R
@@ -62,9 +67,9 @@ class IsGRing (R : Type u) [CommRing R] : Prop where
 attribute [instance] IsGRing.isNoetherianRing IsGRing.regularAlgebraMap_adicCompletion
 
 /-- A Noetherian ring is a G-ring if and only if its formal fibres are geometrically regular: for
-all primes `p` of `R` and `q` of `R_p`, the fibre `κ(q) ⊗[R_p] R̂_p` of the completion `R̂_p` is a
-geometrically regular `κ(q)`-algebra. Flatness of `R̂_p` over `R_p` holds for every Noetherian
-ring. -/
+all primes $`p` of {lean}`R` and $`q` of $`R_p`, the fibre $`\kappa(q) \otimes_{R_p} \hat{R}_p` of
+the completion $`\hat{R}_p` is a geometrically regular $`\kappa(q)`-algebra. Flatness of
+$`\hat{R}_p` over $`R_p` holds for every Noetherian ring. -/
 theorem isGRing_iff {R : Type u} [CommRing R] :
     IsGRing R ↔ IsNoetherianRing R ∧ ∀ (p : Ideal R) [p.IsPrime]
       (q : Ideal (Localization.AtPrime p)) [q.IsPrime],
@@ -96,7 +101,7 @@ theorem of_isLocalization [Algebra R S] [IsGRing R] (M : Submonoid R) [IsLocaliz
         (Localization.AtPrime (q.comap (algebraMap R S))) (Localization.AtPrime q)).toRingEquiv
       |>.regularAlgebraMap_adicCompletion (map_ringEquiv_maximalIdeal _)
 
-/-- The localization `Localization M` of a G-ring is a G-ring. -/
+/-- The localization {lean}`Localization M` of a G-ring is a G-ring. -/
 instance localization [IsGRing R] (M : Submonoid R) : IsGRing (Localization M) :=
   of_isLocalization M
 
@@ -107,7 +112,8 @@ instance (priority := 100) of_isArtinianRing [IsArtinianRing R] : IsGRing R wher
     (maximalIdeal (Localization.AtPrime p)).regularAlgebraMap_adicCompletion_of_isAdicComplete
 
 /-- A Noetherian local ring of dimension at most one that is complete along its maximal ideal is a
-G-ring. This covers complete discrete valuation rings such as `k⟦X⟧` and `ℤ_[p]`. -/
+G-ring. This covers complete discrete valuation rings such as {forward_lean}`k⟦X⟧` and
+$`\mathbb{Z}_p`. -/
 theorem of_isAdicComplete [IsLocalRing R] [IsNoetherianRing R] [Ring.KrullDimLE 1 R]
     [IsAdicComplete (maximalIdeal R) R] : IsGRing R where
   isNoetherianRing := inferInstance

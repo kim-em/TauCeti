@@ -16,66 +16,75 @@ import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 import Mathlib.Topology.Instances.Int
 import TauCeti.Algebra.Order.GroupWithZero.Pow
 import TauCeti.Analysis.Normed.Group.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Robba ring and its annular coefficient algebras
 
-Let `R` be a normed ring with an ultrametric norm. A two-sided coefficient family `a : ℤ → R`
-gives a formal Laurent series `∑_{n ∈ ℤ} aₙ tⁿ`. This file constructs the rings of such series
-converging on half-open annuli `r < |t| < 1` and their union, the Robba ring.
+Let $`R` be a normed ring with an ultrametric norm. A two-sided coefficient family
+$`a : \mathbb{Z} \to R` gives a formal Laurent series $`\sum_{n \in \mathbb{Z}} a_n t^n`. This file
+constructs the rings of such series converging on half-open annuli $`r < |t| < 1` and their union,
+the Robba ring.
 
-* At a radius `ρ`, `TauCeti.LaurentConvergesAt ρ a` says `‖aₙ‖ ρⁿ → 0` as `|n| → ∞`, the condition
-  for `∑ aₙ tⁿ` to converge on the circle `|t| = ρ`, and `TauCeti.laurentGaussNorm ρ a` is the
-  Gauss norm `|a|_ρ = sup_n ‖aₙ‖ ρⁿ`.
-* `TauCeti.annularCoeff R r` is the `R`-module of families converging at every radius `ρ` with
-  `0 < ρ`, `r < ρ < 1`: the series on the annulus `r < |t| < 1` (the punctured open unit disc when
-  `r ≤ 0`).
-* `TauCeti.robbaCoeff R` is the directed union of these modules over `r < 1`: the series converging
-  on some annulus `r < |t| < 1`.
-* `TauCeti.RobbaRing R` is `robbaCoeff R` with the convolution product
-  `(ab)ₙ = ∑_{i ∈ ℤ} aᵢ bₙ₋ᵢ`, a ring when `R` is a complete ultrametric normed ring, and a
-  commutative `R`-algebra when `R` is moreover commutative: over a complete ultrametric
-  seminormed ring `robbaCoeff R` satisfies
-  `TauCeti.IsConvolutionRing`, which supplies these structures, the monomials and the integral
-  subring `TauCeti.IsConvolutionRing.integral (robbaCoeff R)` (`R^int`). It contains the annular
-  algebras `TauCeti.RobbaRing.annulus R r` and the subalgebra `TauCeti.RobbaRing.bounded R` of
-  series with bounded coefficients (the bounded Robba ring, written `R^bd` or `E†`).
+* At a radius $`\rho`, {forward}`TauCeti.LaurentConvergesAt` applied to $`\rho` and $`a` says
+  $`\|a_n\| \rho^n \to 0` as $`|n| \to \infty`, the condition for $`\sum a_n t^n` to converge on
+  the circle $`|t| = \rho`, and {forward}`TauCeti.laurentGaussNorm` applied to $`\rho` and $`a` is
+  the Gauss norm $`|a|_{\rho} = \sup_n \|a_n\| \rho^n`.
+* {forward}`TauCeti.annularCoeff` applied to $`R` and $`r` is the $`R`-module of families converging
+  at every radius $`\rho` with $`0 < \rho`, $`r < \rho < 1`: the series on the annulus
+  $`r < |t| < 1` (the punctured open unit disc when $`r \le 0`).
+* {forward}`TauCeti.robbaCoeff` applied to $`R` is the directed union of these modules over
+  $`r < 1`: the series converging on some annulus $`r < |t| < 1`.
+* {forward}`TauCeti.RobbaRing` applied to $`R` is {forward}`TauCeti.robbaCoeff` applied to $`R` with
+  the convolution product $`(ab)_n = \sum_{i \in \mathbb{Z}} a_i b_{n-i}`, a ring when $`R` is a
+  complete ultrametric normed ring, and a commutative $`R`-algebra when $`R` is moreover
+  commutative: over a complete ultrametric seminormed ring {forward}`TauCeti.robbaCoeff` applied to
+  $`R` satisfies {name}`TauCeti.IsConvolutionRing`, which supplies these structures, the monomials
+  and the integral subring {name}`TauCeti.IsConvolutionRing.integral` of
+  {forward}`TauCeti.robbaCoeff` applied to $`R` ($`R^{\mathrm{int}}`). It contains the annular
+  algebras {forward}`TauCeti.RobbaRing.annulus` applied to $`R` and $`r` and the subalgebra
+  {forward}`TauCeti.RobbaRing.bounded` applied to $`R` of series with bounded coefficients (the
+  bounded Robba ring, written $`R^{\mathrm{bd}}` or $`E^{\dagger}`).
 
-Each coefficient of a product is an infinite series: for `ρ` in the convergence domain of both
-factors, its terms satisfy `‖aᵢ bₙ₋ᵢ‖ ρⁿ ≤ (‖aᵢ‖ ρⁱ)(‖bₙ₋ᵢ‖ ρⁿ⁻ⁱ)`, and the right side tends to
-zero along the cofinite filter of `ℤ × ℤ`. Hence, over a complete ultrametric ring, the product
-coefficients converge, the product converges at `ρ` again, and the Gauss norm is submultiplicative
-(`TauCeti.laurentGaussNorm_addRingConvolution_le`). The Gauss-norm lemmas only ask the weighted
-norms to be bounded above, so they also apply at radius `1` to families with bounded coefficients
-that need not decay at `+∞`, such as those of the Amice ring
-(`TauCeti.bddAbove_of_mem_amiceCoeff`). The radius-wise Fréchet and inductive-limit topologies are
-not constructed here.
+Each coefficient of a product is an infinite series: for $`\rho` in the convergence domain of both
+factors, its terms satisfy $`\|a_i b_{n-i}\| \rho^n \le (\|a_i\| \rho^i)(\|b_{n-i}\| \rho^{n-i})`,
+and the right side tends to zero along the cofinite filter of $`\mathbb{Z} \times \mathbb{Z}`.
+Hence, over a complete ultrametric ring, the product coefficients converge, the product converges at
+$`\rho` again, and the Gauss norm is submultiplicative
+({forward}`TauCeti.laurentGaussNorm_addRingConvolution_le`). The Gauss-norm lemmas only ask the
+weighted norms to be bounded above, so they also apply at radius $`1` to families with bounded
+coefficients that need not decay at $`+\infty`, such as those of the Amice ring
+({name (scope := "TauCeti.RingTheory.Robba.Amice.Basic")}`TauCeti.bddAbove_of_mem_amiceCoeff`). The
+radius-wise Fréchet and inductive-limit topologies are not constructed here.
 
 ## Main definitions
 
-* `TauCeti.LaurentConvergesAt`, `TauCeti.laurentGaussNorm`: convergence and the Gauss norm at a
-  radius.
-* `TauCeti.annularCoeff`, `TauCeti.robbaCoeff`: the coefficient modules of an annulus and of the
-  Robba ring.
-* `TauCeti.RobbaRing`: the Robba ring, with its `Ring`, `CommRing` and `Algebra` instances from
-  `TauCeti.instIsConvolutionRingRobbaCoeff`.
-* `TauCeti.RobbaRing.annulus`, `TauCeti.RobbaRing.bounded`: the annular and bounded subrings.
+* {forward}`TauCeti.LaurentConvergesAt`, {forward}`TauCeti.laurentGaussNorm`: convergence and the
+  Gauss norm at a radius.
+* {forward}`TauCeti.annularCoeff`, {forward}`TauCeti.robbaCoeff`: the coefficient modules of an
+  annulus and of the Robba ring.
+* {forward}`TauCeti.RobbaRing`: the Robba ring, with its {name}`Ring`, {name}`CommRing` and
+  {name}`Algebra` instances from {forward}`TauCeti.instIsConvolutionRingRobbaCoeff`.
+* {forward}`TauCeti.RobbaRing.annulus`, {forward}`TauCeti.RobbaRing.bounded`: the annular and
+  bounded subrings.
 
 ## Main results
 
-* `TauCeti.tendsto_laurentGaussNorm_nhdsLT_one` gives the boundary limit of the Gauss norms
+* {forward}`TauCeti.tendsto_laurentGaussNorm_nhdsLT_one` gives the boundary limit of the Gauss norms
   of a Robba series with bounded coefficients.
-* `TauCeti.LaurentConvergesAt.addRingConvolution`: convergence at a radius is preserved by
+* {forward}`TauCeti.LaurentConvergesAt.addRingConvolution`: convergence at a radius is preserved by
   convolution.
-* `TauCeti.RobbaRing.isUnit_monomial_bounded`: `t` is a unit of the bounded Robba ring.
-* `TauCeti.RobbaRing.iSup_annulus`: the Robba ring is the union of its annular algebras.
+* {forward}`TauCeti.RobbaRing.isUnit_monomial_bounded`: $`t` is a unit of the bounded Robba ring.
+* {forward}`TauCeti.RobbaRing.iSup_annulus`: the Robba ring is the union of its annular algebras.
 
 ## References
 
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview*, Int. J. Number
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_, Int. J. Number
   Theory 1 (2005), Definition 3.5.1.
-* K. S. Kedlaya, *A p-adic local monodromy theorem*, Ann. of Math. 160 (2004), §2.3.
-* M. Lazard, *Les zéros des fonctions analytiques d'une variable sur un corps valué complet*,
+* K. S. Kedlaya, _A p-adic local monodromy theorem_, Ann. of Math. 160 (2004), §2.3.
+* M. Lazard, _Les zéros des fonctions analytiques d'une variable sur un corps valué complet_,
   Publ. Math. IHÉS 14 (1962), §2.
 -/
 
@@ -94,8 +103,9 @@ section Norm
 
 variable [Norm R]
 
-/-- The Laurent series `∑_{n ∈ ℤ} aₙ tⁿ` with coefficients `a` satisfies the convergence condition
-on the circle `|t| = ρ`: the weighted coefficient norms `‖aₙ‖ ρⁿ` tend to zero as `|n| → ∞`. -/
+/-- The Laurent series $`\sum_{n \in \mathbb{Z}} a_n t^n` with coefficients {lean}`a` satisfies the
+convergence condition on the circle $`|t| = \rho`: the weighted coefficient norms $`\|a_n\| \rho^n`
+tend to zero as $`|n| \to \infty`. -/
 def LaurentConvergesAt (ρ : ℝ) (a : ℤ → R) : Prop :=
   Tendsto (fun n ↦ ‖a n‖ * ρ ^ n) cofinite (𝓝 0)
 
@@ -103,24 +113,25 @@ theorem laurentConvergesAt_iff {ρ : ℝ} {a : ℤ → R} :
     LaurentConvergesAt ρ a ↔ Tendsto (fun n ↦ ‖a n‖ * ρ ^ n) cofinite (𝓝 0) :=
   (Iff.rfl)
 
-/-- The Gauss norm `|a|_ρ = sup_n ‖aₙ‖ ρⁿ` of a coefficient family at the radius `ρ`. It is the
-Gauss norm of the Laurent series `∑ aₙ tⁿ` on the circle `|t| = ρ` when the series converges
-there (`TauCeti.LaurentConvergesAt`). Without convergence the value need not be the Gauss norm of
-a convergent series; it is the junk value `0` when the weighted norms are unbounded. -/
+/-- The Gauss norm $`|a|_{\rho} = \sup_n \|a_n\| \rho^n` of a coefficient family at the radius
+{lean}`ρ`. It is the Gauss norm of the Laurent series $`\sum a_n t^n` on the circle $`|t| = \rho`
+when the series converges there ({name}`TauCeti.LaurentConvergesAt`). Without convergence the value
+need not be the Gauss norm of a convergent series; it is the junk value $`0` when the weighted norms
+are unbounded. -/
 noncomputable def laurentGaussNorm (ρ : ℝ) (a : ℤ → R) : ℝ :=
   ⨆ n, ‖a n‖ * ρ ^ n
 
 theorem laurentGaussNorm_def (ρ : ℝ) (a : ℤ → R) : laurentGaussNorm ρ a = ⨆ n, ‖a n‖ * ρ ^ n :=
   (rfl)
 
-/-- The weighted coefficient norms of a family converging at `ρ` are bounded above. -/
+/-- The weighted coefficient norms of a family converging at {lean}`ρ` are bounded above. -/
 theorem LaurentConvergesAt.bddAbove {ρ : ℝ} {a : ℤ → R} (ha : LaurentConvergesAt ρ a) :
     BddAbove (Set.range fun n ↦ ‖a n‖ * ρ ^ n) :=
   ha.isBoundedUnder_le.bddAbove_range_of_cofinite
 
 /-- Every weighted coefficient norm of a family whose weighted norms are bounded above is at most
-its Gauss norm. A family converging at `ρ` has such a bound by
-`TauCeti.LaurentConvergesAt.bddAbove`. -/
+its Gauss norm. A family converging at {lean}`ρ` has such a bound by
+{name}`TauCeti.LaurentConvergesAt.bddAbove`. -/
 theorem le_laurentGaussNorm {ρ : ℝ} {a : ℤ → R}
     (ha : BddAbove (Set.range fun n ↦ ‖a n‖ * ρ ^ n)) (n : ℤ) :
     ‖a n‖ * ρ ^ n ≤ laurentGaussNorm ρ a :=
@@ -145,7 +156,7 @@ section SeminormedAddGroup
 variable [SeminormedAddGroup R]
 
 /-- The Gauss norm is nonnegative at every radius, including where the weighted norms are unbounded
-and the supremum takes the junk value `0`. -/
+and the supremum takes the junk value $`0`. -/
 theorem laurentGaussNorm_nonneg (ρ : ℝ) (a : ℤ → R) : 0 ≤ laurentGaussNorm ρ a := by
   by_cases h : BddAbove (Set.range fun n ↦ ‖a n‖ * ρ ^ n)
   · exact le_ciSup_of_le h 0 (by simp)
@@ -170,7 +181,7 @@ theorem laurentConvergesAt_single (ρ : ℝ) (n : ℤ) (c : R) :
   tendsto_const_nhds.congr' <| (eventually_cofinite_ne n).mono fun m hm ↦ by
     simp [Pi.single_eq_of_ne hm]
 
-/-- The Gauss norm of the monomial `c tⁿ` at a radius `ρ ≥ 0` is `‖c‖ ρⁿ`. -/
+/-- The Gauss norm of the monomial $`c t^n` at a radius $`\rho \ge 0` is $`\|c\| \rho^n`. -/
 @[simp]
 theorem laurentGaussNorm_single {ρ : ℝ} (hρ : 0 ≤ ρ) (n : ℤ) (c : R) :
     laurentGaussNorm ρ (Pi.single n c) = ‖c‖ * ρ ^ n := by
@@ -225,8 +236,8 @@ theorem laurentGaussNorm_eq_of_sub_lt [IsUltrametricDist R] {ρ : ℝ} (hρ : 0 
   rw [← neg_sub a b, laurentGaussNorm_neg] at hl
   exact le_antisymm hu (le_of_not_gt fun h' ↦ (max_lt h h').not_ge hl)
 
-/-- The coefficients of a Laurent series converging on a circle of radius `0 < ρ ≤ 1` tend to zero
-at `-∞`: for `n ≤ 0` they satisfy `‖aₙ‖ ≤ ‖aₙ‖ ρⁿ`. -/
+/-- The coefficients of a Laurent series converging on a circle of radius $`0 < \rho \le 1` tend to
+zero at $`-\infty`: for $`n \le 0` they satisfy $`\|a_n\| \le \|a_n\| \rho^n`. -/
 theorem LaurentConvergesAt.tendsto_atBot {ρ : ℝ} (hρ₀ : 0 < ρ) (hρ₁ : ρ ≤ 1) {a : ℤ → R}
     (ha : LaurentConvergesAt ρ a) : Tendsto a atBot (𝓝 0) := by
   refine squeeze_zero_norm' ?_ ((laurentConvergesAt_iff.1 ha).mono_left
@@ -244,7 +255,7 @@ theorem LaurentConvergesAt.smul [SeminormedRing R] {ρ : ℝ} {a : ℤ → R}
   simp only [Pi.smul_apply, smul_eq_mul, Real.norm_eq_abs, abs_mul, abs_norm, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (norm_mul_le c (a n)) (abs_nonneg (ρ ^ n))
 
-/-- The Gauss norm of `c • a` at a radius `ρ ≥ 0` is at most `‖c‖ |a|_ρ`. -/
+/-- The Gauss norm of $`c \cdot a` at a radius $`\rho \ge 0` is at most $`\|c\| |a|_{\rho}`. -/
 theorem laurentGaussNorm_smul_le [SeminormedRing R] {ρ : ℝ} (hρ : 0 ≤ ρ) {a : ℤ → R}
     (ha : BddAbove (Set.range fun n ↦ ‖a n‖ * ρ ^ n)) (c : R) :
     laurentGaussNorm ρ (c • a) ≤ ‖c‖ * laurentGaussNorm ρ a :=
@@ -295,7 +306,7 @@ namespace IsConvolutionRing
 
 variable [NormedRing R] {S : Submodule R (ℤ → R)} [IsConvolutionRing S]
 
-/-- Multiplication by `t^m` scales the Gauss norm by `ρ^m` at any positive radius. -/
+/-- Multiplication by $`t^m` scales the Gauss norm by $`\rho^m` at any positive radius. -/
 @[simp↓]
 theorem laurentGaussNorm_monomial_mul {ρ : ℝ} (hρ : 0 < ρ) (m : ℤ) (f : S) :
     laurentGaussNorm ρ ((monomial m 1 * f : S) : ℤ → R) =
@@ -307,8 +318,8 @@ theorem laurentGaussNorm_monomial_mul {ρ : ℝ} (hρ : 0 < ρ) (m : ℤ) (f : S
     zpow_add₀ hρ.ne']
   rw [mul_comm (ρ ^ n), mul_left_comm]
 
-/-- The relative error of a lift of `t^q` is small precisely when the absolute error is
-strictly smaller than `ρ^q`. -/
+/-- The relative error of a lift of $`t^q` is small precisely when the absolute error is
+strictly smaller than $`\rho^q`. -/
 theorem laurentGaussNorm_monomial_mul_sub_one_lt_one_iff {ρ : ℝ} (hρ : 0 < ρ)
     (u : S) (q : ℤ) :
     laurentGaussNorm ρ ((monomial (-q) 1 * u - 1 : S) : ℤ → R) < 1 ↔
@@ -323,7 +334,7 @@ end IsConvolutionRing
 variable [SeminormedRing R] {ρ : ℝ} {a b c : ℤ → R}
 
 /-- A term of a product coefficient is bounded by the product of the weighted norms of its
-factors: `‖aᵢ bⱼ‖ ρⁱ⁺ʲ ≤ (‖aᵢ‖ ρⁱ)(‖bⱼ‖ ρʲ)`. -/
+factors: $`\|a_i b_j\| \rho^{i+j} \le (\|a_i\| \rho^i)(\|b_j\| \rho^j)`. -/
 private theorem norm_mul_mul_zpow_le (hρ : 0 < ρ) (a b : ℤ → R) (i j : ℤ) :
     ‖a i * b j‖ * ρ ^ (i + j) ≤ (‖a i‖ * ρ ^ i) * (‖b j‖ * ρ ^ j) := by
   calc ‖a i * b j‖ * ρ ^ (i + j) ≤ (‖a i‖ * ‖b j‖) * (ρ ^ i * ρ ^ j) := by
@@ -332,8 +343,8 @@ private theorem norm_mul_mul_zpow_le (hρ : 0 < ρ) (a b : ℤ → R) (i j : ℤ
           (mul_pos (zpow_pos hρ i) (zpow_pos hρ j)).le
     _ = (‖a i‖ * ρ ^ i) * (‖b j‖ * ρ ^ j) := by ring
 
-/-- The terms `a (n - y) * b y` of the `n`-th convolution coefficient of two families converging at
-a radius `ρ > 0` tend to zero along the cofinite filter. -/
+/-- The terms $`a(n - y) \cdot b(y)` of the {lean}`n`-th convolution coefficient of two families
+converging at a radius $`\rho > 0` tend to zero along the cofinite filter. -/
 private theorem LaurentConvergesAt.tendsto_mul_sub (hρ : 0 < ρ) (ha : LaurentConvergesAt ρ a)
     (hb : LaurentConvergesAt ρ b) (n : ℤ) :
     Tendsto (fun y ↦ a (n - y) * b y) cofinite (𝓝 0) := by
@@ -349,7 +360,7 @@ private theorem LaurentConvergesAt.tendsto_mul_sub (hρ : 0 < ρ) (ha : LaurentC
 variable [IsUltrametricDist R]
 
 /-- Over a complete ultrametric ring, every convolution coefficient of two families converging at a
-radius `ρ > 0` is a convergent series. -/
+radius $`\rho > 0` is a convergent series. -/
 theorem LaurentConvergesAt.addConvolutionExists [CompleteSpace R] (hρ : 0 < ρ)
     (ha : LaurentConvergesAt ρ a) (hb : LaurentConvergesAt ρ b) :
     DiscreteConvolution.AddConvolutionExists (.mul ℕ R) a b := fun n ↦
@@ -357,8 +368,8 @@ theorem LaurentConvergesAt.addConvolutionExists [CompleteSpace R] (hρ : 0 < ρ)
     (NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero (ha.tendsto_mul_sub hρ hb n)).congr
       fun y ↦ by simp
 
-/-- **Convolution preserves convergence at a radius**: if `∑ aₙ tⁿ` and `∑ bₙ tⁿ` converge on the
-circle `|t| = ρ`, so does the series with coefficients `a ⋆ᵣ₊ b`. -/
+/-- *Convolution preserves convergence at a radius*: if $`\sum a_n t^n` and $`\sum b_n t^n` converge
+on the circle $`|t| = \rho`, so does the series with coefficients {lean}`a ⋆ᵣ₊ b`. -/
 theorem LaurentConvergesAt.addRingConvolution (hρ : 0 < ρ) (ha : LaurentConvergesAt ρ a)
     (hb : LaurentConvergesAt ρ b) : LaurentConvergesAt ρ (a ⋆ᵣ₊ b) := by
   refine laurentConvergesAt_iff.2 <| Metric.tendsto_nhds.2 fun ε hε ↦ ?_
@@ -381,8 +392,10 @@ theorem LaurentConvergesAt.addRingConvolution (hρ : 0 < ρ) (ha : LaurentConver
   rw [Real.dist_eq, sub_zero, abs_of_nonneg (mul_nonneg (norm_nonneg _) (zpow_pos hρ n).le)]
   linarith
 
-/-- **The Gauss norm is submultiplicative**: `|a ⋆ b|_ρ ≤ |a|_ρ |b|_ρ` at a radius `ρ > 0` for
-families whose weighted norms are bounded above, in particular for families converging at `ρ`. -/
+/-- *The Gauss norm is submultiplicative*: $`|a \star b|_{\rho} \le |a|_{\rho} |b|_{\rho}` at a
+radius $`\rho > 0` for families whose weighted norms are bounded above, in particular for families
+converging at {lean}`ρ`.
+-/
 theorem laurentGaussNorm_addRingConvolution_le (hρ : 0 < ρ)
     (ha : BddAbove (Set.range fun n ↦ ‖a n‖ * ρ ^ n))
     (hb : BddAbove (Set.range fun n ↦ ‖b n‖ * ρ ^ n)) :
@@ -398,9 +411,9 @@ theorem laurentGaussNorm_addRingConvolution_le (hρ : 0 < ρ)
     (mul_nonneg (norm_nonneg _) (zpow_pos hρ _).le) (laurentGaussNorm_nonneg ρ a))
 
 open DiscreteConvolution in
-/-- Over a complete ultrametric ring, the triple products `a i * b j * c k` over the triples with
-`i + j + k = n` of three families converging at a radius `ρ > 0` form a summable family, indexed as
-in `DiscreteConvolution.addRingConvolution_assoc`. -/
+/-- Over a complete ultrametric ring, the triple products $`a(i) \cdot b(j) \cdot c(k)` over the
+triples with $`i + j + k = n` of three families converging at a radius $`\rho > 0` form a summable
+family, indexed as in {name}`DiscreteConvolution.addRingConvolution_assoc`. -/
 theorem LaurentConvergesAt.summable_sigma_addFiber_mul_mul [CompleteSpace R] (hρ : 0 < ρ)
     (ha : LaurentConvergesAt ρ a) (hb : LaurentConvergesAt ρ b) (hc : LaurentConvergesAt ρ c)
     (n : ℤ) :
@@ -432,9 +445,10 @@ section Coeff
 
 variable (R) [SeminormedRing R]
 
-/-- The `R`-module of coefficient families `a : ℤ → R` whose Laurent series converge on the annulus
-`r < |t| < 1`: `‖aₙ‖ ρⁿ → 0` as `|n| → ∞` for every radius `0 < ρ` with `r < ρ < 1`. For `r ≤ 0`
-the annulus is the punctured open unit disc. -/
+/-- The {lean}`R`-module of coefficient families $`a : \mathbb{Z} \to R` whose Laurent series
+converge on the annulus $`r < |t| < 1`: $`\|a_n\| \rho^n \to 0` as $`|n| \to \infty` for every
+radius $`0 < \rho` with $`r < \rho < 1`. For $`r \le 0` the annulus is the punctured open unit disc.
+-/
 def annularCoeff (r : ℝ) : Submodule R (ℤ → R) where
   carrier := {a | ∀ ρ, 0 < ρ → r < ρ → ρ < 1 → LaurentConvergesAt ρ a}
   zero_mem' _ _ _ _ := laurentConvergesAt_zero _
@@ -456,9 +470,10 @@ theorem single_mem_annularCoeff (r : ℝ) (n : ℤ) (c : R) :
   fun ρ _ _ _ ↦ laurentConvergesAt_single ρ n c
 
 variable (R) in
-/-- The `R`-module of coefficient families of the Robba ring: the families whose Laurent series
-converge on some annulus `r < |t| < 1`. It is the directed union of the modules
-`TauCeti.annularCoeff R r` over `r < 1` (`TauCeti.iSup_annularCoeff`). -/
+/-- The {lean}`R`-module of coefficient families of the Robba ring: the families whose Laurent
+series converge on some annulus $`r < |t| < 1`. It is the directed union of the modules
+{forward}`TauCeti.annularCoeff` applied to $`R` and $`r` over $`r < 1`
+({forward}`TauCeti.iSup_annularCoeff`). -/
 def robbaCoeff : Submodule R (ℤ → R) where
   carrier := {a | ∃ r < 1, a ∈ annularCoeff R r}
   zero_mem' := ⟨0, zero_lt_one, zero_mem _⟩
@@ -473,12 +488,13 @@ theorem annularCoeff_le_robbaCoeff {r : ℝ} (hr : r < 1) : annularCoeff R r ≤
   fun _ ha ↦ ⟨r, hr, ha⟩
 
 /-- The Robba coefficient module is the union of the annular coefficient modules over the inner
-radii `r < 1`. -/
+radii $`r < 1`. -/
 theorem iSup_annularCoeff : ⨆ r : Set.Iio (1 : ℝ), annularCoeff R r = robbaCoeff R :=
   le_antisymm (iSup_le fun r ↦ annularCoeff_le_robbaCoeff r.property) fun _ ⟨r, hr, ha⟩ ↦
     Submodule.mem_iSup_of_mem (⟨r, hr⟩ : Set.Iio (1 : ℝ)) ha
 
-/-- **A Robba coefficient family is one converging at every radius `ρ < 1` close enough to `1`.** -/
+/-- *A Robba coefficient family is one converging at every radius $`\rho < 1` close enough to $`1`.*
+-/
 theorem mem_robbaCoeff_iff_eventually {a : ℤ → R} :
     a ∈ robbaCoeff R ↔ ∀ᶠ ρ in 𝓝[<] (1 : ℝ), LaurentConvergesAt ρ a := by
   refine ⟨fun ⟨r, hr, ha⟩ ↦ ?_, fun h ↦ ?_⟩
@@ -517,21 +533,21 @@ theorem tendsto_laurentGaussNorm_nhdsLT_one {a : ℤ → R}
         (max_le hn.le ((le_laurentGaussNorm h₁ n).trans hlow.le))
     · exact (h n hn).le
 
-/-- A property holding at every radius close enough to `1` holds at some positive radius. -/
+/-- A property holding at every radius close enough to $`1` holds at some positive radius. -/
 private theorem exists_pos_of_eventually {p : ℝ → Prop} (h : ∀ᶠ ρ in 𝓝[<] (1 : ℝ), p ρ) :
     ∃ ρ, 0 < ρ ∧ p ρ :=
   have h₀ : ∀ᶠ ρ in 𝓝[<] (1 : ℝ), ρ ∈ Set.Ioo 0 1 := Ioo_mem_nhdsLT zero_lt_one
   (h₀.and h).exists.imp fun _ h ↦ ⟨h.1.1, h.2⟩
 
-/-- The coefficients of a Robba coefficient family tend to zero at `-∞`. -/
+/-- The coefficients of a Robba coefficient family tend to zero at $`-\infty`. -/
 theorem tendsto_atBot_of_mem_robbaCoeff {a : ℤ → R} (ha : a ∈ robbaCoeff R) :
     Tendsto a atBot (𝓝 0) := by
   obtain ⟨ρ, h₀, ha, h₁⟩ := exists_pos_of_eventually <|
     (mem_robbaCoeff_iff_eventually.1 ha).and self_mem_nhdsWithin
   exact ha.tendsto_atBot h₀ (le_of_lt h₁)
 
-/-- The family equal to `1` in every negative degree and to `0` elsewhere does not tend to zero at
-`-∞`. -/
+/-- The family equal to $`1` in every negative degree and to $`0` elsewhere does not tend to zero at
+$`-\infty`. -/
 theorem not_tendsto_indicator_Iio_one_atBot [NormOneClass R] :
     ¬ Tendsto ((Set.Iio (0 : ℤ)).indicator (1 : ℤ → R)) atBot (𝓝 0) := fun h ↦ by
   have h₁ : Tendsto (fun n ↦ ‖(Set.Iio (0 : ℤ)).indicator (1 : ℤ → R) n‖) atBot (𝓝 1) :=
@@ -540,8 +556,8 @@ theorem not_tendsto_indicator_Iio_one_atBot [NormOneClass R] :
       rw [Set.indicator_of_mem (Set.mem_Iio.2 hn), Pi.one_apply, norm_one]
   exact one_ne_zero <| tendsto_nhds_unique h₁ (by simpa using Tendsto.norm h)
 
-/-- The family equal to `1` in every negative degree and to `0` elsewhere converges on no annulus:
-its coefficients do not tend to zero at `-∞`. -/
+/-- The family equal to $`1` in every negative degree and to $`0` elsewhere converges on no annulus:
+its coefficients do not tend to zero at $`-\infty`. -/
 theorem indicator_Iio_one_notMem_robbaCoeff [NormOneClass R] :
     (Set.Iio 0).indicator 1 ∉ robbaCoeff R := fun h ↦
   not_tendsto_indicator_Iio_one_atBot (tendsto_atBot_of_mem_robbaCoeff h)
@@ -552,7 +568,7 @@ section Mul
 
 variable [SeminormedRing R] [IsUltrametricDist R]
 
-/-- The convolution of two families converging on the annulus `r < |t| < 1` converges there. -/
+/-- The convolution of two families converging on the annulus $`r < |t| < 1` converges there. -/
 theorem addRingConvolution_mem_annularCoeff {r : ℝ} {a b : ℤ → R} (ha : a ∈ annularCoeff R r)
     (hb : b ∈ annularCoeff R r) : a ⋆ᵣ₊ b ∈ annularCoeff R r :=
   fun ρ h₀ hr h₁ ↦ (ha ρ h₀ hr h₁).addRingConvolution h₀ (hb ρ h₀ hr h₁)
@@ -572,8 +588,8 @@ theorem addConvolutionExists_of_mem_robbaCoeff [CompleteSpace R] {a b : ℤ → 
   exact ha.addConvolutionExists h₀ hb
 
 /-- Over a complete ultrametric seminormed ring the Robba coefficient families satisfy the
-`IsConvolutionRing` hypotheses; they form a ring under convolution when `R` is moreover normed
-(hence `T3`). -/
+{name}`IsConvolutionRing` hypotheses; they form a ring under convolution when {lean}`R` is moreover
+normed (hence $`T_3`). -/
 instance instIsConvolutionRingRobbaCoeff [CompleteSpace R] : IsConvolutionRing (robbaCoeff R) where
   single_mem n c := annularCoeff_le_robbaCoeff zero_lt_one (single_mem_annularCoeff 0 n c)
   addRingConvolution_mem := addRingConvolution_mem_robbaCoeff
@@ -589,11 +605,11 @@ end Mul
 /-! ### The Robba ring -/
 
 variable (R) in
-/-- **The Robba ring** `R_R`: the Laurent series `∑_{n ∈ ℤ} aₙ tⁿ` with coefficients in `R`
-converging on some annulus `r < |t| < 1`, with the convolution product
-`(ab)ₙ = ∑_{i ∈ ℤ} aᵢ bₙ₋ᵢ`. Its ring structure needs `R` normed (not just seminormed), complete
-and ultrametric (`TauCeti.instIsConvolutionRingRobbaCoeff` and
-`TauCeti.IsConvolutionRing.instRing`). -/
+/-- *The Robba ring* $`R_R`: the Laurent series $`\sum_{n \in \mathbb{Z}} a_n t^n` with coefficients
+in {lean}`R` converging on some annulus $`r < |t| < 1`, with the convolution product
+$`(ab)_n = \sum_{i \in \mathbb{Z}} a_i b_{n-i}`. Its ring structure needs {lean}`R` normed (not just
+seminormed), complete and ultrametric ({name}`TauCeti.instIsConvolutionRingRobbaCoeff` and
+{name}`TauCeti.IsConvolutionRing.instRing`). -/
 abbrev RobbaRing [SeminormedRing R] : Type _ :=
   robbaCoeff R
 
@@ -608,8 +624,8 @@ variable [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
 /-! ### Annular, bounded and integral subrings -/
 
 variable (R) in
-/-- The subalgebra `A(r, 1)` of the Robba ring of series converging on the annulus
-`r < |t| < 1`. -/
+/-- The subalgebra $`A(r, 1)` of the Robba ring of series converging on the annulus
+$`r < |t| < 1`. -/
 def annulus (r : ℝ) : Subalgebra R (RobbaRing R) where
   carrier := {f | (f : ℤ → R) ∈ annularCoeff R r}
   mul_mem' hf hg := addRingConvolution_mem_annularCoeff hf hg
@@ -623,20 +639,20 @@ theorem mem_annulus {r : ℝ} {f : RobbaRing R} : f ∈ annulus R r ↔ (f : ℤ
 theorem annulus_mono {r s : ℝ} (h : r ≤ s) : annulus R r ≤ annulus R s :=
   fun _ hf ↦ annularCoeff_mono h hf
 
-/-- Every monomial `c tⁿ` converges on every annulus. -/
+/-- Every monomial $`c t^n` converges on every annulus. -/
 theorem monomial_mem_annulus (r : ℝ) (n : ℤ) (c : R) : monomial n c ∈ annulus R r := by
   simpa using single_mem_annularCoeff r n c
 
-/-- **The Robba ring is the directed union of its annular subalgebras** over the inner radii
-`r < 1`. -/
+/-- *The Robba ring is the directed union of its annular subalgebras* over the inner radii
+$`r < 1`. -/
 theorem iSup_annulus : ⨆ r : Set.Iio (1 : ℝ), annulus R r = ⊤ :=
   eq_top_iff.2 fun f _ ↦ by
     obtain ⟨r, hr, hf⟩ := f.property
     exact Algebra.mem_iSup_of_mem (⟨r, hr⟩ : Set.Iio (1 : ℝ)) hf
 
 variable (R) in
-/-- **The bounded Robba ring** `R^bd`, also written `E†`: the subalgebra of series with bounded
-coefficients. -/
+/-- *The bounded Robba ring* $`R^{\mathrm{bd}}`, also written $`E^{\dagger}`: the subalgebra of
+series with bounded coefficients. -/
 def bounded : Subalgebra R (RobbaRing R) where
   carrier := {f | BddAbove (Set.range fun n ↦ ‖(f : ℤ → R) n‖)}
   mul_mem' := by
@@ -657,13 +673,13 @@ theorem mem_bounded {f : RobbaRing R} :
     f ∈ bounded R ↔ BddAbove (Set.range fun n ↦ ‖(f : ℤ → R) n‖) :=
   (Iff.rfl)
 
-/-- Every monomial `c tⁿ` has bounded coefficients. -/
+/-- Every monomial $`c t^n` has bounded coefficients. -/
 theorem monomial_mem_bounded (n : ℤ) (c : R) : monomial n c ∈ bounded R :=
   ⟨‖c‖, Set.forall_mem_range.2 fun m ↦ by
     simpa using Pi.norm_single_apply_le (E := fun _ ↦ R) n m c⟩
 
-/-- A monomial `a tⁿ` with a unit coefficient is a unit of the bounded Robba ring: its inverse
-`a⁻¹ t⁻ⁿ` is bounded too. In particular `t` is a unit of `R^bd`. -/
+/-- A monomial $`a t^n` with a unit coefficient is a unit of the bounded Robba ring: its inverse
+$`a^{-1} t^{-n}` is bounded too. In particular $`t` is a unit of $`R^{\mathrm{bd}}`. -/
 theorem isUnit_monomial_bounded (n : ℤ) {a : R} (ha : IsUnit a) :
     IsUnit (⟨monomial n a, monomial_mem_bounded n a⟩ : bounded R) := by
   obtain ⟨u, rfl⟩ := ha

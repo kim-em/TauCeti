@@ -12,23 +12,28 @@ import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.Artinian.Quotient
 import TauCeti.RingTheory.Finiteness.Nakayama.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of finite ring maps, checked at maximal ideals
 
-Let `f : R → S` be a finite ring map. By Nakayama's lemma, `f` is surjective as soon as it is
-surjective modulo `𝔪 S` for every maximal ideal `𝔪` of `R`
-(`RingHom.Finite.surjective_of_forall_exists_sub_mem_map`).
+Let $`f : R \to S` be a finite ring map. By Nakayama's lemma, $`f` is surjective as soon as it is
+surjective modulo $`\mathfrak{m} S` for every maximal ideal $`\mathfrak{m}` of $`R`
+({forward}`RingHom.Finite.surjective_of_forall_exists_sub_mem_map`).
 
-Surjectivity modulo `𝔪 S` can in turn be read off the maximal ideals of `S` when at most one of
-them lies over each maximal ideal of `R`. The quotient `S ⧸ 𝔪 S` is finite over the field `R ⧸ 𝔪`,
-hence Artinian, so its Jacobson radical is nilpotent. If `𝔫` is the only maximal ideal of `S` over
-`𝔪`, then `𝔫` is the Jacobson radical of `𝔪 S`, and some power `𝔫ᵏ` lies in `𝔪 S`. So if `f` is
-surjective modulo every power of every maximal ideal of `S`, then `f` is surjective
-(`RingHom.Finite.surjective_of_forall_exists_sub_mem_pow`). Neither the condition on maximal
-ideals nor finiteness can be dropped: the diagonal `K → K × K` of a field is finite and surjective
-modulo every power of both maximal ideals of `K × K`, and the inclusion of `ℤ_(p)` in `ℤ_p` is
-surjective modulo every power of the maximal ideal of `ℤ_p`, but neither map is surjective.
+Surjectivity modulo $`\mathfrak{m} S` can in turn be read off the maximal ideals of $`S` when at
+most one of them lies over each maximal ideal of $`R`. The quotient $`S / \mathfrak{m} S` is finite
+over the field $`R / \mathfrak{m}`, hence Artinian, so its Jacobson radical is nilpotent. If
+$`\mathfrak{n}` is the only maximal ideal of $`S` over $`\mathfrak{m}`, then $`\mathfrak{n}` is the
+Jacobson radical of $`\mathfrak{m} S`, and some power $`\mathfrak{n}^k` lies in $`\mathfrak{m} S`.
+So if $`f` is surjective modulo every power of every maximal ideal of $`S`, then $`f` is surjective
+({forward}`RingHom.Finite.surjective_of_forall_exists_sub_mem_pow`). Neither the condition on
+maximal ideals nor finiteness can be dropped: the diagonal $`K \to K \times K` of a field is finite
+and surjective modulo every power of both maximal ideals of $`K \times K`, and the inclusion of
+$`\mathbb{Z}_p` in $`\mathbb{Z}_p` is surjective modulo every power of the maximal ideal of
+$`\mathbb{Z}_p`, but neither map is surjective.
 
 The second criterion is what shows that a finite locally closed immersion of affinoid spaces is a
 closed immersion: there the surjectivity modulo powers of maximal ideals comes from the
@@ -36,10 +41,11 @@ surjectivity of the stalk maps.
 
 ## Main results
 
-* `RingHom.Finite.surjective_of_forall_exists_sub_mem_map`: a finite ring map that is surjective
-  modulo `𝔪 S` for every maximal ideal `𝔪` of `R` is surjective.
-* `RingHom.Finite.surjective_of_forall_exists_sub_mem_pow`: a finite ring map that is injective on
-  maximal ideals and surjective modulo every power of every maximal ideal of `S` is surjective.
+* {forward}`RingHom.Finite.surjective_of_forall_exists_sub_mem_map`: a finite ring map that is
+  surjective modulo $`\mathfrak{m} S` for every maximal ideal $`\mathfrak{m}` of $`R` is surjective.
+* {forward}`RingHom.Finite.surjective_of_forall_exists_sub_mem_pow`: a finite ring map that is
+  injective on maximal ideals and surjective modulo every power of every maximal ideal of $`S` is
+  surjective.
 -/
 
 public section
@@ -48,8 +54,9 @@ namespace RingHom.Finite
 
 variable {R S : Type*} [CommRing R] [CommRing S] {f : R →+* S}
 
-/-- **Surjectivity of a finite ring map is checked modulo maximal ideals.** A finite ring map
-`f : R → S` that is surjective modulo `𝔪 S` for every maximal ideal `𝔪` of `R` is surjective. -/
+/-- *Surjectivity of a finite ring map is checked modulo maximal ideals.* A finite ring map
+$`f : R \to S` that is surjective modulo $`\mathfrak{m} S` for every maximal ideal $`\mathfrak{m}`
+of {lean}`R` is surjective. -/
 theorem surjective_of_forall_exists_sub_mem_map (hf : f.Finite)
     (h : ∀ m : Ideal R, m.IsMaximal → ∀ s : S, ∃ r : R, s - f r ∈ m.map f) :
     Function.Surjective f := by
@@ -73,10 +80,10 @@ theorem surjective_of_forall_exists_sub_mem_map (hf : f.Finite)
     exact hsr ▸ hle (Submodule.mem_map_of_mem hr')
   exact fun s ↦ (Submodule.Quotient.mk_eq_zero P).mp ((Submodule.eq_bot_iff _).mp htop _ trivial)
 
-/-- **Surjectivity of a finite ring map is checked modulo powers of maximal ideals.** Let
-`f : R → S` be a finite ring map such that distinct maximal ideals of `S` lie over distinct ideals
-of `R`. If `f` is surjective modulo `𝔫ᵏ` for every maximal ideal `𝔫` of `S` and every `k`, then `f`
-is surjective. -/
+/-- *Surjectivity of a finite ring map is checked modulo powers of maximal ideals.* Let
+$`f : R \to S` be a finite ring map such that distinct maximal ideals of {lean}`S` lie over distinct
+ideals of {lean}`R`. If {lean}`f` is surjective modulo $`\mathfrak{n}^k` for every maximal ideal
+$`\mathfrak{n}` of {lean}`S` and every $`k`, then {lean}`f` is surjective. -/
 theorem surjective_of_forall_exists_sub_mem_pow (hf : f.Finite)
     (hinj : ∀ 𝔫 𝔫' : Ideal S, 𝔫.IsMaximal → 𝔫'.IsMaximal → 𝔫.comap f = 𝔫'.comap f → 𝔫 = 𝔫')
     (h : ∀ 𝔫 : Ideal S, 𝔫.IsMaximal → ∀ (k : ℕ) (s : S), ∃ r : R, s - f r ∈ 𝔫 ^ k) :

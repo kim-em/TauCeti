@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.RegularLocalRing.Polynomial
 public import TauCeti.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # Regularity from polynomial generators
 
@@ -31,8 +33,8 @@ end TauCeti
 
 namespace MvPolynomial
 
-/-- Setting the variables of a set `s` to zero in a polynomial ring in finitely many variables over
-a regular ring leaves a regular ring: it is the polynomial ring in the remaining variables. -/
+/-- Setting the variables of a set {lean}`s` to zero in a polynomial ring in finitely many variables
+over a regular ring leaves a regular ring: it is the polynomial ring in the remaining variables. -/
 instance isRegularRing_quotient_span_X_image {R σ : Type*} [CommRing R] [IsRegularRing R]
     [Finite σ] (s : Set σ) :
     IsRegularRing (MvPolynomial σ R ⧸ Ideal.span ((X : σ → MvPolynomial σ R) '' s)) :=

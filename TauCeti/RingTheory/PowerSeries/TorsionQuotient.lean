@@ -15,38 +15,45 @@ public import TauCeti.RingTheory.Adjoin.Polynomial.Basic
 public import TauCeti.RingTheory.Flat.Extensions
 public import TauCeti.RingTheory.PowerSeries.Cartier
 public import TauCeti.RingTheory.PowerSeries.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Submodules of power-series modules with an `X`-power-torsion quotient
+# Submodules of power-series modules with an $`X`-power-torsion quotient
 
-Let `R` be a commutative ring, `F` a module over `R⟦X⟧` and `Λ ⊆ F` a submodule containing
-`X ^ k F` for some `k`, so that the quotient `Q = F ⧸ Λ` is killed by `X ^ k`. For `F` free of
-finite rank, the `R⟦X⟧`-submodules of `R⸨X⸩ⁿ` between `X ^ N R⟦X⟧ⁿ` and `X ^ (-N) R⟦X⟧ⁿ` are of
-this form. This file compares projectivity of `Λ` over `R⟦X⟧` with projectivity of `Q` over the
-coefficient ring `R`, for arbitrary `R`, including nonreduced and non-Noetherian ones.
+Let $`R` be a commutative ring, $`F` a module over $`R[[X]]` and $`\Lambda \subseteq F` a submodule
+containing $`X^k F` for some $`k`, so that the quotient $`Q = F / \Lambda` is killed by $`X^k`. For
+$`F` free of finite rank, the $`R[[X]]`-submodules of $`R(\!(X)\!)^n` between $`X^N R[[X]]^n` and
+$`X^{-N} R[[X]]^n` are of this form. This file compares projectivity of $`\Lambda` over $`R[[X]]`
+with projectivity of $`Q` over the coefficient ring $`R`, for arbitrary $`R`, including nonreduced
+and non-Noetherian ones.
 
-* If `F` is projective and `Q` is projective over `R`, then `Λ` is projective over `R⟦X⟧`
-  (`TauCeti.PowerSeries.projective_of_projective_quotient`). The proof resolves `Q` by
-  `0 → R⟦X⟧ ⊗[R] Q → R⟦X⟧ ⊗[R] Q → Q → 0`, whose first map is `X ⊗ 1 - 1 ⊗ X`
-  (`TauCeti.PowerSeries.koszulDiff`): for every module killed by a power of `X`, its range is the
-  kernel of the multiplication map (`TauCeti.PowerSeries.range_koszulDiff`) and it is injective
-  (`TauCeti.PowerSeries.koszulDiff_injective`). Schanuel's lemma then compares the two
-  presentations `F → Q` and `R⟦X⟧ ⊗[R] Q → Q`.
-* If `Λ` is flat over `R⟦X⟧` and `F ⧸ Λ₀` is flat over `R` for a submodule `Λ₀ ≤ Λ`, then `Q` is
-  flat over `R` (`TauCeti.PowerSeries.flat_quotient_of_flat`). The point is that for an ideal `I`
-  of `R`, `X` is a nonzerodivisor on `Λ ⧸ I Λ`, so `Λ ∩ I F = I Λ`
-  (`TauCeti.PowerSeries.mem_smul_of_mem_of_mem_smul_top`).
+* If $`F` is projective and $`Q` is projective over $`R`, then $`\Lambda` is projective over
+  $`R[[X]]` ({forward}`TauCeti.PowerSeries.projective_of_projective_quotient`). The proof resolves
+  $`Q` by $`0 \to R[[X]] \otimes_R Q \to R[[X]] \otimes_R Q \to Q \to 0`, whose first map is
+  $`X \otimes 1 - 1 \otimes X` ({forward}`TauCeti.PowerSeries.koszulDiff`): for every module killed
+  by a power of $`X`, its range is the kernel of the multiplication map
+  ({forward}`TauCeti.PowerSeries.range_koszulDiff`) and it is injective
+  ({forward}`TauCeti.PowerSeries.koszulDiff_injective`). Schanuel's lemma then compares the two
+  presentations $`F \to Q` and $`R[[X]] \otimes_R Q \to Q`.
+* If $`\Lambda` is flat over $`R[[X]]` and $`F / \Lambda_0` is flat over $`R` for a submodule
+  $`\Lambda_0 \le \Lambda`, then $`Q` is flat over $`R`
+  ({forward}`TauCeti.PowerSeries.flat_quotient_of_flat`). The point is that for an ideal $`I` of
+  $`R`, $`X` is a nonzerodivisor on $`\Lambda / I \Lambda`, so $`\Lambda \cap I F = I \Lambda`
+  ({forward}`TauCeti.PowerSeries.mem_smul_of_mem_of_mem_smul_top`).
 
-The second statement is applied with `Λ₀ = X ^ N R⟦X⟧ⁿ ⊆ F = X ^ (-N) R⟦X⟧ⁿ`, where `F ⧸ Λ₀` is
-free of finite rank over `R`; together with finite presentation it gives projectivity of `Q`.
+The second statement is applied with $`\Lambda_0 = X^N R[[X]]^n \subseteq F = X^{-N} R[[X]]^n`,
+where $`F / \Lambda_0` is free of finite rank over $`R`; together with finite presentation it gives
+projectivity of $`Q`.
 
-Finally an `R`-submodule whose elements are killed by powers of `X` and that is stable under `X`
-is stable under all of `R⟦X⟧` (`TauCeti.PowerSeries.smul_mem_of_forall_X_smul_mem`), so it is an
-`R⟦X⟧`-submodule (`TauCeti.PowerSeries.submoduleOfXSMulMem`).
+Finally an $`R`-submodule whose elements are killed by powers of $`X` and that is stable under $`X`
+is stable under all of $`R[[X]]` ({forward}`TauCeti.PowerSeries.smul_mem_of_forall_X_smul_mem`), so
+it is an $`R[[X]]`-submodule ({forward}`TauCeti.PowerSeries.submoduleOfXSMulMem`).
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*,
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_,
   §1.1, the description of lattices of bounded pole order.
 -/
 
@@ -61,8 +68,8 @@ variable {R : Type*} [CommRing R]
 
 section Ideal
 
-/-- In a flat `R⟦X⟧`-module `P`, divisibility of `X ^ k • p` by the extension of an ideal of `R`
-implies that of `p`: `X` is a nonzerodivisor on `P ⧸ I P`. -/
+/-- In a flat {lean}`R⟦X⟧`-module {lean}`P`, divisibility of $`X^k \cdot p` by the extension of an
+ideal of {lean}`R` implies that of {lean}`p`: {name}`X` is a nonzerodivisor on $`P / I P`. -/
 theorem mem_map_C_smul_top_of_X_pow_smul_mem {P : Type*} [AddCommGroup P] [Module R⟦X⟧ P]
     [Module.Flat R⟦X⟧ P] {I : Ideal R} {k : ℕ} {p : P}
     (h : (X ^ k : R⟦X⟧) • p ∈ I.map C • (⊤ : Submodule R⟦X⟧ P)) :
@@ -78,8 +85,8 @@ theorem mem_map_C_smul_top_of_X_pow_smul_mem {P : Type*} [AddCommGroup P] [Modul
   rw [← Submodule.Quotient.mk_eq_zero, ← e.symm.map_eq_zero_iff]
   exact IsSMulRegular.rTensor P hreg he
 
-/-- Let `Λ ⊆ F` be a flat `R⟦X⟧`-submodule containing `X ^ k F`. Then `Λ ∩ I F = I Λ` for every
-ideal `I` of `R`. -/
+/-- Let $`\Lambda \subseteq F` be a flat {lean}`R⟦X⟧`-submodule containing $`X^k F`. Then
+$`\Lambda \cap I F = I \Lambda` for every ideal {lean}`I` of {lean}`R`. -/
 theorem mem_smul_of_mem_of_mem_smul_top {F : Type*} [AddCommGroup F] [Module R⟦X⟧ F]
     [Module R F] [IsScalarTower R R⟦X⟧ F] {Λ : Submodule R⟦X⟧ F} [Module.Flat R⟦X⟧ Λ] {k : ℕ}
     (hk : ∀ f : F, (X ^ k : R⟦X⟧) • f ∈ Λ) {I : Ideal R} {m : F} (hm : m ∈ Λ)
@@ -93,9 +100,10 @@ theorem mem_smul_of_mem_of_mem_smul_top {F : Type*} [AddCommGroup F] [Module R�
     (Submodule.mem_smul_top_iff _ Λ _).mpr hsmul
   exact (Submodule.mem_smul_top_iff _ Λ ⟨m, hm⟩).mp (mem_map_C_smul_top_of_X_pow_smul_mem hX)
 
-/-- **Flatness of an `X`-power-torsion quotient.** Let `Λ₀ ≤ Λ` be `R⟦X⟧`-submodules of `F` such
-that `Λ` contains `X ^ k F`, `Λ` is flat over `R⟦X⟧` and `F ⧸ Λ₀` is flat over `R`. Then `F ⧸ Λ`
-is flat over `R`. -/
+/-- *Flatness of an {name}`X`-power-torsion quotient.* Let $`\Lambda_0 \le \Lambda` be
+{lean}`R⟦X⟧`-submodules of {lean}`F` such that {lean}`Λ` contains $`X^k F`, {lean}`Λ` is flat over
+{lean}`R⟦X⟧` and $`F / \Lambda_0` is flat over {lean}`R`. Then $`F / \Lambda` is flat over
+{lean}`R`. -/
 theorem flat_quotient_of_flat {F : Type*} [AddCommGroup F] [Module R⟦X⟧ F] [Module R F]
     [IsScalarTower R R⟦X⟧ F] {Λ₀ Λ : Submodule R⟦X⟧ F} (hΛ₀ : Λ₀ ≤ Λ) {k : ℕ}
     (hk : ∀ f : F, (X ^ k : R⟦X⟧) • f ∈ Λ) [Module.Flat R⟦X⟧ Λ] [Module.Flat R (F ⧸ Λ₀)] :
@@ -124,8 +132,8 @@ variable {R : Type*} [CommSemiring R]
   {M : Type*} [AddCommMonoid M] [Module R⟦X⟧ M] [Module R M] [IsScalarTower R R⟦X⟧ M]
   {k : ℕ}
 
-/-- An `R`-submodule stable under `X` contains every power-series multiple of each of its
-`X`-power-torsion elements. -/
+/-- An {lean}`R`-submodule stable under {name}`X` contains every power-series multiple of each of
+its {name}`X`-power-torsion elements. -/
 theorem smul_mem_of_forall_X_smul_mem {w : M} (hk : (X ^ k : R⟦X⟧) • w = 0)
     {W : Submodule R M} (hW : ∀ w ∈ W, (X : R⟦X⟧) • w ∈ W) (a : R⟦X⟧) (hw : w ∈ W) :
     a • w ∈ W := by
@@ -133,8 +141,8 @@ theorem smul_mem_of_forall_X_smul_mem {w : M} (hk : (X ^ k : R⟦X⟧) • w = 0
     ← Polynomial.eval₂_C_X_eq_coe, ← algebraMap_eq, ← Polynomial.aeval_def]
   exact Polynomial.aeval_apply_smul_mem_of_le_comap' hw _ X hW
 
-/-- An `R`-submodule stable under `X` whose elements are killed by powers of `X`, as an
-`R⟦X⟧`-submodule. -/
+/-- An {lean}`R`-submodule stable under {name}`X` whose elements are killed by powers of {name}`X`,
+as an {lean}`R⟦X⟧`-submodule. -/
 def submoduleOfXSMulMem {W : Submodule R M}
     (hk : ∀ w ∈ W, ∃ k : ℕ, (X ^ k : R⟦X⟧) • w = 0)
     (hW : ∀ w ∈ W, (X : R⟦X⟧) • w ∈ W) : Submodule R⟦X⟧ M where
@@ -156,8 +164,8 @@ theorem restrictScalars_submoduleOfXSMulMem {W : Submodule R M}
     (submoduleOfXSMulMem hk hW).restrictScalars R = W :=
   Submodule.ext fun _ ↦ Iff.rfl
 
-/-- An `R⟦X⟧`-submodule whose elements are killed by powers of `X` is recovered by restricting
-scalars and applying `submoduleOfXSMulMem`. -/
+/-- An {lean}`R⟦X⟧`-submodule whose elements are killed by powers of {name}`X` is recovered by
+restricting scalars and applying {name}`submoduleOfXSMulMem`. -/
 @[simp]
 theorem submoduleOfXSMulMem_restrictScalars {W : Submodule R⟦X⟧ M}
     (hk : ∀ w ∈ W, ∃ k : ℕ, (X ^ k : R⟦X⟧) • w = 0)
@@ -165,9 +173,9 @@ theorem submoduleOfXSMulMem_restrictScalars {W : Submodule R⟦X⟧ M}
     submoduleOfXSMulMem (W := W.restrictScalars R) hk hW = W :=
   Submodule.ext fun _ ↦ Iff.rfl
 
-/-- A finitely generated `R⟦X⟧`-submodule whose elements are killed by powers of `X` is finitely
-generated over `R`: it is spanned by the `X ^ i • x` with `x` among its generators and `i` below
-an exponent killing `x`. -/
+/-- A finitely generated {lean}`R⟦X⟧`-submodule whose elements are killed by powers of {name}`X` is
+finitely generated over {lean}`R`: it is spanned by the $`X^i \cdot x` with $`x` among its
+generators and $`i` below an exponent killing $`x`. -/
 theorem fg_restrictScalars_of_fg_of_forall_X_pow_smul_eq_zero {W : Submodule R⟦X⟧ M}
     (hk : ∀ w ∈ W, ∃ k : ℕ, (X ^ k : R⟦X⟧) • w = 0) (hW : W.FG) : (W.restrictScalars R).FG := by
   let : Module R[X] M := Module.compHom M (algebraMap R[X] R⟦X⟧)
@@ -212,8 +220,9 @@ section Resolution
 variable (Q : Type*) [AddCommGroup Q] [Module R⟦X⟧ Q] [Module R Q] [IsScalarTower R R⟦X⟧ Q]
 
 variable (R) in
-/-- The map `X ⊗ 1 - 1 ⊗ X` on `R⟦X⟧ ⊗[R] Q`, for an `R⟦X⟧`-module `Q`. When `Q` is killed by a
-power of `X`, it is injective with cokernel `Q`. -/
+/-- The map $`X \otimes 1 - 1 \otimes X` on {lean}`R⟦X⟧ ⊗[R] Q`, for an {lean}`R⟦X⟧`-module
+{lean}`Q`. When {lean}`Q` is killed by a power of {name}`X`, it is injective with cokernel
+{lean}`Q`. -/
 noncomputable def koszulDiff : R⟦X⟧ ⊗[R] Q →ₗ[R⟦X⟧] R⟦X⟧ ⊗[R] Q :=
   (X : R⟦X⟧) • LinearMap.id - ((LinearMap.lsmul R⟦X⟧ Q X).restrictScalars R).baseChange R⟦X⟧
 
@@ -224,14 +233,15 @@ theorem koszulDiff_tmul (a : R⟦X⟧) (q : Q) :
     koszulDiff R Q (a ⊗ₜ q) = (X * a) ⊗ₜ q - a ⊗ₜ ((X : R⟦X⟧) • q) := by
   simp [koszulDiff, smul_tmul']
 
-/-- The multiplication map `R⟦X⟧ ⊗[R] Q → Q` kills the image of `X ⊗ 1 - 1 ⊗ X`. -/
+/-- The multiplication map {lean}`R⟦X⟧ ⊗[R] Q → Q` kills the image of $`X \otimes 1 - 1 \otimes X`.
+-/
 theorem liftBaseChange_comp_koszulDiff_eq_zero :
     (LinearMap.id : Q →ₗ[R] Q).liftBaseChange R⟦X⟧ ∘ₗ koszulDiff R Q = 0 :=
   TensorProduct.AlgebraTensorModule.curry_injective <| LinearMap.ext₂ fun a q ↦ by
     simp [mul_smul, smul_comm a]
 
-/-- For `Q` killed by `X ^ k`, the image of `X ⊗ 1 - 1 ⊗ X` is the kernel of the multiplication
-map `R⟦X⟧ ⊗[R] Q → Q`. -/
+/-- For {lean}`Q` killed by $`X^k`, the image of $`X \otimes 1 - 1 \otimes X` is the kernel of the
+multiplication map {lean}`R⟦X⟧ ⊗[R] Q → Q`. -/
 theorem range_koszulDiff {k : ℕ} (hk : ∀ q : Q, (X ^ k : R⟦X⟧) • q = 0) :
     LinearMap.range (koszulDiff R Q) =
       LinearMap.ker ((LinearMap.id : Q →ₗ[R] Q).liftBaseChange R⟦X⟧) := by
@@ -275,7 +285,8 @@ theorem range_koszulDiff {k : ℕ} (hk : ∀ q : Q, (X ^ k : R⟦X⟧) • q = 0
   intro x hx
   simpa [LinearMap.mem_ker.mp hx] using hsub x
 
-/-- For `Q` killed by a power of `X`, the map `X ⊗ 1 - 1 ⊗ X` on `R⟦X⟧ ⊗[R] Q` is injective. -/
+/-- For {lean}`Q` killed by a power of {name}`X`, the map $`X \otimes 1 - 1 \otimes X` on
+{lean}`R⟦X⟧ ⊗[R] Q` is injective. -/
 theorem koszulDiff_injective {k : ℕ} (hk : ∀ q : Q, (X ^ k : R⟦X⟧) • q = 0) :
     Function.Injective (koszulDiff R Q) := by
   set f : Module.End R Q := Algebra.lsmul R R Q (X : R⟦X⟧)
@@ -313,9 +324,9 @@ theorem koszulDiff_injective {k : ℕ} (hk : ∀ q : Q, (X ^ k : R⟦X⟧) • q
   rw [← hgeom, mul_apply_eq_comp, mul_apply_eq_comp]
   exact congrArg _ huv
 
-/-- **Projectivity of a submodule with `X`-power-torsion quotient.** Let `F` be a projective
-`R⟦X⟧`-module and `Λ ⊆ F` a submodule containing `X ^ k F`. If `F ⧸ Λ` is projective over `R`,
-then `Λ` is projective over `R⟦X⟧`. -/
+/-- *Projectivity of a submodule with {name}`X`-power-torsion quotient.* Let {lean}`F` be a
+projective {lean}`R⟦X⟧`-module and $`\Lambda \subseteq F` a submodule containing $`X^k F`. If
+$`F / \Lambda` is projective over {lean}`R`, then {lean}`Λ` is projective over {lean}`R⟦X⟧`. -/
 theorem projective_of_projective_quotient {F : Type*} [AddCommGroup F] [Module R⟦X⟧ F]
     [Module R F] [IsScalarTower R R⟦X⟧ F] [Module.Projective R⟦X⟧ F] {Λ : Submodule R⟦X⟧ F}
     {k : ℕ} (hk : ∀ f : F, (X ^ k : R⟦X⟧) • f ∈ Λ) [Module.Projective R (F ⧸ Λ)] :

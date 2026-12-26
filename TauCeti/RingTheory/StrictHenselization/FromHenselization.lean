@@ -7,26 +7,29 @@ module
 
 public import TauCeti.RingTheory.StrictHenselization.Local
 public import TauCeti.RingTheory.Henselization.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From ordinary to strict henselization
 
-For a local ring `R` with a local map to a henselian local ring `Ω`, there is a canonical
-local map from the ordinary henselization of `R` to the colimit of its `Ω`-pointed étale
-neighbourhoods. In particular, taking `Ω` to be a separable closure of the residue field gives
+For a local ring $`R` with a local map to a henselian local ring $`\Omega`, there is a canonical
+local map from the ordinary henselization of $`R` to the colimit of its $`\Omega`-pointed étale
+neighbourhoods. In particular, taking $`\Omega` to be a separable closure of the residue field gives
 the comparison from ordinary to strict henselization. This comparison is needed to relate
 their completions.
 
-The construction does not require henselianity of the pointed colimit. The universal map
-from the ordinary henselization to `Ω` points every ordinary étale neighbourhood. The maps
-from these pointed neighbourhoods into the pointed colimit then induce the comparison.
-It is the unique `R`-algebra map between these rings, and its composite with `toTarget` is
-the universal map to `Ω`.
+The construction does not require henselianity of the pointed colimit. The universal map from the
+ordinary henselization to $`\Omega` points every ordinary étale neighbourhood. The maps from these
+pointed neighbourhoods into the pointed colimit then induce the comparison. It is the unique
+$`R`-algebra map between these rings, and its composite with
+{forward_lean (ns := TauCeti.StrictHenselization)}`toTarget` is the universal map to $`\Omega`.
 
 ## References
 
 * Stacks Project, Tag 04GP, property (1).
-* `TauCeti.Henselization.lift` and `TauCeti.Henselization.descOfCompatible` supply the
+* {name}`TauCeti.Henselization.lift` and {name}`TauCeti.Henselization.descOfCompatible` supply the
   ordinary henselization's universal map and its colimit construction.
 -/
 
@@ -68,8 +71,9 @@ private theorem pointedStage_comp
   stage_naturality R Ω (pointedNeighbourhoodHom R Ω f)
 
 /-- The canonical comparison from the ordinary henselization to the colimit of pointed étale
-neighbourhoods. For `Ω` a separable closure of the residue field, this is the map from ordinary
-to strict henselization. It is local and is the unique `R`-algebra map between these rings. -/
+neighbourhoods. For {lean}`Ω` a separable closure of the residue field, this is the map from
+ordinary to strict henselization. It is local and is the unique {lean}`R`-algebra map between these
+rings. -/
 @[stacks 04GP "(1), comparison map"]
 noncomputable def fromHenselization :
     Henselization.algebra (maximalIdeal R) →ₐ[R] algebra R Ω :=
@@ -83,7 +87,7 @@ theorem toTarget_comp_fromHenselization :
       Henselization.lift (map_maximalIdeal_le (algebraMap R Ω)) :=
   Henselization.eq_lift _ _
 
-/-- Elementwise form of `toTarget_comp_fromHenselization`. -/
+/-- Elementwise form of {name}`toTarget_comp_fromHenselization`. -/
 @[simp]
 theorem toTarget_fromHenselization (x : Henselization.algebra (maximalIdeal R)) :
     toTarget R Ω (fromHenselization R Ω x) =
@@ -91,7 +95,7 @@ theorem toTarget_fromHenselization (x : Henselization.algebra (maximalIdeal R)) 
   DFunLike.congr_fun (toTarget_comp_fromHenselization R Ω) x
 
 /-- The map from ordinary to strict henselization is a local homomorphism. More generally,
-this holds for any henselian local pointing ring receiving a local map from `R`. -/
+this holds for any henselian local pointing ring receiving a local map from {lean}`R`. -/
 @[stacks 04GP "(1), local map"]
 instance isLocalHom_fromHenselization : IsLocalHom (fromHenselization R Ω) := by
   have : IsLocalHom (Henselization.lift (map_maximalIdeal_le (algebraMap R Ω))) :=
@@ -100,7 +104,7 @@ instance isLocalHom_fromHenselization : IsLocalHom (fromHenselization R Ω) := b
     toTarget_comp_fromHenselization R Ω ▸ this
   exact ⟨fun x hx ↦ this.map_nonunit x (hx.map (toTarget R Ω))⟩
 
-/-- Every `R`-algebra map from the ordinary henselization to the pointed colimit agrees with
+/-- Every {lean}`R`-algebra map from the ordinary henselization to the pointed colimit agrees with
 the canonical comparison, without any henselianity assumption on the colimit. -/
 theorem eq_fromHenselization
     (f : Henselization.algebra (maximalIdeal R) →ₐ[R] algebra R Ω) :

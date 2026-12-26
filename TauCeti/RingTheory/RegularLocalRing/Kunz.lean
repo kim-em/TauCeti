@@ -28,51 +28,54 @@ import TauCeti.RingTheory.RegularLocalRing.Descent
 import TauCeti.RingTheory.RegularLocalRing.Frobenius
 import TauCeti.RingTheory.RegularLocalRing.MvPowerSeries
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kunz's theorem: flat Frobenius characterizes regularity
 
-Let `R` be a Noetherian ring of prime characteristic `p`. If the Frobenius endomorphism
-`x ↦ x ^ p` of `R` is flat, then `R` is a regular ring (`TauCeti.IsRegularRing.of_flat_frobenius`).
-Together with the converse `TauCeti.IsRegularRing.flat_frobenius`, this is Kunz's
-characterization of regular rings in characteristic `p`
-(`TauCeti.isRegularRing_iff_flat_frobenius`).
+Let $`R` be a Noetherian ring of prime characteristic $`p`. If the Frobenius endomorphism
+$`x \mapsto x^p` of $`R` is flat, then $`R` is a regular ring
+({forward}`TauCeti.IsRegularRing.of_flat_frobenius`). Together with the converse
+{name}`TauCeti.IsRegularRing.flat_frobenius`, this is Kunz's characterization of regular rings in
+characteristic $`p` ({forward}`TauCeti.isRegularRing_iff_flat_frobenius`).
 
 We follow the proof of Bhatt–Scholze through perfection rather than Kunz's length count.
 
-* Flatness of Frobenius localizes, so it suffices to treat a Noetherian local ring `R`. It passes
-  to the completion `R̂` (`TauCeti.AdicCompletion.flat_frobenius`), and regularity descends from
-  `R̂` along the faithfully flat map `R → R̂` (`TauCeti.IsRegularLocalRing.of_faithfullyFlat`), so
-  we may assume that `R` is complete.
-* By the Cohen structure theorem (`TauCeti.exists_surjective_mvPowerSeries_spanFinrank`), a
-  complete Noetherian local ring of characteristic `p` is a quotient of a power series ring
-  `P₀ = κ⟦x₁, …, x_e⟧` over its residue field, which is a regular local ring
-  (`TauCeti.MvPowerSeries.isRegularLocalRing`).
-* The perfection `R_perf` is then a perfect quotient of the perfection of the regular ring `P₀`,
-  so every `R_perf`-module has projective dimension at most `dim P₀ + 1`
-  (`IsPerfectClosure.hasProjectiveDimensionLE_succ_of_isRegularRing_of_surjective`).
-* Because Frobenius of `R` is flat, so is `R → R_perf` (`RingHom.Flat.of_isPerfectClosure`), and
-  this map is faithfully flat since it induces a homeomorphism of prime spectra. Projective
-  dimension of finite modules over a Noetherian ring descends along faithfully flat maps
-  (`ModuleCat.projectiveDimension_tensorProduct`), so the residue field of `R` has finite
-  projective dimension, and `R` is regular by Serre's criterion
-  (`TauCeti.isRegularLocalRing_iff_projectiveDimension_ne_top`).
+* Flatness of Frobenius localizes, so it suffices to treat a Noetherian local ring $`R`. It passes
+  to the completion $`\hat{R}` ({name}`TauCeti.AdicCompletion.flat_frobenius`), and regularity
+  descends from $`\hat{R}` along the faithfully flat map $`R \to \hat{R}`
+  ({name}`TauCeti.IsRegularLocalRing.of_faithfullyFlat`), so we may assume that $`R` is complete.
+* By the Cohen structure theorem ({name}`TauCeti.exists_surjective_mvPowerSeries_spanFinrank`), a
+  complete Noetherian local ring of characteristic $`p` is a quotient of a power series ring
+  $`P_0 = \kappa[[x_1, \ldots, x_e]]` over its residue field, which is a regular local ring
+  ({name}`TauCeti.MvPowerSeries.isRegularLocalRing`).
+* The perfection $`R_{\mathrm{perf}}` is then a perfect quotient of the perfection of the regular
+  ring $`P_0`, so every $`R_{\mathrm{perf}}`-module has projective dimension at most $`\dim P_0 + 1`
+  ({name}`IsPerfectClosure.hasProjectiveDimensionLE_succ_of_isRegularRing_of_surjective`).
+* Because Frobenius of $`R` is flat, so is $`R \to R_{\mathrm{perf}}`
+  ({name}`RingHom.Flat.of_isPerfectClosure`), and this map is faithfully flat since it induces a
+  homeomorphism of prime spectra. Projective dimension of finite modules over a Noetherian ring
+  descends along faithfully flat maps ({name}`ModuleCat.projectiveDimension_tensorProduct`), so the
+  residue field of $`R` has finite projective dimension, and $`R` is regular by Serre's criterion
+  ({name}`TauCeti.isRegularLocalRing_iff_projectiveDimension_ne_top`).
 
 ## Main results
 
-* `TauCeti.IsRegularLocalRing.of_flat_frobenius`: a Noetherian local ring of characteristic `p`
-  with flat Frobenius is a regular local ring.
-* `TauCeti.IsRegularRing.of_flat_frobenius`: a Noetherian ring of characteristic `p` with flat
-  Frobenius is a regular ring.
-* `TauCeti.isRegularLocalRing_iff_flat_frobenius`, `TauCeti.isRegularRing_iff_flat_frobenius`:
-  **Kunz's theorem**, a Noetherian (local) ring of characteristic `p` is regular exactly when its
-  Frobenius endomorphism is flat.
+* {forward}`TauCeti.IsRegularLocalRing.of_flat_frobenius`: a Noetherian local ring of characteristic
+  $`p` with flat Frobenius is a regular local ring.
+* {forward}`TauCeti.IsRegularRing.of_flat_frobenius`: a Noetherian ring of characteristic $`p` with
+  flat Frobenius is a regular ring.
+* {forward}`TauCeti.isRegularLocalRing_iff_flat_frobenius`,
+  {forward}`TauCeti.isRegularRing_iff_flat_frobenius`: *Kunz's theorem*, a Noetherian (local) ring
+  of characteristic $`p` is regular exactly when its Frobenius endomorphism is flat.
 
 ## References
 
-* E. Kunz, *Characterizations of regular local rings of characteristic p*, Amer. J. Math. 91
+* E. Kunz, _Characterizations of regular local rings of characteristic p_, Amer. J. Math. 91
   (1969), 772–784, Theorem 2.1.
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*,
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_,
   Invent. Math. 209 (2017), Corollary 11.35 and its proof.
 * [Stacks Project, Tag 0EC0](https://stacks.math.columbia.edu/tag/0EC0).
 -/
@@ -87,9 +90,10 @@ namespace TauCeti
 
 variable {R : Type u} [CommRing R] (p : ℕ) [hp : Fact p.Prime] [CharP R p]
 
-/-- The case of a complete local ring: through a Cohen presentation, the perfection of `R` is a
-perfect quotient of the perfection of a regular local ring, so it has finite global dimension, and
-this descends to the residue field of `R` along the faithfully flat map `R → R_perf`. -/
+/-- The case of a complete local ring: through a Cohen presentation, the perfection of {lean}`R` is
+a perfect quotient of the perfection of a regular local ring, so it has finite global dimension, and
+this descends to the residue field of {lean}`R` along the faithfully flat map
+$`R \to R_{\mathrm{perf}}`. -/
 private theorem isRegularLocalRing_of_flat_frobenius_of_isAdicComplete [IsLocalRing R]
     [IsNoetherianRing R] [IsAdicComplete (maximalIdeal R) R] (h : (frobenius R p).Flat) :
     IsRegularLocalRing R := by
@@ -122,8 +126,8 @@ private theorem isRegularLocalRing_of_flat_frobenius_of_isAdicComplete [IsLocalR
     IsPerfectClosure.hasProjectiveDimensionLE_succ_of_isRegularRing_of_surjective
       (PerfectClosure.of P₀ p) p hd hf _⟩
 
-/-- **The converse of Kunz's theorem, local form.** A Noetherian local ring of prime
-characteristic `p` whose Frobenius endomorphism is flat is a regular local ring. -/
+/-- *The converse of Kunz's theorem, local form.* A Noetherian local ring of prime
+characteristic {lean}`p` whose Frobenius endomorphism is flat is a regular local ring. -/
 @[stacks 0EC0 "flatness of Frobenius implies regularity"]
 theorem IsRegularLocalRing.of_flat_frobenius [IsLocalRing R] [IsNoetherianRing R]
     (h : (frobenius R p).Flat) : IsRegularLocalRing R := by
@@ -134,7 +138,7 @@ theorem IsRegularLocalRing.of_flat_frobenius [IsLocalRing R] [IsNoetherianRing R
     (AdicCompletion.flat_frobenius p h)
   exact IsRegularLocalRing.of_faithfullyFlat (S := AdicCompletion (maximalIdeal R) R)
 
-/-- **The converse of Kunz's theorem.** A Noetherian ring of prime characteristic `p` whose
+/-- *The converse of Kunz's theorem.* A Noetherian ring of prime characteristic {lean}`p` whose
 Frobenius endomorphism is flat is a regular ring (Bhatt–Scholze, Corollary 11.35). -/
 @[stacks 0EC0 "flatness of Frobenius implies regularity"]
 theorem IsRegularRing.of_flat_frobenius [IsNoetherianRing R] (h : (frobenius R p).Flat) :
@@ -144,14 +148,14 @@ theorem IsRegularRing.of_flat_frobenius [IsNoetherianRing R] (h : (frobenius R p
   rw [localRingHom_frobenius] at h'
   exact IsRegularLocalRing.of_flat_frobenius p h'
 
-/-- **Kunz's theorem, local form.** A Noetherian local ring of prime characteristic `p` is a
+/-- *Kunz's theorem, local form.* A Noetherian local ring of prime characteristic {lean}`p` is a
 regular local ring exactly when its Frobenius endomorphism is flat. -/
 @[stacks 0EC0]
 theorem isRegularLocalRing_iff_flat_frobenius [IsLocalRing R] [IsNoetherianRing R] :
     IsRegularLocalRing R ↔ (frobenius R p).Flat :=
   ⟨fun _ ↦ IsRegularLocalRing.flat_frobenius p, IsRegularLocalRing.of_flat_frobenius p⟩
 
-/-- **Kunz's theorem.** A Noetherian ring of prime characteristic `p` is a regular ring exactly
+/-- *Kunz's theorem.* A Noetherian ring of prime characteristic {lean}`p` is a regular ring exactly
 when its Frobenius endomorphism is flat (Kunz, Theorem 2.1). -/
 @[stacks 0EC0]
 theorem isRegularRing_iff_flat_frobenius [IsNoetherianRing R] :

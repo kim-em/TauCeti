@@ -8,21 +8,26 @@ module
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 public import Mathlib.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer torsion and reduction in subrings
 
-Let `S` be a subring of `R`, and let `n : ℕ` have nonzero image in `R`. If `R` has no zero
-divisors, then `S` has no `n`-torsion. If `S` is commutative and has finite quotients by nonzero
-ideals, then its additive reduction `S ⧸ nS` is finite.
+Let $`S` be a subring of $`R`, and let $`n : \mathbb{N}` have nonzero image in $`R`. If $`R` has no
+zero divisors, then $`S` has no $`n`-torsion. If $`S` is commutative and has finite quotients by
+nonzero ideals, then its additive reduction $`S / nS` is finite.
 
 The hypotheses use the cast into the ambient ring, so these instances apply directly to rings
 of integers in valued fields without a separate nonvanishing assumption on the subring cast.
 
 ## Main results
 
-* `Subring.subsingleton_torsionBy`: no `n`-torsion in a subring of a ring without zero divisors.
-* `Subring.finite_quotSMulTop`: finite reduction modulo `n` in a subring with finite quotients.
+* {forward}`Subring.subsingleton_torsionBy`: no $`n`-torsion in a subring of a ring without zero
+  divisors.
+* {forward}`Subring.finite_quotSMulTop`: finite reduction modulo $`n` in a subring with finite
+  quotients.
 -/
 
 public section
@@ -31,8 +36,8 @@ open scoped Pointwise
 
 namespace Subring
 
-/-- A subring of a ring without zero divisors has no `n`-torsion when `n` is nonzero in the
-ambient ring. -/
+/-- A subring of a ring without zero divisors has no {lean}`n`-torsion when {lean}`n` is nonzero in
+the ambient ring. -/
 instance subsingleton_torsionBy {R : Type*} [Ring R] [NoZeroDivisors R] (S : Subring R)
     (n : ℕ) [NeZero (n : R)] : Subsingleton (Submodule.torsionBy ℤ S (n : ℤ)) := by
   have hn : (n : S) ≠ 0 := fun h ↦ NeZero.ne (n : R) (congrArg Subtype.val h)
@@ -41,8 +46,8 @@ instance subsingleton_torsionBy {R : Type*} [Ring R] [NoZeroDivisors R] (S : Sub
   simpa only [Submodule.mem_torsionBy_iff, natCast_zsmul, nsmul_eq_mul, mul_eq_zero, hn,
     false_or] using hx
 
-/-- The additive reduction of a subring with finite quotients modulo `n` is finite when `n` is
-nonzero in the ambient ring. -/
+/-- The additive reduction of a subring with finite quotients modulo {lean}`n` is finite when
+{lean}`n` is nonzero in the ambient ring. -/
 instance finite_quotSMulTop {R : Type*} [CommRing R] (S : Subring R)
     [Ring.HasFiniteQuotients S] (n : ℕ) [NeZero (n : R)] :
     Finite (QuotSMulTop (n : ℤ) S) := by

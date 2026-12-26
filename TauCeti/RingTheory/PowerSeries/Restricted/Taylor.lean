@@ -10,58 +10,66 @@ public import TauCeti.RingTheory.PowerSeries.Taylor
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.RingTheory.PowerSeries.GaussNorm
 import TauCeti.RingTheory.PowerSeries.Restricted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor translation of restricted power series
 
-Let `R` be a complete ultrametric normed commutative ring and `f = ∑ aₖ Xᵏ` a power series over
-`R` restricted at a radius `c`, so that `‖aₖ‖ cᵏ → 0` and `f` converges on the closed disc
-`‖x‖ ≤ c`. For a point `a` of that disc, the Taylor translate `taylor a f = ∑ₙ (Δⁿ f)(a) Xⁿ`,
-whose coefficients are the values at `a` of the Hasse derivatives of `f`, is the expansion of `f`
-at `a`. This file shows that it is again restricted at `c`, with the same Gauss norm, and that it
-is the series `f(X + a)` on the whole closed disc:
+Let $`R` be a complete ultrametric normed commutative ring and $`f = \sum a_k X^k` a power series
+over $`R` restricted at a radius $`c`, so that $`\|a_k\| c^k \to 0` and $`f` converges on the closed
+disc $`\|x\| \le c`. For a point $`a` of that disc, the Taylor translate
+$`\operatorname{taylor}(a, f) = \sum_n (\Delta^n f)(a) X^n`, whose coefficients are the values at
+$`a` of the Hasse derivatives of $`f`, is the expansion of $`f` at $`a`. This file shows that it is
+again restricted at $`c`, with the same Gauss norm, and that it is the series $`f(X + a)` on the
+whole closed disc:
 
-```text
+```
 ‖(Δⁿ f)(a)‖ cⁿ ≤ ‖f‖_c,    ‖taylor a f‖_c = ‖f‖_c,    f(b + a) = ∑ₙ (Δⁿ f)(a) bⁿ  for ‖b‖ ≤ c.
 ```
 
-Unlike the archimedean case there is no loss of radius: the expansion of `f` at any point of the
-closed disc of radius `c` converges on the same disc. Translation commutes with Hasse
-derivatives, is additive and multiplicative, and translations by `a` and `b` compose to the
-translation by `b + a`; in particular translation by `-a` inverts translation by `a`. No
+Unlike the archimedean case there is no loss of radius: the expansion of $`f` at any point of the
+closed disc of radius $`c` converges on the same disc. Translation commutes with Hasse
+derivatives, is additive and multiplicative, and translations by $`a` and $`b` compose to the
+translation by $`b + a`; in particular translation by $`-a` inverts translation by $`a`. No
 factorial is inverted, so all of this holds in every characteristic, for instance over finite
-extensions of `ℚ_p` with any ramification.
+extensions of $`\mathbb{Q}_p` with any ramification.
 
-Splitting the expansion of `f` at `a` after its first `T` terms gives the **Taylor remainder
-estimate**: if `‖(Δᵗ f)(a)‖ ‖y‖ᵗ ≤ ε` for `t < T`, then
-`‖f(y + a)‖ ≤ max ε (‖f‖_c (‖y‖ / c) ^ T)` for `‖y‖ ≤ c`. This is the local analytic estimate
-used to pass from small divided derivatives of an auxiliary function at one point to its size
-near that point in the method of linear forms in `p`-adic logarithms.
+Splitting the expansion of $`f` at $`a` after its first $`T` terms gives the *Taylor remainder
+estimate*: if $`\|(\Delta^t f)(a)\| \|y\|^t \le \varepsilon` for $`t < T`, then
+$`\|f(y + a)\| \le \max \varepsilon (\|f\|_c (\|y\| / c)^T)` for $`\|y\| \le c`. This is the local
+analytic estimate used to pass from small divided derivatives of an auxiliary function at one point
+to its size near that point in the method of linear forms in $`p`-adic logarithms.
 
-These are the one-variable counterparts, stated for `PowerSeries` and its Hasse derivatives, of
-the multivariable translation `TauCeti.MvPowerSeries.restrictedTranslate` of Tate algebras, and
-the restricted counterparts of the Taylor translation of entire series
-(`PowerSeries.IsEntire.evalAt_taylor`).
+These are the one-variable counterparts, stated for {name}`PowerSeries` and its Hasse derivatives,
+of the multivariable translation
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.AnalyticSubst")}`TauCeti.MvPowerSeries.restrictedTranslate`
+of Tate algebras, and the restricted counterparts of the Taylor translation of entire series
+({name (scope := "TauCeti.RingTheory.PowerSeries.Entire.Taylor")}`PowerSeries.IsEntire.evalAt_taylor`).
 
 ## Main results
 
-* `PowerSeries.norm_evalAt_hasseDeriv_mul_pow_le_gaussNorm`: the coefficients of the expansion at
-  a point of the closed disc satisfy `‖(Δⁿ f)(a)‖ cⁿ ≤ ‖f‖_c`.
-* `PowerSeries.IsRestricted.taylor`: the expansion at a point of the closed disc of radius `c` is
-  restricted at `c`.
-* `PowerSeries.IsRestricted.evalAt_taylor`, `PowerSeries.IsRestricted.hasSum_taylor`: the Taylor
-  identity `(taylor a f)(b) = f(b + a)` and the convergent Taylor expansion of `f` at `a`.
-* `PowerSeries.IsRestricted.hasseDeriv_taylor`, `PowerSeries.IsRestricted.taylor_taylor`,
-  `PowerSeries.IsRestricted.taylor_add`, `PowerSeries.IsRestricted.taylor_smul`,
-  `PowerSeries.IsRestricted.taylor_mul`: translation commutes with Hasse derivatives, composes,
-  and is linear and multiplicative on restricted series.
-* `PowerSeries.IsRestricted.gaussNorm_taylor`: translation preserves the Gauss norm.
-* `PowerSeries.IsRestricted.norm_evalAt_add_le_max`: the Taylor remainder estimate.
+* {forward}`PowerSeries.norm_evalAt_hasseDeriv_mul_pow_le_gaussNorm`: the coefficients of the
+  expansion at a point of the closed disc satisfy $`\|(\Delta^n f)(a)\| c^n \le \|f\|_c`.
+* {forward}`PowerSeries.IsRestricted.taylor`: the expansion at a point of the closed disc of radius
+  $`c` is restricted at $`c`.
+* {forward}`PowerSeries.IsRestricted.evalAt_taylor`,
+  {forward}`PowerSeries.IsRestricted.hasSum_taylor`: the Taylor identity
+  $`(\operatorname{taylor}(a, f))(b) = f(b + a)` and the convergent Taylor expansion of $`f` at
+  $`a`.
+* {forward}`PowerSeries.IsRestricted.hasseDeriv_taylor`,
+  {forward}`PowerSeries.IsRestricted.taylor_taylor`, {forward}`PowerSeries.IsRestricted.taylor_add`,
+  {forward}`PowerSeries.IsRestricted.taylor_smul`, {forward}`PowerSeries.IsRestricted.taylor_mul`:
+  translation commutes with Hasse derivatives, composes, and is linear and multiplicative on
+  restricted series.
+* {forward}`PowerSeries.IsRestricted.gaussNorm_taylor`: translation preserves the Gauss norm.
+* {forward}`PowerSeries.IsRestricted.norm_evalAt_add_le_max`: the Taylor remainder estimate.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §1.
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, §5.1.
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §1.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, §5.1.
 -/
 
 public section
@@ -73,24 +81,25 @@ open scoped Topology
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c : ℝ} {f g : R⟦X⟧} {a b : R}
 
-/-- **Coefficients of the expansion at a point.** Over an ultrametric normed ring, for a series
-with a Gauss norm at a radius `c` and a point `a` with `‖a‖ ≤ c`, the `n`-th coefficient
-`(Δⁿ f)(a)` of the expansion of `f` at `a` satisfies `‖(Δⁿ f)(a)‖ cⁿ ≤ ‖f‖_c`. -/
+/-- *Coefficients of the expansion at a point.* Over an ultrametric normed ring, for a series with a
+Gauss norm at a radius {lean}`c` and a point {lean}`a` with $`\|a\| \le c`, the {lean}`n`-th
+coefficient $`(\Delta^n f)(a)` of the expansion of {lean}`f` at {lean}`a` satisfies
+$`\|(\Delta^n f)(a)\| c^n \le \|f\|_c`. -/
 theorem norm_evalAt_hasseDeriv_mul_pow_le_gaussNorm (hf : f.HasGaussNorm norm c)
     (ha : ‖a‖ ≤ c) (n : ℕ) : ‖(hasseDeriv n f).evalAt a‖ * c ^ n ≤ f.gaussNorm norm c :=
   norm_evalAt_hasseDeriv_mul_pow_le_of_forall ha n fun m ↦ le_gaussNorm _ _ f hf (m + n)
 
-/-- **Translation does not increase the Gauss norm.** Over an ultrametric normed ring, for a
-series with a Gauss norm at a radius `c` and a point `a` with `‖a‖ ≤ c`,
-`‖taylor a f‖_c ≤ ‖f‖_c`. -/
+/-- *Translation does not increase the Gauss norm.* Over an ultrametric normed ring, for a
+series with a Gauss norm at a radius {lean}`c` and a point {lean}`a` with $`\|a\| \le c`,
+$`\|\operatorname{taylor}(a, f)\|_c \le \|f\|_c`. -/
 theorem gaussNorm_taylor_le (hf : f.HasGaussNorm norm c) (ha : ‖a‖ ≤ c) :
     (taylor a f).gaussNorm norm c ≤ f.gaussNorm norm c :=
   (gaussNorm_eq _ _ _).trans_le <| ciSup_le fun n ↦ by
     simpa only [coeff_taylor] using norm_evalAt_hasseDeriv_mul_pow_le_gaussNorm hf ha n
 
-/-- **Translates of restricted series are restricted.** Over an ultrametric normed ring, if `f` is
-restricted at the radius `c` and `‖a‖ ≤ c`, then the expansion `taylor a f` of `f` at `a` is
-restricted at `c`: no radius is lost. -/
+/-- *Translates of restricted series are restricted.* Over an ultrametric normed ring, if {lean}`f`
+is restricted at the radius {lean}`c` and $`\|a\| \le c`, then the expansion {lean}`taylor a f` of
+{lean}`f` at {lean}`a` is restricted at {lean}`c`: no radius is lost. -/
 theorem IsRestricted.taylor (hf : f.IsRestricted c) (ha : ‖a‖ ≤ c) :
     (PowerSeries.taylor a f).IsRestricted c := by
   rcases ((norm_nonneg a).trans ha).eq_or_lt with rfl | hc
@@ -108,9 +117,9 @@ theorem IsRestricted.taylor (hf : f.IsRestricted c) (ha : ‖a‖ ≤ c) :
 
 variable [CompleteSpace R]
 
-/-- **The Taylor identity for restricted series.** Over a complete ultrametric normed ring, if `f`
-is restricted at the radius `c` and `‖a‖ ≤ c`, `‖b‖ ≤ c`, then the expansion of `f` at `a`
-evaluated at `b` is `f(b + a)`. -/
+/-- *The Taylor identity for restricted series.* Over a complete ultrametric normed ring, if
+{lean}`f` is restricted at the radius {lean}`c` and $`\|a\| \le c`, $`\|b\| \le c`, then the
+expansion of {lean}`f` at {lean}`a` evaluated at {lean}`b` is $`f(b + a)`. -/
 theorem IsRestricted.evalAt_taylor (hf : f.IsRestricted c) (ha : ‖a‖ ≤ c) (hb : ‖b‖ ≤ c) :
     (PowerSeries.taylor a f).evalAt b = f.evalAt (b + a) := by
   refine evalAt_taylor_of_summable (NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero ?_)
@@ -133,9 +142,9 @@ theorem IsRestricted.evalAt_taylor (hf : f.IsRestricted c) (ha : ‖a‖ ≤ c) 
         rw [add_comm p.2 p.1, pow_add]
         ring
 
-/-- **The Taylor expansion of a restricted series.** Over a complete ultrametric normed ring, if
-`f` is restricted at the radius `c` and `‖a‖ ≤ c`, `‖b‖ ≤ c`, then
-`f(b + a) = ∑ₖ (Δᵏ f)(a) bᵏ`. -/
+/-- *The Taylor expansion of a restricted series.* Over a complete ultrametric normed ring, if
+{lean}`f` is restricted at the radius {lean}`c` and $`\|a\| \le c`, $`\|b\| \le c`, then
+$`f(b + a) = \sum_k (\Delta^k f)(a) b^k`. -/
 theorem IsRestricted.hasSum_taylor (hf : f.IsRestricted c) (ha : ‖a‖ ≤ c) (hb : ‖b‖ ≤ c) :
     HasSum (fun k ↦ (PowerSeries.hasseDeriv k f).evalAt a * b ^ k) (f.evalAt (b + a)) := by
   simpa [hf.evalAt_taylor ha hb] using (hf.taylor ha).hasSum_evalAt hb
@@ -164,7 +173,7 @@ theorem IsRestricted.taylor_mul (hf : f.IsRestricted c) (hg : g.IsRestricted c) 
   refine sum_congr rfl fun _ _ ↦ ?_
   rw [(hf.hasseDeriv _).evalAt_mul (hg.hasseDeriv _) ha, coeff_taylor, coeff_taylor]
 
-/-- **Hasse derivatives commute with translation** of restricted series. -/
+/-- *Hasse derivatives commute with translation* of restricted series. -/
 theorem IsRestricted.hasseDeriv_taylor (hf : f.IsRestricted c) (ha : ‖a‖ ≤ c) (k : ℕ) :
     PowerSeries.hasseDeriv k (PowerSeries.taylor a f) =
       PowerSeries.taylor a (PowerSeries.hasseDeriv k f) := by
@@ -174,35 +183,37 @@ theorem IsRestricted.hasseDeriv_taylor (hf : f.IsRestricted c) (ha : ‖a‖ ≤
   rw [coeff_hasseDeriv, coeff_taylor, coeff_taylor, h, (hf.hasseDeriv _).evalAt_smul _ ha,
     smul_eq_mul, Nat.choose_symm_add]
 
-/-- **Translations compose**: for a series `f` restricted at `c` and `‖a‖ ≤ c`, `‖b‖ ≤ c`,
-`taylor b (taylor a f) = taylor (b + a) f`. -/
+/-- *Translations compose*: for a series {lean}`f` restricted at {lean}`c` and $`\|a\| \le c`,
+$`\|b\| \le c`, {lean}`taylor b (taylor a f) = taylor (b + a) f`. -/
 theorem IsRestricted.taylor_taylor (hf : f.IsRestricted c) (ha : ‖a‖ ≤ c) (hb : ‖b‖ ≤ c) :
     PowerSeries.taylor b (PowerSeries.taylor a f) = PowerSeries.taylor (b + a) f := by
   ext n
   rw [coeff_taylor, hf.hasseDeriv_taylor ha, (hf.hasseDeriv n).evalAt_taylor ha hb, coeff_taylor]
 
-/-- Translation by `-a` inverts translation by `a` on series restricted at `c ≥ ‖a‖`. -/
+/-- Translation by $`-a` inverts translation by {lean}`a` on series restricted at $`c \ge \|a\|`. -/
 theorem IsRestricted.taylor_neg_taylor (hf : f.IsRestricted c) (ha : ‖a‖ ≤ c) :
     PowerSeries.taylor (-a) (PowerSeries.taylor a f) = f := by
   rw [hf.taylor_taylor ha (by rwa [norm_neg]), neg_add_cancel, taylor_zero]
 
-/-- **Translation is an isometry.** Over a complete ultrametric normed ring, for a series `f`
-restricted at a radius `c` and a point `a` with `‖a‖ ≤ c`, `‖taylor a f‖_c = ‖f‖_c`. -/
+/-- *Translation is an isometry.* Over a complete ultrametric normed ring, for a series {lean}`f`
+restricted at a radius {lean}`c` and a point {lean}`a` with $`\|a\| \le c`,
+$`\|\operatorname{taylor}(a, f)\|_c = \|f\|_c`. -/
 theorem IsRestricted.gaussNorm_taylor (hf : f.IsRestricted c) (ha : ‖a‖ ≤ c) :
     (PowerSeries.taylor a f).gaussNorm norm c = f.gaussNorm norm c := by
   refine (gaussNorm_taylor_le (hasGaussNorm_of_isRestricted hf) ha).antisymm ?_
   conv_lhs => rw [← hf.taylor_neg_taylor ha]
   exact gaussNorm_taylor_le (hasGaussNorm_of_isRestricted (hf.taylor ha)) (by rwa [norm_neg])
 
-/-- **The Taylor remainder estimate.** Over a complete ultrametric normed ring, let `f` be
-restricted at a radius `c` and let `‖a‖ ≤ c`, `‖y‖ ≤ c`. If `ε` bounds the first `T` terms
-`‖(Δᵗ f)(a)‖ ‖y‖ᵗ`, `t < T`, of the expansion of `f` at `a`, then
+/-- *The Taylor remainder estimate.* Over a complete ultrametric normed ring, let {lean}`f` be
+restricted at a radius {lean}`c` and let $`\|a\| \le c`, $`\|y\| \le c`. If {lean}`ε` bounds the
+first {lean}`T` terms $`\|(\Delta^t f)(a)\| \|y\|^t`, $`t < T`, of the expansion of {lean}`f` at
+{lean}`a`, then
 
-```text
+```
 ‖f(y + a)‖ ≤ max ε (‖f‖_c * (‖y‖ / c) ^ T).
 ```
 
-For `ε = 0` this is the Schwarz lemma at a single zero of order `T`. -/
+For $`\varepsilon = 0` this is the Schwarz lemma at a single zero of order {lean}`T`. -/
 theorem IsRestricted.norm_evalAt_add_le_max (hf : f.IsRestricted c)
     (ha : ‖a‖ ≤ c) {y : R} (hy : ‖y‖ ≤ c) {T : ℕ} {ε : ℝ}
     (h : ∀ t < T, ‖(PowerSeries.hasseDeriv t f).evalAt a‖ * ‖y‖ ^ t ≤ ε) :

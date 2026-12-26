@@ -9,19 +9,22 @@ public import TauCeti.Analysis.Normed.Ring.MulUnit
 public import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
 public import TauCeti.RingTheory.PowerSeries.TateAlgebra
 
+set_option doc.verso true
+
 /-!
 # Restricted power series over a Tate ring form a Tate ring
 
-Let `R` be an ultrametric normed commutative ring and `c > 0`. Taking constant series is a
-norm-preserving ring homomorphism from `R` to the ring `PowerSeries.IsRestricted.subring c` of
-series restricted at radius `c`, with its Gauss norm, so it carries multiplicative units to
-multiplicative units (`TauCeti.IsNormMulUnit.map`). In particular a multiplicative
-pseudo-uniformiser of `R` stays one as a constant series, and the restricted series ring is Tate
-in the normed sense of `TauCeti.NormedRing.IsTate` whenever `R` is.
+Let $`R` be an ultrametric normed commutative ring and $`c > 0`. Taking constant series is a
+norm-preserving ring homomorphism from $`R` to the ring {name}`PowerSeries.IsRestricted.subring`
+$`c` of series restricted at radius $`c`, with its Gauss norm, so it carries multiplicative units to
+multiplicative units ({name}`TauCeti.IsNormMulUnit.map`). In particular a multiplicative
+pseudo-uniformiser of $`R` stays one as a constant series, and the restricted series ring is Tate in
+the normed sense of {name}`TauCeti.NormedRing.IsTate` whenever $`R` is.
 
-For instance, the Tate algebra `K⟨X⟩` over a complete nontrivially normed ultrametric field `K` is
-a Banach–Tate ring, so the operator theory over Banach–Tate coefficient rings, such as coefficient
-extension of operators on `C₀(I, K⟨X⟩)` along evaluation maps, applies to it.
+For instance, the Tate algebra $`K\langle X\rangle` over a complete nontrivially normed ultrametric
+field $`K` is a Banach–Tate ring, so the operator theory over Banach–Tate coefficient rings, such as
+coefficient extension of operators on $`C_0(I, K\langle X\rangle)` along evaluation maps, applies to
+it.
 -/
 
 public section
@@ -31,7 +34,7 @@ namespace TauCeti.PowerSeries
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c : ℝ} [Fact (0 < c)]
 
 /-- Restricted power series over a Tate ring form a Tate ring: the constant series of a
-multiplicative pseudo-uniformiser of `R` is a multiplicative pseudo-uniformiser. -/
+multiplicative pseudo-uniformiser of {lean}`R` is a multiplicative pseudo-uniformiser. -/
 instance [NormedRing.IsTate R] :
     NormedRing.IsTate (PowerSeries.IsRestricted.subring (R := R) c) := by
   obtain ⟨ϖ⟩ := NormedRing.IsTate.nonempty_pseudoUniformizer (R := R)

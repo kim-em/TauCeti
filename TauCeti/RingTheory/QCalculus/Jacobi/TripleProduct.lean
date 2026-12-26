@@ -10,34 +10,36 @@ public import Mathlib.Data.Int.Interval
 import TauCeti.Data.Int.MulPred
 import TauCeti.RingTheory.LaurentSeries.Basic
 import TauCeti.RingTheory.QCalculus.Jet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal Jacobi triple product
 
-For a commutative ring `R` and a unit `a : Rˣ`, the quadratic Jacobi identity in `R⟦X⟧` is
+For a commutative ring $`R` and a unit $`a : R^x`, the quadratic Jacobi identity in $`R[[X]]` is
 
-$$\prod_{n\ge 0}(1-X^{2n+2})(1+aX^{2n+1})(1+a^{-1}X^{2n+1})
-  = \sum_{k\in\mathbb Z} a^k X^{k^2}.$$
+$$`\prod_{n\ge 0}(1-X^{2n+2})(1+aX^{2n+1})(1+a^{-1}X^{2n+1}) = \sum_{k\in\mathbb Z} a^k X^{k^2}.`
 
 The triangular form is
 
-$$\prod_{n\ge 0}(1-X^{n+1})(1+aX^{n+1})(1+a^{-1}X^n)
-  = \sum_{k\in\mathbb Z} a^k X^{k(k+1)/2}.$$
+$$`\prod_{n\ge 0}(1-X^{n+1})(1+aX^{n+1})(1+a^{-1}X^n) = \sum_{k\in\mathbb Z} a^k X^{k(k+1)/2}.`
 
 ## Main results
 
-* `Units.coeff_jacobiTripleProduct_progression` computes each coefficient for an arithmetic
-  progression of exponents without a topology on `R`.
-* `Units.coeff_jacobiTripleProduct` and `Units.coeff_jacobiTripleProduct_triangular` are the
-  quadratic and triangular specializations.
-* `Units.exists_hasProd_hasSum_jacobiTripleProduct_progression`,
-  `Units.exists_hasProd_hasSum_jacobiTripleProduct` and
-  `Units.exists_hasProd_hasSum_jacobiTripleProduct_triangular` give a common limit of the product
-  and sum in the coefficientwise topology for any topology on `R`.
-* `TauCeti.Diophantine.jacobiTripleProduct_progression`,
-  `TauCeti.Diophantine.jacobiTripleProduct` and
-  `TauCeti.Diophantine.jacobiTripleProduct_triangular` identify the product limit with the `tsum`
-  of the bilateral series when `R` is Hausdorff.
+* {forward}`Units.coeff_jacobiTripleProduct_progression` computes each coefficient for an arithmetic
+  progression of exponents without a topology on $`R`.
+* {forward}`Units.coeff_jacobiTripleProduct` and
+  {forward}`Units.coeff_jacobiTripleProduct_triangular` are the quadratic and triangular
+  specializations.
+* {forward}`Units.exists_hasProd_hasSum_jacobiTripleProduct_progression`,
+  {forward}`Units.exists_hasProd_hasSum_jacobiTripleProduct` and
+  {forward}`Units.exists_hasProd_hasSum_jacobiTripleProduct_triangular` give a common limit of the
+  product and sum in the coefficientwise topology for any topology on $`R`.
+* {forward}`TauCeti.Diophantine.jacobiTripleProduct_progression`,
+  {forward}`TauCeti.Diophantine.jacobiTripleProduct` and
+  {forward}`TauCeti.Diophantine.jacobiTripleProduct_triangular` identify the product limit with the
+  {name}`tsum` of the bilateral series when $`R` is Hausdorff.
 
 The proof uses the finite bilateral form of Cauchy's q-binomial theorem and passes to the limit
 by truncating to each coefficient. Chu gives the finite identity and its analytic limit in
@@ -45,11 +47,12 @@ equations (5)–(6).
 
 ## References
 
-* G. E. Andrews, *A simple proof of Jacobi's triple product identity* (statement reference).
-* W. Chu, [*Abel's lemma on summation by parts and basic hypergeometric series*](https://www.sciencedirect.com/science/article/pii/S0196885807000693),
-  §1, equations (5)–(6).
-* Axiom Math, `RogersRamanujan-artifacts`,
-  [`jacobi-triple-product/solution.lean`](https://github.com/AxiomMath/RogersRamanujan-artifacts/blob/c85c657fdcf7f523b0686f815bf6d92da370f36e/jacobi-triple-product/solution.lean#L1945-L1948)
+* G. E. Andrews, _A simple proof of Jacobi's triple product identity_ (statement reference).
+* W. Chu, [_Abel's lemma on summation by parts and basic hypergeometric
+  series_](https://www.sciencedirect.com/science/article/pii/S0196885807000693), §1, equations
+  (5)–(6).
+* Axiom Math, [RogersRamanujan-artifacts](https://github.com/AxiomMath/RogersRamanujan-artifacts),
+  [jacobi-triple-product/solution.lean](https://github.com/AxiomMath/RogersRamanujan-artifacts/blob/c85c657fdcf7f523b0686f815bf6d92da370f36e/jacobi-triple-product/solution.lean#L1945-L1948)
   (universal formal identity as a statement reference).
 -/
 
@@ -308,8 +311,8 @@ open TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The finite coefficient form of Jacobi's triple product with positive stride `d` and
-offset `e ≤ d`. Its three factor exponents are `d(i+1)`, `d(i+1)-e` and `di+e`. -/
+/-- The finite coefficient form of Jacobi's triple product with positive stride {lean}`d` and
+offset $`e \le d`. Its three factor exponents are $`d(i+1)`, $`d(i+1)-e` and $`di+e`. -/
 theorem coeff_jacobiTripleProduct_progression (a : Rˣ) {d e : ℕ} (hd : 0 < d) (he : e ≤ d)
     (n : ℕ) :
     let N := 2 * (n + 1)
@@ -320,8 +323,8 @@ theorem coeff_jacobiTripleProduct_progression (a : Rˣ) {d e : ℕ} (hd : 0 < d)
   simpa only [jacobiFactor, upperFactor, lowerFactor, chargeTerm, triangularCharge, ← pow_mul] using
     coeff_prod_jacobi_eq_sum a hd he n
 
-/-- The coefficient of degree `n` of the quadratic Jacobi product is computed using the first
-`2 * (n + 1)` factors and the corresponding symmetric range of charges. -/
+/-- The coefficient of degree {lean}`n` of the quadratic Jacobi product is computed using the first
+$`2 \cdot (n + 1)` factors and the corresponding symmetric range of charges. -/
 theorem coeff_jacobiTripleProduct (a : Rˣ) (n : ℕ) :
     let N := 2 * (n + 1)
     coeff n (∏ i ∈ range N, (1 - X ^ (2 * i + 2)) * (1 + C (a : R) * X ^ (2 * i + 1)) *
@@ -330,8 +333,8 @@ theorem coeff_jacobiTripleProduct (a : Rˣ) (n : ℕ) :
   simpa only [jacobiFactor_quadratic, chargeTerm_quadratic] using
     coeff_prod_jacobi_eq_sum a (d := 2) (e := 1) (by decide) (by decide) n
 
-/-- The coefficient of degree `n` of the triangular Jacobi product is computed using the first
-`2 * (n + 1)` factors and the corresponding symmetric range of charges. -/
+/-- The coefficient of degree {lean}`n` of the triangular Jacobi product is computed using the first
+$`2 \cdot (n + 1)` factors and the corresponding symmetric range of charges. -/
 theorem coeff_jacobiTripleProduct_triangular (a : Rˣ) (n : ℕ) :
     let N := 2 * (n + 1)
     coeff n (∏ i ∈ range N, (1 - X ^ (i + 1)) * (1 + C (a : R) * X ^ (i + 1)) *
@@ -343,7 +346,7 @@ theorem coeff_jacobiTripleProduct_triangular (a : Rˣ) (n : ℕ) :
 
 variable [TopologicalSpace R]
 
-/-- The Jacobi product with positive stride `d` and offset `e ≤ d` and its bilateral series
+/-- The Jacobi product with positive stride {lean}`d` and offset $`e \le d` and its bilateral series
 have a common coefficientwise limit. -/
 theorem exists_hasProd_hasSum_jacobiTripleProduct_progression (a : Rˣ) {d e : ℕ}
     (hd : 0 < d) (he : e ≤ d) :
@@ -380,8 +383,8 @@ namespace TauCeti.Diophantine
 
 variable {R : Type*} [CommRing R] [TopologicalSpace R]
 
-/-- Jacobi's formal triple product with positive stride `d` and offset `e ≤ d` over a Hausdorff
-coefficient ring. -/
+/-- Jacobi's formal triple product with positive stride {lean}`d` and offset $`e \le d` over a
+Hausdorff coefficient ring. -/
 theorem jacobiTripleProduct_progression [T2Space R] {a : Rˣ} {d e : ℕ}
     (hd : 0 < d) (he : e ≤ d) :
     HasProd (fun i : ℕ ↦ (1 - X ^ (d * (i + 1))) *

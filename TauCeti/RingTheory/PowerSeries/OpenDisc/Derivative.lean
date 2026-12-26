@@ -17,24 +17,29 @@ set_option doc.verso true
 Over any normed ring $`R`, Hasse derivatives $`D^{(k)}` preserve the open-disc radius condition: any
 polynomial growth of binomial coefficients is absorbed at an intermediate radius inside the open
 disc. Hence $`D^{(k)}` restricts to an $`R`-linear endomorphism
-{forward}`TauCeti.PowerSeries.OnOpenDisc.hasseDeriv` of `PowerSeries.OnOpenDisc.subring R R₀`
-without any commutativity or ultrametric hypothesis, satisfying the ordered Leibniz rule, the
-composition law `D⁽ᵏ⁾ ∘ D⁽ˡ⁾ = (k + l).choose k • D⁽ᵏ⁺ˡ⁾`, and naturality with bounded coefficient
-maps.
+{forward}`TauCeti.PowerSeries.OnOpenDisc.hasseDeriv` of
+{name}`PowerSeries.OnOpenDisc.subring` $`R` $`R_0` without any commutativity or ultrametric
+hypothesis, satisfying the ordered Leibniz rule, the
+composition law $`D^{(k)} \circ D^{(l)} = \binom{k+l}{k} \cdot D^{(k+l)}`, and naturality with
+bounded coefficient maps.
 
 Over a normed commutative ring $`R`, the first Hasse derivative upgrades to an $`R`-derivation
-{forward}`TauCeti.PowerSeries.OnOpenDisc.derivative` on `OnOpenDisc.subring R R₀`, related to higher
-Hasse derivatives by `k ! • hasseDeriv k f = derivative^[k] f`, and having kernel reduced to scalar
-constants when $`R` has no additive torsion (`[HasUniqueDiv R]`).
+{forward}`TauCeti.PowerSeries.OnOpenDisc.derivative` on
+{name}`PowerSeries.OnOpenDisc.subring` $`R` $`R_0`, related to higher Hasse derivatives by
+$`k! \cdot \operatorname{hasseDeriv}(k, f) = \operatorname{derivative}^{[k]}(f)`, and having kernel
+reduced to scalar constants when $`R` has no additive torsion ({name}`HasUniqueDiv` on $`R`).
 
-Over an ultrametric normed ring, `hasseDeriv k` satisfies the closed-disc Cauchy estimate
-`‖restrict r (hasseDeriv k f)‖ ≤ r⁻ᵏ ‖restrict r f‖` at every radius $`0 < r < R_0` and is uniformly
-continuous for the Gauss uniformity; when $`R` is also commutative,
-{forward (full := TauCeti.PowerSeries.OnOpenDisc.derivative)}`derivative` satisfies
-`‖restrict r (derivative f)‖ ≤ r⁻¹ ‖restrict r f‖` and is likewise uniformly continuous. Over a
-complete ultrametric normed commutative ring, derivatives commute with Taylor translation,
-intertwine with rescaling and affine coordinate changes by the appropriate power of the scaling
-factor, and satisfy the *chain rule for analytic substitution*:
+Over an ultrametric normed ring, {forward}`TauCeti.PowerSeries.OnOpenDisc.hasseDeriv` $`k` satisfies
+the closed-disc Cauchy estimate
+$`\|\operatorname{restrict}(r, \operatorname{hasseDeriv}(k, f))\| \le r^{-k} \|\operatorname{restrict}(r, f)\|`
+at every radius $`0 < r < R_0` and is uniformly continuous for the Gauss uniformity; when $`R` is
+also commutative, {forward (full := TauCeti.PowerSeries.OnOpenDisc.derivative)}`derivative`
+satisfies
+$`\|\operatorname{restrict}(r, \operatorname{derivative}(f))\| \le r^{-1} \|\operatorname{restrict}(r, f)\|`
+and is likewise uniformly continuous. Over a complete ultrametric normed commutative ring,
+derivatives commute with Taylor translation, intertwine with rescaling and affine coordinate changes
+by the appropriate power of the scaling factor, and satisfy the *chain rule for analytic
+substitution*:
 
 ```
 derivative (analyticSubst g hg f) = analyticSubst g hg (derivative f) * derivative g,
@@ -45,9 +50,9 @@ valid for inner series $`g` with arbitrary (possibly non-nilpotent) constant ter
 ## Main definitions
 
 * {forward}`TauCeti.PowerSeries.OnOpenDisc.hasseDeriv`: the $`k`th Hasse derivative as an
-  $`R`-linear map on `OnOpenDisc.subring R R₀` over any normed ring.
+  $`R`-linear map on {name}`PowerSeries.OnOpenDisc.subring` $`R` $`R_0` over any normed ring.
 * {forward}`TauCeti.PowerSeries.OnOpenDisc.derivative`: the formal derivative as an $`R`-derivation
-  on `OnOpenDisc.subring R R₀` over any normed commutative ring.
+  on {name}`PowerSeries.OnOpenDisc.subring` $`R` $`R_0` over any normed commutative ring.
 
 ## Main results
 
@@ -60,8 +65,8 @@ valid for inner series $`g` with arbitrary (possibly non-nilpotent) constant ter
   {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_restrict_derivative_le`, and
   {forward}`TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_derivative`: Cauchy estimates and
   uniform continuity in the open-disc Gauss uniformity.
-* {forward}`TauCeti.PowerSeries.OnOpenDisc.derivative_eq_zero_iff`: over `[HasUniqueDiv R]`,
-  open-disc series with vanishing derivative are constants.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.derivative_eq_zero_iff`: over {name}`HasUniqueDiv` on
+  $`R`, open-disc series with vanishing derivative are constants.
 * {forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom_hasseDeriv`,
   {forward}`TauCeti.PowerSeries.OnOpenDisc.hasseDeriv_taylorHom`,
   {forward}`TauCeti.PowerSeries.OnOpenDisc.hasseDeriv_rescaleAlgHom`, and
@@ -141,7 +146,8 @@ theorem hasseDeriv_algebraMap {S : Type*} [CommSemiring S] [Algebra S R] {k : �
   Subtype.ext <| by simp [PowerSeries.hasseDeriv_C hk]
 
 /-- *Composition of Hasse derivatives on an open disc*:
-`hasseDeriv k ∘ hasseDeriv l = (k + l).choose k • hasseDeriv (k + l)`. -/
+{lean}`(hasseDeriv (R := R) (R₀ := R₀) k).comp (hasseDeriv l) = (k + l).choose k • hasseDeriv (k + l)`.
+-/
 theorem hasseDeriv_comp (k l : ℕ) :
     (hasseDeriv (R := R) (R₀ := R₀) k).comp (hasseDeriv l) =
       (k + l).choose k • hasseDeriv (k + l) :=
@@ -219,7 +225,7 @@ section Derivative
 
 variable {R : Type*} [NormedCommRing R] {R₀ S₀ : ℝ}
 
-/-- The formal derivative `d/dX` as an {lean}`R`-derivation of the open-disc algebra
+/-- The formal derivative $`d/dX` as an {lean}`R`-derivation of the open-disc algebra
 {lean}`OnOpenDisc.subring R R₀`. -/
 noncomputable def derivative :
     Derivation R (OnOpenDisc.subring R R₀) (OnOpenDisc.subring R R₀) where
@@ -374,7 +380,8 @@ theorem derivative_affineAlgHom {a u : R} (ha : ‖a‖ < R₀) (hu : ‖u‖ * 
   simpa using hasseDeriv_affineAlgHom ha hu 1 f
 
 /-- *The chain rule for analytic substitution on open discs.* If {lean}`g` lies on the open disc of
-radius $`S_0 > 0` with `‖restrict s g‖ < R₀` on every smaller closed disc, then
+radius $`S_0 > 0` with {lean}`∀ s : Set.Ioo (0 : ℝ) S₀, ‖restrict s g‖ < R₀` on every smaller closed
+disc, then
 {lean}`derivative (analyticSubst g hg f) = analyticSubst g hg (derivative f) * derivative g`.
 Neither {lean}`NormOneClass R` nor nilpotence of $`\operatorname{constantCoeff}(g)` is needed. -/
 theorem derivative_analyticSubst [Fact (0 < S₀)] (g : OnOpenDisc.subring R S₀)

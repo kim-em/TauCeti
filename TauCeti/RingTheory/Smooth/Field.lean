@@ -10,42 +10,47 @@ public import Mathlib.RingTheory.Smooth.Field
 public import TauCeti.FieldTheory.Frobenius.Range
 public import TauCeti.RingTheory.Ideal.Quotient.PowLift
 import TauCeti.FieldTheory.PurelyInseparable.PowerBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of perfect fields are formally smooth
 
-Every field extension `L / K` of a perfect field `K` is formally smooth: an algebra map
-`L →ₐ[K] B ⧸ I` lifts to `L →ₐ[K] B` along every square-zero ideal `I`. Mathlib proves this for
-`L / K` essentially of finite type (`Algebra.FormallySmooth.of_perfectField`), through a separating
-transcendence basis. A general extension need not have one: `𝔽_p(t ^ (1 / p ^ ∞))` is not
-separably generated over `𝔽_p`. This file removes the finiteness hypothesis.
+Every field extension $`L / K` of a perfect field $`K` is formally smooth: a $`K`-algebra map
+$`L \to B / I` lifts to a $`K`-algebra map $`L \to B` along every square-zero ideal $`I`. Mathlib
+proves this for $`L / K` essentially of finite type
+({name}`Algebra.FormallySmooth.of_perfectField`), through a separating transcendence basis. A
+general extension need not have one: $`\mathbb{F}_p(t^{1 / p^{\infty}})` is not separably
+generated over $`\mathbb{F}_p`. This file removes the finiteness hypothesis.
 
 In characteristic zero a transcendence basis is still separating, and Mathlib's
-`Algebra.FormallySmooth.of_algebraicIndependent_of_isSeparable` applies. In characteristic `p` the
-proof uses the Frobenius map instead. Since `I ^ 2 = 0` and `p = 0` in `B`, the `p`-th power of a
-lift of `z ∈ B ⧸ I` does not depend on the lift. This gives a ring homomorphism `B ⧸ I → B`, and
-composed with the given map, the only possible lift `ψ` on the subfield `L ^ p`. Zorn's lemma
-gives a maximal lift extending it. It is defined on all of `L`: if `a ∉ M`, then `a ^ p ∈ M` and
-`X ^ p - a ^ p` is the minimal polynomial of `a` over `M`. Any lift `b` of the image of `a` has
-`b ^ p = ψ(a ^ p)`, so `a ↦ b` extends the lift to `M(a)`.
+{name}`Algebra.FormallySmooth.of_algebraicIndependent_of_isSeparable` applies. In characteristic
+$`p` the proof uses the Frobenius map instead. Since $`I^2 = 0` and $`p = 0` in $`B`, the $`p`-th
+power of a lift of $`z \in B / I` does not depend on the lift. This gives a ring homomorphism
+$`B / I \to B`, and composed with the given map, the only possible lift $`\psi` on the subfield
+$`L^p`. Zorn's lemma gives a maximal lift extending it. It is defined on all of $`L`: if
+$`a \notin M`, then $`a^p \in M` and $`X^p - a^p` is the minimal polynomial of $`a` over $`M`. Any
+lift $`b` of the image of $`a` has $`b^p = \psi(a^p)`, so $`a \mapsto b` extends the lift to
+$`M(a)`.
 
 This is the input of Cohen's structure theorem for complete local rings in equal characteristic,
 which constructs coefficient fields by lifting the identity of the residue field.
 
 ## Main results
 
-* `TauCeti.formallySmooth_of_perfectField`: every field extension of a perfect field is formally
-  smooth.
+* {forward}`TauCeti.formallySmooth_of_perfectField`: every field extension of a perfect field is
+  formally smooth.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Première partie, Publ. Math. IHÉS 20
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Première partie, Publ. Math. IHÉS 20
   (1964), Chapitre 0, Théorème 19.6.1.
-* H. Matsumura, *Commutative Ring Theory*, Cambridge University Press, 1986, Theorem 26.9 and
+* H. Matsumura, _Commutative Ring Theory_, Cambridge University Press, 1986, Theorem 26.9 and
   Section 28.
 
-The chain argument for partial lifts follows Mathlib's `IntermediateField.Lifts`, whose target is
-a field, adapted here to a ring target.
+The chain argument for partial lifts follows Mathlib's {name}`IntermediateField.Lifts`, whose target
+is a field, adapted here to a ring target.
 -/
 
 public section
@@ -58,7 +63,7 @@ section PartialLift
 
 variable (K L B : Type*) [Field K] [Field L] [Algebra K L] [CommRing B] [Algebra K B]
 
-/-- A `K`-algebra map from an intermediate field of `L / K` into `B`. -/
+/-- A {lean}`K`-algebra map from an intermediate field of $`L / K` into {lean}`B`. -/
 private structure PartialLift where
   /-- The domain of the partial lift. -/
   carrier : IntermediateField K L
@@ -117,8 +122,8 @@ private theorem exists_mem_of_mem_union {c : Set (PartialLift K L B)} (hc : IsCh
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
   exact ⟨i, i.property, hi⟩
 
-/-- A partial lift defined at `a ^ p`, but not at `a`, extends to `a`, with any value `b` such
-that `b ^ p` is the value at `a ^ p`. -/
+/-- A partial lift defined at $`a^p`, but not at {lean}`a`, extends to {lean}`a`, with any value
+{lean}`b` such that $`b^p` is the value at $`a^p`. -/
 private theorem exists_le_of_pow_mem (p : ℕ) [Fact p.Prime] [CharP L p] (φ : PartialLift K L B)
     {a : L} (ha : a ∉ φ.carrier) (hap : a ^ p ∈ φ.carrier) {b : B}
     (hb : φ.emb ⟨a ^ p, hap⟩ = b ^ p) :
@@ -146,8 +151,8 @@ private theorem exists_le_of_pow_mem (p : ℕ) [Fact p.Prime] [CharP L p] (φ : 
     mem_adjoin_simple_self M a, ?_⟩
   exact (adjoin.powerBasis hint).lift_gen b hb'
 
-/-- A partial lift extending a lift `φ` to the adjunction of `a` lifts `f` if `φ` does and the
-value at `a` lifts `f a`. -/
+/-- A partial lift extending a lift {lean}`φ` to the adjunction of {lean}`a` lifts {lean}`f` if
+{lean}`φ` does and the value at {lean}`a` lifts {lean}`f a`. -/
 private theorem mk_emb_of_le {I : Ideal B} {f : L →ₐ[K] B ⧸ I} {φ φ' : PartialLift K L B}
     (hφφ' : φ ≤ φ') {a : L} (hcarrier : φ'.carrier = φ.carrier⟮a⟯.restrictScalars K)
     (ha : a ∈ φ'.carrier)
@@ -173,8 +178,8 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L] [CharP K p] [PerfectFie
 variable {B : Type*} [CommRing B] [Algebra K B] (hpB : (p : B) = 0) {I : Ideal B}
   (hI : I ^ p = ⊥)
 
-/-- The only possible lift of `f` on the field `L ^ p`, as a ring homomorphism: it sends `x ^ p`
-to the `p`-th power of a lift of `f x`. -/
+/-- The only possible lift of {lean}`f` on the field $`L^p`, as a ring homomorphism: it sends $`x^p`
+to the {lean}`p`-th power of a lift of $`f(x)`. -/
 private noncomputable def powFieldRingHom (f : L →ₐ[K] B ⧸ I) : frobeniusPowers K L p 1 →+* B :=
   ((Ideal.Quotient.powLift p hpB hI).comp f.toRingHom).comp
     (iterateFrobeniusEquivPowers K L p 1).symm.toRingHom
@@ -184,7 +189,7 @@ private theorem powFieldRingHom_apply (f : L →ₐ[K] B ⧸ I) (x : L) :
       Ideal.Quotient.powLift p hpB hI (f x) := by
   simp [powFieldRingHom]
 
-/-- The only possible lift of `f` on the field `L ^ p`. -/
+/-- The only possible lift of {lean}`f` on the field $`L^p`. -/
 private noncomputable def powFieldLift (f : L →ₐ[K] B ⧸ I) : frobeniusPowers K L p 1 →ₐ[K] B :=
   { powFieldRingHom p hpB hI f with
     commutes' c := by
@@ -197,7 +202,7 @@ private theorem powFieldLift_apply (f : L →ₐ[K] B ⧸ I) (x : L) :
       Ideal.Quotient.powLift p hpB hI (f x) :=
   powFieldRingHom_apply p hpB hI f x
 
-/-- The lift of `f` on `L ^ p` lifts `f`. -/
+/-- The lift of {lean}`f` on $`L^p` lifts {lean}`f`. -/
 private theorem mk_powFieldLift (f : L →ₐ[K] B ⧸ I) (y : frobeniusPowers K L p 1) :
     Ideal.Quotient.mk I (powFieldLift p hpB hI f y) = f y := by
   obtain ⟨x, rfl⟩ := (iterateFrobeniusEquivPowers K L p 1).surjective y
@@ -205,8 +210,8 @@ private theorem mk_powFieldLift (f : L →ₐ[K] B ⧸ I) (y : frobeniusPowers K
 
 open PartialLift in
 include hpB hI in
-/-- **In characteristic `p`, a map of a field `L` over a perfect field `K` into `B ⧸ I` lifts to
-`B` along an ideal `I` with `I ^ p = ⊥`.** -/
+/-- *In characteristic {lean}`p`, a map of a field {lean}`L` over a perfect field {lean}`K` into
+$`B / I` lifts to {lean}`B` along an ideal {lean}`I` with $`I^p = \bot`.* -/
 private theorem exists_comp_eq_of_charP [CharP L p] (f : L →ₐ[K] B ⧸ I) :
     ∃ g : L →ₐ[K] B, (Ideal.Quotient.mkₐ K I).comp g = f := by
   -- the partial lifts of `f` which extend its lift on `L ^ p`
@@ -238,9 +243,9 @@ private theorem exists_comp_eq_of_charP [CharP L p] (f : L →ₐ[K] B ⧸ I) :
 
 end CharP
 
-/-- **Every field extension of a perfect field is formally smooth**: a `K`-algebra map from `L` to
-`B ⧸ I`, for a square-zero ideal `I`, lifts to `B`. No finiteness hypothesis on `L / K` is needed,
-unlike for Mathlib's `Algebra.FormallySmooth.of_perfectField`. -/
+/-- *Every field extension of a perfect field is formally smooth*: a {lean}`K`-algebra map from
+{lean}`L` to $`B / I`, for a square-zero ideal $`I`, lifts to $`B`. No finiteness hypothesis on
+$`L / K` is needed, unlike for Mathlib's {name}`Algebra.FormallySmooth.of_perfectField`. -/
 instance (priority := low) formallySmooth_of_perfectField {K L : Type*} [Field K] [Field L]
     [Algebra K L] [PerfectField K] : Algebra.FormallySmooth K L := by
   obtain _ | ⟨p, hp, hpK⟩ := CharP.exists' K

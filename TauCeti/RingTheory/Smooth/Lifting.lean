@@ -7,29 +7,33 @@ module
 
 public import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
 public import TauCeti.RingTheory.Smooth.Jacobian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting standard smooth and étale algebras along surjections
 
-Every standard smooth `R₀`-algebra `B₀` of relative dimension `d` lifts along a surjective
-`R`-algebra map `R → R₀` to a standard smooth `R`-algebra `A` of relative dimension `d` with
-`R₀ ⊗[R] A ≃ₐ[R₀] B₀`. Taking `d = 0`, where standard smoothness of relative dimension zero
-coincides with étaleness (`Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero`), every
-étale `R₀`-algebra lifts along a surjective ring map to an étale `R`-algebra in the universe of
-`R`. Note that finiteness over `R₀` is not preserved in general before localizing or passing to a
-clopen summand over a Henselian pair.
+Every standard smooth $`R_0`-algebra $`B_0` of relative dimension $`d` lifts along a surjective
+$`R`-algebra map $`R \to R_0` to a standard smooth $`R`-algebra $`A` of relative dimension $`d` with
+an $`R_0`-algebra isomorphism $`R_0 \otimes_{R} A \simeq B_0`. Taking $`d = 0`, where standard
+smoothness of relative dimension zero coincides with étaleness
+({name}`Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero`), every étale $`R_0`-algebra
+lifts along a surjective ring map to an étale $`R`-algebra in the universe of $`R`. Note that
+finiteness over $`R_0` is not preserved in general before localizing or passing to a clopen summand
+over a Henselian pair.
 
 ## Main results
 
-* `Algebra.SubmersivePresentation.exists_tensorProduct_algEquiv_of_surjective`: the algebra
-  defined by lifting the relations of a submersive presentation along `R → R₀` and inverting its
-  selected Jacobian minor is standard smooth over `R` of the same dimension and base-changes to the
-  given `R₀`-algebra.
-* `Algebra.IsStandardSmoothOfRelativeDimension.exists_tensorProduct_algEquiv_of_surjective`:
-  standard smooth algebras of relative dimension `d` lift along surjective algebra maps.
-* `Algebra.IsStandardSmooth.exists_tensorProduct_algEquiv_of_surjective`: standard smooth algebras
-  lift along surjective algebra maps.
-* `Algebra.Etale.exists_tensorProduct_algEquiv_of_surjective`: étale algebras lift along
+* {forward}`Algebra.SubmersivePresentation.exists_tensorProduct_algEquiv_of_surjective`: the algebra
+  defined by lifting the relations of a submersive presentation along $`R \to R_0` and inverting its
+  selected Jacobian minor is standard smooth over $`R` of the same dimension and base-changes to the
+  given $`R_0`-algebra.
+* {forward}`Algebra.IsStandardSmoothOfRelativeDimension.exists_tensorProduct_algEquiv_of_surjective`:
+  standard smooth algebras of relative dimension $`d` lift along surjective algebra maps.
+* {forward}`Algebra.IsStandardSmooth.exists_tensorProduct_algEquiv_of_surjective`: standard smooth
+  algebras lift along surjective algebra maps.
+* {forward}`Algebra.Etale.exists_tensorProduct_algEquiv_of_surjective`: étale algebras lift along
   surjective algebra maps.
 
 ## References
@@ -51,8 +55,9 @@ section SubmersivePresentation
 variable {R : Type u} {R₀ B₀ : Type*} {ι σ : Type} [CommRing R] [CommRing R₀] [Algebra R R₀]
   [CommRing B₀] [Algebra R₀ B₀] [Finite σ]
 
-/-- Quotient map from `MvPolynomial ι R ⧸ Ideal.span (Set.range v)` to `B₀` induced by evaluating
-at `P₀.val`, when `v` lifts the relations of `P₀` along `R → R₀`. -/
+/-- Quotient map from {lean}`MvPolynomial ι R ⧸ Ideal.span (Set.range v)` to {lean}`B₀` induced by
+evaluating at {lean}`P₀.val`, when {lean}`v` lifts the relations of {lean}`P₀` along $`R \to R_0`.
+-/
 private noncomputable def liftedQuotientHom [Algebra R B₀] [IsScalarTower R R₀ B₀]
     (P₀ : SubmersivePresentation R₀ B₀ ι σ) (v : σ → MvPolynomial ι R)
     (hv : ∀ j, MvPolynomial.map (algebraMap R R₀) (v j) = P₀.relation j) :
@@ -66,8 +71,8 @@ private noncomputable def liftedQuotientHom [Algebra R B₀] [IsScalarTower R R�
       rw [← MvPolynomial.aeval_map_algebraMap R₀ P₀.val, hv, P₀.aeval_val_relation]
     exact hker hp
 
-/-- `liftedQuotientHom` sends the naive Jacobian determinant of the lifted relations `v` to
-`P₀.jacobian`. -/
+/-- {name}`liftedQuotientHom` sends the naive Jacobian determinant of the lifted relations {lean}`v`
+to {lean}`P₀.jacobian`. -/
 private theorem liftedQuotientHom_jacobian [Algebra R B₀] [IsScalarTower R R₀ B₀]
     (P₀ : SubmersivePresentation R₀ B₀ ι σ) (v : σ → MvPolynomial ι R)
     (hv : ∀ j, MvPolynomial.map (algebraMap R R₀) (v j) = P₀.relation j) :
@@ -96,8 +101,8 @@ private theorem liftedQuotientHom_jacobian [Algebra R B₀] [IsScalarTower R R�
     _ = algebraMap P₀.Ring B₀ P₀.jacobiMatrix.det := by
         rw [hdet, Generators.algebraMap_apply]
 
-/-- Inverse `R₀`-algebra homomorphism `B₀ →ₐ[R₀] R₀ ⊗[R] A` sending `P₀.val i` to the canonical
-generator `1 ⊗ₜ X i` in `R₀ ⊗[R] A`. -/
+/-- Inverse {lean}`R₀`-algebra homomorphism {lean}`B₀ →ₐ[R₀] R₀ ⊗[R] A` sending {lean}`P₀.val` at
+$`i` to the canonical generator $`1 \otimes X(i)` in $`R_0 \otimes_{R} A`. -/
 private noncomputable def liftedBaseChangeInv (P₀ : SubmersivePresentation R₀ B₀ ι σ)
     (v : σ → MvPolynomial ι R)
     (hv : ∀ j, MvPolynomial.map (algebraMap R R₀) (v j) = P₀.relation j)
@@ -145,9 +150,9 @@ private theorem liftedBaseChangeInv_val (P₀ : SubmersivePresentation R₀ B₀
     AlgEquiv.symm_restrictScalars, AlgEquiv.coe_restrictScalars, hsymm]
   exact MvPolynomial.aeval_X _ i
 
-/-- Lift the target of a submersive presentation over `R₀` along a surjective algebra map
-`R → R₀` by lifting its relations to `MvPolynomial ι R` and localizing away from the resulting
-Jacobian minor. -/
+/-- Lift the target of a submersive presentation over {lean}`R₀` along a surjective algebra map
+$`R \to R_0` by lifting its relations to {lean}`MvPolynomial ι R` and localizing away from the
+resulting Jacobian minor. -/
 theorem SubmersivePresentation.exists_tensorProduct_algEquiv_of_surjective [Finite ι]
     (P₀ : SubmersivePresentation R₀ B₀ ι σ) (hsurj : Function.Surjective (algebraMap R R₀)) :
     ∃ (A : Type u) (_ : CommRing A) (_ : Algebra R A),
@@ -197,10 +202,11 @@ theorem SubmersivePresentation.exists_tensorProduct_algEquiv_of_surjective [Fini
 
 end SubmersivePresentation
 
-/-- **Standard smooth algebras of given relative dimension lift along surjections.** Let
-`R → R₀` be a surjective algebra map and let `B₀` be standard smooth of relative dimension `d`
-over `R₀`. Then there is a standard smooth `R`-algebra `A` of relative dimension `d`, in the
-universe of `R`, whose base change to `R₀` is `R₀`-isomorphic to `B₀`. -/
+/-- *Standard smooth algebras of given relative dimension lift along surjections.* Let $`R \to R_0`
+be a surjective algebra map and let {lean}`B₀` be standard smooth of relative dimension {lean}`d`
+over {lean}`R₀`. Then there is a standard smooth {lean}`R`-algebra $`A` of relative dimension
+{lean}`d`, in the universe of {lean}`R`, whose base change to {lean}`R₀` is {lean}`R₀`-isomorphic to
+{lean}`B₀`. -/
 theorem IsStandardSmoothOfRelativeDimension.exists_tensorProduct_algEquiv_of_surjective
     (d : ℕ) (R : Type u) (R₀ B₀ : Type*) [CommRing R] [CommRing R₀] [Algebra R R₀]
     [CommRing B₀] [Algebra R₀ B₀] [IsStandardSmoothOfRelativeDimension d R₀ B₀]
@@ -211,7 +217,7 @@ theorem IsStandardSmoothOfRelativeDimension.exists_tensorProduct_algEquiv_of_sur
     (S := B₀)
   exact P₀.exists_tensorProduct_algEquiv_of_surjective hsurj
 
-/-- **Standard smooth algebras lift along surjections.** -/
+/-- *Standard smooth algebras lift along surjections.* -/
 theorem IsStandardSmooth.exists_tensorProduct_algEquiv_of_surjective
     (R : Type u) (R₀ B₀ : Type*) [CommRing R] [CommRing R₀] [Algebra R R₀]
     [CommRing B₀] [Algebra R₀ B₀] [IsStandardSmooth R₀ B₀]
@@ -222,9 +228,9 @@ theorem IsStandardSmooth.exists_tensorProduct_algEquiv_of_surjective
   obtain ⟨A, _, _, hA, he⟩ := P₀.exists_tensorProduct_algEquiv_of_surjective hsurj
   exact ⟨A, inferInstance, inferInstance, hA.isStandardSmooth, he⟩
 
-/-- **Étale algebras lift along surjections.** Let `R → R₀` be a surjective algebra map and let
-`B₀` be an étale `R₀`-algebra. Then there is an étale `R`-algebra `A`, in the universe of `R`,
-whose base change to `R₀` is `R₀`-isomorphic to `B₀`. -/
+/-- *Étale algebras lift along surjections.* Let $`R \to R_0` be a surjective algebra map and let
+{lean}`B₀` be an étale {lean}`R₀`-algebra. Then there is an étale {lean}`R`-algebra $`A`, in the
+universe of {lean}`R`, whose base change to {lean}`R₀` is {lean}`R₀`-isomorphic to {lean}`B₀`. -/
 theorem Etale.exists_tensorProduct_algEquiv_of_surjective
     (R : Type u) (R₀ B₀ : Type*) [CommRing R] [CommRing R₀] [Algebra R R₀]
     [CommRing B₀] [Algebra R₀ B₀] [Etale R₀ B₀]

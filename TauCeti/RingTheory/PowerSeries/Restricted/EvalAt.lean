@@ -7,41 +7,46 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.EvalAt
 public import TauCeti.RingTheory.PowerSeries.TateAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity and uniqueness of evaluation of restricted series
 
-Let `R` be an ultrametric normed commutative ring, `c > 0` a radius, and `A` a complete ultrametric
-normed `R`-algebra, which need not be commutative, whose structure map is bounded by `C`:
-`‖algebraMap R A a‖ ≤ C * ‖a‖`. For `b : A` with `‖b‖ ≤ c`, evaluation at `b` is the ring
-homomorphism `PowerSeries.IsRestricted.evalAtHomOfBound` on the series restricted at `c`. This file
-equips the source with its Gauss norm and shows that evaluation is bounded by `C`, hence
-continuous; that it sends constants through the structure map and a polynomial `p` to
-`Polynomial.aeval b p`, so `X` to `b`; and that it is the unique continuous ring homomorphism with
-these values on constants and on `X`.
+Let $`R` be an ultrametric normed commutative ring, $`c > 0` a radius, and $`A` a complete
+ultrametric normed $`R`-algebra, which need not be commutative, whose structure map is bounded by
+$`C`: $`\|\operatorname{algebraMap}(R, A)(a)\| \le C \cdot \|a\|`. For $`b : A` with $`\|b\| \le c`,
+evaluation at $`b` is the ring homomorphism {name}`PowerSeries.IsRestricted.evalAtHomOfBound` on the
+series restricted at $`c`. This file equips the source with its Gauss norm and shows that evaluation
+is bounded by $`C`, hence continuous; that it sends constants through the structure map and a
+polynomial $`p` to $`\operatorname{aeval}(b, p)`, so $`X` to $`b`; and that it is the unique
+continuous ring homomorphism with these values on constants and on $`X`.
 
-Neither a bounded scalar action nor `‖1‖ = 1` is assumed in `A`. When the scalar action is bounded
-the structure map is bounded by `‖1‖`, and the results specialise to
-`PowerSeries.IsRestricted.evalAtHom`.
+Neither a bounded scalar action nor $`\|1\| = 1` is assumed in $`A`. When the scalar action is
+bounded the structure map is bounded by $`\|1\|`, and the results specialise to
+{name}`PowerSeries.IsRestricted.evalAtHom`.
 
-The multivariate counterpart, for commutative targets, is `RingHom.restrictedEval₂OfBound`.
+The multivariate counterpart, for commutative targets, is
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.BoundedEval")}`RingHom.restrictedEval₂OfBound`.
 
 ## Main results
 
-* `PowerSeries.IsRestricted.norm_evalAtHomOfBound_le` and
-  `PowerSeries.IsRestricted.continuous_evalAtHomOfBound`: evaluation is bounded by `C` for the
-  Gauss norm, hence continuous.
-* `PowerSeries.IsRestricted.evalAtHomOfBound_algebraMap` and
-  `PowerSeries.IsRestricted.evalAtHomOfBound_polynomialToRestricted`: the values on constants and
-  on polynomials.
-* `PowerSeries.IsRestricted.eq_evalAtHomOfBound`: uniqueness among continuous ring homomorphisms
-  with the same values on constants and on `X`.
-* `PowerSeries.IsRestricted.continuous_evalAtHom` and `PowerSeries.IsRestricted.eq_evalAtHom`:
-  continuity and uniqueness of evaluation into an algebra with a bounded scalar action.
+* {forward}`PowerSeries.IsRestricted.norm_evalAtHomOfBound_le` and
+  {forward}`PowerSeries.IsRestricted.continuous_evalAtHomOfBound`: evaluation is bounded by $`C` for
+  the Gauss norm, hence continuous.
+* {forward}`PowerSeries.IsRestricted.evalAtHomOfBound_algebraMap` and
+  {forward}`PowerSeries.IsRestricted.evalAtHomOfBound_polynomialToRestricted`: the values on
+  constants and on polynomials.
+* {forward}`PowerSeries.IsRestricted.eq_evalAtHomOfBound`: uniqueness among continuous ring
+  homomorphisms with the same values on constants and on $`X`.
+* {forward}`PowerSeries.IsRestricted.continuous_evalAtHom` and
+  {forward}`PowerSeries.IsRestricted.eq_evalAtHom`: continuity and uniqueness of evaluation into an
+  algebra with a bounded scalar action.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, §5.1.3.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, §5.1.3.
 -/
 
 public section
@@ -66,29 +71,29 @@ theorem evalAtHomOfBound_algebraMap (a : R) :
   rw [evalAtHomOfBound_apply, TauCeti.PowerSeries.coe_algebraMap_isRestrictedSubring,
     Algebra.algebraMap_self, RingHom.id_apply, evalAt_C]
 
-/-- Evaluation sends a polynomial `p` to `Polynomial.aeval b p`; in particular it sends `X`
-to `b`. -/
+/-- Evaluation sends a polynomial {lean}`p` to {lean}`Polynomial.aeval b p`; in particular it sends
+{name}`X` to {lean}`b`. -/
 theorem evalAtHomOfBound_polynomialToRestricted (p : Polynomial R) :
     evalAtHomOfBound hφ hb (polynomialToRestricted c p) = Polynomial.aeval b p := by
   rw [evalAtHomOfBound_apply, coe_polynomialToRestricted, evalAt_coe]
 
 variable [Fact (0 < c)]
 
-/-- **Evaluation is bounded by `C`** for the Gauss norm at the radius `c`. -/
+/-- *Evaluation is bounded by {name}`C`* for the Gauss norm at the radius {lean}`c`. -/
 theorem norm_evalAtHomOfBound_le (f : IsRestricted.subring (R := R) c) :
     ‖evalAtHomOfBound hφ hb f‖ ≤ C * ‖f‖ := by
   rw [evalAtHomOfBound_apply, TauCeti.PowerSeries.norm_eq_gaussNorm]
   exact norm_evalAt_le_mul_gaussNorm_of_norm_algebraMap_le
     (TauCeti.PowerSeries.hasGaussNorm_of_isRestricted f.property) hφ hb
 
-/-- **Evaluation is continuous** for the Gauss norm at the radius `c`. -/
+/-- *Evaluation is continuous* for the Gauss norm at the radius {lean}`c`. -/
 @[continuity]
 theorem continuous_evalAtHomOfBound : Continuous (evalAtHomOfBound hφ hb) :=
   AddMonoidHomClass.continuous_of_bound _ C (norm_evalAtHomOfBound_le hφ hb)
 
-/-- **Uniqueness of evaluation.** A continuous ring homomorphism from the series restricted at
-`c` to `A` that sends each constant through the structure map and `X` to `b` is evaluation
-at `b`. -/
+/-- *Uniqueness of evaluation.* A continuous ring homomorphism from the series restricted at
+{lean}`c` to {lean}`A` that sends each constant through the structure map and {name}`X` to {lean}`b`
+is evaluation at {lean}`b`. -/
 theorem eq_evalAtHomOfBound {ψ : IsRestricted.subring (R := R) c →+* A} (hψ : Continuous ψ)
     (hC : ∀ a, ψ (algebraMap R _ a) = algebraMap R A a)
     (hX : ψ (polynomialToRestricted c Polynomial.X) = b) :
@@ -104,16 +109,16 @@ section BoundedSMul
 variable [IsBoundedSMul R A] [Fact (0 < c)] (hb : ‖b‖ ≤ c)
 include hb
 
-/-- **Evaluation is continuous** for the Gauss norm at the radius `c`, in an algebra with a
+/-- *Evaluation is continuous* for the Gauss norm at the radius {lean}`c`, in an algebra with a
 bounded scalar action. -/
 @[continuity]
 theorem continuous_evalAtHom : Continuous (evalAtHom R hb) := by
   rw [evalAtHom_eq_evalAtHomOfBound]
   exact continuous_evalAtHomOfBound _ hb
 
-/-- **Uniqueness of evaluation** in an algebra with a bounded scalar action: a continuous ring
-homomorphism from the series restricted at `c` to `A` that sends each constant through the
-structure map and `X` to `b` is evaluation at `b`. -/
+/-- *Uniqueness of evaluation* in an algebra with a bounded scalar action: a continuous ring
+homomorphism from the series restricted at {lean}`c` to {lean}`A` that sends each constant through
+the structure map and {name}`X` to {lean}`b` is evaluation at {lean}`b`. -/
 theorem eq_evalAtHom {ψ : IsRestricted.subring (R := R) c →+* A} (hψ : Continuous ψ)
     (hC : ∀ a, ψ (algebraMap R _ a) = algebraMap R A a)
     (hX : ψ (polynomialToRestricted c Polynomial.X) = b) :

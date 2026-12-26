@@ -7,28 +7,35 @@ module
 
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.Analysis.Normed.Ring.UnitBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series over the closed unit ball
 
-Let `K` be an ultrametric normed field, with closed unit ball `K⁰ = Subring.unitClosedBall K`.
-A power series over `K` whose coefficients are close to those of a power series `M` over `K⁰`
-lifts to `K⁰`, congruently to `M`.
+Let $`K` be an ultrametric normed field, with closed unit ball $`K^0` given by
+{name}`Subring.unitClosedBall` applied to $`K`. A power series over $`K` whose coefficients are
+close to those of a power series $`M` over $`K^0` lifts to $`K^0`, congruently to $`M`.
 
 ## Main results
 
-* `TauCeti.exists_map_eq_and_C_dvd_sub_of_norm_coeff_le`: if every coefficient of `F - M` has
-  norm at most `‖π‖`, with `π ∈ K⁰`, then `F` lifts to `G` over `K⁰` with `C π ∣ G - M`.
+* {forward}`TauCeti.exists_map_eq_and_C_dvd_sub_of_norm_coeff_le`: if every coefficient of $`F - M`
+  has norm at most $`\|\pi\|`, with $`\pi \in K^0`, then $`F` lifts to $`G` over $`K^0` with
+  $`C \pi \mid G - M`.
 
 ## Provenance
 
 * Extracted from the coefficient calculation of
-  `New.CMLattice.exists_seriesToCp_eq_exponentSeries_of_ramified` in
-  `grh/src/New/Derivatives/FormalGroup/Exponent.lean` of
+  [New.CMLattice.exists\_seriesToCp\_eq\_exponentSeries\_of\_ramified][Exponent-446] in
+  [grh/src/New/Derivatives/FormalGroup/Exponent.lean][Exponent] of
   [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)
   (Apache 2.0, Copyright 2026 Anthropic, PBC).
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #49061](https://github.com/TauCetiProject/TauCeti/pull/49061).
+
+[Exponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean
+[Exponent-446]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean#L446
 -/
 
 public section
@@ -37,9 +44,10 @@ open PowerSeries
 
 namespace TauCeti
 
-/-- **Lifting an approximation to the closed unit ball.** If every coefficient of `F - M.map ι`
-has norm at most `‖π‖`, where `ι` is the inclusion of the closed unit ball of `K` and `π` lies in
-it, then `F` lifts to a power series `G` over the closed unit ball with `C π ∣ G - M`. -/
+/-- *Lifting an approximation to the closed unit ball.* If every coefficient of
+$`F - \operatorname{map}(\iota, M)` has norm at most $`\|\pi\|`, where $`\iota` is the inclusion of
+the closed unit ball of {lean}`K` and {lean}`π` lies in it, then {lean}`F` lifts to a power series
+$`G` over the closed unit ball with $`C \pi \mid G - M`. -/
 theorem exists_map_eq_and_C_dvd_sub_of_norm_coeff_le {K : Type*} [NormedField K]
     [IsUltrametricDist K]
     {π : Subring.unitClosedBall K} {M : (Subring.unitClosedBall K)⟦X⟧} {F : K⟦X⟧}

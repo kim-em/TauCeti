@@ -11,27 +11,31 @@ import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Algebra.Module.Rat
 import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal derivatives of sine and cosine
 
-Over a commutative `ℚ`-algebra `A`, Mathlib's formal power series `PowerSeries.sin A` and
-`PowerSeries.cos A` satisfy the differential equations of sine and cosine,
-`d/dX sin = cos` and `d/dX cos = -sin`, and the Pythagorean identity `sin² + cos² = 1`. No
-convergence is involved: these are identities of formal power series.
+Over a commutative $`\mathbb{Q}`-algebra $`A`, Mathlib's formal power series {name}`PowerSeries.sin`
+$`A` and {name}`PowerSeries.cos` $`A` satisfy the differential equations of sine and cosine,
+$`\frac{d}{dX} \sin = \cos` and $`\frac{d}{dX} \cos = -\sin`, and the Pythagorean identity
+$`\sin^2 + \cos^2 = 1`. No convergence is involved: these are identities of formal power series.
 
-These are the facts behind the formal identities `tan′ = 1 + tan²` and `sec′ = tan · sec`, which
-identify the exponential generating function of the Euler zigzag numbers with `sec X + tan X`.
+These are the facts behind the formal identities $`\tan' = 1 + \tan^2` and
+$`\sec' = \tan \cdot \sec`, which identify the exponential generating function of the Euler zigzag
+numbers with $`\operatorname{sec}(X) + \tan X`.
 
 ## Main results
 
-* `PowerSeries.derivative_sin`: `d/dX sin = cos`.
-* `PowerSeries.derivative_cos`: `d/dX cos = -sin`.
-* `PowerSeries.sin_sq_add_cos_sq`: `sin² + cos² = 1`.
+* {forward}`PowerSeries.derivative_sin`: $`\frac{d}{dX} \sin = \cos`.
+* {forward}`PowerSeries.derivative_cos`: $`\frac{d}{dX} \cos = -\sin`.
+* {forward}`PowerSeries.sin_sq_add_cos_sq`: $`\sin^2 + \cos^2 = 1`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, second edition, Cambridge University Press,
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, second edition, Cambridge University Press,
   2012, Section 1.6.1, proof of Proposition 1.6.1.
 -/
 
@@ -45,24 +49,24 @@ section Ring
 
 variable {A : Type*} [Ring A] [Algebra ℚ A]
 
-/-- The `n`-th coefficient of `sin`. -/
+/-- The {lean}`n`-th coefficient of {name}`sin`. -/
 @[simp]
 theorem coeff_sin (n : ℕ) :
     coeff n (sin A) = if Even n then 0 else algebraMap ℚ A ((-1) ^ (n / 2) / n !) :=
   coeff_mk _ _
 
-/-- The `n`-th coefficient of `cos`. -/
+/-- The {lean}`n`-th coefficient of {name}`cos`. -/
 @[simp]
 theorem coeff_cos (n : ℕ) :
     coeff n (cos A) = if Even n then algebraMap ℚ A ((-1) ^ (n / 2) / n !) else 0 :=
   coeff_mk _ _
 
-/-- The constant coefficient of `sin` is `0`. -/
+/-- The constant coefficient of {name}`sin` is $`0`. -/
 @[simp]
 theorem constantCoeff_sin : constantCoeff (sin A) = 0 := by
   simp [← coeff_zero_eq_constantCoeff_apply]
 
-/-- The constant coefficient of `cos` is `1`. -/
+/-- The constant coefficient of {name}`cos` is $`1`. -/
 @[simp]
 theorem constantCoeff_cos : constantCoeff (cos A) = 1 := by
   simp [← coeff_zero_eq_constantCoeff_apply]
@@ -73,8 +77,8 @@ section CommRing
 
 variable {A : Type*} [CommRing A] [Algebra ℚ A]
 
-/-- Multiplying the `(n + 1)`-th coefficient `c / (n + 1)!` of a power series by `n + 1` gives
-`c / n!`. -/
+/-- Multiplying the $`(n + 1)`-th coefficient $`c / (n + 1)!` of a power series by $`n + 1` gives
+$`c / n!`. -/
 private theorem algebraMap_div_factorial_succ_mul (c : ℚ) (n : ℕ) :
     algebraMap ℚ A (c / (n + 1)!) * (n + 1) = algebraMap ℚ A (c / n !) := by
   have : (n + 1 : A) = algebraMap ℚ A (n + 1) := by simp
@@ -83,7 +87,7 @@ private theorem algebraMap_div_factorial_succ_mul (c : ℚ) (n : ℕ) :
   push_cast
   field_simp
 
-/-- **The derivative of sine.** `d/dX sin = cos`. -/
+/-- *The derivative of sine.* $`\frac{d}{dX} \sin = \cos`. -/
 @[simp]
 theorem derivative_sin : d⁄dX (sin A) = cos A := by
   ext n
@@ -94,7 +98,7 @@ theorem derivative_sin : d⁄dX (sin A) = cos A := by
     simp [Nat.even_add_one, hk]
   · simp [parity_simps]
 
-/-- **The derivative of cosine.** `d/dX cos = -sin`. -/
+/-- *The derivative of cosine.* $`\frac{d}{dX} \cos = -\sin`. -/
 @[simp]
 theorem derivative_cos : d⁄dX (cos A) = -sin A := by
   ext n
@@ -105,7 +109,7 @@ theorem derivative_cos : d⁄dX (cos A) = -sin A := by
   · have hk : (2 * k + 1 + 1) / 2 = (2 * k + 1) / 2 + 1 := by omega
     simp [parity_simps, hk, pow_succ, ← map_neg, neg_div]
 
-/-- **The Pythagorean identity.** `sin² + cos² = 1` in `A⟦X⟧`. -/
+/-- *The Pythagorean identity.* $`\sin^2 + \cos^2 = 1` in {lean}`A⟦X⟧`. -/
 @[simp]
 theorem sin_sq_add_cos_sq : sin A ^ 2 + cos A ^ 2 = 1 := by
   have : HasUniqueDiv A := .of_module_rat A
@@ -113,7 +117,7 @@ theorem sin_sq_add_cos_sq : sin A ^ 2 + cos A ^ 2 = 1 := by
   simp only [map_add, derivative_pow, derivative_sin, derivative_cos, derivative_one]
   ring
 
-/-- **The Pythagorean identity.** `cos² + sin² = 1` in `A⟦X⟧`. -/
+/-- *The Pythagorean identity.* $`\cos^2 + \sin^2 = 1` in {lean}`A⟦X⟧`. -/
 @[simp]
 theorem cos_sq_add_sin_sq : cos A ^ 2 + sin A ^ 2 = 1 := by
   rw [add_comm, sin_sq_add_cos_sq]

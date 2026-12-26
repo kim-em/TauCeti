@@ -9,39 +9,63 @@ public import Mathlib.Data.PNat.Basic
 public import TauCeti.RingTheory.Ideal.Span.Basic
 public import TauCeti.RingTheory.ProfiniteRing
 import TauCeti.RingTheory.Ideal.Quotient.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characterization of profinite rings as inverse limits of finite quotients
 
-A commutative ring `R` is `ℤ`-adically profinite (`TauCeti.IsProfiniteRing R`) if every sequence
-`x : ℕ → R` has a unique ultralimit along `Filter.hyperfilter ℕ` for divisibility by nonzero
-integers. We identify `IsProfiniteRing R` with finiteness of every quotient `R ⧸ M R` (`M : ℕ+`)
-and bijectivity of the canonical map into their inverse limit over `ℕ+` ordered by divisibility,
-and show independence of the non-principal ultrafilter on `ℕ`.
+A commutative ring $`R` is $`\mathbb{Z}`-adically profinite ({name}`TauCeti.IsProfiniteRing` $`R`)
+if every sequence $`x : \mathbb{N} \to R` has a unique ultralimit along {lean}`Filter.hyperfilter ℕ`
+for divisibility by nonzero integers. We identify
+{name (full := TauCeti.IsProfiniteRing)}`IsProfiniteRing` $`R` with finiteness of every quotient
+$`R / M R` ($`M : \mathbb{N}+`) and bijectivity of the canonical map into their inverse limit over
+$`\mathbb{N}+` ordered by divisibility, and show independence of the non-principal ultrafilter on
+$`\mathbb{N}`.
 
 ## Main definitions and results
 
-* `natQuotientLimit`, `mem_natQuotientLimit`, `natQuotientLimitProj`,
-  `natQuotientLimitProj_apply`, `factor_comp_natQuotientLimitProj`, `natQuotientLimitLift`,
-  `natQuotientLimitLift_apply_val`, `natQuotientLimitProj_comp_natQuotientLimitLift`,
-  `natQuotientLimit_hom_ext`, `toNatQuotientLimit`, `toNatQuotientLimit_apply_val`,
-  `natQuotientLimitProj_comp_toNatQuotientLimit`, `mk_eq_of_toNatQuotientLimit_eq`,
-  `equivNatQuotientLimit`, `equivNatQuotientLimit_apply`, `mk_equivNatQuotientLimit_symm`: the
-  inverse limit of `R ⧸ M R` over `M : ℕ+`, its universal property, and the canonical map.
-* `toNatQuotientLimit_bijective_of_forall_existsUnique_ultralim`,
-  `forall_existsUnique_ultralim_of_finite_quotient_and_bijective`,
-  `forall_existsUnique_ultralim_iff_finite_quotient_and_bijective`: characterization of unique
-  `u`-ultralimits modulo nonzero integers for any non-principal ultrafilter `u` on `ℕ`.
-* `isProfiniteRing_iff_finite_quotient_and_bijective`, `isProfiniteRing_iff_forall_ultrafilter`,
-  `isProfiniteRing_iff_exists_ultrafilter`: inverse-limit characterization and ultrafilter
-  independence of `IsProfiniteRing R`.
+* {forward (full := TauCeti.IsProfiniteRing.natQuotientLimit)}`natQuotientLimit`,
+  {forward (full := TauCeti.IsProfiniteRing.mem_natQuotientLimit)}`mem_natQuotientLimit`,
+  {forward (full := TauCeti.IsProfiniteRing.natQuotientLimitProj)}`natQuotientLimitProj`,
+  {forward (full := TauCeti.IsProfiniteRing.natQuotientLimitProj_apply)}`natQuotientLimitProj_apply`,
+  {forward (full := TauCeti.IsProfiniteRing.factor_comp_natQuotientLimitProj)}`factor_comp_natQuotientLimitProj`,
+  {forward (full := TauCeti.IsProfiniteRing.natQuotientLimitLift)}`natQuotientLimitLift`,
+  {forward (full := TauCeti.IsProfiniteRing.natQuotientLimitLift_apply_val)}`natQuotientLimitLift_apply_val`,
+  {forward (full := TauCeti.IsProfiniteRing.natQuotientLimitProj_comp_natQuotientLimitLift)}`natQuotientLimitProj_comp_natQuotientLimitLift`,
+  {forward (full := TauCeti.IsProfiniteRing.natQuotientLimit_hom_ext)}`natQuotientLimit_hom_ext`,
+  {forward (full := TauCeti.IsProfiniteRing.toNatQuotientLimit)}`toNatQuotientLimit`,
+  {forward (full := TauCeti.IsProfiniteRing.toNatQuotientLimit_apply_val)}`toNatQuotientLimit_apply_val`,
+  {forward (full := TauCeti.IsProfiniteRing.natQuotientLimitProj_comp_toNatQuotientLimit)}`natQuotientLimitProj_comp_toNatQuotientLimit`,
+  {forward (full := TauCeti.IsProfiniteRing.mk_eq_of_toNatQuotientLimit_eq)}`mk_eq_of_toNatQuotientLimit_eq`,
+  {forward (full := TauCeti.IsProfiniteRing.equivNatQuotientLimit)}`equivNatQuotientLimit`,
+  {forward (full := TauCeti.IsProfiniteRing.equivNatQuotientLimit_apply)}`equivNatQuotientLimit_apply`,
+  {forward (full := TauCeti.IsProfiniteRing.mk_equivNatQuotientLimit_symm)}`mk_equivNatQuotientLimit_symm`:
+  the inverse limit of $`R / M R` over $`M : \mathbb{N}+`, its universal property, and the canonical
+  map.
+* {forward (full := TauCeti.IsProfiniteRing.toNatQuotientLimit_bijective_of_forall_existsUnique_ultralim)}`toNatQuotientLimit_bijective_of_forall_existsUnique_ultralim`,
+  {forward (full := TauCeti.IsProfiniteRing.forall_existsUnique_ultralim_of_finite_quotient_and_bijective)}`forall_existsUnique_ultralim_of_finite_quotient_and_bijective`,
+  {forward (full := TauCeti.IsProfiniteRing.forall_existsUnique_ultralim_iff_finite_quotient_and_bijective)}`forall_existsUnique_ultralim_iff_finite_quotient_and_bijective`:
+  characterization of unique $`u`-ultralimits modulo nonzero integers for any non-principal
+  ultrafilter $`u` on $`\mathbb{N}`.
+* {forward (full := TauCeti.IsProfiniteRing.isProfiniteRing_iff_finite_quotient_and_bijective)}`isProfiniteRing_iff_finite_quotient_and_bijective`,
+  {forward (full := TauCeti.IsProfiniteRing.isProfiniteRing_iff_forall_ultrafilter)}`isProfiniteRing_iff_forall_ultrafilter`,
+  {forward (full := TauCeti.IsProfiniteRing.isProfiniteRing_iff_exists_ultrafilter)}`isProfiniteRing_iff_exists_ultrafilter`:
+  inverse-limit characterization and ultrafilter independence of
+  {name (full := TauCeti.IsProfiniteRing)}`IsProfiniteRing` $`R`.
 
 ## Provenance
 
-`TauCeti.IsProfiniteRing` follows `New.IsProfiniteRing` in `grh-lean`
-(`https://github.com/lsernau/grh-lean` at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), `src/Lib/GaloisRep/BaseChange/Defs.lean`. The
-inverse-limit characterization and ultrafilter independence are original to Tau Ceti.
+{name}`TauCeti.IsProfiniteRing` follows the source's profinite-ring definition in grh-lean
+([https://github.com/lsernau/grh-lean][grhlean] at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), [src/Lib/GaloisRep/BaseChange/Defs.lean][Defs]. The inverse-limit characterization and
+ultrafilter independence are original to Tau Ceti.
+
+[grhlean]: https://github.com/lsernau/grh-lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Defs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/BaseChange/Defs.lean
 -/
 
 public section
@@ -52,7 +76,7 @@ namespace TauCeti.IsProfiniteRing
 
 variable (R : Type*) [CommRing R]
 
-/-- The inverse limit of `R ⧸ M R` over `M : ℕ+` ordered by divisibility. -/
+/-- The inverse limit of $`R / M R` over $`M : \mathbb{N}+` ordered by divisibility. -/
 def natQuotientLimit : Subring (∀ M : ℕ+, R ⧸ Ideal.span {(M.val : R)}) where
   carrier := {c | ∀ ⦃M N : ℕ+⦄ (h : M ∣ N),
     Ideal.Quotient.factor (Ideal.span_singleton_natCast_le_of_dvd (PNat.dvd_iff.mp h)) (c N) = c M}
@@ -62,7 +86,8 @@ def natQuotientLimit : Subring (∀ M : ℕ+, R ⧸ Ideal.span {(M.val : R)}) wh
   zero_mem' _ _ _ := by simp only [Pi.zero_apply, map_zero]
   neg_mem' {a} ha _ _ h := by simp only [Pi.neg_apply, map_neg, ha h]
 
-/-- Membership in `natQuotientLimit R` is compatibility under the quotient maps for `M ∣ N`. -/
+/-- Membership in {lean}`natQuotientLimit R` is compatibility under the quotient maps for
+$`M \mid N`. -/
 @[simp]
 theorem mem_natQuotientLimit {c : ∀ M : ℕ+, R ⧸ Ideal.span {(M.val : R)}} :
     c ∈ natQuotientLimit R ↔ ∀ ⦃M N : ℕ+⦄ (h : M ∣ N),
@@ -70,27 +95,27 @@ theorem mem_natQuotientLimit {c : ∀ M : ℕ+, R ⧸ Ideal.span {(M.val : R)}} 
         (c N) = c M := by
   rfl
 
-/-- The `M`-th coordinate projection from `natQuotientLimit R` to `R ⧸ M R`. -/
+/-- The {lean}`M`-th coordinate projection from {lean}`natQuotientLimit R` to $`R / M R`. -/
 def natQuotientLimitProj (M : ℕ+) :
     natQuotientLimit R →+* R ⧸ Ideal.span {(M.val : R)} :=
   (Pi.evalRingHom (fun M : ℕ+ ↦ R ⧸ Ideal.span {(M.val : R)}) M).comp
     (natQuotientLimit R).subtype
 
-/-- Applying `natQuotientLimitProj R M` extracts the `M`-th coordinate. -/
+/-- Applying {lean}`natQuotientLimitProj R M` extracts the {lean}`M`-th coordinate. -/
 @[simp]
 theorem natQuotientLimitProj_apply (c : natQuotientLimit R) (M : ℕ+) :
     natQuotientLimitProj R M c = c.val M := by
   rfl
 
-/-- Transition maps commute with the coordinate projections of `natQuotientLimit R`. -/
+/-- Transition maps commute with the coordinate projections of {lean}`natQuotientLimit R`. -/
 theorem factor_comp_natQuotientLimitProj {M N : ℕ+} (h : M ∣ N) :
     (Ideal.Quotient.factor (Ideal.span_singleton_natCast_le_of_dvd (PNat.dvd_iff.mp h))).comp
       (natQuotientLimitProj R N) = natQuotientLimitProj R M := by
   ext c
   exact c.property h
 
-/-- Universal property of `natQuotientLimit R`: a compatible family of ring homomorphisms
-`f M : S →+* R ⧸ M R` lifts to a ring homomorphism `S →+* natQuotientLimit R`. -/
+/-- Universal property of {lean}`natQuotientLimit R`: a compatible family of ring homomorphisms
+$`f(M)` from $`S` to $`R / M R` lifts to a ring homomorphism {lean}`S →+* natQuotientLimit R`. -/
 def natQuotientLimitLift {S : Type*} [NonAssocSemiring S]
     (f : ∀ M : ℕ+, S →+* R ⧸ Ideal.span {(M.val : R)})
     (hf : ∀ ⦃M N : ℕ+⦄ (h : M ∣ N) (s : S),
@@ -99,7 +124,7 @@ def natQuotientLimitLift {S : Type*} [NonAssocSemiring S]
     S →+* natQuotientLimit R :=
   (RingHom.pi f).codRestrict (natQuotientLimit R) fun s _ _ h ↦ hf h s
 
-/-- The `M`-th coordinate of `natQuotientLimitLift` is `f M`. -/
+/-- The {lean}`M`-th coordinate of {name}`natQuotientLimitLift` is {lean}`f M`. -/
 @[simp]
 theorem natQuotientLimitLift_apply_val {S : Type*} [NonAssocSemiring S]
     (f : ∀ M : ℕ+, S →+* R ⧸ Ideal.span {(M.val : R)})
@@ -109,7 +134,7 @@ theorem natQuotientLimitLift_apply_val {S : Type*} [NonAssocSemiring S]
     (natQuotientLimitLift R f hf s).val M = f M s := by
   rfl
 
-/-- Composing `natQuotientLimitLift` with the `M`-th projection recovers `f M`. -/
+/-- Composing {name}`natQuotientLimitLift` with the {lean}`M`-th projection recovers {lean}`f M`. -/
 @[simp]
 theorem natQuotientLimitProj_comp_natQuotientLimitLift {S : Type*} [NonAssocSemiring S]
     (f : ∀ M : ℕ+, S →+* R ⧸ Ideal.span {(M.val : R)})
@@ -119,7 +144,7 @@ theorem natQuotientLimitProj_comp_natQuotientLimitLift {S : Type*} [NonAssocSemi
     (natQuotientLimitProj R M).comp (natQuotientLimitLift R f hf) = f M := by
   rfl
 
-/-- Two ring homomorphisms into `natQuotientLimit R` are equal if their compositions with
+/-- Two ring homomorphisms into {lean}`natQuotientLimit R` are equal if their compositions with
 all coordinate projections agree. -/
 @[ext]
 theorem natQuotientLimit_hom_ext {S : Type*} [NonAssocSemiring S]
@@ -129,19 +154,20 @@ theorem natQuotientLimit_hom_ext {S : Type*} [NonAssocSemiring S]
   ext s M
   exact RingHom.congr_fun (h M) s
 
-/-- The canonical ring homomorphism from `R` to `natQuotientLimit R`. -/
+/-- The canonical ring homomorphism from {lean}`R` to {lean}`natQuotientLimit R`. -/
 def toNatQuotientLimit : R →+* natQuotientLimit R :=
   natQuotientLimitLift R (fun M : ℕ+ ↦ Ideal.Quotient.mk (Ideal.span {(M.val : R)}))
     fun _ _ _ r ↦ Ideal.Quotient.factor_mk _ r
 
-/-- The `M`-th component of `toNatQuotientLimit R r` is the residue class of `r` modulo `M R`. -/
+/-- The {lean}`M`-th component of {lean}`toNatQuotientLimit R r` is the residue class of {lean}`r`
+modulo $`M R`. -/
 @[simp]
 theorem toNatQuotientLimit_apply_val (r : R) (M : ℕ+) :
     (toNatQuotientLimit R r).val M = Ideal.Quotient.mk (Ideal.span {(M.val : R)}) r := by
   rfl
 
-/-- Composing `toNatQuotientLimit R` with the `M`-th projection gives the quotient map to
-`R ⧸ M R`. -/
+/-- Composing {lean}`toNatQuotientLimit R` with the {lean}`M`-th projection gives the quotient map
+to $`R / M R`. -/
 @[simp]
 theorem natQuotientLimitProj_comp_toNatQuotientLimit (M : ℕ+) :
     (natQuotientLimitProj R M).comp (toNatQuotientLimit R) =
@@ -150,15 +176,16 @@ theorem natQuotientLimitProj_comp_toNatQuotientLimit (M : ℕ+) :
 
 variable {R}
 
-/-- If `toNatQuotientLimit R r = c`, then the residue of `r` modulo `M R` equals `c.val M`. -/
+/-- If {lean}`toNatQuotientLimit R r = c`, then the residue of {lean}`r` modulo $`M R` equals
+{lean}`c.val M`. -/
 theorem mk_eq_of_toNatQuotientLimit_eq {r : R} {c : natQuotientLimit R}
     (h : toNatQuotientLimit R r = c) (M : ℕ+) :
     Ideal.Quotient.mk (Ideal.span {(M.val : R)}) r = c.val M := by
   simpa only [natQuotientLimitProj_apply, toNatQuotientLimit_apply_val] using
     congrArg (natQuotientLimitProj R M) h
 
-/-- Unique ultralimits along a non-principal ultrafilter on `ℕ` imply `toNatQuotientLimit R`
-is bijective. -/
+/-- Unique ultralimits along a non-principal ultrafilter on $`\mathbb{N}` imply
+{lean}`toNatQuotientLimit R` is bijective. -/
 theorem toNatQuotientLimit_bijective_of_forall_existsUnique_ultralim
     {u : Ultrafilter ℕ} (hu : (u : Filter ℕ) ≤ cofinite)
     (h : ∀ x : ℕ → R, ∃! L : R, ∀ M : ℕ, M ≠ 0 → ∀ᶠ N in (u : Filter ℕ), (M : R) ∣ x N - L) :
@@ -183,8 +210,8 @@ theorem toNatQuotientLimit_bijective_of_forall_existsUnique_ultralim
       (c.val ⟨N.factorial, Nat.factorial_pos N⟩), Ideal.Quotient.factor_mk] at hcompat
     exact (Ideal.Quotient.mk_span_singleton_eq_iff_dvd.mpr hN_dvd).symm.trans hcompat
 
-/-- Finiteness of every `R ⧸ M R` (`M : ℕ+`) and bijectivity of `toNatQuotientLimit R` imply
-unique ultralimits along every ultrafilter on `ℕ`. -/
+/-- Finiteness of every $`R / M R` ($`M : \mathbb{N}+`) and bijectivity of
+{lean}`toNatQuotientLimit R` imply unique ultralimits along every ultrafilter on $`\mathbb{N}`. -/
 theorem forall_existsUnique_ultralim_of_finite_quotient_and_bijective
     (hfin : ∀ M : ℕ+, Finite (R ⧸ Ideal.span {(M.val : R)}))
     (hbij : Function.Bijective (toNatQuotientLimit R)) (u : Ultrafilter ℕ) (x : ℕ → R) :
@@ -206,9 +233,9 @@ theorem forall_existsUnique_ultralim_of_finite_quotient_and_bijective
     exact (Ideal.Quotient.mk_span_singleton_eq_iff_dvd.mpr hN').symm.trans
       (hN.trans (mk_eq_of_toNatQuotientLimit_eq hL M).symm)
 
-/-- For any non-principal ultrafilter `u` on `ℕ`, unique `u`-ultralimits modulo nonzero integers
-are equivalent to finiteness of every `R ⧸ M R` (`M : ℕ+`) and bijectivity of
-`toNatQuotientLimit R`. -/
+/-- For any non-principal ultrafilter {lean}`u` on $`\mathbb{N}`, unique {lean}`u`-ultralimits
+modulo nonzero integers are equivalent to finiteness of every $`R / M R` ($`M : \mathbb{N}+`) and
+bijectivity of {lean}`toNatQuotientLimit R`. -/
 theorem forall_existsUnique_ultralim_iff_finite_quotient_and_bijective
     {u : Ultrafilter ℕ} (hu : (u : Filter ℕ) ≤ cofinite) :
     (∀ x : ℕ → R, ∃! L : R, ∀ M : ℕ, M ≠ 0 → ∀ᶠ N in (u : Filter ℕ), (M : R) ∣ x N - L) ↔
@@ -218,8 +245,8 @@ theorem forall_existsUnique_ultralim_iff_finite_quotient_and_bijective
       toNatQuotientLimit_bijective_of_forall_existsUnique_ultralim hu h⟩,
     fun ⟨hfin, hbij⟩ ↦ forall_existsUnique_ultralim_of_finite_quotient_and_bijective hfin hbij u⟩
 
-/-- `IsProfiniteRing R` holds iff every `R ⧸ M R` (`M : ℕ+`) is finite and `toNatQuotientLimit R`
-is bijective. -/
+/-- {lean}`IsProfiniteRing R` holds iff every $`R / M R` ($`M : \mathbb{N}+`) is finite and
+{lean}`toNatQuotientLimit R` is bijective. -/
 theorem isProfiniteRing_iff_finite_quotient_and_bijective :
     IsProfiniteRing R ↔
       (∀ M : ℕ+, Finite (R ⧸ Ideal.span {(M.val : R)})) ∧
@@ -229,8 +256,8 @@ theorem isProfiniteRing_iff_finite_quotient_and_bijective :
     fun h ↦ ⟨(forall_existsUnique_ultralim_iff_finite_quotient_and_bijective
       hyperfilter_le_cofinite).mpr h⟩⟩
 
-/-- `IsProfiniteRing R` holds iff every sequence has a unique ultralimit along every non-principal
-ultrafilter on `ℕ`. -/
+/-- {lean}`IsProfiniteRing R` holds iff every sequence has a unique ultralimit along every
+non-principal ultrafilter on $`\mathbb{N}`. -/
 theorem isProfiniteRing_iff_forall_ultrafilter :
     IsProfiniteRing R ↔
       ∀ u : Ultrafilter ℕ, (u : Filter ℕ) ≤ cofinite →
@@ -239,8 +266,8 @@ theorem isProfiniteRing_iff_forall_ultrafilter :
       (isProfiniteRing_iff_finite_quotient_and_bijective.mp h),
     fun h ↦ ⟨h (hyperfilter ℕ) hyperfilter_le_cofinite⟩⟩
 
-/-- `IsProfiniteRing R` holds iff there exists a non-principal ultrafilter on `ℕ` giving unique
-ultralimits. -/
+/-- {lean}`IsProfiniteRing R` holds iff there exists a non-principal ultrafilter on $`\mathbb{N}`
+giving unique ultralimits. -/
 theorem isProfiniteRing_iff_exists_ultrafilter :
     IsProfiniteRing R ↔
       ∃ u : Ultrafilter ℕ, (u : Filter ℕ) ≤ cofinite ∧
@@ -250,19 +277,20 @@ theorem isProfiniteRing_iff_exists_ultrafilter :
       ((forall_existsUnique_ultralim_iff_finite_quotient_and_bijective hu).mp h)⟩
 
 variable (R) in
-/-- A `ℤ`-adically profinite ring is canonically isomorphic to `natQuotientLimit R`. -/
+/-- A $`\mathbb{Z}`-adically profinite ring is canonically isomorphic to {lean}`natQuotientLimit R`.
+-/
 noncomputable def equivNatQuotientLimit [IsProfiniteRing R] : R ≃+* natQuotientLimit R :=
   RingEquiv.ofBijective (toNatQuotientLimit R)
     (isProfiniteRing_iff_finite_quotient_and_bijective.mp ‹_›).right
 
-/-- Applying `equivNatQuotientLimit R` agrees with `toNatQuotientLimit R`. -/
+/-- Applying {lean}`equivNatQuotientLimit R` agrees with {lean}`toNatQuotientLimit R`. -/
 @[simp]
 theorem equivNatQuotientLimit_apply [IsProfiniteRing R] (r : R) :
     equivNatQuotientLimit R r = toNatQuotientLimit R r := by
   rfl
 
-/-- The residue modulo `M R` of `(equivNatQuotientLimit R).symm c` is the `M`-th component
-`c.val M`. -/
+/-- The residue modulo $`M R` of {lean}`(equivNatQuotientLimit R).symm c` is the {lean}`M`-th
+component {lean}`c.val M`. -/
 @[simp]
 theorem mk_equivNatQuotientLimit_symm [IsProfiniteRing R] (c : natQuotientLimit R) (M : ℕ+) :
     Ideal.Quotient.mk (Ideal.span {(M.val : R)}) ((equivNatQuotientLimit R).symm c) =

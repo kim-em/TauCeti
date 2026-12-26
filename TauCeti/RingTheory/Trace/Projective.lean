@@ -16,55 +16,64 @@ import TauCeti.RingTheory.Etale.Discriminant
 import TauCeti.RingTheory.Etale.Trace
 import TauCeti.RingTheory.LocalProperties.Fiber
 import TauCeti.RingTheory.Unramified.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of a finite projective algebra
 
-For a commutative `R`-algebra `S` which is finitely generated and projective as an `R`-module (a
-finite locally free algebra), the trace `Tr_{S/R} : S → R` sends `s` to the trace of
-multiplication by `s`, computed with the trace `LinearMap.projectiveTrace` of an endomorphism of
-a finite projective module. Mathlib's `Algebra.trace` is defined through a basis and vanishes on
-algebras which are not free; the two agree on finite free algebras
-(`Algebra.projectiveTrace_eq_trace`). The trace form is `(x, y) ↦ Tr_{S/R}(x y)`.
+For a commutative $`R`-algebra $`S` which is finitely generated and projective as an $`R`-module (a
+finite locally free algebra), the trace $`\operatorname{Tr}_{S/R} : S \to R` sends $`s` to the trace
+of multiplication by $`s`, computed with the trace {name}`LinearMap.projectiveTrace` of an
+endomorphism of a finite projective module. Mathlib's {name}`Algebra.trace` is defined through a
+basis and vanishes on algebras which are not free; the two agree on finite free algebras
+({forward}`Algebra.projectiveTrace_eq_trace`). The trace form is
+$`(x, y) \mapsto \operatorname{Tr}_{S/R}(x y)`.
 
-The trace commutes with arbitrary base change, is transitive in towers, and its value at `1` is
-the locally constant rank of `S`. The main result is the trace-form criterion for étaleness: a
-finite projective algebra is étale iff its trace form, read as a map `S → Hom_R(S, R)`, is
-bijective (`Algebra.etale_iff_projectiveTraceForm_bijective`). Both sides can be checked on the
-fibres at the primes of `R`, where the criterion is the classical one for finite algebras over a
-field (`TauCeti.Algebra.etale_iff_traceForm_nondegenerate`). For an étale algebra the trace is
-computed by geometric points: after any map `R → Ω` to an algebraically closed field it becomes the
-sum of the values at the `R`-algebra maps `S → Ω`.
+The trace commutes with arbitrary base change, is transitive in towers, and its value at $`1` is the
+locally constant rank of $`S`. The main result is the trace-form criterion for étaleness: a finite
+projective algebra is étale iff its trace form, read as a map $`S \to \operatorname{Hom}_R(S, R)`,
+is bijective ({forward}`Algebra.etale_iff_projectiveTraceForm_bijective`). Both sides can be checked
+on the fibres at the primes of $`R`, where the criterion is the classical one for finite algebras
+over a field ({name}`TauCeti.Algebra.etale_iff_traceForm_nondegenerate`). For an étale algebra the
+trace is computed by geometric points: after any map $`R \to \Omega` to an algebraically closed
+field it becomes the sum of the values at the $`R`-algebra maps $`S \to \Omega`.
 
 ## Main definitions
 
-* `Algebra.projectiveTrace R S`: the trace `S →ₗ[R] R` of a finite projective algebra.
-* `Algebra.projectiveTraceForm R S`: the trace form `(x, y) ↦ projectiveTrace R S (x * y)`.
+* {forward}`Algebra.projectiveTrace` $`R` $`S`: the trace an $`R`-linear map from $`S` to $`R` of a
+  finite projective algebra.
+* {forward}`Algebra.projectiveTraceForm` $`R` $`S`: the trace form
+  $`(x, y) \mapsto \operatorname{projectiveTrace}(R, S, x y)`.
 
 ## Main statements
 
-* `Algebra.projectiveTrace_eq_trace`: on finite free algebras it is Mathlib's `Algebra.trace`.
-* `Algebra.projectiveTrace_tmul`: compatibility with base change,
-  `Tr_{A ⊗ S/A}(a ⊗ s) = a · Tr_{S/R}(s)`.
-* `Algebra.algebraMap_projectiveTrace_one`: `Tr_{S/R}(1)` is the rank of `S` at every prime.
-* `Algebra.projectiveTrace_prod_apply`: the trace is additive on products of algebras.
-* `LinearMap.projectiveTrace_restrictScalars`: for a finite projective module `M` over a finite
-  projective `R`-algebra `A`, `tr_{M/R}(f) = Tr_{A/R}(tr_{M/A}(f))`.
-* `Algebra.projectiveTrace_trans`: transitivity in towers, `Tr_{C/R} = Tr_{B/R} ∘ Tr_{C/B}`.
-* `Algebra.etale_iff_projectiveTraceForm_bijective`: a finite projective algebra is étale iff its
-  trace pairing is perfect.
-* `Algebra.isFrobeniusFunctional_projectiveTrace`: the projective trace of a finite
+* {forward}`Algebra.projectiveTrace_eq_trace`: on finite free algebras it is Mathlib's
+  {name}`Algebra.trace`.
+* {forward}`Algebra.projectiveTrace_tmul`: compatibility with base change,
+  $`\operatorname{Tr}_{A \otimes S/A}(a \otimes s) = a \cdot \operatorname{Tr}_{S/R}(s)`.
+* {forward}`Algebra.algebraMap_projectiveTrace_one`: $`\operatorname{Tr}_{S/R}(1)` is the rank of
+  $`S` at every prime.
+* {forward}`Algebra.projectiveTrace_prod_apply`: the trace is additive on products of algebras.
+* {forward}`LinearMap.projectiveTrace_restrictScalars`: for a finite projective module $`M` over a
+  finite projective $`R`-algebra $`A`, $`tr_{M/R}(f) = \operatorname{Tr}_{A/R}(tr_{M/A}(f))`.
+* {forward}`Algebra.projectiveTrace_trans`: transitivity in towers,
+  $`\operatorname{Tr}_{C/R} = \operatorname{Tr}_{B/R} \circ \operatorname{Tr}_{C/B}`.
+* {forward}`Algebra.etale_iff_projectiveTraceForm_bijective`: a finite projective algebra is étale
+  iff its trace pairing is perfect.
+* {forward}`Algebra.isFrobeniusFunctional_projectiveTrace`: the projective trace of a finite
   projective étale algebra is a Frobenius functional.
-* `Algebra.algebraMap_projectiveTrace_eq_finsum`: for a finite projective étale algebra, the
-  trace at a geometric point `R → Ω` of the base is the sum over the geometric points of `S`
-  above it.
+* {forward}`Algebra.algebraMap_projectiveTrace_eq_finsum`: for a finite projective étale algebra,
+  the trace at a geometric point $`R \to \Omega` of the base is the sum over the geometric points of
+  $`S` above it.
 
 ## References
 
 * The Stacks Project, Exercise 111.22.7 (02DV), the trace of a finite locally free algebra,
   Lemma 49.3.1 (0BJF), étaleness via the discriminant, and Section 59.66 (03SH), the trace of a
   finite étale morphism as a sum over the sheets.
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §1.2, where the trace of a finite projective algebra and this criterion are used.
 -/
 
@@ -79,14 +88,15 @@ section CommSemiring
 variable (R S : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S] [Module.Finite R S]
   [Module.Projective R S]
 
-/-- The trace `Tr_{S/R} : S → R` of a finite projective algebra: `s` maps to the trace of
-multiplication by `s`, as an endomorphism of the finite projective module `S`. It agrees with
-`Algebra.trace` on finite free algebras (`Algebra.projectiveTrace_eq_trace`) and, unlike it, is
-the trace of a finite locally free algebra when `S` is not free. -/
+/-- The trace $`\operatorname{Tr}_{S/R} : S \to R` of a finite projective algebra: $`s` maps to the
+trace of multiplication by $`s`, as an endomorphism of the finite projective module {lean}`S`. It
+agrees with {name}`Algebra.trace` on finite free algebras
+({forward}`Algebra.projectiveTrace_eq_trace`) and, unlike it, is the trace of a finite locally free
+algebra when {lean}`S` is not free. -/
 noncomputable def projectiveTrace : S →ₗ[R] R :=
   LinearMap.projectiveTrace R S ∘ₗ (lmul R S).toLinearMap
 
-/-- The trace form `(x, y) ↦ Tr_{S/R}(x y)` of a finite projective algebra. -/
+/-- The trace form $`(x, y) \mapsto \operatorname{Tr}_{S/R}(x y)` of a finite projective algebra. -/
 noncomputable def projectiveTraceForm : LinearMap.BilinForm R S :=
   (LinearMap.mul R S).compr₂ (projectiveTrace R S)
 
@@ -109,7 +119,7 @@ theorem projectiveTrace_algebraMap (r : R) :
     projectiveTrace R S (algebraMap R S r) = r * projectiveTrace R S 1 := by
   rw [algebraMap_eq_smul_one, map_smul, smul_eq_mul]
 
-/-- The trace of `R` over itself is the identity. -/
+/-- The trace of {lean}`R` over itself is the identity. -/
 @[simp]
 theorem projectiveTrace_self : projectiveTrace R R = LinearMap.id := by
   ext
@@ -125,7 +135,8 @@ theorem projectiveTrace_eq_of_algEquiv {T : Type*} [CommSemiring T] [Algebra R T
     simp [LinearEquiv.conj_apply]
   rw [projectiveTrace_apply, this, LinearMap.projectiveTrace_conj, projectiveTrace_apply]
 
-/-- **Base change of the trace**: `Tr_{A ⊗ S/A}(a ⊗ s) = a · Tr_{S/R}(s)`. -/
+/-- *Base change of the trace*:
+$`\operatorname{Tr}_{A \otimes S/A}(a \otimes s) = a \cdot \operatorname{Tr}_{S/R}(s)`. -/
 @[simp]
 theorem projectiveTrace_tmul (A : Type*) [CommSemiring A] [Algebra R A] (a : A) (s : S) :
     projectiveTrace A (A ⊗[R] S) (a ⊗ₜ s) = a * algebraMap R A (projectiveTrace R S s) := by
@@ -137,7 +148,9 @@ theorem projectiveTrace_tmul (A : Type*) [CommSemiring A] [Algebra R A] (a : A) 
   rw [hs, map_smul, projectiveTrace_apply, this, LinearMap.projectiveTrace_baseChange, smul_eq_mul,
     projectiveTrace_apply]
 
-/-- The trace is additive on products: `Tr_{S × T/R}(s, t) = Tr_{S/R}(s) + Tr_{T/R}(t)`. -/
+/-- The trace is additive on products:
+$`\operatorname{Tr}_{S \times T/R}(s, t) = \operatorname{Tr}_{S/R}(s) + \operatorname{Tr}_{T/R}(t)`.
+-/
 @[simp]
 theorem projectiveTrace_prod_apply {T : Type*} [CommSemiring T] [Algebra R T]
     [Module.Finite R T] [Module.Projective R T] (s : S) (t : T) :
@@ -147,8 +160,8 @@ theorem projectiveTrace_prod_apply {T : Type*} [CommSemiring T] [Algebra R T]
   simp only [projectiveTrace_apply, this, LinearMap.projectiveTrace_prodMap]
 
 /-- The trace form commutes with base change: under the identification
-`A ⊗[R] Hom_R(S, R) ≃ Hom_A(A ⊗[R] S, A)`, the base change of the trace form of `S` is the trace
-form of `A ⊗[R] S`. -/
+$`A \otimes_{R} \operatorname{Hom}_R(S, R) \simeq \operatorname{Hom}_A(A \otimes_{R} S, A)`, the
+base change of the trace form of {lean}`S` is the trace form of $`A \otimes_{R} S`. -/
 theorem baseChangeEvaluation_comp_projectiveTraceForm_baseChange (A : Type*) [CommSemiring A]
     [Algebra R A] :
     TauCeti.Module.Dual.baseChangeEvaluation ∘ₗ (projectiveTraceForm R S).baseChange A =
@@ -156,8 +169,8 @@ theorem baseChangeEvaluation_comp_projectiveTraceForm_baseChange (A : Type*) [Co
   ext s t
   simp [TauCeti.Module.Dual.baseChangeEvaluation_tmul]
 
-/-- The trace form of `A ⊗[R] S` is perfect iff the base change of the trace form of `S` is
-bijective. -/
+/-- The trace form of $`A \otimes_{R} S` is perfect iff the base change of the trace form of
+{lean}`S` is bijective. -/
 private theorem projectiveTraceForm_tensorProduct_bijective_iff (A : Type*) [CommSemiring A]
     [Algebra R A] :
     Function.Bijective (projectiveTraceForm A (A ⊗[R] S)) ↔
@@ -172,10 +185,11 @@ end CommSemiring
 
 section Tower
 
-/-- **The trace along a tower of scalars.** Let `A` be a finite projective `R`-algebra and `M` a
-finite projective `A`-module, so that `M` is also finite projective over `R`
-(`Module.Finite.trans`, `Module.Projective.trans`). The `R`-trace of an `A`-linear endomorphism of
-`M` is the algebra trace from `A` to `R` of its `A`-trace. -/
+/-- *The trace along a tower of scalars.* Let {lean}`A` be a finite projective {lean}`R`-algebra and
+{lean}`M` a finite projective {lean}`A`-module, so that {lean}`M` is also finite projective over
+{lean}`R` ({name}`Module.Finite.trans`, {name}`Module.Projective.trans`). The {lean}`R`-trace of an
+{lean}`A`-linear endomorphism of {lean}`M` is the algebra trace from {lean}`A` to {lean}`R` of its
+{lean}`A`-trace. -/
 theorem _root_.LinearMap.projectiveTrace_restrictScalars {R A M : Type*} [CommSemiring R]
     [CommSemiring A] [Algebra R A] [Module.Finite R A] [Module.Projective R A] [AddCommMonoid M]
     [Module R M] [Module A M] [IsScalarTower R A M] [Module.Finite A M] [Module.Projective A M]
@@ -202,8 +216,8 @@ variable {R B C : Type*} [CommSemiring R] [CommSemiring B] [CommSemiring C] [Alg
   [Algebra B C] [Algebra R C] [IsScalarTower R B C] [Module.Finite R B] [Module.Projective R B]
   [Module.Finite B C] [Module.Projective B C] [Module.Finite R C] [Module.Projective R C]
 
-/-- **Transitivity of the trace** in a tower `R → B → C` of finite projective algebras:
-`Tr_{B/R}(Tr_{C/B}(c)) = Tr_{C/R}(c)`. -/
+/-- *Transitivity of the trace* in a tower $`R \to B \to C` of finite projective algebras:
+$`\operatorname{Tr}_{B/R}(\operatorname{Tr}_{C/B}(c)) = \operatorname{Tr}_{C/R}(c)`. -/
 @[simp]
 theorem projectiveTrace_projectiveTrace (c : C) :
     projectiveTrace R B (projectiveTrace B C c) = projectiveTrace R C c := by
@@ -213,8 +227,8 @@ theorem projectiveTrace_projectiveTrace (c : C) :
   rw [projectiveTrace_apply (R := B), ← LinearMap.projectiveTrace_restrictScalars, this,
     projectiveTrace_apply]
 
-/-- **Transitivity of the trace** in a tower `R → B → C` of finite projective algebras:
-`Tr_{C/R} = Tr_{B/R} ∘ Tr_{C/B}`. -/
+/-- *Transitivity of the trace* in a tower $`R \to B \to C` of finite projective algebras:
+$`\operatorname{Tr}_{C/R} = \operatorname{Tr}_{B/R} \circ \operatorname{Tr}_{C/B}`. -/
 theorem projectiveTrace_trans :
     projectiveTrace R B ∘ₗ (projectiveTrace B C).restrictScalars R = projectiveTrace R C :=
   LinearMap.ext projectiveTrace_projectiveTrace
@@ -226,19 +240,19 @@ section CommRing
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Finite R S]
   [Module.Projective R S]
 
-/-- On a finite free algebra the projective trace is Mathlib's `Algebra.trace`. -/
+/-- On a finite free algebra the projective trace is Mathlib's {name}`Algebra.trace`. -/
 theorem projectiveTrace_eq_trace [Module.Free R S] : projectiveTrace R S = trace R S := by
   ext s
   rw [projectiveTrace_apply, LinearMap.projectiveTrace_eq_trace, trace_apply]
 
-/-- On a finite free algebra the projective trace form is Mathlib's `Algebra.traceForm`. -/
+/-- On a finite free algebra the projective trace form is Mathlib's {name}`Algebra.traceForm`. -/
 theorem projectiveTraceForm_eq_traceForm [Module.Free R S] :
     projectiveTraceForm R S = traceForm R S := by
   ext x y
   simp [projectiveTrace_eq_trace]
 
-/-- `Tr_{S/R}(1)` is the locally constant rank of `S`: its image in the localisation at a prime
-`p` is the rank of `S` at `p`. -/
+/-- $`\operatorname{Tr}_{S/R}(1)` is the locally constant rank of {lean}`S`: its image in the
+localisation at a prime {lean}`p` is the rank of {lean}`S` at {lean}`p`. -/
 theorem algebraMap_projectiveTrace_one (p : PrimeSpectrum R) :
     algebraMap R (Localization.AtPrime p.asIdeal) (projectiveTrace R S 1) =
       Module.rankAtStalk S p := by
@@ -258,9 +272,10 @@ private theorem etale_iff_projectiveTraceForm_bijective_of_field (K B : Type*) [
   · exact (traceForm_isSymm K (S := B)).isRefl.nondegenerate_iff_separatingLeft.mpr
       (LinearMap.separatingLeft_iff_ker_eq_bot.mpr (LinearMap.ker_eq_bot.mpr h.1))
 
-/-- **The trace-form criterion for étaleness.** A finite projective algebra `S` over a
-commutative ring `R` is étale iff its trace pairing is perfect, that is, iff
-`x ↦ (y ↦ Tr_{S/R}(x y))` is a bijection `S → Hom_R(S, R)`. -/
+/-- *The trace-form criterion for étaleness.* A finite projective algebra {lean}`S` over a
+commutative ring {lean}`R` is étale iff its trace pairing is perfect, that is, iff
+$`x \mapsto (y \mapsto \operatorname{Tr}_{S/R}(x y))` is a bijection
+$`S \to \operatorname{Hom}_R(S, R)`. -/
 @[stacks 0BJF "affine form, for finite projective algebras"]
 theorem etale_iff_projectiveTraceForm_bijective :
     Etale R S ↔ Function.Bijective (projectiveTraceForm R S) := by
@@ -283,7 +298,7 @@ theorem etale_iff_projectiveTraceForm_bijective :
     exact Etale.of_formallyUnramified_of_flat
 
 /-- The projective trace of a finite projective étale algebra is a Frobenius functional.
-The perfect trace pairing identifies the algebra with its dual and sends `1` to the trace. -/
+The perfect trace pairing identifies the algebra with its dual and sends $`1` to the trace. -/
 theorem isFrobeniusFunctional_projectiveTrace [Etale R S] :
     (projectiveTrace R S).IsFrobeniusFunctional := by
   let e : S ≃ₗ[R] Module.Dual R S := LinearEquiv.ofBijective (projectiveTraceForm R S)
@@ -297,13 +312,15 @@ theorem isFrobeniusFunctional_projectiveTrace [Etale R S] :
   ext b
   simp [e, DomMulAct.smul_linearMap_apply, mul_assoc]
 
-/-- **The trace of a finite étale algebra is the sum over its geometric points.** Let `S` be a
-finite projective étale algebra over a commutative ring `R` and `Ω` an algebraically closed field
-with a ring map `R → Ω`. The image of `Tr_{S/R}(s)` in `Ω` is `∑_σ σ(s)`, the sum over the
-`R`-algebra maps `σ : S → Ω`; these are as many as the rank of `S` at the kernel of `R → Ω`
-(`TauCeti.Algebra.Etale.card_algHom_eq_rankAtStalk`). Over a field `R = k` this is the
-classical formula: a finite étale `k`-algebra has `dim_k S` geometric points, and its trace is the
-sum of their values. -/
+/-- *The trace of a finite étale algebra is the sum over its geometric points.* Let {lean}`S` be a
+finite projective étale algebra over a commutative ring {lean}`R` and {lean}`Ω` an algebraically
+closed field with a ring map $`R \to \Omega`. The image of $`\operatorname{Tr}_{S/R}(s)` in
+{lean}`Ω` is $`\sum_{\sigma} \sigma(s)`, the sum over the {lean}`R`-algebra maps
+$`\sigma : S \to \Omega`; these are as many as the rank of {lean}`S` at the kernel of
+$`R \to \Omega`
+({name (scope := "TauCeti.RingTheory.Etale.Splitting")}`TauCeti.Algebra.Etale.card_algHom_eq_rankAtStalk`).
+Over a field $`R = k` this is the classical formula: a finite étale $`k`-algebra has $`\dim_k S`
+geometric points, and its trace is the sum of their values. -/
 @[stacks 03SH "affine form, for the geometric points of a finite étale algebra"]
 theorem algebraMap_projectiveTrace_eq_finsum [Etale R S] (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
     [Algebra R Ω] (s : S) :

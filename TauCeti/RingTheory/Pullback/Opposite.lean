@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.CompTypeclasses
 public import TauCeti.RingTheory.Pullback
 
+set_option doc.verso true
+
 /-!
 # Opposites of fibre products of rings
 
@@ -85,10 +87,11 @@ instance pullbackOpOpEquiv_symm_ringHomInvPair :
     RingHomInvPair (f.pullbackOpOpEquiv g).symm.toRingHom (f.pullbackOpOpEquiv g).toRingHom :=
   RingHomInvPair.of_ringEquiv_symm (f.pullbackOpOpEquiv g)
 
-/-- On opposite rings, the swaps `R ×_T S ≃+* S ×_T R` and `S ×_T R ≃+* R ×_T S` of
-`RingHom.pullbackComm` are mutually inverse. Right modules over a fibre product are left modules
-over its opposite ring, so this lets the swap act on them by semilinear equivalences. Both
-directions are instances of this one declaration, since `f` and `g` may be exchanged. -/
+/-- On opposite rings, the swaps $`R \times_T S \simeq_{+*} S \times_T R` and
+$`S \times_T R \simeq_{+*} R \times_T S` of {name}`RingHom.pullbackComm` are mutually inverse. Right
+modules over a fibre product are left modules over its opposite ring, so this lets the swap act on
+them by semilinear equivalences. Both directions are instances of this one declaration, since
+{lean}`f` and {lean}`g` may be exchanged. -/
 instance op_pullbackComm_ringHomInvPair :
     RingHomInvPair (RingHom.op (f.pullbackComm g : f.pullback g →+* g.pullback f))
       (RingHom.op (g.pullbackComm f : g.pullback f →+* f.pullback g)) :=

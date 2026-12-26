@@ -7,29 +7,35 @@ module
 
 public import Mathlib.RingTheory.Flat.Rank
 public import Mathlib.RingTheory.RingHom.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ring maps with explicit coordinates
 
-Let `φ : A →+* B` be a ring map and `L : B ≃+ (ι →₀ A)` an additive equivalence that is linear
-along `φ`, that is `L (φ a * b) = a • L b`. Then `L` is the coordinate map of a basis of `B` over
-`A` for the module structure `φ.toAlgebra`; this only needs commutative semirings. For commutative
-rings, `φ` is then flat and `RingHom.finrank φ` is the constant function `Nat.card ι`. Since
-`Nat.card ι = 0` for infinite `ι`, this is the rank of `φ` only when `ι` is finite.
+Let $`\varphi \colon A \to B` be a ring map and $`L \colon B \simeq_{+} (\iota \to_0 A)` an additive
+equivalence that is linear along $`\varphi`, that is $`L(\varphi(a) \cdot b) = a \cdot L(b)`. Then
+$`L` is the coordinate map of a basis of $`B` over $`A` for the module structure
+{name}`RingHom.toAlgebra` of φ; this only needs commutative semirings. For commutative rings,
+$`\varphi` is then flat and {name}`RingHom.finrank` of φ is the constant function
+{forward_lean}`Nat.card ι`. Since {forward_lean}`Nat.card ι = 0` for infinite $`\iota`, this is the
+rank of $`\varphi` only when $`\iota` is finite.
 
-The statements are about a ring map `φ` rather than an `A`-algebra `B`. Applied to an
-endomorphism `φ : A →+* A`, this keeps the module structure of `φ.toAlgebra` apart from the
-multiplication of `A` on itself, which instance search would otherwise prefer; the two structures
-are not defeq.
+The statements are about a ring map $`\varphi` rather than an $`A`-algebra $`B`. Applied to an
+endomorphism $`\varphi \colon A \to A`, this keeps the module structure {name}`RingHom.toAlgebra`
+of φ apart from the multiplication of $`A` on itself, which instance search would otherwise
+prefer; the two structures are not defeq.
 
 ## Main results
 
-* `RingHom.basisOfAddEquiv`: the basis of `B` over `A` along `φ` with coordinates `L`, with its
-  coordinates and basis vectors computed by `RingHom.basisOfAddEquiv_repr_apply` and
-  `RingHom.basisOfAddEquiv_apply`.
-* `RingHom.flat_of_addEquiv`: `φ` is flat.
-* `RingHom.finrank_of_addEquiv`: `RingHom.finrank φ` is constantly `Nat.card ι`; for finite `ι`
-  this says that `φ` has rank `Nat.card ι` at every prime.
+* {forward}`RingHom.basisOfAddEquiv`: the basis of $`B` over $`A` along $`\varphi` with coordinates
+  $`L`, with its coordinates and basis vectors computed by
+  {forward}`RingHom.basisOfAddEquiv_repr_apply` and {forward}`RingHom.basisOfAddEquiv_apply`.
+* {forward}`RingHom.flat_of_addEquiv`: $`\varphi` is flat.
+* {forward}`RingHom.finrank_of_addEquiv`: {name}`RingHom.finrank` of φ is constantly
+  {forward_lean}`Nat.card ι`; for finite $`\iota` this says that $`\varphi` has rank
+  {forward_lean}`Nat.card ι` at every prime.
 -/
 
 public section
@@ -43,19 +49,20 @@ variable {A B ι : Type*} [CommSemiring A] [CommSemiring B] (φ : A →+* B) (L 
 
 include hL
 
-/-- The basis of `B` over `A` along `φ` whose coordinates are given by `L`. -/
+/-- The basis of {lean}`B` over {lean}`A` along {lean}`φ` whose coordinates are given by {lean}`L`.
+-/
 noncomputable def basisOfAddEquiv : letI := φ.toAlgebra; Module.Basis ι A B :=
   letI := φ.toAlgebra
   .ofRepr { L with
     map_smul' a b := by simpa [Algebra.smul_def, RingHom.algebraMap_toAlgebra] using hL a b }
 
-/-- The coordinates of `RingHom.basisOfAddEquiv` are given by `L`. -/
+/-- The coordinates of {name}`RingHom.basisOfAddEquiv` are given by {lean}`L`. -/
 @[simp]
 theorem basisOfAddEquiv_repr_apply (b : B) :
     letI := φ.toAlgebra; (basisOfAddEquiv φ L hL).repr b = L b := by
   simp [basisOfAddEquiv]
 
-/-- The basis vectors of `RingHom.basisOfAddEquiv` are the preimages under `L` of the
+/-- The basis vectors of {name}`RingHom.basisOfAddEquiv` are the preimages under {lean}`L` of the
 standard basis vectors. -/
 @[simp]
 theorem basisOfAddEquiv_apply (i : ι) :
@@ -71,15 +78,17 @@ variable {A B ι : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (L : B ≃+
 
 include hL
 
-/-- `φ` is flat when `L` gives coordinates of `B` over `A` along `φ`. -/
+/-- {lean}`φ` is flat when {lean}`L` gives coordinates of {lean}`B` over {lean}`A` along {lean}`φ`.
+-/
 theorem flat_of_addEquiv : φ.Flat :=
   letI := φ.toAlgebra
   have := Module.Free.of_basis (basisOfAddEquiv φ L hL)
   Module.Flat.of_free
 
-/-- `RingHom.finrank φ` is constantly `Nat.card ι` when `L` gives coordinates of `B` over `A`
-along `φ`. For finite `ι` this is the rank of `φ` at every prime; for infinite `ι` both sides are
-`0` by the convention of `Nat.card` and `Module.finrank`, although `B` then has infinite rank. -/
+/-- {lean}`RingHom.finrank φ` is constantly {lean}`Nat.card ι` when {lean}`L` gives coordinates of
+{lean}`B` over {lean}`A` along {lean}`φ`. For finite {lean}`ι` this is the rank of {lean}`φ` at
+every prime; for infinite {lean}`ι` both sides are $`0` by the convention of {name}`Nat.card` and
+{name}`Module.finrank`, although {lean}`B` then has infinite rank. -/
 theorem finrank_of_addEquiv : φ.finrank = fun _ ↦ Nat.card ι := by
   ext x
   let := φ.toAlgebra

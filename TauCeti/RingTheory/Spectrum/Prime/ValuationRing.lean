@@ -9,39 +9,46 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.RingTheory.Valuation.ValuationRing
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.RingTheory.Ideal.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of a valuation ring
 
-The ideals of a valuation ring `V` are totally ordered, so the points of `Spec V` form a chain for
-specialization (`PrimeSpectrum.isChain_specializes`) and `Spec V` is linearly ordered by inclusion
-(`PrimeSpectrum.instLinearOrder`).
+The ideals of a valuation ring $`V` are totally ordered, so the points of $`\operatorname{Spec} V`
+form a chain for specialization ({forward}`PrimeSpectrum.isChain_specializes`) and
+$`\operatorname{Spec} V` is linearly ordered by inclusion
+({forward}`PrimeSpectrum.instLinearOrder`).
 
-Consequently every nonempty quasicompact subset of `Spec V` contains a largest prime, a point
-specializing every other point of the subset (`PrimeSpectrum.exists_isGreatest_of_isCompact`); it
-is unique by `IsGreatest.unique`. Applied to the range of a continuous map `g : Z → Spec V` from a
-nonempty quasicompact space, which is compact by `isCompact_range`, this gives a point of the
-image of `g` that is a specialization of all the others. Scholze and Weinstein use this, in proving
-that perfect schemes are determined by their v-sheaves, to see that a map from the v-sheaf of the
-spectrum of a valuation ring to the v-sheaf of a scheme factors through that of an affine open.
+Consequently every nonempty quasicompact subset of $`\operatorname{Spec} V` contains a largest
+prime, a point specializing every other point of the subset
+({forward}`PrimeSpectrum.exists_isGreatest_of_isCompact`); it is unique by
+{name}`IsGreatest.unique`. Applied to the range of a continuous map
+$`g : Z \to \operatorname{Spec} V` from a nonempty quasicompact space, which is compact by
+{name}`isCompact_range`, this gives a point of the image of $`g` that is a specialization of all the
+others. Scholze and Weinstein use this, in proving that perfect schemes are determined by their
+v-sheaves, to see that a map from the v-sheaf of the spectrum of a valuation ring to the v-sheaf of
+a scheme factors through that of an affine open.
 
-Both hypotheses are needed: the empty set has no largest element, and in a valuation ring with
-an infinite strictly increasing chain of primes whose union is the maximal ideal, that chain is
-a non-quasicompact subset without a largest prime. These results hold for a `PreValuationRing`,
+Both hypotheses are needed: the empty set has no largest element, and in a valuation ring with an
+infinite strictly increasing chain of primes whose union is the maximal ideal, that chain is a
+non-quasicompact subset without a largest prime. These results hold for a {name}`PreValuationRing`,
 which need not be a domain.
 
 For a valuation domain, the union of a chain of primes is prime, as is the intersection of a
-nonempty one, so `Spec V` is a complete linear order (`PrimeSpectrum.instCompleteLinearOrder`)
-with least element `0` and greatest element the maximal ideal. Its suprema are unions
-(`PrimeSpectrum.asIdeal_sSup`) and the infima of nonempty sets are intersections
-(`PrimeSpectrum.asIdeal_sInf`). This is the setting for induction on prime intervals
-(`TauCeti.interval_induction`), which Bhatt and Mathew use to prove that the prime-splitting
-covers of a valuation domain are of universal descent.
+nonempty one, so $`\operatorname{Spec} V` is a complete linear order
+({forward}`PrimeSpectrum.instCompleteLinearOrder`) with least element $`0` and greatest element the
+maximal ideal. Its suprema are unions ({forward}`PrimeSpectrum.asIdeal_sSup`) and the infima of
+nonempty sets are intersections ({forward}`PrimeSpectrum.asIdeal_sInf`). This is the setting for
+induction on prime intervals
+({name (scope := "TauCeti.Order.Interval.Induction")}`TauCeti.interval_induction`), which Bhatt and
+Mathew use to prove that the prime-splitting covers of a valuation domain are of universal descent.
 
 ## References
 
-* Peter Scholze and Jared Weinstein, *Berkeley Lectures on p-adic Geometry*, Lemma 18.3.2.
-* B. Bhatt and A. Mathew, *The arc-topology*, Forum Math. Pi 9 (2021), Lemma 4.7.
+* Peter Scholze and Jared Weinstein, _Berkeley Lectures on p-adic Geometry_, Lemma 18.3.2.
+* B. Bhatt and A. Mathew, _The arc-topology_, Forum Math. Pi 9 (2021), Lemma 4.7.
 -/
 
 public section
@@ -91,7 +98,7 @@ section ValuationRing
 variable {V : Type*} [CommRing V] [IsDomain V] [ValuationRing V]
 
 /-- The prime spectrum of a valuation domain is a complete linear order: the supremum of a set of
-primes is their union, or `0` for the empty set, and its infimum is their intersection, or the
+primes is their union, or $`0` for the empty set, and its infimum is their intersection, or the
 maximal ideal for the empty set. -/
 noncomputable instance instCompleteLinearOrder : CompleteLinearOrder (PrimeSpectrum V) where
   __ := instLinearOrder

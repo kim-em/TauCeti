@@ -12,36 +12,46 @@ import TauCeti.RingTheory.Ideal.Span.Pair
 
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of weakly regular pairs
 
-For a weakly regular pair `(a, b)` on a module `M`, powers `bʲ` remain regular on
-`M ⧸ aⁿ M`, and powers `aʲ` remain regular on `M ⧸ bⁿ M`, even when `b` itself is not
-regular on `M`. Their powered scalar images intersect in `(aʳ bˢ)M`, without a flatness
-assumption. For `M = R`, this gives the corresponding powered principal-ideal intersection.
-These results supply torsion-freeness of principal-adic completions, patching over
-`D(a) ∪ D(b)`, and powered principal intersections. In ideal form for `M = R`,
-`TauCeti.mem_span_singleton_of_mul_mem_swap` says that `a` is a nonzerodivisor modulo `(b)`.
-Over a Noetherian local ring, a pair `a, b` extending `f` to a weakly regular sequence `f, a, b`
-stays weakly regular modulo every power of `f`
-(`RingTheory.Sequence.IsWeaklyRegular.isWeaklyRegular_quotSMulTop_pow`).
+For a weakly regular pair $`(a, b)` on a module $`M`, powers $`b^j` remain regular on $`M / a^n M`,
+and powers $`a^j` remain regular on $`M / b^n M`, even when $`b` itself is not regular on $`M`.
+Their powered scalar images intersect in $`(a^r b^s)M`, without a flatness assumption. For $`M = R`,
+this gives the corresponding powered principal-ideal intersection. These results supply
+torsion-freeness of principal-adic completions, patching over $`D(a) \cup D(b)`, and powered
+principal intersections. In ideal form for $`M = R`,
+{forward}`TauCeti.mem_span_singleton_of_mul_mem_swap` says that $`a` is a nonzerodivisor modulo
+$`(b)`. Over a Noetherian local ring, a pair $`a, b` extending $`f` to a weakly regular sequence
+$`f, a, b` stays weakly regular modulo every power of $`f`
+({forward}`RingTheory.Sequence.IsWeaklyRegular.isWeaklyRegular_quotSMulTop_pow`).
 
-This file also records `TauCeti.eq_zero_or_isSMulRegular_quotSMulTop_pow` (extending regularity
-of `p` on `M ⧸ zⁿ M` to include the degenerate case `p = 0`) and
-`LinearMap.comap_span_pow_pair_smul_top_le` (lifting `comap β ((a, t) • ⊤) ≤ (a, t) • ⊤` to
-`comap β ((tⁿ, a) • ⊤) ≤ (tⁿ, a) • ⊤` under regularity of `t` on `M ⧸ a M`), which supply
-`TauCeti.exists_adicBasis` in `TauCeti/RingTheory/AdicCompletion/TopologicalBasis.lean`.
+This file also records {forward}`TauCeti.eq_zero_or_isSMulRegular_quotSMulTop_pow` (extending
+regularity of $`p` on $`M / z^n M` to include the degenerate case $`p = 0`) and
+{forward}`LinearMap.comap_span_pow_pair_smul_top_le` (lifting
+$`\operatorname{comap}(\beta, (a, t) \cdot \top) \le (a, t) \cdot \top` to
+$`\operatorname{comap}(\beta, (t^n, a) \cdot \top) \le (t^n, a) \cdot \top` under regularity of $`t`
+on $`M / a M`), which supply
+{name (scope := "TauCeti.RingTheory.AdicCompletion.TopologicalBasis")}`TauCeti.exists_adicBasis` in
+{module -checked}`TauCeti.RingTheory.AdicCompletion.TopologicalBasis`.
 
 ## Provenance
 
-`LinearMap.comap_span_pow_pair_smul_top_le` is adapted from `New.comap_span_pow_smul_le` in
-`src/Lib/General/Algebra/AdicCompletion.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+{forward}`LinearMap.comap_span_pow_pair_smul_top_le` is adapted from the source's auxiliary lemma on
+comaps of span powers in [src/Lib/General/Algebra/AdicCompletion.lean][AdicCompletion] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
 
 ## References
 
 * The Stacks Project, [Regular sequences](https://stacks.math.columbia.edu/tag/0AUH).
+
+[AdicCompletion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/AdicCompletion.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -54,14 +64,15 @@ section Pow
 
 variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- An element `b` is regular on `M ⧸ a M` exactly when `a c = b m` forces `m ∈ a M`. -/
+/-- An element {lean}`b` is regular on $`M / a M` exactly when $`a \cdot c = b \cdot m` forces
+$`m \in a M`. -/
 theorem TauCeti.isSMulRegular_quotSMulTop_iff {a b : R} :
     IsSMulRegular (QuotSMulTop a M) b ↔
       ∀ m c : M, a • c = b • m → m ∈ a • (⊤ : Submodule R M) :=
   (isSMulRegular_quotient_iff_mem_of_smul_mem _ b).trans <| forall_congr' fun m ↦ by
     simp [Submodule.mem_smul_pointwise_iff_exists (b • m)]
 
-/-- If `a, b` is a weakly `M`-regular sequence, then `bʲ` is regular on `M ⧸ aⁿ M`. -/
+/-- If $`a, b` is a weakly {lean}`M`-regular sequence, then $`b^j` is regular on $`M / a^n M`. -/
 theorem RingTheory.Sequence.IsWeaklyRegular.isSMulRegular_quotSMulTop_pow {a b : R}
     (h : IsWeaklyRegular M [a, b]) (n j : ℕ) : IsSMulRegular (QuotSMulTop (a ^ n) M) (b ^ j) := by
   obtain ⟨ha, hb⟩ := (isWeaklyRegular_cons_iff M a [b]).1 h
@@ -90,8 +101,8 @@ theorem RingTheory.Sequence.IsWeaklyRegular.isSMulRegular_quotSMulTop_pow {a b :
     rw [smul_smul, ← pow_succ']
     exact Submodule.smul_mem_pointwise_smul _ _ ⊤ trivial
 
-/-- If `a, b` is a weakly `M`-regular sequence, then `aʲ` is regular on `M ⧸ bⁿ M`. Here `b` need
-not be regular on `M`. -/
+/-- If $`a, b` is a weakly {lean}`M`-regular sequence, then $`a^j` is regular on $`M / b^n M`. Here
+{lean}`b` need not be regular on {lean}`M`. -/
 theorem RingTheory.Sequence.IsWeaklyRegular.isSMulRegular_quotSMulTop_pow_swap {a b : R}
     (h : IsWeaklyRegular M [a, b]) (n j : ℕ) : IsSMulRegular (QuotSMulTop (b ^ n) M) (a ^ j) := by
   have ha : IsSMulRegular M (a ^ j) := ((isWeaklyRegular_cons_iff M a [b]).1 h).1.pow j
@@ -103,17 +114,17 @@ theorem RingTheory.Sequence.IsWeaklyRegular.isSMulRegular_quotSMulTop_pow_swap {
   obtain rfl : b ^ n • d = m := ha <| by simp only [← hc, smul_comm (a ^ j)]
   exact Submodule.smul_mem_pointwise_smul _ _ ⊤ trivial
 
-/-- For a weakly regular pair `(a, b)` on `M`, the element `a` is regular on `M ⧸ bⁿ M` for
-every `n`. -/
+/-- For a weakly regular pair $`(a, b)` on {lean}`M`, the element {lean}`a` is regular on
+$`M / b^n M` for every {lean}`n`. -/
 theorem RingTheory.Sequence.IsWeaklyRegular.isSMulRegular_quotient_pow_smul_top {a b : R}
     (h : IsWeaklyRegular M [a, b]) (n : ℕ) :
     IsSMulRegular (M ⧸ (Ideal.span {b} ^ n • ⊤ : Submodule R M)) a := by
   rw [Ideal.span_singleton_pow, Submodule.ideal_span_singleton_smul]
   simpa only [pow_one] using h.isSMulRegular_quotSMulTop_pow_swap n 1
 
-/-- If `a` is regular in `R` and `b` is a nonzerodivisor modulo `a`, then `a` is a nonzerodivisor
-modulo `b`: `a z ∈ (b)` forces `z ∈ (b)`. This is the swap of the weakly regular pair `(a, b)`
-in ideal form; `b` need not be regular in `R`. -/
+/-- If {lean}`a` is regular in {lean}`R` and {lean}`b` is a nonzerodivisor modulo {lean}`a`, then
+{lean}`a` is a nonzerodivisor modulo {lean}`b`: $`a z \in (b)` forces $`z \in (b)`. This is the swap
+of the weakly regular pair $`(a, b)` in ideal form; {lean}`b` need not be regular in {lean}`R`. -/
 theorem TauCeti.mem_span_singleton_of_mul_mem_swap {a b : R} (ha : IsLeftRegular a)
     (hb : ∀ z, b * z ∈ Ideal.span {a} → z ∈ Ideal.span {a}) {z : R}
     (hz : a * z ∈ Ideal.span {b}) : z ∈ Ideal.span {b} := by
@@ -128,8 +139,9 @@ theorem TauCeti.mem_span_singleton_of_mul_mem_swap {a b : R} (ha : IsLeftRegular
 
 namespace RingTheory.Sequence.IsWeaklyRegular
 
-/-- On a module with weakly regular pair `(a, b)`, the images of powers of `a` and `b`
-intersect in the image of their product. Neither flatness nor regularity of `b` on `M` is needed. -/
+/-- On a module with weakly regular pair $`(a, b)`, the images of powers of {lean}`a` and {lean}`b`
+intersect in the image of their product. Neither flatness nor regularity of {lean}`b` on {lean}`M`
+is needed. -/
 theorem pow_smul_top_inf_pow_smul_top_eq_mul_smul_top
     {a b : R} (h : IsWeaklyRegular M [a, b]) (r s : ℕ) :
     a ^ r • (⊤ : Submodule R M) ⊓ b ^ s • ⊤ = (a ^ r * b ^ s) • ⊤ := by
@@ -151,8 +163,8 @@ theorem span_singleton_pow_inf_span_singleton_pow_eq_span_singleton_mul
     Ideal.span_singleton_mul_span_singleton] using
       h.pow_smul_top_inf_pow_smul_top_eq_mul_smul_top r s
 
-/-- Over a Noetherian local ring, if `f, a, b` in the maximal ideal is a weakly regular sequence
-on a Noetherian module `M`, then `a, b` stays weakly regular on every `M ⧸ fⁿ⁺¹ M`. -/
+/-- Over a Noetherian local ring, if $`f, a, b` in the maximal ideal is a weakly regular sequence
+on a Noetherian module {lean}`M`, then $`a, b` stays weakly regular on every $`M / f^{n+1} M`. -/
 theorem isWeaklyRegular_quotSMulTop_pow [IsLocalRing R] [IsNoetherian R M] {f a b : R}
     (h : IsWeaklyRegular M [f, a, b]) (hf : f ∈ IsLocalRing.maximalIdeal R)
     (ha : a ∈ IsLocalRing.maximalIdeal R) (hb : b ∈ IsLocalRing.maximalIdeal R) (n : ℕ) :
@@ -177,8 +189,8 @@ theorem isWeaklyRegular_quotSMulTop_pow [IsLocalRing R] [IsNoetherian R M] {f a 
 
 end RingTheory.Sequence.IsWeaklyRegular
 
-/-- If `p` is zero or regular on `M` and `z` is regular on `M ⧸ p M`, then `p` is zero or regular
-on `M ⧸ z ^ n M`. -/
+/-- If {lean}`p` is zero or regular on {lean}`M` and {lean}`z` is regular on $`M / p M`, then
+{lean}`p` is zero or regular on $`M / z^n M`. -/
 theorem TauCeti.eq_zero_or_isSMulRegular_quotSMulTop_pow {p z : R}
     (hp : p = 0 ∨ IsSMulRegular M p) (hz : IsSMulRegular (QuotSMulTop p M) z) (n : ℕ) :
     p = 0 ∨ IsSMulRegular (QuotSMulTop (z ^ n) M) p := by
@@ -187,8 +199,11 @@ theorem TauCeti.eq_zero_or_isSMulRegular_quotSMulTop_pow {p z : R}
     (isWeaklyRegular_cons_iff M p [z]).2 ⟨hp_reg, (isWeaklyRegular_singleton_iff _ z).2 hz⟩
   simpa only [pow_one] using hreg.isSMulRegular_quotSMulTop_pow_swap n 1
 
-/-- If `β : F →ₗ[R] M` satisfies `comap β ((a, t) • ⊤) ≤ (a, t) • ⊤` and `t` is either zero or
-regular on `M ⧸ a M`, then `comap β ((t ^ n, a) • ⊤) ≤ (t ^ n, a) • ⊤` for all `n`. -/
+/-- If {lean}`β : F →ₗ[R] M` satisfies
+$`\operatorname{comap}(\beta, (a, t) \cdot \top) \le (a, t) \cdot \top` and {lean}`t` is either zero
+or regular on $`M / a M`, then
+$`\operatorname{comap}(\beta, (t^n, a) \cdot \top) \le (t^n, a) \cdot \top` for all {lean}`n`.
+-/
 theorem LinearMap.comap_span_pow_pair_smul_top_le {F : Type*} [AddCommGroup F] [Module R F]
     (β : F →ₗ[R] M) {a : R} (t : R)
     (hone : Submodule.comap β (Ideal.span {a, t} • ⊤) ≤ Ideal.span {a, t} • ⊤)

@@ -12,26 +12,31 @@ import Mathlib.Tactic.Ring
 import TauCeti.RingTheory.PowerSeries.CoeffProd
 import TauCeti.RingTheory.PowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.ProdOneSubXPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's square-exponent product identity
 
-This file defines the two sides of Euler's raw square-exponent product identity in `R⟦X⟧` and
-proves that they agree over any commutative ring `R`, without unit hypotheses:
+This file defines the two sides of Euler's raw square-exponent product identity in $`R[\![X]\!]` and
+proves that they agree over any commutative ring $`R`, without unit hypotheses:
 
-* `TauCeti.eulerOddProd R`: `∏_{i ≥ 0} (1 + r ^ (2 i + 1))` over any commutative semiring `R`,
-  defined as an infinite product in `R⟦X⟧` under `PowerSeries.WithPiTopology`.
-* `TauCeti.eulerSqSeries R`: `∑_{n ≥ 0} r ^ (n ^ 2) / (r ^ 2; r ^ 2)_n` over any commutative
-  ring `R`, defined by coefficient stabilization.
-* `TauCeti.eulerSqSeries_eq_eulerOddProd`: `eulerSqSeries R = eulerOddProd R`.
+* {forward}`TauCeti.eulerOddProd` $`R`: $`\prod_{i \ge 0} (1 + r^{2 i + 1})` over any commutative
+  semiring $`R`, defined as an infinite product in $`R[\![X]\!]` under the scoped product topology
+  on power series.
+* {forward}`TauCeti.eulerSqSeries` $`R`: $`\sum_{n \ge 0} \frac{r^{n^2}}{(r^2; r^2)_n}` over any
+  commutative ring $`R`, defined by coefficient stabilization.
+* {forward}`TauCeti.eulerSqSeries_eq_eulerOddProd`:
+  $`\operatorname{eulerSqSeries}(R) = \operatorname{eulerOddProd}(R)`.
 
 ## References
 
-* W. J. G. Ong, notes of P. Scholze's course *V5A2 – The Habiro Ring of a Number Field*, Bonn,
+* W. J. G. Ong, notes of P. Scholze's course _V5A2 – The Habiro Ring of a Number Field_, Bonn,
   winter 2024/25 (6 March 2025 version,
   https://wgabrielong.github.io/academic-writing/notes/bonn-winter-24-25/V5A2-Habiro-Rings/Habiro_Rings_Notes.pdf),
   Proposition 2.7.
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241v2, Section 2.1, (46).
 -/
 
@@ -47,23 +52,23 @@ section EulerOddProd
 variable {R : Type*} [CommSemiring R]
 
 variable (R) in
-/-- The right-hand side `∏_{i ≥ 0} (1 + r ^ (2 i + 1))` of Euler's raw identity in `R⟦X⟧`,
-defined as the infinite product `∏' i, (1 + r ^ (2 i + 1))` for the product topology on `R⟦X⟧`
-induced by the discrete topology on `R`. -/
+/-- The right-hand side $`\prod_{i \ge 0} (1 + r^{2 i + 1})` of Euler's raw identity in
+{lean}`R⟦X⟧`, defined as the infinite product $`\prod'_{i} (1 + r^{2 i + 1})` for the product
+topology on {lean}`R⟦X⟧` induced by the discrete topology on {lean}`R`. -/
 noncomputable def eulerOddProd : R⟦X⟧ :=
   letI : TopologicalSpace R := ⊥
   ∏' i : ℕ, (1 + (X : R⟦X⟧) ^ (2 * i + 1))
 
-/-- Under the discrete topology on `R`, `eulerOddProd R` equals the infinite product
-`∏' i, (1 + X ^ (2 * i + 1))`. -/
+/-- Under the discrete topology on {lean}`R`, {lean}`eulerOddProd R` equals the infinite product
+{lean}`∏' i : ℕ, (1 + (X : R⟦X⟧) ^ (2 * i + 1))`. -/
 theorem eulerOddProd_eq_tprod [TopologicalSpace R] [DiscreteTopology R] :
     eulerOddProd R = ∏' i : ℕ, (1 + (X : R⟦X⟧) ^ (2 * i + 1)) := by
   obtain rfl := DiscreteTopology.eq_bot (α := R)
   rfl
 
 variable (R) in
-/-- The family `i ↦ 1 + X ^ (2 * i + 1)` is multipliable in the coefficientwise topology on
-`R⟦X⟧`. -/
+/-- The family $`i \mapsto 1 + X^{2 \cdot i + 1}` is multipliable in the coefficientwise topology on
+{lean}`R⟦X⟧`. -/
 theorem multipliable_one_add_X_pow_two_mul_add_one [TopologicalSpace R] :
     Multipliable fun i : ℕ ↦ (1 + (X : R⟦X⟧) ^ (2 * i + 1)) := by
   nontriviality R
@@ -74,15 +79,15 @@ theorem multipliable_one_add_X_pow_two_mul_add_one [TopologicalSpace R] :
   norm_cast
   omega
 
-/-- Under the discrete topology on `R`, `i ↦ 1 + X ^ (2 * i + 1)` has infinite product
-`eulerOddProd R`. -/
+/-- Under the discrete topology on {lean}`R`, $`i \mapsto 1 + X^{2 \cdot i + 1}` has infinite
+product {lean}`eulerOddProd R`. -/
 theorem hasProd_eulerOddProd [TopologicalSpace R] [DiscreteTopology R] :
     HasProd (fun i : ℕ ↦ (1 + (X : R⟦X⟧) ^ (2 * i + 1))) (eulerOddProd R) := by
   rw [eulerOddProd_eq_tprod]
   exact (multipliable_one_add_X_pow_two_mul_add_one R).hasProd
 
-/-- **Stabilization of `eulerOddProd`**: the `k`-th coefficient equals that of the finite product
-over `i < N` whenever `k < 2 * N + 1`. -/
+/-- *Stabilization of {name}`eulerOddProd`*: the {lean}`k`-th coefficient equals that of the finite
+product over $`i < N` whenever $`k < 2 \cdot N + 1`. -/
 theorem coeff_eulerOddProd_eq_prod_of_lt (k : ℕ) {N : ℕ} (hN : k < 2 * N + 1) :
     coeff k (eulerOddProd R) =
       coeff k (∏ i ∈ range N, (1 + (X : R⟦X⟧) ^ (2 * i + 1))) := by
@@ -100,20 +105,20 @@ theorem coeff_eulerOddProd_eq_prod_of_lt (k : ℕ) {N : ℕ} (hN : k < 2 * N + 1
       simp only [Finset.mem_sdiff, Finset.mem_union, Finset.mem_range, not_lt] at hi
       omega) _
 
-/-- Constant coefficient of `eulerOddProd R` is `1`. -/
+/-- Constant coefficient of {lean}`eulerOddProd R` is $`1`. -/
 @[simp] theorem constantCoeff_eulerOddProd : constantCoeff (eulerOddProd R) = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_eulerOddProd_eq_prod_of_lt 0 (N := 0) (by omega)]
   simp
 
-/-- The degree-`1` coefficient of `eulerOddProd R` is `1`. -/
+/-- The degree-$`1` coefficient of {lean}`eulerOddProd R` is $`1`. -/
 theorem coeff_one_eulerOddProd : coeff 1 (eulerOddProd R) = 1 := by
   rw [coeff_eulerOddProd_eq_prod_of_lt 1 (N := 1) (by omega)]; simp
 
-/-- The degree-`2` coefficient of `eulerOddProd R` is `0`. -/
+/-- The degree-$`2` coefficient of {lean}`eulerOddProd R` is $`0`. -/
 theorem coeff_two_eulerOddProd : coeff 2 (eulerOddProd R) = 0 := by
   rw [coeff_eulerOddProd_eq_prod_of_lt 2 (N := 1) (by omega)]; simp [coeff_X]
 
-/-- The degree-`3` coefficient of `eulerOddProd R` is `1`. -/
+/-- The degree-$`3` coefficient of {lean}`eulerOddProd R` is $`1`. -/
 theorem coeff_three_eulerOddProd : coeff 3 (eulerOddProd R) = 1 := by
   rw [coeff_eulerOddProd_eq_prod_of_lt 3 (N := 2) (by omega)]
   have hpoly : (∏ i ∈ range 2, (1 + (X : R⟦X⟧) ^ (2 * i + 1))) =
@@ -121,7 +126,7 @@ theorem coeff_three_eulerOddProd : coeff 3 (eulerOddProd R) = 1 := by
   rw [hpoly, Polynomial.coeff_coe]
   simp [add_mul, mul_add, Polynomial.coeff_X_pow, Polynomial.coeff_one, Polynomial.coeff_X]
 
-/-- The degree-`8` coefficient of `eulerOddProd R` is `2`. -/
+/-- The degree-$`8` coefficient of {lean}`eulerOddProd R` is $`2`. -/
 theorem coeff_eight_eulerOddProd : coeff 8 (eulerOddProd R) = 2 := by
   rw [coeff_eulerOddProd_eq_prod_of_lt 8 (N := 4) (by omega)]
   have hpoly : (∏ i ∈ range 4, (1 + (X : R⟦X⟧) ^ (2 * i + 1))) =
@@ -138,15 +143,15 @@ section EulerSquareIdentity
 variable {R : Type*} [CommRing R]
 
 variable (R) in
-/-- The left-hand side `∑_{n ≥ 0} r ^ (n ^ 2) / (r ^ 2; r ^ 2)_n` of Euler's raw identity in
-`R⟦X⟧`, defined by coefficient stabilization. -/
+/-- The left-hand side $`\sum_{n \ge 0} \frac{r^{n^2}}{(r^2; r^2)_n}` of Euler's raw identity in
+{lean}`R⟦X⟧`, defined by coefficient stabilization. -/
 noncomputable def eulerSqSeries : R⟦X⟧ :=
   PowerSeries.mk fun k ↦
     coeff k (∑ n ∈ range (k + 1),
       (X : R⟦X⟧) ^ (n ^ 2) * Ring.inverse (qPochhammer (X ^ 2 : R⟦X⟧) (X ^ 2 : R⟦X⟧) n))
 
-/-- **Stabilization of `eulerSqSeries`**: the `k`-th coefficient equals that of the partial sum
-over `n < N` whenever `k < N ^ 2`. -/
+/-- *Stabilization of {name}`eulerSqSeries`*: the {lean}`k`-th coefficient equals that of the
+partial sum over $`n < N` whenever $`k < N^2`. -/
 theorem coeff_eulerSqSeries_eq_sum_of_lt (k : ℕ) {N : ℕ} (hN : k < N ^ 2) :
     coeff k (eulerSqSeries R) =
       coeff k (∑ n ∈ range N,
@@ -161,8 +166,8 @@ theorem coeff_eulerSqSeries_eq_sum_of_lt (k : ℕ) {N : ℕ} (hN : k < N ^ 2) :
   · exact lt_of_lt_of_le hN (Nat.pow_le_pow_left (Nat.le_of_not_lt (by simpa using hn)) 2)
   · have : k + 1 ≤ n := Nat.le_of_not_lt (by simpa using hn); nlinarith
 
-/-- Each summand `r ^ (n ^ 2) / (r ^ 2; r ^ 2)_n` equals `(-r) ^ n` times the `n`-th coefficient
-of `qPochhammerSeries (r ^ 2)`. -/
+/-- Each summand $`\frac{r^{n^2}}{(r^2; r^2)_n}` equals $`(-r)^n` times the {lean}`n`-th
+coefficient of $`\operatorname{qPochhammerSeries}(r^2)`. -/
 private theorem neg_X_pow_mul_coeff_qPochhammerSeries_sq (n : ℕ) :
     (-X : R⟦X⟧) ^ n * coeff n (qPochhammerSeries (X ^ 2 : R⟦X⟧)) =
       (X : R⟦X⟧) ^ (n ^ 2) * Ring.inverse (qPochhammer (X ^ 2 : R⟦X⟧) (X ^ 2 : R⟦X⟧) n) := by
@@ -176,8 +181,8 @@ private theorem neg_X_pow_mul_coeff_qPochhammerSeries_sq (n : ℕ) :
     (X : R⟦X⟧) ^ n * (X : R⟦X⟧) ^ (2 * (n * (n - 1) / 2)) *
       Ring.inverse (qPochhammer (X ^ 2 : R⟦X⟧) (X ^ 2 : R⟦X⟧) n) * hsign
 
-/-- Below `r`-degree `k + 1`, the coefficients of `qPochhammerSeries (r ^ 2)` agree with those of
-the finite polynomial product `qPochhammer t (r ^ 2) (k + 1)`. -/
+/-- Below $`r`-degree $`k + 1`, the coefficients of $`\operatorname{qPochhammerSeries}(r^2)` agree
+with those of the finite polynomial product $`\operatorname{qPochhammer}(t, r^2, k + 1)`. -/
 private theorem coeff_coeff_qPochhammerSeries_sq_eq (k n j : ℕ) (hj : j ≤ k) :
     coeff j (coeff n (qPochhammerSeries (X ^ 2 : R⟦X⟧))) =
       coeff j ((qPochhammer Polynomial.X (Polynomial.C (X ^ 2 : R⟦X⟧)) (k + 1)).coeff n) := by
@@ -198,8 +203,8 @@ private theorem coeff_coeff_qPochhammerSeries_sq_eq (k n j : ℕ) (hj : j ≤ k)
   · exact coeff_coeff_integralQPochhammer_eq_of_lt (j / 2) n (by omega)
   · rfl
 
-/-- **Euler's raw identity** in `R⟦X⟧`:
-`∑_{n ≥ 0} r ^ (n ^ 2) / (r ^ 2; r ^ 2)_n = ∏_{i ≥ 0} (1 + r ^ (2 i + 1))`. -/
+/-- *Euler's raw identity* in {lean}`R⟦X⟧`:
+$`\sum_{n \ge 0} \frac{r^{n^2}}{(r^2; r^2)_n} = \prod_{i \ge 0} (1 + r^{2 i + 1})`. -/
 theorem eulerSqSeries_eq_eulerOddProd : eulerSqSeries R = eulerOddProd R := by
   ext k
   let p : (R⟦X⟧)[X] := qPochhammer Polynomial.X (Polynomial.C (X ^ 2 : R⟦X⟧)) (k + 1)

@@ -13,20 +13,23 @@ import TauCeti.Algebra.Category.ModuleCat.Indecomposable
 import TauCeti.CategoryTheory.Skeletal
 import TauCeti.RingTheory.Serial.Existence
 import TauCeti.RingTheory.Uniserial.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indecomposable modules over Nakayama rings
 
-Let `D` index the simples of a semiprimary Nakayama ring by `i : I`, with projective
-covers `D.P i` of composition lengths `c i`. The indecomposable finitely generated
-modules with top `D.L i` are the quotients of `D.P i` by radical powers of exponents
-`1, …, c i`. We use `Fin (c i)` to record the exponent minus one.
+Let $`D` index the simples of a semiprimary Nakayama ring by $`i : I`, with projective covers
+$`P(i)` of composition lengths $`c(i)`. The indecomposable finitely generated modules with top
+{name}`TauCeti.LabelledCovers.L` of $`D` at $`i` are the quotients of $`P(i)` by radical powers of
+exponents $`1, \ldots, c i`. We use $`\operatorname{Fin}(c(i))` to record the exponent minus one.
 
-* `TauCeti.LabelledCovers.radicalQuotientEquivSkeletonFiniteIndecomposable` gives the
+* {forward}`TauCeti.LabelledCovers.radicalQuotientEquivSkeletonFiniteIndecomposable` gives the
   classification and its inverse is characterized by the top and length.
-* `TauCeti.LabelledCovers.card_skeleton_finite_indecomposable_eq_sum_length` counts
+* {forward}`TauCeti.LabelledCovers.card_skeleton_finite_indecomposable_eq_sum_length` counts
   these isomorphism classes.
-* `TauCeti.IsNakayama.isRepresentationFinite` gives representation-finiteness without
+* {forward}`TauCeti.IsNakayama.isRepresentationFinite` gives representation-finiteness without
   choosing labels in the statement.
 -/
 
@@ -45,7 +48,7 @@ namespace LabelledCovers
 variable {I : Type w} (D : LabelledCovers.{u, u} R I)
 
 /-- The label of a simple and a positive length bounded by that of its projective cover.
-The length at `x` is `x.2.val + 1`. -/
+The length at $`x` is {lean}`fun x : (Σ i, Fin (Module.length R (D.P i)).toNat) => x.2.val + 1`. -/
 abbrev RadicalQuotientIndex := Σ i, Fin (Module.length R (D.P i)).toNat
 
 /-- The quotient of the labelled projective by the radical power of the given exponent. -/
@@ -176,7 +179,7 @@ private theorem bijective_toSkeleton_radicalQuotient (hR : IsNakayama R) :
   rw [← toSkeleton_fromSkeleton_obj z, ObjectProperty.toSkeleton_eq_toSkeleton_iff_nonempty_iso]
   exact ⟨e.symm⟩
 
-/-- **Classification of finitely generated indecomposables** over a semiprimary Nakayama
+/-- *Classification of finitely generated indecomposables* over a semiprimary Nakayama
 ring by simple label and positive length up to that of the corresponding projective. -/
 noncomputable def radicalQuotientEquivSkeletonFiniteIndecomposable (hR : IsNakayama R) :
     D.RadicalQuotientIndex ≃ Skeleton (ObjectProperty.FullSubcategory

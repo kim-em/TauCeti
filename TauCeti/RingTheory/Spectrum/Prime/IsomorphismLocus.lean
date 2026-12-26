@@ -8,26 +8,28 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.Module
 public import TauCeti.Algebra.Module.LocalizedModule.Submodule
 
+set_option doc.verso true
+
 /-!
 # The isomorphism locus of a linear map
 
-The isomorphism locus of `f : M →ₗ[R] N` consists of the primes at which its localization is
-bijective. Its complement is the union of the supports of its kernel and cokernel. Consequently,
-this locus is open when those two modules are finite; in particular, this applies to maps between
-finite modules over a Noetherian ring.
+The isomorphism locus of an $`R`-linear map $`f` from $`M` to $`N` consists of the primes at which
+its localization is bijective. Its complement is the union of the supports of its kernel and
+cokernel. Consequently, this locus is open when those two modules are finite; in particular, this
+applies to maps between finite modules over a Noetherian ring.
 
-The basic-open criterion identifies containment of `D(a)` in this locus with bijectivity of
-`f[1/a]`. Thus an isomorphism at one prime extends to a basic-open neighbourhood, and a map
+The basic-open criterion identifies containment of $`D(a)` in this locus with bijectivity of
+$`f[1/a]`. Thus an isomorphism at one prime extends to a basic-open neighbourhood, and a map
 that is an isomorphism at every prime is an isomorphism globally. These are the affine support
 arguments used to compare finite algebras by their localizations.
 
-The support calculations reuse Mathlib's `Module.support` and its localization criteria, together
-with `LinearMap.localizedMap_injective_iff_subsingleton_localized_ker`.
+The support calculations reuse Mathlib's {name}`Module.support` and its localization criteria,
+together with {name}`LinearMap.localizedMap_injective_iff_subsingleton_localized_ker`.
 
 ## References
 
 * The Stacks Project, Section 10.40 (Tag 00L0), supports and annihilators of modules.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, proof of Theorem 6.2.1,
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, proof of Theorem 6.2.1,
   for the kernel–cokernel support argument comparing finite algebras.
 -/
 

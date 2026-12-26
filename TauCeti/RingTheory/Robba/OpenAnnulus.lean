@@ -15,26 +15,32 @@ import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.Topology.Algebra.Nonarchimedean.Lattice
 import TauCeti.Topology.Algebra.Nonarchimedean.Pi
 import TauCeti.Topology.Algebra.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fréchet topology of an open annulus
 
-The index `r < 1` gives a nonempty interval of positive radii `max r 0 < ρ < 1`.
-`OpenAnnulusRing` transports its algebra from `RobbaRing.annulus` and carries the uniformity
-induced by its compact-window restrictions. Over a complete ultrametric normed field, the
-compact-window Gauss seminorms give the chart its Fréchet topology. The coefficient map is
-uniformly continuous into the pointwise product by `OpenAnnulusRing.uniformContinuous_coeff`
-and `uniformContinuous_pi`. Use `OpenAnnulusRing.tendsto_iff` for convergence in the Gauss
-topology. Rational endpoints suffice to induce the uniformity. The cofinality proof
+The index $`r < 1` gives a nonempty interval of positive radii $`\max r 0 < \rho < 1`.
+{forward (full := TauCeti.OpenAnnulusRing)}`OpenAnnulusRing` transports its algebra from
+{name (full := TauCeti.RobbaRing.annulus)}`RobbaRing.annulus` and carries the uniformity induced by
+its compact-window restrictions. Over a complete ultrametric normed field, the compact-window Gauss
+seminorms give the chart its Fréchet topology. The coefficient map is uniformly continuous into the
+pointwise product by
+{forward (full := TauCeti.OpenAnnulusRing.uniformContinuous_coeff)}`OpenAnnulusRing.uniformContinuous_coeff`
+and {name}`uniformContinuous_pi`. Use
+{forward (full := TauCeti.OpenAnnulusRing.tendsto_iff)}`OpenAnnulusRing.tendsto_iff` for convergence
+in the Gauss topology. Rational endpoints suffice to induce the uniformity. The cofinality proof
 follows the closed-disc argument in
-`TauCeti.PowerSeries.GaussFamily.isUniformInducing_restrictSubfamily`, using restriction of
-closed annuli to control both Laurent tails.
+{name (scope := "TauCeti.RingTheory.PowerSeries.GaussFamily")}`TauCeti.PowerSeries.GaussFamily.isUniformInducing_restrictSubfamily`,
+using restriction of closed annuli to control both Laurent tails.
 
 ## References
 
-* M. Lazard, *Les zéros des fonctions analytiques d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros des fonctions analytiques d'une variable sur un corps valué complet_,
   Publ. Math. IHÉS 14 (1962), §2, (2.1)–(2.6).
-* K. S. Kedlaya, *Slope filtrations revisited*, Doc. Math. 10 (2005), Definition 2.4.2
+* K. S. Kedlaya, _Slope filtrations revisited_, Doc. Math. 10 (2005), Definition 2.4.2
   and Remark 2.4.3.
 -/
 
@@ -47,7 +53,7 @@ namespace TauCeti
 
 open RobbaRing
 
-/-- A nonempty compact radius interval inside the open annulus `max r 0 < |t| < 1`. -/
+/-- A nonempty compact radius interval inside the open annulus $`\max(r, 0) < |t| < 1`. -/
 abbrev AnnulusWindow (r : Set.Iio (1 : ℝ)) :=
   NonemptyInterval (Set.Ioo (max (r : ℝ) 0) 1)
 
@@ -121,7 +127,7 @@ theorem coe_mk (f : annulus R r) : ((mk f : OpenAnnulusRing R r) : ℤ → R) =
 @[simp]
 theorem coe_zero : ((0 : OpenAnnulusRing R r) : ℤ → R) = 0 := (rfl)
 
-/-- The Laurent monomial with coefficient `c` in degree `n`. -/
+/-- The Laurent monomial with coefficient {lean}`c` in degree {lean}`n`. -/
 def monomial (n : ℤ) (c : R) : OpenAnnulusRing R r :=
   ⟨⟨IsConvolutionRing.monomial n c, monomial_mem_annulus r n c⟩⟩
 
@@ -563,7 +569,8 @@ theorem restrictToClosedAnnulus_ofLaurentPolynomial {α β : ℝ} [Fact (0 < α)
   ext n
   simp
 
-/-- The Laurent-polynomial inclusion sends `T n` to the degree-`n` monomial. -/
+/-- The Laurent-polynomial inclusion sends {lean}`(LaurentPolynomial.T n : LaurentPolynomial R)` to
+the degree-{lean}`n` monomial. -/
 @[simp]
 theorem ofLaurentPolynomial_T (n : ℤ) :
     ofLaurentPolynomial (R := R) (r := r) (LaurentPolynomial.T n) = monomial n 1 := by

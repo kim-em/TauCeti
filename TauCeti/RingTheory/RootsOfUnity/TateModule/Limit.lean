@@ -9,19 +9,21 @@ public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 public import TauCeti.RingTheory.RootsOfUnity.Basic
 public import TauCeti.RingTheory.RootsOfUnity.TateModule
 
+set_option doc.verso true
+
 /-!
 # The profinite limit of the groups of roots of unity
 
-For nonzero natural numbers prime to `p`, ordered by divisibility, the maps `μ_m(R) → μ_n(R)`
-send `ζ` to `ζ ^ (m / n)`. Over a domain these are finite groups. Mathlib's functor
-`forget₂ FiniteGrp ProfiniteGrp` gives each level the discrete topology independently
-of any topology on `R` or its units.
+For nonzero natural numbers prime to $`p`, ordered by divisibility, the maps
+$`\mu_m(R) \to \mu_n(R)` send $`\zeta` to $`\zeta^{m / n}`. Over a domain these are finite groups.
+Mathlib's functor {name}`CategoryTheory.forget₂` from {name}`FiniteGrp` to {name}`ProfiniteGrp`
+gives each level the discrete topology independently of any topology on $`R` or its units.
 
-The resulting diagram in `ProfiniteGrp` has the existing Tate module
-`TauCeti.PrimeToPTateModule p R` as its limit. The limit cone and its universal property
-identify the concrete group of compatible families with the categorical inverse limit.
-For `p = 1` this is the full roots-of-unity tower acting on ramified Laurent extensions
-by Kummer theory.
+The resulting diagram in {name}`ProfiniteGrp` has the existing Tate module
+{name}`TauCeti.PrimeToPTateModule` of $`p` and $`R` as its limit. The limit cone and its universal
+property identify the concrete group of compatible families with the categorical inverse limit. For
+$`p = 1` this is the full roots-of-unity tower acting on ramified Laurent extensions by Kummer
+theory.
 -/
 
 public section
@@ -32,10 +34,10 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace TauCeti.PrimeToPTateModule
 
-/-- Nonzero orders prime to `p`, ordered by divisibility. -/
+/-- Nonzero orders prime to {lean}`p`, ordered by divisibility. -/
 @[ext]
 structure Index (p : ℕ) where
-  /-- The nonzero order, coprime to `p`, of a finite level. -/
+  /-- The nonzero order, coprime to {lean}`p`, of a finite level. -/
   order : {m : ℕ // m ≠ 0 ∧ m.Coprime p}
 
 namespace Index
@@ -58,7 +60,7 @@ end Index
 
 variable (p : ℕ) (R : Type*) [CommRing R] [IsDomain R]
 
-/-- The inverse system of finite groups of roots of unity of order prime to `p`. -/
+/-- The inverse system of finite groups of roots of unity of order prime to {lean}`p`. -/
 -- Expose the object assignment: morphism types depend on the actual finite-level carriers.
 @[expose]
 def finiteRootsOfUnityDiagram : (Index p)ᵒᵖ ⥤ FiniteGrp where
@@ -73,19 +75,19 @@ def finiteRootsOfUnityDiagram : (Index p)ᵒᵖ ⥤ FiniteGrp where
     -- FiniteGrp.ofHom preserves composition by definition of the GrpCat hom wrapper.
     rfl
 
-/-- The inverse system of finite discrete root groups, with orders prime to `p`. -/
+/-- The inverse system of finite discrete root groups, with orders prime to {lean}`p`. -/
 -- Expose the finite-level carriers supplied by Mathlib's discrete-topology functor.
 @[expose]
 def rootsOfUnityDiagram : (Index p)ᵒᵖ ⥤ ProfiniteGrp :=
   finiteRootsOfUnityDiagram p R ⋙ forget₂ FiniteGrp ProfiniteGrp
 
-/-- The object at `n` is the discrete group of `n`-th roots of unity. -/
+/-- The object at {lean}`n` is the discrete group of {lean}`n`-th roots of unity. -/
 @[simp]
 theorem rootsOfUnityDiagram_obj (n : (Index p)ᵒᵖ) :
     (rootsOfUnityDiagram p R).obj n =
       ProfiniteGrp.ofFiniteGrp (FiniteGrp.of (rootsOfUnity n.unop.order R)) := (rfl)
 
-/-- Each diagram level has the bottom topology supplied by `ProfiniteGrp.ofFiniteGrp`. -/
+/-- Each diagram level has the bottom topology supplied by {name}`ProfiniteGrp.ofFiniteGrp`. -/
 instance (n : (Index p)ᵒᵖ) : DiscreteTopology ((rootsOfUnityDiagram p R).obj n) :=
   ⟨rfl⟩
 
@@ -170,8 +172,8 @@ private def coneLift (s : Cone (rootsOfUnityDiagram p R)) :
 private theorem coneLift_apply (s : Cone (rootsOfUnityDiagram p R)) (x : s.pt) :
     (coneLift p R s).hom x = coneLiftHom p R s x := rfl
 
-/-- The prime-to-`p` Tate module is the inverse limit of the finite discrete groups of roots
-of unity of order prime to `p` in `ProfiniteGrp`: every compatible family of continuous
+/-- The prime-to-{lean}`p` Tate module is the inverse limit of the finite discrete groups of roots
+of unity of order prime to {lean}`p` in {name}`ProfiniteGrp`: every compatible family of continuous
 homomorphisms factors uniquely through its projections. -/
 def rootsOfUnityConeIsLimit : IsLimit (rootsOfUnityCone p R) where
   lift s := coneLift p R s

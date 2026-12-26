@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Algebra.Category.CommAlgCat.FinitePresentation
 public import TauCeti.RingTheory.StrictHenselization.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of finitely presented algebras over pointed étale neighbourhoods
 
-The colimit `algebra R Ω` of the pointed étale neighbourhoods of `R → Ω` is a small filtered
-colimit of `R`-algebras. So an isomorphism between the base changes to `algebra R Ω` of two
-finitely presented `R`-algebras `S` and `T` is already defined over some pointed étale
-neighbourhood (`CategoryTheory.Limits.IsColimit.exists_algEquiv_tensorProduct`). For a local
-ring `R` and a separable closure `Ω` of its residue field, this is the step that spreads a
-decomposition over the strict henselization `R^{sh}` to an étale neighbourhood of the closed
-point.
+The colimit $`\operatorname{algebra}(R, \Omega)` of the pointed étale neighbourhoods of
+$`R \to \Omega` is a small filtered colimit of $`R`-algebras. So an isomorphism between the base
+changes to $`\operatorname{algebra}(R, \Omega)` of two finitely presented $`R`-algebras $`S` and
+$`T` is already defined over some pointed étale neighbourhood
+({name}`CategoryTheory.Limits.IsColimit.exists_algEquiv_tensorProduct`). For a local ring $`R` and a
+separable closure $`\Omega` of its residue field, this is the step that spreads a decomposition over
+the strict henselization $`R^{sh}` to an étale neighbourhood of the closed point.
 
 ## Main results
 
-* `AlgEquiv.exists_neighbourhood_tensorProduct`: an
-  `algebra R Ω`-algebra isomorphism `algebra R Ω ⊗[R] S ≃ algebra R Ω ⊗[R] T` is the base change
-  of an isomorphism over a pointed étale neighbourhood.
+* {forward}`AlgEquiv.exists_neighbourhood_tensorProduct`: an
+  $`\operatorname{algebra}(R, \Omega)`-algebra isomorphism
+  $`\operatorname{algebra}(R, \Omega) \otimes_{R} S \simeq \operatorname{algebra}(R, \Omega) \otimes_{R} T`
+  is the base change of an isomorphism over a pointed étale neighbourhood.
 
 ## References
 
@@ -43,9 +47,10 @@ namespace TauCeti.StrictHenselization
 
 variable {R Ω : Type u} [CommRing R] [CommRing Ω] [Algebra R Ω]
 
-/-- An `algebra R Ω`-algebra isomorphism `algebra R Ω ⊗[R] S ≃ algebra R Ω ⊗[R] T` between base
-changes of finitely presented `R`-algebras is the base change of a `B`-algebra isomorphism
-`B ⊗[R] S ≃ B ⊗[R] T` over some pointed étale neighbourhood `B`: the two agree on `S`. -/
+/-- An {lean}`algebra R Ω`-algebra isomorphism {lean}`algebra R Ω ⊗[R] S ≃ algebra R Ω ⊗[R] T`
+between base changes of finitely presented {lean}`R`-algebras is the base change of a $`B`-algebra
+isomorphism $`B \otimes_{R} S \simeq B \otimes_{R} T` over some pointed étale neighbourhood $`B`:
+the two agree on {lean}`S`. -/
 theorem _root_.AlgEquiv.exists_neighbourhood_tensorProduct {S T : Type u} [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [CommRing T] [Algebra R T] [Algebra.FinitePresentation R T]
     (e : algebra R Ω ⊗[R] S ≃ₐ[algebra R Ω] algebra R Ω ⊗[R] T) :

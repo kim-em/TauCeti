@@ -11,36 +11,41 @@ public import TauCeti.RingTheory.PowerSeries.Rescale
 public import TauCeti.RingTheory.PowerSeries.SubringCoeff
 public import TauCeti.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Subst.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral coefficient lattices of power series
 
-Let `A → R` be an algebra over a commutative ring. A power series `f = ∑ aₙ Xⁿ` over `R` is
-`A`-integral (`TauCeti.IntegralSeries A f`) when every coefficient `aₙ` lies in the image of `A`.
-For `A = ℤ` and `R = ℚ` these are the series with integer coefficients; for `A` the integral
-closure of `ℤ` in an algebraic coefficient field they are the series with algebraic-integer
-coefficients.
+Let $`A \to R` be an algebra over a commutative ring. A power series $`f = \sum a_n X^n` over $`R`
+is $`A`-integral ({forward}`TauCeti.IntegralSeries` of $`A` and $`f`) when every coefficient $`a_n`
+lies in the image of $`A`. For $`A = \mathbb{Z}` and $`R = \mathbb{Q}` these are the series with
+integer coefficients; for $`A` the integral closure of $`\mathbb{Z}` in an algebraic coefficient
+field they are the series with algebraic-integer coefficients.
 
-The *integral lattice at scale `M`* (`TauCeti.scaledIntegralSeries A M`) consists of the series
-`f` for which `f(M X)` is `A`-integral, that is `Mⁿ aₙ` lies in the image of `A` for every `n`.
-It is the preimage of the image of `A⟦X⟧` under the native rescaling `PowerSeries.rescale M`,
-hence a subring of `R⟦X⟧`. Rescaling never changes the constant coefficient, so a constant series
-lies in this lattice exactly when its value is integral, whatever the scale.
+The _integral lattice at scale $`M`_ ({forward}`TauCeti.scaledIntegralSeries` of $`A` and $`M`)
+consists of the series $`f` for which $`f(M X)` is $`A`-integral, that is $`M^n a_n` lies in the
+image of $`A` for every $`n`. It is the preimage of the image of $`A[\![X]\!]` under the native
+rescaling {name}`PowerSeries.rescale` by $`M`, hence a subring of $`R[\![X]\!]`. Rescaling never
+changes the constant coefficient, so a constant series lies in this lattice exactly when its value
+is integral, whatever the scale.
 
-A series `χ = X + a₂ X² + a₃ X³ + ⋯` tangent to the identity lies in the *tangent lattice at
-scale `M`* (`TauCeti.TangentIntegralSeries A M χ`) when `Mⁿ⁻¹ aₙ` is integral for every `n ≥ 2`.
-Over a field this says that the normalized rescaling `χ(M X) / M` is `A`-integral
-(`TauCeti.tangentIntegralSeries_iff_integralSeries_inv_smul_rescale`). The tangent lattice is
-stronger than the ordinary lattice at the same integral scale: `X + X² / 4` lies in the ordinary
-lattice at scale `2`, and in the tangent lattice at scale `4` (and at its multiples) but not at
-scale `2`.
+A series $`\chi = X + a_2 X^2 + a_3 X^3 + \cdots` tangent to the identity lies in the *tangent
+lattice at scale $`M`* ({forward}`TauCeti.TangentIntegralSeries` of $`A`, $`M` and $`\chi`) when
+$`M^{n-1} a_n` is integral for every $`n \ge 2`. Over a field this says that the normalized
+rescaling $`\chi(M X) / M` is $`A`-integral
+({forward}`TauCeti.tangentIntegralSeries_iff_integralSeries_inv_smul_rescale`). The tangent lattice
+is stronger than the ordinary lattice at the same integral scale: $`X + X^2 / 4` lies in the
+ordinary lattice at scale $`2`, and in the tangent lattice at scale $`4` (and at its multiples) but
+not at scale $`2`.
 
 Over a field the tangent lattice at a fixed scale is closed under composition and compositional
-inversion, since normalized rescaling `χ ↦ χ(M X) / M` commutes with substitution and the
-`A`-integral series without constant term are closed under substitution. Pulling back along a
-series in the tangent lattice at scale `M` therefore preserves and reflects the integral lattice
-at scale `M`. The integral lattice also controls roots: if `s(0) = 1` and `sᴺ` lies in the
-lattice at scale `M`, then `s` lies in the lattice at scale `M N²`.
+inversion, since normalized rescaling $`\chi \mapsto \chi(M X) / M` commutes with substitution and
+the $`A`-integral series without constant term are closed under substitution. Pulling back along a
+series in the tangent lattice at scale $`M` therefore preserves and reflects the integral lattice at
+scale $`M`. The integral lattice also controls roots: if $`s(0) = 1` and $`s^N` lies in the lattice
+at scale $`M`, then $`s` lies in the lattice at scale $`M N^2`.
 
 These lattices measure the denominators of the Taylor coefficients of arithmetic power series,
 such as algebraic series and the inverse series of a normalized coordinate, in the arithmetic
@@ -48,45 +53,52 @@ algebraization theorems of Calegari, Dimitrov and Tang.
 
 ## Main definitions
 
-* `TauCeti.IntegralSeries A f`: every coefficient of `f` lies in the image of `A`.
-* `TauCeti.scaledIntegralSeries A M`: the subring of series `f` with `f(M X)` `A`-integral.
-* `TauCeti.TangentIntegralSeries A M χ`: `χ = X + O(X²)` and `Mⁿ⁻¹ aₙ` is integral for `n ≥ 2`.
+* {forward}`TauCeti.IntegralSeries` of $`A` and $`f`: every coefficient of $`f` lies in the image of
+  $`A`.
+* {forward}`TauCeti.scaledIntegralSeries` of $`A` and $`M`: the subring of series $`f` with
+  $`f(M X)` $`A`-integral.
+* {forward}`TauCeti.TangentIntegralSeries` of $`A`, $`M` and $`\chi`: $`\chi = X + O(X^2)` and
+  $`M^{n-1} a_n` is integral for $`n \ge 2`.
 
 ## Main results
 
-* `TauCeti.mem_scaledIntegralSeries_iff`: membership means integrality of every `Mⁿ aₙ`.
-* `TauCeti.mem_scaledIntegralSeries_iff_rescale_mem_range_map`: membership means that
-  `f(M X)` is the coefficientwise image of a power series over `A`.
-* `TauCeti.scaledIntegralSeries_integralClosure`: when `A` is integrally closed in `R`, the
-  lattice over `integralClosure A R` coincides with the `A`-integral lattice.
-* `TauCeti.scaledIntegralSeries_one`: at scale one the lattice is the image of `A⟦X⟧`.
-* `TauCeti.scaledIntegralSeries_le_of_dvd`: the lattice grows along divisibility of scales.
-* `TauCeti.C_mem_scaledIntegralSeries_iff`: a constant lies in the lattice iff it is integral.
-* `TauCeti.tangentIntegralSeries_iff_integralSeries_inv_smul_rescale`: the tangent lattice
-  condition as integrality of `χ(M X) / M`.
-* `TauCeti.TangentIntegralSeries.mem_scaledIntegralSeries`: the tangent lattice at an integral
-  scale lies in the ordinary lattice at that scale.
-* `TauCeti.tangentIntegralSeries_sq_of_mem_scaledIntegralSeries`: a series `X + O(X²)` in the
-  integral lattice at an integral scale `M` lies in the tangent lattice at scale `M²`.
-* `TauCeti.tangentIntegralSeries_X_mul_iff`: `X s` lies in the tangent lattice exactly when
-  `s(0) = 1` and `s` lies in the integral lattice at the same scale.
-* `TauCeti.IntegralSeries.subst`: integral series are closed under substitution.
-* `TauCeti.IntegralSeries.substInvOfIsUnit`: the compositional inverse of an integral series
-  with linear coefficient `1` is integral.
-* `TauCeti.TangentIntegralSeries.subst`, `TauCeti.TangentIntegralSeries.of_subst_eq_X`: the
-  tangent lattice at scale `M` is closed under composition and compositional inversion.
-* `TauCeti.TangentIntegralSeries.substInvOfIsUnit`: the compositional inverse of a series in the
-  tangent lattice at scale `M` lies in the same tangent lattice.
-* `TauCeti.TangentIntegralSeries.subst_mem_scaledIntegralSeries_iff`: for `χ` in the tangent
-  lattice at scale `M`, `f (χ)` lies in the integral lattice at scale `M` iff `f` does.
-* `TauCeti.TangentIntegralSeries.mem_scaledIntegralSeries_of_integralSeries_subst`: if moreover
-  `M` is integral and `f (χ)` is integral, then `f(M X)` is integral.
-* `TauCeti.mem_scaledIntegralSeries_mul_sq_of_pow_mem`: if `s(0) = 1` and `sᴺ` lies in the
-  integral lattice at scale `M`, then `s` lies in the integral lattice at scale `M N²`.
+* {forward}`TauCeti.mem_scaledIntegralSeries_iff`: membership means integrality of every $`M^n a_n`.
+* {forward}`TauCeti.mem_scaledIntegralSeries_iff_rescale_mem_range_map`: membership means that
+  $`f(M X)` is the coefficientwise image of a power series over $`A`.
+* {forward}`TauCeti.scaledIntegralSeries_integralClosure`: when $`A` is integrally closed in $`R`,
+  the lattice over $`\operatorname{integralClosure}(A, R)` coincides with the $`A`-integral lattice.
+* {forward}`TauCeti.scaledIntegralSeries_one`: at scale one the lattice is the image of
+  $`A[\![X]\!]`.
+* {forward}`TauCeti.scaledIntegralSeries_le_of_dvd`: the lattice grows along divisibility of scales.
+* {forward}`TauCeti.C_mem_scaledIntegralSeries_iff`: a constant lies in the lattice iff it is
+  integral.
+* {forward}`TauCeti.tangentIntegralSeries_iff_integralSeries_inv_smul_rescale`: the tangent lattice
+  condition as integrality of $`\chi(M X) / M`.
+* {forward}`TauCeti.TangentIntegralSeries.mem_scaledIntegralSeries`: the tangent lattice at an
+  integral scale lies in the ordinary lattice at that scale.
+* {forward}`TauCeti.tangentIntegralSeries_sq_of_mem_scaledIntegralSeries`: a series $`X + O(X^2)` in
+  the integral lattice at an integral scale $`M` lies in the tangent lattice at scale $`M^2`.
+* {forward}`TauCeti.tangentIntegralSeries_X_mul_iff`: $`X s` lies in the tangent lattice exactly
+  when $`s(0) = 1` and $`s` lies in the integral lattice at the same scale.
+* {forward}`TauCeti.IntegralSeries.subst`: integral series are closed under substitution.
+* {forward}`TauCeti.IntegralSeries.substInvOfIsUnit`: the compositional inverse of an integral
+  series with linear coefficient $`1` is integral.
+* {forward}`TauCeti.TangentIntegralSeries.subst`,
+  {forward}`TauCeti.TangentIntegralSeries.of_subst_eq_X`: the tangent lattice at scale $`M` is
+  closed under composition and compositional inversion.
+* {forward}`TauCeti.TangentIntegralSeries.substInvOfIsUnit`: the compositional inverse of a series
+  in the tangent lattice at scale $`M` lies in the same tangent lattice.
+* {forward}`TauCeti.TangentIntegralSeries.subst_mem_scaledIntegralSeries_iff`: for $`\chi` in the
+  tangent lattice at scale $`M`, $`f (\chi)` lies in the integral lattice at scale $`M` iff $`f`
+  does.
+* {forward}`TauCeti.TangentIntegralSeries.mem_scaledIntegralSeries_of_integralSeries_subst`: if
+  moreover $`M` is integral and $`f (\chi)` is integral, then $`f(M X)` is integral.
+* {forward}`TauCeti.mem_scaledIntegralSeries_mul_sq_of_pow_mem`: if $`s(0) = 1` and $`s^N` lies in
+  the integral lattice at scale $`M`, then $`s` lies in the integral lattice at scale $`M N^2`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
   (2025), §2.1, proof of Lemma 2.1.2.
 -/
 
@@ -98,108 +110,113 @@ open PowerSeries
 
 variable (A : Type*) {R : Type*} [CommRing A] [CommRing R] [Algebra A R]
 
-/-- A power series over `R` is `A`-integral when each of its coefficients lies in the image of
-`A`. For `A = ℤ` and `R = ℚ` these are the power series with integer coefficients. -/
+/-- A power series over {lean}`R` is {lean}`A`-integral when each of its coefficients lies in the
+image of {lean}`A`. For $`A = \mathbb{Z}` and $`R = \mathbb{Q}` these are the power series with
+integer coefficients. -/
 def IntegralSeries (f : R⟦X⟧) : Prop :=
   ∀ n, coeff n f ∈ (algebraMap A R).range
 
-/-- The integral lattice at scale `M`: the power series `f` over `R` for which `f(M X)` is
-`A`-integral, that is, `Mⁿ * coeff n f` lies in the image of `A` for every `n`. It is the
-preimage under `PowerSeries.rescale M` of the image of `A⟦X⟧`, hence a subring. -/
+/-- The integral lattice at scale {lean}`M`: the power series $`f` over {lean}`R` for which
+$`f(M X)` is {lean}`A`-integral, that is, $`M^n \cdot \operatorname{coeff}(n, f)` lies in the image
+of {lean}`A` for every $`n`. It is the preimage under {lean}`PowerSeries.rescale M` of the image of
+{lean}`A⟦X⟧`, hence a subring.
+-/
 noncomputable def scaledIntegralSeries (M : R) : Subring R⟦X⟧ :=
   (map (algebraMap A R)).range.comap (rescale M)
 
-/-- A power series `χ = X + a₂ X² + a₃ X³ + ⋯` tangent to the identity lies in the tangent
-lattice at scale `M` when `Mⁿ⁻¹ aₙ` lies in the image of `A` for every `n ≥ 2`. Over a field
-this says that `χ(M X) / M` is `A`-integral
-(`TauCeti.tangentIntegralSeries_iff_integralSeries_inv_smul_rescale`). -/
+/-- A power series $`\chi = X + a_2 X^2 + a_3 X^3 + \cdots` tangent to the identity lies in the
+tangent lattice at scale {lean}`M` when $`M^{n-1} a_n` lies in the image of {lean}`A` for every
+$`n \ge 2`. Over a field this says that $`\chi(M X) / M` is {lean}`A`-integral
+({forward}`TauCeti.tangentIntegralSeries_iff_integralSeries_inv_smul_rescale`). -/
 structure TangentIntegralSeries (M : R) (χ : R⟦X⟧) : Prop where
   /-- The series has no constant term. -/
   coeff_zero : coeff 0 χ = 0
-  /-- The linear coefficient of the series is `1`. -/
+  /-- The linear coefficient of the series is $`1`. -/
   coeff_one : coeff 1 χ = 1
-  /-- Every coefficient of degree `n ≥ 2`, multiplied by `Mⁿ⁻¹`, is integral. -/
+  /-- Every coefficient of degree $`n \ge 2`, multiplied by $`M^{n-1}`, is integral. -/
   pow_mul_coeff_mem : ∀ n, 2 ≤ n → M ^ (n - 1) * coeff n χ ∈ (algebraMap A R).range
 
 variable {A}
 
 /-! ### Integral series -/
 
-/-- A power series is `A`-integral exactly when each coefficient lies in the image of `A`. -/
+/-- A power series is {lean}`A`-integral exactly when each coefficient lies in the image of
+{lean}`A`. -/
 theorem integralSeries_iff {f : R⟦X⟧} :
     IntegralSeries A f ↔ ∀ n, coeff n f ∈ (algebraMap A R).range :=
   Iff.rfl
 
-/-- A power series is `A`-integral exactly when it is the coefficientwise image of a power series
-over `A`. -/
+/-- A power series is {lean}`A`-integral exactly when it is the coefficientwise image of a power
+series over {lean}`A`. -/
 theorem integralSeries_iff_mem_range_map {f : R⟦X⟧} :
     IntegralSeries A f ↔ f ∈ (map (algebraMap A R)).range :=
   (mem_map_range _).symm
 
-/-- The zero power series is `A`-integral. -/
+/-- The zero power series is {lean}`A`-integral. -/
 @[simp]
 theorem integralSeries_zero : IntegralSeries A (0 : R⟦X⟧) :=
   integralSeries_iff.mpr fun n ↦ by simp
 
-/-- A power series is `ℤ`-integral exactly when all its coefficients are integers. -/
+/-- A power series is $`\mathbb{Z}`-integral exactly when all its coefficients are integers. -/
 theorem integralSeries_int_iff {f : R⟦X⟧} :
     IntegralSeries ℤ f ↔ ∀ n, ∃ a : ℤ, (a : R) = coeff n f := by
   simp [integralSeries_iff]
 
-/-! ### The integral lattice at scale `M` -/
+/-! ### The integral lattice at scale $`M` -/
 
-/-- A power series lies in the integral lattice at scale `M` exactly when `f(M X)` is the
-coefficientwise image of a power series over `A`. -/
+/-- A power series lies in the integral lattice at scale {lean}`M` exactly when $`f(M X)` is the
+coefficientwise image of a power series over {lean}`A`. -/
 theorem mem_scaledIntegralSeries_iff_rescale_mem_range_map {M : R} {f : R⟦X⟧} :
     f ∈ scaledIntegralSeries A M ↔ rescale M f ∈ (map (algebraMap A R)).range :=
   Iff.rfl
 
-/-- A power series lies in the integral lattice at scale `M` exactly when `Mⁿ * coeff n f` is
-integral for every `n`. -/
+/-- A power series lies in the integral lattice at scale {lean}`M` exactly when
+$`M^n \cdot \operatorname{coeff}(n, f)` is integral for every $`n`. -/
 theorem mem_scaledIntegralSeries_iff {M : R} {f : R⟦X⟧} :
     f ∈ scaledIntegralSeries A M ↔ ∀ n, M ^ n * coeff n f ∈ (algebraMap A R).range := by
   simp only [mem_scaledIntegralSeries_iff_rescale_mem_range_map, mem_map_range, coeff_rescale]
 
-/-- The rescaling `f(M X)` is `A`-integral exactly when `f` lies in the integral lattice at
-scale `M`. -/
+/-- The rescaling $`f(M X)` is {lean}`A`-integral exactly when {lean}`f` lies in the integral
+lattice at scale {lean}`M`. -/
 @[simp]
 theorem integralSeries_rescale_iff {M : R} {f : R⟦X⟧} :
     IntegralSeries A (rescale M f) ↔ f ∈ scaledIntegralSeries A M := by
   simp [mem_scaledIntegralSeries_iff, integralSeries_iff]
 
-/-- At scale `M`, a power series lies in the `ℤ`-integral lattice exactly when every `Mⁿ aₙ` is an
-integer. -/
+/-- At scale {lean}`M`, a power series lies in the $`\mathbb{Z}`-integral lattice exactly when every
+$`M^n a_n` is an integer. -/
 theorem mem_scaledIntegralSeries_int_iff {M : R} {f : R⟦X⟧} :
     f ∈ scaledIntegralSeries ℤ M ↔ ∀ n, ∃ a : ℤ, (a : R) = M ^ n * coeff n f := by
   simp [mem_scaledIntegralSeries_iff]
 
-/-- At scale `M`, a power series lies in the lattice of algebraic integers exactly when every
-`Mⁿ aₙ` is integral over `ℤ`. -/
+/-- At scale {lean}`M`, a power series lies in the lattice of algebraic integers exactly when every
+$`M^n a_n` is integral over $`\mathbb{Z}`. -/
 theorem mem_scaledIntegralSeries_integralClosure_iff {M : R} {f : R⟦X⟧} :
     f ∈ scaledIntegralSeries (integralClosure ℤ R) M ↔ ∀ n, IsIntegral ℤ (M ^ n * coeff n f) := by
   simp [mem_scaledIntegralSeries_iff, mem_integralClosure_iff]
 
-/-- If `A` is integrally closed in `R`, then the integral lattice over the integral closure of `A`
-in `R` coincides with the `A`-integral lattice. -/
+/-- If {lean}`A` is integrally closed in {lean}`R`, then the integral lattice over the integral
+closure of {lean}`A` in {lean}`R` coincides with the {lean}`A`-integral lattice. -/
 @[simp]
 theorem scaledIntegralSeries_integralClosure [IsIntegrallyClosedIn A R] (M : R) :
     scaledIntegralSeries (integralClosure A R) M = scaledIntegralSeries A M := by
   ext f
   simp [mem_scaledIntegralSeries_iff, mem_integralClosure_iff, IsIntegrallyClosedIn.isIntegral_iff]
 
-/-- At scale one the integral lattice is the image of the power series over `A`. -/
+/-- At scale one the integral lattice is the image of the power series over {lean}`A`. -/
 theorem scaledIntegralSeries_one :
     scaledIntegralSeries A (1 : R) = (map (algebraMap A R)).range := by
   ext f
   simp [mem_scaledIntegralSeries_iff_rescale_mem_range_map]
 
-/-- The integral lattice at scale one consists of the `A`-integral power series. -/
+/-- The integral lattice at scale one consists of the {lean}`A`-integral power series. -/
 @[simp]
 theorem mem_scaledIntegralSeries_one {f : R⟦X⟧} :
     f ∈ scaledIntegralSeries A (1 : R) ↔ IntegralSeries A f := by
   rw [scaledIntegralSeries_one, integralSeries_iff_mem_range_map]
 
-/-- Rescaling by `N` moves the lattice at scale `N * M` onto the lattice at scale `M`. -/
+/-- Rescaling by {lean}`N` moves the lattice at scale $`N \cdot M` onto the lattice at scale
+{lean}`M`. -/
 @[simp]
 theorem rescale_mem_scaledIntegralSeries_iff {M N : R} {f : R⟦X⟧} :
     rescale N f ∈ scaledIntegralSeries A M ↔ f ∈ scaledIntegralSeries A (N * M) := by
@@ -211,7 +228,8 @@ theorem scaledIntegralSeries_le_mul (M : R) (c : A) :
   rintro f ⟨g, hg⟩
   exact ⟨rescale c g, by rw [← rescale_map, hg, rescale_rescale]⟩
 
-/-- If `M` divides `N`, the integral lattice at scale `M` is contained in the one at scale `N`. -/
+/-- If {lean}`M` divides {lean}`N`, the integral lattice at scale {lean}`M` is contained in the one
+at scale {lean}`N`. -/
 theorem scaledIntegralSeries_le_of_dvd {M N : ℕ} (h : M ∣ N) :
     scaledIntegralSeries A (M : R) ≤ scaledIntegralSeries A (N : R) := by
   obtain ⟨c, rfl⟩ := h
@@ -228,18 +246,19 @@ theorem C_mem_scaledIntegralSeries_iff {M a : R} :
   split_ifs
   exacts [h, zero_mem _]
 
-/-! ### The tangent lattice at scale `M` -/
+/-! ### The tangent lattice at scale $`M` -/
 
-/-- The identity series `X` lies in the tangent lattice at every scale. -/
+/-- The identity series {name}`X` lies in the tangent lattice at every scale. -/
 theorem tangentIntegralSeries_X (M : R) : TangentIntegralSeries A M (X : R⟦X⟧) where
   coeff_zero := by simp
   coeff_one := by simp
   pow_mul_coeff_mem n hn := by
     simp [coeff_X, show n ≠ 1 by omega]
 
-/-- Over a field, `χ` lies in the tangent lattice at scale `M` exactly when it is tangent to the
-identity, `χ = X + O(X²)`, and its normalized rescaling `χ(M X) / M` is `A`-integral. At `M = 0`
-both the lattice condition and the integrality condition hold trivially. -/
+/-- Over a field, {lean}`χ` lies in the tangent lattice at scale {lean}`M` exactly when it is
+tangent to the identity, $`\chi = X + O(X^2)`, and its normalized rescaling $`\chi(M X) / M` is
+{lean}`A`-integral. At $`M = 0` both the lattice condition and the integrality condition hold
+trivially. -/
 theorem tangentIntegralSeries_iff_integralSeries_inv_smul_rescale {K : Type*} [Field K]
     [Algebra A K] {M : K} {χ : K⟦X⟧} :
     TangentIntegralSeries A M χ ↔
@@ -258,8 +277,8 @@ theorem tangentIntegralSeries_iff_integralSeries_inv_smul_rescale {K : Type*} [F
   · obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' (show 1 ≤ n by omega)
     simpa [hcoeff] using h (n + 1)
 
-/-- A series in the tangent lattice at an integral scale `M` lies in the ordinary integral lattice
-at scale `M`: `Mⁿ aₙ = M · Mⁿ⁻¹ aₙ`. -/
+/-- A series in the tangent lattice at an integral scale {lean}`M` lies in the ordinary integral
+lattice at scale {lean}`M`: $`M^n a_n = M \cdot M^{n-1} a_n`. -/
 theorem TangentIntegralSeries.mem_scaledIntegralSeries {M : R} {χ : R⟦X⟧}
     (h : TangentIntegralSeries A M χ) (hM : M ∈ (algebraMap A R).range) :
     χ ∈ scaledIntegralSeries A M := by
@@ -281,7 +300,8 @@ theorem TangentIntegralSeries.mul_algebraMap {M : R} {χ : R⟦X⟧}
     obtain ⟨b, hb⟩ := h.pow_mul_coeff_mem n hn
     exact ⟨c ^ (n - 1) * b, by rw [map_mul, map_pow, hb]; ring⟩
 
-/-- If `M` divides `N`, the tangent lattice at scale `M` is contained in the one at scale `N`. -/
+/-- If {lean}`M` divides {lean}`N`, the tangent lattice at scale {lean}`M` is contained in the one
+at scale {lean}`N`. -/
 theorem TangentIntegralSeries.of_dvd {M N : ℕ} {χ : R⟦X⟧}
     (h : TangentIntegralSeries A (M : R) χ) (hMN : M ∣ N) :
     TangentIntegralSeries A (N : R) χ := by
@@ -290,8 +310,9 @@ theorem TangentIntegralSeries.of_dvd {M N : ℕ} {χ : R⟦X⟧}
 
 /-! ### Normalization and squaring of the scale -/
 
-/-- A series without constant term and with linear coefficient `1` in the integral lattice at an
-integral scale `M` lies in the tangent lattice at scale `M ^ 2`: `M²⁽ⁿ⁻¹⁾ aₙ = Mⁿ⁻² · Mⁿ aₙ`. -/
+/-- A series without constant term and with linear coefficient $`1` in the integral lattice at an
+integral scale {lean}`M` lies in the tangent lattice at scale $`M^2`:
+$`M^{2(n-1)} a_n = M^{n-2} \cdot M^n a_n`. -/
 theorem tangentIntegralSeries_sq_of_mem_scaledIntegralSeries {M : R} {χ : R⟦X⟧}
     (h : χ ∈ scaledIntegralSeries A M) (hM : M ∈ (algebraMap A R).range) (h₀ : coeff 0 χ = 0)
     (h₁ : coeff 1 χ = 1) : TangentIntegralSeries A (M ^ 2) χ where
@@ -302,8 +323,8 @@ theorem tangentIntegralSeries_sq_of_mem_scaledIntegralSeries {M : R} {χ : R⟦X
     have := mul_mem (pow_mem hM n) (mem_scaledIntegralSeries_iff.mp h (n + 2))
     rwa [← mul_assoc, ← pow_add, show n + (n + 2) = 2 * (n + 2 - 1) by omega, pow_mul] at this
 
-/-- `X * s` lies in the tangent lattice at scale `M` exactly when `s` has constant coefficient
-`1` and lies in the integral lattice at scale `M`. -/
+/-- $`X \cdot s` lies in the tangent lattice at scale {lean}`M` exactly when {lean}`s` has constant
+coefficient $`1` and lies in the integral lattice at scale {lean}`M`. -/
 theorem tangentIntegralSeries_X_mul_iff {M : R} {s : R⟦X⟧} :
     TangentIntegralSeries A M (X * s) ↔
       constantCoeff s = 1 ∧ s ∈ scaledIntegralSeries A M := by
@@ -320,8 +341,8 @@ theorem tangentIntegralSeries_X_mul_iff {M : R} {s : R⟦X⟧} :
 
 /-! ### Substitution -/
 
-/-- Substituting a substitutable `A`-integral series into an `A`-integral series gives an
-`A`-integral series. -/
+/-- Substituting a substitutable {lean}`A`-integral series into an {lean}`A`-integral series gives
+an {lean}`A`-integral series. -/
 theorem IntegralSeries.subst {f g : R⟦X⟧} (hf : IntegralSeries A f) (hg : IntegralSeries A g)
     (hg₀ : HasSubst g) : IntegralSeries A (f.subst g) := by
   refine integralSeries_iff.mpr fun n ↦ ?_
@@ -330,9 +351,9 @@ theorem IntegralSeries.subst {f g : R⟦X⟧} (hf : IntegralSeries A f) (hg : In
   rw [← coeff_def rfl]
   exact integralSeries_iff.mp hg _
 
-/-- The compositional inverse construction `substInvOfIsUnit` of an `A`-integral series with
-linear coefficient `1` is `A`-integral. When the series has no constant term, this is its
-compositional inverse. -/
+/-- The compositional inverse construction {name}`substInvOfIsUnit` of an {lean}`A`-integral series
+with linear coefficient $`1` is {lean}`A`-integral. When the series has no constant term, this is
+its compositional inverse. -/
 theorem IntegralSeries.substInvOfIsUnit {φ : R⟦X⟧} (hφ : IntegralSeries A φ)
     (h₁ : coeff 1 φ = 1) : IntegralSeries A (φ.substInvOfIsUnit (h₁ ▸ isUnit_one)) := by
   -- lift `φ` to a series over `A` with linear coefficient `1`
@@ -350,7 +371,7 @@ section Field
 
 variable {K : Type*} [Field K] [Algebra A K] {M : K} {f χ ψ τ : K⟦X⟧}
 
-/-- The tangent lattice at scale `M` is closed under composition. -/
+/-- The tangent lattice at scale {lean}`M` is closed under composition. -/
 theorem TangentIntegralSeries.subst (hχ : TangentIntegralSeries A M χ)
     (hψ : TangentIntegralSeries A M ψ) : TangentIntegralSeries A M (χ.subst ψ) := by
   rw [tangentIntegralSeries_iff_integralSeries_inv_smul_rescale] at hχ hψ ⊢
@@ -364,9 +385,9 @@ theorem TangentIntegralSeries.subst (hχ : TangentIntegralSeries A M χ)
   · rw [inv_smul_rescale_subst hψ₀]
     exact hχA.subst hψA ((HasSubst.of_constantCoeff_zero' hψ₀).smul_rescale M⁻¹ M)
 
-/-- The tangent lattice at scale `M` is closed under compositional inversion: a right inverse
-`τ` of `χ` for substitution, without constant term, lies in the tangent lattice at scale `M`
-whenever `χ` does. -/
+/-- The tangent lattice at scale {lean}`M` is closed under compositional inversion: a right inverse
+{lean}`τ` of {lean}`χ` for substitution, without constant term, lies in the tangent lattice at scale
+{lean}`M` whenever {lean}`χ` does. -/
 theorem TangentIntegralSeries.of_subst_eq_X (hχ : TangentIntegralSeries A M χ)
     (hτ : constantCoeff τ = 0) (h : χ.subst τ = X) : TangentIntegralSeries A M τ := by
   rw [tangentIntegralSeries_iff_integralSeries_inv_smul_rescale] at hχ ⊢
@@ -388,15 +409,15 @@ theorem TangentIntegralSeries.of_subst_eq_X (hχ : TangentIntegralSeries A M χ)
     ((HasSubst.of_constantCoeff_zero' hτ).smul_rescale M⁻¹ M) hsubst]
   exact hχA.substInvOfIsUnit hφ₁
 
-/-- The compositional inverse of a series in the tangent lattice at scale `M` lies in the same
+/-- The compositional inverse of a series in the tangent lattice at scale {lean}`M` lies in the same
 tangent lattice. -/
 theorem TangentIntegralSeries.substInvOfIsUnit (hχ : TangentIntegralSeries A M χ) :
     TangentIntegralSeries A M (χ.substInvOfIsUnit (hχ.coeff_one ▸ isUnit_one)) :=
   hχ.of_subst_eq_X (constantCoeff_substInvOfIsUnit χ _) (subst_substInvOfIsUnit_right χ
     (by rw [← coeff_zero_eq_constantCoeff_apply, hχ.coeff_zero]) _)
 
-/-- A series in the tangent lattice at scale `M` maps the integral lattice at scale `M` into
-itself under substitution: `f (χ) (M X) = f (M X) (M⁻¹ χ (M X))`. -/
+/-- A series in the tangent lattice at scale {lean}`M` maps the integral lattice at scale {lean}`M`
+into itself under substitution: $`f(\chi)(M X) = f(M X)(M^{-1} \chi(M X))`. -/
 theorem TangentIntegralSeries.subst_mem_scaledIntegralSeries (hχ : TangentIntegralSeries A M χ)
     (hf : f ∈ scaledIntegralSeries A M) : f.subst χ ∈ scaledIntegralSeries A M := by
   rw [tangentIntegralSeries_iff_integralSeries_inv_smul_rescale] at hχ
@@ -406,9 +427,9 @@ theorem TangentIntegralSeries.subst_mem_scaledIntegralSeries (hχ : TangentInteg
   exact (integralSeries_rescale_iff.mpr hf).subst hχA
     ((HasSubst.of_constantCoeff_zero' hχ₀).smul_rescale M⁻¹ M)
 
-/-- **Pulling back the integral lattice along a tangent coordinate.** For `χ` in the tangent
-lattice at scale `M`, a series `f` lies in the integral lattice at scale `M` exactly when `f (χ)`
-does. -/
+/-- *Pulling back the integral lattice along a tangent coordinate.* For {lean}`χ` in the tangent
+lattice at scale {lean}`M`, a series {lean}`f` lies in the integral lattice at scale {lean}`M`
+exactly when $`f (\chi)` does. -/
 theorem TangentIntegralSeries.subst_mem_scaledIntegralSeries_iff
     (hχ : TangentIntegralSeries A M χ) :
     f.subst χ ∈ scaledIntegralSeries A M ↔ f ∈ scaledIntegralSeries A M := by
@@ -419,8 +440,8 @@ theorem TangentIntegralSeries.subst_mem_scaledIntegralSeries_iff
   rwa [subst_comp_subst_apply (.of_constantCoeff_zero' hχ₀) (HasSubst.substInvOfIsUnit χ hχu),
     subst_substInvOfIsUnit_right χ hχ₀ hχu, X_subst] at this
 
-/-- If `χ` lies in the tangent lattice at an integral scale `M` and `f (χ)` is `A`-integral, then
-`f` lies in the integral lattice at scale `M`. -/
+/-- If {lean}`χ` lies in the tangent lattice at an integral scale {lean}`M` and $`f (\chi)` is
+{lean}`A`-integral, then {lean}`f` lies in the integral lattice at scale {lean}`M`. -/
 theorem TangentIntegralSeries.mem_scaledIntegralSeries_of_integralSeries_subst
     (hχ : TangentIntegralSeries A M χ) (hM : M ∈ (algebraMap A K).range)
     (hf : IntegralSeries A (f.subst χ)) : f ∈ scaledIntegralSeries A M := by
@@ -436,8 +457,9 @@ section CharZero
 
 variable {K : Type*} [Field K] [CharZero K] [Algebra A K]
 
-/-- The binomial expansion of `(N Y + 1)ᴺ` for `N = L + 1`, with the terms of degree `0` and `1`
-in `Y` split off: `(N Y + 1)ᴺ = 1 + N² (Y + ∑_{i < L} Nⁱ (N choose (i + 2)) Y^(i + 2))`. -/
+/-- The binomial expansion of $`(N Y + 1)^N` for $`N = L + 1`, with the terms of degree $`0` and
+$`1` in {lean}`Y` split off:
+$`(N Y + 1)^N = 1 + N^2 \left(Y + \sum_{i < L} N^i \binom{N}{i + 2} Y^{i + 2}\right)`. -/
 private theorem C_mul_add_one_pow {S : Type*} [CommRing S] (Y : S⟦X⟧) (L : ℕ) :
     (C ((L + 1 : ℕ) : S) * Y + 1) ^ (L + 1) = 1 + C (((L + 1 : ℕ) : S) ^ 2) * (Y +
       ∑ i ∈ Finset.range L, C (((L + 1 : ℕ) : S) ^ i * ((L + 1).choose (i + 2) : S)) *
@@ -453,10 +475,10 @@ private theorem C_mul_add_one_pow {S : Type*} [CommRing S] (Y : S⟦X⟧) (L : �
     rw [← map_natCast (C (R := S)), mul_pow, map_mul, map_pow, map_pow]
     ring
 
-/-- The case `M = 1` of `TauCeti.mem_scaledIntegralSeries_mul_sq_of_pow_mem`. Writing
-`s (N² X) = 1 + N Y`, the binomial expansion of `(1 + N Y)ᴺ = 1 + N² H` with `H` integral gives
-`Y + ∑_{k ≥ 2} (N choose k) Nᵏ⁻² Yᵏ = H`, which determines the coefficients of `Y` recursively
-as integral elements. -/
+/-- The case $`M = 1` of {forward}`TauCeti.mem_scaledIntegralSeries_mul_sq_of_pow_mem`. Writing
+$`s(N^2 X) = 1 + N Y`, the binomial expansion of $`(1 + N Y)^N = 1 + N^2 H` with $`H` integral gives
+$`Y + \sum_{k \ge 2} \binom{N}{k} N^{k-2} Y^k = H`, which determines the coefficients of $`Y`
+recursively as integral elements. -/
 private theorem mem_scaledIntegralSeries_sq_of_integralSeries_pow {s : K⟦X⟧} {N : ℕ}
     (hN : N ≠ 0) (hs : constantCoeff s = 1) (h : IntegralSeries A (s ^ N)) :
     s ∈ scaledIntegralSeries A ((N : K) ^ 2) := by
@@ -497,10 +519,10 @@ private theorem mem_scaledIntegralSeries_sq_of_integralSeries_pow {s : K⟦X⟧}
   split_ifs
   exacts [one_mem _, zero_mem _]
 
-/-- **Roots of integral series.** If `s` has constant coefficient `1` and `sᴺ` lies in the
-integral lattice at scale `M` for some `N ≠ 0`, then `s` lies in the integral lattice at scale
-`M N²`. For instance `√(1 + X)` has coefficients `binomial(1/2, n)`, and `4ⁿ binomial(1/2, n)` is an
-integer. -/
+/-- *Roots of integral series.* If {lean}`s` has constant coefficient $`1` and $`s^N` lies in the
+integral lattice at scale {lean}`M` for some $`N \ne 0`, then {lean}`s` lies in the integral lattice
+at scale $`M N^2`. For instance $`\sqrt{1 + X}` has coefficients $`\operatorname{binomial}(1/2, n)`,
+and $`4^n \operatorname{binomial}(1/2, n)` is an integer. -/
 theorem mem_scaledIntegralSeries_mul_sq_of_pow_mem {M : K} {s : K⟦X⟧} {N : ℕ} (hN : N ≠ 0)
     (hs : constantCoeff s = 1) (h : s ^ N ∈ scaledIntegralSeries A M) :
     s ∈ scaledIntegralSeries A (M * (N : K) ^ 2) := by

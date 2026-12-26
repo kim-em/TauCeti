@@ -13,43 +13,48 @@ import TauCeti.Algebra.CharP.Frobenius.Localization
 import TauCeti.RingTheory.CohenMacaulay.RegularSequence
 import TauCeti.RingTheory.Flat.LocalCriterion
 import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kunz's theorem: regular rings have flat Frobenius
 
-Let `R` be a regular ring of characteristic `p`. Then the absolute Frobenius `R → R`,
-`a ↦ a ^ p`, is flat (`TauCeti.IsRegularRing.flat_frobenius`). This is the implication from
-regularity to flatness in Kunz's characterization of regular rings in characteristic `p`.
+Let $`R` be a regular ring of characteristic $`p`. Then the absolute Frobenius $`R \to R`,
+$`a \mapsto a^p`, is flat ({forward}`TauCeti.IsRegularRing.flat_frobenius`). This is the implication
+from regularity to flatness in Kunz's characterization of regular rings in characteristic $`p`.
 
-For a regular local ring `(R, 𝔪)` of dimension `d`, Frobenius is a local homomorphism carrying a
-regular system of parameters `x₁, …, x_d` to `x₁ ^ p, …, x_d ^ p`. These generate an ideal with
-radical `𝔪`, so they form a system of parameters, which is a regular sequence because `R` is
-Cohen–Macaulay. A local homomorphism of Noetherian local rings carrying generators of the maximal
-ideal of the source to a regular sequence is flat (`RingHom.Flat.of_isWeaklyRegular_map`), which
-gives the local case `TauCeti.IsRegularLocalRing.flat_frobenius`. This replaces the appeal to
-miracle flatness in the Stacks proof: the dimension count is only needed to see that the powers
-form a regular sequence. Flatness is local on the target, and Frobenius commutes with
-localization (`TauCeti.localRingHom_frobenius`, using `Ideal.IsPrime.comap_frobenius`), so the
-local case gives the global one.
+For a regular local ring $`(R, \mathfrak{m})` of dimension $`d`, Frobenius is a local homomorphism
+carrying a regular system of parameters $`x_1, \ldots, x_d` to $`x_1^p, \ldots, x_d^p`. These
+generate an ideal with radical $`\mathfrak{m}`, so they form a system of parameters, which is a
+regular sequence because $`R` is Cohen–Macaulay. A local homomorphism of Noetherian local rings
+carrying generators of the maximal ideal of the source to a regular sequence is flat
+({name}`RingHom.Flat.of_isWeaklyRegular_map`), which gives the local case
+{forward}`TauCeti.IsRegularLocalRing.flat_frobenius`. This replaces the appeal to miracle flatness
+in the Stacks proof: the dimension count is only needed to see that the powers form a regular
+sequence. Flatness is local on the target, and Frobenius commutes with localization
+({name}`TauCeti.localRingHom_frobenius`, using {name}`Ideal.IsPrime.comap_frobenius`), so the local
+case gives the global one.
 
-The theorems are stated for an exponential characteristic `p`, so that in characteristic zero,
-where `p = 1` and Frobenius is the identity, they hold trivially.
+The theorems are stated for an exponential characteristic $`p`, so that in characteristic zero,
+where $`p = 1` and Frobenius is the identity, they hold trivially.
 
 ## Main results
 
-* `TauCeti.IsRegularLocalRing.flat_frobenius`: Frobenius of a regular local ring is flat.
-* `TauCeti.IsRegularRing.flat_frobenius`: **Kunz's theorem**, Frobenius of a regular ring is
+* {forward}`TauCeti.IsRegularLocalRing.flat_frobenius`: Frobenius of a regular local ring is flat.
+* {forward}`TauCeti.IsRegularRing.flat_frobenius`: *Kunz's theorem*, Frobenius of a regular ring is
   flat.
 
-Frobenius is a local homomorphism by `TauCeti.isLocalHom_frobenius`, and regularity cannot be
-dropped: a ring of exponential characteristic `p > 1` with flat Frobenius is reduced
-(`TauCeti.isReduced_of_flat_frobenius`). Conversely, a Noetherian ring of prime characteristic
-`p` with flat Frobenius is regular (`TauCeti.IsRegularRing.of_flat_frobenius`, in
-`TauCeti.RingTheory.RegularLocalRing.Kunz`).
+Frobenius is a local homomorphism by {name}`TauCeti.isLocalHom_frobenius`, and regularity cannot be
+dropped: a ring of exponential characteristic $`p > 1` with flat Frobenius is reduced
+({name (scope := "TauCeti.Algebra.CharP.Frobenius.Flat")}`TauCeti.isReduced_of_flat_frobenius`).
+Conversely, a Noetherian ring of prime characteristic $`p` with flat Frobenius is regular
+({name (scope := "TauCeti.RingTheory.RegularLocalRing.Kunz")}`TauCeti.IsRegularRing.of_flat_frobenius`,
+in {module -checked}`TauCeti.RingTheory.RegularLocalRing.Kunz`).
 
 ## References
 
-* E. Kunz, *Characterizations of regular local rings of characteristic p*, Amer. J. Math. 91
+* E. Kunz, _Characterizations of regular local rings of characteristic p_, Amer. J. Math. 91
   (1969), 772–784.
 * [Stacks Project, Lemma 51.17.6](https://stacks.math.columbia.edu/tag/0EC0), the implication
   from regularity to flatness.
@@ -63,9 +68,9 @@ variable {R : Type*} [CommRing R] (p : ℕ) [ExpChar R p]
 
 namespace TauCeti
 
-/-- **Frobenius of a regular local ring is flat.** In a regular local ring of exponential
-characteristic `p`, the `p`-th powers of a regular system of parameters form a regular sequence,
-so the Frobenius endomorphism is flat. -/
+/-- *Frobenius of a regular local ring is flat.* In a regular local ring of exponential
+characteristic {lean}`p`, the {lean}`p`-th powers of a regular system of parameters form a regular
+sequence, so the Frobenius endomorphism is flat. -/
 theorem IsRegularLocalRing.flat_frobenius [IsRegularLocalRing R] : (frobenius R p).Flat := by
   obtain ⟨s, hcard, hspan⟩ :=
     Submodule.FG.exists_span_finset_card_eq_spanFinrank (maximalIdeal R).fg_of_isNoetherianRing
@@ -81,8 +86,8 @@ theorem IsRegularLocalRing.flat_frobenius [IsRegularLocalRing R] : (frobenius R 
   · rw [List.length_map, Finset.length_toList, hcard, Module.supportDim_self_eq_ringKrullDim,
       ← _root_.IsRegularLocalRing.spanFinrank_maximalIdeal]
 
-/-- **Kunz's theorem.** The Frobenius endomorphism of a regular ring of exponential characteristic
-`p` is flat. Stacks, Lemma 51.17.6 (0EC0), the implication from regularity to flatness. -/
+/-- *Kunz's theorem.* The Frobenius endomorphism of a regular ring of exponential characteristic
+{lean}`p` is flat. Stacks, Lemma 51.17.6 (0EC0), the implication from regularity to flatness. -/
 @[stacks 0EC0 "regularity implies flatness of Frobenius"]
 theorem IsRegularRing.flat_frobenius [IsRegularRing R] : (frobenius R p).Flat := by
   obtain _ | ⟨hp⟩ := ‹ExpChar R p›

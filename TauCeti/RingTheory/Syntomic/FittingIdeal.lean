@@ -10,11 +10,13 @@ public import TauCeti.RingTheory.Syntomic.Localization
 import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
 import TauCeti.RingTheory.Smooth.KrullDimension
 
+set_option doc.verso true
+
 /-!
 # The smooth locus of a standard syntomic algebra
 
-For a standard syntomic algebra of relative dimension `n`, the nonsmooth locus is the
-zero locus of the `n`-th Fitting ideal of the relative differentials. In particular, for
+For a standard syntomic algebra of relative dimension $`n`, the nonsmooth locus is the
+zero locus of the $`n`-th Fitting ideal of the relative differentials. In particular, for
 relative curves, the first Fitting subscheme records precisely the nonsmooth points.
 
 ## References
@@ -36,8 +38,8 @@ namespace TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {n : ℕ}
   [hS : IsStandardSyntomicOfRelativeDimension n R S]
 
-/-- The `n`-th Fitting locus of the differentials of a standard syntomic algebra of relative
-dimension `n` consists exactly of its nonsmooth points. -/
+/-- The {lean}`n`-th Fitting locus of the differentials of a standard syntomic algebra of relative
+dimension {lean}`n` consists exactly of its nonsmooth points. -/
 theorem _root_.Ideal.fittingIdeal_kaehlerDifferential_le_iff_not_isSmoothAt
     (q : Ideal S) [q.IsPrime] :
     letI := hS.finitePresentation

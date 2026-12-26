@@ -11,12 +11,14 @@ public import TauCeti.RingTheory.SplitAlgebra.Basic
 
 import TauCeti.RingTheory.Pure.Complete
 
+set_option doc.verso true
+
 /-!
 # Pure algebras over complete local rings
 
 Over a complete Noetherian local ring, an algebra with pure structure map has a linear unit
 retraction. This converts tensor purity of an absolute integral closure into splitting over
-the base, as in the application discussed in André, *La conjecture du facteur direct*,
+the base, as in the application discussed in André, _La conjecture du facteur direct_,
 Annexe A.3.
 -/
 

@@ -10,38 +10,43 @@ public import Mathlib.LinearAlgebra.Trace
 -- inside the proof of `Subalgebra.eq_zero_of_forall_trace_mul_eq_zero`.
 import TauCeti.LinearAlgebra.Trace.Nilpotent
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple subalgebras of an endomorphism algebra
 
-Let `M` be a finite module over a commutative ring `k` and let `B` be a `k`-subalgebra of
-`End_k(M)`. If `M` is a semisimple `B`-module, then `B` is a semisimple ring: for generators
-`m₁, …, mₙ` of `M` over `k`, the map `b ↦ (b m₁, …, b mₙ)` embeds `B` in `Mⁿ` as a `B`-module,
-because a `k`-linear endomorphism is determined by its values on generators.
+Let $`M` be a finite module over a commutative ring $`k` and let $`B` be a $`k`-subalgebra of
+$`\operatorname{End}_k(M)`. If $`M` is a semisimple $`B`-module, then $`B` is a semisimple ring: for
+generators $`m_1, \ldots, m_n` of $`M` over $`k`, the map $`b \mapsto (b m_1, \ldots, b m_n)` embeds
+$`B` in $`M^n` as a $`B`-module, because a $`k`-linear endomorphism is determined by its values on
+generators.
 
-Over a field `k` of characteristic zero and for `M` finite-dimensional, the trace pairing
-`(x, y) ↦ tr(x y)` of `End_k(M)` is then nondegenerate on such a `B`. If `x ∈ B` pairs to zero
-with all of `B`, every left multiple `a x` has
-`tr((a x) ^ (m + 1)) = tr(x (a x) ^ m a) = 0` for all `m`, so it is nilpotent. Hence `x` lies in
-the Jacobson radical of `B`, which vanishes for a semisimple ring, so `x = 0`. This pairing recovers
-an element of `B` from its traces against `B`. Characteristic zero is needed: in characteristic `p`
-the identity of `k ^ p` spans a semisimple subalgebra and pairs to zero with it.
+Over a field $`k` of characteristic zero and for $`M` finite-dimensional, the trace pairing
+$`(x, y) \mapsto tr(x y)` of $`\operatorname{End}_k(M)` is then nondegenerate on such a $`B`. If
+$`x \in B` pairs to zero with all of $`B`, every left multiple $`a x` has
+$`tr((a x)^{m + 1}) = tr(x (a x)^m a) = 0` for all $`m`, so it is nilpotent. Hence $`x` lies in the
+Jacobson radical of $`B`, which vanishes for a semisimple ring, so $`x = 0`. This pairing recovers
+an element of $`B` from its traces against $`B`. Characteristic zero is needed: in characteristic
+$`p` the identity of $`k^p` spans a semisimple subalgebra and pairs to zero with it.
 
 ## Main results
 
-* `Subalgebra.isSemisimpleRing_of_isSemisimpleModule`: a subalgebra of `End_k(M)`, for `M` finite
-  over `k`, over which `M` is semisimple, is a semisimple ring.
-* `Subalgebra.eq_zero_of_forall_trace_mul_eq_zero`: in characteristic zero, the trace pairing of
-  `End_k(M)` is nondegenerate on such a subalgebra.
+* {forward}`Subalgebra.isSemisimpleRing_of_isSemisimpleModule`: a subalgebra of
+  $`\operatorname{End}_k(M)`, for $`M` finite over $`k`, over which $`M` is semisimple, is a
+  semisimple ring.
+* {forward}`Subalgebra.eq_zero_of_forall_trace_mul_eq_zero`: in characteristic zero, the trace
+  pairing of $`\operatorname{End}_k(M)` is nondegenerate on such a subalgebra.
 -/
 
 public section
 
 namespace Subalgebra
 
-/-- **A subalgebra of `End_k(M)` over which `M` is semisimple is a semisimple ring**, when `M` is
-finite over `k`: evaluation at finitely many generators of `M` embeds it in a finite power of
-`M`. -/
+/-- *A subalgebra of $`\operatorname{End}_k(M)` over which {lean}`M` is semisimple is a semisimple
+ring*, when {lean}`M` is finite over {lean}`k`: evaluation at finitely many generators of {lean}`M`
+embeds it in a finite power of {lean}`M`. -/
 theorem isSemisimpleRing_of_isSemisimpleModule {k M : Type*} [CommRing k] [AddCommGroup M]
     [Module k M] [Module.Finite k M] (B : Subalgebra k (Module.End k M))
     [IsSemisimpleModule B M] : IsSemisimpleRing B := by
@@ -50,10 +55,10 @@ theorem isSemisimpleRing_of_isSemisimpleModule {k M : Type*} [CommRing k] [AddCo
   refine IsSemisimpleModule.of_injective e fun a b hab ↦ Subtype.ext ?_
   exact LinearMap.ext_on_range hs fun i ↦ congr_fun hab i
 
-/-- **The trace pairing is nondegenerate on a subalgebra over which the module is semisimple.** Let
-`M` be a finite-dimensional vector space over a field of characteristic zero and `B` a subalgebra of
-`End_k(M)` over which `M` is semisimple. An element `x ∈ B` with `tr(x b) = 0` for every `b ∈ B` is
-zero. -/
+/-- *The trace pairing is nondegenerate on a subalgebra over which the module is semisimple.* Let
+{lean}`M` be a finite-dimensional vector space over a field of characteristic zero and {lean}`B` a
+subalgebra of $`\operatorname{End}_k(M)` over which {lean}`M` is semisimple. An element $`x \in B`
+with $`tr(x b) = 0` for every $`b \in B` is zero. -/
 theorem eq_zero_of_forall_trace_mul_eq_zero {k M : Type*} [Field k] [CharZero k] [AddCommGroup M]
     [Module k M] [FiniteDimensional k M] (B : Subalgebra k (Module.End k M))
     [IsSemisimpleModule B M] {x : Module.End k M} (hx : x ∈ B)

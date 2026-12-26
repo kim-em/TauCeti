@@ -9,44 +9,48 @@ public import TauCeti.RingTheory.PruferDomain.Basic
 import Mathlib.RingTheory.LocalProperties.Basic
 import TauCeti.RingTheory.FractionalIdeal.Divisibility
 import TauCeti.RingTheory.PruferDomain.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal arithmetic in Prüfer domains
 
 This file characterizes Prüfer domains by the arithmetic of their ideals. For an integral domain
-`R`, each of the following is equivalent to `R` being a Prüfer domain:
+$`R`, each of the following is equivalent to $`R` being a Prüfer domain:
 
-* nonzero finitely generated ideals can be cancelled: `I * B = I * C` implies `B = C`;
+* nonzero finitely generated ideals can be cancelled: $`I \cdot B = I \cdot C` implies $`B = C`;
 * a finitely generated ideal divides every ideal it contains;
-* multiplication distributes over intersection: `A * (B ⊓ C) = A * B ⊓ A * C`;
-* the lattice of ideals is distributive: `A ⊓ (B ⊔ C) = A ⊓ B ⊔ A ⊓ C`;
-* `(I ⊔ J) * (I ⊓ J) = I * J` for all ideals `I` and `J`.
+* multiplication distributes over intersection:
+  $`A \cdot (B \sqcap C) = A \cdot B \sqcap A \cdot C`;
+* the lattice of ideals is distributive: $`A \sqcap (B \sqcup C) = A \sqcap B \sqcup A \sqcap C`;
+* $`(I \sqcup J) \cdot (I \sqcap J) = I \cdot J` for all ideals $`I` and $`J`.
 
-The forward implications for cancellation and divisibility multiply by the inverse fractional
-ideal; those for the other identities are checked at the localizations at maximal ideals, which
-are valuation rings, so that their ideals are totally ordered. Every converse produces, for nonzero
-`a` and `b`, an ideal `J` with `(a, b) * J` principal and nonzero, which makes `(a, b)` invertible
-(`TauCeti.IsPruferDomain.of_forall_exists_mul_eq_span_singleton`).
+The forward implications for cancellation and divisibility multiply by the inverse fractional ideal;
+those for the other identities are checked at the localizations at maximal ideals, which are
+valuation rings, so that their ideals are totally ordered. Every converse produces, for nonzero $`a`
+and $`b`, an ideal $`J` with $`(a, b) \cdot J` principal and nonzero, which makes $`(a, b)`
+invertible ({forward}`TauCeti.IsPruferDomain.of_forall_exists_mul_eq_span_singleton`).
 
 ## Main statements
 
-* `TauCeti.IsPruferDomain.mul_right_inj`, `TauCeti.IsPruferDomain.dvd_iff_le`: cancellation and
-  divisibility by a finitely generated ideal.
-* `TauCeti.IsPruferDomain.mul_inf`, `TauCeti.IsPruferDomain.inf_sup_left`,
-  `TauCeti.IsPruferDomain.sup_mul_inf`: the identities between products, sums and intersections
-  of ideals.
-* `TauCeti.IsPruferDomain.of_forall_exists_mul_eq_span_singleton`: if every ideal `(a, b)` with
-  `a, b ≠ 0` divides a nonzero principal ideal, then `R` is a Prüfer domain.
-* `TauCeti.isPruferDomain_tfae_cancel`, `TauCeti.isPruferDomain_tfae_distrib`,
-  `TauCeti.isPruferDomain_iff_sup_mul_inf`: the characterizations.
+* {forward}`TauCeti.IsPruferDomain.mul_right_inj`, {forward}`TauCeti.IsPruferDomain.dvd_iff_le`:
+  cancellation and divisibility by a finitely generated ideal.
+* {forward}`TauCeti.IsPruferDomain.mul_inf`, {forward}`TauCeti.IsPruferDomain.inf_sup_left`,
+  {forward}`TauCeti.IsPruferDomain.sup_mul_inf`: the identities between products, sums and
+  intersections of ideals.
+* {forward}`TauCeti.IsPruferDomain.of_forall_exists_mul_eq_span_singleton`: if every ideal $`(a, b)`
+  with $`a, b \ne 0` divides a nonzero principal ideal, then $`R` is a Prüfer domain.
+* {forward}`TauCeti.isPruferDomain_tfae_cancel`, {forward}`TauCeti.isPruferDomain_tfae_distrib`,
+  {forward}`TauCeti.isPruferDomain_iff_sup_mul_inf`: the characterizations.
 
 ## References
 
-* F. Gotti, *Ideal theory and Prüfer domains: Prüfer domains I*, lecture notes, MIT,
-  [author's page](https://math.mit.edu/~fgotti/docs/Courses/B.%20Ideal%20Theory/14.%20Prufer%20Domains%20I/Prufer%20Domain%20I.pdf):
+* F. Gotti, _Ideal theory and Prüfer domains: Prüfer domains I_, lecture notes, MIT, [author's
+  page](https://math.mit.edu/~fgotti/docs/Courses/B.%20Ideal%20Theory/14.%20Prufer%20Domains%20I/Prufer%20Domain%20I.pdf):
   Propositions 8 and 9.
-* H. Lombardi, C. Quitté, *Commutative algebra: constructive methods*, Springer, 2015:
-  Exercise VIII-10, for `(I ⊔ J) * (I ⊓ J) = I * J`.
+* H. Lombardi, C. Quitté, _Commutative algebra: constructive methods_, Springer, 2015:
+  Exercise VIII-10, for $`(I \sqcup J) \cdot (I \sqcap J) = I \cdot J`.
 -/
 
 public section
@@ -115,8 +119,8 @@ theorem IsPruferDomain.sup_mul_inf [IsPruferDomain R] (I J : Ideal R) :
 
 /-! ### Criteria for Prüfer domains -/
 
-/-- If every ideal `(a, b)` with `a` and `b` nonzero divides a nonzero principal ideal, then `R` is
-a Prüfer domain. -/
+/-- If every ideal $`(a, b)` with $`a` and $`b` nonzero divides a nonzero principal ideal, then
+{lean}`R` is a Prüfer domain. -/
 theorem IsPruferDomain.of_forall_exists_mul_eq_span_singleton
     (h : ∀ a b : R, a ≠ 0 → b ≠ 0 → ∃ (J : Ideal R) (c : R), c ≠ 0 ∧ span {a, b} * J = span {c}) :
     IsPruferDomain R := by
@@ -131,8 +135,8 @@ theorem IsPruferDomain.of_forall_exists_mul_eq_span_singleton
     exact h a b ha hb
   exact isUnit_coeIdeal_of_mul_eq_span_singleton (mem_nonZeroDivisors_of_ne_zero hc) hJ
 
-/-- If for all nonzero `a` and `b` some `r` has `a ∣ r * b` and `b ∣ (1 - r) * a`, then `R` is a
-Prüfer domain. -/
+/-- If for all nonzero $`a` and $`b` some $`r` has $`a \mid r \cdot b` and
+$`b \mid (1 - r) \cdot a`, then {lean}`R` is a Prüfer domain. -/
 private theorem IsPruferDomain.of_forall_exists_dvd_mul_and_dvd_one_sub_mul
     (h : ∀ a b : R, a ≠ 0 → b ≠ 0 → ∃ r, a ∣ r * b ∧ b ∣ (1 - r) * a) : IsPruferDomain R := by
   -- `(a, b) * (r * b, (1 - r) * a) = (a * b)`.
@@ -155,7 +159,7 @@ private theorem IsPruferDomain.of_forall_exists_dvd_mul_and_dvd_one_sub_mul
       (mul_mem_mul (subset_span (by simp)) (subset_span (by simp)))
       (mul_mem_mul (subset_span (by simp)) (subset_span (by simp)))
 
-/-- If nonzero finitely generated ideals can be cancelled, then `R` is a Prüfer domain. -/
+/-- If nonzero finitely generated ideals can be cancelled, then {lean}`R` is a Prüfer domain. -/
 private theorem IsPruferDomain.of_forall_mul_eq_mul
     (h : ∀ I B C : Ideal R, I.FG → I ≠ ⊥ → I * B = I * C → B = C) : IsPruferDomain R := by
   -- For nonzero `a`, cancelling `I = (a, b)` produces `r` with `a ∣ r * b` and `b ∣ (1 - r) * a`.
@@ -249,8 +253,8 @@ theorem isPruferDomain_tfae_distrib :
     exact ⟨r, ⟨r - u, by linear_combination -hu⟩, ⟨v - r, by linear_combination hv - hts⟩⟩
   tfae_finish
 
-/-- A domain is a Prüfer domain exactly when `(I ⊔ J) * (I ⊓ J) = I * J` for all ideals `I` and
-`J`. -/
+/-- A domain is a Prüfer domain exactly when $`(I \sqcup J) \cdot (I \sqcap J) = I \cdot J` for all
+ideals $`I` and $`J`. -/
 theorem isPruferDomain_iff_sup_mul_inf :
     IsPruferDomain R ↔ ∀ I J : Ideal R, (I ⊔ J) * (I ⊓ J) = I * J := by
   refine ⟨fun _ => IsPruferDomain.sup_mul_inf, fun h => ?_⟩

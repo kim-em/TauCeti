@@ -7,33 +7,39 @@ module
 
 public import Mathlib.Algebra.Category.Ring.Basic
 public import TauCeti.RingTheory.Prismatic.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of prisms
 
-Prisms `(A, I)` and maps of prisms (Bhatt and Scholze, Definition 3.2) form a category
-`TauCeti.PrismCat p`, with the identities and composites of `TauCeti.Prism.Hom`. No orientation
-is part of an object. Forgetting the `δ`-structure and the ideal is a faithful functor to
-commutative rings, so a map of prisms is determined by its underlying ring homomorphism.
+Prisms $`(A, I)` and maps of prisms (Bhatt and Scholze, Definition 3.2) form a category
+{forward}`TauCeti.PrismCat` over $`p`, with the identities and composites of
+{name}`TauCeti.Prism.Hom`. No orientation is part of an object. Forgetting the $`\delta`-structure
+and the ideal is a faithful functor to commutative rings, so a map of prisms is determined by its
+underlying ring homomorphism.
 
 A map of prisms is an isomorphism exactly when its underlying ring homomorphism is bijective: the
-inverse ring isomorphism commutes with `δ`, and it carries the target ideal into the source ideal
-because, by rigidity, the source ideal generates the target ideal.
+inverse ring isomorphism commutes with $`\delta`, and it carries the target ideal into the source
+ideal because, by rigidity, the source ideal generates the target ideal.
 
 ## Main definitions
 
-* `TauCeti.PrismCat p`: prisms over the prime `p`, with `TauCeti.PrismCat.of`.
-* `TauCeti.PrismCat.forgetToCommRingCat`: the faithful forgetful functor to commutative rings.
+* {forward}`TauCeti.PrismCat` over $`p`: prisms over the prime $`p`, with
+  {forward}`TauCeti.PrismCat.of`.
+* {forward}`TauCeti.PrismCat.forgetToCommRingCat`: the faithful forgetful functor to commutative
+  rings.
 
 ## Main results
 
-* `TauCeti.PrismCat.hom_ext`: maps with the same underlying ring homomorphism are equal.
-* `TauCeti.PrismCat.isIso_iff_bijective`: a map of prisms is an isomorphism exactly when its
-  underlying ring homomorphism is bijective.
+* {forward}`TauCeti.PrismCat.hom_ext`: maps with the same underlying ring homomorphism are equal.
+* {forward}`TauCeti.PrismCat.isIso_iff_bijective`: a map of prisms is an isomorphism exactly when
+  its underlying ring homomorphism is bijective.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022), §3,
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022), §3,
   Definition 3.2.
 -/
 
@@ -45,14 +51,14 @@ open CategoryTheory
 
 namespace TauCeti
 
-/-- The **category of prisms** over the prime `p` (Bhatt and Scholze, Definition 3.2): an object
-is a commutative `δ`-ring with a prism structure, and the morphisms are the maps of prisms. -/
+/-- The *category of prisms* over the prime {lean}`p` (Bhatt and Scholze, Definition 3.2): an object
+is a commutative $`\delta`-ring with a prism structure, and the morphisms are the maps of prisms. -/
 structure PrismCat (p : ℕ) [Fact p.Prime] where
   /-- The underlying ring of a prism. -/
   carrier : Type u
   [commRing : CommRing carrier]
   [deltaRing : DeltaRing p carrier]
-  /-- The prism structure on the underlying `δ`-ring. -/
+  /-- The prism structure on the underlying $`\delta`-ring. -/
   prism : Prism p carrier
 
 namespace PrismCat
@@ -64,11 +70,11 @@ attribute [instance] commRing deltaRing
 instance : CoeSort (PrismCat.{u} p) (Type u) :=
   ⟨carrier⟩
 
-/-- The object of `PrismCat p` given by a prism structure on a `δ`-ring. -/
+/-- The object of {lean}`PrismCat p` given by a prism structure on a $`\delta`-ring. -/
 abbrev of {A : Type u} [CommRing A] [DeltaRing p A] (P : Prism p A) : PrismCat.{u} p :=
   ⟨A, P⟩
 
-/-- The category of prisms, with the maps of prisms `TauCeti.Prism.Hom` as morphisms. -/
+/-- The category of prisms, with the maps of prisms {name}`TauCeti.Prism.Hom` as morphisms. -/
 instance instCategory : Category (PrismCat.{u} p) where
   Hom X Y := Prism.Hom X.prism Y.prism
   id X := Prism.Hom.id X.prism
@@ -132,7 +138,7 @@ private theorem toRingHom_comp_symm :
   (RingEquiv.ofBijective _ hf).toRingHom_comp_symm_toRingHom
 
 /-- The inverse of a map of prisms whose underlying ring homomorphism is bijective. It carries
-the target ideal into the source ideal by rigidity, `I B = J`. -/
+the target ideal into the source ideal by rigidity, $`I B = J`. -/
 noncomputable def invOfBijective : Y ⟶ X where
   toRingHom := (RingEquiv.ofBijective (Prism.Hom.toRingHom f) hf).symm.toRingHom
   isDeltaMap := (f.isDeltaMap.comp_iff_of_surjective hf.2).1 <| by
@@ -141,7 +147,7 @@ noncomputable def invOfBijective : Y ⟶ X where
   map_ideal_le := by
     rw [← Prism.Hom.map_ideal_eq f, Ideal.map_map, symm_comp_toRingHom, Ideal.map_id]
 
-/-- The ring homomorphism underlying `invOfBijective f hf` is the inverse ring isomorphism. -/
+/-- The ring homomorphism underlying {lean}`invOfBijective f hf` is the inverse ring isomorphism. -/
 @[simp]
 theorem invOfBijective_toRingHom :
     Prism.Hom.toRingHom (invOfBijective f hf) =
@@ -160,7 +166,7 @@ theorem invOfBijective_comp : invOfBijective f hf ≫ f = 𝟙 Y :=
 
 end invOfBijective
 
-/-- **Isomorphisms of prisms.** A map of prisms is an isomorphism exactly when its underlying ring
+/-- *Isomorphisms of prisms.* A map of prisms is an isomorphism exactly when its underlying ring
 homomorphism is bijective. -/
 theorem isIso_iff_bijective (f : X ⟶ Y) :
     IsIso f ↔ Function.Bijective (Prism.Hom.toRingHom f) := by

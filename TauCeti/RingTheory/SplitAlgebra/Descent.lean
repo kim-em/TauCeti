@@ -12,19 +12,22 @@ public import TauCeti.LinearAlgebra.Dual.FinitePresentation
 public import TauCeti.RingTheory.SplitAlgebra.Basic
 
 import Mathlib.RingTheory.Flat.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent and local detection of splittings
 
-Let `S` be an `R`-algebra that is finitely presented as an `R`-module (for instance a finite
-algebra over a noetherian ring, by `Module.finitePresentation_of_finite`). The values `ρ 1` of
-the linear functionals `ρ : S → R` form an ideal `I` of `R`, the range of evaluation at `1` on
-the dual, and `S` is split over `R` exactly when `I = R`
-(`TauCeti.splitAlgebra_iff_range_eval_eq_top`). Because `Hom_R(S, R)` commutes with flat base
-change for finitely presented `S` (`Module.FinitePresentation.isBaseChange_map`), the ideal
-attached to `R' ⊗[R] S` over a flat `R`-algebra `R'` is the extension `I R'`
-(`TauCeti.Module.Dual.range_eval_one_tmul`). Two consequences
-follow:
+Let $`S` be an $`R`-algebra that is finitely presented as an $`R`-module (for instance a finite
+algebra over a noetherian ring, by {name}`Module.finitePresentation_of_finite`). The values
+$`\rho 1` of the linear functionals $`\rho : S \to R` form an ideal $`I` of $`R`, the range of
+evaluation at $`1` on the dual, and $`S` is split over $`R` exactly when $`I = R`
+({name}`TauCeti.splitAlgebra_iff_range_eval_eq_top`). Because $`\operatorname{Hom}_R(S, R)` commutes
+with flat base change for finitely presented $`S`
+({name}`Module.FinitePresentation.isBaseChange_map`), the ideal attached to $`R' \otimes_{R} S` over
+a flat $`R`-algebra $`R'` is the extension $`I R'`
+({name}`TauCeti.Module.Dual.range_eval_one_tmul`). Two consequences follow:
 
 * splitting descends along faithfully flat maps;
 * splitting can be detected after localizing at every maximal ideal.
@@ -34,17 +37,17 @@ regular rings locally and after completion.
 
 ## Main results
 
-* `TauCeti.splitAlgebra_tensorProduct_iff_map_range_eval`: for `R'` flat over `R` and `S`
-  finitely presented, `R' ⊗[R] S` is split over `R'` exactly when the ideal of values at `1`
-  of functionals on `S` generates the unit ideal of `R'`.
-* `TauCeti.splitAlgebra_tensorProduct_iff_of_faithfullyFlat`: for `R'` faithfully flat over `R`,
-  `R' ⊗[R] S` is split over `R'` exactly when `S` is split over `R`.
-* `TauCeti.splitAlgebra_iff_localized_maximal`: `S` is split over `R` exactly when `S_m` is split
-  over `R_m` for every maximal ideal `m` of `R`.
+* {forward}`TauCeti.splitAlgebra_tensorProduct_iff_map_range_eval`: for $`R'` flat over $`R` and
+  $`S` finitely presented, $`R' \otimes_{R} S` is split over $`R'` exactly when the ideal of values
+  at $`1` of functionals on $`S` generates the unit ideal of $`R'`.
+* {forward}`TauCeti.splitAlgebra_tensorProduct_iff_of_faithfullyFlat`: for $`R'` faithfully flat
+  over $`R`, $`R' \otimes_{R} S` is split over $`R'` exactly when $`S` is split over $`R`.
+* {forward}`TauCeti.splitAlgebra_iff_localized_maximal`: $`S` is split over $`R` exactly when $`S_m`
+  is split over $`R_m` for every maximal ideal $`m` of $`R`.
 
 ## References
 
-* Y. André, *La conjecture du facteur direct*, Publ. Math. IHÉS 127 (2018), Annexe A.2,
+* Y. André, _La conjecture du facteur direct_, Publ. Math. IHÉS 127 (2018), Annexe A.2,
   Lemme A.2.1.
 -/
 
@@ -56,9 +59,9 @@ namespace TauCeti
 
 variable {R S : Type*} [CommRing R] [Ring S] [Algebra R S]
 
-/-- For a flat `R`-algebra `R'` and an `R`-algebra `S` finitely presented as an `R`-module,
-`R' ⊗[R] S` is split over `R'` exactly when the ideal of values `ρ 1` of linear functionals
-`ρ : S → R` generates the unit ideal of `R'`. -/
+/-- For a flat {lean}`R`-algebra {lean}`R'` and an {lean}`R`-algebra {lean}`S` finitely presented as
+an {lean}`R`-module, $`R' \otimes_{R} S` is split over {lean}`R'` exactly when the ideal of values
+$`\rho 1` of linear functionals $`\rho : S \to R` generates the unit ideal of {lean}`R'`. -/
 theorem splitAlgebra_tensorProduct_iff_map_range_eval (R' : Type*) [CommRing R'] [Algebra R R']
     [Module.Flat R R'] [Module.FinitePresentation R S] :
     SplitAlgebra R' (R' ⊗[R] S) ↔
@@ -66,9 +69,9 @@ theorem splitAlgebra_tensorProduct_iff_map_range_eval (R' : Type*) [CommRing R']
   rw [splitAlgebra_iff_range_eval_eq_top, Algebra.TensorProduct.one_def,
     Module.Dual.range_eval_one_tmul]
 
-/-- Splittings descend along faithfully flat maps: for a faithfully flat `R`-algebra `R'` and an
-`R`-algebra `S` finitely presented as an `R`-module, `R' ⊗[R] S` is split over `R'` exactly when
-`S` is split over `R`. -/
+/-- Splittings descend along faithfully flat maps: for a faithfully flat {lean}`R`-algebra
+{lean}`R'` and an {lean}`R`-algebra {lean}`S` finitely presented as an {lean}`R`-module,
+$`R' \otimes_{R} S` is split over {lean}`R'` exactly when {lean}`S` is split over {lean}`R`. -/
 theorem splitAlgebra_tensorProduct_iff_of_faithfullyFlat (R' : Type*) [CommRing R']
     [Algebra R R'] [Module.FaithfullyFlat R R'] [Module.FinitePresentation R S] :
     SplitAlgebra R' (R' ⊗[R] S) ↔ SplitAlgebra R S := by
@@ -78,9 +81,9 @@ theorem splitAlgebra_tensorProduct_iff_of_faithfullyFlat (R' : Type*) [CommRing 
     ← Ideal.comap_map_eq_self_of_faithfullyFlat (B := R') (LinearMap.range _), h]
   exact Ideal.comap_top
 
-/-- Splitting is detected at maximal ideals: an `R`-algebra `S` finitely presented as an
-`R`-module is split over `R` exactly when `R_m ⊗[R] S` is split over the localization `R_m` for
-every maximal ideal `m` of `R`. -/
+/-- Splitting is detected at maximal ideals: an {lean}`R`-algebra {lean}`S` finitely presented as an
+{lean}`R`-module is split over {lean}`R` exactly when $`R_m \otimes_{R} S` is split over the
+localization $`R_m` for every maximal ideal $`m` of {lean}`R`. -/
 theorem splitAlgebra_iff_localized_maximal [Module.FinitePresentation R S] :
     SplitAlgebra R S ↔
       ∀ (m : Ideal R) [m.IsMaximal],

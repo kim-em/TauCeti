@@ -12,28 +12,36 @@ public import Mathlib.RingTheory.Regular.IsSMulRegular
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.RingTheory.LocalRing.Module
 import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity on tensor products from flatness modulo a scalar
 
-The main result `IsSMulRegular.tensorProduct_of_flat_quotient` is a `Tor₁`-balancing criterion
-requiring no Noetherian, local, or finiteness hypotheses: if `O` is the quotient of `R` by `(r)`,
-`M'` is the reduction of `M` modulo `r` and is flat over `O`, and both `M` and `L` have no
-`r`-torsion, then `L ⊗[R] M` has no `r`-torsion.
+The main result {forward}`IsSMulRegular.tensorProduct_of_flat_quotient` is a
+$`\operatorname{Tor}_1`-balancing criterion requiring no Noetherian, local, or finiteness
+hypotheses: if $`O` is the quotient of $`R` by $`(r)`, $`M'` is the reduction of $`M` modulo $`r`
+and is flat over $`O`, and both $`M` and $`L` have no $`r`-torsion, then $`L \otimes_{R} M` has no
+$`r`-torsion.
 
 ## Main results
 
-* `IsSMulRegular.tensorProduct_of_flat_quotient`: if `M / r M` is flat over `R / r R` and `r` is
-  regular on `M` and `L`, then `r` is regular on `L ⊗[R] M`.
-* `IsSMulRegular.tensorProduct_of_flat_quotSMulTop`: the specialization to `R ⧸ Ideal.span {r}`
-  and `QuotSMulTop r M`.
+* {forward}`IsSMulRegular.tensorProduct_of_flat_quotient`: if $`M / r M` is flat over $`R / r R` and
+  $`r` is regular on $`M` and $`L`, then $`r` is regular on $`L \otimes_{R} M`.
+* {forward}`IsSMulRegular.tensorProduct_of_flat_quotSMulTop`: the specialization to
+  $`R / r R` and $`\operatorname{QuotSMulTop}(r, M)`.
 
 ## Attribution
 
-Adapted from `New.Variety.isSMulRegular_tensor_of_flat_mod` in
-`src/Lib/PadicComparison/Descent/TestCategory.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma on regularity of tensor products with flat quotients in
+[src/Lib/PadicComparison/Descent/TestCategory.lean][TestCategory] of
+[grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[TestCategory]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCategory.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -45,9 +53,10 @@ section FlatModRegular
 
 variable {R M L : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup L] [Module R L]
 
-/-- **Regularity on tensor products from flatness modulo a scalar.** Let `O` be the quotient of `R`
-by `(r)` and `M'` the reduction of `M` modulo `r`, with `M'` flat over `O`. If `r` is regular on
-both `M` and `L`, then `r` is regular on `L ⊗[R] M`. -/
+/-- *Regularity on tensor products from flatness modulo a scalar.* Let {lean}`O` be the quotient of
+{lean}`R` by $`(r)` and {lean}`M'` the reduction of {lean}`M` modulo {lean}`r`, with {lean}`M'` flat
+over {lean}`O`. If {lean}`r` is regular on both {lean}`M` and {lean}`L`, then {lean}`r` is regular
+on $`L \otimes_{R} M`. -/
 theorem IsSMulRegular.tensorProduct_of_flat_quotient {O M' : Type*} [CommRing O] [Algebra R O]
     [AddCommGroup M'] [Module R M'] [Module O M'] [IsScalarTower R O M'] [Module.Flat O M']
     {r : R} {f : M →ₗ[R] M'}
@@ -88,8 +97,8 @@ theorem IsSMulRegular.tensorProduct_of_flat_quotient {O M' : Type*} [CommRing O]
       (Module.Flat.lTensor_preserves_injective_linearMap _ hM)
   rwa [LinearMap.lTensor_smul_action] at h_smul_inj
 
-/-- Specialization of `IsSMulRegular.tensorProduct_of_flat_quotient` to `R ⧸ Ideal.span {r}` and
-`QuotSMulTop r M`. -/
+/-- Specialization of {name}`IsSMulRegular.tensorProduct_of_flat_quotient` to
+{lean}`R ⧸ Ideal.span {r}` and {lean}`QuotSMulTop r M`. -/
 theorem IsSMulRegular.tensorProduct_of_flat_quotSMulTop {r : R}
     [Module.Flat (R ⧸ Ideal.span {r}) (QuotSMulTop r M)]
     (hM : IsSMulRegular M r) (hL : IsSMulRegular L r) :

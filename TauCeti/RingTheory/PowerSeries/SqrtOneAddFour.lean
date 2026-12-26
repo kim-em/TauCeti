@@ -10,21 +10,24 @@ public import Mathlib.RingTheory.PowerSeries.Expand
 public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An integral square root of `1 + 4X`
+# An integral square root of $`1 + 4X`
 
-The series `TauCeti.sqrtOneAddFour` has constant coefficient `1`, square `1 + 4X`, and
-coefficient `2 * (-1)^n * catalan n` at `X^(n+1)`. In particular, the square root has
-integer coefficients despite the denominators in the binomial expansion of `(1 + 4X)^(1/2)`.
-This is the universal series used to construct integral square roots of polynomials that
-are squares modulo `4`. Over any commutative ring `R` and for `p ≠ 0`, its image with `X` replaced
-by `X ^ p` is a square root of `1 + 4X ^ p` (`TauCeti.expand_map_sqrtOneAddFour_sq`), and without
-zero divisors it is the only one with constant coefficient `1`
-(`TauCeti.eq_expand_map_sqrtOneAddFour`); the case `p = 1` over `ℤ` is
-`TauCeti.existsUnique_sq_eq_one_add_four_X`.
+The series {forward}`TauCeti.sqrtOneAddFour` has constant coefficient $`1`, square $`1 + 4X`, and
+coefficient {forward_lean (ns := TauCeti)}`(2 * (-1) ^ n * catalan n : ℤ)` at $`X^{n+1}`. In
+particular, the square root has integer coefficients despite the denominators in the binomial
+expansion of $`(1 + 4X)^{1/2}`. This is the universal series used to construct integral square roots
+of polynomials that are squares modulo $`4`. Over any commutative ring $`R` and for $`p \ne 0`, its
+image with $`X` replaced by $`X^p` is a square root of $`1 + 4X^p`
+({forward}`TauCeti.expand_map_sqrtOneAddFour_sq`), and without zero divisors it is the only one with
+constant coefficient $`1` ({forward}`TauCeti.eq_expand_map_sqrtOneAddFour`); the case $`p = 1` over
+$`\mathbb{Z}` is {forward}`TauCeti.existsUnique_sq_eq_one_add_four_X`.
 
-The construction uses Mathlib's `PowerSeries.catalanSeries` and its quadratic identity.
+The construction uses Mathlib's {name}`PowerSeries.catalanSeries` and its quadratic identity.
 The integrality argument is that of V. Dimitrov, *A proof of the Schinzel–Zassenhaus
 conjecture on polynomials*, arXiv:1912.12545v1, §2, equation (3).
 -/
@@ -35,8 +38,8 @@ open PowerSeries
 
 namespace TauCeti
 
-/-- The integral square root of `1 + 4X` with constant coefficient `1`, written using
-Catalan numbers as `1 + 2X * C(-X)`. -/
+/-- The integral square root of $`1 + 4X` with constant coefficient $`1`, written using
+Catalan numbers as $`1 + 2X \cdot C(-X)`. -/
 noncomputable def sqrtOneAddFour : ℤ⟦X⟧ :=
   1 + 2 * X * rescale (-1) (catalanSeries.map (Nat.castRingHom ℤ))
 
@@ -51,7 +54,7 @@ theorem coeff_succ_sqrtOneAddFour (n : ℕ) :
     coeff (n + 1) sqrtOneAddFour = 2 * (-1 : ℤ) ^ n * catalan n := by
   simp [sqrtOneAddFour, mul_assoc, coeff_rescale]
 
-/-- The Catalan series gives a square root of `1 + 4X` over the integers. -/
+/-- The Catalan series gives a square root of $`1 + 4X` over the integers. -/
 @[simp]
 theorem sqrtOneAddFour_sq : sqrtOneAddFour ^ 2 = 1 + 4 * X := by
   have h := congrArg (PowerSeries.map (Nat.castRingHom ℤ))
@@ -66,16 +69,17 @@ section Map
 
 variable {R : Type*} [CommRing R] (p : ℕ) (hp : p ≠ 0)
 
-/-- Over any commutative ring, the image of `√(1 + 4X)` with `X` replaced by `X ^ p` squares to
-`1 + 4X ^ p`. -/
+/-- Over any commutative ring, the image of $`\sqrt{1 + 4X}` with {name}`X` replaced by $`X^p`
+squares to $`1 + 4X^p`. -/
 @[simp]
 theorem expand_map_sqrtOneAddFour_sq :
     expand p hp (sqrtOneAddFour.map (Int.castRingHom R)) ^ 2 = 1 + 4 * X ^ p := by
   have h := congrArg (fun f ↦ expand p hp (f.map (Int.castRingHom R))) sqrtOneAddFour_sq
   simpa only [map_pow, map_add, map_one, map_mul, map_ofNat, map_X, expand_X] using h
 
-/-- Over a commutative ring without zero divisors, the image of `√(1 + 4X)` with `X` replaced by
-`X ^ p` is the only power series with constant coefficient `1` and square `1 + 4X ^ p`. -/
+/-- Over a commutative ring without zero divisors, the image of $`\sqrt{1 + 4X}` with {name}`X`
+replaced by $`X^p` is the only power series with constant coefficient $`1` and square $`1 + 4X^p`.
+-/
 theorem eq_expand_map_sqrtOneAddFour [NoZeroDivisors R] {f : R⟦X⟧} (hf : constantCoeff f = 1)
     (hsq : f ^ 2 = 1 + 4 * X ^ p) :
     f = expand p hp (sqrtOneAddFour.map (Int.castRingHom R)) := by
@@ -95,7 +99,7 @@ theorem eq_expand_map_sqrtOneAddFour [NoZeroDivisors R] {f : R⟦X⟧} (hf : con
 
 end Map
 
-/-- The integral square root with constant coefficient `1` is unique. -/
+/-- The integral square root with constant coefficient $`1` is unique. -/
 theorem existsUnique_sq_eq_one_add_four_X :
     ∃! S : ℤ⟦X⟧, constantCoeff S = 1 ∧ S ^ 2 = 1 + 4 * X := by
   refine ⟨sqrtOneAddFour, ⟨constantCoeff_sqrtOneAddFour, sqrtOneAddFour_sq⟩, ?_⟩

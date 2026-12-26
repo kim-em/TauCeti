@@ -8,6 +8,9 @@ module
 public import TauCeti.RingTheory.RegularLocalRing.StrictHenselization
 public import TauCeti.RingTheory.RegularLocalRing.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.Etale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict henselizations of discrete valuation rings
@@ -25,9 +28,9 @@ valuation ring underlying the strictly henselian trait, with no completion invol
 
 ## Main results
 
-* `TauCeti.StrictHenselization.isDiscreteValuationRing_algebra`: the pointed étale colimit of
-  a discrete valuation ring is a discrete valuation ring.
-* `TauCeti.StrictHenselization.irreducible_algebraMap`: a uniformizer remains a uniformizer
+* {forward}`TauCeti.StrictHenselization.isDiscreteValuationRing_algebra`: the pointed étale colimit
+  of a discrete valuation ring is a discrete valuation ring.
+* {forward}`TauCeti.StrictHenselization.irreducible_algebraMap`: a uniformizer remains a uniformizer
   in this extension.
 
 ## References

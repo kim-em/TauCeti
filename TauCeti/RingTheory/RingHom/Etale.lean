@@ -11,32 +11,36 @@ import TauCeti.RingTheory.RingHom.PreIndSpreads
 import Mathlib.Algebra.Category.Ring.FinitePresentation
 import Mathlib.RingTheory.Smooth.NoetherianDescent
 import TauCeti.CategoryTheory.MorphismProperty.Ind
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale ring maps out of filtered colimits
 
-Let `A = colim Aᵢ` be a small filtered colimit of commutative rings and `A → B` an étale ring map.
-This file shows that `A → B` is the pushout of an étale ring map `Aⱼ → Bⱼ` out of some stage, i.e.
-`B ≅ A ⊗[Aⱼ] Bⱼ`. In the language of Mathlib's `MorphismProperty.PreIndSpreads`, étale ring maps
-spread out of filtered colimits.
+Let $`A = \operatorname{colim}(A_i)` be a small filtered colimit of commutative rings and $`A \to B`
+an étale ring map. This file shows that $`A \to B` is the pushout of an étale ring map
+$`A_j \to B_j` out of some stage, i.e. $`B \cong A \otimes_{A_j} B_j`. In the language of Mathlib's
+{name (full := CategoryTheory.MorphismProperty.PreIndSpreads)}`MorphismProperty.PreIndSpreads`,
+étale ring maps spread out of filtered colimits.
 
 No finiteness or noetherian hypothesis is imposed on the stages.
 
 Together with the stability of étale ring maps under composition and cobase change and their
 finite presentability, this makes filtered colimits of étale ring maps stable under composition
-(`CategoryTheory.MorphismProperty.isStableUnderComposition_ind`).
+({name}`CategoryTheory.MorphismProperty.isStableUnderComposition_ind`).
 
 Composition preserves étaleness also when the three rings live in different universes
-(`RingHom.Etale.comp`). This is the ring-homomorphism form of `Algebra.Etale.comp`.
+({forward}`RingHom.Etale.comp`). This is the ring-homomorphism form of {name}`Algebra.Etale.comp`.
 
 ## Main results
 
-* `RingHom.Etale.preIndSpreads`: étale ring maps out of a small filtered colimit of commutative
-  rings are pushouts of étale ring maps out of a stage.
-* `RingHom.Etale.isStableUnderComposition_ind`: filtered colimits of étale ring maps, in the
-  sense of `CategoryTheory.MorphismProperty.ind`, are stable under composition.
-* `RingHom.Etale.comp`: the composite of two étale ring homomorphisms, in arbitrary universes, is
-  étale.
+* {forward}`RingHom.Etale.preIndSpreads`: étale ring maps out of a small filtered colimit of
+  commutative rings are pushouts of étale ring maps out of a stage.
+* {forward}`RingHom.Etale.isStableUnderComposition_ind`: filtered colimits of étale ring maps, in
+  the sense of {name}`CategoryTheory.MorphismProperty.ind`, are stable under composition.
+* {forward}`RingHom.Etale.comp`: the composite of two étale ring homomorphisms, in arbitrary
+  universes, is étale.
 
 ## References
 

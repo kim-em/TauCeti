@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.RegularLocalRing.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of local rings under ring equivalences
 
-`RingEquiv.isRegularLocalRing_iff` transports regularity in either direction along a ring
-equivalence using Mathlib's `IsRegularLocalRing.of_ringEquiv`.
+{forward}`RingEquiv.isRegularLocalRing_iff` transports regularity in either direction along a ring
+equivalence using Mathlib's {name}`IsRegularLocalRing.of_ringEquiv`.
 -/
 
 public section

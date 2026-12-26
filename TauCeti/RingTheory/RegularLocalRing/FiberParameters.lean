@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
 
 import TauCeti.RingTheory.LocalRing.MaximalIdeal.Quotient
 
+set_option doc.verso true
+
 /-!
 # Lifting regular parameters from the closed fibre
 
@@ -17,7 +19,8 @@ The images of base parameters together with lifts of parameters of the closed fi
 generate the target maximal ideal. With going down and regularity of the base and closed
 fibre, these chosen generators have minimal length and form a regular sequence.
 
-The construction is adapted from [Axiom Math's `MMP`](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/RingTheory/RegularLocalRing/FlatRegularParameters.lean#L59-L112),
+The construction is adapted from [Axiom Math's
+MMP](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/RingTheory/RegularLocalRing/FlatRegularParameters.lean#L59-L112),
 using the native dimension formula and ascent of regularity.
 -/
 

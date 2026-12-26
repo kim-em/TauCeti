@@ -7,28 +7,32 @@ module
 
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided ideals spanned by homogeneous elements
 
-A relation ideal of a noncommutative graded ring is presented as `TwoSidedIdeal.span` of a set of
-relators, and it is homogeneous as soon as those relators are. The proof is a span induction
-that runs on the componentwise absorption lemmas `Ideal.proj_mul_mem_left` and
-`Ideal.proj_mul_mem_right`.
+A relation ideal of a noncommutative graded ring is presented as {name}`TwoSidedIdeal.span` of a set
+of relators, and it is homogeneous as soon as those relators are. The proof is a span induction that
+runs on the componentwise absorption lemmas {name}`Ideal.proj_mul_mem_left` and
+{name}`Ideal.proj_mul_mem_right`.
 
-Homogeneity itself is stated through Mathlib's `Ideal.IsHomogeneous`, applied to the underlying
-one-sided ideal `TwoSidedIdeal.asIdeal`, which is where the quotient by a two-sided ideal is
-formed.
+Homogeneity itself is stated through Mathlib's {name}`Ideal.IsHomogeneous`, applied to the
+underlying one-sided ideal {name}`TwoSidedIdeal.asIdeal`, which is where the quotient by a two-sided
+ideal is formed.
 
 ## Main results
 
-* `TwoSidedIdeal.homogeneous_span`: **a two-sided ideal spanned by homogeneous elements is
-  homogeneous.**
+* {forward}`TwoSidedIdeal.homogeneous_span`: *a two-sided ideal spanned by homogeneous elements is
+  homogeneous.*
 
 ## References
 
-Mathlib's `Ideal.homogeneous_span` is the one-sided statement that `TwoSidedIdeal.homogeneous_span`
-extends from `Ideal.span` to `TwoSidedIdeal.span`.
+Mathlib's {name}`Ideal.homogeneous_span` is the one-sided statement that
+{forward}`TwoSidedIdeal.homogeneous_span` extends from {name}`Ideal.span` to
+{name}`TwoSidedIdeal.span`.
 -/
 
 public section
@@ -40,7 +44,7 @@ namespace TwoSidedIdeal
 variable [Ring A] [SetLike σ A] [AddSubmonoidClass σ A] (𝒜 : ι → σ)
   [DecidableEq ι] [AddMonoid ι] [GradedRing 𝒜]
 
-/-- **A two-sided ideal spanned by homogeneous elements is homogeneous.** This supplies the
+/-- *A two-sided ideal spanned by homogeneous elements is homogeneous.* This supplies the
 homogeneity condition needed to descend a grading to a relation quotient. -/
 theorem homogeneous_span {s : Set A} (hs : ∀ x ∈ s, SetLike.IsHomogeneousElem 𝒜 x) :
     (span s).asIdeal.IsHomogeneous 𝒜 := by

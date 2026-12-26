@@ -12,6 +12,8 @@ public import TauCeti.RingTheory.PowerSeries.MulDistinguished
 public import TauCeti.Algebra.Polynomial.Degree.IsMonicOfDegree
 public import Mathlib.Analysis.Normed.Algebra.Ultra
 
+set_option doc.verso true
+
 /-!
 # Weierstrass polynomials at nested radii
 
@@ -28,7 +30,7 @@ divisibility of formal series, which would lose the disc information.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.2.
 * M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué
   complet*, §3.
 -/
@@ -90,7 +92,7 @@ variable {K L : Type*} [NormedField K] [IsUltrametricDist K]
   {P A : Polynomial K}
 
 /-- A polynomial divisor of a full-degree distinguished polynomial which is a restricted
-unit on the smaller disc has all its roots in the half-open annulus `(r,s]`. In particular,
+unit on the smaller disc has all its roots in the half-open annulus $`(r,s]`. In particular,
 this applies to the quotient of two nested preparation polynomials. No splitting
 hypothesis is needed to locate the roots which lie in the given extension. -/
 theorem IsDistinguished.norm_mem_Ioc_of_aeval_eq_zero

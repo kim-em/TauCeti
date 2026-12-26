@@ -10,53 +10,59 @@ public import Mathlib.RingTheory.PowerSeries.Expand
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series with coefficients in a subring: division, expansion, and recurrences
 
-Let `R` be a subring of a ring `S`, and let `D` be a power series over `S` with coefficients in
-`R` whose first nonzero coefficient, in degree `m`, is `1`; that is, `D = Xᵐ u` with `u(0) = 1`.
-If `F * D` has coefficients in `R`, then so does `F` (`PowerSeries.coeff_mem_of_coeff_mul_mem`):
-the coefficients of `F` are solved for recursively from those of `F * D`.
+Let $`R` be a subring of a ring $`S`, and let $`D` be a power series over $`S` with coefficients in
+$`R` whose first nonzero coefficient, in degree $`m`, is $`1`; that is, $`D = X^m u` with
+$`u(0) = 1`. If $`F \cdot D` has coefficients in $`R`, then so does $`F`
+({forward}`PowerSeries.coeff_mem_of_coeff_mul_mem`): the coefficients of $`F` are solved for
+recursively from those of $`F \cdot D`.
 
-This is how integrality of `q`-expansions passes through division by a modular form such as the
-discriminant `Δ = q + ⋯`, whose `q`-expansion has integer coefficients.
+This is how integrality of $`q`-expansions passes through division by a modular form such as the
+discriminant $`\Delta = q + \cdots`, whose $`q`-expansion has integer coefficients.
 
-A power series lies in the image of `PowerSeries.map f` exactly when each of its coefficients
-lies in the range of `f` (`PowerSeries.mem_map_range`), so the same division statement applies
-to images of power series over another ring.
+A power series lies in the image of {name}`PowerSeries.map` $`f` exactly when each of its
+coefficients lies in the range of $`f` ({forward}`PowerSeries.mem_map_range`), so the same division
+statement applies to images of power series over another ring.
 
-Substituting `Xᵖ` for `X` (`PowerSeries.expand`) only spreads the coefficients out and inserts
-zeros, so it neither creates nor destroys coefficients in `R`
-(`PowerSeries.forall_coeff_expand_mem_iff`). This is how integrality of a `q`-expansion is
-unchanged when it is read in a power of `q`, for instance at a multiple of the cusp width.
+Substituting $`X^p` for $`X` ({name}`PowerSeries.expand`) only spreads the coefficients out and
+inserts zeros, so it neither creates nor destroys coefficients in $`R`
+({forward}`PowerSeries.forall_coeff_expand_mem_iff`). This is how integrality of a $`q`-expansion is
+unchanged when it is read in a power of $`q`, for instance at a multiple of the cusp width.
 
-Taking roots behaves the same way once the exponent is invertible: if `g` has constant coefficient
-`1`, `m` is a unit of `R`, and `g ^ m` has coefficients in `R`, then so does `g`
-(`PowerSeries.coeff_mem_of_coeff_pow_mem`). For instance, the binomial `m`-th root of an integral
-series with constant coefficient `1` has coefficients in `ℤ[1/m]`.
+Taking roots behaves the same way once the exponent is invertible: if $`g` has constant coefficient
+$`1`, $`m` is a unit of $`R`, and $`g^m` has coefficients in $`R`, then so does $`g`
+({forward}`PowerSeries.coeff_mem_of_coeff_pow_mem`). For instance, the binomial $`m`-th root of an
+integral series with constant coefficient $`1` has coefficients in $`\mathbb{Z}[1/m]`.
 
-Similarly, if a power series `u ∈ S⟦X⟧` satisfies a polynomial recurrence `u = X * P(X, u)`
-for a bivariate polynomial `P ∈ S[X][Y]` whose coefficients all lie in `R`, then every coefficient
-of `u` lies in `R` (`PowerSeries.coeff_mem_subring_of_eq_X_mul_aeval`).
+Similarly, if a power series $`u \in S[[X]]` satisfies a polynomial recurrence
+$`u = X \cdot P(X, u)` for a bivariate polynomial $`P \in S[X][Y]` whose coefficients all lie in
+$`R`, then every coefficient of $`u` lies in $`R`
+({forward}`PowerSeries.coeff_mem_subring_of_eq_X_mul_aeval`).
 
 ## Main results
 
-* `PowerSeries.mem_map_range`: the range of `PowerSeries.map f` consists of the power series whose
-  coefficients all lie in the range of `f`.
-* `PowerSeries.coeff_mem_of_coeff_mul_mem`: if `F * D` and `D = Xᵐ u`, `u(0) = 1`, have
-  coefficients in `R`, then so does `F`.
-* `PowerSeries.forall_coeff_expand_mem_iff`: `expand p φ` has coefficients in `R` if and only if
-  `φ` does.
-* `PowerSeries.coeff_pow_mem_of_forall_lt`, `PowerSeries.coeff_pow_mem_of_two_le`: below degree
-  `n`, and for `Y` without constant term in degree `n` from the square on, the coefficients of
-  the powers of `Y` lie in `R` when those of `Y` below degree `n` do.
-* `PowerSeries.coeff_mem_of_coeff_pow_mem`: if `g(0) = 1`, `m` is invertible in `R` and `g ^ m`
-  has coefficients in `R`, then so does `g`.
-* `PowerSeries.coeff_mem_subring_of_eq_X_mul_aeval`: if `u = X * P(X, u)` with `P` having
-  coefficients in a subring `R`, then all coefficients of `u` lie in `R`.
-* `PowerSeries.coeff_mem_of_coeff_add_sum_C_mul_pow_mem`: if `Y` has no constant term and
-  `Y + ∑ aᵢ Y^(i + 2)` has coefficients in a subring containing every `aᵢ`, then so does `Y`.
+* {forward}`PowerSeries.mem_map_range`: the range of {name}`PowerSeries.map` $`f` consists of the
+  power series whose coefficients all lie in the range of $`f`.
+* {forward}`PowerSeries.coeff_mem_of_coeff_mul_mem`: if $`F \cdot D` and $`D = X^m u`, $`u(0) = 1`,
+  have coefficients in $`R`, then so does $`F`.
+* {forward}`PowerSeries.forall_coeff_expand_mem_iff`: $`\operatorname{expand}(p, \varphi)` has
+  coefficients in $`R` if and only if $`\varphi` does.
+* {forward}`PowerSeries.coeff_pow_mem_of_forall_lt`, {forward}`PowerSeries.coeff_pow_mem_of_two_le`:
+  below degree $`n`, and for $`Y` without constant term in degree $`n` from the square on, the
+  coefficients of the powers of $`Y` lie in $`R` when those of $`Y` below degree $`n` do.
+* {forward}`PowerSeries.coeff_mem_of_coeff_pow_mem`: if $`g(0) = 1`, $`m` is invertible in $`R` and
+  $`g^m` has coefficients in $`R`, then so does $`g`.
+* {forward}`PowerSeries.coeff_mem_subring_of_eq_X_mul_aeval`: if $`u = X \cdot P(X, u)` with $`P`
+  having coefficients in a subring $`R`, then all coefficients of $`u` lie in $`R`.
+* {forward}`PowerSeries.coeff_mem_of_coeff_add_sum_C_mul_pow_mem`: if $`Y` has no constant term and
+  $`Y + \sum_i a_i Y^{i + 2}` has coefficients in a subring containing every $`a_i`, then so does
+  $`Y`.
 -/
 
 public section
@@ -67,17 +73,18 @@ section Ring
 
 variable {S : Type*} [Ring S] {R : Subring S}
 
-/-- The range of `PowerSeries.map f` consists of the power series whose coefficients all lie in
-the range of `f`. -/
+/-- The range of {lean}`PowerSeries.map f` consists of the power series whose coefficients all lie
+in the range of {lean}`f`. -/
 theorem mem_map_range {T : Type*} [Ring T] (f : T →+* S) {p : S⟦X⟧} :
     p ∈ (map f).range ↔ ∀ n, coeff n p ∈ f.range := by
   refine ⟨fun ⟨q, hq⟩ n ↦ ⟨coeff n q, by rw [← hq, coeff_map]⟩, fun h ↦ ?_⟩
   choose g hg using h
   exact ⟨mk g, by ext n; simp [hg]⟩
 
-/-- **Division by `Xᵐ u` with `u(0) = 1` preserves coefficients in a subring.** If `D` has
-coefficients in `R`, vanishes below degree `m` and has coefficient `1` in degree `m`, and `F * D`
-has coefficients in `R`, then `F` has coefficients in `R`. -/
+/-- *Division by $`X^m u` with $`u(0) = 1` preserves coefficients in a subring.* If {lean}`D` has
+coefficients in {lean}`R`, vanishes below degree {lean}`m` and has coefficient $`1` in degree
+{lean}`m`, and $`F \cdot D` has coefficients in {lean}`R`, then {lean}`F` has coefficients in
+{lean}`R`. -/
 theorem coeff_mem_of_coeff_mul_mem {m : ℕ} {F D : S⟦X⟧} (hD : ∀ i < m, coeff i D = 0)
     (hDm : coeff m D = 1) (hDR : ∀ i, coeff i D ∈ R) (hFD : ∀ n, coeff n (F * D) ∈ R) (n : ℕ) :
     coeff n F ∈ R := by
@@ -98,9 +105,9 @@ theorem coeff_mem_of_coeff_mul_mem {m : ℕ} {F D : S⟦X⟧} (hD : ∀ i < m, c
 
 end Ring
 
-/-- **Expansion preserves and reflects coefficients in a subring.** The coefficients of
-`expand p φ`, the power series `φ` with `Xᵖ` substituted for `X`, all lie in a subring `R` if and
-only if those of `φ` do. -/
+/-- *Expansion preserves and reflects coefficients in a subring.* The coefficients of
+$`\operatorname{expand}(p, \varphi)`, the power series {lean}`φ` with $`X^p` substituted for
+{name}`X`, all lie in a subring {lean}`R` if and only if those of {lean}`φ` do. -/
 @[simp]
 theorem forall_coeff_expand_mem_iff {S : Type*} [CommRing S] {R : Subring S} {p : ℕ}
     (hp : p ≠ 0) {φ : S⟦X⟧} : (∀ n, coeff n (expand p hp φ) ∈ R) ↔ ∀ n, coeff n φ ∈ R := by
@@ -110,8 +117,8 @@ theorem forall_coeff_expand_mem_iff {S : Type*} [CommRing S] {R : Subring S} {p 
   · exact h _
   · exact R.zero_mem
 
-/-- If the coefficients of `Y` below degree `n` lie in a subring `A`, so do those of every power
-of `Y`. -/
+/-- If the coefficients of {lean}`Y` below degree {lean}`n` lie in a subring {lean}`A`, so do those
+of every power of {lean}`Y`. -/
 theorem coeff_pow_mem_of_forall_lt {S : Type*} [CommRing S] {A : Subring S} {Y : S⟦X⟧} {n : ℕ}
     (hY : ∀ j < n, coeff j Y ∈ A) (k : ℕ) {i : ℕ} (hi : i < n) :
     coeff i (Y ^ k) ∈ A := by
@@ -128,11 +135,12 @@ theorem coeff_pow_mem_of_forall_lt {S : Type*} [CommRing S] {A : Subring S} {Y :
     · have := Finset.mem_antidiagonal.mp hx
       omega
 
-/-- **Roots of principal units keep their coefficients in a subring where the exponent is a
-unit.** If `g` has constant coefficient `1`, the natural number `m` has an inverse `r` in a
-subring `R`, and `g ^ m` has coefficients in `R`, then so does `g`. In degree `n ≥ 1` the
-coefficient of `g ^ m` is `m` times that of `g` plus a polynomial in the coefficients of `g`
-below degree `n`, so the coefficients of `g` are solved for recursively. -/
+/-- *Roots of principal units keep their coefficients in a subring where the exponent is a unit.* If
+{lean}`g` has constant coefficient $`1`, the natural number {lean}`m` has an inverse {lean}`r` in a
+subring {lean}`R`, and $`g^m` has coefficients in {lean}`R`, then so does {lean}`g`. In degree
+$`n \ge 1` the coefficient of $`g^m` is {lean}`m` times that of {lean}`g` plus a polynomial in the
+coefficients of {lean}`g` below degree {lean}`n`, so the coefficients of {lean}`g` are solved for
+recursively. -/
 theorem coeff_mem_of_coeff_pow_mem {S : Type*} [CommRing S] {R : Subring S} {g : S⟦X⟧}
     (hg : constantCoeff g = 1) {m : ℕ} {r : S} (hr : r ∈ R) (hrm : r * m = 1)
     (h : ∀ n, coeff n (g ^ m) ∈ R) (n : ℕ) : coeff n g ∈ R := by
@@ -152,9 +160,9 @@ theorem coeff_mem_of_coeff_pow_mem {S : Type*} [CommRing S] {R : Subring S} {g :
   rw [hc]
   exact R.mul_mem hr (R.sub_mem (h n) (coeff_pow_mem_of_forall_lt ht m (Nat.lt_succ_self n)))
 
-/-- If `Y` has no constant term and its coefficients below degree `n` lie in a subring `A`, then
-for `k ≥ 2` the coefficient of `Y ^ k` in degree `n` lies in `A`: it only involves coefficients of
-`Y` below degree `n`. -/
+/-- If {lean}`Y` has no constant term and its coefficients below degree {lean}`n` lie in a subring
+{lean}`A`, then for $`k \ge 2` the coefficient of $`Y^k` in degree {lean}`n` lies in {lean}`A`: it
+only involves coefficients of {lean}`Y` below degree {lean}`n`. -/
 theorem coeff_pow_mem_of_two_le {S : Type*} [CommRing S] {A : Subring S} {Y : S⟦X⟧} {n : ℕ}
     (hY₀ : constantCoeff Y = 0) (hY : ∀ j < n, coeff j Y ∈ A)
     {k : ℕ} (hk : 2 ≤ k) : coeff n (Y ^ k) ∈ A := by
@@ -169,10 +177,11 @@ theorem coeff_pow_mem_of_two_le {S : Type*} [CommRing S] {A : Subring S} {Y : S�
     exact A.zero_mem
   exact A.mul_mem (coeff_pow_mem_of_forall_lt hY _ (by omega)) (hY _ (by omega))
 
-/-- If `Y` has no constant term and `Y + ∑_{i ∈ s} aᵢ Y^(i + 2)`, with every `aᵢ` in a subring
-`A`, has coefficients in `A`, then so does `Y`: the coefficient of `Y` in degree `n` is that of the
-sum minus a combination of coefficients of powers `Y^(i + 2)` in degree `n`, which only involve
-coefficients of `Y` below degree `n`. -/
+/-- If {lean}`Y` has no constant term and $`Y + \sum_{i \in s} a_i Y^{i + 2}`, with every $`a_i` in
+a subring {lean}`A`, has coefficients in {lean}`A`, then so does {lean}`Y`: the coefficient of
+{lean}`Y` in degree {lean}`n` is that of the sum minus a combination of coefficients of powers
+$`Y^{i + 2}` in degree {lean}`n`, which only involve coefficients of {lean}`Y` below degree
+{lean}`n`. -/
 theorem coeff_mem_of_coeff_add_sum_C_mul_pow_mem {S : Type*} [CommRing S] {A : Subring S}
     {Y : S⟦X⟧} (hY₀ : constantCoeff Y = 0) {s : Finset ℕ} {a : ℕ → S} (ha : ∀ i ∈ s, a i ∈ A)
     (h : ∀ n, coeff n (Y + ∑ i ∈ s, C (a i) * Y ^ (i + 2)) ∈ A) (n : ℕ) : coeff n Y ∈ A := by
@@ -185,8 +194,9 @@ theorem coeff_mem_of_coeff_add_sum_C_mul_pow_mem {S : Type*} [CommRing S] {A : S
   exact A.sub_mem (h n) (A.sum_mem fun i hi ↦
     A.mul_mem (ha i hi) (coeff_pow_mem_of_two_le hY₀ ih (by omega)))
 
-/-- If `u ∈ S⟦X⟧` satisfies `u = X * P(X, u)` for a bivariate polynomial `P ∈ S[X][Y]` whose
-coefficients all lie in a subring `R ⊆ S`, then every coefficient of `u` lies in `R`. -/
+/-- If $`u \in S[[X]]` satisfies $`u = X \cdot P(X, u)` for a bivariate polynomial $`P \in S[X][Y]`
+whose coefficients all lie in a subring $`R \subseteq S`, then every coefficient of {lean}`u` lies
+in {lean}`R`. -/
 theorem coeff_mem_subring_of_eq_X_mul_aeval {S : Type*} [CommRing S] {R : Subring S}
     {u : S⟦X⟧} {P : Polynomial (Polynomial S)} (hu : u = X * Polynomial.aeval u P)
     (hP : ∀ j i, (P.coeff j).coeff i ∈ R) (n : ℕ) : coeff n u ∈ R := by

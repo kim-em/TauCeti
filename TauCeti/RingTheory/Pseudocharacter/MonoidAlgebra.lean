@@ -9,31 +9,37 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import TauCeti.Algebra.MonoidAlgebra.Basis
 public import TauCeti.RingTheory.Pseudocharacter.Basic
 import TauCeti.RingTheory.Pseudocharacter.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudocharacters on a monoid algebra
 
-The elements of a monoid `Γ` are a basis of the monoid algebra `A[Γ]`, and the identities of a
-pseudocharacter can be checked on a basis (`Module.Basis.isPseudocharacter_iff_basis`).
+The elements of a monoid $`\Gamma` are a basis of the monoid algebra $`A[\Gamma]`, and the
+identities of a pseudocharacter can be checked on a basis
+({name}`Module.Basis.isPseudocharacter_iff_basis`).
 
-This gives an inverse pair of bijections between the `d`-dimensional
-pseudocharacters on `A[Γ]` and the functions `τ : Γ → A` with `τ(xy) = τ(yx)`, `τ(1) = d` and
-`∑_{σ ∈ S_{d+1}} sgn(σ) τ^σ(γ₁, …, γ_{d+1}) = 0` for all `γᵢ ∈ Γ`. The first map restricts to `Γ`,
-and the second one extends linearly. A ring homomorphism `f : A → B` takes pseudocharacters to
-pseudocharacters: if the linear extension of `τ` is a pseudocharacter, so is the linear extension of
-`f ∘ τ`.
+This gives an inverse pair of bijections between the $`d`-dimensional pseudocharacters on
+$`A[\Gamma]` and the functions $`\tau : \Gamma \to A` with $`\tau(xy) = \tau(yx)`,
+$`\tau(1) = d` and
+$`\sum_{\sigma \in S_{d+1}} \mathrm{sgn}(\sigma) \tau^\sigma(\gamma_1, \dots, \gamma_{d+1}) = 0`
+for all $`\gamma_i \in \Gamma`. The first map restricts to $`\Gamma`, and the second one extends
+linearly. A ring homomorphism $`f : A \to B` takes pseudocharacters to pseudocharacters: if the
+linear extension of $`\tau` is a pseudocharacter, so is the linear extension of $`f \circ \tau`.
 
 ## Main declarations
 
-* `LinearMap.isPseudocharacter_monoidAlgebra_iff`: the pseudocharacter identities on `A[Γ]` can be
-  checked on `Γ`.
-* `TauCeti.pseudocharacterMonoidAlgebraEquiv`: pseudocharacters on `A[Γ]` are functions on `Γ`.
-* `TauCeti.IsPseudocharacter.monoidAlgebraBasis_constr_comp`: the linear extension is compatible
-  with a change of the coefficient ring.
+* {forward}`LinearMap.isPseudocharacter_monoidAlgebra_iff`: the pseudocharacter identities on
+  $`A[\Gamma]` can be checked on $`\Gamma`.
+* {forward}`TauCeti.pseudocharacterMonoidAlgebraEquiv`: pseudocharacters on $`A[\Gamma]` are
+  functions on $`\Gamma`.
+* {forward}`TauCeti.IsPseudocharacter.monoidAlgebraBasis_constr_comp`: the linear extension is
+  compatible with a change of the coefficient ring.
 
 ## References
 
-* V. Lafforgue, *Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale*,
+* V. Lafforgue, _Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale_,
   J. Amer. Math. Soc. 31 (2018), Remark 11.8.
 * [G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
   pseudorepresentations over arbitrary rings*, §1.10](https://arxiv.org/abs/0809.0415)
@@ -53,8 +59,8 @@ variable {A Γ : Type*} [CommRing A] [Monoid Γ]
 
 open MonoidAlgebra
 
-/-- **A linear map on a monoid algebra is a pseudocharacter if and only if its values on the basis
-elements `single g 1` satisfy the pseudocharacter identities.** -/
+/-- *A linear map on a monoid algebra is a pseudocharacter if and only if its values on the basis
+elements {forward_lean}`single g 1` satisfy the pseudocharacter identities.* -/
 theorem _root_.LinearMap.isPseudocharacter_monoidAlgebra_iff (T : MonoidAlgebra A Γ →ₗ[A] A)
     (d : ℕ) :
     IsPseudocharacter T d ↔
@@ -68,9 +74,9 @@ theorem _root_.LinearMap.isPseudocharacter_monoidAlgebra_iff (T : MonoidAlgebra 
   simp only [comp_def, of_apply]
 
 variable (A Γ) in
-/-- **Pseudocharacters on a monoid algebra are functions on the monoid.** Restriction to the monoid
-and linear extension are inverse bijections between the `d`-dimensional pseudocharacters on `A[Γ]`
-and the functions on `Γ` that satisfy the pseudocharacter identities. -/
+/-- *Pseudocharacters on a monoid algebra are functions on the monoid.* Restriction to the monoid
+and linear extension are inverse bijections between the {lean}`d`-dimensional pseudocharacters on
+$`A[\Gamma]` and the functions on {lean}`Γ` that satisfy the pseudocharacter identities. -/
 def pseudocharacterMonoidAlgebraEquiv (d : ℕ) :
     {T : MonoidAlgebra A Γ →ₗ[A] A // IsPseudocharacter T d} ≃
       {τ : Γ → A // (∀ x y, τ (x * y) = τ (y * x)) ∧ τ 1 = d ∧
@@ -93,9 +99,9 @@ theorem pseudocharacterMonoidAlgebraEquiv_symm_apply {d : ℕ}
     ((pseudocharacterMonoidAlgebraEquiv A Γ d).symm τ).val = (basis Γ A).constr A τ.val := by
   simp [pseudocharacterMonoidAlgebraEquiv]
 
-/-- **Change of coefficients.** If the linear extension of `τ` to `A[Γ]` is a pseudocharacter, then
-the linear extension of `f ∘ τ` to `B[Γ]` is a pseudocharacter, for a ring homomorphism
-`f : A → B`. -/
+/-- *Change of coefficients.* If the linear extension of {lean}`τ` to $`A[\Gamma]` is a
+pseudocharacter, then the linear extension of $`f \circ \tau` to $`B[\Gamma]` is a pseudocharacter,
+for a ring homomorphism $`f : A \to B`. -/
 theorem IsPseudocharacter.monoidAlgebraBasis_constr_comp {B : Type*} [CommRing B] {τ : Γ → A}
     {d : ℕ}
     (h : IsPseudocharacter ((basis Γ A).constr A τ) d) (f : A →+* B) :

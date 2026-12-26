@@ -16,6 +16,9 @@ import TauCeti.RingTheory.Localization.Normal
 import TauCeti.RingTheory.LocalRing.Localization
 import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normality along regular ring maps
@@ -26,19 +29,19 @@ the local rings, so the target need not be a domain. In particular, the completi
 Noetherian local G-ring is a normal domain. This is the completion input in resolution criteria
 for normal surfaces.
 
-The ascent uses Serre's criterion. Regular maps preserve `(R_n)` by flatness and regularity of
-their fibres. For `(S_2)`, over a source point of height at most one both local rings are regular;
+The ascent uses Serre's criterion. Regular maps preserve $`(R_n)` by flatness and regularity of
+their fibres. For $`(S_2)`, over a source point of height at most one both local rings are regular;
 over a source point of larger height, the depth formula for a flat local map gives target depth
 at least two.
 
 ## Main results
 
-* `TauCeti.Excellence.RegularAlgebraMap.satisfiesSerreR`: regular maps with Noetherian target
-  preserve `(R_n)`.
-* `TauCeti.Excellence.RegularAlgebraMap.forall_isDomain_and_isIntegrallyClosed`: regular maps
-  with Noetherian target preserve normality.
-* `TauCeti.Excellence.IsGRing.isDomain_and_isIntegrallyClosed_adicCompletion`: the completion of
-  a normal local G-ring is a normal domain.
+* {forward}`TauCeti.Excellence.RegularAlgebraMap.satisfiesSerreR`: regular maps with Noetherian
+  target preserve $`(R_n)`.
+* {forward}`TauCeti.Excellence.RegularAlgebraMap.forall_isDomain_and_isIntegrallyClosed`: regular
+  maps with Noetherian target preserve normality.
+* {forward}`TauCeti.Excellence.IsGRing.isDomain_and_isIntegrallyClosed_adicCompletion`: the
+  completion of a normal local G-ring is a normal domain.
 
 ## References
 
@@ -55,8 +58,8 @@ universe u
 
 namespace TauCeti.Excellence.RegularAlgebraMap
 
-/-- A regular ring map with Noetherian target preserves Serre's condition `(R_n)`: regularity
-at primes of height at most `n`. -/
+/-- A regular ring map with Noetherian target preserves Serre's condition $`(R_n)`: regularity
+at primes of height at most {lean}`n`. -/
 theorem satisfiesSerreR {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
     (h : RegularAlgebraMap R B) [IsNoetherianRing B] {n : ℕ}
     (hR : Ring.SatisfiesSerreR n R) : Ring.SatisfiesSerreR n B := by

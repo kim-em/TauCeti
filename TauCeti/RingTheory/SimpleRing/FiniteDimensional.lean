@@ -12,24 +12,27 @@ public import Mathlib.RingTheory.SimpleRing.Defs
 -- simple ring, and the finiteness of an endomorphism algebra are used only inside the proof.
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.RingTheory.SimpleRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensionality of a simple algebra with a finite-dimensional module
 
 A simple ring acts faithfully on every nonzero module: the action map into the endomorphism ring is
-a ring homomorphism to a nontrivial ring, hence injective. So a simple `K`-algebra `R` with a
-nonzero module `M` which is finite-dimensional over `K` embeds `K`-linearly into `End_K M`, and is
-therefore finite-dimensional over `K`.
+a ring homomorphism to a nontrivial ring, hence injective. So a simple $`K`-algebra $`R` with a
+nonzero module $`M` which is finite-dimensional over $`K` embeds $`K`-linearly into
+$`\operatorname{End}_K M`, and is therefore finite-dimensional over $`K`.
 
-This lets statements about modules over a simple algebra which are finite-dimensional over `K`
+This lets statements about modules over a simple algebra which are finite-dimensional over $`K`
 drop the separate hypothesis that the algebra itself is finite-dimensional, as in
-`TauCeti/RingTheory/Semisimple/SimpleArtinian.lean` and
-`TauCeti/RingTheory/Semisimple/EndAlgebra.lean`.
+{module -checked}`TauCeti.RingTheory.Semisimple.SimpleArtinian` and
+{module -checked}`TauCeti.RingTheory.Semisimple.EndAlgebra`.
 
 ## Main results
 
-* `IsSimpleRing.finiteDimensional_of_nontrivial`: a simple `K`-algebra with a nonzero module
-  finite-dimensional over `K` is finite-dimensional.
+* {forward}`IsSimpleRing.finiteDimensional_of_nontrivial`: a simple $`K`-algebra with a nonzero
+  module finite-dimensional over $`K` is finite-dimensional.
 -/
 
 public section
@@ -40,9 +43,9 @@ variable (K : Type*) [Field K] {R : Type*} [Ring R] [IsSimpleRing R] [Algebra K 
   {M : Type*} [AddCommGroup M] [Module K M] [Module R M] [IsScalarTower K R M]
   [FiniteDimensional K M]
 
-/-- A simple `K`-algebra with a nonzero module which is finite-dimensional over `K` is itself
-finite-dimensional over `K`: it acts faithfully on the module, so it embeds in the endomorphism
-algebra of the module. -/
+/-- A simple {lean}`K`-algebra with a nonzero module which is finite-dimensional over {lean}`K` is
+itself finite-dimensional over {lean}`K`: it acts faithfully on the module, so it embeds in the
+endomorphism algebra of the module. -/
 theorem finiteDimensional_of_nontrivial [Nontrivial M] : FiniteDimensional K R :=
   Module.Finite.of_injective (Algebra.lsmul K K M : R →ₐ[K] Module.End K M).toLinearMap
     (RingHom.injective (Algebra.lsmul K K M : R →ₐ[K] Module.End K M).toRingHom)

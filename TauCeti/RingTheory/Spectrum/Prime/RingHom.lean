@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contraction along surjections on prime spectra
 
-`RingHom.primeSpectrumOrderIsoZeroLocusOfSurj_apply_coe` computes Mathlib's
-`Ideal.primeSpectrumOrderIsoZeroLocusOfSurj` as contraction.
-`Ideal.primeSpectrumQuotientOrderIsoZeroLocus_apply_coe` specializes this rule to quotients.
-`Ideal.map_eq_top_iff_forall_comap_notMem_zeroLocus` characterizes when the extension of an ideal
-along a ring map is the unit ideal in terms of contracted primes.
+{forward}`RingHom.primeSpectrumOrderIsoZeroLocusOfSurj_apply_coe` computes Mathlib's
+{name}`Ideal.primeSpectrumOrderIsoZeroLocusOfSurj` as contraction.
+{forward}`Ideal.primeSpectrumQuotientOrderIsoZeroLocus_apply_coe` specializes this rule to
+quotients. {forward}`Ideal.map_eq_top_iff_forall_comap_notMem_zeroLocus` characterizes when the
+extension of an ideal along a ring map is the unit ideal in terms of contracted primes.
 -/
 
 public section
 
-/-- For a surjective ring homomorphism `f` with kernel `I`, the order isomorphism onto the
-zero locus of `I` sends each prime to its contraction along `f`. -/
+/-- For a surjective ring homomorphism {lean}`f` with kernel {lean}`I`, the order isomorphism onto
+the zero locus of {lean}`I` sends each prime to its contraction along {lean}`f`. -/
 @[simp]
 theorem RingHom.primeSpectrumOrderIsoZeroLocusOfSurj_apply_coe
     {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (hf : Function.Surjective f)
@@ -29,7 +32,7 @@ theorem RingHom.primeSpectrumOrderIsoZeroLocusOfSurj_apply_coe
   simp only [Ideal.primeSpectrumOrderIsoZeroLocusOfSurj.eq_1, RelIso.coe_fn_mk, Equiv.coe_fn_mk]
 
 /-- The quotient spectrum order isomorphism sends a prime to its contraction along
-`Ideal.Quotient.mk`. -/
+{name}`Ideal.Quotient.mk`. -/
 @[simp]
 theorem Ideal.primeSpectrumQuotientOrderIsoZeroLocus_apply_coe {R : Type*} [CommRing R]
     (I : Ideal R) (r : PrimeSpectrum (R ⧸ I)) :
@@ -38,8 +41,8 @@ theorem Ideal.primeSpectrumQuotientOrderIsoZeroLocus_apply_coe {R : Type*} [Comm
   simp only [Ideal.primeSpectrumQuotientOrderIsoZeroLocus.eq_1,
     RingHom.primeSpectrumOrderIsoZeroLocusOfSurj_apply_coe]
 
-/-- The image of an ideal `I` along a ring map `f` is the unit ideal iff no prime of the target
-pulls back into the zero locus of `I`. -/
+/-- The image of an ideal {lean}`I` along a ring map {lean}`f` is the unit ideal iff no prime of the
+target pulls back into the zero locus of {lean}`I`. -/
 theorem Ideal.map_eq_top_iff_forall_comap_notMem_zeroLocus {A B : Type*} [CommRing A]
     [CommRing B] (f : A →+* B) (I : Ideal A) :
     I.map f = ⊤ ↔ ∀ q : PrimeSpectrum B,

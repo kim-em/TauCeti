@@ -7,22 +7,25 @@ module
 
 public import TauCeti.RingTheory.Prismatic.Nygaard
 
+set_option doc.verso true
+
 /-!
 # Recognizing the Nygaard filtration
 
-Let `φ` be a ring endomorphism and let `d` be a nonzerodivisor. Suppose that an ideal family `M`
-satisfies `φ(Mⁱ) ⊆ dⁱ B`. Divided Frobenius then induces maps `Mⁱ / (Mⁱ ∩ Mⁱ⁺¹) → B / (d)`,
-obtained from the graded divided Frobenius of the Nygaard filtration. The map in degree `i` is
-injective exactly when `Mⁱ ∩ Fil_Nⁱ⁺¹ ⊆ Mⁱ⁺¹`, and a family with `M⁰ = B` is the Nygaard
-filtration exactly when these maps are injective in every degree. No monotonicity, completeness
-or separatedness assumption is needed.
+Let $`\varphi` be a ring endomorphism and let $`d` be a nonzerodivisor. Suppose that an ideal family
+$`M` satisfies $`\varphi(M^i) \subseteq d^i B`. Divided Frobenius then induces maps
+$`M^i / (M^i \cap M^{i+1}) \to B / (d)`, obtained from the graded divided Frobenius of the Nygaard
+filtration. The map in degree $`i` is injective exactly when
+$`M^i \cap \operatorname{Fil}_N^{i+1} \subseteq M^{i+1}`, and a family with $`M^0 = B` is the
+Nygaard filtration exactly when these maps are injective in every degree. No monotonicity,
+completeness or separatedness assumption is needed.
 
 In Bhatt–Scholze's proof of Proposition 12.8, this is the recognition step: identifying the
 graded pieces of a good filtration with conjugate pieces supplies the required injectivity.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   proof of Proposition 12.8.
 -/
 
@@ -35,9 +38,10 @@ open Ideal
 variable {B : Type*} [CommRing B] (φ : B →+* B) {d : B} (hd : IsRegular d)
     (M : ℕ → Ideal B) (hM : ∀ i, M i ≤ fil φ (span {d}) i)
 
-/-- Divided Frobenius modulo `d` on `Mⁱ / (Mⁱ ∩ Mⁱ⁺¹)` for an ideal family satisfying
-`φ(Mⁱ) ⊆ dⁱ B`: the graded divided Frobenius `grDividedFrobenius` precomposed with the map to the
-Nygaard graded piece. For a decreasing family the source is the graded piece `Mⁱ / Mⁱ⁺¹`. -/
+/-- Divided Frobenius modulo {lean}`d` on $`M^i / (M^i \cap M^{i+1})` for an ideal family satisfying
+$`\varphi(M^i) \subseteq d^i B`: the graded divided Frobenius {name}`grDividedFrobenius` precomposed
+with the map to the Nygaard graded piece. For a decreasing family the source is the graded piece
+$`M^i / M^{i+1}`. -/
 noncomputable def grDividedFrobeniusOfLE (i : ℕ) :
     (M i ⧸ Submodule.comap (M i).subtype (M (i + 1))) →ₛₗ[φ] B ⧸ span {d} :=
   (grDividedFrobenius φ hd i).comp <|
@@ -45,14 +49,16 @@ noncomputable def grDividedFrobeniusOfLE (i : ℕ) :
       rw [Submodule.mem_comap] at hx
       exact hM (i + 1) hx
 
-/-- On representatives, the graded map is divided Frobenius followed by reduction modulo `d`. -/
+/-- On representatives, the graded map is divided Frobenius followed by reduction modulo {lean}`d`.
+-/
 @[simp]
 theorem grDividedFrobeniusOfLE_mk {i : ℕ} (x : M i) :
     grDividedFrobeniusOfLE φ hd M hM i (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk (dividedFrobenius φ hd i ⟨x, hM i x.property⟩) := by
   simp [grDividedFrobeniusOfLE, Submodule.inclusion_apply]
 
-/-- Injectivity in degree `i` means that `Mⁱ ∩ Fil_Nⁱ⁺¹ ⊆ Mⁱ⁺¹`. This is the one-step recognition
+/-- Injectivity in degree {lean}`i` means that
+$`M^i \cap \operatorname{Fil}_N^{i+1} \subseteq M^{i+1}`. This is the one-step recognition
 criterion. -/
 theorem grDividedFrobeniusOfLE_injective_iff (i : ℕ) :
     Function.Injective (grDividedFrobeniusOfLE φ hd M hM i) ↔

@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.Serial.Basic
 import TauCeti.RingTheory.Idempotents.Semiperfect
 import TauCeti.RingTheory.Uniserial.Radical
 
+set_option doc.verso true
+
 /-!
 # Generation by uniserial submodules
 
@@ -19,7 +21,7 @@ ring is semiprimary, the ideals have finite length, so the ring is left Artinian
 
 ## References
 
-* D. Eisenbud and P. Griffith, *Serial Rings*, J. Algebra **17** (1971), §1.
+* D. Eisenbud and P. Griffith, _Serial Rings_, J. Algebra *17* (1971), §1.
 -/
 
 public section

@@ -16,6 +16,8 @@ import TauCeti.RingTheory.QCalculus.Jet
 public import TauCeti.RingTheory.QCalculus.FormalProgression
 import TauCeti.RingTheory.QCalculus.Jacobi.TripleProduct
 
+set_option doc.verso true
+
 /-!
 # Formal Rogers–Ramanujan identities
 
@@ -24,30 +26,31 @@ side the lower Gaussian index stays fixed. On the bilateral side both indices gr
 so the inverse of the Euler series occurs. Jacobi's triple product with stride five
 expresses each Schur theta series as a product of Euler factors. Cancelling those factors
 against the Euler series gives the two Rogers–Ramanujan identities over any commutative
-ring, with reciprocal products over residues `1, 4` and `2, 3` modulo five, respectively.
+ring, with reciprocal products over residues $`1, 4` and $`2, 3` modulo five, respectively.
 
 ## Main results
 
-* `TauCeti.coeff_rogersRamanujanSeries_eq_coeff_rogersRamanujanSum` and
-  `TauCeti.coeff_rogersRamanujanSeriesTwo_eq_coeff_rogersRamanujanSumTwo`: the unilateral
+* {forward}`TauCeti.coeff_rogersRamanujanSeries_eq_coeff_rogersRamanujanSum` and
+  {forward}`TauCeti.coeff_rogersRamanujanSeriesTwo_eq_coeff_rogersRamanujanSumTwo`: the unilateral
   coefficient cutoffs.
-* `TauCeti.rogersRamanujanSeries_mul_pentagonalSeries` and
-  `TauCeti.rogersRamanujanSeriesTwo_mul_pentagonalSeries`: the two division-free limits.
-* `TauCeti.rogersRamanujanSeries_eq_schurAlternatingSeries_mul_invOfUnit` and
-  `TauCeti.rogersRamanujanSeriesTwo_eq_schurAlternatingSeriesTwo_mul_invOfUnit`:
+* {forward}`TauCeti.rogersRamanujanSeries_mul_pentagonalSeries` and
+  {forward}`TauCeti.rogersRamanujanSeriesTwo_mul_pentagonalSeries`: the two division-free limits.
+* {forward}`TauCeti.rogersRamanujanSeries_eq_schurAlternatingSeries_mul_invOfUnit` and
+  {forward}`TauCeti.rogersRamanujanSeriesTwo_eq_schurAlternatingSeriesTwo_mul_invOfUnit`:
   the two formal limits.
-* `TauCeti.schurAlternatingSeries_eq_formalQPochhammerResidueProduct` and
-  `TauCeti.schurAlternatingSeriesTwo_eq_formalQPochhammerResidueProduct`:
+* {forward}`TauCeti.schurAlternatingSeries_eq_formalQPochhammerResidueProduct` and
+  {forward}`TauCeti.schurAlternatingSeriesTwo_eq_formalQPochhammerResidueProduct`:
   the Schur theta series as products over three residue classes modulo five.
-* `TauCeti.rogersRamanujanSeries_eq_invOfUnit_formalQPochhammerResidueProduct` and
-  `TauCeti.rogersRamanujanSeriesTwo_eq_invOfUnit_formalQPochhammerResidueProduct`:
+* {forward}`TauCeti.rogersRamanujanSeries_eq_invOfUnit_formalQPochhammerResidueProduct` and
+  {forward}`TauCeti.rogersRamanujanSeriesTwo_eq_invOfUnit_formalQPochhammerResidueProduct`:
   the two formal product identities.
 
 ## References
 
-* G. Gasper and M. Rahman, *Basic Hypergeometric Series*, 2nd ed., §2.7, for the product identities.
-* S. Ole Warnaar, [*Partial-sum analogues of the Rogers–Ramanujan identities*](https://arxiv.org/abs/math/0108193),
-  (1.4)–(1.5) and the formulas following (1.5), for the derivation from Schur's polynomials.
+* G. Gasper and M. Rahman, _Basic Hypergeometric Series_, 2nd ed., §2.7, for the product identities.
+* S. Ole Warnaar, [_Partial-sum analogues of the Rogers–Ramanujan
+  identities_](https://arxiv.org/abs/math/0108193), (1.4)–(1.5) and the formulas following (1.5),
+  for the derivation from Schur's polynomials.
 * Axiom Math, [Gaussian coefficient stabilization in the formal Jacobi
   proof](https://github.com/AxiomMath/RogersRamanujan-artifacts/blob/c85c657fdcf7f523b0686f815bf6d92da370f36e/jacobi-triple-product/solution.lean#L429-L507)
   (MIT-licensed fixed-index coefficient proof adapted using native jets).
@@ -74,15 +77,15 @@ private noncomputable def schurThetaTerm (c h : ℤ) : R⟦X⟧ :=
 private noncomputable def schurThetaSeries (c : ℤ) : R⟦X⟧ :=
   mk fun d ↦ ∑ h ∈ Icc (-(d : ℤ)) d, coeff d (schurThetaTerm R c h)
 
-/-- The first bilateral Schur theta series, with exponent `h(5h+1)/2`. -/
+/-- The first bilateral Schur theta series, with exponent $`h(5h+1)/2`. -/
 noncomputable def schurAlternatingSeries : R⟦X⟧ :=
   schurThetaSeries R 1
 
-/-- The second bilateral Schur theta series, with exponent `h(5h+3)/2`. -/
+/-- The second bilateral Schur theta series, with exponent $`h(5h+3)/2`. -/
 noncomputable def schurAlternatingSeriesTwo : R⟦X⟧ :=
   schurThetaSeries R 3
 
-/-- The coefficient of the first theta series is its signed sum over `[-d,d]`. -/
+/-- The coefficient of the first theta series is its signed sum over $`[-d,d]`. -/
 theorem coeff_schurAlternatingSeries (d : ℕ) :
     coeff d (schurAlternatingSeries R) =
       ∑ h ∈ Icc (-(d : ℤ)) d,
@@ -90,7 +93,7 @@ theorem coeff_schurAlternatingSeries (d : ℕ) :
   simp only [schurAlternatingSeries, schurThetaSeries, coeff_mk, schurThetaTerm, schurCharge,
     coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero]
 
-/-- The coefficient of the second theta series is its signed sum over `[-d,d]`. -/
+/-- The coefficient of the second theta series is its signed sum over $`[-d,d]`. -/
 theorem coeff_schurAlternatingSeriesTwo (d : ℕ) :
     coeff d (schurAlternatingSeriesTwo R) =
       ∑ h ∈ Icc (-(d : ℤ)) d,
@@ -110,22 +113,23 @@ private noncomputable def unilateralSchurSeries (l : ℕ) : R⟦X⟧ :=
   mk fun d ↦ ∑ j ∈ range (d + 1), coeff d
     (X ^ (j ^ 2 + l * j) * invOfUnit (qPochhammer X X j) 1 : R⟦X⟧)
 
-/-- The first Rogers–Ramanujan series, with unilateral exponent `j²`. -/
+/-- The first Rogers–Ramanujan series, with unilateral exponent $`j^2`. -/
 noncomputable def rogersRamanujanSeries : R⟦X⟧ :=
   unilateralSchurSeries R 0
 
-/-- The second Rogers–Ramanujan series, with unilateral exponent `j² + j`. -/
+/-- The second Rogers–Ramanujan series, with unilateral exponent $`j^2 + j`. -/
 noncomputable def rogersRamanujanSeriesTwo : R⟦X⟧ :=
   unilateralSchurSeries R 1
 
-/-- In degree `d` only unilateral indices at most `d` can contribute. -/
+/-- In degree {lean}`d` only unilateral indices at most {lean}`d` can contribute. -/
 theorem coeff_rogersRamanujanSeries (d : ℕ) :
     coeff d (rogersRamanujanSeries R) =
       ∑ j ∈ range (d + 1), coeff d
         (X ^ (j ^ 2) * invOfUnit (qPochhammer X X j) 1 : R⟦X⟧) := by
   simp [rogersRamanujanSeries, unilateralSchurSeries]
 
-/-- In degree `d` only unilateral indices at most `d` can contribute to the second series. -/
+/-- In degree {lean}`d` only unilateral indices at most {lean}`d` can contribute to the second
+series. -/
 theorem coeff_rogersRamanujanSeriesTwo (d : ℕ) :
     coeff d (rogersRamanujanSeriesTwo R) =
       ∑ j ∈ range (d + 1), coeff d
@@ -158,8 +162,8 @@ private theorem coeff_unilateralSchurSeries_eq_sum {l d n : ℕ}
     exact (jet_eq_jet_iff.mp hjets.symm) _ (Nat.lt_succ_self _)
   · rw [ite_eq_right h, ite_eq_right h]
 
-/-- The first unilateral Schur sum stabilizes to the first formal series in degree `d`
-once `n ≥ d + 1`. Its constant coefficient is already stable at `n = 0`. -/
+/-- The first unilateral Schur sum stabilizes to the first formal series in degree {lean}`d`
+once $`n \ge d + 1`. Its constant coefficient is already stable at $`n = 0`. -/
 theorem coeff_rogersRamanujanSeries_eq_coeff_rogersRamanujanSum {d n : ℕ}
     (hn : d + min d 1 ≤ n) :
     coeff d (rogersRamanujanSeries R) = coeff d (rogersRamanujanSum X n) := by
@@ -175,8 +179,8 @@ theorem coeff_rogersRamanujanSeries_eq_coeff_rogersRamanujanSum {d n : ℕ}
   simpa only [rogersRamanujanSeries, rogersRamanujanSum_def, zero_mul, add_zero] using
     coeff_unilateralSchurSeries_eq_sum (R := R) (l := 0) (fun j hj _ ↦ hcut j hj)
 
-/-- The second unilateral Schur sum stabilizes to the second formal series in degree `d`
-once `n ≥ d`. -/
+/-- The second unilateral Schur sum stabilizes to the second formal series in degree {lean}`d`
+once $`n \ge d`. -/
 theorem coeff_rogersRamanujanSeriesTwo_eq_coeff_rogersRamanujanSumTwo {d n : ℕ} (hn : d ≤ n) :
     coeff d (rogersRamanujanSeriesTwo R) = coeff d (rogersRamanujanSumTwo X n) := by
   have hcut (j : ℕ) : d + 2 * j ≤ n + (j ^ 2 + 1 * j) := by
@@ -309,12 +313,12 @@ theorem rogersRamanujanSeriesTwo_eq_schurAlternatingSeriesTwo_mul_invOfUnit :
   rw [← rogersRamanujanSeriesTwo_mul_pentagonalSeries R, mul_assoc,
     mul_invOfUnit _ _ (by simp), mul_one]
 
-/-! ### The residue products modulo five
+/-! # The residue products modulo five
 
-The derivation follows Warnaar's application of (1.5) to the two Schur limits to obtain
-the product sides. We use the arithmetic-progression form of the native Jacobi coefficient
-identity. The
-[Axiom Math Jacobi theorem](https://github.com/AxiomMath/RogersRamanujan-artifacts/blob/c85c657fdcf7f523b0686f815bf6d92da370f36e/jacobi-triple-product/solution.lean#L1945-L1948)
+The derivation follows Warnaar's application of (1.5) to the two Schur limits to obtain the product
+sides. We use the arithmetic-progression form of the native Jacobi coefficient identity. The [Axiom
+Math Jacobi
+theorem](https://github.com/AxiomMath/RogersRamanujan-artifacts/blob/c85c657fdcf7f523b0686f815bf6d92da370f36e/jacobi-triple-product/solution.lean#L1945-L1948)
 is a statement reference for that ingredient. The coefficient specialization and residue-class
 cancellation below use the native finite q-Pochhammer products.
 -/
@@ -371,7 +375,7 @@ private theorem coeff_modFiveJacobi {e : ℕ} (he₁ : 1 ≤ e) (he₂ : e ≤ 4
   have hc₂ : (5 : ℤ) - 2 * (e : ℤ) ≤ 3 := by omega
   exact ite_eq_right (lt_schurCharge_of_notMem_Icc hc₁ hc₂ hk).ne
 
-/-- The first Schur theta series is the product over exponents congruent to `0, 2, 3` modulo
+/-- The first Schur theta series is the product over exponents congruent to $`0, 2, 3` modulo
 five. This is Jacobi's triple product with stride five and offset two. -/
 theorem schurAlternatingSeries_eq_formalQPochhammerResidueProduct :
     schurAlternatingSeries R = formalQPochhammerResidueProduct R {5, 3, 2} 5 := by
@@ -381,7 +385,7 @@ theorem schurAlternatingSeries_eq_formalQPochhammerResidueProduct :
   simpa only [show (5 : ℕ) - 2 = 3 by decide, show (5 : ℤ) - 2 * (2 : ℕ) = 1 by decide,
     schurCharge] using (coeff_modFiveJacobi R (e := 2) (by decide) (by decide) n).symm
 
-/-- The second Schur theta series is the product over exponents congruent to `0, 1, 4` modulo
+/-- The second Schur theta series is the product over exponents congruent to $`0, 1, 4` modulo
 five. This is Jacobi's triple product with stride five and offset one. -/
 theorem schurAlternatingSeriesTwo_eq_formalQPochhammerResidueProduct :
     schurAlternatingSeriesTwo R = formalQPochhammerResidueProduct R {5, 4, 1} 5 := by
@@ -392,7 +396,7 @@ theorem schurAlternatingSeriesTwo_eq_formalQPochhammerResidueProduct :
     schurCharge] using (coeff_modFiveJacobi R (e := 1) (by decide) (by decide) n).symm
 
 /-- The first formal Rogers–Ramanujan identity. Its denominator is the product of the
-Euler factors in residue classes `1` and `4` modulo five. -/
+Euler factors in residue classes $`1` and $`4` modulo five. -/
 theorem rogersRamanujanSeries_eq_invOfUnit_formalQPochhammerResidueProduct :
     rogersRamanujanSeries R = (formalQPochhammerResidueProduct R {1, 4} 5).invOfUnit 1 :=
   eq_invOfUnit_of_mul_pentagonalSeries_eq 5 (t := {5, 3, 2}) (by decide) (by decide)
@@ -400,7 +404,7 @@ theorem rogersRamanujanSeries_eq_invOfUnit_formalQPochhammerResidueProduct :
       (schurAlternatingSeries_eq_formalQPochhammerResidueProduct R))
 
 /-- The second formal Rogers–Ramanujan identity. Its denominator is the product of the
-Euler factors in residue classes `2` and `3` modulo five. -/
+Euler factors in residue classes $`2` and $`3` modulo five. -/
 theorem rogersRamanujanSeriesTwo_eq_invOfUnit_formalQPochhammerResidueProduct :
     rogersRamanujanSeriesTwo R = (formalQPochhammerResidueProduct R {2, 3} 5).invOfUnit 1 :=
   eq_invOfUnit_of_mul_pentagonalSeries_eq 5 (t := {5, 4, 1}) (by decide) (by decide)

@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.RingInvo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ring involutions
 
-This file adds the evaluation lemma for the identity involution `RingInvo.id` of a commutative
-ring: it sends `r` to `MulOpposite.op r`.
+This file adds the evaluation lemma for the identity involution {name}`RingInvo.id` of a commutative
+ring: it sends $`r` to {forward_lean}`MulOpposite.op r`.
 -/
 
 public section

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Nagata's openness criterion
 
@@ -15,7 +17,7 @@ subset has a principal neighbourhood within its closure contained in the subset.
 
 ## References
 
-* Matsumura, *Commutative Ring Theory*, Theorem 24.2.
+* Matsumura, _Commutative Ring Theory_, Theorem 24.2.
 -/
 
 public section
@@ -26,7 +28,7 @@ variable {S : Type*} [CommSemiring S]
 
 /-- Nagata's openness criterion: a generalization-stable predicate with principal
 neighbourhoods in each prime's closure holds on a principal neighbourhood of every good prime.
-See Matsumura, *Commutative Ring Theory*, Theorem 24.2. -/
+See Matsumura, _Commutative Ring Theory_, Theorem 24.2. -/
 theorem exists_notMem_forall_of_noetherian [IsNoetherianRing S] (P : Ideal S → Prop)
     (hgen : ∀ q q' : Ideal S, q.IsPrime → q'.IsPrime → q' ≤ q → P q → P q')
     (hrel : ∀ q : Ideal S, q.IsPrime → P q → ∃ a ∉ q,

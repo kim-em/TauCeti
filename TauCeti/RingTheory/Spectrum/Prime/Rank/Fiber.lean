@@ -8,11 +8,13 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import TauCeti.RingTheory.Spectrum.Prime.LocallyConstant.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient rings of module rank fibres
 
 For a finitely presented flat module, the rank is locally constant on the coefficient spectrum.
-Its rank-`r` fibre defines a clopen factor ring over which scalar extension has constant rank `r`.
+Its rank-$`r` fibre defines a clopen factor ring over which scalar extension has constant rank $`r`.
 This construction does not require a presentation of the module as a quotient.
 
 ## References
@@ -37,11 +39,11 @@ noncomputable def rankLocallyConstant : LocallyConstant (PrimeSpectrum A) ℕ :=
 @[simp]
 theorem coe_rankLocallyConstant : ⇑(rankLocallyConstant A Q) = rankAtStalk Q := by rfl
 
-/-- The coefficient ring of the clopen locus where `Q` has rank `r`. -/
+/-- The coefficient ring of the clopen locus where {lean}`Q` has rank {lean}`r`. -/
 noncomputable abbrev rankRing (r : ℕ) :=
   LocallyConstant.fiberRing (rankLocallyConstant A Q) r
 
-/-- Scalar extension of `Q` to its rank-`r` factor has constant stalk rank `r`. -/
+/-- Scalar extension of {lean}`Q` to its rank-{lean}`r` factor has constant stalk rank {lean}`r`. -/
 @[simp]
 theorem rankAtStalk_rankRing_tensorProduct (r : ℕ) (p : PrimeSpectrum (rankRing A Q r)) :
     rankAtStalk (rankRing A Q r ⊗[A] Q) p = r := by

@@ -8,30 +8,34 @@ module
 public import Mathlib.RingTheory.Henselian
 public import TauCeti.RingTheory.RootsOfUnity.LocalRing
 import TauCeti.RingTheory.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of unity of invertible order in a Henselian local ring
 
-Reduction modulo the maximal ideal of a Henselian local ring `R` identifies the `n`-th roots
-of unity of `R` with those of its residue field, whenever `n` is invertible in `R`.
+Reduction modulo the maximal ideal of a Henselian local ring $`R` identifies the $`n`-th roots
+of unity of $`R` with those of its residue field, whenever $`n` is invertible in $`R`.
 
-Surjectivity holds for every `n`. For `n = 0` it is surjectivity on units, and for `n ≠ 0` it is
-Hensel's lemma applied to `X ^ m - 1`, where `m` is the part of `n` prime to the exponential
-characteristic of the residue field, so that `m` is invertible and the roots are simple.
-Injectivity needs `n` to be invertible.
+Surjectivity holds for every $`n`. For $`n = 0` it is surjectivity on units, and for $`n \ne 0` it
+is Hensel's lemma applied to $`X^m - 1`, where $`m` is the part of $`n` prime to the exponential
+characteristic of the residue field, so that $`m` is invertible and the roots are simple.
+Injectivity needs $`n` to be invertible.
 
 ## Main results
 
-* `TauCeti.rootsOfUnityResidue_surjective`: every root of unity of the residue field lifts, for
-  every `n`.
-* `TauCeti.rootsOfUnityResidue_bijective` and `TauCeti.rootsOfUnityEquivResidueField`: reduction
-  is a bijection, and the resulting isomorphism with the roots of unity of the residue field.
-* `TauCeti.rootsOfUnityEquivResidueField_symm_mkOfPowEq`: its inverse sends the reduction of a
-  root of unity back to it.
+* {forward}`TauCeti.rootsOfUnityResidue_surjective`: every root of unity of the residue field lifts,
+  for every $`n`.
+* {forward}`TauCeti.rootsOfUnityResidue_bijective` and
+  {forward}`TauCeti.rootsOfUnityEquivResidueField`: reduction is a bijection, and the resulting
+  isomorphism with the roots of unity of the residue field.
+* {forward}`TauCeti.rootsOfUnityEquivResidueField_symm_mkOfPowEq`: its inverse sends the reduction
+  of a root of unity back to it.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §4.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §4.
 -/
 
 public section
@@ -44,8 +48,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] [HenselianLocalRing R]
 
-/-- **Every `n`-th root of unity of the residue field of a Henselian local ring lifts** to an
-`n`-th root of unity of the ring (for `n = 0`, every unit lifts to a unit). -/
+/-- *Every {lean}`n`-th root of unity of the residue field of a Henselian local ring lifts* to an
+{lean}`n`-th root of unity of the ring (for $`n = 0`, every unit lifts to a unit). -/
 theorem rootsOfUnityResidue_surjective {n : ℕ} :
     Function.Surjective (rootsOfUnityResidue (R := R) n) := by
   rintro ⟨α, hα⟩
@@ -82,14 +86,14 @@ theorem rootsOfUnityResidue_bijective {n : ℕ}
     (hn : IsUnit (n : R)) : Function.Bijective (rootsOfUnityResidue (R := R) n) :=
   ⟨rootsOfUnityResidue_injective hn, rootsOfUnityResidue_surjective⟩
 
-/-- **Roots of unity of invertible order lift uniquely along the residue map of a Henselian local
-ring**: reduction is an isomorphism between the `n`-th roots of unity of `R` and those of its
-residue field. -/
+/-- *Roots of unity of invertible order lift uniquely along the residue map of a Henselian local
+ring*: reduction is an isomorphism between the {lean}`n`-th roots of unity of {lean}`R` and those of
+its residue field. -/
 def rootsOfUnityEquivResidueField {n : ℕ}
     (hn : IsUnit (n : R)) : rootsOfUnity n R ≃* rootsOfUnity n (ResidueField R) :=
   MulEquiv.ofBijective _ (rootsOfUnityResidue_bijective hn)
 
-/-- The value of `rootsOfUnityEquivResidueField` is the reduction of the root of unity. -/
+/-- The value of {name}`rootsOfUnityEquivResidueField` is the reduction of the root of unity. -/
 @[simp]
 theorem coe_rootsOfUnityEquivResidueField {n : ℕ}
     (hn : IsUnit (n : R)) (ζ : rootsOfUnity n R) :
@@ -97,8 +101,8 @@ theorem coe_rootsOfUnityEquivResidueField {n : ℕ}
       residue R ((ζ : Rˣ) : R) :=
   coe_rootsOfUnityResidue n ζ
 
-/-- The inverse of `rootsOfUnityEquivResidueField` sends the reduction of an `n`-th root of unity
-`x` of `R` back to `x`. -/
+/-- The inverse of {name}`rootsOfUnityEquivResidueField` sends the reduction of an {lean}`n`-th root
+of unity {lean}`x` of {lean}`R` back to {lean}`x`. -/
 @[simp]
 theorem rootsOfUnityEquivResidueField_symm_mkOfPowEq {n : ℕ} [NeZero n] (hn : IsUnit (n : R))
     {x : R} (hx : x ^ n = 1) :

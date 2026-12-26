@@ -9,16 +9,18 @@ public import Mathlib.Algebra.Module.Projective
 public import Mathlib.RingTheory.Jacobson.Radical
 public import TauCeti.RingTheory.TwoSidedIdeal.Operations
 
+set_option doc.verso true
+
 /-!
 # Left heredity ideals
 
 We use two-sided ideals so that the quotient by a heredity ideal is a ring. Products
-are taken on the underlying left ideals. The right-handed condition on `J` is
-`J.op.IsLeftHeredity`.
+are taken on the underlying left ideals. The right-handed condition on $`J` is
+{forward}`TwoSidedIdeal.IsLeftHeredity` for the opposite ideal {name}`TwoSidedIdeal.op` of $`J`.
 
 ## References
 
-* V. Dlab and C. M. Ringel, *A construction for quasi-hereditary algebras*,
+* V. Dlab and C. M. Ringel, _A construction for quasi-hereditary algebras_,
   Compositio Math. 70 (1989), p. 164, §4 (with projectivity on the right).
 -/
 
@@ -27,7 +29,7 @@ public section
 variable {A : Type*} [Ring A]
 
 /-- A left heredity ideal is idempotent, projective as a left module and satisfies
-`J (rad A) J = 0`. -/
+$`J \operatorname{rad}(A) J = 0`. -/
 structure TwoSidedIdeal.IsLeftHeredity (J : TwoSidedIdeal A) : Prop where
   /-- The ideal is idempotent. -/
   idempotent : J.asIdeal * J.asIdeal = J.asIdeal

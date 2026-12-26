@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The socle of a module
 
-The **socle** of a module is the supremum of its simple submodules.  Mathlib already uses the
-submodule `sSup {m | IsSimpleModule R m}` as the object measuring how far a module is from being
-semisimple — `IsSemisimpleModule.of_sSup_simples_eq_top` and
-`sSup_simples_eq_top_iff_isSemisimpleModule` are stated with it — but does not name it.  This file
-names it and records the two properties that pin it down: it is itself semisimple, and its
-submodules are exactly the semisimple submodules.  So it is the largest semisimple submodule, and it
+The *socle* of a module is the supremum of its simple submodules. Mathlib already uses the submodule
+{lean}`fun (R M : Type) [Ring R] [AddCommGroup M] [Module R M] => sSup {m : Submodule R M | IsSimpleModule R m}`
+as the object measuring how far a module is from being semisimple —
+{name}`IsSemisimpleModule.of_sSup_simples_eq_top` and
+{name}`sSup_simples_eq_top_iff_isSemisimpleModule` are stated with it — but does not name it. This
+file names it and records the two properties that pin it down: it is itself semisimple, and its
+submodules are exactly the semisimple submodules. So it is the largest semisimple submodule, and it
 is everything exactly when the module is semisimple.
 
 ## Main definitions
 
-* `TauCeti.socle`: the supremum of the simple submodules of a module.
+* {forward}`TauCeti.socle`: the supremum of the simple submodules of a module.
 
 ## Main results
 
-* `TauCeti.le_socle` and `TauCeti.socle_le`: the defining supremum property.
-* `TauCeti.socle_le_ker_of_forall_not_injective`: test vanishing on simple submodules.
-* `TauCeti.socle_ne_bot_iff_exists_isAtom`: the socle is nonzero exactly when the module has a
-  simple submodule, that is, an atom of its submodule lattice.
-* `TauCeti.isSemisimpleModule_socle`: the socle is a semisimple module.
-* `TauCeti.le_socle_iff_isSemisimpleModule`: a submodule lies in the socle exactly when it is
-  semisimple, so the socle is the largest semisimple submodule.
-* `TauCeti.socle_eq_top_iff`: the socle is everything exactly for a semisimple module.
+* {forward}`TauCeti.le_socle` and {forward}`TauCeti.socle_le`: the defining supremum property.
+* {forward}`TauCeti.socle_le_ker_of_forall_not_injective`: test vanishing on simple submodules.
+* {forward}`TauCeti.socle_ne_bot_iff_exists_isAtom`: the socle is nonzero exactly when the module
+  has a simple submodule, that is, an atom of its submodule lattice.
+* {forward}`TauCeti.isSemisimpleModule_socle`: the socle is a semisimple module.
+* {forward}`TauCeti.le_socle_iff_isSemisimpleModule`: a submodule lies in the socle exactly when it
+  is semisimple, so the socle is the largest semisimple submodule.
+* {forward}`TauCeti.socle_eq_top_iff`: the socle is everything exactly for a semisimple module.
 -/
 
 public section
@@ -40,8 +44,9 @@ namespace TauCeti
 
 variable (R M : Type*) [Ring R] [AddCommGroup M] [Module R M]
 
-/-- The socle of a module: the supremum of its simple submodules.  It is the largest semisimple
-submodule, by `TauCeti.isSemisimpleModule_socle` and `TauCeti.le_socle_iff_isSemisimpleModule`. -/
+/-- The socle of a module: the supremum of its simple submodules. It is the largest semisimple
+submodule, by {forward}`TauCeti.isSemisimpleModule_socle` and
+{forward}`TauCeti.le_socle_iff_isSemisimpleModule`. -/
 def socle : Submodule R M :=
   sSup {m : Submodule R M | IsSimpleModule R m}
 
@@ -64,13 +69,13 @@ theorem socle_ne_bot_iff_exists_isAtom : socle R M ≠ ⊥ ↔ ∃ m : Submodule
   by_contra! hno
   exact h (le_bot_iff.1 (socle_le fun m hm ↦ (hno m (isSimpleModule_iff_isAtom.1 hm)).elim))
 
-/-- **The socle is semisimple.** -/
+/-- *The socle is semisimple.* -/
 instance isSemisimpleModule_socle : IsSemisimpleModule R (socle R M) := by
   rw [socle, sSup_eq_iSup]
   exact isSemisimpleModule_biSup_of_isSemisimpleModule_submodule
     fun m (_ : IsSimpleModule R m) ↦ inferInstance
 
-/-- **A submodule lies in the socle exactly when it is semisimple**, so the socle is the largest
+/-- *A submodule lies in the socle exactly when it is semisimple*, so the socle is the largest
 semisimple submodule. -/
 theorem le_socle_iff_isSemisimpleModule {N : Submodule R M} :
     N ≤ socle R M ↔ IsSemisimpleModule R N := by

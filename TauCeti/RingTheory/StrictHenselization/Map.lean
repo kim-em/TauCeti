@@ -7,11 +7,13 @@ module
 
 public import TauCeti.RingTheory.StrictHenselization.Local
 
+set_option doc.verso true
+
 /-!
 # Functoriality of pointed étale colimits
 
-A commuting square from `R → Ω` to `S → Ψ` induces a map of their pointed étale
-colimits. The construction sends an étale `R`-algebra `B` to `S ⊗[R] B`, with the point
+A commuting square from $`R \to \Omega` to $`S \to \Psi` induces a map of their pointed étale
+colimits. The construction sends an étale $`R`-algebra $`B` to $`S \otimes_{R} B`, with the point
 obtained by extending its original point. The induced map is local when the map
 between the pointing algebras is local. It is characterized by compatibility with the base
 maps and the points. Consequently these maps preserve identities and composition.
@@ -22,7 +24,8 @@ the functoriality of strict henselizations.
 ## References
 
 * Stacks Project, Tag 04GU.
-* Tau Ceti, `TauCeti.RingTheory.Henselization.Map`, for the functoriality interface.
+* Tau Ceti, {module -checked}`TauCeti.RingTheory.Henselization.Map`, for the functoriality
+  interface.
 -/
 
 public section

@@ -6,33 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Prismatic.Rigidity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of prisms
 
-A *map of prisms* `(A, I) → (B, J)` (Bhatt and Scholze, Definition 3.2) is a `δ`-map `f : A → B`
-with `f(I) ⊆ J`. By rigidity (`TauCeti.Prism.map_ideal_eq`) the extended ideal `I B` is then all
-of `J`. Maps of prisms contain the identities and are closed under composition, and a map is
-determined by its underlying ring homomorphism. A map of prisms commutes with the Frobenius
-lifts.
+A _map of prisms_ $`(A, I) \to (B, J)` (Bhatt and Scholze, Definition 3.2) is a $`\delta`-map
+$`f : A \to B` with $`f(I) \subseteq J`. By rigidity ({name}`TauCeti.Prism.map_ideal_eq`) the
+extended ideal $`I B` is then all of $`J`. Maps of prisms contain the identities and are closed
+under composition, and a map is determined by its underlying ring homomorphism. A map of prisms
+commutes with the Frobenius lifts.
 
 ## Main definitions
 
-* `TauCeti.Prism.Hom P Q`: maps of prisms `P → Q`, with `TauCeti.Prism.Hom.id` and
-  `TauCeti.Prism.Hom.comp`.
+* {forward}`TauCeti.Prism.Hom` $`P` $`Q`: maps of prisms $`P \to Q`, with
+  {forward}`TauCeti.Prism.Hom.id` and {forward}`TauCeti.Prism.Hom.comp`.
 
 ## Main results
 
-* `TauCeti.Prism.Hom.ext`: maps of prisms with the same underlying ring homomorphism are equal.
-* `TauCeti.Prism.Hom.map_mem`, `TauCeti.Prism.Hom.map_delta`,
-  `TauCeti.Prism.Hom.map_frobenius`: elementwise compatibility with the ideals, `δ` and the
-  Frobenius lifts.
-* `TauCeti.Prism.Hom.map_ideal_eq`: rigidity, `I B = J`.
-* `TauCeti.Prism.Hom.comp_frobenius`: maps of prisms commute with the Frobenius lifts.
+* {forward}`TauCeti.Prism.Hom.ext`: maps of prisms with the same underlying ring homomorphism are
+  equal.
+* {forward}`TauCeti.Prism.Hom.map_mem`, {forward}`TauCeti.Prism.Hom.map_delta`,
+  {forward}`TauCeti.Prism.Hom.map_frobenius`: elementwise compatibility with the ideals, $`\delta`
+  and the Frobenius lifts.
+* {forward}`TauCeti.Prism.Hom.map_ideal_eq`: rigidity, $`I B = J`.
+* {forward}`TauCeti.Prism.Hom.comp_frobenius`: maps of prisms commute with the Frobenius lifts.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022), §3,
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022), §3,
   Definition 3.2.
 -/
 
@@ -45,13 +49,13 @@ open DeltaRing
 variable {p : ℕ} [Fact p.Prime] {A B C D : Type*} [CommRing A] [CommRing B] [CommRing C]
   [CommRing D] [DeltaRing p A] [DeltaRing p B] [DeltaRing p C] [DeltaRing p D]
 
-/-- A **map of prisms** `(A, I) → (B, J)` (Bhatt and Scholze, Definition 3.2): a `δ`-map
-`f : A → B` with `f(I) ⊆ J`. -/
+/-- A *map of prisms* $`(A, I) \to (B, J)` (Bhatt and Scholze, Definition 3.2): a $`\delta`-map
+$`f : A \to B` with $`f(I) \subseteq J`. -/
 @[ext]
 structure Hom (P : Prism p A) (Q : Prism p B) where
   /-- The underlying ring homomorphism. -/
   toRingHom : A →+* B
-  /-- The underlying ring homomorphism is a `δ`-map. -/
+  /-- The underlying ring homomorphism is a $`\delta`-map. -/
   isDeltaMap : IsDeltaMap p toRingHom
   /-- The ideal of the source is carried into the ideal of the target. -/
   map_ideal_le : P.ideal.map toRingHom ≤ Q.ideal
@@ -78,7 +82,7 @@ theorem coe_toRingHom (f : Hom P Q) : ⇑f.toRingHom = f :=
 theorem map_mem (f : Hom P Q) {x : A} (hx : x ∈ P.ideal) : f x ∈ Q.ideal :=
   f.map_ideal_le (Ideal.mem_map_of_mem _ hx)
 
-/-- A map of prisms commutes with `δ`. -/
+/-- A map of prisms commutes with $`\delta`. -/
 @[simp]
 theorem map_delta (f : Hom P Q) (x : A) : f (delta p x) = delta p (f x) :=
   f.isDeltaMap.map_delta x
@@ -141,7 +145,7 @@ theorem comp_assoc (h : Hom R S) (g : Hom Q R) (f : Hom P Q) :
     (h.comp g).comp f = h.comp (g.comp f) :=
   Hom.ext (by simp only [comp_toRingHom, RingHom.comp_assoc])
 
-/-- **Rigidity**: a map of prisms `(A, I) → (B, J)` has `I B = J`. -/
+/-- *Rigidity*: a map of prisms $`(A, I) \to (B, J)` has $`I B = J`. -/
 @[simp]
 theorem map_ideal_eq (f : Hom P Q) : P.ideal.map f.toRingHom = Q.ideal :=
   Prism.map_ideal_eq P Q f.isDeltaMap f.map_ideal_le

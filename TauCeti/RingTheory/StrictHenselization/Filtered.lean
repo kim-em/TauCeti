@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Filtered.Basic
 
 import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Filtered pointed étale neighbourhoods
 
@@ -20,10 +22,10 @@ and localization at an idempotent equalize parallel pointed maps.
 ## References
 
 * Stacks Project, Tag 04GW.
-* Tau Ceti, `TauCeti.RingTheory.Henselization.Filtered`, for the tensor-product and
+* Tau Ceti, {module -checked}`TauCeti.RingTheory.Henselization.Filtered`, for the tensor-product and
   idempotent-localization filteredness method.
-* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at `9a20b3f`,
-  `StrictHenselizationConstruction.lean`, `PointedEtaleNeighborhood`.
+* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at commit 9a20b3f,
+  the file StrictHenselizationConstruction.lean, the source's declaration PointedEtaleNeighborhood.
 -/
 
 public section

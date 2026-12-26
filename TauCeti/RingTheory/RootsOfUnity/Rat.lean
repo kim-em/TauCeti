@@ -13,32 +13,42 @@ public import TauCeti.GroupTheory.Divisible.Rat
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Separable
 import TauCeti.RingTheory.RootsOfUnity.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic compatible systems of roots of unity
 
-A compatible system of roots of unity in a commutative ring `A` is a homomorphism
-`χ : Multiplicative ℚ →* Aˣ` with `χ (ofAdd 1) = 1`.
+A compatible system of roots of unity in a commutative ring $`A` is a homomorphism
+$`\chi \colon \operatorname{Multiplicative}(\mathbb{Q}) \to A^\times` with
+$`\chi(\operatorname{ofAdd}(1)) = 1`.
 
 ## Main definitions and results
 
-* `TauCeti.apply_ofAdd_one_eq_one_of_isRoot_cyclotomic`: a root of `Φ_n` at `ofAdd (n : ℚ)⁻¹`
-  forces `χ (ofAdd 1) = 1`.
-* `RingHom.ratRootLog`, `RingHom.ratRootLog_self`, `RingHom.ratRootLog_eq_zero_iff`: for
-  `ψ : A →+* K` into a domain with `(n : K) ≠ 0`, a cyclotomic system `ε` induces an additive map
-  `ker (eval 1) →+ ZMod n` sending `ε` to `1` with kernel `{χ | ψ (χ (1 / n)) = 1}`.
-* `RingHom.exists_zpow_inv_mul_apply_inv_natCast_eq_one`: over a domain `K` with `(n : K) ≠ 0`,
-  every compatible system differs from `ε ^ i` by one sent to `1` at `1 / n`.
-* `Submonoid.exists_mem_submonoid_and_exists_pow_eq`: over a domain `Localization S` with
-  `(n : Localization S) ≠ 0`, this ratio becomes an `n`-th power after inverting some `a ∈ S`.
+* {forward}`TauCeti.apply_ofAdd_one_eq_one_of_isRoot_cyclotomic`: a root of $`\Phi_n` at
+  {forward_lean (ns := Multiplicative)}`ofAdd (n : ℚ)⁻¹` forces
+  $`\chi(\operatorname{ofAdd}(1)) = 1`.
+* {forward}`RingHom.ratRootLog`, {forward}`RingHom.ratRootLog_self`,
+  {forward}`RingHom.ratRootLog_eq_zero_iff`: for a ring homomorphism $`\psi` from $`A` to $`K` into
+  a domain with $`(n : K) \ne 0`, a cyclotomic system $`\varepsilon` induces an additive map from
+  $`\ker(\operatorname{eval}(1))` to $`\operatorname{ZMod}(n)` sending $`\varepsilon` to $`1` with
+  kernel $`\{\chi \mid \psi(\chi(1 / n)) = 1\}`.
+* {forward}`RingHom.exists_zpow_inv_mul_apply_inv_natCast_eq_one`: over a domain $`K` with
+  $`(n : K) \ne 0`, every compatible system differs from $`\varepsilon^i` by one sent to $`1` at
+  $`1 / n`.
+* {forward}`Submonoid.exists_mem_submonoid_and_exists_pow_eq`: over a domain {name}`Localization`
+  $`S` with $`(n : \operatorname{Localization}(S)) \ne 0`, this ratio becomes an $`n`-th power after
+  inverting some $`a \in S`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/ProjectiveLine/ChernClass.lean`
-(`New.Variety.tateModule_apply_inv_mem_rootsOfUnity`, `New.Variety.tateRoot`,
-`New.Variety.isPrimitiveRoot_tateRoot_tateGen`, `New.Variety.isCohomEquiv_tensorPoint_tateGen`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+src/Lib/Cohomology/ProjectiveLine/ChernClass.lean (the source's lemma that Tate-module values at
+inverses are roots of unity, the source's Tate root definition, the source's lemma that the Tate
+root of the Tate generator is primitive, the source's cohomological-equivalence lemma for the tensor
+point of the Tate generator).
 -/
 
 public section
@@ -49,7 +59,7 @@ open Multiplicative
 
 namespace TauCeti
 
-/-- If `χ (ofAdd (n : ℚ)⁻¹)` is a root of `Φ_n`, then `χ (ofAdd 1) = 1`. -/
+/-- If {lean}`χ (ofAdd (n : ℚ)⁻¹)` is a root of $`\Phi_n`, then {lean}`χ (ofAdd 1) = 1`. -/
 theorem apply_ofAdd_one_eq_one_of_isRoot_cyclotomic {A : Type*} [CommRing A]
     {χ : Multiplicative ℚ →* Aˣ} {n : ℕ}
     (hχ : (Polynomial.cyclotomic n A).IsRoot (χ (ofAdd (n : ℚ)⁻¹) : A)) : χ (ofAdd 1) = 1 := by
@@ -68,8 +78,9 @@ variable {A K : Type*} [CommRing A] [CommRing K] [IsDomain K] {n : ℕ} [NeZero 
   (ψ : A →+* K) (ε : Multiplicative ℚ →* Aˣ)
   (hε : (Polynomial.cyclotomic n A).IsRoot (ε (ofAdd (n : ℚ)⁻¹) : A))
 
-/-- For `ψ : A →+* K` into a domain with `(n : K) ≠ 0` and a cyclotomic system `ε`, the discrete
-logarithm `ker (eval 1) →+ ZMod n` with respect to `ψ (ε (ofAdd (n : ℚ)⁻¹))`. -/
+/-- For {lean}`ψ : A →+* K` into a domain with $`(n : K) \ne 0` and a cyclotomic system {lean}`ε`,
+the discrete logarithm from $`\ker(\operatorname{eval}(1))` to $`\operatorname{ZMod}(n)` with
+respect to {lean}`ψ (ε (ofAdd (n : ℚ)⁻¹))`. -/
 noncomputable def ratRootLog :
     Additive (MonoidHom.eval (ofAdd (1 : ℚ)) : (Multiplicative ℚ →* Aˣ) →* Aˣ).ker →+ ZMod n :=
   have : NeZero n := ⟨fun h ↦ NeZero.ne (n : K) (by simp [h])⟩
@@ -85,7 +96,8 @@ noncomputable def ratRootLog :
       map_mul' := fun _ _ ↦ Subtype.ext (by simp) }
   hprim.zmodEquivRootsOfUnity.symm.toAddMonoidHom.comp evalRoot.toAdditive
 
-/-- The discrete logarithm `ψ.ratRootLog ε hε` sends the generator `ε` to `1 : ZMod n`. -/
+/-- The discrete logarithm {lean}`ψ.ratRootLog ε hε` sends the generator {lean}`ε` to
+{lean}`1 : ZMod n`. -/
 @[simp] theorem ratRootLog_self :
     ψ.ratRootLog ε hε (Additive.ofMul ⟨ε, TauCeti.apply_ofAdd_one_eq_one_of_isRoot_cyclotomic hε⟩) =
       1 := by
@@ -95,7 +107,8 @@ noncomputable def ratRootLog :
   simpa [ratRootLog] using
     hprim.zmodEquivRootsOfUnity_symm_apply_pow 1 (by simpa using hprim.mem_rootsOfUnity)
 
-/-- `χ` lies in the kernel of `ψ.ratRootLog ε hε` iff `ψ` sends `χ (ofAdd (n : ℚ)⁻¹)` to `1`. -/
+/-- {lean}`χ` lies in the kernel of {lean}`ψ.ratRootLog ε hε` iff {lean}`ψ` sends
+{lean}`χ.val (ofAdd (n : ℚ)⁻¹)` to $`1`. -/
 @[simp] theorem ratRootLog_eq_zero_iff
     (χ : (MonoidHom.eval (ofAdd (1 : ℚ)) : (Multiplicative ℚ →* Aˣ) →* Aˣ).ker) :
     ψ.ratRootLog ε hε (Additive.ofMul χ) = 0 ↔ ψ (χ.val (ofAdd (n : ℚ)⁻¹) : A) = 1 := by
@@ -103,8 +116,8 @@ noncomputable def ratRootLog :
   simp [ratRootLog, Subtype.ext_iff, Units.ext_iff]
 
 include hε in
-/-- Over `ψ : A →+* K` into a domain with `(n : K) ≠ 0`, every compatible system `χ` differs from
-`ε ^ i` by a system sent to `1` at `ofAdd (n : ℚ)⁻¹`. -/
+/-- Over {lean}`ψ : A →+* K` into a domain with $`(n : K) \ne 0`, every compatible system {lean}`χ`
+differs from $`\varepsilon^i` by a system sent to $`1` at {lean}`ofAdd (n : ℚ)⁻¹`. -/
 theorem exists_zpow_inv_mul_apply_inv_natCast_eq_one {χ : Multiplicative ℚ →* Aˣ}
     (hχ₁ : χ (ofAdd 1) = 1) : ∃ i : ℤ, ψ ((χ * (ε ^ i)⁻¹) (ofAdd (n : ℚ)⁻¹) : A) = 1 := by
   have hn : n ≠ 0 := fun h ↦ NeZero.ne (n : K) (by simp [h])
@@ -119,8 +132,9 @@ end RingHom
 
 namespace Submonoid
 
-/-- If `Localization S` is a domain with `(n : Localization S) ≠ 0`, every compatible system `χ`
-differs from `ε ^ i` by a system becoming an `n`-th power along any map inverting some `a ∈ S`. -/
+/-- If {lean}`Localization S` is a domain with {lean}`(n : Localization S) ≠ 0`, every compatible
+system {lean}`χ` differs from $`\varepsilon^i` by a system becoming an {lean}`n`-th power along any
+map inverting some $`a \in S`. -/
 theorem exists_mem_submonoid_and_exists_pow_eq {A : Type*} [CommRing A]
     (S : Submonoid A) [IsDomain (Localization S)] {n : ℕ} [NeZero (n : Localization S)]
     {ε χ : Multiplicative ℚ →* Aˣ}

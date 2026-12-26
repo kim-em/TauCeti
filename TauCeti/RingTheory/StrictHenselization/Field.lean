@@ -8,26 +8,30 @@ module
 public import TauCeti.RingTheory.StrictHenselization.Etale
 public import TauCeti.RingTheory.StrictHenselization.MaximalIdeal
 public import Mathlib.FieldTheory.IsSepClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict henselization of a field
 
-The colimit of the étale `K`-algebras pointed in a separable algebraic extension `Ω / K`
-is canonically `Ω`. The equivalence is the actual pointing map `toTarget`, so it identifies
-the structure map of the colimit with `K → Ω`, not with an unspecified field embedding.
-In particular the strict henselization of a field is its chosen separable closure.
+The colimit of the étale $`K`-algebras pointed in a separable algebraic extension $`\Omega / K` is
+canonically $`\Omega`. The equivalence is the actual pointing map
+{forward_lean (ns := TauCeti.StrictHenselization)}`toTarget`, so it identifies the structure map of
+the colimit with $`K \to \Omega`, not with an unspecified field embedding. In particular the strict
+henselization of a field is its chosen separable closure.
 
-The injectivity statement does not require the extension to be algebraic or separable:
-over a field, the maximal ideal of the pointed colimit is zero. Separability is needed only
-to ensure that all of `Ω` is reached. The structure map is bijective exactly when `K → Ω`
-is bijective. Thus it is bijective for a separably closed base, but not for a finite base
-with infinite separable closure.
+The injectivity statement does not require the extension to be algebraic or separable: over a field,
+the maximal ideal of the pointed colimit is zero. Separability is needed only to ensure that all of
+$`\Omega` is reached. The structure map is bijective exactly when $`K \to \Omega` is bijective. Thus
+it is bijective for a separably closed base, but not for a finite base with infinite separable
+closure.
 
 ## References
 
 * Stacks Project, Tags 04GP and 04GQ.
-* `TauCeti.StrictHenselization.maximalIdeal_eq_map` and
-  `TauCeti.StrictHenselization.toTarget_surjective` supply the maximal-ideal and
+* {name}`TauCeti.StrictHenselization.maximalIdeal_eq_map` and
+  {name}`TauCeti.StrictHenselization.toTarget_surjective` supply the maximal-ideal and
   standard-étale lifting arguments.
 -/
 
@@ -50,7 +54,7 @@ theorem toTarget_injective_of_field : Function.Injective (toTarget K Ω) := by
 variable [Algebra.IsSeparable K Ω]
 
 /-- The pointed étale colimit over a field is its chosen separable algebraic extension.
-For a separable closure `Ω`, this computes the strict henselization of `K`. -/
+For a separable closure {lean}`Ω`, this computes the strict henselization of {lean}`K`. -/
 noncomputable def algEquivOfField : algebra K Ω ≃ₐ[K] Ω := by
   let : Algebra (ResidueField K) Ω := (ResidueField.lift (algebraMap K Ω)).toAlgebra
   have : IsScalarTower K (ResidueField K) Ω :=

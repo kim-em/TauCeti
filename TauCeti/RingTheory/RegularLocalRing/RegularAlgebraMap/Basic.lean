@@ -11,37 +11,43 @@ public import TauCeti.RingTheory.RegularLocalRing.GeometricallyRegular
 
 import TauCeti.RingTheory.Flat.Tower
 import TauCeti.RingTheory.RegularLocalRing.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular ring maps
 
-A ring map `R → B` is *regular* if `B` is flat over `R` and, for every prime `p` of `R`, the
-fibre `κ(p) ⊗[R] B` is a geometrically regular `κ(p)`-algebra (Stacks, Definition 15.42.1). This
-is the condition imposed on the formal fibres of G-rings, and hence of quasi-excellent and
-excellent rings.
+A ring map $`R \to B` is _regular_ if $`B` is flat over $`R` and, for every prime $`p` of $`R`, the
+fibre $`\kappa(p) \otimes_{R} B` is a geometrically regular $`\kappa(p)`-algebra (Stacks, Definition
+15.42.1). This is the condition imposed on the formal fibres of G-rings, and hence of
+quasi-excellent and excellent rings.
 
 ## Main definitions and results
 
-* `TauCeti.Excellence.RegularAlgebraMap R B`: the structure map `R → B` is a regular ring map.
-* `TauCeti.Excellence.regularAlgebraMap_iff_geometricallyRegular`: over a field `k`, a regular
-  `k`-algebra is the same as a geometrically regular one.
-* `TauCeti.Excellence.RegularAlgebraMap.of_smooth`: smooth algebras are regular, since their
-  fibres are smooth over the residue fields.
-* `TauCeti.Excellence.RegularAlgebraMap.of_isLocalization`: localizations are regular, for
-  instance `R → R_p` and `ℤ → ℚ`.
-* `AlgEquiv.regularAlgebraMap`: regularity is invariant under isomorphisms of `R`-algebras.
-* `TauCeti.Excellence.RegularAlgebraMap.localization_base`: an algebra regular over `R` is regular
-  over any localization of `R` through which its structure map factors, for instance over a ring
-  isomorphic to `R`.
-* `RingHom.RegularAlgebraMap`: regularity of a ring homomorphism in its induced algebra structure.
-* `TauCeti.Excellence.RegularAlgebraMap.isRegularRing`: a Noetherian regular algebra over a regular
-  ring is a regular ring.
-* `TauCeti.Excellence.RegularAlgebraMap.of_faithfullyFlat`: if `R → C` is regular and `C` is
-  faithfully flat over an intermediate `R`-algebra `B`, then `R → B` is regular.
-* `RingEquiv.regularAlgebraMap_adicCompletion`: regularity of the completion map `A → Â` along an
-  ideal is transported along a ring isomorphism matching the ideals.
-* `Ideal.regularAlgebraMap_adicCompletion_of_isAdicComplete`: the completion map of a ring along an
-  ideal it is complete for is regular.
+* {forward}`TauCeti.Excellence.RegularAlgebraMap` for $`R` and $`B`: the structure map $`R \to B` is
+  a regular ring map.
+* {forward}`TauCeti.Excellence.regularAlgebraMap_iff_geometricallyRegular`: over a field $`k`, a
+  regular $`k`-algebra is the same as a geometrically regular one.
+* {forward}`TauCeti.Excellence.RegularAlgebraMap.of_smooth`: smooth algebras are regular, since
+  their fibres are smooth over the residue fields.
+* {forward}`TauCeti.Excellence.RegularAlgebraMap.of_isLocalization`: localizations are regular, for
+  instance $`R \to R_p` and $`\mathbb{Z} \to \mathbb{Q}`.
+* {forward}`AlgEquiv.regularAlgebraMap`: regularity is invariant under isomorphisms of
+  $`R`-algebras.
+* {forward}`TauCeti.Excellence.RegularAlgebraMap.localization_base`: an algebra regular over $`R` is
+  regular over any localization of $`R` through which its structure map factors, for instance over a
+  ring isomorphic to $`R`.
+* {forward}`RingHom.RegularAlgebraMap`: regularity of a ring homomorphism in its induced algebra
+  structure.
+* {forward}`TauCeti.Excellence.RegularAlgebraMap.isRegularRing`: a Noetherian regular algebra over a
+  regular ring is a regular ring.
+* {forward}`TauCeti.Excellence.RegularAlgebraMap.of_faithfullyFlat`: if $`R \to C` is regular and
+  $`C` is faithfully flat over an intermediate $`R`-algebra $`B`, then $`R \to B` is regular.
+* {forward}`RingEquiv.regularAlgebraMap_adicCompletion`: regularity of the completion map
+  {forward_lean}`A → Â` along an ideal is transported along a ring isomorphism matching the ideals.
+* {forward}`Ideal.regularAlgebraMap_adicCompletion_of_isAdicComplete`: the completion map of a ring
+  along an ideal it is complete for is regular.
 
 ## References
 
@@ -57,9 +63,10 @@ open TensorProduct
 
 namespace TauCeti.Excellence
 
-/-- An `R`-algebra `B` is a *regular algebra*, or `R → B` is a *regular ring map*, if `B` is flat
-over `R` and for every prime `p` of `R` the fibre `κ(p) ⊗[R] B` is geometrically regular over the
-residue field `κ(p)` (Stacks, Definition 15.42.1). -/
+/-- An {lean}`R`-algebra {lean}`B` is a _regular algebra_, or $`R \to B` is a _regular ring map_, if
+{lean}`B` is flat over {lean}`R` and for every prime $`p` of {lean}`R` the fibre
+$`\kappa(p) \otimes_{R} B` is geometrically regular over the residue field $`\kappa(p)` (Stacks,
+Definition 15.42.1). -/
 class RegularAlgebraMap (R : Type u) (B : Type v) [CommRing R] [CommRing B] [Algebra R B] :
     Prop where
   /-- A regular algebra is flat. -/
@@ -71,8 +78,9 @@ class RegularAlgebraMap (R : Type u) (B : Type v) [CommRing R] [CommRing B] [Alg
 
 attribute [instance] RegularAlgebraMap.flat RegularAlgebraMap.geometricallyRegular_fiber
 
-/-- Over a field `k`, a regular `k`-algebra is the same as a geometrically regular one: flatness
-is automatic and the only fibre is over the zero ideal, whose residue field is `k`. -/
+/-- Over a field {lean}`k`, a regular {lean}`k`-algebra is the same as a geometrically regular one:
+flatness is automatic and the only fibre is over the zero ideal, whose residue field is {lean}`k`.
+-/
 theorem regularAlgebraMap_iff_geometricallyRegular (k : Type u) (B : Type v) [Field k]
     [CommRing B] [Algebra k B] : RegularAlgebraMap k B ↔ GeometricallyRegular k B := by
   have h (p : Ideal k) [p.IsPrime] : Function.Bijective (algebraMap k p.ResidueField) := by
@@ -93,18 +101,18 @@ instance (priority := 100) of_smooth [Algebra.Smooth R B] : RegularAlgebraMap R 
   flat := inferInstance
   geometricallyRegular_fiber _ _ := inferInstance
 
-/-- A localization of `R` is a regular `R`-algebra: it is flat, and its fibres are localizations
-of the residue fields. -/
+/-- A localization of {lean}`R` is a regular {lean}`R`-algebra: it is flat, and its fibres are
+localizations of the residue fields. -/
 theorem of_isLocalization (M : Submonoid R) [IsLocalization M B] : RegularAlgebraMap R B where
   flat := IsLocalization.flat B M
   geometricallyRegular_fiber p _ :=
     .of_isLocalization (Algebra.algebraMapSubmonoid p.ResidueField M) (p.Fiber B)
 
-/-- The localization `Localization M` is a regular `R`-algebra. -/
+/-- The localization {lean}`Localization M` is a regular {lean}`R`-algebra. -/
 instance localization (M : Submonoid R) : RegularAlgebraMap R (Localization M) :=
   of_isLocalization M
 
-/-- Regularity of an algebra is invariant under isomorphisms of `R`-algebras. -/
+/-- Regularity of an algebra is invariant under isomorphisms of {lean}`R`-algebras. -/
 theorem _root_.AlgEquiv.regularAlgebraMap (e : B ≃ₐ[R] B') [RegularAlgebraMap R B] :
     RegularAlgebraMap R B' where
   flat := .of_linearEquiv e.symm.toLinearEquiv
@@ -112,9 +120,10 @@ theorem _root_.AlgEquiv.regularAlgebraMap (e : B ≃ₐ[R] B') [RegularAlgebraMa
     (Algebra.TensorProduct.congr (AlgEquiv.refl : p.ResidueField ≃ₐ[p.ResidueField] _)
       e).geometricallyRegular
 
-/-- Regularity of an algebra passes to a localization of the base: if `R'` is a localization of
-`R` at `M` and `B` is an `R'`-algebra that is regular over `R`, then `B` is regular over `R'`.
-Taking `M = IsUnit.submonoid R`, this covers a ring `R'` isomorphic to `R`. -/
+/-- Regularity of an algebra passes to a localization of the base: if {lean}`R'` is a localization
+of {lean}`R` at {lean}`M` and {lean}`B` is an {lean}`R'`-algebra that is regular over {lean}`R`,
+then {lean}`B` is regular over {lean}`R'`. Taking {lean}`M = IsUnit.submonoid R`, this covers a ring
+{lean}`R'` isomorphic to {lean}`R`. -/
 theorem localization_base {R' : Type*} [CommRing R'] [Algebra R R'] [Algebra R' B]
     [IsScalarTower R R' B] (M : Submonoid R) [IsLocalization M R'] [RegularAlgebraMap R B] :
     RegularAlgebraMap R' B where
@@ -129,10 +138,10 @@ theorem isRegularRing [IsRegularRing R] [IsNoetherianRing B] [RegularAlgebraMap 
   IsRegularRing.of_flat_of_isRegularRing_fiber (R := R) fun p _ ↦
     GeometricallyRegular.isRegularRing p.ResidueField
 
-/-- **Regularity descends along faithfully flat maps.** If `R → B → C` are ring maps such that
-`R → C` is regular and `C` is faithfully flat over `B`, then `R → B` is regular
+/-- *Regularity descends along faithfully flat maps.* If $`R \to B \to C` are ring maps such that
+$`R \to C` is regular and {lean}`C` is faithfully flat over {lean}`B`, then $`R \to B` is regular
 (Stacks, Tag 07NT). Faithful flatness cannot be weakened to flatness: the punctured cusp
-`k[t, t⁻¹]` is smooth over `k` and flat over the cusp `k[x, y] ⧸ (y² - x³)`. -/
+$`k[t, t^{-1}]` is smooth over $`k` and flat over the cusp $`k[x, y] / (y^2 - x^3)`. -/
 theorem of_faithfullyFlat (C : Type w) [CommRing C] [Algebra R C] [Algebra B C]
     [IsScalarTower R B C] [Module.FaithfullyFlat B C] [RegularAlgebraMap R C] :
     RegularAlgebraMap R B := by
@@ -157,10 +166,10 @@ end RegularAlgebraMap
 
 /-! ### Completion maps -/
 
-/-- Regularity of the completion map `A → Â` along an ideal `I` is transported along a ring
-isomorphism `e : A ≃+* A'` carrying `I` onto `I'`: then `A' → Â'` along `I'` is regular. For local
-rings and their maximal ideals, `IsLocalRing.map_ringEquiv_maximalIdeal e` supplies the
-hypothesis. -/
+/-- Regularity of the completion map {forward_lean}`A → Â` along an ideal {lean}`I` is transported
+along a ring isomorphism {lean}`e : A ≃+* A'` carrying {lean}`I` onto {lean}`I'`: then
+{forward_lean}`A' → Â'` along {lean}`I'` is regular. For local rings and their maximal ideals,
+{name}`IsLocalRing.map_ringEquiv_maximalIdeal` applied to {lean}`e` supplies the hypothesis. -/
 theorem _root_.RingEquiv.regularAlgebraMap_adicCompletion {A : Type u} {A' : Type v}
     [CommRing A] [CommRing A'] (e : A ≃+* A') {I : Ideal A} {I' : Ideal A'} (he : I.map e = I')
     [RegularAlgebraMap A (AdicCompletion I A)] :
@@ -172,8 +181,8 @@ theorem _root_.RingEquiv.regularAlgebraMap_adicCompletion {A : Type u} {A' : Typ
     .of_le_isUnit_of_bijective Algebra.algebraMapSubmonoid_isUnit_le e.bijective
   exact .localization_base (IsUnit.submonoid A)
 
-/-- The completion map `A → Â` of a ring along an ideal `I` for which `A` is `I`-adically complete
-is regular, being an isomorphism. -/
+/-- The completion map {forward_lean}`A → Â` of a ring along an ideal {lean}`I` for which {lean}`A`
+is {lean}`I`-adically complete is regular, being an isomorphism. -/
 theorem _root_.Ideal.regularAlgebraMap_adicCompletion_of_isAdicComplete {A : Type u} [CommRing A]
     (I : Ideal A) [IsAdicComplete I A] : RegularAlgebraMap A (AdicCompletion I A) :=
   (AdicCompletion.ofAlgEquiv I).regularAlgebraMap
@@ -213,16 +222,17 @@ def RingHom.RegularAlgebraMap {R : Type u} {S : Type v} [CommRing R] [CommRing S
     (f : R →+* S) : Prop :=
   @TauCeti.Excellence.RegularAlgebraMap R S _ _ f.toAlgebra
 
-/-- Ring homomorphism regularity is algebra regularity for the induced algebra structure.
-This is not tagged `@[simp]`: for an arbitrary `f`, simplification should preserve the named
-predicate rather than introduce `f.toAlgebra`. The `algebraMap` case simplifies via
-`RingHom.regularAlgebraMap_algebraMap_iff`. -/
+/-- Ring homomorphism regularity is algebra regularity for the induced algebra structure. This is
+not tagged {attr}`@[simp]`: for an arbitrary {lean}`f`, simplification should preserve the named
+predicate rather than introduce {lean}`f.toAlgebra`. The {name}`algebraMap` case simplifies via
+{forward}`RingHom.regularAlgebraMap_algebraMap_iff`. -/
 theorem RingHom.regularAlgebraMap_iff {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     (f : R →+* S) :
     f.RegularAlgebraMap ↔ @TauCeti.Excellence.RegularAlgebraMap R S _ _ f.toAlgebra :=
   Iff.rfl
 
-/-- The regularity of `algebraMap R S` is regularity for the given `Algebra R S` structure. -/
+/-- The regularity of {lean}`algebraMap R S` is regularity for the given {lean}`Algebra R S`
+structure. -/
 @[simp]
 theorem RingHom.regularAlgebraMap_algebraMap_iff {R : Type u} {S : Type v}
     [CommRing R] [CommRing S] [Algebra R S] :

@@ -10,6 +10,9 @@ public import Mathlib.RepresentationTheory.AlgebraRepresentation.Basic
 public import TauCeti.Algebra.Module.Equiv.Basic
 -- Proof-only: inverses `(x - a)⁻¹` of a transcendental element are linearly independent.
 import Mathlib.RingTheory.Algebraic.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's lemma for simple modules
@@ -17,61 +20,61 @@ import Mathlib.RingTheory.Algebraic.LinearIndependent
 This file packages the two forms of Schur's lemma used by the semisimple-algebra development.
 
 For simple modules over an arbitrary ring, Mathlib proves that a linear map is either bijective or
-zero (`LinearMap.bijective_or_eq_zero`). Consequently the entire hom group vanishes exactly when the
-two modules are not linearly equivalent. When an equivalence does exist, Mathlib's
-`LinearEquiv.arrowCongrAddEquiv` identifies the hom group with either endomorphism ring by
+zero ({name}`LinearMap.bijective_or_eq_zero`). Consequently the entire hom group vanishes exactly
+when the two modules are not linearly equivalent. When an equivalence does exist, Mathlib's
+{name}`LinearEquiv.arrowCongrAddEquiv` identifies the hom group with either endomorphism ring by
 composition; no separate construction is needed here.
 
-Over an algebraically closed field `k`, a domain algebra that is integral over `k` is `k` itself.
+Over an algebraically closed field $`k`, a domain algebra that is integral over $`k` is $`k` itself.
 The proof uses Mathlib's theorem that the algebra map from an algebraically closed field into such
 an algebra is bijective; a finite-dimensional division algebra is a special case, with integrality
 coming from finite dimensionality. The same collapse for the endomorphism ring of a
 finite-dimensional simple module is Mathlib's
-`IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed`, packaged here as an algebra equivalence.
-Without integrality, a division algebra of rank less than `#k` is still `k`: an element `x`
-outside `k` is transcendental, and the inverses `(x - a)⁻¹`, `a : k`, are linearly independent
-in the commutative double centralizer of `x`. Evaluation at a nonzero vector embeds the
-endomorphism ring of a simple module into the module, so Schur's lemma holds for simple modules
-of rank less than `#k`, such as modules of countable dimension over `ℂ`.
+{name}`IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed`, packaged here as an algebra
+equivalence. Without integrality, a division algebra of rank less than $`\#k` is still $`k`: an
+element $`x` outside $`k` is transcendental, and the inverses $`(x - a)^{-1}`, $`a : k`, are
+linearly independent in the commutative double centralizer of $`x`. Evaluation at a nonzero vector
+embeds the endomorphism ring of a simple module into the module, so Schur's lemma holds for simple
+modules of rank less than $`\#k`, such as modules of countable dimension over $`\mathbb{C}`.
 
-Both forms are then read as statements about dimensions, for a `k`-algebra `A` acting on modules
-that are `k`-modules compatibly: the hom space between inequivalent simple modules has dimension
-`0`, and between equivalent finite-dimensional simple modules it is a line. Transporting a hom
-space along an isomorphism of its target, `LinearEquiv.homCongrRight`, carries the endomorphism
-computation to an arbitrary equivalent target.
+Both forms are then read as statements about dimensions, for a $`k`-algebra $`A` acting on modules
+that are $`k`-modules compatibly: the hom space between inequivalent simple modules has dimension
+$`0`, and between equivalent finite-dimensional simple modules it is a line. Transporting a hom
+space along an isomorphism of its target, {name}`LinearEquiv.homCongrRight`, carries the
+endomorphism computation to an arbitrary equivalent target.
 
 ## Main results
 
-* `TauCeti.hom_eq_zero_of_isEmpty_linearEquiv`: every map between inequivalent simple modules is
-  zero.
-* `TauCeti.subsingleton_linearMap_iff_isEmpty_linearEquiv`: the corresponding characterization of
-  the whole hom group.
-* `TauCeti.nontrivial_linearMap_iff_nonempty_linearEquiv`: two simple modules are equivalent exactly
-  when their hom group is nontrivial.
-* `TauCeti.nonempty_algEquiv_self_of_isIntegral`: a domain algebra over an algebraically closed
-  field that is integral over that field is isomorphic to it as an algebra, with
-  `TauCeti.nonempty_algEquiv_self_of_finiteDimensional_divisionRing` the finite-dimensional
+* {forward}`TauCeti.hom_eq_zero_of_isEmpty_linearEquiv`: every map between inequivalent simple
+  modules is zero.
+* {forward}`TauCeti.subsingleton_linearMap_iff_isEmpty_linearEquiv`: the corresponding
+  characterization of the whole hom group.
+* {forward}`TauCeti.nontrivial_linearMap_iff_nonempty_linearEquiv`: two simple modules are
+  equivalent exactly when their hom group is nontrivial.
+* {forward}`TauCeti.nonempty_algEquiv_self_of_isIntegral`: a domain algebra over an algebraically
+  closed field that is integral over that field is isomorphic to it as an algebra, with
+  {forward}`TauCeti.nonempty_algEquiv_self_of_finiteDimensional_divisionRing` the finite-dimensional
   division algebra special case.
-* `IsAlgClosed.algebraMap_bijective_of_lift_rank_lt`: a division algebra over an algebraically
-  closed field `k` of rank less than `#k` is `k`; the inverses `(x - a)⁻¹` of an element outside
-  `k` would be `#k` many linearly independent elements.
-* `IsSimpleModule.algebraMap_end_bijective_of_lift_rank_lt`: consequently every endomorphism of
-  a simple module of rank less than `#k` is a scalar. This is Schur's lemma for modules of
-  countable dimension over `ℂ`, which need not be finite-dimensional.
-* `TauCeti.endAlgEquivSelfOfIsSimpleModule`: the endomorphism ring of a finite-dimensional simple
-  module over an algebraically closed field collapses to that field, canonically, as the inverse
-  of the structure map; `TauCeti.nonempty_end_algEquiv_self_of_isSimpleModule` is its existence
-  form.
-* `TauCeti.finrank_linearMap_eq_zero_of_isEmpty_linearEquiv` and
-  `LinearEquiv.finrank_linearMap_eq_one`: the two forms of Schur's lemma in
-  dimensions. More generally, `TauCeti.finiteDimensional_linearMap_of_isSimpleModule` shows that
-  maps from any finite-dimensional module into a simple module form a finite-dimensional space.
-  In particular `TauCeti.finrank_end_pos`: the endomorphism ring of a finite-dimensional simple
-  module has positive dimension.
+* {forward}`IsAlgClosed.algebraMap_bijective_of_lift_rank_lt`: a division algebra over an
+  algebraically closed field $`k` of rank less than $`\#k` is $`k`; the inverses $`(x - a)^{-1}` of
+  an element outside $`k` would be $`\#k` many linearly independent elements.
+* {forward}`IsSimpleModule.algebraMap_end_bijective_of_lift_rank_lt`: consequently every
+  endomorphism of a simple module of rank less than $`\#k` is a scalar. This is Schur's lemma for
+  modules of countable dimension over $`\mathbb{C}`, which need not be finite-dimensional.
+* {forward}`TauCeti.endAlgEquivSelfOfIsSimpleModule`: the endomorphism ring of a finite-dimensional
+  simple module over an algebraically closed field collapses to that field, canonically, as the
+  inverse of the structure map; {forward}`TauCeti.nonempty_end_algEquiv_self_of_isSimpleModule` is
+  its existence form.
+* {forward}`TauCeti.finrank_linearMap_eq_zero_of_isEmpty_linearEquiv` and
+  {forward}`LinearEquiv.finrank_linearMap_eq_one`: the two forms of Schur's lemma in dimensions.
+  More generally, {forward}`TauCeti.finiteDimensional_linearMap_of_isSimpleModule` shows that maps
+  from any finite-dimensional module into a simple module form a finite-dimensional space. In
+  particular {forward}`TauCeti.finrank_end_pos`: the endomorphism ring of a finite-dimensional
+  simple module has positive dimension.
 
 ## References
 
-See N. Jacobson, *Basic Algebra II*, Chapter 3, or T. Y. Lam, *A First Course in Noncommutative
+See N. Jacobson, _Basic Algebra II_, Chapter 3, or T. Y. Lam, *A First Course in Noncommutative
 Rings*, Chapter 1. For the cardinality form, see J. N. Bernstein, *Representations of p-adic
 groups*, lecture notes by K. E. Rumelhart, Harvard University, 1992, Chapter I, §4.2, Lemma 8
 and Schur's Lemma.
@@ -91,10 +94,10 @@ variable {R : Type u} [Ring R]
 variable {M : Type v} {N : Type w} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 variable [IsSimpleModule R M] [IsSimpleModule R N]
 
-/-- **Schur's lemma, vanishing form.** A linear map between simple modules is zero if the two
+/-- *Schur's lemma, vanishing form.* A linear map between simple modules is zero if the two
 modules are not linearly equivalent.
 
-The `IsEmpty` hypothesis is the constructive form of saying that no equivalence exists. -/
+The {name}`IsEmpty` hypothesis is the constructive form of saying that no equivalence exists. -/
 theorem hom_eq_zero_of_isEmpty_linearEquiv (h : IsEmpty (M ≃ₗ[R] N)) (f : M →ₗ[R] N) :
     f = 0 := by
   rcases f.bijective_or_eq_zero with hf | hf
@@ -139,8 +142,8 @@ section Domain
 
 variable [Ring D] [IsDomain D] [Algebra k D]
 
-/-- A domain algebra over an algebraically closed field `k` that is integral over `k` is `k`
-itself, as an isomorphism of algebras.
+/-- A domain algebra over an algebraically closed field {lean}`k` that is integral over {lean}`k` is
+{lean}`k` itself, as an isomorphism of algebras.
 
 Mathlib proves that the algebra map from an algebraically closed field to such an algebra is
 bijective; this packages that bijection as an algebra equivalence. -/
@@ -152,15 +155,16 @@ end Domain
 
 /-- A finite-dimensional division algebra over an algebraically closed field is the field itself,
 as an isomorphism of algebras. Finite dimensionality supplies integrality, so this is the
-special case of `nonempty_algEquiv_self_of_isIntegral` that the semisimple-algebra development
+special case of {name}`nonempty_algEquiv_self_of_isIntegral` that the semisimple-algebra development
 uses. -/
 theorem nonempty_algEquiv_self_of_finiteDimensional_divisionRing [DivisionRing D] [Algebra k D]
     [FiniteDimensional k D] : Nonempty (D ≃ₐ[k] k) :=
   nonempty_algEquiv_self_of_isIntegral
 
-/-- **A division algebra of rank less than the cardinality of an algebraically closed field `k`
-is `k`**: the structure map `k → D` is bijective. In particular a division algebra of countable
-dimension over an uncountable algebraically closed field, such as `ℂ`, is the field itself. -/
+/-- *A division algebra of rank less than the cardinality of an algebraically closed field {lean}`k`
+is {lean}`k`*: the structure map $`k \to D` is bijective. In particular a division algebra of
+countable dimension over an uncountable algebraically closed field, such as $`\mathbb{C}`, is the
+field itself. -/
 theorem _root_.IsAlgClosed.algebraMap_bijective_of_lift_rank_lt [DivisionRing D] [Algebra k D]
     (h : Cardinal.lift.{u} (Module.rank k D) < Cardinal.lift.{v} (Cardinal.mk k)) :
     Function.Bijective (algebraMap k D) := by
@@ -195,18 +199,18 @@ variable {k : Type u} {A : Type v} {S : Type w} [Field k] [IsAlgClosed k] [Ring 
 variable [AddCommGroup S] [Module k S] [Module A S] [IsScalarTower k A S] [IsSimpleModule A S]
 variable [FiniteDimensional k S]
 
-/-- **Schur's lemma over an algebraically closed field.** The endomorphism ring of a
-finite-dimensional simple module over a `k`-algebra is the field `k` itself.
+/-- *Schur's lemma over an algebraically closed field.* The endomorphism ring of a
+finite-dimensional simple module over a {lean}`k`-algebra is the field {lean}`k` itself.
 
-Mathlib's `IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed` proves that every such
+Mathlib's {name}`IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed` proves that every such
 endomorphism is a scalar; this packages that bijection as an algebra equivalence. Finite
 dimensionality is needed: an infinite-dimensional simple module can have a larger division
 endomorphism ring.
 
-The equivalence involves no choices: it is the inverse of the structure map `k → End A S`, which
-Schur's lemma proves bijective. Its inverse is therefore `algebraMap` on the nose, and the scalar
-attached to an endomorphism is characterized by
-`TauCeti.endAlgEquivSelfOfIsSimpleModule_smul`. -/
+The equivalence involves no choices: it is the inverse of the structure map
+$`k \to \operatorname{End} A S`, which Schur's lemma proves bijective. Its inverse is therefore
+{name}`algebraMap` on the nose, and the scalar attached to an endomorphism is characterized by
+{forward}`TauCeti.endAlgEquivSelfOfIsSimpleModule_smul`. -/
 noncomputable def endAlgEquivSelfOfIsSimpleModule : Module.End A S ≃ₐ[k] k :=
   (AlgEquiv.ofBijective (Algebra.ofId k (Module.End A S))
     (IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed k)).symm
@@ -240,11 +244,11 @@ section SimpleEndRank
 variable (k : Type u) {A : Type v} {S : Type w} [Field k] [IsAlgClosed k] [Ring A] [Algebra k A]
 variable [AddCommGroup S] [Module k S] [Module A S] [IsScalarTower k A S] [IsSimpleModule A S]
 
-/-- **Schur's lemma for simple modules of rank less than the cardinality of the field.** If a
-simple module over a `k`-algebra, `k` algebraically closed, has `k`-rank less than `#k`, then
-every endomorphism is a scalar. This replaces the finite dimensionality assumed by Mathlib's
-`IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed` by a cardinality bound, which covers
-modules of countable dimension over `ℂ`. -/
+/-- *Schur's lemma for simple modules of rank less than the cardinality of the field.* If a simple
+module over a {lean}`k`-algebra, {lean}`k` algebraically closed, has {lean}`k`-rank less than
+$`\#k`, then every endomorphism is a scalar. This replaces the finite dimensionality assumed by
+Mathlib's {name}`IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed` by a cardinality bound,
+which covers modules of countable dimension over $`\mathbb{C}`. -/
 theorem _root_.IsSimpleModule.algebraMap_end_bijective_of_lift_rank_lt
     (h : Cardinal.lift.{u} (Module.rank k S) < Cardinal.lift.{w} (Cardinal.mk k)) :
     Function.Bijective (algebraMap k (Module.End A S)) := by
@@ -271,14 +275,14 @@ variable {k A S N : Type*} [CommSemiring k] [Ring A] [Algebra k A]
 variable [AddCommGroup S] [Module A S] [IsSimpleModule A S]
 variable [AddCommGroup N] [Module k N] [Module A N] [IsScalarTower k A N] [IsSimpleModule A N]
 
-/-- **Schur's lemma, vanishing form, in dimensions.**  Between inequivalent simple modules the
+/-- *Schur's lemma, vanishing form, in dimensions.*  Between inequivalent simple modules the
 hom space is trivial, hence of dimension zero.
 
-Schur's lemma is normally read with a field of scalars, but this half of it does not need one.
-The conclusion is a statement about the zero module, whose `Module.finrank` vanishes over any
-nontrivial commutative semiring, and `k` is nontrivial because it acts on the nontrivial simple
-module `N`. So the result is available wherever the simple modules live over an algebra, without
-first arranging a field to measure the hom space in. -/
+Schur's lemma is normally read with a field of scalars, but this half of it does not need one. The
+conclusion is a statement about the zero module, whose {name}`Module.finrank` vanishes over any
+nontrivial commutative semiring, and {lean}`k` is nontrivial because it acts on the nontrivial
+simple module {lean}`N`. So the result is available wherever the simple modules live over an
+algebra, without first arranging a field to measure the hom space in. -/
 theorem finrank_linearMap_eq_zero_of_isEmpty_linearEquiv (h : IsEmpty (S ≃ₗ[A] N)) :
     Module.finrank k (S →ₗ[A] N) = 0 := by
   have : Subsingleton (S →ₗ[A] N) := subsingleton_linearMap_of_isEmpty_linearEquiv h
@@ -320,8 +324,8 @@ theorem finiteDimensional_linearMap_of_isSimpleModule : FiniteDimensional k (S �
   · have : Subsingleton (S →ₗ[A] N) := ⟨fun f g ↦ by simp_all⟩
     infer_instance
 
-/-- The division algebra `End_A(S)` of a simple module that is finite-dimensional over `k` has
-positive dimension over `k`. -/
+/-- The division algebra $`\operatorname{End}_A(S)` of a simple module that is finite-dimensional
+over {lean}`k` has positive dimension over {lean}`k`. -/
 theorem finrank_end_pos [IsSimpleModule A S] : 0 < Module.finrank k (Module.End A S) := by
   have : FiniteDimensional k (Module.End A S) := finiteDimensional_linearMap_of_isSimpleModule
   have : Nontrivial S := IsSimpleModule.nontrivial A S
@@ -355,7 +359,7 @@ variable [AddCommGroup S] [Module k S] [Module A S] [IsScalarTower k A S] [IsSim
 variable [FiniteDimensional k S]
 variable {N : Type*} [AddCommGroup N] [Module k N] [Module A N] [IsScalarTower k A N]
 
-/-- **Schur's lemma over an algebraically closed field, in dimensions.**  Between equivalent
+/-- *Schur's lemma over an algebraically closed field, in dimensions.*  Between equivalent
 finite-dimensional simple modules the hom space is a line: every map is a scalar multiple of a
 fixed isomorphism. -/
 theorem _root_.LinearEquiv.finrank_linearMap_eq_one (e : S ≃ₗ[A] N) :

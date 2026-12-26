@@ -17,35 +17,39 @@ import TauCeti.RingTheory.KrullDimension.Quotient
 import TauCeti.RingTheory.Localization.Ideal
 import TauCeti.RingTheory.RegularLocalRing.Basic
 import TauCeti.RingTheory.RegularLocalRing.OfQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many non-regular points on a one-dimensional special fibre
 
-Let `A` be a Noetherian ring and `π ∈ A` a nonzerodivisor such that `A ⧸ (π)` is a Nagata ring of
-Krull dimension at most one; for instance, `A` is a flat algebra of finite type over a discrete
-valuation ring with uniformizer `π` whose special fibre is a curve. If `A` is regular at the
-minimal primes of `(π)`, the generic points of the special fibre, then only finitely many primes
-containing `π` are non-regular points of `A`. For the total space of a normal model of a curve
-over a discrete valuation ring, this says that the model has only finitely many singular points
-in its special fibre: that is one of the hypotheses of Lipman's resolution of two-dimensional
+Let $`A` be a Noetherian ring and $`\pi \in A` a nonzerodivisor such that $`A / (\pi)` is a Nagata
+ring of Krull dimension at most one; for instance, $`A` is a flat algebra of finite type over a
+discrete valuation ring with uniformizer $`\pi` whose special fibre is a curve. If $`A` is regular
+at the minimal primes of $`(\pi)`, the generic points of the special fibre, then only finitely many
+primes containing $`\pi` are non-regular points of $`A`. For the total space of a normal model of a
+curve over a discrete valuation ring, this says that the model has only finitely many singular
+points in its special fibre: that is one of the hypotheses of Lipman's resolution of two-dimensional
 schemes by normalized blowups, and it holds without any excellence assumption on the discrete
 valuation ring.
 
-The proof spreads regularity out from each minimal prime `q` of `(π)`. The local ring `A_q` is a
-discrete valuation ring, so `q` is generated near `q` by a single nonzerodivisor `t`; on a basic
-open neighbourhood `D(r)` of `q`, regularity of `A` at a prime containing `q` then follows from
-regularity of the domain `A ⧸ q` there. As `A ⧸ q` is a one-dimensional Japanese domain, it is
-integrally closed, hence regular, on a nonempty basic open `D(b)`. The non-regular primes
-containing `q` therefore contain `q + (r b)`, and these are maximal, hence finitely many.
+The proof spreads regularity out from each minimal prime $`q` of $`(\pi)`. The local ring $`A_q` is
+a discrete valuation ring, so $`q` is generated near $`q` by a single nonzerodivisor $`t`; on a
+basic open neighbourhood $`D(r)` of $`q`, regularity of $`A` at a prime containing $`q` then follows
+from regularity of the domain $`A / q` there. As $`A / q` is a one-dimensional Japanese domain, it
+is integrally closed, hence regular, on a nonempty basic open $`D(b)`. The non-regular primes
+containing $`q` therefore contain $`q + (r b)`, and these are maximal, hence finitely many.
 
 ## Main results
 
-* `TauCeti.Excellence.exists_ne_zero_basicOpen_subset_regularLocus`: the regular locus of a
+* {forward}`TauCeti.Excellence.exists_ne_zero_basicOpen_subset_regularLocus`: the regular locus of a
   Noetherian N-1 domain of dimension at most one contains a nonempty basic open.
-* `TauCeti.Excellence.exists_notMem_forall_comap_mem_regularLocus_of_height_eq_one`: regularity at a
-  prime `q` of height one spreads to the primes near `q` at which `A ⧸ q` is regular.
-* `TauCeti.Excellence.finite_zeroLocus_sdiff_regularLocus`: only finitely many primes containing
-  `π` are non-regular.
+* {forward}`TauCeti.Excellence.exists_notMem_forall_comap_mem_regularLocus_of_height_eq_one`:
+  regularity at a prime $`q` of height one spreads to the primes near $`q` at which $`A / q` is
+  regular.
+* {forward}`TauCeti.Excellence.finite_zeroLocus_sdiff_regularLocus`: only finitely many primes
+  containing $`\pi` are non-regular.
 
 ## References
 
@@ -58,10 +62,10 @@ public section
 
 namespace TauCeti.Excellence
 
-/-- **The regular locus of a one-dimensional N-1 domain contains a nonempty basic open.** If `B`
-is a Noetherian N-1 domain of Krull dimension at most one, for instance a one-dimensional domain
-of finite type over a field, there is a nonzero `b` such that `B` is regular at every prime not
-containing `b`: on `D(b)` the domain `B` is integrally closed, hence a Dedekind domain. -/
+/-- *The regular locus of a one-dimensional N-1 domain contains a nonempty basic open.* If {lean}`B`
+is a Noetherian N-1 domain of Krull dimension at most one, for instance a one-dimensional domain of
+finite type over a field, there is a nonzero $`b` such that {lean}`B` is regular at every prime not
+containing $`b`: on $`D(b)` the domain {lean}`B` is integrally closed, hence a Dedekind domain. -/
 theorem exists_ne_zero_basicOpen_subset_regularLocus (B : Type*) [CommRing B] [IsDomain B]
     [IsNoetherianRing B] [Ring.IsN1 B] [Ring.KrullDimLE 1 B] :
     ∃ b : B, b ≠ 0 ∧ (PrimeSpectrum.basicOpen b : Set (PrimeSpectrum B)) ⊆ regularLocus B := by
@@ -87,10 +91,10 @@ theorem exists_ne_zero_basicOpen_subset_regularLocus (B : Type*) [CommRing B] [I
 
 variable {A : Type*} [CommRing A] [IsNoetherianRing A]
 
-/-- **Regularity spreads out from a regular prime of height one.** Let `q` be a prime of height one
-of a Noetherian ring `A` at which `A` is regular. Then there is `r ∉ q` such that `A` is regular at
-every prime containing `q` and not containing `r` at which `A ⧸ q` is regular: near `q`, the
-ideal `q` is generated by a single nonzerodivisor. -/
+/-- *Regularity spreads out from a regular prime of height one.* Let {lean}`q` be a prime of height
+one of a Noetherian ring {lean}`A` at which {lean}`A` is regular. Then there is $`r \notin q` such
+that {lean}`A` is regular at every prime containing {lean}`q` and not containing $`r` at which
+$`A / q` is regular: near {lean}`q`, the ideal {lean}`q` is generated by a single nonzerodivisor. -/
 theorem exists_notMem_forall_comap_mem_regularLocus_of_height_eq_one {q : Ideal A} [q.IsPrime]
     (hq : q.height = 1) (hreg : IsRegularLocalRing (Localization.AtPrime q)) :
     ∃ r ∉ q, ∀ P : PrimeSpectrum (A ⧸ q), Ideal.Quotient.mk q r ∉ P.asIdeal →
@@ -133,8 +137,8 @@ theorem exists_notMem_forall_comap_mem_regularLocus_of_height_eq_one {q : Ideal 
 
 variable {π : A}
 
-/-- The non-regular primes containing a minimal prime `q` of `(π)` are finitely many: they contain
-`q` and a fixed element outside `q`. -/
+/-- The non-regular primes containing a minimal prime {lean}`q` of $`(\pi)` are finitely many: they
+contain {lean}`q` and a fixed element outside {lean}`q`. -/
 private lemma finite_zeroLocus_sdiff_regularLocus_of_mem_minimalPrimes (hπ : π ∈ nonZeroDivisors A)
     [Ring.IsNagata (A ⧸ Ideal.span {π})] [Ring.KrullDimLE 1 (A ⧸ Ideal.span {π})] {q : Ideal A}
     [q.IsPrime] (hq : q ∈ (Ideal.span {π}).minimalPrimes)
@@ -162,10 +166,10 @@ private lemma finite_zeroLocus_sdiff_regularLocus_of_mem_minimalPrimes (hπ : π
   refine ⟨hqp, by_contra fun h ↦ hpreg (hr P (fun h' ↦ h (Ideal.mul_mem_right _ _ h')) (hb ?_))⟩
   exact (PrimeSpectrum.mem_basicOpen _ _).mpr fun h' ↦ h (Ideal.mul_mem_left _ _ h')
 
-/-- **A one-dimensional special fibre has finitely many non-regular points.** Let `A` be a
-Noetherian ring and `π` a nonzerodivisor of `A` such that `A ⧸ (π)` is a Nagata ring of dimension
-at most one. If `A` is regular at every minimal prime of `(π)`, then only finitely many primes
-containing `π` are not in the regular locus of `A`. -/
+/-- *A one-dimensional special fibre has finitely many non-regular points.* Let {lean}`A` be a
+Noetherian ring and {lean}`π` a nonzerodivisor of {lean}`A` such that $`A / (\pi)` is a Nagata ring
+of dimension at most one. If {lean}`A` is regular at every minimal prime of $`(\pi)`, then only
+finitely many primes containing {lean}`π` are not in the regular locus of {lean}`A`. -/
 theorem finite_zeroLocus_sdiff_regularLocus (hπ : π ∈ nonZeroDivisors A)
     [Ring.IsNagata (A ⧸ Ideal.span {π})] [Ring.KrullDimLE 1 (A ⧸ Ideal.span {π})]
     (hreg : ∀ q : PrimeSpectrum A, q.asIdeal ∈ (Ideal.span {π}).minimalPrimes →

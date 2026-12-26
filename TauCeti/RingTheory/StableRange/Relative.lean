@@ -11,57 +11,66 @@ public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import TauCeti.RingTheory.StableRange
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative unimodular vectors and relative stable range
 
-Let `A` be a commutative ring and `I` an ideal of `A`. A **relative unimodular vector at level
-`I`** is a unimodular vector `v : ι → A` congruent modulo `I` to a standard basis vector `e_{i₀}`:
-`v i₀ ≡ 1` and `v i ≡ 0` modulo `I` for `i ≠ i₀`. These vectors, written `Um(A, I)`, form the set
-`Ideal.relUnimodular I i₀`. At the zero ideal the only one is `e_{i₀}`, and at the unit ideal they
-are all unimodular vectors.
+Let $`A` be a commutative ring and $`I` an ideal of $`A`. A *relative unimodular vector at level
+$`I`* is a unimodular vector $`v : \iota \to A` congruent modulo $`I` to a standard basis vector
+$`e_{i_0}`: $`v i_0 \equiv 1` and $`v i \equiv 0` modulo $`I` for $`i \ne i_0`. These vectors,
+written $`\operatorname{Um}(A, I)`, form the set {forward}`Ideal.relUnimodular` of $`I` and $`i_0`.
+At the zero ideal the only one is $`e_{i_0}`, and at the unit ideal they are all unimodular vectors.
 
-The congruence subgroup `GL(A, I)`, the kernel of reduction `GL(A) → GL(A ⧸ I)`, acts on column
-vectors by `g • v = g *ᵥ v` and preserves `Um(A, I)`. These vectors and their orbits under
-congruence and relative elementary matrices control the finite-rank stability theorems for the
-relative groups `SLₙ(A, I)` of Bass, Milnor and Serre.
+The congruence subgroup $`\operatorname{GL}(A, I)`, the kernel of reduction
+$`\operatorname{GL}(A) \to \operatorname{GL}(A / I)`, acts on column vectors by
+$`g \cdot v = g \mathbin{*_v} v` and preserves $`\operatorname{Um}(A, I)`. These vectors and their
+orbits under congruence and relative elementary matrices control the finite-rank stability theorems
+for the relative groups $`\operatorname{SL}_n(A, I)` of Bass, Milnor and Serre.
 
-The bound `HasStableRangeLE R s` has a relative form, over any ring `R` and two-sided ideal `I`.
-If `(a₀, …, aₘ)` is unimodular, `aₘ ∈ I` and `m ≥ s`, then the shortening `(aᵢ + aₘ cᵢ)ᵢ<ₘ` can
-be achieved with all `cᵢ ∈ I`. If `∑ aᵢ bᵢ = 1`, replacing `aₘ` by `aₘ bₘ aₘ` keeps the row
-unimodular; shortening that row with some `dᵢ` gives `cᵢ = bₘ aₘ dᵢ ∈ I`. Over a commutative ring
-this is the classical device of replacing `aₘ` by a multiple of `aₘ²`. For a vector of `Um(A, I)`
-the shortened vector lies again in `Um(A, I)`.
+The bound {name}`TauCeti.HasStableRangeLE` for R and s has a relative form, over any ring $`R` and
+two-sided ideal $`I`. If $`(a_0, \ldots, a_m)` is unimodular, $`a_m \in I` and $`m \ge s`, then the
+shortening $`(a_i + a_m c_i)_{i < m}` can be achieved with all $`c_i \in I`. If
+$`\sum_i a_i b_i = 1`, replacing $`a_m` by $`a_m b_m a_m` keeps the row unimodular; shortening that
+row with some $`d_i` gives $`c_i = b_m a_m d_i \in I`. Over a commutative ring this is the classical
+device of replacing $`a_m` by a multiple of $`a_m^2`. For a vector of $`\operatorname{Um}(A, I)` the
+shortened vector lies again in $`\operatorname{Um}(A, I)`.
 
-In rank two, `SL₂(A, I)` acts transitively on `Um(A, I)` over every commutative ring: if
-`a x + b y = 1` with `a ≡ 1` and `b ≡ 0` modulo `I`, then
-`[[a, -y (1 - a)], [b, x + y b]]` has determinant `1`, is congruent to `1` modulo `I`, and has
-first column `(a, b)`.
+In rank two, $`\operatorname{SL}_2(A, I)` acts transitively on $`\operatorname{Um}(A, I)` over every
+commutative ring: if $`a x + b y = 1` with $`a \equiv 1` and $`b \equiv 0` modulo $`I`, then
+$`\begin{pmatrix} a & -y(1 - a) \\ b & x + y b \end{pmatrix}` has determinant $`1`, is congruent to
+$`1` modulo $`I`, and has first column $`(a, b)`.
 
 ## Main definitions
 
-* `Ideal.relUnimodular I i₀`: the unimodular vectors congruent to `e_{i₀}` modulo `I`.
+* {forward}`Ideal.relUnimodular` of $`I` and $`i_0`: the unimodular vectors congruent to $`e_{i_0}`
+  modulo $`I`.
 
 ## Main results
 
-* `Ideal.mem_relUnimodular_iff_comp`: membership through the reduction map `A → A ⧸ I`.
-* `Ideal.relUnimodular_bot`, `Ideal.relUnimodular_top`: the levels `0` and `A`.
-* `Ideal.smul_mem_relUnimodular_iff`: matrices congruent to `1` modulo `I` preserve `Um(A, I)`.
-* `TauCeti.HasStableRangeLE.exists_isUnimodular_add_mul_mem`: relative shortening over any ring,
-  with coefficients in a two-sided ideal `I`.
-* `TauCeti.HasStableRangeLE.exists_add_mul_mem_relUnimodular`: shortening `Um(A, I)` in rank
-  `m + 1` to `Um(A, I)` in rank `m`, for `m ≥ s`.
-* `Ideal.exists_specialLinearGroup_mulVec_single_eq`: every vector of `Um(A, I)` of length two is
-  the first column of a matrix of `SL₂(A)` congruent to `1` modulo `I`.
-* `Ideal.exists_specialLinearGroup_mulVec_eq`: `SL₂(A, I)` acts transitively on `Um(A, I)` in
-  rank two.
+* {forward}`Ideal.mem_relUnimodular_iff_comp`: membership through the reduction map $`A \to A / I`.
+* {forward}`Ideal.relUnimodular_bot`, {forward}`Ideal.relUnimodular_top`: the levels $`0` and $`A`.
+* {forward}`Ideal.smul_mem_relUnimodular_iff`: matrices congruent to $`1` modulo $`I` preserve
+  $`\operatorname{Um}(A, I)`.
+* {forward}`TauCeti.HasStableRangeLE.exists_isUnimodular_add_mul_mem`: relative shortening over any
+  ring, with coefficients in a two-sided ideal $`I`.
+* {forward}`TauCeti.HasStableRangeLE.exists_add_mul_mem_relUnimodular`: shortening
+  $`\operatorname{Um}(A, I)` in rank $`m + 1` to $`\operatorname{Um}(A, I)` in rank $`m`, for
+  $`m \ge s`.
+* {forward}`Ideal.exists_specialLinearGroup_mulVec_single_eq`: every vector of
+  $`\operatorname{Um}(A, I)` of length two is the first column of a matrix of
+  $`\operatorname{SL}_2(A)` congruent to $`1` modulo $`I`.
+* {forward}`Ideal.exists_specialLinearGroup_mulVec_eq`: $`\operatorname{SL}_2(A, I)` acts
+  transitively on $`\operatorname{Um}(A, I)` in rank two.
 
 ## References
 
-* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for `SLₙ`
-  (`n ≥ 3`) and `Sp₂ₙ` (`n ≥ 2`)*, Publ. Math. IHÉS 33 (1967), §7, Lemma 7.3 and
-  Theorems 7.4–7.5.
-* H. Bass, *K-theory and stable algebra*, Publ. Math. IHÉS 22 (1964), §4.
+* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for
+  $`\operatorname{SL}_n` ($`n \ge 3`) and $`\operatorname{Sp}_{2n}` ($`n \ge 2`)*, Publ. Math. IHÉS
+  33 (1967), §7, Lemma 7.3 and Theorems 7.4–7.5.
+* H. Bass, _K-theory and stable algebra_, Publ. Math. IHÉS 22 (1964), §4.
 -/
 
 public section
@@ -72,23 +81,23 @@ namespace Ideal
 
 variable {A ι : Type*} [CommRing A] [DecidableEq ι] (I : Ideal A) (i₀ : ι)
 
-/-- The **relative unimodular vectors** `Um(A, I)` at level `I`: the unimodular vectors
-`v : ι → A` congruent modulo `I` to the standard basis vector `e_{i₀}`, that is `v i₀ - 1 ∈ I` and
-`v i ∈ I` for `i ≠ i₀`. -/
+/-- The *relative unimodular vectors* $`\operatorname{Um}(A, I)` at level {lean}`I`: the unimodular
+vectors $`v : \iota \to A` congruent modulo {lean}`I` to the standard basis vector $`e_{i_0}`, that
+is $`v i_0 - 1 \in I` and $`v i \in I` for $`i \ne i_0`. -/
 def relUnimodular : Set (ι → A) :=
   {v | Module.IsUnimodular A v ∧ ∀ i, v i - (Pi.single i₀ 1 : ι → A) i ∈ I}
 
 variable {I i₀}
 
-/-- Membership in `Um(A, I)`: unimodularity and the congruence `v ≡ e_{i₀}` entrywise modulo
-`I`. -/
+/-- Membership in $`\operatorname{Um}(A, I)`: unimodularity and the congruence $`v \equiv e_{i_0}`
+entrywise modulo {lean}`I`. -/
 @[simp]
 theorem mem_relUnimodular_iff {v : ι → A} :
     v ∈ I.relUnimodular i₀ ↔ Module.IsUnimodular A v ∧ ∀ i, v i - (Pi.single i₀ 1 : ι → A) i ∈ I :=
   Iff.rfl
 
-/-- A vector lies in `Um(A, I)` exactly when it is unimodular and reduces to `e_{i₀}` modulo
-`I`. -/
+/-- A vector lies in $`\operatorname{Um}(A, I)` exactly when it is unimodular and reduces to
+$`e_{i_0}` modulo {lean}`I`. -/
 theorem mem_relUnimodular_iff_comp {v : ι → A} :
     v ∈ I.relUnimodular i₀ ↔
       Module.IsUnimodular A v ∧ Ideal.Quotient.mk I ∘ v = Pi.single i₀ 1 := by
@@ -99,12 +108,12 @@ theorem mem_relUnimodular_iff_comp {v : ι → A} :
     by_cases h : i = i₀ <;> simp [h]
   rw [Function.comp_apply, hsingle, Ideal.Quotient.eq]
 
-/-- The standard basis vector `e_{i₀}` lies in `Um(A, I)` at every level. -/
+/-- The standard basis vector $`e_{i_0}` lies in $`\operatorname{Um}(A, I)` at every level. -/
 theorem single_mem_relUnimodular : (Pi.single i₀ 1 : ι → A) ∈ I.relUnimodular i₀ :=
   ⟨IsUnit.isUnimodular_pi (i := i₀) (by simp), fun i ↦ by simp⟩
 
 variable (i₀) in
-/-- At the zero ideal the only relative unimodular vector is `e_{i₀}`. -/
+/-- At the zero ideal the only relative unimodular vector is $`e_{i_0}`. -/
 @[simp]
 theorem relUnimodular_bot : (⊥ : Ideal A).relUnimodular i₀ = {Pi.single i₀ 1} := by
   ext v
@@ -123,14 +132,15 @@ theorem relUnimodular_top : (⊤ : Ideal A).relUnimodular i₀ = {v | Module.IsU
 theorem relUnimodular_mono {J : Ideal A} (h : I ≤ J) : I.relUnimodular i₀ ⊆ J.relUnimodular i₀ :=
   fun _ hv ↦ ⟨hv.1, fun i ↦ h (hv.2 i)⟩
 
-/-- A ring homomorphism carrying `I` into `J` carries `Um(A, I)` into `Um(B, J)`. -/
+/-- A ring homomorphism carrying {lean}`I` into {lean}`J` carries $`\operatorname{Um}(A, I)` into
+$`\operatorname{Um}(B, J)`. -/
 theorem comp_mem_relUnimodular [Finite ι] {B : Type*} [CommRing B] {J : Ideal B} (f : A →+* B)
     (hf : I.map f ≤ J) {v : ι → A} (hv : v ∈ I.relUnimodular i₀) :
     f ∘ v ∈ J.relUnimodular i₀ := by
   refine ⟨hv.1.ringHom_comp f, fun i ↦ hf ?_⟩
   simpa [Pi.apply_single (fun _ ↦ f), map_sub] using Ideal.mem_map_of_mem f (hv.2 i)
 
-/-- An invertible matrix congruent to `1` modulo `I` preserves `Um(A, I)`. -/
+/-- An invertible matrix congruent to $`1` modulo {lean}`I` preserves $`\operatorname{Um}(A, I)`. -/
 theorem smul_mem_relUnimodular [Fintype ι] {g : GL ι A}
     (hg : GeneralLinearGroup.map (Ideal.Quotient.mk I) g = 1) {v : ι → A}
     (hv : v ∈ I.relUnimodular i₀) : g • v ∈ I.relUnimodular i₀ := by
@@ -142,8 +152,9 @@ theorem smul_mem_relUnimodular [Fintype ι] {g : GL ι A}
   ext i
   rw [Function.comp_apply, RingHom.map_mulVec, hgm, hv.2, one_mulVec]
 
-/-- The congruence subgroup `GL(A, I)` acts on `Um(A, I)`: for `g` congruent to `1` modulo `I`,
-`g • v` lies in `Um(A, I)` exactly when `v` does. -/
+/-- The congruence subgroup $`\operatorname{GL}(A, I)` acts on $`\operatorname{Um}(A, I)`: for
+{lean}`g` congruent to $`1` modulo {lean}`I`, $`g \cdot v` lies in $`\operatorname{Um}(A, I)`
+exactly when {lean}`v` does. -/
 theorem smul_mem_relUnimodular_iff [Fintype ι] {g : GL ι A}
     (hg : GeneralLinearGroup.map (Ideal.Quotient.mk I) g = 1) {v : ι → A} :
     g • v ∈ I.relUnimodular i₀ ↔ v ∈ I.relUnimodular i₀ := by
@@ -153,9 +164,10 @@ theorem smul_mem_relUnimodular_iff [Fintype ι] {g : GL ι A}
 
 /-! ## Rank two: Bézout completion -/
 
-/-- **Bézout completion at level `I`.** Every vector of `Um(A, I)` of length two is the first column
-of a matrix of `SL₂(A)` congruent to `1` modulo `I`: if `a x + b y = 1` with `a ≡ 1` and `b ≡ 0`
-modulo `I`, take `[[a, -y (1 - a)], [b, x + y b]]`. -/
+/-- *Bézout completion at level {lean}`I`.* Every vector of $`\operatorname{Um}(A, I)` of length two
+is the first column of a matrix of $`\operatorname{SL}_2(A)` congruent to $`1` modulo {lean}`I`: if
+$`a x + b y = 1` with $`a \equiv 1` and $`b \equiv 0` modulo {lean}`I`, take
+$`\begin{pmatrix} a & -y(1 - a) \\ b & x + y b \end{pmatrix}`. -/
 theorem exists_specialLinearGroup_mulVec_single_eq {v : Fin 2 → A}
     (hv : v ∈ I.relUnimodular 0) :
     ∃ g : SpecialLinearGroup (Fin 2) A, SpecialLinearGroup.map (Ideal.Quotient.mk I) g = 1 ∧
@@ -185,8 +197,8 @@ theorem exists_specialLinearGroup_mulVec_single_eq {v : Fin 2 → A}
     rw [hg]
     fin_cases i <;> simp [M]
 
-/-- **Rank-two transitivity.** `SL₂(A, I)`, hence `GL₂(A, I)`, acts transitively on the vectors of
-`Um(A, I)` of length two. -/
+/-- *Rank-two transitivity.* $`\operatorname{SL}_2(A, I)`, hence $`\operatorname{GL}_2(A, I)`, acts
+transitively on the vectors of $`\operatorname{Um}(A, I)` of length two. -/
 theorem exists_specialLinearGroup_mulVec_eq {v w : Fin 2 → A} (hv : v ∈ I.relUnimodular 0)
     (hw : w ∈ I.relUnimodular 0) :
     ∃ g : SpecialLinearGroup (Fin 2) A, SpecialLinearGroup.map (Ideal.Quotient.mk I) g = 1 ∧
@@ -202,9 +214,9 @@ end Ideal
 
 namespace TauCeti
 
-/-- **Relative shortening.** Over a ring of stable range at most `s`, a unimodular row
-`(a₀, …, aₘ)` with `m ≥ s` and last coordinate in a two-sided ideal `I` can be shortened to a
-unimodular row `(aᵢ + aₘ cᵢ)ᵢ<ₘ` with all `cᵢ ∈ I`. -/
+/-- *Relative shortening.* Over a ring of stable range at most {lean}`s`, a unimodular row
+$`(a_0, \ldots, a_m)` with $`m \ge s` and last coordinate in a two-sided ideal {lean}`I` can be
+shortened to a unimodular row $`(a_i + a_m c_i)_{i < m}` with all $`c_i \in I`. -/
 theorem HasStableRangeLE.exists_isUnimodular_add_mul_mem {R : Type*} [Ring R] {s m : ℕ}
     (hR : HasStableRangeLE R s) (hm : s ≤ m) {I : Ideal R} [I.IsTwoSided]
     {a : Fin (m + 1) → R} (ha : Module.IsUnimodular R a) (hI : a (Fin.last m) ∈ I) :
@@ -231,9 +243,10 @@ theorem HasStableRangeLE.exists_isUnimodular_add_mul_mem {R : Type*} [Ring R] {s
 
 variable {A : Type*} [CommRing A]
 
-/-- **Shortening relative unimodular vectors.** Over a commutative ring of stable range at most
-`s`, every `v ∈ Um(A, I)` of length `m + 1` with `m ≥ s` shortens to a vector
-`(vᵢ + vₘ cᵢ)ᵢ<ₘ` of `Um(A, I)` of length `m`, with all `cᵢ ∈ I`. -/
+/-- *Shortening relative unimodular vectors.* Over a commutative ring of stable range at most
+{lean}`s`, every $`v \in \operatorname{Um}(A, I)` of length $`m + 1` with $`m \ge s` shortens to a
+vector $`(v_i + v_m c_i)_{i < m}` of $`\operatorname{Um}(A, I)` of length {lean}`m`, with all
+$`c_i \in I`. -/
 theorem HasStableRangeLE.exists_add_mul_mem_relUnimodular {s m : ℕ} [NeZero m]
     (hR : HasStableRangeLE A s) (hm : s ≤ m) {I : Ideal A} {v : Fin (m + 1) → A}
     (hv : v ∈ I.relUnimodular 0) :

@@ -11,6 +11,9 @@ import TauCeti.LinearAlgebra.Matrix.Trace.Realization
 import TauCeti.RingTheory.TraceFunctional.Newton
 import TauCeti.RingTheory.TraceFunctional.Semisimple
 import Mathlib.RingTheory.SimpleModule.IsAlgClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realization of tracial linear forms
@@ -23,16 +26,19 @@ an empty one.
 
 ## Provenance
 
-`LinearMap.exists_algHom_trace_eq_of_trace_identities` adapts the trace-quotient and Wedderburn
-steps of `New.exists_rep_of_trace_identities` in
-`src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). The formulation for arbitrary algebras is new here.
+{forward}`LinearMap.exists_algHom_trace_eq_of_trace_identities` adapts the trace-quotient and
+Wedderburn steps of the source's theorem on representations from trace identities in
+[src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean][Pseudorepresentations] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The formulation for arbitrary algebras is new here.
 
 ## References
 
-* R. Rouquier, *Caractérisation des caractères et pseudo-caractères*, J. Algebra 180 (1996),
+* R. Rouquier, _Caractérisation des caractères et pseudo-caractères_, J. Algebra 180 (1996),
   571–586. https://www.math.ucla.edu/~rouquier/papers.html
+
+[Pseudorepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

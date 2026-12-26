@@ -11,30 +11,33 @@ public import TauCeti.RingTheory.RegularLocalRing.PowerSeries
 
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multivariate power series over a regular local ring
 
 Power series in finitely many variables over a regular local ring form a regular local ring:
-`R⟦X₀, …, Xₙ⟧` is power series in one variable over `R⟦X₀, …, Xₙ₋₁⟧`
-(`MvPowerSeries.finSuccEquiv`), so this follows by induction from the one-variable case
-`TauCeti.PowerSeries.isRegularLocalRing`. Any finite type of variables is then reached by
-renaming the variables. Over a discrete valuation ring `O`, for instance, `O⟦X₀, …, Xₙ₋₁⟧` is a
-regular local ring of dimension `n + 1`; quotients of it by a single element of the maximal ideal
-outside its square are again regular, hence domains.
+$`R[\![X_0, \ldots, X_n]\!]` is power series in one variable over $`R[\![X_0, \ldots, X_{n-1}]\!]`
+({name}`MvPowerSeries.finSuccEquiv`), so this follows by induction from the one-variable case
+{name}`TauCeti.PowerSeries.isRegularLocalRing`. Any finite type of variables is then reached by
+renaming the variables. Over a discrete valuation ring $`O`, for instance,
+$`O[\![X_0, \ldots, X_{n-1}]\!]` is a regular local ring of dimension $`n + 1`; quotients of it by a
+single element of the maximal ideal outside its square are again regular, hence domains.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.isRegularLocalRing`: `MvPowerSeries σ R` is a regular local ring for
-  every finite type `σ` whenever `R` is.
-* `TauCeti.MvPowerSeries.ringKrullDim_succ_le_ringKrullDim_mvPowerSeries`: with at least one
-  variable, `dim R + 1 ≤ dim R⟦X_i⟧` over any commutative ring `R`.
-* `TauCeti.MvPowerSeries.ringKrullDim_pos`: over a nontrivial ring, `MvPowerSeries σ R` has
-  positive dimension when there is at least one variable.
+* {forward}`TauCeti.MvPowerSeries.isRegularLocalRing`: {forward_lean}`MvPowerSeries σ R` is a
+  regular local ring for every finite type $`\sigma` whenever $`R` is.
+* {forward}`TauCeti.MvPowerSeries.ringKrullDim_succ_le_ringKrullDim_mvPowerSeries`: with at least
+  one variable, $`\dim R + 1 \le \dim R[\![X_i]\!]` over any commutative ring $`R`.
+* {forward}`TauCeti.MvPowerSeries.ringKrullDim_pos`: over a nontrivial ring,
+  {forward_lean}`MvPowerSeries σ R` has positive dimension when there is at least one variable.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, §14 and §15.
+* H. Matsumura, _Commutative Ring Theory_, §14 and §15.
 -/
 
 public section
@@ -43,7 +46,7 @@ namespace TauCeti.MvPowerSeries
 
 variable {R : Type*} [CommRing R] [IsRegularLocalRing R]
 
-/-- Power series in the variables `Fin n`, by induction on `n`. -/
+/-- Power series in the variables {lean}`Fin n`, by induction on {lean}`n`. -/
 private theorem isRegularLocalRing_fin (n : ℕ) :
     IsRegularLocalRing (MvPowerSeries (Fin n) R) := by
   induction n with
@@ -51,16 +54,17 @@ private theorem isRegularLocalRing_fin (n : ℕ) :
   | succ n ih =>
     exact .of_ringEquiv (_root_.MvPowerSeries.finSuccEquiv R n).symm.toRingEquiv
 
-/-- **Power series in finitely many variables over a regular local ring form a regular local
-ring.** -/
+/-- *Power series in finitely many variables over a regular local ring form a regular local
+ring.* -/
 instance isRegularLocalRing (σ : Type*) [Finite σ] :
     IsRegularLocalRing (MvPowerSeries σ R) :=
   have := isRegularLocalRing_fin (R := R) (Nat.card σ)
   .of_ringEquiv (_root_.MvPowerSeries.renameEquiv R (Finite.equivFin σ).symm).toRingEquiv
 
-/-- With at least one variable, `dim R + 1 ≤ dim R⟦X_i⟧`: the constant coefficient is a
-surjection onto `R` whose kernel contains the nonzero divisor `X i`. This is the multivariate
-analogue of Mathlib's `ringKrullDim_succ_le_ringKrullDim_powerseries`. -/
+/-- With at least one variable, $`\dim R + 1 \le \dim R[\![X_i]\!]`: the constant coefficient is a
+surjection onto {lean}`R` whose kernel contains the nonzero divisor {name}`MvPowerSeries.X` $`i`.
+This is the multivariate analogue of Mathlib's
+{name}`ringKrullDim_succ_le_ringKrullDim_powerseries`. -/
 theorem ringKrullDim_succ_le_ringKrullDim_mvPowerSeries (R σ : Type*) [CommRing R] [Nonempty σ] :
     ringKrullDim R + 1 ≤ ringKrullDim (MvPowerSeries σ R) :=
   ringKrullDim_succ_le_of_surjective _root_.MvPowerSeries.constantCoeff

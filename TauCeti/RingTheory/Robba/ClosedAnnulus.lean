@@ -10,33 +10,39 @@ public import TauCeti.Algebra.Polynomial.Laurent.Basic
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 public import Mathlib.Algebra.Algebra.TransferInstance
 import TauCeti.Topology.UniformSpace.UniformConvergence.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent series on a closed annulus
 
-For positive real endpoints `r ≤ s`, Laurent series converging at both endpoints converge at
-all radii in `[r, s]`. Over a complete ultrametric normed ring, Cauchy convolution and the norm
-`max (|f|ᵣ, |f|ₛ)` make these series a complete normed ring. Over a complete ultrametric normed
-field they form a Banach algebra. When `[NormOneClass R]`, the norms
-of `t` and `t⁻¹` are `s` and `r⁻¹`, respectively. The construction allows arbitrary positive radii
-and either characteristic.
+For positive real endpoints $`r \le s`, Laurent series converging at both endpoints converge at all
+radii in $`[r, s]`. Over a complete ultrametric normed ring, Cauchy convolution and the norm
+$`\max(|f|_r, |f|_s)` make these series a complete normed ring. Over a complete ultrametric normed
+field they form a Banach algebra. When {name}`NormOneClass` holds for $`R`, the norms of $`t` and
+$`t^{-1}` are $`s` and $`r^{-1}`, respectively. The construction allows arbitrary positive radii and
+either characteristic.
 
-`closedAnnulusCoeff` is the coefficient submodule, and `ClosedAnnulusRing` equips it with convergent
+{forward (full := TauCeti.closedAnnulusCoeff)}`closedAnnulusCoeff` is the coefficient submodule, and
+{forward (full := TauCeti.ClosedAnnulusRing)}`ClosedAnnulusRing` equips it with convergent
 convolution. Over a complete ultrametric normed ring, series with finite support are dense in the
 endpoint maximum norm. For commutative coefficients, the range of
-`ClosedAnnulusRing.ofLaurentPolynomial` consists exactly of these finite-support series.
-Restriction to a smaller closed annulus has dense range, preserves coefficients and decreases
-the norm. For a compact window `[α, β]` with `max 0 r < α ≤ β < 1`,
-`RobbaRing.annulusToClosedAnnulus` also preserves coefficients and has dense range.
+{forward (full := TauCeti.ClosedAnnulusRing.ofLaurentPolynomial)}`ClosedAnnulusRing.ofLaurentPolynomial`
+consists exactly of these finite-support series. Restriction to a smaller closed annulus has dense
+range, preserves coefficients and decreases the norm. For a compact window $`[\alpha, \beta]` with
+$`\max 0 r < \alpha \le \beta < 1`,
+{forward (full := TauCeti.RobbaRing.annulusToClosedAnnulus)}`RobbaRing.annulusToClosedAnnulus` also
+preserves coefficients and has dense range.
 
-The convolution estimates come from `TauCeti.RingTheory.Robba.Basic`. Completeness uses the
-weighted uniform coefficient limit of `TauCeti.exists_uniform_weighted_error_le`.
+The convolution estimates come from {module}`TauCeti.RingTheory.Robba.Basic`. Completeness uses the
+weighted uniform coefficient limit of {name}`TauCeti.exists_uniform_weighted_error_le`.
 
 ## References
 
-* M. Lazard, *Les zéros des fonctions analytiques d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros des fonctions analytiques d'une variable sur un corps valué complet_,
   Publ. Math. IHÉS 14 (1962), §2, (2.1)–(2.6).
-* K. S. Kedlaya, *Slope filtrations revisited*, Doc. Math. 10 (2005), Definition 2.4.2.
+* K. S. Kedlaya, _Slope filtrations revisited_, Doc. Math. 10 (2005), Definition 2.4.2.
 -/
 
 public section
@@ -50,8 +56,9 @@ section Coeff
 
 variable (R : Type*) [SeminormedRing R]
 
-/-- Laurent coefficient families converging at the endpoints `r` and `s`. When `0 < r ≤ s`,
-these are precisely the families converging at every radius in the closed annulus `[r, s]`. -/
+/-- Laurent coefficient families converging at the endpoints {lean}`r` and {lean}`s`. When
+$`0 < r \le s`, these are precisely the families converging at every radius in the closed annulus
+$`[r, s]`. -/
 def closedAnnulusCoeff (r s : ℝ) : Submodule R (ℤ → R) where
   carrier := {a | LaurentConvergesAt r a ∧ LaurentConvergesAt s a}
   zero_mem' := ⟨laurentConvergesAt_zero _, laurentConvergesAt_zero _⟩
@@ -177,7 +184,7 @@ instance [IsUltrametricDist R] [CompleteSpace R] :
   summable_sigma_addFiber_mul_mul ha hb hc :=
     ha.1.summable_sigma_addFiber_mul_mul (Fact.out) hb.1 hc.1
 
-/-- The Laurent monomial with coefficient `c` in degree `n`. -/
+/-- The Laurent monomial with coefficient {lean}`c` in degree {lean}`n`. -/
 def monomial [IsUltrametricDist R] [CompleteSpace R] (n : ℤ) (c : R) : ClosedAnnulusRing R r s :=
   coeffEquiv.symm (IsConvolutionRing.monomial n c)
 
@@ -240,7 +247,7 @@ theorem coe_one : ((1 : ClosedAnnulusRing R r s) : ℤ → R) = Pi.single 0 1 :=
 theorem coe_mul (f g : ClosedAnnulusRing R r s) :
     ((f * g : ClosedAnnulusRing R r s) : ℤ → R) = (f : ℤ → R) ⋆ᵣ₊ (g : ℤ → R) := (rfl)
 
-/-- The Cauchy product in degree `n` is a convergent sum in the coefficient ring. -/
+/-- The Cauchy product in degree {lean}`n` is a convergent sum in the coefficient ring. -/
 theorem hasSum_coeff_mul (f g : ClosedAnnulusRing R r s) (n : ℤ) :
     HasSum (fun i ↦ (f : ℤ → R) (n - i) * (g : ℤ → R) i)
       (((f * g : ClosedAnnulusRing R r s) : ℤ → R) n) :=
@@ -492,7 +499,8 @@ noncomputable instance : CommRing (ClosedAnnulusRing R r s) :=
 noncomputable instance : Algebra R (ClosedAnnulusRing R r s) :=
   Equiv.algebra R coeffEquiv
 
-/-- The constant series associated to `c` has coefficient `c` in degree zero and zero elsewhere. -/
+/-- The constant series associated to {lean}`c` has coefficient {lean}`c` in degree zero and zero
+elsewhere. -/
 @[simp]
 theorem coe_algebraMap (c : R) :
     (algebraMap R (ClosedAnnulusRing R r s) c : ℤ → R) = Pi.single 0 c :=
@@ -558,7 +566,8 @@ at the degree-one monomial. -/
 noncomputable def ofLaurentPolynomial : LaurentPolynomial R →ₐ[R] ClosedAnnulusRing R r s :=
   laurentEval (monomialHom.toHomUnits (.ofAdd 1))
 
-/-- The Laurent-polynomial inclusion sends `T n` to the degree-`n` monomial. -/
+/-- The Laurent-polynomial inclusion sends {lean}`(LaurentPolynomial.T n : LaurentPolynomial R)` to
+the degree-{lean}`n` monomial. -/
 @[simp]
 theorem ofLaurentPolynomial_T (n : ℤ) :
     ofLaurentPolynomial (R := R) (r := r) (s := s) (LaurentPolynomial.T n) = monomial n 1 := by
@@ -717,8 +726,8 @@ namespace RobbaRing
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
   {r α β : ℝ} [hα : Fact (0 < α)] [hβ : Fact (0 < β)]
 
-/-- Restrict a series on the open annulus `max 0 r < |t| < 1` to a compact subannulus
-`[α, β]` in its interior. These maps give the compact windows of an open annular chart. -/
+/-- Restrict a series on the open annulus $`\max(0, r) < |t| < 1` to a compact subannulus
+$`[\alpha, \beta]` in its interior. These maps give the compact windows of an open annular chart. -/
 noncomputable def annulusToClosedAnnulus (hrα : r < α) (hαβ : α ≤ β) (hβ₁ : β < 1) :
     annulus R r →ₐ[R] ClosedAnnulusRing R α β where
   toFun f := ClosedAnnulusRing.ofCoeffs ((f : RobbaRing R) : ℤ → R)

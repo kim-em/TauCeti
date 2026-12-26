@@ -11,30 +11,33 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 import Mathlib.RingTheory.Spectrum.Prime.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rings with finitely many prime ideals
 
 A one-dimensional local domain, such as a discrete valuation ring, has exactly two prime ideals.
-In a ring with finitely many prime ideals, the localization at a prime `p` is already a
-localization away from a single element `f ∉ p`: take for `f` a product of elements, one from
-each prime ideal not contained in `p`, chosen outside `p`.
+In a ring with finitely many prime ideals, the localization at a prime $`p` is already a
+localization away from a single element $`f \notin p`: take for $`f` a product of elements, one from
+each prime ideal not contained in $`p`, chosen outside $`p`.
 
 This turns local statements into statements about a principal open neighbourhood. For an étale
-algebra `E` over a discrete valuation ring, which has finitely many primes, the localization
-`E[1/f]` is then a local étale algebra and, when its closed point lies over the closed point of
+algebra $`E` over a discrete valuation ring, which has finitely many primes, the localization
+$`E[1/f]` is then a local étale algebra and, when its closed point lies over the closed point of
 the base, a discrete valuation ring étale over the base.
 
 ## Main results
 
-* `PrimeSpectrum.finite_of_krullDimLE_one`: a local domain of Krull dimension at most one has
-  finitely many prime ideals.
-* `PrimeSpectrum.natCard_of_krullDimLE_one`: a local domain of Krull dimension at most one that is
-  not a field has exactly two prime ideals.
-* `PrimeSpectrum.natCard_le_finrank`: a finite algebra over a field has at most its dimension
-  many prime ideals.
-* `PrimeSpectrum.exists_notMem_isLocalization_atPrime_away`: in a ring with finitely many prime
-  ideals, the localization at a prime `p` is the localization away from some `f ∉ p`.
+* {forward}`PrimeSpectrum.finite_of_krullDimLE_one`: a local domain of Krull dimension at most one
+  has finitely many prime ideals.
+* {forward}`PrimeSpectrum.natCard_of_krullDimLE_one`: a local domain of Krull dimension at most one
+  that is not a field has exactly two prime ideals.
+* {forward}`PrimeSpectrum.natCard_le_finrank`: a finite algebra over a field has at most its
+  dimension many prime ideals.
+* {forward}`PrimeSpectrum.exists_notMem_isLocalization_atPrime_away`: in a ring with finitely many
+  prime ideals, the localization at a prime $`p` is the localization away from some $`f \notin p`.
 -/
 
 public section
@@ -44,14 +47,14 @@ namespace PrimeSpectrum
 variable {R : Type*} [CommRing R]
 
 /-- A local domain of Krull dimension at most one has finitely many prime ideals: its only
-primes are `0` and the maximal ideal (`IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top`). -/
+primes are $`0` and the maximal ideal ({name}`IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top`). -/
 instance finite_of_krullDimLE_one [IsDomain R] [IsLocalRing R] [Ring.KrullDimLE 1 R] :
     Finite (PrimeSpectrum R) :=
   Set.finite_univ_iff.mp ((Set.toFinite {⊥, ⊤}).subset fun p _ ↦
     IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top p)
 
 /-- A local domain of Krull dimension at most one that is not a field (for instance, a discrete
-valuation ring) has exactly two prime ideals: `(0)` and the maximal ideal. -/
+valuation ring) has exactly two prime ideals: $`(0)` and the maximal ideal. -/
 theorem natCard_of_krullDimLE_one [IsDomain R] [IsLocalRing R] [Ring.KrullDimLE 1 R]
     (h : ¬IsField R) : Nat.card (PrimeSpectrum R) = 2 := by
   let pts : Bool → PrimeSpectrum R
@@ -85,13 +88,13 @@ theorem natCard_le_finrank (K A : Type*) [Field K] [CommRing A]
       (IsArtinianRing.localization_surjective p.asIdeal.primeCompl (Localization.AtPrime p.asIdeal))
   exact Module.finrank_pos
 
-/-- **Localizing at a prime of a ring with finitely many primes inverts a single element.** If
-`R` has finitely many prime ideals, then for every prime `p` there is some `f ∉ p` such that
-`R[1/f]` is the localization of `R` at `p`. In particular `R[1/f]` is a local ring whose maximal
-ideal lies over `p`.
+/-- *Localizing at a prime of a ring with finitely many primes inverts a single element.* If
+{lean}`R` has finitely many prime ideals, then for every prime {lean}`p` there is some $`f \notin p`
+such that $`R[1/f]` is the localization of {lean}`R` at {lean}`p`. In particular $`R[1/f]` is a
+local ring whose maximal ideal lies over {lean}`p`.
 
 The proof adapts that of Mathlib's
-`PrimeSpectrum.isLocalization_away_iff_atPrime_of_basicOpen_eq_singleton`. -/
+{name}`PrimeSpectrum.isLocalization_away_iff_atPrime_of_basicOpen_eq_singleton`. -/
 theorem exists_notMem_isLocalization_atPrime_away [Finite (PrimeSpectrum R)]
     (p : PrimeSpectrum R) :
     ∃ f ∉ p.asIdeal, IsLocalization.AtPrime (Localization.Away f) p.asIdeal := by

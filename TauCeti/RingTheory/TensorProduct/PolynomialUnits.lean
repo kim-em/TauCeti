@@ -9,17 +9,19 @@ public import TauCeti.Algebra.Polynomial.Splits
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.PolynomialAlgebra
 
+set_option doc.verso true
+
 /-!
 # Units after localizing split polynomials and extending a domain
 
-For a submonoid `M` of split polynomials over a commutative ring `R`, assume their leading
-coefficients map to units in a domain `A` over `R`. Every unit after localizing and extending
-scalars to `A` is a pure tensor of units.
+For a submonoid $`M` of split polynomials over a commutative ring $`R`, assume their leading
+coefficients map to units in a domain $`A` over $`R`. Every unit after localizing and extending
+scalars to $`A` is a pure tensor of units.
 
-Over a field `k`, nonzero polynomials have unit leading coefficients. If `0 ∈ M`, the
+Over a field $`k`, nonzero polynomials have unit leading coefficients. If $`0 \in M`, the
 localization is trivial, and the pure-tensor-of-units conclusion still holds. Thus the field
 result applies to all submonoids of split polynomials, including localization at a single
-split polynomial `h = 0`. If `k` is algebraically closed, every polynomial splits.
+split polynomial $`h = 0`. If $`k` is algebraically closed, every polynomial splits.
 
 This controls transition units when comparing line bundles along points of an open affine line.
 

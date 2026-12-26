@@ -6,58 +6,66 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.LocalRing.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre products of rings
 
-For ring homomorphisms `f : R →+* T` and `g : S →+* T`, Mathlib's `RingHom.pullback f g` is the
-fibre product `R ×_T S`, the subring of pairs `(r, s)` of `R × S` with `f r = g s`, with
-projections `RingHom.pullbackFst f g` and `RingHom.pullbackSnd f g`. The rings need not be
+For ring homomorphisms $`f` from $`R` to $`T` and $`g` from $`S` to $`T`, Mathlib's
+{name}`RingHom.pullback` of $`f` and $`g` is the fibre product $`R \times_T S`, the subring of pairs
+$`(r, s)` of $`R \times S` with $`f(r) = g(s)`, with projections
+{name}`RingHom.pullbackFst` and {name}`RingHom.pullbackSnd` of $`f` and $`g`. The rings need not be
 commutative. This file develops its universal property, its functoriality in commuting maps of
 cospans, its canonical isomorphisms and its kernels.
 
-A square of rings that is a fibre product, one of whose legs `f`, `g` is surjective, is a
-*Milnor square*. Milnor's patching theorem for projective modules and the Mayer–Vietoris
-sequence of algebraic K-theory concern such squares. The kernel identifications below turn a
-Milnor square into the ideal-square form `I ⊆ D → A₂`, with `I` mapped isomorphically onto an
-ideal of `A₁`. When `f` is surjective, so is `pullbackSnd f g` (Mathlib's
-`RingHom.surjective_pullbackSnd_of_surjective`), and Mathlib's
-`RingHom.quotientKerEquivOfSurjective` then identifies `R ×_T S ⧸ ker (pullbackSnd f g)` with
-`S`.
+A square of rings that is a fibre product, one of whose legs $`f`, $`g` is surjective, is a _Milnor
+square_. Milnor's patching theorem for projective modules and the Mayer–Vietoris sequence of
+algebraic K-theory concern such squares. The kernel identifications below turn a Milnor square into
+the ideal-square form $`I \subseteq D \to A_2`, with $`I` mapped isomorphically onto an ideal of
+$`A_1`. When $`f` is surjective, so is $`\operatorname{pullbackSnd}(f, g)` (Mathlib's
+{name}`RingHom.surjective_pullbackSnd_of_surjective`), and Mathlib's
+{name (scope := "Mathlib.RingTheory.Ideal.Quotient.Operations")}`RingHom.quotientKerEquivOfSurjective`
+then identifies $`R \times_T S / \ker(\operatorname{pullbackSnd}(f, g))` with $`S`.
 
 ## Main definitions
 
-* `RingHom.pullbackLift`: the homomorphism into `R ×_T S` induced by two homomorphisms that agree
-  over `T`.
-* `RingHom.pullbackLiftEquiv`: the universal property of `R ×_T S`, as a bijection.
-* `RingHom.pullbackMap`: the homomorphism of fibre products induced by a map of cospans.
-* `RingHom.pullbackCongr`: the isomorphism of fibre products induced by an isomorphism of
+* {forward}`RingHom.pullbackLift`: the homomorphism into $`R \times_T S` induced by two
+  homomorphisms that agree over $`T`.
+* {forward}`RingHom.pullbackLiftEquiv`: the universal property of $`R \times_T S`, as a bijection.
+* {forward}`RingHom.pullbackMap`: the homomorphism of fibre products induced by a map of cospans.
+* {forward}`RingHom.pullbackCongr`: the isomorphism of fibre products induced by an isomorphism of
   cospans.
-* `RingHom.pullbackComm`: `R ×_T S ≃+* S ×_T R`, swapping the factors.
-* `RingHom.pullbackEquivProdOfSubsingleton`: over the zero ring, `R ×_T S` is `R × S`.
-* `RingHom.pullbackFstEquiv`, `RingHom.pullbackSndEquiv`: a fibre product along a bijective leg
-  is the other factor.
-* `RingHom.kerPullbackSndEquiv`, `RingHom.kerPullbackFstEquiv`: the first projection maps the
-  kernel of the second projection isomorphically onto `ker f`, and symmetrically.
-* `AlgHom.pullbackLift`, `AlgHom.pullbackMap`: the universal property and cospan functoriality of
-  `AlgHom.pullback`.
+* {forward}`RingHom.pullbackComm`: $`R \times_T S \simeq_{+*} S \times_T R`, swapping the factors.
+* {forward}`RingHom.pullbackEquivProdOfSubsingleton`: over the zero ring, $`R \times_T S` is
+  $`R \times S`.
+* {forward}`RingHom.pullbackFstEquiv`, {forward}`RingHom.pullbackSndEquiv`: a fibre product along a
+  bijective leg is the other factor.
+* {forward}`RingHom.kerPullbackSndEquiv`, {forward}`RingHom.kerPullbackFstEquiv`: the first
+  projection maps the kernel of the second projection isomorphically onto $`\ker f`, and
+  symmetrically.
+* {forward}`AlgHom.pullbackLift`, {forward}`AlgHom.pullbackMap`: the universal property and cospan
+  functoriality of {name}`AlgHom.pullback`.
 
 ## Main results
 
-* `RingHom.pullback_hom_ext`: homomorphisms into `R ×_T S` agreeing after both projections are
-  equal.
-* `RingHom.injective_pullbackFst_of_injective`: if `g` is injective then so is the first
+* {forward}`RingHom.pullback_hom_ext`: homomorphisms into $`R \times_T S` agreeing after both
+  projections are equal.
+* {forward}`RingHom.injective_pullbackFst_of_injective`: if $`g` is injective then so is the first
   projection.
-* `RingHom.map_pullbackFst_ker_pullbackSnd_eq`: the first projection maps `ker (pullbackSnd)`
-  onto `ker f`; this is the counterpart of Mathlib's `RingHom.map_pullbackSnd_ker_pullbackFst_eq`.
-* `RingHom.ker_pullbackFst_inf_ker_pullbackSnd`: the two projections are jointly injective.
-* `AlgHom.mem_pullback_iff`, `AlgHom.pullback_hom_ext`, `AlgHom.eq_pullbackLift`: membership,
-  extensionality, and uniqueness for algebra homomorphisms into `AlgHom.pullback`.
+* {forward}`RingHom.map_pullbackFst_ker_pullbackSnd_eq`: the first projection maps
+  $`\ker(\operatorname{pullbackSnd})` onto $`\ker f`; this is the counterpart of Mathlib's
+  {name}`RingHom.map_pullbackSnd_ker_pullbackFst_eq`.
+* {forward}`RingHom.ker_pullbackFst_inf_ker_pullbackSnd`: the two projections are jointly injective.
+* {forward}`AlgHom.mem_pullback_iff`, {forward}`AlgHom.pullback_hom_ext`,
+  {forward}`AlgHom.eq_pullbackLift`: membership, extensionality, and uniqueness for algebra
+  homomorphisms into {name}`AlgHom.pullback`.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §2.
-* C. Weibel, *The K-book*, Chapter I, §2.6.
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §2.
+* C. Weibel, _The K-book_, Chapter I, §2.6.
 -/
 
 public section
@@ -66,8 +74,8 @@ namespace RingHom
 
 variable {R S T : Type*} [Ring R] [Ring S] [Semiring T] (f : R →+* T) (g : S →+* T)
 
-/-- The two components of an element of the fibre product agree in `T`: the pointwise form of
-Mathlib's `RingHom.pullback_comm_sq`. -/
+/-- The two components of an element of the fibre product agree in {lean}`T`: the pointwise form of
+Mathlib's {name}`RingHom.pullback_comm_sq`. -/
 theorem pullback_comm_sq_apply (x : f.pullback g) : f (x : R × S).1 = g (x : R × S).2 :=
   x.property
 
@@ -77,8 +85,9 @@ section Lift
 
 variable {U : Type*} [NonAssocSemiring U]
 
-/-- The ring homomorphism into the fibre product `R ×_T S` induced by ring homomorphisms
-`φ₁ : U →+* R` and `φ₂ : U →+* S` that agree after composing with `f` and `g`. -/
+/-- The ring homomorphism into the fibre product $`R \times_T S` induced by ring homomorphisms
+{lean}`φ₁ : U →+* R` and {lean}`φ₂ : U →+* S` that agree after composing with {lean}`f` and
+{lean}`g`. -/
 def pullbackLift (φ₁ : U →+* R) (φ₂ : U →+* S) (h : f.comp φ₁ = g.comp φ₂) :
     U →+* f.pullback g :=
   (φ₁.prod φ₂).codRestrict _ fun x ↦ DFunLike.congr_fun h x
@@ -100,14 +109,14 @@ theorem pullbackSnd_comp_pullbackLift (φ₁ : U →+* R) (φ₂ : U →+* S)
     (h : f.comp φ₁ = g.comp φ₂) : (f.pullbackSnd g).comp (f.pullbackLift g φ₁ φ₂ h) = φ₂ :=
   (rfl)
 
-/-- Two ring homomorphisms into the fibre product `R ×_T S` are equal when their composites with
-both projections are equal. -/
+/-- Two ring homomorphisms into the fibre product $`R \times_T S` are equal when their composites
+with both projections are equal. -/
 theorem pullback_hom_ext {ψ₁ ψ₂ : U →+* f.pullback g}
     (h₁ : (f.pullbackFst g).comp ψ₁ = (f.pullbackFst g).comp ψ₂)
     (h₂ : (f.pullbackSnd g).comp ψ₁ = (f.pullbackSnd g).comp ψ₂) : ψ₁ = ψ₂ :=
   RingHom.ext fun x ↦ Subtype.ext <| Prod.ext (DFunLike.congr_fun h₁ x) (DFunLike.congr_fun h₂ x)
 
-/-- `RingHom.pullbackLift` is the only homomorphism with the prescribed projections. -/
+/-- {name}`RingHom.pullbackLift` is the only homomorphism with the prescribed projections. -/
 theorem eq_pullbackLift {φ₁ : U →+* R} {φ₂ : U →+* S} (h : f.comp φ₁ = g.comp φ₂)
     {ψ : U →+* f.pullback g} (h₁ : (f.pullbackFst g).comp ψ = φ₁)
     (h₂ : (f.pullbackSnd g).comp ψ = φ₂) : ψ = f.pullbackLift g φ₁ φ₂ h :=
@@ -127,8 +136,9 @@ theorem pullbackLift_comp {V : Type*} [NonAssocSemiring V] (φ₁ : U →+* R) (
   (rfl)
 
 variable (f g U) in
-/-- The **universal property of the fibre product**: ring homomorphisms `U →+* R ×_T S`
-correspond to pairs of ring homomorphisms `U →+* R` and `U →+* S` that agree over `T`. -/
+/-- The *universal property of the fibre product*: ring homomorphisms from $`U` to $`R \times_T S`
+correspond to pairs of ring homomorphisms {lean}`U →+* R` and {lean}`U →+* S` that agree over
+{lean}`T`. -/
 def pullbackLiftEquiv :
     {φ : (U →+* R) × (U →+* S) // f.comp φ.1 = g.comp φ.2} ≃ (U →+* f.pullback g) where
   toFun φ := f.pullbackLift g φ.val.1 φ.val.2 φ.property
@@ -156,8 +166,8 @@ section Map
 
 variable {R' S' T' : Type*} [Ring R'] [Ring S'] [Semiring T'] (f' : R' →+* T') (g' : S' →+* T')
 
-/-- The homomorphism of fibre products `R ×_T S →+* R' ×_{T'} S'` induced by a commuting map of
-cospans, `(r, s) ↦ (a r, b s)`. -/
+/-- The homomorphism of fibre products from $`R \times_T S` to $`R' \times_{T'} S'` induced by a
+commuting map of cospans, $`(r, s) \mapsto (a r, b s)`. -/
 def pullbackMap (a : R →+* R') (b : S →+* S') (c : T →+* T') (ha : f'.comp a = c.comp f)
     (hb : g'.comp b = c.comp g) : f.pullback g →+* f'.pullback g' :=
   f'.pullbackLift g' (a.comp (f.pullbackFst g)) (b.comp (f.pullbackSnd g)) (by
@@ -201,8 +211,8 @@ theorem pullbackMap_comp {R'' S'' T'' : Type*} [Ring R''] [Ring S''] [Semiring T
       f.pullbackMap g f'' g'' (a'.comp a) (b'.comp b) (c'.comp c) ha'' hb'' :=
   (rfl)
 
-/-- The isomorphism of fibre products `R ×_T S ≃+* R' ×_{T'} S'` induced by an isomorphism of
-cospans, `(r, s) ↦ (a r, b s)`. -/
+/-- The isomorphism of fibre products $`R \times_T S \simeq_{+*} R' \times_{T'} S'` induced by an
+isomorphism of cospans, $`(r, s) \mapsto (a r, b s)`. -/
 def pullbackCongr (a : R ≃+* R') (b : S ≃+* S') (c : T ≃+* T')
     (ha : f'.comp (a : R →+* R') = (c : T →+* T').comp f)
     (hb : g'.comp (b : S →+* S') = (c : T →+* T').comp g) : f.pullback g ≃+* f'.pullback g' :=
@@ -232,7 +242,8 @@ end Map
 
 /-! ## Canonical isomorphisms -/
 
-/-- The fibre product is symmetric: `R ×_T S ≃+* S ×_T R`, `(r, s) ↦ (s, r)`. -/
+/-- The fibre product is symmetric: $`R \times_T S \simeq_{+*} S \times_T R`,
+$`(r, s) \mapsto (s, r)`. -/
 def pullbackComm : f.pullback g ≃+* g.pullback f :=
   RingEquiv.ofRingHom
     (g.pullbackLift f (f.pullbackSnd g) (f.pullbackFst g) (f.pullback_comm_sq g).symm)
@@ -247,7 +258,8 @@ theorem coe_pullbackComm_apply (x : f.pullback g) :
 theorem pullbackComm_symm : (pullbackComm f g).symm = pullbackComm g f :=
   (rfl)
 
-/-- Over a zero ring `T` the fibre product `R ×_T S` is the whole product `R × S`. -/
+/-- Over a zero ring {lean}`T` the fibre product $`R \times_T S` is the whole product $`R \times S`.
+-/
 def pullbackEquivProdOfSubsingleton [Subsingleton T] : f.pullback g ≃+* R × S :=
   (RingEquiv.subringCongr (eq_top_iff.2 fun _ _ ↦ Subsingleton.elim _ _)).trans Subring.topEquiv
 
@@ -263,15 +275,15 @@ theorem coe_pullbackEquivProdOfSubsingleton_symm_apply [Subsingleton T] (x : R �
 
 variable {f g}
 
-/-- If `g` is injective, the first projection of `R ×_T S` is injective: the second component of
-an element is determined by the first. -/
+/-- If {lean}`g` is injective, the first projection of $`R \times_T S` is injective: the second
+component of an element is determined by the first. -/
 theorem injective_pullbackFst_of_injective (hg : Function.Injective g) :
     Function.Injective (f.pullbackFst g) := fun x y hxy ↦
   Subtype.ext <| Prod.ext hxy <| hg <| by
     rw [← pullback_comm_sq_apply, ← pullback_comm_sq_apply]
     exact congrArg f hxy
 
-/-- If `f` is injective, the second projection of `R ×_T S` is injective. -/
+/-- If {lean}`f` is injective, the second projection of $`R \times_T S` is injective. -/
 theorem injective_pullbackSnd_of_injective (hf : Function.Injective f) :
     Function.Injective (f.pullbackSnd g) := fun x y hxy ↦
   Subtype.ext <| Prod.ext (hf <| by
@@ -280,7 +292,7 @@ theorem injective_pullbackSnd_of_injective (hf : Function.Injective f) :
 
 variable (f g)
 
-/-- If `g` is bijective, the first projection identifies `R ×_T S` with `R`. -/
+/-- If {lean}`g` is bijective, the first projection identifies $`R \times_T S` with {lean}`R`. -/
 noncomputable def pullbackFstEquiv (hg : Function.Bijective g) : f.pullback g ≃+* R :=
   RingEquiv.ofBijective (f.pullbackFst g)
     ⟨injective_pullbackFst_of_injective hg.1, surjective_pullbackFst_of_surjective f g hg.2⟩
@@ -290,13 +302,14 @@ theorem coe_pullbackFstEquiv (hg : Function.Bijective g) :
     ⇑(f.pullbackFstEquiv g hg) = f.pullbackFst g :=
   (rfl)
 
-/-- The first projection of the preimage of `r` under `pullbackFstEquiv` is `r`. -/
+/-- The first projection of the preimage of {lean}`r` under {name}`pullbackFstEquiv` is {lean}`r`.
+-/
 @[simp]
 theorem pullbackFst_pullbackFstEquiv_symm_apply (hg : Function.Bijective g) (r : R) :
     f.pullbackFst g ((f.pullbackFstEquiv g hg).symm r) = r :=
   (f.pullbackFstEquiv g hg).apply_symm_apply r
 
-/-- If `f` is bijective, the second projection identifies `R ×_T S` with `S`. -/
+/-- If {lean}`f` is bijective, the second projection identifies $`R \times_T S` with {lean}`S`. -/
 noncomputable def pullbackSndEquiv (hf : Function.Bijective f) : f.pullback g ≃+* S :=
   RingEquiv.ofBijective (f.pullbackSnd g)
     ⟨injective_pullbackSnd_of_injective hf.1, surjective_pullbackSnd_of_surjective f g hf.2⟩
@@ -306,7 +319,8 @@ theorem coe_pullbackSndEquiv (hf : Function.Bijective f) :
     ⇑(f.pullbackSndEquiv g hf) = f.pullbackSnd g :=
   (rfl)
 
-/-- The second projection of the preimage of `s` under `pullbackSndEquiv` is `s`. -/
+/-- The second projection of the preimage of {lean}`s` under {name}`pullbackSndEquiv` is {lean}`s`.
+-/
 @[simp]
 theorem pullbackSnd_pullbackSndEquiv_symm_apply (hf : Function.Bijective f) (s : S) :
     f.pullbackSnd g ((f.pullbackSndEquiv g hf).symm s) = s :=
@@ -333,7 +347,7 @@ private theorem pullbackSnd_mem_ker {x : f.pullback g} (hx : x ∈ ker (f.pullba
   have h : (x : R × S).1 = 0 := mem_ker.1 hx
   exact mem_ker.2 ((pullback_comm_sq_apply f g x).symm.trans (by rw [h, map_zero]))
 
-/-- The first projection maps the kernel of the second projection onto `ker f`. -/
+/-- The first projection maps the kernel of the second projection onto {lean}`ker f`. -/
 @[simp]
 theorem map_pullbackFst_ker_pullbackSnd_eq :
     Ideal.map (f.pullbackFst g) (ker (f.pullbackSnd g)) = ker f := by
@@ -343,7 +357,7 @@ theorem map_pullbackFst_ker_pullbackSnd_eq :
     (I := ker (f.pullbackSnd g)) (by simp)
 
 /-- The first projection restricts to an additive isomorphism from the kernel of the second
-projection onto `ker f`, `(r, 0) ↦ r`. -/
+projection onto {lean}`ker f`, $`(r, 0) \mapsto r`. -/
 def kerPullbackSndEquiv : ker (f.pullbackSnd g) ≃+ ker f where
   toFun x := ⟨f.pullbackFst g x, pullbackFst_mem_ker x.property⟩
   invFun r := ⟨⟨((r : R), 0), by simpa using mem_ker.1 r.property⟩, by simp⟩
@@ -362,7 +376,7 @@ theorem coe_coe_kerPullbackSndEquiv_symm_apply (r : ker f) :
   (rfl)
 
 /-- The second projection restricts to an additive isomorphism from the kernel of the first
-projection onto `ker g`, `(0, s) ↦ s`. -/
+projection onto {lean}`ker g`, $`(0, s) \mapsto s`. -/
 def kerPullbackFstEquiv : ker (f.pullbackFst g) ≃+ ker g where
   toFun x := ⟨f.pullbackSnd g x, pullbackSnd_mem_ker x.property⟩
   invFun s := ⟨⟨(0, (s : S)), by simpa [eq_comm] using mem_ker.1 s.property⟩, by simp⟩
@@ -389,7 +403,7 @@ variable {R A B C : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
   (f : A →ₐ[R] C) (g : B →ₐ[R] C)
 
 variable {f g} in
-/-- Membership in the algebra fibre product `A ×_C B` is equality of images in `C`. -/
+/-- Membership in the algebra fibre product $`A \times_C B` is equality of images in {lean}`C`. -/
 theorem mem_pullback_iff {p : A × B} : p ∈ f.pullback g ↔ f p.1 = g p.2 :=
   Iff.rfl
 
@@ -399,13 +413,13 @@ theorem pullbackFst_apply (x : f.pullback g) : f.pullbackFst g x = (x : A × B).
 theorem pullbackSnd_apply (x : f.pullback g) : f.pullbackSnd g x = (x : A × B).2 :=
   (rfl)
 
-/-- The two components of an element of the algebra fibre product agree in `C`: the pointwise form
-of Mathlib's `AlgHom.pullback_comm_sq`. -/
+/-- The two components of an element of the algebra fibre product agree in {lean}`C`: the pointwise
+form of Mathlib's {name}`AlgHom.pullback_comm_sq`. -/
 theorem pullback_comm_sq_apply (x : f.pullback g) : f (x : A × B).1 = g (x : A × B).2 :=
   mem_pullback_iff.1 x.property
 
 variable {f g} in
-/-- Two elements of the fibre product `A ×_C B` are equal when their projections agree. -/
+/-- Two elements of the fibre product $`A \times_C B` are equal when their projections agree. -/
 @[ext]
 theorem pullback_ext {x y : f.pullback g}
     (h₁ : f.pullbackFst g x = f.pullbackFst g y)
@@ -418,8 +432,9 @@ section Lift
 
 variable {D : Type*} [Semiring D] [Algebra R D]
 
-/-- The algebra homomorphism into the fibre product `A ×_C B` induced by algebra homomorphisms
-`φ₁ : D →ₐ[R] A` and `φ₂ : D →ₐ[R] B` that agree after composing with `f` and `g`. -/
+/-- The algebra homomorphism into the fibre product $`A \times_C B` induced by algebra homomorphisms
+{lean}`φ₁ : D →ₐ[R] A` and {lean}`φ₂ : D →ₐ[R] B` that agree after composing with {lean}`f` and
+{lean}`g`. -/
 def pullbackLift (φ₁ : D →ₐ[R] A) (φ₂ : D →ₐ[R] B) (h : f.comp φ₁ = g.comp φ₂) :
     D →ₐ[R] f.pullback g :=
   (φ₁.prod φ₂).codRestrict _ fun x ↦ AlgHom.congr_fun h x
@@ -458,15 +473,16 @@ theorem pullbackSnd_pullbackLift_apply (φ₁ : D →ₐ[R] A) (φ₂ : D →ₐ
     f.pullbackSnd g (f.pullbackLift g φ₁ φ₂ h x) = φ₂ x :=
   (rfl)
 
-/-- Two algebra homomorphisms into the fibre product `A ×_C B` are equal when their composites with
-both projections are equal. -/
+/-- Two algebra homomorphisms into the fibre product $`A \times_C B` are equal when their composites
+with both projections are equal. -/
 @[ext]
 theorem pullback_hom_ext {ψ₁ ψ₂ : D →ₐ[R] f.pullback g}
     (h₁ : (f.pullbackFst g).comp ψ₁ = (f.pullbackFst g).comp ψ₂)
     (h₂ : (f.pullbackSnd g).comp ψ₁ = (f.pullbackSnd g).comp ψ₂) : ψ₁ = ψ₂ :=
   AlgHom.ext fun x ↦ Subtype.ext <| Prod.ext (AlgHom.congr_fun h₁ x) (AlgHom.congr_fun h₂ x)
 
-/-- `AlgHom.pullbackLift` is the unique algebra homomorphism with the prescribed projections. -/
+/-- {name}`AlgHom.pullbackLift` is the unique algebra homomorphism with the prescribed projections.
+-/
 theorem eq_pullbackLift {φ₁ : D →ₐ[R] A} {φ₂ : D →ₐ[R] B} (h : f.comp φ₁ = g.comp φ₂)
     {ψ : D →ₐ[R] f.pullback g} (h₁ : (f.pullbackFst g).comp ψ = φ₁)
     (h₂ : (f.pullbackSnd g).comp ψ = φ₂) : ψ = f.pullbackLift g φ₁ φ₂ h :=
@@ -494,8 +510,8 @@ section Map
 variable {A' B' C' : Type*} [Semiring A'] [Algebra R A'] [Semiring B'] [Algebra R B']
   [Semiring C'] [Algebra R C'] (f' : A' →ₐ[R] C') (g' : B' →ₐ[R] C')
 
-/-- The algebra homomorphism of fibre products `A ×_C B →ₐ[R] A' ×_{C'} B'` induced by a commuting
-map of cospans, `(a, b) ↦ (φ a, ψ b)`. -/
+/-- The algebra homomorphism of fibre products from $`A \times_C B` to $`A' \times_{C'} B'`, as
+$`R`-algebras, induced by a commuting map of cospans, $`(a, b) \mapsto (\varphi a, \psi b)`. -/
 def pullbackMap (a : A →ₐ[R] A') (b : B →ₐ[R] B') (c : C →ₐ[R] C') (ha : f'.comp a = c.comp f)
     (hb : g'.comp b = c.comp g) : f.pullback g →ₐ[R] f'.pullback g' :=
   f'.pullbackLift g' (a.comp (f.pullbackFst g)) (b.comp (f.pullbackSnd g)) (by

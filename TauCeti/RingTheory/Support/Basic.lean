@@ -20,33 +20,37 @@ import Mathlib.RingTheory.Localization.Finiteness
 import Mathlib.Tactic.ENatToNat
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.Localization.Annihilator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primes of small height in the support of a torsion module
 
-A finitely generated torsion module `M` over a noetherian ring `A` vanishes at every minimal prime
-of `A`, so every prime of height at most one in its support is minimal over the annihilator of
-`M`. Hence there are only finitely many such primes
-(`Module.IsTorsion.finite_setOf_mem_support_height_le_one`). Over a noetherian normal domain these
-are the height-one primes at which the characteristic divisor of `M` is supported, and the
-finiteness is what makes prime avoidance available for them
-(`Module.IsTorsion.exists_mem_forall_notMem_of_forall_not_le`).
+A finitely generated torsion module $`M` over a noetherian ring $`A` vanishes at every minimal prime
+of $`A`, so every prime of height at most one in its support is minimal over the annihilator of
+$`M`. Hence there are only finitely many such primes
+({forward}`Module.IsTorsion.finite_setOf_mem_support_height_le_one`). Over a noetherian normal
+domain these are the height-one primes at which the characteristic divisor of $`M` is supported, and
+the finiteness is what makes prime avoidance available for them
+({forward}`Module.IsTorsion.exists_mem_forall_notMem_of_forall_not_le`).
 
-The localization of `M` at a prime of height at most one is a finitely generated module over a
+The localization of $`M` at a prime of height at most one is a finitely generated module over a
 noetherian local ring of dimension at most one, killed by a non-zero-divisor, so it has finite
-length (`Module.IsTorsion.isFiniteLength_localizedModule`). These local lengths are the
+length ({forward}`Module.IsTorsion.isFiniteLength_localizedModule`). These local lengths are the
 multiplicities of the characteristic divisor.
 
-Every prime in the support of a finite product `∏ᵢ A ⧸ 𝔭 ^ nᵢ` contains `𝔭`
-(`Module.le_of_mem_support_pi_quotient_pow`).
+Every prime in the support of a finite product $`\prod_i A / \mathfrak{p}^{n_i}` contains
+$`\mathfrak{p}` ({forward}`Module.le_of_mem_support_pi_quotient_pow`).
 
-A finite module each of whose elements is killed by an element outside a prime `P` is killed by a
-single element outside `P` (`Module.exists_notMem_forall_smul_eq_zero`).
+A finite module each of whose elements is killed by an element outside a prime $`P` is killed by a
+single element outside $`P` ({forward}`Module.exists_notMem_forall_smul_eq_zero`).
 
-A surjection `q : M → N` whose localizations at a prime `P` have isomorphic targets `Mₚ ≅ Nₚ`, with
-`Nₚ` finite, has kernel vanishing at `P` (`Module.notMem_support_ker_of_isLocalizedModule`): the
-localized surjection `Mₚ → Nₚ` is injective because a finite module over a commutative ring has
-no surjection onto it from a module isomorphic to it with nonzero kernel (the Orzech property).
+A surjection $`q : M \to N` whose localizations at a prime $`P` have isomorphic targets
+$`M_p \cong N_p`, with $`N_p` finite, has kernel vanishing at $`P`
+({forward}`Module.notMem_support_ker_of_isLocalizedModule`): the localized surjection $`M_p \to N_p`
+is injective because a finite module over a commutative ring has no surjection onto it from a module
+isomorphic to it with nonzero kernel (the Orzech property).
 -/
 
 public section
@@ -124,7 +128,7 @@ namespace Module
 
 variable {A : Type*} [CommRing A]
 
-/-- A prime in the support of `∏ᵢ A ⧸ 𝔭 ^ nᵢ` contains `𝔭`. -/
+/-- A prime in the support of $`\prod_i A / \mathfrak{p}^{n_i}` contains {lean}`𝔭`. -/
 theorem le_of_mem_support_pi_quotient_pow {ι : Type*} [Finite ι] {𝔭 : Ideal A}
     {n : ι → ℕ} {𝔮 : PrimeSpectrum A} (h : 𝔮 ∈ Module.support A (∀ i, A ⧸ 𝔭 ^ n i)) :
     𝔭 ≤ 𝔮.asIdeal := by
@@ -135,9 +139,9 @@ theorem le_of_mem_support_pi_quotient_pow {ι : Type*} [Finite ι] {𝔭 : Ideal
   rw [Ideal.annihilator_quotient] at hi
   exact Ideal.IsPrime.le_of_pow_le hi
 
-/-- A finite module each of whose elements is killed by an element outside the prime `P` is
-killed by a single element outside `P`: the module vanishes at `P`, so its annihilator is not
-contained in `P`. -/
+/-- A finite module each of whose elements is killed by an element outside the prime {lean}`P` is
+killed by a single element outside {lean}`P`: the module vanishes at {lean}`P`, so its annihilator
+is not contained in {lean}`P`. -/
 theorem exists_notMem_forall_smul_eq_zero {P : Ideal A} [P.IsPrime] (M : Type*)
     [AddCommGroup M] [Module A M] [Module.Finite A M] (h : ∀ m : M, ∃ r ∉ P, r • m = 0) :
     ∃ r ∉ P, ∀ m : M, r • m = 0 := by
@@ -146,10 +150,11 @@ theorem exists_notMem_forall_smul_eq_zero {P : Ideal A} [P.IsPrime] (M : Type*)
   obtain ⟨r, hr, hrP⟩ := hP
   exact ⟨r, hrP, Module.mem_annihilator.mp hr⟩
 
-/-- **A surjection that localizes to a map between isomorphic modules is injective at the prime.**
-Let `q : M → N` be a surjective `A`-linear map, and let `f : M → M'` and `g : N → N'` be
-localizations at a prime `P`, with `Aₚ` the localization of `A` at `P`. If `M'` and `N'` are
-isomorphic `Aₚ`-modules and `N'` is finite over `Aₚ`, then the kernel of `q` vanishes at `P`. -/
+/-- *A surjection that localizes to a map between isomorphic modules is injective at the prime.* Let
+$`q : M \to N` be a surjective {lean}`A`-linear map, and let $`f : M \to M'` and $`g : N \to N'` be
+localizations at a prime {lean}`P`, with {lean}`Aₚ` the localization of {lean}`A` at {lean}`P`. If
+{lean}`M'` and {lean}`N'` are isomorphic {lean}`Aₚ`-modules and {lean}`N'` is finite over
+{lean}`Aₚ`, then the kernel of {lean}`q` vanishes at {lean}`P`. -/
 theorem notMem_support_ker_of_isLocalizedModule {P : Ideal A} [P.IsPrime] (Aₚ : Type*)
     [CommRing Aₚ] [Algebra A Aₚ] [IsLocalization.AtPrime Aₚ P] {M N M' N' : Type*}
     [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] [AddCommGroup M'] [Module A M']

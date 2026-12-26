@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.StrictHenselization.Neighbourhood
 public import TauCeti.RingTheory.Spectrum.Prime.Point
 
+set_option doc.verso true
+
 /-!
 # Pointed étale neighbourhoods as triples
 
@@ -19,8 +21,8 @@ an equivalence with pointed étale algebras.
 ## References
 
 * Stacks Project, Tag 04GW.
-* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at `9a20b3f`,
-  `StrictHenselizationConstruction.lean`, `PointedEtaleNeighborhood`.
+* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at commit 9a20b3f,
+  file StrictHenselizationConstruction.lean, the source's PointedEtaleNeighborhood declaration.
 -/
 
 public section
@@ -36,7 +38,7 @@ section CommRing
 
 variable (R : Type u) (Ω : Type v) [CommRing R] [CommRing Ω] [Algebra R Ω]
 
-/-- An étale algebra, a prime, and an algebra map from its residue field to `Ω`. -/
+/-- An étale algebra, a prime, and an algebra map from its residue field to {lean}`Ω`. -/
 structure TripleNeighbourhood where
   /-- The étale algebra underlying the triple. -/
   carrier : Type (max u v)

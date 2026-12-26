@@ -6,45 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor overlaps and coactions
 
-Let `S` be a commutative `R`-algebra and `M` an `S`-module (with the compatible `R`-module
-structure). A *tensor overlap* on `M` is an isomorphism `θ : M ⊗_R S ≅ S ⊗_R M` of
-`S ⊗_R S`-modules satisfying the cocycle condition `θ₁₂ ∘ θ₀₁ = θ₀₂` on `M ⊗_R S ⊗_R S`: this is
-the classical presentation of a descent datum for modules along `R → S`
-([Stacks, Definition 35.3.1](https://stacks.math.columbia.edu/tag/023F)). Here the scalar `s ⊗ t`
-acts on `M ⊗_R S` by `m ⊗ b ↦ s m ⊗ t b` and on `S ⊗_R M` by `a ⊗ m ↦ s a ⊗ t m`. We encode
-`S ⊗_R S`-linearity as `S`-linearity for the first factors (the default `S`-module structures on
-both tensor products) together with compatibility with the second factors
-(`θ (m ⊗ t b) = (1 ⊗ t) • θ (m ⊗ b)`), and the cocycle condition as an equation of `R`-linear
-maps.
+Let $`S` be a commutative $`R`-algebra and $`M` an $`S`-module (with the compatible $`R`-module
+structure). A _tensor overlap_ on $`M` is an isomorphism
+$`\theta : M \otimes_R S \cong S \otimes_R M` of $`S \otimes_R S`-modules satisfying the cocycle
+condition $`\theta_{12} \circ \theta_{01} = \theta_{02}` on $`M \otimes_R S \otimes_R S`: this is
+the classical presentation of a descent datum for modules along $`R \to S` ([Stacks, Definition
+35.3.1](https://stacks.math.columbia.edu/tag/023F)). Here the scalar $`s \otimes t` acts on
+$`M \otimes_R S` by $`m \otimes b \mapsto s m \otimes t b` and on $`S \otimes_R M` by
+$`a \otimes m \mapsto s a \otimes t m`. We encode $`S \otimes_R S`-linearity as $`S`-linearity for
+the first factors (the default $`S`-module structures on both tensor products) together with
+compatibility with the second factors
+($`\theta(m \otimes t b) = (1 \otimes t) \cdot \theta(m \otimes b)`), and the cocycle condition as
+an equation of $`R`-linear maps.
 
-A *coaction* on `M` is an `S`-linear map `d : M → S ⊗_R M` satisfying the counit law
-`Σ aᵢ nᵢ = m` and the coassociativity law `Σ aᵢ ⊗ d nᵢ = Σ aᵢ ⊗ 1 ⊗ nᵢ` whenever
-`d m = Σ aᵢ ⊗ nᵢ`: a coalgebra for the comonad `S ⊗_R -` on `S`-modules.
+A _coaction_ on $`M` is an $`S`-linear map $`d : M \to S \otimes_R M` satisfying the counit law
+$`\Sigma a_i n_i = m` and the coassociativity law
+$`\Sigma a_i \otimes d n_i = \Sigma a_i \otimes 1 \otimes n_i` whenever
+$`d m = \Sigma a_i \otimes n_i`: a coalgebra for the comonad $`S \otimes_R -` on $`S`-modules.
 
-This file proves, for an arbitrary `R`-algebra `S` and with no flatness hypothesis, that the two
+This file proves, for an arbitrary $`R`-algebra $`S` and with no flatness hypothesis, that the two
 notions determine each other:
 
-* a tensor overlap `θ` gives the coaction `TauCeti.TensorOverlap.coaction θ`, `m ↦ θ (m ⊗ 1)`.
-  Its counit law (`TauCeti.TensorOverlap.liftBaseChange_coaction`) is the normalisation of `θ` on
-  the diagonal, which holds for every overlap: multiplying the cocycle condition out shows that
-  `p = (s ⊗ m ↦ s m) ∘ θ (- ⊗ 1)` is idempotent, and `p` is injective because `θ` is invertible.
-  Its coassociativity is the cocycle condition at `m ⊗ 1 ⊗ 1`.
-* a coaction `d` gives the transition map `TauCeti.TensorOverlap.transition d`,
-  `m ⊗ b ↦ Σ aᵢ ⊗ b nᵢ`, with inverse `TauCeti.TensorOverlap.transitionInv d`,
-  `s ⊗ m ↦ Σ s nᵢ ⊗ aᵢ`; both inverse laws and the cocycle condition are coassociativity
-  contracted along suitable trilinear maps.
-* the two constructions are mutually inverse (`TauCeti.TensorOverlap.transition_coaction`,
-  `TauCeti.TensorOverlap.coaction_transition`), and an `S`-linear map intertwines two overlaps
-  exactly when it intertwines their coactions
-  (`TauCeti.TensorOverlap.lTensor_comp_eq_comp_rTensor_iff`).
+* a tensor overlap $`\theta` gives the coaction
+  {forward}`TauCeti.TensorOverlap.coaction` of $`\theta`, $`m \mapsto \theta (m \otimes 1)`.
+  Its counit law ({forward}`TauCeti.TensorOverlap.liftBaseChange_coaction`)
+  is the normalisation of $`\theta` on the diagonal, which holds for every overlap:
+  multiplying the cocycle condition out shows that
+  $`p = (s \otimes m \mapsto s m) \circ \theta (- \otimes 1)` is idempotent, and $`p` is injective
+  because $`\theta` is invertible. Its coassociativity is the cocycle condition at
+  $`m \otimes 1 \otimes 1`.
+* a coaction $`d` gives the transition map {forward}`TauCeti.TensorOverlap.transition` of $`d`,
+  $`m \otimes b \mapsto \Sigma a_i \otimes b n_i`, with inverse
+  {forward}`TauCeti.TensorOverlap.transitionInv` of $`d`,
+  $`s \otimes m \mapsto \Sigma s n_i \otimes a_i`; both inverse laws and the cocycle condition are
+  coassociativity contracted along suitable trilinear maps.
+* the two constructions are mutually inverse ({forward}`TauCeti.TensorOverlap.transition_coaction`,
+  {forward}`TauCeti.TensorOverlap.coaction_transition`), and an $`S`-linear map intertwines two
+  overlaps exactly when it intertwines their coactions
+  ({forward}`TauCeti.TensorOverlap.lTensor_comp_eq_comp_rTensor_iff`).
 
-The bundled statement, an equivalence between the category of tensor overlaps and the category
-of coalgebras for Mathlib's comonad of `ModuleCat.extendRestrictScalarsAdj`, is in
-`TauCeti.Algebra.Category.ModuleCat.TensorOverlap`.
+The bundled statement, an equivalence between the category of tensor overlaps and the category of
+coalgebras for Mathlib's comonad of
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.extendRestrictScalarsAdj`,
+is in {module -checked}`TauCeti.Algebra.Category.ModuleCat.TensorOverlap`.
 
 ## References
 
@@ -64,19 +75,22 @@ section Cocycle
 
 variable (θ : M ⊗[R] S →ₗ[R] S ⊗[R] M)
 
-/-- The base change `θ₀₁ : M ⊗ S ⊗ S → S ⊗ M ⊗ S` of `θ : M ⊗ S → S ⊗ M` along
-`p₀₁ : a ⊗ b ↦ a ⊗ b ⊗ 1`; it sends `m ⊗ b ⊗ c` to `θ (m ⊗ b) ⊗ c`. -/
+/-- The base change $`\theta_{01} : M \otimes S \otimes S \to S \otimes M \otimes S` of
+$`\theta : M \otimes S \to S \otimes M` along $`p_{01} : a \otimes b \mapsto a \otimes b \otimes 1`;
+it sends $`m \otimes b \otimes c` to $`\theta (m \otimes b) \otimes c`. -/
 def baseChange01 : (M ⊗[R] S) ⊗[R] S →ₗ[R] S ⊗[R] (M ⊗[R] S) :=
   (TensorProduct.assoc R S M S).toLinearMap ∘ₗ θ.rTensor S
 
-/-- The base change `θ₁₂ : S ⊗ M ⊗ S → S ⊗ S ⊗ M` of `θ : M ⊗ S → S ⊗ M` along
-`p₁₂ : a ⊗ b ↦ 1 ⊗ a ⊗ b`; it sends `a ⊗ m ⊗ c` to `a ⊗ θ (m ⊗ c)`. -/
+/-- The base change $`\theta_{12} : S \otimes M \otimes S \to S \otimes S \otimes M` of
+$`\theta : M \otimes S \to S \otimes M` along $`p_{12} : a \otimes b \mapsto 1 \otimes a \otimes b`;
+it sends $`a \otimes m \otimes c` to $`a \otimes \theta (m \otimes c)`. -/
 def baseChange12 : S ⊗[R] (M ⊗[R] S) →ₗ[R] S ⊗[R] (S ⊗[R] M) :=
   θ.lTensor S
 
-/-- The base change `θ₀₂ : M ⊗ S ⊗ S → S ⊗ S ⊗ M` of `θ : M ⊗ S → S ⊗ M` along
-`p₀₂ : a ⊗ b ↦ a ⊗ 1 ⊗ b`; if `θ (m ⊗ c) = Σ aᵢ ⊗ nᵢ`, it sends `m ⊗ b ⊗ c` to
-`Σ aᵢ ⊗ b ⊗ nᵢ`. -/
+/-- The base change $`\theta_{02} : M \otimes S \otimes S \to S \otimes S \otimes M` of
+$`\theta : M \otimes S \to S \otimes M` along $`p_{02} : a \otimes b \mapsto a \otimes 1 \otimes b`;
+if $`\theta (m \otimes c) = \Sigma a_i \otimes n_i`, it sends $`m \otimes b \otimes c` to
+$`\Sigma a_i \otimes b \otimes n_i`. -/
 def baseChange02 : (M ⊗[R] S) ⊗[R] S →ₗ[R] S ⊗[R] (S ⊗[R] M) :=
   (TensorProduct.comm R M S).toLinearMap.lTensor S ∘ₗ baseChange01 θ ∘ₗ
     (TensorProduct.rightComm R M S S).toLinearMap
@@ -106,8 +120,8 @@ section Transition
 
 variable (d : M →ₗ[S] S ⊗[R] M)
 
-/-- The transition map `θ_d : M ⊗_R S → S ⊗_R M` of a coaction `d`: if `d m = Σ aᵢ ⊗ nᵢ`, then
-`θ_d (m ⊗ b) = Σ aᵢ ⊗ b nᵢ`. -/
+/-- The transition map $`\theta_d : M \otimes_R S \to S \otimes_R M` of a coaction {lean}`d`: if
+$`d m = \Sigma a_i \otimes n_i`, then $`\theta_d (m \otimes b) = \Sigma a_i \otimes b n_i`. -/
 def transition : M ⊗[R] S →ₗ[S] S ⊗[R] M :=
   AlgebraTensorModule.lift <| LinearMap.mk₂' S R
     (fun m b ↦ (Algebra.lsmul R R M b).baseChange S (d m))
@@ -121,8 +135,9 @@ theorem transition_tmul (m : M) (b : S) :
     transition d (m ⊗ₜ b) = (Algebra.lsmul R R M b).baseChange S (d m) := by
   simp [transition]
 
-/-- The inverse `ψ_d : S ⊗_R M → M ⊗_R S` of the transition map of a coaction `d`: if
-`d m = Σ aᵢ ⊗ nᵢ`, then `ψ_d (s ⊗ m) = Σ s nᵢ ⊗ aᵢ`. -/
+/-- The inverse $`\psi_d : S \otimes_R M \to M \otimes_R S` of the transition map of a coaction
+{lean}`d`: if $`d m = \Sigma a_i \otimes n_i`, then
+$`\psi_d (s \otimes m) = \Sigma s n_i \otimes a_i`. -/
 def transitionInv : S ⊗[R] M →ₗ[S] M ⊗[R] S :=
   ((TensorProduct.comm R S M).toLinearMap ∘ₗ d.restrictScalars R).liftBaseChange S
 
@@ -139,7 +154,8 @@ section Coaction
 
 variable (d : M →ₗ[S] S ⊗[R] M)
 
-/-- The contraction `a ⊗ c ⊗ v ↦ a v ⊗ b c`, used for `ψ_d ∘ θ_d = id`. -/
+/-- The contraction $`a \otimes c \otimes v \mapsto a v \otimes b c`, used for
+$`\psi_d \circ \theta_d = id`. -/
 private def contractLeft (b : S) : S ⊗[R] (S ⊗[R] M) →ₗ[R] M ⊗[R] S :=
   (LinearMap.mulLeft R b).lTensor M ∘ₗ
     (((LinearMap.id : M →ₗ[R] M).liftBaseChange S).restrictScalars R).rTensor S ∘ₗ
@@ -150,7 +166,8 @@ private theorem contractLeft_tmul (b a c : S) (v : M) :
     contractLeft b (a ⊗ₜ (c ⊗ₜ v) : S ⊗[R] (S ⊗[R] M)) = (a • v) ⊗ₜ (b * c) := by
   simp [contractLeft]
 
-/-- The contraction `a ⊗ c ⊗ v ↦ s c ⊗ a v`, used for `θ_d ∘ ψ_d = id`. -/
+/-- The contraction $`a \otimes c \otimes v \mapsto s c \otimes a v`, used for
+$`\theta_d \circ \psi_d = id`. -/
 private def contractRight (s : S) : S ⊗[R] (S ⊗[R] M) →ₗ[R] S ⊗[R] M :=
   (LinearMap.mulLeft R s).rTensor M ∘ₗ
     (((LinearMap.id : M →ₗ[R] M).liftBaseChange S).restrictScalars R).lTensor S ∘ₗ
@@ -206,7 +223,7 @@ variable (hcounit : ∀ m, (LinearMap.id : M →ₗ[R] M).liftBaseChange S (d m)
     (TensorProduct.mk R S M 1).baseChange S (d m))
 include hcounit hcoassoc
 
-/-- For a coaction `d`, `ψ_d` is a left inverse of the transition map `θ_d`. -/
+/-- For a coaction {lean}`d`, $`\psi_d` is a left inverse of the transition map $`\theta_d`. -/
 theorem transitionInv_transition (x : M ⊗[R] S) :
     transitionInv d (transition d x) = x := by
   induction x using TensorProduct.inductionOn with
@@ -215,7 +232,7 @@ theorem transitionInv_transition (x : M ⊗[R] S) :
     rw [transition_tmul, transitionInv_baseChange_toLinearMap, hcoassoc,
       contractLeft_baseChange_mk, hcounit]
 
-/-- For a coaction `d`, `ψ_d` is a right inverse of the transition map `θ_d`. -/
+/-- For a coaction {lean}`d`, $`\psi_d` is a right inverse of the transition map $`\theta_d`. -/
 theorem transition_transitionInv (x : S ⊗[R] M) :
     transition d (transitionInv d x) = x := by
   induction x using TensorProduct.inductionOn with
@@ -223,7 +240,7 @@ theorem transition_transitionInv (x : S ⊗[R] M) :
   | tmul s m =>
     rw [transitionInv_tmul, transition_smul_comm, hcoassoc, contractRight_baseChange_mk, hcounit]
 
-/-- The transition map of a coaction, as an isomorphism `M ⊗_R S ≃ S ⊗_R M`. -/
+/-- The transition map of a coaction, as an isomorphism $`M \otimes_R S \simeq S \otimes_R M`. -/
 def transitionEquiv : M ⊗[R] S ≃ₗ[S] S ⊗[R] M :=
   LinearEquiv.ofLinearMap (transition d) (transitionInv d)
     (LinearMap.ext (transition_transitionInv hcounit hcoassoc))
@@ -251,14 +268,15 @@ section Cocycle
 variable (d : M →ₗ[S] S ⊗[R] M)
 
 /-- The transition map of a coaction is compatible with the second factors:
-`θ_d (m ⊗ c b) = (1 ⊗ c) • θ_d (m ⊗ b)`. -/
+$`\theta_d(m \otimes c b) = (1 \otimes c) \cdot \theta_d(m \otimes b)`. -/
 theorem transition_tmul_mul (m : M) (b c : S) :
     transition d (m ⊗ₜ (c * b)) =
       (Algebra.lsmul R R M c).baseChange S (transition d (m ⊗ₜ b)) := by
   rw [transition_tmul, transition_tmul, map_mul, Module.End.mul_eq_comp, LinearMap.baseChange_comp,
     LinearMap.comp_apply]
 
-/-- The map `a ⊗ t ⊗ v ↦ a ⊗ b t ⊗ c v`, used for the cocycle condition of `θ_d`. -/
+/-- The map $`a \otimes t \otimes v \mapsto a \otimes b t \otimes c v`, used for the cocycle
+condition of $`\theta_d`. -/
 private def scaleTail (b c : S) : S ⊗[R] (S ⊗[R] M) →ₗ[R] S ⊗[R] (S ⊗[R] M) :=
   (TensorProduct.map (LinearMap.mulLeft R b) (Algebra.lsmul R R M c)).lTensor S
 
@@ -290,7 +308,8 @@ variable (hcoassoc : ∀ m, (d.restrictScalars R).baseChange S (d m) =
     (TensorProduct.mk R S M 1).baseChange S (d m))
 include hcoassoc
 
-/-- The transition map of a coaction satisfies the cocycle condition `θ₁₂ ∘ θ₀₁ = θ₀₂`. -/
+/-- The transition map of a coaction satisfies the cocycle condition
+$`\theta_{12} \circ \theta_{01} = \theta_{02}`. -/
 theorem baseChange12_comp_baseChange01_transition :
     baseChange12 ((transition d).restrictScalars R) ∘ₗ
         baseChange01 ((transition d).restrictScalars R) =
@@ -309,7 +328,8 @@ section Overlap
 
 variable (θ : M ⊗[R] S →ₗ[S] S ⊗[R] M)
 
-/-- The coaction `m ↦ θ (m ⊗ 1)` of a map `θ : M ⊗_R S → S ⊗_R M`. -/
+/-- The coaction $`m \mapsto \theta (m \otimes 1)` of a map
+$`\theta : M \otimes_R S \to S \otimes_R M`. -/
 def coaction : M →ₗ[S] S ⊗[R] M where
   toFun m := θ (m ⊗ₜ 1)
   map_add' m n := by rw [add_tmul, map_add]
@@ -319,7 +339,7 @@ def coaction : M →ₗ[S] S ⊗[R] M where
 theorem coaction_apply (m : M) : coaction θ m = θ (m ⊗ₜ 1) := by
   simp [coaction]
 
-/-- The coaction of the transition map of `d` is `d`. -/
+/-- The coaction of the transition map of {lean}`d` is {lean}`d`. -/
 @[simp]
 theorem coaction_transition (d : M →ₗ[S] S ⊗[R] M) : coaction (transition d) = d :=
   LinearMap.ext fun m ↦ by
@@ -333,8 +353,8 @@ variable (hθ : ∀ (m : M) (b c : S), θ (m ⊗ₜ (c * b)) =
   (Algebra.lsmul R R M c).baseChange S (θ (m ⊗ₜ b)))
 include hθ
 
-/-- A map `θ : M ⊗_R S → S ⊗_R M` compatible with the second factors is the transition map of
-its coaction. -/
+/-- A map $`\theta : M \otimes_R S \to S \otimes_R M` compatible with the second factors is the
+transition map of its coaction. -/
 theorem transition_coaction : transition (coaction θ) = θ :=
   TensorProduct.AlgebraTensorModule.curry_injective <| LinearMap.ext₂ fun m b ↦ by
     simp only [AlgebraTensorModule.curry_apply, LinearMap.restrictScalars_apply, curry_apply,
@@ -373,8 +393,9 @@ variable (hcocycle : baseChange12 (θ.restrictScalars R) ∘ₗ baseChange01 (θ
   baseChange02 (θ.restrictScalars R))
 include hcocycle
 
-/-- The cocycle condition evaluated at `m ⊗ 1 ⊗ 1`: if `θ (m ⊗ 1) = Σ aᵢ ⊗ nᵢ`, then
-`Σ aᵢ ⊗ θ (nᵢ ⊗ 1) = Σ aᵢ ⊗ 1 ⊗ nᵢ`. -/
+/-- The cocycle condition evaluated at $`m \otimes 1 \otimes 1`: if
+$`\theta (m \otimes 1) = \Sigma a_i \otimes n_i`, then
+$`\Sigma a_i \otimes \theta (n_i \otimes 1) = \Sigma a_i \otimes 1 \otimes n_i`. -/
 private theorem baseChange12_assoc_coaction (m : M) :
     baseChange12 (θ.restrictScalars R) (TensorProduct.assoc R S M S (coaction θ m ⊗ₜ 1)) =
       (TensorProduct.comm R M S).toLinearMap.lTensor S
@@ -383,7 +404,7 @@ private theorem baseChange12_assoc_coaction (m : M) :
   rwa [LinearMap.comp_apply, baseChange01_tmul, baseChange02_tmul] at this
 
 /-- The coaction of a tensor overlap is coassociative: this is the cocycle condition at
-`m ⊗ 1 ⊗ 1`. -/
+$`m \otimes 1 \otimes 1`. -/
 theorem baseChange_coaction_coaction (m : M) :
     ((coaction θ).restrictScalars R).baseChange S (coaction θ m) =
       (TensorProduct.mk R S M 1).baseChange S (coaction θ m) := by
@@ -402,7 +423,7 @@ variable {θ : M ⊗[R] S ≃ₗ[S] S ⊗[R] M}
       baseChange01 (θ.toLinearMap.restrictScalars R) =
     baseChange02 (θ.toLinearMap.restrictScalars R))
 
-/-- The multiplication `M ⊗_R S → M`, `m ⊗ b ↦ b m`. -/
+/-- The multiplication $`M \otimes_R S \to M`, $`m \otimes b \mapsto b m`. -/
 private def mulRight : M ⊗[R] S →ₗ[R] M :=
   (((LinearMap.id : M →ₗ[R] M).liftBaseChange S).restrictScalars R) ∘ₗ
     (TensorProduct.comm R M S).toLinearMap
@@ -423,8 +444,9 @@ private theorem mulRight_lTensor_mulLeft (a : S) (x : M ⊗[R] S) :
       mulRight_tmul, mul_smul]
 
 include hθ in
-/-- `m ↦ Σ bᵢ mᵢ`, where `θ⁻¹ (1 ⊗ m) = Σ mᵢ ⊗ bᵢ`, is a left inverse of
-`m ↦ Σ aᵢ nᵢ`, where `θ (m ⊗ 1) = Σ aᵢ ⊗ nᵢ`. -/
+/-- $`m \mapsto \Sigma b_i m_i`, where $`\theta^{-1} (1 \otimes m) = \Sigma m_i \otimes b_i`, is a
+left inverse of $`m \mapsto \Sigma a_i n_i`, where $`\theta (m \otimes 1) = \Sigma a_i \otimes n_i`.
+-/
 private theorem mulRight_symm_tmul_liftBaseChange (x : S ⊗[R] M) :
     mulRight (θ.symm (1 ⊗ₜ (LinearMap.id : M →ₗ[R] M).liftBaseChange S x)) =
       mulRight (θ.symm x) := by
@@ -443,8 +465,9 @@ private theorem mulRight_symm_tmul_liftBaseChange (x : S ⊗[R] M) :
       map_smul, mulRight_smul]
 
 include hθ hcocycle in
-/-- **Diagonal normalisation.** The coaction of a tensor overlap satisfies the counit law: if
-`θ (m ⊗ 1) = Σ aᵢ ⊗ nᵢ`, then `Σ aᵢ nᵢ = m`. No flatness of `S` over `R` is needed. -/
+/-- *Diagonal normalisation.* The coaction of a tensor overlap satisfies the counit law: if
+$`\theta (m \otimes 1) = \Sigma a_i \otimes n_i`, then $`\Sigma a_i n_i = m`. No flatness of
+{lean}`S` over {lean}`R` is needed. -/
 theorem liftBaseChange_coaction (m : M) :
     (LinearMap.id : M →ₗ[R] M).liftBaseChange S (coaction θ.toLinearMap m) = m := by
   set θ' : M ⊗[R] S →ₗ[S] S ⊗[R] M := θ.toLinearMap
@@ -480,8 +503,9 @@ variable {θ : M ⊗[R] S →ₗ[S] S ⊗[R] M} {θ' : M' ⊗[R] S →ₗ[S] S �
     (Algebra.lsmul R R M' c).baseChange S (θ' (m ⊗ₜ b)))
 include hθ hθ'
 
-/-- An `S`-linear map `h` intertwines two maps `θ`, `θ'` compatible with the second factors,
-`(1 ⊗ h) ∘ θ = θ' ∘ (h ⊗ 1)`, exactly when it intertwines their coactions. -/
+/-- An {lean}`S`-linear map {lean}`h` intertwines two maps {lean}`θ`, {lean}`θ'` compatible with the
+second factors, $`(1 \otimes h) \circ \theta = \theta' \circ (h \otimes 1)`, exactly when it
+intertwines their coactions. -/
 theorem lTensor_comp_eq_comp_rTensor_iff (h : M →ₗ[S] M') :
     (h.restrictScalars R).lTensor S ∘ₗ θ.restrictScalars R =
         θ'.restrictScalars R ∘ₗ (h.restrictScalars R).rTensor S ↔

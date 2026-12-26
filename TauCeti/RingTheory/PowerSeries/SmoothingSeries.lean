@@ -12,65 +12,75 @@ public import TauCeti.RingTheory.PowerSeries.MahlerDerivation
 
 import TauCeti.RingTheory.PowerSeries.Binomial.Basic
 import TauCeti.RingTheory.PowerSeries.Exp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The smoothing series as a Laurent series and after substituting `exp X - 1`
+# The smoothing series as a Laurent series and after substituting $`\exp X - 1`
 
-For a natural number `a` which is a unit of the coefficient ring, the smoothing series
-`F_a = PowerSeries.smoothingSeries a ha` is the power series with `X f_a F_a = f_a - a`, where
-`f_a = ∑_{i < a} (1 + X) ^ i` is the cyclotomic series, so `X f_a = (1 + X) ^ a - 1`. This file
-compares `F_a` with the two expressions that motivate it.
+For a natural number $`a` which is a unit of the coefficient ring, the smoothing series
+$`F_a = \operatorname{smoothingSeries}(a, ha)` is the power series with $`X f_a F_a = f_a - a`,
+where $`f_a = \sum_{i < a} (1 + X)^i` is the cyclotomic series, so $`X f_a = (1 + X)^a - 1`. This
+file compares $`F_a` with the two expressions that motivate it.
 
-* Over a field `K`, in the Laurent series field `K⸨X⸩` the series `F_a` is
-  `1 / X - a / ((1 + X) ^ a - 1)` (`PowerSeries.coe_smoothingSeries`). Neither term is a power
-  series; `F_a` is their difference, constructed without inverting `X`.
-* Over a `ℚ`-algebra `A`, substituting `exp X - 1` for `X` turns `(1 + X) ^ a - 1` into
-  `exp (a X) - 1`, so `F_a (exp X - 1)` is the formal smoothed Bernoulli kernel
-  `1 / (exp X - 1) - a / (exp (a X) - 1)`. Its product with `X` is `β(X) - β(a X)` for the
-  Bernoulli generating series `β(X) = X / (exp X - 1)` (Mathlib's `bernoulliPowerSeries`), which
-  has no pole (`PowerSeries.X_mul_subst_exp_sub_one_smoothingSeries`). Comparing coefficients, the
-  `n`-th coefficient of `F_a (exp X - 1)` is `smoothingMoment a n / n !`, where
+* Over a field $`K`, in the Laurent series field $`K(\!(X)\!)` the series $`F_a` is
+  $`1 / X - a / ((1 + X)^a - 1)` ({forward}`PowerSeries.coe_smoothingSeries`). Neither term is a
+  power series; $`F_a` is their difference, constructed without inverting $`X`.
+* Over a $`\mathbb{Q}`-algebra $`A`, substituting $`\exp X - 1` for $`X` turns $`(1 + X)^a - 1` into
+  $`\exp(a(X)) - 1`, so $`F_a(\exp X - 1)` is the formal smoothed Bernoulli kernel
+  $`1 / (\exp X - 1) - a / (\exp(a(X)) - 1)`. Its product with $`X` is $`\beta(X) - \beta(a X)` for
+  the Bernoulli generating series $`\beta(X) = X / (\exp X - 1)` (Mathlib's
+  {name}`bernoulliPowerSeries`), which has no pole
+  ({forward}`PowerSeries.X_mul_subst_exp_sub_one_smoothingSeries`). Comparing coefficients, the
+  $`n`-th coefficient of $`F_a(\exp X - 1)` is
+  {forward_lean (ns := TauCeti)}`smoothingMoment a n / n.factorial`, where
 
-  `smoothingMoment a n = (1 - a ^ (n + 1)) B_(n+1) / (n + 1)`
+  $`\operatorname{smoothingMoment}(a, n) = (1 - a^{n + 1}) B_{n+1} / (n + 1)`
 
-  with Mathlib's convention `B₁ = -1/2` (`PowerSeries.subst_exp_sub_one_smoothingSeries`).
+  with Mathlib's convention $`B_1 = -1/2`
+  ({forward}`PowerSeries.subst_exp_sub_one_smoothingSeries`).
 
-The Mahler derivation `∂ = (1 + X) d/dX` corresponds to `d/dX` under this substitution, so the
-constant coefficient of `∂ ^ k F_a` is `smoothingMoment a k`
-(`PowerSeries.constantCoeff_iterate_mahlerDerivation_smoothingSeries`). When `F_a` is the Amice
-transform of a measure on `ℤ_p`, these constant coefficients are the moments `∫ x ^ k`; the
-measure-theoretic statement is in `TauCeti.NumberTheory.Padics.Measure.Smoothing.Moments`.
+The Mahler derivation $`\partial = (1 + X) \frac{d}{dX}` corresponds to $`\frac{d}{dX}` under this
+substitution, so the constant coefficient of $`\partial^k F_a` is
+{forward_lean (ns := TauCeti)}`smoothingMoment a k`
+({forward}`PowerSeries.constantCoeff_iterate_mahlerDerivation_smoothingSeries`). When $`F_a` is the
+Amice transform of a measure on $`\mathbb{Z}_p`, these constant coefficients are the moments
+$`\int x^k`; the measure-theoretic statement is in
+{module -checked}`TauCeti.NumberTheory.Padics.Measure.Smoothing.Moments`.
 
-The substitution is carried out more generally for the binomial smoothing series `F_r` of an
-exponent `r` in a binomial ring `R`, the solution of `X q_r F_r = q_r - r` for
-`q_r = ((1 + X) ^ r - 1) / X`: since `(1 + X) ^ r` becomes `exp (r X)`
-(`PowerSeries.subst_exp_sub_one_binomialSeries`), `X F_r (exp X - 1) = β(X) - β(r X)`
-(`PowerSeries.X_mul_subst_exp_sub_one_binomialSmoothingSeries`), and the constant coefficient of
-`∂ ^ k F_r` is `(1 - r ^ (k + 1)) B_(k+1) / (k + 1)`
-(`PowerSeries.constantCoeff_iterate_mahlerDerivation_binomialSmoothingSeries`). Over `ℚ_p` with
-`R = ℤ_p`, these are the moments of the smoothed Bernoulli measure of a `p`-adic unit. The results
-for `F_a` are the case of the integer exponent `a`.
+The substitution is carried out more generally for the binomial smoothing series $`F_r` of an
+exponent $`r` in a binomial ring $`R`, the solution of $`X q_r F_r = q_r - r` for
+$`q_r = ((1 + X)^r - 1) / X`: since $`(1 + X)^r` becomes $`\exp(r(X))`
+({name}`PowerSeries.subst_exp_sub_one_binomialSeries`), $`X F_r(\exp X - 1) = \beta(X) - \beta(r X)`
+({forward}`PowerSeries.X_mul_subst_exp_sub_one_binomialSmoothingSeries`), and the constant
+coefficient of $`\partial^k F_r` is $`(1 - r^{k + 1}) B_{k+1} / (k + 1)`
+({forward}`PowerSeries.constantCoeff_iterate_mahlerDerivation_binomialSmoothingSeries`). Over
+$`\mathbb{Q}_p` with $`R = \mathbb{Z}_p`, these are the moments of the smoothed Bernoulli measure of
+a $`p`-adic unit. The results for $`F_a` are the case of the integer exponent $`a`.
 
-The proof avoids every formal inverse of `X`: after substitution, `(exp X - 1) q_r (exp X - 1)` is
-`exp (r X) - 1`, which is `X` times a unit when `r` is a unit, so it can be cancelled. The
-factorisation of `exp X - 1` itself is `PowerSeries.exists_isUnit_exp_sub_one_eq_X_mul`.
+The proof avoids every formal inverse of $`X`: after substitution, $`(\exp X - 1) q_r(\exp X - 1)`
+is $`\exp(r(X)) - 1`, which is $`X` times a unit when $`r` is a unit, so it can be cancelled. The
+factorisation of $`\exp X - 1` itself is {name}`PowerSeries.exists_isUnit_exp_sub_one_eq_X_mul`.
 
 ## Main definitions
 
-* `TauCeti.smoothingMoment a k`: the rational number `(1 - a ^ (k + 1)) B_(k+1) / (k + 1)`.
+* {forward_lean}`TauCeti.smoothingMoment a k`: the rational number
+  $`(1 - a^{k + 1}) B_{k+1} / (k + 1)`.
 
 ## Main results
 
-* `PowerSeries.coe_smoothingSeries`: `F_a = 1 / X - a / ((1 + X) ^ a - 1)` in `K⸨X⸩`.
-* `PowerSeries.X_mul_subst_exp_sub_one_binomialSmoothingSeries`,
-  `PowerSeries.X_mul_subst_exp_sub_one_smoothingSeries`: `X F_r (exp X - 1) = β(X) - β(r X)`.
-* `PowerSeries.constantCoeff_iterate_mahlerDerivation_binomialSmoothingSeries`,
-  `PowerSeries.constantCoeff_iterate_mahlerDerivation_smoothingSeries`: the constant coefficients
-  of `∂ ^ k F_r` and `∂ ^ k F_a`.
+* {forward}`PowerSeries.coe_smoothingSeries`: $`F_a = 1 / X - a / ((1 + X)^a - 1)` in $`K(\!(X)\!)`.
+* {forward}`PowerSeries.X_mul_subst_exp_sub_one_binomialSmoothingSeries`,
+  {forward}`PowerSeries.X_mul_subst_exp_sub_one_smoothingSeries`:
+  $`X F_r(\exp X - 1) = \beta(X) - \beta(r X)`.
+* {forward}`PowerSeries.constantCoeff_iterate_mahlerDerivation_binomialSmoothingSeries`,
+  {forward}`PowerSeries.constantCoeff_iterate_mahlerDerivation_smoothingSeries`: the constant
+  coefficients of $`\partial^k F_r` and $`\partial^k F_a`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Essential Number
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Essential Number
   Theory 4 (2025), Lemmas 4.2–4.3, Proposition 4.4, Definition 4.5 and Proposition 4.6.
 -/
 
@@ -82,22 +92,22 @@ open Finset
 
 namespace TauCeti
 
-/-- The smoothed Bernoulli quotient `(1 - a ^ (k + 1)) B_(k+1) / (k + 1)`, with Mathlib's
-`bernoulli` (so `B₁ = -1/2`). It is the `k`-th derivative at `0` of the smoothed Bernoulli kernel
-`1 / (exp t - 1) - a / (exp (a t) - 1)`, and the `k`-th moment of the measure on `ℤ_p` whose
-Amice transform is the smoothing series `F_a`. -/
+/-- The smoothed Bernoulli quotient $`(1 - a^{k + 1}) B_{k+1} / (k + 1)`, with Mathlib's
+{name}`bernoulli` (so $`B_1 = -1/2`). It is the {lean}`k`-th derivative at $`0` of the smoothed
+Bernoulli kernel $`1 / (\exp t - 1) - a / (\exp(a(t)) - 1)`, and the {lean}`k`-th moment of the
+measure on $`\mathbb{Z}_p` whose Amice transform is the smoothing series $`F_a`. -/
 def smoothingMoment (a k : ℕ) : ℚ :=
   (1 - (a : ℚ) ^ (k + 1)) * bernoulli (k + 1) / (k + 1)
 
 theorem smoothingMoment_def (a k : ℕ) :
     smoothingMoment a k = (1 - (a : ℚ) ^ (k + 1)) * bernoulli (k + 1) / (k + 1) := (rfl)
 
-/-- The trivial smoothing `a = 1` has all moments zero. -/
+/-- The trivial smoothing $`a = 1` has all moments zero. -/
 @[simp]
 theorem smoothingMoment_one_left (k : ℕ) : smoothingMoment 1 k = 0 := by
   simp [smoothingMoment_def]
 
-/-- The zeroth smoothed moment is the total mass `(a - 1) / 2`. -/
+/-- The zeroth smoothed moment is the total mass $`(a - 1) / 2`. -/
 @[simp]
 theorem smoothingMoment_zero_right (a : ℕ) : smoothingMoment a 0 = ((a : ℚ) - 1) / 2 := by
   rw [smoothingMoment_def, zero_add, bernoulli_one]
@@ -124,7 +134,7 @@ section LaurentSeries
 
 variable {K : Type*} [Field K]
 
-/-- In the Laurent series field, the smoothing series is `1 / X - a / ((1 + X) ^ a - 1)`. -/
+/-- In the Laurent series field, the smoothing series is $`1 / X - a / ((1 + X)^a - 1)`. -/
 theorem coe_smoothingSeries (a : ℕ) (ha : IsUnit (a : K)) :
     ((smoothingSeries a ha : K⟦X⟧) : K⸨X⸩) =
       ((X : K⟦X⟧) : K⸨X⸩)⁻¹ - (a : K⸨X⸩) / (((1 + X) ^ a - 1 : K⟦X⟧) : K⸨X⸩) := by
@@ -146,8 +156,8 @@ section Exp
 
 variable {R A : Type*} [CommRing R] [BinomialRing R] [CommRing A] [Algebra ℚ A] [Algebra R A]
 
-/-- After substituting `exp X - 1`, the binomial cyclotomic series clears the denominator
-`exp X - 1` to `exp (r X) - 1`. -/
+/-- After substituting $`\exp X - 1`, the binomial cyclotomic series clears the denominator
+$`\exp X - 1` to $`\exp(r(X)) - 1`. -/
 theorem exp_sub_one_mul_subst_exp_sub_one_binomialCyclotomicSeries (r : R) :
     (exp A - 1) * (binomialCyclotomicSeries A r).subst (exp A - 1) =
       rescale (algebraMap R A r) (exp A) - 1 := by
@@ -155,16 +165,16 @@ theorem exp_sub_one_mul_subst_exp_sub_one_binomialCyclotomicSeries (r : R) :
   have hX := congrArg (subst (exp A - 1)) (X_mul_binomialCyclotomicSeries (A := A) r)
   rwa [subst_mul h, subst_X h, subst_sub h, subst_one, subst_exp_sub_one_binomialSeries] at hX
 
-/-- After substituting `exp X - 1`, the cyclotomic series clears the denominator `exp X - 1` to
-`exp (a X) - 1`. -/
+/-- After substituting $`\exp X - 1`, the cyclotomic series clears the denominator $`\exp X - 1` to
+$`\exp(a(X)) - 1`. -/
 theorem exp_sub_one_mul_subst_exp_sub_one_cyclotomicSeries (a : ℕ) :
     (exp A - 1) * (cyclotomicSeries a : A⟦X⟧).subst (exp A - 1) =
       rescale (a : A) (exp A) - 1 := by
   simpa using exp_sub_one_mul_subst_exp_sub_one_binomialCyclotomicSeries (A := A) (a : ℤ)
 
-/-- **The binomial smoothing series at `exp X - 1`**: `X F_r (exp X - 1) = β(X) - β(r X)`, where
-`β(X) = X / (exp X - 1)` is the Bernoulli generating series. Thus `F_r (exp X - 1)` is the formal
-smoothed Bernoulli kernel `1 / (exp X - 1) - r / (exp (r X) - 1)`. -/
+/-- *The binomial smoothing series at $`\exp X - 1`*: $`X F_r(\exp X - 1) = \beta(X) - \beta(r X)`,
+where $`\beta(X) = X / (\exp X - 1)` is the Bernoulli generating series. Thus $`F_r(\exp X - 1)` is
+the formal smoothed Bernoulli kernel $`1 / (\exp X - 1) - r / (\exp(r(X)) - 1)`. -/
 theorem X_mul_subst_exp_sub_one_binomialSmoothingSeries (r : R)
     (hr : IsUnit (algebraMap R A r)) :
     X * (binomialSmoothingSeries r hr).subst (exp A - 1) =
@@ -198,8 +208,8 @@ theorem X_mul_subst_exp_sub_one_binomialSmoothingSeries (r : R)
   linear_combination X * hspec - g * hB + hBc + rescale c B * hE -
     (X * g * G - g * (B - rescale c B)) * hU.2
 
-/-- **The binomial smoothing series at `exp X - 1`, coefficientwise**: the `n`-th coefficient of
-`F_r (exp X - 1)` is `(1 - r ^ (n + 1)) B_(n+1) / (n + 1)!`. -/
+/-- *The binomial smoothing series at $`\exp X - 1`, coefficientwise*: the $`n`-th coefficient of
+$`F_r(\exp X - 1)` is $`(1 - r^{n + 1}) B_{n+1} / (n + 1)!`. -/
 theorem subst_exp_sub_one_binomialSmoothingSeries (r : R) (hr : IsUnit (algebraMap R A r)) :
     (binomialSmoothingSeries r hr).subst (exp A - 1) = mk fun n ↦ (1 - algebraMap R A r ^ (n + 1)) *
       algebraMap ℚ A (bernoulli (n + 1) / (n + 1).factorial) := by
@@ -210,7 +220,8 @@ theorem subst_exp_sub_one_binomialSmoothingSeries (r : R) (hr : IsUnit (algebraM
   · simp [coeff_rescale, coeff_zero_X_mul, -coeff_zero_eq_constantCoeff]
   · simp [coeff_rescale, bernoulliPowerSeries, sub_mul]
 
-/-- The `n`-th derivative at `0` of `F_r (exp X - 1)` is `(1 - r ^ (n + 1)) B_(n+1) / (n + 1)`. -/
+/-- The {lean}`n`-th derivative at $`0` of $`F_r(\exp X - 1)` is
+$`(1 - r^{n + 1}) B_{n+1} / (n + 1)`. -/
 theorem factorial_mul_coeff_subst_exp_sub_one_binomialSmoothingSeries (r : R)
     (hr : IsUnit (algebraMap R A r)) (n : ℕ) :
     n.factorial * coeff n ((binomialSmoothingSeries r hr).subst (exp A - 1)) =
@@ -221,8 +232,8 @@ theorem factorial_mul_coeff_subst_exp_sub_one_binomialSmoothingSeries (r : R)
   push_cast
   field_simp
 
-/-- The constant coefficient of `∂ ^ k F_r`, for the Mahler derivation `∂ = (1 + X) d/dX`, is
-`(1 - r ^ (k + 1)) B_(k+1) / (k + 1)`. -/
+/-- The constant coefficient of $`\partial^k F_r`, for the Mahler derivation
+$`\partial = (1 + X) \frac{d}{dX}`, is $`(1 - r^{k + 1}) B_{k+1} / (k + 1)`. -/
 theorem constantCoeff_iterate_mahlerDerivation_binomialSmoothingSeries (r : R)
     (hr : IsUnit (algebraMap R A r)) (k : ℕ) :
     constantCoeff ((mahlerDerivation A)^[k] (binomialSmoothingSeries r hr)) =
@@ -230,17 +241,17 @@ theorem constantCoeff_iterate_mahlerDerivation_binomialSmoothingSeries (r : R)
   rw [constantCoeff_iterate_mahlerDerivation,
     factorial_mul_coeff_subst_exp_sub_one_binomialSmoothingSeries]
 
-/-- **The smoothing series at `exp X - 1`**: `X F_a (exp X - 1) = β(X) - β(a X)`, where
-`β(X) = X / (exp X - 1)` is the Bernoulli generating series. Thus `F_a (exp X - 1)` is the formal
-smoothed Bernoulli kernel `1 / (exp X - 1) - a / (exp (a X) - 1)`. -/
+/-- *The smoothing series at $`\exp X - 1`*: $`X F_a(\exp X - 1) = \beta(X) - \beta(a X)`, where
+$`\beta(X) = X / (\exp X - 1)` is the Bernoulli generating series. Thus $`F_a(\exp X - 1)` is the
+formal smoothed Bernoulli kernel $`1 / (\exp X - 1) - a / (\exp(a(X)) - 1)`. -/
 theorem X_mul_subst_exp_sub_one_smoothingSeries (a : ℕ) (ha : IsUnit (a : A)) :
     X * (smoothingSeries a ha).subst (exp A - 1) =
       bernoulliPowerSeries A - rescale (a : A) (bernoulliPowerSeries A) := by
   rw [← binomialSmoothingSeries_natCast (R := ℤ) a (by simpa using ha),
     X_mul_subst_exp_sub_one_binomialSmoothingSeries, map_natCast]
 
-/-- **The smoothing series at `exp X - 1`, coefficientwise**: the `n`-th coefficient of
-`F_a (exp X - 1)` is `smoothingMoment a n / n !`. -/
+/-- *The smoothing series at $`\exp X - 1`, coefficientwise*: the $`n`-th coefficient of
+$`F_a(\exp X - 1)` is {forward_lean (ns := TauCeti)}`smoothingMoment a n / n.factorial`. -/
 theorem subst_exp_sub_one_smoothingSeries (a : ℕ) (ha : IsUnit (a : A)) :
     (smoothingSeries a ha).subst (exp A - 1) =
       mk fun n ↦ algebraMap ℚ A (smoothingMoment a n / n.factorial) := by
@@ -254,7 +265,7 @@ theorem subst_exp_sub_one_smoothingSeries (a : ℕ) (ha : IsUnit (a : A)) :
     field_simp
   simp [h]
 
-/-- The `n`-th derivative at `0` of `F_a (exp X - 1)` is `smoothingMoment a n`. -/
+/-- The {lean}`n`-th derivative at $`0` of $`F_a(\exp X - 1)` is {lean}`smoothingMoment a n`. -/
 theorem factorial_mul_coeff_subst_exp_sub_one_smoothingSeries (a : ℕ) (ha : IsUnit (a : A))
     (n : ℕ) :
     n.factorial * coeff n ((smoothingSeries a ha).subst (exp A - 1)) =
@@ -262,8 +273,8 @@ theorem factorial_mul_coeff_subst_exp_sub_one_smoothingSeries (a : ℕ) (ha : Is
   rw [subst_exp_sub_one_smoothingSeries, coeff_mk, ← map_natCast (algebraMap ℚ A), ← map_mul,
     mul_div_cancel₀ _ (by positivity)]
 
-/-- The constant coefficient of `∂ ^ k F_a`, for the Mahler derivation `∂ = (1 + X) d/dX`, is
-`smoothingMoment a k`. -/
+/-- The constant coefficient of $`\partial^k F_a`, for the Mahler derivation
+$`\partial = (1 + X) \frac{d}{dX}`, is {lean}`smoothingMoment a k`. -/
 theorem constantCoeff_iterate_mahlerDerivation_smoothingSeries (a : ℕ) (ha : IsUnit (a : A))
     (k : ℕ) :
     constantCoeff ((mahlerDerivation A)^[k] (smoothingSeries a ha)) =

@@ -8,15 +8,17 @@ module
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 
+set_option doc.verso true
+
 /-!
 # Ring homomorphisms followed by a power map
 
-Let `f : A →+* B` and `g : B → A` satisfy `f (g x) = x ^ n` for some positive `n`. Then `f` is
-integral, and if `g` is a ring homomorphism then `PrimeSpectrum.comap g` is a left inverse of
-`PrimeSpectrum.comap f`. For an algebra homomorphism into a finitely generated algebra,
-integrality implies finiteness.
+Let a ring homomorphism $`f` from $`A` to $`B` and $`g : B \to A` satisfy $`f(g(x)) = x^n` for some
+positive $`n`. Then $`f` is integral, and if $`g` is a ring homomorphism then
+{name}`PrimeSpectrum.comap` of $`g` is a left inverse of {name}`PrimeSpectrum.comap` of $`f`. For
+an algebra homomorphism into a finitely generated algebra, integrality implies finiteness.
 
-Taking `g = f` covers endomorphisms whose square is a positive power map, such as square roots
+Taking $`g = f` covers endomorphisms whose square is a positive power map, such as square roots
 of Frobenius: they are finite on finite-type algebras and induce involutions on the prime
 spectrum, without requiring the ring to be reduced.
 -/
@@ -27,8 +29,8 @@ namespace RingHom
 
 variable {A B : Type*}
 
-/-- If every element of `B` has a positive power `x ^ n = f (g x)` in the range of `f`, then `f`
-is integral. -/
+/-- If every element of {lean}`B` has a positive power {lean}`x ^ n = f (g x)` in the range of
+{lean}`f`, then {lean}`f` is integral. -/
 theorem isIntegral_of_comp_eq_pow [CommRing A] [CommRing B] (f : A →+* B) {g : B → A} {n : ℕ}
     (hn : 0 < n) (hfg : ∀ x, f (g x) = x ^ n) : f.IsIntegral := by
   let := f.toAlgebra
@@ -37,10 +39,10 @@ theorem isIntegral_of_comp_eq_pow [CommRing A] [CommRing B] (f : A →+* B) {g :
   rw [← hfg x]
   exact isIntegral_algebraMap
 
-/-- If `f ∘ g` is a power map, then `PrimeSpectrum.comap g` is a left inverse of
-`PrimeSpectrum.comap f`. This includes nonreduced rings: prime ideals detect membership of
-positive powers. For the exponent `0`, the ring `B` is trivial and has no prime ideals. For
-`g = f` this says that `PrimeSpectrum.comap f` is an involution. -/
+/-- If $`f \circ g` is a power map, then {lean}`PrimeSpectrum.comap g` is a left inverse of
+{lean}`PrimeSpectrum.comap f`. This includes nonreduced rings: prime ideals detect membership of
+positive powers. For the exponent $`0`, the ring {lean}`B` is trivial and has no prime ideals. For
+$`g = f` this says that {lean}`PrimeSpectrum.comap f` is an involution. -/
 theorem leftInverse_comap_of_comp_eq_pow [CommSemiring A] [CommSemiring B] (f : A →+* B)
     {g : B →+* A} {n : ℕ} (hfg : ∀ x, f (g x) = x ^ n) :
     Function.LeftInverse (PrimeSpectrum.comap g) (PrimeSpectrum.comap f) := by
@@ -57,8 +59,8 @@ namespace AlgHom
 
 variable {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
 
-/-- If `f ∘ g` is a positive power map and `B` is a finite-type `R`-algebra, then `f` is a
-finite morphism. No field or characteristic hypothesis is needed. -/
+/-- If $`f \circ g` is a positive power map and {lean}`B` is a finite-type {lean}`R`-algebra, then
+{lean}`f` is a finite morphism. No field or characteristic hypothesis is needed. -/
 theorem finite_of_comp_eq_pow [Algebra.FiniteType R B] (f : A →ₐ[R] B) {g : B → A}
     {n : ℕ} (hn : 0 < n) (hfg : ∀ x, f (g x) = x ^ n) : f.Finite := by
   apply (f.toRingHom.isIntegral_of_comp_eq_pow hn hfg).to_finite

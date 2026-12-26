@@ -8,15 +8,19 @@ module
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.RingTheory.Regular.RegularSequence
 import TauCeti.RingTheory.Regular.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weakly regular pairs `(p, ξ)` in `ℤ_[p]`-algebras
+# Weakly regular pairs $`(p, \xi)` in $`\mathbb{Z}_p`-algebras
 
-In a `ℤ_[p]`-algebra `A` a positive integer `N` is a unit times a power of `p`, so divisibility by
-`N` in `A` is divisibility by a power of `p`. If `(p, ξ)` is a weakly regular pair on `A`, every
-power `ξ ^ m` is regular modulo every power of `p`, so `N ∣ x * ξ ^ m` forces `N ∣ x`
-(`RingTheory.Sequence.IsWeaklyRegular.natCast_dvd_of_dvd_mul_pow`). This is the step that clears
-denominators in the relations between the divided powers `ξ ^ n / n!` of `ξ`.
+In a $`\mathbb{Z}_p`-algebra $`A` a positive integer $`N` is a unit times a power of $`p`, so
+divisibility by $`N` in $`A` is divisibility by a power of $`p`. If $`(p, \xi)` is a weakly regular
+pair on $`A`, every power $`\xi^m` is regular modulo every power of $`p`, so $`N \mid x \cdot \xi^m`
+forces $`N \mid x` ({forward}`RingTheory.Sequence.IsWeaklyRegular.natCast_dvd_of_dvd_mul_pow`). This
+is the step that clears denominators in the relations between the divided powers $`\xi^n / n!` of
+$`\xi`.
 -/
 
 public section
@@ -27,8 +31,8 @@ namespace RingTheory.Sequence.IsWeaklyRegular
 
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [Algebra ℤ_[p] A] {ξ : A}
 
-/-- In a `ℤ_[p]`-algebra with a weakly regular pair `(p, ξ)`, a positive integer `N` dividing
-`x * ξ ^ m` divides `x`. -/
+/-- In a $`\mathbb{Z}_p`-algebra with a weakly regular pair $`(p, \xi)`, a positive integer
+{lean}`N` dividing $`x \cdot \xi^m` divides {lean}`x`. -/
 theorem natCast_dvd_of_dvd_mul_pow (h : IsWeaklyRegular A [(p : A), ξ]) {N : ℕ}
     (hN : N ≠ 0) (m : ℕ) {x : A} (hx : (N : A) ∣ x * ξ ^ m) : (N : A) ∣ x := by
   have hN' : (N : ℤ_[p]) ≠ 0 := Nat.cast_ne_zero.2 hN

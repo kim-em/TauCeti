@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclid's lemma for a family of multipliers
 
-In a unique factorization monoid, Euclid's lemma cancels a multiplier `b` from `a ∣ b * c` when
-`a` is nonzero and `a` and `b` have no common prime factor. This file proves the version for a
-family of multipliers: if `a` is nonzero, `a ∣ b i * c` for every `i`, and no prime factor of `a`
-divides every `b i`, then `a ∣ c`. No single `b i` need be relatively prime to `a`. The condition
-`a ≠ 0` cannot be dropped: a field has no prime element, and there `0 ∣ 0 * 1` although `0 ∤ 1`.
+In a unique factorization monoid, Euclid's lemma cancels a multiplier $`b` from $`a \mid b \cdot c`
+when $`a` is nonzero and $`a` and $`b` have no common prime factor. This file proves the version for
+a family of multipliers: if $`a` is nonzero, $`a \mid b(i) \cdot c` for every $`i`, and no prime
+factor of $`a` divides every $`b(i)`, then $`a \mid c`. No single $`b(i)` need be relatively prime
+to $`a`. The condition $`a \ne 0` cannot be dropped: a field has no prime element, and there
+$`0 \mid 0 \cdot 1` although $`0 \nmid 1`.
 
 ## Main results
 
-* `UniqueFactorizationMonoid.dvd_of_forall_dvd_mul_right_of_no_prime_factors`: Euclid's lemma for
-  a nonzero `a` and a family of multipliers without a common prime factor dividing `a`.
+* {forward}`UniqueFactorizationMonoid.dvd_of_forall_dvd_mul_right_of_no_prime_factors`: Euclid's
+  lemma for a nonzero $`a` and a family of multipliers without a common prime factor dividing $`a`.
 -/
 
 public section
@@ -28,9 +32,9 @@ namespace UniqueFactorizationMonoid
 
 variable {R : Type*} [CommMonoidWithZero R] [UniqueFactorizationMonoid R]
 
-/-- **Euclid's lemma for a family of multipliers.** If `a` is nonzero, `a ∣ b i * c` for every
-`i` and no prime factor of `a` divides every `b i`, then `a ∣ c`. Compare
-`UniqueFactorizationMonoid.dvd_of_dvd_mul_right_of_no_prime_factors`, the case of one
+/-- *Euclid's lemma for a family of multipliers.* If {lean}`a` is nonzero, $`a \mid b(i) \cdot c`
+for every $`i` and no prime factor of {lean}`a` divides every $`b(i)`, then $`a \mid c`. Compare
+{name}`UniqueFactorizationMonoid.dvd_of_dvd_mul_right_of_no_prime_factors`, the case of one
 multiplier. -/
 theorem dvd_of_forall_dvd_mul_right_of_no_prime_factors {ι : Type*} {a c : R} {b : ι → R}
     (ha : a ≠ 0)

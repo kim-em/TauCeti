@@ -7,34 +7,41 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.PowerSum.IntegralNewton
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton identities for linear forms on geometric powers
 
-For an algebra element satisfying `y * y = l • y`, integral Newton polynomials evaluated at
-`τ (y ^ i)` are falling products in `τ y` over any commutative scalar ring `k`.
-If `NoZeroDivisors k`, vanishing in degree `d + 1` forces `τ y = j * l` for a natural
-number `j ≤ d`. Under the same assumption, the cases `l = 1` and `l = 0` give bounded
+For an algebra element satisfying $`y \cdot y = l \cdot y`, integral Newton polynomials evaluated at
+$`\tau (y^i)` are falling products in $`\tau y` over any commutative scalar ring $`k`. If
+{name}`NoZeroDivisors` $`k`, vanishing in degree $`d + 1` forces $`\tau(y) = j \cdot l` for a
+natural number $`j \le d`. Under the same assumption, the cases $`l = 1` and $`l = 0` give bounded
 natural values on idempotents and vanishing on square-zero elements, respectively.
 
 ## Main results
 
-* `LinearMap.eval_integralNewtonPolynomial_of_geometric` gives the falling-product formula.
-* `LinearMap.exists_nat_mul_of_integralNewtonPolynomial_eq_zero` extracts a bounded multiplicity.
+* {forward}`LinearMap.eval_integralNewtonPolynomial_of_geometric` gives the falling-product formula.
+* {forward}`LinearMap.exists_nat_mul_of_integralNewtonPolynomial_eq_zero` extracts a bounded
+  multiplicity.
 
 ## Provenance
 
-These lemmas adapt `New.eval_newtonPoly_eq_pow_mul_prod_of_pow_succ_eq_smul` and
-`New.exists_eq_nat_mul_of_eval_newtonPoly_eq_zero`
-in `src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). The commutative-ring formulation and quadratic hypothesis
-are new here.
+These lemmas adapt the source's lemma evaluating Newton polynomials as a power times a product,
+given that a power of the successor equals a scalar multiple and the source's lemma producing a
+natural multiple from the vanishing of a Newton polynomial evaluation in
+[src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean][Pseudorepresentations] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The commutative-ring formulation and quadratic hypothesis are new here.
 
 ## References
 
-* R. Rouquier, *Caractérisation des caractères et pseudo-caractères*, J. Algebra 180 (1996),
+* R. Rouquier, _Caractérisation des caractères et pseudo-caractères_, J. Algebra 180 (1996),
   571–586. https://www.math.ucla.edu/~rouquier/papers.html
+
+[Pseudorepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -45,9 +52,10 @@ namespace LinearMap
 
 variable {k : Type*} [CommRing k]
 
-/-- Let `τ` be a linear form on a `k`-algebra `A` and `y : A` with `y * y = l • y`.
-At the values `τ (y ^ i)`, the Newton polynomial `integralNewtonPolynomial (j + 1) (m + 1)`
-takes the value `l ^ m` times the product of `τ y - i * l` over `i ≤ j`. -/
+/-- Let {lean}`τ` be a linear form on a {lean}`k`-algebra {lean}`A` and $`y : A` with
+$`y \cdot y = l \cdot y`. At the values $`\tau (y^i)`, the Newton polynomial
+$`\operatorname{integralNewtonPolynomial}(j + 1, m + 1)` takes the value $`l^m` times the product of
+$`\tau(y) - i \cdot l` over $`i \le j`. -/
 lemma eval_integralNewtonPolynomial_of_geometric
     {A : Type*} [Semiring A] [Algebra k A]
     (τ : A →ₗ[k] k) {l : k} {y : A} (hy : y * y = l • y) (j : ℕ) :
@@ -69,9 +77,10 @@ lemma eval_integralNewtonPolynomial_of_geometric
     rw [prod_range_succ _ (j + 1)]
     ring
 
-/-- Let `τ` be a linear form on a `k`-algebra `A` and `y : A` with `y * y = l • y`.
-If `NoZeroDivisors k` and `integralNewtonPolynomial (d + 1) 1` vanishes at
-`i ↦ τ (y ^ i)`, then `τ y = j * l` for some natural number `j ≤ d`. -/
+/-- Let {lean}`τ` be a linear form on a {lean}`k`-algebra {lean}`A` and $`y : A` with
+$`y \cdot y = l \cdot y`. If {lean}`NoZeroDivisors k` and
+$`\operatorname{integralNewtonPolynomial}(d + 1, 1)` vanishes at $`i \mapsto \tau (y^i)`, then
+$`\tau(y) = j \cdot l` for some natural number $`j \le d`. -/
 lemma exists_nat_mul_of_integralNewtonPolynomial_eq_zero
     [NoZeroDivisors k] {A : Type*} [Semiring A] [Algebra k A]
     (τ : A →ₗ[k] k) {l : k} {y : A} (hy : y * y = l • y) {d : ℕ}

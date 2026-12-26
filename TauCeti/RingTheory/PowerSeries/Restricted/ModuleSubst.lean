@@ -10,47 +10,59 @@ public import TauCeti.RingTheory.PowerSeries.EvalAt
 import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 import TauCeti.RingTheory.PowerSeries.Convergence
 import TauCeti.RingTheory.PowerSeries.Restricted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substituting an integral restricted series into a module-valued restricted series
 
-Let `E` be a complete ultrametric normed `ℤ_p`-module on which `ℤ_p` acts contractively, and let
-`c : ℕ → E` tend to zero, so that `f(y) = ∑ₖ yᵏ • cₖ` is a restricted series on the closed unit
-disc `ℤ_p` with coefficients in `E`. Let `G = ∑ₙ gₙ Xⁿ` be a power series over `ℤ_p` whose
-coefficients tend to zero, so that `G` maps `ℤ_p` to itself. Then `f ∘ G` is again a restricted
-series with coefficients in `E`: its `n`-th coefficient is
+Let $`E` be a complete ultrametric normed $`\mathbb{Z}_p`-module on which $`\mathbb{Z}_p` acts
+contractively, and let $`c : \mathbb{N} \to E` tend to zero, so that $`f(y) = \sum_k y^k \cdot c_k`
+is a restricted series on the closed unit disc $`\mathbb{Z}_p` with coefficients in $`E`. Let
+$`G = \sum_n g_n X^n` be a power series over $`\mathbb{Z}_p` whose coefficients tend to zero, so
+that $`G` maps $`\mathbb{Z}_p` to itself. Then $`f \circ G` is again a restricted series with
+coefficients in $`E`: its $`n`-th coefficient is
 
-`(f ∘ G)ₙ = ∑ₖ [Xⁿ] (Gᵏ) • cₖ`   (`PowerSeries.substCoeff G c n`),
+$`(f \circ G)_n = \sum_k [X^n](G^k) \cdot c_k` ({forward}`PowerSeries.substCoeff` applied to $`G`,
+$`c` and $`n`),
 
-these coefficients tend to zero (`PowerSeries.tendsto_substCoeff`), and at every `w ∈ ℤ_p`
+these coefficients tend to zero ({forward}`PowerSeries.tendsto_substCoeff`), and at every
+$`w \in \mathbb{Z}_p`
 
-`∑ₙ wⁿ • (f ∘ G)ₙ = ∑ₖ G(w)ᵏ • cₖ = f (G w)`   (`PowerSeries.hasSum_pow_smul_substCoeff`).
+$`\sum_n w^n \cdot (f \circ G)_n = \sum_k G(w)^k \cdot c_k = f(G(w))`
+({forward}`PowerSeries.hasSum_pow_smul_substCoeff`).
 
-The coefficients `[Xⁿ] (Gᵏ)` lie in `ℤ_p`, so they have norm at most one, and for each fixed `k`
-they tend to zero in `n`. Hence the double family `[Xⁿ] (Gᵏ) • cₖ` tends to zero along the cofinite
-filter of `ℕ × ℕ`, and in the complete ultrametric module `E` it can be summed in either order.
-Summing over `n` first evaluates `Gᵏ` at `w`, which is `G(w)ᵏ` because evaluation of restricted
-series is multiplicative (`PowerSeries.IsRestricted.evalAt_mul`).
+The coefficients $`[X^n] (G^k)` lie in $`\mathbb{Z}_p`, so they have norm at most one, and for each
+fixed $`k` they tend to zero in $`n`. Hence the double family $`[X^n] (G^k) \cdot c_k` tends to zero
+along the cofinite filter of $`\mathbb{N} \times \mathbb{N}`, and in the complete ultrametric module
+$`E` it can be summed in either order. Summing over $`n` first evaluates $`G^k` at $`w`, which is
+$`G(w)^k` because evaluation of restricted series is multiplicative
+({name}`PowerSeries.IsRestricted.evalAt_mul`).
 
-The coefficient module `E` is only a `ℤ_p`-module, and need not be commutative or even a ring:
-this is the form in which the substitution acts on the power series of the analytic stages
-`TauCeti.AnalyticStage p h E`, whose coefficients lie in such a module. It changes the coordinate
-of a disc by an integral analytic map, as in the passage between the multiplicative coordinate
-`1 + pᵐ w` and the logarithmic coordinate `log (1 + pᵐ w) / pᵐ` on the principal units of `ℤ_p`.
+The coefficient module $`E` is only a $`\mathbb{Z}_p`-module, and need not be commutative or even a
+ring: this is the form in which the substitution acts on the power series of the analytic stages
+$`\operatorname{AnalyticStage}(p, h, E)`, whose coefficients lie in such a module. It changes the
+coordinate of a disc by an integral analytic map, as in the passage between the multiplicative
+coordinate $`1 + p^m w` and the logarithmic coordinate $`\log(1 + p^m(w)) / p^m` on the principal
+units of $`\mathbb{Z}_p`.
 
 ## Main definitions
 
-* `PowerSeries.substCoeff G c`: the coefficients of `∑ₖ Gᵏ • cₖ`.
+* {forward}`PowerSeries.substCoeff` applied to $`G` and $`c`: the coefficients of
+  $`\sum_k G^k \cdot c_k`.
 
 ## Main results
 
-* `PowerSeries.norm_substCoeff_le`: a uniform bound on the `cₖ` bounds the new coefficients.
-* `PowerSeries.tendsto_substCoeff`: the new coefficients tend to zero.
-* `PowerSeries.hasSum_pow_smul_substCoeff`: the new series evaluates to `∑ₖ G(w)ᵏ • cₖ`.
+* {forward}`PowerSeries.norm_substCoeff_le`: a uniform bound on the $`c_k` bounds the new
+  coefficients.
+* {forward}`PowerSeries.tendsto_substCoeff`: the new coefficients tend to zero.
+* {forward}`PowerSeries.hasSum_pow_smul_substCoeff`: the new series evaluates to
+  $`\sum_k G(w)^k \cdot c_k`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -61,8 +73,9 @@ namespace PowerSeries
 
 variable {p : ℕ} [Fact p.Prime] {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E]
 
-/-- The coefficients of the substitution of `G ∈ ℤ_p⟦X⟧` into the `E`-valued series
-`∑ₖ cₖ Xᵏ`: the `n`-th coefficient of `∑ₖ Gᵏ • cₖ` is `∑ₖ [Xⁿ] (Gᵏ) • cₖ`. -/
+/-- The coefficients of the substitution of $`G \in \mathbb{Z}_p[\![X]\!]` into the {lean}`E`-valued
+series $`\sum_k c_k X^k`: the {lean}`n`-th coefficient of $`\sum_k G^k \cdot c_k` is
+$`\sum_k [X^n](G^k) \cdot c_k`. -/
 noncomputable def substCoeff (G : ℤ_[p]⟦X⟧) (c : ℕ → E) (n : ℕ) : E :=
   ∑' k, coeff n (G ^ k) • c k
 
@@ -72,13 +85,15 @@ theorem substCoeff_def (G : ℤ_[p]⟦X⟧) (c : ℕ → E) (n : ℕ) :
 
 variable [IsBoundedSMul ℤ_[p] E]
 
-/-- Every term `[Xⁿ] (Gᵏ) • cₖ` has norm at most `‖cₖ‖`, since `ℤ_p` lies in the unit ball. -/
+/-- Every term $`[X^n] (G^k) \cdot c_k` has norm at most $`\|c_k\|`, since $`\mathbb{Z}_p` lies in
+the unit ball. -/
 private theorem norm_coeff_pow_smul_le (G : ℤ_[p]⟦X⟧) (c : ℕ → E) (n k : ℕ) :
     ‖coeff n (G ^ k) • c k‖ ≤ ‖c k‖ :=
   (norm_smul_le _ _).trans (mul_le_of_le_one_left (norm_nonneg _) (PadicInt.norm_le_one _))
 
-/-- **Joint decay.** If `G` is restricted at the unit radius and `cₖ → 0`, then
-`[Xⁿ] (Gᵏ) • cₖ` tends to zero along the cofinite filter of `ℕ × ℕ`. -/
+/-- *Joint decay.* If {lean}`G` is restricted at the unit radius and $`c_k \to 0`, then
+$`[X^n] (G^k) \cdot c_k` tends to zero along the cofinite filter of $`\mathbb{N} \times \mathbb{N}`.
+-/
 private theorem tendsto_coeff_pow_smul {G : ℤ_[p]⟦X⟧} (hG : G.IsRestricted 1) {c : ℕ → E}
     (hc : Tendsto c cofinite (𝓝 0)) :
     Tendsto (fun kn : ℕ × ℕ ↦ coeff kn.2 (G ^ kn.1) • c kn.1) cofinite (𝓝 0) := by
@@ -101,14 +116,16 @@ private theorem tendsto_coeff_pow_smul {G : ℤ_[p]⟦X⟧} (hG : G.IsRestricted
 
 variable [IsUltrametricDist E]
 
-/-- A uniform bound `‖cₖ‖ ≤ C` bounds every coefficient of the substituted series by `C`. -/
+/-- A uniform bound $`\|c_k\| \le C` bounds every coefficient of the substituted series by
+{name}`C`. -/
 theorem norm_substCoeff_le (G : ℤ_[p]⟦X⟧) {c : ℕ → E} {C : ℝ}
     (hC : 0 ≤ C) (hc : ∀ k, ‖c k‖ ≤ C) (n : ℕ) : ‖G.substCoeff c n‖ ≤ C :=
   IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg hC fun k ↦
     (norm_coeff_pow_smul_le G c n k).trans (hc k)
 
-/-- **The substituted coefficients tend to zero.** If `G ∈ ℤ_p⟦X⟧` is restricted at the unit
-radius and `cₖ → 0`, then the coefficients `∑ₖ [Xⁿ] (Gᵏ) • cₖ` of `∑ₖ Gᵏ • cₖ` tend to zero. -/
+/-- *The substituted coefficients tend to zero.* If $`G \in \mathbb{Z}_p[\![X]\!]` is restricted at
+the unit radius and $`c_k \to 0`, then the coefficients $`\sum_k [X^n](G^k) \cdot c_k` of
+$`\sum_k G^k \cdot c_k` tend to zero. -/
 theorem tendsto_substCoeff {G : ℤ_[p]⟦X⟧} (hG : G.IsRestricted 1) {c : ℕ → E}
     (hc : Tendsto c cofinite (𝓝 0)) : Tendsto (G.substCoeff c) cofinite (𝓝 0) := by
   rw [NormedAddGroup.tendsto_nhds_zero]
@@ -125,9 +142,10 @@ theorem tendsto_substCoeff {G : ℤ_[p]⟦X⟧} (hG : G.IsRestricted 1) {c : ℕ
 
 variable [CompleteSpace E]
 
-/-- **Evaluation of the substituted series.** If `G ∈ ℤ_p⟦X⟧` is restricted at the unit radius
-and `cₖ → 0`, then at every `w ∈ ℤ_p` the series `∑ₙ wⁿ • (∑ₖ [Xⁿ] (Gᵏ) • cₖ)` converges to
-`∑ₖ G(w)ᵏ • cₖ`, the value of `∑ₖ yᵏ • cₖ` at `y = G(w)`. -/
+/-- *Evaluation of the substituted series.* If $`G \in \mathbb{Z}_p[\![X]\!]` is restricted at the
+unit radius and $`c_k \to 0`, then at every $`w \in \mathbb{Z}_p` the series
+$`\sum_n w^n \cdot \left(\sum_k [X^n](G^k) \cdot c_k\right)` converges to
+$`\sum_k G(w)^k \cdot c_k`, the value of $`\sum_k y^k \cdot c_k` at $`y = G(w)`. -/
 theorem hasSum_pow_smul_substCoeff {G : ℤ_[p]⟦X⟧} (hG : G.IsRestricted 1) {c : ℕ → E}
     (hc : Tendsto c cofinite (𝓝 0)) (w : ℤ_[p]) :
     HasSum (fun n ↦ w ^ n • G.substCoeff c n) (∑' k, G.evalAt w ^ k • c k) := by

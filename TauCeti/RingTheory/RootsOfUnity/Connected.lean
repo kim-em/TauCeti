@@ -10,12 +10,15 @@ import Mathlib.Algebra.Group.Invertible.Basic
 import Mathlib.Algebra.Ring.GeomSum
 import TauCeti.RingTheory.Idempotents.Connected.Spectrum
 import TauCeti.RingTheory.Idempotents.RootOfOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of unity over a connected prime spectrum
 
 A root of unity of invertible order on a connected spectrum is determined by its image at
-any point. More generally, `RingHom.injOn_pow_eq_one` shows that a ring map to any
+any point. More generally, {forward}`RingHom.injOn_pow_eq_one` shows that a ring map to any
 nontrivial semiring detects equality of such roots.
 -/
 
@@ -23,8 +26,9 @@ public section
 
 namespace RingHom
 
-/-- If `Spec R` is preconnected and `n` is a unit in `R`, any ring homomorphism from `R`
-to a nontrivial semiring is injective on the `n`-th roots of unity. -/
+/-- If $`\operatorname{Spec} R` is preconnected and {lean}`n` is a unit in {lean}`R`, any ring
+homomorphism from {lean}`R` to a nontrivial semiring is injective on the {lean}`n`-th roots of
+unity. -/
 theorem injOn_pow_eq_one {R S : Type*} [CommRing R] [Semiring S] [Nontrivial S]
     [PreconnectedSpace (PrimeSpectrum R)] (f : R →+* S) {n : ℕ} (hn : IsUnit (n : R)) :
     Set.InjOn f {x | x ^ n = 1} := by

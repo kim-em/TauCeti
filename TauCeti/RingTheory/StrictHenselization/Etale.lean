@@ -10,34 +10,47 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.FieldTheory.Separable
 import Mathlib.RingTheory.Etale.StandardEtale
 import TauCeti.RingTheory.Unramified.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from étale algebras to the strict henselization
 
-Let `algebra R Ω` be the colimit of the pointed étale neighbourhoods of `(R, Ω)` and
-`toTarget : algebra R Ω →ₐ[R] Ω` the map induced by their pointings. For an étale `R`-algebra
-`A`, composing with `toTarget` is a bijection from `R`-algebra maps `A → algebra R Ω` to
-`R`-algebra maps `A → Ω` (`toTarget_comp_bijective`). Surjectivity holds because a point
-`A → Ω` makes `A` itself a pointed neighbourhood, whose stage map lifts the point. Injectivity
-holds for every essentially finite type unramified `A`, because the kernel of `toTarget` lies in
-the Jacobson radical of the colimit (`toTarget_comp_injective`).
+Let $`\operatorname{algebra}(R, \Omega)` be the colimit of the pointed étale neighbourhoods of
+$`(R, \Omega)` and {forward_lean (ns := TauCeti.StrictHenselization)}`toTarget` the $`R`-algebra map
+$`\operatorname{algebra}(R, \Omega) \to \Omega` induced by their pointings. For an étale
+$`R`-algebra $`A`, composing with {forward_lean (ns := TauCeti.StrictHenselization)}`toTarget` is a
+bijection from $`R`-algebra maps $`A \to \operatorname{algebra}(R, \Omega)` to $`R`-algebra maps
+$`A \to \Omega`
+({forward (full := TauCeti.StrictHenselization.toTarget_comp_bijective)}`toTarget_comp_bijective`).
+Surjectivity holds because a point $`A \to \Omega` makes $`A` itself a pointed neighbourhood, whose
+stage map lifts the point. Injectivity holds for every essentially finite type unramified $`A`,
+because the kernel of {forward_lean (ns := TauCeti.StrictHenselization)}`toTarget` lies in the
+Jacobson radical of the colimit
+({forward (full := TauCeti.StrictHenselization.toTarget_comp_injective)}`toTarget_comp_injective`).
 
-For a local ring `R` and a separable closure `Ω` of its residue field, this is the statement of
-Stacks, Tag 04GT, with `S = R`, about the strict henselization. In the form given there
-(`existsUnique_algHom_of_etale`), a point of `A` is a prime `𝔮` of `A` with an `R`-embedding
-`κ(𝔮) → Ω`, and the map `A → R^{sh}` it determines pulls the maximal ideal back to `𝔮`.
+For a local ring $`R` and a separable closure $`\Omega` of its residue field, this is the statement
+of Stacks, Tag 04GT, with $`S = R`, about the strict henselization. In the form given there
+({forward (full := TauCeti.StrictHenselization.existsUnique_algHom_of_etale)}`existsUnique_algHom_of_etale`),
+a point of $`A` is a prime $`\mathfrak{q}` of $`A` with an $`R`-embedding
+$`\kappa(\mathfrak{q}) \to \Omega`, and the map $`A \to R^{sh}` it determines pulls the maximal
+ideal back to $`\mathfrak{q}`.
 
 ## Main results
 
-* `TauCeti.StrictHenselization.toTarget_comp_injective`: maps from an essentially finite type
-  unramified algebra to the colimit are determined by their composites with `toTarget`.
-* `TauCeti.StrictHenselization.toTarget_comp_bijective`: for an étale algebra, composition with
-  `toTarget` is bijective.
-* `TauCeti.StrictHenselization.existsUnique_algHom_of_etale`: the form of Stacks, Tag 04GT, for
-  a field `Ω`.
-* `TauCeti.StrictHenselization.toTarget_surjective`: for a local ring `R` and a separable
-  algebraic extension `Ω` of its residue field, `toTarget` is surjective. Each element of `Ω`
-  is the point of a standard étale algebra, built from a monic lift of its minimal polynomial.
+* {forward}`TauCeti.StrictHenselization.toTarget_comp_injective`: maps from an essentially finite
+  type unramified algebra to the colimit are determined by their composites with
+  {forward_lean (ns := TauCeti.StrictHenselization)}`toTarget`.
+* {forward}`TauCeti.StrictHenselization.toTarget_comp_bijective`: for an étale algebra, composition
+  with {forward_lean (ns := TauCeti.StrictHenselization)}`toTarget` is bijective.
+* {forward}`TauCeti.StrictHenselization.existsUnique_algHom_of_etale`: the form of Stacks, Tag 04GT,
+  for a field $`\Omega`.
+* {forward}`TauCeti.StrictHenselization.toTarget_surjective`: for a local ring $`R` and a separable
+  algebraic extension $`\Omega` of its residue field,
+  {forward_lean (ns := TauCeti.StrictHenselization)}`toTarget` is surjective. Each element of
+  $`\Omega` is the point of a standard étale algebra, built from a monic lift of its minimal
+  polynomial.
 
 ## References
 
@@ -56,8 +69,8 @@ section Pointed
 
 variable (R Ω : Type u) [CommRing R] [CommRing Ω] [Algebra R Ω]
 
-/-- Maps from an essentially finite type unramified `R`-algebra to the colimit of pointed étale
-neighbourhoods are determined by their composites with `toTarget`. -/
+/-- Maps from an essentially finite type unramified {lean}`R`-algebra to the colimit of pointed
+étale neighbourhoods are determined by their composites with {name}`toTarget`. -/
 theorem toTarget_comp_injective (A : Type w) [CommRing A] [Algebra R A]
     [Algebra.EssFiniteType R A] [Algebra.FormallyUnramified R A] :
     Function.Injective ((toTarget R Ω).comp : (A →ₐ[R] algebra R Ω) → A →ₐ[R] Ω) := by
@@ -69,17 +82,18 @@ theorem toTarget_comp_injective (A : Type w) [CommRing A] [Algebra R A]
     Ideal.Quotient.eq, RingHom.mem_ker, map_sub, sub_eq_zero]
   exact DFunLike.congr_fun h a
 
-/-- Every point of an étale `R`-algebra `A` in the universe of `R` and `Ω` lifts through
-`toTarget`: the point makes `A` a pointed neighbourhood, and its stage map is a lift. -/
+/-- Every point of an étale {lean}`R`-algebra {lean}`A` in the universe of {lean}`R` and {lean}`Ω`
+lifts through {name}`toTarget`: the point makes {lean}`A` a pointed neighbourhood, and its stage map
+is a lift. -/
 private theorem exists_toTarget_comp_eq_of_small (A : Type u) [CommRing A] [Algebra R A]
     [Algebra.Etale R A] (point : A →ₐ[R] Ω) :
     ∃ f : A →ₐ[R] algebra R Ω, (toTarget R Ω).comp f = point :=
   ⟨stage R Ω (.mk' A point), (toTarget_comp_stage R Ω _).trans (Neighbourhood.point_mk' A point)⟩
 
-/-- **Étale algebras map to the pointed colimit through their points.** For an étale
-`R`-algebra `A`, every `R`-algebra map `A → Ω` lifts uniquely through `toTarget` to an `R`-algebra
-map `A → algebra R Ω`. For a local ring `R` and a separable closure `Ω` of its residue field,
-`algebra R Ω` is the strict henselization. -/
+/-- *Étale algebras map to the pointed colimit through their points.* For an étale {lean}`R`-algebra
+{lean}`A`, every {lean}`R`-algebra map $`A \to \Omega` lifts uniquely through {name}`toTarget` to an
+{lean}`R`-algebra map {lean}`A → algebra R Ω`. For a local ring {lean}`R` and a separable closure
+{lean}`Ω` of its residue field, {lean}`algebra R Ω` is the strict henselization. -/
 @[stacks 04GT "S = R, pointed-colimit form"]
 theorem toTarget_comp_bijective (A : Type w) [CommRing A] [Algebra R A] [Algebra.Etale R A] :
     Function.Bijective ((toTarget R Ω).comp : (A →ₐ[R] algebra R Ω) → A →ₐ[R] Ω) := by
@@ -103,12 +117,13 @@ section Field
 
 variable (R : Type u) {Ω : Type u} [CommRing R] [Field Ω] [Algebra R Ω]
 
-/-- **Points of étale algebras, Stacks form.** Let `Ω` be a field. For an étale `R`-algebra `A`,
-a prime `𝔮` of `A` and an `R`-algebra map `φ : κ(𝔮) → Ω`, there is a unique `R`-algebra map
-`f : A → algebra R Ω` inducing `φ` on residue fields, and it pulls the maximal ideal of
-`algebra R Ω` back to `𝔮`. For a local ring `R` and a separable closure `Ω` of its residue
-field, `algebra R Ω` is the strict henselization, and a prime `𝔮` admitting such a `φ` lies over
-the maximal ideal of `R`. -/
+/-- *Points of étale algebras, Stacks form.* Let {lean}`Ω` be a field. For an étale
+{lean}`R`-algebra {lean}`A`, a prime $`\mathfrak{q}` of {lean}`A` and an {lean}`R`-algebra map
+$`\varphi : \kappa(\mathfrak{q}) \to \Omega`, there is a unique {lean}`R`-algebra map
+$`f : A \to \operatorname{algebra}(R, \Omega)` inducing {lean}`φ` on residue fields, and it pulls
+the maximal ideal of {lean}`algebra R Ω` back to $`\mathfrak{q}`. For a local ring {lean}`R` and a
+separable closure {lean}`Ω` of its residue field, {lean}`algebra R Ω` is the strict henselization,
+and a prime $`\mathfrak{q}` admitting such a {lean}`φ` lies over the maximal ideal of {lean}`R`. -/
 @[stacks 04GT "S = R"]
 theorem existsUnique_algHom_of_etale (A : Type w) [CommRing A] [Algebra R A] [Algebra.Etale R A]
     (q : Ideal A) [q.IsPrime] (φ : q.ResidueField →ₐ[R] Ω) :
@@ -132,10 +147,11 @@ variable (R Ω : Type u) [CommRing R] [IsLocalRing R] [Field Ω] [Algebra R Ω]
   [Algebra.IsSeparable (ResidueField R) Ω]
 
 open Polynomial in
-/-- **The residue field of the strict henselization.** If `Ω` is a separable algebraic extension
-of the residue field of the local ring `R`, for instance a separable closure, then every element
-of `Ω` is the point of an element of the colimit. With `ker_toTarget_eq_maximalIdeal`, this
-identifies the residue field of the strict henselization with `Ω`. -/
+/-- *The residue field of the strict henselization.* If {lean}`Ω` is a separable algebraic extension
+of the residue field of the local ring {lean}`R`, for instance a separable closure, then every
+element of {lean}`Ω` is the point of an element of the colimit. With
+{name}`ker_toTarget_eq_maximalIdeal`, this identifies the residue field of the strict henselization
+with {lean}`Ω`. -/
 @[stacks 04GP "(5), surjectivity"]
 theorem toTarget_surjective : Function.Surjective (toTarget R Ω) := by
   intro α

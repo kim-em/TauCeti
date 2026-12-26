@@ -11,56 +11,61 @@ public import TauCeti.LinearAlgebra.Charpoly.Trace
 public import TauCeti.RingTheory.Semisimple.Trace.Basic
 
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brauer–Nesbitt: semisimple modules are determined by characteristic polynomials
 
-Let `A` be an algebra over an algebraically closed field `k`, of any characteristic. This file
-proves that two finite-dimensional semisimple `A`-modules on which the elements of a spanning set
-of `A` act with the same characteristic polynomials are isomorphic
-(`IsSemisimpleModule.nonempty_linearEquiv_of_charpoly_eq`). For the monoid algebra `k[G]` and the
-spanning set `G`, this is the Brauer–Nesbitt theorem: the characteristic polynomials at the
-elements of `G` determine a semisimple representation. In characteristic zero the traces already
-suffice (`IsSemisimpleModule.nonempty_linearEquiv_of_trace_eq`); in characteristic `p` they only
-determine the multiplicities modulo `p`
-(`IsSemisimpleModule.natCast_jordanHolderMultiplicity_eq_of_trace_eq`).
+Let $`A` be an algebra over an algebraically closed field $`k`, of any characteristic. This file
+proves that two finite-dimensional semisimple $`A`-modules on which the elements of a spanning set
+of $`A` act with the same characteristic polynomials are isomorphic
+({forward}`IsSemisimpleModule.nonempty_linearEquiv_of_charpoly_eq`). For the monoid algebra $`k[G]`
+and the spanning set $`G`, this is the Brauer–Nesbitt theorem: the characteristic polynomials at the
+elements of $`G` determine a semisimple representation. In characteristic zero the traces already
+suffice ({name}`IsSemisimpleModule.nonempty_linearEquiv_of_trace_eq`); in characteristic $`p` they
+only determine the multiplicities modulo $`p`
+({name}`IsSemisimpleModule.natCast_jordanHolderMultiplicity_eq_of_trace_eq`).
 
-The proof is the classical one. Fix a finite family of pairwise non-isomorphic simple modules
-`T_i` covering the simple submodules of both modules (`IsSemisimpleModule.exists_simple_family`).
-The characteristic polynomial of `a` on a semisimple module is then
-`∏ i, charpoly(a | T_i) ^ [M : T_i]` (`IsSemisimpleModule.charpoly_lsmul_eq_prod`), and its next
-coefficient gives the trace. By Burnside's theorem the traces on a spanning set determine the
-multiplicities `[M : T_i]` cast into `k` (`IsSemisimpleModule.natCast_eq_of_sum_trace_eq`, in
-`TauCeti.RingTheory.Semisimple.Trace.Basic`). Exponent vectors giving the same products of the
-monic polynomials `charpoly(a | T_i)` and agreeing in `k` agree
-(`Polynomial.eq_of_forall_prod_pow_eq`): in characteristic `p` the products are `p`-th powers
-once the common part is cancelled, and Frobenius is injective on `k[X]`.
+The proof is the classical one. Fix a finite family of pairwise non-isomorphic simple modules $`T_i`
+covering the simple submodules of both modules ({name}`IsSemisimpleModule.exists_simple_family`).
+The characteristic polynomial of $`a` on a semisimple module is then
+$`\prod_i \operatorname{charpoly}(a \mid T_i)^{[M : T_i]}`
+({forward}`IsSemisimpleModule.charpoly_lsmul_eq_prod`), and its next coefficient gives the trace. By
+Burnside's theorem the traces on a spanning set determine the multiplicities $`[M : T_i]` cast into
+$`k` ({name}`IsSemisimpleModule.natCast_eq_of_sum_trace_eq`, in
+{module}`TauCeti.RingTheory.Semisimple.Trace.Basic`). Exponent vectors giving the same products of
+the monic polynomials $`\operatorname{charpoly}(a \mid T_i)` and agreeing in $`k` agree
+({name}`Polynomial.eq_of_forall_prod_pow_eq`): in characteristic $`p` the products are $`p`-th
+powers once the common part is cancelled, and Frobenius is injective on $`k[X]`.
 
-Over an arbitrary field the characteristic polynomials of *all* elements of `A` determine a
+Over an arbitrary field the characteristic polynomials of _all_ elements of $`A` determine a
 finite-dimensional semisimple module
-(`IsSemisimpleModule.nonempty_linearEquiv_of_forall_charpoly_eq`). Jacobson density gives `a : A`
-acting as the identity on the simple modules of one isomorphism type `T` and as zero on all
-others (`IsSemisimpleModule.exists_forall_smul_eq_ite`); the eigenvalue `1` of `a` then has
-algebraic multiplicity `[M : T] * dim T`, which recovers the multiplicity `[M : T]` in every
-characteristic. The characteristic polynomial is not additive, so its values on a spanning set do
-not directly give its values on all of `A`; for representations over an arbitrary field this step
-passes through an algebraic closure, where the theorem above applies.
+({forward}`IsSemisimpleModule.nonempty_linearEquiv_of_forall_charpoly_eq`). Jacobson density gives
+$`a : A` acting as the identity on the simple modules of one isomorphism type $`T` and as zero on
+all others ({name}`IsSemisimpleModule.exists_forall_smul_eq_ite`); the eigenvalue $`1` of $`a` then
+has algebraic multiplicity $`[M : T] \cdot \dim T`, which recovers the multiplicity $`[M : T]` in
+every characteristic. The characteristic polynomial is not additive, so its values on a spanning set
+do not directly give its values on all of $`A`; for representations over an arbitrary field this
+step passes through an algebraic closure, where the theorem above applies.
 
 ## Main results
 
-* `IsSemisimpleModule.charpoly_lsmul_eq_prod`: the characteristic polynomial of `a` on a
+* {forward}`IsSemisimpleModule.charpoly_lsmul_eq_prod`: the characteristic polynomial of $`a` on a
   semisimple module, computed from the multiplicities of its simple constituents.
-* `IsSemisimpleModule.nonempty_linearEquiv_of_forall_charpoly_eq`: over any field, semisimple
-  modules on which every element of `A` has the same characteristic polynomial are isomorphic.
-* `IsSemisimpleModule.nonempty_linearEquiv_of_charpoly_eq`: **Brauer–Nesbitt.** Over an
+* {forward}`IsSemisimpleModule.nonempty_linearEquiv_of_forall_charpoly_eq`: over any field,
+  semisimple modules on which every element of $`A` has the same characteristic polynomial are
+  isomorphic.
+* {forward}`IsSemisimpleModule.nonempty_linearEquiv_of_charpoly_eq`: *Brauer–Nesbitt.* Over an
   algebraically closed field, semisimple modules with the same characteristic polynomials on a
-  spanning set of `A` are isomorphic.
+  spanning set of $`A` are isomorphic.
 
 ## References
 
-* C. W. Curtis and I. Reiner, *Representation theory of finite groups and associative algebras*,
+* C. W. Curtis and I. Reiner, _Representation theory of finite groups and associative algebras_,
   Theorem 30.16.
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, proof of Proposition 2.6.
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, proof of Proposition 2.6.
 * G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
   pseudorepresentations over arbitrary rings*, arXiv:0809.0415v2, end of the proof of
   Theorem 2.12.
@@ -81,9 +86,10 @@ variable {ι : Type*} [Fintype ι] {T : ι → Type*} [∀ i, AddCommGroup (T i)
 variable {M : Type*} [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
   [FiniteDimensional k M] [IsSemisimpleModule A M] [Module.Finite A M]
 
-/-- **The characteristic polynomial on a semisimple module.** If every simple submodule of `M` is
-isomorphic to one of the pairwise non-isomorphic modules `T i`, then the characteristic polynomial
-of `a` on `M` is `∏ i, charpoly(a | T i) ^ [M : T i]`. -/
+/-- *The characteristic polynomial on a semisimple module.* If every simple submodule of {lean}`M`
+is isomorphic to one of the pairwise non-isomorphic modules $`T(i)`, then the characteristic
+polynomial of {lean}`a` on {lean}`M` is
+$`\prod_i \operatorname{charpoly}(a \mid T(i))^{[M : T(i)]}`. -/
 theorem charpoly_lsmul_eq_prod (hT : Pairwise fun i j => IsEmpty (T i ≃ₗ[A] T j))
     (hM : ∀ P : Submodule A M, IsSimpleModule A P → ∃ i, Nonempty (P ≃ₗ[A] T i)) (a : A) :
     (Algebra.lsmul k k M a).charpoly =
@@ -97,8 +103,9 @@ theorem charpoly_lsmul_eq_prod (hT : Pairwise fun i j => IsEmpty (T i ≃ₗ[A] 
     ← hσ i, Nat.card_eq_fintype_card, Fintype.card_subtype]
 
 omit [Fintype ι] in
-/-- If `a` acts as the identity on `T i` and as zero on every other `T j`, then the eigenvalue `1`
-of `a` on `M` has algebraic multiplicity `[M : T i] * dim T i`. -/
+/-- If {lean}`a` acts as the identity on {lean}`T i` and as zero on every other $`T(j)`, then the
+eigenvalue $`1` of {lean}`a` on {lean}`M` has algebraic multiplicity $`[M : T(i)] \cdot \dim(T, i)`.
+-/
 private theorem rootMultiplicity_one_charpoly_lsmul [Finite ι] [DecidableEq ι]
     (hT : Pairwise fun i j => IsEmpty (T i ≃ₗ[A] T j))
     (hM : ∀ P : Submodule A M, IsSimpleModule A P → ∃ i, Nonempty (P ≃ₗ[A] T i)) {a : A} {i : ι}
@@ -127,13 +134,14 @@ variable {M N : Type*} [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower
   [FiniteDimensional k M] [IsSemisimpleModule A M] [AddCommGroup N] [Module k N] [Module A N]
   [IsScalarTower k A N] [FiniteDimensional k N] [IsSemisimpleModule A N]
 
-/-- **Semisimple modules are determined by their characteristic polynomials, over any field.** Two
-finite-dimensional semisimple modules over an algebra `A` over an arbitrary field `k`, on which
-every element of `A` acts with the same characteristic polynomial, are isomorphic. No finiteness
-is asked of `A`.
+/-- *Semisimple modules are determined by their characteristic polynomials, over any field.* Two
+finite-dimensional semisimple modules over an algebra {lean}`A` over an arbitrary field {lean}`k`,
+on which every element of {lean}`A` acts with the same characteristic polynomial, are isomorphic. No
+finiteness is asked of {lean}`A`.
 
-The hypothesis concerns every element of `A`. Over an algebraically closed field the elements of
-a spanning set of `A` already suffice (`IsSemisimpleModule.nonempty_linearEquiv_of_charpoly_eq`). -/
+The hypothesis concerns every element of {lean}`A`. Over an algebraically closed field the elements
+of a spanning set of {lean}`A` already suffice
+({forward}`IsSemisimpleModule.nonempty_linearEquiv_of_charpoly_eq`). -/
 theorem nonempty_linearEquiv_of_forall_charpoly_eq
     (h : ∀ a : A, (Algebra.lsmul k k M a).charpoly = (Algebra.lsmul k k N a).charpoly) :
     Nonempty (M ≃ₗ[A] N) := by
@@ -171,13 +179,14 @@ variable [IsAlgClosed k] {M N : Type*} [AddCommGroup M] [Module k M] [Module A M
   [IsScalarTower k A M] [FiniteDimensional k M] [IsSemisimpleModule A M] [AddCommGroup N]
   [Module k N] [Module A N] [IsScalarTower k A N] [FiniteDimensional k N] [IsSemisimpleModule A N]
 
-/-- **Brauer–Nesbitt.** Over an algebraically closed field `k` of any characteristic, two
-finite-dimensional semisimple modules over a `k`-algebra `A` are isomorphic if the elements of a
-spanning set `Set.range g` of `A` act on them with the same characteristic polynomials.
+/-- *Brauer–Nesbitt.* Over an algebraically closed field {lean}`k` of any characteristic, two
+finite-dimensional semisimple modules over a {lean}`k`-algebra {lean}`A` are isomorphic if the
+elements of a spanning set {lean}`Set.range g` of {lean}`A` act on them with the same characteristic
+polynomials.
 
-Traces alone do not suffice in characteristic `p`: over an algebraic closure of `𝔽₃`, three copies
-of the trivial representation of `ℤ/2` and three copies of the sign representation have equal
-traces. -/
+Traces alone do not suffice in characteristic $`p`: over an algebraic closure of $`\mathbb{F}_3`,
+three copies of the trivial representation of $`\mathbb{Z}/2` and three copies of the sign
+representation have equal traces. -/
 theorem nonempty_linearEquiv_of_charpoly_eq {Γ : Type*} {g : Γ → A}
     (hg : Submodule.span k (Set.range g) = ⊤)
     (h : ∀ γ, (Algebra.lsmul k k M (g γ)).charpoly = (Algebra.lsmul k k N (g γ)).charpoly) :

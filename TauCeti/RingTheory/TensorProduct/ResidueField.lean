@@ -7,23 +7,29 @@ module
 
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue fields of a base change with trivial residue field extension
 
-Let `R → R'` be a ring map and `P` a prime of `R'` over a prime `p` of `R` with `κ(p) = κ(P)`.
-Mathlib's `Ideal.fiberIsoOfBijectiveResidueField` identifies the primes of `R' ⊗[R] S` over `P`
-with the primes of `S` over `p`. This file adds that the identification does not change residue
-fields: for a prime `Q` of `R' ⊗[R] S` over `P`, the map `κ(Q ∩ S) → κ(Q)` is bijective
-(`Ideal.ResidueField.bijective_map_includeRight`).
+Let $`R \to R'` be a ring map and $`P` a prime of $`R'` over a prime $`p` of $`R` with
+$`\kappa(p) = \kappa(P)`. Mathlib's
+{name (scope := "Mathlib.RingTheory.Etale.QuasiFinite")}`Ideal.fiberIsoOfBijectiveResidueField`
+identifies the primes of $`R' \otimes_{R} S` over $`P` with the primes of $`S` over $`p`. This file
+adds that the identification does not change residue fields: for a prime $`Q` of $`R' \otimes_{R} S`
+over $`P`, the map $`\kappa(Q \cap S) \to \kappa(Q)` is bijective
+({forward}`Ideal.ResidueField.bijective_map_includeRight`).
 
-This is how an étale neighbourhood `(R', P)` of `p` with trivial residue field extension, as
-produced by Mathlib's `Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq` (Stacks 00UJ),
-also preserves the residue field at the point of `S` it isolates.
+This is how an étale neighbourhood $`(R', P)` of $`p` with trivial residue field extension, as
+produced by Mathlib's
+{name (scope := "Mathlib.RingTheory.Etale.QuasiFinite")}`Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq`
+(Stacks 00UJ), also preserves the residue field at the point of $`S` it isolates.
 
-For an ideal `I` contained in a prime `P` of an `A`-algebra `W`, the diagonal point of
-`(W ⧸ I) ⊗[A] W` over `P`, sending `s ⊗ w` to `s(P) w(P)` in `κ(P)`, is the `W`-algebra map of
-`Ideal.ResidueField.exists_algHom_tensorProduct_eq_lmul'`.
+For an ideal $`I` contained in a prime $`P` of an $`A`-algebra $`W`, the diagonal point of
+$`(W / I) \otimes_{A} W` over $`P`, sending $`s \otimes w` to $`s(P) w(P)` in $`\kappa(P)`, is the
+$`W`-algebra map of {forward}`Ideal.ResidueField.exists_algHom_tensorProduct_eq_lmul'`.
 -/
 
 public section
@@ -32,8 +38,9 @@ open TensorProduct
 
 variable {R R' S : Type*} [CommRing R] [CommRing R'] [CommRing S] [Algebra R R'] [Algebra R S]
 
-/-- If `P` is a prime of `R'` over `p` with `κ(p) = κ(P)`, and `Q` is a prime of `R' ⊗[R] S` over
-`P` with contraction `q` to `S`, then `κ(q) → κ(Q)` is bijective. -/
+/-- If {lean}`P` is a prime of {lean}`R'` over {lean}`p` with $`\kappa(p) = \kappa(P)`, and
+{lean}`Q` is a prime of $`R' \otimes_{R} S` over {lean}`P` with contraction {lean}`q` to {lean}`S`,
+then $`\kappa(q) \to \kappa(Q)` is bijective. -/
 theorem Ideal.ResidueField.bijective_map_includeRight (p : Ideal R) [p.IsPrime] (P : Ideal R')
     [P.IsPrime] [P.LiesOver p] (q : Ideal S) [q.IsPrime] (Q : Ideal (R' ⊗[R] S)) [Q.IsPrime]
     [Q.LiesOver P] (hQ : q = Q.comap Algebra.TensorProduct.includeRight.toRingHom)
@@ -83,8 +90,9 @@ theorem Ideal.ResidueField.bijective_map_includeRight (p : Ideal R) [p.IsPrime] 
 
 open Algebra.TensorProduct in
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
-/-- The diagonal point of `(W ⧸ I) ⊗[A] W` over a prime `P ⊇ I`: the `W`-algebra map to `κ(P)`
-sending `s ⊗ w` to `s(P) w(P)`. It factors through multiplication on `(W ⧸ I) ⊗[A] (W ⧸ I)`. -/
+/-- The diagonal point of $`(W / I) \otimes_{A} W` over a prime $`P \supseteq I`: the
+{lean}`W`-algebra map to $`\kappa(P)` sending $`s \otimes w` to $`s(P) w(P)`. It factors through
+multiplication on $`(W / I) \otimes_{A} (W / I)`. -/
 theorem Ideal.ResidueField.exists_algHom_tensorProduct_eq_lmul' (A : Type*) {W : Type*}
     [CommRing A] [CommRing W] [Algebra A W] (I P : Ideal W) [P.IsPrime] (hIP : I ≤ P) :
     ∃ ψ : (W ⧸ I) ⊗[A] W →ₐ[W] P.ResidueField, ∀ z,

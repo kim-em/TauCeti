@@ -14,6 +14,8 @@ import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
 import TauCeti.RingTheory.RegularLocalRing.Descent
 import TauCeti.RingTheory.RegularLocalRing.MiracleFlatness
 
+set_option doc.verso true
+
 /-!
 # Regularity detected by a finite extension
 
@@ -29,7 +31,7 @@ faithfully flat descent of regularity.
 
 ## References
 
-* B. Edixhoven, *Minimal resolution and stable reduction of X₀(N)*, §1.1.4,
+* B. Edixhoven, _Minimal resolution and stable reduction of X₀(N)_, §1.1.4,
   for the application to Serre's criterion for regular invariant rings.
 -/
 
@@ -49,9 +51,9 @@ theorem free_of_isCohenMacaulay_of_finite [IsRegularLocalRing R] [IsLocalRing S]
     exact ringKrullDim_eq_of_isIntegral_of_faithfulSMul)
   exact Module.free_of_flat_of_isLocalRing
 
-/-- If a regular local ring `S` is finite over a subring `R`, then `R` is regular local
-if and only if `S` is free as an `R`-module. This applies in particular to
-`R = FixedPoints.subring S G` for a group acting on `S`. -/
+/-- If a regular local ring {lean}`S` is finite over a subring {lean}`R`, then {lean}`R` is regular
+local if and only if {lean}`S` is free as an {lean}`R`-module. This applies in particular when
+{lean}`R` is the fixed subring {name}`FixedPoints.subring` of a group $`G` acting on {lean}`S`. -/
 theorem isRegularLocalRing_iff_free_of_finite [IsRegularLocalRing S] :
     IsRegularLocalRing R ↔ Module.Free R S := by
   constructor

@@ -10,20 +10,22 @@ public import TauCeti.RingTheory.Uniserial.Essential
 public import TauCeti.RingTheory.Uniserial.Radical
 import TauCeti.RingTheory.Serial.Existence
 
+set_option doc.verso true
+
 /-!
 # Essential extensions over Nakayama rings
 
 An essential extension of a uniserial module over a semiprimary Nakayama ring is uniserial.
 Indeed, any two elements generate an indecomposable module unless both vanish. The finite
-classification in `TauCeti.IsNakayama.exists_indecomposable_projective_quotient` applies
+classification in {name}`TauCeti.IsNakayama.exists_indecomposable_projective_quotient` applies
 to this two-generated module, even when the extension is arbitrary.
 
-As a consequence, if the ambient module is killed by the `n`th power of the radical, a
-uniserial submodule of length `n` splits off along every maximal disjoint submodule.
+As a consequence, if the ambient module is killed by the $`n`th power of the radical, a
+uniserial submodule of length $`n` splits off along every maximal disjoint submodule.
 
 ## References
 
-* D. Eisenbud and P. Griffith, *Serial Rings*, J. Algebra **17** (1971), §1.
+* D. Eisenbud and P. Griffith, _Serial Rings_, J. Algebra *17* (1971), §1.
 -/
 
 public section
@@ -66,8 +68,8 @@ theorem submodule_le_total_of_isEssential (hR : IsNakayama R) {U : Submodule R M
   · exact (hxy (hl (x := ⟨x, hxW⟩) hx)).elim
   · exact hl (x := ⟨y, hyW⟩) hy
 
-/-- For a module killed by the `n`th power of the radical, any submodule maximal among
-those disjoint from a length-`n` uniserial submodule is a complement to it. -/
+/-- For a module killed by the {lean}`n`th power of the radical, any submodule maximal among
+those disjoint from a length-{lean}`n` uniserial submodule is a complement to it. -/
 theorem isCompl_of_maximal_disjoint_of_length_eq (hR : IsNakayama R) {U K : Submodule R M}
     [Std.Total (α := Submodule R U) (· ≤ ·)] {n : ℕ}
     (hn : (Ring.jacobson R) ^ n • (⊤ : Submodule R M) = ⊥)

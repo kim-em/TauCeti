@@ -16,47 +16,52 @@ import TauCeti.Data.Nat.Factorization.ModEq
 import TauCeti.RingTheory.AdicCompletion.Basic
 import TauCeti.RingTheory.AdicCompletion.Pow
 import TauCeti.RingTheory.RootsOfUnity.Closeness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjacency of roots of unity
 
-Habiro's rigidity theorem for the cyclotomic completions `R[q]^S` passes from a completion at the
-order `n` to a single linear factor `q - ζ` at a primitive `n`-th root of unity `ζ`, along chains
-of *adjacent* roots. Two elements `ζ`, `ζ'` of a commutative ring `R` are adjacent
-(`TauCeti.RootAdjacent R ζ ζ'`) when they are equal, or when `ζ ^ p ^ e = ζ' ^ p ^ e` for a prime
-`p` at which `R` is separated, that is `⋂ₖ pᵏR = 0` (Mathlib's `IsHausdorff`). For roots of unity
-the second condition says that the ratio `ζ' / ζ` has `p`-power order.
+Habiro's rigidity theorem for the cyclotomic completions $`R[q]^S` passes from a completion at the
+order $`n` to a single linear factor $`q - \zeta` at a primitive $`n`-th root of unity $`\zeta`,
+along chains of _adjacent_ roots. Two elements $`\zeta`, $`\zeta'` of a commutative ring $`R` are
+adjacent ({forward}`TauCeti.RootAdjacent` R ζ ζ') when they are equal, or when
+$`\zeta^{p^e} = \zeta'^{p^e}` for a prime $`p` at which $`R` is separated, that is
+$`\bigcap_k p^k R = 0` (Mathlib's {name}`IsHausdorff`). For roots of unity the second condition says
+that the ratio $`\zeta' / \zeta` has $`p`-power order.
 
-Adjacent elements have a difference at which `R` is separated, since then
-`(ζ - ζ') ^ p ^ e ∈ (p)`. For roots of unity in a domain the converse holds: if the ratio of the
-roots has an order `d > 1` that is not a prime power, then `1 - ζ' / ζ` is a unit, and if
-`d = p ^ e` then `p` is a multiple of `1 - ζ' / ζ`.
+Adjacent elements have a difference at which $`R` is separated, since then
+$`(\zeta - \zeta')^{p^e} \in (p)`. For roots of unity in a domain the converse holds: if the ratio
+of the roots has an order $`d > 1` that is not a prime power, then $`1 - \zeta' / \zeta` is a unit,
+and if $`d = p^e` then $`p` is a multiple of $`1 - \zeta' / \zeta`.
 
 A set of roots is connected when it is nonempty and any two of its members are joined by a chain of
-adjacent roots inside it (`Relation.IsChainConnectedOn (TauCeti.RootAdjacent R) Z`). For `n ≠ 0`,
-the primitive `n`-th roots of unity in a domain containing one are connected when the domain is
-separated at every odd prime dividing `n`, and at `2` when `4 ∣ n`: one changes the prime-power
-parts of the exponent of a primitive root one at a time. A factor `2` of `n` to the first power
-needs no hypothesis, since changing the `2`-part of an exponent prime to `n` then changes nothing.
+adjacent roots inside it ({name}`Relation.IsChainConnectedOn` of {forward}`TauCeti.RootAdjacent` R
+on Z). For $`n \ne 0`, the primitive $`n`-th roots of unity in a domain containing one are connected
+when the domain is separated at every odd prime dividing $`n`, and at $`2` when $`4 \mid n`: one
+changes the prime-power parts of the exponent of a primitive root one at a time. A factor $`2` of
+$`n` to the first power needs no hypothesis, since changing the $`2`-part of an exponent prime to
+$`n` then changes nothing.
 
 ## Main definitions
 
-* `TauCeti.RootAdjacent R ζ ζ'`: adjacency of two elements of `R`.
+* {forward}`TauCeti.RootAdjacent` R ζ ζ': adjacency of two elements of $`R`.
 
 ## Main results
 
-* `TauCeti.RootAdjacent.isHausdorff_span_sub`: `R` is separated at the difference of two adjacent
-  elements.
-* `TauCeti.rootAdjacent_iff_isHausdorff_span_sub`: two roots of unity in a domain are adjacent
-  exactly when the domain is separated at their difference.
-* `TauCeti.rootAdjacent_iff_eq`: over a `ℚ`-algebra adjacency is equality.
-* `TauCeti.isChainConnectedOn_setOf_isPrimitiveRoot`: the primitive `n`-th roots of unity in a
-  domain containing one, with `n ≠ 0`, separated at every odd prime dividing `n` and at `2` when
-  `4 ∣ n`, are connected.
+* {forward}`TauCeti.RootAdjacent.isHausdorff_span_sub`: $`R` is separated at the difference of two
+  adjacent elements.
+* {forward}`TauCeti.rootAdjacent_iff_isHausdorff_span_sub`: two roots of unity in a domain are
+  adjacent exactly when the domain is separated at their difference.
+* {forward}`TauCeti.rootAdjacent_iff_eq`: over a $`\mathbb{Q}`-algebra adjacency is equality.
+* {forward}`TauCeti.isChainConnectedOn_setOf_isPrimitiveRoot`: the primitive $`n`-th roots of unity
+  in a domain containing one, with $`n \ne 0`, separated at every odd prime dividing $`n` and at
+  $`2` when $`4 \mid n`, are connected.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, Lemma 5.1 and Theorem 5.1, pp. 1136–1137.
 -/
 
@@ -68,16 +73,17 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R]
 
-/-- Two elements `ζ`, `ζ'` of `R` are adjacent when they are equal, or when
-`ζ ^ p ^ e = ζ' ^ p ^ e` for some `e` and some prime `p` at which `R` is separated. For roots of
-unity this says that the ratio `ζ' / ζ` has order a power of a prime at which `R` is separated. -/
+/-- Two elements {lean}`ζ`, {lean}`ζ'` of {lean}`R` are adjacent when they are equal, or when
+$`\zeta^{p^e} = \zeta'^{p^e}` for some $`e` and some prime $`p` at which {lean}`R` is separated. For
+roots of unity this says that the ratio $`\zeta' / \zeta` has order a power of a prime at which
+{lean}`R` is separated. -/
 def RootAdjacent (ζ ζ' : R) : Prop :=
   ζ = ζ' ∨ ∃ p : ℕ, p.Prime ∧ (∃ e : ℕ, ζ ^ p ^ e = ζ' ^ p ^ e) ∧
     IsHausdorff (Ideal.span {(p : R)}) R
 
 variable {R}
 
-/-- The defining property of `TauCeti.RootAdjacent`. -/
+/-- The defining property of {name}`TauCeti.RootAdjacent`. -/
 theorem rootAdjacent_iff {ζ ζ' : R} :
     RootAdjacent R ζ ζ' ↔ ζ = ζ' ∨ ∃ p : ℕ, p.Prime ∧ (∃ e : ℕ, ζ ^ p ^ e = ζ' ^ p ^ e) ∧
       IsHausdorff (Ideal.span {(p : R)}) R :=
@@ -102,14 +108,15 @@ instance : Std.Refl (RootAdjacent R) :=
 instance : Std.Symm (RootAdjacent R) :=
   ⟨fun _ _ ↦ RootAdjacent.symm⟩
 
-/-- Elements with equal `p ^ e`-th powers are adjacent when `R` is separated at the prime `p`. -/
+/-- Elements with equal $`p^e`-th powers are adjacent when {lean}`R` is separated at the prime
+{lean}`p`. -/
 theorem RootAdjacent.of_pow_prime_pow_eq {p e : ℕ} (hp : p.Prime) {ζ ζ' : R}
     (h : ζ ^ p ^ e = ζ' ^ p ^ e) (hR : IsHausdorff (Ideal.span {(p : R)}) R) :
     RootAdjacent R ζ ζ' :=
   .inr ⟨p, hp, ⟨e, h⟩, hR⟩
 
-/-- Over a `ℚ`-algebra adjacency is equality: every prime is a unit, so only the zero ring is
-separated at a prime, and there any two elements are equal. -/
+/-- Over a $`\mathbb{Q}`-algebra adjacency is equality: every prime is a unit, so only the zero ring
+is separated at a prime, and there any two elements are equal. -/
 @[simp]
 theorem rootAdjacent_iff_eq [Algebra ℚ R] {ζ ζ' : R} : RootAdjacent R ζ ζ' ↔ ζ = ζ' := by
   refine ⟨fun h ↦ ?_, fun h ↦ .inl h⟩
@@ -120,7 +127,7 @@ theorem rootAdjacent_iff_eq [Algebra ℚ R] {ζ ζ' : R} : RootAdjacent R ζ ζ'
     simpa using (IsUnit.mk0 (p : ℚ) (Nat.cast_ne_zero.2 hp.ne_zero)).map (algebraMap ℚ R)
 
 /-- The ring is separated at the difference of two adjacent elements: if
-`ζ ^ p ^ e = ζ' ^ p ^ e`, then `(ζ - ζ') ^ p ^ e ∈ (p)`. -/
+$`\zeta^{p^e} = \zeta'^{p^e}`, then $`(\zeta - \zeta')^{p^e} \in (p)`. -/
 theorem RootAdjacent.isHausdorff_span_sub {ζ ζ' : R} (h : RootAdjacent R ζ ζ') :
     IsHausdorff (Ideal.span {ζ - ζ'}) R := by
   obtain rfl | ⟨p, hp, ⟨e, he⟩, hR⟩ := h
@@ -171,10 +178,10 @@ section Primitive
 
 variable {n : ℕ} {ζ : R}
 
-/-- For exponents `a`, `b` prime to `n` that agree modulo the prime-to-`q` part
-`n / q ^ n.factorization q` of `n`, the powers `ζ ^ a`, `ζ ^ b` of a primitive `n`-th root of unity
-are adjacent, provided `R` is separated at `q` whenever `q ∣ n`, except when `q = 2` and
-`4 ∤ n`. -/
+/-- For exponents {lean}`a`, {lean}`b` prime to {lean}`n` that agree modulo the prime-to-{lean}`q`
+part {lean}`n / q ^ n.factorization q` of {lean}`n`, the powers $`\zeta^a`, $`\zeta^b` of a
+primitive {lean}`n`-th root of unity are adjacent, provided {lean}`R` is separated at {lean}`q`
+whenever $`q \mid n`, except when $`q = 2` and $`4 \nmid n`. -/
 private theorem rootAdjacent_pow_pow (hζ : IsPrimitiveRoot ζ n) {q a b : ℕ} (hq : q.Prime)
     (ha : a.Coprime n) (hb : b.Coprime n) (hab : a ≡ b [MOD n / q ^ n.factorization q])
     (hR : q ∣ n → (q ≠ 2 ∨ 4 ∣ n) → IsHausdorff (Ideal.span {(q : R)}) R) :
@@ -210,9 +217,9 @@ private theorem rootAdjacent_pow_pow (hζ : IsPrimitiveRoot ζ n) {q a b : ℕ} 
     exact (Nat.modEq_and_modEq_iff_modEq_mul hco).mp ⟨hab, h2⟩
   · rwa [Nat.factorization_eq_zero_of_not_dvd hqn', pow_zero, Nat.div_one] at hab
 
-/-- Changing the prime-power parts of an exponent one prime of `S` at a time: if `a` is prime to
-`n` and `a ≡ 1` modulo the full power of every prime dividing `n` outside `S`, then a chain of
-adjacent primitive roots joins `ζ` to `ζ ^ a`. -/
+/-- Changing the prime-power parts of an exponent one prime of {lean}`S` at a time: if {lean}`a` is
+prime to {lean}`n` and $`a \equiv 1` modulo the full power of every prime dividing {lean}`n` outside
+{lean}`S`, then a chain of adjacent primitive roots joins {lean}`ζ` to $`\zeta^a`. -/
 private theorem reflTransGen_pow_of_modEq_one [NeZero n] (hζ : IsPrimitiveRoot ζ n)
     (hsep : ∀ p : ℕ, p.Prime → p ∣ n → (p ≠ 2 ∨ 4 ∣ n) → IsHausdorff (Ideal.span {(p : R)}) R)
     (S : Finset ℕ) (a : ℕ) (ha : a.Coprime n)
@@ -250,10 +257,10 @@ private theorem reflTransGen_pow_of_modEq_one [NeZero n] (hζ : IsPrimitiveRoot 
       rwa [Nat.factorization_ordCompl, Finsupp.erase_ne hpq] at this
     exact (Nat.ModEq.of_dvd hdvd ha'm).trans (h p hp (by simp [hpq, hpS]))
 
-/-- **The primitive roots are connected** (Habiro, Lemma 5.1). Let `R` be a domain containing a
-primitive `n`-th root of unity, with `n ≠ 0`, and separated at every odd prime dividing `n`, and
-at `2` when `4 ∣ n`. Then any two primitive `n`-th roots of unity in `R` are joined by a chain of
-adjacent primitive `n`-th roots. -/
+/-- *The primitive roots are connected* (Habiro, Lemma 5.1). Let {lean}`R` be a domain containing a
+primitive {lean}`n`-th root of unity, with $`n \ne 0`, and separated at every odd prime dividing
+{lean}`n`, and at $`2` when $`4 \mid n`. Then any two primitive {lean}`n`-th roots of unity in
+{lean}`R` are joined by a chain of adjacent primitive {lean}`n`-th roots. -/
 theorem isChainConnectedOn_setOf_isPrimitiveRoot [IsDomain R] [NeZero n]
     (hζ : IsPrimitiveRoot ζ n)
     (hsep : ∀ p : ℕ, p.Prime → p ∣ n → (p ≠ 2 ∨ 4 ∣ n) → IsHausdorff (Ideal.span {(p : R)}) R) :

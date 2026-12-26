@@ -16,6 +16,9 @@ import Mathlib.Algebra.Module.StablyFree.FreeOfInvertible
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.RingTheory.Localization.LocalizationLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular local rings are factorial
@@ -35,12 +38,13 @@ used in Picard excision.
 
 ## Main results
 
-* `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`: every regular local ring is factorial.
+* {forward}`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`: every regular local ring is
+  factorial.
 
 ## References
 
 * [The Stacks Project, Tag 0AG0](https://stacks.math.columbia.edu/tag/0AG0).
-* H. Matsumura, *Commutative Ring Theory*, Theorem 20.3 (Auslander–Buchsbaum): regular local
+* H. Matsumura, _Commutative Ring Theory_, Theorem 20.3 (Auslander–Buchsbaum): regular local
   rings are unique factorization domains.
 -/
 

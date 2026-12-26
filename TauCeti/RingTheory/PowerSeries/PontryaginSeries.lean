@@ -7,62 +7,68 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.Cartier
 import TauCeti.RingTheory.PowerSeries.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal Pontryagin series and its Whitney correction
 
-The Pontryagin classes of a real vector bundle `E` are defined from the Chern classes of its
-complexification by `pₖ(E) = (-1)ᵏ c₂ₖ(E ⊗ ℂ)`. Over a commutative ring `R`, this file isolates
-the formal algebra behind that definition. For a power series `C = ∑ cᵢ Xⁱ`, standing for the
-total Chern class of `E ⊗ ℂ`, the *Pontryagin series* is `∑ₖ (-1)ᵏ c₂ₖ Xᵏ`.
+The Pontryagin classes of a real vector bundle $`E` are defined from the Chern classes of its
+complexification by $`p_k(E) = (-1)^k c_{2k}(E \otimes \mathbb{C})`. Over a commutative ring $`R`,
+this file isolates the formal algebra behind that definition. For a power series
+$`C = \sum_i c_i X^i`, standing for the total Chern class of $`E \otimes \mathbb{C}`, the
+_Pontryagin series_ is $`\sum_k (-1)^k c_{2k} X^k`.
 
-Since `(E ⊕ F) ⊗ ℂ = (E ⊗ ℂ) ⊕ (F ⊗ ℂ)`, the Whitney sum formula for Chern classes reduces the
-Pontryagin classes of a direct sum to the Pontryagin series of a product. Writing
-`C(X) = C₀(X²) + X C₁(X²)` for the even and odd parts, the product formula for even parts gives
-the exact integral Whitney formula
-`pₖ(E ⊕ F) = ∑_{a+b=k} pₐ(E) p_b(F) + (-1)ᵏ ∑_{a+b=k-1} c_{2a+1}(E ⊗ ℂ) c_{2b+1}(F ⊗ ℂ)` for
-`k ≥ 1`.
-The odd Chern classes of a complexification are annihilated by `2`, so the correction term is
-`2`-torsion, and the Pontryagin series is multiplicative once `2` is a non-zero-divisor, for
-instance over `ℤ[1/2]` or `ℚ`.
+Since $`(E \oplus F) \otimes \mathbb{C} = (E \otimes \mathbb{C}) \oplus (F \otimes \mathbb{C})`, the
+Whitney sum formula for Chern classes reduces the Pontryagin classes of a direct sum to the
+Pontryagin series of a product. Writing $`C(X) = C_0(X^2) + X C_1(X^2)` for the even and odd parts,
+the product formula for even parts gives the exact integral Whitney formula
+$`p_k(E \oplus F) = \sum_{a+b=k} p_a(E) p_b(F) + (-1)^k \sum_{a+b=k-1} c_{2a+1}(E \otimes \mathbb{C}) c_{2b+1}(F \otimes \mathbb{C})`
+for $`k \ge 1`. The odd Chern classes of a complexification are annihilated by $`2`, so the
+correction term is $`2`-torsion, and the Pontryagin series is multiplicative once $`2` is a
+non-zero-divisor, for instance over $`\mathbb{Z}[1/2]` or $`\mathbb{Q}`.
 
-For a complex bundle `E` with formal Chern roots `xⱼ`, the complexification of the underlying
-real bundle is `E ⊕ Ē` and `c(Ē)(X) = c(E)(-X)`. The product `C(-X) C(X)` is even, which gives
-Milnor–Stasheff's formula `1 - p₁ + p₂ - ⋯ = (1 - c₁ + c₂ - ⋯)(1 + c₁ + c₂ + ⋯)` and, in terms
-of roots, `p(E_ℝ) = ∏ⱼ (1 + xⱼ²)`.
+For a complex bundle $`E` with formal Chern roots $`x_j`, the complexification of the underlying
+real bundle is {forward_lean}`E ⊕ Ē` and $`c(\bar{E})(X) = c(E)(-X)`. The product $`C(-X) C(X)` is
+even, which gives Milnor–Stasheff's formula
+$`1 - p_1 + p_2 - \cdots = (1 - c_1 + c_2 - \cdots)(1 + c_1 + c_2 + \cdots)` and, in terms of roots,
+$`p(E_{\mathbb{R}}) = \prod_j (1 + x_j^2)`.
 
-The even and odd parts are the Cartier components `PowerSeries.cartier R 2 0` and
-`PowerSeries.cartier R 2 1`; their product formulas are `PowerSeries.cartier_two_zero_mul` and
-`PowerSeries.cartier_two_one_mul`, and the evenness of `C(-X) C(X)` is
-`PowerSeries.cartier_two_one_rescale_neg_one_mul_self`.
+The even and odd parts are the Cartier components {name}`PowerSeries.cartier` with $`(q, r)` equal
+to $`(2, 0)` and $`(2, 1)`; their product formulas are {name}`PowerSeries.cartier_two_zero_mul` and
+{name}`PowerSeries.cartier_two_one_mul`, and the evenness of $`C(-X) C(X)` is
+{name}`PowerSeries.cartier_two_one_rescale_neg_one_mul_self`.
 
 ## Main definitions
 
-* `PowerSeries.pontryaginSeries R C`: the series `∑ₖ (-1)ᵏ c₂ₖ Xᵏ` of a series `C = ∑ cᵢ Xⁱ`.
+* {forward}`PowerSeries.pontryaginSeries` applied to $`R` and $`C`: the series
+  $`\sum_k (-1)^k c_{2k} X^k` of a series $`C = \sum_i c_i X^i`.
 
 ## Main results
 
-* `PowerSeries.pontryaginSeries_mul`, `PowerSeries.coeff_succ_pontryaginSeries_mul`: the exact
-  Whitney formula with its odd-times-odd correction, as series and coefficientwise.
-* `PowerSeries.two_mul_pontryaginSeries_mul_sub_mul_eq_zero`: if the odd coefficients of `P`
-  are annihilated by `2`, then the Pontryagin series is multiplicative modulo `2`-torsion.
-* `PowerSeries.twice_even_product_correction_eq_zero`: if the odd coefficients of `P` are
-  annihilated by `2`, then twice the difference between an even coefficient of `P * Q` and the
-  convolution of the even coefficients of `P` and `Q` vanishes.
-* `PowerSeries.pontryaginSeries_mul_of_isLeftRegular_two_of_two_mul_coeff_eq_zero`: the
-  Pontryagin series is multiplicative when `2` is a non-zero-divisor and the odd coefficients of
-  one factor are annihilated by `2`.
-* `PowerSeries.expand_rescale_pontryaginSeries_of_cartier_two_one_eq_zero`: an even series is
-  recovered from its Pontryagin series by `p ↦ p(-X²)`.
-* `PowerSeries.expand_rescale_pontryaginSeries_rescale_neg_one_mul_self`: Milnor–Stasheff's formula
-  for the Pontryagin series of `C(-X) C(X)`.
-* `PowerSeries.pontryaginSeries_rescale_neg_one_prod_map_one_add_C_mul_X_mul_self`: on formal roots,
-  `C = ∏ⱼ (1 + xⱼ X)` gives the Pontryagin series `∏ⱼ (1 + xⱼ² X)`.
+* {forward}`PowerSeries.pontryaginSeries_mul`,
+  {forward}`PowerSeries.coeff_succ_pontryaginSeries_mul`: the exact Whitney formula with its
+  odd-times-odd correction, as series and coefficientwise.
+* {forward}`PowerSeries.two_mul_pontryaginSeries_mul_sub_mul_eq_zero`: if the odd coefficients of
+  $`P` are annihilated by $`2`, then the Pontryagin series is multiplicative modulo $`2`-torsion.
+* {forward}`PowerSeries.twice_even_product_correction_eq_zero`: if the odd coefficients of $`P` are
+  annihilated by $`2`, then twice the difference between an even coefficient of $`P \cdot Q` and the
+  convolution of the even coefficients of $`P` and $`Q` vanishes.
+* {forward}`PowerSeries.pontryaginSeries_mul_of_isLeftRegular_two_of_two_mul_coeff_eq_zero`: the
+  Pontryagin series is multiplicative when $`2` is a non-zero-divisor and the odd coefficients of
+  one factor are annihilated by $`2`.
+* {forward}`PowerSeries.expand_rescale_pontryaginSeries_of_cartier_two_one_eq_zero`: an even series
+  is recovered from its Pontryagin series by $`p \mapsto p(-X^2)`.
+* {forward}`PowerSeries.expand_rescale_pontryaginSeries_rescale_neg_one_mul_self`: Milnor–Stasheff's
+  formula for the Pontryagin series of $`C(-X) C(X)`.
+* {forward}`PowerSeries.pontryaginSeries_rescale_neg_one_prod_map_one_add_C_mul_X_mul_self`: on
+  formal roots, $`C = \prod_j (1 + x_j X)` gives the Pontryagin series $`\prod_j (1 + x_j^2 X)`.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic classes*, §15: the Whitney product formula
-  for Pontryagin classes modulo `2`-torsion, and Corollary 15.5 for complex bundles.
+* J. W. Milnor and J. D. Stasheff, _Characteristic classes_, §15: the Whitney product formula
+  for Pontryagin classes modulo $`2`-torsion, and Corollary 15.5 for complex bundles.
 -/
 
 public section
@@ -72,18 +78,19 @@ namespace PowerSeries
 variable {R : Type*} [CommRing R]
 
 variable (R) in
-/-- The *Pontryagin series* of a power series `C = ∑ cᵢ Xⁱ` is `∑ₖ (-1)ᵏ c₂ₖ Xᵏ`. When `C` is
-the total Chern class of the complexification `E ⊗ ℂ` of a real vector bundle, its coefficients
-are the Pontryagin classes `pₖ(E) = (-1)ᵏ c₂ₖ(E ⊗ ℂ)`. -/
+/-- The _Pontryagin series_ of a power series $`C = \sum_i c_i X^i` is $`\sum_k (-1)^k c_{2k} X^k`.
+When {name}`C` is the total Chern class of the complexification $`E \otimes \mathbb{C}` of a real
+vector bundle, its coefficients are the Pontryagin classes
+$`p_k(E) = (-1)^k c_{2k}(E \otimes \mathbb{C})`. -/
 noncomputable def pontryaginSeries : R⟦X⟧ →ₗ[R] R⟦X⟧ :=
   (rescaleAlgHom (-1 : R)).toLinearMap ∘ₗ cartier R 2 0
 
-/-- The Pontryagin series is the even part of the series, evaluated at `-X`. -/
+/-- The Pontryagin series is the even part of the series, evaluated at $`-X`. -/
 theorem pontryaginSeries_apply (C : R⟦X⟧) :
     pontryaginSeries R C = rescale (-1) (cartier R 2 0 C) :=
   RingHom.congr_fun (coe_rescaleAlgHom (-1 : R)) (cartier R 2 0 C)
 
-/-- The coefficients of the Pontryagin series: `pₖ = (-1)ᵏ c₂ₖ`. -/
+/-- The coefficients of the Pontryagin series: $`p_k = (-1)^k c_{2k}`. -/
 @[simp]
 theorem coeff_pontryaginSeries (C : R⟦X⟧) (k : ℕ) :
     coeff k (pontryaginSeries R C) = (-1) ^ k * coeff (2 * k) C := by
@@ -107,7 +114,7 @@ theorem pontryaginSeries_C (a : R) : pontryaginSeries R (C a) = C a := by
   ext k
   rcases k with _ | k <;> simp [coeff_C]
 
-/-- The Pontryagin series of `X` vanishes: `X` has no even part. -/
+/-- The Pontryagin series of {name}`X` vanishes: {name}`X` has no even part. -/
 @[simp]
 theorem pontryaginSeries_X : pontryaginSeries R (X : R⟦X⟧) = 0 := by
   ext k
@@ -119,7 +126,7 @@ theorem pontryaginSeries_C_mul (a : R) (F : R⟦X⟧) :
     pontryaginSeries R (C a * F) = C a * pontryaginSeries R F := by
   simp [← smul_eq_C_mul]
 
-/-- The Pontryagin series of an even monomial: `a X²ᵏ ↦ (-1)ᵏ a Xᵏ`. -/
+/-- The Pontryagin series of an even monomial: $`a X^{2k} \mapsto (-1)^k a X^k`. -/
 @[simp]
 theorem pontryaginSeries_monomial_two_mul (k : ℕ) (a : R) :
     pontryaginSeries R (monomial (2 * k) a) = monomial k ((-1) ^ k * a) := by
@@ -135,18 +142,18 @@ theorem pontryaginSeries_monomial_two_mul_add_one (k : ℕ) (a : R) :
   simp [coeff_monomial]
   omega
 
-/-- Rescaling the variable by `a` rescales the Pontryagin series by `a ^ 2`. -/
+/-- Rescaling the variable by {lean}`a` rescales the Pontryagin series by $`a^2`. -/
 theorem pontryaginSeries_rescale (a : R) (F : R⟦X⟧) :
     pontryaginSeries R (rescale a F) = rescale (a ^ 2) (pontryaginSeries R F) := by
   simp [pontryaginSeries_apply, cartier_rescale, rescale_rescale, mul_comm]
 
-/-- The Pontryagin series of `F(-X)` is that of `F`. -/
+/-- The Pontryagin series of $`F(-X)` is that of {lean}`F`. -/
 @[simp]
 theorem pontryaginSeries_rescale_neg_one (F : R⟦X⟧) :
     pontryaginSeries R (rescale (-1) F) = pontryaginSeries R F := by
   simp [pontryaginSeries_apply]
 
-/-- The Pontryagin series of `F(X²)` is `F(-X)`. -/
+/-- The Pontryagin series of $`F(X^2)` is $`F(-X)`. -/
 @[simp]
 theorem pontryaginSeries_expand_two (F : R⟦X⟧) :
     pontryaginSeries R (expand 2 two_ne_zero F) = rescale (-1) F := by
@@ -160,10 +167,10 @@ theorem map_pontryaginSeries {S : Type*} [CommRing S] (f : R →+* S) (C : R⟦X
   ext k
   simp
 
-/-- **The exact Whitney formula for Pontryagin series.** The Pontryagin series of a product is
+/-- *The exact Whitney formula for Pontryagin series.* The Pontryagin series of a product is
 the product of the Pontryagin series, corrected by the product of the odd parts:
-`p(P Q) = p(P) p(Q) - X P₁(-X) Q₁(-X)`, where `P(X) = P₀(X²) + X P₁(X²)` and similarly for
-`Q`. -/
+$`p(P Q) = p(P) p(Q) - X P_1(-X) Q_1(-X)`, where $`P(X) = P_0(X^2) + X P_1(X^2)` and similarly for
+{lean}`Q`. -/
 theorem pontryaginSeries_mul (P Q : R⟦X⟧) :
     pontryaginSeries R (P * Q) = pontryaginSeries R P * pontryaginSeries R Q -
       X * rescale (-1) (cartier R 2 1 P * cartier R 2 1 Q) := by
@@ -171,9 +178,9 @@ theorem pontryaginSeries_mul (P Q : R⟦X⟧) :
     rescale_neg_one_X]
   ring
 
-/-- **The exact integral Whitney formula, coefficientwise.** The coefficient of `X ^ (k + 1)` in
-the Pontryagin series of `P * Q` is the convolution of the coefficients of the Pontryagin series
-of `P` and `Q`, plus the correction `(-1) ^ (k + 1) ∑_{a+b=k} P_{2a+1} Q_{2b+1}`. -/
+/-- *The exact integral Whitney formula, coefficientwise.* The coefficient of $`X^{k + 1}` in the
+Pontryagin series of $`P \cdot Q` is the convolution of the coefficients of the Pontryagin series of
+{lean}`P` and {lean}`Q`, plus the correction $`(-1)^{k + 1} \sum_{a+b=k} P_{2a+1} Q_{2b+1}`. -/
 theorem coeff_succ_pontryaginSeries_mul (P Q : R⟦X⟧) (k : ℕ) :
     coeff (k + 1) (pontryaginSeries R (P * Q)) =
       ∑ p ∈ Finset.antidiagonal (k + 1),
@@ -186,9 +193,9 @@ theorem coeff_succ_pontryaginSeries_mul (P Q : R⟦X⟧) (k : ℕ) :
   refine congrArg _ (Finset.sum_congr rfl fun p _ ↦ ?_)
   ring
 
-/-- **The Whitney formula for Pontryagin series modulo `2`-torsion.** If the odd coefficients of
-`P` are annihilated by `2`, as for the total Chern class of a complexification, then
-`p(P Q) - p(P) p(Q)` is annihilated by `2`. -/
+/-- *The Whitney formula for Pontryagin series modulo $`2`-torsion.* If the odd coefficients of
+{lean}`P` are annihilated by $`2`, as for the total Chern class of a complexification, then
+$`p(P Q) - p(P) p(Q)` is annihilated by $`2`. -/
 theorem two_mul_pontryaginSeries_mul_sub_mul_eq_zero (P Q : R⟦X⟧)
     (hodd : ∀ j : ℕ, 2 * coeff (2 * j + 1) P = 0) :
     2 * (pontryaginSeries R (P * Q) - pontryaginSeries R P * pontryaginSeries R Q) = 0 := by
@@ -199,11 +206,11 @@ theorem two_mul_pontryaginSeries_mul_sub_mul_eq_zero (P Q : R⟦X⟧)
     ← map_ofNat (rescale (-1 : R)) 2, ← map_mul, ← mul_assoc, hP]
   simp
 
-/-- **The `2`-torsion of the Pontryagin Whitney correction.** If the odd coefficients of `P` are
-annihilated by `2`, then twice the difference between an even coefficient of `P * Q` and the
-convolution of the even coefficients of `P` and `Q` vanishes. The difference itself need not
-vanish, so the even parts multiply cleanly once `2` is a non-zero-divisor (for instance after
-inverting `2`). -/
+/-- *The $`2`-torsion of the Pontryagin Whitney correction.* If the odd coefficients of {lean}`P`
+are annihilated by $`2`, then twice the difference between an even coefficient of $`P \cdot Q` and
+the convolution of the even coefficients of {lean}`P` and {lean}`Q` vanishes. The difference itself
+need not vanish, so the even parts multiply cleanly once $`2` is a non-zero-divisor (for instance
+after inverting $`2`). -/
 theorem twice_even_product_correction_eq_zero {R : Type*} [Ring R] (P Q : R⟦X⟧)
     (hodd : ∀ j : ℕ, 2 * coeff (2 * j + 1) P = 0) (k : ℕ) :
     2 * (coeff (2 * k) (P * Q) -
@@ -218,9 +225,9 @@ theorem twice_even_product_correction_eq_zero {R : Type*} [Ring R] (P Q : R⟦X�
     refine Finset.sum_eq_zero fun p _ ↦ ?_
     simp only [coeff_cartier, ← mul_assoc, hodd, zero_mul]
 
-/-- **Multiplicativity of the Pontryagin series away from `2`.** If `2` is a non-zero-divisor in
-`R` and the odd coefficients of `P` are annihilated by `2`, then the Pontryagin series of
-`P * Q` is the product of the Pontryagin series of `P` and `Q`. -/
+/-- *Multiplicativity of the Pontryagin series away from $`2`.* If $`2` is a non-zero-divisor in
+{lean}`R` and the odd coefficients of {lean}`P` are annihilated by $`2`, then the Pontryagin series
+of $`P \cdot Q` is the product of the Pontryagin series of {lean}`P` and {lean}`Q`. -/
 theorem pontryaginSeries_mul_of_isLeftRegular_two_of_two_mul_coeff_eq_zero
     (h2 : IsLeftRegular (2 : R)) (P Q : R⟦X⟧)
     (hodd : ∀ j : ℕ, 2 * coeff (2 * j + 1) P = 0) :
@@ -230,7 +237,7 @@ theorem pontryaginSeries_mul_of_isLeftRegular_two_of_two_mul_coeff_eq_zero
     exact h2 (by simpa using hodd j)
   simp [pontryaginSeries_mul, hP]
 
-/-- An even series is recovered from its Pontryagin series `p` as `p(-X²)`. -/
+/-- An even series is recovered from its Pontryagin series $`p` as $`p(-X^2)`. -/
 theorem expand_rescale_pontryaginSeries_of_cartier_two_one_eq_zero {C : R⟦X⟧}
     (hC : cartier R 2 1 C = 0) :
     expand 2 two_ne_zero (rescale (-1) (pontryaginSeries R C)) = C := by
@@ -239,10 +246,11 @@ theorem expand_rescale_pontryaginSeries_of_cartier_two_one_eq_zero {C : R⟦X⟧
   obtain ⟨m, rfl⟩ := Nat.odd_iff.2 (Nat.two_dvd_ne_zero.1 hn)
   simpa using congrArg (coeff m) hC
 
-/-- **Milnor–Stasheff's formula for a complex bundle.** For a series `C`, standing for the total
-Chern class of a complex bundle `E`, the series `C(-X) C(X)` is the total Chern class of the
-complexification `E ⊕ Ē` of its underlying real bundle, and its Pontryagin series `p`
-satisfies `p(-X²) = C(-X) C(X)`, that is, `1 - p₁ + p₂ - ⋯ = (1 - c₁ + c₂ - ⋯)(1 + c₁ + c₂ + ⋯)`.
+/-- *Milnor–Stasheff's formula for a complex bundle.* For a series {name}`C`, standing for the total
+Chern class of a complex bundle $`E`, the series $`C(-X) C(X)` is the total Chern class of the
+complexification {forward_lean}`E ⊕ Ē` of its underlying real bundle, and its Pontryagin series $`p`
+satisfies $`p(-X^2) = C(-X) C(X)`, that is,
+$`1 - p_1 + p_2 - \cdots = (1 - c_1 + c_2 - \cdots)(1 + c_1 + c_2 + \cdots)`.
 -/
 theorem expand_rescale_pontryaginSeries_rescale_neg_one_mul_self (C : R⟦X⟧) :
     expand 2 two_ne_zero (rescale (-1) (pontryaginSeries R (rescale (-1) C * C))) =
@@ -250,9 +258,9 @@ theorem expand_rescale_pontryaginSeries_rescale_neg_one_mul_self (C : R⟦X⟧) 
   expand_rescale_pontryaginSeries_of_cartier_two_one_eq_zero
     (cartier_two_one_rescale_neg_one_mul_self C)
 
-/-- **The Pontryagin series on formal roots.** For `C = ∏ⱼ (1 + xⱼ X)`, standing for the total
-Chern class of a complex bundle with Chern roots `xⱼ`, the Pontryagin series of `C(-X) C(X)` is
-`∏ⱼ (1 + xⱼ² X)`; that is, `p(E_ℝ) = ∏ⱼ (1 + xⱼ²)`. -/
+/-- *The Pontryagin series on formal roots.* For $`C = \prod_j (1 + x_j X)`, standing for the total
+Chern class of a complex bundle with Chern roots $`x_j`, the Pontryagin series of $`C(-X) C(X)` is
+$`\prod_j (1 + x_j^2 X)`; that is, $`p(E_{\mathbb{R}}) = \prod_j (1 + x_j^2)`. -/
 theorem pontryaginSeries_rescale_neg_one_prod_map_one_add_C_mul_X_mul_self (s : Multiset R) :
     pontryaginSeries R (rescale (-1) (s.map fun x ↦ 1 + C x * X).prod *
       (s.map fun x ↦ 1 + C x * X).prod) = (s.map fun x ↦ 1 + C (x ^ 2) * X).prod := by

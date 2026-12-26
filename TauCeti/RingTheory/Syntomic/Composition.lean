@@ -10,15 +10,17 @@ import Mathlib.RingTheory.Flat.Stability
 import TauCeti.RingTheory.KrullDimension.Fiber
 import TauCeti.RingTheory.KrullDimension.Presentation
 
+set_option doc.verso true
+
 /-!
 # Composition of standard syntomic algebras
 
-For a scalar tower `R → S → T`, standard syntomic algebras of relative dimensions `n` and
-`m` compose to a standard syntomic algebra of relative dimension `n + m`. This is the
+For a scalar tower $`R \to S \to T`, standard syntomic algebras of relative dimensions $`n` and
+$`m` compose to a standard syntomic algebra of relative dimension $`n + m`. This is the
 algebraic composition theorem for the local complete-intersection charts of syntomic
 morphisms. There are no Noetherian or nontriviality assumptions on the rings in the tower.
 
-Every nonempty fibre of the composite has dimension `n + m`, even when either map also
+Every nonempty fibre of the composite has dimension $`n + m`, even when either map also
 has empty fibres.
 
 ## References

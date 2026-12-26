@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.RegularLocalRing.RegularAlgebraMap.Basic
 public import TauCeti.RingTheory.TensorProduct.Reduced
 
+set_option doc.verso true
+
 /-!
 # Geometric reducedness of regular maps
 
-A regular map has geometrically reduced fibres. This allows one to use descent results
-requiring reducedness after scalar extension, in particular for the formal fibres of
-a G-ring. Over a field we pass from finite extensions to the algebraic closure by
-the finitely generated subalgebra argument of `TauCeti.isReduced_tensorProduct_of_isSeparable`.
+A regular map has geometrically reduced fibres. This allows one to use descent results requiring
+reducedness after scalar extension, in particular for the formal fibres of a G-ring. Over a field we
+pass from finite extensions to the algebraic closure by the finitely generated subalgebra argument
+of {name}`TauCeti.isReduced_tensorProduct_of_isSeparable`.
 -/
 
 public section

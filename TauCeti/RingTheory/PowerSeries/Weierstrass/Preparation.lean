@@ -11,93 +11,99 @@ public import TauCeti.RingTheory.PowerSeries.TateAlgebra
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Division
 import TauCeti.Algebra.Polynomial.Degree.IsMonicOfDegree
 import TauCeti.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass preparation for restricted power series
 
-The power series restricted at a radius `c` form a subring `PowerSeries.IsRestricted.subring c`
-of `R⟦X⟧`; over a complete nonarchimedean field and at a positive radius it is the Tate algebra of
-the closed disc of radius `c`. This file factors a distinguished series through a monic polynomial
-and describes the units of that subring.
+The power series restricted at a radius $`c` form a subring
+{name}`PowerSeries.IsRestricted.subring` of $`R[\![X]\!]`; over a complete nonarchimedean field and
+at a positive radius it is the Tate algebra of the closed disc of radius $`c`. This file
+factors a distinguished series through a monic polynomial and describes the units of that subring.
 
-Over a complete ultrametric normed commutative ring `R`, whose norm need not be multiplicative and
-which may have nilpotents, Weierstrass preparation says that a restricted series `g` which is
-multiplicatively distinguished of degree `s` at `c` (`TauCeti.PowerSeries.IsMulDistinguished`)
-factors as
+Over a complete ultrametric normed commutative ring $`R`, whose norm need not be multiplicative and
+which may have nilpotents, Weierstrass preparation says that a restricted series $`g` which is
+multiplicatively distinguished of degree $`s` at $`c`
+({name}`TauCeti.PowerSeries.IsMulDistinguished`) factors as
 
-```text
+```
 g = e * ω,    e a multiplicative unit of the ring of restricted series,
               ω monic of degree s,    ‖ω‖ = c ^ s,
 ```
 
-for the Gauss norm at `c`, and that the pair `(e, ω)` is unique. The normalisation `‖ω‖ = c ^ s`
-says that `ω` is itself multiplicatively distinguished of degree `s`
-(`TauCeti.PowerSeries.isMulDistinguished_iff_gaussNorm_eq`), and it is what makes the factorization
-unique without a multiplicative norm. The proof takes for `ω` the polynomial `X ^ s` minus the
-remainder of `X ^ s` on division by `g`, and a second division shows that the quotient is the
-inverse of `e`. Existence and uniqueness are thus both consequences of Weierstrass division by a
-multiplicatively distinguished series.
+for the Gauss norm at $`c`, and that the pair $`(e, \omega)` is unique. The normalisation
+$`\|\omega\| = c^s` says that $`\omega` is itself multiplicatively distinguished of degree $`s`
+({name}`TauCeti.PowerSeries.isMulDistinguished_iff_gaussNorm_eq`), and it is what makes the
+factorization unique without a multiplicative norm. The proof takes for $`\omega` the polynomial
+$`X^s` minus the remainder of $`X^s` on division by $`g`, and a second division shows that the
+quotient is the inverse of $`e`. Existence and uniqueness are thus both consequences of Weierstrass
+division by a multiplicatively distinguished series.
 
-When the norm of `R` is multiplicative, such as over a Tate algebra in fewer variables, a
+When the norm of $`R` is multiplicative, such as over a Tate algebra in fewer variables, a
 distinguished series is multiplicatively distinguished as soon as its coefficient in its
-distinguished degree is a unit, which is automatic over a field, and the normalisation of `ω` is
-automatic. The theorems for that case are recovered as corollaries. Over such a ring, a restricted
-series is a unit of the ring of restricted series exactly when it is distinguished of degree `0`,
-that is, when its constant coefficient strictly dominates every positive-degree weighted
-coefficient and attains the Gauss norm, and its constant coefficient is a unit. Over a field the
-second condition follows from the first.
+distinguished degree is a unit, which is automatic over a field, and the normalisation of $`\omega`
+is automatic. The theorems for that case are recovered as corollaries. Over such a ring, a
+restricted series is a unit of the ring of restricted series exactly when it is distinguished of
+degree $`0`, that is, when its constant coefficient strictly dominates every positive-degree
+weighted coefficient and attains the Gauss norm, and its constant coefficient is a unit. Over a
+field the second condition follows from the first.
 
-Since `e` is a unit, `g` and `ω` generate the same ideal, so the factorization presents the
-quotient of the ring of restricted series by `g` as the quotient of `R[X]` by a monic polynomial of
-degree `s`. This is the route to noetherianity of the Tate algebra.
+Since $`e` is a unit, $`g` and $`\omega` generate the same ideal, so the factorization presents the
+quotient of the ring of restricted series by $`g` as the quotient of $`R[X]` by a monic polynomial
+of degree $`s`. This is the route to noetherianity of the Tate algebra.
 
 ## Main results
 
-* `TauCeti.PowerSeries.IsMulDistinguished.exists_isNormMulUnit_isMonicOfDegree_mul_eq`,
-  `TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_eq_mul` and
-  `TauCeti.PowerSeries.IsMulDistinguished.existsUnique_isNormMulUnit_isMonicOfDegree_mul_eq`:
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.exists_isNormMulUnit_isMonicOfDegree_mul_eq`,
+  {forward}`TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_eq_mul` and
+  {forward}`TauCeti.PowerSeries.IsMulDistinguished.existsUnique_isNormMulUnit_isMonicOfDegree_mul_eq`:
   Weierstrass preparation over a Banach ring, in its existence, uniqueness and unique-existence
   forms.
-* `TauCeti.PowerSeries.IsMulDistinguished.exists_isUnit_isMonicOfDegree_isMulDistinguished_mul_eq`:
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.exists_isUnit_isMonicOfDegree_isMulDistinguished_mul_eq`:
   Weierstrass preparation with the polynomial factor itself multiplicatively distinguished.
-* `TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_eq_of_mul_eq`: a multiplicatively
-  distinguished series has at most one factorization as a unit of the ring of restricted series
-  times a monic polynomial of its distinguished degree, with no normalisation of the polynomial.
-* `TauCeti.PowerSeries.IsMulDistinguished.isNormMulUnit_of_mul_eq`: a unit factor of a
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_eq_of_mul_eq`: a
+  multiplicatively distinguished series has at most one factorization as a unit of the ring of
+  restricted series times a monic polynomial of its distinguished degree, with no normalisation of
+  the polynomial.
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.isNormMulUnit_of_mul_eq`: a unit factor of a
   multiplicatively distinguished series by another one is a multiplicative unit.
-* `TauCeti.PowerSeries.IsDistinguished.exists_isUnit_isMonicOfDegree_mul_eq`,
-  `TauCeti.PowerSeries.IsDistinguished.eq_and_eq_of_mul_eq_mul` and
-  `TauCeti.PowerSeries.IsDistinguished.existsUnique_isUnit_isMonicOfDegree_mul_eq`: Weierstrass
-  preparation for a multiplicative coefficient norm.
-* `TauCeti.PowerSeries.isDistinguished_zero_of_isUnit`,
-  `TauCeti.PowerSeries.isUnit_iff_isDistinguished_zero_and_isUnit_coeff_zero` and, over a field,
-  `TauCeti.PowerSeries.isUnit_iff_isDistinguished_zero`: the units of the ring of restricted
-  series, for a multiplicative coefficient norm.
-* `TauCeti.PowerSeries.isUnit_iff_gaussNorm_sub_one_lt_one`: for a multiplicative coefficient
-  norm with `‖1‖ = 1`, a restricted series with constant coefficient `1` is a unit exactly when
-  `‖U - 1‖_c < 1`.
-* `TauCeti.PowerSeries.IsDistinguished.of_isUnit_mul` and
-  `TauCeti.PowerSeries.natDegree_eq_of_isUnit_mul`: multiplying by such a unit leaves the
-  distinguished degree unchanged, so any polynomial factor of degree at most `s` has degree `s`.
-* `TauCeti.PowerSeries.IsLowestDominant.of_isUnit_mul`: multiplying by such a unit leaves the
-  lowest dominant degree unchanged.
+* {forward}`TauCeti.PowerSeries.IsDistinguished.exists_isUnit_isMonicOfDegree_mul_eq`,
+  {forward}`TauCeti.PowerSeries.IsDistinguished.eq_and_eq_of_mul_eq_mul` and
+  {forward}`TauCeti.PowerSeries.IsDistinguished.existsUnique_isUnit_isMonicOfDegree_mul_eq`:
+  Weierstrass preparation for a multiplicative coefficient norm.
+* {forward}`TauCeti.PowerSeries.isDistinguished_zero_of_isUnit`,
+  {forward}`TauCeti.PowerSeries.isUnit_iff_isDistinguished_zero_and_isUnit_coeff_zero` and, over a
+  field, {forward}`TauCeti.PowerSeries.isUnit_iff_isDistinguished_zero`: the units of the ring of
+  restricted series, for a multiplicative coefficient norm.
+* {forward}`TauCeti.PowerSeries.isUnit_iff_gaussNorm_sub_one_lt_one`: for a multiplicative
+  coefficient norm with $`\|1\| = 1`, a restricted series with constant coefficient $`1` is a unit
+  exactly when $`\|U - 1\|_c < 1`.
+* {forward}`TauCeti.PowerSeries.IsDistinguished.of_isUnit_mul` and
+  {forward}`TauCeti.PowerSeries.natDegree_eq_of_isUnit_mul`: multiplying by such a unit leaves the
+  distinguished degree unchanged, so any polynomial factor of degree at most $`s` has degree $`s`.
+* {forward}`TauCeti.PowerSeries.IsLowestDominant.of_isUnit_mul`: multiplying by such a unit leaves
+  the lowest dominant degree unchanged.
 
 ## References
 
-* F. Martin, *Overconvergent subanalytic subsets in the framework of Berkovich spaces*,
+* F. Martin, _Overconvergent subanalytic subsets in the framework of Berkovich spaces_,
   J. Eur. Math. Soc. 18 (2016), Corollary 1.28, for preparation over a Banach ring.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.2, Theorem 1, whose statement the
-  multiplicative-norm case is; the statement there is for the unit radius. The factor `ω` is
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.2, Theorem 1, whose statement the
+  multiplicative-norm case is; the statement there is for the unit radius. The factor $`\omega` is
   constructed as there; that the quotient is a unit is deduced here from a second Weierstrass
   division.
 
-Mathlib's `PowerSeries.exists_isWeierstrassFactorization` is a different factorization theorem, for
-the divisors of `Mathlib.RingTheory.PowerSeries.WeierstrassPreparation`: there the series lives over
-an `I`-adically complete coefficient ring, the distinguished polynomial is one whose lower
-coefficients lie in `I`, and the unit is a unit of the whole of `A⟦X⟧`. Here the coefficient ring
-is complete for an ultrametric norm, the polynomial is monic with its lower coefficients bounded by
-the Gauss norm, and the unit is a unit of the subring of restricted series. Neither statement
-implies the other.
+Mathlib's
+{name (scope := "Mathlib.RingTheory.PowerSeries.WeierstrassPreparation")}`PowerSeries.exists_isWeierstrassFactorization`
+is a different factorization theorem, for the divisors of
+{module -checked}`Mathlib.RingTheory.PowerSeries.WeierstrassPreparation`: there the series lives
+over an $`I`-adically complete coefficient ring, the distinguished polynomial is one whose lower
+coefficients lie in $`I`, and the unit is a unit of the whole of $`A[\![X]\!]`. Here the coefficient
+ring is complete for an ultrametric norm, the polynomial is monic with its lower coefficients
+bounded by the Gauss norm, and the unit is a unit of the subring of restricted series. Neither
+statement implies the other.
 -/
 public section
 
@@ -108,7 +114,7 @@ section NormedRing
 variable {R : Type*} [NormedRing R] [IsUltrametricDist R] [NormMulClass R] {c : ℝ} {s : ℕ}
 
 /-- A unit of the ring of restricted power series at a positive radius is distinguished of
-degree `0`: its constant coefficient strictly dominates every positive-degree weighted coefficient
+degree $`0`: its constant coefficient strictly dominates every positive-degree weighted coefficient
 and attains the Gauss norm. -/
 theorem isDistinguished_zero_of_isUnit [Nontrivial R] (hc : 0 < c)
     {x : PowerSeries.IsRestricted.subring (R := R) c} (hx : IsUnit x) :
@@ -137,8 +143,8 @@ theorem isDistinguished_zero_of_isUnit [Nontrivial R] (hc : 0 < c)
   rwa [hi0] at hi
 
 omit [NormMulClass R] in
-/-- Multiplication by a unit `u` of the ring of restricted power series is undone by multiplication
-by another such unit. -/
+/-- Multiplication by a unit {lean}`u` of the ring of restricted power series is undone by
+multiplication by another such unit. -/
 private theorem exists_isUnit_mul_mul_eq {u : PowerSeries.IsRestricted.subring (R := R) c}
     {g : PowerSeries R} (hu : IsUnit u) :
     ∃ v : PowerSeries.IsRestricted.subring (R := R) c, IsUnit v ∧
@@ -169,9 +175,9 @@ theorem IsLowestDominant.of_isUnit_mul {u : PowerSeries.IsRestricted.subring (R 
   have hl := hv0.isLowestDominant_zero.mul h hc (norm_mul _ _)
   rwa [zero_add, hvg] at hl
 
-/-- If `f` is distinguished of degree `s` at a positive radius `c`, `u` is a unit of the ring of
-series restricted at `c`, and `u * P = f` for a polynomial `P` of degree at most `s`, then `P` has
-degree `s`. -/
+/-- If {lean}`f` is distinguished of degree {lean}`s` at a positive radius {lean}`c`, {lean}`u` is a
+unit of the ring of series restricted at {lean}`c`, and $`u \cdot P = f` for a polynomial {lean}`P`
+of degree at most {lean}`s`, then {lean}`P` has degree {lean}`s`. -/
 theorem natDegree_eq_of_isUnit_mul {f : PowerSeries R} (hc : 0 < c)
     (hf : IsDistinguished c s f) {u : PowerSeries.IsRestricted.subring (R := R) c} (hu : IsUnit u)
     {P : Polynomial R} (hPdeg : P.natDegree ≤ s)
@@ -188,11 +194,11 @@ section MulDistinguished
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c : ℝ} {s t : ℕ}
   {g ω : PowerSeries R}
 
-/-- **The unit factor of a Weierstrass factorization is a multiplicative unit.** Over an ultrametric
-normed commutative ring, if a multiplicatively distinguished series `g` is a unit `e` of the ring
-of restricted series times a multiplicatively distinguished series `ω`, then `e` is a
-multiplicative unit of that ring for its Gauss norm: left multiplication by `e` scales every norm
-exactly. -/
+/-- *The unit factor of a Weierstrass factorization is a multiplicative unit.* Over an ultrametric
+normed commutative ring, if a multiplicatively distinguished series {lean}`g` is a unit {lean}`e` of
+the ring of restricted series times a multiplicatively distinguished series {lean}`ω`, then
+{lean}`e` is a multiplicative unit of that ring for its Gauss norm: left multiplication by {lean}`e`
+scales every norm exactly. -/
 theorem IsMulDistinguished.isNormMulUnit_of_mul_eq [Fact (0 < c)] (hg : IsMulDistinguished c s g)
     (hω : IsMulDistinguished c t ω) {e : PowerSeries.IsRestricted.subring (R := R) c}
     (he : IsUnit e) (h : (e : PowerSeries R) * ω = g) : IsNormMulUnit e := by
@@ -209,9 +215,9 @@ theorem IsMulDistinguished.isNormMulUnit_of_mul_eq [Fact (0 < c)] (hg : IsMulDis
   refine (isNormMulUnit_iff e).mpr ⟨he, fun x ↦ mul_left_cancel₀ hω0 ?_⟩
   rw [key, ← mul_assoc, he1]
 
-/-- The polynomial factor of Weierstrass preparation: `X ^ s` minus the remainder of `X ^ s` on
-division by `g` is a monic polynomial of degree `s`, multiplicatively distinguished of degree `s`,
-and a restricted multiple of `g`. -/
+/-- The polynomial factor of Weierstrass preparation: $`X^s` minus the remainder of $`X^s` on
+division by {lean}`g` is a monic polynomial of degree {lean}`s`, multiplicatively distinguished of
+degree {lean}`s`, and a restricted multiple of {lean}`g`. -/
 private theorem IsMulDistinguished.exists_isMonicOfDegree_eq_mul [CompleteSpace R]
     (hg : IsMulDistinguished c s g) (hc : 0 < c) (hgr : g.IsRestricted c) :
     ∃ (q : PowerSeries R) (ω : Polynomial R), q.IsRestricted c ∧ ω.IsMonicOfDegree s ∧
@@ -263,19 +269,20 @@ private theorem IsMulDistinguished.exists_isMonicOfDegree_eq_mul [CompleteSpace 
         exact isNormMulUnit_one⟩
   exact ⟨q, ω, hq, hωm, hωd, hωq⟩
 
-/-- **Weierstrass preparation over a Banach ring** (Martin, Corollary 1.28). Over a complete
-ultrametric normed commutative ring, a restricted series `g` multiplicatively distinguished of
-degree `s` at a positive radius `c` is a multiplicative unit of the ring of restricted series
-times a monic polynomial of degree `s` with Gauss norm `c ^ s`:
+/-- *Weierstrass preparation over a Banach ring* (Martin, Corollary 1.28). Over a complete
+ultrametric normed commutative ring, a restricted series {lean}`g` multiplicatively distinguished of
+degree {lean}`s` at a positive radius {lean}`c` is a multiplicative unit of the ring of restricted
+series times a monic polynomial of degree {lean}`s` with Gauss norm $`c^s`:
 
-```text
+```
 g = e * ω,    e a multiplicative unit,    ω monic of degree s,    ‖ω‖ = c ^ s.
 ```
 
 The norm of the coefficient ring need not be multiplicative, and the ring may have nilpotents. By
-`TauCeti.PowerSeries.isMulDistinguished_iff_gaussNorm_eq`, the normalisation `‖ω‖ = c ^ s` says
-that `ω` is itself multiplicatively distinguished of degree `s`. The factorization is unique by
-`TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_eq_mul`. -/
+{name}`TauCeti.PowerSeries.isMulDistinguished_iff_gaussNorm_eq`, the normalisation
+$`\|\omega\| = c^s` says that $`\omega` is itself multiplicatively distinguished of degree
+{lean}`s`. The factorization is unique by
+{forward}`TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_eq_mul`. -/
 theorem IsMulDistinguished.exists_isNormMulUnit_isMonicOfDegree_mul_eq [CompleteSpace R]
     [Fact (0 < c)] (hg : IsMulDistinguished c s g) (hgr : g.IsRestricted c) :
     ∃ (e : PowerSeries.IsRestricted.subring (R := R) c) (ω : Polynomial R),
@@ -297,13 +304,14 @@ theorem IsMulDistinguished.exists_isNormMulUnit_isMonicOfDegree_mul_eq [Complete
   exact ⟨⟨e, he⟩, ω, hg.isNormMulUnit_of_mul_eq hωd heu her',
     hωm, (isMulDistinguished_iff_gaussNorm_eq hc hωm).mp hωd, her'⟩
 
-/-- **Weierstrass preparation over a Banach ring** (Martin, Corollary 1.28), with the
-normalisation of the polynomial factor stated as distinguishedness: over a complete ultrametric
-normed commutative ring, a restricted series `g` multiplicatively distinguished of degree `s` at a
-positive radius `c` is `e * ω`, with `e` a unit of the ring of restricted series and `ω` a monic
-polynomial of degree `s` which is itself multiplicatively distinguished of degree `s`. This is
-`TauCeti.PowerSeries.IsMulDistinguished.exists_isNormMulUnit_isMonicOfDegree_mul_eq` read through
-`TauCeti.PowerSeries.isMulDistinguished_iff_gaussNorm_eq`. -/
+/-- *Weierstrass preparation over a Banach ring* (Martin, Corollary 1.28), with the normalisation of
+the polynomial factor stated as distinguishedness: over a complete ultrametric normed commutative
+ring, a restricted series {lean}`g` multiplicatively distinguished of degree {lean}`s` at a positive
+radius {lean}`c` is $`e \cdot \omega`, with $`e` a unit of the ring of restricted series and
+$`\omega` a monic polynomial of degree {lean}`s` which is itself multiplicatively distinguished of
+degree {lean}`s`. This is
+{name}`TauCeti.PowerSeries.IsMulDistinguished.exists_isNormMulUnit_isMonicOfDegree_mul_eq` read
+through {name}`TauCeti.PowerSeries.isMulDistinguished_iff_gaussNorm_eq`. -/
 theorem IsMulDistinguished.exists_isUnit_isMonicOfDegree_isMulDistinguished_mul_eq
     [CompleteSpace R] (hg : IsMulDistinguished c s g) (hc : 0 < c) (hgr : g.IsRestricted c) :
     ∃ (e : PowerSeries.IsRestricted.subring (R := R) c) (ω : Polynomial R), IsUnit e ∧
@@ -314,12 +322,13 @@ theorem IsMulDistinguished.exists_isUnit_isMonicOfDegree_isMulDistinguished_mul_
   obtain ⟨e, ω, he, hω, hn, heω⟩ := hg.exists_isNormMulUnit_isMonicOfDegree_mul_eq hgr
   exact ⟨e, ω, he.isUnit, hω, (isMulDistinguished_iff_gaussNorm_eq hc hω).mpr hn, heω⟩
 
-/-- **Uniqueness in Weierstrass preparation over a Banach ring** (Martin, Corollary 1.28). Over an
-ultrametric normed commutative ring, let `ω` be a monic polynomial of degree `s` which is
-multiplicatively distinguished of degree `s` at a positive radius `c`, that is, has Gauss norm
-`c ^ s`. If `e * ω = e' * ω'` with `e`, `e'` restricted at `c`, `e'` a unit of the ring of
-restricted series and `ω'` another monic polynomial of degree `s`, then `e = e'` and `ω = ω'`.
-Only `e'` needs to be a unit, and no hypothesis on the product is needed beyond the equation. -/
+/-- *Uniqueness in Weierstrass preparation over a Banach ring* (Martin, Corollary 1.28). Over an
+ultrametric normed commutative ring, let {lean}`ω` be a monic polynomial of degree {lean}`s` which
+is multiplicatively distinguished of degree {lean}`s` at a positive radius {lean}`c`, that is, has
+Gauss norm $`c^s`. If $`e \cdot \omega = e' \cdot \omega'` with {lean}`e`, {lean}`e'` restricted at
+{lean}`c`, {lean}`e'` a unit of the ring of restricted series and {lean}`ω'` another monic
+polynomial of degree {lean}`s`, then $`e = e'` and $`\omega = \omega'`. Only {lean}`e'` needs to be
+a unit, and no hypothesis on the product is needed beyond the equation. -/
 theorem IsMulDistinguished.eq_and_eq_of_mul_eq_mul {ω ω' : Polynomial R}
     (hω : IsMulDistinguished c s (ω : PowerSeries R)) (hc : 0 < c) (hωm : ω.IsMonicOfDegree s)
     (hωm' : ω'.IsMonicOfDegree s) {e e' : PowerSeries.IsRestricted.subring (R := R) c}
@@ -348,11 +357,11 @@ theorem IsMulDistinguished.eq_and_eq_of_mul_eq_mul {ω ω' : Polynomial R}
   calc e = e' * v * e := by rw [hv, one_mul]
     _ = e' := by rw [mul_assoc, hve, mul_one]
 
-/-- **Dividing `X ^ s` by a unit multiple of a polynomial.** If `g = e * ω` and `e * v = 1` in
-the ring of restricted series, then `X ^ s = g * v + (X ^ s - ω)`. When `ω` is monic of
-degree `s`, the remainder `X ^ s - ω` has degree less than `s`
-(`Polynomial.IsMonicOfDegree.degree_sub_lt`), so this is a Weierstrass division of `X ^ s`
-by `g`. -/
+/-- *Dividing $`X^s` by a unit multiple of a polynomial.* If $`g = e \cdot \omega` and
+$`e \cdot v = 1` in the ring of restricted series, then $`X^s = g \cdot v + (X^s - \omega)`. When
+{lean}`ω` is monic of degree {lean}`s`, the remainder $`X^s - \omega` has degree less than {lean}`s`
+({name}`Polynomial.IsMonicOfDegree.degree_sub_lt`), so this is a Weierstrass division of $`X^s` by
+{lean}`g`. -/
 theorem mul_add_X_pow_sub_eq {e v : PowerSeries.IsRestricted.subring (R := R) c}
     {ω : Polynomial R} (hv : e * v = 1) (h : (e : PowerSeries R) * (ω : PowerSeries R) = g) :
     g * (v : PowerSeries R) + ((Polynomial.X ^ s - ω : Polynomial R) : PowerSeries R) =
@@ -361,14 +370,15 @@ theorem mul_add_X_pow_sub_eq {e v : PowerSeries.IsRestricted.subring (R := R) c}
   rw [← h, Polynomial.coe_sub]
   linear_combination (ω : PowerSeries R) * hv'
 
-/-- **Uniqueness of the factorizations of a multiplicatively distinguished series.** Over an
-ultrametric normed commutative ring, let `g` be multiplicatively distinguished of degree `s` at a
-positive radius `c`. If `g = e * ω = e' * ω'` with `e`, `e'` units of the ring of restricted
-series and `ω`, `ω'` monic polynomials of degree `s`, then `e = e'` and `ω = ω'`. Unlike
-`TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_eq_mul`, no normalisation of the
-polynomial factors is assumed: for the inverse `v` of `e`, `X ^ s = g * v + (X ^ s - ω)` is a
-Weierstrass division by `g`, so `ω` is `X ^ s` minus the remainder of `X ^ s` on division by
-`g`. -/
+/-- *Uniqueness of the factorizations of a multiplicatively distinguished series.* Over an
+ultrametric normed commutative ring, let {lean}`g` be multiplicatively distinguished of degree
+{lean}`s` at a positive radius {lean}`c`. If $`g = e \cdot \omega = e' \cdot \omega'` with
+{lean}`e`, {lean}`e'` units of the ring of restricted series and {lean}`ω`, {lean}`ω'` monic
+polynomials of degree {lean}`s`, then $`e = e'` and $`\omega = \omega'`. Unlike
+{name}`TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_eq_mul`, no normalisation of the
+polynomial factors is assumed: for the inverse $`v` of {lean}`e`,
+$`X^s = g \cdot v + (X^s - \omega)` is a Weierstrass division by {lean}`g`, so {lean}`ω` is $`X^s`
+minus the remainder of $`X^s` on division by {lean}`g`. -/
 theorem IsMulDistinguished.eq_and_eq_of_mul_eq_of_mul_eq (hg : IsMulDistinguished c s g)
     (hc : 0 < c) {e e' : PowerSeries.IsRestricted.subring (R := R) c} {ω ω' : Polynomial R}
     (he : IsUnit e) (he' : IsUnit e') (hω : ω.IsMonicOfDegree s) (hω' : ω'.IsMonicOfDegree s)
@@ -388,11 +398,11 @@ theorem IsMulDistinguished.eq_and_eq_of_mul_eq_of_mul_eq (hg : IsMulDistinguishe
     _ = e' * (e * v) := by ring
     _ = e' := by rw [hv, mul_one]
 
-/-- **Weierstrass preparation over a Banach ring** (Martin, Corollary 1.28), in its
-unique-existence form: over a complete ultrametric normed commutative ring, a restricted series
-multiplicatively distinguished of degree `s` at a positive radius `c` is in exactly one way a
-multiplicative unit of the ring of restricted series times a monic polynomial of degree `s` with
-Gauss norm `c ^ s`. -/
+/-- *Weierstrass preparation over a Banach ring* (Martin, Corollary 1.28), in its unique-existence
+form: over a complete ultrametric normed commutative ring, a restricted series multiplicatively
+distinguished of degree {lean}`s` at a positive radius {lean}`c` is in exactly one way a
+multiplicative unit of the ring of restricted series times a monic polynomial of degree {lean}`s`
+with Gauss norm $`c^s`. -/
 theorem IsMulDistinguished.existsUnique_isNormMulUnit_isMonicOfDegree_mul_eq [CompleteSpace R]
     [Fact (0 < c)] (hg : IsMulDistinguished c s g) (hgr : g.IsRestricted c) :
     ∃! p : PowerSeries.IsRestricted.subring (R := R) c × Polynomial R,
@@ -413,10 +423,10 @@ section NormedCommRing
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [NormMulClass R] {c : ℝ} {s : ℕ}
   {f : PowerSeries R}
 
-/-- **The units of the ring of restricted power series.** Over a complete ultrametric normed
-commutative ring with multiplicative norm, a restricted power series is a unit of the ring of
-series restricted at a positive radius `c` exactly when it is distinguished of degree `0` at `c`
-and its constant coefficient is a unit. -/
+/-- *The units of the ring of restricted power series.* Over a complete ultrametric normed
+commutative ring with multiplicative norm, a restricted power series is a unit of the ring of series
+restricted at a positive radius {lean}`c` exactly when it is distinguished of degree $`0` at
+{lean}`c` and its constant coefficient is a unit. -/
 theorem isUnit_iff_isDistinguished_zero_and_isUnit_coeff_zero [CompleteSpace R] [Nontrivial R]
     (hc : 0 < c) (x : PowerSeries.IsRestricted.subring (R := R) c) :
     IsUnit x ↔ IsDistinguished c 0 (x : PowerSeries R) ∧ IsUnit ((x : PowerSeries R).coeff 0) := by
@@ -434,9 +444,10 @@ theorem isUnit_iff_isDistinguished_zero_and_isUnit_coeff_zero [CompleteSpace R] 
   rw [Subring.coe_mul, Subring.coe_one, mul_comm]
   exact hqr
 
-/-- **Units close to `1`.** Over a complete ultrametric normed commutative ring with
-multiplicative norm and `‖1‖ = 1`, and at a positive radius `c`, a restricted series with constant
-coefficient `1` is a unit of the ring of series restricted at `c` exactly when `‖U - 1‖_c < 1`. -/
+/-- *Units close to $`1`.* Over a complete ultrametric normed commutative ring with multiplicative
+norm and $`\|1\| = 1`, and at a positive radius {lean}`c`, a restricted series with constant
+coefficient $`1` is a unit of the ring of series restricted at {lean}`c` exactly when
+$`\|U - 1\|_c < 1`. -/
 theorem isUnit_iff_gaussNorm_sub_one_lt_one [CompleteSpace R] [NormOneClass R] (hc : 0 < c)
     (U : PowerSeries.IsRestricted.subring (R := R) c)
     (h0 : _root_.PowerSeries.constantCoeff (U : PowerSeries R) = 1) :
@@ -446,22 +457,23 @@ theorem isUnit_iff_gaussNorm_sub_one_lt_one [CompleteSpace R] [NormOneClass R] (
     PowerSeries.coeff_zero_eq_constantCoeff_apply, h0, and_iff_left isUnit_one,
     gaussNorm_sub_one_lt_one_iff hc U.property h0]
 
-/-- **Weierstrass preparation** (Bosch–Güntzer–Remmert §5.2.2, Theorem 1). Over a complete
-ultrametric normed commutative ring with multiplicative norm, a restricted series `f`
-distinguished of degree `s` at a positive radius `c`, whose coefficient in degree `s` is a unit,
-is a unit of the ring of restricted series times a monic polynomial of degree `s`:
+/-- *Weierstrass preparation* (Bosch–Güntzer–Remmert §5.2.2, Theorem 1). Over a complete ultrametric
+normed commutative ring with multiplicative norm, a restricted series {lean}`f` distinguished of
+degree {lean}`s` at a positive radius {lean}`c`, whose coefficient in degree {lean}`s` is a unit, is
+a unit of the ring of restricted series times a monic polynomial of degree {lean}`s`:
 
-```text
+```
 f = e * ω,    e a unit,    ω monic of degree s.
 ```
 
 Over a field the unit condition is automatic, by
-`TauCeti.PowerSeries.IsDistinguished.coeff_ne_zero`. The polynomial `ω` is then itself
-distinguished of degree `s`, by `TauCeti.PowerSeries.IsDistinguished.of_isUnit_mul`, so no bound
-on its lower coefficients needs stating separately. With a multiplicative norm, `f` is
-multiplicatively distinguished, so this is
-`TauCeti.PowerSeries.IsMulDistinguished.exists_isNormMulUnit_isMonicOfDegree_mul_eq`. The
-factorization is unique by `TauCeti.PowerSeries.IsDistinguished.eq_and_eq_of_mul_eq_mul`. -/
+{name}`TauCeti.PowerSeries.IsDistinguished.coeff_ne_zero`. The polynomial $`\omega` is then itself
+distinguished of degree {lean}`s`, by {name}`TauCeti.PowerSeries.IsDistinguished.of_isUnit_mul`, so
+no bound on its lower coefficients needs stating separately. With a multiplicative norm, {lean}`f`
+is multiplicatively distinguished, so this is
+{name}`TauCeti.PowerSeries.IsMulDistinguished.exists_isNormMulUnit_isMonicOfDegree_mul_eq`. The
+factorization is unique by {forward}`TauCeti.PowerSeries.IsDistinguished.eq_and_eq_of_mul_eq_mul`.
+-/
 theorem IsDistinguished.exists_isUnit_isMonicOfDegree_mul_eq [CompleteSpace R]
     (hf : IsDistinguished c s f) (hu : IsUnit (f.coeff s)) (hc : 0 < c)
     (hfr : f.IsRestricted c) :
@@ -472,12 +484,12 @@ theorem IsDistinguished.exists_isUnit_isMonicOfDegree_mul_eq [CompleteSpace R]
     ⟨hf, hu⟩).exists_isNormMulUnit_isMonicOfDegree_mul_eq hfr
   exact ⟨e, ω, he.isUnit, hm, heq⟩
 
-/-- **Uniqueness in Weierstrass preparation** (Bosch–Güntzer–Remmert §5.2.2, Theorem 1). A
-restricted series distinguished of degree `s` at a positive radius has at most one factorization
-as a unit of the ring of restricted series times a monic polynomial of degree `s`. With a
+/-- *Uniqueness in Weierstrass preparation* (Bosch–Güntzer–Remmert §5.2.2, Theorem 1). A restricted
+series distinguished of degree {lean}`s` at a positive radius has at most one factorization as a
+unit of the ring of restricted series times a monic polynomial of degree {lean}`s`. With a
 multiplicative norm no normalisation of the polynomial factor is needed: it is distinguished of
-degree `s` by `TauCeti.PowerSeries.IsDistinguished.of_isUnit_mul`, so this is
-`TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_eq_mul`. -/
+degree {lean}`s` by {name}`TauCeti.PowerSeries.IsDistinguished.of_isUnit_mul`, so this is
+{name}`TauCeti.PowerSeries.IsMulDistinguished.eq_and_eq_of_mul_eq_mul`. -/
 theorem IsDistinguished.eq_and_eq_of_mul_eq_mul (hf : IsDistinguished c s f) (hc : 0 < c)
     {e e' : PowerSeries.IsRestricted.subring (R := R) c} {ω ω' : Polynomial R} (he : IsUnit e)
     (he' : IsUnit e') (hω : ω.IsMonicOfDegree s) (hω' : ω'.IsMonicOfDegree s)
@@ -490,11 +502,11 @@ theorem IsDistinguished.eq_and_eq_of_mul_eq_mul (hf : IsDistinguished c s f) (hc
     isMulDistinguished_iff_isUnit.mpr ⟨hωd, hω.coeff_coe_self ▸ isUnit_one⟩
   exact hωd'.eq_and_eq_of_mul_eq_mul hc hω hω' he' (h.trans h'.symm)
 
-/-- **Weierstrass preparation** (Bosch–Güntzer–Remmert §5.2.2, Theorem 1), in its unique-existence
+/-- *Weierstrass preparation* (Bosch–Güntzer–Remmert §5.2.2, Theorem 1), in its unique-existence
 form: over a complete ultrametric normed commutative ring with multiplicative norm, a restricted
-series distinguished of degree `s` at a positive radius, whose coefficient in degree `s` is a unit,
-is in exactly one way a unit of the ring of restricted series times a monic polynomial of degree
-`s`. -/
+series distinguished of degree {lean}`s` at a positive radius, whose coefficient in degree {lean}`s`
+is a unit, is in exactly one way a unit of the ring of restricted series times a monic polynomial of
+degree {lean}`s`. -/
 theorem IsDistinguished.existsUnique_isUnit_isMonicOfDegree_mul_eq [CompleteSpace R]
     (hf : IsDistinguished c s f) (hu : IsUnit (f.coeff s)) (hc : 0 < c)
     (hfr : f.IsRestricted c) :
@@ -511,9 +523,9 @@ section Field
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K] {c : ℝ}
 
-/-- **The units of the ring of restricted power series over a field.** Over a complete
+/-- *The units of the ring of restricted power series over a field.* Over a complete
 nonarchimedean field, a restricted power series is a unit of the ring of series restricted at a
-positive radius `c` exactly when it is distinguished of degree `0` at `c`. -/
+positive radius {lean}`c` exactly when it is distinguished of degree $`0` at {lean}`c`. -/
 @[simp] theorem isUnit_iff_isDistinguished_zero (hc : 0 < c)
     (x : PowerSeries.IsRestricted.subring (R := K) c) :
     IsUnit x ↔ IsDistinguished c 0 (x : PowerSeries K) := by

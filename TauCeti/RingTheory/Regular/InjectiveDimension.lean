@@ -14,23 +14,27 @@ import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.Algebra.Module.Torsion.Snake
 import TauCeti.RingTheory.Flat.NonZeroDivisors
 import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective dimension along the quotient by a nonzerodivisor
 
-For `x ∈ nonZeroDivisors R` regular on an `R`-module `M`, reducing `M` modulo `x` satisfies Rees's
-inequality `injectiveDimension (M ⧸ x M) + 1 ≤ injectiveDimension M`
-(`ModuleCat.injectiveDimension_quotient_smul_top_add_one_le`,
-`ModuleCat.hasInjectiveDimensionLE_quotient_smul_top_of_succ`). For `M = R`, the quotient of an
-Iwanaga–Gorenstein commutative ring by a nonzerodivisor remains Iwanaga–Gorenstein, with any
+For $`x \in \operatorname{nonZeroDivisors}(R)` regular on an $`R`-module $`M`, reducing $`M` modulo
+$`x` satisfies Rees's inequality
+$`\operatorname{injectiveDimension}(M / x(M)) + 1 \le \operatorname{injectiveDimension}(M)`
+({forward}`ModuleCat.injectiveDimension_quotient_smul_top_add_one_le`,
+{forward}`ModuleCat.hasInjectiveDimensionLE_quotient_smul_top_of_succ`). For $`M = R`, the quotient
+of an Iwanaga–Gorenstein commutative ring by a nonzerodivisor remains Iwanaga–Gorenstein, with any
 positive bound on the self-injective dimension lowered by one
-(`ModuleCat.hasInjectiveDimensionLE_quotient_span_singleton_of_succ`).
+({forward}`ModuleCat.hasInjectiveDimensionLE_quotient_span_singleton_of_succ`).
 
 ## References
 
-* D. Rees, *A theorem of homological algebra*, Proc. Cambridge Philos. Soc. **52** (1956), 605–610.
-* H. Matsumura, *Commutative Ring Theory*, Section 18, Lemma 2 preceding Theorem 18.2.
-* W. Bruns and J. Herzog, *Cohen–Macaulay Rings*, Section 3.1, Lemma 3.1.16.
+* D. Rees, _A theorem of homological algebra_, Proc. Cambridge Philos. Soc. *52* (1956), 605–610.
+* H. Matsumura, _Commutative Ring Theory_, Section 18, Lemma 2 preceding Theorem 18.2.
+* W. Bruns and J. Herzog, _Cohen–Macaulay Rings_, Section 3.1, Lemma 3.1.16.
 -/
 
 public section
@@ -59,8 +63,9 @@ private theorem cokernelSequence_injective_ι_step {x : R} (hx : x ∈ nonZeroDi
     exact hS.hasInjectiveDimensionLT_X₃ (n + 1)
       (hasInjectiveDimensionLT_of_ge S.X₂ 1 (n + 1) (by omega)) ‹_›
 
-/-- If `x ∈ nonZeroDivisors R` and `x • ·` is surjective on `C` of injective dimension `≤ n`, then
-`Submodule.torsionBy R C x` has injective dimension `≤ n` over `R ⧸ (x)`. -/
+/-- If {lean}`x ∈ nonZeroDivisors R` and $`x \cdot \cdot` is surjective on {lean}`C` of injective
+dimension $`\le n`, then {lean}`Submodule.torsionBy R C x` has injective dimension $`\le n` over
+$`R / (x)`. -/
 theorem hasInjectiveDimensionLE_torsionBy_of_surjective_smul {x : R} (hx : x ∈ nonZeroDivisors R)
     (n : ℕ) (C : ModuleCat.{v} R) (hC : Function.Surjective (fun y : C ↦ x • y))
     [HasInjectiveDimensionLE C n] :
@@ -92,8 +97,9 @@ theorem hasInjectiveDimensionLE_torsionBy_of_surjective_smul {x : R} (hx : x ∈
     dsimp only [shortComplexOfCompEqZero, ShortComplex.moduleCatMk] at hRes
     rwa [ShortComplex.cokernelSequence_X₁] at hRes
 
-/-- **Rees's change-of-rings bound:** if `x ∈ nonZeroDivisors R` is regular on `M` of injective
-dimension `≤ n + 1`, then `M ⧸ x M` has injective dimension `≤ n` over `R ⧸ (x)`. -/
+/-- *Rees's change-of-rings bound:* if {lean}`x ∈ nonZeroDivisors R` is regular on {lean}`M` of
+injective dimension $`\le n + 1`, then $`M / x M` has injective dimension $`\le n` over $`R / (x)`.
+-/
 theorem hasInjectiveDimensionLE_quotient_smul_top_of_succ {x : R} (hx : x ∈ nonZeroDivisors R)
     (n : ℕ) (M : ModuleCat.{v} R) (hM : IsSMulRegular M x) [HasInjectiveDimensionLE M (n + 1)] :
     HasInjectiveDimensionLE (of (R ⧸ span {x}) (M ⧸ span {x} • (⊤ : Submodule R M))) n := by
@@ -125,8 +131,8 @@ theorem hasInjectiveDimensionLE_quotient_smul_top_of_succ {x : R} (hx : x ∈ no
   dsimp only [shortComplexOfCompEqZero, ShortComplex.moduleCatMk] at hRes
   rwa [ShortComplex.cokernelSequence_X₁] at hRes
 
-/-- If `x ∈ nonZeroDivisors R` is regular on `M` of injective dimension `≤ n`, then `M ⧸ x M` has
-injective dimension `≤ n` over `R ⧸ (x)`. -/
+/-- If {lean}`x ∈ nonZeroDivisors R` is regular on {lean}`M` of injective dimension $`\le n`, then
+$`M / x M` has injective dimension $`\le n` over $`R / (x)`. -/
 theorem hasInjectiveDimensionLE_quotient_smul_top {x : R} (hx : x ∈ nonZeroDivisors R)
     (n : ℕ) (M : ModuleCat.{v} R) (hM : IsSMulRegular M x) [HasInjectiveDimensionLE M n] :
     HasInjectiveDimensionLE (of (R ⧸ span {x}) (M ⧸ span {x} • (⊤ : Submodule R M))) n := by
@@ -137,8 +143,9 @@ theorem hasInjectiveDimensionLE_quotient_smul_top {x : R} (hx : x ∈ nonZeroDiv
   · have := hasInjectiveDimensionLE_quotient_smul_top_of_succ hx n M hM
     exact hasInjectiveDimensionLT_of_ge _ (n + 1) (n + 2) (by omega)
 
-/-- **Rees's inequality:** `injectiveDimension (M ⧸ x M) + 1 ≤ injectiveDimension M` for
-`x ∈ nonZeroDivisors R` regular on `M`. -/
+/-- *Rees's inequality:*
+$`\operatorname{injectiveDimension}(M / x(M)) + 1 \le \operatorname{injectiveDimension}(M)` for
+{lean}`x ∈ nonZeroDivisors R` regular on {lean}`M`. -/
 theorem injectiveDimension_quotient_smul_top_add_one_le {x : R} (hx : x ∈ nonZeroDivisors R)
     (M : ModuleCat.{v} R) (hM : IsSMulRegular M x) :
     injectiveDimension (of (R ⧸ span {x}) (M ⧸ span {x} • (⊤ : Submodule R M))) + 1 ≤
@@ -164,8 +171,8 @@ theorem injectiveDimension_quotient_smul_top_add_one_le {x : R} (hx : x ∈ nonZ
           (hasInjectiveDimensionLE_quotient_smul_top_of_succ hx n M hM)) 1).trans_eq (by norm_cast)
 
 omit [CommRing R] [Small.{v} R] in
-/-- If `x ∈ nonZeroDivisors S` and `S` has self-injective dimension `≤ n + 1`, then `S ⧸ (x)` has
-self-injective dimension `≤ n`. -/
+/-- If {lean}`x ∈ nonZeroDivisors S` and {lean}`S` has self-injective dimension $`\le n + 1`, then
+$`S / (x)` has self-injective dimension $`\le n`. -/
 theorem hasInjectiveDimensionLE_quotient_span_singleton_of_succ {S : Type u} [CommRing S] {x : S}
     (hx : x ∈ nonZeroDivisors S) (n : ℕ) [HasInjectiveDimensionLE (of S S) (n + 1)] :
     HasInjectiveDimensionLE (of (S ⧸ span {x}) (S ⧸ span {x})) n := by
@@ -174,8 +181,8 @@ theorem hasInjectiveDimensionLE_quotient_span_singleton_of_succ {S : Type u} [Co
   exact hasInjectiveDimensionLT_of_iso ((span {x}).quotSMulTopSelfEquiv).toModuleIso (n + 1)
 
 omit [CommRing R] [Small.{v} R] in
-/-- If `x ∈ nonZeroDivisors S` and `S` has self-injective dimension `≤ n`, then `S ⧸ (x)` has
-self-injective dimension `≤ n`. -/
+/-- If {lean}`x ∈ nonZeroDivisors S` and {lean}`S` has self-injective dimension $`\le n`, then
+$`S / (x)` has self-injective dimension $`\le n`. -/
 theorem hasInjectiveDimensionLE_quotient_span_singleton {S : Type u} [CommRing S] {x : S}
     (hx : x ∈ nonZeroDivisors S) (n : ℕ) [HasInjectiveDimensionLE (of S S) n] :
     HasInjectiveDimensionLE (of (S ⧸ span {x}) (S ⧸ span {x})) n := by

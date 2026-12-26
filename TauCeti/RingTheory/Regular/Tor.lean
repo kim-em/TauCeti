@@ -18,63 +18,76 @@ public import TauCeti.Algebra.Homology.SquareZero.Cone
 public import Mathlib.RingTheory.Regular.RegularSequence
 import TauCeti.Algebra.Category.ModuleCat.Monoidal.Tor.Basic
 import TauCeti.Algebra.Module.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Tor` against the quotient by a regular element
+# $`\operatorname{Tor}` against the quotient by a regular element
 
-Let `f` be an element of a commutative ring `R` which is regular on `R`, that is, not a zero
-divisor. Multiplication by `f` gives the free resolution `0 → R → R → R ⧸ (f) → 0` of the cyclic
-module `R ⧸ (f)`, so for every `R`-module `X`, Mathlib's `Tor`, which derives the tensor product
-in its second variable, is computed by the two-term complex `X → X` of multiplication by `f`:
+Let $`f` be an element of a commutative ring $`R` which is regular on $`R`, that is, not a zero
+divisor. Multiplication by $`f` gives the free resolution $`0 \to R \to R \to R / (f) \to 0` of the
+cyclic module $`R / (f)`, so for every $`R`-module $`X`, Mathlib's $`\operatorname{Tor}`, which
+derives the tensor product in its second variable, is computed by the two-term complex $`X \to X` of
+multiplication by $`f`:
 
-* `Tor₁^R(X, R ⧸ (f))` is the `f`-torsion `X[f] = {x | f • x = 0}` of `X`
-  (`ModuleCat.torOneQuotientSpanSingletonIso`), naturally in `X`
-  (`ModuleCat.Tor_map_app_comp_torOneQuotientSpanSingletonIso_hom`);
-* `Torₙ^R(X, R ⧸ (f))` vanishes for `n ≥ 2` (`ModuleCat.isZero_Tor_add_two_quotientSpanSingleton`).
+* $`\operatorname{Tor}_1^R(X, R / (f))` is the $`f`-torsion $`X[f] = \{x \mid f \cdot x = 0\}` of
+  $`X` ({forward}`ModuleCat.torOneQuotientSpanSingletonIso`), naturally in $`X`
+  ({forward}`ModuleCat.Tor_map_app_comp_torOneQuotientSpanSingletonIso_hom`);
+* $`\operatorname{Tor}_n^R(X, R / (f))` vanishes for $`n \ge 2`
+  ({forward}`ModuleCat.isZero_Tor_add_two_quotientSpanSingleton`).
 
-In particular, when `f` kills `X`, `Tor₁^R(X, R ⧸ (f))` is `X` itself
-(`ModuleCat.torOneQuotientSpanSingletonIsoOfIsTorsionBy`). For `X = R ⧸ (f)` this is the
-classical computation `Tor₁^R(R ⧸ (f), R ⧸ (f)) ≅ R ⧸ (f)`
-(`ModuleCat.torOneQuotientSpanSingletonSelfIso`): the class lost when one forms the homology of
-the resolution before reducing modulo `f`.
+In particular, when $`f` kills $`X`, $`\operatorname{Tor}_1^R(X, R / (f))` is $`X` itself
+({forward}`ModuleCat.torOneQuotientSpanSingletonIsoOfIsTorsionBy`). For $`X = R / (f)` this is the
+classical computation $`\operatorname{Tor}_1^R(R / (f), R / (f)) \cong R / (f)`
+({forward}`ModuleCat.torOneQuotientSpanSingletonSelfIso`): the class lost when one forms the
+homology of the resolution before reducing modulo $`f`.
 
-This is how `Tor` measures the failure of a nonflat change of coefficients to commute with
-homology. The complex `R → R` of multiplication by `f` has homology `R ⧸ (f)` in degree zero only,
-but after tensoring with `X` it has homology `X ⧸ f X ≅ X ⊗ R ⧸ (f)` in degree zero and `X[f]` in
-degree one, and the degree-one class is `Tor₁^R(X, R ⧸ (f))`. Written as the cone
-`(x, y) ↦ (0, f • x)` of multiplication by `f` on `X` (`LinearMap.mappingCone`), its homology is
-`Tor₁^R(X, R ⧸ (f)) × X ⊗ R ⧸ (f)` (`ModuleCat.mappingConeSMulHomologyEquiv`). Twisted Floer
-complexes, with coefficients in a group ring, change their coefficients along the augmentation in
-exactly this way.
+This is how $`\operatorname{Tor}` measures the failure of a nonflat change of coefficients to
+commute with homology. The complex $`R \to R` of multiplication by $`f` has homology $`R / (f)` in
+degree zero only, but after tensoring with $`X` it has homology $`X / f X \cong X \otimes R / (f)`
+in degree zero and $`X[f]` in degree one, and the degree-one class is
+$`\operatorname{Tor}_1^R(X, R / (f))`. Written as the cone $`(x, y) \mapsto (0, f \cdot x)` of
+multiplication by $`f` on $`X` ({name}`LinearMap.mappingCone`), its homology is
+$`\operatorname{Tor}_1^R(X, R / (f)) \times X \otimes R / (f)`
+({forward}`ModuleCat.mappingConeSMulHomologyEquiv`). Twisted Floer complexes, with coefficients in a
+group ring, change their coefficients along the augmentation in exactly this way.
 
-In the first variable, `Tor` against a module `C` survives quotients by sequences that are weakly
-regular on both sides: if `r₁, …, rₖ` is weakly regular on `X` and on `X ⊗ C`, and
-`Torₙ₊₁^R(X, C) = 0` for all `n`, then `Torₙ₊₁^R(X ⧸ (r₁, …, rₖ) X, C) = 0` for all `n`
-(`ModuleCat.isZero_Tor_succ_quotient_ofList_smul_top`). One element at a time this is the long
-exact sequence of `0 → X → X → X ⧸ r X → 0`, in which `r` stays injective on `X ⊗ C`.
+In the first variable, $`\operatorname{Tor}` against a module $`C` survives quotients by sequences
+that are weakly regular on both sides: if $`r_1, \ldots, r_k` is weakly regular on $`X` and on
+$`X \otimes C`, and $`\operatorname{Tor}_{n+1}^R(X, C) = 0` for all $`n`, then
+$`\operatorname{Tor}_{n+1}^R(X / (r_1, \ldots, r_k) X, C) = 0` for all $`n`
+({forward}`ModuleCat.isZero_Tor_succ_quotient_ofList_smul_top`). One element at a time this is the
+long exact sequence of $`0 \to X \to X \to X / r X \to 0`, in which $`r` stays injective on
+$`X \otimes C`.
 
 ## Main results
 
-* `ModuleCat.torOneQuotientSpanSingletonIso`: `Tor₁^R(X, R ⧸ (f)) ≅ X[f]` for `f` regular.
-* `ModuleCat.Tor_map_app_comp_torOneQuotientSpanSingletonIso_hom`: its naturality in `X`.
-* `ModuleCat.isZero_Tor_add_two_quotientSpanSingleton`: `Torₙ^R(X, R ⧸ (f)) = 0` for `n ≥ 2`.
-* `ModuleCat.torOneQuotientSpanSingletonIsoOfIsTorsionBy`: `Tor₁^R(X, R ⧸ (f)) ≅ X` when `f`
-  kills `X`, with `ModuleCat.torOneQuotientSpanSingletonIsoOfIsTorsionBy_hom` relating it to
-  `ModuleCat.torOneQuotientSpanSingletonIso`.
-* `ModuleCat.torOneQuotientSpanSingletonSelfIso`: `Tor₁^R(R ⧸ (f), R ⧸ (f)) ≅ R ⧸ (f)`, with
-  `ModuleCat.torOneQuotientSpanSingletonSelfIso_hom`.
-* `ModuleCat.mappingConeSMulHomologyEquiv`: the homology of the cone of multiplication by `f` on
-  `X` is `Tor₁^R(X, R ⧸ (f)) × X ⊗ R ⧸ (f)`, with `ModuleCat.mappingConeSMulHomologyEquiv_mk`.
-* `ModuleCat.isZero_Tor_succ_quotSMulTop` and
-  `ModuleCat.isZero_Tor_succ_quotient_ofList_smul_top`: vanishing of `Torₙ₊₁^R(-, C)` passes to the
-  quotient by an element, or a sequence, weakly regular on the module and on its tensor product
-  with `C`.
+* {forward}`ModuleCat.torOneQuotientSpanSingletonIso`:
+  $`\operatorname{Tor}_1^R(X, R / (f)) \cong X[f]` for $`f` regular.
+* {forward}`ModuleCat.Tor_map_app_comp_torOneQuotientSpanSingletonIso_hom`: its naturality in $`X`.
+* {forward}`ModuleCat.isZero_Tor_add_two_quotientSpanSingleton`:
+  $`\operatorname{Tor}_n^R(X, R / (f)) = 0` for $`n \ge 2`.
+* {forward}`ModuleCat.torOneQuotientSpanSingletonIsoOfIsTorsionBy`:
+  $`\operatorname{Tor}_1^R(X, R / (f)) \cong X` when $`f` kills $`X`, with
+  {forward}`ModuleCat.torOneQuotientSpanSingletonIsoOfIsTorsionBy_hom` relating it to
+  {forward}`ModuleCat.torOneQuotientSpanSingletonIso`.
+* {forward}`ModuleCat.torOneQuotientSpanSingletonSelfIso`:
+  $`\operatorname{Tor}_1^R(R / (f), R / (f)) \cong R / (f)`, with
+  {forward}`ModuleCat.torOneQuotientSpanSingletonSelfIso_hom`.
+* {forward}`ModuleCat.mappingConeSMulHomologyEquiv`: the homology of the cone of multiplication by
+  $`f` on $`X` is $`\operatorname{Tor}_1^R(X, R / (f)) \times X \otimes R / (f)`, with
+  {forward}`ModuleCat.mappingConeSMulHomologyEquiv_mk`.
+* {forward}`ModuleCat.isZero_Tor_succ_quotSMulTop` and
+  {forward}`ModuleCat.isZero_Tor_succ_quotient_ofList_smul_top`: vanishing of
+  $`\operatorname{Tor}_{n+1}^R(-, C)` passes to the quotient by an element, or a sequence, weakly
+  regular on the module and on its tensor product with $`C`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
-  Mathematics 38, Cambridge University Press (1994), Section 3.1 (`Tor` of a cyclic module
-  `R ⧸ (f)` for a nonzerodivisor `f`, computed from the resolution by multiplication by `f`).
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced Mathematics
+  38, Cambridge University Press (1994), Section 3.1 ($`\operatorname{Tor}` of a cyclic module
+  $`R / (f)` for a nonzerodivisor $`f`, computed from the resolution by multiplication by $`f`).
 -/
 
 public section
@@ -95,15 +108,15 @@ private instance (f : R) : Projective (smulShortComplex (of R R) f).X₁ :=
 private instance (f : R) : Projective (smulShortComplex (of R R) f).X₂ :=
   projective_of_free (Module.Free.chooseBasis R R)
 
-/-- For `f` regular on `R`, multiplication by `f` gives the short exact sequence
-`0 → R → R → R ⧸ f • R → 0`. -/
+/-- For {lean}`f` regular on {lean}`R`, multiplication by {lean}`f` gives the short exact sequence
+$`0 \to R \to R \to R / f \cdot R \to 0`. -/
 private theorem shortExact_smulShortComplex (hf : IsSMulRegular R f) :
     (smulShortComplex (of R R) f).ShortExact :=
   IsSMulRegular.smulShortComplex_shortExact (M := of R R) hf
 
-/-- `QuotSMulTop.equivQuotSpanSingleton` with its domain written as the last object of
-`ModuleCat.smulShortComplex`, so that it composes syntactically with
-`CategoryTheory.ShortComplex.ShortExact.torOneIsoKernel` in the rewrites below. -/
+/-- {name}`QuotSMulTop.equivQuotSpanSingleton` with its domain written as the last object of
+{name}`ModuleCat.smulShortComplex`, so that it composes syntactically with
+{name}`CategoryTheory.ShortComplex.ShortExact.torOneIsoKernel` in the rewrites below. -/
 private def quotSMulTopIso (f : R) :
     (smulShortComplex (of R R) f).X₃ ≅ of R (R ⧸ Ideal.span {f}) :=
   (QuotSMulTop.equivQuotSpanSingleton f).toModuleIso
@@ -114,8 +127,8 @@ private theorem kerLTensorLsmulEquiv_hom_subtype (X : ModuleCat.{u} R) (f : R) :
         ofHom (TensorProduct.rid R X).toLinearMap :=
   hom_ext <| LinearMap.ext <| TauCeti.coe_kerLTensorLsmulEquiv_apply X f
 
-/-- **`Tor₁` against `R ⧸ (f)`.** For an element `f` of `R` regular on `R`, `Tor₁^R(X, R ⧸ (f))`
-is the `f`-torsion `X[f]` of `X`. -/
+/-- *$`\operatorname{Tor}_1` against $`R / (f)`.* For an element {lean}`f` of {lean}`R` regular on
+{lean}`R`, $`\operatorname{Tor}_1^R(X, R / (f))` is the {lean}`f`-torsion $`X[f]` of {lean}`X`. -/
 def torOneQuotientSpanSingletonIso (hf : IsSMulRegular R f) (X : ModuleCat.{u} R) :
     ((Tor (ModuleCat.{u} R) 1).obj X).obj (of R (R ⧸ Ideal.span {f})) ≅
       of R (torsionBy R X f) :=
@@ -123,8 +136,9 @@ def torOneQuotientSpanSingletonIso (hf : IsSMulRegular R f) (X : ModuleCat.{u} R
     (shortExact_smulShortComplex hf).torOneIsoKernel X ≪≫ kernelIsoKer _ ≪≫
       (TauCeti.kerLTensorLsmulEquiv X f).toModuleIso
 
-/-- The identification `Tor₁^R(X, R ⧸ (f)) ≅ X[f]` is natural in `X`: a map `g : X ⟶ Y` acts on
-`Tor₁` as it acts on `f`-torsion, by restriction (`TauCeti.torsionByMap`). -/
+/-- The identification $`\operatorname{Tor}_1^R(X, R / (f)) \cong X[f]` is natural in {lean}`X`: a
+map $`g : X \longrightarrow Y` acts on $`\operatorname{Tor}_1` as it acts on {lean}`f`-torsion, by
+restriction ({name}`TauCeti.torsionByMap`). -/
 @[reassoc]
 theorem Tor_map_app_comp_torOneQuotientSpanSingletonIso_hom (hf : IsSMulRegular R f)
     {X Y : ModuleCat.{u} R} (g : X ⟶ Y) :
@@ -163,23 +177,25 @@ theorem Tor_map_app_comp_torOneQuotientSpanSingletonIso_hom (hf : IsSMulRegular 
     reassoc_of% kerLTensorLsmulEquiv_hom_subtype,
     reassoc_of% hY, kernel.lift_ι_assoc, hrid, reassoc_of% hX, Iso.inv_hom_id_assoc]
 
-/-- `Torₙ^R(X, R ⧸ (f))` vanishes for `n ≥ 2` when `f` is regular on `R`. -/
+/-- $`\operatorname{Tor}_n^R(X, R / (f))` vanishes for $`n \ge 2` when {lean}`f` is regular on
+{lean}`R`. -/
 theorem isZero_Tor_add_two_quotientSpanSingleton (hf : IsSMulRegular R f)
     (X : ModuleCat.{u} R) (n : ℕ) :
     IsZero (((Tor (ModuleCat.{u} R) (n + 2)).obj X).obj (of R (R ⧸ Ideal.span {f}))) :=
   ((shortExact_smulShortComplex hf).isZero_Tor_add_two X n).of_iso
     (((Tor (ModuleCat.{u} R) (n + 2)).obj X).mapIso (quotSMulTopIso f).symm)
 
-/-- If `f` is regular on `R` and kills `X`, then `Tor₁^R(X, R ⧸ (f))` is `X`. This applies to
-`X = R ⧸ (f)`. -/
+/-- If {lean}`f` is regular on {lean}`R` and kills {lean}`X`, then
+$`\operatorname{Tor}_1^R(X, R / (f))` is {lean}`X`. This applies to $`X = R / (f)`. -/
 def torOneQuotientSpanSingletonIsoOfIsTorsionBy (hf : IsSMulRegular R f) {X : ModuleCat.{u} R}
     (hX : Module.IsTorsionBy R X f) :
     ((Tor (ModuleCat.{u} R) 1).obj X).obj (of R (R ⧸ Ideal.span {f})) ≅ X :=
   torOneQuotientSpanSingletonIso hf X ≪≫
     (LinearEquiv.ofTop _ ((Module.isTorsionBy_iff_torsionBy_eq_top f).mp hX)).toModuleIso
 
-/-- When `f` kills `X`, the identification `Tor₁^R(X, R ⧸ (f)) ≅ X` is
-`torOneQuotientSpanSingletonIso` followed by the inclusion of the `f`-torsion `X[f] = X`. -/
+/-- When {lean}`f` kills {lean}`X`, the identification $`\operatorname{Tor}_1^R(X, R / (f)) \cong X`
+is {name}`torOneQuotientSpanSingletonIso` followed by the inclusion of the {lean}`f`-torsion
+$`X[f] = X`. -/
 @[simp, reassoc]
 theorem torOneQuotientSpanSingletonIsoOfIsTorsionBy_hom (hf : IsSMulRegular R f)
     {X : ModuleCat.{u} R} (hX : Module.IsTorsionBy R X f) :
@@ -190,15 +206,16 @@ theorem torOneQuotientSpanSingletonIsoOfIsTorsionBy_hom (hf : IsSMulRegular R f)
   exact congrArg _ <| hom_ext <| LinearMap.ext <|
     LinearEquiv.ofTop_apply (h := (Module.isTorsionBy_iff_torsionBy_eq_top f).mp hX)
 
-/-- **`Tor₁^R(R ⧸ (f), R ⧸ (f)) ≅ R ⧸ (f)`** for `f` regular on `R`: the kernel of multiplication by
-`f` on `R ⧸ (f)` is everything. -/
+/-- *$`\operatorname{Tor}_1^R(R / (f), R / (f)) \cong R / (f)`* for {lean}`f` regular on {lean}`R`:
+the kernel of multiplication by {lean}`f` on $`R / (f)` is everything. -/
 def torOneQuotientSpanSingletonSelfIso (hf : IsSMulRegular R f) :
     ((Tor (ModuleCat.{u} R) 1).obj (of R (R ⧸ Ideal.span {f}))).obj
       (of R (R ⧸ Ideal.span {f})) ≅ of R (R ⧸ Ideal.span {f}) :=
   torOneQuotientSpanSingletonIsoOfIsTorsionBy hf (Module.isTorsionBy_quotient_span_singleton f)
 
-/-- The identification `Tor₁^R(R ⧸ (f), R ⧸ (f)) ≅ R ⧸ (f)` is `torOneQuotientSpanSingletonIso`
-followed by the inclusion of the `f`-torsion of `R ⧸ (f)`, which is everything. -/
+/-- The identification $`\operatorname{Tor}_1^R(R / (f), R / (f)) \cong R / (f)` is
+{name}`torOneQuotientSpanSingletonIso` followed by the inclusion of the {lean}`f`-torsion of
+$`R / (f)`, which is everything. -/
 @[simp, reassoc]
 theorem torOneQuotientSpanSingletonSelfIso_hom (hf : IsSMulRegular R f) :
     (torOneQuotientSpanSingletonSelfIso hf).hom =
@@ -207,11 +224,13 @@ theorem torOneQuotientSpanSingletonSelfIso_hom (hf : IsSMulRegular R f) :
   rw [torOneQuotientSpanSingletonSelfIso, torOneQuotientSpanSingletonIsoOfIsTorsionBy_hom]
 
 open scoped Pointwise TensorProduct in
-/-- **`Tor₁` and the cone of multiplication by a regular element.** For `f` regular on `R`, the
-complex `R → R` of multiplication by `f` resolves `R ⧸ (f)`. With coefficients in `X` it becomes
-the cone `(x, y) ↦ (0, f • x)` of multiplication by `f` on `X`, and its homology is
-`Tor₁^R(X, R ⧸ (f)) × X ⊗ R ⧸ (f)`: the `f`-torsion `X[f]` in the source of `f` is `Tor₁`, and
-the cokernel `X ⧸ f X` is `X ⊗ R ⧸ (f)`. -/
+/-- *$`\operatorname{Tor}_1` and the cone of multiplication by a regular element.* For {lean}`f`
+regular on {lean}`R`, the complex $`R \to R` of multiplication by {lean}`f` resolves $`R / (f)`.
+With coefficients in {lean}`X` it becomes the cone $`(x, y) \mapsto (0, f \cdot x)` of
+multiplication by {lean}`f` on {lean}`X`, and its homology is
+$`\operatorname{Tor}_1^R(X, R / (f)) \times X \otimes R / (f)`: the {lean}`f`-torsion $`X[f]` in the
+source of {lean}`f` is $`\operatorname{Tor}_1`, and the cokernel $`X / f X` is $`X \otimes R / (f)`.
+-/
 def mappingConeSMulHomologyEquiv (hf : IsSMulRegular R f) (X : Type u) [AddCommGroup X]
     [Module R X] :
     (LinearMap.mappingCone (0 : X →ₗ[R] X) 0 (DistribSMul.toLinearMap R X f)).homology
@@ -226,8 +245,9 @@ def mappingConeSMulHomologyEquiv (hf : IsSMulRegular R f) (X : Type u) [AddCommG
         QuotSMulTop.equivTensorQuot f X)
 
 open scoped TensorProduct in
-/-- The class of a cycle `(x, y)` of the cone of multiplication by `f` on `X`, with `f • x = 0`,
-goes to the class of `x` in `Tor₁^R(X, R ⧸ (f))` and to `y ⊗ 1` in `X ⊗ R ⧸ (f)`. -/
+/-- The class of a cycle $`(x, y)` of the cone of multiplication by {lean}`f` on {lean}`X`, with
+$`f \cdot x = 0`, goes to the class of $`x` in $`\operatorname{Tor}_1^R(X, R / (f))` and to
+$`y \otimes 1` in $`X \otimes R / (f)`. -/
 @[simp]
 theorem mappingConeSMulHomologyEquiv_mk (hf : IsSMulRegular R f) (X : Type u) [AddCommGroup X]
     [Module R X] (z : LinearMap.ker
@@ -244,11 +264,13 @@ theorem mappingConeSMulHomologyEquiv_mk (hf : IsSMulRegular R f) (X : Type u) [A
   -- `Iso.toLinearEquiv.symm` applies `Iso.inv`.
   rfl
 
-/-! ### `Tor` of a quotient by a weakly regular sequence in the first variable -/
+/-! ### {name}`Tor` of a quotient by a weakly regular sequence in the first variable -/
 
 open scoped TensorProduct in
-/-- Let `x` be regular on `X` and on `X ⊗ C`. If `Torₙ₊₁^R(X, C)` vanishes for every `n`, then so
-does `Torₙ₊₁^R(X ⧸ x X, C)`, by the long exact sequence of `0 → X → X → X ⧸ x X → 0`. -/
+/-- Let {lean}`x` be regular on {lean}`X` and on $`X \otimes C`. If
+$`\operatorname{Tor}_{n+1}^R(X, C)` vanishes for every {lean}`n`, then so does
+$`\operatorname{Tor}_{n+1}^R(X / x X, C)`, by the long exact sequence of
+$`0 \to X \to X \to X / x X \to 0`. -/
 theorem isZero_Tor_succ_quotSMulTop {X C : ModuleCat.{u} R} {x : R}
     (hX : IsSMulRegular X x) (hXC : IsSMulRegular (X ⊗[R] C) x)
     (hTor : ∀ n, IsZero (((Tor (ModuleCat.{u} R) (n + 1)).obj X).obj C)) (n : ℕ) :
@@ -267,10 +289,11 @@ theorem isZero_Tor_succ_quotSMulTop {X C : ModuleCat.{u} R} {x : R}
 
 open RingTheory.Sequence Ideal in
 open scoped TensorProduct in
-/-- **`Tor` of the quotient by a weakly regular sequence.** Let `r₁, …, rₖ` be weakly regular on
-`X` and on `X ⊗ C`. If `Torₙ₊₁^R(X, C)` vanishes for every `n`, then so does
-`Torₙ₊₁^R(X ⧸ (r₁, …, rₖ) X, C)`. For `X = R`: a sequence that is weakly regular on `R` and on `C`
-has `Torₙ₊₁^R(R ⧸ (r₁, …, rₖ), C) = 0`. -/
+/-- *{name}`Tor` of the quotient by a weakly regular sequence.* Let $`r_1, \ldots, r_k` be weakly
+regular on {lean}`X` and on $`X \otimes C`. If $`\operatorname{Tor}_{n+1}^R(X, C)` vanishes for
+every {lean}`n`, then so does $`\operatorname{Tor}_{n+1}^R(X / (r_1, \ldots, r_k) X, C)`. For
+$`X = R`: a sequence that is weakly regular on {lean}`R` and on {lean}`C` has
+$`\operatorname{Tor}_{n+1}^R(R / (r_1, \ldots, r_k), C) = 0`. -/
 theorem isZero_Tor_succ_quotient_ofList_smul_top {X C : ModuleCat.{u} R} {rs : List R}
     (hX : IsWeaklyRegular X rs) (hXC : IsWeaklyRegular (X ⊗[R] C) rs)
     (hTor : ∀ n, IsZero (((Tor (ModuleCat.{u} R) (n + 1)).obj X).obj C)) (n : ℕ) :

@@ -7,36 +7,46 @@ module
 
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The units of a finite group with zero are its roots of unity
 
-For a finite commutative group with zero `F` with `q` elements, the unit group `Fˣ` has `q - 1`
-elements, so every unit satisfies `x ^ (q - 1) = 1` and the group `μ_{q-1}` of `(q-1)`-st roots
-of unity is all of `Fˣ`. This file records that identification. The main example is the
+For a finite commutative group with zero $`F` with $`q` elements, the unit group $`F^x` has $`q - 1`
+elements, so every unit satisfies $`x^{q - 1} = 1` and the group $`\mu_{q-1}` of $`(q-1)`-st roots
+of unity is all of $`F^x`. This file records that identification. The main example is the
 multiplicative structure of a finite field.
 
-Mathlib has the statement for the prime fields (`ZMod.rootsOfUnity_eq_top`); the version here is
-for an arbitrary commutative group with zero and is indexed by `Nat.card`. No finiteness
-assumption is needed: for an infinite `F` both `Nat.card F - 1` and `Nat.card Fˣ` are `0`, and
-`μ_0 = Fˣ` holds trivially.
+Mathlib has the statement for the prime fields
+({name (scope := "Mathlib.RingTheory.ZMod.Torsion")}`ZMod.rootsOfUnity_eq_top`); the version here is
+for an arbitrary commutative group with zero and is indexed by {name}`Nat.card`. No finiteness
+assumption is needed: for an infinite $`F` both {forward_lean}`Nat.card F - 1` and
+{name}`Nat.card` of $`F^x` are $`0`, and $`\mu_0 = F^x` holds trivially.
 
 ## Main results
 
-* `TauCeti.rootsOfUnity_natCard_sub_one_eq_top` and `TauCeti.rootsOfUnityEquivUnits`: the
-  `(q-1)`-st roots of unity of `F` are exactly its units.
-* `MonoidHom.pow_natCard_sub_one_eq_one_iff_exists`: for an injective multiplicative map
-  `μ : k →* R` from a finite commutative group with zero `k` into an integral domain `R`, the
-  `(#k - 1)`-st roots of unity in `R` are precisely the images `μ x` for `x : kˣ`.
+* {forward}`TauCeti.rootsOfUnity_natCard_sub_one_eq_top` and
+  {forward}`TauCeti.rootsOfUnityEquivUnits`: the $`(q-1)`-st roots of unity of $`F` are exactly its
+  units.
+* {forward}`MonoidHom.pow_natCard_sub_one_eq_one_iff_exists`: for an injective multiplicative map
+  (monoid homomorphism) $`\mu \colon k \to R` from a finite commutative group with zero $`k`
+  into an integral domain $`R`, the $`(\#k - 1)`-st roots of unity in $`R` are precisely
+  the images $`\mu x` for $`x : k^x`.
 
 ## Provenance
 
-`MonoidHom.pow_natCard_sub_one_eq_one_iff_exists` is adapted from
-`New.Lift.exists_flatFq_teichmuller_eq` in
-`grh/src/Lib/PadicHodge/Kisin/KummerChartExistence.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from Teichmüller maps on finite fields to
-arbitrary injective monoid homomorphisms from a finite commutative group with zero.
+{forward}`MonoidHom.pow_natCard_sub_one_eq_one_iff_exists` is adapted from
+the source's Teichmüller-lift existence lemma for finite fields in
+[grh/src/Lib/PadicHodge/Kisin/KummerChartExistence.lean][KummerChartExistence] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from Teichmüller maps on finite fields to arbitrary injective monoid homomorphisms
+from a finite commutative group with zero.
+
+[KummerChartExistence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/KummerChartExistence.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -47,13 +57,13 @@ namespace TauCeti
 
 variable (F : Type*) [CommGroupWithZero F]
 
-/-- **Every unit of a finite commutative group with zero with `q` elements is a `(q-1)`-st root
-of unity**; in particular every unit of a finite field is. -/
+/-- *Every unit of a finite commutative group with zero with $`q` elements is a $`(q-1)`-st root
+of unity*; in particular every unit of a finite field is. -/
 theorem rootsOfUnity_natCard_sub_one_eq_top : rootsOfUnity (Nat.card F - 1) F = ⊤ := by
   ext
   simp [mem_rootsOfUnity, ← Nat.card_units]
 
-/-- The `(q-1)`-st roots of unity of a finite commutative group with zero with `q` elements, a
+/-- The $`(q-1)`-st roots of unity of a finite commutative group with zero with $`q` elements, a
 finite field for instance, are its units. -/
 def rootsOfUnityEquivUnits : rootsOfUnity (Nat.card F - 1) F ≃* Fˣ :=
   (MulEquiv.subgroupCongr (rootsOfUnity_natCard_sub_one_eq_top F)).trans Subgroup.topEquiv
@@ -67,10 +77,10 @@ end TauCeti
 
 namespace MonoidHom
 
-/-- **Roots of `y ^ (#k - 1) = 1` via an injective multiplicative map from a finite group with
-zero.** For a finite commutative group with zero `k` (such as a finite field) and an injective
-monoid homomorphism `μ : k →* R` into an integral domain `R`, an element `y : R` satisfies
-`y ^ (Nat.card k - 1) = 1` if and only if `y = μ x` for some unit `x : kˣ`. -/
+/-- *Roots of $`y^{\#k - 1} = 1` via an injective multiplicative map from a finite group with zero.*
+For a finite commutative group with zero {lean}`k` (such as a finite field) and an injective monoid
+homomorphism {lean}`μ : k →* R` into an integral domain {lean}`R`, an element $`y : R` satisfies
+{lean}`y ^ (Nat.card k - 1) = 1` if and only if $`y = \mu x` for some unit $`x : k^x`. -/
 theorem pow_natCard_sub_one_eq_one_iff_exists {k R : Type*} [CommGroupWithZero k] [Finite k]
     [CommRing R] [IsDomain R] (μ : k →* R) (hμ : Function.Injective μ) (y : R) :
     y ^ (Nat.card k - 1) = 1 ↔ ∃ x : kˣ, μ (x : k) = y := by

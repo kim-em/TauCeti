@@ -11,70 +11,104 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Rescale
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subrings of power series in a generator and rescaling integrality
 
-Let `𝒪` be a subring of a commutative ring `K` and let `y ∈ K⟦X⟧` be a power series with
-`constantCoeff y = 0`. The **substitution subring** `PowerSeries.substSubring 𝒪 y hy₀` (written
-informally as `𝒪⟦y⟧`) is the image of `𝒪⟦X⟧` under `g ↦ (g.map 𝒪.subtype).subst y`.
+Let $`\mathcal{O}` be a subring of a commutative ring $`K` and let $`y \in K[\![X]\!]` be a power
+series with {forward_lean (ns := PowerSeries)}`constantCoeff y = 0`. The *substitution subring*
+{forward}`PowerSeries.substSubring` of $`\mathcal{O}`, $`y` and $`hy_0` (written informally as
+$`\mathcal{O}[\![y]\!]`) is the image of $`\mathcal{O}[\![X]\!]` under $`g \mapsto g(y)`
+(map the coefficients of $`g` into $`K` by
+{name}`PowerSeries.map` along {name}`Subring.subtype`, then apply {name}`PowerSeries.subst` at
+$`y`).
 
-This file develops the basic properties of `𝒪⟦y⟧` and the rescaling-integrality mechanism used for
-isogenies of elliptic curves:
+This file develops the basic properties of $`\mathcal{O}[\![y]\!]` and the rescaling-integrality
+mechanism used for isogenies of elliptic curves:
 
-* `PowerSeries.C_mem_substSubring_iff` and `PowerSeries.aeval_mem_substSubring`: `𝒪⟦y⟧` contains
-  constants from `𝒪` and is closed under polynomial evaluation with coefficients in `𝒪`.
-* `PowerSeries.constantCoeff_mem_of_mem_substSubring` and
-  `PowerSeries.coeff_one_mem_of_mem_substSubring`: every element of `𝒪⟦y⟧` has constant term in
-  `𝒪`, and linear coefficient in `𝒪` whenever `coeff 1 y ∈ 𝒪`.
-* `PowerSeries.coeff_two_mem_of_mem_substSubring`: if moreover `coeff 1 y` is right-regular, an
-  element of `𝒪⟦y⟧` with vanishing linear coefficient has quadratic coefficient in `𝒪`.
-* `PowerSeries.subst_map_subtype_injective`: for `y ≠ 0` over a ring without zero divisors,
-  `g ↦ g (y)` is injective on `𝒪⟦X⟧`.
-* `PowerSeries.subst_mem_substSubring` and `PowerSeries.rescale_mem_substSubring`: if `h ∈ 𝒪⟦y⟧`
-  has nilpotent (for instance zero) constant term, then `g (h) ∈ 𝒪⟦y⟧` for every `g ∈ 𝒪⟦X⟧`;
-  hence `𝒪⟦y⟧` is closed under `f ↦ f (a X)` whenever `y (a X) ∈ 𝒪⟦y⟧`.
-* `PowerSeries.substSubring_le_of_mem` and `PowerSeries.substSubring_map_subtype_subst_eq`: if
-  `f ∈ 𝒪⟦y⟧` has zero constant term then `𝒪⟦f⟧ ≤ 𝒪⟦y⟧`, with equality when `f = g (y)` for some
-  `g ∈ 𝒪⟦X⟧` whose linear coefficient is a unit of `𝒪` (by Mathlib's compositional inverse
-  `PowerSeries.substInvOfIsUnit` over `𝒪`); `PowerSeries.substSubring_eq_of_mem` reads this off
-  the linear coefficients of `f` and `y`.
-* `PowerSeries.mem_substSubring_iff_coeff_subst_mem` and `PowerSeries.isClosed_substSubring`: if
-  `coeff 1 y` is a unit, `f ∈ 𝒪⟦y⟧` exactly when every coefficient of `f (y⁻¹)` lies in `𝒪`, where
-  `y⁻¹` is the compositional inverse of `y`; so `𝒪⟦y⟧` is closed for the coefficientwise topology
-  whenever `𝒪` is closed.
-* `PowerSeries.exists_mul_eq_one_of_mem_substSubring`: an element `f ∈ 𝒪⟦y⟧` whose constant term
-  is a unit of `𝒪` (in particular, `constantCoeff f = 1`) has an inverse in `𝒪⟦y⟧`.
-* `PowerSeries.rescale_mem_substSubring_of_mul_pow`: over any commutative ring `K`, if
-  `θ, θ', y' ∈ K⟦X⟧` satisfy `constantCoeff θ = 1`, `constantCoeff θ' = 1`,
-  `θ'.rescale a = θ ^ N * R₁`, and `(y' * θ' ^ k).rescale a = (θ ^ N) ^ k * Rₖ` with
-  `R₁, Rₖ ∈ 𝒪⟦y⟧`, then `y'.rescale a ∈ 𝒪⟦y⟧`.
-* `PowerSeries.mem_of_rescale_mem_substSubring` and `PowerSeries.mem_of_rescale_mul_pow`: if
-  moreover `coeff 1 y ∈ 𝒪` and `coeff 1 y' = 1`, then the multiplier `a` lies in `𝒪`.
+* {forward}`PowerSeries.C_mem_substSubring_iff` and {forward}`PowerSeries.aeval_mem_substSubring`:
+  $`\mathcal{O}[\![y]\!]` contains constants from $`\mathcal{O}` and is closed under polynomial
+  evaluation with coefficients in $`\mathcal{O}`.
+* {forward}`PowerSeries.constantCoeff_mem_of_mem_substSubring` and
+  {forward}`PowerSeries.coeff_one_mem_of_mem_substSubring`: every element of $`\mathcal{O}[\![y]\!]`
+  has constant term in $`\mathcal{O}`, and linear coefficient in $`\mathcal{O}` whenever
+  $`\operatorname{coeff}(1, y) \in \mathcal{O}`.
+* {forward}`PowerSeries.coeff_two_mem_of_mem_substSubring`: if moreover
+  $`\operatorname{coeff}(1, y)` is right-regular, an element of $`\mathcal{O}[\![y]\!]` with
+  vanishing linear coefficient has quadratic coefficient in $`\mathcal{O}`.
+* {forward}`PowerSeries.subst_map_subtype_injective`: for $`y \ne 0` over a ring without zero
+  divisors, $`g \mapsto g (y)` is injective on $`\mathcal{O}[\![X]\!]`.
+* {forward}`PowerSeries.subst_mem_substSubring` and {forward}`PowerSeries.rescale_mem_substSubring`:
+  if $`h \in \mathcal{O}[\![y]\!]` has nilpotent (for instance zero) constant term, then
+  $`g(h) \in \mathcal{O}[\![y]\!]` for every $`g \in \mathcal{O}[\![X]\!]`; hence
+  $`\mathcal{O}[\![y]\!]` is closed under $`f \mapsto f(aX)` whenever
+  $`y(aX) \in \mathcal{O}[\![y]\!]`.
+* {forward}`PowerSeries.substSubring_le_of_mem` and
+  {forward}`PowerSeries.substSubring_map_subtype_subst_eq`: if $`f \in \mathcal{O}[\![y]\!]` has
+  zero constant term then $`\mathcal{O}[\![f]\!] \le \mathcal{O}[\![y]\!]`, with equality when
+  $`f = g(y)` for some $`g \in \mathcal{O}[\![X]\!]` whose linear coefficient is a unit of
+  $`\mathcal{O}` (by Mathlib's compositional inverse {name}`PowerSeries.substInvOfIsUnit` over
+  $`\mathcal{O}`); {forward}`PowerSeries.substSubring_eq_of_mem` reads this off the linear
+  coefficients of $`f` and $`y`.
+* {forward}`PowerSeries.mem_substSubring_iff_coeff_subst_mem` and
+  {forward}`PowerSeries.isClosed_substSubring`: if $`\operatorname{coeff}(1, y)` is a unit,
+  $`f \in \mathcal{O}[\![y]\!]` exactly when every coefficient of $`f (y^{-1})` lies in
+  $`\mathcal{O}`, where $`y^{-1}` is the compositional inverse of $`y`; so $`\mathcal{O}[\![y]\!]`
+  is closed for the coefficientwise topology whenever $`\mathcal{O}` is closed.
+* {forward}`PowerSeries.exists_mul_eq_one_of_mem_substSubring`: an element
+  $`f \in \mathcal{O}[\![y]\!]` whose constant term is a unit of $`\mathcal{O}` (in particular,
+  {forward_lean (ns := PowerSeries)}`constantCoeff f = 1`) has an inverse in
+  $`\mathcal{O}[\![y]\!]`.
+* {forward}`PowerSeries.rescale_mem_substSubring_of_mul_pow`: over any commutative ring $`K`, if
+  $`\theta, \theta', y' \in K[\![X]\!]` satisfy
+  {forward_lean (ns := PowerSeries)}`constantCoeff θ = 1`,
+  {forward_lean (ns := PowerSeries)}`constantCoeff θ' = 1`,
+  $`\operatorname{rescale}(a, \theta') = \theta^N \cdot R_1`, and
+  $`\operatorname{rescale}(a, y' \cdot \theta'^k) = (\theta^N)^k \cdot R_k` with
+  $`R_1, R_k \in \mathcal{O}[\![y]\!]`, then
+  $`\operatorname{rescale}(a, y') \in \mathcal{O}[\![y]\!]`.
+* {forward}`PowerSeries.mem_of_rescale_mem_substSubring` and
+  {forward}`PowerSeries.mem_of_rescale_mul_pow`: if moreover
+  $`\operatorname{coeff}(1, y) \in \mathcal{O}` and
+  {forward_lean (ns := PowerSeries)}`coeff 1 y' = 1`, then the multiplier $`a` lies in
+  $`\mathcal{O}`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `src/Lib/CM/Integrality/IsogenyIntegrality.lean`:
-`New.CMLattice.rescale_translatedY_mem_integralSeriesRing` and
-`New.CMLattice.norm_le_one_of_mapsTo_lattice`, generalized from `ℂ_[p]` and `k = 3` to arbitrary
-subrings `𝒪 ≤ K` of a commutative ring `K` and arbitrary exponent `k : ℕ`.
-`PowerSeries.coeff_two_mem_of_mem_substSubring` and `PowerSeries.subst_map_subtype_injective` are
-adapted from `New.IsSeriesGenerator.norm_coeff_two_le_one` in
-`src/Lib/CM/Integrality/LogTheta.lean` and `New.IsSeriesGenerator.subst_injective` in
-`src/Lib/CM/FormalGroup/IntegralParameter.lean` (same commit), generalized from series
-generators over `ℂ_[p]` to arbitrary subrings `𝒪 ≤ K`.
-`PowerSeries.rescale_mem_substSubring` is adapted from `New.IsSeriesGenerator.rescale_mem` in
-`src/Lib/CM/FormalGroup/IntegralParameter.lean` (same commit), with the same generalization;
-`PowerSeries.subst_mem_substSubring` is the substitution statement behind it.
-`PowerSeries.substSubring_le_of_mem` and `PowerSeries.substSubring_map_subtype_subst_eq` port
-`FormalCoordinate.substSubalgebra_le_of_mem` and `FormalCoordinate.substSubalgebra_eq_iff` from
-the closed TauCeti PR #47073 (Dharmavati213); the change of generator is adapted from
-`New.IsSeriesGenerator.exists_subst_inverse` in the same grh-lean file, with the same
-generalization. `PowerSeries.isClosed_substSubring` is adapted from `New.IsSeriesGenerator.isClosed`
-in `src/Lib/CM/Integrality/LogTheta.lean` (same commit), generalized from series generators over
-`ℂ_[p]` to closed subrings `𝒪` of a topological ring `K`.
-`PowerSeries.mem_substSubring_iff_coeff_subst_mem` is the set identity in its proof.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC),
+[src/Lib/CM/Integrality/IsogenyIntegrality.lean][IsogenyIntegrality]: the source's
+rescaling-integrality lemma for the translated coordinate in the integral series ring and the
+source's norm-at-most-one lemma for maps into the lattice, generalized from $`\mathbb{C}_p` and
+$`k = 3` to arbitrary subrings $`\mathcal{O} \le K` of a commutative ring $`K` and arbitrary
+exponent $`k : \mathbb{N}`. {forward}`PowerSeries.coeff_two_mem_of_mem_substSubring` and
+{forward}`PowerSeries.subst_map_subtype_injective` are adapted from the source's
+quadratic-coefficient norm bound for series generators in
+[src/Lib/CM/Integrality/LogTheta.lean][LogTheta] and the source's substitution-injectivity lemma for
+series generators in [src/Lib/CM/FormalGroup/IntegralParameter.lean][IntegralParameter] (same
+commit), generalized from series generators over $`\mathbb{C}_p` to arbitrary subrings
+$`\mathcal{O} \le K`. {forward}`PowerSeries.rescale_mem_substSubring` is adapted from the source's
+rescaling-membership lemma for series generators in
+[src/Lib/CM/FormalGroup/IntegralParameter.lean][IntegralParameter] (same commit), with the same
+generalization; {forward}`PowerSeries.subst_mem_substSubring` is the substitution statement behind
+it. {forward}`PowerSeries.substSubring_le_of_mem` and
+{forward}`PowerSeries.substSubring_map_subtype_subst_eq` port the PR's inclusion lemma for
+substitution subalgebras of a formal coordinate and the PR's equality criterion for substitution
+subalgebras of a formal coordinate from the closed TauCeti PR #47073 (Dharmavati213); the change of
+generator is adapted from the source's existence lemma for a substitution inverse of a series
+generator in the same grh-lean file, with the same generalization.
+{forward}`PowerSeries.isClosed_substSubring` is adapted from the source's closedness lemma for
+series generators in [src/Lib/CM/Integrality/LogTheta.lean][LogTheta] (same commit), generalized
+from series generators over $`\mathbb{C}_p` to closed subrings $`\mathcal{O}` of a topological ring
+$`K`. {forward}`PowerSeries.mem_substSubring_iff_coeff_subst_mem` is the set identity in its proof.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[IsogenyIntegrality]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IsogenyIntegrality.lean
+[LogTheta]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/LogTheta.lean
+[IntegralParameter]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/FormalGroup/IntegralParameter.lean
 -/
 
 public section
@@ -85,60 +119,64 @@ section CommRing
 
 variable {K : Type*} [CommRing K] {𝒪 : Subring K} {y : K⟦X⟧}
 
-/-- The subring `𝒪⟦y⟧ ≤ K⟦X⟧` of power series with coefficients in `𝒪` evaluated at a power series
-`y` with zero constant term. -/
+/-- The subring $`\mathcal{O}[\![y]\!] \le K[\![X]\!]` of power series with coefficients in
+{lean}`𝒪` evaluated at a power series {lean}`y` with zero constant term. -/
 noncomputable def substSubring (𝒪 : Subring K) (y : K⟦X⟧) (hy₀ : constantCoeff y = 0) :
     Subring K⟦X⟧ :=
   ((substAlgHom (HasSubst.of_constantCoeff_zero' hy₀)).toRingHom.comp (map 𝒪.subtype)).range
 
-/-- Unfolding lemma for `PowerSeries.substSubring`. -/
+/-- Unfolding lemma for {name}`PowerSeries.substSubring`. -/
 theorem substSubring_def (𝒪 : Subring K) (y : K⟦X⟧) (hy₀ : constantCoeff y = 0) :
     substSubring 𝒪 y hy₀ =
       ((substAlgHom (HasSubst.of_constantCoeff_zero' hy₀)).toRingHom.comp (map 𝒪.subtype)).range :=
   (rfl)
 
-/-- Membership in `PowerSeries.substSubring 𝒪 y hy₀`. -/
+/-- Membership in {lean}`PowerSeries.substSubring 𝒪 y hy₀`. -/
 theorem mem_substSubring_iff {hy₀ : constantCoeff y = 0} {f : K⟦X⟧} :
     f ∈ substSubring 𝒪 y hy₀ ↔ ∃ g : 𝒪⟦X⟧, (g.map 𝒪.subtype).subst y = f := by
   simp [substSubring_def, coe_substAlgHom]
 
-/-- The generator `y` belongs to `PowerSeries.substSubring 𝒪 y hy₀`. -/
+/-- The generator {lean}`y` belongs to {lean}`PowerSeries.substSubring 𝒪 y hy₀`. -/
 @[simp]
 theorem self_mem_substSubring (𝒪 : Subring K) (hy₀ : constantCoeff y = 0) :
     y ∈ substSubring 𝒪 y hy₀ :=
   mem_substSubring_iff.2 ⟨X, by rw [map_X, subst_X (HasSubst.of_constantCoeff_zero' hy₀)]⟩
 
-/-- Substituting `y` with `constantCoeff y = 0` into `g ∈ 𝒪⟦X⟧` keeps the constant term. -/
+/-- Substituting {lean}`y` with {lean}`constantCoeff y = 0` into $`g \in \mathcal{O}[\![X]\!]` keeps
+the constant term.
+-/
 @[simp]
 theorem constantCoeff_map_subtype_subst (hy₀ : constantCoeff y = 0) (g : 𝒪⟦X⟧) :
     constantCoeff ((g.map 𝒪.subtype).subst y) = constantCoeff g := by
   rw [constantCoeff_subst_of_constantCoeff_zero' hy₀, constantCoeff_map, Subring.coe_subtype,
     Algebra.algebraMap_self, RingHom.id_apply]
 
-/-- Every element of `𝒪⟦y⟧` has constant term in `𝒪`. -/
+/-- Every element of $`\mathcal{O}[\![y]\!]` has constant term in {lean}`𝒪`. -/
 theorem constantCoeff_mem_of_mem_substSubring {hy₀ : constantCoeff y = 0} {f : K⟦X⟧}
     (hf : f ∈ substSubring 𝒪 y hy₀) : constantCoeff f ∈ 𝒪 := by
   obtain ⟨g, rfl⟩ := mem_substSubring_iff.1 hf
   rw [constantCoeff_map_subtype_subst hy₀]
   exact (constantCoeff g).property
 
-/-- A constant series `C a` lies in `PowerSeries.substSubring 𝒪 y hy₀` iff `a ∈ 𝒪`. -/
+/-- A constant series {lean}`C a` lies in {lean}`PowerSeries.substSubring 𝒪 y hy₀` iff
+$`a \in \mathcal{O}`. -/
 @[simp]
 theorem C_mem_substSubring_iff {hy₀ : constantCoeff y = 0} {a : K} :
     C a ∈ substSubring 𝒪 y hy₀ ↔ a ∈ 𝒪 := by
   refine ⟨fun h => by simpa using constantCoeff_mem_of_mem_substSubring h, fun ha => ?_⟩
   exact mem_substSubring_iff.2 ⟨C ⟨a, ha⟩, by rw [map_C, subst_C]; rfl⟩
 
-/-- If `coeff 1 y ∈ 𝒪`, then every element of `𝒪⟦y⟧` has linear coefficient in `𝒪`. -/
+/-- If {lean}`coeff 1 y ∈ 𝒪`, then every element of $`\mathcal{O}[\![y]\!]` has linear coefficient
+in {lean}`𝒪`. -/
 theorem coeff_one_mem_of_mem_substSubring {hy₀ : constantCoeff y = 0} (hy₁ : coeff 1 y ∈ 𝒪)
     {f : K⟦X⟧} (hf : f ∈ substSubring 𝒪 y hy₀) : coeff 1 f ∈ 𝒪 := by
   obtain ⟨g, rfl⟩ := mem_substSubring_iff.1 hf
   rw [coeff_one_subst hy₀, coeff_map]
   exact 𝒪.mul_mem (coeff 1 g).property hy₁
 
-/-- **Quadratic coefficient in `𝒪⟦y⟧`.** If the linear coefficient of `y` lies in `𝒪` and is
-right-regular, then every `f ∈ 𝒪⟦y⟧` whose linear coefficient vanishes has quadratic coefficient
-in `𝒪`. -/
+/-- *Quadratic coefficient in $`\mathcal{O}[\![y]\!]`.* If the linear coefficient of {lean}`y` lies
+in {lean}`𝒪` and is right-regular, then every $`f \in \mathcal{O}[\![y]\!]` whose linear coefficient
+vanishes has quadratic coefficient in {lean}`𝒪`. -/
 theorem coeff_two_mem_of_mem_substSubring {hy₀ : constantCoeff y = 0} (hy₁ : coeff 1 y ∈ 𝒪)
     (hreg : IsRightRegular (coeff 1 y)) {f : K⟦X⟧} (hf : f ∈ substSubring 𝒪 y hy₀)
     (hf₁ : coeff 1 f = 0) : coeff 2 f ∈ 𝒪 := by
@@ -152,16 +190,16 @@ theorem coeff_two_mem_of_mem_substSubring {hy₀ : constantCoeff y = 0} (hy₁ :
   rw [hg₁, zero_mul, zero_add]
   exact 𝒪.mul_mem (coeff 2 g).property (𝒪.pow_mem hy₁ 2)
 
-/-- For `y ≠ 0` over a ring without zero divisors, `g ↦ g (y)` is injective on `𝒪⟦X⟧`: every
-element of `𝒪⟦y⟧` has a unique representative. -/
+/-- For $`y \ne 0` over a ring without zero divisors, $`g \mapsto g (y)` is injective on
+{lean}`𝒪⟦X⟧`: every element of $`\mathcal{O}[\![y]\!]` has a unique representative. -/
 theorem subst_map_subtype_injective [NoZeroDivisors K] (hy₀ : constantCoeff y = 0) (hy : y ≠ 0) :
     Function.Injective fun g : 𝒪⟦X⟧ ↦ (g.map 𝒪.subtype).subst y := by
   have h := (substAlgHom_injective (R := K) (HasSubst.of_constantCoeff_zero' hy₀) hy).comp
     (map_injective 𝒪.subtype Subtype.val_injective)
   rwa [coe_substAlgHom] at h
 
-/-- **Unit criterion in `𝒪⟦y⟧`.** If `f ∈ 𝒪⟦y⟧` has constant term equal to a unit of `𝒪`, then `f`
-is invertible in `𝒪⟦y⟧`. -/
+/-- *Unit criterion in $`\mathcal{O}[\![y]\!]`.* If $`f \in \mathcal{O}[\![y]\!]` has constant term
+equal to a unit of {lean}`𝒪`, then {lean}`f` is invertible in $`\mathcal{O}[\![y]\!]`. -/
 theorem exists_mul_eq_one_of_mem_substSubring {hy₀ : constantCoeff y = 0} {f : K⟦X⟧}
     (hf : f ∈ substSubring 𝒪 y hy₀) {u : 𝒪ˣ} (hu : (u : K) = constantCoeff f) :
     ∃ s ∈ substSubring 𝒪 y hy₀, f * s = 1 := by
@@ -174,16 +212,18 @@ theorem exists_mul_eq_one_of_mem_substSubring {hy₀ : constantCoeff y = 0} {f :
   have hsubst : HasSubst y := HasSubst.of_constantCoeff_zero' hy₀
   rw [← coe_substAlgHom hsubst, ← map_mul, ← map_mul, hg', map_one, map_one]
 
-/-- If `coeff 1 y ∈ 𝒪`, `coeff 1 y' = 1`, and `y'.rescale a ∈ 𝒪⟦y⟧`, then `a ∈ 𝒪`. -/
+/-- If {lean}`coeff 1 y ∈ 𝒪`, {lean}`coeff 1 y' = 1`, and
+$`\operatorname{rescale}(a, y') \in \mathcal{O}[\![y]\!]`, then $`a \in \mathcal{O}`. -/
 theorem mem_of_rescale_mem_substSubring {hy₀ : constantCoeff y = 0} (hy₁ : coeff 1 y ∈ 𝒪)
     {y' : K⟦X⟧} (hy'₁ : coeff 1 y' = 1) {a : K} (h : y'.rescale a ∈ substSubring 𝒪 y hy₀) :
     a ∈ 𝒪 := by
   have h1 := coeff_one_mem_of_mem_substSubring hy₁ h
   rwa [coeff_rescale, hy'₁, pow_one, mul_one] at h1
 
-/-- **Rescaling integrality of a formal coordinate.** If `θ, θ'` have constant term `1`,
-`θ'.rescale a = θ ^ N * R₁` with `R₁ ∈ 𝒪⟦y⟧`, and `(y' * θ' ^ k).rescale a = (θ ^ N) ^ k * Rₖ`
-with `Rₖ ∈ 𝒪⟦y⟧`, then `y'.rescale a ∈ 𝒪⟦y⟧`. -/
+/-- *Rescaling integrality of a formal coordinate.* If $`\theta, \theta'` have constant term $`1`,
+$`\operatorname{rescale}(a, \theta') = \theta^N \cdot R_1` with $`R_1 \in \mathcal{O}[\![y]\!]`, and
+$`\operatorname{rescale}(a, y' \cdot \theta'^k) = (\theta^N)^k \cdot R_k` with
+$`R_k \in \mathcal{O}[\![y]\!]`, then $`\operatorname{rescale}(a, y') \in \mathcal{O}[\![y]\!]`. -/
 theorem rescale_mem_substSubring_of_mul_pow {hy₀ : constantCoeff y = 0}
     {θ θ' y' : K⟦X⟧} {a : K} {N k : ℕ}
     (hθ : constantCoeff θ = 1) (hθ' : constantCoeff θ' = 1)
@@ -208,9 +248,9 @@ theorem rescale_mem_substSubring_of_mul_pow {hy₀ : constantCoeff y = 0}
   rw [hy_val]
   exact mul_mem hRₖ (pow_mem hS k)
 
-/-- **Multiplier integrality from rescaling.** Under the hypotheses of
-`PowerSeries.rescale_mem_substSubring_of_mul_pow`, if `coeff 1 y ∈ 𝒪` and `coeff 1 y' = 1`, then
-`a ∈ 𝒪`. -/
+/-- *Multiplier integrality from rescaling.* Under the hypotheses of
+{name}`PowerSeries.rescale_mem_substSubring_of_mul_pow`, if {lean}`coeff 1 y ∈ 𝒪` and
+{lean}`coeff 1 y' = 1`, then $`a \in \mathcal{O}`. -/
 theorem mem_of_rescale_mul_pow {hy₀ : constantCoeff y = 0} (hy₁ : coeff 1 y ∈ 𝒪)
     {θ θ' y' : K⟦X⟧} {a : K} {N k : ℕ}
     (hθ : constantCoeff θ = 1) (hθ' : constantCoeff θ' = 1) (hy'₁ : coeff 1 y' = 1)
@@ -220,8 +260,9 @@ theorem mem_of_rescale_mul_pow {hy₀ : constantCoeff y = 0} (hy₁ : coeff 1 y 
   mem_of_rescale_mem_substSubring hy₁ hy'₁
     (rescale_mem_substSubring_of_mul_pow hθ hθ' hθ_rescale hy_rescale)
 
-/-- **Substitution stays in `𝒪⟦y⟧`.** If `h ∈ 𝒪⟦y⟧` can be substituted (its constant term is
-nilpotent, for instance zero), then `g (h) ∈ 𝒪⟦y⟧` for every `g ∈ 𝒪⟦X⟧`. -/
+/-- *Substitution stays in $`\mathcal{O}[\![y]\!]`.* If $`h \in \mathcal{O}[\![y]\!]` can be
+substituted (its constant term is nilpotent, for instance zero), then
+$`g(h) \in \mathcal{O}[\![y]\!]` for every $`g \in \mathcal{O}[\![X]\!]`. -/
 theorem subst_mem_substSubring {hy₀ : constantCoeff y = 0} {h : K⟦X⟧}
     (hh : h ∈ substSubring 𝒪 y hy₀) (hh₀ : HasSubst h) (g : 𝒪⟦X⟧) :
     (g.map 𝒪.subtype).subst h ∈ substSubring 𝒪 y hy₀ := by
@@ -245,8 +286,8 @@ theorem subst_mem_substSubring {hy₀ : constantCoeff y = 0} {h : K⟦X⟧}
   refine mem_substSubring_iff.2 ⟨g.subst k, ?_⟩
   rw [hmap, subst_comp_subst_apply hkK (HasSubst.of_constantCoeff_zero' hy₀)]
 
-/-- **Rescaling stays in `𝒪⟦y⟧`.** If `y (a X) ∈ 𝒪⟦y⟧`, then `f (a X) ∈ 𝒪⟦y⟧` for every
-`f ∈ 𝒪⟦y⟧`. -/
+/-- *Rescaling stays in $`\mathcal{O}[\![y]\!]`.* If $`y(aX) \in \mathcal{O}[\![y]\!]`, then
+$`f(aX) \in \mathcal{O}[\![y]\!]` for every $`f \in \mathcal{O}[\![y]\!]`. -/
 theorem rescale_mem_substSubring {hy₀ : constantCoeff y = 0} {a : K}
     (ha : rescale a y ∈ substSubring 𝒪 y hy₀) {f : K⟦X⟧} (hf : f ∈ substSubring 𝒪 y hy₀) :
     rescale a f ∈ substSubring 𝒪 y hy₀ := by
@@ -255,8 +296,8 @@ theorem rescale_mem_substSubring {hy₀ : constantCoeff y = 0} {a : K}
   refine subst_mem_substSubring ha (HasSubst.of_constantCoeff_zero' ?_) g
   rw [constantCoeff_rescale, hy₀]
 
-/-- **Change of generator, inclusion.** If `f ∈ 𝒪⟦y⟧` has zero constant term, then
-`𝒪⟦f⟧ ≤ 𝒪⟦y⟧`. -/
+/-- *Change of generator, inclusion.* If $`f \in \mathcal{O}[\![y]\!]` has zero constant term, then
+$`\mathcal{O}[\![f]\!] \le \mathcal{O}[\![y]\!]`. -/
 theorem substSubring_le_of_mem {hy₀ : constantCoeff y = 0} {f : K⟦X⟧}
     (hf₀ : constantCoeff f = 0) (hf : f ∈ substSubring 𝒪 y hy₀) :
     substSubring 𝒪 f hf₀ ≤ substSubring 𝒪 y hy₀ := by
@@ -264,9 +305,9 @@ theorem substSubring_le_of_mem {hy₀ : constantCoeff y = 0} {f : K⟦X⟧}
   obtain ⟨g, rfl⟩ := mem_substSubring_iff.1 hk
   exact subst_mem_substSubring hf (HasSubst.of_constantCoeff_zero' hf₀) g
 
-/-- **Change of generator.** If `g ∈ 𝒪⟦X⟧` has zero constant term and linear coefficient a unit
-of `𝒪`, then `𝒪⟦g (y)⟧ = 𝒪⟦y⟧`: the compositional inverse of `g` over `𝒪` expresses `y` as a
-series in `g (y)`. -/
+/-- *Change of generator.* If $`g \in \mathcal{O}[\![X]\!]` has zero constant term and linear
+coefficient a unit of {lean}`𝒪`, then $`\mathcal{O}[\![g(y)]\!] = \mathcal{O}[\![y]\!]`: the
+compositional inverse of {lean}`g` over {lean}`𝒪` expresses {lean}`y` as a series in $`g(y)`. -/
 theorem substSubring_map_subtype_subst_eq {hy₀ : constantCoeff y = 0} {g : 𝒪⟦X⟧}
     (hg₁ : IsUnit (coeff 1 g)) (hf₀ : constantCoeff ((g.map 𝒪.subtype).subst y) = 0) :
     substSubring 𝒪 ((g.map 𝒪.subtype).subst y) hf₀ = substSubring 𝒪 y hy₀ := by
@@ -285,8 +326,9 @@ theorem substSubring_map_subtype_subst_eq {hy₀ : constantCoeff y = 0} {g : �
   rw [← subst_comp_subst_apply hgK hy, ← hmap, subst_substInvOfIsUnit_left g hg₀ hg₁, map_X,
     subst_X hy]
 
-/-- **Change of generator, by linear coefficients.** Suppose `coeff 1 y ∈ 𝒪`, and `f ∈ 𝒪⟦y⟧` has
-zero constant term and linear coefficient a unit `u` of `𝒪`. Then `𝒪⟦f⟧ = 𝒪⟦y⟧`. -/
+/-- *Change of generator, by linear coefficients.* Suppose {lean}`coeff 1 y ∈ 𝒪`, and
+$`f \in \mathcal{O}[\![y]\!]` has zero constant term and linear coefficient a unit {lean}`u` of
+{lean}`𝒪`. Then $`\mathcal{O}[\![f]\!] = \mathcal{O}[\![y]\!]`. -/
 theorem substSubring_eq_of_mem {hy₀ : constantCoeff y = 0} (hy₁ : coeff 1 y ∈ 𝒪) {f : K⟦X⟧}
     (hf₀ : constantCoeff f = 0) (hf : f ∈ substSubring 𝒪 y hy₀) {u : 𝒪ˣ}
     (hf₁ : (u : K) = coeff 1 f) : substSubring 𝒪 f hf₀ = substSubring 𝒪 y hy₀ := by
@@ -298,9 +340,9 @@ theorem substSubring_eq_of_mem {hy₀ : constantCoeff y = 0} (hy₁ : coeff 1 y 
   have hgyO : coeff 1 g * (⟨coeff 1 y, hy₁⟩ : 𝒪) = u := Subtype.ext hgy
   exact substSubring_map_subtype_subst_eq (isUnit_of_mul_isUnit_left (hgyO ▸ u.isUnit)) hf₀
 
-/-- **Membership through the compositional inverse.** If `coeff 1 y` is a unit, then `f ∈ 𝒪⟦y⟧`
-exactly when every coefficient of `f (y⁻¹)` lies in `𝒪`, where `y⁻¹` is the compositional inverse
-`PowerSeries.substInvOfIsUnit y hy₁`. -/
+/-- *Membership through the compositional inverse.* If {lean}`coeff 1 y` is a unit, then
+$`f \in \mathcal{O}[\![y]\!]` exactly when every coefficient of $`f (y^{-1})` lies in {lean}`𝒪`,
+where $`y^{-1}` is the compositional inverse {lean}`PowerSeries.substInvOfIsUnit y hy₁`. -/
 theorem mem_substSubring_iff_coeff_subst_mem {hy₀ : constantCoeff y = 0}
     (hy₁ : IsUnit (coeff 1 y)) {f : K⟦X⟧} :
     f ∈ substSubring 𝒪 y hy₀ ↔ ∀ n, coeff n (f.subst (y.substInvOfIsUnit hy₁)) ∈ 𝒪 := by
@@ -317,8 +359,9 @@ theorem mem_substSubring_iff_coeff_subst_mem {hy₀ : constantCoeff y = 0}
     rw [hmk, subst_comp_subst_apply hz hy, subst_substInvOfIsUnit_left y hy₀ hy₁, X_subst]
 
 open scoped WithPiTopology in
-/-- **`𝒪⟦y⟧` is closed.** If `𝒪` is a closed subring of a topological ring `K` and `coeff 1 y` is a
-unit, then `𝒪⟦y⟧` is closed in `K⟦X⟧` for the topology of coefficientwise convergence. -/
+/-- *$`\mathcal{O}[\![y]\!]` is closed.* If {lean}`𝒪` is a closed subring of a topological ring
+{lean}`K` and {lean}`coeff 1 y` is a unit, then $`\mathcal{O}[\![y]\!]` is closed in {lean}`K⟦X⟧`
+for the topology of coefficientwise convergence. -/
 theorem isClosed_substSubring [TopologicalSpace K] [IsTopologicalRing K]
     (h𝒪 : IsClosed (𝒪 : Set K)) {hy₀ : constantCoeff y = 0} (hy₁ : IsUnit (coeff 1 y)) :
     IsClosed (substSubring 𝒪 y hy₀ : Set K⟦X⟧) := by
@@ -332,7 +375,9 @@ theorem isClosed_substSubring [TopologicalSpace K] [IsTopologicalRing K]
   exact (WithPiTopology.continuous_coeff K n).comp
     (continuous_id.powerSeries_subst continuous_const fun _ ↦ hz₀)
 
-/-- A polynomial with coefficients in `𝒪` evaluated at an element of `𝒪⟦y⟧` stays in `𝒪⟦y⟧`. -/
+/-- A polynomial with coefficients in {lean}`𝒪` evaluated at an element of $`\mathcal{O}[\![y]\!]`
+stays in $`\mathcal{O}[\![y]\!]`.
+-/
 theorem aeval_mem_substSubring {hy₀ : constantCoeff y = 0} {x : K⟦X⟧}
     (hx : x ∈ substSubring 𝒪 y hy₀) {P : Polynomial K} (hP : ∀ i, P.coeff i ∈ 𝒪) :
     Polynomial.aeval x P ∈ substSubring 𝒪 y hy₀ := by

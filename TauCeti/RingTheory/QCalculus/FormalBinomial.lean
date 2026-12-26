@@ -6,42 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.QCalculus.FormalProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The formal q-binomial theorem with base `X`
+# The formal q-binomial theorem with base $`X`
 
-For elements `a`, `b` of a commutative ring `R` and `k : ℕ`, this file proves the q-binomial
-theorem in `R⟦X⟧` with base `q = X`, argument `b X` and numerator parameter `a X ^ k`:
+For elements $`a`, $`b` of a commutative ring $`R` and $`k : \mathbb{N}`, this file proves the
+q-binomial theorem in $`R[\![X]\!]` with base $`q = X`, argument $`b X` and numerator parameter
+$`a X^k`:
 
-`∑_{n ≥ 0} (a X ^ k; X)_n (b X) ^ n / (X; X)_n = (a b X ^ (k + 1); X)_∞ / (b X; X)_∞`.
+$`\sum_{n \ge 0} (a X^k; X)_n (b X)^n / (X; X)_n = (a b X^{k + 1}; X)_\infty / (b X; X)_\infty`.
 
-The `n`-th term is divisible by `X ^ n`, so the series converges coefficientwise. Both infinite
-products are formal positive tails, and `(a b X ^ (k + 1); X)_∞` is the positive tail
-`∏_{j ≥ 1} (1 - a b X ^ j)` with its first `k` factors `(a b X; X)_k` removed; the statement clears
-this finite product into the denominator. At `k = 0` it is the classical identity
-`∑ (a; X)_n (b X) ^ n / (X; X)_n = (a b X; X)_∞ / (b X; X)_∞`. The shift `k = 1` gives the
-expansion used for the crank generating function, where the numerator parameter `a X` depends on
-the base.
+The $`n`-th term is divisible by $`X^n`, so the series converges coefficientwise. Both infinite
+products are formal positive tails, and $`(a b X^{k + 1}; X)_\infty` is the positive tail
+$`\prod_{j \ge 1} (1 - a b X^j)` with its first $`k` factors $`(a b X; X)_k` removed; the statement
+clears this finite product into the denominator. At $`k = 0` it is the classical identity
+$`\sum (a; X)_n (b X)^n / (X; X)_n = (a b X; X)_\infty / (b X; X)_\infty`. The shift $`k = 1` gives
+the expansion used for the crank generating function, where the numerator parameter $`a X` depends
+on the base.
 
-The finite products `(X; X)_n` have constant coefficient `1`, and their inverses are the formal
-inverses `PowerSeries.invOfUnit`. The base `X` is not a constant of `R`, so this identity is not
-a specialization of `TauCeti.qBinomialSeries`, whose base lies in the coefficient ring.
+The finite products $`(X; X)_n` have constant coefficient $`1`, and their inverses are the formal
+inverses {name}`PowerSeries.invOfUnit`. The base $`X` is not a constant of $`R`, so this identity is
+not a specialization of {name}`TauCeti.qBinomialSeries`, whose base lies in the coefficient ring.
 
 ## Main results
 
-* `TauCeti.hasSum_qPochhammer_mul_pow_mul_invOfUnit_qPochhammer`: the formal q-binomial theorem,
-  as a sum in the coefficientwise topology, for every topology on `R`.
+* {forward}`TauCeti.hasSum_qPochhammer_mul_pow_mul_invOfUnit_qPochhammer`: the formal q-binomial
+  theorem, as a sum in the coefficientwise topology, for every topology on $`R`.
 
 ## Proof
 
-Allow the argument `b` to be a power series. The sum `S(b)` of the series then satisfies the
-functional equation `(1 - b X) S(b) = (1 - a b X) S(b X)`, because consecutive terms satisfy
-`(1 - X ^ (n + 1)) tₙ₊₁ = b X (1 - a X ^ n) tₙ`. Iterating `N` times gives
-`S(b) (b X; X)_N = (a b X; X)_N S(b X ^ N)`, and `S(b X ^ N) ≡ 1` modulo `X ^ (N + 1)`.
+Allow the argument $`b` to be a power series. The sum $`S(b)` of the series then satisfies the
+functional equation $`(1 - b X) S(b) = (1 - a b X) S(b X)`, because consecutive terms satisfy
+$`(1 - X^{n + 1}) t_{n+1} = b X (1 - a X^n) t_n`. Iterating $`N` times gives
+$`S(b) (b X; X)_N = (a b X; X)_N S(b X^N)`, and $`S(b X^N) \equiv 1` modulo $`X^{N + 1}`.
 
 ## References
 
-* G. Gasper, M. Rahman, *Basic Hypergeometric Series*, 2nd ed., Encyclopedia of Mathematics and
+* G. Gasper, M. Rahman, _Basic Hypergeometric Series_, 2nd ed., Encyclopedia of Mathematics and
   its Applications 96, Cambridge University Press, 2004, (1.3.2) and its proof.
 -/
 
@@ -55,13 +59,13 @@ variable {R : Type*} [CommRing R]
 
 /-! ### Power series parameters -/
 
-/-- The `n`-th term `(a; X)_n (b X) ^ n / (X; X)_n` of the q-binomial series with power series
-parameters `a` and `b`. -/
+/-- The {lean}`n`-th term $`(a; X)_n (b X)^n / (X; X)_n` of the q-binomial series with power series
+parameters {lean}`a` and {lean}`b`. -/
 private noncomputable def qBinomialTerm (a b : R⟦X⟧) (n : ℕ) : R⟦X⟧ :=
   qPochhammer a X n * (b * X) ^ n * (qPochhammer X X n).invOfUnit 1
 
 /-- The sum of the q-binomial series with power series parameters, defined coefficientwise: only
-the terms with `n ≤ d` contribute to the coefficient of `X ^ d`. -/
+the terms with $`n \le d` contribute to the coefficient of $`X^d`. -/
 private noncomputable def qBinomialSum (a b : R⟦X⟧) : R⟦X⟧ :=
   mk fun d ↦ ∑ n ∈ range (d + 1), coeff d (qBinomialTerm a b n)
 
@@ -70,7 +74,7 @@ private theorem coeff_qBinomialTerm_of_lt (a b : R⟦X⟧) {d n : ℕ} (h : d < 
   X_pow_dvd_iff.mp ⟨qPochhammer a X n * b ^ n * (qPochhammer X X n).invOfUnit 1,
     by rw [qBinomialTerm]; ring⟩ d h
 
-/-- The sum agrees with every partial sum of at least `M` terms modulo `X ^ M`. -/
+/-- The sum agrees with every partial sum of at least {lean}`M` terms modulo $`X^M`. -/
 private theorem X_pow_dvd_qBinomialSum_sub (a b : R⟦X⟧) (M : ℕ) :
     X ^ M ∣ qBinomialSum a b - ∑ n ∈ range M, qBinomialTerm a b n := by
   refine X_pow_dvd_iff.mpr fun d hd ↦ ?_
@@ -83,7 +87,7 @@ private theorem qBinomialTerm_mul_X (a b : R⟦X⟧) (n : ℕ) :
   simp only [qBinomialTerm]
   ring
 
-/-- Consecutive terms satisfy `(1 - X ^ (n + 1)) tₙ₊₁ = b X (1 - a X ^ n) tₙ`. -/
+/-- Consecutive terms satisfy $`(1 - X^{n + 1}) t_{n+1} = b X (1 - a X^n) t_n`. -/
 private theorem one_sub_X_pow_mul_qBinomialTerm_succ (a b : R⟦X⟧) (n : ℕ) :
     (1 - X ^ (n + 1)) * qBinomialTerm a b (n + 1) =
       b * X * (1 - a * X ^ n) * qBinomialTerm a b n := by
@@ -114,7 +118,7 @@ private theorem sum_range_succ_qBinomialTerm_sub (a b : R⟦X⟧) (M : ℕ) :
           ← sum_sub_distrib]
         exact sum_congr rfl fun n _ ↦ by ring
 
-/-- **The functional equation** `(1 - b X) S(b) = (1 - a b X) S(b X)`. -/
+/-- *The functional equation* $`(1 - b X) S(b) = (1 - a b X) S(b X)`. -/
 private theorem one_sub_mul_X_mul_qBinomialSum (a b : R⟦X⟧) :
     (1 - b * X) * qBinomialSum a b = (1 - a * b * X) * qBinomialSum a (b * X) := by
   rw [← sub_eq_zero]
@@ -135,7 +139,7 @@ private theorem one_sub_mul_X_mul_qBinomialSum (a b : R⟦X⟧) :
   · exact X_pow_dvd_qBinomialSum_sub a b (M + 1)
   · exact X_pow_dvd_qBinomialSum_sub a (b * X) (M + 1)
 
-/-- Iterating the functional equation: `S(b) (b X; X)_N = (a b X; X)_N S(b X ^ N)`. -/
+/-- Iterating the functional equation: $`S(b) (b X; X)_N = (a b X; X)_N S(b X^N)`. -/
 private theorem qBinomialSum_mul_qPochhammer (a b : R⟦X⟧) (N : ℕ) :
     qBinomialSum a b * qPochhammer (b * X) X N =
       qPochhammer (a * b * X) X N * qBinomialSum a (b * X ^ N) := by
@@ -147,7 +151,7 @@ private theorem qBinomialSum_mul_qPochhammer (a b : R⟦X⟧) (N : ℕ) :
     rw [qPochhammer_succ, qPochhammer_succ]
     linear_combination (1 - b * X * X ^ N) * ih + qPochhammer (a * b * X) X N * h
 
-/-- With argument `b X ^ N`, every term after the first is divisible by `X ^ (N + 1)`. -/
+/-- With argument $`b X^N`, every term after the first is divisible by $`X^{N + 1}`. -/
 private theorem X_pow_dvd_qBinomialSum_mul_X_pow_sub_one (a b : R⟦X⟧) (N : ℕ) :
     X ^ (N + 1) ∣ qBinomialSum a (b * X ^ N) - 1 := by
   have h₀ : qBinomialTerm a (b * X ^ N) 0 = 1 := by
@@ -192,11 +196,12 @@ private theorem qBinomialSum_mul_qPochhammer_mul_formalQPochhammerTail (a b : R)
     _ = jet R N (formalQPochhammerTail (a * b)) := by
         rw [htail', qPochhammer_add]
 
-/-- **The formal q-binomial theorem with base `X`**: for `a b : R` and `k : ℕ`,
-`∑_{n ≥ 0} (a X ^ k; X)_n (b X) ^ n / (X; X)_n = (a b X ^ (k + 1); X)_∞ / (b X; X)_∞` in the
-coefficientwise topology, for every topology on `R`. Here `(a b X ^ (k + 1); X)_∞` is the positive
-tail `∏_{j ≥ 1} (1 - a b X ^ j)` divided by its first `k` factors `(a b X; X)_k`, and the
-denominator `(a b X; X)_k (b X; X)_∞` has constant coefficient `1`. -/
+/-- *The formal q-binomial theorem with base {name}`X`*: for $`a, b \in R` and $`k : \mathbb{N}`,
+$`\sum_{n \ge 0} (a X^k; X)_n (b X)^n / (X; X)_n = (a b X^{k + 1}; X)_\infty / (b X; X)_\infty` in
+the coefficientwise topology, for every topology on {lean}`R`. Here $`(a b X^{k + 1}; X)_\infty` is
+the positive tail $`\prod_{j \ge 1} (1 - a b X^j)` divided by its first {lean}`k` factors
+$`(a b X; X)_k`, and the denominator $`(a b X; X)_k (b X; X)_\infty` has constant coefficient $`1`.
+-/
 theorem hasSum_qPochhammer_mul_pow_mul_invOfUnit_qPochhammer [TopologicalSpace R] (a b : R)
     (k : ℕ) :
     HasSum (fun n ↦ qPochhammer (C a * X ^ k) X n * (C b * X) ^ n *

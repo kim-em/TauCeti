@@ -7,43 +7,50 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.Eisenstein
 import TauCeti.RingTheory.PowerSeries.Hensel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform denominators of tangent coordinates
 
-Let `P ∈ ℚ⟦X⟧` be a nonconstant power series that is algebraic over `ℚ(X)`, for instance the
-expansion at `0` of a nonconstant rational function regular at `0`. This file shows that there is
-a positive integer `M`, depending only on `P`, such that every series `χ = X + O(X²)` along which
-`P` pulls back to an integral series, `P (χ) ∈ ℤ⟦X⟧`, lies in the tangent lattice at scale `M`:
-`χ (M X) / M ∈ X + X² ℤ⟦X⟧`. Consequently every `f ∈ ℚ⟦X⟧` with `f (χ) ∈ ℤ⟦X⟧` satisfies
-`f (M X) ∈ ℤ⟦X⟧`, with `M` independent of `f` and of `χ`.
+Let $`P \in \mathbb{Q}[[X]]` be a nonconstant power series that is algebraic over $`\mathbb{Q}(X)`,
+for instance the expansion at $`0` of a nonconstant rational function regular at $`0`. This file
+shows that there is a positive integer $`M`, depending only on $`P`, such that every series
+$`\chi = X + O(X^2)` along which $`P` pulls back to an integral series,
+$`P(\chi) \in \mathbb{Z}[[X]]`, lies in the tangent lattice at scale $`M`:
+$`\chi(M X) / M \in X + X^2 \mathbb{Z}[[X]]`. Consequently every $`f \in \mathbb{Q}[[X]]` with
+$`f(\chi) \in \mathbb{Z}[[X]]` satisfies $`f(M X) \in \mathbb{Z}[[X]]`, with $`M` independent of
+$`f` and of $`\chi`.
 
 This is the uniform denominator bound behind the auxiliary functions of Calegari, Dimitrov and
-Tang: arithmetic conditions are imposed along an arbitrary normalized coordinate `χ`, and the
-bound converts them into geometric bounds on the denominators of the Taylor coefficients at `0`.
+Tang: arithmetic conditions are imposed along an arbitrary normalized coordinate $`\chi`, and the
+bound converts them into geometric bounds on the denominators of the Taylor coefficients at $`0`.
 
 ## Implementation notes
 
-Write `P = P(0) + c Xᴺ u` with `N ≥ 1`, `c ≠ 0` and `u(0) = 1`, and let `ω = X u^{1/N}` be the
-series tangent to the identity with `c ωᴺ = P - P(0)`. Then `ω` is algebraic over `ℚ(X)`, so
-Eisenstein's theorem places it in the integral lattice at some scale `M₁`, hence in the tangent
-lattice at scale `M₁²`, together with its compositional inverse. On the other side `ψ = ω (χ)`
-satisfies `c ψᴺ = P (χ) - P(0)`, which is integral; writing `ψ = X s`, the series `sᴺ` lies in
-the integral lattice at scale `c`, so `s` lies in the integral lattice at scale `c N²`
-(`TauCeti.mem_scaledIntegralSeries_mul_sq_of_pow_mem`) and `ψ` in the tangent lattice at that
-scale. Finally `χ = ω⁻¹ (ψ)`, and the tangent lattice is closed under composition, so
-`M = M₁² |c| N²` works.
+Write $`P = P(0) + c X^N u` with $`N \ge 1`, $`c \ne 0` and $`u(0) = 1`, and let
+$`\omega = X u^{1/N}` be the series tangent to the identity with $`c \omega^N = P - P(0)`. Then
+$`\omega` is algebraic over $`\mathbb{Q}(X)`, so Eisenstein's theorem places it in the integral
+lattice at some scale $`M_1`, hence in the tangent lattice at scale $`M_1^2`, together with its
+compositional inverse. On the other side $`\psi = \omega (\chi)` satisfies
+$`c \psi^N = P(\chi) - P(0)`, which is integral; writing $`\psi = X s`, the series $`s^N` lies in
+the integral lattice at scale $`c`, so $`s` lies in the integral lattice at scale $`c N^2`
+({name}`TauCeti.mem_scaledIntegralSeries_mul_sq_of_pow_mem`) and $`\psi` in the tangent lattice at
+that scale. Finally $`\chi = \omega^{-1} (\psi)`, and the tangent lattice is closed under
+composition, so $`M = M_1^2 |c| N^2` works.
 
 ## Main results
 
-* `TauCeti.exists_tangentIntegralSeries_of_integralSeries_subst`: a single positive integer `M`
-  puts every normalized coordinate `χ` with `P (χ)` integral in the tangent lattice at scale `M`.
-* `TauCeti.exists_mem_scaledIntegralSeries_of_integralSeries_subst`: for the same `M`, every
-  `f` with `f (χ)` integral lies in the integral lattice at scale `M`.
+* {forward}`TauCeti.exists_tangentIntegralSeries_of_integralSeries_subst`: a single positive integer
+  $`M` puts every normalized coordinate $`\chi` with $`P (\chi)` integral in the tangent lattice at
+  scale $`M`.
+* {forward}`TauCeti.exists_mem_scaledIntegralSeries_of_integralSeries_subst`: for the same $`M`,
+  every $`f` with $`f (\chi)` integral lies in the integral lattice at scale $`M`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
   38 (2025), proof of Lemma 2.1.2, pp. 637–638.
 -/
 
@@ -54,8 +61,9 @@ open scoped LaurentSeries RatFunc
 
 namespace TauCeti
 
-/-- If `c ωᴺ = P - P(0)` with `ω = X + O(X²)` and `N ≠ 0`, then for every `χ = X + O(X²)` with
-`P (χ)` integral, `c` is an integer `k` and `ω (χ)` lies in the tangent lattice at scale `|k| N²`.
+/-- If $`c \omega^N = P - P(0)` with $`\omega = X + O(X^2)` and $`N \ne 0`, then for every
+$`\chi = X + O(X^2)` with $`P (\chi)` integral, {lean}`c` is an integer $`k` and $`\omega (\chi)`
+lies in the tangent lattice at scale $`|k| N^2`.
 -/
 private theorem exists_tangentIntegralSeries_subst {P ω χ : ℚ⟦X⟧} {N : ℕ} {c : ℚ} (hN : N ≠ 0)
     (hω₀ : constantCoeff ω = 0) (hω₁ : coeff 1 ω = 1) (hωN : c • ω ^ N = P - C (constantCoeff P))
@@ -107,9 +115,10 @@ private theorem exists_tangentIntegralSeries_subst {P ω χ : ℚ⟦X⟧} {N : �
   rw [Nat.cast_mul, habs, ← hkc, algebraMap_int_eq, eq_intCast, Nat.cast_pow]
   ring
 
-/-- **Uniform denominators of tangent coordinates.** Let `P ∈ ℚ⟦X⟧` be nonconstant and algebraic
-over `ℚ(X)`. There is a positive integer `M` such that every `χ = X + O(X²)` with `P (χ)` integral
-lies in the tangent lattice at scale `M`, that is, `χ (M X) / M ∈ X + X² ℤ⟦X⟧`. -/
+/-- *Uniform denominators of tangent coordinates.* Let $`P \in \mathbb{Q}[[X]]` be nonconstant and
+algebraic over $`\mathbb{Q}(X)`. There is a positive integer $`M` such that every
+$`\chi = X + O(X^2)` with $`P (\chi)` integral lies in the tangent lattice at scale $`M`, that is,
+$`\chi(M X) / M \in X + X^2 \mathbb{Z}[[X]]`. -/
 theorem exists_tangentIntegralSeries_of_integralSeries_subst {P : ℚ⟦X⟧}
     (hP : IsAlgebraic ℚ⟮X⟯ (P : ℚ⸨X⸩)) (hP₀ : P ≠ C (constantCoeff P)) :
     ∃ M : ℕ, 0 < M ∧ ∀ χ : ℚ⟦X⟧, coeff 0 χ = 0 → coeff 1 χ = 1 →
@@ -150,9 +159,10 @@ theorem exists_tangentIntegralSeries_of_integralSeries_subst {P : ℚ⟦X⟧}
   rw [hχ, ← hkc, Rat.num_intCast]
   exact (hωinv.of_dvd ⟨k.natAbs * N ^ 2, by ring⟩).subst (hψ.of_dvd ⟨M₁ ^ 2, by ring⟩)
 
-/-- **Uniform denominators of integral pullbacks.** Let `P ∈ ℚ⟦X⟧` be nonconstant and algebraic
-over `ℚ(X)`. There is a positive integer `M` such that for every `χ = X + O(X²)` with `P (χ)`
-integral, every series `f` with `f (χ)` integral satisfies `f (M X) ∈ ℤ⟦X⟧`. -/
+/-- *Uniform denominators of integral pullbacks.* Let $`P \in \mathbb{Q}[[X]]` be nonconstant and
+algebraic over $`\mathbb{Q}(X)`. There is a positive integer $`M` such that for every
+$`\chi = X + O(X^2)` with $`P (\chi)` integral, every series $`f` with $`f (\chi)` integral
+satisfies $`f(M X) \in \mathbb{Z}[[X]]`. -/
 theorem exists_mem_scaledIntegralSeries_of_integralSeries_subst {P : ℚ⟦X⟧}
     (hP : IsAlgebraic ℚ⟮X⟯ (P : ℚ⸨X⸩)) (hP₀ : P ≠ C (constantCoeff P)) :
     ∃ M : ℕ, 0 < M ∧ ∀ χ : ℚ⟦X⟧, coeff 0 χ = 0 → coeff 1 χ = 1 →

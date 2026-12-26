@@ -13,30 +13,35 @@ import TauCeti.Algebra.CentralSimple.RealClosed
 import TauCeti.FieldTheory.RealClosure.Complexification
 import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.Algebra.Ring.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin–Wedderburn theorem over the real numbers
 
 A finite-dimensional semisimple real algebra is a finite product of matrix algebras over
 finite-dimensional real division algebras (Mathlib's
-`IsSemisimpleRing.exists_algEquiv_pi_matrix_divisionRing_finite`), and by Frobenius' theorem each
-such division algebra is `ℝ`, `ℂ` or the quaternions `ℍ[ℝ]`
-(`TauCeti.nonempty_algEquiv_self_or_quadraticAlgebra_or_quaternion`, with the complexification
-`ℝ[i]` identified with `ℂ` by `QuadraticAlgebra.equivComplex`). Sorting the blocks by the type of
-their coefficients gives
+{name}`IsSemisimpleRing.exists_algEquiv_pi_matrix_divisionRing_finite`), and by Frobenius' theorem
+each such division algebra is $`\mathbb{R}`, $`\mathbb{C}` or the quaternions
+$`\mathbb{H}[\mathbb{R}]` ({name}`TauCeti.nonempty_algEquiv_self_or_quadraticAlgebra_or_quaternion`,
+with the complexification $`\mathbb{R}[i]` identified with $`\mathbb{C}` by
+{name}`QuadraticAlgebra.equivComplex`). Sorting the blocks by the type of their coefficients gives
 
-`E ≃ₐ[ℝ] ∏ᵢ M_{rᵢ}(ℝ) × ∏ⱼ M_{cⱼ}(ℂ) × ∏ₖ M_{hₖ}(ℍ)`
+$`E \simeq_{\mathbb{R}\text{-alg}} \prod_i M_{r_i}(\mathbb{R}) \times \prod_j M_{c_j}(\mathbb{C}) \times \prod_k M_{h_k}(\mathbb{H})`
+(an $`\mathbb{R}`-algebra isomorphism)
 
 with positive block sizes
-(`IsSemisimpleRing.exists_algEquiv_prod_pi_matrix_real_complex_quaternion`).
-This is the shape in which positive involutions on such algebras, for instance the Rosati
-involution on `ℝ ⊗_ℚ End⁰(A)` for a polarized abelian variety `A`, are put in normal form.
+({forward}`IsSemisimpleRing.exists_algEquiv_prod_pi_matrix_real_complex_quaternion`). This is the
+shape in which positive involutions on such algebras, for instance the Rosati involution on
+$`\mathbb{R} \otimes_{\mathbb{Q}} \operatorname{End}^0(A)` for a polarized abelian variety $`A`, are
+put in normal form.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, GTM 131, §3 (Artin–Wedderburn) and §13
+* T. Y. Lam, _A First Course in Noncommutative Rings_, GTM 131, §3 (Artin–Wedderburn) and §13
   (Frobenius' theorem).
-* D. Mumford, *Abelian varieties*, §21.
+* D. Mumford, _Abelian varieties_, §21.
 -/
 
 public section
@@ -47,8 +52,8 @@ universe u
 
 namespace IsSemisimpleRing
 
-/-- **The Artin–Wedderburn theorem over `ℝ`.** A finite-dimensional semisimple real algebra is
-isomorphic to a product of a family of real matrix algebras, a family of complex matrix algebras
+/-- *The Artin–Wedderburn theorem over $`\mathbb{R}`.* A finite-dimensional semisimple real algebra
+is isomorphic to a product of a family of real matrix algebras, a family of complex matrix algebras
 and a family of quaternionic matrix algebras, all of positive size. -/
 theorem exists_algEquiv_prod_pi_matrix_real_complex_quaternion (E : Type u) [Ring E]
     [Algebra ℝ E] [Module.Finite ℝ E] [IsSemisimpleRing E] :

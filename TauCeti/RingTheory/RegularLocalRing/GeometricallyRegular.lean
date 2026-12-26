@@ -18,54 +18,58 @@ import TauCeti.FieldTheory.Normal.FixedField
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
 import TauCeti.RingTheory.Flat.Noetherian
 import TauCeti.RingTheory.RegularLocalRing.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometrically regular algebras over a field
 
-An algebra `B` over a field `k` is *geometrically regular* if `B` is Noetherian and the base
-change `L ⊗[k] B` is a regular ring for every finite purely inseparable extension `L / k`
+An algebra $`B` over a field $`k` is _geometrically regular_ if $`B` is Noetherian and the base
+change $`L \otimes_{k} B` is a regular ring for every finite purely inseparable extension $`L / k`
 (Stacks, Definition 10.166.2, in the form of Lemma 10.166.1). Stacks, Lemma 10.166.1, shows that
-this is equivalent to regularity of `L ⊗[k] B` for every finitely generated field extension
-`L / k`; that equivalence is not proved here. Geometric regularity of the fibres is the condition
+this is equivalent to regularity of $`L \otimes_{k} B` for every finitely generated field extension
+$`L / k`; that equivalence is not proved here. Geometric regularity of the fibres is the condition
 defining regular ring maps, G-rings and excellent rings.
 
-Regularity of `B` itself does not suffice: a nontrivial finite purely inseparable extension `L / k`
-is a field, hence regular, but `L ⊗[k] L` is not reduced, so `L` is not geometrically regular over
-`k`.
+Regularity of $`B` itself does not suffice: a nontrivial finite purely inseparable extension
+$`L / k` is a field, hence regular, but $`L \otimes_{k} L` is not reduced, so $`L` is not
+geometrically regular over $`k`.
 
 ## Main definitions and results
 
-* `TauCeti.Excellence.GeometricallyRegular k B`: `B` is a geometrically regular `k`-algebra.
-* `TauCeti.Excellence.GeometricallyRegular.isRegularRing`: a geometrically regular algebra is a
-  regular ring.
-* `TauCeti.Excellence.GeometricallyRegular.isRegularRing_tensorProduct'`: the base change to a
-  finite purely inseparable extension in any universe is a regular ring.
-* `TauCeti.Excellence.GeometricallyRegular.isRegularRing_tensorProduct_of_finite`: base change
-  to any finite field extension is a regular ring.
-* `AlgEquiv.geometricallyRegular`: geometric regularity is invariant under isomorphisms of
-  `k`-algebras.
-* `TauCeti.Excellence.GeometricallyRegular.of_faithfullyFlat`: geometric regularity descends
-  along faithfully flat maps of `k`-algebras, including Noetherianity.
-* `TauCeti.Excellence.GeometricallyRegular.of_smooth`: a smooth `k`-algebra is geometrically
-  regular; this covers `k` itself, the zero algebra and polynomial rings in finitely many
-  variables.
-* `TauCeti.Excellence.GeometricallyRegular.of_isSeparable`: a finite separable field extension is
+* {forward}`TauCeti.Excellence.GeometricallyRegular` applied to $`k` and $`B`: $`B` is a
+  geometrically regular $`k`-algebra.
+* {forward}`TauCeti.Excellence.GeometricallyRegular.isRegularRing`: a geometrically regular algebra
+  is a regular ring.
+* {forward}`TauCeti.Excellence.GeometricallyRegular.isRegularRing_tensorProduct'`: the base change
+  to a finite purely inseparable extension in any universe is a regular ring.
+* {forward}`TauCeti.Excellence.GeometricallyRegular.isRegularRing_tensorProduct_of_finite`: base
+  change to any finite field extension is a regular ring.
+* {forward}`AlgEquiv.geometricallyRegular`: geometric regularity is invariant under isomorphisms of
+  $`k`-algebras.
+* {forward}`TauCeti.Excellence.GeometricallyRegular.of_faithfullyFlat`: geometric regularity
+  descends along faithfully flat maps of $`k`-algebras, including Noetherianity.
+* {forward}`TauCeti.Excellence.GeometricallyRegular.of_smooth`: a smooth $`k`-algebra is
+  geometrically regular; this covers $`k` itself, the zero algebra and polynomial rings in finitely
+  many variables.
+* {forward}`TauCeti.Excellence.GeometricallyRegular.of_isSeparable`: a finite separable field
+  extension is geometrically regular.
+* {forward}`TauCeti.Excellence.GeometricallyRegular.surjective_algebraMap_of_algHom`: a nonzero
+  geometrically regular $`k`-algebra receives no $`k`-algebra map from a nontrivial finite purely
+  inseparable extension of $`k`.
+* {forward}`TauCeti.Excellence.geometricallyRegular_iff_isSeparable`: a finite purely inseparable
+  extension is geometrically regular exactly when it is separable, that is, trivial.
+* {forward}`TauCeti.Excellence.geometricallyRegular_tensorProduct_iff_of_bijective`: geometric
+  regularity is unchanged by base change along an isomorphism of fields $`k \to K`.
+* {forward}`TauCeti.Excellence.GeometricallyRegular.of_isLocalization`: a localization of a field is
   geometrically regular.
-* `TauCeti.Excellence.GeometricallyRegular.surjective_algebraMap_of_algHom`: a nonzero
-  geometrically regular `k`-algebra receives no `k`-algebra map from a nontrivial finite purely
-  inseparable extension of `k`.
-* `TauCeti.Excellence.geometricallyRegular_iff_isSeparable`: a finite purely inseparable extension
-  is geometrically regular exactly when it is separable, that is, trivial.
-* `TauCeti.Excellence.geometricallyRegular_tensorProduct_iff_of_bijective`: geometric regularity
-  is unchanged by base change along an isomorphism of fields `k → K`.
-* `TauCeti.Excellence.GeometricallyRegular.of_isLocalization`: a localization of a field is
-  geometrically regular.
-* `TauCeti.Excellence.GeometricallyRegular.localization`: geometric regularity is preserved by
-  localizing the algebra.
-* `Ideal.geometricallyRegular_fiber_iff_of_isLocalization`: geometric regularity of the fibre
-  is unchanged by localizing the base at a submonoid disjoint from the prime.
-* `TauCeti.Excellence.not_geometricallyRegular_trivSqZeroExt`: the dual numbers `k[ε]/(ε²)` are
-  not geometrically regular.
+* {forward}`TauCeti.Excellence.GeometricallyRegular.localization`: geometric regularity is preserved
+  by localizing the algebra.
+* {forward}`Ideal.geometricallyRegular_fiber_iff_of_isLocalization`: geometric regularity of the
+  fibre is unchanged by localizing the base at a submonoid disjoint from the prime.
+* {forward}`TauCeti.Excellence.not_geometricallyRegular_trivSqZeroExt`: the dual numbers
+  $`k[\varepsilon]/(\varepsilon^2)` are not geometrically regular.
 
 ## References
 
@@ -82,10 +86,11 @@ open TensorProduct
 
 namespace TauCeti.Excellence
 
-/-- An algebra `B` over a field `k` is *geometrically regular* if `B` is Noetherian and
-`L ⊗[k] B` is a regular ring for every finite purely inseparable field extension `L / k`
-(Stacks, Definition 10.166.2, in the form of Lemma 10.166.1). The extensions `L` range over the
-universe of `k`; `GeometricallyRegular.isRegularRing_tensorProduct'` removes that restriction. -/
+/-- An algebra {lean}`B` over a field {lean}`k` is _geometrically regular_ if {lean}`B` is
+Noetherian and $`L \otimes_{k} B` is a regular ring for every finite purely inseparable field
+extension $`L / k` (Stacks, Definition 10.166.2, in the form of Lemma 10.166.1). The extensions $`L`
+range over the universe of {lean}`k`; {forward}`GeometricallyRegular.isRegularRing_tensorProduct'`
+removes that restriction. -/
 class GeometricallyRegular (k : Type u) (B : Type v) [Field k] [CommRing B] [Algebra k B] :
     Prop where
   /-- A geometrically regular algebra is Noetherian. -/
@@ -103,13 +108,13 @@ variable {k : Type u} {B : Type v} {B' : Type w} [Field k] [CommRing B] [Algebra
   [CommRing B'] [Algebra k B']
 
 variable (k) in
-/-- A geometrically regular algebra is a regular ring: take `L = k`. -/
+/-- A geometrically regular algebra is a regular ring: take $`L = k`. -/
 theorem isRegularRing [GeometricallyRegular k B] : IsRegularRing B :=
   .of_ringEquiv (Algebra.TensorProduct.lid k B).toRingEquiv
 
-/-- The extensions `L` in the definition range over the universe of `k`, but the base change to a
-finite purely inseparable extension `L / k` in any universe is a regular ring: `L` has a copy
-`Shrink L` in the universe of `k`. -/
+/-- The extensions {lean}`L` in the definition range over the universe of {lean}`k`, but the base
+change to a finite purely inseparable extension $`L / k` in any universe is a regular ring:
+{lean}`L` has a copy {lean}`Shrink L` in the universe of {lean}`k`. -/
 theorem isRegularRing_tensorProduct' [GeometricallyRegular k B] (L : Type*) [Field L]
     [Algebra k L] [Module.Finite k L] [IsPurelyInseparable k L] : IsRegularRing (L ⊗[k] B) := by
   have : Small.{u} L := Module.Finite.small k L
@@ -118,8 +123,8 @@ theorem isRegularRing_tensorProduct' [GeometricallyRegular k B] (L : Type*) [Fie
   have : IsPurelyInseparable k (Shrink.{u} L) := e.symm.isPurelyInseparable
   exact .of_ringEquiv (Algebra.TensorProduct.congr e AlgEquiv.refl).toRingEquiv
 
-/-- Base change of a geometrically regular `k`-algebra `B` along a finite field extension
-`L / k` is a regular ring (Stacks, Lemma 10.166.1). -/
+/-- Base change of a geometrically regular {lean}`k`-algebra {lean}`B` along a finite field
+extension $`L / k` is a regular ring (Stacks, Lemma 10.166.1). -/
 theorem isRegularRing_tensorProduct_of_finite [GeometricallyRegular k B] (L : Type*)
     [Field L] [Algebra k L] [Module.Finite k L] : IsRegularRing (L ⊗[k] B) := by
   -- In the normal closure, separate the purely inseparable and Galois steps.
@@ -142,7 +147,7 @@ theorem isRegularRing_tensorProduct_of_finite [GeometricallyRegular k B] (L : Ty
   have hDesc : IsRegularRing (B ⊗[k] L) := IsRegularRing.tensorProduct_of_faithfullyFlat B E
   exact .of_ringEquiv (Algebra.TensorProduct.comm k B L).toRingEquiv
 
-/-- Geometric regularity is invariant under isomorphisms of `k`-algebras. -/
+/-- Geometric regularity is invariant under isomorphisms of {lean}`k`-algebras. -/
 theorem _root_.AlgEquiv.geometricallyRegular (e : B ≃ₐ[k] B') [GeometricallyRegular k B] :
     GeometricallyRegular k B' where
   isNoetherianRing :=
@@ -181,9 +186,10 @@ instance (priority := 100) of_isSeparable (K : Type v) [Field K] [Algebra k K] [
     ⟨inferInstance, Algebra.FinitePresentation.of_finiteType.mp inferInstance⟩
   inferInstance
 
-/-- A nonzero geometrically regular `k`-algebra `B` receives no `k`-algebra map from a nontrivial
-finite purely inseparable extension `L / k`: if `f : L →ₐ[k] B` exists, then `L = k`. Indeed
-`L ⊗[k] L` embeds into the regular, hence reduced, ring `L ⊗[k] B`. -/
+/-- A nonzero geometrically regular {lean}`k`-algebra {lean}`B` receives no {lean}`k`-algebra map
+from a nontrivial finite purely inseparable extension $`L / k`: if {lean}`f : L →ₐ[k] B` exists,
+then $`L = k`. Indeed $`L \otimes_{k} L` embeds into the regular, hence reduced, ring
+$`L \otimes_{k} B`. -/
 theorem surjective_algebraMap_of_algHom [GeometricallyRegular k B] [Nontrivial B] (L : Type u)
     [Field L] [Algebra k L] [Module.Finite k L] [IsPurelyInseparable k L] (f : L →ₐ[k] B) :
     Function.Surjective (algebraMap k L) :=
@@ -207,8 +213,8 @@ theorem localization [Algebra B B'] [IsScalarTower k B B'] (h : GeometricallyReg
 
 end GeometricallyRegular
 
-/-- A finite purely inseparable extension `L / k` is geometrically regular if and only if it is
-separable, that is, if and only if `L = k`. -/
+/-- A finite purely inseparable extension $`L / k` is geometrically regular if and only if it is
+separable, that is, if and only if $`L = k`. -/
 theorem geometricallyRegular_iff_isSeparable {k : Type u} [Field k] (L : Type u) [Field L]
     [Algebra k L] [Module.Finite k L] [IsPurelyInseparable k L] :
     GeometricallyRegular k L ↔ Algebra.IsSeparable k L := by
@@ -217,8 +223,8 @@ theorem geometricallyRegular_iff_isSeparable {k : Type u} [Field k] (L : Type u)
   exact AlgEquiv.Algebra.isSeparable
     (AlgEquiv.ofBijective (Algebra.ofId k L) ⟨(algebraMap k L).injective, hs⟩)
 
-/-- The dual numbers `k[ε]/(ε²)` over a field `k` are not geometrically regular: they are not even
-reduced. -/
+/-- The dual numbers $`k[\varepsilon]/(\varepsilon^2)` over a field {lean}`k` are not geometrically
+regular: they are not even reduced. -/
 theorem not_geometricallyRegular_trivSqZeroExt (k : Type u) [Field k] :
     ¬ GeometricallyRegular k (TrivSqZeroExt k k) := by
   intro h
@@ -227,9 +233,9 @@ theorem not_geometricallyRegular_trivSqZeroExt (k : Type u) [Field k] :
     ⟨2, by rw [pow_two, TrivSqZeroExt.inr_mul_inr]⟩
   simpa using congrArg TrivSqZeroExt.snd hε.eq_zero
 
-/-- Geometric regularity does not see an isomorphism of base fields: if `algebraMap k K` is
-bijective, then `K ⊗[k] B` is geometrically regular over `K` if and only if `B` is geometrically
-regular over `k`. -/
+/-- Geometric regularity does not see an isomorphism of base fields: if {lean}`algebraMap k K` is
+bijective, then $`K \otimes_{k} B` is geometrically regular over {lean}`K` if and only if {lean}`B`
+is geometrically regular over {lean}`k`. -/
 theorem geometricallyRegular_tensorProduct_iff_of_bijective {k : Type u} {K : Type w} [Field k]
     [Field K] [Algebra k K] (h : Function.Bijective (algebraMap k K)) (B : Type v) [CommRing B]
     [Algebra k B] : GeometricallyRegular K (K ⊗[k] B) ↔ GeometricallyRegular k B := by
@@ -258,8 +264,8 @@ theorem geometricallyRegular_tensorProduct_iff_of_bijective {k : Type u} {K : Ty
     have := GeometricallyRegular.isRegularRing_tensorProduct' (k := k) (B := B) L
     exact .of_ringEquiv (Algebra.TensorProduct.cancelBaseChange k K K L B).symm.toRingEquiv
 
-/-- Over a localization `R'` of the base, the fibre at a prime `p'` is geometrically regular
-if and only if the fibre over its contraction to `R` is geometrically regular. -/
+/-- Over a localization {lean}`R'` of the base, the fibre at a prime {lean}`p'` is geometrically
+regular if and only if the fibre over its contraction to {lean}`R` is geometrically regular. -/
 theorem _root_.Ideal.geometricallyRegular_fiber_iff_of_isLocalization {R R' B : Type*}
     [CommRing R] [CommRing R'] [CommRing B] [Algebra R R'] [Algebra R B]
     [Algebra R' B] [IsScalarTower R R' B] (p' : Ideal R') [p'.IsPrime]
@@ -286,8 +292,8 @@ theorem _root_.Ideal.geometricallyRegular_fiber_iff_of_isLocalization {R R' B : 
   · have := (geometricallyRegular_tensorProduct_iff_of_bijective hκ _).mpr h
     exact e.geometricallyRegular
 
-/-- A localization of a field `k` is geometrically regular over `k`: it is either zero or `k`
-itself, and in both cases smooth over `k`. -/
+/-- A localization of a field {lean}`k` is geometrically regular over {lean}`k`: it is either zero
+or {lean}`k` itself, and in both cases smooth over {lean}`k`. -/
 theorem GeometricallyRegular.of_isLocalization {k : Type u} [Field k] (M : Submonoid k)
     (B : Type v) [CommRing B] [Algebra k B] [IsLocalization M B] : GeometricallyRegular k B := by
   by_cases h0 : (0 : k) ∈ M

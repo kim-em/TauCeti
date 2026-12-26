@@ -10,26 +10,30 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Jacobson.Semiprimary
 import TauCeti.Algebra.Module.Torsion.QuotientLinearMap
 import TauCeti.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple modules of a ring with semisimple radical quotient
 
-Every simple `R`-module is annihilated by the Jacobson radical `J` of `R`
-(`IsSemisimpleModule.jacobson_le_annihilator`), so it is a simple `R ⧸ J`-module, and `R`-linear
-and `R ⧸ J`-linear maps between `R ⧸ J`-modules agree. Hence, when `R ⧸ J` is semisimple and
-presented as a product `∏_{i ∈ ι} B_i` of simple rings, the simple `R`-modules are, up to
-isomorphism, exactly one simple left ideal of `R ⧸ J` for each factor
-(`RingEquiv.exists_simpleSubmodule_of_pi` applied to `R ⧸ J`).
+Every simple $`R`-module is annihilated by the Jacobson radical $`J` of $`R`
+({name}`IsSemisimpleModule.jacobson_le_annihilator`), so it is a simple $`R / J`-module, and
+$`R`-linear and $`R / J`-linear maps between $`R / J`-modules agree. Hence, when $`R / J` is
+semisimple and presented as a product $`\prod_{i \in \iota} B_i` of simple rings, the simple
+$`R`-modules are, up to isomorphism, exactly one simple left ideal of $`R / J` for each factor
+({name}`RingEquiv.exists_simpleSubmodule_of_pi` applied to $`R / J`).
 
-The comparison of simplicity and isomorphism over `R` and over `R ⧸ J` is
-`TauCeti.isSimpleModule_iff_of_isScalarTower_quotient` and
-`TauCeti.nonempty_linearEquiv_iff_of_isScalarTower_quotient`.
+The comparison of simplicity and isomorphism over $`R` and over $`R / J` is
+{name}`TauCeti.isSimpleModule_iff_of_isScalarTower_quotient` and
+{name}`TauCeti.nonempty_linearEquiv_iff_of_isScalarTower_quotient`.
 
 ## Main results
 
-* `RingEquiv.exists_simpleSubmodule_quotient_jacobson_of_pi`: a presentation
-  `R ⧸ J ≃+* ∏_{i ∈ ι} B_i` by simple rings gives simple `R`-modules `S i`, one for each `i`,
-  pairwise non-isomorphic, such that every simple `R`-module is isomorphic to one of them.
+* {forward}`RingEquiv.exists_simpleSubmodule_quotient_jacobson_of_pi`: a presentation
+  $`R / J \simeq_{+*} \prod_{i \in \iota} B_i` by simple rings gives simple $`R`-modules $`S(i)`,
+  one for each $`i`, pairwise non-isomorphic, such that every simple $`R`-module is isomorphic to
+  one of them.
 -/
 
 public section
@@ -38,10 +42,11 @@ namespace TauCeti
 
 variable {R : Type*} [Ring R]
 
-/-- **The simple modules of a ring with semisimple radical quotient.** A presentation
-`R ⧸ J ≃+* ∏_{i ∈ ι} B_i` by simple rings, `J` the Jacobson radical, gives simple left ideals
-`S i` of `R ⧸ J`, simple as `R`-modules and pairwise non-isomorphic over `R`, such that every simple
-`R`-module, in any universe, is isomorphic over `R` to one of them. -/
+/-- *The simple modules of a ring with semisimple radical quotient.* A presentation
+$`R / J \simeq_{+*} \prod_{i \in \iota} B_i` by simple rings, $`J` the Jacobson radical, gives
+simple left ideals $`S(i)` of $`R / J`, simple as {lean}`R`-modules and pairwise non-isomorphic over
+{lean}`R`, such that every simple {lean}`R`-module, in any universe, is isomorphic over {lean}`R` to
+one of them. -/
 theorem _root_.RingEquiv.exists_simpleSubmodule_quotient_jacobson_of_pi
     [IsSemisimpleRing (R ⧸ Ring.jacobson R)] {ι : Type*} {B : ι → Type*} [∀ i, Ring (B i)]
     [∀ i, IsSimpleRing (B i)] (e : (R ⧸ Ring.jacobson R) ≃+* ∀ i, B i) :

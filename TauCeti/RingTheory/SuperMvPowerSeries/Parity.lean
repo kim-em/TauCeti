@@ -10,70 +10,82 @@ public import TauCeti.RingTheory.SuperMvPowerSeries.Derivative
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.Module.GradedModule.Coarsen
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parity grading of power series in supercommuting variables
 
-Let `Q` be an `R`-algebra graded by parity, `𝒬 : ZMod 2 → Submodule R Q`, and let the variables
-`p_γ` pass coefficients through its grade involution `TauCeti.gradeInvolution 𝒬`, which is `1` on
-even and `-1` on odd elements. A monomial `a p^J` with `a` of parity `i` then has total parity
-`i + |J|₁`, where `|J|₁` (`TauCeti.oddDegree`) counts the odd variables of `J`. This file makes the
-power series ring `TauCeti.SuperMvPowerSeries par (gradeInvolution 𝒬)` a `ZMod 2`-graded algebra:
-its parity-`i` piece `TauCeti.SuperMvPowerSeries.parityPiece par 𝒬 i` consists of the series whose
-coefficient at each `p^J` has parity `i - |J|₁`. The pieces form a direct sum decomposition even
-though a series may have infinitely many monomials, since the decomposition is taken coefficient
-by coefficient.
+Let $`Q` be an $`R`-algebra graded by parity,
+$`\mathcal{Q} : \mathbb{Z}/2 \to \operatorname{Submodule}(R, Q)`, and let the variables
+$`p_{\gamma}` pass coefficients through its grade involution
+$`\operatorname{gradeInvolution}(\mathcal{Q})`, which is $`1` on even and $`-1` on odd elements. A
+monomial $`a p^J` with $`a` of parity $`i` then has total parity $`i + |J|_1`, where $`|J|_1`
+({name}`TauCeti.oddDegree`) counts the odd variables of $`J`. This file makes the power series ring
+$`\operatorname{SuperMvPowerSeries}(\operatorname{par}, \operatorname{gradeInvolution}(\mathcal{Q}))`
+a {lean}`ZMod 2`-graded algebra: its parity-$`i` piece
+$`\operatorname{parityPiece}(\operatorname{par}, \mathcal{Q}, i)` consists of the series whose
+coefficient at each $`p^J` has parity $`i - |J|_1`. The pieces form a direct sum decomposition even
+though a series may have infinitely many monomials, since the decomposition is taken coefficient by
+coefficient.
 
-When the coefficients supercommute, so does the power series ring: for `x` of parity `i` and `y`
-of parity `j`,
+When the coefficients supercommute, so does the power series ring: for $`x` of parity $`i` and $`y`
+of parity $`j`,
 
-`x * y = (-1) ^ (i * j) • (y * x)`
+$`x \cdot y = (-1)^{i \cdot j} \cdot (y \cdot x)`
 
-(`TauCeti.SuperMvPowerSeries.mul_eq_uzpow_smul_mul`). Combinatorially, normal-ordering `p^L p^K`
-instead of `p^K p^L` changes the Koszul exponent by the product of the odd degrees
-(`TauCeti.koszulExponent_add_koszulExponent_swap`), which is the sign for exchanging the odd
-variables of the two monomials; the remaining signs come from moving coefficients past variables
-and past each other. The parity twist `TauCeti.SuperMvPowerSeries.twist` is the grade involution
-of this grading (`TauCeti.SuperMvPowerSeries.twist_eq_gradeInvolution`), so the Leibniz rule of the
-right derivative in an odd variable takes its familiar signed form
-(`TauCeti.SuperMvPowerSeries.pderiv_mul_of_odd_of_mem`).
+({forward}`TauCeti.SuperMvPowerSeries.mul_eq_uzpow_smul_mul`). Combinatorially, normal-ordering
+$`p^L p^K` instead of $`p^K p^L` changes the Koszul exponent by the product of the odd degrees
+({name}`TauCeti.koszulExponent_add_koszulExponent_swap`), which is the sign for exchanging the odd
+variables of the two monomials; the remaining signs come from moving coefficients past variables and
+past each other. The parity twist {name}`TauCeti.SuperMvPowerSeries.twist` is the grade involution
+of this grading ({forward}`TauCeti.SuperMvPowerSeries.twist_eq_gradeInvolution`), so the Leibniz
+rule of the right derivative in an odd variable takes its familiar signed form
+({forward}`TauCeti.SuperMvPowerSeries.pderiv_mul_of_odd_of_mem`).
 
 In rational symplectic field theory the coefficients are the free supercommutative algebra on the
-variables `q_γ` of the good Reeb orbits: `TauCeti.SignedSym G` for a parity grading `G` of the
-module they span, graded by `TauCeti.signedSymPiece G`. The power series ring is then the
-normal-ordered carrier of formal `p`-series with polynomial `q`-coefficients. Its coefficients
-supercommute by `TauCeti.SignedSym.mul_eq_uzpow_smul_mul G`, so
-`TauCeti.SuperMvPowerSeries.mul_eq_uzpow_smul_mul (TauCeti.SignedSym.mul_eq_uzpow_smul_mul G)`
-makes the carrier supercommutative, with the `p_γ` and the `q_η` supercommuting among themselves
-and with each other. This is the parity grading with respect to which the Poisson bracket is to be
-graded antisymmetric and the Weyl product a deformation of the supercommutative product
+variables $`q_{\gamma}` of the good Reeb orbits: $`\operatorname{SignedSym}(G)` for a parity grading
+$`G` of the module they span, graded by $`\operatorname{signedSymPiece}(G)`. The power series ring
+is then the normal-ordered carrier of formal $`p`-series with polynomial $`q`-coefficients. Its
+coefficients supercommute by
+{name (scope := "TauCeti.LinearAlgebra.SignedSymmetricAlgebra.Supercommutativity")}`TauCeti.SignedSym.mul_eq_uzpow_smul_mul`
+applied to $`G`, and {forward}`TauCeti.SuperMvPowerSeries.mul_eq_uzpow_smul_mul` applied to that
+makes the carrier supercommutative, with the $`p_{\gamma}` and the $`q_{\eta}` supercommuting among
+themselves and with each other. This is the parity grading with respect to which the Poisson bracket
+is to be graded antisymmetric and the Weyl product a deformation of the supercommutative product
 (Eliashberg–Givental–Hofer, §2.2; Latschev, §2.1).
 
 ## Main definitions
 
-* `TauCeti.SuperMvPowerSeries.parityPiece par 𝒬 i`: the series of parity `i`.
-* The `GradedAlgebra (parityPiece par 𝒬)` instance.
+* $`\operatorname{parityPiece}(\operatorname{par}, \mathcal{Q}, i)`: the series of parity $`i`.
+* The {name}`GradedAlgebra` instance for the grading
+  $`\operatorname{parityPiece}(\operatorname{par}, \mathcal{Q})`.
 
 ## Main results
 
-* `TauCeti.SuperMvPowerSeries.isInternal_parityPiece`: the parity pieces form an internal direct
-  sum, and `TauCeti.SuperMvPowerSeries.mul_mem_parityPiece`: parities add under multiplication.
-* `TauCeti.SuperMvPowerSeries.coeff_decompose_parityPiece`: the parity components of a series are
-  computed coefficientwise.
-* `TauCeti.SuperMvPowerSeries.monomial_mem_parityPiece`,
-  `TauCeti.SuperMvPowerSeries.C_mem_parityPiece`, `TauCeti.SuperMvPowerSeries.X_mem_parityPiece`:
-  the parities of monomials, constants and variables.
-* `TauCeti.SuperMvPowerSeries.twist_eq_gradeInvolution`: the parity twist is the grade involution.
-* `TauCeti.SuperMvPowerSeries.pderiv_mem_parityPiece`: the derivative in `p_γ` shifts parity by
-  `par γ`, and `TauCeti.SuperMvPowerSeries.pderiv_mul_of_odd_of_mem` is its signed Leibniz rule.
-* `TauCeti.SuperMvPowerSeries.mul_eq_uzpow_smul_mul`: the power series ring over a supercommutative
-  coefficient algebra is supercommutative.
+* {forward}`TauCeti.SuperMvPowerSeries.isInternal_parityPiece`: the parity pieces form an internal
+  direct sum, and {forward}`TauCeti.SuperMvPowerSeries.mul_mem_parityPiece`: parities add under
+  multiplication.
+* {forward}`TauCeti.SuperMvPowerSeries.coeff_decompose_parityPiece`: the parity components of a
+  series are computed coefficientwise.
+* {forward}`TauCeti.SuperMvPowerSeries.monomial_mem_parityPiece`,
+  {forward}`TauCeti.SuperMvPowerSeries.C_mem_parityPiece`,
+  {forward}`TauCeti.SuperMvPowerSeries.X_mem_parityPiece`: the parities of monomials, constants and
+  variables.
+* {forward}`TauCeti.SuperMvPowerSeries.twist_eq_gradeInvolution`: the parity twist is the grade
+  involution.
+* {forward}`TauCeti.SuperMvPowerSeries.pderiv_mem_parityPiece`: the derivative in $`p_{\gamma}`
+  shifts parity by $`\operatorname{par}(\gamma)`, and
+  {forward}`TauCeti.SuperMvPowerSeries.pderiv_mul_of_odd_of_mem` is its signed Leibniz rule.
+* {forward}`TauCeti.SuperMvPowerSeries.mul_eq_uzpow_smul_mul`: the power series ring over a
+  supercommutative coefficient algebra is supercommutative.
 
 ## References
 
-* Y. Eliashberg, A. Givental and H. Hofer, *Introduction to symplectic field theory*, Geom. Funct.
+* Y. Eliashberg, A. Givental and H. Hofer, _Introduction to symplectic field theory_, Geom. Funct.
   Anal. (2000), Special Volume, Part II, 560–673, §2.2.
-* J. Latschev, *Remarks on the rational SFT formalism*, arXiv:2212.01814, §2.1.
+* J. Latschev, _Remarks on the rational SFT formalism_, arXiv:2212.01814, §2.1.
 -/
 
 public section
@@ -91,8 +103,8 @@ variable {Γ : Type*} (par : Γ → ZMod 2) {R Q : Type*} [CommSemiring R] [Ring
 
 /-! ### The parity pieces -/
 
-/-- The power series of parity `i`: those whose coefficient at each monomial `p^J` has parity
-`i - |J|₁`, where `|J|₁` is the number of odd variables of `J`. -/
+/-- The power series of parity {lean}`i`: those whose coefficient at each monomial $`p^J` has parity
+$`i - |J|_1`, where $`|J|_1` is the number of odd variables of $`J`. -/
 def parityPiece (i : ZMod 2) :
     Submodule R (SuperMvPowerSeries par (gradeInvolution 𝒬 : Q →ₐ[R] Q)) where
   carrier := {x | ∀ J, x.coeff J ∈ 𝒬 (i - oddDegree par J)}
@@ -107,7 +119,7 @@ theorem mem_parityPiece_iff {i : ZMod 2}
     x ∈ parityPiece par 𝒬 i ↔ ∀ J, x.coeff J ∈ 𝒬 (i - oddDegree par J) :=
   Iff.rfl
 
-/-- The monomial `a p^J` has parity `i + |J|₁` when `a` has parity `i`. -/
+/-- The monomial $`a p^J` has parity $`i + |J|_1` when {lean}`a` has parity {lean}`i`. -/
 theorem monomial_mem_parityPiece {i : ZMod 2} {a : Q} (ha : a ∈ 𝒬 i) (J : Γ →₀ ℕ) :
     monomial par (gradeInvolution 𝒬 : Q →ₐ[R] Q) J a ∈ parityPiece par 𝒬 (i + oddDegree par J) := by
   intro K
@@ -123,7 +135,7 @@ theorem C_mem_parityPiece [LinearOrder Γ] {i : ZMod 2} {a : Q} (ha : a ∈ 𝒬
   have h := monomial_mem_parityPiece (par := par) ha 0
   rwa [map_zero, Nat.cast_zero, add_zero, ← C_apply] at h
 
-/-- The variable `p_γ` has parity `par γ`. -/
+/-- The variable $`p_{\gamma}` has parity {lean}`par γ`. -/
 theorem X_mem_parityPiece (γ : Γ) :
     X par (gradeInvolution 𝒬 : Q →ₐ[R] Q) γ ∈ parityPiece par 𝒬 (par γ) := by
   have h := monomial_mem_parityPiece (par := par) (SetLike.GradedOne.one_mem (A := 𝒬))
@@ -160,8 +172,8 @@ instance [LinearOrder Γ] : SetLike.GradedMonoid (parityPiece par 𝒬) where
 /-! ### The parity decomposition -/
 
 variable (par 𝒬) in
-/-- The parity-`i` component of a power series, taken coefficientwise: the coefficient at `p^J` is
-the parity-`(i - |J|₁)` component of the original coefficient. -/
+/-- The parity-{lean}`i` component of a power series, taken coefficientwise: the coefficient at
+$`p^J` is the parity-$`(i - |J|_1)` component of the original coefficient. -/
 private def parityProj (i : ZMod 2) :
     SuperMvPowerSeries par (gradeInvolution 𝒬 : Q →ₐ[R] Q) →ₗ[R]
       SuperMvPowerSeries par (gradeInvolution 𝒬 : Q →ₐ[R] Q) where
@@ -239,7 +251,7 @@ private theorem parityDecompose_comp_coeLinearMap :
   · simp
 
 variable (par 𝒬) in
-/-- **The parity pieces form an internal direct sum**: every power series is uniquely the sum of an
+/-- *The parity pieces form an internal direct sum*: every power series is uniquely the sum of an
 even and an odd one, obtained by splitting each coefficient into its parity components. -/
 theorem isInternal_parityPiece : IsInternal (parityPiece par 𝒬) :=
   (Decomposition.ofLinearMap _ (parityDecompose par 𝒬) coeLinearMap_comp_parityDecompose
@@ -263,7 +275,8 @@ private theorem coe_decompose_parityPiece [LinearOrder Γ]
       decompose_of_mem_same _ (parityProj_mem 1 x), zero_add]
 
 /-- The parity components of a power series are computed coefficientwise: the coefficient of the
-parity-`i` component at `p^J` is the parity-`(i - |J|₁)` component of the coefficient at `p^J`. -/
+parity-{lean}`i` component at $`p^J` is the parity-$`(i - |J|_1)` component of the coefficient at
+$`p^J`. -/
 @[simp]
 theorem coeff_decompose_parityPiece [LinearOrder Γ]
     (x : SuperMvPowerSeries par (gradeInvolution 𝒬 : Q →ₐ[R] Q)) (i : ZMod 2) (J : Γ →₀ ℕ) :
@@ -274,7 +287,7 @@ theorem coeff_decompose_parityPiece [LinearOrder Γ]
 
 /-! ### The parity twist is the grade involution -/
 
-/-- On a power series of parity `i`, the parity twist acts by the sign `(-1) ^ i`. -/
+/-- On a power series of parity {lean}`i`, the parity twist acts by the sign $`(-1)^i`. -/
 theorem twist_apply_of_mem [LinearOrder Γ] {i : ZMod 2}
     {x : SuperMvPowerSeries par (gradeInvolution 𝒬 : Q →ₐ[R] Q)} (hx : x ∈ parityPiece par 𝒬 i) :
     twist par (gradeInvolution 𝒬 : Q →ₐ[R] Q) x = ((-1 : ℤˣ) ^ i) • x := by
@@ -282,7 +295,7 @@ theorem twist_apply_of_mem [LinearOrder Γ] {i : ZMod 2}
   rw [coeff_twist, coeff_smul, AlgEquiv.coe_toAlgHom, gradeInvolution_apply_of_mem (hx J),
     smul_smul, ← uzpow_natCast (R := ZMod 2), ← uzpow_add, add_sub_cancel]
 
-/-- **The parity twist is the grade involution** of the parity grading. -/
+/-- *The parity twist is the grade involution* of the parity grading. -/
 theorem twist_eq_gradeInvolution [LinearOrder Γ] :
     twist par (gradeInvolution 𝒬 : Q →ₐ[R] Q) =
       (gradeInvolution (parityPiece par 𝒬) :
@@ -297,7 +310,7 @@ theorem twist_eq_gradeInvolution [LinearOrder Γ] :
 
 /-! ### Partial derivatives -/
 
-/-- The right derivative in `p_γ` shifts parity by `par γ`. -/
+/-- The right derivative in $`p_{\gamma}` shifts parity by {lean}`par γ`. -/
 theorem pderiv_mem_parityPiece [LinearOrder Γ] (γ : Γ) {i : ZMod 2}
     {x : SuperMvPowerSeries par (gradeInvolution 𝒬 : Q →ₐ[R] Q)} (hx : x ∈ parityPiece par 𝒬 i) :
     pderiv par (gradeInvolution 𝒬 : Q →ₐ[R] Q) γ x ∈ parityPiece par 𝒬 (i + par γ) := by
@@ -313,8 +326,8 @@ theorem pderiv_mem_parityPiece [LinearOrder Γ] (γ : Γ) {i : ZMod 2}
   rw [coeff_pderiv, Units.smul_def, mul_smul_comm, ← Nat.cast_add_one, ← nsmul_eq_mul]
   exact Decomposition.zsmul_mem (nsmul_mem hmem _) _
 
-/-- **The signed Leibniz rule in an odd variable**: for `y` of parity `j`,
-`∂(x y) = x ∂y + (-1) ^ j • ∂x y`. -/
+/-- *The signed Leibniz rule in an odd variable*: for {lean}`y` of parity {lean}`j`,
+$`\partial(x y) = x \partial y + (-1)^j \cdot \partial x y`. -/
 theorem pderiv_mul_of_odd_of_mem [LinearOrder Γ] {γ : Γ} (hγ : par γ = 1) {j : ZMod 2}
     (x : SuperMvPowerSeries par (gradeInvolution 𝒬 : Q →ₐ[R] Q))
     {y : SuperMvPowerSeries par (gradeInvolution 𝒬 : Q →ₐ[R] Q)} (hy : y ∈ parityPiece par 𝒬 j) :
@@ -325,8 +338,8 @@ theorem pderiv_mul_of_odd_of_mem [LinearOrder Γ] {γ : Γ} (hγ : par γ = 1) {
 
 /-! ### Supercommutativity -/
 
-/-- The summands of `x * y` and of `y * x` at the same pair of monomials `K` and `L` differ by the
-Koszul sign of the parities of `x` and `y`. -/
+/-- The summands of $`x \cdot y` and of $`y \cdot x` at the same pair of monomials {lean}`K` and
+{lean}`L` differ by the Koszul sign of the parities of $`x` and $`y`. -/
 private theorem uzpow_smul_mul_pow_gradeInvolution [LinearOrder Γ]
     (h𝒬 : ∀ {i j : ZMod 2} {a b : Q}, a ∈ 𝒬 i → b ∈ 𝒬 j → a * b = ((-1 : ℤˣ) ^ (i * j)) • (b * a))
     {i j : ZMod 2} {K L : Γ →₀ ℕ} (hKL : OddSquarefree par (K + L)) {a b : Q}
@@ -348,9 +361,9 @@ private theorem uzpow_smul_mul_pow_gradeInvolution [LinearOrder Γ]
     decide
   exact key _ _ _ _ i j hε
 
-/-- **The power series ring over a supercommutative coefficient algebra is supercommutative**: if
-the coefficients satisfy `a * b = (-1) ^ (i * j) • (b * a)` for `a` of parity `i` and `b` of parity
-`j`, then so do the power series. -/
+/-- *The power series ring over a supercommutative coefficient algebra is supercommutative*: if the
+coefficients satisfy $`a \cdot b = (-1)^{i \cdot j} \cdot (b \cdot a)` for $`a` of parity {lean}`i`
+and $`b` of parity {lean}`j`, then so do the power series. -/
 theorem mul_eq_uzpow_smul_mul [LinearOrder Γ]
     (h𝒬 : ∀ {i j : ZMod 2} {a b : Q}, a ∈ 𝒬 i → b ∈ 𝒬 j → a * b = ((-1 : ℤˣ) ^ (i * j)) • (b * a))
     {i j : ZMod 2} {x y : SuperMvPowerSeries par (gradeInvolution 𝒬 : Q →ₐ[R] Q)}

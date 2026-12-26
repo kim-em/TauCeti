@@ -9,18 +9,24 @@ public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.TensorProduct.Nontrivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images and fibres of spectra under tensor-product base change
 
-The image of `Spec (C ⊗[A] B) → Spec C` is the inverse image of the image of
-`Spec B → Spec A`. Thus spectral images commute with arbitrary base change, including when
-neither algebra is flat. The proof uses the residue-field criterion for a nonempty fibre and
-the nontrivial tensor product of the two residue fields over their common base residue field.
+The image of $`\operatorname{Spec} (C \otimes_{A} B) \to \operatorname{Spec} C` is the inverse image
+of the image of $`\operatorname{Spec} B \to \operatorname{Spec} A`. Thus spectral images commute
+with arbitrary base change, including when neither algebra is flat. The proof uses the residue-field
+criterion for a nonempty fibre and the nontrivial tensor product of the two residue fields over
+their common base residue field.
 
-For an `R`-algebra `A` with an augmentation `ε : A →ₐ[R] R` and a field `L` over `R`, the fibre of
-`Spec (A ⊗[R] L) → Spec A` over the kernel of `ε` has at most one point, the kernel of the induced
-augmentation `A ⊗[R] L → L` (`PrimeSpectrum.asIdeal_eq_ker_tensorProduct_of_comap_eq_ker`).
+For an $`R`-algebra $`A` with an augmentation $`\varepsilon`, an $`R`-algebra homomorphism from $`A`
+to $`R` and a field $`L` over $`R`, the fibre of
+$`\operatorname{Spec} (A \otimes_{R} L) \to \operatorname{Spec} A` over the kernel of $`\varepsilon`
+has at most one point, the kernel of the induced augmentation $`A \otimes_{R} L \to L`
+({forward}`PrimeSpectrum.asIdeal_eq_ker_tensorProduct_of_comap_eq_ker`).
 -/
 
 public section
@@ -70,10 +76,11 @@ theorem range_comap_algebraMap_tensorProduct
         q.asIdeal.ResidueField B).toRingEquiv.nontrivial
     exact (PrimeSpectrum.nontrivial_iff_mem_rangeComap q).mp inferInstance
 
-/-- Let `ε : A →ₐ[R] R` be an augmentation of an `R`-algebra `A` and `L` a field over `R`. A prime
-of `A ⊗[R] L` lying over the kernel of `ε` is the kernel of the induced augmentation
-`A ⊗[R] L → L`. So the fibre of `Spec (A ⊗[R] L) → Spec A` over a rational point of `A` has at most
-one point. -/
+/-- Let {lean}`ε : A →ₐ[R] R` be an augmentation of an {lean}`R`-algebra {lean}`A` and {lean}`L` a
+field over {lean}`R`. A prime of $`A \otimes_{R} L` lying over the kernel of {lean}`ε` is the kernel
+of the induced augmentation $`A \otimes_{R} L \to L`. So the fibre of
+$`\operatorname{Spec} (A \otimes_{R} L) \to \operatorname{Spec} A` over a rational point of
+{lean}`A` has at most one point. -/
 theorem asIdeal_eq_ker_tensorProduct_of_comap_eq_ker
     {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] (ε : A →ₐ[R] R)
     (L : Type*) [Field L] [Algebra R L] {y : PrimeSpectrum (A ⊗[R] L)}

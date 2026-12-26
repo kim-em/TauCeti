@@ -8,16 +8,19 @@ module
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.RingTheory.TensorProduct.Nontrivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of local algebras over a local ring
 
-For local homomorphisms `R → A` and `R → B` of local rings, the maximal ideals of `A` and `B`
-generate a proper ideal of `A ⊗[R] B`
-(`Algebra.TensorProduct.map_maximalIdeal_sup_map_maximalIdeal_ne_top`). Modulo this ideal the
-tensor product becomes `κ(A) ⊗[κ(R)] κ(B)`, which is nonzero as a tensor product of nonzero vector
-spaces over the field `κ(R)`. Hence `A ⊗[R] B` has a prime lying over the maximal ideals of both
-factors, as used when amalgamating valuation rings.
+For local homomorphisms $`R \to A` and $`R \to B` of local rings, the maximal ideals of $`A` and
+$`B` generate a proper ideal of $`A \otimes_{R} B`
+({forward}`Algebra.TensorProduct.map_maximalIdeal_sup_map_maximalIdeal_ne_top`). Modulo this ideal
+the tensor product becomes $`\kappa(A) \otimes_{\kappa(R)} \kappa(B)`, which is nonzero as a tensor
+product of nonzero vector spaces over the field $`\kappa(R)`. Hence $`A \otimes_{R} B` has a prime
+lying over the maximal ideals of both factors, as used when amalgamating valuation rings.
 -/
 
 public section
@@ -32,8 +35,8 @@ variable {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [IsLocalRing R] 
   [IsLocalRing B] [Algebra R A] [Algebra R B] [IsLocalHom (algebraMap R A)]
   [IsLocalHom (algebraMap R B)]
 
-/-- For local homomorphisms `R → A` and `R → B` of local rings, the extensions of the maximal
-ideals of `A` and `B` to `A ⊗[R] B` together generate a proper ideal. -/
+/-- For local homomorphisms $`R \to A` and $`R \to B` of local rings, the extensions of the maximal
+ideals of {lean}`A` and {lean}`B` to $`A \otimes_{R} B` together generate a proper ideal. -/
 theorem map_maximalIdeal_sup_map_maximalIdeal_ne_top :
     (maximalIdeal A).map (includeLeftRingHom : A →+* A ⊗[R] B) ⊔
       (maximalIdeal B).map (includeRight : B →ₐ[R] A ⊗[R] B).toRingHom ≠ ⊤ := by

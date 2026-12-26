@@ -11,6 +11,8 @@ import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.RingTheory.LocalRing.ResidueField.Fiber.Basic
 import TauCeti.RingTheory.Localization.LocalizationLocalization
 
+set_option doc.verso true
+
 /-!
 # Locality of regular ring maps on the target
 
@@ -117,8 +119,8 @@ private theorem geometricallyRegular_fiber_of_localization_maximal [IsNoetherian
   exact hloc.of_ringEquiv e.symm
 
 variable (R B) in
-/-- A ring map with Noetherian target `B` is regular if and only if the induced local ring map
-at each maximal ideal of `B` is regular. The source is localized at the contracted prime. -/
+/-- A ring map with Noetherian target {lean}`B` is regular if and only if the induced local ring map
+at each maximal ideal of {lean}`B` is regular. The source is localized at the contracted prime. -/
 theorem iff_localization_maximal [IsNoetherianRing B] :
     RegularAlgebraMap R B ↔ ∀ (q : Ideal B) [q.IsMaximal],
       letI := Localization.AtPrime.algebraOfLiesOver (q.under R) q

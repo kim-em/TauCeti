@@ -8,19 +8,22 @@ module
 public import Mathlib.RingTheory.Artinian.Module
 public import TauCeti.Algebra.Star.SelfAdjoint
 
+set_option doc.verso true
+
 /-!
 # Artinian rings with a proper involution
 
 A left Artinian star ring with a proper involution is semisimple. In particular, this applies
 to finite-dimensional star algebras with a positive definite regular trace form, without
-requiring a C*-norm or a completion.
+requiring a C\*-norm or a completion.
 
-Properness means that `star x * x = 0` implies `x = 0`. If `x` belongs to the Jacobson radical,
-then so does `star x * x`, since the radical is a left ideal. The radical is nilpotent, while
+Properness means that $`x^* x = 0` implies $`x = 0`. If $`x` belongs to the Jacobson radical,
+then so does $`x^* x`, since the radical is a left ideal. The radical is nilpotent, while
 a nilpotent self-adjoint element in a proper star ring is zero. Thus the radical vanishes.
 No invariance of the radical under star needs to be assumed.
 
-This abstracts the radical argument used in `TauCeti.BrauerAlgebra.isSemisimpleRing_of_le`
+This abstracts the radical argument used in
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Faithful")}`TauCeti.BrauerAlgebra.isSemisimpleRing_of_le`
 for faithful orthogonal Brauer matrices: properness replaces the matrix realization.
 -/
 

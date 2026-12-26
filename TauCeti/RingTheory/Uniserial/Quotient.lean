@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Jacobson.Module.Filtration
 public import TauCeti.RingTheory.Uniserial.Basic
 
+set_option doc.verso true
+
 /-!
 # Radical filtrations of quotients of uniserial modules
 
@@ -18,7 +20,7 @@ filtration. These statements do not require finite length.
 
 ## References
 
-* W. Crawley-Boevey, *Representations of Algebras* (2025), Section 1.11, Lemma (3).
+* W. Crawley-Boevey, _Representations of Algebras_ (2025), Section 1.11, Lemma (3).
 -/
 
 public section
@@ -30,9 +32,9 @@ open TauCeti
 variable {R S M N : Type*} [Ring R] [Ring S] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module S N] {σ : R →+* S} [RingHomSurjective σ]
 
-/-- If the scalar homomorphism `σ` is surjective, a surjective semilinear map `f` from a uniserial
-module carries the module Jacobson radical onto the radical of its target, including when the
-target is zero. -/
+/-- If the scalar homomorphism {lean}`σ` is surjective, a surjective semilinear map {lean}`f` from a
+uniserial module carries the module Jacobson radical onto the radical of its target, including when
+the target is zero. -/
 theorem map_jacobson_of_surjective_of_total
     [Std.Total (α := Submodule R M) (· ≤ ·)]
     (f : M →ₛₗ[σ] N) (hf : Function.Surjective f) :
@@ -43,9 +45,10 @@ theorem map_jacobson_of_surjective_of_total
     apply (LinearMap.ker f).le_jacobson_of_ne_top_of_total
     exact fun hker ↦ LinearMap.ne_zero_of_surjective hf (LinearMap.ker_eq_top.mp hker)
 
-/-- If the scalar homomorphism `σ` is surjective, a surjective semilinear map `f` from a uniserial
-module preserves every term of the descending module radical filtration. The surjectivity of `f`
-is expressed as `f.range = ⊤` so the simplifier can discharge it for quotient maps. -/
+/-- If the scalar homomorphism {lean}`σ` is surjective, a surjective semilinear map {lean}`f` from a
+uniserial module preserves every term of the descending module radical filtration. The surjectivity
+of {lean}`f` is expressed as {lean}`f.range = ⊤` so the simplifier can discharge it for quotient
+maps. -/
 @[simp] theorem map_radicalPower_of_range_eq_top_of_total
     [Std.Total (α := Submodule R M) (· ≤ ·)]
     (f : M →ₛₗ[σ] N) (hf : f.range = ⊤) (n : ℕ) :

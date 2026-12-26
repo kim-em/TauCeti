@@ -12,51 +12,56 @@ public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import TauCeti.RingTheory.SplitAlgebra.Basic
 import TauCeti.RingTheory.Ideal.GoingUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splinters
 
-A commutative ring `R` is a *splinter* if it is noetherian and reduced and every finite
-`R`-algebra `S` with injective structure map `R → S` is split: the unit map has an `R`-linear
-retraction `S → R` (`TauCeti.SplitAlgebra`). The direct summand theorem asserts that every
+A commutative ring $`R` is a _splinter_ if it is noetherian and reduced and every finite
+$`R`-algebra $`S` with injective structure map $`R \to S` is split: the unit map has an $`R`-linear
+retraction $`S \to R` ({name}`TauCeti.SplitAlgebra`). The direct summand theorem asserts that every
 noetherian regular ring is a splinter.
 
-Reducedness is part of the definition. Without it the self-injective ring `k[ε]/(ε²)` would
-qualify, since every injective map out of a self-injective ring splits. Bhatt's
-scheme-theoretic definition (splitting of `𝒪 → f_* 𝒪` for every finite surjective `f`) forces
-reducedness by applying it to `Spec R_red → Spec R`.
+Reducedness is part of the definition. Without it the self-injective ring
+$`k[\varepsilon]/(\varepsilon^2)` would qualify, since every injective map out of a self-injective
+ring splits. Bhatt's scheme-theoretic definition (splitting of $`\mathcal{O} \to f_* \mathcal{O}`
+for every finite surjective $`f`) forces reducedness by applying it to
+$`\operatorname{Spec} R_{\mathrm{red}} \to \operatorname{Spec} R`.
 
-The definition tests algebras in the universe of `R`. Since a finite algebra is small over its
-base, `TauCeti.Splinter.splitAlgebra` removes this restriction, and with it being a splinter is
-invariant under ring isomorphisms between different universes.
+The definition tests algebras in the universe of $`R`. Since a finite algebra is small over its
+base, {forward}`TauCeti.Splinter.splitAlgebra` removes this restriction, and with it being a
+splinter is invariant under ring isomorphisms between different universes.
 
 ## Main definitions
 
-* `TauCeti.Splinter R`: `R` is noetherian, reduced, and every finite injective `R`-algebra is
-  split.
+* {forward}`TauCeti.Splinter` applied to $`R`: $`R` is noetherian, reduced, and every finite
+  injective $`R`-algebra is split.
 
 ## Main results
 
-* `TauCeti.Splinter.splitAlgebra`: over a splinter, every finite injective algebra, in any
+* {forward}`TauCeti.Splinter.splitAlgebra`: over a splinter, every finite injective algebra, in any
   universe, is split.
-* `TauCeti.Splinter.iff_forall_splitAlgebra`: the defining condition, with test algebras in any
-  universe containing that of `R`.
-* `TauCeti.Splinter.iff_of_ringEquiv`: being a splinter is invariant under ring isomorphism.
-* `TauCeti.Splinter.comap_map_eq_self`: for an injective integral algebra `S` over a
-  splinter `R`, every ideal `I` of `R` is contracted from `S`, i.e. `I S ∩ R = I`.
-* `TauCeti.Splinter.isIntegrallyClosed`: a splinter is integrally closed in its total ring of
-  fractions; in particular a splinter domain is integrally closed.
-* `TauCeti.Splinter.of_isPrincipalIdealRing`: every principal ideal domain, in particular every
-  field and `ℤ`, is a splinter.
+* {forward}`TauCeti.Splinter.iff_forall_splitAlgebra`: the defining condition, with test algebras in
+  any universe containing that of $`R`.
+* {forward}`TauCeti.Splinter.iff_of_ringEquiv`: being a splinter is invariant under ring
+  isomorphism.
+* {forward}`TauCeti.Splinter.comap_map_eq_self`: for an injective integral algebra $`S` over a
+  splinter $`R`, every ideal $`I` of $`R` is contracted from $`S`, i.e. $`I S \cap R = I`.
+* {forward}`TauCeti.Splinter.isIntegrallyClosed`: a splinter is integrally closed in its total ring
+  of fractions; in particular a splinter domain is integrally closed.
+* {forward}`TauCeti.Splinter.of_isPrincipalIdealRing`: every principal ideal domain, in particular
+  every field and $`\mathbb{Z}`, is a splinter.
 
 ## References
 
 * B. Bhatt, L. Ma, Zs. Patakfalvi, K. Schwede, K. Tucker, J. Waldron, J. Witaszek,
-  *Globally `+`-regular varieties and the minimal model program for threefolds in mixed
+  *Globally $`+`-regular varieties and the minimal model program for threefolds in mixed
   characteristic*, Publ. Math. IHÉS 138 (2023), Definition 2.12.
-* B. Bhatt, *Derived splinters in positive characteristic*, Compos. Math. 148 (2012),
+* B. Bhatt, _Derived splinters in positive characteristic_, Compos. Math. 148 (2012),
   Definition 0.1 and Example 1.1.
-* Y. André, *La conjecture du facteur direct*, Publ. Math. IHÉS 127 (2018), §0.1.
+* Y. André, _La conjecture du facteur direct_, Publ. Math. IHÉS 127 (2018), §0.1.
 -/
 
 public section
@@ -65,17 +70,17 @@ namespace TauCeti
 
 universe u v
 
-/-- A commutative ring `R` is a *splinter* if it is noetherian and reduced and every finite
-`R`-algebra with injective structure map is split: its unit map has an `R`-linear retraction.
-The defining condition tests algebras in the universe of `R`; `TauCeti.Splinter.splitAlgebra`
-gives it in every universe. -/
+/-- A commutative ring {lean}`R` is a _splinter_ if it is noetherian and reduced and every finite
+{lean}`R`-algebra with injective structure map is split: its unit map has an {lean}`R`-linear
+retraction. The defining condition tests algebras in the universe of {lean}`R`;
+{forward}`TauCeti.Splinter.splitAlgebra` gives it in every universe. -/
 structure Splinter (R : Type u) [CommRing R] : Prop where
   /-- A splinter is noetherian. -/
   isNoetherianRing : IsNoetherianRing R
   /-- A splinter is reduced. -/
   isReduced : IsReduced R
-  /-- Every finite injective `R`-algebra in the universe of `R` is split. Use
-  `TauCeti.Splinter.splitAlgebra` for algebras in an arbitrary universe. -/
+  /-- Every finite injective {lean}`R`-algebra in the universe of {lean}`R` is split. Use
+  {forward}`TauCeti.Splinter.splitAlgebra` for algebras in an arbitrary universe. -/
   splitAlgebra_of_injective : ∀ (S : Type u) [CommRing S] [Algebra R S] [Module.Finite R S],
     Function.Injective (algebraMap R S) → SplitAlgebra R S
 
@@ -83,8 +88,8 @@ namespace Splinter
 
 variable {R : Type u} [CommRing R]
 
-/-- A finite injective `R`-algebra `S` is split if an isomorphic copy `T` is split whenever it is
-finite and injective. -/
+/-- A finite injective {lean}`R`-algebra {lean}`S` is split if an isomorphic copy {lean}`T` is split
+whenever it is finite and injective. -/
 private theorem splitAlgebra_of_algEquiv {S T : Type*} [CommRing S] [CommRing T] [Algebra R S]
     [Algebra R T] [Module.Finite R S] (e : T ≃ₐ[R] S)
     (hinj : Function.Injective (algebraMap R S))
@@ -95,15 +100,15 @@ private theorem splitAlgebra_of_algEquiv {S T : Type*} [CommRing S] [CommRing T]
   rw [← e.symm.toAlgHom.comp_algebraMap]
   exact e.symm.injective.comp hinj
 
-/-- Over a splinter `R`, every finite `R`-algebra `S` with injective structure map is split,
-whatever the universe of `S`. -/
+/-- Over a splinter {lean}`R`, every finite {lean}`R`-algebra {lean}`S` with injective structure map
+is split, whatever the universe of {lean}`S`. -/
 theorem splitAlgebra (h : Splinter R) {S : Type v} [CommRing S] [Algebra R S]
     [Module.Finite R S] (hinj : Function.Injective (algebraMap R S)) : SplitAlgebra R S := by
   have : Small.{u} S := Module.Finite.small R S
   exact splitAlgebra_of_algEquiv (Shrink.algEquiv R S) hinj (h.splitAlgebra_of_injective _)
 
 /-- A ring is a splinter exactly when it is noetherian and reduced and every finite injective
-algebra in a given universe containing that of `R` is split. -/
+algebra in a given universe containing that of {lean}`R` is split. -/
 theorem iff_forall_splitAlgebra :
     Splinter R ↔ IsNoetherianRing R ∧ IsReduced R ∧
       ∀ (S : Type max u v) [CommRing S] [Algebra R S] [Module.Finite R S],
@@ -136,8 +141,8 @@ theorem iff_of_ringEquiv {R' : Type v} [CommRing R'] (e : R ≃+* R') :
     Splinter R ↔ Splinter R' :=
   ⟨fun h ↦ h.of_ringEquiv e, fun h ↦ h.of_ringEquiv e.symm⟩
 
-/-- Over a splinter `R`, every ideal `I` is contracted from each injective integral `R`-algebra
-`S`: `I S ∩ R = I`. -/
+/-- Over a splinter {lean}`R`, every ideal {lean}`I` is contracted from each injective integral
+{lean}`R`-algebra {lean}`S`: $`I S \cap R = I`. -/
 theorem comap_map_eq_self (h : Splinter R) {S : Type v} [CommRing S] [Algebra R S]
     [Algebra.IsIntegral R S] (hinj : Function.Injective (algebraMap R S)) (I : Ideal R) :
     (I.map (algebraMap R S)).comap (algebraMap R S) = I := by
@@ -185,9 +190,9 @@ theorem isIntegrallyClosed (h : Splinter R) : IsIntegrallyClosed R := by
   rw [IsLocalization.eq_mk'_iff_mul_eq, ← map_mul, mul_comm, hab]
 
 variable (R) in
-/-- Every principal ideal domain is a splinter; in particular every field and `ℤ` are. A finite
-injective algebra `S` has a prime `q` lying over `0`, and `S ⧸ q` is a finite torsion-free module
-over the principal ideal domain, hence free, hence split. -/
+/-- Every principal ideal domain is a splinter; in particular every field and $`\mathbb{Z}` are. A
+finite injective algebra $`S` has a prime $`q` lying over $`0`, and $`S / q` is a finite
+torsion-free module over the principal ideal domain, hence free, hence split. -/
 theorem of_isPrincipalIdealRing [IsDomain R] [IsPrincipalIdealRing R] : Splinter R := by
   refine ⟨inferInstance, inferInstance, fun S _ _ _ hinj ↦ ?_⟩
   obtain ⟨q, hq, hinj'⟩ := Ideal.exists_isPrime_algebraMap_quotient_injective hinj

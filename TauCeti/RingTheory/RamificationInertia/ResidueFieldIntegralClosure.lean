@@ -11,41 +11,48 @@ import TauCeti.Algebra.Ring.Hom
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.LocalRing.ResidueField.Ideal
 import TauCeti.RingTheory.RamificationInertia.Unramified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification of residue fields over a localization
 
-Let `S` be an integral `R`-algebra, `P` a prime of `R` with localization `Rₚ`, and `L` a field
-receiving `S` and `Rₚ` compatibly, generated as a field by the image of `S`. Write
-`𝔔 = ker (S → L)`, so that `L` is the residue field of `S` at `𝔔`. Let `B` be the integral closure
-of `Rₚ` in `L`. Suppose that at every prime `Q ⊇ 𝔔` of `S` over `P` the localization `S_Q` is
-integrally closed and `𝔔` is the kernel of `S → S_Q`.
+Let $`S` be an integral $`R`-algebra, $`P` a prime of $`R` with localization $`R_p`, and $`L` a
+field receiving $`S` and $`R_p` compatibly, generated as a field by the image of $`S`. Write
+$`\mathfrak{Q} = \ker (S \to L)`, so that $`L` is the residue field of $`S` at $`\mathfrak{Q}`. Let
+$`B` be the integral closure of $`R_p` in $`L`. Suppose that at every prime
+$`Q \supseteq \mathfrak{Q}` of $`S` over $`P` the localization $`S_Q` is integrally closed and
+$`\mathfrak{Q}` is the kernel of $`S \to S_Q`.
 
-Then `L` is the fraction field of each such `S_Q`, so `S_Q` contains `B`, and `S_Q` is the
-localization of `B` at the maximal ideal `𝔐 = B ∩ 𝔪_{S_Q}`. Every maximal ideal of `B` arises this
-way from the prime `Q = 𝔐 ∩ S`, and from no other prime. Hence the ramification index and the
-residue field extension of `B` at `𝔐` over `Rₚ` are those of `S` at `Q` over `R`, and:
+Then $`L` is the fraction field of each such $`S_Q`, so $`S_Q` contains $`B`, and $`S_Q` is the
+localization of $`B` at the maximal ideal $`\mathfrak{M} = B \cap \mathfrak{m}_{S_Q}`. Every maximal
+ideal of $`B` arises this way from the prime $`Q = \mathfrak{M} \cap S`, and from no other prime.
+Hence the ramification index and the residue field extension of $`B` at $`\mathfrak{M}` over $`R_p`
+are those of $`S` at $`Q` over $`R`, and:
 
-* `L` is tamely ramified with respect to `Rₚ` iff at every prime `Q ⊇ 𝔔` of `S` over `P` the
-  residue field extension `κ(Q) / κ(P)` is separable and the ramification index of `Q` over `R`
-  is invertible in `κ(P)`;
-* `L` is unramified with respect to `Rₚ` iff at every such `Q` the ramification index is one and
+* $`L` is tamely ramified with respect to $`R_p` iff at every prime $`Q \supseteq \mathfrak{Q}` of
+  $`S` over $`P` the residue field extension $`\kappa(Q) / \kappa(P)` is separable and the
+  ramification index of $`Q` over $`R` is invertible in $`\kappa(P)`;
+* $`L` is unramified with respect to $`R_p` iff at every such $`Q` the ramification index is one and
   the residue field extension is separable.
 
-This is the local computation comparing, along a divisor `V(a)` of `Spec R`, Stacks' notion of a
-cover tamely ramified in codimension one with its affine form
-`TauCeti.Algebra.IsTamelyRamifiedAlong` (see
-`TauCeti.AlgebraicGeometry.isTamelyRamifiedInCodimOne_spec_iff`). There `Rₚ` is the local ring
-at a codimension-one point `P`, `L` is the residue field of a point of the cover over the generic
-point of `Spec Rₚ`, and the normality of `S_Q` comes from `S` being integrally closed in its
-generic fibre. No hypothesis that `Rₚ` is a discrete valuation ring, or that `L` is finite over
-the fraction field of `Rₚ`, is needed.
+This is the local computation comparing, along a divisor $`V(a)` of $`\operatorname{Spec} R`,
+Stacks' notion of a cover tamely ramified in codimension one with its affine form
+{name (scope := "TauCeti.RingTheory.RamificationInertia.TamelyRamifiedAlong")}`TauCeti.Algebra.IsTamelyRamifiedAlong`
+(see
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.CodimensionOne.TamelyRamifiedAlong")}`TauCeti.AlgebraicGeometry.isTamelyRamifiedInCodimOne_spec_iff`).
+There $`R_p` is the local ring at a codimension-one point $`P`, $`L` is the residue field of a point
+of the cover over the generic point of $`\operatorname{Spec} R_p`, and the normality of $`S_Q` comes
+from $`S` being integrally closed in its generic fibre. No hypothesis that $`R_p` is a discrete
+valuation ring, or that $`L` is finite over the fraction field of $`R_p`, is needed.
 
 ## Main results
 
-* `TauCeti.Algebra.isTamelyRamifiedWRT_iff_forall_liesOver`: `L` is tamely ramified with respect
-  to `Rₚ` iff the primes of `S` over `P` containing `𝔔` are tamely ramified over `R`.
-* `TauCeti.Algebra.isUnramifiedWRT_iff_forall_liesOver`: the same for unramified.
+* {forward}`TauCeti.Algebra.isTamelyRamifiedWRT_iff_forall_liesOver`: $`L` is tamely ramified with
+  respect to $`R_p` iff the primes of $`S` over $`P` containing $`\mathfrak{Q}` are tamely ramified
+  over $`R`.
+* {forward}`TauCeti.Algebra.isUnramifiedWRT_iff_forall_liesOver`: the same for unramified.
 
 ## References
 
@@ -67,7 +74,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.IsIntegr
   [IsScalarTower R S L] [IsScalarTower R Rₚ L]
 
 variable (R Rₚ L) in
-/-- The image of `S` in `L` lies in the integral closure of `Rₚ`. -/
+/-- The image of {lean}`S` in {lean}`L` lies in the integral closure of {lean}`Rₚ`. -/
 private noncomputable def toIntegralClosure : S →+* integralClosure Rₚ L :=
   (algebraMap S L).codRestrict (integralClosure Rₚ L) fun s ↦
     ((Algebra.IsIntegral.isIntegral (R := R) s).map (IsScalarTower.toAlgHom R S L)).tower_top
@@ -81,7 +88,7 @@ variable (Q : Ideal S) [Q.IsPrime]
   (hker : RingHom.ker (algebraMap S (Localization.AtPrime Q)) = RingHom.ker (algebraMap S L))
 include hker
 
-/-- The elements of `S` outside `Q` do not vanish in `L`. -/
+/-- The elements of {lean}`S` outside {lean}`Q` do not vanish in {lean}`L`. -/
 private theorem algebraMap_ne_zero_of_notMem {t : S} (ht : t ∉ Q) : algebraMap S L t ≠ 0 := by
   intro h
   have h0 : algebraMap S (Localization.AtPrime Q) t = 0 := by
@@ -90,7 +97,7 @@ private theorem algebraMap_ne_zero_of_notMem {t : S} (ht : t ∉ Q) : algebraMap
   rw [h0] at hu
   exact not_isUnit_zero hu
 
-/-- The map `S_Q → L` induced by `S → L`. -/
+/-- The map $`S_Q \to L` induced by $`S \to L`. -/
 private noncomputable def localizationToField : Localization.AtPrime Q →+* L :=
   IsLocalization.lift (M := Q.primeCompl) (g := algebraMap S L) fun t ↦
     (algebraMap_ne_zero_of_notMem Q hker t.property).isUnit
@@ -116,9 +123,9 @@ include R P hL
 variable (P Rₚ)
 
 omit [Algebra.IsIntegral R S] in
-/-- Every element of `L` integral over `Rₚ` comes from `S_Q`: `L` is the fraction field of the
-integrally closed domain `S_Q`, and such an element becomes integral over `R` after multiplication
-by an element of `R ∖ P`, which is a unit in `S_Q`. -/
+/-- Every element of {lean}`L` integral over {lean}`Rₚ` comes from $`S_Q`: {lean}`L` is the fraction
+field of the integrally closed domain $`S_Q`, and such an element becomes integral over {lean}`R`
+after multiplication by an element of $`R \setminus P`, which is a unit in $`S_Q`. -/
 private theorem exists_localizationToField_eq (b : integralClosure Rₚ L) :
     ∃ y, localizationToField Q hker y = b := by
   let ψ := localizationToField Q hker
@@ -162,8 +169,8 @@ private theorem integralClosure_le_range :
     (integralClosure Rₚ L).toSubring ≤ (localizationToField Q hker).range :=
   fun b hb ↦ exists_localizationToField_eq P Rₚ Q hker hL ⟨b, hb⟩
 
-/-- The embedding of the integral closure of `Rₚ` in `L` into `S_Q`: the inverse of the injective
-map `S_Q → L` on its range. -/
+/-- The embedding of the integral closure of {lean}`Rₚ` in {lean}`L` into $`S_Q`: the inverse of the
+injective map $`S_Q \to L` on its range. -/
 private noncomputable def fromIntegralClosure :
     integralClosure Rₚ L →+* Localization.AtPrime Q :=
   (integralClosure Rₚ L).toSubring.subtype.codRestrictOfInjective
@@ -202,7 +209,7 @@ private theorem fromIntegralClosure_algebraMap (r : R) :
       ← IsScalarTower.algebraMap_apply]
   rw [this, fromIntegralClosure_toIntegralClosure, ← IsScalarTower.algebraMap_apply]
 
-/-- The maximal ideal of `B` cut out by `S_Q`. -/
+/-- The maximal ideal of $`B` cut out by $`S_Q`. -/
 private noncomputable def maximalIdealOfLocalization : Ideal (integralClosure Rₚ L) :=
   (maximalIdeal (Localization.AtPrime Q)).comap (fromIntegralClosure P Rₚ Q hker hL)
 
@@ -236,7 +243,7 @@ private instance isMaximal_maximalIdealOfLocalization :
   Ideal.IsMaximal.of_liesOver_isMaximal _ (maximalIdeal Rₚ)
 
 omit [IsLocalRing Rₚ] in
-/-- `S_Q` is the localization of `B` at `𝔐`. -/
+/-- $`S_Q` is the localization of $`B` at $`\mathfrak{M}`. -/
 private theorem isLocalization_atPrime :
     letI := (fromIntegralClosure P Rₚ Q hker hL).toAlgebra
     IsLocalization.AtPrime (Localization.AtPrime Q)
@@ -257,8 +264,8 @@ private theorem isLocalization_atPrime :
   · exact ⟨1, by rw [fromIntegralClosure_injective P Rₚ Q hker hL h]⟩
 
 omit [IsLocalRing Rₚ] in
-/-- `𝔐` is the only maximal ideal of `B` over `Q`: an element of another one outside `𝔐` would be
-a unit of `S_Q` whose numerator lies in `Q`. -/
+/-- $`\mathfrak{M}` is the only maximal ideal of $`B` over {lean}`Q`: an element of another one
+outside $`\mathfrak{M}` would be a unit of $`S_Q` whose numerator lies in {lean}`Q`. -/
 private theorem eq_maximalIdealOfLocalization (M : Ideal (integralClosure Rₚ L)) [M.IsMaximal]
     (hM : M.comap (toIntegralClosure R Rₚ L) = Q) :
     M = maximalIdealOfLocalization P Rₚ Q hker hL := by
@@ -280,7 +287,7 @@ private theorem eq_maximalIdealOfLocalization (M : Ideal (integralClosure Rₚ L
     exact hu.mul (IsLocalization.map_units _ t)
   exact (IsLocalization.AtPrime.isUnit_to_map_iff _ Q s).mp hsu hsQ
 
-/-- The isomorphism `B_𝔐 ≃ S_Q`. -/
+/-- The isomorphism $`B_{\mathfrak{M}} \simeq S_Q`. -/
 private noncomputable def localizationRingEquiv :
     Localization.AtPrime (maximalIdealOfLocalization P Rₚ Q hker hL) ≃+*
       Localization.AtPrime Q :=
@@ -301,7 +308,8 @@ private theorem localizationRingEquiv_algebraMap (r : R) :
   exact
     (IsLocalization.algEquiv (maximalIdealOfLocalization P Rₚ Q hker hL).primeCompl _ _).commutes _
 
-/-- The ramification index of `B` at `𝔐` over `Rₚ` is that of `S` at `Q` over `R`. -/
+/-- The ramification index of $`B` at $`\mathfrak{M}` over {lean}`Rₚ` is that of {lean}`S` at
+{lean}`Q` over {lean}`R`. -/
 private theorem ramificationIdx_maximalIdealOfLocalization :
     (maximalIdealOfLocalization P Rₚ Q hker hL).ramificationIdx Rₚ = Q.ramificationIdx R := by
   rw [Ideal.ramificationIdx_def, Ideal.ramificationIdx_def,
@@ -321,8 +329,8 @@ private theorem ramificationIdx_maximalIdealOfLocalization :
       (RingHomClass.toRingHom (localizationRingEquiv P Rₚ Q hker hL))).mp
       (localizationRingEquiv P Rₚ Q hker hL).injective, sup_bot_eq]
 
-/-- The residue field extension of `B` at `𝔐` over `Rₚ` is that of `S` at `Q` over `R`, so one is
-separable iff the other is. -/
+/-- The residue field extension of $`B` at $`\mathfrak{M}` over {lean}`Rₚ` is that of {lean}`S` at
+{lean}`Q` over {lean}`R`, so one is separable iff the other is. -/
 private theorem isSeparable_iff_maximalIdealOfLocalization :
     Algebra.IsSeparable (Rₚ ⧸ maximalIdeal Rₚ)
         (integralClosure Rₚ L ⧸ maximalIdealOfLocalization P Rₚ Q hker hL) ↔
@@ -360,8 +368,9 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.IsIntegr
   [IsLocalization.AtPrime Rₚ P] [IsLocalRing Rₚ] {L : Type*} [Field L] [Algebra R L] [Algebra S L]
   [Algebra Rₚ L] [IsScalarTower R S L] [IsScalarTower R Rₚ L]
 
-/-- A maximal ideal `𝔐` of the integral closure `B` of `Rₚ` in `L` lies over the prime `𝔐 ∩ S` of
-`S`, which lies over `P` and contains the kernel of `S → L`. -/
+/-- A maximal ideal $`\mathfrak{M}` of the integral closure $`B` of {lean}`Rₚ` in {lean}`L` lies
+over the prime $`\mathfrak{M} \cap S` of {lean}`S`, which lies over {lean}`P` and contains the
+kernel of $`S \to L`. -/
 private theorem comap_toIntegralClosure_props (M : Ideal (integralClosure Rₚ L))
     [M.LiesOver (maximalIdeal Rₚ)] :
     (M.comap (toIntegralClosure (S := S) R Rₚ L)).under R = P ∧
@@ -390,8 +399,9 @@ variable (hL : Subfield.closure (Set.range (algebraMap S L)) = ⊤)
       RingHom.ker (algebraMap S (Localization.AtPrime Q)) = RingHom.ker (algebraMap S L))
 include hL hQ
 
-/-- Every prime `Q` of `S` over `P` containing the kernel of `S → L` is `𝔐 ∩ S` for a maximal ideal
-`𝔐` of `B` over the maximal ideal of `Rₚ`. -/
+/-- Every prime {lean}`Q` of {lean}`S` over {lean}`P` containing the kernel of $`S \to L` is
+$`\mathfrak{M} \cap S` for a maximal ideal $`\mathfrak{M}` of $`B` over the maximal ideal of
+{lean}`Rₚ`. -/
 private theorem exists_comap_toIntegralClosure_eq (Q : Ideal S) [Q.IsPrime] (hQP : Q.under R = P)
     (hkQ : RingHom.ker (algebraMap S L) ≤ Q) :
     ∃ (M : Ideal (integralClosure Rₚ L)) (_ : M.IsMaximal) (_ : M.LiesOver (maximalIdeal Rₚ)),
@@ -402,9 +412,9 @@ private theorem exists_comap_toIntegralClosure_eq (Q : Ideal S) [Q.IsPrime] (hQP
   exact ⟨_, inferInstance, inferInstance,
     comap_maximalIdealOfLocalization (Q.under R) Rₚ Q hk hL⟩
 
-/-- A maximal ideal `𝔐` of `B` over the maximal ideal of `Rₚ` and a prime `Q = 𝔐 ∩ S` of `S` over
-`P` containing the kernel of `S → L` have the same residue field extension, up to isomorphism,
-and the same ramification index. -/
+/-- A maximal ideal $`\mathfrak{M}` of $`B` over the maximal ideal of {lean}`Rₚ` and a prime
+$`Q = \mathfrak{M} \cap S` of {lean}`S` over {lean}`P` containing the kernel of $`S \to L` have the
+same residue field extension, up to isomorphism, and the same ramification index. -/
 private theorem isSeparable_iff_and_ramificationIdx_eq (Q : Ideal S) [Q.IsPrime]
     (hQP : Q.under R = P) (hkQ : RingHom.ker (algebraMap S L) ≤ Q)
     (M : Ideal (integralClosure Rₚ L)) [M.IsMaximal] [M.LiesOver (maximalIdeal Rₚ)]
@@ -425,12 +435,14 @@ private theorem isSeparable_iff_and_ramificationIdx_eq (Q : Ideal S) [Q.IsPrime]
 
 namespace Algebra
 
-/-- **Tame ramification of a residue field over a localization.** Let `S` be an integral
-`R`-algebra, `Rₚ` the localization of `R` at a prime `P`, and `L` a field generated as a field by
-the image of `S`, receiving `S` and `Rₚ` compatibly. Suppose that at every prime `Q` of `S` over
-`P` containing `𝔔 = ker (S → L)` the localization `S_Q` is integrally closed with `𝔔` the kernel
-of `S → S_Q`. Then `L` is tamely ramified with respect to `Rₚ` iff every such `Q` has a separable
-residue field extension over `κ(P)` and a ramification index over `R` invertible in `κ(P)`. -/
+/-- *Tame ramification of a residue field over a localization.* Let {lean}`S` be an integral
+{lean}`R`-algebra, {lean}`Rₚ` the localization of {lean}`R` at a prime {lean}`P`, and {lean}`L` a
+field generated as a field by the image of {lean}`S`, receiving {lean}`S` and {lean}`Rₚ` compatibly.
+Suppose that at every prime $`Q` of {lean}`S` over {lean}`P` containing
+$`\mathfrak{Q} = \ker (S \to L)` the localization $`S_Q` is integrally closed with $`\mathfrak{Q}`
+the kernel of $`S \to S_Q`. Then {lean}`L` is tamely ramified with respect to {lean}`Rₚ` iff every
+such $`Q` has a separable residue field extension over $`\kappa(P)` and a ramification index over
+{lean}`R` invertible in $`\kappa(P)`. -/
 theorem isTamelyRamifiedWRT_iff_forall_liesOver :
     Algebra.IsTamelyRamifiedWRT Rₚ L ↔
       ∀ (Q : Ideal S) [Q.IsPrime], Q.under R = P → RingHom.ker (algebraMap S L) ≤ Q →
@@ -449,10 +461,11 @@ theorem isTamelyRamifiedWRT_iff_forall_liesOver :
     obtain ⟨hs, hn⟩ := h _ hQP hkQ
     exact ⟨hsep.mpr hs, hu.mpr hn⟩
 
-/-- **Unramifiedness of a residue field over a localization.** In the situation of
-`TauCeti.Algebra.isTamelyRamifiedWRT_iff_forall_liesOver`, `L` is unramified with respect to `Rₚ`
-iff every prime `Q` of `S` over `P` containing the kernel of `S → L` has ramification index one
-over `R` and a separable residue field extension over `κ(P)`. -/
+/-- *Unramifiedness of a residue field over a localization.* In the situation of
+{name}`TauCeti.Algebra.isTamelyRamifiedWRT_iff_forall_liesOver`, {lean}`L` is unramified with
+respect to {lean}`Rₚ` iff every prime $`Q` of {lean}`S` over {lean}`P` containing the kernel of
+$`S \to L` has ramification index one over {lean}`R` and a separable residue field extension over
+$`\kappa(P)`. -/
 theorem isUnramifiedWRT_iff_forall_liesOver :
     Algebra.IsUnramifiedWRT Rₚ L ↔
       ∀ (Q : Ideal S) [Q.IsPrime], Q.under R = P → RingHom.ker (algebraMap S L) ≤ Q →

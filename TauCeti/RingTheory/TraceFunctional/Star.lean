@@ -13,29 +13,33 @@ import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.LinearAlgebra.Complex.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sesquilinear trace forms
 
 A linear functional on a star algebra defines the sesquilinear form
-`(x, y) ↦ τ (star x * y)`, conjugate-linear in the first variable.
+$`(x, y) \mapsto \tau(\operatorname{star}(x) \cdot y)`, conjugate-linear in the first variable.
 Moving a left multiplier to the other argument replaces it by its star
-(`LinearMap.traceSesqForm_mul_left`). If the functional preserves star, the form is Hermitian.
-If it is also tracial, its multiplication-pairing radical is star-stable and equals the kernel
-of the form. No positivity is assumed: these facts apply before deciding whether a trace
+({forward}`LinearMap.traceSesqForm_mul_left`). If the functional preserves star, the form is
+Hermitian. If it is also tracial, its multiplication-pairing radical is star-stable and equals the
+kernel of the form. No positivity is assumed: these facts apply before deciding whether a trace
 gives a Hilbert space after quotient and completion.
 
-Over `ℂ`, traciality reduces to self-adjoint elements
-(`LinearMap.forall_map_mul_comm_iff_forall_isSelfAdjoint`) and can be tested on the pairs
-`(star a, a)`: `LinearMap.forall_map_mul_comm_iff_forall_map_star_mul_self` says that a complex
-linear map `f` on a possibly nonunital star algebra satisfies `f (a * b) = f (b * a)` for all `a, b`
-as soon as `f (star a * a) = f (a * star a)` for all `a`. This is polarization: the sesquilinear
-forms `(a, b) ↦ f (star a * b)` and `(a, b) ↦ f (b * star a)` agree on the diagonal, hence
-everywhere.
+Over $`\mathbb{C}`, traciality reduces to self-adjoint elements
+({forward}`LinearMap.forall_map_mul_comm_iff_forall_isSelfAdjoint`) and can be tested on the pairs
+$`(\operatorname{star}(a), a)`:
+{forward}`LinearMap.forall_map_mul_comm_iff_forall_map_star_mul_self` says that a complex linear map
+$`f` on a possibly nonunital star algebra satisfies $`f(a \cdot b) = f(b \cdot a)` for all $`a, b`
+as soon as $`f(\operatorname{star}(a) \cdot a) = f(a \cdot \operatorname{star}(a))` for all $`a`.
+This is polarization: the sesquilinear forms $`(a, b) \mapsto f(\operatorname{star}(a) \cdot b)` and
+$`(a, b) \mapsto f(b \cdot \operatorname{star}(a))` agree on the diagonal, hence everywhere.
 
 ## References
 
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Chapter 4, for sesquilinear trace forms and
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Chapter 4, for sesquilinear trace forms and
   trace radicals of Temperley–Lieb algebras.
 -/
 
@@ -66,8 +70,8 @@ theorem traceSesqForm_isSymm (τ : A →ₗ[R] R) (hstar : ∀ x, τ (star x) = 
   intro x y
   simp only [traceSesqForm_apply, starRingEnd_apply, ← hstar, star_mul, star_star]
 
-/-- In the form `τ.traceSesqForm`, left multiplication by `a` is adjoint to left
-multiplication by `star a`. Neither traciality nor preservation of star is required. -/
+/-- In the form {lean}`τ.traceSesqForm`, left multiplication by {lean}`a` is adjoint to left
+multiplication by {lean}`star a`. Neither traciality nor preservation of star is required. -/
 theorem traceSesqForm_mul_left (τ : A →ₗ[R] R) (a x y : A) :
     τ.traceSesqForm (a * x) y = τ.traceSesqForm x (star a * y) := by
   simp only [traceSesqForm_apply, star_mul, mul_assoc]
@@ -101,7 +105,7 @@ section Polarization
 variable {A M : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModule ℂ A]
   [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [AddCommGroup M] [Module ℂ M]
 
-/-- **Cartesian reduction of traciality.** A complex linear map `f` on a possibly nonunital star
+/-- *Cartesian reduction of traciality.* A complex linear map {lean}`f` on a possibly nonunital star
 algebra vanishes on all commutators if and only if it vanishes on commutators of self-adjoint
 elements. -/
 theorem forall_map_mul_comm_iff_forall_isSelfAdjoint (f : A →ₗ[ℂ] M) :
@@ -114,11 +118,12 @@ theorem forall_map_mul_comm_iff_forall_isSelfAdjoint (f : A →ₗ[ℂ] M) :
           simpa using h a b (selfAdjoint.mem_iff.mp ha) (selfAdjoint.mem_iff.mp hb)
     simpa using LinearMap.congr_fun₂ key x y⟩
 
-/-- **Polarization criterion for traciality.** A complex linear map `f` on a possibly nonunital
-star algebra satisfies `f (a * b) = f (b * a)` for all `a, b` exactly when
-`f (star a * a) = f (a * star a)` for all `a`. Over `ℝ` the criterion fails: on `2 × 2` real
-matrices, `x ↦ x₀₁ - x₁₀` vanishes on the symmetric matrices `aᵀa` and `aaᵀ`, but takes the value
-`1` at `e₀₀e₀₁ = e₀₁` and `0` at `e₀₁e₀₀ = 0`. -/
+/-- *Polarization criterion for traciality.* A complex linear map {lean}`f` on a possibly nonunital
+star algebra satisfies $`f(a \cdot b) = f(b \cdot a)` for all $`a, b` exactly when
+$`f(\operatorname{star}(a) \cdot a) = f(a \cdot \operatorname{star}(a))` for all $`a`. Over
+$`\mathbb{R}` the criterion fails: on $`2 \times 2` real matrices, $`x \mapsto x_{01} - x_{10}`
+vanishes on the symmetric matrices $`a^Ta` and $`aa^T`, but takes the value $`1` at
+$`e_{00}e_{01} = e_{01}` and $`0` at $`e_{01}e_{00} = 0`. -/
 theorem forall_map_mul_comm_iff_forall_map_star_mul_self (f : A →ₗ[ℂ] M) :
     (∀ a b, f (a * b) = f (b * a)) ↔ ∀ a, f (star a * a) = f (a * star a) := by
   refine ⟨fun h a => h _ _, fun h x b => ?_⟩

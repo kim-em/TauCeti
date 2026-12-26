@@ -8,16 +8,19 @@ module
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps to simple modules over a local ring
 
-Over a commutative local ring `R` every simple module is isomorphic to the residue field
-`R ⧸ 𝔪`, and every nontrivial finite module has a simple quotient. Hence a nontrivial finite
-module has a nonzero linear map to every simple module
-(`TauCeti.IsLocalRing.exists_linearMap_ne_zero_of_isSimpleModule`). For a coherent sheaf this
-provides, at a point of its support, a nonzero map from the stalk to any module isomorphic to the
-residue field, which is how dévissage arguments peel a residue field off a stalk.
+Over a commutative local ring $`R` every simple module is isomorphic to the residue field
+$`R / \mathfrak{m}`, and every nontrivial finite module has a simple quotient. Hence a nontrivial
+finite module has a nonzero linear map to every simple module
+({forward}`TauCeti.IsLocalRing.exists_linearMap_ne_zero_of_isSimpleModule`). For a coherent sheaf
+this provides, at a point of its support, a nonzero map from the stalk to any module isomorphic to
+the residue field, which is how dévissage arguments peel a residue field off a stalk.
 -/
 
 public section

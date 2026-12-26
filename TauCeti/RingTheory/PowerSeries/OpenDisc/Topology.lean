@@ -8,91 +8,99 @@ module
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Basic
 public import TauCeti.RingTheory.PowerSeries.Entire.Topology
 public import TauCeti.RingTheory.PowerSeries.GaussFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss topology on series on an open disc
 
-For an ultrametric normed ring `R` and a positive radius `R₀`, the algebra of series on the
-open disc carries the topology of the Gauss norms at all radii `0 < r < R₀`. Convergence is
-convergence in each of these norms, rather than convergence of individual coefficients.
-The resulting uniform ring has a countably generated uniformity, is Hausdorff when `0 < R₀` (hence
-is metrizable), has continuous scalar multiplication, and is complete when `R` is complete.
-Polynomial truncations converge in this topology, and coefficient maps, radius restrictions
-(`radiusHom`), and inclusions from the boundary closed-disc algebra (`ofIsRestricted`) are
-uniformly continuous; the latter two have dense range. The inclusion of entire series is likewise
-uniformly continuous with dense range, and additive maps bounded between smaller-radius Gauss norms
-are uniformly continuous.
+For an ultrametric normed ring $`R` and a positive radius $`R_0`, the algebra of series on the open
+disc carries the topology of the Gauss norms at all radii $`0 < r < R_0`. Convergence is convergence
+in each of these norms, rather than convergence of individual coefficients. The resulting uniform
+ring has a countably generated uniformity, is Hausdorff when $`0 < R_0` (hence is metrizable), has
+continuous scalar multiplication, and is complete when $`R` is complete. Polynomial truncations
+converge in this topology, and coefficient maps, radius restrictions
+({forward}`TauCeti.PowerSeries.OnOpenDisc.radiusHom`), and inclusions from the boundary closed-disc
+algebra ({forward}`TauCeti.PowerSeries.OnOpenDisc.ofIsRestricted`) are uniformly continuous; the
+latter two have dense range. The inclusion of entire series is likewise uniformly continuous with
+dense range, and additive maps bounded between smaller-radius Gauss norms are uniformly continuous.
 
-Restriction embeds the algebra into the product of the smaller closed-disc algebras. Its
-image consists of the families with the same formal coefficients at every radius. Along any
-monotone family indexed by a nonempty directed preorder (in particular, any monotone sequence) of
-radii in `(0, R₀)` tending to `R₀`, the open-disc algebra is isomorphic as a ring and as a uniform
-space to the closed subring of compatible restricted series, and both the induced Gauss uniformity
-(along any cofinal family or sequence tending to `R₀`) and this compatible-series description are
-independent of the chosen family. Over a nontrivial ultrametric normed ring
-with a unit of norm `< 1` (in particular, over any nontrivially normed ultrametric field), no
-zero-neighborhood is bounded and no single ring seminorm, scalar-bounded additive group seminorm,
-or normable space structure represents this topology when `0 < R₀`. These are specializations of
-the Gauss topology of a family of radii in `TauCeti.RingTheory.PowerSeries.GaussFamily`.
+Restriction embeds the algebra into the product of the smaller closed-disc algebras. Its image
+consists of the families with the same formal coefficients at every radius. Along any monotone
+family indexed by a nonempty directed preorder (in particular, any monotone sequence) of radii in
+$`(0, R_0)` tending to $`R_0`, the open-disc algebra is isomorphic as a ring and as a uniform space
+to the closed subring of compatible restricted series, and both the induced Gauss uniformity (along
+any cofinal family or sequence tending to $`R_0`) and this compatible-series description are
+independent of the chosen family. Over a nontrivial ultrametric normed ring with a unit of norm
+$`< 1` (in particular, over any nontrivially normed ultrametric field), no zero-neighborhood is
+bounded and no single ring seminorm, scalar-bounded additive group seminorm, or normable space
+structure represents this topology when $`0 < R_0`. These are specializations of the Gauss topology
+of a family of radii in {module}`TauCeti.RingTheory.PowerSeries.GaussFamily`.
 
 ## Main definitions
 
-* `TauCeti.PowerSeries.OnOpenDisc.restrict`, `TauCeti.PowerSeries.OnOpenDisc.restrictFamily`, and
-  `TauCeti.PowerSeries.OnOpenDisc.restrictSubfamily`: closed-disc restriction to a single smaller
-  positive radius, to all radii in `(0, R₀)` at once, and along a subfamily.
-* `TauCeti.PowerSeries.OnOpenDisc.uniformSpace`: the Gauss uniformity on
-  `PowerSeries.OnOpenDisc.subring R R₀`.
-* `TauCeti.PowerSeries.OnOpenDisc.radiusSeq`: the canonical strictly increasing sequence of radii
-  `(1 - (n + 2)⁻¹) * R₀` exhausting `(0, R₀)` when `0 < R₀`.
-* `TauCeti.PowerSeries.OnOpenDisc.compatibleRingEquiv` and
-  `TauCeti.PowerSeries.OnOpenDisc.compatibleUniformEquiv`: ring and uniform equivalences with the
-  subring of compatible restricted series along any monotone family (indexed by a nonempty directed
-  preorder) of radii in `(0, R₀)` tending to `R₀`.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.restrict`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.restrictFamily`, and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.restrictSubfamily`: closed-disc restriction to a single
+  smaller positive radius, to all radii in $`(0, R_0)` at once, and along a subfamily.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.uniformSpace`: the Gauss uniformity on
+  $`\operatorname{subring}(R, R_0)`.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.radiusSeq`: the canonical strictly increasing sequence of
+  radii $`(1 - (n + 2)^{-1}) \cdot R_0` exhausting $`(0, R_0)` when $`0 < R_0`.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.compatibleRingEquiv` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.compatibleUniformEquiv`: ring and uniform equivalences
+  with the subring of compatible restricted series along any monotone family (indexed by a nonempty
+  directed preorder) of radii in $`(0, R_0)` tending to $`R_0`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.OnOpenDisc.tendsto_iff`,
-  `TauCeti.PowerSeries.OnOpenDisc.tendsto_iff_of_cofinal_radius`, and
-  `TauCeti.PowerSeries.OnOpenDisc.tendsto_iff_of_tendsto`: convergence on the open disc, tested at
-  all radii in `(0, R₀)`, along any cofinal family, or along any family tending to `R₀`.
-* `TauCeti.PowerSeries.OnOpenDisc.tendsto_polynomialHom_trunc`,
-  `TauCeti.PowerSeries.OnOpenDisc.denseRange_polynomialHom`,
-  `TauCeti.PowerSeries.OnOpenDisc.ringHom_ext`, and
-  `TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_coeff`: polynomial truncation convergence,
-  density of polynomials, determination of continuous ring homomorphisms, and uniform continuity
-  of coefficients (when `0 < R₀`).
-* `TauCeti.PowerSeries.OnOpenDisc.range_restrictFamily`,
-  `TauCeti.PowerSeries.OnOpenDisc.range_restrictSubfamily_of_cofinal_radius`,
-  `TauCeti.PowerSeries.OnOpenDisc.comap_restrictSubfamily_eq_uniformSpace_of_cofinal_radius`, and
-  `TauCeti.PowerSeries.OnOpenDisc.comap_restrictSubfamily_eq_of_cofinal_radius`: the restriction
-  image and sequence-independent induction of the open-disc Gauss uniformity.
-* `TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_radiusHom`,
-  `TauCeti.PowerSeries.OnOpenDisc.denseRange_radiusHom`,
-  `TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_ofIsRestricted`,
-  `TauCeti.PowerSeries.OnOpenDisc.denseRange_ofIsRestricted`,
-  `TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_inclusion_entire`, and
-  `TauCeti.PowerSeries.OnOpenDisc.denseRange_inclusion_entire`: uniform continuity and dense range
-  of radius restriction and of the inclusions of boundary closed-disc and entire series.
-* `TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_of_norm_restrict_le`: uniform continuity of
-  additive maps between open-disc subrings bounded between smaller-radius Gauss norms.
-* `TauCeti.PowerSeries.OnOpenDisc.compatibleRingEquiv_symm_eq_iff`: independence of the monotone
-  family (indexed by a nonempty directed preorder) in the compatible-series description.
-* `TauCeti.PowerSeries.OnOpenDisc.not_isBounded_of_mem_nhds_zero`,
-  `TauCeti.PowerSeries.OnOpenDisc.not_exists_ringSeminorm_toTopologicalSpace_eq`,
-  `OnOpenDisc.not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_polynomialHom_C_mul_le`,
-  `OnOpenDisc.not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le`, and
-  `TauCeti.PowerSeries.OnOpenDisc.not_isNormableSpace`: when `0 < R₀`, no zero-neighborhood is
-  bounded and no compatible ring seminorm, scalar-bounded additive group seminorm, or normable
-  space structure represents the open-disc Gauss topology over a nontrivial ultrametric normed ring
-  with a unit of norm `< 1` (in particular, over a nontrivially normed ultrametric field).
-* Instances: `IsUniformAddGroup`, `IsTopologicalRing`, `ContinuousSMul`,
-  `Filter.IsCountablyGenerated` on the uniformity `𝓤 (OnOpenDisc.subring R R₀)`, `T2Space` when
-  `0 < R₀` (hence `MetrizableSpace`), and over complete coefficients (`[CompleteSpace R]`)
-  `CompleteSpace` on `PowerSeries.OnOpenDisc.subring R R₀`.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.tendsto_iff`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.tendsto_iff_of_cofinal_radius`, and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.tendsto_iff_of_tendsto`: convergence on the open disc,
+  tested at all radii in $`(0, R_0)`, along any cofinal family, or along any family tending to
+  $`R_0`.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.tendsto_polynomialHom_trunc`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.denseRange_polynomialHom`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.ringHom_ext`, and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_coeff`: polynomial truncation
+  convergence, density of polynomials, determination of continuous ring homomorphisms, and uniform
+  continuity of coefficients (when $`0 < R_0`).
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.range_restrictFamily`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.range_restrictSubfamily_of_cofinal_radius`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.comap_restrictSubfamily_eq_uniformSpace_of_cofinal_radius`,
+  and {forward}`TauCeti.PowerSeries.OnOpenDisc.comap_restrictSubfamily_eq_of_cofinal_radius`: the
+  restriction image and sequence-independent induction of the open-disc Gauss uniformity.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_radiusHom`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.denseRange_radiusHom`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_ofIsRestricted`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.denseRange_ofIsRestricted`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_inclusion_entire`, and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.denseRange_inclusion_entire`: uniform continuity and
+  dense range of radius restriction and of the inclusions of boundary closed-disc and entire series.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_of_norm_restrict_le`: uniform
+  continuity of additive maps between open-disc subrings bounded between smaller-radius Gauss norms.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.compatibleRingEquiv_symm_eq_iff`: independence of the
+  monotone family (indexed by a nonempty directed preorder) in the compatible-series description.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.not_isBounded_of_mem_nhds_zero`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.not_exists_ringSeminorm_toTopologicalSpace_eq`,
+  {forward (full := TauCeti.PowerSeries.OnOpenDisc.not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_polynomialHom_C_mul_le)}`OnOpenDisc.not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_polynomialHom_C_mul_le`,
+  {forward (full := TauCeti.PowerSeries.OnOpenDisc.not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le)}`OnOpenDisc.not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le`,
+  and {forward}`TauCeti.PowerSeries.OnOpenDisc.not_isNormableSpace`: when $`0 < R_0`, no
+  zero-neighborhood is bounded and no compatible ring seminorm, scalar-bounded additive group
+  seminorm, or normable space structure represents the open-disc Gauss topology over a nontrivial
+  ultrametric normed ring with a unit of norm $`< 1` (in particular, over a nontrivially normed
+  ultrametric field).
+* Instances: {name}`IsUniformAddGroup`, {name}`IsTopologicalRing`, {name}`ContinuousSMul`,
+  {name}`Filter.IsCountablyGenerated` on the uniformity
+  $`\mathcal{U}(\operatorname{subring}(R, R_0))`, {name}`T2Space` when $`0 < R_0` (hence
+  {name (full := TopologicalSpace.MetrizableSpace)}`MetrizableSpace`), and over complete
+  coefficients ({name}`CompleteSpace` $`R`) {name}`CompleteSpace` on
+  $`\operatorname{subring}(R, R_0)`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -113,15 +121,15 @@ section Radii
 
 variable {R₀ : ℝ}
 
-/-- Any family of radii in `(0, R₀)` tending to `R₀` along a nontrivial filter dominates every
-radius in `(0, R₀)`. -/
+/-- Any family of radii in $`(0, R_0)` tending to {lean}`R₀` along a nontrivial filter dominates
+every radius in $`(0, R_0)`. -/
 theorem cofinal_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hρ : Tendsto (fun i ↦ (ρ i : ℝ)) l (𝓝 R₀)) :
     ∀ r : Set.Ioo (0 : ℝ) R₀, ∃ i, (r : ℝ) ≤ ρ i :=
   fun r ↦ (hρ.eventually (Ici_mem_nhds r.property.2)).exists
 
-/-- Canonical strictly increasing sequence of radii `(1 - (n + 2)⁻¹) * R₀` exhausting `(0, R₀)`
-when `0 < R₀`. -/
+/-- Canonical strictly increasing sequence of radii $`(1 - (n + 2)^{-1}) \cdot R_0` exhausting
+$`(0, R_0)` when $`0 < R_0`. -/
 noncomputable def radiusSeq (R₀ : ℝ) [Fact (0 < R₀)] (n : ℕ) : Set.Ioo (0 : ℝ) R₀ :=
   ⟨(1 - ((n + 2 : ℕ) : ℝ)⁻¹) * R₀, by
     have hR₀ : 0 < R₀ := Fact.out
@@ -130,13 +138,13 @@ noncomputable def radiusSeq (R₀ : ℝ) [Fact (0 < R₀)] (n : ℕ) : Set.Ioo (
     have hinv_lt : ((n + 2 : ℕ) : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (one_lt_two.trans_le hn2)
     exact ⟨mul_pos (sub_pos.mpr hinv_lt) hR₀, mul_lt_of_lt_one_left hR₀ (sub_lt_self 1 hinv_pos)⟩⟩
 
-/-- Underlying real radius of `radiusSeq R₀ n`. -/
+/-- Underlying real radius of {lean}`radiusSeq R₀ n`. -/
 @[simp]
 theorem coe_radiusSeq (R₀ : ℝ) [Fact (0 < R₀)] (n : ℕ) :
     (radiusSeq R₀ n : ℝ) = (1 - ((n + 2 : ℕ) : ℝ)⁻¹) * R₀ :=
   (rfl)
 
-/-- The canonical radius sequence `radiusSeq R₀` is strictly increasing. -/
+/-- The canonical radius sequence {lean}`radiusSeq R₀` is strictly increasing. -/
 theorem strictMono_radiusSeq (R₀ : ℝ) [Fact (0 < R₀)] :
     StrictMono fun n ↦ (radiusSeq R₀ n : ℝ) := by
   intro m n hmn
@@ -145,7 +153,7 @@ theorem strictMono_radiusSeq (R₀ : ℝ) [Fact (0 < R₀)] :
   have hlt : ((m + 2 : ℕ) : ℝ) < (n + 2 : ℕ) := by exact_mod_cast Nat.add_lt_add_right hmn 2
   exact mul_lt_mul_of_pos_right (sub_lt_sub_left (inv_strictAnti₀ hm_pos hlt) 1) hR₀
 
-/-- The canonical radius sequence `radiusSeq R₀` tends to `R₀`. -/
+/-- The canonical radius sequence {lean}`radiusSeq R₀` tends to {lean}`R₀`. -/
 theorem tendsto_radiusSeq (R₀ : ℝ) [Fact (0 < R₀)] :
     Tendsto (fun n ↦ (radiusSeq R₀ n : ℝ)) atTop (𝓝 R₀) := by
   have h0 : Tendsto (fun n : ℕ ↦ ((n + 2 : ℕ) : ℝ)⁻¹) atTop (𝓝 0) :=
@@ -160,8 +168,8 @@ section NormedRing
 variable {R : Type*} [NormedRing R] [IsUltrametricDist R] {R₀ : ℝ}
 
 omit [IsUltrametricDist R] in
-/-- A series lies on the open disc of radius `R₀` exactly when it is restricted at every smaller
-positive radius. -/
+/-- A series lies on the open disc of radius {lean}`R₀` exactly when it is restricted at every
+smaller positive radius. -/
 theorem mem_subring_iff_forall_isRestricted {f : R⟦X⟧} :
     f ∈ OnOpenDisc.subring R R₀ ↔ ∀ r : Set.Ioo (0 : ℝ) R₀, f.IsRestricted r :=
   OnOpenDisc.mem_subring.trans <| onOpenDisc_iff.trans
@@ -204,7 +212,7 @@ theorem restrict_polynomialHom_C {S : Type*} [NormedCommRing S] [IsUltrametricDi
   apply Subtype.ext
   simp
 
-/-- Restriction to a smaller closed disc commutes with `algebraMap` from any base algebra. -/
+/-- Restriction to a smaller closed disc commutes with {name}`algebraMap` from any base algebra. -/
 @[simp]
 theorem restrict_algebraMap {A : Type*} [CommSemiring A] [Algebra A R]
     (r : Set.Ioo (0 : ℝ) R₀) (a : A) :
@@ -231,13 +239,13 @@ theorem restrictFamily_apply (f : OnOpenDisc.subring R R₀) (r : Set.Ioo (0 : �
     restrictFamily f r = restrict r f :=
   GaussFamily.restrictFamily_apply _ f r
 
-/-- Restriction of an open-disc series along a family `ρ : ι → Set.Ioo (0 : ℝ) R₀` of smaller
+/-- Restriction of an open-disc series along a family {lean}`ρ : ι → Set.Ioo (0 : ℝ) R₀` of smaller
 positive radii. -/
 noncomputable def restrictSubfamily {ι : Type*} (ρ : ι → Set.Ioo (0 : ℝ) R₀) :
     OnOpenDisc.subring R R₀ →+* ∀ i, IsRestricted.subring (R := R) (ρ i : ℝ) :=
   GaussFamily.restrictSubfamily (fun _ ↦ mem_subring_iff_forall_isRestricted) ρ
 
-/-- Each component of `restrictSubfamily` is closed-disc restriction at that radius. -/
+/-- Each component of {name}`restrictSubfamily` is closed-disc restriction at that radius. -/
 @[simp]
 theorem restrictSubfamily_apply {ι : Type*} (ρ : ι → Set.Ioo (0 : ℝ) R₀)
     (f : OnOpenDisc.subring R R₀) (i : ι) :
@@ -249,16 +257,16 @@ theorem restrictSubfamily_injective {ι : Type*} [Nonempty ι] (ρ : ι → Set.
     Function.Injective (restrictSubfamily (R := R) ρ) :=
   GaussFamily.restrictSubfamily_injective _ ρ
 
-/-- Along any cofinal family of radii in `(0, R₀)`, the image of `restrictSubfamily` consists of
-families with index-independent formal coefficients. -/
+/-- Along any cofinal family of radii in $`(0, R_0)`, the image of {name}`restrictSubfamily`
+consists of families with index-independent formal coefficients. -/
 theorem range_restrictSubfamily_of_cofinal_radius {ι : Type*} {ρ : ι → Set.Ioo (0 : ℝ) R₀}
     (hρ : ∀ r : Set.Ioo (0 : ℝ) R₀, ∃ i, (r : ℝ) ≤ ρ i) :
     Set.range (restrictSubfamily (R := R) ρ) =
       {g | ∀ i j : ι, ∀ n : ℕ, coeff n (g i : R⟦X⟧) = coeff n (g j : R⟦X⟧)} :=
   GaussFamily.range_restrictSubfamily _ (fun r ↦ r.property.1.le) hρ
 
-/-- Along any cofinal family of radii in `(0, R₀)`, the image of `restrictSubfamily` is closed in
-the product of closed-disc algebras. -/
+/-- Along any cofinal family of radii in $`(0, R_0)`, the image of {name}`restrictSubfamily` is
+closed in the product of closed-disc algebras. -/
 theorem isClosed_range_restrictSubfamily_of_cofinal_radius {ι : Type*}
     {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hρ : ∀ r : Set.Ioo (0 : ℝ) R₀, ∃ i, (r : ℝ) ≤ ρ i) :
     IsClosed (Set.range (restrictSubfamily (R := R) ρ)) :=
@@ -273,13 +281,13 @@ theorem isUniformInducing_restrictFamily :
     IsUniformInducing (restrictFamily (R := R) (R₀ := R₀)) :=
   GaussFamily.isUniformInducing_restrictFamily_uniformSpace _
 
-/-- Restriction along any cofinal family of radii in `(0, R₀)` is uniformly inducing. -/
+/-- Restriction along any cofinal family of radii in $`(0, R_0)` is uniformly inducing. -/
 theorem isUniformInducing_restrictSubfamily_of_cofinal_radius {ι : Type*}
     {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hρ : ∀ r : Set.Ioo (0 : ℝ) R₀, ∃ i, (r : ℝ) ≤ ρ i) :
     IsUniformInducing (restrictSubfamily (R := R) ρ) :=
   GaussFamily.isUniformInducing_restrictSubfamily isUniformInducing_restrictFamily hρ
 
-/-- Restriction along any nonempty cofinal family of radii in `(0, R₀)` is a uniform embedding. -/
+/-- Restriction along any nonempty cofinal family of radii in $`(0, R_0)` is a uniform embedding. -/
 theorem isUniformEmbedding_restrictSubfamily_of_cofinal_radius {ι : Type*} [Nonempty ι]
     {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hρ : ∀ r : Set.Ioo (0 : ℝ) R₀, ∃ i, (r : ℝ) ≤ ρ i) :
     IsUniformEmbedding (restrictSubfamily (R := R) ρ) :=
@@ -293,8 +301,8 @@ theorem comap_restrictSubfamily_eq_uniformSpace_of_cofinal_radius {ι : Type*}
       uniformSpace :=
   GaussFamily.comap_restrictSubfamily_eq_uniformSpace_of_cofinal_radius _ hρ
 
-/-- **Cofinal-family independence of the open-disc Gauss uniformity.** Any two cofinal families of
-radii in `(0, R₀)` induce the exact same uniformity on `OnOpenDisc.subring R R₀`. -/
+/-- *Cofinal-family independence of the open-disc Gauss uniformity.* Any two cofinal families of
+radii in $`(0, R_0)` induce the exact same uniformity on {lean}`OnOpenDisc.subring R R₀`. -/
 theorem comap_restrictSubfamily_eq_of_cofinal_radius {ι₁ ι₂ : Type*}
     {ρ₁ : ι₁ → Set.Ioo (0 : ℝ) R₀} {ρ₂ : ι₂ → Set.Ioo (0 : ℝ) R₀}
     (hρ₁ : ∀ r : Set.Ioo (0 : ℝ) R₀, ∃ i, (r : ℝ) ≤ ρ₁ i)
@@ -305,8 +313,8 @@ theorem comap_restrictSubfamily_eq_of_cofinal_radius {ι₁ ι₂ : Type*}
       (inferInstanceAs (UniformSpace (∀ i, IsRestricted.subring (R := R) (ρ₂ i : ℝ)))) :=
   GaussFamily.comap_restrictSubfamily_eq _ hρ₁ hρ₂
 
-/-- The Gauss uniformity on `OnOpenDisc.subring R R₀` is countably generated (and therefore
-metrizable when `0 < R₀`). -/
+/-- The Gauss uniformity on {lean}`OnOpenDisc.subring R R₀` is countably generated (and therefore
+metrizable when $`0 < R_0`). -/
 instance : (𝓤 (OnOpenDisc.subring R R₀)).IsCountablyGenerated := by
   rcases lt_or_ge 0 R₀ with hR₀ | hR₀
   · have : Fact (0 < R₀) := ⟨hR₀⟩
@@ -316,9 +324,9 @@ instance : (𝓤 (OnOpenDisc.subring R R₀)).IsCountablyGenerated := by
     exact GaussFamily.isCountablyGenerated_uniformity isUniformInducing_restrictFamily
       (σ := id) fun r ↦ ⟨r, le_rfl⟩
 
-/-- **Projective-limit ring isomorphism for the open disc.** Along any monotone family indexed by a
-nonempty directed preorder (in particular, any monotone sequence) of radii in `(0, R₀)` tending to
-`R₀`, the open-disc algebra is isomorphic as a ring to the subring of compatible restricted
+/-- *Projective-limit ring isomorphism for the open disc.* Along any monotone family indexed by a
+nonempty directed preorder (in particular, any monotone sequence) of radii in $`(0, R_0)` tending to
+{lean}`R₀`, the open-disc algebra is isomorphic as a ring to the subring of compatible restricted
 series. -/
 noncomputable def compatibleRingEquiv {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hmono : Monotone fun i ↦ (ρ i : ℝ))
@@ -327,7 +335,7 @@ noncomputable def compatibleRingEquiv {ι : Type*} [Preorder ι] [IsDirectedOrde
   GaussFamily.compatibleRingEquiv (fun _ ↦ mem_subring_iff_forall_isRestricted)
     (fun r ↦ r.property.1.le) hmono (cofinal_of_tendsto hρ)
 
-/-- Each component of `compatibleRingEquiv` is closed-disc restriction at that stage. -/
+/-- Each component of {name}`compatibleRingEquiv` is closed-disc restriction at that stage. -/
 @[simp]
 theorem coe_compatibleRingEquiv_apply {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hmono : Monotone fun i ↦ (ρ i : ℝ))
@@ -337,8 +345,8 @@ theorem coe_compatibleRingEquiv_apply {ι : Type*} [Preorder ι] [IsDirectedOrde
   GaussFamily.coe_compatibleRingEquiv_apply _ (fun r ↦ r.property.1.le) hmono
     (cofinal_of_tendsto hρ) f i
 
-/-- Restricting the open-disc series reconstructed from a compatible family `g` at stage `i`
-recovers `g i`. -/
+/-- Restricting the open-disc series reconstructed from a compatible family {lean}`g` at stage
+{lean}`i` recovers {lean}`g.val i`. -/
 @[simp]
 theorem restrict_compatibleRingEquiv_symm {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
     [Nonempty ι] {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hmono : Monotone fun i ↦ (ρ i : ℝ))
@@ -349,7 +357,7 @@ theorem restrict_compatibleRingEquiv_symm {ι : Type*} [Preorder ι] [IsDirected
     (cofinal_of_tendsto hρ) g i
 
 /-- The underlying formal power series of the open-disc element reconstructed from a compatible
-family `g` agrees with `g i` at every stage `i`. -/
+family {lean}`g` agrees with {lean}`g.val i` at every stage {lean}`i`. -/
 theorem coe_compatibleRingEquiv_symm {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hmono : Monotone fun i ↦ (ρ i : ℝ))
     (hρ : Tendsto (fun i ↦ (ρ i : ℝ)) atTop (𝓝 R₀))
@@ -359,9 +367,9 @@ theorem coe_compatibleRingEquiv_symm {ι : Type*} [Preorder ι] [IsDirectedOrder
   GaussFamily.coe_compatibleRingEquiv_symm _ (fun r ↦ r.property.1.le) hmono
     (cofinal_of_tendsto hρ) g i
 
-/-- **Family independence of the compatible-series description.** Compatible restricted-series
+/-- *Family independence of the compatible-series description.* Compatible restricted-series
 families along any two monotone families (indexed by nonempty directed preorders) of radii in
-`(0, R₀)` tending to `R₀` define the same open-disc series if and only if they have the same
+$`(0, R_0)` tending to {lean}`R₀` define the same open-disc series if and only if they have the same
 underlying formal power series. -/
 theorem compatibleRingEquiv_symm_eq_iff {ι₁ ι₂ : Type*} [Preorder ι₁] [IsDirectedOrder ι₁]
     [Nonempty ι₁] [Preorder ι₂] [IsDirectedOrder ι₂] [Nonempty ι₂]
@@ -375,9 +383,9 @@ theorem compatibleRingEquiv_symm_eq_iff {ι₁ ι₂ : Type*} [Preorder ι₁] [
   GaussFamily.compatibleRingEquiv_symm_eq_iff _ (fun r ↦ r.property.1.le) hmono₁
     (cofinal_of_tendsto hρ₁) hmono₂ (cofinal_of_tendsto hρ₂) g₁ g₂ i₁ i₂
 
-/-- **Projective-limit uniform equivalence for the open disc.** Along any monotone family indexed
-by a nonempty directed preorder (in particular, any monotone sequence) of radii in `(0, R₀)` tending
-to `R₀`, the open-disc algebra with its Gauss uniformity is uniformly equivalent to the closed
+/-- *Projective-limit uniform equivalence for the open disc.* Along any monotone family indexed by a
+nonempty directed preorder (in particular, any monotone sequence) of radii in $`(0, R_0)` tending to
+{lean}`R₀`, the open-disc algebra with its Gauss uniformity is uniformly equivalent to the closed
 subring of compatible restricted series. -/
 noncomputable def compatibleUniformEquiv {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hmono : Monotone fun i ↦ (ρ i : ℝ))
@@ -386,7 +394,7 @@ noncomputable def compatibleUniformEquiv {ι : Type*} [Preorder ι] [IsDirectedO
   GaussFamily.compatibleUniformEquiv isUniformInducing_restrictFamily hmono
     (cofinal_of_tendsto hρ)
 
-/-- `compatibleUniformEquiv` applies on elements as `compatibleRingEquiv`. -/
+/-- {name}`compatibleUniformEquiv` applies on elements as {name}`compatibleRingEquiv`. -/
 @[simp]
 theorem compatibleUniformEquiv_apply {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hmono : Monotone fun i ↦ (ρ i : ℝ))
@@ -395,8 +403,8 @@ theorem compatibleUniformEquiv_apply {ι : Type*} [Preorder ι] [IsDirectedOrder
   GaussFamily.compatibleUniformEquiv_apply isUniformInducing_restrictFamily hmono
     (cofinal_of_tendsto hρ) f
 
-/-- The inverse of `compatibleUniformEquiv` applies on elements as the inverse of
-`compatibleRingEquiv`. -/
+/-- The inverse of {name}`compatibleUniformEquiv` applies on elements as the inverse of
+{name}`compatibleRingEquiv`. -/
 @[simp]
 theorem compatibleUniformEquiv_symm_apply {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
     [Nonempty ι] {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hmono : Monotone fun i ↦ (ρ i : ℝ))
@@ -426,7 +434,7 @@ theorem tendsto_iff_of_cofinal_radius {ι κ : Type*}
   GaussFamily.tendsto_iff_of_cofinal_radius isUniformInducing_restrictFamily hρ
 
 /-- Convergence on the open disc can be tested along any family of smaller positive radii tending
-to `R₀`, for instance along a sequence increasing to `R₀`. -/
+to {lean}`R₀`, for instance along a sequence increasing to {lean}`R₀`. -/
 theorem tendsto_iff_of_tendsto {ι κ : Type*} {l : Filter ι} [l.NeBot]
     {ρ : ι → Set.Ioo (0 : ℝ) R₀} (hρ : Tendsto (fun i ↦ (ρ i : ℝ)) l (𝓝 R₀))
     {F : Filter κ} {f : κ → OnOpenDisc.subring R R₀} {g : OnOpenDisc.subring R R₀} :
@@ -466,7 +474,7 @@ instance : IsTopologicalRing (OnOpenDisc.subring R R₀) :=
 instance : ContinuousSMul R (OnOpenDisc.subring R R₀) :=
   GaussFamily.continuousSMul isUniformInducing_restrictFamily.isInducing coe_smul
 
-/-- Any continuous algebra scalar action on `R` acts continuously on open-disc series. -/
+/-- Any continuous algebra scalar action on {lean}`R` acts continuously on open-disc series. -/
 instance {S : Type*} [CommSemiring S] [TopologicalSpace S] [Algebra S R] [ContinuousSMul S R] :
     ContinuousSMul S (OnOpenDisc.subring R R₀) :=
   IsScalarTower.continuousSMul R
@@ -522,18 +530,18 @@ coefficients. -/
 instance [CompleteSpace R] : CompleteSpace (OnOpenDisc.subring R R₀) :=
   GaussFamily.completeSpace isUniformInducing_restrictFamily
 
-/-- When `0 < R₀`, no zero-neighborhood in `OnOpenDisc.subring R R₀` is bounded in the sense of
-`TauCeti.Huber.IsBounded` over a nontrivial ultrametric normed coefficient ring `R` containing a
-unit of norm `< 1`. -/
+/-- When $`0 < R_0`, no zero-neighborhood in {lean}`OnOpenDisc.subring R R₀` is bounded in the sense
+of {name}`TauCeti.Huber.IsBounded` over a nontrivial ultrametric normed coefficient ring {lean}`R`
+containing a unit of norm $`< 1`. -/
 theorem not_isBounded_of_mem_nhds_zero [Nontrivial R] (hu : ∃ u : Rˣ, ‖(u : R)‖ < 1)
     {U : Set (OnOpenDisc.subring R R₀)} (hU : U ∈ 𝓝 (0 : OnOpenDisc.subring R R₀)) :
     ¬ TauCeti.Huber.IsBounded U :=
   GaussFamily.not_isBounded_of_mem_nhds_zero isUniformInducing_restrictFamily.isInducing
     exists_gt hu hU
 
-/-- **No single ring seminorm represents the open-disc Gauss topology.** When `0 < R₀` and the
-nontrivial ultrametric normed coefficient ring `R` contains a unit of norm `< 1`, no ring seminorm
-on `OnOpenDisc.subring R R₀` induces its Gauss topology. -/
+/-- *No single ring seminorm represents the open-disc Gauss topology.* When $`0 < R_0` and the
+nontrivial ultrametric normed coefficient ring {lean}`R` contains a unit of norm $`< 1`, no ring
+seminorm on {lean}`OnOpenDisc.subring R R₀` induces its Gauss topology. -/
 theorem not_exists_ringSeminorm_toTopologicalSpace_eq [Nontrivial R]
     (hu : ∃ u : Rˣ, ‖(u : R)‖ < 1) :
     ¬ ∃ p : RingSeminorm (OnOpenDisc.subring R R₀),
@@ -542,10 +550,10 @@ theorem not_exists_ringSeminorm_toTopologicalSpace_eq [Nontrivial R]
   GaussFamily.not_exists_ringSeminorm_toTopologicalSpace_eq
     isUniformInducing_restrictFamily.isInducing exists_gt hu
 
-/-- **No scalar-bounded group seminorm represents the open-disc Gauss topology.** When `0 < R₀`
-and the nontrivial ultrametric normed coefficient ring `R` contains a unit of norm `< 1`, no
-additive group seminorm `p` on `OnOpenDisc.subring R R₀` in which left multiplication by constant
-series is bounded by `C * ‖c‖` induces the Gauss topology. -/
+/-- *No scalar-bounded group seminorm represents the open-disc Gauss topology.* When $`0 < R_0` and
+the nontrivial ultrametric normed coefficient ring {lean}`R` contains a unit of norm $`< 1`, no
+additive group seminorm $`p` on {lean}`OnOpenDisc.subring R R₀` in which left multiplication by
+constant series is bounded by $`C \cdot \|c\|` induces the Gauss topology. -/
 theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_polynomialHom_C_mul_le [Nontrivial R]
     (hu : ∃ u : Rˣ, ‖(u : R)‖ < 1) :
     ¬ ∃ (p : AddGroupSeminorm (OnOpenDisc.subring R R₀)) (C : ℝ),
@@ -562,8 +570,8 @@ section Radius
 
 variable {R₁ : ℝ}
 
-/-- Restricting to a closed disc inside `R₁` after `radiusHom h` is restricting directly from
-`R₀`. -/
+/-- Restricting to a closed disc inside {lean}`R₁` after $`\operatorname{radiusHom}(h)` is
+restricting directly from {lean}`R₀`. -/
 @[simp]
 theorem restrict_radiusHom (h : R₁ ≤ R₀) (r : Set.Ioo (0 : ℝ) R₁)
     (f : OnOpenDisc.subring R R₀) :
@@ -590,8 +598,8 @@ theorem denseRange_radiusHom (h : R₁ ≤ R₀) : DenseRange (radiusHom (R := R
   exact Dense.mono (hcomp ▸ Set.range_comp_subset_range _ _)
     (denseRange_polynomialHom (R := R) (R₀ := R₁))
 
-/-- Restricting `ofIsRestricted f` to a smaller positive closed disc applies the closed-disc
-radius restriction `restrictedRadiusHom` from `R₀` to `r`. -/
+/-- Restricting {lean}`ofIsRestricted f` to a smaller positive closed disc applies the closed-disc
+radius restriction {name}`restrictedRadiusHom` from {lean}`R₀` to {lean}`r`. -/
 @[simp]
 theorem restrict_ofIsRestricted (r : Set.Ioo (0 : ℝ) R₀)
     (f : IsRestricted.subring (R := R) R₀) :
@@ -599,22 +607,23 @@ theorem restrict_ofIsRestricted (r : Set.Ioo (0 : ℝ) R₀)
       TauCeti.PowerSeries.restrictedRadiusHom r.property.1.le r.property.2.le f :=
   Subtype.ext (by simp)
 
-/-- Including a smaller closed-disc restriction `restrict r f` back into the open disc of radius
-`r` restricts `f` along `r ≤ R₀`. -/
+/-- Including a smaller closed-disc restriction {lean}`restrict r f` back into the open disc of
+radius {lean}`r` restricts {lean}`f` along $`r \le R_0`. -/
 @[simp]
 theorem ofIsRestricted_restrict (r : Set.Ioo (0 : ℝ) R₀) (f : OnOpenDisc.subring R R₀) :
     ofIsRestricted (restrict r f) = radiusHom r.property.2.le f :=
   Subtype.ext (by simp)
 
-/-- Open-disc radius restriction commutes with `ofIsRestricted` via `restrictedRadiusHom`. -/
+/-- Open-disc radius restriction commutes with {name}`ofIsRestricted` via
+{name}`restrictedRadiusHom`. -/
 theorem radiusHom_ofIsRestricted (h0 : 0 ≤ R₁) (h : R₁ ≤ R₀)
     (f : IsRestricted.subring (R := R) R₀) :
     radiusHom h (ofIsRestricted f) =
       ofIsRestricted (TauCeti.PowerSeries.restrictedRadiusHom h0 h f) :=
   Subtype.ext (by simp)
 
-/-- Every smaller-radius Gauss norm of `ofIsRestricted f` is bounded by the Gauss norm of `f` at
-`R₀`. -/
+/-- Every smaller-radius Gauss norm of {lean}`ofIsRestricted f` is bounded by the Gauss norm of
+{lean}`f` at {lean}`R₀`. -/
 theorem norm_restrict_ofIsRestricted_le [Fact (0 < R₀)] (r : Set.Ioo (0 : ℝ) R₀)
     (f : IsRestricted.subring (R := R) R₀) :
     ‖restrict r (ofIsRestricted f)‖ ≤ ‖f‖ := by
@@ -637,7 +646,7 @@ theorem continuous_ofIsRestricted [Fact (0 < R₀)] :
     Continuous (ofIsRestricted (R := R) (R₀ := R₀)) :=
   uniformContinuous_ofIsRestricted.continuous
 
-/-- Series restricted at `R₀` are dense in series on the open disc of radius `R₀`. -/
+/-- Series restricted at {lean}`R₀` are dense in series on the open disc of radius {lean}`R₀`. -/
 theorem denseRange_ofIsRestricted : DenseRange (ofIsRestricted (R := R) (R₀ := R₀)) := by
   let pHom : Polynomial R → IsRestricted.subring (R := R) R₀ :=
     fun p ↦ ⟨p, isRestricted_polynomial p⟩
@@ -686,10 +695,10 @@ section NormedCommRing
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {R₀ : ℝ} [Fact (0 < R₀)]
 
-/-- **No scalar-bounded group seminorm represents the open-disc Gauss topology.** When `0 < R₀`
-and the nontrivial ultrametric normed commutative ring `R` contains a unit of norm `< 1`, no
-additive group seminorm `p` on `OnOpenDisc.subring R R₀` in which scalar multiplication is bounded
-by `C * ‖c‖` induces the Gauss topology. -/
+/-- *No scalar-bounded group seminorm represents the open-disc Gauss topology.* When $`0 < R_0` and
+the nontrivial ultrametric normed commutative ring {lean}`R` contains a unit of norm $`< 1`, no
+additive group seminorm $`p` on {lean}`OnOpenDisc.subring R R₀` in which scalar multiplication is
+bounded by $`C \cdot \|c\|` induces the Gauss topology. -/
 theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le [Nontrivial R]
     (hu : ∃ u : Rˣ, ‖(u : R)‖ < 1) :
     ¬ ∃ (p : AddGroupSeminorm (OnOpenDisc.subring R R₀)) (C : ℝ),
@@ -705,8 +714,8 @@ section NontriviallyNormedField
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] {R₀ : ℝ} [Fact (0 < R₀)]
 
-/-- Over a nontrivially normed ultrametric field, when `0 < R₀`, no zero-neighborhood in
-`OnOpenDisc.subring K R₀` is bounded in the sense of `TauCeti.Huber.IsBounded`. -/
+/-- Over a nontrivially normed ultrametric field, when $`0 < R_0`, no zero-neighborhood in
+{lean}`OnOpenDisc.subring K R₀` is bounded in the sense of {name}`TauCeti.Huber.IsBounded`. -/
 theorem not_isBounded_of_mem_nhds_zero_of_nontriviallyNormedField
     {U : Set (OnOpenDisc.subring K R₀)} (hU : U ∈ 𝓝 (0 : OnOpenDisc.subring K R₀)) :
     ¬ TauCeti.Huber.IsBounded U :=
@@ -714,7 +723,7 @@ theorem not_isBounded_of_mem_nhds_zero_of_nontriviallyNormedField
     (isUniformInducing_restrictFamily (R := K)).isInducing exists_gt hU
 
 /-- Over a nontrivially normed ultrametric field, no single ring seminorm induces the open-disc
-Gauss topology when `0 < R₀`. -/
+Gauss topology when $`0 < R_0`. -/
 theorem not_exists_ringSeminorm_toTopologicalSpace_eq_of_nontriviallyNormedField :
     ¬ ∃ p : RingSeminorm (OnOpenDisc.subring K R₀),
       p.toSeminormedRing.toUniformSpace.toTopologicalSpace =
@@ -722,9 +731,9 @@ theorem not_exists_ringSeminorm_toTopologicalSpace_eq_of_nontriviallyNormedField
   GaussFamily.not_exists_ringSeminorm_toTopologicalSpace_eq_of_nontriviallyNormedField
     (isUniformInducing_restrictFamily (R := K)).isInducing exists_gt
 
-/-- Over a nontrivially normed ultrametric field, when `0 < R₀`, no additive group seminorm in
+/-- Over a nontrivially normed ultrametric field, when $`0 < R_0`, no additive group seminorm in
 which scalar multiplication (equivalently, left multiplication by constant series) is bounded by
-`C * ‖c‖` induces the open-disc Gauss topology. -/
+$`C \cdot \|c\|` induces the open-disc Gauss topology. -/
 theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le_of_nontriviallyNormedField :
     ¬ ∃ (p : AddGroupSeminorm (OnOpenDisc.subring K R₀)) (C : ℝ),
       p.toSeminormedAddCommGroup.toUniformSpace.toTopologicalSpace =
@@ -734,8 +743,9 @@ theorem not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le_of_nontriv
   not_exists_addGroupSeminorm_toTopologicalSpace_eq_and_smul_le
     ⟨Units.mk0 x (norm_pos_iff.mp hx0), hx1⟩
 
-/-- Over a nontrivially normed ultrametric field `K`, when `0 < R₀`, `OnOpenDisc.subring K R₀` with
-its Gauss topology is not normable as a `K`-vector space. -/
+/-- Over a nontrivially normed ultrametric field {lean}`K`, when $`0 < R_0`,
+{lean}`OnOpenDisc.subring K R₀` with its Gauss topology is not normable as a {lean}`K`-vector space.
+-/
 theorem not_isNormableSpace : ¬ IsNormableSpace K (OnOpenDisc.subring K R₀) :=
   GaussFamily.not_isNormableSpace (isUniformInducing_restrictFamily (R := K)).isInducing exists_gt
     TauCeti.PowerSeries.OnOpenDisc.coe_smul

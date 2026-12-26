@@ -9,51 +9,57 @@ public import Mathlib.Algebra.Group.ForwardDiff
 public import TauCeti.RingTheory.PowerSeries.EvalAt
 import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.RingTheory.PowerSeries.GaussNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forward differences of restricted power series
 
-Let `f = ∑ aₘ Xᵐ` be a power series restricted at a radius `c`, so that `f` converges on the closed
-disc `‖y‖ ≤ c` of a complete ultrametric normed commutative ring `A` with `‖1‖ = 1`. For a point
-`x` and a step `h` in that disc, the forward differences
-`Δₕᵏ f(x) = ∑ᵢ (-1)ᵏ⁻ⁱ C(k, i) f(x + i h)` satisfy the **finite-difference coefficient bound**
+Let $`f = \sum a_m X^m` be a power series restricted at a radius $`c`, so that $`f` converges on the
+closed disc $`\|y\| \le c` of a complete ultrametric normed commutative ring $`A` with $`\|1\| = 1`.
+For a point $`x` and a step $`h` in that disc, the forward differences
+$`\Delta_h^k f(x) = \sum_i (-1)^{k-i} C(k, i) f(x + i h)` satisfy the *finite-difference coefficient
+bound*
 
-```text
+```
 ‖Δₕᵏ f(x)‖ cᵏ ≤ ‖k!‖ ‖h‖ᵏ ‖f‖_c.
 ```
 
-The factor `‖k!‖` comes from the divisibility of the forward differences of the monomials by
-`k!` (`TauCeti.fwdDiff_iter_pow_eq_sum`), which bounds their forward differences termwise
-(`TauCeti.norm_fwdDiff_iter_pow_mul_pow_le`). So over a normed field containing `ℚ_p` the Newton
-interpolation coefficients `Δₕᵏ f(x) / k!` of `f` along the progression `x + i h` are bounded by
-`‖f‖_c (‖h‖ / c)ᵏ`. For a step of norm one this is the bound `‖f‖_c / cᵏ` satisfied by the Hasse
-derivatives `(D⁽ᵏ⁾ f)(x)`, the coefficients of the Taylor expansion of `f` at `x`
-(`PowerSeries.norm_evalAt_hasseDeriv_mul_pow_le_gaussNorm`).
+The factor $`\|k!\|` comes from the divisibility of the forward differences of the monomials by
+$`k!` ({name (scope := "TauCeti.Algebra.Group.ForwardDiff")}`TauCeti.fwdDiff_iter_pow_eq_sum`),
+which bounds their forward differences termwise ({name}`TauCeti.norm_fwdDiff_iter_pow_mul_pow_le`).
+So over a normed field containing $`\mathbb{Q}_p` the Newton interpolation coefficients
+$`\Delta_h^k f(x) / k!` of $`f` along the progression $`x + i h` are bounded by
+$`\|f\|_c (\|h\| / c)^k`. For a step of norm one this is the bound $`\|f\|_c / c^k` satisfied by the
+Hasse derivatives $`(D^{(k)} f)(x)`, the coefficients of the Taylor expansion of $`f` at $`x`
+({name (scope := "TauCeti.RingTheory.PowerSeries.Restricted.Taylor")}`PowerSeries.norm_evalAt_hasseDeriv_mul_pow_le_gaussNorm`).
 
-Combined with the Newton forward-difference formula `f(x + n h) = ∑ₖ C(n, k) Δₕᵏ f(x)`, this gives
-the **finite-difference extrapolation estimate**: if `‖f(x + i h)‖ ≤ ε` for `i < n`, then
+Combined with the Newton forward-difference formula $`f(x + n h) = \sum_k C(n, k) \Delta_h^k f(x)`,
+this gives the *finite-difference extrapolation estimate*: if $`\|f(x + i h)\| \le \varepsilon` for
+$`i < n`, then
 
-```text
+```
 ‖f(x + n h)‖ ≤ max ε (‖n!‖ ‖f‖_c (‖h‖ / c)ⁿ).
 ```
 
 This is the finite-difference counterpart of the Taylor remainder estimate
-`PowerSeries.IsRestricted.norm_evalAt_add_le_max`: small values at `n` consecutive points of a
-progression, rather than small Hasse derivatives at one point, control the next value. These
-are the finite-difference interpolation estimates of the normal-series calculus in Yu's method of
-linear forms in `p`-adic logarithms.
+{name (scope := "TauCeti.RingTheory.PowerSeries.Restricted.Taylor")}`PowerSeries.IsRestricted.norm_evalAt_add_le_max`:
+small values at $`n` consecutive points of a progression, rather than small Hasse derivatives at one
+point, control the next value. These are the finite-difference interpolation estimates of the
+normal-series calculus in Yu's method of linear forms in $`p`-adic logarithms.
 
 ## Main results
 
-* `PowerSeries.IsRestricted.hasSum_fwdDiff_iter_evalAt`: termwise differencing of `f`.
-* `PowerSeries.IsRestricted.norm_fwdDiff_iter_evalAt_mul_pow_le`: the finite-difference
+* {forward}`PowerSeries.IsRestricted.hasSum_fwdDiff_iter_evalAt`: termwise differencing of $`f`.
+* {forward}`PowerSeries.IsRestricted.norm_fwdDiff_iter_evalAt_mul_pow_le`: the finite-difference
   coefficient bound.
-* `PowerSeries.IsRestricted.norm_evalAt_add_nsmul_le_max`: the finite-difference extrapolation
-  estimate.
+* {forward}`PowerSeries.IsRestricted.norm_evalAt_add_nsmul_le_max`: the finite-difference
+  extrapolation estimate.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §1.
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §1.
 -/
 
 public section
@@ -70,9 +76,10 @@ section NormedRing
 variable {R A : Type*} [NormedCommRing R] [NormedRing A] [Algebra R A] [IsBoundedSMul R A]
   [IsUltrametricDist A] [CompleteSpace A] {c : ℝ} {f : R⟦X⟧} {h x : A}
 
-/-- **Termwise differencing of a restricted series.** In a complete ultrametric normed algebra,
-for a series `f = ∑ aₘ Xᵐ` restricted at the radius `c` and a point `x` and a step `h` with
-`‖x‖ ≤ c` and `‖h‖ ≤ c`, the series `∑ aₘ Δₕᵏ (y ↦ yᵐ)(x)` converges to `Δₕᵏ f(x)`. -/
+/-- *Termwise differencing of a restricted series.* In a complete ultrametric normed algebra, for a
+series $`f = \sum a_m X^m` restricted at the radius {lean}`c` and a point {lean}`x` and a step
+{lean}`h` with $`\|x\| \le c` and $`\|h\| \le c`, the series
+$`\sum a_m \Delta_h^k (y \mapsto y^m)(x)` converges to $`\Delta_h^k f(x)`. -/
 theorem IsRestricted.hasSum_fwdDiff_iter_evalAt (hf : f.IsRestricted c) (hh : ‖h‖ ≤ c)
     (hx : ‖x‖ ≤ c) (k : ℕ) :
     HasSum (fun m ↦ coeff m f • Δ_[h]^[k] (fun y : A ↦ y ^ m) x)
@@ -92,11 +99,11 @@ section NormedCommRing
 variable {R A : Type*} [NormedCommRing R] [NormedCommRing A] [Algebra R A] [IsBoundedSMul R A]
   [NormOneClass A] [IsUltrametricDist A] [CompleteSpace A] {c : ℝ} {f : R⟦X⟧} {h x : A}
 
-/-- **The finite-difference coefficient bound.** In a complete ultrametric normed commutative
-algebra with `‖1‖ = 1`, for a series `f` restricted at the radius `c` and a point `x` and a step
-`h` with `‖x‖ ≤ c` and `‖h‖ ≤ c`,
+/-- *The finite-difference coefficient bound.* In a complete ultrametric normed commutative algebra
+with $`\|1\| = 1`, for a series {lean}`f` restricted at the radius {lean}`c` and a point {lean}`x`
+and a step {lean}`h` with $`\|x\| \le c` and $`\|h\| \le c`,
 
-```text
+```
 ‖Δₕᵏ f(x)‖ cᵏ ≤ ‖k!‖ ‖h‖ᵏ ‖f‖_c.
 ``` -/
 theorem IsRestricted.norm_fwdDiff_iter_evalAt_mul_pow_le (hf : f.IsRestricted c) (hh : ‖h‖ ≤ c)
@@ -123,15 +130,16 @@ theorem IsRestricted.norm_fwdDiff_iter_evalAt_mul_pow_le (hf : f.IsRestricted c)
         mul_le_mul_of_nonneg_left (le_gaussNorm _ _ f (hasGaussNorm_of_isRestricted hf) m)
           (by positivity)
 
-/-- **The finite-difference extrapolation estimate.** In a complete ultrametric normed commutative
-algebra with `‖1‖ = 1`, let `f` be restricted at a radius `c > 0` and let `‖x‖ ≤ c`, `‖h‖ ≤ c`.
-If `ε` bounds the values `‖f(x + i h)‖` for `i < n`, then
+/-- *The finite-difference extrapolation estimate.* In a complete ultrametric normed commutative
+algebra with $`\|1\| = 1`, let {lean}`f` be restricted at a radius $`c > 0` and let $`\|x\| \le c`,
+$`\|h\| \le c`. If {lean}`ε` bounds the values $`\|f(x + i h)\|` for $`i < n`, then
 
-```text
+```
 ‖f(x + n h)‖ ≤ max ε (‖n!‖ ‖f‖_c (‖h‖ / c) ^ n).
 ```
 
-For `ε = 0` this bounds `f` at the next point of a progression on which it vanishes. -/
+For $`\varepsilon = 0` this bounds {lean}`f` at the next point of a progression on which it
+vanishes. -/
 theorem IsRestricted.norm_evalAt_add_nsmul_le_max (hf : f.IsRestricted c) (hc : 0 < c)
     (hh : ‖h‖ ≤ c) (hx : ‖x‖ ≤ c) {n : ℕ} {ε : ℝ}
     (hε : ∀ i < n, ‖f.evalAt (x + i • h)‖ ≤ ε) :

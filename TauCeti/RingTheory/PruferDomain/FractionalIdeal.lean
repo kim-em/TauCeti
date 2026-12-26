@@ -7,22 +7,25 @@ module
 
 public import TauCeti.RingTheory.PruferDomain.Basic
 import TauCeti.RingTheory.FractionalIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated fractional ideals of a Prüfer domain
 
-In a Prüfer domain `R`, every nonzero fractional ideal that is finitely generated as an
-`R`-module is invertible. The proof passes to the integral numerator `FractionalIdeal.num`.
+In a Prüfer domain $`R`, every nonzero fractional ideal that is finitely generated as an
+$`R`-module is invertible. The proof passes to the integral numerator {name}`FractionalIdeal.num`.
 
 ## Main statements
 
-* `TauCeti.IsPruferDomain.isUnit_of_fg`: every nonzero finitely generated fractional ideal of a
-  Prüfer domain is invertible.
+* {forward}`TauCeti.IsPruferDomain.isUnit_of_fg`: every nonzero finitely generated fractional ideal
+  of a Prüfer domain is invertible.
 
 ## References
 
-* The reduction to the integral numerator by `FractionalIdeal.equivNumOfIsLocalization` is the
-  argument of Mathlib's `FractionalIdeal.fg_of_isNoetherianRing`.
+* The reduction to the integral numerator by {name}`FractionalIdeal.equivNumOfIsLocalization` is the
+  argument of Mathlib's {name}`FractionalIdeal.fg_of_isNoetherianRing`.
 -/
 
 public section

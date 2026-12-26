@@ -7,17 +7,19 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.Perturbation.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite coefficient tests for uniform Gauss-small perturbations
 
-For a nonzero series `f` restricted at `s` and `0 < r ≤ s`, finitely many coefficient
-comparisons, together with a bound on the tail of a second series `g`, ensure
-`‖f - g‖_t < ‖f‖_t` simultaneously for every `t ∈ [r, s]`. The finite comparisons and
-the tail bound are all made at the single upper radius `s`. The cutoff and the positive
-error tolerance depend only on `f`, `r`, and `s`. Positivity of the lower radius gives
+For a nonzero series $`f` restricted at $`s` and $`0 < r \le s`, finitely many coefficient
+comparisons, together with a bound on the tail of a second series $`g`, ensure
+$`\|f - g\|_t < \|f\|_t` simultaneously for every $`t \in [r, s]`. The finite comparisons and
+the tail bound are all made at the single upper radius $`s`. The cutoff and the positive
+error tolerance depend only on $`f`, $`r`, and $`s`. Positivity of the lower radius gives
 a uniform positive tolerance. An explicit test also applies to any prescribed cutoff
 and tolerance below the lower-radius Gauss norm, with tail bounds on both series
-at `s`.
+at $`s`.
 
 In particular, every sufficiently long polynomial truncation preserves the Gauss norm
 and the complete set of active coefficient indices throughout the interval, including
@@ -27,7 +29,7 @@ splitting assumption is needed.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -97,7 +99,7 @@ variable {R : Type*} [NormedRing R] [IsUltrametricDist R]
 on a closed interval of positive radii. The cutoff and tolerance can be chosen independently
 of the perturbing series, and every larger cutoff works with the same tolerance.
 No restrictedness hypothesis on that series is needed: a bound on its tail already gives
-bounded weighted coefficients via `TauCeti.PowerSeries.hasGaussNorm_of_tail_le`. -/
+bounded weighted coefficients via {name}`TauCeti.PowerSeries.hasGaussNorm_of_tail_le`. -/
 theorem exists_nat_exists_pos_gaussNorm_sub_lt_of_coeff_le_of_tail_le
     (hf : f.IsRestricted s) (hf0 : f ≠ 0) (hr : 0 < r) :
     ∃ N : ℕ, ∃ δ : ℝ, 0 < δ ∧ ∀ M : ℕ, N ≤ M → ∀ g : PowerSeries R,

@@ -11,34 +11,38 @@ public import TauCeti.RingTheory.ReesAlgebra.Grading
 import TauCeti.Algebra.Algebra.Operations
 import TauCeti.RingTheory.ReesAlgebra.AffineBlowup
 import TauCeti.RingTheory.Regular.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-chart Čech sequence of an affine blowup
 
-Let `I = (a, b)` be an ideal of a commutative ring `R`. The blowup `Proj R[It]` of `Spec R` along
-`I` is covered by the two standard charts, the homogeneous localizations of the Rees algebra at
-the degree-one elements `a t` and `b t`. This file computes the two-term Čech complex
-`R → R[It]_(at) × R[It]_(bt) → R[It]_(at · bt)` of this cover at the level of rings.
+Let $`I = (a, b)` be an ideal of a commutative ring $`R`. The blowup $`\operatorname{Proj} R[It]` of
+$`\operatorname{Spec} R` along $`I` is covered by the two standard charts, the homogeneous
+localizations of the Rees algebra at the degree-one elements $`a t` and $`b t`. This file computes
+the two-term Čech complex $`R \to R[It]_{(at)} \times R[It]_{(bt)} \to R[It]_{(at \cdot bt)}` of
+this cover at the level of rings.
 
 ## Main results
 
-* `reesAlgebra.exists_awayMap_sub_awayMap_eq`: every function on the intersection of the two
-  charts is a difference of restrictions of chart functions, so the Čech differential is onto.
-* `reesAlgebra.injective_algebraMap_away_monomialDegreeOne`: if `a` is a non-zero-divisor, the
-  base ring embeds in the chart of `a t`.
-* `reesAlgebra.awayMap_eq_iff_exists_eq_algebraMap`: if `a, b` is a weakly regular sequence and
-  `b` is a non-zero-divisor, two chart functions agree on the intersection exactly when they are
-  the same constant from `R`, so the kernel of the Čech differential is `R`.
+* {forward}`reesAlgebra.exists_awayMap_sub_awayMap_eq`: every function on the intersection of the
+  two charts is a difference of restrictions of chart functions, so the Čech differential is onto.
+* {forward}`reesAlgebra.injective_algebraMap_away_monomialDegreeOne`: if $`a` is a non-zero-divisor,
+  the base ring embeds in the chart of $`a t`.
+* {forward}`reesAlgebra.awayMap_eq_iff_exists_eq_algebraMap`: if $`a, b` is a weakly regular
+  sequence and $`b` is a non-zero-divisor, two chart functions agree on the intersection exactly
+  when they are the same constant from $`R`, so the kernel of the Čech differential is $`R`.
 
 These feed the cohomology of affine blowups along regular pairs: the blowup has no higher
-structure-sheaf cohomology and has `R` as its ring of global functions.
+structure-sheaf cohomology and has $`R` as its ring of global functions.
 
 ## References
 
 * The Stacks Project, [Tag 0AGS](https://stacks.math.columbia.edu/tag/0AGS), for the structure
   sheaf of the blowup of a regular local ring of dimension two.
 * Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/RingTheory/ReesAlgebra/Cech.lean`.
+  [QPainleve/RingTheory/ReesAlgebra/Cech.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/RingTheory/ReesAlgebra/Cech.lean).
 -/
 
 public section
@@ -111,7 +115,8 @@ private theorem isUnit_evalAtOne (ha : a ∈ I) (ha' : a ∈ nonZeroDivisors R) 
   simpa [evalAtOne, coe_monomialDegreeOne] using
     IsLocalization.map_units (FractionRing R) (⟨a, ha'⟩ : nonZeroDivisors R)
 
-/-- The chart `R[It]_(a t) ≅ R[I/a] ⊆ R_a` of a non-zero-divisor, followed by `R_a → Frac R`. -/
+/-- The chart $`R[It]_{(a t)} \cong R[I/a] \subseteq R_a` of a non-zero-divisor, followed by
+$`R_a \to \operatorname{Frac} R`. -/
 private noncomputable abbrev chartToFractionRing (ha : a ∈ I) (ha' : a ∈ nonZeroDivisors R) :
     Away 𝒜 (A ha) →+* FractionRing R :=
   (IsLocalization.Away.lift a (IsLocalization.map_units (FractionRing R) ⟨a, ha'⟩)).comp
@@ -143,7 +148,7 @@ private theorem chartToFractionRing_injective (ha : a ∈ I) (ha' : a ∈ nonZer
     (awayEquivAffineBlowup (Localization.Away a) ha).injective
   rw [hloc.eq_iff, (IsFractionRing.injective R (FractionRing R)).eq_iff]
 
-/-- On the chart of a non-zero-divisor, `chartToFractionRing` is evaluation at `t = 1`. -/
+/-- On the chart of a non-zero-divisor, {name}`chartToFractionRing` is evaluation at $`t = 1`. -/
 private theorem chartToFractionRing_eq_lift (ha : a ∈ I) (ha' : a ∈ nonZeroDivisors R) :
     chartToFractionRing ha ha' = Away.lift 𝒜 (evalAtOne I) (isUnit_evalAtOne ha ha') := by
   ext w

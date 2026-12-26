@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.RingTheory.TensorProduct.Basic
 import TauCeti.RingTheory.TensorProduct.LiftEquiv
 
+set_option doc.verso true
+
 /-!
 # Conjugation and real tensor evaluation
 

@@ -7,15 +7,19 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Tensor products of module actions
 
-The bilinear map `TensorProduct.map₂ (Algebra.lsmul R R N).toLinearMap (LinearMap.mul R H)`
-acts on pure tensors by `(a ⊗ h, n ⊗ h') ↦ a • n ⊗ h * h'`. This file records its interaction
-with the unit and multiplication by `a ⊗ 1`, without choosing a tensor-product module instance.
+The bilinear map obtained by applying {name}`TensorProduct.map₂` to {name}`Algebra.lsmul` and
+{name}`LinearMap.mul` acts on pure tensors by
+$`(a \otimes h, n \otimes h') \mapsto a \cdot n \otimes h \cdot h'`. This file records its
+interaction with the unit and multiplication by $`a \otimes 1`, without choosing a tensor-product
+module instance.
 
 It also records the compatibility of the base-changed action map
-`(A ⊗[B] A) ⊗[R] N → A ⊗[B] N` with multiplication on the middle factor.
+$`(A \otimes_{B} A) \otimes_{R} N \to A \otimes_{B} N` with multiplication on the middle factor.
 -/
 
 public section
@@ -29,7 +33,8 @@ section Action
 variable {R H A N : Type*} [CommSemiring R] [Semiring H] [Algebra R H]
   [Semiring A] [Algebra R A] [AddCommMonoid N] [Module R N] [Module A N] [IsScalarTower R A N]
 
-/-- Multiplying by `a ⊗ 1` before the tensor action is scalar multiplication by `a` afterward. -/
+/-- Multiplying by $`a \otimes 1` before the tensor action is scalar multiplication by {lean}`a`
+afterward. -/
 theorem map₂_lsmul_mul_tmul_one_mul (a : A) (u : A ⊗[R] H) (v : N ⊗[R] H) :
     map₂ (Algebra.lsmul R R N).toLinearMap (LinearMap.mul R H) ((a ⊗ₜ 1) * u) v =
       a • map₂ (Algebra.lsmul R R N).toLinearMap (LinearMap.mul R H) u v := by
@@ -49,7 +54,7 @@ theorem map₂_lsmul_mul_one (v : N ⊗[R] H) :
   | add v v' hv hv' => simp only [map_add, hv, hv']
   | tmul n h => simp [Algebra.TensorProduct.one_def]
 
-/-- Acting by `1 ⊗ h` multiplies the right tensor factor by `h`. -/
+/-- Acting by $`1 \otimes h` multiplies the right tensor factor by {lean}`h`. -/
 theorem map₂_lsmul_mul_one_tmul (h : H) (v : N ⊗[R] H) :
     map₂ (Algebra.lsmul R R N).toLinearMap (LinearMap.mul R H) ((1 : A) ⊗ₜ h) v =
       (LinearMap.mulLeft R h).lTensor N v := by

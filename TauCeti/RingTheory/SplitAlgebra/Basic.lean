@@ -14,52 +14,58 @@ public import Mathlib.RingTheory.TensorProduct.Quotient
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split algebras
 
-An `R`-algebra `S` is *split* over `R` when its unit map `R → S` admits an `R`-linear
-retraction, that is, an `R`-linear map `ρ : S → R` with `ρ 1 = 1`. No multiplicativity is asked
-of `ρ`: the real part `ℂ → ℝ` splits `ℝ → ℂ` although it is not a ring map. This is the notion
-in the statement of the direct summand theorem (Hochster's conjecture, proved by André), which
-asserts that every finite injective algebra over a regular ring is split.
+An $`R`-algebra $`S` is _split_ over $`R` when its unit map $`R \to S` admits an $`R`-linear
+retraction, that is, an $`R`-linear map $`\rho : S \to R` with $`\rho 1 = 1`. No multiplicativity is
+asked of $`\rho`: the real part $`\mathbb{C} \to \mathbb{R}` splits $`\mathbb{R} \to \mathbb{C}`
+although it is not a ring map. This is the notion in the statement of the direct summand theorem
+(Hochster's conjecture, proved by André), which asserts that every finite injective algebra over a
+regular ring is split.
 
 This file sets up the predicate and its elementary laws: the evaluation-at-one description,
 composition along towers, restriction along algebra maps, base change, injectivity of the unit
 map, splittings of free algebras, contraction of ideals and the tensor purity of split algebras.
 The descent of splittings along faithfully flat
 maps and their detection at maximal ideals are in
-`TauCeti/RingTheory/SplitAlgebra/Descent.lean`.
+{module -checked}`TauCeti.RingTheory.SplitAlgebra.Descent`.
 
 ## Main definitions
 
-* `TauCeti.SplitAlgebra R S`: the unit map `R → S` has an `R`-linear retraction.
+* {forward}`TauCeti.SplitAlgebra` $`R` $`S`: the unit map $`R \to S` has an $`R`-linear retraction.
 
 ## Main results
 
-* `TauCeti.splitAlgebra_iff_eval_surjective`: `S` is split exactly when evaluation at `1` on the
-  dual `Module.Dual R S` is surjective.
-* `TauCeti.splitAlgebra_iff_range_eval_eq_top`: `S` is split exactly when the ideal of values
-  `ρ 1` of functionals `ρ : S → R` is the unit ideal.
-* `TauCeti.SplitAlgebra.trans`: splittings compose along a tower `R → S → T`.
-* `TauCeti.SplitAlgebra.of_algHom`: if `T` is split over `R`, so is every `R`-algebra mapping to
-  `T`.
-* `TauCeti.SplitAlgebra.baseChange`: splittings are stable under base change.
-* `TauCeti.SplitAlgebra.quotient`: splittings pass to quotients, `S ⧸ I S` being split over
-  `R ⧸ I` for every ideal `I` of `R`.
-* `TauCeti.SplitAlgebra.algebraMap_injective`: the unit map of a split algebra is injective.
-* `TauCeti.splitAlgebra_of_free`: a nontrivial algebra that is free as a module is split.
-* `TauCeti.SplitAlgebra.comap_map_eq_self`: every ideal `I` of `R` is contracted from a split
-  algebra `S`, i.e. `I S ∩ R = I`.
-* `TauCeti.SplitAlgebra.tmul_one_injective`: a split algebra is tensor-pure, i.e.
-  `m ↦ m ⊗ 1 : M → M ⊗[R] S` is injective for every `R`-module `M`.
-* `TauCeti.not_splitAlgebra_int_rat`: the injective flat map `ℤ → ℚ` is not split.
+* {forward}`TauCeti.splitAlgebra_iff_eval_surjective`: $`S` is split exactly when evaluation at $`1`
+  on the dual {name}`Module.Dual` $`R` $`S` is surjective.
+* {forward}`TauCeti.splitAlgebra_iff_range_eval_eq_top`: $`S` is split exactly when the ideal of
+  values $`\rho 1` of functionals $`\rho : S \to R` is the unit ideal.
+* {forward}`TauCeti.SplitAlgebra.trans`: splittings compose along a tower $`R \to S \to T`.
+* {forward}`TauCeti.SplitAlgebra.of_algHom`: if $`T` is split over $`R`, so is every $`R`-algebra
+  mapping to $`T`.
+* {forward}`TauCeti.SplitAlgebra.baseChange`: splittings are stable under base change.
+* {forward}`TauCeti.SplitAlgebra.quotient`: splittings pass to quotients, $`S / I S` being split
+  over $`R / I` for every ideal $`I` of $`R`.
+* {forward}`TauCeti.SplitAlgebra.algebraMap_injective`: the unit map of a split algebra is
+  injective.
+* {forward}`TauCeti.splitAlgebra_of_free`: a nontrivial algebra that is free as a module is split.
+* {forward}`TauCeti.SplitAlgebra.comap_map_eq_self`: every ideal $`I` of $`R` is contracted from a
+  split algebra $`S`, i.e. $`I S \cap R = I`.
+* {forward}`TauCeti.SplitAlgebra.tmul_one_injective`: a split algebra is tensor-pure, i.e.
+  $`m \mapsto m \otimes 1 : M \to M \otimes_{R} S` is injective for every $`R`-module $`M`.
+* {forward}`TauCeti.not_splitAlgebra_int_rat`: the injective flat map $`\mathbb{Z} \to \mathbb{Q}`
+  is not split.
 
 ## References
 
-* Y. André, *La conjecture du facteur direct*, Publ. Math. IHÉS 127 (2018), §0.1 and
+* Y. André, _La conjecture du facteur direct_, Publ. Math. IHÉS 127 (2018), §0.1 and
   Annexe A.2.
-* B. Bhatt, *On the direct summand conjecture and its derived variant*, Invent. Math. 212
+* B. Bhatt, _On the direct summand conjecture and its derived variant_, Invent. Math. 212
   (2018), Theorem 1.1.
 -/
 
@@ -69,8 +75,9 @@ open TensorProduct
 
 namespace TauCeti
 
-/-- An `R`-algebra `S` is split over `R` when its unit map `R → S` has an `R`-linear retraction:
-some `R`-linear map `ρ : S → R` takes `1` to `1`. The retraction need not be multiplicative. -/
+/-- An {lean}`R`-algebra {lean}`S` is split over {lean}`R` when its unit map $`R \to S` has an
+{lean}`R`-linear retraction: some {lean}`R`-linear map $`\rho : S \to R` takes $`1` to $`1`. The
+retraction need not be multiplicative. -/
 def SplitAlgebra (R S : Type*) [CommSemiring R] [Semiring S] [Algebra R S] : Prop :=
   ∃ ρ : S →ₗ[R] R, ρ 1 = 1
 
@@ -78,25 +85,26 @@ section Semiring
 
 variable {R S T : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
 
-/-- Unfolding `SplitAlgebra`: `S` is split over `R` exactly when some `R`-linear map `S → R`
-takes `1` to `1`. -/
+/-- Unfolding {name}`SplitAlgebra`: {lean}`S` is split over {lean}`R` exactly when some
+{lean}`R`-linear map $`S \to R` takes $`1` to $`1`. -/
 theorem splitAlgebra_iff_exists_linearMap :
     SplitAlgebra R S ↔ ∃ ρ : S →ₗ[R] R, ρ 1 = 1 :=
   Iff.rfl
 
-/-- A linear map `ρ : S → R` with `ρ 1 = 1` splits `S` over `R`. -/
+/-- A linear map $`\rho : S \to R` with {lean}`ρ 1 = 1` splits {lean}`S` over {lean}`R`. -/
 theorem SplitAlgebra.of_map_one (ρ : S →ₗ[R] R) (hρ : ρ 1 = 1) : SplitAlgebra R S :=
   ⟨ρ, hρ⟩
 
-/-- A linear functional `ρ : S → R` whose value at `1` is a unit already gives a splitting,
+/-- A linear functional $`\rho : S \to R` whose value at $`1` is a unit already gives a splitting,
 after rescaling by the inverse of that unit. -/
 theorem SplitAlgebra.of_isUnit_map_one (ρ : S →ₗ[R] R) (hρ : IsUnit (ρ 1)) :
     SplitAlgebra R S :=
   ⟨hρ.unit⁻¹.val • ρ, by simp⟩
 
 variable (R S) in
-/-- `S` is split over `R` exactly when evaluation at `1` on the dual `Hom_R(S, R)` is surjective.
-The range of this evaluation is the ideal of `R` formed by the values `ρ 1`. -/
+/-- {lean}`S` is split over {lean}`R` exactly when evaluation at $`1` on the dual
+$`\operatorname{Hom}_R(S, R)` is surjective. The range of this evaluation is the ideal of {lean}`R`
+formed by the values $`\rho 1`. -/
 theorem splitAlgebra_iff_eval_surjective :
     SplitAlgebra R S ↔ Function.Surjective (Module.Dual.eval R S 1) := by
   refine ⟨fun ⟨ρ, hρ⟩ r ↦ ⟨r • ρ, by simp [hρ]⟩, fun h ↦ ?_⟩
@@ -104,8 +112,9 @@ theorem splitAlgebra_iff_eval_surjective :
   exact ⟨ρ, by rwa [Module.Dual.eval_apply] at hρ⟩
 
 variable (R S) in
-/-- `S` is split over `R` exactly when the ideal of `R` formed by the values `ρ 1` of linear
-functionals `ρ : S → R`, the range of evaluation at `1` on the dual, is the unit ideal. -/
+/-- {lean}`S` is split over {lean}`R` exactly when the ideal of {lean}`R` formed by the values
+$`\rho 1` of linear functionals $`\rho : S \to R`, the range of evaluation at $`1` on the dual, is
+the unit ideal. -/
 theorem splitAlgebra_iff_range_eval_eq_top :
     SplitAlgebra R S ↔ LinearMap.range (Module.Dual.eval R S 1) = ⊤ := by
   rw [splitAlgebra_iff_eval_surjective, LinearMap.range_eq_top]
@@ -115,15 +124,16 @@ variable (R) in
 theorem SplitAlgebra.self : SplitAlgebra R R :=
   ⟨LinearMap.id, rfl⟩
 
-/-- If `T` is split over `R`, then so is every `R`-algebra `S` with an `R`-algebra map to `T`.
-In particular, in a tower `R → S → T` with `T` split over `R`, the middle term is split over
-`R`, and being split is invariant under `R`-algebra isomorphism. -/
+/-- If {lean}`T` is split over {lean}`R`, then so is every {lean}`R`-algebra {lean}`S` with an
+{lean}`R`-algebra map to {lean}`T`. In particular, in a tower $`R \to S \to T` with {lean}`T` split
+over {lean}`R`, the middle term is split over {lean}`R`, and being split is invariant under
+{lean}`R`-algebra isomorphism. -/
 theorem SplitAlgebra.of_algHom [Semiring T] [Algebra R T] (f : S →ₐ[R] T)
     (h : SplitAlgebra R T) : SplitAlgebra R S := by
   obtain ⟨ρ, hρ⟩ := h
   exact ⟨ρ ∘ₗ f.toLinearMap, by simp [hρ]⟩
 
-/-- Being split is invariant under isomorphism of `R`-algebras. -/
+/-- Being split is invariant under isomorphism of {lean}`R`-algebras. -/
 theorem SplitAlgebra.iff_of_equiv [Semiring T] [Algebra R T] (e : S ≃ₐ[R] T) :
     SplitAlgebra R S ↔ SplitAlgebra R T :=
   ⟨of_algHom e.symm.toAlgHom, of_algHom e.toAlgHom⟩
@@ -146,14 +156,14 @@ theorem SplitAlgebra.nontrivial [Nontrivial R] (h : SplitAlgebra R S) : Nontrivi
   h.algebraMap_injective.nontrivial
 
 /-- A nonzero algebra over a semifield that is projective as a module (for instance any
-nonzero algebra over a field) is split: `1` extends to a linear functional taking the
-value `1`. -/
+nonzero algebra over a field) is split: $`1` extends to a linear functional taking the
+value $`1`. -/
 theorem splitAlgebra_of_projective {K : Type*} [Semifield K] [Algebra K S]
     [Module.Projective K S] [Nontrivial S] : SplitAlgebra K S :=
   Module.Projective.exists_dual_eq_one K one_ne_zero
 
-/-- A nontrivial algebra that is free as a module is split: for a basis `b` and any index `i`,
-the functional `x ↦ b.coord i (b i * x)` takes `1` to `1`. -/
+/-- A nontrivial algebra that is free as a module is split: for a basis $`b` and any index $`i`,
+the functional $`x \mapsto \operatorname{coord}_{b,i}(b(i) \cdot x)` takes $`1` to $`1`. -/
 theorem splitAlgebra_of_free [Module.Free R S] [Nontrivial S] : SplitAlgebra R S := by
   let b := Module.Free.chooseBasis R S
   obtain ⟨i⟩ := b.index_nonempty
@@ -165,8 +175,9 @@ section CommSemiring
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
 
-/-- Every ideal of `R` is contracted from a split `R`-algebra `S`: `I S ∩ R = I`. Applying a
-splitting `ρ` to `∑ aᵢ sᵢ` with `aᵢ ∈ I` gives `∑ aᵢ ρ(sᵢ) ∈ I`. -/
+/-- Every ideal of {lean}`R` is contracted from a split {lean}`R`-algebra {lean}`S`:
+$`I S \cap R = I`. Applying a splitting $`\rho` to $`\sum a_i s_i` with $`a_i \in I` gives
+$`\sum a_i \rho(s_i) \in I`. -/
 theorem SplitAlgebra.comap_map_eq_self (h : SplitAlgebra R S) (I : Ideal R) :
     (I.map (algebraMap R S)).comap (algebraMap R S) = I := by
   refine le_antisymm (fun x hx ↦ ?_) Ideal.le_comap_map
@@ -185,8 +196,8 @@ section Tower
 variable {R S T : Type*} [CommSemiring R] [CommSemiring S] [Semiring T] [Algebra R S]
   [Algebra S T] [Algebra R T] [IsScalarTower R S T]
 
-/-- Splittings compose: if `S` is split over `R` and `T` is split over `S`, then `T` is split
-over `R`. -/
+/-- Splittings compose: if {lean}`S` is split over {lean}`R` and {lean}`T` is split over {lean}`S`,
+then {lean}`T` is split over {lean}`R`. -/
 theorem SplitAlgebra.trans (hRS : SplitAlgebra R S) (hST : SplitAlgebra S T) :
     SplitAlgebra R T := by
   obtain ⟨ρ, hρ⟩ := hRS
@@ -199,15 +210,15 @@ section BaseChange
 
 variable {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
 
-/-- Splittings are stable under base change: if `S` is split over `R`, then `R' ⊗[R] S` is split
-over `R'` for every commutative `R`-algebra `R'`. -/
+/-- Splittings are stable under base change: if {lean}`S` is split over {lean}`R`, then
+$`R' \otimes_{R} S` is split over {lean}`R'` for every commutative {lean}`R`-algebra {lean}`R'`. -/
 theorem SplitAlgebra.baseChange (R' : Type*) [CommSemiring R'] [Algebra R R']
     (h : SplitAlgebra R S) : SplitAlgebra R' (R' ⊗[R] S) := by
   obtain ⟨ρ, hρ⟩ := h
   exact ⟨Module.Dual.baseChange R' ρ, by rw [Module.Dual.baseChange_apply_one, hρ, map_one]⟩
 
-/-- A split algebra is tensor-pure: for every `R`-module `M`, the map `m ↦ m ⊗ 1` from `M` to
-`M ⊗[R] S` is injective. -/
+/-- A split algebra is tensor-pure: for every {lean}`R`-module {lean}`M`, the map
+$`m \mapsto m \otimes 1` from {lean}`M` to $`M \otimes_{R} S` is injective. -/
 theorem SplitAlgebra.tmul_one_injective (h : SplitAlgebra R S) (M : Type*) [AddCommMonoid M]
     [Module R M] : Function.Injective fun m : M ↦ m ⊗ₜ[R] (1 : S) := by
   obtain ⟨ρ, hρ⟩ := h
@@ -220,9 +231,9 @@ section Quotient
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Splittings pass to quotients: if `S` is split over `R`, then `S ⧸ I S` is split over `R ⧸ I`
-for every ideal `I` of `R`. This is base change along `R → R ⧸ I`, since `S ⧸ I S` is
-`(R ⧸ I) ⊗[R] S`. -/
+/-- Splittings pass to quotients: if {lean}`S` is split over {lean}`R`, then $`S / I S` is split
+over $`R / I` for every ideal {lean}`I` of {lean}`R`. This is base change along $`R \to R / I`,
+since $`S / I S` is $`(R / I) \otimes_{R} S`. -/
 theorem SplitAlgebra.quotient (h : SplitAlgebra R S) (I : Ideal R) :
     SplitAlgebra (R ⧸ I) (S ⧸ I.map (algebraMap R S)) :=
   (h.baseChange (R ⧸ I)).of_algHom
@@ -232,8 +243,9 @@ end Quotient
 
 section Examples
 
-/-- The injective flat map `ℤ → ℚ` is not split: a `ℤ`-linear map `ρ : ℚ → ℤ` satisfies
-`ρ 1 = 2 * ρ (1 / 2)`, so `ρ 1` is even. In fact `Hom_ℤ(ℚ, ℤ) = 0`. -/
+/-- The injective flat map $`\mathbb{Z} \to \mathbb{Q}` is not split: a $`\mathbb{Z}`-linear map
+$`\rho : \mathbb{Q} \to \mathbb{Z}` satisfies $`\rho(1) = 2 \cdot \rho(1 / 2)`, so $`\rho 1` is
+even. In fact $`\operatorname{Hom}_{\mathbb{Z}}(\mathbb{Q}, \mathbb{Z}) = 0`. -/
 theorem not_splitAlgebra_int_rat : ¬ SplitAlgebra ℤ ℚ := by
   rintro ⟨ρ, hρ⟩
   have h2 : ρ 1 = 2 * ρ (1 / 2) := by

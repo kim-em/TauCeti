@@ -10,31 +10,35 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.Dimension.RankNullity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension counts modulo a regular element
 
-Let `A` be an algebra over a field `K`, `I` an ideal of `A` and `P ∈ A` a nonzerodivisor modulo
-`I`. For subspaces `F, F'` of `A` with `P F' ⊆ F`, the quotient map `A ⧸ I → A ⧸ (I + (P))` maps
-the image `U` of `F` in `A ⧸ I` onto the image of `F` in `A ⧸ (I + (P))`, and the kernel of this
-restriction contains `P` times the image `V` of `F'`, a copy of `V` since multiplication by `P` is
-injective on `A ⧸ I`. Rank–nullity then gives Philippon's exact-sequence bound
+Let $`A` be an algebra over a field $`K`, $`I` an ideal of $`A` and $`P \in A` a nonzerodivisor
+modulo $`I`. For subspaces $`F, F'` of $`A` with $`P F' \subseteq F`, the quotient map
+$`A / I \to A / (I + (P))` maps the image $`U` of $`F` in $`A / I` onto the image of $`F` in
+$`A / (I + (P))`, and the kernel of this restriction contains $`P` times the image $`V` of $`F'`, a
+copy of $`V` since multiplication by $`P` is injective on $`A / I`. Rank–nullity then gives
+Philippon's exact-sequence bound
 
-`dim (F + I + (P)) / (I + (P)) + dim (F' + I) / I ≤ dim (F + I) / I`.
+$`\dim (F + I + (P)) / (I + (P)) + \dim (F' + I) / I \le \dim (F + I) / I`.
 
 Applied to the polynomials of bounded multidegree, this is the inequality between Hilbert
 functions of W00, Lemma 5.4 and Lemma 8.5.
 
 ## Main results
 
-* `IsSMulRegular.finrank_map_sup_span_singleton_add_finrank_map_le`: the exact-sequence bound for
-  arbitrary subspaces `F, F'` of a `K`-algebra with `P F' ⊆ F`.
+* {forward}`IsSMulRegular.finrank_map_sup_span_singleton_add_finrank_map_le`: the exact-sequence
+  bound for arbitrary subspaces $`F, F'` of a $`K`-algebra with $`P F' \subseteq F`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   Lemma 5.4 and Lemma 8.5 (both chapters by D. Roy).
-* P. Philippon, *Lemmes de zéros dans les groupes algébriques commutatifs*, Bull. Soc. Math.
+* P. Philippon, _Lemmes de zéros dans les groupes algébriques commutatifs_, Bull. Soc. Math.
   France 114 (1986), 355–383, Lemma 3.1.
 -/
 
@@ -48,10 +52,11 @@ open Ideal
 
 variable {K A : Type*} [Field K] [CommRing A] [Algebra K A]
 
-/-- **Philippon's exact-sequence bound.** Let `P` be a nonzerodivisor modulo an ideal `I` of a
-`K`-algebra `A`, and let `F, F'` be subspaces of `A` with `P F' ⊆ F`. Then the dimension of the
-image of `F` modulo `I + (P)` plus that of the image of `F'` modulo `I` is at most the dimension of
-the image of `F` modulo `I`. -/
+/-- *Philippon's exact-sequence bound.* Let {lean}`P` be a nonzerodivisor modulo an ideal {lean}`I`
+of a {lean}`K`-algebra {lean}`A`, and let $`F, F'` be subspaces of {lean}`A` with
+$`P F' \subseteq F`. Then the dimension of the image of {lean}`F` modulo $`I + (P)` plus that of the
+image of {lean}`F'` modulo {lean}`I` is at most the dimension of the image of {lean}`F` modulo
+{lean}`I`. -/
 theorem finrank_map_sup_span_singleton_add_finrank_map_le {I : Ideal A} {P : A}
     (hP : IsSMulRegular (A ⧸ I) P) {F F' : Submodule K A} (hPF : ∀ x ∈ F', P * x ∈ F)
     [FiniteDimensional K (F.map (Quotient.mkₐ K I).toLinearMap)] :

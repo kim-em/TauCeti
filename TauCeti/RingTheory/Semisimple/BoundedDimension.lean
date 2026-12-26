@@ -9,17 +9,20 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.LinearAlgebra.Dimension.Basic
 public import Mathlib.RingTheory.SimpleModule.Basic
 import TauCeti.RingTheory.Semisimple.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded dimension over a semisimple algebra
 
-`TauCeti.exists_finite_module_family_of_rank_le` gives a finite family containing a representative
-of every module of bounded dimension over a fixed semisimple algebra. The representatives satisfy
-the same dimension bound and live in the universe of the algebra, independently of the universe
-of the module being represented.
+{forward}`TauCeti.exists_finite_module_family_of_rank_le` gives a finite family containing a
+representative of every module of bounded dimension over a fixed semisimple algebra. The
+representatives satisfy the same dimension bound and live in the universe of the algebra,
+independently of the universe of the module being represented.
 
 This supplies the finite list of rational module types in the Jordan–Zassenhaus argument
-(I. Reiner, *Maximal Orders*, §26).
+(I. Reiner, _Maximal Orders_, §26).
 -/
 
 public section
@@ -32,9 +35,9 @@ open Module
 
 -- Formal sources: `IsSemisimpleModule.exists_simple_family` and
 -- `IsSemisimpleModule.exists_linearEquiv_pi_submodule`.
-/-- Over a semisimple `k`-algebra `A`, the modules of `k`-dimension at most `d` have finitely
-many isomorphism classes. The representatives live in the universe of `A` even when the modules
-they represent do not. -/
+/-- Over a semisimple {lean}`k`-algebra {lean}`A`, the modules of {lean}`k`-dimension at most
+{lean}`d` have finitely many isomorphism classes. The representatives live in the universe of
+{lean}`A` even when the modules they represent do not. -/
 theorem exists_finite_module_family_of_rank_le (k : Type*) (A : Type u)
     [Field k] [Ring A] [Algebra k A] [IsSemisimpleRing A] (d : ℕ) :
     ∃ (ι : Type u) (_ : Finite ι) (S : ι → ModuleCat.{u} A),

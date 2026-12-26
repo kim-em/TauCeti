@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Smooth.Jacobian
 public import Mathlib.RingTheory.RingHom.StandardSmooth
 public import Mathlib.RingTheory.RingHom.Locally
 
+set_option doc.verso true
+
 /-!
 # Smooth affine hypersurfaces
 
@@ -30,8 +32,8 @@ section Localization
 
 variable {R ι : Type*} [CommRing R] [Fintype ι]
 
-/-- A hypersurface in `ι` variables is standard smooth of relative dimension `card ι - 1`
-after inverting any one of its partial derivatives. -/
+/-- A hypersurface in {lean}`ι` variables is standard smooth of relative dimension
+$`\operatorname{card} \iota - 1` after inverting any one of its partial derivatives. -/
 theorem isStandardSmoothOfRelativeDimension_localizationAway_pderiv
     (g : MvPolynomial ι R) (j : ι) :
     Algebra.IsStandardSmoothOfRelativeDimension (Fintype.card ι - 1) R

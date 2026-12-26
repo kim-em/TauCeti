@@ -10,15 +10,17 @@ public import TauCeti.RingTheory.PowerSeries.Taylor
 public import TauCeti.Topology.Algebra.TopologicallyNilpotent.Basic
 import TauCeti.RingTheory.PowerSeries.PiTopology
 
+set_option doc.verso true
+
 /-!
 # Convergent translation of formal power series
 
 Over a complete Hausdorff linearly topologized commutative ring, the substitution
-`X ↦ X + c` is defined on all formal series whenever `c` is topologically nilpotent.
+$`X \mapsto X + c` is defined on all formal series whenever $`c` is topologically nilpotent.
 The topology on the power series ring is coefficientwise. The resulting continuous
-algebra map implements `PowerSeries.taylor`, and its inverse is translation by `-c`.
+algebra map implements {name}`PowerSeries.taylor`, and its inverse is translation by $`-c`.
 
-The construction uses Mathlib's `PowerSeries.aeval`, the algebra-homomorphism form of
+The construction uses Mathlib's {name}`PowerSeries.aeval`, the algebra-homomorphism form of
 continuous power-series evaluation. Its polynomial equation and density determine the
 translation and give the addition law for successive shifts.
 -/
@@ -32,7 +34,8 @@ open scoped Polynomial PowerSeries.WithPiTopology
 variable {B : Type*} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
   [IsTopologicalRing B] [IsLinearTopology B B] [CompleteSpace B] [T2Space B]
 
-/-- Continuous translation by a topologically nilpotent constant, sending `X` to `X + C c`. -/
+/-- Continuous translation by a topologically nilpotent constant, sending {name}`X` to
+{lean}`X + C c`. -/
 noncomputable def taylorAlgHom {c : B} (hc : HasEval c) : B⟦X⟧ →ₐ[B] B⟦X⟧ :=
   aeval hc.X_add_C
 
@@ -63,8 +66,8 @@ theorem taylorAlgHom_coe {c : B} (hc : HasEval c) (p : B[X]) :
     simp
   simpa using AlgHom.congr_fun h p
 
-/-- The coefficient of degree `j` after translation is the convergent binomial sum indexed by
-the original degrees `i + j`. -/
+/-- The coefficient of degree {lean}`j` after translation is the convergent binomial sum indexed by
+the original degrees $`i + j`. -/
 theorem hasSum_coeff_taylorAlgHom {c : B} (hc : HasEval c) (f : B⟦X⟧) (j : ℕ) :
     HasSum (fun i : ℕ ↦ ((i + j).choose j : B) * coeff (i + j) f * c ^ i)
       (coeff j (taylorAlgHom hc f)) := by

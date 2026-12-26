@@ -17,36 +17,42 @@ import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 import TauCeti.LinearAlgebra.BilinearForm.OrthonormalBasis
 import TauCeti.LinearAlgebra.Matrix.Trace.Positive
 import TauCeti.LinearAlgebra.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Involutions that are positive for the regular trace
 
-Let `A` be a finite-dimensional real algebra with an involution `x ↦ star x`, and let
-`Tr(x) = Tr_ℝ(L_x)` be its regular trace, the trace of left multiplication on all of `A`. The
-*regular trace star form* is the bilinear form `(x, y) ↦ Tr(x * star y)`
-(`Algebra.regularTraceStarForm`, defined over any commutative ring with trivial involution). On a
-finite product it is the sum of the forms of the factors
-(`Algebra.regularTraceStarForm_prod_apply`, `Algebra.regularTraceStarForm_pi_apply`). The
-involution is positive for the regular trace when this form is symmetric and positive definite;
-then `A` is a Euclidean space in which left multiplication by `star x` is the adjoint of left
-multiplication by `x`.
+Let $`A` be a finite-dimensional real algebra with an involution
+$`x \mapsto \operatorname{star}(x)`, and let
+$`\operatorname{Tr}(x) = \operatorname{Tr}_{\mathbb{R}}(L_x)` be its regular trace, the trace of
+left multiplication on all of $`A`. The _regular trace star form_ is the bilinear form
+$`(x, y) \mapsto \operatorname{Tr}(x \cdot \operatorname{star}(y))`
+({forward}`Algebra.regularTraceStarForm`, defined over any commutative ring with trivial
+involution). On a finite product it is the sum of the forms of the factors
+({forward}`Algebra.regularTraceStarForm_prod_apply`,
+{forward}`Algebra.regularTraceStarForm_pi_apply`). The involution is positive for the regular trace
+when this form is symmetric and positive definite; then $`A` is a Euclidean space in which left
+multiplication by $`\operatorname{star}(x)` is the adjoint of left multiplication by $`x`.
 
 An involution is positive for the regular trace as soon as some symmetric positive definite form
-makes left multiplication by `star x` adjoint to left multiplication by `x`
-(`Algebra.isSymm_regularTraceStarForm_of_isAdjointPair`,
-`Algebra.posDef_regularTraceStarForm_of_isAdjointPair`), and positivity passes to finite products
-(`Algebra.posDef_regularTraceStarForm_prod`, `Algebra.posDef_regularTraceStarForm_pi`). For such
-an involution, Hadamard's inequality bounds the regular norm by the regular trace:
-`N(x) ^ 2 ≤ (Tr(x * star x) / m) ^ m` with `m = dim A`
-(`Algebra.norm_sq_le_regularTraceStarForm_div_finrank_pow`).
+makes left multiplication by $`\operatorname{star}(x)` adjoint to left multiplication by $`x`
+({forward}`Algebra.isSymm_regularTraceStarForm_of_isAdjointPair`,
+{forward}`Algebra.posDef_regularTraceStarForm_of_isAdjointPair`), and positivity passes to finite
+products ({forward}`Algebra.posDef_regularTraceStarForm_prod`,
+{forward}`Algebra.posDef_regularTraceStarForm_pi`). For such an involution, Hadamard's inequality
+bounds the regular norm by the regular trace:
+$`N(x)^2 \le \left(\operatorname{Tr}(x \cdot \operatorname{star}(x)) / m\right)^m` with
+$`m = \dim A` ({forward}`Algebra.norm_sq_le_regularTraceStarForm_div_finrank_pow`).
 
-The conjugate transpose on matrix algebras over `ℝ`, `ℂ` and the quaternions is such an
-involution; this, and the resulting bound for semisimple real algebras, is proved in
-`TauCeti.RingTheory.Semisimple.PositiveInvolution.RegularTrace`.
+The conjugate transpose on matrix algebras over $`\mathbb{R}`, $`\mathbb{C}` and the quaternions is
+such an involution; this, and the resulting bound for semisimple real algebras, is proved in
+{module -checked}`TauCeti.RingTheory.Semisimple.PositiveInvolution.RegularTrace`.
 
 ## References
 
-* D. Masser and G. Wüstholz, *Factorization estimates for abelian varieties*, Publ. Math. IHÉS 81
+* D. Masser and G. Wüstholz, _Factorization estimates for abelian varieties_, Publ. Math. IHÉS 81
   (1995), §3, Lemmas 3.1–3.3, where the norm-body bound is obtained from Hadamard's inequality.
 -/
 
@@ -63,8 +69,8 @@ section StarForm
 variable (R A : Type*) [CommRing R] [StarRing R] [TrivialStar R] [Ring A] [Algebra R A]
   [StarRing A] [StarModule R A]
 
-/-- The regular trace star form `(x, y) ↦ Tr(x * star y)` of an involution, where `Tr` is the
-trace of left multiplication. -/
+/-- The regular trace star form $`(x, y) \mapsto \operatorname{Tr}(x \cdot \operatorname{star}(y))`
+of an involution, where $`\operatorname{Tr}` is the trace of left multiplication. -/
 noncomputable def regularTraceStarForm : LinearMap.BilinForm R A :=
   LinearMap.mk₂ R (fun x y ↦ regularTraceForm R A x (star y))
     (fun x x' y ↦ by rw [map_add, LinearMap.add_apply])
@@ -79,8 +85,8 @@ theorem regularTraceStarForm_apply (x y : A) :
     regularTraceStarForm R A x y = regularTraceForm R A x (star y) :=
   (rfl)
 
-/-- Left multiplication by `star x` is adjoint to left multiplication by `x` for the regular trace
-star form. -/
+/-- Left multiplication by {lean}`star x` is adjoint to left multiplication by {lean}`x` for the
+regular trace star form. -/
 theorem isAdjointPair_regularTraceStarForm (x : A) :
     IsAdjointPair (regularTraceStarForm R A) (regularTraceStarForm R A) (lmul R A x)
       (lmul R A (star x)) := by
@@ -98,9 +104,10 @@ variable {A : Type*} [Ring A] [Algebra ℝ A] [StarRing A]
 
 variable [StarModule ℝ A]
 
-/-- In a basis orthonormal for a form `β` for which left multiplication by `star x` is adjoint to
-left multiplication by `x`, the regular trace star form is the Frobenius pairing of the matrices of
-left multiplication: the matrix of `star y` is the transpose of the matrix of `y`. -/
+/-- In a basis orthonormal for a form {lean}`β` for which left multiplication by {lean}`star x` is
+adjoint to left multiplication by {lean}`x`, the regular trace star form is the Frobenius pairing of
+the matrices of left multiplication: the matrix of {lean}`star y` is the transpose of the matrix of
+{lean}`y`. -/
 private theorem regularTraceStarForm_eq_trace {ι : Type*} [Fintype ι] [DecidableEq ι]
     {β : LinearMap.BilinForm ℝ A} {f : Basis ι ℝ A} (hf : LinearMap.toMatrix₂ f f β = 1)
     (hadj : ∀ x : A, IsAdjointPair β β (lmul ℝ A x) (lmul ℝ A (star x))) (x y : A) :
@@ -118,9 +125,10 @@ private theorem finiteDimensional_of_posDef_regularTraceStarForm
   obtain ⟨x, hx⟩ := exists_ne (0 : A)
   simpa [TauCeti.LinearMap.trace_eq_zero_of_not_finite hfin] using hp x hx
 
-/-- **A positive form adapted to the involution makes the regular trace star form symmetric.** If
-`β` is a symmetric positive definite form on `A` for which left multiplication by `star x` is
-adjoint to left multiplication by `x`, then the regular trace star form is symmetric. -/
+/-- *A positive form adapted to the involution makes the regular trace star form symmetric.* If
+{lean}`β` is a symmetric positive definite form on {lean}`A` for which left multiplication by
+$`\operatorname{star}(x)` is adjoint to left multiplication by $`x`, then the regular trace star
+form is symmetric. -/
 theorem isSymm_regularTraceStarForm_of_isAdjointPair {β : LinearMap.BilinForm ℝ A}
     (hβ : β.IsSymm) (hβpos : β.toQuadraticMap.PosDef)
     (hadj : ∀ x : A, IsAdjointPair β β (lmul ℝ A x) (lmul ℝ A (star x))) :
@@ -134,9 +142,9 @@ theorem isSymm_regularTraceStarForm_of_isAdjointPair {β : LinearMap.BilinForm �
   · -- In infinite dimension the regular trace, hence the form, vanishes.
     exact ⟨fun x y ↦ by simp [TauCeti.LinearMap.trace_eq_zero_of_not_finite hfin]⟩
 
-/-- If `β` is a symmetric positive definite form on a finite-dimensional real algebra `A` for which
-left multiplication by `star x` is adjoint to left multiplication by `x`, then the regular trace
-star form is positive definite. -/
+/-- If {lean}`β` is a symmetric positive definite form on a finite-dimensional real algebra
+{lean}`A` for which left multiplication by {lean}`star x` is adjoint to left multiplication by
+{lean}`x`, then the regular trace star form is positive definite. -/
 theorem posDef_regularTraceStarForm_of_isAdjointPair [FiniteDimensional ℝ A]
     {β : LinearMap.BilinForm ℝ A} (hβ : β.IsSymm) (hβpos : β.toQuadraticMap.PosDef)
     (hadj : ∀ x : A, IsAdjointPair β β (lmul ℝ A x) (lmul ℝ A (star x))) :
@@ -151,8 +159,9 @@ theorem posDef_regularTraceStarForm_of_isAdjointPair [FiniteDimensional ℝ A]
   simpa using Matrix.map_trace_mul_conjTranspose_self_pos (AddMonoidHom.id ℝ)
     (fun a ha ↦ by simpa [star_trivial] using mul_self_pos.2 ha) hM
 
-/-- **Hadamard's inequality for an involution positive for the regular trace.** The square of the
-regular norm is at most the `m`-th power of `Tr(x * star x) / m`, where `m = dim A`. -/
+/-- *Hadamard's inequality for an involution positive for the regular trace.* The square of the
+regular norm is at most the $`m`-th power of
+$`\operatorname{Tr}(x \cdot \operatorname{star}(x)) / m`, where $`m = \dim A`. -/
 theorem norm_sq_le_regularTraceStarForm_div_finrank_pow
     (hs : (regularTraceStarForm ℝ A).IsSymm) (hp : (regularTraceStarForm ℝ A).toQuadraticMap.PosDef)
     (x : A) :

@@ -9,29 +9,32 @@ public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 public import Mathlib.RingTheory.SimpleRing.Congr
 public import Mathlib.RingTheory.SimpleRing.Matrix
 public import TauCeti.RingTheory.CentralIdempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple rings with no nontrivial central idempotents
 
-A nonzero semisimple ring whose only central idempotents are `0` and `1` is simple
-(`IsSemisimpleRing.isSimpleRing_of_centralIdempotents_subset`). By the Wedderburn–Artin
-theorem it is a product of `n` matrix rings over division rings, which has `2 ^ n` central
-idempotents (`TauCeti.card_centralIdempotents_pi_of_isSimpleRing`); so `n = 1`.
+A nonzero semisimple ring whose only central idempotents are $`0` and $`1` is simple
+({forward}`IsSemisimpleRing.isSimpleRing_of_centralIdempotents_subset`). By the Wedderburn–Artin
+theorem it is a product of $`n` matrix rings over division rings, which has $`2^n` central
+idempotents ({name}`TauCeti.card_centralIdempotents_pi_of_isSimpleRing`); so $`n = 1`.
 
 ## Main results
 
-* `IsSemisimpleRing.isSimpleRing_of_centralIdempotents_subset`: a nontrivial semisimple
-  ring whose central idempotents are `0` and `1` is simple.
+* {forward}`IsSemisimpleRing.isSimpleRing_of_centralIdempotents_subset`: a nontrivial semisimple
+  ring whose central idempotents are $`0` and $`1` is simple.
 -/
 
 public section
 
 open TauCeti
 
-/-- **Semisimple rings without nontrivial central idempotents are simple.** A nontrivial
-semisimple ring `R` whose central idempotents are among `0` and `1` is simple: a Wedderburn–Artin
-presentation of `R` as a product of `n` matrix rings over division rings has `2 ^ n` central
-idempotents, so `n = 1`. -/
+/-- *Semisimple rings without nontrivial central idempotents are simple.* A nontrivial semisimple
+ring {lean}`R` whose central idempotents are among $`0` and $`1` is simple: a Wedderburn–Artin
+presentation of {lean}`R` as a product of $`n` matrix rings over division rings has $`2^n` central
+idempotents, so $`n = 1`. -/
 theorem IsSemisimpleRing.isSimpleRing_of_centralIdempotents_subset {R : Type*} [Ring R]
     [IsSemisimpleRing R] [Nontrivial R] (h : centralIdempotents R ⊆ {0, 1}) :
     IsSimpleRing R := by

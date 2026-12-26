@@ -15,19 +15,23 @@ public import Mathlib.RingTheory.Jacobson.Radical
 import Mathlib.RingTheory.Artinian.Ring
 import Mathlib.RingTheory.LittleWedderburn
 import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radical quotient of a finite ring
 
-For a finite ring `A`, the quotient `A ⧸ J(A)` by the Jacobson radical is a finite product
-`∏ᵢ Mat_{nᵢ}(Kᵢ)` of matrix rings of positive size over finite fields: `A` is Artinian, so the
-quotient is semisimple and Wedderburn–Artin presents it as a product of matrix rings over division
-rings, and each of these division rings is finite, hence a field by Wedderburn's little theorem.
+For a finite ring $`A`, the quotient $`A / J(A)` by the Jacobson radical is a finite product
+$`\prod_i \operatorname{Mat}_{n_i}(K_i)` of matrix rings of positive size over finite fields: $`A`
+is Artinian, so the quotient is semisimple and Wedderburn–Artin presents it as a product of matrix
+rings over division rings, and each of these division rings is finite, hence a field by Wedderburn's
+little theorem.
 
 ## Main results
 
-* `TauCeti.exists_ringEquiv_quotient_jacobson_pi_matrix_field`: the radical quotient of a finite
-  ring is a finite product of matrix rings over finite fields.
+* {forward}`TauCeti.exists_ringEquiv_quotient_jacobson_pi_matrix_field`: the radical quotient of a
+  finite ring is a finite product of matrix rings over finite fields.
 -/
 
 public section
@@ -36,9 +40,9 @@ namespace TauCeti
 
 universe u
 
-/-- **The radical quotient of a finite ring.** For a finite ring `A`, the quotient `A ⧸ J(A)` by
-the Jacobson radical is a finite product `∏ᵢ Mat_{nᵢ}(Kᵢ)` of matrix rings of positive size over
-finite fields. -/
+/-- *The radical quotient of a finite ring.* For a finite ring {lean}`A`, the quotient $`A / J(A)`
+by the Jacobson radical is a finite product $`\prod_i \operatorname{Mat}_{n_i}(K_i)` of matrix rings
+of positive size over finite fields. -/
 theorem exists_ringEquiv_quotient_jacobson_pi_matrix_field (A : Type u) [Ring A] [Finite A] :
     ∃ (r : ℕ) (K : Fin r → Type u) (_ : ∀ i, Field (K i)) (_ : ∀ i, Finite (K i))
       (n : Fin r → ℕ), (∀ i, NeZero (n i)) ∧

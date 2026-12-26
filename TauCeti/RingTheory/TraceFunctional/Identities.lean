@@ -12,11 +12,14 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.PowerSum.IntegralNewton
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
 import TauCeti.LinearAlgebra.LinearIndependent.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank bounds and Newton identities for trace quotients
 
-Vanishing trace-pairing minors of size `d + 1` bound the rank of a tracial form's quotient by `d`.
+Vanishing trace-pairing minors of size $`d + 1` bound the rank of a tracial form's quotient by $`d`.
 In particular, if a linear form satisfies every polynomial identity among traces of algebra maps
 to matrices of a fixed finite size, it is cyclic and its trace quotient has dimension at most the
 square of the matrix size. Evaluation determinants detect independence in the quotient without
@@ -25,21 +28,24 @@ any polynomial identity in traces of powers descends to the trace quotient.
 
 ## Provenance
 
-`LinearMap.rank_quotient_traceRadical_le_of_trace_identities`,
-`LinearMap.finite_quotient_traceRadical_of_trace_identities` and
-`LinearMap.eval_integralNewtonPolynomial_quotientTrace_eq_zero` adapt
-`New.finite_quotient_pairingKernel` and the quotient Newton-vanishing step of
-`New.exists_rep_of_trace_identities` in
-`src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). The formulation for arbitrary algebras is new here.
+{forward}`LinearMap.rank_quotient_traceRadical_le_of_trace_identities`,
+{forward}`LinearMap.finite_quotient_traceRadical_of_trace_identities` and
+{forward}`LinearMap.eval_integralNewtonPolynomial_quotientTrace_eq_zero` adapt the source's lemma
+that the quotient by the pairing kernel is finite and the quotient Newton-vanishing step of the
+source's theorem constructing a representation from trace identities in
+[src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean][Pseudorepresentations] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The formulation for arbitrary algebras is new here.
 
 ## References
 
-* R. Taylor, *Galois representations associated to Siegel modular forms of low weight*,
+* R. Taylor, _Galois representations associated to Siegel modular forms of low weight_,
   Duke Math. J. 63 (1991), Theorem 1.
-* R. Rouquier, *Caractérisation des caractères et pseudo-caractères*, J. Algebra 180 (1996),
+* R. Rouquier, _Caractérisation des caractères et pseudo-caractères_, J. Algebra 180 (1996),
   571–586. https://www.math.ucla.edu/~rouquier/papers.html
+
+[Pseudorepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -60,7 +66,8 @@ theorem map_mul_comm_of_trace_identities
   rw [map_sub, eval_X, eval_X, sub_eq_zero] at h
   exact h
 
-/-- Vanishing trace-pairing minors of size `d + 1` bound the rank of the trace quotient by `d`. -/
+/-- Vanishing trace-pairing minors of size $`d + 1` bound the rank of the trace quotient by
+{lean}`d`. -/
 theorem rank_quotient_traceRadical_le_of_det_eq_zero
     {k A : Type*} [Field k] [Ring A] [Algebra k A]
     (t : A →ₗ[k] k) (t_comm : ∀ x y, t (x * y) = t (y * x)) {d : ℕ}

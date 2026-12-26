@@ -11,31 +11,42 @@ import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 import TauCeti.Algebra.BigOperators.Finset.Average
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edixhoven's tame fixed-point smoothness theorem
 
-For a group `Γ` acting by `R`-algebra automorphisms on a commutative `R`-algebra `A`, the quotient
-`A ⧸ fixedPointIdeal Γ A` cuts out `(Spec A)^Γ`. Unlike `TauCeti.Comodule.fixedPointIdeal` (for
-diagonalizable coactions, formally smooth over any base), invertibility of `|Γ|` in `R` is essential
-here: `T ↦ T⁻¹` on `𝔽₂[T; T⁻¹]` has non-smooth quotient `𝔽₂[ε] ⧸ (ε²)`.
+For a group $`\Gamma` acting by $`R`-algebra automorphisms on a commutative $`R`-algebra $`A`, the
+quotient $`A / \operatorname{fixedPointIdeal}(\Gamma, A)` cuts out
+$`(\operatorname{Spec} A)^{\Gamma}`. Unlike
+{name (scope := "TauCeti.Algebra.Bialgebra.ComoduleAlgebra.FixedPointIdeal")}`TauCeti.Comodule.fixedPointIdeal`
+(for diagonalizable coactions, formally smooth over any base), invertibility of $`|\Gamma|` in $`R`
+is essential here: $`T \mapsto T^{-1}` on $`\mathbb{F}_2[T; T^{-1}]` has non-smooth quotient
+$`\mathbb{F}_2[\varepsilon] / (\varepsilon^2)`.
 
-We prove **Edixhoven's tame fixed-point smoothness theorem**
-(`formallySmooth_quotient_fixedPointIdeal`, `smooth_quotient_fixedPointIdeal`): when `A` is formally
-smooth (resp. smooth) over `R` and `(Nat.card Γ : R)` is a unit in `R`, `A ⧸ fixedPointIdeal Γ A` is
-formally smooth (resp. smooth) over `R` (`[Finite Γ]` is deduced automatically over nontrivial `R`).
-Given a square-zero extension `C ↠ C ⧸ J` (`J ^ 2 = ⊥`) and an unaveraged lift `φ : A →ₐ[R] C` with
-displacements `δ γ a = φ (γ • a) - φ a ∈ J`, composing `φ` with `Representation.averageMap` makes
-the lift multiplicative (as products of elements of `J` vanish) and `Γ`-invariant.
+We prove *Edixhoven's tame fixed-point smoothness theorem*
+({forward (full := TauCeti.MulSemiringAction.formallySmooth_quotient_fixedPointIdeal)}`formallySmooth_quotient_fixedPointIdeal`,
+{forward (full := TauCeti.MulSemiringAction.smooth_quotient_fixedPointIdeal)}`smooth_quotient_fixedPointIdeal`):
+when $`A` is formally smooth (resp. smooth) over $`R` and $`|\Gamma|` is a unit in $`R`,
+$`A / \operatorname{fixedPointIdeal}(\Gamma, A)` is formally smooth (resp. smooth) over $`R`
+({forward_lean}`[Finite Γ]` is deduced automatically over nontrivial $`R`). Given a square-zero
+extension $`C \twoheadrightarrow C / J` ($`J^2 = \bot`) and an unaveraged lift $`\varphi`, an
+$`R`-algebra homomorphism from $`A` to $`C`, with displacements
+$`\delta \gamma a = \varphi (\gamma \cdot a) - \varphi a \in J`, composing $`\varphi` with
+{name}`Representation.averageMap` makes the lift multiplicative (as products of elements of $`J`
+vanish) and $`\Gamma`-invariant.
 
 ## Main results
 
-* `TauCeti.MulSemiringAction.formallySmooth_quotient_fixedPointIdeal` and
-  `TauCeti.MulSemiringAction.smooth_quotient_fixedPointIdeal`: Edixhoven's smoothness theorem.
+* {forward}`TauCeti.MulSemiringAction.formallySmooth_quotient_fixedPointIdeal` and
+  {forward}`TauCeti.MulSemiringAction.smooth_quotient_fixedPointIdeal`: Edixhoven's smoothness
+  theorem.
 
 ## References
 
-* B. Edixhoven, *Néron models and tame ramification*, Compositio Math. 81 (1992), Propositions 3.1
+* B. Edixhoven, _Néron models and tame ramification_, Compositio Math. 81 (1992), Propositions 3.1
   and 3.4, pp. 293–295.
 -/
 
@@ -91,7 +102,7 @@ private theorem averagedLift_map_mul (hJ : J ^ 2 = ⊥) (φ : A →ₐ[R] C)
     _ = φ ((Representation.ofDistribMulAction R Γ A).averageMap a) *
           φ ((Representation.ofDistribMulAction R Γ A).averageMap b) := by rw [havg a, havg b]
 
-/-- Square-zero Reynolds averaging via `Representation.averageMap`. -/
+/-- Square-zero Reynolds averaging via {name}`Representation.averageMap`. -/
 private noncomputable def averagedLift (hJ : J ^ 2 = ⊥) (φ : A →ₐ[R] C)
     (hφ : ∀ (γ : Γ) (a : A), φ (γ • a) - φ a ∈ J) : A →ₐ[R] C :=
   AlgHom.ofLinearMap (φ.toLinearMap ∘ₗ (Representation.ofDistribMulAction R Γ A).averageMap)
@@ -128,9 +139,9 @@ section Smooth
 variable {R Γ A : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [Group Γ] [MulSemiringAction Γ A] [SMulCommClass Γ R A]
 
-/-- **Edixhoven's tame fixed-point formal smoothness theorem.** If a group `Γ` acts on a formally
-smooth `R`-algebra `A` and `(Nat.card Γ : R)` is a unit in `R`, then `A ⧸ fixedPointIdeal Γ A` is
-formally smooth over `R`. -/
+/-- *Edixhoven's tame fixed-point formal smoothness theorem.* If a group {lean}`Γ` acts on a
+formally smooth {lean}`R`-algebra {lean}`A` and {lean}`(Nat.card Γ : R)` is a unit in {lean}`R`,
+then {lean}`A ⧸ fixedPointIdeal Γ A` is formally smooth over {lean}`R`. -/
 theorem formallySmooth_quotient_fixedPointIdeal [Algebra.FormallySmooth R A]
     (hΓ : IsUnit (Nat.card Γ : R)) : Algebra.FormallySmooth R (A ⧸ fixedPointIdeal Γ A) := by
   rcases subsingleton_or_nontrivial R with _ | _
@@ -154,8 +165,9 @@ theorem formallySmooth_quotient_fixedPointIdeal [Algebra.FormallySmooth R A]
     fixedPointQuotientAlgHomEquiv_symm_apply_mk] at hφa ⊢
   exact (mk_averagedLift hJ φ hφJ a).trans hφa
 
-/-- **Edixhoven's tame fixed-point smoothness theorem.** If a group `Γ` acts on a smooth `R`-algebra
-`A` and `(Nat.card Γ : R)` is a unit in `R`, then `A ⧸ fixedPointIdeal Γ A` is smooth over `R`. -/
+/-- *Edixhoven's tame fixed-point smoothness theorem.* If a group {lean}`Γ` acts on a smooth
+{lean}`R`-algebra {lean}`A` and {lean}`(Nat.card Γ : R)` is a unit in {lean}`R`, then
+{lean}`A ⧸ fixedPointIdeal Γ A` is smooth over {lean}`R`. -/
 theorem smooth_quotient_fixedPointIdeal [Algebra.Smooth R A] (hΓ : IsUnit (Nat.card Γ : R)) :
     Algebra.Smooth R (A ⧸ fixedPointIdeal Γ A) := by
   rcases subsingleton_or_nontrivial R with _ | _

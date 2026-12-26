@@ -11,21 +11,23 @@ public import Mathlib.RingTheory.FiniteType
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 import Mathlib.RingTheory.FiniteStability
 
+set_option doc.verso true
+
 /-!
 # Finite fields of definition for affine irreducible components
 
-For a finite family of finitely generated `K`-algebras and an algebraic extension `L / K`,
+For a finite family of finitely generated $`K`-algebras and an algebraic extension $`L / K`,
 there is a finite intermediate field over which all the irreducible components of their
-spectra over `L` are distinguished. The component over the smaller field is the closure of
-the image of the component over `L`. This labelling remains bijective over every larger
+spectra over $`L` are distinguished. The component over the smaller field is the closure of
+the image of the component over $`L`. This labelling remains bijective over every larger
 intermediate field.
 
-Taking `L` to be a separable closure gives a common finite separable extension distinguishing
+Taking $`L` to be a separable closure gives a common finite separable extension distinguishing
 the geometric components on every affine chart. These results concern affine spectra only.
 
 ## References
 
-* The Stacks Project, Section 33.8, *Geometrically irreducible schemes*.
+* The Stacks Project, Section 33.8, _Geometrically irreducible schemes_.
 -/
 
 public section

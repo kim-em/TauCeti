@@ -12,98 +12,122 @@ public import TauCeti.Topology.Algebra.Group.ContinuousAut.ZHat
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.ZMod
 
 import TauCeti.Algebra.Group.Hom.CompatibleRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The prime-to-`p` Tate module of the roots of unity
+# The prime-to-$`p` Tate module of the roots of unity
 
-For a commutative monoid `E` and a natural number `p`, the **prime-to-`p` Tate module**
+For a commutative monoid $`E` and a natural number $`p`, the *prime-to-$`p` Tate module*
 
-`PrimeToPTateModule p E = lim_{m ≠ 0, (m, p) = 1} μ_m(E)`
+$`\operatorname{PrimeToPTateModule}(p, E) = \lim_{m \ne 0, (m, p) = 1} \mu_m(E)`
 
-is the inverse limit of the groups `μ_m(E) = rootsOfUnity m E` over the nonzero `m` prime to `p`,
-ordered by divisibility, along the power maps `μ_m(E) → μ_n(E)`, `ζ ↦ ζ ^ (m / n)` for `n ∣ m`.
-Concretely, a point is a family `(ζ_m)_m` of roots of unity with `ζ_m ^ (m / n) = ζ_n` whenever
-`n ∣ m`. It carries the inverse-limit topology, induced from the product of the discrete groups
-`μ_m(E)`, and is a topological group; for a domain `E` the levels are finite, so it is compact.
+is the inverse limit of the groups $`\mu_m(E) = \operatorname{rootsOfUnity}(m, E)` over the nonzero
+$`m` prime to $`p`, ordered by divisibility, along the power maps $`\mu_m(E) \to \mu_n(E)`,
+$`\zeta \mapsto \zeta^{m / n}` for $`n \mid m`. Concretely, a point is a family $`(\zeta_m)_m` of
+roots of unity with $`\zeta_m^{m / n} = \zeta_n` whenever $`n \mid m`. It carries the inverse-limit
+topology, induced from the product of the discrete groups $`\mu_m(E)`, and is a topological group;
+for a domain $`E` the levels are finite, so it is compact.
 
-When `E` is a separably closed field of exponential characteristic `p`, this is the group written
-`ℤ̂^{(p')}(1)`: as a profinite group it is `∏_{ℓ ≠ p} ℤ_ℓ`, while the twist `(1)` records the action
-of automorphisms of `E` on it. For a local field `K` with residue characteristic `p`, the inertia
-group of `K` maps to it through the tame character.
+When $`E` is a separably closed field of exponential characteristic $`p`, this is the group written
+$`\hat{\mathbb{Z}}^{(p')}(1)`: as a profinite group it is
+$`\prod_{\mathcal{l} \ne p} \mathbb{Z}_{\mathcal{l}}`, while the twist $`(1)` records the action of
+automorphisms of $`E` on it. For a local field $`K` with residue characteristic $`p`, the inertia
+group of $`K` maps to it through the tame character.
 
-For `p = 1` and a domain containing a compatible family `ζ` of primitive roots of unity of every
-order, the profinite power map `a ↦ ζ ^ a` identifies the Tate module with the profinite integers
-`ℤ̂`. Two such families differ by a unique unit of the ring `ℤ̂`: `ζ' = ζ ^ u`. The compatible
-families of primitive roots of unity therefore form a torsor under `ℤ̂ˣ`, and replacing `ζ` by `ζ'`
-divides the coordinates in `ℤ̂` by `u`.
+For $`p = 1` and a domain containing a compatible family $`\zeta` of primitive roots of unity of
+every order, the profinite power map $`a \mapsto \zeta^a` identifies the Tate module with the
+profinite integers $`\hat{\mathbb{Z}}`. Two such families differ by a unique unit of the ring
+$`\hat{\mathbb{Z}}`: $`\zeta' = \zeta^u`. The compatible families of primitive roots of unity
+therefore form a torsor under $`\hat{\mathbb{Z}}^x`, and replacing $`\zeta` by $`\zeta'` divides the
+coordinates in $`\hat{\mathbb{Z}}` by $`u`.
 
 ## Main definitions
 
-* `TauCeti.primeToPTateModuleSubgroup p E`: the subgroup of compatible families in the product
-  `∏_m μ_m(E)`.
-* `TauCeti.PrimeToPTateModule p E`: the prime-to-`p` Tate module, a commutative topological group.
-* `TauCeti.PrimeToPTateModule.proj m`: the projection to the level `μ_m(E)`.
-* `TauCeti.PrimeToPTateModule.mk`: the point with prescribed compatible components.
-* `TauCeti.PrimeToPTateModule.lift`: the homomorphism into the Tate module determined by a
+* {forward}`TauCeti.primeToPTateModuleSubgroup` applied to $`p` and $`E`: the subgroup of compatible
+  families in the product $`\prod_m \mu_m(E)`.
+* {forward}`TauCeti.PrimeToPTateModule` applied to $`p` and $`E`: the prime-to-$`p` Tate module, a
+  commutative topological group.
+* {forward}`TauCeti.PrimeToPTateModule.proj` applied to $`m`: the projection to the level
+  $`\mu_m(E)`.
+* {forward}`TauCeti.PrimeToPTateModule.mk`: the point with prescribed compatible components.
+* {forward}`TauCeti.PrimeToPTateModule.lift`: the homomorphism into the Tate module determined by a
   compatible family of homomorphisms into the levels.
-* `TauCeti.PrimeToPTateModule.map`: the homomorphism of Tate modules induced by a monoid
-  homomorphism `E →* F`.
-* The instance `MulDistribMulAction M (PrimeToPTateModule p E)` for a monoid `M` acting on `E` by
-  multiplicative maps, componentwise; for the Galois group of `E` it is the twist `(1)`.
-* `TauCeti.PrimeToPTateModule.ratChar E`: for `p = 1`, where the levels are all the `μ_n(E)`, the
-  character `ℚ → Eˣ`, `k / n ↦ ζ_n ^ k`, attached to a point `(ζ_n)_n`. Twisting rational
-  exponents by it gives the Galois action on Puiseux series.
-* `TauCeti.PrimeToPTateModule.continuousMulEquivZHat ζ hζ`: for `p = 1` and a domain `R`, the
-  isomorphism of topological groups `lim_n μ_n(R) ≃ₜ* ℤ̂` attached to a point `ζ = (ζ_n)_n` whose
-  components are all primitive, inverse to `zHat.lift ζ`.
-* `TauCeti.PrimeToPTateModule.zHatUnit hζ hζ'`: for two points `ζ`, `ζ'` whose components are all
-  primitive, the unit `u` of the ring `ℤ̂` with `ζ ^ᶻ u = ζ'`.
+* {forward}`TauCeti.PrimeToPTateModule.map`: the homomorphism of Tate modules induced by a monoid
+  homomorphism from $`E` to $`F`.
+* The instance {name}`MulDistribMulAction` of $`M` on {forward}`TauCeti.PrimeToPTateModule` applied
+  to $`p` and $`E` for a monoid $`M` acting on $`E` by multiplicative maps, componentwise; for the
+  Galois group of $`E` it is the twist $`(1)`.
+* {forward}`TauCeti.PrimeToPTateModule.ratChar` applied to $`E`: for $`p = 1`, where the levels are
+  all the $`\mu_n(E)`, the character $`\mathbb{Q} \to E^x`, $`k / n \mapsto \zeta_n^k`, attached to
+  a point $`(\zeta_n)_n`. Twisting rational exponents by it gives the Galois action on Puiseux
+  series.
+* {forward}`TauCeti.PrimeToPTateModule.continuousMulEquivZHat` applied to $`\zeta` and a proof
+  that its components are all primitive: for $`p = 1` and a domain $`R`, the isomorphism of
+  topological groups $`\lim_n \mu_n(R) \simeq_{\mathrm{t}*} \hat{\mathbb{Z}}` attached to a point
+  $`\zeta = (\zeta_n)_n` whose components are all primitive, inverse to {name}`TauCeti.zHat.lift`
+  of $`\zeta`.
+* {forward}`TauCeti.PrimeToPTateModule.zHatUnit` applied to hζ and hζ': for two points
+  $`\zeta`, $`\zeta'` whose components are all primitive, the unit $`u` of the ring
+  $`\hat{\mathbb{Z}}` with $`\zeta^{u} = \zeta'`.
 
 ## Main results
 
-* `TauCeti.PrimeToPTateModule.proj_pow_div`: the components of a point are compatible.
-* `TauCeti.PrimeToPTateModule.ext`: a point is determined by its components.
-* `TauCeti.PrimeToPTateModule.lift_unique`: `lift` is the unique homomorphism with the prescribed
-  components.
-* `TauCeti.PrimeToPTateModule.continuous_iff`: a map into the Tate module is continuous exactly
-  when each of its components is locally constant.
-* `TauCeti.PrimeToPTateModule.surjective_of_forall_surjective_proj`: a continuous map from a
-  compact space is surjective when each of its components is.
-* `TauCeti.PrimeToPTateModule.exists_forall_isPrimitiveRoot_proj`: such a map, surjective at each
-  level, takes a value whose components are all primitive roots of unity.
-* `TauCeti.PrimeToPTateModule.topologicalClosure_zpowers_eq_top`: over a domain, a point whose
-  components are all primitive roots of unity topologically generates the Tate module.
-* `TauCeti.PrimeToPTateModule.exists_forall_isPrimitiveRoot`: a domain with primitive roots of
-  unity of every order prime to `p` has a compatible system of them, that is, a point of the Tate
-  module whose components are all primitive.
-* `TauCeti.PrimeToPTateModule.proj_surjective`: over such a domain, every root of unity of order
-  prime to `p` is the component of a point of the Tate module.
-* `TauCeti.PrimeToPTateModule.proj_map`, `TauCeti.PrimeToPTateModule.coe_proj_smul`: `map` and
-  the action are computed componentwise.
-* `TauCeti.PrimeToPTateModule.ratChar_ofAdd_eq_zpow`: the character of `(ζ_n)_n` sends `q` to
-  `ζ_n ^ k` whenever `q = k / n`; it is trivial on `ℤ` and determines the point
-  (`TauCeti.PrimeToPTateModule.ratChar_injective`).
-* `TauCeti.PrimeToPTateModule.ratChar_ofAdd_inv_natCast`: the character of `(ζ_n)_n` sends
-  `1 / n` to `ζ_n`.
-* `TauCeti.PrimeToPTateModule.ratChar_ofAdd_eq_one_iff`: if every `ζ_n` is primitive, the
-  character vanishes exactly on `ℤ`.
-* `TauCeti.PrimeToPTateModule.coe_proj_zHatLift`: the level-`n` component of `zHat.lift ζ a` is
-  `ζ_n` raised to the residue of `a` modulo `n`; `TauCeti.PrimeToPTateModule.coe_proj_zpowHat`
-  restates this for `ζ ^ᶻ a` at an arbitrary level.
-* `TauCeti.PrimeToPTateModule.hasEnoughRootsOfUnity_of_isPrimitiveRoot_proj`: a point whose
-  components are all primitive supplies all `n`-th roots of unity, for every `n ≠ 0`.
-* `TauCeti.PrimeToPTateModule.zHatLift_injective`, `TauCeti.PrimeToPTateModule.zHatLift_surjective`:
-  if every component of `ζ` is primitive, `zHat.lift ζ : ℤ̂ → lim_n μ_n(R)` is bijective.
-* `TauCeti.PrimeToPTateModule.zpowHat_eq_iff_eq_zHatUnit`,
-  `TauCeti.PrimeToPTateModule.eq_zHatUnit_iff`: `zHatUnit hζ hζ'` is the unique profinite integer
-  `a` with `ζ ^ᶻ a = ζ'`, equivalently with `ζ'_n = ζ_n ^ (a mod n)` for every `n`.
-* `TauCeti.PrimeToPTateModule.isPrimitiveRoot_proj_zpowHat`,
-  `TauCeti.PrimeToPTateModule.zHatUnit_zpowHat`: conversely every unit `u` gives a family `ζ ^ᶻ u`
-  of primitive roots of unity, with `zHatUnit` equal to `u`.
-* `TauCeti.PrimeToPTateModule.continuousMulEquivZHat_apply_eq_zpowHat`: the coordinate in `ℤ̂`
-  relative to `ζ'` is the coordinate relative to `ζ` multiplied by `(zHatUnit hζ hζ')⁻¹`.
-* The instances `IsTopologicalGroup`, `T2Space`, `TotallyDisconnectedSpace`,
-  `ContinuousConstSMul`, and, for a domain, `CompactSpace`.
+* {forward}`TauCeti.PrimeToPTateModule.proj_pow_div`: the components of a point are compatible.
+* {forward}`TauCeti.PrimeToPTateModule.ext`: a point is determined by its components.
+* {forward}`TauCeti.PrimeToPTateModule.lift_unique`:
+  {forward (full := TauCeti.PrimeToPTateModule.lift)}`lift` is the unique homomorphism with the
+  prescribed components.
+* {forward}`TauCeti.PrimeToPTateModule.continuous_iff`: a map into the Tate module is continuous
+  exactly when each of its components is locally constant.
+* {forward}`TauCeti.PrimeToPTateModule.surjective_of_forall_surjective_proj`: a continuous map from
+  a compact space is surjective when each of its components is.
+* {forward}`TauCeti.PrimeToPTateModule.exists_forall_isPrimitiveRoot_proj`: such a map, surjective
+  at each level, takes a value whose components are all primitive roots of unity.
+* {forward}`TauCeti.PrimeToPTateModule.topologicalClosure_zpowers_eq_top`: over a domain, a point
+  whose components are all primitive roots of unity topologically generates the Tate module.
+* {forward}`TauCeti.PrimeToPTateModule.exists_forall_isPrimitiveRoot`: a domain with primitive roots
+  of unity of every order prime to $`p` has a compatible system of them, that is, a point of the
+  Tate module whose components are all primitive.
+* {forward}`TauCeti.PrimeToPTateModule.proj_surjective`: over such a domain, every root of unity of
+  order prime to $`p` is the component of a point of the Tate module.
+* {forward}`TauCeti.PrimeToPTateModule.proj_map`,
+  {forward}`TauCeti.PrimeToPTateModule.coe_proj_smul`:
+  {forward (full := TauCeti.PrimeToPTateModule.map)}`map` and the action are computed componentwise.
+* {forward}`TauCeti.PrimeToPTateModule.ratChar_ofAdd_eq_zpow`: the character of $`(\zeta_n)_n` sends
+  $`q` to $`\zeta_n^k` whenever $`q = k / n`; it is trivial on $`\mathbb{Z}` and determines the
+  point ({forward}`TauCeti.PrimeToPTateModule.ratChar_injective`).
+* {forward}`TauCeti.PrimeToPTateModule.ratChar_ofAdd_inv_natCast`: the character of $`(\zeta_n)_n`
+  sends $`1 / n` to $`\zeta_n`.
+* {forward}`TauCeti.PrimeToPTateModule.ratChar_ofAdd_eq_one_iff`: if every $`\zeta_n` is primitive,
+  the character vanishes exactly on $`\mathbb{Z}`.
+* {forward}`TauCeti.PrimeToPTateModule.coe_proj_zHatLift`: the level-$`n` component of
+  {name}`TauCeti.zHat.lift` of $`\zeta` at $`a` is $`\zeta_n` raised to the residue of $`a` modulo
+  $`n`;
+  {forward}`TauCeti.PrimeToPTateModule.coe_proj_zpowHat` restates this for $`\zeta^{a}` at an
+  arbitrary level.
+* {forward}`TauCeti.PrimeToPTateModule.hasEnoughRootsOfUnity_of_isPrimitiveRoot_proj`: a point whose
+  components are all primitive supplies all $`n`-th roots of unity, for every $`n \ne 0`.
+* {forward}`TauCeti.PrimeToPTateModule.zHatLift_injective`,
+  {forward}`TauCeti.PrimeToPTateModule.zHatLift_surjective`: if every component of $`\zeta` is
+  primitive, the map {name}`TauCeti.zHat.lift` of $`\zeta`,
+  $`\hat{\mathbb{Z}} \to \lim_n \mu_n(R)`, is bijective.
+* {forward}`TauCeti.PrimeToPTateModule.zpowHat_eq_iff_eq_zHatUnit`,
+  {forward}`TauCeti.PrimeToPTateModule.eq_zHatUnit_iff`:
+  {forward}`TauCeti.PrimeToPTateModule.zHatUnit` applied to hζ and hζ' is the unique profinite
+  integer $`a` with $`\zeta^{a} = \zeta'`, equivalently with $`\zeta'_n = \zeta_n^{a \bmod n}` for
+  every $`n`.
+* {forward}`TauCeti.PrimeToPTateModule.isPrimitiveRoot_proj_zpowHat`,
+  {forward}`TauCeti.PrimeToPTateModule.zHatUnit_zpowHat`: conversely every unit $`u` gives a family
+  $`\zeta^{u}` of primitive roots of unity, with
+  {forward (full := TauCeti.PrimeToPTateModule.zHatUnit)}`zHatUnit` equal to $`u`.
+* {forward}`TauCeti.PrimeToPTateModule.continuousMulEquivZHat_apply_eq_zpowHat`: the coordinate in
+  $`\hat{\mathbb{Z}}` relative to $`\zeta'` is the coordinate relative to $`\zeta` multiplied by the
+  inverse of {forward (full := TauCeti.PrimeToPTateModule.zHatUnit)}`zHatUnit` applied to hζ and
+  hζ'.
+* The instances {name}`IsTopologicalGroup`, {name}`T2Space`, {name}`TotallyDisconnectedSpace`,
+  {name}`ContinuousConstSMul`, and, for a domain, {name}`CompactSpace`.
 -/
 
 public section
@@ -114,9 +138,10 @@ namespace TauCeti
 
 variable (p : ℕ) (E : Type*) [CommMonoid E]
 
-/-- The subgroup of the product `∏_m μ_m(E)`, over the nonzero `m` prime to `p`, consisting of the
-families `(ζ_m)_m` compatible along the power maps: `ζ_m ^ (m / n) = ζ_n` whenever `n ∣ m`. Its
-carrier is the prime-to-`p` Tate module `PrimeToPTateModule p E`. -/
+/-- The subgroup of the product $`\prod_m \mu_m(E)`, over the nonzero $`m` prime to {lean}`p`,
+consisting of the families $`(\zeta_m)_m` compatible along the power maps:
+$`\zeta_m^{m / n} = \zeta_n` whenever $`n \mid m`. Its carrier is the prime-to-{lean}`p` Tate module
+{lean}`PrimeToPTateModule p E`. -/
 def primeToPTateModuleSubgroup :
     Subgroup (∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, rootsOfUnity m E) where
   carrier := {x | ∀ m n : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, (n : ℕ) ∣ m →
@@ -134,10 +159,11 @@ theorem mem_primeToPTateModuleSubgroup_iff
       ∀ m n : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, (n : ℕ) ∣ m → (x m : Eˣ) ^ ((m : ℕ) / n) = x n :=
   Iff.rfl
 
-/-- The **prime-to-`p` Tate module** `lim_{m ≠ 0, (m, p) = 1} μ_m(E)` of the roots of unity of
-`E`: the compatible families of roots of unity of order prime to `p`, along the power maps
-`ζ ↦ ζ ^ (m / n)`. For a separably closed field of exponential characteristic `p` it is the group
-`ℤ̂^{(p')}(1)`. It carries the inverse-limit topology. -/
+/-- The *prime-to-{lean}`p` Tate module* $`\lim_{m \ne 0, (m, p) = 1} \mu_m(E)` of the roots of
+unity of {lean}`E`: the compatible families of roots of unity of order prime to {lean}`p`, along the
+power maps $`\zeta \mapsto \zeta^{m / n}`. For a separably closed field of exponential
+characteristic {lean}`p` it is the group $`\hat{\mathbb{Z}}^{(p')}(1)`. It carries the inverse-limit
+topology. -/
 def PrimeToPTateModule : Type _ :=
   primeToPTateModuleSubgroup p E
 
@@ -148,7 +174,7 @@ instance : CommGroup (PrimeToPTateModule p E) :=
 
 variable {p E}
 
-/-- The projection of the prime-to-`p` Tate module to its level `μ_m(E)`. -/
+/-- The projection of the prime-to-{lean}`p` Tate module to its level $`\mu_m(E)`. -/
 def proj (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}) : PrimeToPTateModule p E →* rootsOfUnity m E :=
   (Pi.evalMonoidHom (fun m : {m : ℕ // m ≠ 0 ∧ m.Coprime p} ↦ rootsOfUnity m E) m).comp
     (primeToPTateModuleSubgroup p E).subtype
@@ -172,7 +198,7 @@ def mk (x : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, rootsOfUnity m E)
     (hx : x ∈ primeToPTateModuleSubgroup p E) : PrimeToPTateModule p E :=
   (⟨x, hx⟩ : primeToPTateModuleSubgroup p E)
 
-/-- The components of `mk x hx` are the prescribed ones. -/
+/-- The components of {lean}`mk x hx` are the prescribed ones. -/
 @[simp]
 theorem proj_mk (x : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, rootsOfUnity m E)
     (hx : x ∈ primeToPTateModuleSubgroup p E) (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}) :
@@ -197,18 +223,18 @@ variable {G : Type*} [MulOneClass G]
   (hf : ∀ (m n : {m : ℕ // m ≠ 0 ∧ m.Coprime p}) (g : G), (n : ℕ) ∣ m →
     (f m g : Eˣ) ^ ((m : ℕ) / n) = f n g)
 
-/-- The homomorphism into the prime-to-`p` Tate module determined by a family of homomorphisms
-into the levels `μ_m(E)` that is compatible along the power maps. -/
+/-- The homomorphism into the prime-to-{lean}`p` Tate module determined by a family of homomorphisms
+into the levels $`\mu_m(E)` that is compatible along the power maps. -/
 def lift : G →* PrimeToPTateModule p E :=
   (MonoidHom.pi f).codRestrict (primeToPTateModuleSubgroup p E) fun g m n h ↦ hf m n g h
 
-/-- The components of `lift f hf` are the prescribed homomorphisms. -/
+/-- The components of {lean}`lift f hf` are the prescribed homomorphisms. -/
 @[simp]
 theorem proj_lift (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}) (g : G) : proj m (lift f hf g) = f m g :=
   (rfl)
 
-/-- **Uniqueness of the lift.** A homomorphism into the Tate module whose components are the
-prescribed homomorphisms `f m` is `lift f hf`. -/
+/-- *Uniqueness of the lift.* A homomorphism into the Tate module whose components are the
+prescribed homomorphisms $`f(m)` is {lean}`lift f hf`. -/
 theorem lift_unique (F : G →* PrimeToPTateModule p E) (hF : ∀ m, (proj m).comp F = f m) :
     F = lift f hf :=
   MonoidHom.ext fun g ↦ ext fun m ↦ by rw [proj_lift, ← hF m, MonoidHom.comp_apply]
@@ -217,14 +243,14 @@ end Lift
 
 /-! ### The inverse-limit topology -/
 
-/-- The inverse-limit topology on the prime-to-`p` Tate module, induced from the product of the
-discrete groups `μ_m(E)`. -/
+/-- The inverse-limit topology on the prime-to-{lean}`p` Tate module, induced from the product of
+the discrete groups $`\mu_m(E)`. -/
 instance : TopologicalSpace (PrimeToPTateModule p E) :=
   .induced (fun x m ↦ proj m x) (@Pi.topologicalSpace _ _ fun _ ↦ ⊥)
 
 /-- The inverse-limit topology is induced from the product of the discrete levels. This is the
 defining equation of the topology, stated with the discrete topology on each level supplied
-locally rather than as a global instance on `rootsOfUnity m E`. -/
+locally rather than as a global instance on $`\operatorname{rootsOfUnity}(m, E)`. -/
 private theorem isInducing_proj
     [t : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, TopologicalSpace (rootsOfUnity m E)]
     [∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, DiscreteTopology (rootsOfUnity m E)] :
@@ -238,8 +264,8 @@ private theorem isInducing_proj
   rw [show t = fun _ ↦ ⊥ from funext fun m ↦ DiscreteTopology.eq_bot]
   rfl
 
-/-- A map into the prime-to-`p` Tate module is continuous exactly when each of its components is
-locally constant. -/
+/-- A map into the prime-to-{lean}`p` Tate module is continuous exactly when each of its components
+is locally constant. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → PrimeToPTateModule p E} :
     Continuous f ↔ ∀ m, IsLocallyConstant fun x ↦ proj m (f x) := by
   let (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}) : TopologicalSpace (rootsOfUnity m E) := ⊥
@@ -247,7 +273,7 @@ theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → PrimeToPTateM
   simp_rw [isInducing_proj.continuous_iff, continuous_pi_iff, IsLocallyConstant.iff_continuous,
     Function.comp_def]
 
-/-- Each projection of the prime-to-`p` Tate module is locally constant. -/
+/-- Each projection of the prime-to-{lean}`p` Tate module is locally constant. -/
 theorem isLocallyConstant_proj (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}) :
     IsLocallyConstant (proj m : PrimeToPTateModule p E → rootsOfUnity m E) :=
   continuous_iff.1 continuous_id m
@@ -275,8 +301,8 @@ instance : TotallyDisconnectedSpace (PrimeToPTateModule p E) :=
   isEmbedding_proj.isTotallyDisconnected_range.1
     (isTotallyDisconnected_of_totallyDisconnectedSpace _)
 
-/-- For a domain, the levels `μ_m(E)` are finite, so the prime-to-`p` Tate module is compact: it
-is a closed subgroup of the product of the finite discrete levels. -/
+/-- For a domain, the levels $`\mu_m(E)` are finite, so the prime-to-{lean}`p` Tate module is
+compact: it is a closed subgroup of the product of the finite discrete levels. -/
 instance {R : Type*} [CommRing R] [IsDomain R] : CompactSpace (PrimeToPTateModule p R) := by
   let (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}) : TopologicalSpace (rootsOfUnity m R) := ⊥
   have (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}) : DiscreteTopology (rootsOfUnity m R) := ⟨rfl⟩
@@ -296,10 +322,10 @@ instance {R : Type*} [CommRing R] [IsDomain R] : CompactSpace (PrimeToPTateModul
   have hn : Continuous fun ζ : rootsOfUnity n R ↦ (ζ : Rˣ) := continuous_of_discreteTopology
   exact isClosed_eq (hm.comp (continuous_apply m)) (hn.comp (continuous_apply n))
 
-/-- **Surjectivity from the finite levels.** A continuous map from a compact space into the
-prime-to-`p` Tate module is surjective as soon as each of its components is surjective: the fibres
-over the components of a point form a directed family of nonempty closed sets, whose intersection
-is the fibre over the point. -/
+/-- *Surjectivity from the finite levels.* A continuous map from a compact space into the
+prime-to-{lean}`p` Tate module is surjective as soon as each of its components is surjective: the
+fibres over the components of a point form a directed family of nonempty closed sets, whose
+intersection is the fibre over the point. -/
 theorem surjective_of_forall_surjective_proj {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {f : X → PrimeToPTateModule p E} (hf : Continuous f)
     (h : ∀ m, Function.Surjective fun x ↦ proj m (f x)) : Function.Surjective f := by
@@ -320,10 +346,10 @@ theorem surjective_of_forall_surjective_proj {X : Type*} [TopologicalSpace X] [C
 
 /-! ### Topological generators -/
 
-/-- **A point with primitive components.** If `E` has a primitive `m`-th root of unity for every
-nonzero `m` prime to `p`, and a continuous map `f` from a compact space into the Tate module is
-surjective at each level, then some value `f x` has a primitive `m`-th root of unity as its
-level-`m` component for every `m`. -/
+/-- *A point with primitive components.* If {lean}`E` has a primitive $`m`-th root of unity for
+every nonzero $`m` prime to {lean}`p`, and a continuous map {lean}`f` from a compact space into the
+Tate module is surjective at each level, then some value $`f(x)` has a primitive $`m`-th root of
+unity as its level-$`m` component for every $`m`. -/
 theorem exists_forall_isPrimitiveRoot_proj {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {f : X → PrimeToPTateModule p E} (hf : Continuous f)
     (h : ∀ m, Function.Surjective fun x ↦ proj m (f x))
@@ -355,8 +381,8 @@ theorem exists_forall_isPrimitiveRoot_proj {X : Type*} [TopologicalSpace X] [Com
     hne (fun m ↦ (hclosed m).isCompact) hclosed
   exact ⟨x, Set.mem_iInter.1 hx⟩
 
-/-- **A topological generator.** Over a domain, a point of the Tate module whose level-`m`
-component is a primitive `m`-th root of unity for every `m` generates a dense subgroup. -/
+/-- *A topological generator.* Over a domain, a point of the Tate module whose level-$`m`
+component is a primitive $`m`-th root of unity for every $`m` generates a dense subgroup. -/
 theorem topologicalClosure_zpowers_eq_top {R : Type*} [CommRing R] [IsDomain R]
     {ζ : PrimeToPTateModule p R}
     (hζ : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, IsPrimitiveRoot (proj m ζ : Rˣ) m) :
@@ -385,10 +411,11 @@ section Primitive
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- **Compatible primitive roots of unity exist.** If a domain `R` has a primitive `m`-th root of
-unity for every nonzero `m` prime to `p`, then the prime-to-`p` Tate module of `R` has a point
-whose level-`m` component is a primitive `m`-th root of unity for every `m`. Equivalently, there
-are primitive `m`-th roots of unity `ζ_m ∈ R` with `ζ_m ^ (m / n) = ζ_n` whenever `n ∣ m`. -/
+/-- *Compatible primitive roots of unity exist.* If a domain {lean}`R` has a primitive $`m`-th root
+of unity for every nonzero $`m` prime to {lean}`p`, then the prime-to-{lean}`p` Tate module of
+{lean}`R` has a point whose level-$`m` component is a primitive $`m`-th root of unity for every
+$`m`. Equivalently, there are primitive $`m`-th roots of unity $`\zeta_m \in R` with
+$`\zeta_m^{m / n} = \zeta_n` whenever $`n \mid m`. -/
 theorem exists_forall_isPrimitiveRoot
     (hR : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, ∃ ζ : R, IsPrimitiveRoot ζ m) :
     ∃ ζ : PrimeToPTateModule p R, ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p},
@@ -443,9 +470,9 @@ theorem exists_forall_isPrimitiveRoot
   exact ⟨mk x (mem_primeToPTateModuleSubgroup_iff.2 fun m n h ↦ (hx m).2 n h),
     fun m ↦ (hx m).1⟩
 
-/-- **Every root of unity extends to a compatible family.** If a domain `R` has a primitive `m`-th
-root of unity for every nonzero `m` prime to `p`, then each projection of the prime-to-`p` Tate
-module of `R` onto its level `μ_m(R)` is surjective. -/
+/-- *Every root of unity extends to a compatible family.* If a domain {lean}`R` has a primitive
+{lean}`m`-th root of unity for every nonzero {lean}`m` prime to {lean}`p`, then each projection of
+the prime-to-{lean}`p` Tate module of {lean}`R` onto its level $`\mu_m(R)` is surjective. -/
 theorem proj_surjective
     (hR : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, ∃ ζ : R, IsPrimitiveRoot ζ m)
     (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}) :
@@ -466,29 +493,30 @@ section Map
 
 variable {F : Type*} [CommMonoid F]
 
-/-- The homomorphism of prime-to-`p` Tate modules induced by a monoid homomorphism `f : E →* F`,
-applying `f` to each component `μ_m(E) → μ_m(F)`. -/
+/-- The homomorphism of prime-to-{lean}`p` Tate modules induced by a monoid homomorphism
+{lean}`f : E →* F`, applying {lean}`f` to each component $`\mu_m(E) \to \mu_m(F)`. -/
 def map (f : E →* F) : PrimeToPTateModule p E →* PrimeToPTateModule p F :=
   lift (fun m ↦ (restrictRootsOfUnity f m).comp (proj m)) fun m n x h ↦ by
     ext
     simp only [MonoidHom.comp_apply, Units.val_pow_eq_pow_val, restrictRootsOfUnity_coe_apply]
     rw [← map_pow, ← Units.val_pow_eq_pow_val, proj_pow_div x h]
 
-/-- The components of `map f x` are the images under `f` of the components of `x`. -/
+/-- The components of {lean}`map f x` are the images under {lean}`f` of the components of {lean}`x`.
+-/
 @[simp]
 theorem proj_map (f : E →* F) (x : PrimeToPTateModule p E)
     (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}) :
     proj m (map f x) = restrictRootsOfUnity f m (proj m x) :=
   (rfl)
 
-/-- Mapping the identity homomorphism gives the identity on the prime-to-`p` Tate module. -/
+/-- Mapping the identity homomorphism gives the identity on the prime-to-{lean}`p` Tate module. -/
 @[simp]
 theorem map_id : map (MonoidHom.id E) = MonoidHom.id (PrimeToPTateModule p E) := by
   ext x m
   simp
 
 /-- Mapping a composite of monoid homomorphisms is the composite of the induced maps on the
-prime-to-`p` Tate modules. -/
+prime-to-{lean}`p` Tate modules. -/
 @[simp]
 theorem map_comp {G : Type*} [CommMonoid G] (g : F →* G) (f : E →* F) :
     map (p := p) (g.comp f) = (map (p := p) g).comp (map (p := p) f) := by
@@ -507,19 +535,20 @@ section Action
 
 variable {M : Type*} [Monoid M] [MulDistribMulAction M E]
 
-/-- A monoid acting on `E` by multiplicative maps acts on the prime-to-`p` Tate module
-componentwise. For the absolute Galois group of a field acting on a separable closure `E`, this is
-the action recorded by the Tate twist `(1)` in `ℤ̂^{(p')}(1)`. -/
+/-- A monoid acting on {lean}`E` by multiplicative maps acts on the prime-to-{lean}`p` Tate module
+componentwise. For the absolute Galois group of a field acting on a separable closure {lean}`E`,
+this is the action recorded by the Tate twist $`(1)` in $`\hat{\mathbb{Z}}^{(p')}(1)`. -/
 instance : SMul M (PrimeToPTateModule p E) :=
   ⟨fun g ↦ map (MulDistribMulAction.toMonoidHom E g)⟩
 
-/-- The action of `g` on the prime-to-`p` Tate module is the map induced by the action of `g`
-on `E`. -/
+/-- The action of {lean}`g` on the prime-to-{lean}`p` Tate module is the map induced by the action
+of {lean}`g` on {lean}`E`. -/
 theorem smul_def (g : M) (x : PrimeToPTateModule p E) :
     g • x = map (MulDistribMulAction.toMonoidHom E g) x :=
   rfl
 
-/-- The components of `g • x` are obtained by letting `g` act on the components of `x`. -/
+/-- The components of $`g \cdot x` are obtained by letting {lean}`g` act on the components of
+{lean}`x`. -/
 @[simp]
 theorem coe_proj_smul (g : M) (x : PrimeToPTateModule p E)
     (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}) :
@@ -541,8 +570,8 @@ end Action
 
 section RatChar
 
-/-- The components `n ↦ ζ_n` of a point of the Tate module, indexed by `ℕ+`, form a compatible
-system of roots: `ζ_{m n} ^ m = ζ_n`. -/
+/-- The components $`n \mapsto \zeta_n` of a point of the Tate module, indexed by $`\mathbb{N}+`,
+form a compatible system of roots: $`\zeta_{m n}^m = \zeta_n`. -/
 private theorem proj_pnat_pow_mul (x : PrimeToPTateModule 1 E) (m n : ℕ+) :
     (proj ⟨(m * n : ℕ+), (m * n).ne_zero, Nat.coprime_one_right _⟩ x : Eˣ) ^ (m : ℕ) =
       proj ⟨n, n.ne_zero, Nat.coprime_one_right _⟩ x := by
@@ -552,11 +581,12 @@ private theorem proj_pnat_pow_mul (x : PrimeToPTateModule 1 E) (m n : ℕ+) :
   rwa [he] at h
 
 variable (E) in
-/-- The **character of rational exponents** attached to a point `ζ = (ζ_n)_n` of the Tate module
-`lim_n μ_n(E)`: the homomorphism `ℚ → Eˣ` sending `k / n` to `ζ_n ^ k`. It is the homomorphism
-`TauCeti.ratHomOfCompatibleRoots` of the compatible system of roots `n ↦ ζ_n`, and it is trivial
-on `ℤ` (`TauCeti.PrimeToPTateModule.ratChar_ofAdd_intCast`) and determines `ζ`
-(`TauCeti.PrimeToPTateModule.ratChar_injective`). -/
+/-- The *character of rational exponents* attached to a point $`\zeta = (\zeta_n)_n` of the Tate
+module $`\lim_n \mu_n(E)`: the homomorphism $`\mathbb{Q} \to E^x` sending $`k / n` to $`\zeta_n^k`.
+It is the homomorphism {name}`TauCeti.ratHomOfCompatibleRoots` of the compatible system of roots
+$`n \mapsto \zeta_n`, and it is trivial on $`\mathbb{Z}`
+({forward}`TauCeti.PrimeToPTateModule.ratChar_ofAdd_intCast`) and determines $`\zeta`
+({forward}`TauCeti.PrimeToPTateModule.ratChar_injective`). -/
 def ratChar : PrimeToPTateModule 1 E →* (Multiplicative ℚ →* Eˣ) where
   toFun x := ratHomOfCompatibleRoots (fun n ↦ (proj ⟨n, n.ne_zero, Nat.coprime_one_right _⟩ x : Eˣ))
     (proj_pnat_pow_mul x)
@@ -567,20 +597,21 @@ def ratChar : PrimeToPTateModule 1 E →* (Multiplicative ℚ →* Eˣ) where
     ext q
     simp [ratHomOfCompatibleRoots_ofAdd, mul_zpow]
 
-/-- The character attached to `ζ` is the homomorphism of the compatible system of roots
-`n ↦ ζ_n` (the definition of `ratChar`). -/
+/-- The character attached to $`\zeta` is the homomorphism of the compatible system of roots
+$`n \mapsto \zeta_n` (the definition of {name}`ratChar`). -/
 private theorem ratChar_apply (x : PrimeToPTateModule 1 E) :
     ratChar E x = ratHomOfCompatibleRoots
       (fun n ↦ (proj ⟨n, n.ne_zero, Nat.coprime_one_right _⟩ x : Eˣ)) (proj_pnat_pow_mul x) :=
   rfl
 
-/-- The character attached to `ζ` sends `q` to `ζ_{q.den} ^ q.num`. -/
+/-- The character attached to $`\zeta` sends {lean}`q` to
+$`\zeta_{\operatorname{den}(q)}^{\operatorname{num}(q)}`. -/
 theorem ratChar_ofAdd (x : PrimeToPTateModule 1 E) (q : ℚ) :
     ratChar E x (.ofAdd q) = (proj ⟨q.den, q.den_nz, Nat.coprime_one_right _⟩ x : Eˣ) ^ q.num := by
   rw [ratChar_apply, ratHomOfCompatibleRoots_ofAdd]
   exact congrArg (fun n ↦ (proj n x : Eˣ) ^ q.num) (Subtype.ext (Rat.coe_pnatDen q))
 
-/-- The character attached to `ζ` sends `q` to `ζ_n ^ k` whenever `q = k / n`. -/
+/-- The character attached to $`\zeta` sends {lean}`q` to $`\zeta_n^k` whenever $`q = k / n`. -/
 theorem ratChar_ofAdd_eq_zpow (x : PrimeToPTateModule 1 E) (n : {m : ℕ // m ≠ 0 ∧ m.Coprime 1})
     {q : ℚ} {k : ℤ} (h : (k : ℚ) = q * (n : ℕ)) :
     ratChar E x (.ofAdd q) = (proj n x : Eˣ) ^ k := by
@@ -588,21 +619,21 @@ theorem ratChar_ofAdd_eq_zpow (x : PrimeToPTateModule 1 E) (n : {m : ℕ // m �
   rw [ratChar_apply, ratHomOfCompatibleRoots_ofAdd_eq_zpow _ _ ⟨n, hn⟩ h]
   exact congrArg (fun m ↦ (proj m x : Eˣ) ^ k) (Subtype.ext (PNat.mk_coe (n : ℕ) hn))
 
-/-- The character attached to `ζ` sends `k / n` to `ζ_n ^ k`. -/
+/-- The character attached to $`\zeta` sends $`k / n` to $`\zeta_n^k`. -/
 @[simp]
 theorem ratChar_ofAdd_intCast_div (x : PrimeToPTateModule 1 E)
     (n : {m : ℕ // m ≠ 0 ∧ m.Coprime 1}) (k : ℤ) :
     ratChar E x (.ofAdd ((k : ℚ) / (n : ℕ))) = (proj n x : Eˣ) ^ k :=
   ratChar_ofAdd_eq_zpow x n (div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr n.property.1)).symm
 
-/-- The character attached to `ζ` sends `1 / n` to the component `ζ_n`. -/
+/-- The character attached to $`\zeta` sends $`1 / n` to the component $`\zeta_n`. -/
 @[simp]
 theorem ratChar_ofAdd_inv_natCast (x : PrimeToPTateModule 1 E)
     (n : {m : ℕ // m ≠ 0 ∧ m.Coprime 1}) :
     ratChar E x (.ofAdd ((n : ℕ) : ℚ)⁻¹) = proj n x := by
   simpa using ratChar_ofAdd_intCast_div x n 1
 
-/-- The character attached to `ζ` is trivial on the integers. -/
+/-- The character attached to $`\zeta` is trivial on the integers. -/
 @[simp]
 theorem ratChar_ofAdd_intCast (x : PrimeToPTateModule 1 E) (k : ℤ) :
     ratChar E x (.ofAdd (k : ℚ)) = 1 := by
@@ -612,15 +643,15 @@ theorem ratChar_ofAdd_intCast (x : PrimeToPTateModule 1 E) (k : ℤ) :
     (by rw [Nat.cast_one, mul_one]), h1, one_zpow]
 
 /-- A point of the Tate module is determined by its character of rational exponents: the
-character sends `1 / n` to the component `ζ_n`. -/
+character sends $`1 / n` to the component $`\zeta_n`. -/
 theorem ratChar_injective : Function.Injective (ratChar E) := by
   refine (injective_iff_map_eq_one _).2 fun x hx ↦ ext fun n ↦ Subtype.ext ?_
   have h := ratChar_ofAdd_intCast_div x n 1
   rw [hx, MonoidHom.one_apply, zpow_one] at h
   rw [← h, map_one, OneMemClass.coe_one]
 
-/-- If every component `ζ_n` of `ζ` is a primitive `n`-th root of unity, then the character
-attached to `ζ` vanishes exactly on the integers. -/
+/-- If every component $`\zeta_n` of $`\zeta` is a primitive $`n`-th root of unity, then the
+character attached to $`\zeta` vanishes exactly on the integers. -/
 theorem ratChar_ofAdd_eq_one_iff {x : PrimeToPTateModule 1 E}
     (hx : ∀ n : {m : ℕ // m ≠ 0 ∧ m.Coprime 1}, IsPrimitiveRoot (proj n x : Eˣ) n) {q : ℚ} :
     ratChar E x (.ofAdd q) = 1 ↔ q.den = 1 := by
@@ -638,8 +669,9 @@ universe u
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- **The level components of a profinite power.** The level-`n` component of the image of `a ∈ ℤ̂`
-under `zHat.lift ζ` is the natural power of `ζ_n` by the residue of `a` modulo `n`. -/
+/-- *The level components of a profinite power.* The level-{lean}`n` component of the image of
+$`a \in \hat{\mathbb{Z}}` under {lean}`zHat.lift ζ` is the natural power of $`\zeta_n` by the
+residue of {lean}`a` modulo {lean}`n`. -/
 theorem coe_proj_zHatLift (ζ : PrimeToPTateModule 1 R) (n : ℕ+) (a : zHat.{u}) :
     (proj ⟨n, n.ne_zero, Nat.coprime_one_right _⟩ (zHat.lift ζ a) : Rˣ) =
       (proj ⟨n, n.ne_zero, Nat.coprime_one_right _⟩ ζ : Rˣ) ^
@@ -662,16 +694,17 @@ variable {ζ : PrimeToPTateModule 1 R}
   (hζ : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1}, IsPrimitiveRoot (proj m ζ : Rˣ) m)
 include hζ
 
-/-- A point of the Tate module whose components are all primitive supplies a primitive `n`-th root
-of unity in `R`, hence all `n`-th roots of unity, for every `n ≠ 0`. -/
+/-- A point of the Tate module whose components are all primitive supplies a primitive {lean}`n`-th
+root of unity in {lean}`R`, hence all {lean}`n`-th roots of unity, for every $`n \ne 0`. -/
 theorem hasEnoughRootsOfUnity_of_isPrimitiveRoot_proj (n : ℕ) [NeZero n] :
     HasEnoughRootsOfUnity R n :=
   ⟨⟨_, IsPrimitiveRoot.coe_units_iff.2 (hζ ⟨n, NeZero.ne n, Nat.coprime_one_right _⟩)⟩,
     rootsOfUnity.isCyclic R n⟩
 
-/-- If every component of `ζ` is primitive, then `zHat.lift ζ` is injective: the level-`n`
-component of `zHat.lift ζ a` is `ζ_n` raised to the residue of `a` modulo `n`, which determines
-that residue, and a profinite integer is determined by its residues. -/
+/-- If every component of {lean}`ζ` is primitive, then {lean}`zHat.lift ζ` is injective: the
+level-$`n` component of {lean}`zHat.lift ζ` at $`a` is $`\zeta_n` raised to the residue of $`a`
+modulo $`n`, which determines that residue, and a profinite integer is determined by its
+residues. -/
 theorem zHatLift_injective : Function.Injective (zHat.lift.{u} ζ) := fun a b h ↦ by
   refine Additive.ofMul.injective (zHat.ext_of_toZMod fun n ↦ ZMod.val_injective _ ?_)
   have h' : (proj ⟨n, n.ne_zero, Nat.coprime_one_right _⟩ ζ : Rˣ) ^
@@ -681,33 +714,35 @@ theorem zHatLift_injective : Function.Injective (zHat.lift.{u} ζ) := fun a b h 
     rw [← coe_proj_zHatLift, ← coe_proj_zHatLift, h]
   exact (hζ ⟨n, n.ne_zero, Nat.coprime_one_right _⟩).pow_inj (ZMod.val_lt _) (ZMod.val_lt _) h'
 
-/-- If every component of `ζ` is primitive, then `zHat.lift ζ` is surjective, since `ζ` is a
-topological generator of the Tate module. -/
+/-- If every component of {lean}`ζ` is primitive, then {lean}`zHat.lift ζ` is surjective, since
+{lean}`ζ` is a topological generator of the Tate module. -/
 theorem zHatLift_surjective : Function.Surjective (zHat.lift.{u} ζ) :=
   zHat.lift_surjective ζ (topologicalClosure_zpowers_eq_top hζ)
 
 variable (ζ) in
-/-- **The Tate module of a domain with compatible primitive roots of unity is `ℤ̂`.** If `ζ` is a
-point of `lim_n μ_n(R)` whose level-`n` component is a primitive `n`-th root of unity for every
-`n`, then `zHat.lift ζ` is an isomorphism of topological groups `ℤ̂ ≃ₜ* lim_n μ_n(R)`; this is its
-inverse, sending `ζ` to the canonical generator `zHat.gen`. -/
+/-- *The Tate module of a domain with compatible primitive roots of unity is $`\hat{\mathbb{Z}}`.*
+If {lean}`ζ` is a point of $`\lim_n \mu_n(R)` whose level-$`n` component is a primitive $`n`-th root
+of unity for every $`n`, then {lean}`zHat.lift ζ` is an isomorphism of topological groups
+$`\hat{\mathbb{Z}} \simeq_{\mathrm{t}*} \lim_n \mu_n(R)`; this is its inverse, sending {lean}`ζ` to
+the canonical generator {name}`zHat.gen`. -/
 noncomputable def continuousMulEquivZHat : PrimeToPTateModule 1 R ≃ₜ* zHat.{u} :=
   zHat.liftContinuousMulEquiv ζ ⟨zHatLift_injective hζ, zHatLift_surjective hζ⟩
 
-/-- The inverse of `continuousMulEquivZHat ζ hζ` is `zHat.lift ζ`. -/
+/-- The inverse of {lean}`continuousMulEquivZHat ζ hζ` is {lean}`zHat.lift ζ`. -/
 @[simp]
 theorem continuousMulEquivZHat_symm_apply (a : zHat.{u}) :
     (continuousMulEquivZHat ζ hζ).symm a = zHat.lift ζ a :=
   zHat.liftContinuousMulEquiv_symm_apply _ _ a
 
-/-- The isomorphism `continuousMulEquivZHat ζ hζ` sends `ζ` to the canonical generator of `ℤ̂`. -/
+/-- The isomorphism {lean}`continuousMulEquivZHat ζ hζ` sends {lean}`ζ` to the canonical generator
+of $`\hat{\mathbb{Z}}`. -/
 @[simp]
 theorem continuousMulEquivZHat_self : continuousMulEquivZHat.{u} ζ hζ ζ = zHat.gen :=
   zHat.liftContinuousMulEquiv_apply_self _ _
 
-/-- **The coordinates of the isomorphism with `ℤ̂`.** The residue modulo `n` of the image of `x`
-under `continuousMulEquivZHat ζ hζ` is the exponent by which `ζ_n` gives the level-`n` component
-of `x`. -/
+/-- *The coordinates of the isomorphism with $`\hat{\mathbb{Z}}`.* The residue modulo {lean}`n` of
+the image of {lean}`x` under {lean}`continuousMulEquivZHat ζ hζ` is the exponent by which $`\zeta_n`
+gives the level-{lean}`n` component of {lean}`x`. -/
 theorem coe_proj_pow_toZMod_continuousMulEquivZHat (x : PrimeToPTateModule 1 R) (n : ℕ+) :
     (proj ⟨n, n.ne_zero, Nat.coprime_one_right _⟩ ζ : Rˣ) ^
         (zHat.toZMod n (Additive.ofMul (continuousMulEquivZHat.{u} ζ hζ x))).val =
@@ -731,8 +766,9 @@ variable {R : Type*} [CommRing R] [IsDomain R] {ζ ζ' ζ'' : PrimeToPTateModule
   (hζ' : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1}, IsPrimitiveRoot (proj m ζ' : Rˣ) m)
   (hζ'' : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1}, IsPrimitiveRoot (proj m ζ'' : Rˣ) m)
 
-/-- The level-`m` component of `ζ ^ᶻ a` is the power of that of `ζ` by the residue of `a` modulo
-`m`. This is `coe_proj_zHatLift` indexed by an arbitrary level `m` instead of a positive natural. -/
+/-- The level-{lean}`m` component of {lean}`ζ ^ᶻ a` is the power of that of {lean}`ζ` by the residue
+of {lean}`a` modulo {lean}`m`. This is {name}`coe_proj_zHatLift` indexed by an arbitrary level
+{lean}`m` instead of a positive natural. -/
 theorem coe_proj_zpowHat (ζ : PrimeToPTateModule 1 R) (a : Additive zHat.{u})
     (m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1}) :
     (proj m (ζ ^ᶻ a) : Rˣ) =
@@ -743,58 +779,61 @@ theorem coe_proj_zpowHat (ζ : PrimeToPTateModule 1 R) (a : Additive zHat.{u})
   exact coe_proj_zHatLift ζ ⟨m, Nat.pos_of_ne_zero hm⟩ (toMul a)
 
 include hζ in
-/-- If every component of `ζ` is primitive, the profinite power map `a ↦ ζ ^ᶻ a` is injective. -/
+/-- If every component of {lean}`ζ` is primitive, the profinite power map
+{lean}`fun a : Additive zHat ↦ ζ ^ᶻ a` is injective.
+-/
 theorem zpowHat_right_injective :
     Function.Injective fun a : Additive zHat.{u} ↦ ζ ^ᶻ a := fun a b h ↦
   Additive.toMul.injective <| zHatLift_injective hζ <| by simpa only [zpowHat_def] using h
 
-/-- `ζ` raised to its own coordinate of `x` in `ℤ̂` is `x`. -/
+/-- {lean}`ζ` raised to its own coordinate of {lean}`x` in $`\hat{\mathbb{Z}}` is {lean}`x`. -/
 @[simp]
 theorem zpowHat_ofMul_continuousMulEquivZHat (x : PrimeToPTateModule 1 R) :
     ζ ^ᶻ Additive.ofMul (continuousMulEquivZHat.{u} ζ hζ x) = x := by
   rw [zpowHat_def, toMul_ofMul, ← continuousMulEquivZHat_symm_apply hζ,
     ContinuousMulEquiv.symm_apply_apply]
 
-/-- **The unit relating two compatible families of primitive roots of unity.** If every component
-of `ζ` and of `ζ'` is primitive, `zHatUnit hζ hζ'` is the unit `u` of the profinite integers with
-`ζ ^ᶻ u = ζ'` (`TauCeti.PrimeToPTateModule.zpowHat_zHatUnit`); it is the unique such profinite
-integer (`TauCeti.PrimeToPTateModule.zpowHat_eq_iff_eq_zHatUnit`). It is the unit that
-`TauCeti.zHat.continuousAutEquivUnits` attaches to the coordinate change from `ζ'` to `ζ`, so its
-value is the coordinate of `ζ'` relative to `ζ`. -/
+/-- *The unit relating two compatible families of primitive roots of unity.* If every component of
+{lean}`ζ` and of {lean}`ζ'` is primitive, {lean}`zHatUnit hζ hζ'` is the unit $`u` of the profinite
+integers with $`\zeta^{u} = \zeta'` ({forward}`TauCeti.PrimeToPTateModule.zpowHat_zHatUnit`); it is
+the unique such profinite integer
+({forward}`TauCeti.PrimeToPTateModule.zpowHat_eq_iff_eq_zHatUnit`). It is the unit that
+{name}`TauCeti.zHat.continuousAutEquivUnits` attaches to the coordinate change from {lean}`ζ'` to
+{lean}`ζ`, so its value is the coordinate of {lean}`ζ'` relative to {lean}`ζ`. -/
 noncomputable def zHatUnit : (Additive zHat.{u})ˣ :=
   zHat.continuousAutEquivUnits
     ((continuousMulEquivZHat ζ' hζ').symm.trans (continuousMulEquivZHat ζ hζ))
 
-/-- The unit `zHatUnit hζ hζ'` is the coordinate of `ζ'` relative to `ζ`. -/
+/-- The unit {lean}`zHatUnit hζ hζ'` is the coordinate of {lean}`ζ'` relative to {lean}`ζ`. -/
 theorem coe_zHatUnit :
     (zHatUnit.{u} hζ hζ' : Additive zHat.{u}) =
       Additive.ofMul (continuousMulEquivZHat ζ hζ ζ') := by
   rw [zHatUnit, zHat.coe_continuousAutEquivUnits_apply, ContinuousMulEquiv.trans_apply,
     continuousMulEquivZHat_symm_apply, zHat.lift_gen]
 
-/-- `ζ` raised to the unit `zHatUnit hζ hζ'` is `ζ'`. -/
+/-- {lean}`ζ` raised to the unit {lean}`zHatUnit hζ hζ'` is {lean}`ζ'`. -/
 @[simp]
 theorem zpowHat_zHatUnit : ζ ^ᶻ (zHatUnit.{u} hζ hζ' : Additive zHat.{u}) = ζ' := by
   rw [coe_zHatUnit, zpowHat_ofMul_continuousMulEquivZHat]
 
-/-- **Uniqueness.** The unit `zHatUnit hζ hζ'` is the only profinite integer `a` with
-`ζ ^ᶻ a = ζ'`. -/
+/-- *Uniqueness.* The unit {lean}`zHatUnit hζ hζ'` is the only profinite integer {lean}`a` with
+{lean}`ζ ^ᶻ a = ζ'`. -/
 theorem zpowHat_eq_iff_eq_zHatUnit {a : Additive zHat.{u}} :
     ζ ^ᶻ a = ζ' ↔ a = zHatUnit hζ hζ' :=
   ⟨fun h ↦ zpowHat_right_injective hζ (h.trans (zpowHat_zHatUnit hζ hζ').symm),
     fun h ↦ h ▸ zpowHat_zHatUnit hζ hζ'⟩
 
-/-- The level-`n` component of `ζ'` is the power of that of `ζ` by the residue of
-`zHatUnit hζ hζ'` modulo `n`. -/
+/-- The level-{lean}`n` component of {lean}`ζ'` is the power of that of {lean}`ζ` by the residue of
+{lean}`zHatUnit hζ hζ'` modulo {lean}`n`. -/
 theorem coe_proj_eq_pow_val_toZMod_zHatUnit (n : ℕ+) :
     (proj ⟨n, n.ne_zero, Nat.coprime_one_right _⟩ ζ' : Rˣ) =
       (proj ⟨n, n.ne_zero, Nat.coprime_one_right _⟩ ζ : Rˣ) ^
         (zHat.toZMod n (zHatUnit.{u} hζ hζ' : Additive zHat.{u})).val := by
   rw [coe_zHatUnit, coe_proj_pow_toZMod_continuousMulEquivZHat]
 
-/-- **The finite-level characterization.** A profinite integer `a` is `zHatUnit hζ hζ'` exactly
-when, for every `n`, the level-`n` component of `ζ'` is the power of that of `ζ` by the residue of
-`a` modulo `n`. -/
+/-- *The finite-level characterization.* A profinite integer {lean}`a` is {lean}`zHatUnit hζ hζ'`
+exactly when, for every $`n`, the level-$`n` component of {lean}`ζ'` is the power of that of
+{lean}`ζ` by the residue of {lean}`a` modulo $`n`. -/
 theorem eq_zHatUnit_iff {a : Additive zHat.{u}} :
     a = zHatUnit hζ hζ' ↔ ∀ n : ℕ+, (proj ⟨n, n.ne_zero, Nat.coprime_one_right _⟩ ζ' : Rˣ) =
       (proj ⟨n, n.ne_zero, Nat.coprime_one_right _⟩ ζ : Rˣ) ^ (zHat.toZMod n a).val := by
@@ -803,26 +842,29 @@ theorem eq_zHatUnit_iff {a : Additive zHat.{u}} :
   rw [coe_proj_zpowHat]
   exact (h _).symm
 
-/-- The unit relating `ζ` to itself is `1`. -/
+/-- The unit relating {lean}`ζ` to itself is $`1`. -/
 @[simp]
 theorem zHatUnit_self : zHatUnit.{u} hζ hζ = 1 :=
   Units.ext ((zpowHat_eq_iff_eq_zHatUnit hζ hζ).1 (zpowHat_one ζ)).symm
 
-/-- **The cocycle relation.** Passing from `ζ` to `ζ'` and then from `ζ'` to `ζ''` multiplies the
-units. -/
+/-- *The cocycle relation.* Passing from {lean}`ζ` to {lean}`ζ'` and then from {lean}`ζ'` to
+{lean}`ζ''` multiplies the units. -/
 theorem zHatUnit_mul_zHatUnit :
     zHatUnit.{u} hζ hζ' * zHatUnit hζ' hζ'' = zHatUnit hζ hζ'' :=
   Units.ext <| (zpowHat_eq_iff_eq_zHatUnit hζ hζ'').1 <| by
     rw [Units.val_mul, zpowHat_mul, zpowHat_zHatUnit, zpowHat_zHatUnit]
 
-/-- The unit relating `ζ'` to `ζ` is the inverse of the unit relating `ζ` to `ζ'`. -/
+/-- The unit relating {lean}`ζ'` to {lean}`ζ` is the inverse of the unit relating {lean}`ζ` to
+{lean}`ζ'`. -/
 @[simp]
 theorem inv_zHatUnit : (zHatUnit.{u} hζ hζ')⁻¹ = zHatUnit hζ' hζ := by
   rw [inv_eq_iff_mul_eq_one, zHatUnit_mul_zHatUnit hζ hζ' hζ, zHatUnit_self]
 
 include hζ in
-/-- **Every unit gives a compatible family of primitive roots of unity.** If every component of
-`ζ` is primitive, so is every component of `ζ ^ᶻ u` for a unit `u` of the profinite integers. -/
+/-- *Every unit gives a compatible family of primitive roots of unity.* If every component of
+{lean}`ζ` is primitive, so is every component of $`\zeta^{u}` for a unit $`u` of the profinite
+integers.
+-/
 theorem isPrimitiveRoot_proj_zpowHat (v : (Additive zHat.{u})ˣ)
     (m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1}) :
     IsPrimitiveRoot (proj m (ζ ^ᶻ (v : Additive zHat.{u})) : Rˣ) m := by
@@ -830,15 +872,17 @@ theorem isPrimitiveRoot_proj_zpowHat (v : (Additive zHat.{u})ˣ)
   exact (hζ m).pow_of_coprime _
     (ZMod.val_coe_unit_coprime (Units.map (zHat.toZMod _).toMonoidHom v))
 
-/-- The unit relating `ζ` to `ζ ^ᶻ u` is `u`. Together with `zpowHat_zHatUnit`, this makes the
-compatible families of primitive roots of unity a torsor under the units of `ℤ̂`. -/
+/-- The unit relating {lean}`ζ` to $`\zeta^{u}` is $`u`. Together with {name}`zpowHat_zHatUnit`,
+this makes the compatible families of primitive roots of unity a torsor under the units of
+$`\hat{\mathbb{Z}}`. -/
 @[simp]
 theorem zHatUnit_zpowHat (v : (Additive zHat.{u})ˣ) :
     zHatUnit hζ (isPrimitiveRoot_proj_zpowHat hζ v) = v :=
   Units.ext ((zpowHat_eq_iff_eq_zHatUnit hζ _).1 rfl).symm
 
-/-- **The change of coordinates.** The coordinate in `ℤ̂` of `x` relative to `ζ'` is its
-coordinate relative to `ζ` raised to the inverse of `zHatUnit hζ hζ'`. -/
+/-- *The change of coordinates.* The coordinate in $`\hat{\mathbb{Z}}` of {lean}`x` relative to
+{lean}`ζ'` is its coordinate relative to {lean}`ζ` raised to the inverse of {lean}`zHatUnit hζ hζ'`.
+-/
 theorem continuousMulEquivZHat_apply_eq_zpowHat (x : PrimeToPTateModule 1 R) :
     continuousMulEquivZHat.{u} ζ' hζ' x =
       continuousMulEquivZHat.{u} ζ hζ x ^ᶻ ((zHatUnit.{u} hζ hζ')⁻¹ : (Additive zHat.{u})ˣ) := by

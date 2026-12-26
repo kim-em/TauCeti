@@ -13,35 +13,42 @@ import Mathlib.Algebra.Ring.GeomSum
 import TauCeti.Algebra.Group.Pow
 import TauCeti.Data.Nat.Prime.Basic
 import TauCeti.NumberTheory.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal periods of prime powers of primitive roots of unity
 
-For a commutative monoid `M`, `q > 1`, and a primitive `(q ^ n - 1)`-th root of unity `ξ : M`,
-if `r ∣ q - 1` for every prime `r ∣ n` (and `4 ∣ q - 1` when `2 ∣ n`), then every prime power
-`ξ ^ l ^ a` (`l` prime) has full minimal period `n` under `x ↦ x ^ q`, so the first `n` iterates
-`(ξ ^ l ^ a) ^ q ^ i` (`0 ≤ i < n`) are pairwise distinct.
+For a commutative monoid $`M`, $`q > 1`, and a primitive $`(q^n - 1)`-th root of unity $`\xi : M`,
+if $`r \mid q - 1` for every prime $`r \mid n` (and $`4 \mid q - 1` when $`2 \mid n`), then every
+prime power $`\xi^{l^a}` ($`l` prime) has full minimal period $`n` under $`x \mapsto x^q`, so the
+first $`n` iterates $`(\xi^{l^a})^{q^i}` ($`0 \le i < n`) are pairwise distinct.
 
 ## Main results
 
-* `IsPrimitiveRoot.minimalPeriod_pow_prime_pow`: `Function.minimalPeriod (· ^ q) (ξ ^ l ^ a) = n`.
-* `IsPrimitiveRoot.injOn_Iio_pow_pow_prime_pow`: `(ξ ^ l ^ a) ^ q ^ i` are distinct for `i < n`.
+* {forward}`IsPrimitiveRoot.minimalPeriod_pow_prime_pow`:
+  $`\operatorname{minimalPeriod}(x \mapsto x^q, \xi^{l^a}) = n`.
+* {forward}`IsPrimitiveRoot.injOn_Iio_pow_pow_prime_pow`: $`(\xi^{l^a})^{q^i}` are distinct for
+  $`i < n`.
 
 ## Attribution
 
-Adapted from grh-lean (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026
-Anthropic PBC), `src/Lib/LocalGL/Green/LabelCharacters.lean`
-(`New.injOn_Iio_pow_card_pow_of_isPrimitiveRoot`), generalized to an arbitrary commutative monoid
-`M`, `q > 1`, and degree `n` whose prime factors `r` divide `q - 1` (with `4 ∣ q - 1` if `2 ∣ n`).
+Adapted from grh-lean ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
+Anthropic PBC),
+[src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/LabelCharacters.lean)
+(the source's lemma on injectivity on $`[0, n)` of powers $`\xi^{q^i}` of a primitive root),
+generalized to an arbitrary commutative monoid $`M`, $`q > 1`, and degree $`n` whose prime factors
+$`r` divide $`q - 1` (with $`4 \mid q - 1` if $`2 \mid n`).
 -/
 
 public section
 
 namespace IsPrimitiveRoot
 
-/-- If `1 < q`, `r ∣ q - 1` for every prime `r ∣ n`, and `4 ∣ q - 1` when `2 ∣ n`, then any
-prime power `ξ ^ l ^ a` (`l` prime) of a primitive `(q ^ n - 1)`-th root of unity `ξ` has minimal
-period `n` under `x ↦ x ^ q`. -/
+/-- If $`1 < q`, $`r \mid q - 1` for every prime $`r \mid n`, and $`4 \mid q - 1` when $`2 \mid n`,
+then any prime power $`\xi^{l^a}` ({lean}`l` prime) of a primitive $`(q^n - 1)`-th root of unity
+{lean}`ξ` has minimal period {lean}`n` under $`x \mapsto x^q`. -/
 theorem minimalPeriod_pow_prime_pow {M : Type*} [CommMonoid M] {ξ : M} {q n l : ℕ} (a : ℕ)
     (hq : 1 < q) (hdvd : ∀ r, r.Prime → r ∣ n → r ∣ q - 1) (h4 : 2 ∣ n → 4 ∣ q - 1)
     (hl : l.Prime) (hξ : IsPrimitiveRoot ξ (q ^ n - 1)) :
@@ -81,9 +88,9 @@ theorem minimalPeriod_pow_prime_pow {M : Type*} [CommMonoid M] {ξ : M} {q n l :
   exact Nat.geom_sum_not_dvd_prime_pow a hqk_gt hmod_r hmod_4 hl
     ((hξ.pow hqn_pos hgeom.symm).dvd_of_pow_eq_one (l ^ a) (by rw [pow_right_comm, hper_k]))
 
-/-- If `1 < q`, `r ∣ q - 1` for every prime `r ∣ n`, and `4 ∣ q - 1` when `2 ∣ n`, then
-`(ξ ^ l ^ a) ^ q ^ i` (`0 ≤ i < n`) are pairwise distinct for any primitive `(q ^ n - 1)`-th root
-of unity `ξ` and prime `l`. -/
+/-- If $`1 < q`, $`r \mid q - 1` for every prime $`r \mid n`, and $`4 \mid q - 1` when $`2 \mid n`,
+then $`(\xi^{l^a})^{q^i}` ($`0 \le i < n`) are pairwise distinct for any primitive $`(q^n - 1)`-th
+root of unity {lean}`ξ` and prime {lean}`l`. -/
 theorem injOn_Iio_pow_pow_prime_pow {M : Type*} [CommMonoid M] {ξ : M} {q n l : ℕ} (a : ℕ)
     (hq : 1 < q) (hdvd : ∀ r, r.Prime → r ∣ n → r ∣ q - 1) (h4 : 2 ∣ n → 4 ∣ q - 1)
     (hl : l.Prime) (hξ : IsPrimitiveRoot ξ (q ^ n - 1)) :

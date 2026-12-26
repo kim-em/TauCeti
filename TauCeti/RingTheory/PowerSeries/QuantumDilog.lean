@@ -10,19 +10,23 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.Algebra.Ring.Units
 import TauCeti.RingTheory.PowerSeries.Rescale
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal quantum dilogarithm
 
-When every `q ^ j - q ^ (-j)`, `j > 0`, is a unit of `R`, `PowerSeries.quantumDilog q` is the
-unique `Ψ_q(T) ∈ 1 + T R⟦T⟧` with `Ψ_q(q² T) = (1 + q T) Ψ_q(T)`
-(`PowerSeries.rescale_sq_quantumDilog`, `PowerSeries.eq_quantumDilog_of_rescale_sq`). Rescaling
-gives `Ψ_q(q ^ (2 (s + 1)) T) = (1 + q ^ (2 s + 1) T) Ψ_q(q ^ (2 s) T)` for every `s : ℤ`
-(`PowerSeries.rescale_zpow_quantumDilog`).
+When every $`q^j - q^{-j}`, $`j > 0`, is a unit of $`R`, {forward}`PowerSeries.quantumDilog` at $`q`
+is the unique $`\Psi_q(T) \in 1 + T R[[T]]` with $`\Psi_q(q^2 T) = (1 + q T) \Psi_q(T)`
+({forward}`PowerSeries.rescale_sq_quantumDilog`,
+{forward}`PowerSeries.eq_quantumDilog_of_rescale_sq`). Rescaling gives
+$`\Psi_q(q^{2 (s + 1)} T) = (1 + q^{2 s + 1} T) \Psi_q(q^{2 s} T)` for every $`s : \mathbb{Z}`
+({forward}`PowerSeries.rescale_zpow_quantumDilog`).
 
 ## References
 
-* T. Nakanishi, *Cluster algebras and scattering diagrams*, §2.3, equation (2.21).
+* T. Nakanishi, _Cluster algebras and scattering diagrams_, §2.3, equation (2.21).
 -/
 
 public section
@@ -39,8 +43,9 @@ private noncomputable def quantumDilogCoeff (u : Rˣ)
       (((hq (j + 1) (Nat.succ_pos j)).unit⁻¹ : Rˣ) : R) *
         ((u ^ (-(j : ℤ)) : Rˣ) : R) * quantumDilogCoeff u hq j
 
-/-- The quantum dilogarithm series `Ψ_q(T) ∈ 1 + T R⟦T⟧`, defined whenever every `q^j - q^{-j}`
-(`j > 0`) is a unit in `R`. It satisfies `Ψ_q(q² T) = (1 + q T) Ψ_q(T)`. -/
+/-- The quantum dilogarithm series $`\Psi_q(T) \in 1 + T R[[T]]`, defined whenever every
+$`q^j - q^{-j}` ($`j > 0`) is a unit in {lean}`R`. It satisfies
+$`\Psi_q(q^2 T) = (1 + q T) \Psi_q(T)`. -/
 noncomputable def quantumDilog (u : Rˣ)
     (hq : ∀ j : ℕ, 0 < j → IsUnit (((u ^ (j : ℤ) : Rˣ) : R) - ((u ^ (-(j : ℤ)) : Rˣ) : R))) :
     PowerSeries R :=
@@ -74,8 +79,8 @@ private theorem coeff_succ_rescale_sq_eq_iff (u : Rˣ) (F : PowerSeries R) (n : 
   rw [coeff_rescale, add_mul, one_mul, map_add, mul_assoc, coeff_C_mul, ← pow_one X,
     coeff_X_pow_mul, sub_one_mul, sub_eq_iff_eq_add']
 
-/-- The quantum dilogarithm satisfies the `q²`-difference equation
-`Ψ_q(q² T) = (1 + q T) Ψ_q(T)`. -/
+/-- The quantum dilogarithm satisfies the $`q^2`-difference equation
+$`\Psi_q(q^2 T) = (1 + q T) \Psi_q(T)`. -/
 theorem rescale_sq_quantumDilog (u : Rˣ)
     (hq : ∀ j : ℕ, 0 < j → IsUnit (((u ^ (j : ℤ) : Rˣ) : R) - ((u ^ (-(j : ℤ)) : Rˣ) : R))) :
     rescale ((u ^ (2 : ℤ) : Rˣ) : R) (quantumDilog u hq) =
@@ -95,8 +100,8 @@ theorem rescale_sq_quantumDilog (u : Rˣ)
       ((u ^ ((n + 1 : ℕ) : ℤ) : Rˣ) : R) * ((u ^ (-(n : ℤ)) : Rˣ) : R) * quantumDilogCoeff u hq n *
         hcancel + quantumDilogCoeff u hq n * hq1
 
-/-- `Ψ_q(T)` is the unique power series with constant coefficient `1` satisfying
-`F(q² T) = (1 + q T) F(T)`. -/
+/-- $`\Psi_q(T)` is the unique power series with constant coefficient $`1` satisfying
+$`F(q^2 T) = (1 + q T) F(T)`. -/
 theorem eq_quantumDilog_of_rescale_sq (u : Rˣ)
     (hq : ∀ j : ℕ, 0 < j → IsUnit (((u ^ (j : ℤ) : Rˣ) : R) - ((u ^ (-(j : ℤ)) : Rˣ) : R)))
     {F : PowerSeries R} (hF1 : constantCoeff F = 1)
@@ -116,8 +121,8 @@ theorem eq_quantumDilog_of_rescale_sq (u : Rˣ)
       exact (Units.isUnit _).mul (hq (n + 1) (Nat.succ_pos n))
     exact hu.mul_left_cancel (by rw [hF, hΨ, ih])
 
-/-- Rescaling the difference equation by `q ^ (2 s)`: for every integral shift `s`,
-`Ψ_q(q ^ (2 (s + 1)) T) = (1 + q ^ (2 s + 1) T) Ψ_q(q ^ (2 s) T)`. -/
+/-- Rescaling the difference equation by $`q^{2 s}`: for every integral shift {lean}`s`,
+$`\Psi_q(q^{2 (s + 1)} T) = (1 + q^{2 s + 1} T) \Psi_q(q^{2 s} T)`. -/
 theorem rescale_zpow_quantumDilog (u : Rˣ)
     (hq : ∀ j : ℕ, 0 < j → IsUnit (((u ^ (j : ℤ) : Rˣ) : R) - ((u ^ (-(j : ℤ)) : Rˣ) : R)))
     (s : ℤ) :

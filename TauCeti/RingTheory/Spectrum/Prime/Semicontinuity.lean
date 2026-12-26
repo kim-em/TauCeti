@@ -15,44 +15,53 @@ import TauCeti.LinearAlgebra.Finsupp.Supported
 import TauCeti.LinearAlgebra.TensorProduct.Quotient
 import TauCeti.RingTheory.FittingIdeal.BaseChange
 import TauCeti.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper semicontinuity of fibre dimensions
 
-For a module `M` over a commutative ring `R`, the fibre of `M` at a prime `p` is the
-`κ(p)`-vector space `κ(p) ⊗[R] M`. This file proves that the dimensions of fibres, and of the
-fibrewise homology of a complex, jump up only on closed subsets of `Spec R`.
+For a module $`M` over a commutative ring $`R`, the fibre of $`M` at a prime $`p` is the
+$`\kappa(p)`-vector space $`\kappa(p) \otimes_{R} M`. This file proves that the dimensions of
+fibres, and of the fibrewise homology of a complex, jump up only on closed subsets of
+$`\operatorname{Spec} R`.
 
-* If `M` is finite, `p ↦ dim κ(p) ⊗[R] M` is upper semicontinuous: the primes where it exceeds
-  `k` form the zero locus of the Fitting ideal `Fitt_k(M)`.
-* If `M₁ → M₂ → M₃` is a complex with `M₂` finite and `M₃` projective, then the
-  dimension of the homology of `κ(p) ⊗ M₁ → κ(p) ⊗ M₂ → κ(p) ⊗ M₃` is upper semicontinuous in `p`.
+* If $`M` is finite, $`p \mapsto \dim \kappa(p) \otimes_{R} M` is upper semicontinuous: the primes
+  where it exceeds $`k` form the zero locus of the Fitting ideal $`\operatorname{Fitt}_k(M)`.
+* If $`M_1 \to M_2 \to M_3` is a complex with $`M_2` finite and $`M_3` projective, then the
+  dimension of the homology of
+  $`\kappa(p) \otimes M_1 \to \kappa(p) \otimes M_2 \to \kappa(p) \otimes M_3` is upper
+  semicontinuous in $`p`.
 
-The second statement is the algebraic core of the semicontinuity theorem for the cohomology of
-the fibres of a proper morphism: once that cohomology is computed by a bounded complex of finite
-projective modules, upper semicontinuity of `s ↦ dim Hⁱ(X_s, F_s)` follows. At each prime, the
-dimension of the fibre homology at `M₂` plus `dim κ(p) ⊗ M₃` equals the sum of the fibre
-dimensions of `coker(M₁ → M₂)` and `coker(M₂ → M₃)`
-(`LinearMap.finrank_fiber_homology_add_finrank_fiber`). The cokernels are finite modules, and
-`dim κ(p) ⊗ M₃` is locally constant because `M₃` is finite projective. A projective `M₃` is
-reduced to this case, since `g` factors through a finite free summand.
+The second statement is the algebraic core of the semicontinuity theorem for the cohomology of the
+fibres of a proper morphism: once that cohomology is computed by a bounded complex of finite
+projective modules, upper semicontinuity of $`s \mapsto \dim H^i(X_s, F_s)` follows. At each prime,
+the dimension of the fibre homology at $`M_2` plus $`\dim \kappa(p) \otimes M_3` equals the sum of
+the fibre dimensions of $`\operatorname{coker}(M_1 \to M_2)` and
+$`\operatorname{coker}(M_2 \to M_3)`
+({forward}`LinearMap.finrank_fiber_homology_add_finrank_fiber`). The cokernels are finite modules,
+and $`\dim \kappa(p) \otimes M_3` is locally constant because $`M_3` is finite projective. A
+projective $`M_3` is reduced to this case, since $`g` factors through a finite free summand.
 
 ## Main declarations
 
-* `LinearMap.finrank_fiber_homology_add_finrank_fiber`: at each prime, the dimension of the fibre
-  homology plus `dim κ(p) ⊗ M₃` is the sum of the fibre dimensions of the two cokernels.
-* `LinearMap.isLocallyConstant_finrank_fiber_quotient_range`: for a complex `M₁ → M₂ → M₃` with
-  `M₂` finite and `M₃` finite projective, if the fibre homology has locally constant dimension
-  then so do the fibres of both cokernels.
-* `Module.upperSemicontinuous_finrank_fiber`: fibre dimensions of a finite module are upper
-  semicontinuous on `Spec R`.
-* `LinearMap.upperSemicontinuous_finrank_fiber_homology`: dimensions of the fibrewise homology of
-  a complex `M₁ → M₂ → M₃` with `M₂` finite and `M₃` projective are upper semicontinuous.
+* {forward}`LinearMap.finrank_fiber_homology_add_finrank_fiber`: at each prime, the dimension of the
+  fibre homology plus $`\dim \kappa(p) \otimes M_3` is the sum of the fibre dimensions of the two
+  cokernels.
+* {forward}`LinearMap.isLocallyConstant_finrank_fiber_quotient_range`: for a complex
+  $`M_1 \to M_2 \to M_3` with $`M_2` finite and $`M_3` finite projective, if the fibre homology has
+  locally constant dimension then so do the fibres of both cokernels.
+* {forward}`Module.upperSemicontinuous_finrank_fiber`: fibre dimensions of a finite module are upper
+  semicontinuous on $`\operatorname{Spec} R`.
+* {forward}`LinearMap.upperSemicontinuous_finrank_fiber_homology`: dimensions of the fibrewise
+  homology of a complex $`M_1 \to M_2 \to M_3` with $`M_2` finite and $`M_3` projective are upper
+  semicontinuous.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.8 and the proof of Theorem III.12.8.
-* D. Mumford, *Abelian Varieties*, §5, Corollary (a).
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.8 and the proof of Theorem III.12.8.
+* D. Mumford, _Abelian Varieties_, §5, Corollary (a).
 -/
 
 public section
@@ -63,9 +72,9 @@ namespace Module
 
 variable {R : Type*} [CommRing R] (M : Type*) [AddCommGroup M] [Module R M]
 
-/-- The dimension `dim κ(p) ⊗[R] M` of the fibres of a finite module `M` is an upper
-semicontinuous function of `p ∈ Spec R`: the primes where it exceeds `k` form the zero locus of
-the Fitting ideal `Fitt_k(M)`, a closed set. -/
+/-- The dimension $`\dim \kappa(p) \otimes_{R} M` of the fibres of a finite module {lean}`M` is an
+upper semicontinuous function of $`p \in \operatorname{Spec} R`: the primes where it exceeds $`k`
+form the zero locus of the Fitting ideal $`\operatorname{Fitt}_k(M)`, a closed set. -/
 theorem upperSemicontinuous_finrank_fiber [Module.Finite R M] :
     UpperSemicontinuous fun p : PrimeSpectrum R ↦
       finrank p.asIdeal.ResidueField (p.asIdeal.Fiber M) := by
@@ -84,9 +93,11 @@ namespace LinearMap
 variable {R M₁ M₂ M₃ : Type*} [CommRing R] [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂]
   [Module R M₂] [AddCommGroup M₃] [Module R M₃]
 
-/-- For a complex `M₁ → M₂ → M₃` of `R`-modules with `M₂` and `M₃` finite, at every prime `p` the
-dimension of the homology of `κ(p) ⊗ M₁ → κ(p) ⊗ M₂ → κ(p) ⊗ M₃`, plus `dim κ(p) ⊗ M₃`, is the sum
-of the fibre dimensions of `M₂ ⧸ range f` and `M₃ ⧸ range g`. -/
+/-- For a complex $`M_1 \to M_2 \to M_3` of {lean}`R`-modules with {lean}`M₂` and {lean}`M₃` finite,
+at every prime {lean}`p` the dimension of the homology of
+$`\kappa(p) \otimes M_1 \to \kappa(p) \otimes M_2 \to \kappa(p) \otimes M_3`, plus
+$`\dim \kappa(p) \otimes M_3`, is the sum of the fibre dimensions of {lean}`M₂ ⧸ range f` and
+{lean}`M₃ ⧸ range g`. -/
 theorem finrank_fiber_homology_add_finrank_fiber [Module.Finite R M₂] [Module.Finite R M₃]
     (f : M₁ →ₗ[R] M₂) (g : M₂ →ₗ[R] M₃) (hfg : g ∘ₗ f = 0) (p : PrimeSpectrum R) :
     finrank p.asIdeal.ResidueField
@@ -99,9 +110,9 @@ theorem finrank_fiber_homology_add_finrank_fiber [Module.Finite R M₂] [Module.
     (g.cokernelBaseChangeEquiv (S := p.asIdeal.ResidueField)).finrank_eq]
   exact finrank_map_mkQ_ker_add_finrank _ _ (by rw [← baseChange_comp, hfg, baseChange_zero])
 
-/-- If the fibre homology of `M₁ → M₂ → M₃` has locally constant dimension, then so do the fibres
-of both cokernels `M₂ ⧸ range f` and `M₃ ⧸ range g`, provided `M₂` is finite and `M₃` is finite
-projective. -/
+/-- If the fibre homology of $`M_1 \to M_2 \to M_3` has locally constant dimension, then so do the
+fibres of both cokernels {lean}`M₂ ⧸ range f` and {lean}`M₃ ⧸ range g`, provided {lean}`M₂` is
+finite and {lean}`M₃` is finite projective. -/
 theorem isLocallyConstant_finrank_fiber_quotient_range [Module.Finite R M₂]
     [Module.Finite R M₃] [Module.Projective R M₃] {f : M₁ →ₗ[R] M₂} {g : M₂ →ₗ[R] M₃}
     (hfg : g ∘ₗ f = 0)
@@ -127,7 +138,8 @@ theorem isLocallyConstant_finrank_fiber_quotient_range [Module.Finite R M₂]
     hv.isLocallyConstant_of_isLocallyConstant_add hu ?_⟩
   simpa only [add_comm] using hsum
 
-/-- The case of `upperSemicontinuous_finrank_fiber_homology` with `M₃` finite projective. -/
+/-- The case of {forward}`upperSemicontinuous_finrank_fiber_homology` with {lean}`M₃` finite
+projective. -/
 private theorem upperSemicontinuous_finrank_fiber_homology_of_finite
     {R M₁ M₂ M₃ : Type*} [CommRing R] [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂]
     [Module R M₂] [AddCommGroup M₃] [Module R M₃] [Module.Finite R M₂] [Module.Finite R M₃]
@@ -156,10 +168,11 @@ private theorem upperSemicontinuous_finrank_fiber_homology_of_finite
   dsimp only at hy hf hg
   omega
 
-/-- For a complex `M₁ → M₂ → M₃` of `R`-modules with `M₂` finite and `M₃` projective, the
-dimension of the homology of the fibre `κ(p) ⊗ M₁ → κ(p) ⊗ M₂ → κ(p) ⊗ M₃` is an upper
-semicontinuous function of `p ∈ Spec R`. The homology is written as the image of the cycles
-`ker (κ(p) ⊗ g)` in the cokernel of `κ(p) ⊗ f`. -/
+/-- For a complex $`M_1 \to M_2 \to M_3` of {lean}`R`-modules with {lean}`M₂` finite and {lean}`M₃`
+projective, the dimension of the homology of the fibre
+$`\kappa(p) \otimes M_1 \to \kappa(p) \otimes M_2 \to \kappa(p) \otimes M_3` is an upper
+semicontinuous function of $`p \in \operatorname{Spec} R`. The homology is written as the image of
+the cycles $`\ker (\kappa(p) \otimes g)` in the cokernel of $`\kappa(p) \otimes f`. -/
 theorem upperSemicontinuous_finrank_fiber_homology [Module.Finite R M₂]
     [Module.Projective R M₃] (f : M₁ →ₗ[R] M₂) (g : M₂ →ₗ[R] M₃) (hfg : g ∘ₗ f = 0) :
     UpperSemicontinuous fun p : PrimeSpectrum R ↦

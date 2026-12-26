@@ -10,62 +10,68 @@ public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib.Data.Nat.ChineseRemainder
 import TauCeti.Data.ZMod.Divisibility
 import TauCeti.RingTheory.RootsOfUnity.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible systems of primitive roots of unity
 
-A `p`-th root of a primitive `p ^ k`-th root of unity is a primitive `p ^ (k + 1)`-th root of
-unity whenever `k ≠ 0`. Iterating a choice of `p`-th roots in an algebraically closed
-field therefore produces a sequence `ρ 0, ρ 1, …` with `ρ (n + 1) ^ p = ρ n` and `ρ n` primitive
-of order `p ^ (n + 1)`, as soon as `ρ 0` is a primitive `p`-th root of unity. Such a compatible
-system fixes generators of all levels of the `p`-power cyclotomic tower over any subfield at
-once, so that the norm maps between the levels can be computed on these generators.
+A $`p`-th root of a primitive $`p^k`-th root of unity is a primitive $`p^{k + 1}`-th root of unity
+whenever $`k \ne 0`. Iterating a choice of $`p`-th roots in an algebraically closed field therefore
+produces a sequence $`\rho 0, \rho 1, \ldots` with $`\rho (n + 1)^p = \rho n` and $`\rho n`
+primitive of order $`p^{n + 1}`, as soon as $`\rho 0` is a primitive $`p`-th root of unity. Such a
+compatible system fixes generators of all levels of the $`p`-power cyclotomic tower over any
+subfield at once, so that the norm maps between the levels can be computed on these generators.
 
 The sequence is a choice. Compatible lifts exist but are not unique (the primitive ninth roots
-`ζ₉` and `ζ₉⁴` have the same cube `ζ₉³`), and independently chosen primitive roots of the right
-orders are in general not compatible.
+$`\zeta_9` and $`\zeta_9^4` have the same cube $`\zeta_9^3`), and independently chosen primitive
+roots of the right orders are in general not compatible.
 
 A compatible system of primitive roots of unity of all orders
-(`TauCeti.IsCompatiblePrimitiveRoots`) is a family `ζ : ℕ → M` such that `ζ m` is a primitive
-`m`-th root of unity for `m ≠ 0`, `ζ (a * b) = ζ a * ζ b` for coprime `a` and `b`, and
-`ζ (p ^ (k + 1)) ^ p = ζ (p ^ k)` for every prime `p`. At every order `n ≠ 0` such a family is the
-product of its values at the prime-power parts of `n`. For `m ∣ n ≠ 0`, `ζ m = ζ n ^ e` for the
-residue `e = TauCeti.cyclotomicTransitionExponent m n` modulo `n` that is congruent to
-`p ^ (v_p(n) - v_p(m))` modulo `p ^ v_p(n)` for every prime `p`; this residue does not depend on the
-system, and it is in general not `n / m`. For a prime `p` and `m = p ^ k * m' ≠ 0` with `p ∤ m'`,
-the exponent of `m → p * m` is the residue congruent to `p` modulo `p ^ (k + 1)` and to `1` modulo
-`m'`. These exponents compose along `l ∣ m ∣ n`; they define the transitions between the
-cyclotomic algebras of different orders.
+({forward}`TauCeti.IsCompatiblePrimitiveRoots`) is a family $`\zeta : \mathbb{N} \to M` such that
+$`\zeta m` is a primitive $`m`-th root of unity for $`m \ne 0`,
+$`\zeta(a \cdot b) = \zeta(a) \cdot \zeta(b)` for coprime $`a` and $`b`, and
+$`\zeta (p^{k + 1})^p = \zeta (p^k)` for every prime $`p`. At every order $`n \ne 0` such a family
+is the product of its values at the prime-power parts of $`n`. For $`m \mid n \ne 0`,
+$`\zeta m = \zeta n^e` for the residue $`e = `
+{forward_lean (ns := TauCeti)}`TauCeti.cyclotomicTransitionExponent m n` modulo $`n` that is
+congruent to $`p^{v_p(n) - v_p(m)}` modulo $`p^v_p(n)` for every prime $`p`; this residue does not
+depend on the system, and it is in general not $`n / m`. For a prime $`p` and
+$`m = p^k \cdot m' \ne 0` with $`p \nmid m'`, the exponent of $`m \to p \cdot m` is the residue
+congruent to $`p` modulo $`p^{k + 1}` and to $`1` modulo $`m'`. These exponents compose along
+$`l \mid m \mid n`; they define the transitions between the cyclotomic algebras of different orders.
 
 ## Main definitions and results
 
-* `IsPrimitiveRoot.of_pow`: if `ζ ^ p` is a primitive `p ^ k`-th root of unity with `k ≠ 0`,
-  then `ζ` is a primitive `p ^ (k + 1)`-th root of unity.
-* `TauCeti.compatibleCyclotomicRoot p M`: a chosen sequence of `p`-power roots of unity in `M`.
-* `TauCeti.compatibleCyclotomicRoot_succ_pow`: `ρ (n + 1) ^ p = ρ n`.
-* `TauCeti.isPrimitiveRoot_compatibleCyclotomicRoot`: `ρ n` is a primitive `p ^ (n + 1)`-th root
-  of unity.
-* `TauCeti.IsCompatiblePrimitiveRoots`: compatible systems of primitive roots of unity of all
-  orders, and `TauCeti.IsCompatiblePrimitiveRoots.of_prime_pow`, which checks primitivity at primes
-  only.
-* `TauCeti.cyclotomicTransitionExponent m n`: the transition exponent, a residue modulo `n`,
-  characterized by `TauCeti.eq_cyclotomicTransitionExponent_iff`.
-* `TauCeti.IsCompatiblePrimitiveRoots.pow_cyclotomicTransitionExponent`: for `m ∣ n ≠ 0`,
-  `ζ n ^ e = ζ m`; by
-  `TauCeti.IsCompatiblePrimitiveRoots.eq_cyclotomicTransitionExponent_iff_pow_eq`, `e` is the only
-  residue with this property.
-* `TauCeti.eq_cyclotomicTransitionExponent_prime_mul_iff`: the exponent of a prime edge.
-* `TauCeti.cyclotomicTransitionExponent_self`,
-  `TauCeti.cyclotomicTransitionExponent_mul_cyclotomicTransitionExponent`: identity and
+* {forward}`IsPrimitiveRoot.of_pow`: if $`\zeta^p` is a primitive $`p^k`-th root of unity with
+  $`k \ne 0`, then $`\zeta` is a primitive $`p^{k + 1}`-th root of unity.
+* {forward}`TauCeti.compatibleCyclotomicRoot` for $`p` and $`M`: a chosen sequence of $`p`-power
+  roots of unity in $`M`.
+* {forward}`TauCeti.compatibleCyclotomicRoot_succ_pow`: $`\rho (n + 1)^p = \rho n`.
+* {forward}`TauCeti.isPrimitiveRoot_compatibleCyclotomicRoot`: $`\rho n` is a primitive
+  $`p^{n + 1}`-th root of unity.
+* {forward}`TauCeti.IsCompatiblePrimitiveRoots`: compatible systems of primitive roots of unity of
+  all orders, and {forward}`TauCeti.IsCompatiblePrimitiveRoots.of_prime_pow`, which checks
+  primitivity at primes only.
+* {forward_lean}`TauCeti.cyclotomicTransitionExponent m n`: the transition exponent, a residue
+  modulo $`n`, characterized by {forward}`TauCeti.eq_cyclotomicTransitionExponent_iff`.
+* {forward}`TauCeti.IsCompatiblePrimitiveRoots.pow_cyclotomicTransitionExponent`: for
+  $`m \mid n \ne 0`, $`\zeta n^e = \zeta m`; by
+  {forward}`TauCeti.IsCompatiblePrimitiveRoots.eq_cyclotomicTransitionExponent_iff_pow_eq`, $`e` is
+  the only residue with this property.
+* {forward}`TauCeti.eq_cyclotomicTransitionExponent_prime_mul_iff`: the exponent of a prime edge.
+* {forward}`TauCeti.cyclotomicTransitionExponent_self`,
+  {forward}`TauCeti.cyclotomicTransitionExponent_mul_cyclotomicTransitionExponent`: identity and
   composition.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Essential Number
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Essential Number
   Theory 4 (2025), §9.
-* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241v2 (2025), §1.3, pp. 5–6.
-* F. Wagner, *q-Hodge filtrations, Habiro cohomology, and ku*, PhD thesis, §2.2, item 2.11, p. 31.
+* F. Wagner, _q-Hodge filtrations, Habiro cohomology, and ku_, PhD thesis, §2.2, item 2.11, p. 31.
 -/
 
 public section
@@ -74,9 +80,9 @@ namespace IsPrimitiveRoot
 
 variable {M : Type*} [CommMonoid M] {p k : ℕ} {ζ : M}
 
-/-- A `p`-th root of a primitive `p ^ k`-th root of unity, with `k ≠ 0`, is a primitive
-`p ^ (k + 1)`-th root of unity. The exponent `k ≠ 0` is needed: `1` is a `p`-th root of the
-primitive first root of unity `1`. -/
+/-- A {lean}`p`-th root of a primitive $`p^k`-th root of unity, with $`k \ne 0`, is a primitive
+$`p^{k + 1}`-th root of unity. The exponent $`k \ne 0` is needed: $`1` is a {lean}`p`-th root of the
+primitive first root of unity $`1`. -/
 theorem of_pow (hk : k ≠ 0) (h : IsPrimitiveRoot (ζ ^ p) (p ^ k)) :
     IsPrimitiveRoot ζ (p ^ (k + 1)) := by
   refine ⟨by rw [pow_succ', pow_mul, h.pow_eq_one], fun l hl ↦ ?_⟩
@@ -95,49 +101,49 @@ end IsPrimitiveRoot
 
 namespace TauCeti
 
-/-- A chosen compatible system of `p`-power roots of unity in `M`: `ρ 0` is a chosen primitive
-`p`-th root of unity and `ρ (n + 1)` is a chosen `p`-th root of `ρ n`. In an algebraically closed
-field in which `p` is nonzero, `ρ n` is a primitive `p ^ (n + 1)`-th root of unity
-(`isPrimitiveRoot_compatibleCyclotomicRoot`) and `ρ (n + 1) ^ p = ρ n`
-(`compatibleCyclotomicRoot_succ_pow`). -/
+/-- A chosen compatible system of {lean}`p`-power roots of unity in {lean}`M`: $`\rho 0` is a chosen
+primitive {lean}`p`-th root of unity and $`\rho (n + 1)` is a chosen {lean}`p`-th root of $`\rho n`.
+In an algebraically closed field in which {lean}`p` is nonzero, $`\rho n` is a primitive
+$`p^{n + 1}`-th root of unity ({forward}`isPrimitiveRoot_compatibleCyclotomicRoot`) and
+$`\rho (n + 1)^p = \rho n` ({forward}`compatibleCyclotomicRoot_succ_pow`). -/
 noncomputable def compatibleCyclotomicRoot (p : ℕ) (M : Type*) [CommMonoid M] : ℕ → M
   | 0 => Classical.epsilon fun z : M => IsPrimitiveRoot z p
   | n + 1 => Classical.epsilon fun w : M => w ^ p = compatibleCyclotomicRoot p M n
 
 variable {p : ℕ}
 
-/-- The level-zero root is the chosen primitive `p`-th root of unity. -/
+/-- The level-zero root is the chosen primitive {lean}`p`-th root of unity. -/
 theorem compatibleCyclotomicRoot_zero (M : Type*) [CommMonoid M] :
     compatibleCyclotomicRoot p M 0 = Classical.epsilon fun z : M => IsPrimitiveRoot z p :=
   (rfl)
 
-/-- The root at level `n + 1` is the chosen `p`-th root of the root at level `n`. -/
+/-- The root at level $`n + 1` is the chosen {lean}`p`-th root of the root at level {lean}`n`. -/
 theorem compatibleCyclotomicRoot_succ (M : Type*) [CommMonoid M] (n : ℕ) :
     compatibleCyclotomicRoot p M (n + 1) =
       Classical.epsilon fun w : M => w ^ p = compatibleCyclotomicRoot p M n :=
   (rfl)
 
-/-- The chosen level-zero root is a primitive `p`-th root of unity whenever one exists. -/
+/-- The chosen level-zero root is a primitive {lean}`p`-th root of unity whenever one exists. -/
 theorem isPrimitiveRoot_compatibleCyclotomicRoot_zero {M : Type*} [CommMonoid M]
     [HasEnoughRootsOfUnity M p] : IsPrimitiveRoot (compatibleCyclotomicRoot p M 0) p := by
   rw [compatibleCyclotomicRoot_zero]
   exact Classical.epsilon_spec (HasEnoughRootsOfUnity.exists_isPrimitiveRoot M p)
 
-/-- For `p = 2` the chosen level-zero root is `-1`. -/
+/-- For $`p = 2` the chosen level-zero root is $`-1`. -/
 theorem compatibleCyclotomicRoot_two_zero {R : Type*} [CommRing R] [NoZeroDivisors R]
     [HasEnoughRootsOfUnity R 2] : compatibleCyclotomicRoot 2 R 0 = -1 :=
   isPrimitiveRoot_compatibleCyclotomicRoot_zero.eq_neg_one_of_two_right
 
 variable {K : Type*} [Field K] [IsAlgClosed K]
 
-/-- Consecutive chosen roots are compatible: `ρ (n + 1) ^ p = ρ n`. -/
+/-- Consecutive chosen roots are compatible: $`\rho (n + 1)^p = \rho n`. -/
 @[simp]
 theorem compatibleCyclotomicRoot_succ_pow [NeZero p] (n : ℕ) :
     compatibleCyclotomicRoot p K (n + 1) ^ p = compatibleCyclotomicRoot p K n := by
   rw [compatibleCyclotomicRoot_succ K n]
   exact Classical.epsilon_spec (IsAlgClosed.exists_pow_nat_eq _ (Nat.pos_of_neZero p))
 
-/-- The chosen roots are compatible across several levels: `ρ (n + k) ^ (p ^ k) = ρ n`. -/
+/-- The chosen roots are compatible across several levels: $`\rho (n + k)^{p^k} = \rho n`. -/
 theorem compatibleCyclotomicRoot_add_pow [NeZero p] (n k : ℕ) :
     compatibleCyclotomicRoot p K (n + k) ^ (p ^ k) = compatibleCyclotomicRoot p K n := by
   induction k with
@@ -145,8 +151,8 @@ theorem compatibleCyclotomicRoot_add_pow [NeZero p] (n k : ℕ) :
   | succ k ih =>
     rw [← add_assoc, pow_succ', pow_mul, compatibleCyclotomicRoot_succ_pow, ih]
 
-/-- The chosen root at level `n` is a primitive `p ^ (n + 1)`-th root of unity. Level zero has
-order `p`, not `1`. -/
+/-- The chosen root at level {lean}`n` is a primitive $`p^{n + 1}`-th root of unity. Level zero has
+order {lean}`p`, not $`1`. -/
 theorem isPrimitiveRoot_compatibleCyclotomicRoot [NeZero (p : K)] (n : ℕ) :
     IsPrimitiveRoot (compatibleCyclotomicRoot p K n) (p ^ (n + 1)) := by
   induction n with
@@ -162,21 +168,24 @@ section AllOrders
 
 variable {M : Type*} [CommMonoid M]
 
-/-- A family `ζ : ℕ → M` is a *compatible system of primitive roots of unity* when `ζ m` is a
-primitive `m`-th root of unity for every `m ≠ 0`, `ζ (a * b) = ζ a * ζ b` for coprime `a` and `b`,
-and `ζ (p ^ (k + 1)) ^ p = ζ (p ^ k)` for every prime `p` and every `k`. -/
+/-- A family $`\zeta : \mathbb{N} \to M` is a _compatible system of primitive roots of unity_ when
+$`\zeta m` is a primitive $`m`-th root of unity for every $`m \ne 0`,
+$`\zeta(a \cdot b) = \zeta(a) \cdot \zeta(b)` for coprime $`a` and $`b`, and
+$`\zeta (p^{k + 1})^p = \zeta (p^k)` for every prime $`p` and every $`k`. -/
 structure IsCompatiblePrimitiveRoots (ζ : ℕ → M) : Prop where
-  /-- Every `ζ m` with `m ≠ 0` is a primitive `m`-th root of unity. -/
+  /-- Every {lean}`ζ m` with $`m \ne 0` is a primitive {lean}`m`-th root of unity. -/
   isPrimitiveRoot {m : ℕ} (hm : m ≠ 0) : IsPrimitiveRoot (ζ m) m
-  /-- The roots of coprime orders `a` and `b` multiply to the root of order `a * b`. -/
+  /-- The roots of coprime orders {lean}`a` and {lean}`b` multiply to the root of order
+  $`a \cdot b`. -/
   map_mul_of_coprime {a b : ℕ} (h : a.Coprime b) : ζ (a * b) = ζ a * ζ b
-  /-- The `p`-th power of the root of order `p ^ (k + 1)` is the root of order `p ^ k`. -/
+  /-- The {lean}`p`-th power of the root of order $`p^{k + 1}` is the root of order $`p^k`. -/
   apply_prime_pow_succ_pow {p : ℕ} (hp : p.Prime) (k : ℕ) : ζ (p ^ (k + 1)) ^ p = ζ (p ^ k)
 
-/-- The transition exponent from the order `m` to the order `n`: the residue modulo `n` that is
-congruent to `p ^ (v_p(n) - v_p(m))` modulo `p ^ v_p(n)` for every prime `p`, where `v_p` is the
-`p`-adic valuation. For `m ∣ n ≠ 0` it is the residue `e` with `ζ n ^ e = ζ m` for every compatible
-system `ζ` (`TauCeti.IsCompatiblePrimitiveRoots.pow_cyclotomicTransitionExponent`). -/
+/-- The transition exponent from the order {lean}`m` to the order {lean}`n`: the residue modulo
+{lean}`n` that is congruent to $`p^{v_p(n) - v_p(m)}` modulo $`p^v_p(n)` for every prime $`p`, where
+$`v_p` is the $`p`-adic valuation. For $`m \mid n \ne 0` it is the residue $`e` with
+$`\zeta n^e = \zeta m` for every compatible system $`\zeta`
+({forward}`TauCeti.IsCompatiblePrimitiveRoots.pow_cyclotomicTransitionExponent`). -/
 def cyclotomicTransitionExponent (m n : ℕ) : ZMod n :=
   (Nat.chineseRemainderOfFinset (fun p ↦ p ^ (n.factorization p - m.factorization p))
     (fun p ↦ p ^ n.factorization p) n.primeFactors
@@ -184,8 +193,9 @@ def cyclotomicTransitionExponent (m n : ℕ) : ZMod n :=
     (fun _ hp _ hq hpq ↦ Nat.coprime_pow_primes _ _ (Nat.prime_of_mem_primeFactors hp)
       (Nat.prime_of_mem_primeFactors hq) hpq) : ℕ)
 
-/-- The transition exponent from `m` to `n` is congruent to `p ^ (v_p(n) - v_p(m))` modulo
-`p ^ v_p(n)` for every `p`. For `p` not a prime factor of `n` the modulus is `1`. -/
+/-- The transition exponent from {lean}`m` to {lean}`n` is congruent to $`p^{v_p(n) - v_p(m)}`
+modulo $`p^v_p(n)` for every {lean}`p`. For {lean}`p` not a prime factor of {lean}`n` the modulus is
+$`1`. -/
 theorem cyclotomicTransitionExponent_val_modEq (m n p : ℕ) :
     (cyclotomicTransitionExponent m n).val ≡ p ^ (n.factorization p - m.factorization p)
       [MOD p ^ n.factorization p] := by
@@ -196,8 +206,8 @@ theorem cyclotomicTransitionExponent_val_modEq (m n p : ℕ) :
   · rw [Finsupp.notMem_support_iff.mp (by rwa [Nat.support_factorization]), pow_zero]
     exact Nat.modEq_one
 
-/-- A residue modulo `n ≠ 0` is the transition exponent from `m` to `n` exactly when it is
-congruent to `p ^ (v_p(n) - v_p(m))` modulo `p ^ v_p(n)` for every prime `p`. -/
+/-- A residue modulo $`n \ne 0` is the transition exponent from {lean}`m` to {lean}`n` exactly when
+it is congruent to $`p^{v_p(n) - v_p(m)}` modulo $`p^v_p(n)` for every prime $`p`. -/
 theorem eq_cyclotomicTransitionExponent_iff {m n : ℕ} [NeZero n] {x : ZMod n} :
     x = cyclotomicTransitionExponent m n ↔ ∀ p, p.Prime →
       x.val ≡ p ^ (n.factorization p - m.factorization p) [MOD p ^ n.factorization p] := by
@@ -207,13 +217,13 @@ theorem eq_cyclotomicTransitionExponent_iff {m n : ℕ} [NeZero n] {x : ZMod n} 
   exact ((h p hp).trans (cyclotomicTransitionExponent_val_modEq m n p).symm).of_dvd
     (pow_dvd_pow p ((hp.pow_dvd_iff_le_factorization (NeZero.ne n)).mp hpk))
 
-/-- The transition exponent to the order `0` is `0`. -/
+/-- The transition exponent to the order $`0` is $`0`. -/
 @[simp] theorem cyclotomicTransitionExponent_zero_right (m : ℕ) :
     cyclotomicTransitionExponent m 0 = 0 := by
   rw [cyclotomicTransitionExponent, Nat.cast_eq_zero, ← Nat.lt_one_iff]
   exact (Nat.chineseRemainderOfFinset_lt_prod _ _ _ _).trans_eq (by simp)
 
-/-- The transition exponent from an order `n ≠ 0` to itself is `1`. -/
+/-- The transition exponent from an order $`n \ne 0` to itself is $`1`. -/
 theorem cyclotomicTransitionExponent_self {n : ℕ} (hn : n ≠ 0) :
     cyclotomicTransitionExponent n n = 1 := by
   have : NeZero n := ⟨hn⟩
@@ -221,8 +231,8 @@ theorem cyclotomicTransitionExponent_self {n : ℕ} (hn : n ≠ 0) :
   rw [Nat.sub_self, pow_zero, ZMod.val_one_eq_one_mod]
   exact (Nat.mod_modEq 1 n).of_dvd (Nat.ordProj_dvd n p)
 
-/-- Transition exponents compose: for `l ∣ m ∣ n`, the exponent from `l` to `n` is the exponent from
-`m` to `n` times the exponent from `l` to `m`. -/
+/-- Transition exponents compose: for $`l \mid m \mid n`, the exponent from {lean}`l` to {lean}`n`
+is the exponent from {lean}`m` to {lean}`n` times the exponent from {lean}`l` to {lean}`m`. -/
 theorem cyclotomicTransitionExponent_mul_cyclotomicTransitionExponent {l m n : ℕ}
     (hlm : l ∣ m) (hmn : m ∣ n) :
     cyclotomicTransitionExponent m n * ((cyclotomicTransitionExponent l m).val : ZMod n) =
@@ -246,9 +256,9 @@ theorem cyclotomicTransitionExponent_mul_cyclotomicTransitionExponent {l m n : �
   rw [ZMod.val_mul, ZMod.val_natCast]
   exact ((Nat.mod_modEq _ n).of_dvd (Nat.ordProj_dvd n p)).trans ((h₁.mul_right _).trans h₃)
 
-/-- **The exponent of a prime edge.** For a prime `p` and `m = p ^ k * m' ≠ 0` with `p ∤ m'`, the
-transition exponent from `m` to `p * m` is the residue modulo `p * m` that is congruent to `p`
-modulo `p ^ (k + 1)` and to `1` modulo `m'`. -/
+/-- *The exponent of a prime edge.* For a prime {lean}`p` and $`m = p^k \cdot m' \ne 0` with
+$`p \nmid m'`, the transition exponent from {lean}`m` to $`p \cdot m` is the residue modulo
+$`p \cdot m` that is congruent to {lean}`p` modulo $`p^{k + 1}` and to $`1` modulo $`m'`. -/
 theorem eq_cyclotomicTransitionExponent_prime_mul_iff {p m : ℕ} (hp : p.Prime) (hm : m ≠ 0)
     {x : ZMod (p * m)} :
     x = cyclotomicTransitionExponent m (p * m) ↔
@@ -287,7 +297,7 @@ namespace IsCompatiblePrimitiveRoots
 variable {ζ : ℕ → M}
 
 /-- A family that is multiplicative on coprime orders, primitive at primes and compatible along
-`p`-th powers is a compatible system of primitive roots of unity. -/
+$`p`-th powers is a compatible system of primitive roots of unity. -/
 theorem of_prime_pow (hmul : ∀ ⦃a b : ℕ⦄, a.Coprime b → ζ (a * b) = ζ a * ζ b)
     (hprim : ∀ ⦃p : ℕ⦄, p.Prime → IsPrimitiveRoot (ζ p) p)
     (hpow : ∀ ⦃p : ℕ⦄, p.Prime → ∀ k, ζ (p ^ (k + 1)) ^ p = ζ (p ^ k)) :
@@ -318,26 +328,27 @@ theorem of_prime_pow (hmul : ∀ ⦃a b : ℕ⦄, a.Coprime b → ζ (a * b) = �
 variable (hζ : IsCompatiblePrimitiveRoots ζ)
 include hζ
 
-/-- The root of order `1` is `1`. -/
+/-- The root of order $`1` is $`1`. -/
 theorem apply_one : ζ 1 = 1 :=
   IsPrimitiveRoot.one_right_iff.mp (hζ.isPrimitiveRoot one_ne_zero)
 
-/-- At an order `n ≠ 0`, a compatible system is the product of its values at the prime-power parts
-of `n`. -/
+/-- At an order $`n \ne 0`, a compatible system is the product of its values at the prime-power
+parts of {lean}`n`. -/
 theorem apply_eq_prod_primeFactors {n : ℕ} (hn : n ≠ 0) :
     ζ n = ∏ p ∈ n.primeFactors, ζ (p ^ n.factorization p) := by
   rw [Nat.multiplicative_factorization ζ (fun _ _ h ↦ hζ.map_mul_of_coprime h) hζ.apply_one hn,
     Nat.prod_factorization_eq_prod_primeFactors]
 
-/-- The compatibility along `p`-th powers, iterated: `ζ (p ^ (k + j)) ^ p ^ j = ζ (p ^ k)`. -/
+/-- The compatibility along {lean}`p`-th powers, iterated:
+{lean}`ζ (p ^ (k + j)) ^ p ^ j = ζ (p ^ k)`. -/
 theorem apply_prime_pow_add_pow {p : ℕ} (hp : p.Prime) (k j : ℕ) :
     ζ (p ^ (k + j)) ^ p ^ j = ζ (p ^ k) := by
   induction j with
   | zero => simp
   | succ j ih => rw [← add_assoc, pow_succ' p j, pow_mul, hζ.apply_prime_pow_succ_pow hp, ih]
 
-/-- **The transition formula.** For `m ∣ n ≠ 0`, the root of order `m` is the power of the root of
-order `n` by the transition exponent. -/
+/-- *The transition formula.* For $`m \mid n \ne 0`, the root of order {lean}`m` is the power of the
+root of order {lean}`n` by the transition exponent. -/
 theorem pow_cyclotomicTransitionExponent {m n : ℕ} (h : m ∣ n) (hn : n ≠ 0) :
     ζ n ^ (cyclotomicTransitionExponent m n).val = ζ m := by
   have hm : m ≠ 0 := ne_zero_of_dvd_ne_zero hn h
@@ -357,8 +368,8 @@ theorem pow_cyclotomicTransitionExponent {m n : ℕ} (h : m ∣ n) (hn : n ≠ 0
   rw [hj, Nat.add_sub_cancel_left]
   exact hζ.apply_prime_pow_add_pow hp' _ _
 
-/-- For `m ∣ n ≠ 0`, the transition exponent is the only residue `e` modulo `n` with
-`ζ n ^ e = ζ m`. -/
+/-- For $`m \mid n \ne 0`, the transition exponent is the only residue $`e` modulo {lean}`n` with
+$`\zeta n^e = \zeta m`. -/
 theorem eq_cyclotomicTransitionExponent_iff_pow_eq {m n : ℕ} [NeZero n] (h : m ∣ n) {x : ZMod n} :
     x = cyclotomicTransitionExponent m n ↔ ζ n ^ x.val = ζ m := by
   refine ⟨fun hx ↦ hx ▸ hζ.pow_cyclotomicTransitionExponent h (NeZero.ne n), fun hx ↦ ?_⟩

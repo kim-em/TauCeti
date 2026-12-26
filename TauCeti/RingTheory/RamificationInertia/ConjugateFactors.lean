@@ -10,20 +10,26 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
 import TauCeti.RingTheory.Ideal.Operations
 
+set_option doc.verso true
+
 /-!
 # Selecting primes by a factor of an unramified uniformizer
 
-Suppose `a * σ a` is the product of a base prime generator and an element prime to it,
-where `σ` is a base-algebra automorphism. At an unramified prime over the generator,
+Suppose $`a \cdot \sigma(a)` is the product of a base prime generator and an element prime to it,
+where $`\sigma` is a base-algebra automorphism. At an unramified prime over the generator,
 exactly one factor belongs to the prime and the multiplicity of that factor is one.
-When all primes over the generator are unramified, the primes containing `a` and the
-primes containing `σ a` are complementary. The automorphism pairs the two sets, so each
+When all primes over the generator are unramified, the primes containing $`a` and the
+primes containing $`\sigma a` are complementary. The automorphism pairs the two sets, so each
 has half the primes in the fiber. For complex conjugation this selects one prime from
 each conjugate pair, as needed to define the support of residue characters.
 
-The number-field application is the prime selection in `New.Parameters.star_mem_iff_notMem`
-and `New.Parameters.intValuation_eq_of_mul_star` in `New/Derivatives/Field/WeilData.lean`
-of lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The number-field application is the prime selection in
+[New.Parameters.star\_mem\_iff\_notMem][WeilData-76] and the
+source's lemma on the integer valuation of a product with its conjugate in
+[New/Derivatives/Field/WeilData.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/New/Derivatives/Field/WeilData.lean)
+of lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+
+[WeilData-76]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/WeilData.lean#L76
 -/
 
 public section
@@ -33,8 +39,8 @@ open IsDedekindDomain WithZero
 namespace IsDedekindDomain.HeightOneSpectrum
 
 open Ideal in
-/-- At a prime with ramification index one over `(r)`, the image of `r * c` has multiplicity
-one when `c` is outside `(r)`. -/
+/-- At a prime with ramification index one over $`(r)`, the image of $`r \cdot c` has multiplicity
+one when {lean}`c` is outside $`(r)`. -/
 theorem intValuation_algebraMap_mul_eq_exp_neg_one {R S : Type*}
     [CommRing R] [CommRing S] [Algebra R S] [IsDedekindDomain S]
     (w : HeightOneSpectrum S) {r c : R} [w.asIdeal.LiesOver (span {r})]
@@ -52,8 +58,9 @@ theorem intValuation_algebraMap_mul_eq_exp_neg_one {R S : Type*}
   simp [map_mul, hvc, w.intValuation_eq_exp_neg_multiplicity hr, ← hm]
 
 open Ideal in
-/-- At a prime of ramification index one over `(r)`, if `x * y` is the image of `r * c`
-with `c` outside `(r)`, then one factor has multiplicity one and the other is a local unit. -/
+/-- At a prime of ramification index one over $`(r)`, if $`x \cdot y` is the image of $`r \cdot c`
+with {lean}`c` outside $`(r)`, then one factor has multiplicity one and the other is a local unit.
+-/
 theorem intValuation_factors_of_mul_eq_algebraMap {R S : Type*}
     [CommRing R] [CommRing S] [Algebra R S] [IsDedekindDomain S]
     (w : HeightOneSpectrum S) {r c : R} [w.asIdeal.LiesOver (span {r})] {x y : S}
@@ -83,9 +90,9 @@ open scoped Pointwise
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- The image of `r * c` lies in a prime over `(r)` but not in its square when the
-ramification index is one and `c` lies outside `(r)`. This formulation is convenient in
-families indexed by `Ideal.primesOver`, without bundling each prime as a height-one prime. -/
+/-- The image of $`r \cdot c` lies in a prime over $`(r)` but not in its square when the
+ramification index is one and {lean}`c` lies outside $`(r)`. This formulation is convenient in
+families indexed by {name}`Ideal.primesOver`, without bundling each prime as a height-one prime. -/
 theorem mem_and_notMem_sq_algebraMap_mul [IsDedekindDomain S] (P : Ideal S)
     {r c : R} [P.LiesOver (span {r})] (hr : algebraMap R S r ≠ 0)
     (hc : c ∉ span {r}) (he : P.ramificationIdx R = 1) :
@@ -107,9 +114,9 @@ theorem mem_and_notMem_sq_algebraMap_mul [IsDedekindDomain S] (P : Ideal S)
   · rw [← hw, ← w.intValuation_le_pow_iff_mem, hval, exp_le_exp]
     norm_num
 
-/-- Let `P` be an ideal of ramification index one over `(r)` (hence prime), with
-`algebraMap R S r ≠ 0`. If `x * y` is the image of `r * c` with `c` outside `(r)`, then `P`
-contains exactly one of `x` and `y`. -/
+/-- Let {lean}`P` be an ideal of ramification index one over $`(r)` (hence prime), with
+{lean}`algebraMap R S r ≠ 0`. If $`x \cdot y` is the image of $`r \cdot c` with {lean}`c` outside
+$`(r)`, then {lean}`P` contains exactly one of {lean}`x` and {lean}`y`. -/
 theorem mem_iff_notMem_of_mul_eq_algebraMap [IsDedekindDomain S] (P : Ideal S)
     {r c : R} [P.LiesOver (span {r})] {x y : S} (hr : algebraMap R S r ≠ 0)
     (hc : c ∉ span {r}) (he : P.ramificationIdx R = 1) (hxy : x * y = algebraMap R S (r * c)) :
@@ -121,9 +128,9 @@ theorem mem_iff_notMem_of_mul_eq_algebraMap [IsDedekindDomain S] (P : Ideal S)
   rw [← hxy] at h
   exact P.mem_iff_notMem_of_mul_mem_of_mul_notMem_sq h.1 h.2
 
-/-- If `a * σ a` belongs to every prime in the fiber but to none of their squares, then the
-fiber is two copies of the primes containing `a`. The second copy is sent to the primes
-containing `σ a` by `σ`. -/
+/-- If {lean}`a * σ a` belongs to every prime in the fiber but to none of their squares, then the
+fiber is two copies of the primes containing {lean}`a`. The second copy is sent to the primes
+containing {lean}`σ a` by {lean}`σ`. -/
 noncomputable def primesOverEquivSumOfConjugateFactors (p : Ideal R)
     (σ : S ≃ₐ[R] S) (a : S)
     (hmul : ∀ P : p.primesOver S, a * σ a ∈ P.val ∧ a * σ a ∉ P.val ^ 2) :
@@ -156,9 +163,10 @@ theorem primesOverEquivSumOfConjugateFactors_apply_inr (p : Ideal R) (σ : S ≃
   classical
   simp [primesOverEquivSumOfConjugateFactors, MulAction.toPerm]
 
-/-- If the product of `a` and its image under `σ` is the image of `r * c`, and every prime over
-`(r)` has ramification index one, then exactly half the primes over `(r)` contain `a`.
-The equality of extended cardinalities does not require a separate finiteness hypothesis. -/
+/-- If the product of {lean}`a` and its image under {lean}`σ` is the image of $`r \cdot c`, and
+every prime over $`(r)` has ramification index one, then exactly half the primes over $`(r)` contain
+{lean}`a`. The equality of extended cardinalities does not require a separate finiteness hypothesis.
+-/
 theorem card_primesOver_eq_two_mul_of_mul_eq_algebraMap [IsDedekindDomain S]
     (σ : S ≃ₐ[R] S) {a : S} {r c : R} (hr : algebraMap R S r ≠ 0) (hc : c ∉ span {r})
     (he : ∀ P : (span {r}).primesOver S, P.val.ramificationIdx R = 1)

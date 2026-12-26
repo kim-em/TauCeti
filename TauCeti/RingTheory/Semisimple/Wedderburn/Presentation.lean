@@ -10,57 +10,63 @@ public import Mathlib.RingTheory.SimpleModule.IsAlgClosed
 public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 -- Non-public: used only inside proofs.
 import TauCeti.RingTheory.Semisimple.BlockCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chosen Wedderburn presentations
 
-The Artin--Wedderburn theorem in Mathlib gives an existential decomposition of a semisimple ring
-as a finite product of matrix rings over division rings.  This file packages one such decomposition
-as a `WedderburnPresentation`.  It also packages three refinements supplied by Mathlib: the algebra
-form, its finite form, and the split form over an algebraically closed field.  Finally,
-`WedderburnEndomorphismAlgebraPresentation` records the more intrinsic version in which each
-division ring is the opposite of the endomorphism ring of a chosen simple left ideal.
+The Artin--Wedderburn theorem in Mathlib gives an existential decomposition of a semisimple ring as
+a finite product of matrix rings over division rings. This file packages one such decomposition as a
+{forward (full := TauCeti.WedderburnPresentation)}`WedderburnPresentation`. It also packages three
+refinements supplied by Mathlib: the algebra form, its finite form, and the split form over an
+algebraically closed field. Finally,
+{forward (full := TauCeti.WedderburnEndomorphismAlgebraPresentation)}`WedderburnEndomorphismAlgebraPresentation`
+records the more intrinsic version in which each division ring is the opposite of the endomorphism
+ring of a chosen simple left ideal.
 
-These presentations deliberately retain all choices made by the existence theorems.  In particular,
+These presentations deliberately retain all choices made by the existence theorems. In particular,
 their block order and the representatives of their division rings are not canonical, and the
-classical `DecidableEq` choice on endomorphism rings enters the exposed division ring instance of
-the endomorphism form.  However, the number of blocks is an invariant of the ring (`blockCount_eq`).
-None of the other data below should be used as an invariant of the source ring without a separate
-uniqueness theorem.
+classical {name}`DecidableEq` choice on endomorphism rings enters the exposed division ring instance
+of the endomorphism form. However, the number of blocks is an invariant of the ring
+({forward (full := TauCeti.WedderburnPresentation.blockCount_eq)}`blockCount_eq`). None of the other
+data below should be used as an invariant of the source ring without a separate uniqueness theorem.
 
 ## Main definitions
 
-* `TauCeti.WedderburnPresentation`: a chosen ring equivalence with a product of matrix rings over
-  division rings.
-* `TauCeti.WedderburnAlgebraPresentation`: the corresponding algebra equivalence over a base.
-* `TauCeti.FiniteWedderburnAlgebraPresentation`: an algebra presentation whose division algebras
-  are finite over the base.
-* `TauCeti.SplitWedderburnAlgebraPresentation`: a presentation by matrix algebras over the base
-  field itself.
-* `TauCeti.WedderburnEndomorphismAlgebraPresentation`: a presentation whose coefficient rings are
-  opposites of endomorphism rings of simple left ideals.
-* `IsSemisimpleRing.wedderburnPresentation`: choose an Artin--Wedderburn presentation of a
+* {forward}`TauCeti.WedderburnPresentation`: a chosen ring equivalence with a product of matrix
+  rings over division rings.
+* {forward}`TauCeti.WedderburnAlgebraPresentation`: the corresponding algebra equivalence over a
+  base.
+* {forward}`TauCeti.FiniteWedderburnAlgebraPresentation`: an algebra presentation whose division
+  algebras are finite over the base.
+* {forward}`TauCeti.SplitWedderburnAlgebraPresentation`: a presentation by matrix algebras over the
+  base field itself.
+* {forward}`TauCeti.WedderburnEndomorphismAlgebraPresentation`: a presentation whose coefficient
+  rings are opposites of endomorphism rings of simple left ideals.
+* {forward}`IsSemisimpleRing.wedderburnPresentation`: choose an Artin--Wedderburn presentation of a
   semisimple ring.
-* `IsSemisimpleRing.wedderburnAlgebraPresentation`: choose an algebraic Artin--Wedderburn
+* {forward}`IsSemisimpleRing.wedderburnAlgebraPresentation`: choose an algebraic Artin--Wedderburn
   presentation of a semisimple algebra.
-* `IsSemisimpleRing.finiteWedderburnAlgebraPresentation`: choose an algebraic
+* {forward}`IsSemisimpleRing.finiteWedderburnAlgebraPresentation`: choose an algebraic
   Artin--Wedderburn presentation whose coefficient division algebras are finite over the base.
-* `IsSemisimpleRing.splitWedderburnAlgebraPresentation`: choose a split Artin--Wedderburn
+* {forward}`IsSemisimpleRing.splitWedderburnAlgebraPresentation`: choose a split Artin--Wedderburn
   presentation of a finite-dimensional semisimple algebra over an algebraically closed field.
-* `IsSemisimpleRing.wedderburnEndomorphismAlgebraPresentation`: choose the endomorphism
+* {forward}`IsSemisimpleRing.wedderburnEndomorphismAlgebraPresentation`: choose the endomorphism
   form of an algebraic Artin--Wedderburn presentation.
 
 ## Main results
 
-* `TauCeti.WedderburnPresentation.blockCount_eq`: the number of blocks is the same for any two
-  Wedderburn presentations of the same ring.
-* `TauCeti.WedderburnPresentation.isSemisimpleRing`: a ring admitting a Wedderburn presentation is
-  semisimple.
+* {forward}`TauCeti.WedderburnPresentation.blockCount_eq`: the number of blocks is the same for any
+  two Wedderburn presentations of the same ring.
+* {forward}`TauCeti.WedderburnPresentation.isSemisimpleRing`: a ring admitting a Wedderburn
+  presentation is semisimple.
 
 ## References
 
-See T. Y. Lam, *A First Course in Noncommutative Rings*, GTM 131, §3, or C. W. Curtis and
-I. Reiner, *Representation Theory of Finite Groups and Associative Algebras*, §25.
+See T. Y. Lam, _A First Course in Noncommutative Rings_, GTM 131, §3, or C. W. Curtis and
+I. Reiner, _Representation Theory of Finite Groups and Associative Algebras_, §25.
 -/
 
 public section
@@ -196,7 +202,7 @@ namespace SplitWedderburnAlgebraPresentation
 variable {K : Type v} {A : Type u} [Field K] [Ring A] [Algebra K A]
 
 /-- View a split Wedderburn presentation as a general algebraic Wedderburn presentation whose
-division rings are all `K`. -/
+division rings are all {lean}`K`. -/
 @[expose]
 def toWedderburnAlgebraPresentation (P : SplitWedderburnAlgebraPresentation K A) :
     WedderburnAlgebraPresentation.{u, v, v} K A where

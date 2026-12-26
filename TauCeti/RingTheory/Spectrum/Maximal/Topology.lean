@@ -12,32 +12,37 @@ public import Mathlib.Topology.NoetherianSpace
 import Mathlib.RingTheory.Spectrum.Prime.Jacobson
 import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 import Mathlib.Topology.Connected.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of maximal spectra
 
-`MaximalSpectrum R` carries the subspace topology induced from `PrimeSpectrum R` along
-`MaximalSpectrum.toPrimeSpectrum`. This file develops its principal Zariski open basis
-`MaximalSpectrum.basicOpen`, Noetherianity over Noetherian rings, and the relation between
-idempotents and clopen subsets over commutative and Jacobson rings.
+{name}`MaximalSpectrum` of $`R` carries the subspace topology induced from {name}`PrimeSpectrum` of
+$`R` along {name}`MaximalSpectrum.toPrimeSpectrum`. This file develops its principal Zariski open
+basis {forward}`MaximalSpectrum.basicOpen`, Noetherianity over Noetherian rings, and the relation
+between idempotents and clopen subsets over commutative and Jacobson rings.
 
 ## Main definitions
 
-* `MaximalSpectrum.basicOpen`: the principal Zariski open `{x | f ∉ x.asIdeal}` of
-  `MaximalSpectrum R`.
+* {forward}`MaximalSpectrum.basicOpen`: the principal Zariski open
+  $`\{x \mid f \notin x.\mathrm{asIdeal}\}` of {name}`MaximalSpectrum` of $`R`.
 
 ## Main results
 
-* `MaximalSpectrum.isEmbedding_toPrimeSpectrum`: the inclusion into `PrimeSpectrum R` is a
-  topological embedding.
-* `MaximalSpectrum.isTopologicalBasis_basic_opens`: principal Zariski opens form a basis of the
-  Zariski topology on `MaximalSpectrum R`.
-* `MaximalSpectrum.instNoetherianSpace`: the maximal spectrum of a Noetherian ring is Noetherian.
-* `MaximalSpectrum.basicOpen_injOn_isIdempotentElem`: `basicOpen` is injective on idempotents.
-* `MaximalSpectrum.isClopen_iff`: over a Jacobson ring, clopen subsets of `MaximalSpectrum R` are
-  precisely the principal opens of idempotents.
-* `MaximalSpectrum.connectedSpace_iff_idempotent`: the maximal spectrum of a nontrivial Jacobson
-  ring is connected if and only if its only idempotents are `0` and `1`.
+* {forward}`MaximalSpectrum.isEmbedding_toPrimeSpectrum`: the inclusion into {name}`PrimeSpectrum`
+  of $`R` is a topological embedding.
+* {forward}`MaximalSpectrum.isTopologicalBasis_basic_opens`: principal Zariski opens form a basis of
+  the Zariski topology on {name}`MaximalSpectrum` of $`R`.
+* {forward}`MaximalSpectrum.instNoetherianSpace`: the maximal spectrum of a Noetherian ring is
+  Noetherian.
+* {forward}`MaximalSpectrum.basicOpen_injOn_isIdempotentElem`:
+  {forward (full := MaximalSpectrum.basicOpen)}`basicOpen` is injective on idempotents.
+* {forward}`MaximalSpectrum.isClopen_iff`: over a Jacobson ring, clopen subsets of
+  {name}`MaximalSpectrum` of $`R` are precisely the principal opens of idempotents.
+* {forward}`MaximalSpectrum.connectedSpace_iff_idempotent`: the maximal spectrum of a nontrivial
+  Jacobson ring is connected if and only if its only idempotents are $`0` and $`1`.
 -/
 
 public section
@@ -53,7 +58,7 @@ embedding. -/
 theorem isEmbedding_toPrimeSpectrum : IsEmbedding (@toPrimeSpectrum R _) :=
   ⟨⟨rfl⟩, toPrimeSpectrum_injective⟩
 
-/-- The principal Zariski open subset `{x ∈ MaximalSpectrum R | r ∉ x.asIdeal}`. -/
+/-- The principal Zariski open subset {lean}`{x : MaximalSpectrum R | r ∉ x.asIdeal}`. -/
 def basicOpen (r : R) : Opens (MaximalSpectrum R) :=
   (PrimeSpectrum.basicOpen r).comap ⟨toPrimeSpectrum, toPrimeSpectrum_continuous⟩
 
@@ -78,7 +83,8 @@ theorem basicOpen_mul (f g : R) : basicOpen (f * g) = basicOpen f ⊓ basicOpen 
 theorem basicOpen_pow (f : R) (n : ℕ) (hn : 0 < n) : basicOpen (f ^ n) = basicOpen f := by
   ext x; exact congrArg (toPrimeSpectrum x ∈ ·) (PrimeSpectrum.basicOpen_pow f n hn) |>.to_iff
 
-/-- A principal Zariski open is `⊤` if and only if its defining element is a unit. -/
+/-- A principal Zariski open is {lean}`(⊤ : Opens (MaximalSpectrum R))` if and only if its defining
+element is a unit. -/
 theorem basicOpen_eq_top_iff (f : R) : basicOpen f = ⊤ ↔ IsUnit f := by
   rw [Opens.ext_iff, Opens.coe_top, Set.eq_univ_iff_forall]
   refine ⟨fun h ↦ ?_, fun hf x hx ↦ x.isMaximal.ne_top (Ideal.eq_top_of_isUnit_mem _ hx hf)⟩
@@ -86,7 +92,8 @@ theorem basicOpen_eq_top_iff (f : R) : basicOpen f = ⊤ ↔ IsUnit f := by
   obtain ⟨m, hm, hfm⟩ := Ideal.exists_le_maximal _ (Ideal.span_singleton_ne_top hf)
   exact h ⟨m, hm⟩ (hfm (Ideal.subset_span (Set.mem_singleton f)))
 
-/-- For every `f : R`, `basicOpen f` and `basicOpen (1 - f)` cover `MaximalSpectrum R`. -/
+/-- For every $`f : R`, {lean}`basicOpen f` and {lean}`basicOpen (1 - f)` cover
+{lean}`MaximalSpectrum R`. -/
 theorem basicOpen_sup_basicOpen_one_sub (f : R) : basicOpen f ⊔ basicOpen (1 - f) = ⊤ := by
   ext x; refine ⟨fun _ ↦ trivial, fun _ ↦ ?_⟩
   rw [SetLike.mem_coe, Opens.mem_sup, mem_basicOpen, mem_basicOpen]
@@ -94,7 +101,7 @@ theorem basicOpen_sup_basicOpen_one_sub (f : R) : basicOpen f ⊔ basicOpen (1 -
   exact x.isMaximal.ne_top
     (Ideal.eq_top_of_isUnit_mem _ (add_sub_cancel f 1 ▸ x.asIdeal.add_mem h.1 h.2) isUnit_one)
 
-/-- Principal Zariski opens form a basis of the open sets of `MaximalSpectrum R`. -/
+/-- Principal Zariski opens form a basis of the open sets of {lean}`MaximalSpectrum R`. -/
 theorem isBasis_basic_opens : Opens.IsBasis (Set.range (@basicOpen R _)) := by
   rw [Opens.isBasis_iff_nbhd]
   intro U x hx
@@ -103,7 +110,7 @@ theorem isBasis_basic_opens : Opens.IsBasis (Set.range (@basicOpen R _)) := by
     (hV.mem_nhds (Set.mem_preimage.mp (hVU.symm ▸ SetLike.mem_coe.mpr hx)))
   exact ⟨basicOpen f, ⟨f, rfl⟩, hxf, SetLike.coe_subset_coe.mp (hVU ▸ Set.preimage_mono hfV)⟩
 
-/-- Principal Zariski opens form a topological basis of `MaximalSpectrum R`. -/
+/-- Principal Zariski opens form a topological basis of {lean}`MaximalSpectrum R`. -/
 theorem isTopologicalBasis_basic_opens :
     IsTopologicalBasis (Set.range fun r : R ↦ (basicOpen r : Set (MaximalSpectrum R))) := by
   simpa only [Opens.IsBasis, ← Set.range_comp, Function.comp_def] using isBasis_basic_opens (R := R)
@@ -116,17 +123,18 @@ section Idempotent
 
 variable {e : R}
 
-/-- The principal Zariski open of an idempotent is clopen in `MaximalSpectrum R`. -/
+/-- The principal Zariski open of an idempotent is clopen in {lean}`MaximalSpectrum R`. -/
 theorem isClopen_basicOpen_of_isIdempotentElem (he : IsIdempotentElem e) :
     IsClopen (basicOpen e : Set (MaximalSpectrum R)) :=
   (PrimeSpectrum.isClopen_iff.mpr ⟨e, he, rfl⟩).preimage toPrimeSpectrum_continuous
 
-/-- For an idempotent `e`, `basicOpen e` and `basicOpen (1 - e)` are disjoint. -/
+/-- For an idempotent {lean}`e`, {lean}`basicOpen e` and {lean}`basicOpen (1 - e)` are disjoint. -/
 theorem disjoint_basicOpen_one_sub (he : IsIdempotentElem e) :
     Disjoint (basicOpen e) (basicOpen (1 - e)) := by
   rw [disjoint_iff, ← basicOpen_mul, mul_sub, mul_one, he.eq, sub_self, basicOpen_zero]
 
-/-- For an idempotent `e`, `basicOpen e` and `basicOpen (1 - e)` are complementary. -/
+/-- For an idempotent {lean}`e`, {lean}`basicOpen e` and {lean}`basicOpen (1 - e)` are
+complementary. -/
 theorem isCompl_basicOpen_one_sub (he : IsIdempotentElem e) :
     IsCompl (basicOpen e : Set (MaximalSpectrum R))
       (basicOpen (1 - e) : Set (MaximalSpectrum R)) := by
@@ -139,15 +147,15 @@ theorem isCompl_basicOpen_one_sub (he : IsIdempotentElem e) :
       basicOpen_sup_basicOpen_one_sub, TopologicalSpace.Opens.coe_top, Set.top_eq_univ]
   exact IsCompl.mk hdis hcov
 
-/-- For an idempotent `e`, the underlying set of `basicOpen (1 - e)` is the complement of
-`basicOpen e`. -/
+/-- For an idempotent {lean}`e`, the underlying set of {lean}`basicOpen (1 - e)` is the complement
+of {lean}`basicOpen e`. -/
 @[simp]
 theorem coe_basicOpen_one_sub (he : IsIdempotentElem e) :
     (basicOpen (1 - e) : Set (MaximalSpectrum R)) =
       (basicOpen e : Set (MaximalSpectrum R))ᶜ :=
   (isCompl_basicOpen_one_sub he).compl_eq.symm
 
-/-- For an idempotent `e`, `basicOpen e` is empty if and only if `e = 0`. -/
+/-- For an idempotent {lean}`e`, {lean}`basicOpen e` is empty if and only if $`e = 0`. -/
 theorem basicOpen_eq_bot_iff_of_isIdempotentElem (he : IsIdempotentElem e) :
     basicOpen e = ⊥ ↔ e = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ basicOpen_zero⟩
@@ -155,7 +163,8 @@ theorem basicOpen_eq_bot_iff_of_isIdempotentElem (he : IsIdempotentElem e) :
   exact (((basicOpen_eq_top_iff (1 - e)).mp htop).mul_right_eq_zero).mp
     (by rw [sub_mul, one_mul, he.eq, sub_self])
 
-/-- For an idempotent `e`, `basicOpen e` is `⊤` if and only if `e = 1`. -/
+/-- For an idempotent {lean}`e`, {lean}`basicOpen e` is {lean}`(⊤ : Opens (MaximalSpectrum R))` if
+and only if $`e = 1`. -/
 theorem basicOpen_eq_top_iff_of_isIdempotentElem (he : IsIdempotentElem e) :
     basicOpen e = ⊤ ↔ e = 1 := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ basicOpen_one⟩
@@ -178,8 +187,8 @@ end Idempotent
 
 section Jacobson
 
-/-- Over a Jacobson ring, the clopen subsets of `MaximalSpectrum R` are precisely the principal
-opens of idempotent elements. -/
+/-- Over a Jacobson ring, the clopen subsets of {lean}`MaximalSpectrum R` are precisely the
+principal opens of idempotent elements. -/
 theorem isClopen_iff [IsJacobsonRing R] {s : Set (MaximalSpectrum R)} :
     IsClopen s ↔ ∃ e : R, IsIdempotentElem e ∧ s = basicOpen e := by
   refine ⟨fun hs ↦ ?_, fun ⟨e, he, hs⟩ ↦ hs ▸ isClopen_basicOpen_of_isIdempotentElem he⟩
@@ -206,7 +215,7 @@ theorem isClopen_iff [IsJacobsonRing R] {s : Set (MaximalSpectrum R)} :
   exact ⟨e, he, hZ₁s.symm⟩
 
 /-- The maximal spectrum of a nontrivial Jacobson ring is connected if and only if the only
-idempotents of the ring are `0` and `1`. -/
+idempotents of the ring are $`0` and $`1`. -/
 theorem connectedSpace_iff_idempotent [Nontrivial R] [IsJacobsonRing R] :
     ConnectedSpace (MaximalSpectrum R) ↔ ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1 := by
   rw [connectedSpace_iff_clopen]

@@ -9,24 +9,26 @@ public import TauCeti.RingTheory.RootsOfUnity.Basic
 public import Mathlib.Algebra.BigOperators.Field
 import TauCeti.RingTheory.RootsOfUnity.Orthogonality
 
+set_option doc.verso true
+
 /-!
 # Partial fractions over roots of unity
 
-For a primitive `n`-th root of unity `ζ` in a field and `y ^ n ≠ 1`, summing
-`1 / (ζ ^ i * y - 1)` over `i < n` gives `n / (y ^ n - 1)`, and summing the weight-zero
-rational kernel `ζ ^ i * y / (1 - ζ ^ i * y)` gives `n * y ^ n / (1 - y ^ n)`. Every denominator
-in both sums is nonzero. These identities evaluate finite root averages of rational functions,
-such as those appearing in the Frobenius calculus for p-adic measures and in the distribution
-formula for nonpositive-weight polylogarithms.
+For a primitive $`n`-th root of unity $`\zeta` in a field and $`y^n \ne 1`, summing
+$`1 / (\zeta^i \cdot y - 1)` over $`i < n` gives $`n / (y^n - 1)`, and summing the weight-zero
+rational kernel $`\zeta^i \cdot y / (1 - \zeta^i \cdot y)` gives $`n \cdot y^n / (1 - y^n)`. Every
+denominator in both sums is nonzero. These identities evaluate finite root averages of rational
+functions, such as those appearing in the Frobenius calculus for p-adic measures and in the
+distribution formula for nonpositive-weight polylogarithms.
 
 Both identities hold for arbitrary orders and in every characteristic, without a
 characteristic-zero or prime-order hypothesis.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
   Lemma 4.7, p. 137.
-* J. Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
+* J. Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
   §1.2, p. 50.
 -/
 
@@ -41,7 +43,7 @@ namespace IsPrimitiveRoot
 variable [Field K] {ζ y : K}
 
 /-- The sum of the simple fractions at all translates by powers of a primitive root is
-`n / (y ^ n - 1)`. No primality or characteristic-zero assumption is needed. -/
+$`n / (y^n - 1)`. No primality or characteristic-zero assumption is needed. -/
 theorem sum_inv_pow_mul_sub_one (hζ : IsPrimitiveRoot ζ n) (hy : y ^ n ≠ 1) :
     ∑ i ∈ range n, (ζ ^ i * y - 1)⁻¹ = (n : K) / (y ^ n - 1) := by
   classical
@@ -74,9 +76,9 @@ theorem sum_inv_pow_mul_sub_one (hζ : IsPrimitiveRoot ζ n) (hy : y ^ n ≠ 1) 
       · exact sum_congr rfl fun k hk ↦ by simp only [hdiv k hk]
       · simp [hn]
 
-/-- Summing the rational kernel `w / (1 - w)` at all translates `w = ζ ^ i * y` by powers of a
-primitive `n`-th root of unity gives `n * y ^ n / (1 - y ^ n)` whenever `y ^ n ≠ 1`. No primality
-or characteristic-zero assumption is needed. -/
+/-- Summing the rational kernel $`w / (1 - w)` at all translates $`w = \zeta^i \cdot y` by powers of
+a primitive {lean}`n`-th root of unity gives $`n \cdot y^n / (1 - y^n)` whenever $`y^n \ne 1`. No
+primality or characteristic-zero assumption is needed. -/
 theorem sum_pow_mul_div_one_sub (hζ : IsPrimitiveRoot ζ n) (hy : y ^ n ≠ 1) :
     ∑ i ∈ range n, ζ ^ i * y / (1 - ζ ^ i * y) = (n : K) * y ^ n / (1 - y ^ n) := by
   have hterm (i : ℕ) : ζ ^ i * y / (1 - ζ ^ i * y) = -(ζ ^ i * y - 1)⁻¹ - 1 := by

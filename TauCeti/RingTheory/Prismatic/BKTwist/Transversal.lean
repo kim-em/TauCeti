@@ -7,54 +7,60 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Basic
 public import TauCeti.RingTheory.Prismatic.Transversal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Breuil–Kisin twist of a transversal prism
 
-Let `(A, I)` be a transversal prism and `I_r = I · φ(I) A ⋯ φ^(r - 1)(I) A`
-(`TauCeti.Prismatic.BKTwist.Ir`). The map `I_(r + 1) / I_(r + 1) ^ 2 → I_r / I_r ^ 2` induced by
-the inclusion is `p` times the divided transition map `c_r`
-(`TauCeti.Prism.IsTransversal.cotangentTransition`), and following Bhatt and Lurie
-(Construction 2.2.11) the **Breuil–Kisin twist** of `(A, I)` is the inverse limit
-`A{1} = lim_r I_r / I_r ^ 2` along the maps `c_r`. It is the module from which the Breuil–Kisin
+Let $`(A, I)` be a transversal prism and $`I_r = I \cdot \varphi(I) A \cdots \varphi^{r - 1}(I) A`
+({name}`TauCeti.Prismatic.BKTwist.Ir`). The map $`I_{r + 1} / I_{r + 1}^2 \to I_r / I_r^2` induced
+by the inclusion is $`p` times the divided transition map $`c_r`
+({name}`TauCeti.Prism.IsTransversal.cotangentTransition`), and following Bhatt and Lurie
+(Construction 2.2.11) the *Breuil–Kisin twist* of $`(A, I)` is the inverse limit
+$`A\{1\} = \lim_r I_r / I_r^2` along the maps $`c_r`. It is the module from which the Breuil–Kisin
 twists of arbitrary prisms are obtained by approximation with transversal prisms.
 
-This file constructs `A{1}` as the limit of a tower of `A`-modules, with its projections
-`π_r : A{1} → I_r / I_r ^ 2`. The undivided transition sends `π_(r + 1)(x)` to `p π_r(x)`, and
-`π_r = c_r ∘ π_(r + 1)`. The projections are jointly injective, they are surjective because the
-maps `c_r` are, and a family of linear maps into the `I_r / I_r ^ 2` compatible with the `c_r`
-lifts uniquely to `A{1}`. Moreover `A{1}` has no `p`-torsion, `π_0 = 0`, and `I_r A{1}` lies in
-the kernel of `π_r`.
+This file constructs $`A\{1\}` as the limit of a tower of $`A`-modules, with its projections
+$`\pi_r : A\{1\} \to I_r / I_r^2`. The undivided transition sends $`\pi_{r + 1}(x)` to
+$`p \pi_r(x)`, and $`\pi_r = c_r \circ \pi_{r + 1}`. The projections are jointly injective, they are
+surjective because the maps $`c_r` are, and a family of linear maps into the $`I_r / I_r^2`
+compatible with the $`c_r` lifts uniquely to $`A\{1\}`. Moreover $`A\{1\}` has no $`p`-torsion,
+$`\pi_0 = 0`, and $`I_r A\{1\}` lies in the kernel of $`\pi_r`.
 
-If `I = ([p]_q)` for some `q` with `φ(q) = q ^ p`, as for the `q`-de Rham prism, then the classes
-of the `q`-integers `[p ^ r]_q` in `I_r / I_r ^ 2 = ([p ^ r]_q) / ([p ^ r]_q) ^ 2` form a compatible
-family, because `[p ^ (r + 1)]_q ≡ p [p ^ r]_q` modulo `I_r ^ 2`. They define an element of `A{1}`
-(Bhatt and Lurie, Proposition 2.6.1).
+If $`I = ([p]_q)` for some $`q` with $`\varphi(q) = q^p`, as for the $`q`-de Rham prism, then the
+classes of the $`q`-integers $`[p^r]_q` in $`I_r / I_r^2 = ([p^r]_q) / ([p^r]_q)^2` form a
+compatible family, because $`[p^{r + 1}]_q \equiv p [p^r]_q` modulo $`I_r^2`. They define an element
+of $`A\{1\}` (Bhatt and Lurie, Proposition 2.6.1).
 
 ## Main definitions
 
-* `TauCeti.Prism.IsTransversal.twistTower`: the tower `I_r / I_r ^ 2` with transitions `c_r`.
-* `TauCeti.Prism.IsTransversal.twist`: the Breuil–Kisin twist `A{1}`, its limit.
-* `TauCeti.Prism.IsTransversal.twistProj`: the projections `π_r : A{1} → I_r / I_r ^ 2`.
-* `TauCeti.Prism.IsTransversal.twistMk`, `TauCeti.Prism.IsTransversal.twistLift`: the element
-  of `A{1}` given by a compatible family, and the linear map into `A{1}` given by a compatible
-  family of linear maps.
-* `TauCeti.Prism.IsTransversal.qIntegerTwist`: the element of `A{1}` given by the classes of the
-  `[p ^ r]_q`, when `I = ([p]_q)` and `φ(q) = q ^ p`.
+* {forward}`TauCeti.Prism.IsTransversal.twistTower`: the tower $`I_r / I_r^2` with transitions
+  $`c_r`.
+* {forward}`TauCeti.Prism.IsTransversal.twist`: the Breuil–Kisin twist $`A\{1\}`, its limit.
+* {forward}`TauCeti.Prism.IsTransversal.twistProj`: the projections
+  $`\pi_r : A\{1\} \to I_r / I_r^2`.
+* {forward}`TauCeti.Prism.IsTransversal.twistMk`, {forward}`TauCeti.Prism.IsTransversal.twistLift`:
+  the element of $`A\{1\}` given by a compatible family, and the linear map into $`A\{1\}` given by
+  a compatible family of linear maps.
+* {forward}`TauCeti.Prism.IsTransversal.qIntegerTwist`: the element of $`A\{1\}` given by the
+  classes of the $`[p^r]_q`, when $`I = ([p]_q)` and $`\varphi(q) = q^p`.
 
 ## Main results
 
-* `TauCeti.Prism.IsTransversal.cotangentTransition_twistProj`: `c_r (π_(r + 1) x) = π_r x`.
-* `TauCeti.Prism.IsTransversal.mapCotangent_twistProj`: the undivided transition sends
-  `π_(r + 1)(x)` to `p π_r(x)`.
-* `TauCeti.Prism.IsTransversal.twist_ext`: the projections detect equality.
-* `TauCeti.Prism.IsTransversal.twistProj_surjective`: each `π_r` is surjective.
-* `TauCeti.Prism.IsTransversal.isSMulRegular_twist`: `A{1}` has no `p`-torsion.
-* `TauCeti.Prism.IsTransversal.twistProj_zero`: `π_0 = 0`.
+* {forward}`TauCeti.Prism.IsTransversal.cotangentTransition_twistProj`:
+  $`c_r (\pi_{r + 1} x) = \pi_r x`.
+* {forward}`TauCeti.Prism.IsTransversal.mapCotangent_twistProj`: the undivided transition sends
+  $`\pi_{r + 1}(x)` to $`p \pi_r(x)`.
+* {forward}`TauCeti.Prism.IsTransversal.twist_ext`: the projections detect equality.
+* {forward}`TauCeti.Prism.IsTransversal.twistProj_surjective`: each $`\pi_r` is surjective.
+* {forward}`TauCeti.Prism.IsTransversal.isSMulRegular_twist`: $`A\{1\}` has no $`p`-torsion.
+* {forward}`TauCeti.Prism.IsTransversal.twistProj_zero`: $`\pi_0 = 0`.
 
 ## References
 
-* B. Bhatt and J. Lurie, *Absolute prismatic cohomology*, arXiv:2201.06120, Construction 2.2.11,
+* B. Bhatt and J. Lurie, _Absolute prismatic cohomology_, arXiv:2201.06120, Construction 2.2.11,
   Proposition 2.2.12 and Proposition 2.6.1.
 -/
 
@@ -69,13 +75,13 @@ open CategoryTheory Opposite Ideal DeltaRing Prismatic.BKTwist
 variable {p : ℕ} [Fact p.Prime] {B : Type u} [CommRing B] [DeltaRing p B] {P : Prism p B}
   (hP : P.IsTransversal)
 
-/-- The tower of conormal modules `I_r / I_r ^ 2` of a transversal prism `(B, I)`, whose transition
-maps are the divided transition maps `c_r : I_(r + 1) / I_(r + 1) ^ 2 → I_r / I_r ^ 2`. -/
+/-- The tower of conormal modules $`I_r / I_r^2` of a transversal prism $`(B, I)`, whose transition
+maps are the divided transition maps $`c_r : I_{r + 1} / I_{r + 1}^2 \to I_r / I_r^2`. -/
 @[expose] noncomputable def twistTower : ModuleTower.{u} B :=
   Functor.ofOpSequence (X := fun r ↦ ModuleCat.of B (Ir (frobenius p B) P.ideal r).Cotangent)
     fun r ↦ ModuleCat.ofHom (hP.cotangentTransition r)
 
-/-- The transition maps of the tower `I_r / I_r ^ 2` are the divided transition maps `c_r`. -/
+/-- The transition maps of the tower $`I_r / I_r^2` are the divided transition maps $`c_r`. -/
 @[simp]
 theorem twistTower_transition (r : ℕ) :
     hP.twistTower.transition r = hP.cotangentTransition r := by
@@ -83,12 +89,12 @@ theorem twistTower_transition (r : ℕ) :
   -- `ModuleCat.hom_ofHom`, stated for the carrier rather than `ModuleCat.of B _`
   rfl
 
-/-- The **Breuil–Kisin twist** `A{1} = lim_r I_r / I_r ^ 2` of a transversal prism `(A, I)`, the
-inverse limit along the divided transition maps `c_r` (Bhatt and Lurie, Construction 2.2.11). -/
+/-- The *Breuil–Kisin twist* $`A\{1\} = \lim_r I_r / I_r^2` of a transversal prism $`(A, I)`, the
+inverse limit along the divided transition maps $`c_r` (Bhatt and Lurie, Construction 2.2.11). -/
 abbrev twist : Type u :=
   hP.twistTower.lim
 
-/-- The projection `π_r : A{1} → I_r / I_r ^ 2` from the Breuil–Kisin twist of a transversal
+/-- The projection $`\pi_r : A\{1\} \to I_r / I_r^2` from the Breuil–Kisin twist of a transversal
 prism. -/
 noncomputable def twistProj (r : ℕ) :
     hP.twist →ₗ[B] (Ir (frobenius p B) P.ideal r).Cotangent :=
@@ -102,7 +108,7 @@ theorem twistProj_apply (r : ℕ) (x : hP.twist) :
   hP.twistTower.limπ_apply r x
 
 /-- The projections of the Breuil–Kisin twist are compatible with the divided transition maps:
-`c_r (π_(r + 1) x) = π_r x`. -/
+$`c_r (\pi_{r + 1} x) = \pi_r x`. -/
 @[simp]
 theorem cotangentTransition_twistProj (r : ℕ) (x : hP.twist) :
     hP.cotangentTransition r (hP.twistProj (r + 1) x) = hP.twistProj r x := by
@@ -111,14 +117,14 @@ theorem cotangentTransition_twistProj (r : ℕ) (x : hP.twist) :
   rw [twistProj_apply, twistProj_apply]
   exact h
 
-/-- `π_r = c_r ∘ π_(r + 1)`. -/
+/-- $`\pi_r = c_r \circ \pi_{r + 1}`. -/
 @[simp]
 theorem cotangentTransition_comp_twistProj (r : ℕ) :
     hP.cotangentTransition r ∘ₗ hP.twistProj (r + 1) = hP.twistProj r :=
   LinearMap.ext (hP.cotangentTransition_twistProj r)
 
-/-- The map `I_(r + 1) / I_(r + 1) ^ 2 → I_r / I_r ^ 2` induced by the inclusion sends
-`π_(r + 1)(x)` to `p π_r(x)`. -/
+/-- The map $`I_{r + 1} / I_{r + 1}^2 \to I_r / I_r^2` induced by the inclusion sends
+$`\pi_{r + 1}(x)` to $`p \pi_r(x)`. -/
 theorem mapCotangent_twistProj (r : ℕ) (x : hP.twist) :
     mapCotangent (Ir (frobenius p B) P.ideal (r + 1)) (Ir (frobenius p B) P.ideal r)
         (AlgHom.id B B) (Ir_succ_le _ _ r) (hP.twistProj (r + 1) x) =
@@ -130,13 +136,13 @@ theorem mapCotangent_twistProj (r : ℕ) (x : hP.twist) :
 theorem twist_ext {x y : hP.twist} (h : ∀ r, hP.twistProj r x = hP.twistProj r y) : x = y :=
   ModuleTower.lim_ext _ h
 
-/-- Each projection `π_r : A{1} → I_r / I_r ^ 2` is surjective. -/
+/-- Each projection $`\pi_r : A\{1\} \to I_r / I_r^2` is surjective. -/
 theorem twistProj_surjective (r : ℕ) : Function.Surjective (hP.twistProj r) :=
   hP.twistTower.limπ_surjective
     (fun n ↦ by rw [twistTower_transition]; exact hP.cotangentTransition_surjective n) r
 
-/-- The element of the Breuil–Kisin twist given by a family of elements `x_r ∈ I_r / I_r ^ 2`
-compatible with the divided transition maps, `c_r (x_(r + 1)) = x_r`. -/
+/-- The element of the Breuil–Kisin twist given by a family of elements $`x_r \in I_r / I_r^2`
+compatible with the divided transition maps, $`c_r (x_{r + 1}) = x_r`. -/
 noncomputable def twistMk (x : ∀ r, (Ir (frobenius p B) P.ideal r).Cotangent)
     (hx : ∀ r, hP.cotangentTransition r (x (r + 1)) = x r) : hP.twist :=
   ⟨x, hP.twistTower.mem_lim.mpr fun r ↦ by rw [twistTower_transition]; exact hx r⟩
@@ -158,7 +164,7 @@ section Lift
 variable {M : Type*} [AddCommGroup M] [Module B M]
 
 /-- The universal property of the Breuil–Kisin twist: a family of linear maps
-`f_r : M → I_r / I_r ^ 2` compatible with the divided transition maps lifts to `M → A{1}`. -/
+$`f_r : M \to I_r / I_r^2` compatible with the divided transition maps lifts to $`M \to A\{1\}`. -/
 noncomputable def twistLift (f : ∀ r, M →ₗ[B] (Ir (frobenius p B) P.ideal r).Cotangent)
     (hf : ∀ r, hP.cotangentTransition r ∘ₗ f (r + 1) = f r) : M →ₗ[B] hP.twist :=
   hP.twistTower.limLift f fun r ↦ by rw [twistTower_transition]; exact hf r
@@ -184,19 +190,19 @@ theorem twist_hom_ext {f g : M →ₗ[B] hP.twist}
 
 end Lift
 
-/-- The Breuil–Kisin twist of a transversal prism has no `p`-torsion. -/
+/-- The Breuil–Kisin twist of a transversal prism has no {lean}`p`-torsion. -/
 theorem isSMulRegular_twist : IsSMulRegular hP.twist (p : B) := fun x y hxy ↦
   hP.twist_ext fun r ↦ hP.isSMulRegular_cotangent_Ir r <| by
     simpa only [map_smul] using congrArg (hP.twistProj r) hxy
 
-/-- The projection `π_0` to `I_0 / I_0 ^ 2 = 0` is zero. -/
+/-- The projection $`\pi_0` to $`I_0 / I_0^2 = 0` is zero. -/
 @[simp]
 theorem twistProj_zero : hP.twistProj 0 = 0 :=
   LinearMap.ext fun x ↦ by
     rw [LinearMap.zero_apply, ← one_smul B (hP.twistProj 0 x)]
     exact Cotangent.smul_eq_zero_of_mem (by rw [Ir_zero]; exact Submodule.mem_top) _
 
-/-- `I_r A{1}` lies in the kernel of the projection `π_r : A{1} → I_r / I_r ^ 2`. -/
+/-- $`I_r A\{1\}` lies in the kernel of the projection $`\pi_r : A\{1\} \to I_r / I_r^2`. -/
 theorem Ir_smul_top_le_ker_twistProj (r : ℕ) :
     Ir (frobenius p B) P.ideal r • (⊤ : Submodule B hP.twist) ≤
       LinearMap.ker (hP.twistProj r) :=
@@ -209,9 +215,10 @@ open QCrys
 
 variable {q : B} (hI : P.ideal = span {qInteger q p}) (hq : frobenius p B q = q ^ p)
 
-/-- If `I = ([p]_q)` and `φ(q) = q ^ p`, the element of the Breuil–Kisin twist whose projection
-to `I_r / I_r ^ 2` is the class of the `q`-integer `[p ^ r]_q`. These classes are compatible since
-`[p ^ (r + 1)]_q ≡ p [p ^ r]_q` modulo `I_r ^ 2` (Bhatt and Lurie, Proposition 2.6.1). -/
+/-- If $`I = ([p]_q)` and $`\varphi(q) = q^p`, the element of the Breuil–Kisin twist whose
+projection to $`I_r / I_r^2` is the class of the {lean}`q`-integer $`[p^r]_q`. These classes are
+compatible since $`[p^{r + 1}]_q \equiv p [p^r]_q` modulo $`I_r^2` (Bhatt and Lurie, Proposition
+2.6.1). -/
 noncomputable def qIntegerTwist : hP.twist :=
   hP.twistMk (fun r ↦ toCotangent _ ⟨qInteger q (p ^ r), hI ▸ qInteger_pow_mem_Ir hq r⟩)
     fun r ↦ by
@@ -222,8 +229,8 @@ noncomputable def qIntegerTwist : hP.twist :=
       rw [← hI] at h
       simpa using neg_mem h
 
-/-- The projection of `TauCeti.Prism.IsTransversal.qIntegerTwist` to `I_r / I_r ^ 2` is the class of
-`[p ^ r]_q`. -/
+/-- The projection of {name}`TauCeti.Prism.IsTransversal.qIntegerTwist` to $`I_r / I_r^2` is the
+class of $`[p^r]_q`. -/
 @[simp]
 theorem twistProj_qIntegerTwist (r : ℕ) :
     hP.twistProj r (hP.qIntegerTwist hI hq) =

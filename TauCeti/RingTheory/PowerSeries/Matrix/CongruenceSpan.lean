@@ -27,9 +27,9 @@ $`\operatorname{algebraMap}_{S,B}(z) = q \cdot \operatorname{ev}(X)`.
   $`V \in \operatorname{Matrix}(d, d, S[\![X]\!])^\times` evaluated along an $`S`-algebra
   homomorphism $`\operatorname{ev}` from $`S[\![X]\!]` to $`B` with
   $`\operatorname{algebraMap}_{S,B}(z) = q \cdot \operatorname{ev}(X)`, if every $`D`-th tail
-  $`z^D \cdot ev(G)` is congruent modulo $`I` to an element of $`S`, then $`q^{2 \cdot D} \cdot x` lies in {name}`Submodule.span` over $`S`
-  of {name}`Matrix.natCongruentSet` applied to $`S`, the {name}`Matrix.map` of the {name}`Units.val`
-  of $`V` along $`ev`, and $`I`.
+  $`z^D \cdot ev(G)` is congruent modulo $`I` to an element of $`S`, then $`q^{2 \cdot D} \cdot x`
+  lies in {name}`Submodule.span` over $`S` of {name}`Matrix.natCongruentSet` applied to $`S`, the
+  {name}`Matrix.map` of the {name}`Units.val` of $`V` along $`ev`, and $`I`.
 
 ## References
 

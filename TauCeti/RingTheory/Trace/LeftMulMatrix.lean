@@ -8,10 +8,12 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.RingTheory.Idempotents
 
+set_option doc.verso true
+
 /-!
 # Multiplication matrices for an idempotent decomposition
 
-The basis adapted to `B ≅ B/(1-e) × B/(e)` makes multiplication block diagonal.
+The basis adapted to $`B \cong B/(1-e) \times B/(e)` makes multiplication block diagonal.
 This is the linear algebra used to compute traces on the two factors.
 -/
 
@@ -23,7 +25,7 @@ namespace Algebra
 
 variable {R B : Type*} [CommRing R] [CommRing B] [Algebra R B] {e : B}
 
-/-- The basis of `B` adapted to the decomposition `B ≅ B ⧸ (1 - e) × B ⧸ (e)`. -/
+/-- The basis of {lean}`B` adapted to the decomposition $`B \cong B / (1 - e) \times B / (e)`. -/
 noncomputable def idempotentBasis (he : IsIdempotentElem e) {ι₁ ι₂ : Type*}
     (b₁ : Module.Basis ι₁ R (B ⧸ Ideal.span {1 - e}))
     (b₂ : Module.Basis ι₂ R (B ⧸ Ideal.span {e})) : Module.Basis (ι₁ ⊕ ι₂) R B :=
@@ -38,8 +40,8 @@ lemma idempotentBasis_def (he : IsIdempotentElem e) {ι₁ ι₂ : Type*}
       (AlgEquiv.prodQuotientOfIsIdempotentElem R he.one_sub he
         (sub_add_cancel 1 e) he.one_sub_mul_self).toLinearEquiv.symm := (rfl)
 
-/-- The matrix of multiplication in the basis adapted to `B ≅ B ⧸ (1 - e) × B ⧸ (e)` is block
-diagonal. -/
+/-- The matrix of multiplication in the basis adapted to $`B \cong B / (1 - e) \times B / (e)` is
+block diagonal. -/
 lemma leftMulMatrix_idempotentBasis (he : IsIdempotentElem e) {ι₁ ι₂ : Type*} [Fintype ι₁]
     [Fintype ι₂] [DecidableEq ι₁] [DecidableEq ι₂]
     (b₁ : Module.Basis ι₁ R (B ⧸ Ideal.span {1 - e}))

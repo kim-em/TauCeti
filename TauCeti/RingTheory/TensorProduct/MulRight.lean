@@ -7,30 +7,42 @@ module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right multiplication in a tensor product of algebras
 
-In the tensor product `A ⊗[R] B` of `R`-algebras, right multiplication by `a ⊗ₜ 1` is the
-tensor product of right multiplication by `a` on `A` with the identity of `B`
-(`LinearMap.rTensor_mulRight_apply`). Together with flatness of `B` this transfers injectivity of
-multiplication by `a` from `A` to `A ⊗[R] B`.
+In the tensor product $`A \otimes_{R} B` of $`R`-algebras, right multiplication by $`a \otimes 1` is
+the tensor product of right multiplication by $`a` on $`A` with the identity of $`B`
+({forward}`LinearMap.rTensor_mulRight_apply`). Together with flatness of $`B` this transfers
+injectivity of multiplication by $`a` from $`A` to $`A \otimes_{R} B`.
 
-For commutative `F`-algebras `B` and `T` and a unit `z ∈ B ⊗[F] T`, right multiplication by `z`
-carries the `B`-generating set `{1 ⊗ x | x : T}` to a `B`-spanning set of `B ⊗[F] T`
-(`Algebra.TensorProduct.span_range_one_tmul_mul_eq_top`), and any tensor-product map `φ ⊗ f` where
-`f` acts by a scalar `a` satisfies `(φ ⊗ f) ((1 ⊗ x) * z) = (1 ⊗ a • x) * (φ ⊗ id) z`
-(`Algebra.TensorProduct.tensorMap_one_tmul_mul_of_smul`). Consequently, if `φ` fixes `z` and `f`
-acts by `c`, any `B`-linear endomorphism agreeing with `φ ⊗ f` on every `(1 ⊗ x) * z` equals
-`(Algebra.lsmul F F T c).baseChange B` (`Algebra.TensorProduct.eq_lsmul_baseChange_of_unit_period`)
-and is annihilated by `X - C c` (`Algebra.TensorProduct.eval₂_X_sub_C_eq_zero_of_unit_period`).
+For commutative $`F`-algebras $`B` and $`T` and a unit $`z \in B \otimes_{F} T`, right
+multiplication by $`z` carries the $`B`-generating set $`\{1 \otimes x \mid x \in T\}` to a
+$`B`-spanning set of $`B \otimes_{F} T`
+({forward}`Algebra.TensorProduct.span_range_one_tmul_mul_eq_top`), and any tensor-product map
+$`\varphi \otimes f` where $`f` acts by a scalar $`a` satisfies
+$`(\varphi \otimes f)((1 \otimes x) \cdot z) = (1 \otimes a \cdot x) \cdot (\varphi \otimes id)(z)`
+({forward}`Algebra.TensorProduct.tensorMap_one_tmul_mul_of_smul`). Consequently, if $`\varphi` fixes
+$`z` and $`f` acts by $`c`, any $`B`-linear endomorphism agreeing with $`\varphi \otimes f` on every
+$`(1 \otimes x) \cdot z` equals the base change to $`B` of scalar multiplication by $`c` on $`T` (as
+an $`F`-linear map) ({forward}`Algebra.TensorProduct.eq_lsmul_baseChange_of_unit_period`) and is
+annihilated by $`X - C(c)` ({forward}`Algebra.TensorProduct.eval₂_X_sub_C_eq_zero_of_unit_period`).
 
 ## Provenance
 
-The `Algebra.TensorProduct` section is adapted and generalized from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), `src/Lib/PadicHodge/Characters.lean`
-(`New.Period.span_range_one_tmul_mul_eq_top`, `New.Period.isKilledBy_X_sub_C_of_unramified_char`).
+The Algebra.TensorProduct section is adapted and generalized from grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), [src/Lib/PadicHodge/Characters.lean][Characters] (the source's lemma on the span of the range
+of one-tensors times a unit (the original of
+{forward}`Algebra.TensorProduct.span_range_one_tmul_mul_eq_top`), the source's lemma that the period
+map of an unramified character is killed by $`X - C(c)`).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Characters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Characters.lean
 -/
 
 public section
@@ -42,8 +54,8 @@ namespace LinearMap
 
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
 
-/-- Right multiplication by `a ⊗ₜ 1` in `A ⊗[R] B` is the tensor product of right multiplication
-by `a` with the identity of `B`. -/
+/-- Right multiplication by $`a \otimes 1` in $`A \otimes_{R} B` is the tensor product of right
+multiplication by {lean}`a` with the identity of {lean}`B`. -/
 theorem rTensor_mulRight_apply (a : A) (x : A ⊗[R] B) :
     (LinearMap.mulRight R a).rTensor B x = x * (a ⊗ₜ[R] 1) := by
   simpa [LinearMap.mulRight_one, LinearMap.rTensor_def] using
@@ -58,7 +70,8 @@ section Semiring
 variable {F B R T : Type*} [CommSemiring F] [CommSemiring B] [Algebra F B]
   [CommSemiring T] [Algebra F T]
 
-/-- For a unit `z` of `B ⊗[F] T`, the elements `(1 ⊗ x) * z` (`x : T`) span `B ⊗[F] T` over `B`. -/
+/-- For a unit {lean}`z` of $`B \otimes_{F} T`, the elements $`(1 \otimes x) \cdot z` ($`x : T`)
+span $`B \otimes_{F} T` over {lean}`B`. -/
 theorem span_range_one_tmul_mul_eq_top {z : B ⊗[F] T} (hz : IsUnit z) :
     Submodule.span B (Set.range fun x : T ↦ (1 : B) ⊗ₜ[F] x * z) = ⊤ := by
   refine Submodule.eq_top_iff'.mpr fun w ↦ ?_
@@ -71,8 +84,10 @@ theorem span_range_one_tmul_mul_eq_top {z : B ⊗[F] T} (hz : IsUnit z) :
     exact Submodule.smul_mem _ b (Submodule.subset_span ⟨x, rfl⟩)
   | add v₁ v₂ h₁ h₂ => simpa only [add_mul] using add_mem h₁ h₂
 
-/-- If `f : Module.End F T` acts as scalar multiplication by `a : R`, then `(φ ⊗ f) ((1 ⊗ x) * z)`
-equals `(1 ⊗ (a • x)) * ((φ ⊗ id) z)` for any `F`-linear map `φ : B →ₗ[F] B`. -/
+/-- If {lean}`f : Module.End F T` acts as scalar multiplication by $`a : R`, then
+$`(\varphi \otimes f)((1 \otimes x) \cdot z)` equals
+$`(1 \otimes (a \cdot x)) \cdot ((\varphi \otimes id)(z))` for any {lean}`F`-linear map
+{lean}`φ : B →ₗ[F] B`. -/
 theorem tensorMap_one_tmul_mul_of_smul [CommSemiring R] [Algebra R T] {φ : B →ₗ[F] B}
     {f : Module.End F T} {a : R} (hf : ∀ x : T, f x = a • x) (x : T) (z : B ⊗[F] T) :
     TensorProduct.map φ f ((1 : B) ⊗ₜ[F] x * z) =
@@ -81,9 +96,9 @@ theorem tensorMap_one_tmul_mul_of_smul [CommSemiring R] [Algebra R T] {φ : B �
   | tmul b t => simp [Algebra.TensorProduct.tmul_mul_tmul, hf]
   | add z₁ z₂ h₁ h₂ => simp [mul_add, h₁, h₂]
 
-/-- If `φ : B →ₐ[F] B` fixes a unit `z ∈ B ⊗[F] T` and `f` acts as scalar multiplication by `c`,
-then any `B`-linear `β` agreeing with `φ ⊗ f` on every `(1 ⊗ x) * z` equals
-`(Algebra.lsmul F F T c).baseChange B`. -/
+/-- If {lean}`φ : B →ₐ[F] B` fixes a unit $`z \in B \otimes_{F} T` and {lean}`f` acts as scalar
+multiplication by {lean}`c`, then any {lean}`B`-linear {lean}`β` agreeing with $`\varphi \otimes f`
+on every $`(1 \otimes x) \cdot z` equals {lean}`(Algebra.lsmul F F T c).baseChange B`. -/
 theorem eq_lsmul_baseChange_of_unit_period [CommSemiring R] [Algebra F R] [Algebra R T]
     [IsScalarTower F R T] {φ : B →ₐ[F] B} {f : Module.End F T} {c : R} (hf : ∀ x : T, f x = c • x)
     {z : B ⊗[F] T} (hz : IsUnit z) (hφz : φ.toLinearMap.rTensor T z = z)
@@ -97,8 +112,8 @@ theorem eq_lsmul_baseChange_of_unit_period [CommSemiring R] [Algebra F R] [Algeb
     LinearMap.lTensor_def, tensorMap_one_tmul_mul_of_smul (a := c) (fun _ ↦ by simp),
     LinearMap.rTensor_id_apply]
 
-/-- Under the hypotheses of `eq_lsmul_baseChange_of_unit_period` over rings, `X - C c` annihilates
-`β`. -/
+/-- Under the hypotheses of {name}`eq_lsmul_baseChange_of_unit_period` over rings, {lean}`X - C c`
+annihilates {lean}`β`. -/
 theorem eval₂_X_sub_C_eq_zero_of_unit_period {F B R T : Type*} [CommSemiring F] [CommRing B]
     [Algebra F B] [CommRing R] [Algebra F R] [CommRing T] [Algebra F T] [Algebra R T]
     [IsScalarTower F R T] {φ : B →ₐ[F] B} {f : Module.End F T} {c : R} (hf : ∀ x : T, f x = c • x)

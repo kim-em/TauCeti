@@ -8,24 +8,29 @@ module
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Defs
 
 import Mathlib.Algebra.Group.Commute.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extracting weighted powers from a pair of elements
 
-Call a pair `(a, b)` in a commutative monoid with zero *primitive of weight `(m, n)`* if every
-`ℓ` with both `ℓ ^ m ∣ a` and `ℓ ^ n ∣ b` is a unit. When divisibility is well-founded
-(`WfDvdMonoid`) and the weights are positive, every pair not both zero is `(d ^ m * a', d ^ n * b')`
-for a nonzero `d` and a pair `(a', b')` primitive of weight `(m, n)`: stripping one non-unit
-at a time strictly decreases the pair in the lexicographic order of strict divisibility.
+Call a pair $`(a, b)` in a commutative monoid with zero _primitive of weight $`(m, n)`_ if every
+$`\mathcal{l}` with both $`\mathcal{l}^m \mid a` and $`\mathcal{l}^n \mid b` is a unit. When
+divisibility is well-founded ({name}`WfDvdMonoid`) and the weights are positive, every pair not both
+zero is $`(d^m \cdot a', d^n \cdot b')` for a nonzero $`d` and a pair $`(a', b')` primitive of
+weight $`(m, n)`: stripping one non-unit at a time strictly decreases the pair in the lexicographic
+order of strict divisibility.
 
-For weight `(1, 1)` the conclusion amounts to `IsRelPrime a' b'`, the extraction of a greatest
-common divisor as in `Int.exists_gcd_one`. For `ℤ` and weight `(4, 6)` it produces the
-minimal-pair short Weierstrass equation `y² = x³ + Ax + B` of an elliptic curve over `ℚ`, where
-`(A, B) ↦ (u⁴A, u⁶B)` is the coefficient freedom of a short equation.
+For weight $`(1, 1)` the conclusion amounts to {name}`IsRelPrime` of $`a'` and $`b'`, the extraction
+of a greatest common divisor as in {name (scope := "Mathlib.Data.Int.GCD")}`Int.exists_gcd_one`. For
+$`\mathbb{Z}` and weight $`(4, 6)` it produces the minimal-pair short Weierstrass equation
+$`y^2 = x^3 + Ax + B` of an elliptic curve over $`\mathbb{Q}`, where $`(A, B) \mapsto (u^4A, u^6B)`
+is the coefficient freedom of a short equation.
 
 ## Main results
 
-* `TauCeti.exists_eq_pow_mul_and_forall_isUnit_of_pow_dvd`: the statement above.
+* {forward}`TauCeti.exists_eq_pow_mul_and_forall_isUnit_of_pow_dvd`: the statement above.
 -/
 
 public section
@@ -34,10 +39,10 @@ namespace TauCeti
 
 variable {α : Type*} [CommMonoidWithZero α] [WfDvdMonoid α]
 
-/-- **Every pair not both zero is a weighted power times a primitive pair**: in a monoid with
-well-founded divisibility, for positive weights `m` and `n` there are `d ≠ 0` and `a'`, `b'` with
-`a = d ^ m * a'`, `b = d ^ n * b'`, and every `ℓ` with both `ℓ ^ m ∣ a'` and `ℓ ^ n ∣ b'` a
-unit. -/
+/-- *Every pair not both zero is a weighted power times a primitive pair*: in a monoid with
+well-founded divisibility, for positive weights {lean}`m` and {lean}`n` there are $`d \ne 0` and
+$`a'`, $`b'` with $`a = d^m \cdot a'`, $`b = d^n \cdot b'`, and every $`\mathcal{l}` with both
+$`\mathcal{l}^m \mid a'` and $`\mathcal{l}^n \mid b'` a unit. -/
 theorem exists_eq_pow_mul_and_forall_isUnit_of_pow_dvd {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0)
     {a b : α} (h : a ≠ 0 ∨ b ≠ 0) :
     ∃ d a' b' : α, d ≠ 0 ∧ a = d ^ m * a' ∧ b = d ^ n * b' ∧

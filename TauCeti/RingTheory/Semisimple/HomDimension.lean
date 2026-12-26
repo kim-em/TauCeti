@@ -7,14 +7,17 @@ module
 
 public import TauCeti.RingTheory.Semisimple.Schur
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry of hom-space dimensions for semisimple modules
 
-For finite-dimensional semisimple modules `M` and `N` over a `k`-algebra `A`, the spaces
-`Hom_A(M, N)` and `Hom_A(N, M)` have the same dimension over `k`. No splitting-field hypothesis
-is needed: each pair of isomorphic simple constituents contributes the dimension of its
-endomorphism division algebra, rather than necessarily one.
+For finite-dimensional semisimple modules $`M` and $`N` over a $`k`-algebra $`A`, the spaces
+$`\operatorname{Hom}_A(M, N)` and $`\operatorname{Hom}_A(N, M)` have the same dimension over $`k`.
+No splitting-field hypothesis is needed: each pair of isomorphic simple constituents contributes the
+dimension of its endomorphism division algebra, rather than necessarily one.
 
 This comparison lets one compute maps into a one-dimensional character by instead counting
 its occurrences in the source. In particular, it is the semisimple comparison used when reading
@@ -22,14 +25,14 @@ degree-two local Galois cohomology through Tate duality.
 
 ## Main results
 
-* `TauCeti.finrank_linearMap_comm_of_isSemisimpleModule`: hom-space dimension is symmetric for
-  finite-dimensional semisimple modules.
+* {forward}`TauCeti.finrank_linearMap_comm_of_isSemisimpleModule`: hom-space dimension is symmetric
+  for finite-dimensional semisimple modules.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §2 (simple constituents and
+* J.-P. Serre, _Linear Representations of Finite Groups_, §2 (simple constituents and
   multiplicities).
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, proof of (7.3.1)
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, proof of (7.3.1)
   (the semisimple comparison in the local Euler characteristic).
 -/
 

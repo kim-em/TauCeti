@@ -8,26 +8,31 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 import Mathlib.RingTheory.Ideal.IdempotentFG
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotents along maps of prime spectra
 
 Idempotents of a commutative ring correspond to clopen subsets of its prime spectrum
-(`PrimeSpectrum.isIdempotentElemEquivClopens`), and a ring homomorphism `f : R →+* S` sends the
-clopen set `D(e)` of an idempotent `e` to its preimage `D(f e)` under `Spec S → Spec R`: the
-idempotent of the preimage of a clopen set is the image of its idempotent
-(`PrimeSpectrum.isIdempotentElemEquivClopens_symm_preimage`).
-Consequently, topological properties of the spectral map control how `f` acts on idempotents:
+({name}`PrimeSpectrum.isIdempotentElemEquivClopens`), and a ring homomorphism $`f` from $`R` to $`S`
+sends the clopen set $`D(e)` of an idempotent $`e` to its preimage $`D(f(e))` under
+$`\operatorname{Spec} S \to \operatorname{Spec} R`: the idempotent of the preimage of a clopen set
+is the image of its idempotent
+({forward}`PrimeSpectrum.isIdempotentElemEquivClopens_symm_preimage`). Consequently, topological
+properties of the spectral map control how $`f` acts on idempotents:
 
-* if `Spec S → Spec R` is surjective, then `f` is injective on idempotents;
-* if `Spec S → Spec R` is a homeomorphism, then `f` is a bijection between the idempotents of
-  `R` and those of `S`;
-* every clopen subset of `Spec S` is the preimage under `Spec f` of a clopen subset of `Spec R`
-  if and only if `f` maps the idempotents of `R` onto those of `S`
-  (`PrimeSpectrum.exists_isClopen_preimage_comap_iff`).
+* if $`\operatorname{Spec} S \to \operatorname{Spec} R` is surjective, then $`f` is injective on
+  idempotents;
+* if $`\operatorname{Spec} S \to \operatorname{Spec} R` is a homeomorphism, then $`f` is a bijection
+  between the idempotents of $`R` and those of $`S`;
+* every clopen subset of $`\operatorname{Spec} S` is the preimage under $`\operatorname{Spec} f` of
+  a clopen subset of $`\operatorname{Spec} R` if and only if $`f` maps the idempotents of $`R` onto
+  those of $`S` ({forward}`PrimeSpectrum.exists_isClopen_preimage_comap_iff`).
 
 The zero locus of a finitely generated idempotent ideal is open and closed
-(`PrimeSpectrum.isClopen_zeroLocus_of_isIdempotentElem`).
+({forward}`PrimeSpectrum.isClopen_zeroLocus_of_isIdempotentElem`).
 
 The second statement in the list is the mechanism by which universal homeomorphisms preserve
 idempotent lifting, and hence henselian pairs.
@@ -50,9 +55,10 @@ theorem isClopen_zeroLocus_of_isIdempotentElem {R : Type*} [CommRing R] {I : Ide
   obtain ⟨e, he, rfl⟩ := (Ideal.isIdempotentElem_iff_of_fg I hfg).mp hI
   exact isClopen_iff_zeroLocus.mpr ⟨e, he, zeroLocus_span {e}⟩
 
-/-- **Idempotents of preimages.** For a ring homomorphism `f : R →+* S` and a clopen subset `U` of
-`Spec R` with idempotent `e_U`, the idempotent of the clopen preimage of `U` under
-`Spec f : Spec S → Spec R` is `f e_U`. -/
+/-- *Idempotents of preimages.* For a ring homomorphism {lean}`f : R →+* S` and a clopen subset
+{lean}`U` of $`\operatorname{Spec} R` with idempotent $`e_U`, the idempotent of the clopen preimage
+of {lean}`U` under $`\operatorname{Spec} f : \operatorname{Spec} S \to \operatorname{Spec} R` is
+$`f e_U`. -/
 theorem isIdempotentElemEquivClopens_symm_preimage {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (U : Clopens (PrimeSpectrum R)) :
     isIdempotentElemEquivClopens.symm
@@ -66,9 +72,9 @@ theorem isIdempotentElemEquivClopens_symm_preimage {R S : Type*} [CommRing R] [C
     basicOpen_isIdempotentElemEquivClopens_symm]
   simp
 
-/-- Every clopen subset of `PrimeSpectrum S` is the preimage under `PrimeSpectrum.comap f` of a
-clopen subset of `PrimeSpectrum R` if and only if `f` maps the idempotents of `R` onto the
-idempotents of `S`. -/
+/-- Every clopen subset of {lean}`PrimeSpectrum S` is the preimage under
+{lean}`PrimeSpectrum.comap f` of a clopen subset of {lean}`PrimeSpectrum R` if and only if {lean}`f`
+maps the idempotents of {lean}`R` onto the idempotents of {lean}`S`. -/
 theorem exists_isClopen_preimage_comap_iff {R S : Type*} [CommRing R] [CommSemiring S]
     (f : R →+* S) :
     (∀ U : Set (PrimeSpectrum S), IsClopen U →
@@ -104,8 +110,8 @@ open PrimeSpectrum
 
 variable {R S : Type*}
 
-/-- If `Spec S → Spec R` is surjective, then two idempotents of `R` with the same image in `S`
-are equal. -/
+/-- If $`\operatorname{Spec} S \to \operatorname{Spec} R` is surjective, then two idempotents of
+{lean}`R` with the same image in {lean}`S` are equal. -/
 theorem injOn_isIdempotentElem_of_comap_surjective [CommSemiring R] [CommSemiring S] (f : R →+* S)
     (hf : Function.Surjective (comap f)) :
     Set.InjOn f {e | IsIdempotentElem e} := by
@@ -116,8 +122,8 @@ theorem injOn_isIdempotentElem_of_comap_surjective [CommSemiring R] [CommSemirin
 
 variable [CommRing R] [CommRing S] (f : R →+* S)
 
-/-- If `Spec S → Spec R` is a homeomorphism, then every idempotent of `S` is the image of an
-idempotent of `R`. -/
+/-- If $`\operatorname{Spec} S \to \operatorname{Spec} R` is a homeomorphism, then every idempotent
+of {lean}`S` is the image of an idempotent of {lean}`R`. -/
 theorem surjOn_isIdempotentElem_of_isHomeomorph_comap (hf : IsHomeomorph (comap f)) :
     Set.SurjOn f {e | IsIdempotentElem e} {e | IsIdempotentElem e} := by
   intro t (ht : IsIdempotentElem t)
@@ -132,8 +138,8 @@ theorem surjOn_isIdempotentElem_of_isHomeomorph_comap (hf : IsHomeomorph (comap 
     simp only [mem_basicOpen, comap_asIdeal, Ideal.mem_comap]
   exact hq.trans ((Set.ext_iff.mp hUe _).symm.trans hf.injective.mem_set_image)
 
-/-- If `Spec S → Spec R` is a homeomorphism, then `f` restricts to a bijection between the
-idempotents of `R` and those of `S`. -/
+/-- If $`\operatorname{Spec} S \to \operatorname{Spec} R` is a homeomorphism, then {lean}`f`
+restricts to a bijection between the idempotents of {lean}`R` and those of {lean}`S`. -/
 theorem bijOn_isIdempotentElem_of_isHomeomorph_comap (hf : IsHomeomorph (comap f)) :
     Set.BijOn f {e | IsIdempotentElem e} {e | IsIdempotentElem e} :=
   ⟨fun _ he ↦ he.map f, f.injOn_isIdempotentElem_of_comap_surjective

@@ -9,29 +9,32 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 
 import Mathlib.RingTheory.LocalRing.ResidueField.Instances
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Field-valued points and residue-field data
 
 An algebra map to a field determines a prime ideal and an embedding of its
 residue field. Conversely, these data determine the algebra map. For a map to the residue field
-`κ(P)` of a prime `P` of the base, the embedding is an isomorphism
-(`AlgHom.residueFieldMap_bijective`). In particular the residue field at a `k`-point of a
-`k`-algebra is `k` (`AlgHom.algebraMap_residueField_bijective`).
+$`\kappa(P)` of a prime $`P` of the base, the embedding is an isomorphism
+({forward}`AlgHom.residueFieldMap_bijective`). In particular the residue field at a $`k`-point of a
+$`k`-algebra is $`k` ({forward}`AlgHom.algebraMap_residueField_bijective`).
 The forward map from residue-field data is defined for any commutative target algebra.
 
-Over an algebraically closed field `k`, every residue field of an integral `k`-algebra is `k`
-(`Ideal.algebraMap_residueField_bijective_of_isIntegral`), so the points of such an algebra with
-values in a `k`-algebra that is a domain correspond to its primes
-(`TauCeti.algHomEquivPrimeSpectrumOfIsIntegral`).
+Over an algebraically closed field $`k`, every residue field of an integral $`k`-algebra is $`k`
+({forward}`Ideal.algebraMap_residueField_bijective_of_isIntegral`), so the points of such an algebra
+with values in a $`k`-algebra that is a domain correspond to its primes
+({forward}`TauCeti.algHomEquivPrimeSpectrumOfIsIntegral`).
 
 ## References
 
 * Stacks Project, Tag 04GW.
 * Stacks Project, Lemma 59.55.3 (Tag 0959), for the role of these points in finite pushforward.
-* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at `9a20b3f`,
-  `lean/Pcf/Stacks/Abhyankar/StrictHenselizationConstruction.lean`,
-  `PointedEtaleNeighborhood`.
+* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at commit 9a20b3f,
+  the file lean/Pcf/Stacks/Abhyankar/StrictHenselizationConstruction.lean,
+  the source's pointed étale neighborhood structure (PointedEtaleNeighborhood).
 -/
 
 public section
@@ -63,8 +66,9 @@ theorem existsUnique_residueEmbedding (point : S →ₐ[R] Ω) :
   ⟨point.residueEmbedding, point.residueEmbedding_comp, fun _ equality ↦
     Ideal.ResidueField.algHom_ext (equality.trans point.residueEmbedding_comp.symm)⟩
 
-/-- The kernel of an `R`-algebra map to a field over the residue field `κ(P)` of a prime `P` of
-`R`, for instance to `κ(P)` itself or to an algebraic closure of it, lies over `P`. -/
+/-- The kernel of an {lean}`R`-algebra map to a field over the residue field $`\kappa(P)` of a prime
+{lean}`P` of {lean}`R`, for instance to $`\kappa(P)` itself or to an algebraic closure of it, lies
+over {lean}`P`. -/
 theorem comap_ker_eq_of_residueField {P : Ideal R} [P.IsPrime] [Algebra P.ResidueField Ω]
     [IsScalarTower R P.ResidueField Ω] (point : S →ₐ[R] Ω) :
     (RingHom.ker (point : S →+* Ω)).comap (algebraMap R S) = P := by
@@ -73,8 +77,8 @@ theorem comap_ker_eq_of_residueField {P : Ideal R} [P.IsPrime] [Algebra P.Residu
     IsScalarTower.algebraMap_apply R P.ResidueField Ω, map_eq_zero,
     Ideal.algebraMap_residueField_eq_zero]
 
-/-- An `R`-algebra map from `S` to the residue field `κ(P)` of a prime `P` of `R` identifies
-`κ(P)` with the residue field of `S` at its kernel. -/
+/-- An {lean}`R`-algebra map from {lean}`S` to the residue field $`\kappa(P)` of a prime {lean}`P`
+of {lean}`R` identifies $`\kappa(P)` with the residue field of {lean}`S` at its kernel. -/
 theorem residueFieldMap_bijective {P : Ideal R} [P.IsPrime] (point : S →ₐ[R] P.ResidueField) :
     Function.Bijective (Ideal.ResidueField.map P (RingHom.ker (point : S →+* P.ResidueField))
       (algebraMap R S) point.comap_ker_eq_of_residueField.symm) := by
@@ -88,7 +92,7 @@ theorem residueFieldMap_bijective {P : Ideal R} [P.IsPrime] (point : S →ₐ[R]
   refine ⟨RingHom.injective _, fun y ↦ ⟨β y, β.toRingHom.injective ?_⟩⟩
   exact congr($hβ (β y))
 
-/-- The residue field of a `k`-algebra at the kernel of a `k`-point is `k`. -/
+/-- The residue field of a {lean}`k`-algebra at the kernel of a {lean}`k`-point is {lean}`k`. -/
 theorem algebraMap_residueField_bijective {k A : Type*} [Field k] [CommRing A] [Algebra k A]
     (point : A →ₐ[k] k) :
     Function.Bijective (algebraMap k (RingHom.ker (point : A →+* k)).ResidueField) :=
@@ -99,9 +103,10 @@ end AlgHom
 
 namespace Ideal
 
-/-- If a prime `p` of `R` is the kernel of a map `R → F` to a field, then `F` is an algebra over
-the residue field `κ(p)`, compatibly with the algebra structures over `R`. For
-`p = RingHom.ker (algebraMap R F)` the map `κ(p) → F` is `AlgHom.residueEmbedding`. -/
+/-- If a prime {lean}`p` of {lean}`R` is the kernel of a map $`R \to F` to a field, then {lean}`F`
+is an algebra over the residue field $`\kappa(p)`, compatibly with the algebra structures over
+{lean}`R`. For {lean}`p = RingHom.ker (algebraMap R F)` the map $`\kappa(p) \to F` is
+{name}`AlgHom.residueEmbedding`. -/
 theorem exists_algebra_residueField_isScalarTower {R F : Type*} [CommRing R] [Field F]
     [Algebra R F] (p : Ideal R) [p.IsPrime] (hp : RingHom.ker (algebraMap R F) = p) :
     ∃ _ : Algebra p.ResidueField F, IsScalarTower R p.ResidueField F := by
@@ -250,15 +255,16 @@ end Ideal
 
 namespace TauCeti
 
-/-- A prime `p` of an integral algebra `A` over an algebraically closed field `k` determines a
-unique point of `A` with values in any `k`-algebra `Ω` that is a domain: the residue map
-`A → κ(p)` followed by the identification `κ(p) ≃ k`
-(`Ideal.algebraMap_residueField_bijective_of_isIntegral`), that is, the point
-`TauCeti.ResidueField.PointData.toAlgHom` of this residue-field datum. The correspondence sends
-a point to its kernel. For a test field `Ω` this identifies the geometric points over the base
-used in the stalk computation for finite pushforward, Stacks Project, Lemma 59.55.3
-(Tag 0959). The construction generalizes, and is modelled on, Mathlib's
-`Algebra.IsFiniteSplit.algHomEquivPrimeSpectrum` for `k`-points of finite split algebras. -/
+/-- A prime $`p` of an integral algebra {lean}`A` over an algebraically closed field {lean}`k`
+determines a unique point of {lean}`A` with values in any {lean}`k`-algebra {lean}`Ω` that is a
+domain: the residue map $`A \to \kappa(p)` followed by the identification $`\kappa(p) \simeq k`
+({name}`Ideal.algebraMap_residueField_bijective_of_isIntegral`), that is, the point
+{name}`TauCeti.ResidueField.PointData.toAlgHom` of this residue-field datum. The correspondence
+sends a point to its kernel. For a test field {lean}`Ω` this identifies the geometric points over
+the base used in the stalk computation for finite pushforward, Stacks Project, Lemma 59.55.3 (Tag
+0959). The construction generalizes, and is modelled on, Mathlib's
+{name (scope := "Mathlib.RingTheory.TotallySplit")}`Algebra.IsFiniteSplit.algHomEquivPrimeSpectrum`
+for {lean}`k`-points of finite split algebras. -/
 noncomputable def algHomEquivPrimeSpectrumOfIsIntegral (k A Ω : Type*) [Field k] [IsAlgClosed k]
     [CommRing A] [Algebra k A] [Algebra.IsIntegral k A] [CommRing Ω] [IsDomain Ω]
     [Algebra k Ω] :
@@ -292,8 +298,8 @@ theorem algHomEquivPrimeSpectrumOfIsIntegral_apply_asIdeal (f : A →ₐ[k] Ω) 
     (algHomEquivPrimeSpectrumOfIsIntegral k A Ω f).asIdeal = RingHom.ker (f : A →+* Ω) :=
   (rfl)
 
-/-- The point associated with a prime `p` is the residue map `A → κ(p)` followed by the
-identification `κ(p) ≃ k` and the structure map `k → Ω`. -/
+/-- The point associated with a prime {lean}`p` is the residue map $`A \to \kappa(p)` followed by
+the identification $`\kappa(p) \simeq k` and the structure map $`k \to \Omega`. -/
 @[simp]
 theorem algHomEquivPrimeSpectrumOfIsIntegral_symm_apply (p : PrimeSpectrum A) (a : A) :
     (algHomEquivPrimeSpectrumOfIsIntegral k A Ω).symm p a =
@@ -314,7 +320,8 @@ theorem algHomEquivPrimeSpectrumOfIsIntegral_comp {B : Type*} [CommRing B] [Alge
   simp only [algHomEquivPrimeSpectrumOfIsIntegral_apply_asIdeal, PrimeSpectrum.comap_asIdeal,
     ← AlgHom.comap_ker, AlgHom.toRingHom_eq_coe]
 
-/-- Changing the test algebra along a `k`-algebra map does not change the corresponding prime. -/
+/-- Changing the test algebra along a {lean}`k`-algebra map does not change the corresponding prime.
+-/
 @[simp]
 theorem algHomEquivPrimeSpectrumOfIsIntegral_comp_left {Ω' : Type*} [CommRing Ω'] [IsDomain Ω']
     [Algebra k Ω'] (g : Ω →ₐ[k] Ω') (f : A →ₐ[k] Ω) :

@@ -9,69 +9,73 @@ public import TauCeti.RingTheory.PowerSeries.EvalAt
 public import TauCeti.RingTheory.PowerSeries.GaussNorm.Radius
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient
 import Mathlib.Analysis.Normed.Algebra.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalised Weierstrass preparation on a closed disc
 
-Let `K` be a complete nonarchimedean field and `f` a power series over `K` with `f(0) = 1`,
-restricted at a radius `r > 0`, and distinguished of degree `d` there: `d` is the last index at
-which the weighted coefficient norm `‖aₙ‖ rⁿ` attains the Gauss norm `‖f‖_r`. Weierstrass
-preparation writes `f = e * ω` with `ω` monic of degree `d` and `e` a unit of the ring of series
-restricted at `r`. Since `f(0) = 1`, the constant coefficient of `ω` is nonzero, and rescaling
-both factors gives the *normalised disc preparation*
+Let $`K` be a complete nonarchimedean field and $`f` a power series over $`K` with $`f(0) = 1`,
+restricted at a radius $`r > 0`, and distinguished of degree $`d` there: $`d` is the last index at
+which the weighted coefficient norm $`\|a_n\| r^n` attains the Gauss norm $`\|f\|_r`. Weierstrass
+preparation writes $`f = e \cdot \omega` with $`\omega` monic of degree $`d` and $`e` a unit of the
+ring of series restricted at $`r`. Since $`f(0) = 1`, the constant coefficient of $`\omega` is
+nonzero, and rescaling both factors gives the _normalised disc preparation_
 
-```text
+```
 f = P * U,    P(0) = U(0) = 1,    deg P = d,    U restricted at r,    ‖U - 1‖_r < 1.
 ```
 
-The zeros of `f` in the closed disc of radius `r`, in any complete normed field extension of
-`K`, are the roots of `P` there, and `f` and `P` have the same order of vanishing at `0`.
+The zeros of $`f` in the closed disc of radius $`r`, in any complete normed field extension of
+$`K`, are the roots of $`P` there, and $`f` and $`P` have the same order of vanishing at $`0`.
 
-For a restricted series `U` with `U(0) = 1`, the bound `‖U - 1‖_r < 1` says exactly that `U` is
-distinguished of degree `0` at `r` (`TauCeti.PowerSeries.gaussNorm_sub_one_lt_one_iff`), that is,
-over a complete field, that `U` is a unit of the ring of series restricted at `r`
-(`TauCeti.PowerSeries.isUnit_iff_gaussNorm_sub_one_lt_one`). Then `‖U‖_r = 1`,
-so `‖f‖_r = ‖P‖_r`, and since the Gauss norm is multiplicative, `f - P = P * (U - 1)` is strictly
-smaller than `f`.
+For a restricted series $`U` with $`U(0) = 1`, the bound $`\|U - 1\|_r < 1` says exactly that $`U`
+is distinguished of degree $`0` at $`r` ({name}`TauCeti.PowerSeries.gaussNorm_sub_one_lt_one_iff`),
+that is, over a complete field, that $`U` is a unit of the ring of series restricted at $`r`
+({name}`TauCeti.PowerSeries.isUnit_iff_gaussNorm_sub_one_lt_one`). Then $`\|U\|_r = 1`, so
+$`\|f\|_r = \|P\|_r`, and since the Gauss norm is multiplicative, $`f - P = P \cdot (U - 1)` is
+strictly smaller than $`f`.
 
-If `r ≤ s` and `f = Q * V` is the normalised preparation at `s`, then `V` is also a unit at `r`,
-so `Q` is `P` times a unit of the ring of series restricted at `r`. Since division of polynomials
-by `P` agrees with Weierstrass division at `r`, it follows that `P` divides `Q` as a polynomial.
-Taking `r = s` gives uniqueness of the normalised preparation.
+If $`r \le s` and $`f = Q \cdot V` is the normalised preparation at $`s`, then $`V` is also a unit
+at $`r`, so $`Q` is $`P` times a unit of the ring of series restricted at $`r`. Since division of
+polynomials by $`P` agrees with Weierstrass division at $`r`, it follows that $`P` divides $`Q` as a
+polynomial. Taking $`r = s` gives uniqueness of the normalised preparation.
 
 ## Main definitions
 
-* `TauCeti.PowerSeries.IsDiscPreparation`: `f = P * U` is the normalised preparation of `f` on
-  the closed disc of radius `r`, in the distinguished degree `d` of `f`.
+* {forward}`TauCeti.PowerSeries.IsDiscPreparation`: $`f = P \cdot U` is the normalised preparation
+  of $`f` on the closed disc of radius $`r`, in the distinguished degree $`d` of $`f`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.IsDistinguished.exists_isDiscPreparation` and
-  `TauCeti.PowerSeries.IsDistinguished.existsUnique_isDiscPreparation`: existence and uniqueness of
-  the normalised disc preparation.
-* `TauCeti.PowerSeries.exists_isDiscPreparation_iff`: a series has a normalised disc preparation
-  at `r` in degree `d` exactly when it is restricted and distinguished of degree `d` at `r` and has
-  constant coefficient `1`.
-* `TauCeti.PowerSeries.isDiscPreparation_zero`: at radius `0`, any series with constant coefficient
-  `1` is its own normalised disc preparation in degree `0` with polynomial factor `1`.
-* `TauCeti.PowerSeries.IsDiscPreparation.dvd_of_le`: the polynomial factor at a radius `r` divides
-  the polynomial factor at every radius `s ≥ r`.
-* `TauCeti.PowerSeries.IsDiscPreparation.gaussNorm_sub_lt`: `‖f - P‖_r < ‖f‖_r`.
-* `TauCeti.PowerSeries.IsDiscPreparation.gaussNorm_sub_one_le_div` and
-  `TauCeti.PowerSeries.IsDiscPreparation.gaussNorm_sub_le_mul_div`: on a smaller positive
-  disc, `‖U - 1‖_s ≤ s / r` and `‖f - P‖_s ≤ ‖f‖_s * (s / r)`.
-* `TauCeti.PowerSeries.tendsto_gaussNorm_sub_of_isDiscPreparation`: disc polynomials at
+* {forward}`TauCeti.PowerSeries.IsDistinguished.exists_isDiscPreparation` and
+  {forward}`TauCeti.PowerSeries.IsDistinguished.existsUnique_isDiscPreparation`: existence and
+  uniqueness of the normalised disc preparation.
+* {forward}`TauCeti.PowerSeries.exists_isDiscPreparation_iff`: a series has a normalised disc
+  preparation at $`r` in degree $`d` exactly when it is restricted and distinguished of degree $`d`
+  at $`r` and has constant coefficient $`1`.
+* {forward}`TauCeti.PowerSeries.isDiscPreparation_zero`: at radius $`0`, any series with constant
+  coefficient $`1` is its own normalised disc preparation in degree $`0` with polynomial factor
+  $`1`.
+* {forward}`TauCeti.PowerSeries.IsDiscPreparation.dvd_of_le`: the polynomial factor at a radius $`r`
+  divides the polynomial factor at every radius $`s \ge r`.
+* {forward}`TauCeti.PowerSeries.IsDiscPreparation.gaussNorm_sub_lt`: $`\|f - P\|_r < \|f\|_r`.
+* {forward}`TauCeti.PowerSeries.IsDiscPreparation.gaussNorm_sub_one_le_div` and
+  {forward}`TauCeti.PowerSeries.IsDiscPreparation.gaussNorm_sub_le_mul_div`: on a smaller positive
+  disc, $`\|U - 1\|_s \le s / r` and $`\|f - P\|_s \le \|f\|_s \cdot (s / r)`.
+* {forward}`TauCeti.PowerSeries.tendsto_gaussNorm_sub_of_isDiscPreparation`: disc polynomials at
   radii tending to infinity converge to the series in each fixed positive-radius Gauss norm.
-* `TauCeti.PowerSeries.IsDiscPreparation.order_eq` and
-  `TauCeti.PowerSeries.IsDiscPreparation.evalAt_eq_zero_iff`: `f` and `P` have the same order of
-  vanishing at `0` and the same zeros in the closed disc of radius `r`, in every complete normed
-  field extension.
+* {forward}`TauCeti.PowerSeries.IsDiscPreparation.order_eq` and
+  {forward}`TauCeti.PowerSeries.IsDiscPreparation.evalAt_eq_zero_iff`: $`f` and $`P` have the same
+  order of vanishing at $`0` and the same zeros in the closed disc of radius $`r`, in every complete
+  normed field extension.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.2, Theorem 1, for Weierstrass
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.2, Theorem 1, for Weierstrass
   preparation.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §§3–4, for the polynomials attached to closed
   discs, their divisibility as the radius grows, and their approximation estimates.
 -/
@@ -91,29 +95,30 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] {r s : ℝ} {d e : �
 /-! ### The normalised disc preparation -/
 
 variable (r d f P U) in
-/-- `f = P * U` is the **normalised preparation** of `f` on the closed disc of radius `r`: `f` is
-distinguished of degree `d` at `r`, `P` is a polynomial of degree `d` with constant coefficient `1`,
-and `U` is a series restricted at `r` with constant coefficient `1` and `‖U - 1‖_r < 1`.
+/-- $`f = P \cdot U` is the *normalised preparation* of {lean}`f` on the closed disc of radius
+{lean}`r`: {lean}`f` is distinguished of degree {lean}`d` at {lean}`r`, {lean}`P` is a polynomial of
+degree {lean}`d` with constant coefficient $`1`, and {lean}`U` is a series restricted at {lean}`r`
+with constant coefficient $`1` and $`\|U - 1\|_r < 1`.
 
-Over a complete nonarchimedean field, a series with constant coefficient `1` which is restricted at
-`r > 0` has exactly one such factorization in its distinguished degree
-(`TauCeti.PowerSeries.IsDistinguished.existsUnique_isDiscPreparation`). The polynomial `P` carries
-the zeros of `f` in the closed disc of radius `r`
-(`TauCeti.PowerSeries.IsDiscPreparation.evalAt_eq_zero_iff`). -/
+Over a complete nonarchimedean field, a series with constant coefficient $`1` which is restricted at
+$`r > 0` has exactly one such factorization in its distinguished degree
+({forward}`TauCeti.PowerSeries.IsDistinguished.existsUnique_isDiscPreparation`). The polynomial
+{lean}`P` carries the zeros of {lean}`f` in the closed disc of radius {lean}`r`
+({forward}`TauCeti.PowerSeries.IsDiscPreparation.evalAt_eq_zero_iff`). -/
 structure IsDiscPreparation : Prop where
-  /-- The series `f` is distinguished of degree `d` at `r`. -/
+  /-- The series {lean}`f` is distinguished of degree {lean}`d` at {lean}`r`. -/
   isDistinguished : IsDistinguished r d f
-  /-- The polynomial factor has degree `d`. -/
+  /-- The polynomial factor has degree {lean}`d`. -/
   natDegree_eq : P.natDegree = d
-  /-- The polynomial factor has constant coefficient `1`. -/
+  /-- The polynomial factor has constant coefficient $`1`. -/
   coeff_zero_eq_one : P.coeff 0 = 1
-  /-- The series factor is restricted at `r`. -/
+  /-- The series factor is restricted at {lean}`r`. -/
   isRestricted : U.IsRestricted r
-  /-- The series factor has constant coefficient `1`. -/
+  /-- The series factor has constant coefficient $`1`. -/
   constantCoeff_eq_one : constantCoeff U = 1
-  /-- The series factor is close to `1` at `r`. -/
+  /-- The series factor is close to $`1` at {lean}`r`. -/
   gaussNorm_sub_one_lt : (U - 1).gaussNorm norm r < 1
-  /-- `f` is the product of the two factors. -/
+  /-- {lean}`f` is the product of the two factors. -/
   eq_mul : f = P * U
 
 namespace IsDiscPreparation
@@ -124,22 +129,22 @@ theorem ne_zero (h : IsDiscPreparation r d f P U) : P ≠ 0 := by
   rintro rfl
   simpa using h.coeff_zero_eq_one
 
-/-- The series factor of a normalised disc preparation has Gauss norm `1`. -/
+/-- The series factor of a normalised disc preparation has Gauss norm $`1`. -/
 theorem gaussNorm_eq_one (h : IsDiscPreparation r d f P U) : U.gaussNorm norm r = 1 :=
   gaussNorm_eq_one_of_gaussNorm_sub_one_lt h.isRestricted h.gaussNorm_sub_one_lt
 
-/-- The series factor of a normalised disc preparation is distinguished of degree `0`. -/
+/-- The series factor of a normalised disc preparation is distinguished of degree $`0`. -/
 theorem isDistinguished_zero (h : IsDiscPreparation r d f P U) (hr : 0 < r) :
     IsDistinguished r 0 U :=
   (gaussNorm_sub_one_lt_one_iff hr h.isRestricted h.constantCoeff_eq_one).mp h.gaussNorm_sub_one_lt
 
 /-- The series factor of a normalised disc preparation is a unit of the ring of series restricted
-at `r`. -/
+at {lean}`r`. -/
 theorem isUnit [CompleteSpace K] (h : IsDiscPreparation r d f P U) (hr : 0 < r) :
     IsUnit (⟨U, h.isRestricted⟩ : PowerSeries.IsRestricted.subring (R := K) r) :=
   (isUnit_iff_gaussNorm_sub_one_lt_one hr _ h.constantCoeff_eq_one).mpr h.gaussNorm_sub_one_lt
 
-/-- The polynomial factor is distinguished of degree `d` at `r`, like `f`. -/
+/-- The polynomial factor is distinguished of degree {lean}`d` at {lean}`r`, like {lean}`f`. -/
 theorem isDistinguished_coe (h : IsDiscPreparation r d f P U) (hr : 0 < r) :
     IsDistinguished r d (P : PowerSeries K) := by
   obtain ⟨k, hk⟩ := exists_isDistinguished hr (isRestricted_polynomial (c := r) P)
@@ -148,15 +153,15 @@ theorem isDistinguished_coe (h : IsDiscPreparation r d f P U) (hr : 0 < r) :
   rw [add_zero, ← h.eq_mul] at hPU
   rwa [hPU.unique h.isDistinguished] at hk
 
-/-- **The Gauss norm of the disc polynomial.** The series `f` and the polynomial factor of its
-normalised disc preparation have the same Gauss norm at `r`. -/
+/-- *The Gauss norm of the disc polynomial.* The series {lean}`f` and the polynomial factor of its
+normalised disc preparation have the same Gauss norm at {lean}`r`. -/
 theorem gaussNorm_coe (h : IsDiscPreparation r d f P U) (hr : 0 < r) :
     (P : PowerSeries K).gaussNorm norm r = f.gaussNorm norm r := by
   rw [h.eq_mul, gaussNorm_mul_of_isRestricted hr (isRestricted_polynomial P) h.isRestricted,
     h.gaussNorm_eq_one, mul_one]
 
-/-- **The disc polynomial approximates `f`.** The polynomial factor `P` of the normalised disc
-preparation of `f` at `r` satisfies `‖f - P‖_r < ‖f‖_r`. -/
+/-- *The disc polynomial approximates {lean}`f`.* The polynomial factor {lean}`P` of the normalised
+disc preparation of {lean}`f` at {lean}`r` satisfies $`\|f - P\|_r < \|f\|_r`. -/
 theorem gaussNorm_sub_lt (h : IsDiscPreparation r d f P U) (hr : 0 < r) :
     (f - P).gaussNorm norm r < f.gaussNorm norm r := by
   have hfP : f - P = (P : PowerSeries K) * (U - 1) := by
@@ -193,7 +198,7 @@ theorem gaussNorm_coe_of_le (h : IsDiscPreparation r d f P U)
     gaussNorm_eq_one_of_gaussNorm_sub_one_lt hUs hclose, mul_one]
 
 /-- The normalised disc polynomial approximates the series on every smaller
-positive disc, with error at most `‖f‖_s * (s / r)`. -/
+positive disc, with error at most $`\|f\|_s \cdot (s / r)`. -/
 theorem gaussNorm_sub_le_mul_div (h : IsDiscPreparation r d f P U)
     (hs : 0 < s) (hsr : s ≤ r) :
     (f - P).gaussNorm norm s ≤ f.gaussNorm norm s * (s / r) := by
@@ -206,17 +211,18 @@ theorem gaussNorm_sub_le_mul_div (h : IsDiscPreparation r d f P U)
     (PowerSeries.gaussNorm_nonneg _ _ _ norm_nonneg)
 
 omit [IsUltrametricDist K] in
-/-- **The order of vanishing at `0`.** The series `f` and the polynomial factor of its normalised
-disc preparation have the same order of vanishing at `0`. -/
+/-- *The order of vanishing at $`0`.* The series {lean}`f` and the polynomial factor of its
+normalised disc preparation have the same order of vanishing at $`0`. -/
 theorem order_eq (h : IsDiscPreparation r d f P U) : f.order = (P : PowerSeries K).order := by
   have hU : U.order = 0 := by
     by_contra hne
     simpa [h.constantCoeff_eq_one] using order_ne_zero_iff_constCoeff_eq_zero.mp hne
   rw [h.eq_mul, order_mul, hU, add_zero]
 
-/-- **The zeros in the closed disc.** In a complete normed field extension `L` of a
-nonarchimedean field `K`, a point `x` with `‖x‖ ≤ r` is a zero of `f` exactly when it is a root of
-the polynomial factor of the normalised disc preparation of `f` at `r`. -/
+/-- *The zeros in the closed disc.* In a complete normed field extension {lean}`L` of a
+nonarchimedean field {lean}`K`, a point {lean}`x` with $`\|x\| \le r` is a zero of {lean}`f` exactly
+when it is a root of the polynomial factor of the normalised disc preparation of {lean}`f` at
+{lean}`r`. -/
 theorem evalAt_eq_zero_iff {L : Type*} [NormedField L] [NormedAlgebra K L]
     [CompleteSpace L] (h : IsDiscPreparation r d f P U) {x : L} (hx : ‖x‖ ≤ r) :
     f.evalAt x = 0 ↔ Polynomial.aeval x P = 0 := by
@@ -234,8 +240,8 @@ theorem evalAt_eq_zero_iff {L : Type*} [NormedField L] [NormedAlgebra K L]
   rw [h.eq_mul, _root_.PowerSeries.IsRestricted.evalAt_mul (isRestricted_polynomial P)
     h.isRestricted hx, _root_.PowerSeries.evalAt_coe, mul_eq_zero, or_iff_left hu]
 
-/-- **Nested disc polynomials.** If `f = P * U` and `f = Q * V` are the normalised disc
-preparations of `f` at radii `0 < r ≤ s`, then `P` divides `Q`. -/
+/-- *Nested disc polynomials.* If $`f = P \cdot U` and $`f = Q \cdot V` are the normalised disc
+preparations of {lean}`f` at radii $`0 < r \le s`, then {lean}`P` divides {lean}`Q`. -/
 theorem dvd_of_le [CompleteSpace K] (h : IsDiscPreparation r d f P U)
     (h' : IsDiscPreparation s e f Q V) (hr : 0 < r) (hrs : r ≤ s) : P ∣ Q := by
   have hrs' : |r| ≤ |s| := by rwa [abs_of_pos hr, abs_of_pos (hr.trans_le hrs)]
@@ -275,8 +281,8 @@ theorem dvd_of_le [CompleteSpace K] (h : IsDiscPreparation r d f P U)
     ring
   exact (dvd_mul_left P _).trans ((hωd.polynomialToRestricted_dvd_iff hr hω Q).mp hdvd)
 
-/-- **Uniqueness of the normalised disc preparation.** Over a complete nonarchimedean field, a
-series has at most one normalised preparation on the closed disc of a positive radius `r`. -/
+/-- *Uniqueness of the normalised disc preparation.* Over a complete nonarchimedean field, a
+series has at most one normalised preparation on the closed disc of a positive radius {lean}`r`. -/
 theorem unique [CompleteSpace K] (h : IsDiscPreparation r d f P U)
     (h' : IsDiscPreparation r e f Q V) (hr : 0 < r) : P = Q ∧ U = V := by
   -- `P` and `Q` divide each other, and a unit polynomial with constant coefficient `1` is `1`.
@@ -294,10 +300,10 @@ theorem unique [CompleteSpace K] (h : IsDiscPreparation r d f P U)
 
 end IsDiscPreparation
 
-/-- **Normalised preparation on a closed disc.** Over a complete nonarchimedean field, a series
-`f` with `f(0) = 1`, restricted and distinguished of degree `d` at a radius `r > 0`, is `P * U`
-with `P` a polynomial of degree `d`, `U` restricted at `r`, `P(0) = U(0) = 1` and
-`‖U - 1‖_r < 1`. -/
+/-- *Normalised preparation on a closed disc.* Over a complete nonarchimedean field, a series
+{lean}`f` with $`f(0) = 1`, restricted and distinguished of degree {lean}`d` at a radius $`r > 0`,
+is $`P \cdot U` with $`P` a polynomial of degree {lean}`d`, $`U` restricted at {lean}`r`,
+$`P(0) = U(0) = 1` and $`\|U - 1\|_r < 1`. -/
 theorem IsDistinguished.exists_isDiscPreparation [CompleteSpace K] (hf : IsDistinguished r d f)
     (hr : 0 < r) (hfr : f.IsRestricted r) (hf0 : constantCoeff f = 1) :
     ∃ (P : Polynomial K) (U : PowerSeries K), IsDiscPreparation r d f P U := by
@@ -327,10 +333,10 @@ theorem IsDistinguished.exists_isDiscPreparation [CompleteSpace K] (hf : IsDisti
   rw [hU', Polynomial.coe_mul, Polynomial.coe_C, ← heω]
   linear_combination (-((e : PowerSeries K) * ω)) * hb1
 
-/-- **Normalised preparation on a closed disc**, in its unique-existence form: over a complete
-nonarchimedean field, a series with constant coefficient `1`, restricted and distinguished of
-degree `d` at a radius `r > 0`, has exactly one normalised preparation on the closed disc of
-radius `r`. -/
+/-- *Normalised preparation on a closed disc*, in its unique-existence form: over a complete
+nonarchimedean field, a series with constant coefficient $`1`, restricted and distinguished of
+degree {lean}`d` at a radius $`r > 0`, has exactly one normalised preparation on the closed disc of
+radius {lean}`r`. -/
 theorem IsDistinguished.existsUnique_isDiscPreparation [CompleteSpace K]
     (hf : IsDistinguished r d f) (hr : 0 < r) (hfr : f.IsRestricted r)
     (hf0 : constantCoeff f = 1) :
@@ -340,10 +346,10 @@ theorem IsDistinguished.existsUnique_isDiscPreparation [CompleteSpace K]
   obtain ⟨h1, h2⟩ := h'.unique h hr
   exact Prod.ext h1 h2
 
-/-- **Characterisation of the normalised disc preparation.** Over a complete nonarchimedean field
-and at a radius `r > 0`, a series has a normalised preparation on the closed disc of radius `r` in
-degree `d` exactly when it is restricted and distinguished of degree `d` at `r` and has constant
-coefficient `1`. -/
+/-- *Characterisation of the normalised disc preparation.* Over a complete nonarchimedean field and
+at a radius $`r > 0`, a series has a normalised preparation on the closed disc of radius {lean}`r`
+in degree {lean}`d` exactly when it is restricted and distinguished of degree {lean}`d` at {lean}`r`
+and has constant coefficient $`1`. -/
 theorem exists_isDiscPreparation_iff [CompleteSpace K] (hr : 0 < r) :
     (∃ (P : Polynomial K) (U : PowerSeries K), IsDiscPreparation r d f P U) ↔
       IsDistinguished r d f ∧ f.IsRestricted r ∧ constantCoeff f = 1 := by
@@ -355,8 +361,8 @@ theorem exists_isDiscPreparation_iff [CompleteSpace K] (hr : 0 < r) :
       h.constantCoeff_eq_one, one_mul]
 
 omit [IsUltrametricDist K] in
-/-- At radius `0`, any series with constant coefficient `1` is its own normalised disc preparation
-in degree `0` with polynomial factor `1`. -/
+/-- At radius $`0`, any series with constant coefficient $`1` is its own normalised disc preparation
+in degree $`0` with polynomial factor $`1`. -/
 theorem isDiscPreparation_zero (hf0 : constantCoeff f = 1) :
     IsDiscPreparation 0 0 f 1 f := by
   have hf : f.IsRestricted 0 := by

@@ -6,28 +6,32 @@ Authors: Bastiaan J Braams
 module
 
 public import Mathlib.RingTheory.RootsOfUnity.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex primitive roots of unity of order at least three are not real
 
-The only real roots of unity are `1` and `-1`, of orders `1` and `2`. Hence a primitive `n`-th
-root of unity in `ℂ` with `n ≥ 3` has nonzero imaginary part.
+The only real roots of unity are $`1` and $`-1`, of orders $`1` and $`2`. Hence a primitive $`n`-th
+root of unity in $`\mathbb{C}` with $`n \ge 3` has nonzero imaginary part.
 
 ## Main results
 
-* `IsPrimitiveRoot.im_ne_zero`: a primitive `n`-th root of unity in `ℂ` with `n ≥ 3` is not real.
+* {forward}`IsPrimitiveRoot.im_ne_zero`: a primitive $`n`-th root of unity in $`\mathbb{C}` with
+  $`n \ge 3` is not real.
 
 ## References
 
-The proof is adapted from B. Braams, `lean-POLY` (<https://github.com/bjbraams/lean-POLY>),
-file `POLY/Cyclotomic/Discriminant.lean`.
+The proof is adapted from B. Braams, lean-POLY ({url}`https://github.com/bjbraams/lean-POLY`),
+file POLY/Cyclotomic/Discriminant.lean.
 -/
 
 public section
 
 namespace IsPrimitiveRoot
 
-/-- A primitive `n`-th root of unity in `ℂ` with `2 < n` is not real. -/
+/-- A primitive {lean}`n`-th root of unity in $`\mathbb{C}` with $`2 < n` is not real. -/
 theorem im_ne_zero {ζ : ℂ} {n : ℕ} (hζ : IsPrimitiveRoot ζ n) (hn : 2 < n) : ζ.im ≠ 0 := by
   intro him
   have h1 := hζ.norm'_eq_one (by omega)

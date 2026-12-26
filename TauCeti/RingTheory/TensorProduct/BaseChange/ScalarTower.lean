@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Tensor products across a tower of scalar extensions
 

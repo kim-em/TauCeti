@@ -7,39 +7,53 @@ module
 
 public import TauCeti.RingTheory.StrictHenselization.Algebra
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units and local-ring structure of the strict-henselization colimit
 
-Let `R` and `Ω` be commutative rings with `Ω` an `R`-algebra, let `algebra R Ω` be the
-colimit of the pointed étale neighbourhoods of `(R, Ω)`, and let
-`toTarget : algebra R Ω →ₐ[R] Ω` be the map induced by their pointings. This file relates
-the ring-theoretic properties of `algebra R Ω` to those of its base ring `R` and its target
-`Ω` along `toTarget`:
+Let $`R` and $`\Omega` be commutative rings with $`\Omega` an $`R`-algebra, let
+$`\operatorname{algebra}(R, \Omega)` be the colimit of the pointed étale neighbourhoods of
+$`(R, \Omega)`, and let
+{forward_lean (ns := TauCeti.StrictHenselization)}`(toTarget R Ω : algebra R Ω →ₐ[R] Ω)` be the
+map induced by their pointings. This file relates the ring-theoretic properties of
+$`\operatorname{algebra}(R, \Omega)` to those of its base ring $`R` and its target $`\Omega` along
+{forward_lean (ns := TauCeti.StrictHenselization)}`toTarget`:
 
-* `isUnit_stage_of_isUnit_point`: a stage element whose image at the point is a unit is a
-  unit of `algebra R Ω`;
-* `isUnit_iff_isUnit_toTarget`: an element of `algebra R Ω` is a unit exactly when its
-  image in `Ω` is a unit;
-* `ker_toTarget_le_jacobson`: the kernel of `toTarget` lies in the Jacobson radical of
-  `algebra R Ω`;
-* `isLocalHom_toTarget`, an instance: `toTarget` is a local homomorphism;
-* `isLocalRing`: hence `algebra R Ω` is a local ring as soon as `Ω` is;
-* `ker_toTarget_eq_maximalIdeal`: when `Ω` is a field, the kernel of `toTarget` is the
-  maximal ideal of `algebra R Ω`;
-* `isLocalHom_algebraMap`, an instance: the structure map `R → algebra R Ω` is local as soon
-  as `R → Ω` is. An algebra map between local rings need not be local, so localness of
-  `R → Ω` is an explicit hypothesis, not a consequence of `[IsLocalRing R]` and
-  `[IsLocalRing Ω]`.
+* {forward (full := TauCeti.StrictHenselization.isUnit_stage_of_isUnit_point)}`isUnit_stage_of_isUnit_point`:
+  a stage element whose image at the point is a unit is a unit of
+  $`\operatorname{algebra}(R, \Omega)`;
+* {forward (full := TauCeti.StrictHenselization.isUnit_iff_isUnit_toTarget)}`isUnit_iff_isUnit_toTarget`:
+  an element of $`\operatorname{algebra}(R, \Omega)` is a unit exactly when its image in $`\Omega`
+  is a unit;
+* {forward (full := TauCeti.StrictHenselization.ker_toTarget_le_jacobson)}`ker_toTarget_le_jacobson`:
+  the kernel of {forward_lean (ns := TauCeti.StrictHenselization)}`toTarget` lies in the Jacobson
+  radical of $`\operatorname{algebra}(R, \Omega)`;
+* {forward (full := TauCeti.StrictHenselization.isLocalHom_toTarget)}`isLocalHom_toTarget`, an
+  instance: {forward_lean (ns := TauCeti.StrictHenselization)}`toTarget` is a local homomorphism;
+* {forward (full := TauCeti.StrictHenselization.isLocalRing)}`isLocalRing`: hence
+  $`\operatorname{algebra}(R, \Omega)` is a local ring as soon as $`\Omega` is;
+* {forward (full := TauCeti.StrictHenselization.ker_toTarget_eq_maximalIdeal)}`ker_toTarget_eq_maximalIdeal`:
+  when $`\Omega` is a field, the kernel of
+  {forward_lean (ns := TauCeti.StrictHenselization)}`toTarget` is the maximal ideal of
+  $`\operatorname{algebra}(R, \Omega)`;
+* {forward (full := TauCeti.StrictHenselization.isLocalHom_algebraMap)}`isLocalHom_algebraMap`, an
+  instance: the structure map $`R \to \operatorname{algebra}(R, \Omega)` is local as soon as
+  $`R \to \Omega` is. An algebra map between local rings need not be local, so localness of
+  $`R \to \Omega` is an explicit hypothesis, not a consequence of {name}`IsLocalRing` for $`R` and
+  $`\operatorname{IsLocalRing}(\Omega)`.
 
 ## References
 
 * Stacks Project, Tags 04GP, 04GQ, and 04GW.
-* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at `9a20b3f`
-  (Apache 2.0): the point-locality statements of `StrictHenselizationConstruction.lean`.
-* Tau Ceti, `TauCeti.RingTheory.Henselization.Jacobson`, whose
-  `isUnit_stage_of_isUnit_quotient` inverts a stage element by localizing at that
-  element, the method used here for the point of a neighbourhood.
+* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at commit 9a20b3f (Apache
+  2.0): the point-locality statements of the source file StrictHenselizationConstruction.lean.
+* Tau Ceti, {module -checked}`TauCeti.RingTheory.Henselization.Jacobson`, whose
+  {name (scope := "TauCeti.RingTheory.Henselization.Jacobson")}`TauCeti.Henselization.isUnit_stage_of_isUnit_quotient`
+  inverts a stage element by localizing at that element, the method used here for the point of a
+  neighbourhood.
 -/
 
 public section
@@ -62,7 +76,7 @@ theorem isUnit_stage_of_isUnit_point (B : Neighbourhood R Ω) (b : B.obj.left)
   exact hunit.map (stage R Ω target).toRingHom
 
 /-- An element of the colimit of pointed étale neighbourhoods is a unit exactly when its image
-under the induced map `toTarget` is a unit. -/
+under the induced map {name}`toTarget` is a unit. -/
 theorem isUnit_iff_isUnit_toTarget (x : algebra R Ω) : IsUnit x ↔ IsUnit (toTarget R Ω x) := by
   refine ⟨fun h ↦ h.map (toTarget R Ω).toRingHom, fun h ↦ ?_⟩
   obtain ⟨B, b, rfl⟩ := exists_stage_eq R Ω x
@@ -73,7 +87,7 @@ homomorphism. -/
 instance isLocalHom_toTarget : IsLocalHom (toTarget R Ω) where
   map_nonunit x hx := (isUnit_iff_isUnit_toTarget R Ω x).mpr hx
 
-/-- The kernel of `toTarget` lies in the Jacobson radical of the colimit of pointed étale
+/-- The kernel of {name}`toTarget` lies in the Jacobson radical of the colimit of pointed étale
 neighbourhoods. -/
 theorem ker_toTarget_le_jacobson :
     RingHom.ker (toTarget R Ω).toRingHom ≤ Ring.jacobson (algebra R Ω) :=
@@ -86,7 +100,7 @@ instance isLocalRing [IsLocalRing Ω] : IsLocalRing (algebra R Ω) :=
 
 /-- The structure map from the base ring to the colimit of pointed étale neighbourhoods is local
 whenever the structure map to the target is. As an instance, it is found by typeclass inference
-from `IsLocalHom (algebraMap R Ω)`. -/
+from {lean}`IsLocalHom (algebraMap R Ω)`. -/
 @[stacks 04GQ "local ring map"]
 instance isLocalHom_algebraMap [h : IsLocalHom (algebraMap R Ω)] :
     IsLocalHom (algebraMap R (algebra R Ω)) := by
@@ -101,8 +115,8 @@ section TargetField
 variable (R : Type u) [CommRing R]
 variable (Ω : Type u) [Field Ω] [Algebra R Ω]
 
-/-- When the target is a field, the kernel of the induced map `toTarget` is the maximal ideal of
-the colimit of pointed étale neighbourhoods. -/
+/-- When the target is a field, the kernel of the induced map {name}`toTarget` is the maximal ideal
+of the colimit of pointed étale neighbourhoods. -/
 @[stacks 04GP "(5), kernel"]
 theorem ker_toTarget_eq_maximalIdeal :
     RingHom.ker (toTarget R Ω).toRingHom = IsLocalRing.maximalIdeal (algebra R Ω) := by

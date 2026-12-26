@@ -11,44 +11,50 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.Spectrum.Maximal.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Threefold stable rings
 
-A commutative ring `A` is *threefold stable* if for every three unimodular pairs `(aᵢ, bᵢ)`,
-that is pairs with `aᵢ A + bᵢ A = A` (Mathlib's `IsCoprime (a i) (b i)`), there is a single
-`t : A` making all three elements `aᵢ + bᵢ t` units. This is van der Kallen's stability
-hypothesis under which `K₂ A` is presented by Dennis–Stein symbols.
+A commutative ring $`A` is _threefold stable_ if for every three unimodular pairs $`(a_i, b_i)`,
+that is pairs with $`a_i A + b_i A = A` (Mathlib's {name}`IsCoprime` $`(a(i), b(i))` (with $`a`,
+$`b`, $`i` as above)), there is a single $`t : A` making all three elements $`a_i + b_i t` units.
+This is van der Kallen's stability hypothesis under which $`K_2 A` is presented by Dennis–Stein
+symbols.
 
-The condition is detected by the residue fields. If some residue field `A ⧸ 𝔪` has at most
-three elements, the pairs `(-cᵢ, 1)`, with the `cᵢ` lifting all elements of `A ⧸ 𝔪`, exclude
-every `t`; so every residue field of a threefold stable ring has at least four elements. Over a
-field each unimodular pair excludes at most one value of `t`, so a field with at least four
-elements is threefold stable. For a semilocal ring the Chinese remainder theorem glues the
-choices made in the finitely many residue fields.
+The condition is detected by the residue fields. If some residue field $`A / \mathfrak{m}` has at
+most three elements, the pairs $`(-c_i, 1)`, with the $`c_i` lifting all elements of
+$`A / \mathfrak{m}`, exclude every $`t`; so every residue field of a threefold stable ring has at
+least four elements. Over a field each unimodular pair excludes at most one value of $`t`, so a
+field with at least four elements is threefold stable. For a semilocal ring the Chinese remainder
+theorem glues the choices made in the finitely many residue fields.
 
 ## Main definitions
 
-* `TauCeti.IsThreefoldStable A`: every three unimodular pairs `(aᵢ, bᵢ)` admit a common `t`
-  with every `aᵢ + bᵢ t` a unit.
+* {forward}`TauCeti.IsThreefoldStable` $`A`: every three unimodular pairs $`(a_i, b_i)` admit a
+  common $`t` with every $`a_i + b_i t` a unit.
 
 ## Main results
 
-* `RingEquiv.isThreefoldStable_iff`: threefold stability is invariant under ring equivalences.
-* `TauCeti.IsThreefoldStable.four_le_card_quotient`: every residue field of a threefold stable
-  commutative ring has at least four elements.
-* `TauCeti.isThreefoldStable_iff_forall_four_le_card`: a semilocal commutative ring is threefold
-  stable if and only if each of its residue fields has at least four elements.
-* `TauCeti.isThreefoldStable_iff_four_le_card_residueField`: the same for a local ring.
-* `TauCeti.isThreefoldStable_iff_four_le_card`: a field is threefold stable if and only if it
-  has at least four elements.
-* `TauCeti.isThreefoldStable_zmod_iff`: `ZMod p` is threefold stable exactly when `5 ≤ p`.
+* {forward}`RingEquiv.isThreefoldStable_iff`: threefold stability is invariant under ring
+  equivalences.
+* {forward}`TauCeti.IsThreefoldStable.four_le_card_quotient`: every residue field of a threefold
+  stable commutative ring has at least four elements.
+* {forward}`TauCeti.isThreefoldStable_iff_forall_four_le_card`: a semilocal commutative ring is
+  threefold stable if and only if each of its residue fields has at least four elements.
+* {forward}`TauCeti.isThreefoldStable_iff_four_le_card_residueField`: the same for a local ring.
+* {forward}`TauCeti.isThreefoldStable_iff_four_le_card`: a field is threefold stable if and only if
+  it has at least four elements.
+* {forward}`TauCeti.isThreefoldStable_zmod_iff`: {forward_lean}`ZMod p` is threefold stable exactly
+  when $`5 \le p`.
 
 ## References
 
-* W. van der Kallen, *The K₂ of rings with many units*, Ann. Sci. École Norm. Sup. (4) 10
+* W. van der Kallen, _The K₂ of rings with many units_, Ann. Sci. École Norm. Sup. (4) 10
   (1977), 473–515, §5.2 and §5.4(3).
-* C. Weibel, *The K-book*, III.5.11.
+* C. Weibel, _The K-book_, III.5.11.
 -/
 
 public section
@@ -62,22 +68,22 @@ section CommSemiring
 variable [CommSemiring A] [CommSemiring B]
 
 variable (A) in
-/-- A commutative ring `A` is **threefold stable** if for any three unimodular pairs
-`(a i, b i)`, meaning `IsCoprime (a i) (b i)`, there is one `t : A` such that every
-`a i + b i * t` is a unit (van der Kallen). -/
+/-- A commutative ring {lean}`A` is *threefold stable* if for any three unimodular pairs
+$`(a(i), b(i))`, meaning {name}`IsCoprime` $`(a(i), b(i))` (with $`a`, $`b`, $`i` as above), there
+is one $`t : A` such that every $`a(i) + b(i) \cdot t` is a unit (van der Kallen). -/
 def IsThreefoldStable : Prop :=
   ∀ a b : Fin 3 → A, (∀ i, IsCoprime (a i) (b i)) → ∃ t : A, ∀ i, IsUnit (a i + b i * t)
 
-/-- Unfolding `IsThreefoldStable`: every three unimodular pairs `(a i, b i)` admit a common
-`t` with every `a i + b i * t` a unit. -/
+/-- Unfolding {name}`IsThreefoldStable`: every three unimodular pairs $`(a(i), b(i))` admit a common
+$`t` with every $`a(i) + b(i) \cdot t` a unit. -/
 theorem isThreefoldStable_iff :
     IsThreefoldStable A ↔
       ∀ a b : Fin 3 → A, (∀ i, IsCoprime (a i) (b i)) →
         ∃ t : A, ∀ i, IsUnit (a i + b i * t) :=
   Iff.rfl
 
-/-- In a threefold stable ring, three unimodular pairs `(a i, b i)` admit a common `t` with
-every `a i + b i * t` a unit. -/
+/-- In a threefold stable ring, three unimodular pairs $`(a(i), b(i))` admit a common $`t` with
+every $`a(i) + b(i) \cdot t` a unit. -/
 theorem IsThreefoldStable.exists_isUnit (h : IsThreefoldStable A) {a b : Fin 3 → A}
     (hab : ∀ i, IsCoprime (a i) (b i)) : ∃ t : A, ∀ i, IsUnit (a i + b i * t) :=
   isThreefoldStable_iff.mp h a b hab
@@ -104,9 +110,9 @@ namespace TauCeti
 
 variable {A : Type*} [CommRing A]
 
-/-- **Residue fields of a threefold stable ring are not too small.** If `A` is threefold
-stable then every residue field `A ⧸ m` has at least four elements: otherwise the three
-pairs `(-cᵢ, 1)`, where the `cᵢ` lift every element of `A ⧸ m`, exclude every `t`. -/
+/-- *Residue fields of a threefold stable ring are not too small.* If {lean}`A` is threefold
+stable then every residue field $`A / m` has at least four elements: otherwise the three
+pairs $`(-c_i, 1)`, where the $`c_i` lift every element of $`A / m`, exclude every $`t`. -/
 theorem IsThreefoldStable.four_le_card_quotient (h : IsThreefoldStable A) (m : Ideal A)
     [m.IsMaximal] : 4 ≤ ENat.card (A ⧸ m) := by
   by_contra hlt
@@ -129,8 +135,8 @@ theorem IsThreefoldStable.four_le_card_quotient (h : IsThreefoldStable A) (m : I
     simp [hc', hi]
   exact Ideal.IsMaximal.ne_top ‹_› (Ideal.eq_top_of_isUnit_mem _ hmem (ht i))
 
-/-- **A field with at least four elements is threefold stable.** Each unimodular pair
-`(a, b)` excludes at most one value of `t`, namely the root of `a + b * t`, so three pairs
+/-- *A field with at least four elements is threefold stable.* Each unimodular pair
+$`(a, b)` excludes at most one value of $`t`, namely the root of $`a + b \cdot t`, so three pairs
 cannot exclude every element of a field with at least four elements. -/
 theorem isThreefoldStable_of_four_le_card {K : Type*} [Field K] (hK : 4 ≤ ENat.card K) :
     IsThreefoldStable K := by
@@ -154,7 +160,7 @@ theorem isThreefoldStable_of_four_le_card {K : Type*} [Field K] (hK : 4 ≤ ENat
   exact absurd (hK.trans this) (by decide)
 
 /-- A semilocal commutative ring all of whose residue fields have at least four elements is
-threefold stable: choose `t` in each residue field and glue by the Chinese remainder theorem. -/
+threefold stable: choose $`t` in each residue field and glue by the Chinese remainder theorem. -/
 theorem isThreefoldStable_of_forall_four_le_card [Finite (MaximalSpectrum A)]
     (h : ∀ m : Ideal A, m.IsMaximal → 4 ≤ ENat.card (A ⧸ m)) : IsThreefoldStable A := by
   refine isThreefoldStable_iff.mpr fun a b hab ↦ ?_
@@ -178,7 +184,7 @@ theorem isThreefoldStable_of_forall_four_le_card [Finite (MaximalSpectrum A)]
   rw [heq]
   exact m.sub_mem hmem (m.mul_mem_left _ (ht ⟨m, hm⟩))
 
-/-- **Threefold stability of a semilocal ring.** A commutative ring with finitely many maximal
+/-- *Threefold stability of a semilocal ring.* A commutative ring with finitely many maximal
 ideals is threefold stable if and only if each of its residue fields has at least four
 elements. -/
 theorem isThreefoldStable_iff_forall_four_le_card [Finite (MaximalSpectrum A)] :
@@ -195,7 +201,7 @@ theorem isThreefoldStable_iff_four_le_card_residueField [IsLocalRing A] :
   exact ⟨fun h ↦ h _ inferInstance,
     fun h m hm ↦ IsLocalRing.eq_maximalIdeal hm ▸ h⟩
 
-/-- **Threefold stability of a field.** A field is threefold stable if and only if it has at
+/-- *Threefold stability of a field.* A field is threefold stable if and only if it has at
 least four elements. -/
 theorem isThreefoldStable_iff_four_le_card (K : Type*) [Field K] :
     IsThreefoldStable K ↔ 4 ≤ ENat.card K := by
@@ -204,8 +210,8 @@ theorem isThreefoldStable_iff_four_le_card (K : Type*) [Field K] :
   rw [← ENat.card_congr (RingEquiv.quotientBot K).toEquiv]
   exact h.four_le_card_quotient ⊥
 
-/-- The prime field `ZMod p` is threefold stable exactly when `5 ≤ p`; in particular `𝔽₂` and
-`𝔽₃` are not threefold stable, while `𝔽₅` is. -/
+/-- The prime field {lean}`ZMod p` is threefold stable exactly when $`5 \le p`; in particular
+$`\mathbb{F}_2` and $`\mathbb{F}_3` are not threefold stable, while $`\mathbb{F}_5` is. -/
 theorem isThreefoldStable_zmod_iff (p : ℕ) [Fact p.Prime] :
     IsThreefoldStable (ZMod p) ↔ 5 ≤ p := by
   have hp4 : p ≠ 4 := by

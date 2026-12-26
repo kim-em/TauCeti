@@ -16,72 +16,83 @@ import TauCeti.RingTheory.Idempotents.Combination
 import TauCeti.RingTheory.Idempotents.Prime
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Separable
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre idempotents of locally constant functions on a prime spectrum
 
-Let `R` be a commutative ring and `f` a locally constant function on `Spec R`. Each fibre
-`f ⁻¹' {a}` is clopen, so by Mathlib's correspondence between clopen subsets of `Spec R` and
-idempotents of `R` (`PrimeSpectrum.isIdempotentElemEquivClopens`) it is the basic open set of a
-unique idempotent `PrimeSpectrum.fiberIdempotent hf a`. Distinct fibres are disjoint, so these
-idempotents are orthogonal, and the fibres cover `Spec R`, so the idempotents of any finite set of
-values containing the range of `f` add up to `1`. Such a complete orthogonal family splits every
-`R`-module `M` into the pieces `eₐ • M`, one for each value `a`.
+Let $`R` be a commutative ring and $`f` a locally constant function on $`\operatorname{Spec} R`.
+Each fibre {forward_lean}`f ⁻¹' {a}` is clopen, so by Mathlib's correspondence between clopen
+subsets of $`\operatorname{Spec} R` and idempotents of $`R`
+({name}`PrimeSpectrum.isIdempotentElemEquivClopens`) it is the basic open set of a unique idempotent
+{forward}`PrimeSpectrum.fiberIdempotent` built from hf and $`a`. Distinct fibres are disjoint, so
+these idempotents are orthogonal, and the fibres cover $`\operatorname{Spec} R`, so the idempotents
+of any finite set of values containing the range of $`f` add up to $`1`. Such a complete orthogonal
+family splits every $`R`-module $`M` into the pieces $`e_a \cdot M`, one for each value $`a`.
 
-The range of a locally constant function on the quasi-compact space `Spec R` is finite
-(`IsLocallyConstant.range_finite`), so a finite set of values containing it always exists. The main
-example is the rank `Module.rankAtStalk M` of a finite projective module, whose fibre idempotents
-split `M` into pieces of constant rank; see
-`TauCeti.RingTheory.Spectrum.Prime.Rank.Decomposition`. Fibre idempotents also encode a locally
-constant `ZMod ℓ`-valued function as an `ℓ`-th root of unity, and the encoding can be read back
-pointwise in residue fields.
+The range of a locally constant function on the quasi-compact space $`\operatorname{Spec} R` is
+finite ({name}`IsLocallyConstant.range_finite`), so a finite set of values containing it always
+exists. The main example is the rank $`\operatorname{rankAtStalk}(M)` of a finite projective module,
+whose fibre idempotents split $`M` into pieces of constant rank; see
+{module -checked}`TauCeti.RingTheory.Spectrum.Prime.Rank.Decomposition`. Fibre idempotents also
+encode a locally constant {forward_lean}`ZMod ℓ`-valued function as an $`\mathcal{l}`-th root of
+unity, and the encoding can be read back pointwise in residue fields.
 
-The rings `LocallyConstant.fiberRing` are the corresponding clopen factors of the coefficient
-ring. They are away localizations at the fibre idempotents, and their spectra map precisely onto
-the labelled fibres.
+The rings {forward}`LocallyConstant.fiberRing` are the corresponding clopen factors of the
+coefficient ring. They are away localizations at the fibre idempotents, and their spectra map
+precisely onto the labelled fibres.
 
 ## Main declarations
 
-* `PrimeSpectrum.fiberIdempotent hf a`: the idempotent whose basic open set is `f ⁻¹' {a}`.
-* `PrimeSpectrum.eq_fiberIdempotent_iff`: it is the only idempotent with this basic open set.
-* `PrimeSpectrum.fiberIdempotent_eq_isIdempotentElemEquivClopens_symm`: compatibility with
-  `LocallyConstant.fiberClopens`.
-* `PrimeSpectrum.map_fiberIdempotent_comap`: naturality of fibre idempotents under ring
+* {forward}`PrimeSpectrum.fiberIdempotent` built from hf and $`a`: the idempotent whose basic open
+  set is {forward_lean}`f ⁻¹' {a}`.
+* {forward}`PrimeSpectrum.eq_fiberIdempotent_iff`: it is the only idempotent with this basic open
+  set.
+* {forward}`PrimeSpectrum.fiberIdempotent_eq_isIdempotentElemEquivClopens_symm`: compatibility with
+  {name}`LocallyConstant.fiberClopens`.
+* {forward}`PrimeSpectrum.map_fiberIdempotent_comap`: naturality of fibre idempotents under ring
   homomorphisms.
-* `PrimeSpectrum.mem_basicOpen_fiberIdempotent`, `PrimeSpectrum.fiberIdempotent_mem_iff`: a prime
-  `p` lies in its basic open set exactly when `f p = a`, and contains it exactly when `f p ≠ a`.
-* `PrimeSpectrum.fiberIdempotent_eq_zero_iff`, `PrimeSpectrum.fiberIdempotent_eq_one_iff`: it
-  vanishes exactly off the range of `f`, and is `1` exactly when `f` is constantly `a`.
-* `PrimeSpectrum.completeOrthogonalIdempotents_fiberIdempotent`: the fibre idempotents of a finite
-  set of values containing the range of `f` form a complete orthogonal family.
-* `PrimeSpectrum.span_range_fiberIdempotent`: all fibre idempotents generate the unit ideal.
-* `PrimeSpectrum.isInternal_smul_top_fiberIdempotent`: the resulting decomposition
-  `M = ⨁ₐ eₐ • M` of an arbitrary `R`-module.
-* `PrimeSpectrum.projective_smul_top_fiberIdempotent`: each piece `eₐ • M` of a projective module
-  is projective.
-* `PrimeSpectrum.algebraMap_atPrime_fiberIdempotent`,
-  `PrimeSpectrum.algebraMap_atPrime_sum_mul_fiberIdempotent`: evaluating a fibre idempotent and a
-  fibre-idempotent combination in any localization at `p`.
-* `PrimeSpectrum.algebraMap_residueField_fiberIdempotent`: evaluating a fibre idempotent in the
-  residue field at `p` yields `1` on the matching fibre and `0` elsewhere.
-* `PrimeSpectrum.algebraMap_residueField_sum_mul_fiberIdempotent`,
-  `PrimeSpectrum.sum_mul_fiberIdempotent_pow_eq_one`: evaluating a fibre-idempotent combination in
-  the residue field at `p` recovers the `f p`-th coefficient, and when every coefficient is an
-  `ℓ`-th root of unity so is the combination.
-* `PrimeSpectrum.exists_locallyConstant_sub_pow_mem_of_pow_eq_one`: when `ℓ` is a unit in an
-  `R`-algebra `S`, any `ℓ`-th root of unity in `S` agrees locally constantly on `Spec S` with
-  powers of a cyclotomic root `ζ ∈ R`.
+* {forward}`PrimeSpectrum.mem_basicOpen_fiberIdempotent`,
+  {forward}`PrimeSpectrum.fiberIdempotent_mem_iff`: a prime $`p` lies in its basic open set exactly
+  when $`f(p) = a`, and contains it exactly when $`f p \ne a`.
+* {forward}`PrimeSpectrum.fiberIdempotent_eq_zero_iff`,
+  {forward}`PrimeSpectrum.fiberIdempotent_eq_one_iff`: it vanishes exactly off the range of $`f`,
+  and is $`1` exactly when $`f` is constantly $`a`.
+* {forward}`PrimeSpectrum.completeOrthogonalIdempotents_fiberIdempotent`: the fibre idempotents of a
+  finite set of values containing the range of $`f` form a complete orthogonal family.
+* {forward}`PrimeSpectrum.span_range_fiberIdempotent`: all fibre idempotents generate the unit
+  ideal.
+* {forward}`PrimeSpectrum.isInternal_smul_top_fiberIdempotent`: the resulting decomposition
+  $`M = \bigoplus_a e_a \cdot M` of an arbitrary $`R`-module.
+* {forward}`PrimeSpectrum.projective_smul_top_fiberIdempotent`: each piece $`e_a \cdot M` of a
+  projective module is projective.
+* {forward}`PrimeSpectrum.algebraMap_atPrime_fiberIdempotent`,
+  {forward}`PrimeSpectrum.algebraMap_atPrime_sum_mul_fiberIdempotent`: evaluating a fibre idempotent
+  and a fibre-idempotent combination in any localization at $`p`.
+* {forward}`PrimeSpectrum.algebraMap_residueField_fiberIdempotent`: evaluating a fibre idempotent in
+  the residue field at $`p` yields $`1` on the matching fibre and $`0` elsewhere.
+* {forward}`PrimeSpectrum.algebraMap_residueField_sum_mul_fiberIdempotent`,
+  {forward}`PrimeSpectrum.sum_mul_fiberIdempotent_pow_eq_one`: evaluating a fibre-idempotent
+  combination in the residue field at $`p` recovers the $`f(p)`-th coefficient, and when every
+  coefficient is an $`\mathcal{l}`-th root of unity so is the combination.
+* {forward}`PrimeSpectrum.exists_locallyConstant_sub_pow_mem_of_pow_eq_one`: when $`\mathcal{l}` is
+  a unit in an $`R`-algebra $`S`, any $`\mathcal{l}`-th root of unity in $`S` agrees locally
+  constantly on $`\operatorname{Spec} S` with powers of a cyclotomic root $`\zeta \in R`.
 
 ## Provenance
 
-`PrimeSpectrum.exists_locallyConstant_sub_pow_mem_of_pow_eq_one` is adapted from the locally
-constant root-of-unity exponent step in `New.Variety.exists_eq_locConstSpec_map_sub_map` in
-`src/Lib/Cohomology/ProperBaseChange/LineCharts.lean` of `grh-lean`
+{forward}`PrimeSpectrum.exists_locallyConstant_sub_pow_mem_of_pow_eq_one` is adapted from the
+locally constant root-of-unity exponent step in the source's lemma on locally constant exponents of
+roots of unity in [src/Lib/Cohomology/ProperBaseChange/LineCharts.lean][LineCharts] of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[LineCharts]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/ProperBaseChange/LineCharts.lean
 
 ## References
 
-* The Stacks Project, Tag 00EE, *Idempotents and clopen subsets of the spectrum*.
+* The Stacks Project, Tag 00EE, _Idempotents and clopen subsets of the spectrum_.
 -/
 
 public section
@@ -94,8 +105,9 @@ namespace PrimeSpectrum
 
 variable {R : Type*} [CommRing R] {α : Type*} {f : PrimeSpectrum R → α}
 
-/-- The **fibre idempotent** of a locally constant function `f` on `Spec R` at a value `a`: the
-idempotent of `R` whose basic open set is the clopen fibre `f ⁻¹' {a}`. -/
+/-- The *fibre idempotent* of a locally constant function {lean}`f` on $`\operatorname{Spec} R` at a
+value {lean}`a`: the idempotent of {lean}`R` whose basic open set is the clopen fibre
+{lean}`f ⁻¹' {a}`. -/
 noncomputable def fiberIdempotent (hf : IsLocallyConstant f) (a : α) : R :=
   (isIdempotentElemEquivClopens.symm ⟨f ⁻¹' {a}, hf.isClopen_fiber a⟩ :
     {e : R // IsIdempotentElem e}).val
@@ -106,26 +118,27 @@ variable (hf : IsLocallyConstant f)
 theorem isIdempotentElem_fiberIdempotent (a : α) : IsIdempotentElem (fiberIdempotent hf a) :=
   (isIdempotentElemEquivClopens.symm ⟨f ⁻¹' {a}, hf.isClopen_fiber a⟩).property
 
-/-- The basic open set of the fibre idempotent at `a` is the fibre of `f` over `a`. -/
+/-- The basic open set of the fibre idempotent at {lean}`a` is the fibre of {lean}`f` over
+{lean}`a`. -/
 theorem coe_basicOpen_fiberIdempotent (a : α) :
     (basicOpen (fiberIdempotent hf a) : Set (PrimeSpectrum R)) = f ⁻¹' {a} :=
   congrArg SetLike.coe (basicOpen_isIdempotentElemEquivClopens_symm _)
 
-/-- A prime lies in the basic open set of the fibre idempotent at `a` exactly when `f` takes the
-value `a` there. -/
+/-- A prime lies in the basic open set of the fibre idempotent at {lean}`a` exactly when {lean}`f`
+takes the value {lean}`a` there. -/
 theorem mem_basicOpen_fiberIdempotent {a : α} {p : PrimeSpectrum R} :
     p ∈ basicOpen (fiberIdempotent hf a) ↔ f p = a :=
   Set.ext_iff.1 (coe_basicOpen_fiberIdempotent hf a) p
 
-/-- A prime contains the fibre idempotent at `a` exactly when `f` does not take the value `a`
-there. -/
+/-- A prime contains the fibre idempotent at {lean}`a` exactly when {lean}`f` does not take the
+value {lean}`a` there. -/
 @[simp]
 theorem fiberIdempotent_mem_iff {a : α} {p : PrimeSpectrum R} :
     fiberIdempotent hf a ∈ p.asIdeal ↔ f p ≠ a := by
   simpa using (mem_basicOpen_fiberIdempotent hf (a := a) (p := p)).not
 
-/-- **Characterization of the fibre idempotent**: an idempotent equals the fibre idempotent at `a`
-exactly when its basic open set is the fibre of `f` over `a`. -/
+/-- *Characterization of the fibre idempotent*: an idempotent equals the fibre idempotent at
+{lean}`a` exactly when its basic open set is the fibre of {lean}`f` over {lean}`a`. -/
 theorem eq_fiberIdempotent_iff {e : R} (he : IsIdempotentElem e) {a : α} :
     e = fiberIdempotent hf a ↔ (basicOpen e : Set (PrimeSpectrum R)) = f ⁻¹' {a} := by
   refine ⟨fun h ↦ h ▸ coe_basicOpen_fiberIdempotent hf a, fun h ↦ ?_⟩
@@ -136,8 +149,9 @@ theorem eq_fiberIdempotent_iff {e : R} (he : IsIdempotentElem e) {a : α} :
         coe_basicOpen_fiberIdempotent, h]))
   exact congrArg Subtype.val this
 
-/-- For a bundled locally constant function `g` on `Spec R`, the fibre idempotent at `a` equals
-the idempotent attached to the clopen fibre `g.fiberClopens a`. -/
+/-- For a bundled locally constant function {lean}`g` on $`\operatorname{Spec} R`, the fibre
+idempotent at {lean}`a` equals the idempotent attached to the clopen fibre {lean}`g.fiberClopens a`.
+-/
 theorem fiberIdempotent_eq_isIdempotentElemEquivClopens_symm
     (g : LocallyConstant (PrimeSpectrum R) α) (a : α) :
     fiberIdempotent g.isLocallyConstant a =
@@ -147,8 +161,9 @@ theorem fiberIdempotent_eq_isIdempotentElemEquivClopens_symm
     ((congrArg SetLike.coe (basicOpen_isIdempotentElemEquivClopens_symm _)).trans
       (LocallyConstant.coe_fiberClopens g a))).symm
 
-/-- Pushing a fibre idempotent forward along a ring homomorphism `φ : R →+* S` yields the
-corresponding fibre idempotent of the pulled-back locally constant function on `Spec S`. -/
+/-- Pushing a fibre idempotent forward along a ring homomorphism {lean}`φ : R →+* S` yields the
+corresponding fibre idempotent of the pulled-back locally constant function on
+$`\operatorname{Spec} S`. -/
 theorem map_fiberIdempotent_comap {S : Type*} [CommRing S] (φ : R →+* S)
     (g : LocallyConstant (PrimeSpectrum R) α) (a : α) :
     φ (fiberIdempotent g.isLocallyConstant a) =
@@ -159,13 +174,14 @@ theorem map_fiberIdempotent_comap {S : Type*} [CommRing S] (φ : R →+* S)
   rw [← Ideal.mem_comap (f := φ), ← comap_asIdeal, fiberIdempotent_mem_iff, not_not]
   rfl
 
-/-- The fibre idempotent at `a` vanishes exactly when `a` is not a value of `f`. -/
+/-- The fibre idempotent at {lean}`a` vanishes exactly when {lean}`a` is not a value of {lean}`f`.
+-/
 @[simp]
 theorem fiberIdempotent_eq_zero_iff {a : α} : fiberIdempotent hf a = 0 ↔ a ∉ Set.range f := by
   simp [← basicOpen_eq_bot_iff_of_isIdempotentElem (isIdempotentElem_fiberIdempotent hf a),
     SetLike.ext_iff]
 
-/-- The fibre idempotent at `a` is `1` exactly when `f` is constantly `a`. -/
+/-- The fibre idempotent at {lean}`a` is $`1` exactly when {lean}`f` is constantly {lean}`a`. -/
 @[simp]
 theorem fiberIdempotent_eq_one_iff {a : α} : fiberIdempotent hf a = 1 ↔ ∀ p, f p = a := by
   rw [eq_comm, eq_fiberIdempotent_iff hf .one]
@@ -180,8 +196,8 @@ theorem fiberIdempotent_mul_fiberIdempotent_of_ne {a b : α} (hab : a ≠ b) :
   simp only [basicOpen_mul, Opens.mem_inf, mem_basicOpen_fiberIdempotent] at hp
   exact hp.1.symm.trans hp.2
 
-/-- **The fibre idempotents form a complete orthogonal family**: over a finite set `s` of values
-containing the range of `f`, the fibre idempotents are orthogonal and add up to `1`. -/
+/-- *The fibre idempotents form a complete orthogonal family*: over a finite set {lean}`s` of values
+containing the range of {lean}`f`, the fibre idempotents are orthogonal and add up to $`1`. -/
 theorem completeOrthogonalIdempotents_fiberIdempotent {s : Finset α}
     (hs : Set.range f ⊆ s) :
     CompleteOrthogonalIdempotents fun a : s ↦ fiberIdempotent hf a := by
@@ -206,17 +222,18 @@ theorem span_range_fiberIdempotent : Ideal.span (Set.range (fiberIdempotent hf))
   rw [← zeroLocus_empty_iff_eq_top, zeroLocus_span, Set.eq_empty_iff_forall_notMem]
   exact fun p hp ↦ (fiberIdempotent_mem_iff hf).mp (hp ⟨f p, rfl⟩) rfl
 
-/-- **Decomposition of a module along the fibres of a locally constant function**: over a finite
-set `s` of values containing the range of `f`, every `R`-module `M` is the internal direct sum of
-the pieces `eₐ • M` cut out by the fibre idempotents. The component of `x` at `a` is `eₐ • x`
-(`TauCeti.coe_ofBijective_coeLinearMap_symm_apply_smul_top`). -/
+/-- *Decomposition of a module along the fibres of a locally constant function*: over a finite set
+{lean}`s` of values containing the range of {lean}`f`, every {lean}`R`-module {lean}`M` is the
+internal direct sum of the pieces $`e_a \cdot M` cut out by the fibre idempotents. The component of
+$`x` at $`a` is $`e_a \cdot x` ({name}`TauCeti.coe_ofBijective_coeLinearMap_symm_apply_smul_top`).
+-/
 theorem isInternal_smul_top_fiberIdempotent [DecidableEq α] (M : Type*) [AddCommMonoid M]
     [Module R M] {s : Finset α} (hs : Set.range f ⊆ s) :
     DirectSum.IsInternal fun a : s ↦ fiberIdempotent hf a • (⊤ : Submodule R M) :=
   TauCeti.isInternal_smul_top (completeOrthogonalIdempotents_fiberIdempotent hf hs)
 
-/-- In any localization `L` of `R` at a prime `p`, `fiberIdempotent hf c` maps to `1` if `f p = c`
-and `0` otherwise. -/
+/-- In any localization {lean}`L` of {lean}`R` at a prime {lean}`p`, {lean}`fiberIdempotent hf c`
+maps to $`1` if {lean}`f p = c` and $`0` otherwise. -/
 theorem algebraMap_atPrime_fiberIdempotent (c : α) (p : PrimeSpectrum R) {L : Type*}
     [CommRing L] [Algebra R L] [IsLocalization.AtPrime L p.asIdeal] [Decidable (f p = c)] :
     algebraMap R L (fiberIdempotent hf c) = if f p = c then 1 else 0 := by
@@ -234,8 +251,8 @@ theorem algebraMap_atPrime_fiberIdempotent (c : α) (p : PrimeSpectrum R) {L : T
     exact (by simpa only [map_sub, map_one] using
       IsLocalization.map_units L ⟨_, hmem⟩ : IsUnit (1 - algebraMap R L _)).mul_left_eq_zero.mp hmul
 
-/-- Evaluating `∑ a ∈ s, g a * fiberIdempotent hf a` in any localization `L` at `p` recovers
-`algebraMap R L (g (f p))`, whenever `f p ∈ s`. -/
+/-- Evaluating {lean}`∑ a ∈ s, g a * fiberIdempotent hf a` in any localization {lean}`L` at
+{lean}`p` recovers {lean}`algebraMap R L (g (f p))`, whenever {lean}`f p ∈ s`. -/
 theorem algebraMap_atPrime_sum_mul_fiberIdempotent {s : Finset α} (g : α → R)
     (p : PrimeSpectrum R) (hs : f p ∈ s) {L : Type*} [CommRing L] [Algebra R L]
     [IsLocalization.AtPrime L p.asIdeal] :
@@ -243,8 +260,8 @@ theorem algebraMap_atPrime_sum_mul_fiberIdempotent {s : Finset α} (g : α → R
   classical
   simp [map_sum, map_mul, algebraMap_atPrime_fiberIdempotent hf _ p, hs]
 
-/-- Evaluating a fibre idempotent `fiberIdempotent hf c` in the residue field at `p` yields `1` if
-`f p = c` and `0` otherwise. -/
+/-- Evaluating a fibre idempotent {lean}`fiberIdempotent hf c` in the residue field at {lean}`p`
+yields $`1` if {lean}`f p = c` and $`0` otherwise. -/
 @[simp]
 theorem algebraMap_residueField_fiberIdempotent (c : α) (p : PrimeSpectrum R)
     [Decidable (f p = c)] :
@@ -253,8 +270,8 @@ theorem algebraMap_residueField_fiberIdempotent (c : α) (p : PrimeSpectrum R)
     algebraMap_atPrime_fiberIdempotent hf c p]
   split_ifs <;> simp
 
-/-- Evaluating a fibre-idempotent combination `∑ a, g a * fiberIdempotent hf a` in the residue
-field at `p` recovers `algebraMap R p.asIdeal.ResidueField (g (f p))`. -/
+/-- Evaluating a fibre-idempotent combination {lean}`∑ a, g a * fiberIdempotent hf a` in the residue
+field at {lean}`p` recovers {lean}`algebraMap R p.asIdeal.ResidueField (g (f p))`. -/
 theorem algebraMap_residueField_sum_mul_fiberIdempotent [Fintype α] (g : α → R)
     (p : PrimeSpectrum R) :
     algebraMap R p.asIdeal.ResidueField (∑ a : α, g a * fiberIdempotent hf a) =
@@ -263,8 +280,9 @@ theorem algebraMap_residueField_sum_mul_fiberIdempotent [Fintype α] (g : α →
     algebraMap_atPrime_sum_mul_fiberIdempotent hf g p (Finset.mem_univ _),
     ← IsScalarTower.algebraMap_apply]
 
-/-- If every coefficient `g a` satisfies `g a ^ ℓ = 1`, then the fibre-idempotent combination
-`∑ a, g a * fiberIdempotent hf a` also satisfies `(∑ a, g a * fiberIdempotent hf a) ^ ℓ = 1`. -/
+/-- If every coefficient $`g(a)` satisfies $`g a^{\mathcal{l}} = 1`, then the fibre-idempotent
+combination {lean}`∑ a, g a * fiberIdempotent hf a` also satisfies
+{lean}`(∑ a, g a * fiberIdempotent hf a) ^ ℓ = 1`. -/
 theorem sum_mul_fiberIdempotent_pow_eq_one [Fintype α] (g : α → R) {ℓ : ℕ}
     (hg : ∀ a : α, g a ^ ℓ = 1) :
     (∑ a : α, g a * fiberIdempotent hf a) ^ ℓ = 1 := by
@@ -273,9 +291,10 @@ theorem sum_mul_fiberIdempotent_pow_eq_one [Fintype α] (g : α → R) {ℓ : �
   have hpow := h_orth.sum_mul_pow (fun a : (Finset.univ : Finset α) ↦ g a.val) ℓ
   simpa [hg] using hpow.trans (by simpa [hg] using h_orth.complete)
 
-/-- For an `R`-algebra `S` where `ℓ` is a unit in `S` and `ζ : R` is a root of the `ℓ`-th
-cyclotomic polynomial, any `ℓ`-th root of unity `y : S` agrees locally constantly on `Spec S` with
-powers of `algebraMap R S ζ`, with exponents strictly less than `ℓ`. -/
+/-- For an {lean}`R`-algebra {lean}`S` where {lean}`ℓ` is a unit in {lean}`S` and $`\zeta : R` is a
+root of the {lean}`ℓ`-th cyclotomic polynomial, any {lean}`ℓ`-th root of unity $`y : S` agrees
+locally constantly on $`\operatorname{Spec} S` with powers of {lean}`algebraMap R S ζ`, with
+exponents strictly less than {lean}`ℓ`. -/
 theorem exists_locallyConstant_sub_pow_mem_of_pow_eq_one {S : Type*} [CommRing S] [Algebra R S]
     {ℓ : ℕ} (hℓ : IsUnit (ℓ : S)) {ζ : R} (hζ : (Polynomial.cyclotomic ℓ R).IsRoot ζ)
     {y : S} (hy : y ^ ℓ = 1) :
@@ -310,15 +329,15 @@ theorem exists_locallyConstant_sub_pow_mem_of_pow_eq_one {S : Type*} [CommRing S
     (basicOpen _).isOpen
 
 variable {hf} in
-/-- Each piece `eₐ • M` cut out by a fibre idempotent of a projective module is projective: it is
-a direct summand of `M`. -/
+/-- Each piece $`e_a \cdot M` cut out by a fibre idempotent of a projective module is projective: it
+is a direct summand of {lean}`M`. -/
 instance projective_smul_top_fiberIdempotent {M : Type*} [AddCommMonoid M] [Module R M]
     [Module.Projective R M] {a : α} :
     Module.Projective R ↥(fiberIdempotent hf a • (⊤ : Submodule R M)) :=
   (isIdempotentElem_fiberIdempotent hf a).projective_smul_top
 
-/-- For a finite complete orthogonal family of idempotents `e : ι → R`, every prime ideal omits
-some `e i`. -/
+/-- For a finite complete orthogonal family of idempotents $`e : \iota \to R`, every prime ideal
+omits some $`e(i)`. -/
 theorem exists_notMem_of_completeOrthogonalIdempotents {ι : Type*} [Fintype ι] {e : ι → R}
     (he : CompleteOrthogonalIdempotents e) (p : PrimeSpectrum R) : ∃ i : ι, e i ∉ p.asIdeal := by
   by_contra hall
@@ -332,8 +351,9 @@ private theorem choose_eq_iff_mem_basicOpen {ι : Type*} [Fintype ι] {e : ι �
   exact ⟨fun h ↦ h ▸ hspec, fun hi ↦ by_contra fun hne ↦
     (p.isPrime.mem_or_mem (he.ortho hne ▸ p.asIdeal.zero_mem)).elim hspec hi⟩
 
-/-- A finite complete orthogonal family of idempotents `e : ι → R` induces a locally constant
-function `PrimeSpectrum R → ι` sending `p` to the unique index `i` with `e i ∉ p.asIdeal`. -/
+/-- A finite complete orthogonal family of idempotents $`e : \iota \to R` induces a locally constant
+function {lean}`PrimeSpectrum R → ι` sending $`p` to the unique index $`i` with $`e(i) \notin p`.
+-/
 noncomputable def ofCompleteOrthogonalIdempotents {ι : Type*} [Fintype ι] {e : ι → R}
     (he : CompleteOrthogonalIdempotents e) : LocallyConstant (PrimeSpectrum R) ι where
   toFun p := (exists_notMem_of_completeOrthogonalIdempotents he p).choose
@@ -343,8 +363,9 @@ noncomputable def ofCompleteOrthogonalIdempotents {ι : Type*} [Fintype ι] {e :
     ext p
     exact choose_eq_iff_mem_basicOpen he p i
 
-/-- The locally constant function induced by a complete orthogonal family of idempotents `e` takes
-value `i` at `p` iff `p ∈ basicOpen (e i)` (equivalently `e i ∉ p.asIdeal`). -/
+/-- The locally constant function induced by a complete orthogonal family of idempotents {lean}`e`
+takes value {lean}`i` at {lean}`p` iff {lean}`p ∈ basicOpen (e i)` (equivalently
+{lean}`e i ∉ p.asIdeal`). -/
 @[simp]
 theorem ofCompleteOrthogonalIdempotents_apply_eq_iff {ι : Type*} [Fintype ι] {e : ι → R}
     (he : CompleteOrthogonalIdempotents e) (p : PrimeSpectrum R) (i : ι) :
@@ -357,7 +378,7 @@ namespace LocallyConstant
 
 variable {R : Type*} [CommRing R] {α : Type*} (f : LocallyConstant (PrimeSpectrum R) α)
 
-/-- The coefficient ring of the clopen fibre of `f` over `a`. -/
+/-- The coefficient ring of the clopen fibre of {lean}`f` over {lean}`a`. -/
 noncomputable abbrev fiberRing (a : α) :=
   R ⧸ Ideal.span {1 - PrimeSpectrum.fiberIdempotent f.isLocallyConstant a}
 

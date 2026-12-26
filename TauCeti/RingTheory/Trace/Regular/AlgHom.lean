@@ -10,30 +10,34 @@ public import TauCeti.LinearAlgebra.Determinant.Basic
 public import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 public import TauCeti.RingTheory.Localization.Module.Basis
 public import TauCeti.RingTheory.Trace.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular trace form along injective algebra maps
 
-The regular trace form `Algebra.regularTraceForm R S` pairs `x` and `y` to the trace over `R` of
-left multiplication by `x * y` on `S`. This file compares it along two kinds of injective algebra
-maps `f`, neither of which need be surjective.
+The regular trace form {name}`Algebra.regularTraceForm` of $`R` and $`S` pairs $`x` and $`y` to the
+trace over $`R` of left multiplication by $`x \cdot y` on $`S`. This file compares it along two
+kinds of injective algebra maps $`f`, neither of which need be surjective.
 
-If `f : S' → S` is an injective algebra map between finite free `R`-algebras of the same rank,
-then `f` preserves the regular trace form, although its image may be a proper sublattice: over
-`ℤ`, the inclusion of `ℤ[2i]` in `ℤ[i]` has index `2`. Left multiplication by `f x` on `S` and by
-`x` on `S'` are intertwined by the matrix of `f`, whose determinant is a non-zero-divisor.
+If $`f : S' \to S` is an injective algebra map between finite free $`R`-algebras of the same rank,
+then $`f` preserves the regular trace form, although its image may be a proper sublattice: over
+$`\mathbb{Z}`, the inclusion of $`\mathbb{Z}[2i]` in $`\mathbb{Z}[i]` has index $`2`. Left
+multiplication by $`f(x)` on $`S` and by $`x` on $`S'` are intertwined by the matrix of $`f`, whose
+determinant is a non-zero-divisor.
 
-If `f : S → E` is an injective algebra map from a finite free `R`-algebra into an algebra `E` over
-the fraction field `K` of `R` whose image spans `E` over `K`, then the regular trace form of `S`
-maps to that of `E` over `K`: an `R`-basis of `S` is carried to a `K`-basis of `E` in which left
-multiplication has the same matrix.
+If $`f : S \to E` is an injective algebra map from a finite free $`R`-algebra into an algebra $`E`
+over the fraction field $`K` of $`R` whose image spans $`E` over $`K`, then the regular trace form
+of $`S` maps to that of $`E` over $`K`: an $`R`-basis of $`S` is carried to a $`K`-basis of $`E` in
+which left multiplication has the same matrix.
 
 ## Main results
 
-* `Algebra.regularTraceForm_algHom_apply`: an injective algebra map between finite free algebras of
-  the same rank preserves the regular trace form.
-* `Algebra.algebraMap_regularTraceForm`: the regular trace form of an order `S` maps to the regular
-  trace form over the fraction field of the algebra `E` that `S` spans.
+* {forward}`Algebra.regularTraceForm_algHom_apply`: an injective algebra map between finite free
+  algebras of the same rank preserves the regular trace form.
+* {forward}`Algebra.algebraMap_regularTraceForm`: the regular trace form of an order $`S` maps to
+  the regular trace form over the fraction field of the algebra $`E` that $`S` spans.
 -/
 
 public section
@@ -67,9 +71,9 @@ private theorem regularTraceForm_algHom_apply_of_basis {ι : Type*} [Finite ι] 
   ext z
   simp [mul_assoc]
 
-/-- **An injective algebra map between finite free algebras of the same rank preserves the regular
-trace form**, although its image may be a proper sublattice: for `x` in `S'`, left multiplication
-by `f x` on `S` and by `x` on `S'` have the same trace. -/
+/-- *An injective algebra map between finite free algebras of the same rank preserves the regular
+trace form*, although its image may be a proper sublattice: for {lean}`x` in {lean}`S'`, left
+multiplication by {lean}`f x` on {lean}`S` and by {lean}`x` on {lean}`S'` have the same trace. -/
 theorem regularTraceForm_algHom_apply [Module.Free R S] [Module.Finite R S] [Module.Free R S']
     [Module.Finite R S'] (f : S' →ₐ[R] S) (hf : Function.Injective f)
     (hrank : finrank R S' = finrank R S) (x y : S') :
@@ -86,10 +90,10 @@ section FractionRing
 variable {R K S E : Type*} [CommRing R] [Field K] [Algebra R K] [IsFractionRing R K]
   [Ring S] [Algebra R S] [Ring E] [Algebra K E] [Algebra R E] [IsScalarTower R K E]
 
-/-- **The regular trace of an order is the rational regular trace.** Let `S` be a finite free
-`R`-algebra and `f : S → E` an injective algebra map into an algebra `E` over the fraction field `K`
-of `R`, whose image spans `E` over `K`. Then the regular trace form of `S` over `R` maps to that of
-`E` over `K`. -/
+/-- *The regular trace of an order is the rational regular trace.* Let {lean}`S` be a finite free
+{lean}`R`-algebra and $`f : S \to E` an injective algebra map into an algebra {lean}`E` over the
+fraction field {lean}`K` of {lean}`R`, whose image spans {lean}`E` over {lean}`K`. Then the regular
+trace form of {lean}`S` over {lean}`R` maps to that of {lean}`E` over {lean}`K`. -/
 theorem algebraMap_regularTraceForm [Module.Free R S] [Module.Finite R S] (f : S →ₐ[R] E)
     (hf : Function.Injective f) (hspan : span K (Set.range f) = ⊤) (x y : S) :
     algebraMap R K (regularTraceForm R S x y) = regularTraceForm K E (f x) (f y) := by

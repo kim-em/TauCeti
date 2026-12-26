@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.RegularLocalRing.AuslanderBuchsbaum.Basic
 public import TauCeti.RingTheory.CohenMacaulay.Basic
 import Mathlib.RingTheory.LocalRing.Module
 
+set_option doc.verso true
+
 /-!
 # Maximal Cohen–Macaulay modules over regular local rings
 
@@ -17,7 +19,7 @@ ring. In particular, a Cohen–Macaulay module whose support has the full dimens
 free. The full-support-dimension hypothesis is essential: a quotient by a parameter is
 Cohen–Macaulay but need not be free.
 
-The proof uses `ModuleCat.projectiveDimension_add_depth_eq_ringKrullDim`.
+The proof uses {name}`ModuleCat.projectiveDimension_add_depth_eq_ringKrullDim`.
 
 ## References
 
@@ -55,7 +57,7 @@ theorem free_of_ringKrullDim_le_depth
   have : Module.Projective R M := (IsProjective.iff_projective M).mpr this
   exact Module.free_of_flat_of_isLocalRing
 
-/-- **A maximal Cohen–Macaulay module over a regular local ring is free.** Here maximality means
+/-- *A maximal Cohen–Macaulay module over a regular local ring is free.* Here maximality means
 that the dimension of the support equals the dimension of the ring; Cohen–Macaulayness alone
 does not suffice. Stacks, Lemma 10.106.6 (00NT). -/
 @[stacks 00NT]

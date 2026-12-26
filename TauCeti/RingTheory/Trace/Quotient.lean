@@ -10,29 +10,33 @@ public import Mathlib.RingTheory.TensorProduct.Quotient
 public import TauCeti.LinearAlgebra.Trace.Basic
 public import TauCeti.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.TensorProduct.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace modulo an ideal
 
-Let `S` be a finite free `R`-algebra and `I` an ideal of `R`. The trace of `S ⧸ IS` over `R ⧸ I`
-of the class of `x` is the class of the trace of `x`. Mathlib's `Algebra.trace_quotient_mk` is the
-case where `R` is local and `I` is its maximal ideal; here `I` is arbitrary, which is what a
-computation of the trace modulo a power `𝔪 ^ n` of a maximal ideal needs. It is the trace
-counterpart of `TauCeti.Algebra.norm_quotient_mk`.
+Let $`S` be a finite free $`R`-algebra and $`I` an ideal of $`R`. The trace of $`S / IS` over
+$`R / I` of the class of $`x` is the class of the trace of $`x`. Mathlib's
+{name (scope := "Mathlib.RingTheory.Trace.Quotient")}`Algebra.trace_quotient_mk` is the case where
+$`R` is local and $`I` is its maximal ideal; here $`I` is arbitrary, which is what a computation of
+the trace modulo a power $`\mathfrak{m}^n` of a maximal ideal needs. It is the trace counterpart of
+{name (scope := "TauCeti.RingTheory.Norm.Quotient")}`TauCeti.Algebra.norm_quotient_mk`.
 
-It also computes the trace modulo `I` of an element whose multiplication maps `S ⧸ IS` into a
-free submodule with a known basis, such as a summand of `S ⧸ IS` through which it acts, which is
+It also computes the trace modulo $`I` of an element whose multiplication maps $`S / IS` into a
+free submodule with a known basis, such as a summand of $`S / IS` through which it acts, which is
 how the trace of a finite extension of function fields is computed locally at one place.
 
 ## Main results
 
-* `TauCeti.Algebra.trace_quotient_map_mk`: the trace of `S ⧸ IS` over `R ⧸ I` of the class of `x`
-  is the class of the trace of `x`.
-* `TauCeti.Algebra.trace_sub_sum_mem_of_forall_mul_sub_sum_mem`: if, modulo `IS`, multiplication
-  by `z` maps into the span of linearly independent `b j` and acts on them by the matrix `a`,
-  then `Tr_{S/R} z ≡ ∑ j, a j j` modulo `I`.
-* `TauCeti.Algebra.trace_sub_one_mem_of_mul_self_sub_mem`: its rank-one case, an idempotent of
-  rank one modulo `I` has trace `1` modulo `I`.
+* {forward}`TauCeti.Algebra.trace_quotient_map_mk`: the trace of $`S / IS` over $`R / I` of the
+  class of $`x` is the class of the trace of $`x`.
+* {forward}`TauCeti.Algebra.trace_sub_sum_mem_of_forall_mul_sub_sum_mem`: if, modulo $`IS`,
+  multiplication by $`z` maps into the span of linearly independent $`b(j)` and acts on them by the
+  matrix $`a`, then $`\operatorname{Tr}_{S/R}(z) \equiv \sum_j a(j, j)` modulo $`I`.
+* {forward}`TauCeti.Algebra.trace_sub_one_mem_of_mul_self_sub_mem`: its rank-one case, an idempotent
+  of rank one modulo $`I` has trace $`1` modulo $`I`.
 -/
 
 public section
@@ -42,9 +46,9 @@ namespace TauCeti
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [Module.Free R S] [Module.Finite R S]
 
-/-- **The trace commutes with reduction modulo an ideal.** For a finite free algebra `S` over `R`
-and an ideal `I` of `R`, the trace of `S ⧸ IS` over `R ⧸ I` of the class of `x` is the class of the
-trace of `x`. -/
+/-- *The trace commutes with reduction modulo an ideal.* For a finite free algebra {lean}`S` over
+{lean}`R` and an ideal {lean}`I` of {lean}`R`, the trace of $`S / IS` over $`R / I` of the class of
+{lean}`x` is the class of the trace of {lean}`x`. -/
 @[simp]
 theorem Algebra.trace_quotient_map_mk (I : Ideal R) (x : S) :
     Algebra.trace (R ⧸ I) (S ⧸ I.map (algebraMap R S)) (Ideal.Quotient.mk _ x) =
@@ -55,23 +59,25 @@ theorem Algebra.trace_quotient_map_mk (I : Ideal R) (x : S) :
     Algebra.TensorProduct.quotIdealMapEquivQuotTensor_mk, Algebra.trace_apply, Algebra.trace_apply,
     ← Ideal.Quotient.algebraMap_eq, ← LinearMap.trace_baseChange, Algebra.baseChange_lmul]
 
-/-- The trace of an element of `IS` lies in `I`. -/
+/-- The trace of an element of $`IS` lies in {lean}`I`. -/
 theorem Algebra.trace_mem_of_mem_map {I : Ideal R} {x : S} (hx : x ∈ I.map (algebraMap R S)) :
     Algebra.trace R S x ∈ I := by
   rw [← Ideal.Quotient.eq_zero_iff_mem, ← trace_quotient_map_mk,
     Ideal.Quotient.eq_zero_iff_mem.mpr hx, map_zero]
 
-/-- **The trace on a free submodule with a known basis, modulo an ideal.** Let `J = IS`. Suppose
-that modulo `J`, multiplication by `z` maps `S` into the span of the `b j`, that the `b j` are
-linearly independent over `R ⧸ I`, and that `z` acts on them by the matrix `a`: every `z * s` is
-congruent to some `∑ c j * b j`, `∑ c j * b j ∈ J` only when every `c j ∈ I`, and
-`z * b j ≡ ∑ l, a j l * b l`. Then `Tr_{S/R} z ≡ ∑ j, a j j` modulo `I`.
+/-- *The trace on a free submodule with a known basis, modulo an ideal.* Let $`J = IS`. Suppose that
+modulo $`J`, multiplication by {lean}`z` maps {lean}`S` into the span of the $`b(j)`, that the
+$`b(j)` are linearly independent over $`R / I`, and that {lean}`z` acts on them by the matrix
+{lean}`a`: every $`z \cdot s` is congruent to some $`\sum c(j) \cdot b(j)`,
+$`\sum c(j) \cdot b(j) \in J` only when every $`c j \in I`, and
+$`z \cdot b(j) \equiv \sum_l a(j, l) \cdot b(l)`. Then
+$`\operatorname{Tr}_{S/R}(z) \equiv \sum_j a(j, j)` modulo {lean}`I`.
 
-Modulo `J`, the class of `z` maps `S ⧸ J` into the submodule spanned by the classes of the `b j`,
-which is free with that basis, so its trace is the trace of the matrix `a`. No hypothesis on
-`R ⧸ I` is needed: the basis of that submodule is given. Typically `z` acts through a projection
-`w` onto a summand of `S ⧸ J`, that is `z * w ≡ z`, and every `w * s` lies in the span of the
-`b j`. -/
+Modulo $`J`, the class of {lean}`z` maps $`S / J` into the submodule spanned by the classes of the
+$`b(j)`, which is free with that basis, so its trace is the trace of the matrix {lean}`a`. No
+hypothesis on $`R / I` is needed: the basis of that submodule is given. Typically {lean}`z` acts
+through a projection $`w` onto a summand of $`S / J`, that is $`z \cdot w \equiv z`, and every
+$`w \cdot s` lies in the span of the $`b(j)`. -/
 theorem Algebra.trace_sub_sum_mem_of_forall_mul_sub_sum_mem {ι : Type*} [Fintype ι]
     {I : Ideal R} {z : S} {b : ι → S} {a : ι → ι → R}
     (hspan : ∀ s : S, ∃ c : ι → R,
@@ -117,13 +123,14 @@ theorem Algebra.trace_sub_sum_mem_of_forall_mul_sub_sum_mem {ι : Type*} [Fintyp
   rw [← Ideal.Quotient.eq, map_sum, ← trace_quotient_map_mk]
   exact htr
 
-/-- **An idempotent of rank one modulo an ideal has trace one.** Suppose the class of `w` in
-`S ⧸ IS` is idempotent, and that the ideal it generates is free of rank one over `R ⧸ I` with basis
-that class: every `w * b` is congruent to some `c * w` with `c ∈ R`, and `c * w ∈ IS` only for
-`c ∈ I`. Then `Tr_{S/R} w ≡ 1` modulo `I`.
+/-- *An idempotent of rank one modulo an ideal has trace one.* Suppose the class of {lean}`w` in
+$`S / IS` is idempotent, and that the ideal it generates is free of rank one over $`R / I` with
+basis that class: every $`w \cdot b` is congruent to some $`c \cdot w` with $`c \in R`, and
+$`c \cdot w \in IS` only for $`c \in I`. Then $`\operatorname{Tr}_{S/R} w \equiv 1` modulo
+{lean}`I`.
 
-This is the rank-one case of `TauCeti.Algebra.trace_sub_sum_mem_of_forall_mul_sub_sum_mem` for
-`z = w`, with the single basis vector `w` on which `w` acts by `1`. -/
+This is the rank-one case of {name}`TauCeti.Algebra.trace_sub_sum_mem_of_forall_mul_sub_sum_mem` for
+$`z = w`, with the single basis vector {lean}`w` on which {lean}`w` acts by $`1`. -/
 theorem Algebra.trace_sub_one_mem_of_mul_self_sub_mem {I : Ideal R} {w : S}
     (hw : w * w - w ∈ I.map (algebraMap R S))
     (hspan : ∀ b : S, ∃ c : R, w * b - algebraMap R S c * w ∈ I.map (algebraMap R S))

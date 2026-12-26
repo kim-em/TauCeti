@@ -11,18 +11,21 @@ import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Topology.Algebra.GroupWithZero
 import TauCeti.RingTheory.Robba.OpenDisc
 
+set_option doc.verso true
+
 /-!
 # Outer radii for Frobenius lifts on the Robba ring
 
-We use `tendsto_laurentGaussNorm_nhdsLT_one` from `TauCeti.RingTheory.Robba.Basic` to show
-that a lift of the parameter of the form `u = t^q + π f`, with `f` integral and
-`‖π‖ < 1`, satisfies `|u|_ρ = ρ^q` and `|t^(-q) u - 1|_ρ < 1` near the boundary.
-These estimates determine the change of radius for Frobenius substitution and allow negative
-powers to be expanded geometrically. They apply to `u = (1 + t)^(p^a) - 1` for prime `p`
-with `‖(p : R)‖ < 1`. For `a = 1` and `0 < ρ ≤ 1`, the relative error is strictly below one
-exactly when `‖p‖ ρ < ρ^p`.
+We use
+{name (full := TauCeti.tendsto_laurentGaussNorm_nhdsLT_one)}`tendsto_laurentGaussNorm_nhdsLT_one`
+from {module}`TauCeti.RingTheory.Robba.Basic` to show that a lift of the parameter of the form
+$`u = t^q + \pi f`, with $`f` integral and $`\|\pi\| < 1`, satisfies $`|u|_{\rho} = \rho^q` and
+$`|t^{-q} u - 1|_{\rho} < 1` near the boundary. These estimates determine the change of radius for
+Frobenius substitution and allow negative powers to be expanded geometrically. They apply to
+$`u = (1 + t)^{p^a} - 1` for prime $`p` with $`\|(p : R)\| < 1`. For $`a = 1` and $`0 < \rho \le 1`,
+the relative error is strictly below one exactly when $`\|p\| \rho < \rho^p`.
 
-See K. Kedlaya, *Slope filtrations revisited*, §2.3 and Remark 3.3.6.
+See K. Kedlaya, _Slope filtrations revisited_, §2.3 and Remark 3.3.6.
 -/
 
 public section
@@ -45,8 +48,8 @@ private theorem norm_coeff_sub_monomial_le {u f : RobbaRing R} {π : R} {q : ℤ
   rw [h, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul]
   exact (norm_mul_le _ _).trans (mul_le_of_le_one_right (norm_nonneg _) (mem_integral.1 hf n))
 
-/-- If the coefficients of `u - t^q` have norms uniformly bounded by a constant below one,
-then near the outer boundary `u` has Gauss norm `ρ^q` and relative error of norm below one. -/
+/-- If the coefficients of $`u - t^q` have norms uniformly bounded by a constant below one, then
+near the outer boundary {lean}`u` has Gauss norm $`\rho^q` and relative error of norm below one. -/
 theorem eventually_laurentGaussNorm_eq_zpow_and_monomial_mul_sub_one_lt_one_of_norm_coeff_le
     {u : RobbaRing R} {q : ℤ} {c : ℝ}
     (hd : ∀ n, ‖((u - monomial q 1 : RobbaRing R) : ℤ → R) n‖ ≤ c) (hc : c < 1) :
@@ -72,8 +75,8 @@ theorem eventually_laurentGaussNorm_eq_zpow_and_monomial_mul_sub_one_lt_one_of_n
       (hsmall.trans_eq hm'.symm)).trans hm'
   · exact (laurentGaussNorm_monomial_mul_sub_one_lt_one_iff hρ.1 u q).2 hsmall
 
-/-- Near the outer boundary a lift `u = t^q + π f` with `f` integral and `‖π‖ < 1` has
-Gauss norm `ρ^q` and relative error of norm strictly below one. -/
+/-- Near the outer boundary a lift $`u = t^q + \pi f` with {lean}`f` integral and $`\|\pi\| < 1` has
+Gauss norm $`\rho^q` and relative error of norm strictly below one. -/
 theorem eventually_laurentGaussNorm_eq_zpow_and_monomial_mul_sub_one_lt_one_of_sub_eq_smul
     {u f : RobbaRing R} {π : R} {q : ℤ}
     (h : u - monomial q 1 = π • f) (hf : f ∈ integral (robbaCoeff R)) (hπ : ‖π‖ < 1) :
@@ -84,8 +87,8 @@ theorem eventually_laurentGaussNorm_eq_zpow_and_monomial_mul_sub_one_lt_one_of_s
 
 variable (R)
 
-/-- The cyclotomic substitution parameter `(1 + t)^(p^a) - 1` differs from `t^(p^a)` by
-`p` times an integral Robba series. -/
+/-- The cyclotomic substitution parameter $`(1 + t)^{p^a} - 1` differs from $`t^{p^a}` by
+{lean}`p` times an integral Robba series. -/
 theorem exists_one_add_monomial_pow_prime_pow_sub_one_sub_monomial_eq_smul
     {p : ℕ} (hp : p.Prime) (a : ℕ) :
     ∃ f ∈ integral (robbaCoeff R), (1 + monomial 1 1 : RobbaRing R) ^ p ^ a - 1 -
@@ -101,8 +104,8 @@ theorem exists_one_add_monomial_pow_prime_pow_sub_one_sub_monomial_eq_smul
   rw [he, mul_assoc]
   abel
 
-/-- At every radius `0 < ρ ≤ 1`, the cyclotomic parameter differs from `t^p` by a series of Gauss
-norm exactly `‖p‖ ρ`. The linear coefficient realizes the bound. -/
+/-- At every radius $`0 < \rho \le 1`, the cyclotomic parameter differs from $`t^p` by a series of
+Gauss norm exactly $`\|p\| \rho`. The linear coefficient realizes the bound. -/
 theorem laurentGaussNorm_one_add_monomial_pow_sub_one_sub_monomial
     {p : ℕ} (hp : p.Prime) {ρ : ℝ} (hρ : 0 < ρ) (hρ₁ : ρ ≤ 1) :
     laurentGaussNorm ρ (((1 + monomial 1 1 : RobbaRing R) ^ p - 1 -

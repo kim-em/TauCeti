@@ -8,64 +8,73 @@ module
 public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 public import TauCeti.RingTheory.PowerSeries.GaussNorm.Valuation
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Radius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted power series as a normed ring
 
-Let `R` be a nonarchimedean normed ring and `c` a positive real number. The ring
-`PowerSeries.IsRestricted.subring c` of power series `∑ aₙ Xⁿ` over `R` with `‖aₙ‖ cⁿ → 0` carries
-the Gauss norm `‖∑ aₙ Xⁿ‖ = sup ‖aₙ‖ cⁿ`. This file makes it a normed ring for that norm, and shows
-that the norm inherits the properties of the norm on `R` that the theory of Tate algebras uses:
+Let $`R` be a nonarchimedean normed ring and $`c` a positive real number. The ring
+{name}`PowerSeries.IsRestricted.subring` at radius $`c` of power series $`\sum a_n X^n` over $`R`
+with $`\|a_n\| c^n \to 0` carries the Gauss norm $`\|\sum a_n X^n\| = \sup \|a_n\| c^n`. This file
+makes it a normed ring for that norm, and shows that the norm inherits the properties of the norm on
+$`R` that the theory of Tate algebras uses:
 
 * it is ultrametric;
-* it is multiplicative when the norm on `R` is;
-* it is complete when `R` is complete.
+* it is multiplicative when the norm on $`R` is;
+* it is complete when $`R` is complete.
 
-At the unit radius over a complete nonarchimedean field `K`, the result is the Tate algebra
-`K⟨X⟩` with its Gauss norm. Iterating the construction, the ring of series in one more variable
-restricted over `K⟨X₁, …, Xₙ₋₁⟩` is again complete, ultrametric and multiplicatively normed. This
-is the setting in which Bosch–Güntzer–Remmert apply Weierstrass division in `n` variables.
-It satisfies the hypotheses of
-`TauCeti.PowerSeries.IsMulDistinguished.existsUnique_mul_add_eq_subring`: with a multiplicative
-coefficient norm, every unit coefficient is a multiplicative unit.
+At the unit radius over a complete nonarchimedean field $`K`, the result is the Tate algebra
+$`K\langle X\rangle` with its Gauss norm. Iterating the construction, the ring of series in one more
+variable restricted over $`K\langle X_1, \ldots, X_{n-1}\rangle` is again complete, ultrametric and
+multiplicatively normed. This is the setting in which Bosch–Güntzer–Remmert apply Weierstrass
+division in $`n` variables. It satisfies the hypotheses of
+{name (scope := "TauCeti.RingTheory.PowerSeries.Weierstrass.Division")}`TauCeti.PowerSeries.IsMulDistinguished.existsUnique_mul_add_eq_subring`:
+with a multiplicative coefficient norm, every unit coefficient is a multiplicative unit.
 
-The radius is supplied as an instance argument `[Fact (0 < c)]`; at the unit radius it is found
-automatically.
+The radius is supplied as an instance argument {forward_lean}`[Fact (0 < c)]`; at the unit radius it
+is found automatically.
 
-Setting the variable to zero is a surjection onto `R` killing the non-zero-divisor `X`, so at any
-radius the Krull dimension of the restricted series ring is at least `dim R + 1`.
+Setting the variable to zero is a surjection onto $`R` killing the non-zero-divisor $`X`, so at any
+radius the Krull dimension of the restricted series ring is at least $`\dim R + 1`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.norm_eq_gaussNorm`: the norm of a restricted series is its Gauss norm.
-* `TauCeti.PowerSeries.norm_le_iff`: the norm is bounded by `r` exactly when every weighted
-  coefficient norm `‖aₙ‖ cⁿ` is.
-* `TauCeti.PowerSeries.tendsto_trunc_atTop` and
-  `TauCeti.PowerSeries.denseRange_polynomialToRestricted`: polynomial truncations converge in the
-  Gauss norm, so the polynomials are dense.
-* `TauCeti.PowerSeries.isRestricted_subring_ringHom_ext_of_continuous`: a continuous ring
-  homomorphism out of the restricted series is determined by its values on constants and on `X`.
-* `TauCeti.PowerSeries.norm_monomial`, `TauCeti.PowerSeries.norm_C`, `TauCeti.PowerSeries.norm_X`:
-  monomials have norm `‖a‖ cⁿ`, constants keep their norm, and the variable has norm `c`;
-  `TauCeti.PowerSeries.norm_algebraMap` states the second for `algebraMap`.
-* `TauCeti.PowerSeries.nnnorm_eq_gaussValuation`: the norm is the Gauss valuation
-  `TauCeti.PowerSeries.gaussValuation`.
-* `TauCeti.PowerSeries.ringKrullDim_succ_le_ringKrullDim_isRestricted_subring`: adjoining a
+* {forward}`TauCeti.PowerSeries.norm_eq_gaussNorm`: the norm of a restricted series is its Gauss
+  norm.
+* {forward}`TauCeti.PowerSeries.norm_le_iff`: the norm is bounded by $`r` exactly when every
+  weighted coefficient norm $`\|a_n\| c^n` is.
+* {forward}`TauCeti.PowerSeries.tendsto_trunc_atTop` and
+  {forward}`TauCeti.PowerSeries.denseRange_polynomialToRestricted`: polynomial truncations converge
+  in the Gauss norm, so the polynomials are dense.
+* {forward}`TauCeti.PowerSeries.isRestricted_subring_ringHom_ext_of_continuous`: a continuous ring
+  homomorphism out of the restricted series is determined by its values on constants and on $`X`.
+* {forward}`TauCeti.PowerSeries.norm_monomial`, {forward}`TauCeti.PowerSeries.norm_C`,
+  {forward}`TauCeti.PowerSeries.norm_X`: monomials have norm $`\|a\| c^n`, constants keep their
+  norm, and the variable has norm $`c`; {forward}`TauCeti.PowerSeries.norm_algebraMap` states the
+  second for {name}`algebraMap`.
+* {forward}`TauCeti.PowerSeries.nnnorm_eq_gaussValuation`: the norm is the Gauss valuation
+  {name}`TauCeti.PowerSeries.gaussValuation`.
+* {forward}`TauCeti.PowerSeries.ringKrullDim_succ_le_ringKrullDim_isRestricted_subring`: adjoining a
   restricted variable, at any radius, raises the Krull dimension by at least one.
-* `PowerSeries.isRestricted_map_of_abs_lt_one` and `TauCeti.PowerSeries.isUnit_mk_map`: series
-  with coefficients mapped into the closed unit ball are restricted inside the unit disc, and
-  units of `O⟦X⟧` map to units of every ring of series restricted there.
-* Instances: `NormedRing`, `NormedCommRing`, `IsUltrametricDist`, `NormOneClass`,
-  `NormMulClass` and `CompleteSpace` on `PowerSeries.IsRestricted.subring c`.
+* {forward}`PowerSeries.isRestricted_map_of_abs_lt_one` and
+  {forward}`TauCeti.PowerSeries.isUnit_mk_map`: series with coefficients mapped into the closed unit
+  ball are restricted inside the unit disc, and units of $`O[\![X]\!]` map to units of every ring of
+  series restricted there.
+* Instances: {name}`NormedRing`, {name}`NormedCommRing`, {name}`IsUltrametricDist`,
+  {name}`NormOneClass`, {name}`NormMulClass` and {name}`CompleteSpace` on
+  {name}`PowerSeries.IsRestricted.subring` at radius $`c`.
 
-Apply the norm lemmas by qualified name, for example `TauCeti.PowerSeries.norm_eq_gaussNorm f`.
-The normed and completeness instances are supplied by the multivariate construction in
-`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic`. Elements of the restricted subring have type
-`Subtype`, rather than a new Tate algebra type.
+Apply the norm lemmas by qualified name, for example
+{forward}`TauCeti.PowerSeries.norm_eq_gaussNorm` applied to a restricted series $`f`. The normed and
+completeness instances are supplied by the multivariate construction in
+{module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic`. Elements of the restricted subring
+have type {name}`Subtype`, rather than a new Tate algebra type.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.1 and §5.2.1.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.1 and §5.2.1.
 -/
 
 public section
@@ -79,7 +88,7 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] [IsUltrametricDist R] (c : ℝ) [hc : Fact (0 < c)]
 
-/-- The multivariate Gauss norm, specialized to the constant polyradius on `Unit`.
+/-- The multivariate Gauss norm, specialized to the constant polyradius on {name}`Unit`.
 Mathlib's univariate subring is a semireducible wrapper for instance matching, so this
 specialization supplies the same normed-ring data explicitly. -/
 noncomputable instance instNormedRingIsRestrictedSubring :
@@ -93,13 +102,13 @@ variable {c}
 theorem norm_eq_gaussNorm (f : PowerSeries.IsRestricted.subring (R := R) c) :
     ‖f‖ = (f : PowerSeries R).gaussNorm norm c := (rfl)
 
-/-- Each weighted coefficient norm `‖aₙ‖ cⁿ` of a restricted series is bounded by its norm. -/
+/-- Each weighted coefficient norm $`\|a_n\| c^n` of a restricted series is bounded by its norm. -/
 theorem norm_coeff_mul_pow_le (f : PowerSeries.IsRestricted.subring (R := R) c) (n : ℕ) :
     ‖(f : PowerSeries R).coeff n‖ * c ^ n ≤ ‖f‖ :=
   PowerSeries.le_gaussNorm norm c _ (hasGaussNorm_of_isRestricted f.property) n
 
-/-- The norm of a restricted series is bounded by `r` exactly when every weighted coefficient norm
-`‖aₙ‖ cⁿ` is. -/
+/-- The norm of a restricted series is bounded by {lean}`r` exactly when every weighted coefficient
+norm $`\|a_n\| c^n` is. -/
 theorem norm_le_iff {f : PowerSeries.IsRestricted.subring (R := R) c} {r : ℝ} :
     ‖f‖ ≤ r ↔ ∀ n, ‖(f : PowerSeries R).coeff n‖ * c ^ n ≤ r := by
   refine ⟨fun h n ↦ (norm_coeff_mul_pow_le f n).trans h, fun h ↦ ?_⟩
@@ -125,7 +134,7 @@ theorem norm_C (a : R) :
     · rfl
     · simp [PowerSeries.coeff_C, hm]
 
-/-- The variable has norm `c`. -/
+/-- The variable has norm {lean}`c`. -/
 @[simp]
 theorem norm_X [NormOneClass R] :
     ‖(⟨PowerSeries.X, by
@@ -139,8 +148,8 @@ theorem norm_X [NormOneClass R] :
     · simp [PowerSeries.coeff_X, hm, hc.out.le]
 
 /-- Each coefficient is uniformly continuous for the positive-radius Gauss norm.
-This specializes the multivariate coefficient map at `Finsupp.single () n`, using
-`PowerSeries R = MvPowerSeries Unit R` and the corresponding restricted subrings. -/
+This specializes the multivariate coefficient map at {lean}`Finsupp.single () n`, using
+{lean}`PowerSeries R = MvPowerSeries Unit R` and the corresponding restricted subrings. -/
 theorem uniformContinuous_coeff (n : ℕ) :
     UniformContinuous fun f : PowerSeries.IsRestricted.subring (R := R) c ↦
       PowerSeries.coeff n (f : PowerSeries R) :=
@@ -198,7 +207,7 @@ variable {R : Type*} [NormedRing R] [IsUltrametricDist R] {r s : ℝ}
     (hr : 0 ≤ r) (hrs : r ≤ s)
 
 /-- Restrict a univariate series to a smaller nonnegative radius. This specializes the
-multivariate restriction to constant polyradii on `Unit`. -/
+multivariate restriction to constant polyradii on {name}`Unit`. -/
 noncomputable def restrictedRadiusHom :
     PowerSeries.IsRestricted.subring (R := R) s →+* PowerSeries.IsRestricted.subring (R := R) r :=
   TauCeti.MvPowerSeries.restrictedRadiusHom (R := R)
@@ -217,7 +226,7 @@ theorem norm_restrictedRadiusHom_le [Fact (0 < r)] [Fact (0 < s)]
   TauCeti.MvPowerSeries.norm_restrictedRadiusHom_le
     (r := fun _ : Unit ↦ r) (s := fun _ : Unit ↦ s) (fun _ ↦ hr) (fun _ ↦ hrs) f
 
-/-- Radius restriction is `1`-Lipschitz for the positive-radius Gauss norms. -/
+/-- Radius restriction is $`1`-Lipschitz for the positive-radius Gauss norms. -/
 theorem lipschitzWith_restrictedRadiusHom [Fact (0 < r)] [Fact (0 < s)] :
     LipschitzWith 1 (restrictedRadiusHom (R := R) hr hrs) :=
   TauCeti.MvPowerSeries.lipschitzWith_restrictedRadiusHom
@@ -243,9 +252,10 @@ theorem _root_.PowerSeries.isRestricted_map_of_abs_lt_one (hφ : ∀ x, ‖φ x�
   _root_.PowerSeries.HasGaussNorm.isRestricted_of_abs_lt
     ⟨1, Set.forall_mem_range.mpr fun n ↦ by simpa using hφ (g.coeff n)⟩ hr
 
-/-- **A formal unit is a unit of every ring of series restricted inside the unit disc.** If `φ`
-maps into the closed unit ball, the image of a unit `u` of `O⟦X⟧` is a unit of the ring of series
-restricted at any radius of absolute value less than one, with inverse the image of `u⁻¹`. -/
+/-- *A formal unit is a unit of every ring of series restricted inside the unit disc.* If {lean}`φ`
+maps into the closed unit ball, the image of a unit {lean}`u` of $`O[\![X]\!]` is a unit of the ring
+of series restricted at any radius of absolute value less than one, with inverse the image of
+$`u^{-1}`. -/
 theorem isUnit_mk_map [IsUltrametricDist R] (hφ : ∀ x, ‖φ x‖ ≤ 1) {u : _root_.PowerSeries O}
     (hu : IsUnit u) {r : ℝ} (hr : |r| < 1) :
     IsUnit (⟨u.map φ, u.isRestricted_map_of_abs_lt_one hφ hr⟩ :
@@ -281,8 +291,9 @@ instance : IsBoundedSMul R (PowerSeries.IsRestricted.subring (R := R) c) :=
       norm_mul_le (algebraMap R (PowerSeries.IsRestricted.subring (R := R) c) a) f
 
 variable {c} in
-/-- In the Gauss norm at a radius `c > 0`, the linear polynomial `a + d X` has weighted norm at
-most `M` once both `‖a‖` and `‖d‖ c` do. -/
+/-- In the Gauss norm at a radius $`c > 0`, the linear polynomial
+{lean}`Polynomial.C a + Polynomial.X * Polynomial.C d` has weighted norm at most {lean}`M` once both
+$`\|a\|` and $`\|d\| c` do. -/
 theorem norm_polynomialToRestricted_C_add_X_mul_C_mul_le {a d : R} {w M : ℝ}
     (ha : ‖a‖ * w ≤ M) (hd : ‖d‖ * c * w ≤ M) :
     ‖polynomialToRestricted c (Polynomial.C a + Polynomial.X * Polynomial.C d)‖ * w ≤ M := by
@@ -303,14 +314,14 @@ theorem norm_polynomialToRestricted_C_add_X_mul_C_mul_le {a d : R} {w M : ℝ}
 
 variable {c}
 
-/-- **The polynomials are dense** in the series restricted at a positive radius, for the Gauss
+/-- *The polynomials are dense* in the series restricted at a positive radius, for the Gauss
 norm. -/
 theorem denseRange_polynomialToRestricted : DenseRange (polynomialToRestricted (R := R) c) :=
   fun f ↦ mem_closure_of_tendsto (tendsto_trunc_atTop f)
     (Eventually.of_forall fun _ ↦ ⟨_, Subtype.ext (coe_polynomialToRestricted _)⟩)
 
-/-- **Continuous ring homomorphisms out of the series restricted at a positive radius are
-determined by the constants and the variable**, since the polynomials are dense. The target need
+/-- *Continuous ring homomorphisms out of the series restricted at a positive radius are
+determined by the constants and the variable*, since the polynomials are dense. The target need
 not be commutative. -/
 theorem isRestricted_subring_ringHom_ext_of_continuous {T : Type*} [Semiring T]
     [TopologicalSpace T] [T2Space T] {ψ₁ ψ₂ : PowerSeries.IsRestricted.subring (R := R) c →+* T}
@@ -333,8 +344,8 @@ end NormedCommRing
 
 section KrullDimension
 
-/-- Setting the variable to zero shows `dim R + 1 ≤ dim R⟨X⟩` for the ring of restricted power
-series of any radius over an ultrametric normed commutative ring `R`. -/
+/-- Setting the variable to zero shows $`\dim R + 1 \le \dim R\langle X\rangle` for the ring of
+restricted power series of any radius over an ultrametric normed commutative ring {lean}`R`. -/
 theorem ringKrullDim_succ_le_ringKrullDim_isRestricted_subring {R : Type*} [NormedCommRing R]
     [IsUltrametricDist R] (c : ℝ) :
     ringKrullDim R + 1 ≤ ringKrullDim (PowerSeries.IsRestricted.subring (R := R) c) := by

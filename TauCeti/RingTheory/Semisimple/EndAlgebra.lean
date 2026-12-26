@@ -24,66 +24,77 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.RingTheory.Semisimple.IsotypicEnd
 import TauCeti.RingTheory.Semisimple.SimpleArtinian
 import TauCeti.RingTheory.SimpleRing.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endomorphism algebra of a module over a simple Artinian algebra
 
-Let `K` be a field, let `R` be a **simple** `K`-algebra and let `M` be an `R`-module which is
-finite-dimensional over `K`. The algebra `R` is not assumed finite-dimensional: when `M ≠ 0`, `R`
-acts faithfully on `M` and so is finite-dimensional over `K`
-(`IsSimpleRing.finiteDimensional_of_nontrivial`), and when `M = 0` the statements below hold
-trivially. For `M ≠ 0`, all simple `R`-modules are isomorphic, to a fixed minimal left ideal `S`,
-and `M` is a direct sum of `k` copies of `S` (`IsIsotypicOfType.of_isSimpleRing`), so
+Let $`K` be a field, let $`R` be a *simple* $`K`-algebra and let $`M` be an $`R`-module which is
+finite-dimensional over $`K`. The algebra $`R` is not assumed finite-dimensional: when $`M \ne 0`,
+$`R` acts faithfully on $`M` and so is finite-dimensional over $`K`
+({name}`IsSimpleRing.finiteDimensional_of_nontrivial`), and when $`M = 0` the statements below hold
+trivially. For $`M \ne 0`, all simple $`R`-modules are isomorphic, to a fixed minimal left ideal
+$`S`, and $`M` is a direct sum of $`k` copies of $`S` ({name}`IsIsotypicOfType.of_isSimpleRing`), so
 
-  `End_R M ≃ₐ[K] Mat_k(End_R S)`,
+  $`\operatorname{End}_R M \simeq_{K\text{-alg}} \operatorname{Mat}_k(\operatorname{End}_R S)`,
 
-a matrix algebra over the division algebra `End_R S` supplied by Schur's lemma. Two consequences
-are recorded here: `End_R M` is again a simple ring when `M ≠ 0`, and its dimension satisfies
+a matrix algebra over the division algebra $`\operatorname{End}_R S` supplied by Schur's lemma. Two
+consequences are recorded here: $`\operatorname{End}_R M` is again a simple ring when $`M \ne 0`,
+and its dimension satisfies
 
-  `finrank K (End_R M) * finrank K R = (finrank K M)²`.
+  $`\operatorname{finrank}(K, \operatorname{End}_R M) \cdot \operatorname{finrank}(K, R) = (\operatorname{finrank}(K, M))^2`.
 
-A third compares `R` with `End_R M` itself: `Mₐ(R) ≃ₐ[K] M_b((End_R M)ᵐᵒᵖ)` for
-`a = finrank K M` and `b = finrank K R`, because `Mᵇ` and `Rᵃ` are isomorphic `R`-modules. So when
-`M ≠ 0` and both algebras are central over `K`, `R` and `(End_R M)ᵐᵒᵖ` have the same Brauer class.
+A third compares $`R` with $`\operatorname{End}_R M` itself:
+$`M_a(R) \simeq_{K\text{-alg}} M_b((\operatorname{End}_R M)^{mop})` for
+$`a = \operatorname{finrank}(K, M)` and $`b = \operatorname{finrank}(K, R)`, because $`M^b` and
+$`R^a` are isomorphic $`R`-modules. So when $`M \ne 0` and both algebras are central over $`K`, $`R`
+and $`(\operatorname{End}_R M)^{mop}` have the same Brauer class.
 
-Only the dimension identity and the matrix comparison need the field: simplicity of `End_R M` is
-stated with no `K` in sight, for a nonzero module `M` finite over a simple Artinian ring `R`.
+Only the dimension identity and the matrix comparison need the field: simplicity of
+$`\operatorname{End}_R M` is stated with no $`K` in sight, for a nonzero module $`M` finite over a
+simple Artinian ring $`R`.
 
-The dimension identity is what makes `End_R M` computable without naming `S`, `k` or the division
-algebra: writing `finrank K S = s`, `finrank K M = k * s` and `finrank K R = m * s`, the matrix
-presentation gives `finrank K (End_R M) = k² * d` and `finrank K (End_R R) = m² * d` for
-`d = finrank K (End_R S)`. Since `End_R R` is `R` itself, the second identity reads `m * s = m² * d`
-and pins `s = m * d`; substituting turns the first into the displayed formula, in which `S`, `k`,
-`m` and `d` have all disappeared.
+The dimension identity is what makes $`\operatorname{End}_R M` computable without naming $`S`, $`k`
+or the division algebra: writing $`\operatorname{finrank}(K, S) = s`,
+$`\operatorname{finrank}(K, M) = k \cdot s` and $`\operatorname{finrank}(K, R) = m \cdot s`, the
+matrix presentation gives $`\operatorname{finrank}(K, \operatorname{End}_R M) = k^2 \cdot d` and
+$`\operatorname{finrank}(K, \operatorname{End}_R R) = m^2 \cdot d` for
+$`d = \operatorname{finrank}(K, \operatorname{End}_R S)`. Since $`\operatorname{End}_R R` is $`R`
+itself, the second identity reads $`m \cdot s = m^2 \cdot d` and pins $`s = m \cdot d`; substituting
+turns the first into the displayed formula, in which $`S`, $`k`, $`m` and $`d` have all disappeared.
 
-Applied to `R = B ⊗[K] Aᵐᵒᵖ` acting on a simple algebra `A` containing a central simple subalgebra
-`B`, whose endomorphism algebra is the centralizer of `B`, this is the engine of the centralizer
-theorem in `TauCeti/Algebra/CentralSimple/Centralizer/Basic.lean`.
+Applied to $`R = B \otimes_{K} A^{mop}` acting on a simple algebra $`A` containing a central simple
+subalgebra $`B`, whose endomorphism algebra is the centralizer of $`B`, this is the engine of the
+centralizer theorem in {module -checked}`TauCeti.Algebra.CentralSimple.Centralizer.Basic`.
 
 ## Main results
 
-* `IsSimpleRing.finrank_end_mul_finrank_eq_sq`: the dimension identity
-  `finrank K (End_R M) * finrank K R = (finrank K M)²`.
-* `IsSimpleRing.moduleEnd`: `End_R M` is a simple ring, for `M` a nonzero module finite
-  over a simple Artinian ring `R`.
-* `IsSimpleRing.nonempty_algEquiv_matrix_mulOpposite_end`: the matrix comparison
-  `Mₐ(R) ≃ₐ[K] M_b((End_R M)ᵐᵒᵖ)`.
+* {forward}`IsSimpleRing.finrank_end_mul_finrank_eq_sq`: the dimension identity
+  $`\operatorname{finrank}(K, \operatorname{End}_R M) \cdot \operatorname{finrank}(K, R) = (\operatorname{finrank}(K, M))^2`.
+* {forward}`IsSimpleRing.moduleEnd`: $`\operatorname{End}_R M` is a simple ring, for $`M` a nonzero
+  module finite over a simple Artinian ring $`R`.
+* {forward}`IsSimpleRing.nonempty_algEquiv_matrix_mulOpposite_end`: the matrix comparison
+  $`M_a(R) \simeq_{K\text{-alg}} M_b((\operatorname{End}_R M)^{mop})`.
 
 ## Implementation notes
 
-The simple module `S` that both `M` and the regular module `R` are compared against is taken to be
-a minimal left ideal of `R`, exactly as in `TauCeti/RingTheory/Semisimple/SimpleArtinian.lean`:
-taking it inside `R` is what lets the same `S` serve both, which is what makes the two matrix
-presentations comparable and lets `d = finrank K (End_R S)` cancel.
+The simple module $`S` that both $`M` and the regular module $`R` are compared against is taken to
+be a minimal left ideal of $`R`, exactly as in
+{module}`TauCeti.RingTheory.Semisimple.SimpleArtinian`: taking it inside $`R` is what lets the same
+$`S` serve both, which is what makes the two matrix presentations comparable and lets
+$`d = \operatorname{finrank}(K, \operatorname{End}_R S)` cancel.
 
-Simplicity of `R` is not weakened to semisimplicity. Over a semisimple ring with several blocks
-`End_R M` is a *product* of matrix algebras, hence simple only when `M` is isotypic, and the
-dimension identity fails: for `R = K × K` and `M = K × 0`, `End_R M` is `K`, so the left-hand side
-is `1 * 2 = 2` while `(finrank K M)² = 1`.
+Simplicity of $`R` is not weakened to semisimplicity. Over a semisimple ring with several blocks
+$`\operatorname{End}_R M` is a _product_ of matrix algebras, hence simple only when $`M` is
+isotypic, and the dimension identity fails: for $`R = K \times K` and $`M = K \times 0`,
+$`\operatorname{End}_R M` is $`K`, so the left-hand side is $`1 \cdot 2 = 2` while
+$`(\operatorname{finrank}(K, M))^2 = 1`.
 
 ## References
 
-See R. S. Pierce, *Associative Algebras*, GTM 88, Chapter 12, and T. Y. Lam, *A First Course in
+See R. S. Pierce, _Associative Algebras_, GTM 88, Chapter 12, and T. Y. Lam, *A First Course in
 Noncommutative Rings*, GTM 131, Chapter 1.
 -/
 
@@ -98,14 +109,14 @@ section Simplicity
 variable {R : Type*} [Ring R] [IsSimpleRing R] [IsArtinianRing R]
   {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
-/-- **The endomorphism ring of a nonzero finite module over a simple Artinian ring is simple.** It
-is the matrix ring `Mat_k(End_R S)` over the division ring of Schur's lemma, with `k ≠ 0` because
-`M ≠ 0`.
+/-- *The endomorphism ring of a nonzero finite module over a simple Artinian ring is simple.* It is
+the matrix ring $`\operatorname{Mat}_k(\operatorname{End}_R S)` over the division ring of Schur's
+lemma, with $`k \ne 0` because $`M \ne 0`.
 
-No base field is involved: `M` is a power `Sᵏ` of a minimal left ideal `S` of `R` because `R` is
-simple Artinian and `M` is finite over `R`.  That is the only use made of simplicity of `R`, so
-this is the specialization of `IsIsotypic.isSimpleRing_moduleEnd` along
-`IsSimpleRing.isIsotypic`. -/
+No base field is involved: {lean}`M` is a power $`S^k` of a minimal left ideal $`S` of {lean}`R`
+because {lean}`R` is simple Artinian and {lean}`M` is finite over {lean}`R`. That is the only use
+made of simplicity of {lean}`R`, so this is the specialization of
+{name}`IsIsotypic.isSimpleRing_moduleEnd` along {name}`IsSimpleRing.isIsotypic`. -/
 theorem moduleEnd [Nontrivial M] : IsSimpleRing (Module.End R M) :=
   (isIsotypic R M).isSimpleRing_moduleEnd
 
@@ -119,9 +130,10 @@ variable [FiniteDimensional K R] (S : Submodule R R) [IsSimpleModule R S]
 variable (M : Type*) [AddCommGroup M] [Module K M] [Module R M] [IsScalarTower K R M]
   [FiniteDimensional K M]
 
-/-- The matrix presentation of `End_R M` over the division algebra `End_R S`, together with the
-matching dimension count for `M` itself. Both are read off one and the same isomorphism
-`M ≃ₗ[R] Sᵏ`, which is why the multiplicity `k` is shared between them. -/
+/-- The matrix presentation of $`\operatorname{End}_R M` over the division algebra
+$`\operatorname{End}_R S`, together with the matching dimension count for {lean}`M` itself. Both are
+read off one and the same isomorphism $`M \simeq_{R\text{-lin}} S^k`, which is why the multiplicity
+$`k` is shared between them. -/
 private theorem exists_algEquiv_matrix_end :
     ∃ k : ℕ, finrank K M = k * finrank K S ∧
       Nonempty (Module.End R M ≃ₐ[K] Matrix (Fin k) (Fin k) (Module.End R S)) := by
@@ -136,18 +148,21 @@ end Aux
 variable {M : Type*} [AddCommGroup M] [Module K M] [Module R M] [IsScalarTower K R M]
   [FiniteDimensional K M]
 
-/-- **The dimension of the endomorphism algebra of a module over a simple Artinian algebra.** For a
-simple `K`-algebra `R` and an `R`-module `M` finite-dimensional over `K`,
+/-- *The dimension of the endomorphism algebra of a module over a simple Artinian algebra.* For a
+simple {lean}`K`-algebra {lean}`R` and an {lean}`R`-module {lean}`M` finite-dimensional over
+{lean}`K`,
 
-  `finrank K (End_R M) * finrank K R = (finrank K M)²`.
+  $`\operatorname{finrank}(K, \operatorname{End}_R M) \cdot \operatorname{finrank}(K, R) = (\operatorname{finrank}(K, M))^2`.
 
-When `M ≠ 0`, both sides are `k² * m² * d²` in the notation of the module docstring: `M` is `Sᵏ`
-and `R` is `Sᵐ` for a minimal left ideal `S` with `finrank K S = m * d`, where
-`d = finrank K (End_R S)`. When `M = 0`, both `End_R M` and `M` are zero, so both sides are `0`.
+When $`M \ne 0`, both sides are $`k^2 \cdot m^2 \cdot d^2` in the notation of the module docstring:
+{lean}`M` is $`S^k` and {lean}`R` is $`S^m` for a minimal left ideal $`S` with
+$`\operatorname{finrank}(K, S) = m \cdot d`, where
+$`d = \operatorname{finrank}(K, \operatorname{End}_R S)`. When $`M = 0`, both
+$`\operatorname{End}_R M` and {lean}`M` are zero, so both sides are $`0`.
 
-For `M ≠ 0` the identity determines `finrank K (End_R M)` outright, since then `R` is
-finite-dimensional and `finrank K R ≠ 0`; it is stated as a product rather than a quotient to stay
-inside `ℕ`. -/
+For $`M \ne 0` the identity determines $`\operatorname{finrank}(K, \operatorname{End}_R M)`
+outright, since then {lean}`R` is finite-dimensional and {lean}`finrank K R ≠ 0`; it is stated as a
+product rather than a quotient to stay inside $`\mathbb{N}`. -/
 theorem finrank_end_mul_finrank_eq_sq :
     finrank K (Module.End R M) * finrank K R = finrank K M ^ 2 := by
   rcases subsingleton_or_nontrivial M with hM | hM
@@ -182,14 +197,17 @@ theorem finrank_end_mul_finrank_eq_sq :
   rw [hEM, hm, hk, hsmd]
   ring
 
-/-- **Matrices over a simple algebra are matrices over the opposite of an endomorphism algebra.**
-For a simple `K`-algebra `R` and an `R`-module `M` finite-dimensional over `K`,
+/-- *Matrices over a simple algebra are matrices over the opposite of an endomorphism algebra.* For
+a simple {lean}`K`-algebra {lean}`R` and an {lean}`R`-module {lean}`M` finite-dimensional over
+{lean}`K`,
 
-  `Mₐ(R) ≃ₐ[K] M_b((End_R M)ᵐᵒᵖ)`  with  `a = finrank K M`, `b = finrank K R`.
+  $`M_a(R) \simeq_{K\text{-alg}} M_b((\operatorname{End}_R M)^{mop})` with
+  $`a = \operatorname{finrank}(K, M)`, $`b = \operatorname{finrank}(K, R)`.
 
-Both sides are the opposites of the endomorphism algebras of `Rᵃ` and `Mᵇ`, which are isomorphic
-`R`-modules because both have `K`-dimension `a * b`. When `M` is nonzero both sizes are nonzero,
-so if `R` and `(End_R M)ᵐᵒᵖ` are central over `K` they have the same Brauer class. -/
+Both sides are the opposites of the endomorphism algebras of $`R^a` and $`M^b`, which are isomorphic
+{lean}`R`-modules because both have {lean}`K`-dimension $`a \cdot b`. When {lean}`M` is nonzero both
+sizes are nonzero, so if {lean}`R` and $`(\operatorname{End}_R M)^{mop}` are central over {lean}`K`
+they have the same Brauer class. -/
 theorem nonempty_algEquiv_matrix_mulOpposite_end :
     Nonempty (Matrix (Fin (finrank K M)) (Fin (finrank K M)) R ≃ₐ[K]
       Matrix (Fin (finrank K R)) (Fin (finrank K R)) (Module.End R M)ᵐᵒᵖ) := by

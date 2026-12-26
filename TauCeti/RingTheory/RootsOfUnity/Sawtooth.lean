@@ -14,31 +14,35 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sawtooth sum at a root of unity
 
-For an `N`-th root of unity `ζ` in a field in which `2` and `N` are invertible, the finite sum
-of the sawtooth weights `j / N - 1 / 2` against the powers of `ζ` is
+For an $`N`-th root of unity $`\zeta` in a field in which $`2` and $`N` are invertible, the finite
+sum of the sawtooth weights $`j / N - 1 / 2` against the powers of $`\zeta` is
 
-`∑_{1 ≤ j < N} (j / N - 1 / 2) ζ ^ j = (ζ + 1) / (2 (ζ - 1))`  if `ζ ≠ 1`,
+$`\sum_{1 \le j < N} (j / N - 1 / 2) \zeta^j = (\zeta + 1) / (2 (\zeta - 1))`  if $`\zeta \ne 1`,
 
-and `0` if `ζ = 1`. For `ζ = e^{2π i t}` the right-hand side is `cot (π t) / (2 i)`, so the
-sum is the finite Fourier expansion of the cotangent at a division point. This is the identity
-behind the first trigonometric Eisenstein functions of the rational torsion group algebra
-`ℚ[ℚ/ℤ]` (Connes–Marcolli, *Noncommutative geometry, quantum fields and motives*, Ch. 3,
-Lemma 3.28).
+and $`0` if $`\zeta = 1`. For $`\zeta = e^{2\pi i t}` the right-hand side is
+$`\operatorname{cot}(\pi(t)) / (2 i)`, so the sum is the finite Fourier expansion of the cotangent
+at a division point. This is the identity behind the first trigonometric Eisenstein functions of the
+rational torsion group algebra $`\mathbb{Q}[\mathbb{Q}/\mathbb{Z}]` (Connes–Marcolli,
+_Noncommutative geometry, quantum fields and motives_, Ch. 3, Lemma 3.28).
 
-The nontrivial value comes from the arithmetico-geometric sum `∑_{j < N} j ζ ^ j = N / (ζ - 1)`
-(Mathlib's `sum_range_mul_geometric_add`); at `ζ = 1` the weights themselves sum to zero.
+The nontrivial value comes from the arithmetico-geometric sum
+$`\sum_{j < N} j \zeta^j = N / (\zeta - 1)` (Mathlib's {name}`sum_range_mul_geometric_add`); at
+$`\zeta = 1` the weights themselves sum to zero.
 
 ## Main results
 
-* `TauCeti.sum_range_natCast_mul_pow_of_pow_eq_one`: `∑_{j < N} j ζ ^ j = N / (ζ - 1)` for
-  `ζ ^ N = 1`, `ζ ≠ 1`.
-* `TauCeti.sum_Ico_div_sub_half`: the sawtooth weights sum to zero.
-* `TauCeti.sum_Ico_div_sub_half_mul_pow_of_pow_eq_one`: the sawtooth sum at a nontrivial root of
-  unity.
+* {forward}`TauCeti.sum_range_natCast_mul_pow_of_pow_eq_one`:
+  $`\sum_{j < N} j \zeta^j = N / (\zeta - 1)` for $`\zeta^N = 1`, $`\zeta \ne 1`.
+* {forward}`TauCeti.sum_Ico_div_sub_half`: the sawtooth weights sum to zero.
+* {forward}`TauCeti.sum_Ico_div_sub_half_mul_pow_of_pow_eq_one`: the sawtooth sum at a nontrivial
+  root of unity.
 -/
 
 public section
@@ -49,8 +53,8 @@ open Finset
 
 variable {K : Type*} [Field K]
 
-/-- The arithmetico-geometric sum at a nontrivial `N`-th root of unity:
-`∑_{j < N} j ζ ^ j = N / (ζ - 1)`. -/
+/-- The arithmetico-geometric sum at a nontrivial {lean}`N`-th root of unity:
+$`\sum_{j < N} j \zeta^j = N / (\zeta - 1)`. -/
 theorem sum_range_natCast_mul_pow_of_pow_eq_one {N : ℕ} {ζ : K} (hζN : ζ ^ N = 1)
     (hζ : ζ ≠ 1) : ∑ j ∈ range N, (j : K) * ζ ^ j = N / (ζ - 1) := by
   have hsub : ζ - 1 ≠ 0 := sub_ne_zero.mpr hζ
@@ -71,8 +75,8 @@ theorem sum_range_natCast_mul_pow_of_pow_eq_one {N : ℕ} {ζ : K} (hζN : ζ ^ 
     exact sum_congr rfl fun j _ ↦ by ring
   linear_combination (-1 : K) * h + (-1 : K) * hmul
 
-/-- The sawtooth weights `j / N - 1 / 2`, `1 ≤ j < N`, sum to zero, provided `2` is invertible
-and `N` is either `0` or invertible in `K`. -/
+/-- The sawtooth weights $`j / N - 1 / 2`, $`1 \le j < N`, sum to zero, provided $`2` is invertible
+and {lean}`N` is either $`0` or invertible in {lean}`K`. -/
 theorem sum_Ico_div_sub_half (h2 : (2 : K) ≠ 0) {N : ℕ} (hN : (N : K) = 0 → N = 0) :
     ∑ j ∈ Ico 1 N, ((j : K) / N - 1 / 2) = 0 := by
   rcases Nat.eq_zero_or_pos N with rfl | hN0
@@ -91,9 +95,10 @@ theorem sum_Ico_div_sub_half (h2 : (2 : K) ≠ 0) {N : ℕ} (hN : (N : K) = 0 �
   have h2NS : (2 * N : K) * S = 0 := by linear_combination -hsum
   exact (mul_eq_zero.mp h2NS).resolve_left (mul_ne_zero h2 hN')
 
-/-- **The sawtooth sum at a nontrivial root of unity.** If `2` and `N` are invertible in `K` and
-`ζ ^ N = 1`, `ζ ≠ 1`, then `∑_{1 ≤ j < N} (j / N - 1 / 2) ζ ^ j = (ζ + 1) / (2 (ζ - 1))`.
-For `ζ = e^{2π i t}` the right-hand side is `cot (π t) / (2 i)`. -/
+/-- *The sawtooth sum at a nontrivial root of unity.* If $`2` and {lean}`N` are invertible in
+{lean}`K` and $`\zeta^N = 1`, $`\zeta \ne 1`, then
+$`\sum_{1 \le j < N} (j / N - 1 / 2) \zeta^j = (\zeta + 1) / (2 (\zeta - 1))`. For
+$`\zeta = e^{2\pi i t}` the right-hand side is $`\operatorname{cot}(\pi(t)) / (2 i)`. -/
 theorem sum_Ico_div_sub_half_mul_pow_of_pow_eq_one (h2 : (2 : K) ≠ 0) {N : ℕ}
     (hN' : (N : K) ≠ 0) {ζ : K} (hζN : ζ ^ N = 1) (hζ : ζ ≠ 1) :
     ∑ j ∈ Ico 1 N, ((j : K) / N - 1 / 2) * ζ ^ j = (ζ + 1) / (2 * (ζ - 1)) := by

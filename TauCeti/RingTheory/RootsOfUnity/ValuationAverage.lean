@@ -10,37 +10,43 @@ public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 import TauCeti.RingTheory.Valuation.AddValuation
 import TauCeti.Algebra.Order.WithTop.Nsmul
 import Mathlib.Algebra.Polynomial.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging distances from primitive roots of unity
 
-For a real additive valuation normalized at `p`, the shifted primitive `p ^ h`-th roots
-`ζ - 1` cannot all be very close to a given finite multiset of points. The per-point bound
-`h + 1` is independent of the point and of any polynomial degree. The total bound grows linearly
+For a real additive valuation normalized at $`p`, the shifted primitive $`p^h`-th roots
+$`\zeta - 1` cannot all be very close to a given finite multiset of points. The per-point bound
+$`h + 1` is independent of the point and of any polynomial degree. The total bound grows linearly
 in the multiset's cardinality. These estimates form the averaging step in polynomial evaluation
 bounds.
 
 ## Main results
 
-* `AddValuation.sum_max_min_primitiveRoots_sub_le`: the per-point clipped distance bound.
-* `AddValuation.exists_isPrimitiveRoot_sum_max_min_sub_le`: a root with bounded total clipped
-  distance valuation.
-* `AddValuation.exists_isPrimitiveRoot_sum_sub_le`: the corresponding untruncated bound.
+* {forward}`AddValuation.sum_max_min_primitiveRoots_sub_le`: the per-point clipped distance bound.
+* {forward}`AddValuation.exists_isPrimitiveRoot_sum_max_min_sub_le`: a root with bounded total
+  clipped distance valuation.
+* {forward}`AddValuation.exists_isPrimitiveRoot_sum_sub_le`: the corresponding untruncated bound.
 
 ## Provenance
 
-`AddValuation.sum_max_min_primitiveRoots_sub_le` and
-`AddValuation.exists_isPrimitiveRoot_sum_max_min_sub_le`, together with its untruncated
-consequence `AddValuation.exists_isPrimitiveRoot_sum_sub_le`, adapt
-`New.Selmer.sum_min_ellVal_sub_le` and `New.Selmer.exists_sum_min_ellVal_sub_le` in
-`src/New/Congruences/Selmer/RootsOfUnity.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). The version for arbitrary valued integral domains containing
-the required roots of unity and untruncated real additive valuations is new here.
+{forward}`AddValuation.sum_max_min_primitiveRoots_sub_le` and
+{forward}`AddValuation.exists_isPrimitiveRoot_sum_max_min_sub_le`, together with its untruncated
+consequence {forward}`AddValuation.exists_isPrimitiveRoot_sum_sub_le`, adapt the source's lemma
+bounding the sum of truncated valuations and the source's existence lemma for a good primitive root
+in [src/New/Congruences/Selmer/RootsOfUnity.lean][RootsOfUnity] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The version for arbitrary valued integral domains containing the required roots of
+unity and untruncated real additive valuations is new here.
 
 ## References
 
-* S. Bosch, U. Güntzer, and R. Remmert, *Non-Archimedean Analysis*, §5.1 (Gauss valuations).
+* S. Bosch, U. Güntzer, and R. Remmert, _Non-Archimedean Analysis_, §5.1 (Gauss valuations).
+
+[RootsOfUnity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/RootsOfUnity.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -84,7 +90,7 @@ private lemma shifted_pow_sub_one_coeffs {α : K} (hu : v (1 + α) = 0) (h : ℕ
 
 include hp in
 /-- The sum of clipped valuations of distances from an arbitrary point to primitive
-`p ^ h`-th roots of unity minus one is at most `h + 1`. -/
+$`p^h`-th roots of unity minus one is at most $`h + 1`. -/
 theorem sum_max_min_primitiveRoots_sub_le (α : K) (h : ℕ) :
     ∑ ζ ∈ primitiveRoots (p ^ h) K, max 0 (min 1 (v (ζ - 1 - α))) ≤ (h + 1 : ℝ) := by
   by_cases hu : v (1 + α) = 0
@@ -131,8 +137,8 @@ theorem sum_max_min_primitiveRoots_sub_le (α : K) (h : ℕ) :
   exact_mod_cast (Nat.zero_le (h + 1))
 
 include hp in
-/-- Among the primitive `p ^ h`-th roots, one has total clipped distance valuation from a finite
-multiset of points bounded by its cardinality times `(h + 1) / φ(p ^ h)`. -/
+/-- Among the primitive $`p^h`-th roots, one has total clipped distance valuation from a finite
+multiset of points bounded by its cardinality times $`(h + 1) / \varphi(p^h)`. -/
 theorem exists_isPrimitiveRoot_sum_max_min_sub_le (h : ℕ)
     [HasEnoughRootsOfUnity K (p ^ h)] {R : Multiset K} :
     ∃ ζ : K, IsPrimitiveRoot ζ (p ^ h) ∧

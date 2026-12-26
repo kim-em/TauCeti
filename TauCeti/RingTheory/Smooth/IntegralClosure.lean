@@ -6,36 +6,44 @@ Authors: Taylor Dupuy, Thomas Tucker, Zhuoran Wang
 module
 
 public import Mathlib.RingTheory.Smooth.IntegralClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth base change preserves integral closedness
 
-If `R` is integrally closed in an `R`-algebra `B` and `S` is a smooth `R`-algebra, then `S` is
-integrally closed in `S ⊗[R] B`. This is the form of Mathlib's theorem that smooth base change
-commutes with integral closure (`TensorProduct.toIntegralClosure_bijective_of_smooth`, Stacks
-0CBF) used to show that étale algebras over normal domains are normal: for `B` the fraction field
-of an integrally closed domain `R`, `S` is integrally closed in its generic fibre.
+If $`R` is integrally closed in an $`R`-algebra $`B` and $`S` is a smooth $`R`-algebra, then $`S` is
+integrally closed in $`S \otimes_{R} B`. This is the form of Mathlib's theorem that smooth base
+change commutes with integral closure ({name}`TensorProduct.toIntegralClosure_bijective_of_smooth`,
+Stacks 0CBF) used to show that étale algebras over normal domains are normal: for $`B` the fraction
+field of an integrally closed domain $`R`, $`S` is integrally closed in its generic fibre.
 
 ## Main results
 
-* `TauCeti.Algebra.Smooth.isIntegrallyClosedIn_tensorProduct`: a smooth algebra `S` over `R` is
-  integrally closed in `S ⊗[R] B` whenever `R` is integrally closed in `B`. It is an instance.
-* `IsIntegral.exists_includeRight_eq`: the same with the factors in the other order: every element
-  of `B ⊗[R] S` integral over `R` comes from `S`.
-* `AlgHom.bijective_of_bijective_tensorProduct`: smooth base-change descent for bijectivity:
-  if `R` is integrally closed in `F`, `B` is smooth over `R`, `A` is integral over `R` with
-  injective base-change map `A → F ⊗[R] A`, and `ψ : B →ₐ[R] A` induces a bijection on
-  `F`-fibres, then `ψ` is bijective.
+* {forward}`TauCeti.Algebra.Smooth.isIntegrallyClosedIn_tensorProduct`: a smooth algebra $`S` over
+  $`R` is integrally closed in $`S \otimes_{R} B` whenever $`R` is integrally closed in $`B`. It is
+  an instance.
+* {forward}`IsIntegral.exists_includeRight_eq`: the same with the factors in the other order: every
+  element of $`B \otimes_{R} S` integral over $`R` comes from $`S`.
+* {forward}`AlgHom.bijective_of_bijective_tensorProduct`: smooth base-change descent for
+  bijectivity: if $`R` is integrally closed in $`F`, $`B` is smooth over $`R`, $`A` is integral over
+  $`R` with injective base-change map $`A \to F \otimes_{R} A`, and an $`R`-algebra homomorphism
+  $`\psi` from $`B` to $`A` induces a bijection on $`F`-fibres, then $`\psi` is bijective.
 
 ## References
 
 * [Stacks Project, Lemma 10.147.5](https://stacks.math.columbia.edu/tag/0CBF).
 * Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `lean/Pcf/Stacks/Common/EtaleNormal.lean`: `Algebra.Smooth.isIntegrallyClosedIn_tensorProduct`
-  generalizes its `Pcf.Stacks.isIntegrallyClosedIn_tensor_fractionRing_of_smooth` from the
-  fraction field of an integrally closed domain to any algebra in which `R` is integrally closed.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Stacks/Common/EtaleNormal.lean][EtaleNormal]:
+  {forward (full := TauCeti.Algebra.Smooth.isIntegrallyClosedIn_tensorProduct)}`Algebra.Smooth.isIntegrallyClosedIn_tensorProduct`
+  generalizes its corresponding lemma for smooth algebras over a fraction field from the fraction
+  field of an integrally closed domain to any algebra in which $`R` is integrally closed.
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[EtaleNormal]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Common/EtaleNormal.lean
 -/
 
 public section
@@ -47,8 +55,8 @@ namespace TauCeti.Algebra.Smooth
 variable {R S B : Type*} [CommRing R] [CommRing S] [Algebra R S] [CommRing B] [Algebra R B]
   [IsIntegrallyClosedIn R B]
 
-/-- A smooth `R`-algebra `S` is integrally closed in `S ⊗[R] B` whenever `R` is integrally closed
-in `B`. -/
+/-- A smooth {lean}`R`-algebra {lean}`S` is integrally closed in $`S \otimes_{R} B` whenever
+{lean}`R` is integrally closed in {lean}`B`. -/
 instance isIntegrallyClosedIn_tensorProduct [Algebra.Smooth R S] :
     IsIntegrallyClosedIn S (S ⊗[R] B) := by
   obtain ⟨hRB, hint⟩ := isIntegrallyClosedIn_iff.mp ‹IsIntegrallyClosedIn R B›
@@ -81,9 +89,10 @@ namespace IsIntegral
 variable {R S B : Type*} [CommRing R] [CommRing S] [Algebra R S] [CommRing B] [Algebra R B]
   [IsIntegrallyClosedIn R B]
 
-/-- Every element of `B ⊗[R] S` that is integral over `R` comes from the smooth `R`-algebra `S`,
-when `R` is integrally closed in `B`. This is
-`TauCeti.Algebra.Smooth.isIntegrallyClosedIn_tensorProduct` with the factors in the other order. -/
+/-- Every element of $`B \otimes_{R} S` that is integral over {lean}`R` comes from the smooth
+{lean}`R`-algebra {lean}`S`, when {lean}`R` is integrally closed in {lean}`B`. This is
+{name}`TauCeti.Algebra.Smooth.isIntegrallyClosedIn_tensorProduct` with the factors in the other
+order. -/
 theorem exists_includeRight_eq [Algebra.Smooth R S] {z : B ⊗[R] S} (hz : IsIntegral R z) :
     ∃ s : S, Algebra.TensorProduct.includeRight s = z := by
   let σ := Algebra.TensorProduct.comm R B S
@@ -96,13 +105,13 @@ end IsIntegral
 
 namespace AlgHom
 
-/-- **Smooth base-change descent for bijectivity.** If `R` is integrally closed in `F`, `B` is
-smooth over `R`, `A` is integral over `R` with injective base-change map
-`includeRight : A →ₐ[R] F ⊗[R] A`, and `ψ : B →ₐ[R] A` induces a bijection on `F`-fibres, then
-`ψ` is bijective.
+/-- *Smooth base-change descent for bijectivity.* If {lean}`R` is integrally closed in {lean}`F`,
+{lean}`B` is smooth over {lean}`R`, {lean}`A` is integral over {lean}`R` with injective base-change
+map {lean}`(Algebra.TensorProduct.includeRight : A →ₐ[R] F ⊗[R] A)`, and {lean}`ψ : B →ₐ[R] A`
+induces a bijection on {lean}`F`-fibres, then {lean}`ψ` is bijective.
 
-In particular, when `A` is flat over `R`, `hinj` is supplied by
-`Algebra.TensorProduct.includeRight_injective`. -/
+In particular, when {lean}`A` is flat over {lean}`R`, {lean}`hinj` is supplied by
+{name}`Algebra.TensorProduct.includeRight_injective`. -/
 theorem bijective_of_bijective_tensorProduct {R F B A : Type*} [CommRing R] [CommRing F]
     [Algebra R F] [IsIntegrallyClosedIn R F] [CommRing B] [Algebra R B] [Algebra.Smooth R B]
     [Ring A] [Algebra R A] [Algebra.IsIntegral R A] (ψ : B →ₐ[R] A)

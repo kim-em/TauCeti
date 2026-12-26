@@ -7,31 +7,38 @@ module
 
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.RingTheory.RootsOfUnity.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Powers, compatibility and orthogonality of the complex roots of unity `exp(2πi / m)`
+# Powers, compatibility and orthogonality of the complex roots of unity $`\exp(2\pi i / m)`
 
-Mathlib's `Complex.isPrimitiveRoot_exp` says that `exp(2πi / m)` is a primitive `m`-th root of
-unity. This file records the orthogonality sum `∑_{b < q} exp(2πi bn / q) = q · 1_{q ∣ n}`,
-the `e`-th power `exp(2πi * (e / d))`, compatibility along divisibility
-(`exp(2πi / m) ^ (m / n) = exp(2πi / n)` for `n ∣ m` with `m ≠ 0`), injectivity on natural
-numbers strictly less than `h`, and the form `exp(2πi * (a / N))`, `a < N`, of every `N`-th root of
-unity.
+Mathlib's {name}`Complex.isPrimitiveRoot_exp` says that $`\exp(2\pi i / m)` is a primitive $`m`-th
+root of unity. This file records the orthogonality sum
+$`\sum_{b < q} \exp(2\pi i b n / q) = q \cdot 1_{q \mid n}`, the $`e`-th power
+$`\exp(2\pi i \cdot (e / d))`, compatibility along divisibility
+($`\exp(2\pi i / m)^{m / n} = \exp(2\pi i / n)` for $`n \mid m` with $`m \ne 0`), injectivity on
+natural numbers strictly less than $`h`, and the form $`\exp(2\pi i \cdot (a / N))`, $`a < N`, of
+every $`N`-th root of unity.
 
 ## Main results
 
-* `TauCeti.sum_range_exp_two_pi_I_mul_div`: the complete character sum is the modulus if it
+* {forward}`TauCeti.sum_range_exp_two_pi_I_mul_div`: the complete character sum is the modulus if it
   divides the frequency, and zero otherwise.
-* `TauCeti.exp_two_pi_I_div_pow`: `exp(2πi / d) ^ e = exp(2πi * (e / d))`.
-* `TauCeti.exp_two_pi_I_div_pow_div`: `exp(2πi / m) ^ (m / n) = exp(2πi / n)` for `n ∣ m`,
-  `m ≠ 0`.
-* `TauCeti.exists_lt_and_exp_two_pi_I_mul_div_eq`: every complex `N`-th root of unity, `N ≠ 0`, is
-  `exp(2πi * (a / N))` for some `a < N`.
-* `TauCeti.injOn_exp_two_pi_I_div`: `e ↦ exp(2πi * (e / h))` is injective on `Set.Iio h`.
-* `TauCeti.nodup_map_exp_two_pi_I_div`: distinct natural numbers strictly below `h` map to
-  distinct complex roots of unity `exp(2πi * (e / h))`.
-* `TauCeti.one_add_exp_two_pi_mul_I_div_ne_zero`: `1 + exp(2πi / l) ≠ 0` for `3 ≤ l`.
-* `TauCeti.infinite_setOf_isOfFinOrder_complex`: the complex roots of unity form an infinite set.
+* {forward}`TauCeti.exp_two_pi_I_div_pow`: $`\exp(2\pi i / d)^e = \exp(2\pi i \cdot (e / d))`.
+* {forward}`TauCeti.exp_two_pi_I_div_pow_div`: $`\exp(2\pi i / m)^{m / n} = \exp(2\pi i / n)` for
+  $`n \mid m`, $`m \ne 0`.
+* {forward}`TauCeti.exists_lt_and_exp_two_pi_I_mul_div_eq`: every complex $`N`-th root of unity,
+  $`N \ne 0`, is $`\exp(2\pi i \cdot (a / N))` for some $`a < N`.
+* {forward}`TauCeti.injOn_exp_two_pi_I_div`: $`e \mapsto \exp(2\pi i \cdot (e / h))` is injective on
+  {forward_lean (ns := TauCeti)}`Set.Iio (h : ℕ)`.
+* {forward}`TauCeti.nodup_map_exp_two_pi_I_div`: distinct natural numbers strictly below $`h` map to
+  distinct complex roots of unity $`\exp(2\pi i \cdot (e / h))`.
+* {forward}`TauCeti.one_add_exp_two_pi_mul_I_div_ne_zero`: $`1 + \exp(2\pi i / l) \ne 0` for
+  $`3 \le l`.
+* {forward}`TauCeti.infinite_setOf_isOfFinOrder_complex`: the complex roots of unity form an
+  infinite set.
 -/
 
 public section
@@ -40,13 +47,13 @@ open Complex Real
 
 namespace TauCeti
 
-/-- The `e`-th power of `exp(2πi / d)` is `exp(2πi * (e / d))`. -/
+/-- The {lean}`e`-th power of $`\exp(2\pi i / d)` is $`\exp(2\pi i \cdot (e / d))`. -/
 theorem exp_two_pi_I_div_pow (d : ℂ) (e : ℕ) :
     exp (2 * π * I / d) ^ e = exp (2 * π * I * (e / d)) := by
   rw [← Complex.exp_natCast_mul, mul_div_left_comm]
 
-/-- The complex numbers `exp(2πi / m)` are compatible along the power maps: for `n ∣ m` with
-`m ≠ 0`, `exp(2πi / m) ^ (m / n) = exp(2πi / n)`. -/
+/-- The complex numbers $`\exp(2\pi i / m)` are compatible along the power maps: for $`n \mid m`
+with $`m \ne 0`, $`\exp(2\pi i / m)^{m / n} = \exp(2\pi i / n)`. -/
 theorem exp_two_pi_I_div_pow_div {m n : ℕ} (hm : m ≠ 0) (h : n ∣ m) :
     exp (2 * π * I / m) ^ (m / n) = exp (2 * π * I / n) := by
   obtain ⟨k, rfl⟩ := h
@@ -57,16 +64,16 @@ theorem exp_two_pi_I_div_pow_div {m n : ℕ} (hm : m ≠ 0) (h : n ∣ m) :
   push_cast
   field_simp
 
-/-- Every complex `N`-th root of unity, `N ≠ 0`, has the form `exp(2πi * (a / N))` with a natural
-number `a < N`. This is Mathlib's `Complex.mem_rootsOfUnity` for a complex number in place of a
-unit. -/
+/-- Every complex {lean}`N`-th root of unity, $`N \ne 0`, has the form $`\exp(2\pi i \cdot (a / N))`
+with a natural number $`a < N`. This is Mathlib's {name}`Complex.mem_rootsOfUnity` for a complex
+number in place of a unit. -/
 theorem exists_lt_and_exp_two_pi_I_mul_div_eq {N : ℕ} [NeZero N] {z : ℂ} (hz : z ^ N = 1) :
     ∃ a < N, exp (2 * π * I * (a / N)) = z := by
   obtain ⟨a, ha, h⟩ :=
     (Complex.mem_rootsOfUnity N _).1 (rootsOfUnity.mkOfPowEq z hz).property
   exact ⟨a, ha, h.trans (rootsOfUnity.coe_mkOfPowEq hz)⟩
 
-/-- The map `e ↦ exp(2πi * (e / h))` is injective on `{e : ℕ | e < h}`. -/
+/-- The map $`e \mapsto \exp(2\pi i \cdot (e / h))` is injective on {lean}`{e : ℕ | e < h}`. -/
 theorem injOn_exp_two_pi_I_div (h : ℕ) :
     Set.InjOn (fun e : ℕ => exp (2 * π * I * ((e : ℂ) / (h : ℂ)))) (Set.Iio h) := by
   intro a ha b hb hab
@@ -76,16 +83,16 @@ theorem injOn_exp_two_pi_I_div (h : ℕ) :
   rw [← exp_two_pi_I_div_pow, ← exp_two_pi_I_div_pow] at hab
   exact hζ.pow_inj ha hb hab
 
-/-- Distinct natural numbers strictly less than `h` map to distinct complex roots of unity
-`exp(2πi * (e / h))`. -/
+/-- Distinct natural numbers strictly less than {lean}`h` map to distinct complex roots of unity
+$`\exp(2\pi i \cdot (e / h))`. -/
 theorem nodup_map_exp_two_pi_I_div {h : ℕ} {l : List ℕ} (hnd : l.Nodup)
     (hlt : ∀ e ∈ l, e < h) :
     (l.map fun e : ℕ => exp (2 * π * I * ((e : ℂ) / (h : ℂ)))).Nodup :=
   (List.nodup_map_iff_inj_on hnd).mpr fun _ ha _ hb =>
     injOn_exp_two_pi_I_div h (hlt _ ha) (hlt _ hb)
 
-/-- `1 + exp (2 * π * I / l) ≠ 0` for `3 ≤ l`: if `exp (2 * π * I / l) = -1`, then its square
-would be `1`, contradicting that it is a primitive `l`-th root of unity. -/
+/-- {lean}`1 + exp (2 * π * I / l) ≠ 0` for $`3 \le l`: if {lean}`exp (2 * π * I / l) = -1`, then
+its square would be $`1`, contradicting that it is a primitive {lean}`l`-th root of unity. -/
 theorem one_add_exp_two_pi_mul_I_div_ne_zero {l : ℕ} (hl : 3 ≤ l) :
     1 + exp (2 * π * I / l) ≠ 0 := by
   intro h0
@@ -94,8 +101,8 @@ theorem one_add_exp_two_pi_mul_I_div_ne_zero {l : ℕ} (hl : 3 ≤ l) :
   exact (Complex.isPrimitiveRoot_exp l (by omega)).pow_ne_one_of_pos_of_lt two_ne_zero
     (by omega) hsq
 
-/-- There are infinitely many complex roots of unity, since `exp(2πi / (m + 1))` has order
-`m + 1` for each natural number `m`. -/
+/-- There are infinitely many complex roots of unity, since $`\exp(2\pi i / (m + 1))` has order
+$`m + 1` for each natural number $`m`. -/
 theorem infinite_setOf_isOfFinOrder_complex : {z : ℂ | IsOfFinOrder z}.Infinite := by
   let ζ (m : ℕ) := Complex.exp (2 * Real.pi * Complex.I / (m + 1 : ℕ))
   have hp (m : ℕ) : IsPrimitiveRoot (ζ m) (m + 1) :=
@@ -106,7 +113,8 @@ theorem infinite_setOf_isOfFinOrder_complex : {z : ℂ | IsOfFinOrder z}.Infinit
 
 /-! ### The complete exponential sum -/
 
-/-- The complete exponential sum `∑_{0 ≤ b < q} e(bn/q)` is `q` if `q ∣ n` and `0` otherwise. -/
+/-- The complete exponential sum $`\sum_{0 \le b < q} e(bn/q)` is {lean}`q` if $`q \mid n` and $`0`
+otherwise. -/
 theorem sum_range_exp_two_pi_I_mul_div (q : ℕ) (n : ℤ) :
     ∑ b ∈ Finset.range q, Complex.exp (2 * π * I * ((b * n / q : ℝ) : ℂ)) =
       if (q : ℤ) ∣ n then (q : ℂ) else 0 := by

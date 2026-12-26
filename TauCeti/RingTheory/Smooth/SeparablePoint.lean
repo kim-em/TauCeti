@@ -9,27 +9,30 @@ public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.Smooth.Basic
 import Mathlib.RingTheory.Unramified.LocalStructure
 import TauCeti.RingTheory.Etale.SeparablePoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth algebras over a field have points with separable residue field
 
-Let `A` be a nonzero smooth algebra over a field `k`. Then `A` has a maximal ideal `m` whose
-residue field `A ⧸ m` is a finite separable extension of `k`. Geometrically, a nonempty smooth
-scheme over `k` has a closed point with finite separable residue field, so it acquires a rational
-point over a finite separable extension of `k`. This supplies rational points after a finite
+Let $`A` be a nonzero smooth algebra over a field $`k`. Then $`A` has a maximal ideal $`m` whose
+residue field $`A / m` is a finite separable extension of $`k`. Geometrically, a nonempty smooth
+scheme over $`k` has a closed point with finite separable residue field, so it acquires a rational
+point over a finite separable extension of $`k`. This supplies rational points after a finite
 separable extension of a field that need not be perfect, such as the fraction field of a discrete
 valuation ring.
 
-After inverting an element `f` outside some maximal ideal, `A` becomes étale over a polynomial ring
-`k[X₁, …, Xₙ]`, so `TauCeti.Algebra.Etale.exists_isMaximal_isSeparable` produces a maximal ideal
-`q` of `A[1/f]` whose residue field is finite and separable over `k`. Contracting `q` to `A` gives
-a maximal ideal of `A` with the same property.
+After inverting an element $`f` outside some maximal ideal, $`A` becomes étale over a polynomial
+ring $`k[X_1, \ldots, X_n]`, so {name}`TauCeti.Algebra.Etale.exists_isMaximal_isSeparable` produces
+a maximal ideal $`q` of $`A[1/f]` whose residue field is finite and separable over $`k`. Contracting
+$`q` to $`A` gives a maximal ideal of $`A` with the same property.
 
 ## Main results
 
-* `TauCeti.Algebra.Smooth.exists_isMaximal_isSeparable`: a nonzero smooth algebra over a field
-  `k` has a maximal ideal whose residue field is a finite separable extension of `k`.
-* `TauCeti.Algebra.Smooth.isSeparable`: a field extension that is smooth is separable.
+* {forward}`TauCeti.Algebra.Smooth.exists_isMaximal_isSeparable`: a nonzero smooth algebra over a
+  field $`k` has a maximal ideal whose residue field is a finite separable extension of $`k`.
+* {forward}`TauCeti.Algebra.Smooth.isSeparable`: a field extension that is smooth is separable.
 
 ## References
 
@@ -41,8 +44,8 @@ public section
 
 namespace TauCeti.Algebra
 
-/-- A nonzero smooth algebra over a field `k` has a maximal ideal whose residue field is a finite
-separable extension of `k`. -/
+/-- A nonzero smooth algebra over a field {lean}`k` has a maximal ideal whose residue field is a
+finite separable extension of {lean}`k`. -/
 theorem Smooth.exists_isMaximal_isSeparable (k A : Type*) [Field k] [CommRing A] [Nontrivial A]
     [Algebra k A] [Algebra.Smooth k A] :
     ∃ m : Ideal A, m.IsMaximal ∧ Module.Finite k (A ⧸ m) ∧ Algebra.IsSeparable k (A ⧸ m) := by
@@ -68,7 +71,7 @@ theorem Smooth.exists_isMaximal_isSeparable (k A : Type*) [Field k] [CommRing A]
   exact ⟨_, Ideal.Quotient.maximal_of_isField _ hfield, inferInstance,
     ⟨fun x ↦ (isSeparable_map_iff _ hφ).mp (Algebra.IsSeparable.isSeparable k _)⟩⟩
 
-/-- A field extension `K / k` with `K` smooth over `k` is separable. -/
+/-- A field extension $`K / k` with {lean}`K` smooth over {lean}`k` is separable. -/
 theorem Smooth.isSeparable (k K : Type*) [Field k] [Field K] [Algebra k K] [Algebra.Smooth k K] :
     Algebra.IsSeparable k K := by
   obtain ⟨m, hm, -, hsep⟩ := exists_isMaximal_isSeparable k K

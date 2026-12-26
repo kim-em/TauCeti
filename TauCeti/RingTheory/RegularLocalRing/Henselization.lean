@@ -10,21 +10,24 @@ public import TauCeti.RingTheory.Henselization.Noetherian
 public import TauCeti.RingTheory.RegularLocalRing.Descent
 public import TauCeti.RingTheory.RegularLocalRing.Flat
 import TauCeti.RingTheory.Henselization.IndEtale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of henselizations
 
 A local ring is regular if and only if its henselization is regular.
 
-The structure map from a local ring `R` to its henselization `R^h` is flat (the henselization is
-ind-étale), local, and the maximal ideal of `R` generates the maximal ideal of `R^h`; moreover
-`R^h` is Noetherian exactly when `R` is. Regularity therefore ascends and descends along
-`R → R^h`.
+The structure map from a local ring $`R` to its henselization $`R^h` is flat (the henselization is
+ind-étale), local, and the maximal ideal of $`R` generates the maximal ideal of $`R^h`; moreover
+$`R^h` is Noetherian exactly when $`R` is. Regularity therefore ascends and descends along
+$`R \to R^h`.
 
 ## Main results
 
-* `TauCeti.Henselization.isRegularLocalRing_iff`: the henselization of a local ring at its maximal
-  ideal is regular if and only if the ring is.
+* {forward}`TauCeti.Henselization.isRegularLocalRing_iff`: the henselization of a local ring at its
+  maximal ideal is regular if and only if the ring is.
 
 ## References
 

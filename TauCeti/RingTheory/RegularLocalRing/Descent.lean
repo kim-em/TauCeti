@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.RingHom.Flat
 import TauCeti.RingTheory.Flat.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of regularity along flat local homomorphisms
@@ -20,22 +23,22 @@ dimension of the source residue field is then bounded by the dimension of the ta
 Serre's criterion proves regularity.
 
 In particular, regularity descends along any flat local homomorphism
-(`TauCeti.IsRegularLocalRing.of_flat_of_isLocalHom`). The closed fibre need not be a field or be
-regular. This is the local input for descent of regularity of schemes along faithfully flat
+({forward}`TauCeti.IsRegularLocalRing.of_flat_of_isLocalHom`). The closed fibre need not be a field
+or be regular. This is the local input for descent of regularity of schemes along faithfully flat
 covers.
 
 Globally, a ring faithfully flat in a regular ring is a regular ring
-(`TauCeti.IsRegularRing.of_faithfullyFlat`), by passing to localizations at primes and a prime
-of the target above each. Consequently regularity of a base change `S ⊗[R] C` descends to
-`S ⊗[R] B` when `C` is faithfully flat over `B`
-(`TauCeti.IsRegularRing.tensorProduct_of_faithfullyFlat`); this is the input for descending
+({forward}`TauCeti.IsRegularRing.of_faithfullyFlat`), by passing to localizations at primes and a
+prime of the target above each. Consequently regularity of a base change $`S \otimes_{R} C` descends
+to $`S \otimes_{R} B` when $`C` is faithfully flat over $`B`
+({forward}`TauCeti.IsRegularRing.tensorProduct_of_faithfullyFlat`); this is the input for descending
 regular ring maps along faithfully flat maps.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 23.7 (i).
-* `TauCeti.IsRegularRing.projectiveDimension_le_ringKrullDim_of_faithfullyFlat` and
-  `TauCeti.isRegularLocalRing_iff_projectiveDimension_ne_top` supply the homological criteria.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 23.7 (i).
+* {name}`TauCeti.IsRegularRing.projectiveDimension_le_ringKrullDim_of_faithfullyFlat` and
+  {name}`TauCeti.isRegularLocalRing_iff_projectiveDimension_ne_top` supply the homological criteria.
 -/
 
 public section
@@ -69,8 +72,9 @@ theorem of_flat_of_isLocalHom [IsRegularLocalRing S] [Module.Flat R S]
 
 end TauCeti.IsRegularLocalRing
 
-/-- **Regularity descends along faithfully flat extensions by regular rings.** If a regular ring
-`S` is faithfully flat over a ring `R`, then `R` is a regular ring (in particular Noetherian). -/
+/-- *Regularity descends along faithfully flat extensions by regular rings.* If a regular ring
+{lean}`S` is faithfully flat over a ring {lean}`R`, then {lean}`R` is a regular ring (in particular
+Noetherian). -/
 theorem TauCeti.IsRegularRing.of_faithfullyFlat {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     [Algebra R S] [IsRegularRing S] [Module.FaithfullyFlat R S] : IsRegularRing R := by
   have : IsNoetherianRing R := .of_faithfullyFlat S
@@ -79,9 +83,9 @@ theorem TauCeti.IsRegularRing.of_faithfullyFlat {R : Type u} {S : Type v} [CommR
   let := Localization.AtPrime.algebraOfLiesOver p q
   exact TauCeti.IsRegularLocalRing.of_flat_of_isLocalHom (S := Localization.AtPrime q)
 
-/-- **Regularity descends along faithfully flat base changes.** If `C` is a faithfully flat
-`B`-algebra over `R` and `S ⊗[R] C` is a regular ring for an `R`-algebra `S`, then `S ⊗[R] B` is
-a regular ring. -/
+/-- *Regularity descends along faithfully flat base changes.* If {lean}`C` is a faithfully flat
+{lean}`B`-algebra over {lean}`R` and $`S \otimes_{R} C` is a regular ring for an {lean}`R`-algebra
+{lean}`S`, then $`S \otimes_{R} B` is a regular ring. -/
 theorem TauCeti.IsRegularRing.tensorProduct_of_faithfullyFlat {R : Type*} (S : Type*)
     {B : Type*} (C : Type*) [CommRing R] [CommRing S] [CommRing B] [CommRing C] [Algebra R S]
     [Algebra R B] [Algebra R C] [Algebra B C] [IsScalarTower R B C] [Module.FaithfullyFlat B C]

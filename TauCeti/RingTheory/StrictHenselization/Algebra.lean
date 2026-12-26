@@ -8,23 +8,28 @@ module
 public import TauCeti.RingTheory.StrictHenselization.Filtered
 public import TauCeti.RingTheory.StrictHenselization.SmallModel
 public import TauCeti.Algebra.Category.CommAlgCat.SmallFilteredColimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The colimit algebra of pointed étale neighbourhoods
 
 Pointed étale neighbourhoods form a filtered, essentially small category. Their algebra-valued
 diagram has a colimit with canonical maps from each stage, identified by
-`algebraIsoColimitDiagram` with the colimit of its small-model restriction `diagram`. The pointings
-also induce a map from the colimit to the chosen target algebra.
+{forward (full := TauCeti.StrictHenselization.algebraIsoColimitDiagram)}`algebraIsoColimitDiagram`
+with the colimit of its small-model restriction
+{forward (full := TauCeti.StrictHenselization.diagram)}`diagram`. The pointings also induce a map
+from the colimit to the chosen target algebra.
 
 ## References
 
 * Stacks Project, Tags 04GP, 04GQ, and 04GW.
-* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at `9a20b3f`
-  (Apache 2.0): `functor`, `colimitObj`, `toColimit`, `colimitPoint`, and
-  `colimitPoint_comp_toColimit` in `StrictHenselizationConstruction.lean`; and
-  `exists_stage_of_colimit_element` and `toColimit_naturality` in
-  `StrictHenselizationStages.lean`.
+* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at commit 9a20b3f
+  (Apache 2.0): functor, colimitObj, toColimit, colimitPoint, and
+  colimitPoint\_comp\_toColimit in StrictHenselizationConstruction.lean; and
+  exists\_stage\_of\_colimit\_element and toColimit\_naturality in
+  StrictHenselizationStages.lean.
 -/
 
 public section
@@ -44,17 +49,17 @@ noncomputable abbrev algebraFunctor :
     Neighbourhood R Ω ⥤ CommAlgCat.{max u v} R :=
   (IsPointedNeighbourhood R Ω).ι ⋙ Over.forget _
 
-/-- The cocone on pointed étale algebras with apex `ULift Ω` whose leg at each neighbourhood is
-its point. -/
+/-- The cocone on pointed étale algebras with apex {lean}`ULift Ω` whose leg at each neighbourhood
+is its point. -/
 @[expose] noncomputable def pointCocone : Cocone (algebraFunctor R Ω) :=
   (Over.forgetCocone (CommAlgCat.of R (ULift.{u} Ω))).whisker (IsPointedNeighbourhood R Ω).ι
 
-/-- The apex of `pointCocone` is `Ω` lifted to the universe of the base and target. -/
+/-- The apex of {name}`pointCocone` is {lean}`Ω` lifted to the universe of the base and target. -/
 @[simp]
 theorem pointCocone_pt : (pointCocone R Ω).pt = CommAlgCat.of R (ULift.{u} Ω) :=
   (rfl)
 
-/-- The leg of `pointCocone` at a neighbourhood is its point. -/
+/-- The leg of {name}`pointCocone` at a neighbourhood is its point. -/
 @[simp]
 theorem pointCocone_ι_app (B : Neighbourhood R Ω) : (pointCocone R Ω).ι.app B = B.obj.hom :=
   (rfl)
@@ -64,7 +69,7 @@ end Points
 variable (R Ω : Type u) [CommRing R] [CommRing Ω] [Algebra R Ω]
 
 /-- The restriction of the pointed étale algebras to a small model of the neighbourhood category.
-Its colimit is identified with `algebra R Ω` by `algebraIsoColimitDiagram`. -/
+Its colimit is identified with {lean}`algebra R Ω` by {forward}`algebraIsoColimitDiagram`. -/
 noncomputable abbrev diagram :
     SmallModel (Neighbourhood R Ω) ⥤ CommAlgCat.{u} R :=
   SmallFilteredAlgebraColimit.diagram (algebraFunctor R Ω)
@@ -79,7 +84,8 @@ noncomputable def algebra : CommAlgCat.{u} R :=
 noncomputable def stage (B : Neighbourhood R Ω) : B.obj.left →ₐ[R] algebra R Ω :=
   SmallFilteredAlgebraColimit.stage (algebraFunctor R Ω) B
 
-/-- `stage` unfolds to `SmallFilteredAlgebraColimit.stage` for the forgotten neighbourhood. -/
+/-- {name}`stage` unfolds to {name}`SmallFilteredAlgebraColimit.stage` for the forgotten
+neighbourhood. -/
 private theorem stage_def (B : Neighbourhood R Ω) :
     stage R Ω B = SmallFilteredAlgebraColimit.stage (algebraFunctor R Ω) B :=
   (rfl)
@@ -115,7 +121,7 @@ noncomputable def desc (s : Cocone (algebraFunctor R Ω)) :
     algebra R Ω →ₐ[R] s.pt :=
   SmallFilteredAlgebraColimit.desc (algebraFunctor R Ω) s
 
-/-- `desc` unfolds to `SmallFilteredAlgebraColimit.desc`. -/
+/-- {name}`desc` unfolds to {name}`SmallFilteredAlgebraColimit.desc`. -/
 private theorem desc_def (s : Cocone (algebraFunctor R Ω)) :
     desc R Ω s = SmallFilteredAlgebraColimit.desc (algebraFunctor R Ω) s :=
   (rfl)
@@ -142,7 +148,7 @@ noncomputable def descOfCompatible {T : Type w} [CommRing T] [Algebra R T]
     algebra R Ω →ₐ[R] T :=
   SmallFilteredAlgebraColimit.descOfCompatible (algebraFunctor R Ω) stageMap hcompat
 
-/-- `descOfCompatible` unfolds to `SmallFilteredAlgebraColimit.descOfCompatible`. -/
+/-- {name}`descOfCompatible` unfolds to {name}`SmallFilteredAlgebraColimit.descOfCompatible`. -/
 private theorem descOfCompatible_def {T : Type w} [CommRing T] [Algebra R T]
     (stageMap : ∀ B : Neighbourhood R Ω, B.obj.left →ₐ[R] T)
     (hcompat : ∀ {B C : Neighbourhood R Ω} (f : B ⟶ C),
@@ -206,13 +212,13 @@ theorem colimit_ι_comp_eqToHom_algebra_eq_colimit (B : Neighbourhood R Ω) :
 noncomputable def toTarget : algebra R Ω →ₐ[R] Ω :=
   ULift.algEquiv.toAlgHom.comp (desc R Ω (pointCocone R Ω))
 
-/-- `toTarget` is the descent of `pointCocone`, followed by the identification of `ULift Ω`
-with `Ω`. -/
+/-- {name}`toTarget` is the descent of {name}`pointCocone`, followed by the identification of
+{lean}`ULift Ω` with {lean}`Ω`. -/
 theorem toTarget_apply (x : algebra R Ω) :
     toTarget R Ω x = ULift.algEquiv (R := R) (A := Ω) (desc R Ω (pointCocone R Ω) x) :=
   (rfl)
 
-/-- Composing a stage map with `toTarget` recovers the point of that neighbourhood. -/
+/-- Composing a stage map with {name}`toTarget` recovers the point of that neighbourhood. -/
 @[simp]
 theorem toTarget_comp_stage (B : Neighbourhood R Ω) :
     (toTarget R Ω).comp (stage R Ω B) = B.point := by
@@ -222,7 +228,7 @@ theorem toTarget_comp_stage (B : Neighbourhood R Ω) :
   -- The carrier of `CommAlgCat.of R (ULift Ω)` needs unification to see `ULift Ω`.
   exact ULift.algEquiv_apply _
 
-/-- Elementwise form of `toTarget_comp_stage`. -/
+/-- Elementwise form of {name}`toTarget_comp_stage`. -/
 @[simp]
 theorem toTarget_stage_apply (B : Neighbourhood R Ω) (b : B.obj.left) :
     toTarget R Ω (stage R Ω B b) = B.point b :=

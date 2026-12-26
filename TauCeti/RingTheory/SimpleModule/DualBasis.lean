@@ -9,21 +9,24 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 public import TauCeti.LinearAlgebra.Dual.FiniteProjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual basis lemma over a semisimple subalgebra
 
-Let `A` be a subalgebra of a finite-dimensional algebra `B` over a field `K`. Through right
-multiplication, `B` is a right `A`-module. When `A` is a semisimple ring this module is projective,
-and it is finitely generated (a `K`-basis of `B` generates it), so it has a finite dual basis:
-finitely many `bᵢ : B` and right `A`-linear coordinates `φᵢ : B → A` with `z = ∑ᵢ bᵢ φᵢ(z)` for
-every `z : B`. This specializes the dual basis lemma for finite projective modules,
-`TauCeti.exists_sum_dual_smul_eq`, to the right `A`-module `B`.
+Let $`A` be a subalgebra of a finite-dimensional algebra $`B` over a field $`K`. Through right
+multiplication, $`B` is a right $`A`-module. When $`A` is a semisimple ring this module is
+projective, and it is finitely generated (a $`K`-basis of $`B` generates it), so it has a finite
+dual basis: finitely many $`b_i : B` and right $`A`-linear coordinates $`\varphi_i : B \to A` with
+$`z = \sum_i b_i \varphi_i(z)` for every $`z : B`. This specializes the dual basis lemma for finite
+projective modules, {name}`TauCeti.exists_sum_dual_smul_eq`, to the right $`A`-module $`B`.
 
 ## Main results
 
-* `Subalgebra.exists_sum_mul_eq_of_isSemisimpleRing`: the dual basis lemma for `B` as a right
-  module over a semisimple subalgebra `A`.
+* {forward}`Subalgebra.exists_sum_mul_eq_of_isSemisimpleRing`: the dual basis lemma for $`B` as a
+  right module over a semisimple subalgebra $`A`.
 -/
 
 public section
@@ -33,9 +36,9 @@ namespace Subalgebra
 variable {K B : Type*} [Field K] [Ring B] [Algebra K B] [FiniteDimensional K B]
   {A : Subalgebra K B} [IsSemisimpleRing A]
 
-/-- The dual basis lemma for `B` as a right module over a semisimple subalgebra `A`: there are
-finitely many `bᵢ : B` and right `A`-linear coordinates `φᵢ : B → A` with `z = ∑ᵢ bᵢ φᵢ(z)` for
-every `z : B`. -/
+/-- The dual basis lemma for {lean}`B` as a right module over a semisimple subalgebra {lean}`A`:
+there are finitely many $`b_i : B` and right {lean}`A`-linear coordinates $`\varphi_i : B \to A`
+with $`z = \sum_i b_i \varphi_i(z)` for every $`z : B`. -/
 theorem exists_sum_mul_eq_of_isSemisimpleRing :
     ∃ (n : ℕ) (b : Fin n → B) (φ : Fin n → B →ₗ[K] A),
       (∀ i z (a : A), φ i (z * a) = φ i z * a) ∧ ∀ z, ∑ i, b i * φ i z = z := by

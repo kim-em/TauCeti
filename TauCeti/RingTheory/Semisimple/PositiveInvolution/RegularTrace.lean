@@ -14,35 +14,40 @@ import TauCeti.Algebra.Quaternion.Basic
 import TauCeti.LinearAlgebra.BilinearForm.OrthonormalBasis
 import TauCeti.LinearAlgebra.Matrix.Trace.FrobeniusForm
 import TauCeti.RingTheory.Semisimple.Wedderburn.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unimodular bases of semisimple real algebras from the conjugate transpose
 
-Let `A` be a finite-dimensional real algebra. An involution `x ↦ star x` of `A` is positive for
-the regular trace when the regular trace star form `(x, y) ↦ Tr(x * star y)`
-(`Algebra.regularTraceStarForm`) is symmetric and positive definite. In a basis orthonormal for
-this form the regular discriminant has absolute value one
-(`Algebra.abs_regularDiscr_eq_one_of_toMatrix₂_eq_one`).
+Let $`A` be a finite-dimensional real algebra. An involution $`x \mapsto x^*` of $`A` is positive
+for the regular trace when the regular trace star form
+$`(x, y) \mapsto \operatorname{Tr}(x \cdot \operatorname{star}(y))`
+({name}`Algebra.regularTraceStarForm`) is symmetric and positive definite. In a basis orthonormal
+for this form the regular discriminant has absolute value one
+({forward}`Algebra.abs_regularDiscr_eq_one_of_toMatrix₂_eq_one`).
 
-On a matrix algebra over `ℝ`, `ℂ` or the quaternions, the conjugate transpose is positive for the
-regular trace (`Matrix.isSymm_regularTraceStarForm`, `Matrix.posDef_regularTraceStarForm`): left
-multiplication by `xᴴ` is adjoint to left multiplication by `x` for the positive definite
-symmetrized Frobenius form (`Matrix.frobeniusForm`).
+On a matrix algebra over $`\mathbb{R}`, $`\mathbb{C}` or the quaternions, the conjugate transpose is
+positive for the regular trace ({forward}`Matrix.isSymm_regularTraceStarForm`,
+{forward}`Matrix.posDef_regularTraceStarForm`): left multiplication by $`x^{\mathsf{H}}` is adjoint
+to left multiplication by $`x` for the positive definite symmetrized Frobenius form
+({name}`Matrix.frobeniusForm`).
 
-The main result is `IsSemisimpleRing.exists_basis_abs_regularDiscr_eq_one_and_norm_sq_le`: a
-finite-dimensional semisimple real algebra has a basis of regular discriminant `±1` in which
-`N(x) ^ 2 ≤ (‖x‖² / m) ^ m` for the regular norm `N`, the Euclidean norm `‖x‖` of the coordinates
-of `x` and `m = dim A`. This is the inequality
-behind the lower bound for the norm-body invariant of a rational division algebra. Its proof
-uses the Artin–Wedderburn theorem over `ℝ` to write the algebra as a product of matrix algebras
-over `ℝ`, `ℂ` and the quaternions, takes a basis orthonormal for the regular trace star form of
-the conjugate transpose on each factor, and transports it back.
+The main result is {forward}`IsSemisimpleRing.exists_basis_abs_regularDiscr_eq_one_and_norm_sq_le`:
+a finite-dimensional semisimple real algebra has a basis of regular discriminant $`\pm1` in which
+$`N(x)^2 \le (\|x\|^2 / m)^m` for the regular norm $`N`, the Euclidean norm $`\|x\|` of the
+coordinates of $`x` and $`m = \dim A`. This is the inequality behind the lower bound for the
+norm-body invariant of a rational division algebra. Its proof uses the Artin–Wedderburn theorem over
+$`\mathbb{R}` to write the algebra as a product of matrix algebras over $`\mathbb{R}`, $`\mathbb{C}`
+and the quaternions, takes a basis orthonormal for the regular trace star form of the conjugate
+transpose on each factor, and transports it back.
 
 ## References
 
-* D. Masser and G. Wüstholz, *Factorization estimates for abelian varieties*, Publ. Math. IHÉS 81
+* D. Masser and G. Wüstholz, _Factorization estimates for abelian varieties_, Publ. Math. IHÉS 81
   (1995), §3, Lemmas 3.1–3.3, where the norm-body bound is obtained from Hadamard's inequality.
-* D. Mumford, *Abelian varieties*, §21, for positive involutions on real semisimple algebras.
+* D. Mumford, _Abelian varieties_, §21, for positive involutions on real semisimple algebras.
 -/
 
 public section
@@ -54,8 +59,8 @@ namespace Algebra
 
 variable {A : Type*} [Ring A] [Algebra ℝ A] [StarRing A] [StarModule ℝ A]
 
-/-- **Orthonormal bases have unimodular regular discriminant.** In a basis orthonormal for a
-symmetric regular trace star form, the regular discriminant is `1` or `-1`. -/
+/-- *Orthonormal bases have unimodular regular discriminant.* In a basis orthonormal for a
+symmetric regular trace star form, the regular discriminant is $`1` or $`-1`. -/
 theorem abs_regularDiscr_eq_one_of_toMatrix₂_eq_one (hs : (regularTraceStarForm ℝ A).IsSymm)
     {ι : Type*} [Fintype ι] [DecidableEq ι] {f : Basis ι ℝ A}
     (hf : LinearMap.toMatrix₂ f f (regularTraceStarForm ℝ A) = 1) :
@@ -87,18 +92,19 @@ open Algebra
 variable {n K : Type*} [Fintype n] [DecidableEq n] [Ring K] [StarRing K] [Algebra ℝ K]
   [StarModule ℝ K] {τ : K →ₗ[ℝ] ℝ}
 
-/-- **The conjugate transpose is symmetric for the regular trace.** Let `τ` be a real linear
-functional on a real algebra `K` with involution such that `τ (a * star a) > 0` for `a ≠ 0`, for
-instance the real part on `ℝ`, `ℂ` or the quaternions. Then the regular trace star form of the
-conjugate transpose on `Matrix n n K` is symmetric. -/
+/-- *The conjugate transpose is symmetric for the regular trace.* Let {lean}`τ` be a real linear
+functional on a real algebra {lean}`K` with involution such that
+$`\tau(a \cdot \operatorname{star}(a)) > 0` for $`a \ne 0`, for instance the real part on
+$`\mathbb{R}`, $`\mathbb{C}` or the quaternions. Then the regular trace star form of the conjugate
+transpose on {lean}`Matrix n n K` is symmetric. -/
 theorem isSymm_regularTraceStarForm (hτp : ∀ a, a ≠ 0 → 0 < τ (a * star a)) :
     (regularTraceStarForm ℝ (Matrix n n K)).IsSymm :=
   isSymm_regularTraceStarForm_of_isAdjointPair isSymm_frobeniusForm (posDef_frobeniusForm hτp)
     isAdjointPair_frobeniusForm
 
-/-- **The conjugate transpose is positive for the regular trace.** For `τ` as in
-`Matrix.isSymm_regularTraceStarForm` and `K` finite-dimensional, the regular trace star form of the
-conjugate transpose on `Matrix n n K` is positive definite. -/
+/-- *The conjugate transpose is positive for the regular trace.* For {lean}`τ` as in
+{name}`Matrix.isSymm_regularTraceStarForm` and {lean}`K` finite-dimensional, the regular trace star
+form of the conjugate transpose on {lean}`Matrix n n K` is positive definite. -/
 theorem posDef_regularTraceStarForm [FiniteDimensional ℝ K]
     (hτp : ∀ a, a ≠ 0 → 0 < τ (a * star a)) :
     (regularTraceStarForm ℝ (Matrix n n K)).toQuadraticMap.PosDef :=
@@ -136,10 +142,10 @@ private theorem isSymm_and_posDef_regularTraceStarForm_prod_pi_matrix {nR nC nH 
         (posDef_regularTraceStarForm_pi fun _ ↦ Matrix.posDef_regularTraceStarForm hHp))⟩
 
 open Algebra in
-/-- **Semisimple real algebras have unimodular bases controlling the norm.** A
-finite-dimensional semisimple real algebra `A` of dimension `m` has a basis of regular
-discriminant `±1` in whose coordinates `N(x) ^ 2 ≤ (‖x‖² / m) ^ m`, where `N` is the regular norm
-and `‖x‖` is the Euclidean norm of the coordinate vector of `x`. -/
+/-- *Semisimple real algebras have unimodular bases controlling the norm.* A finite-dimensional
+semisimple real algebra {lean}`A` of dimension $`m` has a basis of regular discriminant $`\pm1` in
+whose coordinates $`N(x)^2 \le (\|x\|^2 / m)^m`, where $`N` is the regular norm and $`\|x\|` is the
+Euclidean norm of the coordinate vector of $`x`. -/
 theorem IsSemisimpleRing.exists_basis_abs_regularDiscr_eq_one_and_norm_sq_le (A : Type*) [Ring A]
     [Algebra ℝ A] [FiniteDimensional ℝ A] [IsSemisimpleRing A] :
     ∃ f : Module.Basis (Fin (Module.finrank ℝ A)) ℝ A, |regularDiscr ℝ f| = 1 ∧

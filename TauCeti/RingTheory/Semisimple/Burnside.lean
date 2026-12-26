@@ -9,30 +9,35 @@ public import Mathlib.RepresentationTheory.AlgebraRepresentation.Basic
 public import TauCeti.RingTheory.Semisimple.DoubleCentralizer
 public import TauCeti.RingTheory.Semisimple.Schur
 public import TauCeti.RingTheory.SimpleModule.Isotypic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Burnside's theorem for several simple modules
 
-Over an algebraically closed field `k`, Burnside's theorem says that a `k`-algebra `A` maps onto
-`End_k(T)` for a finite-dimensional simple module `T`. This file extends it to finitely many
-pairwise non-isomorphic finite-dimensional simple modules `T_j`: `A` maps onto `∏ j, End_k(T_j)`.
-Each factor is Burnside's theorem (`IsSimpleModule.lsmul_surjective_of_isAlgClosed`), and the
-isotypic projections of `∏ j, T_j`, which are actions of elements of `A`
-(`IsSemisimpleModule.exists_forall_smul_eq_ite`), separate the factors. That second step needs
-nothing of `k`: over any field, `A` maps onto `∏ j, End_k(T_j)` as soon as it maps onto each
-factor (`IsSemisimpleModule.exists_forall_lsmul_eq_of_surjective`).
+Over an algebraically closed field $`k`, Burnside's theorem says that a $`k`-algebra $`A` maps onto
+$`\operatorname{End}_k(T)` for a finite-dimensional simple module $`T`. This file extends it to
+finitely many pairwise non-isomorphic finite-dimensional simple modules $`T_j`: $`A` maps onto
+$`\prod_j \operatorname{End}_k(T_j)`. Each factor is Burnside's theorem
+({name}`IsSimpleModule.lsmul_surjective_of_isAlgClosed`), and the isotypic projections of
+$`\prod_j T_j`, which are actions of elements of $`A`
+({name}`IsSemisimpleModule.exists_forall_smul_eq_ite`), separate the factors. That second step needs
+nothing of $`k`: over any field, $`A` maps onto $`\prod_j \operatorname{End}_k(T_j)` as soon as it
+maps onto each factor ({forward}`IsSemisimpleModule.exists_forall_lsmul_eq_of_surjective`).
 
 ## Main results
 
-* `IsSemisimpleModule.exists_forall_lsmul_eq_of_surjective`: over any field, if `A` maps onto
-  each `End_k(T_j)` for pairwise non-isomorphic finite-dimensional simple modules `T_j`, then it
-  maps onto `∏ j, End_k(T_j)`.
-* `IsSemisimpleModule.exists_lsmul_eq_and_lsmul_eq_zero_of_surjective`: over any field, if `A`
-  maps onto `End_k(S)` for a finite-dimensional simple module `S`, then every endomorphism of `S`
-  is the action of an element killing a given non-isomorphic finite-dimensional simple module `T`.
-* `IsSemisimpleModule.exists_forall_lsmul_eq`: for a finite family of pairwise non-isomorphic
-  finite-dimensional simple modules `T_j` over an algebraically closed field,
-  `A → ∏ j, End_k(T_j)` is surjective.
+* {forward}`IsSemisimpleModule.exists_forall_lsmul_eq_of_surjective`: over any field, if $`A` maps
+  onto each $`\operatorname{End}_k(T_j)` for pairwise non-isomorphic finite-dimensional simple
+  modules $`T_j`, then it maps onto $`\prod_j \operatorname{End}_k(T_j)`.
+* {forward}`IsSemisimpleModule.exists_lsmul_eq_and_lsmul_eq_zero_of_surjective`: over any field, if
+  $`A` maps onto $`\operatorname{End}_k(S)` for a finite-dimensional simple module $`S`, then every
+  endomorphism of $`S` is the action of an element killing a given non-isomorphic finite-dimensional
+  simple module $`T`.
+* {forward}`IsSemisimpleModule.exists_forall_lsmul_eq`: for a finite family of pairwise
+  non-isomorphic finite-dimensional simple modules $`T_j` over an algebraically closed field,
+  $`A \to \prod_j \operatorname{End}_k(T_j)` is surjective.
 -/
 
 public section
@@ -49,11 +54,13 @@ variable {ι : Type*} [Finite ι] {T : ι → Type*} [∀ i, AddCommGroup (T i)]
   [∀ i, Module A (T i)] [∀ i, IsScalarTower k A (T i)] [∀ i, IsSimpleModule A (T i)]
   [∀ i, FiniteDimensional k (T i)]
 
-/-- **Jacobson density for simple modules with surjective action maps.** Let `T_i` be finitely many
-pairwise non-isomorphic simple `A`-modules, finite-dimensional over `k`, such that each action map
-`A → End_k(T_i)` is surjective. Then `A → ∏ i, End_k(T_i)` is surjective: any family of `k`-linear
+/-- *Jacobson density for simple modules with surjective action maps.* Let $`T_i` be finitely many
+pairwise non-isomorphic simple {lean}`A`-modules, finite-dimensional over {lean}`k`, such that each
+action map $`A \to \operatorname{End}_k(T_i)` is surjective. Then
+$`A \to \prod_i \operatorname{End}_k(T_i)` is surjective: any family of {lean}`k`-linear
 endomorphisms is the action of one element. Over an algebraically closed field the surjectivity of
-each action map is Burnside's theorem, and this is `IsSemisimpleModule.exists_forall_lsmul_eq`. -/
+each action map is Burnside's theorem, and this is
+{forward}`IsSemisimpleModule.exists_forall_lsmul_eq`. -/
 theorem exists_forall_lsmul_eq_of_surjective (hT : Pairwise fun i j => IsEmpty (T i ≃ₗ[A] T j))
     (hs : ∀ i, Function.Surjective (Algebra.lsmul k k (T i) : A →ₐ[k] Module.End k (T i)))
     (f : ∀ i, Module.End k (T i)) : ∃ a : A, ∀ i, Algebra.lsmul k k (T i) a = f i := by
@@ -76,10 +83,11 @@ theorem exists_forall_lsmul_eq_of_surjective (hT : Pairwise fun i j => IsEmpty (
 
 end Family
 
-/-- **Jacobson density for a simple module against another one.** Let `S` and `T` be
-non-isomorphic simple `A`-modules, finite-dimensional over `k`, such that the action map
-`A → End_k(S)` is surjective. Then every `k`-linear endomorphism of `S` is the action of an element
-of `A` that acts by zero on `T`. No surjectivity is asked of the action on `T`. -/
+/-- *Jacobson density for a simple module against another one.* Let {lean}`S` and {lean}`T` be
+non-isomorphic simple {lean}`A`-modules, finite-dimensional over {lean}`k`, such that the action map
+$`A \to \operatorname{End}_k(S)` is surjective. Then every {lean}`k`-linear endomorphism of
+{lean}`S` is the action of an element of {lean}`A` that acts by zero on {lean}`T`. No surjectivity
+is asked of the action on {lean}`T`. -/
 theorem exists_lsmul_eq_and_lsmul_eq_zero_of_surjective {S T : Type*} [AddCommGroup S]
     [Module k S] [Module A S] [IsScalarTower k A S] [IsSimpleModule A S] [FiniteDimensional k S]
     [AddCommGroup T] [Module k T] [Module A T] [IsScalarTower k A T] [IsSimpleModule A T]
@@ -102,9 +110,10 @@ theorem exists_lsmul_eq_and_lsmul_eq_zero_of_surjective {S T : Type*} [AddCommGr
 
 variable [IsAlgClosed k]
 
-/-- **Burnside's theorem for several simple modules.** Over an algebraically closed field, an
-algebra maps onto `∏ j, End_k(T_j)` for finitely many pairwise non-isomorphic finite-dimensional
-simple modules `T_j`: any family of `k`-linear endomorphisms is the action of one element. -/
+/-- *Burnside's theorem for several simple modules.* Over an algebraically closed field, an algebra
+maps onto $`\prod_j \operatorname{End}_k(T_j)` for finitely many pairwise non-isomorphic
+finite-dimensional simple modules $`T_j`: any family of {lean}`k`-linear endomorphisms is the action
+of one element. -/
 theorem exists_forall_lsmul_eq {ι : Type*} [Finite ι] {T : ι → Type*}
     [∀ i, AddCommGroup (T i)] [∀ i, Module k (T i)] [∀ i, Module A (T i)]
     [∀ i, IsScalarTower k A (T i)] [∀ i, IsSimpleModule A (T i)] [∀ i, FiniteDimensional k (T i)]

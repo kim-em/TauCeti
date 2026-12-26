@@ -12,69 +12,79 @@ public import TauCeti.RingTheory.Localization.Away.Units
 public import TauCeti.RingTheory.PowerSeries.Dvd
 
 import TauCeti.RingTheory.PowerSeries.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass preparation with a uniformiser power over a discrete valuation ring
 
-Let `O` be a discrete valuation ring with normalised additive valuation `v = addVal O`, and let
-`f = ∑ aₙ Xⁿ` be a power series over `O`. Its *μ-invariant* is the least valuation of a
-coefficient,
+Let $`O` be a discrete valuation ring with normalised additive valuation
+$`v = \operatorname{addVal}(O)`, and let $`f = \sum a_n X^n` be a power series over $`O`. Its
+_μ-invariant_ is the least valuation of a coefficient,
 
-```text
+```
 μ(f) = min_n v(aₙ),
 ```
 
-which is `⊤` exactly for `f = 0`, and its *λ-invariant* is the first index attaining it,
+which is {lean}`(⊤ : ℕ∞)` exactly for $`f = 0`, and its _λ-invariant_ is the first index attaining
+it,
 
-```text
+```
 λ(f) = min {n | v(aₙ) = μ(f)}.
 ```
 
-Dividing out `π ^ μ(f)` for a uniformiser `π` leaves a series with a unit coefficient, whose
-image in `k⟦X⟧` over the residue field `k` is nonzero of order `λ(f)`. When `O` is complete for
-its maximal ideal, Mathlib's Weierstrass preparation theorem applies to that series, giving the
-factorisation
+Dividing out $`\pi^{\mu}(f)` for a uniformiser $`\pi` leaves a series with a unit coefficient, whose
+image in $`k⟦X⟧` over the residue field $`k` is nonzero of order $`\lambda(f)`. When $`O` is
+complete for its maximal ideal, Mathlib's Weierstrass preparation theorem applies to that series,
+giving the factorisation
 
-```text
+```
 f = C (π ^ μ(f)) * u * P,    u a unit of O⟦X⟧,    P distinguished of degree λ(f),
 ```
 
-which underlies the structure theory of the Iwasawa algebra `O⟦T⟧`. The exponent, the unit and the
-polynomial are unique. No finiteness of the residue field is needed, and `O` need not be the
+which underlies the structure theory of the Iwasawa algebra $`O[[T]]`. The exponent, the unit and
+the polynomial are unique. No finiteness of the residue field is needed, and $`O` need not be the
 valuation ring of a normed field; the valuation ring of a complete discretely valued field is the
-special case `O = Valuation.integer v`.
+special case $`O =` {name}`Valuation.integer` of $`v`.
 
 Both invariants are additive on products of nonzero series: after dividing out the uniformiser
-powers, this is additivity of the order on the domain `k⟦X⟧`. In particular they are invariant
-under multiplication by units. The μ-invariant is the multiplicity of the prime `C π`, so two
+powers, this is additivity of the order on the domain $`k⟦X⟧`. In particular they are invariant
+under multiplication by units. The μ-invariant is the multiplicity of the prime $`C \pi`, so two
 series are associated exactly when they have the same μ-invariant and become associated after
-inverting `π`: the units gained by inverting `π` are its powers, which shift the μ-invariant.
+inverting $`\pi`: the units gained by inverting $`\pi` are its powers, which shift the μ-invariant.
 
 ## Main definitions
 
-* `PowerSeries.muInvariant`: `μ(f) = ⨅ n, addVal O (coeff n f)`, in `ℕ∞`.
-* `PowerSeries.lambdaInvariant`: the least `n` with `addVal O (coeff n f) = μ(f)`.
+* {forward}`PowerSeries.muInvariant`:
+  $`\mu(f) = \inf_n \operatorname{addVal}(O)(\operatorname{coeff}(n, f))`, in {lean}`ℕ∞`.
+* {forward}`PowerSeries.lambdaInvariant`: the least $`n` with
+  $`\operatorname{addVal}(O)(\operatorname{coeff}(n, f)) = \mu(f)`.
 
 ## Main results
 
-* `PowerSeries.C_dvd_iff_addVal_le_muInvariant`: `C a ∣ f ↔ v(a) ≤ μ(f)`; in particular
-  `PowerSeries.C_pow_dvd_iff_le_muInvariant`: `C (π ^ k) ∣ f ↔ k ≤ μ(f)` for a uniformiser `π`.
-* `PowerSeries.order_map_residue_eq_lambdaInvariant`: if `μ(f) = 0`, the reduction of `f` modulo
-  the maximal ideal has order `λ(f)`.
-* `PowerSeries.exists_pow_mul_distinguished_mul_unit`: Weierstrass preparation with a uniformiser
-  power, with exponent `μ(f)` and polynomial degree `λ(f)`.
-* `PowerSeries.C_pow_mul_unit_mul_inj`: uniqueness of the exponent, the unit and the distinguished
-  polynomial.
-* `PowerSeries.muInvariant_mul`, `PowerSeries.lambdaInvariant_mul`: additivity on products.
-* `PowerSeries.emultiplicity_C_eq_muInvariant`: `μ(f)` is the multiplicity of `C π` in `f`.
-* `PowerSeries.associated_iff_associated_algebraMap_and_muInvariant_eq`: `f` and `g` are
-  associated exactly when they are associated in `O⟦X⟧[1/π]` and `μ(f) = μ(g)`.
+* {forward}`PowerSeries.C_dvd_iff_addVal_le_muInvariant`:
+  $`C a \mid f \leftrightarrow v(a) \le \mu(f)`; in particular
+  {forward}`PowerSeries.C_pow_dvd_iff_le_muInvariant`:
+  $`C (\pi^k) \mid f \leftrightarrow k \le \mu(f)` for a uniformiser $`\pi`.
+* {forward}`PowerSeries.order_map_residue_eq_lambdaInvariant`: if $`\mu(f) = 0`, the reduction of
+  $`f` modulo the maximal ideal has order $`\lambda(f)`.
+* {forward}`PowerSeries.exists_pow_mul_distinguished_mul_unit`: Weierstrass preparation with a
+  uniformiser power, with exponent $`\mu(f)` and polynomial degree $`\lambda(f)`.
+* {forward}`PowerSeries.C_pow_mul_unit_mul_inj`: uniqueness of the exponent, the unit and the
+  distinguished polynomial.
+* {forward}`PowerSeries.muInvariant_mul`, {forward}`PowerSeries.lambdaInvariant_mul`: additivity on
+  products.
+* {forward}`PowerSeries.emultiplicity_C_eq_muInvariant`: $`\mu(f)` is the multiplicity of $`C \pi`
+  in $`f`.
+* {forward}`PowerSeries.associated_iff_associated_algebraMap_and_muInvariant_eq`: $`f` and $`g` are
+  associated exactly when they are associated in $`O[[X]][1/\pi]` and $`\mu(f) = \mu(g)`.
 
 ## References
 
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, §7.1,
-  Theorem 7.3 and the discussion of `μ` and `λ` following it.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, second edition,
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, §7.1,
+  Theorem 7.3 and the discussion of $`\mu` and $`\lambda` following it.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, second edition,
   (5.3.1)–(5.3.4).
 -/
 
@@ -86,13 +96,13 @@ open IsDiscreteValuationRing IsLocalRing
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 
-/-- The *μ-invariant* of a power series over a discrete valuation ring: the least normalised
-valuation of a coefficient. It is `⊤` exactly for the zero series. -/
+/-- The _μ-invariant_ of a power series over a discrete valuation ring: the least normalised
+valuation of a coefficient. It is {lean}`(⊤ : ℕ∞)` exactly for the zero series. -/
 noncomputable def muInvariant (f : O⟦X⟧) : ℕ∞ :=
   ⨅ n, addVal O (coeff n f)
 
-/-- The *λ-invariant* of a power series over a discrete valuation ring: the least index of a
-coefficient whose valuation is the μ-invariant. It is `0` for the zero series. -/
+/-- The _λ-invariant_ of a power series over a discrete valuation ring: the least index of a
+coefficient whose valuation is the μ-invariant. It is $`0` for the zero series. -/
 noncomputable def lambdaInvariant (f : O⟦X⟧) : ℕ :=
   sInf {n | addVal O (coeff n f) = f.muInvariant}
 
@@ -117,7 +127,7 @@ theorem muInvariant_eq_top_iff {f : O⟦X⟧} : f.muInvariant = ⊤ ↔ f = 0 :=
 theorem muInvariant_zero : (0 : O⟦X⟧).muInvariant = ⊤ :=
   muInvariant_eq_top_iff.2 rfl
 
-/-- The μ-invariant is attained, in degree `λ(f)`. -/
+/-- The μ-invariant is attained, in degree $`\lambda(f)`. -/
 theorem addVal_coeff_lambdaInvariant (f : O⟦X⟧) :
     addVal O (coeff f.lambdaInvariant f) = f.muInvariant := by
   obtain ⟨n, hn⟩ := ciInf_mem fun n ↦ addVal O (coeff n f)
@@ -127,12 +137,12 @@ theorem lambdaInvariant_le {f : O⟦X⟧} {n : ℕ} (h : addVal O (coeff n f) = 
     f.lambdaInvariant ≤ n :=
   Nat.sInf_le h
 
-/-- Every coefficient before degree `λ(f)` has valuation strictly larger than `μ(f)`. -/
+/-- Every coefficient before degree $`\lambda(f)` has valuation strictly larger than $`\mu(f)`. -/
 theorem muInvariant_lt_addVal_coeff {f : O⟦X⟧} {n : ℕ} (h : n < f.lambdaInvariant) :
     f.muInvariant < addVal O (coeff n f) :=
   (f.muInvariant_le_addVal_coeff n).lt_of_ne fun h' ↦ Nat.notMem_of_lt_sInf h h'.symm
 
-/-- `λ(f)` is the index of the first coefficient whose valuation is `μ(f)`. -/
+/-- $`\lambda(f)` is the index of the first coefficient whose valuation is $`\mu(f)`. -/
 theorem lambdaInvariant_eq_iff {f : O⟦X⟧} {n : ℕ} :
     f.lambdaInvariant = n ↔
       addVal O (coeff n f) = f.muInvariant ∧ ∀ i < n, f.muInvariant < addVal O (coeff i f) := by
@@ -190,7 +200,8 @@ theorem lambdaInvariant_eq_zero_of_isUnit {f : O⟦X⟧} (hf : IsUnit f) : f.lam
   rw [muInvariant_eq_zero_of_isUnit hf, addVal_eq_zero_iff, coeff_zero_eq_constantCoeff_apply]
   exact isUnit_iff_constantCoeff.1 hf
 
-/-- If `μ(f) = 0`, the reduction of `f` modulo the maximal ideal has order `λ(f)`. -/
+/-- If $`\mu(f) = 0`, the reduction of {lean}`f` modulo the maximal ideal has order $`\lambda(f)`.
+-/
 theorem order_map_residue_eq_lambdaInvariant {f : O⟦X⟧} (hf : f.muInvariant = 0) :
     (f.map (residue O)).order = f.lambdaInvariant := by
   refine order_eq_nat.2 ⟨?_, fun i hi ↦ ?_⟩
@@ -200,17 +211,18 @@ theorem order_map_residue_eq_lambdaInvariant {f : O⟦X⟧} (hf : f.muInvariant 
       ← addVal_eq_zero_iff]
     exact (hf ▸ muInvariant_lt_addVal_coeff hi).ne'
 
-/-- The constant `a` divides `f` exactly when `v(a) ≤ μ(f)`. -/
+/-- The constant {lean}`a` divides {lean}`f` exactly when $`v(a) \le \mu(f)`. -/
 theorem C_dvd_iff_addVal_le_muInvariant (a : O) {f : O⟦X⟧} :
     C a ∣ f ↔ addVal O a ≤ f.muInvariant := by
   simp only [C_dvd_iff_dvd_coeff, le_muInvariant_iff, ← addVal_le_iff_dvd]
 
-/-- For a uniformiser `π`, the constant `π ^ k` divides `f` exactly when `k ≤ μ(f)`. -/
+/-- For a uniformiser {lean}`π`, the constant $`\pi^k` divides {lean}`f` exactly when
+$`k \le \mu(f)`. -/
 theorem C_pow_dvd_iff_le_muInvariant {π : O} (hπ : Irreducible π) {f : O⟦X⟧} {k : ℕ} :
     C (π ^ k) ∣ f ↔ (k : ℕ∞) ≤ f.muInvariant := by
   rw [C_dvd_iff_addVal_le_muInvariant, hπ.addVal_pow]
 
-/-- A nonzero power series is `π ^ μ(f)` times a series of μ-invariant zero. -/
+/-- A nonzero power series is $`\pi^{\mu}(f)` times a series of μ-invariant zero. -/
 theorem exists_eq_C_pow_mul {π : O} (hπ : Irreducible π) {f : O⟦X⟧} (hf : f ≠ 0) :
     ∃ (m : ℕ) (g : O⟦X⟧), f.muInvariant = m ∧ g.muInvariant = 0 ∧ f = C (π ^ m) * g := by
   obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.1 (muInvariant_eq_top_iff.not.2 hf)
@@ -227,7 +239,7 @@ variable {g : O⟦X⟧} {P : Polynomial O} {h : O⟦X⟧}
 theorem muInvariant_eq_zero (H : g.IsWeierstrassFactorization P h) : g.muInvariant = 0 :=
   muInvariant_eq_zero_iff.2 H.map_ne_zero
 
-/-- The distinguished polynomial of a Weierstrass factorisation has degree `λ(g)`. -/
+/-- The distinguished polynomial of a Weierstrass factorisation has degree $`\lambda(g)`. -/
 theorem natDegree_eq_lambdaInvariant (H : g.IsWeierstrassFactorization P h) :
     P.natDegree = g.lambdaInvariant := by
   rw [H.natDegree_eq_toNat_order_map,
@@ -235,9 +247,9 @@ theorem natDegree_eq_lambdaInvariant (H : g.IsWeierstrassFactorization P h) :
 
 end IsWeierstrassFactorization
 
-/-- **Weierstrass preparation with a uniformiser power.** Over a discrete valuation ring complete
-for its maximal ideal, a nonzero power series `f` factors as `C (π ^ μ(f)) * u * P` with `u` a
-unit and `P` a distinguished polynomial of degree `λ(f)`. -/
+/-- *Weierstrass preparation with a uniformiser power.* Over a discrete valuation ring complete for
+its maximal ideal, a nonzero power series {lean}`f` factors as $`C(\pi^{\mu}(f)) \cdot u \cdot P`
+with $`u` a unit and $`P` a distinguished polynomial of degree $`\lambda(f)`. -/
 theorem exists_pow_mul_distinguished_mul_unit [IsAdicComplete (maximalIdeal O) O]
     {π : O} (hπ : Irreducible π) {f : O⟦X⟧} (hf : f ≠ 0) :
     ∃ (m : ℕ) (P : Polynomial O) (u : O⟦X⟧ˣ), f.muInvariant = m ∧ P.natDegree = f.lambdaInvariant ∧
@@ -248,9 +260,9 @@ theorem exists_pow_mul_distinguished_mul_unit [IsAdicComplete (maximalIdeal O) O
   · rw [lambdaInvariant_C_mul (pow_ne_zero _ hπ.ne_zero), H.natDegree_eq_lambdaInvariant]
   · rw [IsUnit.unit_spec, mul_assoc, H.eq_mul, mul_comm (P : O⟦X⟧)]
 
-/-- **Uniqueness in Weierstrass preparation with a uniformiser power.** For a fixed uniformiser
-`π`, the exponent, the unit and the distinguished polynomial of a factorisation
-`C (π ^ m) * u * P` are determined by the product. -/
+/-- *Uniqueness in Weierstrass preparation with a uniformiser power.* For a fixed uniformiser
+{lean}`π`, the exponent, the unit and the distinguished polynomial of a factorisation
+{lean}`C (π ^ m) * u * P` are determined by the product. -/
 theorem C_pow_mul_unit_mul_inj {π : O} (hπ : Irreducible π)
     {m m' : ℕ} {u u' : O⟦X⟧ˣ} {P P' : Polynomial O} (hP : P.IsDistinguishedAt (maximalIdeal O))
     (hP' : P'.IsDistinguishedAt (maximalIdeal O)) :
@@ -316,14 +328,15 @@ theorem _root_.Associated.lambdaInvariant_eq {f g : O⟦X⟧} (h : Associated f 
   · rw [zero_mul]
   rw [lambdaInvariant_mul hf u.ne_zero, lambdaInvariant_eq_zero_of_isUnit u.isUnit, add_zero]
 
-/-- For a uniformiser `π`, the μ-invariant of `f` is the multiplicity of the prime `C π` in `f`. -/
+/-- For a uniformiser {lean}`π`, the μ-invariant of {lean}`f` is the multiplicity of the prime
+{lean}`C π` in {lean}`f`. -/
 theorem emultiplicity_C_eq_muInvariant {π : O} (hπ : Irreducible π) (f : O⟦X⟧) :
     emultiplicity (C π) f = f.muInvariant :=
   ENat.eq_of_forall_natCast_le_iff fun n ↦ by
     rw [← pow_dvd_iff_le_emultiplicity, ← map_pow, C_pow_dvd_iff_le_muInvariant hπ]
 
 /-- Two power series over a discrete valuation ring are associated exactly when they become
-associated after inverting a uniformiser `π` and have the same μ-invariant. -/
+associated after inverting a uniformiser {lean}`π` and have the same μ-invariant. -/
 theorem associated_iff_associated_algebraMap_and_muInvariant_eq {π : O} (hπ : Irreducible π)
     (S : Type*) [CommSemiring S] [Algebra O⟦X⟧ S] [IsLocalization.Away (C π) S] {f g : O⟦X⟧} :
     Associated f g ↔ Associated (algebraMap O⟦X⟧ S f) (algebraMap O⟦X⟧ S g) ∧

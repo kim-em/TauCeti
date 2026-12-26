@@ -10,19 +10,22 @@ public import TauCeti.RingTheory.Pseudocharacter.Basic
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import TauCeti.GroupTheory.Perm.Cycle.Enumeration
 
+set_option doc.verso true
+
 /-!
 # The identities of a pseudocharacter on a basis
 
-Let `R` be an algebra over a commutative ring `A`, and let `T : R → A` be a linear map. Each entry
-occurs in exactly one cycle of a permutation. So the alternating sum of the cycle terms of `T` is
-multilinear in its entries, and the identities of a pseudocharacter hold on `R` when they hold on a
-basis of `R`.
+Let $`R` be an algebra over a commutative ring $`A`, and let $`T : R \to A` be a linear map.
+Each entry occurs in exactly one cycle of a permutation. So the alternating sum of the cycle terms
+of $`T` is multilinear in its entries, and the identities of a pseudocharacter hold on $`R` when
+they hold on a basis of $`R`.
 
 ## Main declarations
 
-* `LinearMap.cycleSumMultilinear`: the alternating sum of the cycle terms, as a multilinear map.
-* `Module.Basis.isPseudocharacter_iff_basis`: the pseudocharacter identities can be checked on a
-  basis.
+* {name}`LinearMap.cycleSumMultilinear`: the alternating sum of the cycle terms, as a
+  multilinear map.
+* {name}`Module.Basis.isPseudocharacter_iff_basis`: the pseudocharacter identities can be
+  checked on a basis.
 
 ## References
 
@@ -75,8 +78,8 @@ private theorem isLinearMap_cycleTerm_update (T : R →ₗ[A] A) {n : ℕ} (σ :
   exact ((LinearMap.mulRight A _).comp
     ((isLinearMap_map_cycleProduct_update T x (σ.sameCycle_cycleMin i).symm).mk' _)).isLinear
 
-/-- The alternating sum `∑_σ sgn(σ) T^σ(x)` of the cycle terms of a linear map, as a multilinear
-map. -/
+/-- The alternating sum $`\sum_{\sigma} \operatorname{sgn}(\sigma) T^{\sigma}(x)` of the cycle terms
+of a linear map, as a multilinear map. -/
 def _root_.LinearMap.cycleSumMultilinear (T : R →ₗ[A] A) (n : ℕ) :
     MultilinearMap (RingHom.id A) (fun _ : Fin n ↦ R) A :=
   MultilinearMap.mk' (cycleSum T)
@@ -92,7 +95,7 @@ theorem _root_.LinearMap.cycleSumMultilinear_apply (T : R →ₗ[A] A) {n : ℕ}
     T.cycleSumMultilinear n x = cycleSum T x :=
   (rfl)
 
-/-- **The identities of a pseudocharacter can be checked on a basis.** -/
+/-- *The identities of a pseudocharacter can be checked on a basis.* -/
 theorem _root_.Module.Basis.isPseudocharacter_iff_basis {ι : Type*} (b : Module.Basis ι A R)
     (T : R →ₗ[A] A) (d : ℕ) :
     IsPseudocharacter T d ↔ (∀ i j, T (b i * b j) = T (b j * b i)) ∧ T 1 = d ∧

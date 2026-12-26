@@ -9,69 +9,75 @@ public import Mathlib.Algebra.Central.Defs
 public import Mathlib.RepresentationTheory.AlgebraRepresentation.Basic
 public import TauCeti.Algebra.Subalgebra.Center.Basic
 import Mathlib.Algebra.Central.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central characters
 
-A central element `z` of a `k`-algebra `A` acts on an `A`-module `M` by an `A`-linear map, because
-`z` commutes with every scalar; this is the algebra homomorphism `TauCeti.centerToEnd`. Since an
-`A`-linear endomorphism commutes with the action of every element of `A`, the centre in fact lands
-in the centre of the commutant `End_A M` (`TauCeti.centerToCenterEnd`). For a simple module the
-commutant is a division algebra, so this centre is a field, but in general not `k`: on the real
-module `ℂ` of the algebra `ℂ` the centre acts through `ℂ` itself.
+A central element $`z` of a $`k`-algebra $`A` acts on an $`A`-module $`M` by an $`A`-linear map,
+because $`z` commutes with every scalar; this is the algebra homomorphism
+{forward}`TauCeti.centerToEnd`. Since an $`A`-linear endomorphism commutes with the action of every
+element of $`A`, the centre in fact lands in the centre of the commutant $`\operatorname{End}_A M`
+({forward}`TauCeti.centerToCenterEnd`). For a simple module the commutant is a division algebra, so
+this centre is a field, but in general not $`k`: on the real module $`\mathbb{C}` of the algebra
+$`\mathbb{C}` the centre acts through $`\mathbb{C}` itself.
 
-When the centre of the commutant is `k`, that is when the structure map `k → Z(End_A M)` is
-bijective, the action of the centre is by honest scalars, and the resulting `k`-algebra
-homomorphism `Z(A) → k` is the **central character** of `M`
-(`TauCeti.centralCharacterOfBijectiveAlgebraMap`). This covers absolutely simple modules, whose
-commutant is `k` itself, and also modules whose commutant is a central division algebra over `k`,
-such as real simple modules with commutant the quaternions. For a finite-dimensional simple module
-over an algebraically closed field `k` the commutant is `k` by Schur's lemma, and
-`TauCeti.centralCharacter` is that special case.
+When the centre of the commutant is $`k`, that is when the structure map
+$`k \to Z(\operatorname{End}_A M)` is bijective, the action of the centre is by honest scalars, and
+the resulting $`k`-algebra homomorphism $`Z(A) \to k` is the *central character* of $`M`
+({forward}`TauCeti.centralCharacterOfBijectiveAlgebraMap`). This covers absolutely simple modules,
+whose commutant is $`k` itself, and also modules whose commutant is a central division algebra over
+$`k`, such as real simple modules with commutant the quaternions. For a finite-dimensional simple
+module over an algebraically closed field $`k` the commutant is $`k` by Schur's lemma, and
+{forward}`TauCeti.centralCharacter` is that special case.
 
-For `A = k[G]` this is the character-theoretic `ωᵪ`. Its value on the class sum of a conjugacy
-class `C` with representative `g` is the entry `χ(g)` of the character table weighted by the class
-size and normalized by the degree: `ωᵪ(K_C) = |C| · χ(g) / χ(1)`, when `χ(1) ≠ 0` in `k`.
+For $`A = k[G]` this is the character-theoretic {forward_lean}`ωᵪ`. Its value on the class sum of a
+conjugacy class $`C` with representative $`g` is the entry $`\chi(g)` of the character table
+weighted by the class size and normalized by the degree:
+$`\omega_\chi(K_C) = |C| \cdot \chi(g) / \chi(1)`, when $`\chi(1) \ne 0` in $`k`.
 
 ## Main definitions
 
-* `TauCeti.centerToEnd`: a central element of `A` acts on an `A`-module by an `A`-linear
-  endomorphism, as a homomorphism of `k`-algebras `Z(A) →ₐ[k] End_A M`. No simplicity or
-  finiteness hypothesis is needed.
-* `TauCeti.centerToCenterEnd`: the same homomorphism, landing in the centre of `End_A M`. When
-  `M` is simple that centre is a field (`IsSimpleRing.isField_center`).
-* `TauCeti.centralCharacterOfBijectiveAlgebraMap`: the central character `Z(A) →ₐ[k] k` of a
-  module whose commutant has centre `k`.
-* `TauCeti.centralCharacter`: the central character `Z(A) →ₐ[k] k` of a finite-dimensional simple
-  module over an algebraically closed field.
+* {forward}`TauCeti.centerToEnd`: a central element of $`A` acts on an $`A`-module by an $`A`-linear
+  endomorphism, as a homomorphism of $`k`-algebras from $`Z(A)` to $`\operatorname{End}_A M`. No
+  simplicity or finiteness hypothesis is needed.
+* {forward}`TauCeti.centerToCenterEnd`: the same homomorphism, landing in the centre of
+  $`\operatorname{End}_A M`. When $`M` is simple that centre is a field
+  ({name (scope := "Mathlib.RingTheory.SimpleRing.Field")}`IsSimpleRing.isField_center`).
+* {forward}`TauCeti.centralCharacterOfBijectiveAlgebraMap`: the central character , a $`k`-algebra
+  homomorphism from $`Z(A)` to $`k`, of a module whose commutant has centre $`k`.
+* {forward}`TauCeti.centralCharacter`: the central character , a $`k`-algebra homomorphism from
+  $`Z(A)` to $`k`, of a finite-dimensional simple module over an algebraically closed field.
 
 ## Main statements
 
-* `TauCeti.smul_eq_centralCharacterOfBijectiveAlgebraMap_smul` and
-  `TauCeti.centralCharacterOfBijectiveAlgebraMap_eq_of_smul_eq`: a central element acts by its
-  central character, which is the only scalar doing so; over a torsion-free module the action on a
-  single nonzero vector determines it
-  (`TauCeti.centralCharacterOfBijectiveAlgebraMap_eq_of_ne_zero_of_smul_eq`).
-* `TauCeti.centralCharacterOfBijectiveAlgebraMap_congr`: isomorphic modules have the same central
-  character.
-* `TauCeti.bijective_algebraMap_center_end_of_isCentral`: the hypothesis of
-  `TauCeti.centralCharacterOfBijectiveAlgebraMap` holds when `k` acts faithfully and the commutant
-  is a central `k`-algebra (`Algebra.IsCentral`), that is every central endomorphism of the
-  commutant is a scalar.
-* `TauCeti.smul_eq_centralCharacter_smul`: the defining property, that a central element acts as
-  multiplication by its central character.
-* `TauCeti.centralCharacter_eq_of_smul_eq`: the central character is the *only* scalar with that
-  property, in the form asking for the equality at every vector.
-* `TauCeti.centralCharacter_eq_of_ne_zero_of_smul_eq`: the sharper form, computing the central
-  character from the action on a single nonzero vector.
+* {forward}`TauCeti.smul_eq_centralCharacterOfBijectiveAlgebraMap_smul` and
+  {forward}`TauCeti.centralCharacterOfBijectiveAlgebraMap_eq_of_smul_eq`: a central element acts by
+  its central character, which is the only scalar doing so; over a torsion-free module the action on
+  a single nonzero vector determines it
+  ({forward}`TauCeti.centralCharacterOfBijectiveAlgebraMap_eq_of_ne_zero_of_smul_eq`).
+* {forward}`TauCeti.centralCharacterOfBijectiveAlgebraMap_congr`: isomorphic modules have the same
+  central character.
+* {forward}`TauCeti.bijective_algebraMap_center_end_of_isCentral`: the hypothesis of
+  {forward}`TauCeti.centralCharacterOfBijectiveAlgebraMap` holds when $`k` acts faithfully and the
+  commutant is a central $`k`-algebra ({name}`Algebra.IsCentral`), that is every central
+  endomorphism of the commutant is a scalar.
+* {forward}`TauCeti.smul_eq_centralCharacter_smul`: the defining property, that a central element
+  acts as multiplication by its central character.
+* {forward}`TauCeti.centralCharacter_eq_of_smul_eq`: the central character is the _only_ scalar with
+  that property, in the form asking for the equality at every vector.
+* {forward}`TauCeti.centralCharacter_eq_of_ne_zero_of_smul_eq`: the sharper form, computing the
+  central character from the action on a single nonzero vector.
 
 ## References
 
 Central characters are treated here for any module over an arbitrary algebra whose commutant has
-centre `k`, with the finite-dimensional simple module over an algebraically closed field as the
-special case `TauCeti.centralCharacter`.
-See I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 3, or C. W. Curtis and I. Reiner,
-*Representation Theory of Finite Groups and Associative Algebras*, §33.
+centre $`k`, with the finite-dimensional simple module over an algebraically closed field as the
+special case {forward}`TauCeti.centralCharacter`.
+See I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 3, or C. W. Curtis and I. Reiner,
+_Representation Theory of Finite Groups and Associative Algebras_, §33.
 -/
 
 public section
@@ -87,11 +93,12 @@ section CenterToEnd
 variable (k : Type u) [CommSemiring k] (A : Type v) [Semiring A] [Algebra k A]
 variable (M : Type w) [AddCommMonoid M] [Module A M] [Module k M] [IsScalarTower k A M]
 
-/-- A central element of `A` acts on an `A`-module `M` by an `A`-linear endomorphism, and doing so
-is a homomorphism of `k`-algebras from the centre of `A` to `End_A M`.
+/-- A central element of {lean}`A` acts on an {lean}`A`-module {lean}`M` by an {lean}`A`-linear
+endomorphism, and doing so is a homomorphism of {lean}`k`-algebras from the centre of {lean}`A` to
+$`\operatorname{End}_A M`.
 
-Centrality is exactly what makes the action `A`-linear rather than merely additive; Mathlib's
-`Module.End.smulLeft` packages the individual endomorphism. -/
+Centrality is exactly what makes the action {lean}`A`-linear rather than merely additive; Mathlib's
+{name}`Module.End.smulLeft` packages the individual endomorphism. -/
 def centerToEnd : Subalgebra.center k A →ₐ[k] Module.End A M where
   toFun z := Module.End.smulLeft (M := M) (z : A)
     (Semigroup.mem_center_iff.mpr (Subalgebra.mem_center_iff.mp z.property))
@@ -107,14 +114,16 @@ theorem centerToEnd_apply (z : Subalgebra.center k A) (m : M) :
     centerToEnd k A M z m = (z : A) • m :=
   (rfl)
 
-/-- A central element acts by an endomorphism commuting with every `A`-linear endomorphism. -/
+/-- A central element acts by an endomorphism commuting with every {lean}`A`-linear endomorphism. -/
 theorem centerToEnd_mem_center (z : Subalgebra.center k A) :
     centerToEnd k A M z ∈ Subalgebra.center k (Module.End A M) :=
   Subalgebra.mem_center_iff.mpr fun f => by ext m; simp
 
-/-- The action of the centre of `A` on an `A`-module lands in the centre of the commutant
-`End_A M`, as a homomorphism of `k`-algebras. For a simple module `End_A M` is a division algebra,
-so the target is a field (`IsSimpleRing.isField_center`); it need not be `k`. -/
+/-- The action of the centre of {lean}`A` on an {lean}`A`-module lands in the centre of the
+commutant $`\operatorname{End}_A M`, as a homomorphism of {lean}`k`-algebras. For a simple module
+$`\operatorname{End}_A M` is a division algebra, so the target is a field
+({name (scope := "Mathlib.RingTheory.SimpleRing.Field")}`IsSimpleRing.isField_center`); it need not
+be {lean}`k`. -/
 def centerToCenterEnd : Subalgebra.center k A →ₐ[k] Subalgebra.center k (Module.End A M) :=
   (centerToEnd k A M).codRestrict _ (centerToEnd_mem_center k A M)
 
@@ -133,9 +142,10 @@ section OfBijective
 variable (k : Type u) [CommSemiring k] (A : Type v) [Semiring A] [Algebra k A]
 variable (M : Type w) [AddCommMonoid M] [Module A M] [Module k M] [IsScalarTower k A M]
 
-/-- If `k` acts faithfully on `M` and the commutant `End_A M` is a central `k`-algebra, that is
-every endomorphism in its centre is a scalar, then the structure map `k → Z(End_A M)` is bijective.
-This is the hypothesis of `TauCeti.centralCharacterOfBijectiveAlgebraMap`. -/
+/-- If {lean}`k` acts faithfully on {lean}`M` and the commutant $`\operatorname{End}_A M` is a
+central {lean}`k`-algebra, that is every endomorphism in its centre is a scalar, then the structure
+map $`k \to Z(\operatorname{End}_A M)` is bijective. This is the hypothesis of
+{forward}`TauCeti.centralCharacterOfBijectiveAlgebraMap`. -/
 theorem bijective_algebraMap_center_end_of_isCentral [FaithfulSMul k M]
     [Algebra.IsCentral k (Module.End A M)] :
     Function.Bijective (algebraMap k (Subalgebra.center k (Module.End A M))) := by
@@ -147,16 +157,18 @@ theorem bijective_algebraMap_center_end_of_isCentral [FaithfulSMul k M]
 
 variable (h : Function.Bijective (algebraMap k (Subalgebra.center k (Module.End A M))))
 
-/-- The **central character** of an `A`-module `M` whose commutant `End_A M` has centre `k`,
-meaning that the structure map `k → Z(End_A M)` is bijective: the homomorphism of `k`-algebras
-recording the scalar by which each central element of `A` acts on `M`.
+/-- The *central character* of an {lean}`A`-module {lean}`M` whose commutant
+$`\operatorname{End}_A M` has centre {lean}`k`, meaning that the structure map
+$`k \to Z(\operatorname{End}_A M)` is bijective: the homomorphism of {lean}`k`-algebras recording
+the scalar by which each central element of {lean}`A` acts on {lean}`M`.
 
-The hypothesis holds when the commutant is `k` itself
-(`TauCeti.bijective_algebraMap_center_of_bijective`), that is for an absolutely simple module, and
-in particular for a finite-dimensional simple module over an algebraically closed field
-(`TauCeti.centralCharacter`). It also holds for modules whose commutant is a central division
-algebra over `k`, such as real simple modules with commutant the quaternions, and for isotypic
-modules `S ^ n` of such a module `S`. It fails for real simple modules with commutant `ℂ`. -/
+The hypothesis holds when the commutant is {lean}`k` itself
+({name}`TauCeti.bijective_algebraMap_center_of_bijective`), that is for an absolutely simple module,
+and in particular for a finite-dimensional simple module over an algebraically closed field
+({forward}`TauCeti.centralCharacter`). It also holds for modules whose commutant is a central
+division algebra over {lean}`k`, such as real simple modules with commutant the quaternions, and for
+isotypic modules $`S^n` of such a module $`S`. It fails for real simple modules with commutant
+$`\mathbb{C}`. -/
 noncomputable def centralCharacterOfBijectiveAlgebraMap : Subalgebra.center k A →ₐ[k] k :=
   (AlgEquiv.ofBijective (Algebra.ofId k (Subalgebra.center k (Module.End A M))) h).symm.toAlgHom
     |>.comp (centerToCenterEnd k A M)
@@ -185,7 +197,7 @@ theorem centralCharacterOfBijectiveAlgebraMap_eq_of_smul_eq {z : Subalgebra.cent
     ext m
     simp [hc]
 
-/-- **Isomorphic modules have the same central character.** -/
+/-- *Isomorphic modules have the same central character.* -/
 theorem centralCharacterOfBijectiveAlgebraMap_congr {N : Type*} [AddCommMonoid N] [Module A N]
     [Module k N] [IsScalarTower k A N]
     {hN : Function.Bijective (algebraMap k (Subalgebra.center k (Module.End A N)))}
@@ -224,14 +236,14 @@ variable (k : Type u) [Field k] [IsAlgClosed k] (A : Type v) [Ring A] [Algebra k
 variable (M : Type w) [AddCommGroup M] [Module A M] [Module k M] [IsScalarTower k A M]
 variable [IsSimpleModule A M] [FiniteDimensional k M]
 
-/-- The **central character** of a finite-dimensional simple module `M` over a `k`-algebra `A`,
-for `k` algebraically closed: the homomorphism of `k`-algebras recording the scalar by which each
-central element of `A` acts on `M`.
+/-- The *central character* of a finite-dimensional simple module {lean}`M` over a {lean}`k`-algebra
+{lean}`A`, for {lean}`k` algebraically closed: the homomorphism of {lean}`k`-algebras recording the
+scalar by which each central element of {lean}`A` acts on {lean}`M`.
 
-The scalar exists because the action of a central element is `A`-linear (`TauCeti.centerToEnd`)
-and every `A`-linear endomorphism of `M` is a scalar (Schur's lemma,
-`IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed`), so this is
-`TauCeti.centralCharacterOfBijectiveAlgebraMap`. -/
+The scalar exists because the action of a central element is {lean}`A`-linear
+({name}`TauCeti.centerToEnd`) and every {lean}`A`-linear endomorphism of {lean}`M` is a scalar
+(Schur's lemma, {name}`IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed`), so this is
+{name}`TauCeti.centralCharacterOfBijectiveAlgebraMap`. -/
 noncomputable def centralCharacter : Subalgebra.center k A →ₐ[k] k :=
   centralCharacterOfBijectiveAlgebraMap k A M
     (bijective_algebraMap_center_of_bijective

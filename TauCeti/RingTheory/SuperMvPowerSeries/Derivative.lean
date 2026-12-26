@@ -8,63 +8,75 @@ module
 public import TauCeti.RingTheory.SuperMvPowerSeries.Basic
 import TauCeti.Data.Finsupp.Antidiagonal
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives of power series in supercommuting variables
 
-For a label `γ`, this file constructs the right partial derivative `∂/∂p_γ` of power series in the
-supercommuting variables `p_η` (`TauCeti.SuperMvPowerSeries.pderiv`). It removes one copy of `p_γ`
-from the right end of each normal-ordered monomial: since
-`p^J p_γ = (-1) ^ ε(J, γ) p^(J + γ)`, where `ε(J, γ)` (`TauCeti.koszulExponent`) counts the odd
-variables of `J` larger than `γ` when `γ` is odd, its coefficients are
+For a label $`\gamma`, this file constructs the right partial derivative
+$`\partial/\partial p_{\gamma}` of power series in the supercommuting variables $`p_{\eta}`
+({forward}`TauCeti.SuperMvPowerSeries.pderiv`). It removes one copy of $`p_{\gamma}` from the right
+end of each normal-ordered monomial: since
+$`p^J p_{\gamma} = (-1)^{\varepsilon}(J, \gamma) p^{J + \gamma}`, where $`\varepsilon(J, \gamma)`
+({name}`TauCeti.koszulExponent`) counts the odd variables of $`J` larger than $`\gamma` when
+$`\gamma` is odd, its coefficients are
 
-`(∂f/∂p_γ)_J = (J γ + 1) • (-1) ^ ε(J, γ) • f_(J + γ)`
+$`(\partial f/\partial p_{\gamma})_J = (J \gamma + 1) \cdot (-1)^{\varepsilon}(J, \gamma) \cdot f_{J + \gamma}`
 
-(`TauCeti.SuperMvPowerSeries.coeff_pderiv`). The coefficients stay on the left, so no twist by `σ`
-enters. The factor `J γ + 1` is the exponent of an even variable; for an odd variable it is `1`
-wherever `f_(J + γ)` can be nonzero.
+({forward}`TauCeti.SuperMvPowerSeries.coeff_pderiv`). The coefficients stay on the left, so no twist
+by $`\sigma` enters. The factor $`J \gamma + 1` is the exponent of an even variable; for an odd
+variable it is $`1` wherever $`f_{J + \gamma}` can be nonzero.
 
 The right derivative in an even variable is a derivation, and the one in an odd variable is a
-derivation twisted on the right by the parity twist `TauCeti.SuperMvPowerSeries.twist`:
+derivation twisted on the right by the parity twist {name}`TauCeti.SuperMvPowerSeries.twist`:
 
-* `∂(x y) = x ∂y + ∂x y` for even `γ` (`TauCeti.SuperMvPowerSeries.pderiv_mul_of_even`);
-* `∂(x y) = x ∂y + ∂x twist(y)` for odd `γ` (`TauCeti.SuperMvPowerSeries.pderiv_mul_of_odd`).
+* $`\partial(x y) = x \partial y + \partial x y` for even $`\gamma`
+  ({forward}`TauCeti.SuperMvPowerSeries.pderiv_mul_of_even`);
+* $`\partial(x y) = x \partial y + \partial x \operatorname{twist}(y)` for odd $`\gamma`
+  ({forward}`TauCeti.SuperMvPowerSeries.pderiv_mul_of_odd`).
 
-When `σ` is the parity involution of the coefficients, the second rule is the usual right Leibniz
-rule `∂(x y) = x ∂y + (-1) ^ |y| ∂x y` for homogeneous `y`. Derivatives in two variables
-supercommute, `∂_γ ∂_η = (-1) ^ (par γ * par η) ∂_η ∂_γ`
-(`TauCeti.SuperMvPowerSeries.pderiv_pderiv_comm`), and in particular the derivative in an odd
-variable squares to zero (`TauCeti.SuperMvPowerSeries.pderiv_pderiv_self_of_odd`).
+When $`\sigma` is the parity involution of the coefficients, the second rule is the usual right
+Leibniz rule $`\partial(x y) = x \partial y + (-1)^{|y|} \partial x \, y` for homogeneous $`y`.
+Derivatives in two variables supercommute,
+$`\partial_{\gamma} \partial_{\eta} = (-1)^{\operatorname{par}(\gamma) \cdot \operatorname{par}(\eta)} \partial_{\eta} \partial_{\gamma}`
+({forward}`TauCeti.SuperMvPowerSeries.pderiv_pderiv_comm`), and in particular the derivative in an
+odd variable squares to zero ({forward}`TauCeti.SuperMvPowerSeries.pderiv_pderiv_self_of_odd`).
 
-In symplectic field theory the variables `p_γ` are attached to the positive ends of holomorphic
-curves. Their right derivatives enter the Poisson bracket of rational SFT, and the right action
-`q_γ ↦ κ_γ ℏ ∂/∂p_γ` of the variables of a positive end on the potential of a cobordism
-(Eliashberg–Givental–Hofer, §2.2, the two representations of the Weyl algebra on p. 49;
-Latschev, §2.1).
+In symplectic field theory the variables $`p_{\gamma}` are attached to the positive ends of
+holomorphic curves. Their right derivatives enter the Poisson bracket of rational SFT, and the right
+action $`q_{\gamma} \mapsto \kappa_{\gamma} \hbar \, \partial/\partial p_{\gamma}` of the variables
+of a positive end on the potential of a cobordism (Eliashberg–Givental–Hofer, §2.2, the two
+representations of the Weyl algebra on p. 49; Latschev, §2.1).
 
-The construction and its API are modelled on Mathlib's commutative `MvPowerSeries.pderiv`
-(`Mathlib/RingTheory/MvPowerSeries/Derivative.lean`), with the same coefficient shape
-`(n i + 1) * f_(n + single i 1)` and lemma names, generalized here by the Koszul signs and the
-twisted Leibniz rule.
+The construction and its API are modelled on Mathlib's commutative
+{name (scope := "Mathlib.RingTheory.MvPowerSeries.Derivative")}`MvPowerSeries.pderiv`
+({module -checked}`Mathlib.RingTheory.MvPowerSeries.Derivative`), with the same coefficient shape
+$`(n(i) + 1) \cdot f_{n + \operatorname{single}(i, 1)}` and lemma names, generalized here by the
+Koszul signs and the twisted Leibniz rule.
 
 ## Main definitions
 
-* `TauCeti.SuperMvPowerSeries.pderiv γ`: the right partial derivative in `p_γ`, an `R`-linear map.
+* {forward}`TauCeti.SuperMvPowerSeries.pderiv` γ: the right partial derivative in $`p_{\gamma}`, an
+  $`R`-linear map.
 
 ## Main results
 
-* `TauCeti.SuperMvPowerSeries.coeff_pderiv`: the coefficients of a derivative.
-* `TauCeti.SuperMvPowerSeries.pderiv_X`: `∂p_η/∂p_γ` is `1` if `η = γ` and `0` otherwise.
-* `TauCeti.SuperMvPowerSeries.pderiv_C_mul`: the derivative is linear over the coefficients.
-* `TauCeti.SuperMvPowerSeries.pderiv_mul_of_even`, `TauCeti.SuperMvPowerSeries.pderiv_mul_of_odd`:
-  the Leibniz rules.
-* `TauCeti.SuperMvPowerSeries.pderiv_pderiv_comm`: partial derivatives supercommute.
+* {forward}`TauCeti.SuperMvPowerSeries.coeff_pderiv`: the coefficients of a derivative.
+* {forward}`TauCeti.SuperMvPowerSeries.pderiv_X`: $`\partial p_{\eta}/\partial p_{\gamma}` is $`1`
+  if $`\eta = \gamma` and $`0` otherwise.
+* {forward}`TauCeti.SuperMvPowerSeries.pderiv_C_mul`: the derivative is linear over the
+  coefficients.
+* {forward}`TauCeti.SuperMvPowerSeries.pderiv_mul_of_even`,
+  {forward}`TauCeti.SuperMvPowerSeries.pderiv_mul_of_odd`: the Leibniz rules.
+* {forward}`TauCeti.SuperMvPowerSeries.pderiv_pderiv_comm`: partial derivatives supercommute.
 
 ## References
 
-* Y. Eliashberg, A. Givental and H. Hofer, *Introduction to symplectic field theory*, Geom. Funct.
+* Y. Eliashberg, A. Givental and H. Hofer, _Introduction to symplectic field theory_, Geom. Funct.
   Anal. (2000), Special Volume, Part II, 560–673, §2.2.
-* J. Latschev, *Remarks on the rational SFT formalism*, arXiv:2212.01814, §2.1.
+* J. Latschev, _Remarks on the rational SFT formalism_, arXiv:2212.01814, §2.1.
 -/
 
 public section
@@ -83,7 +95,8 @@ variable {Γ : Type*} [LinearOrder Γ] {par : Γ → ZMod 2} {R Q : Type*} [Comm
 
 /-! ### Sign identities for removing a variable -/
 
-/-- The sign for removing `p_γ` from the right of `p^K p^(L + γ)`, read through `p^L`. -/
+/-- The sign for removing $`p_{\gamma}` from the right of $`p^K p^{L + \gamma}`, read through
+$`p^L`. -/
 private theorem neg_one_pow_koszulExponent_add_single_snd (K L : Γ →₀ ℕ) (γ : Γ) :
     (-1 : ℤˣ) ^ koszulExponent par (K + L) (single γ 1) *
         (-1) ^ koszulExponent par K (L + single γ 1) =
@@ -93,8 +106,9 @@ private theorem neg_one_pow_koszulExponent_add_single_snd (K L : Γ →₀ ℕ) 
   congr 1
   omega
 
-/-- Moving `p_γ` once across all of `p^L`, in both directions, costs the odd degree of `L` when `γ`
-is odd, apart from `p_γ` itself; when `γ` is even it costs nothing. -/
+/-- Moving $`p_{\gamma}` once across all of $`p^L`, in both directions, costs the odd degree of
+{lean}`L` when {lean}`γ` is odd, apart from $`p_{\gamma}` itself; when {lean}`γ` is even it costs
+nothing. -/
 private theorem koszulExponent_single_add_koszulExponent_single (γ : Γ) (L : Γ →₀ ℕ) :
     koszulExponent par L (single γ 1) + koszulExponent par (single γ 1) L +
         oddDegree par (single γ 1) * L γ =
@@ -113,7 +127,8 @@ private theorem koszulExponent_single_add_koszulExponent_single (γ : Γ) (L : �
     · rcases (par γ).eq_zero_or_eq_one with hγ | hγ <;>
         rcases (par η).eq_zero_or_eq_one with hη | hη <;> simp [hγ, hη, h, h.ne, h.not_gt]
 
-/-- The sign for removing `p_γ` from the right of `p^(K + γ) p^L`, read through `p^K`. -/
+/-- The sign for removing $`p_{\gamma}` from the right of $`p^{K + \gamma} p^L`, read through
+$`p^K`. -/
 private theorem neg_one_pow_koszulExponent_add_single_fst (K L : Γ →₀ ℕ) (γ : Γ) :
     (-1 : ℤˣ) ^ koszulExponent par K L * (-1) ^ (oddDegree par (single γ 1) * oddDegree par L) *
         (-1) ^ koszulExponent par K (single γ 1) =
@@ -128,10 +143,11 @@ private theorem neg_one_pow_koszulExponent_add_single_fst (K L : Γ →₀ ℕ) 
 /-! ### The partial derivative -/
 
 variable (par σ) in
-/-- The **right partial derivative** `∂/∂p_γ` of a power series in supercommuting variables. It
-removes `p_γ` from the right end of each normal-ordered monomial, so that
-`(∂f/∂p_γ)_J = (J γ + 1) • (-1) ^ ε(J, γ) • f_(J + γ)` (`coeff_pderiv`), where `ε` is the Koszul
-exponent. -/
+/-- The *right partial derivative* $`\partial/\partial p_{\gamma}` of a power series in
+supercommuting variables. It removes $`p_{\gamma}` from the right end of each normal-ordered
+monomial, so that
+$`(\partial f/\partial p_{\gamma})_J = (J \gamma + 1) \cdot (-1)^{\varepsilon}(J, \gamma) \cdot f_{J + \gamma}`
+({forward}`coeff_pderiv`), where $`\varepsilon` is the Koszul exponent. -/
 def pderiv (γ : Γ) : SuperMvPowerSeries par σ →ₗ[R] SuperMvPowerSeries par σ where
   toFun x := ⟨fun J => ((J γ : Q) + 1) * ((-1 : ℤˣ) ^ koszulExponent par J (single γ 1) •
       x.coeff (J + single γ 1)), fun hJ => by
@@ -152,7 +168,7 @@ theorem coeff_pderiv (γ : Γ) (x : SuperMvPowerSeries par σ) (J : Γ →₀ �
         ((-1 : ℤˣ) ^ koszulExponent par J (single γ 1) • x.coeff (J + single γ 1)) :=
   (rfl)
 
-/-- The derivative of a monomial containing `p_γ`. -/
+/-- The derivative of a monomial containing $`p_{\gamma}`. -/
 theorem pderiv_monomial_add_single {γ : Γ} {J : Γ →₀ ℕ}
     (hJ : OddSquarefree par (J + single γ 1)) (a : Q) :
     pderiv par σ γ (monomial par σ (J + single γ 1) a) =
@@ -164,7 +180,7 @@ theorem pderiv_monomial_add_single {γ : Γ} {J : Γ →₀ ℕ}
   · rw [coeff_monomial_ne hK, coeff_monomial_ne (add_left_injective _ |>.ne hK)]
     simp
 
-/-- The derivative of a monomial not containing `p_γ` vanishes. -/
+/-- The derivative of a monomial not containing $`p_{\gamma}` vanishes. -/
 theorem pderiv_monomial_of_eq_zero {γ : Γ} {J : Γ →₀ ℕ} (hJ : J γ = 0) (a : Q) :
     pderiv par σ γ (monomial par σ J a) = 0 := by
   ext K
@@ -209,8 +225,8 @@ theorem pderiv_C_mul (γ : Γ) (a : Q) (x : SuperMvPowerSeries par σ) :
 
 /-! ### The Leibniz rules -/
 
-/-- The coefficient of `x * ∂y/∂p_γ` at `J`, as a sum over the splittings of `J + γ`, each
-weighted by its exponent of `p_γ` on the right. -/
+/-- The coefficient of $`x \cdot \partial y/\partial p_{\gamma}` at {lean}`J`, as a sum over the
+splittings of $`J + \gamma`, each weighted by its exponent of $`p_{\gamma}` on the right. -/
 private theorem coeff_mul_pderiv (γ : Γ) (x y : SuperMvPowerSeries par σ) {J : Γ →₀ ℕ}
     (hJ : OddSquarefree par J) :
     (x * pderiv par σ γ y).coeff J =
@@ -227,8 +243,9 @@ private theorem coeff_mul_pderiv (γ : Γ) (x y : SuperMvPowerSeries par σ) {J 
     mul_smul_comm, ← hp, neg_one_pow_koszulExponent_add_single_snd, smul_comm _ (_ + 1),
     smul_smul]
 
-/-- The coefficient of `∂x/∂p_γ * w` at `J`, for `w` the `|γ|₁`-fold parity twist of `y`, as a sum
-over the splittings of `J + γ`, each weighted by its exponent of `p_γ` on the left. -/
+/-- The coefficient of $`\partial x/\partial p_{\gamma} \cdot w` at {lean}`J`, for {lean}`w` the
+$`|\gamma|_1`-fold parity twist of {lean}`y`, as a sum over the splittings of $`J + \gamma`, each
+weighted by its exponent of $`p_{\gamma}` on the left. -/
 private theorem coeff_pderiv_mul (γ : Γ) (x y w : SuperMvPowerSeries par σ)
     (hw : ∀ L, w.coeff L = ((-1 : ℤˣ) ^ (oddDegree par (single γ 1) * oddDegree par L)) •
       (σ ^ oddDegree par (single γ 1)) (y.coeff L)) {J : Γ →₀ ℕ} (hJ : OddSquarefree par J) :
@@ -251,8 +268,8 @@ private theorem coeff_pderiv_mul (γ : Γ) (x y w : SuperMvPowerSeries par σ)
     smul_mul_assoc, mul_smul_comm, hσ, ← hp, smul_comm _ (_ + 1), smul_smul, ← mul_assoc]
   rw [neg_one_pow_koszulExponent_add_single_fst]
 
-/-- The Leibniz rule for the derivative in `p_γ`, for a factor `w` on the right which is `y`
-twisted `|γ|₁` times by the parity twist. -/
+/-- The Leibniz rule for the derivative in $`p_{\gamma}`, for a factor {lean}`w` on the right which
+is {lean}`y` twisted $`|\gamma|_1` times by the parity twist. -/
 private theorem pderiv_mul_of_coeff_eq (γ : Γ) (x y w : SuperMvPowerSeries par σ)
     (hw : ∀ L, w.coeff L = ((-1 : ℤˣ) ^ (oddDegree par (single γ 1) * oddDegree par L)) •
       (σ ^ oddDegree par (single γ 1)) (y.coeff L)) :
@@ -299,21 +316,22 @@ private theorem pderiv_mul_of_coeff_eq (γ : Γ) (x y w : SuperMvPowerSeries par
       · simp [coeff_eq_zero_of_not_oddSquarefree _ hL]
     · simp [coeff_eq_zero_of_not_oddSquarefree _ hK]
 
-/-- **The Leibniz rule in an even variable**: the right derivative in an even variable `p_γ` is a
-derivation. -/
+/-- *The Leibniz rule in an even variable*: the right derivative in an even variable $`p_{\gamma}`
+is a derivation. -/
 theorem pderiv_mul_of_even {γ : Γ} (hγ : par γ = 0) (x y : SuperMvPowerSeries par σ) :
     pderiv par σ γ (x * y) = x * pderiv par σ γ y + pderiv par σ γ x * y :=
   pderiv_mul_of_coeff_eq γ x y y fun L => by simp [hγ]
 
-/-- **The Leibniz rule in an odd variable**: the right derivative in an odd variable `p_γ` is a
-derivation twisted on the right by the parity twist, `∂(x y) = x ∂y + ∂x twist(y)`. -/
+/-- *The Leibniz rule in an odd variable*: the right derivative in an odd variable $`p_{\gamma}` is
+a derivation twisted on the right by the parity twist,
+$`\partial(x y) = x \partial y + \partial x \operatorname{twist}(y)`. -/
 theorem pderiv_mul_of_odd {γ : Γ} (hγ : par γ = 1) (x y : SuperMvPowerSeries par σ) :
     pderiv par σ γ (x * y) = x * pderiv par σ γ y + pderiv par σ γ x * twist par σ y :=
   pderiv_mul_of_coeff_eq γ x y _ fun L => by simp [hγ]
 
 /-! ### Supercommutation of partial derivatives -/
 
-/-- **The derivative in an odd variable squares to zero.** -/
+/-- *The derivative in an odd variable squares to zero.* -/
 theorem pderiv_pderiv_self_of_odd {γ : Γ} (hγ : par γ = 1) (x : SuperMvPowerSeries par σ) :
     pderiv par σ γ (pderiv par σ γ x) = 0 := by
   ext J
@@ -321,7 +339,9 @@ theorem pderiv_pderiv_self_of_odd {γ : Γ} (hγ : par γ = 1) (x : SuperMvPower
     simpa using (oddSquarefree_add_single_iff.mp h).2 hγ
   simp [coeff_eq_zero_of_not_oddSquarefree _ hJ]
 
-/-- **Partial derivatives supercommute**: `∂_γ ∂_η = (-1) ^ (par γ * par η) ∂_η ∂_γ`. -/
+/-- *Partial derivatives supercommute*:
+$`\partial_{\gamma} \partial_{\eta} = (-1)^{\operatorname{par}(\gamma) \cdot \operatorname{par}(\eta)} \partial_{\eta} \partial_{\gamma}`.
+-/
 theorem pderiv_pderiv_comm (γ η : Γ) (x : SuperMvPowerSeries par σ) :
     pderiv par σ γ (pderiv par σ η x) =
       ((-1 : ℤˣ) ^ (par γ * par η)) • pderiv par σ η (pderiv par σ γ x) := by
@@ -341,7 +361,7 @@ theorem pderiv_pderiv_comm (γ η : Γ) (x : SuperMvPowerSeries par σ) :
     neg_one_pow_koszulExponent_single_single_swap par hne]
   simp only [mul_left_comm, mul_assoc]
 
-/-- The derivative in `p_γ` has parity `par γ` for the parity twist. -/
+/-- The derivative in $`p_{\gamma}` has parity {lean}`par γ` for the parity twist. -/
 theorem pderiv_twist (γ : Γ) (x : SuperMvPowerSeries par σ) :
     pderiv par σ γ (twist par σ x) = ((-1 : ℤˣ) ^ par γ) • twist par σ (pderiv par σ γ x) := by
   ext J

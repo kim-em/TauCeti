@@ -7,25 +7,29 @@ module
 
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.RingTheory.Trace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace on the ideal of an idempotent
 
-For an idempotent `c` of a finite-dimensional commutative algebra `A` over a field `K`, the ideal
-`c A` is a representation of `A` over `K`, and the trace of `x` on it is `Tr_{A/K} (c x)`
-(`IsIdempotentElem.trace_lsmul_span_singleton`). Multiplication by `c x` maps `A` onto `c A`, and
-`c` acts as the identity on `c A`, so this is the cyclicity of the trace.
+For an idempotent $`c` of a finite-dimensional commutative algebra $`A` over a field $`K`, the ideal
+$`c A` is a representation of $`A` over $`K`, and the trace of $`x` on it is
+$`\operatorname{Tr}_{A/K} (c x)` ({forward}`IsIdempotentElem.trace_lsmul_span_singleton`).
+Multiplication by $`c x` maps $`A` onto $`c A`, and $`c` acts as the identity on $`c A`, so this is
+the cyclicity of the trace.
 
-Taking `x = 1`, the trace of `c` itself is the dimension of `c A`
-(`IsIdempotentElem.trace_eq_finrank_span_singleton`); over an ordered field it is therefore
-positive when `c ≠ 0` (`IsIdempotentElem.trace_pos`).
+Taking $`x = 1`, the trace of $`c` itself is the dimension of $`c A`
+({forward}`IsIdempotentElem.trace_eq_finrank_span_singleton`); over an ordered field it is therefore
+positive when $`c \ne 0` ({forward}`IsIdempotentElem.trace_pos`).
 -/
 
 public section
 
-/-- **The trace on the ideal of an idempotent.** For an idempotent `c` of a finite-dimensional
-commutative algebra `A` over a field `K`, the trace of multiplication by `x` on the ideal `c A` is
-`Tr_{A/K} (c x)`. -/
+/-- *The trace on the ideal of an idempotent.* For an idempotent {lean}`c` of a finite-dimensional
+commutative algebra {lean}`A` over a field {lean}`K`, the trace of multiplication by {lean}`x` on
+the ideal $`c A` is $`\operatorname{Tr}_{A/K} (c x)`. -/
 theorem IsIdempotentElem.trace_lsmul_span_singleton {K A : Type*} [Field K] [CommRing A]
     [Algebra K A] [FiniteDimensional K A] {c : A} (hc : IsIdempotentElem c) (x : A) :
     LinearMap.trace K (Ideal.span {c}) (Algebra.lsmul K K (Ideal.span {c}) x) =
@@ -45,8 +49,8 @@ theorem IsIdempotentElem.trace_lsmul_span_singleton {K A : Type*} [Field K] [Com
   ext y
   simp [g, mul_comm y]
 
-/-- The trace of an idempotent `c` of a finite-dimensional commutative algebra `A` over a field `K`
-is the dimension of the ideal `c A`, viewed in `K`. -/
+/-- The trace of an idempotent {lean}`c` of a finite-dimensional commutative algebra {lean}`A` over
+a field {lean}`K` is the dimension of the ideal $`c A`, viewed in {lean}`K`. -/
 theorem IsIdempotentElem.trace_eq_finrank_span_singleton {K A : Type*} [Field K] [CommRing A]
     [Algebra K A] [FiniteDimensional K A] {c : A} (hc : IsIdempotentElem c) :
     Algebra.trace K A c = Module.finrank K (Ideal.span {c}) := by

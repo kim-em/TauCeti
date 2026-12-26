@@ -8,12 +8,14 @@ module
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import TauCeti.RingTheory.Regular.IsSMulRegular
 
+set_option doc.verso true
+
 /-!
 # Central elements on Artinian modules
 
 A linear map out of a module with atomic submodule lattice is injective exactly when it kills no
 simple submodule. Consequently, a central element of a ring is regular on an Artinian module
-exactly when it annihilates no simple subquotient. In particular, applying this to `z - 1`
+exactly when it annihilates no simple subquotient. In particular, applying this to $`z - 1`
 detects the absence of nonzero vectors fixed by a central group element on an Artinian
 group-algebra module.
 
@@ -21,15 +23,17 @@ For the subquotient criterion, the forward implication uses the descending chain
 injective scalar action on a submodule is surjective there, so regularity passes to its quotients.
 The reverse implication is detected by a simple submodule of the kernel.
 
-The application to central group elements occurs in the finite-module dévissage of
-[ShortProof], `grh/src/Lib/General/Algebra/CartanMap` in
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision
-`72fead102f663d5c7a407964a13dc0cf9d977207`. The criterion is stated for arbitrary central ring
-elements, using the lattice of submodules.
+The application to central group elements occurs in the finite-module dévissage of \[ShortProof\],
+[grh/src/Lib/General/Algebra/CartanMap](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/CartanMap.lean)
+in [lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. The criterion is stated for arbitrary
+central ring elements, using the lattice of submodules.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III (composition factors).
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III (composition factors).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

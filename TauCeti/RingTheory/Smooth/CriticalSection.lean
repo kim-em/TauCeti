@@ -17,62 +17,68 @@ import TauCeti.RingTheory.Kaehler.UnramifiedBase
 import TauCeti.RingTheory.Spectrum.Prime.Point
 import TauCeti.RingTheory.TensorProduct.ResidueField
 import TauCeti.RingTheory.Unramified.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions critical along a section of étale coordinates, and at a nondegenerate point
 
-Let `W` be a smooth `A`-algebra and `x : ι → W` étale coordinates: finitely many elements whose
-differentials form a basis of `Ω[W⁄A]`. Their common zero locus `W ⧸ (x)` is étale over `A`, as
-the base change of the étale map `A[Xᵢ] → W`, `Xᵢ ↦ xᵢ`, along `Xᵢ ↦ 0`
-(`Module.Basis.etale_quotient_span_range`).
+Let $`W` be a smooth $`A`-algebra and $`x : \iota \to W` étale coordinates: finitely many elements
+whose differentials form a basis of $`\Omega[W/A]`. Their common zero locus $`W / (x)` is étale over
+$`A`, as the base change of the étale map $`A[X_i] \to W`, $`X_i \mapsto x_i`, along
+$`X_i \mapsto 0` ({name}`Module.Basis.etale_quotient_span_range`).
 
-Let `f ∈ W` be critical along this section, in the sense that `df ∈ (x) • Ω[W⁄A]`. Then, étale
-locally on the base and on `W` around any point `P` of the section, `f` is a function on the base
-plus an element of `(x) ^ 2`: there are an étale `A`-algebra `A'`, an étale `W`-algebra `W'` over
-`A'` in which `x` are again étale coordinates, a prime `P'` above `P` with the same residue field,
-and `h ∈ A'` with `f - h ∈ (x) ^ 2` in `W'`. With two coordinates `p, q` this says
-`f = h + a p² + b p q + c q²` with `a, b, c ∈ W'`. This is the second-order normal form of the
-equation of a plane curve near a point where its partial derivatives cut out the section. Up to
-sign it is the shape `a p² + b p q + c q² - h` from which
-`Module.Basis.exists_etale_nodeAlgebra_hom` builds étale charts of a node, when the quadratic
-part is nondegenerate and split at `P`.
+Let $`f \in W` be critical along this section, in the sense that $`df \in (x) \cdot \Omega[W/A]`.
+Then, étale locally on the base and on $`W` around any point $`P` of the section, $`f` is a function
+on the base plus an element of $`(x)^2`: there are an étale $`A`-algebra $`A'`, an étale
+$`W`-algebra $`W'` over $`A'` in which $`x` are again étale coordinates, a prime $`P'` above $`P`
+with the same residue field, and $`h \in A'` with $`f - h \in (x)^2` in $`W'`. With two coordinates
+$`p, q` this says $`f = h + a p^2 + b p q + c q^2` with $`a, b, c \in W'`. This is the second-order
+normal form of the equation of a plane curve near a point where its partial derivatives cut out the
+section. Up to sign it is the shape $`a p^2 + b p q + c q^2 - h` from which
+{name (scope := "TauCeti.RingTheory.Node.EtaleChart")}`Module.Basis.exists_etale_nodeAlgebra_hom`
+builds étale charts of a node, when the quadratic part is nondegenerate and split at $`P`.
 
-One may take `A' = W ⧸ (x)`. As it is unramified over `A`, the diagonal of
-`Spec A' ×_A Spec A'` is the locus where some `t ∈ A' ⊗[A] A'` is invertible, with
-`t (1 ⊗ s - s ⊗ 1) = 0` for all `s` and `s₁ ⊗ s₂ ↦ s₁ s₂` sending `t` to `1`
-(`Algebra.FormallyUnramified.iff_exists_tensorProduct`). Let `W'` be `A' ⊗[A] W` with a lift of
-`t` inverted. There the two images of `f` in the section agree, so `f - h ∈ (x)` for
-`h = f mod (x) ∈ A'`. As `d(f - h) = df ∈ (x) • Ω`, this forces
-`f - h ∈ (x) ^ 2` (`Module.Basis.mem_span_range_sq_of_D_mem`).
+One may take $`A' = W / (x)`. As it is unramified over $`A`, the diagonal of
+$`\operatorname{Spec} A' \times_A \operatorname{Spec} A'` is the locus where some
+$`t \in A' \otimes_{A} A'` is invertible, with $`t (1 \otimes s - s \otimes 1) = 0` for all $`s` and
+$`s_1 \otimes s_2 \mapsto s_1 s_2` sending $`t` to $`1`
+({name}`Algebra.FormallyUnramified.iff_exists_tensorProduct`). Let $`W'` be $`A' \otimes_{A} W` with
+a lift of $`t` inverted. There the two images of $`f` in the section agree, so $`f - h \in (x)` for
+$`h = f \bmod (x) \in A'`. As $`d(f - h) = df \in (x) \cdot \Omega`, this forces $`f - h \in (x)^2`
+({name}`Module.Basis.mem_span_range_sq_of_D_mem`).
 
-A function with a nondegenerate critical point is critical along such a section. Let `∂ᵢ` be the
-partial derivatives dual to a basis `bᵢ` of `Ω[W⁄A]`, and let `f ∈ W` have Hessian determinant
-`det (∂ᵢ ∂ⱼ f)` invertible. Then the partial derivatives `yᵢ = ∂ᵢ f` are étale coordinates, as the
-matrix of their differentials in the basis `b` is the Hessian; and `df = Σ yᵢ bᵢ ∈ (y) • Ω`. If `f`
-is critical at a point `P`, that is `yᵢ ∈ P`, the result above therefore applies along `y`. In two
-variables it puts `f`, étale locally around `P`, in the form `h + a s² + b s t + c t²` with
-`s = ∂₀ f`, `t = ∂₁ f` and `h ∈ A'`. The discriminant `b² - 4ac` does not vanish at `P'`: modulo
-`P'` the Hessian of `f` along `s, t` is the transposed inverse of its Hessian along `b`, and the
-Hessian of the quadratic form has determinant `-(b² - 4ac)`
-(`TauCeti.algebraMap_residueField_det_hessian_ne_zero_iff`). This is the input shape of
-`Module.Basis.exists_etale_nodeAlgebra_hom`, up to the sign of `h`; that theorem further asks the
-quadratic form to split over `κ(P')`.
+A function with a nondegenerate critical point is critical along such a section. Let $`\partial_i`
+be the partial derivatives dual to a basis $`b_i` of $`\Omega[W/A]`, and let $`f \in W` have Hessian
+determinant $`\det(\partial_i \partial_j f)` invertible. Then the partial derivatives
+$`y_i = \partial_i f` are étale coordinates, as the matrix of their differentials in the basis $`b`
+is the Hessian; and $`df = \Sigma y_i b_i \in (y) \cdot \Omega`. If $`f` is critical at a point
+$`P`, that is $`y_i \in P`, the result above therefore applies along $`y`. In two variables it puts
+$`f`, étale locally around $`P`, in the form $`h + a s^2 + b s t + c t^2` with $`s = \partial_0 f`,
+$`t = \partial_1 f` and $`h \in A'`. The discriminant $`b^2 - 4ac` does not vanish at $`P'`: modulo
+$`P'` the Hessian of $`f` along $`s, t` is the transposed inverse of its Hessian along $`b`, and the
+Hessian of the quadratic form has determinant $`-(b^2 - 4ac)`
+({name}`TauCeti.algebraMap_residueField_det_hessian_ne_zero_iff`). This is the input shape of
+{name (scope := "TauCeti.RingTheory.Node.EtaleChart")}`Module.Basis.exists_etale_nodeAlgebra_hom`,
+up to the sign of $`h`; that theorem further asks the quadratic form to split over $`\kappa(P')`.
 
 ## Main results
 
-* `Module.Basis.exists_etale_sub_algebraMap_mem_span_range_sq`: étale locally, a function critical
-  along the section of étale coordinates is a function on the base plus an element of `(x) ^ 2`.
-* `Module.Basis.exists_basis_D_localizationAway_det_hessian`: after inverting the Hessian
-  determinant of `f`, the partial derivatives of `f` are étale coordinates.
-* `Module.Basis.exists_etale_eq_algebraMap_add_quadratic`: étale locally around a nondegenerate
-  critical point, a function of two coordinates is `h + a s² + b s t + c t²` with `h` from the
-  base, `s, t` its partial derivatives, and `b² - 4ac` nonvanishing at the point.
+* {forward}`Module.Basis.exists_etale_sub_algebraMap_mem_span_range_sq`: étale locally, a function
+  critical along the section of étale coordinates is a function on the base plus an element of
+  $`(x)^2`.
+* {forward}`Module.Basis.exists_basis_D_localizationAway_det_hessian`: after inverting the Hessian
+  determinant of $`f`, the partial derivatives of $`f` are étale coordinates.
+* {forward}`Module.Basis.exists_etale_eq_algebraMap_add_quadratic`: étale locally around a
+  nondegenerate critical point, a function of two coordinates is $`h + a s^2 + b s t + c t^2` with
+  $`h` from the base, $`s, t` its partial derivatives, and $`b^2 - 4ac` nonvanishing at the point.
 
 ## References
 
-* B. Iversen, *Generic local structure of the morphisms in commutative algebra*, Lecture Notes in
+* B. Iversen, _Generic local structure of the morphisms in commutative algebra_, Lecture Notes in
   Mathematics 310, Propositions I.2.3 and I.2.6, for the diagonal of an unramified algebra, as in
-  Mathlib's `Algebra.FormallyUnramified.iff_exists_tensorProduct`.
+  Mathlib's {name}`Algebra.FormallyUnramified.iff_exists_tensorProduct`.
 * [Stacks Project, Section 53.20, Tag 0C58](https://stacks.math.columbia.edu/tag/0C58): families
   of nodal curves and their étale local structure.
 -/
@@ -90,12 +96,13 @@ namespace Module.Basis
 open Algebra.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
-/-- **Étale locally, a function critical along a section of étale coordinates is a function on
-the base up to second order.** Let `W` be a smooth `A`-algebra, `x : ι → W` elements whose
-differentials form a basis of `Ω[W⁄A]`, all lying in a prime `P`, and `f ∈ W` with
-`df ∈ (x) • Ω[W⁄A]`. Then there are an étale `A`-algebra `A'`, an étale `W`-algebra `W'` which is
-a smooth `A'`-algebra in which the images of `x` are again étale coordinates, a prime `P'` of `W'`
-above `P` with the same residue field, and `h ∈ A'` such that `f - h ∈ (x) ^ 2` in `W'`. -/
+/-- *Étale locally, a function critical along a section of étale coordinates is a function on the
+base up to second order.* Let {lean}`W` be a smooth {lean}`A`-algebra, $`x : \iota \to W` elements
+whose differentials form a basis of {lean}`Ω[W⁄A]`, all lying in a prime {lean}`P`, and $`f \in W`
+with $`df \in (x) \cdot \Omega[W/A]`. Then there are an étale {lean}`A`-algebra $`A'`, an étale
+{lean}`W`-algebra $`W'` which is a smooth $`A'`-algebra in which the images of {lean}`x` are again
+étale coordinates, a prime $`P'` of $`W'` above {lean}`P` with the same residue field, and
+$`h \in A'` such that $`f - h \in (x)^2` in $`W'`. -/
 theorem exists_etale_sub_algebraMap_mem_span_range_sq {A W : Type u} [CommRing A] [CommRing W]
     [Algebra A W] [Algebra.Smooth A W] {ι : Type*} {x : ι → W}
     (b : Module.Basis ι W Ω[W⁄A]) (hb : ∀ i, b i = D A W (x i))
@@ -169,10 +176,10 @@ open TauCeti
 
 variable {A W : Type*} [CommRing A] [CommRing W] [Algebra A W]
 
-/-- **Partial derivatives with invertible Hessian are étale coordinates.** Let `b` be a basis of
-`Ω[W⁄A]`, with dual partial derivatives `∂ᵢ`, and let `f ∈ W`. After inverting the Hessian
-determinant `det (∂ᵢ ∂ⱼ f)`, the differentials of the partial derivatives `∂ᵢ f` form a basis of
-`Ω`. -/
+/-- *Partial derivatives with invertible Hessian are étale coordinates.* Let {lean}`b` be a basis of
+{lean}`Ω[W⁄A]`, with dual partial derivatives $`\partial_i`, and let $`f \in W`. After inverting the
+Hessian determinant $`\det(\partial_i \partial_j f)`, the differentials of the partial derivatives
+$`\partial_i f` form a basis of $`\Omega`. -/
 theorem exists_basis_D_localizationAway_det_hessian {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Basis ι W Ω[W⁄A]) (f : W) :
     ∃ b' : Basis ι (Localization.Away (hessian (fun i ↦ (b.coord i).compDer (D A W)) f).det)
@@ -193,12 +200,13 @@ theorem exists_basis_D_localizationAway_det_hessian {ι : Type*} [Fintype ι] [D
   obtain ⟨hli, hspan⟩ := b₀.is_basis_iff_det.mpr (hdet ▸ IsLocalization.Away.algebraMap_isUnit δ)
   exact ⟨.mk hli hspan.ge, fun i ↦ by simp⟩
 
-/-- Let `bW` be a basis of `Ω[W⁄A]` with dual partial derivatives `∂ᵢ`, and let `W'` be an
-`A'`-algebra over `W` in which the partial derivatives `yᵢ = ∂ᵢ f` of `f ∈ W` become étale
-coordinates: the `dyᵢ` form a basis `bW'` of `Ω[W'⁄A']`. If the `yᵢ` lie in a prime `P'`, then
-the Hessian of `f` along the coordinates `y` has determinant nonzero in `κ(P')`. Indeed, writing
-`Mⱼₖ` for the `dyⱼ`-coordinate of the image of `bₖ`, the matrix `M` inverts the Hessian of `f`
-along `bW`, and modulo `P'` the Hessian of `f` along `y` is the transpose of `M`. -/
+/-- Let {lean}`bW` be a basis of {lean}`Ω[W⁄A]` with dual partial derivatives $`\partial_i`, and let
+{lean}`W'` be an {lean}`A'`-algebra over {lean}`W` in which the partial derivatives
+$`y_i = \partial_i f` of $`f \in W` become étale coordinates: the $`dy_i` form a basis {lean}`bW'`
+of {lean}`Ω[W'⁄A']`. If the $`y_i` lie in a prime {lean}`P'`, then the Hessian of {lean}`f` along
+the coordinates $`y` has determinant nonzero in $`\kappa(P')`. Indeed, writing $`M_{jk}` for the
+$`dy_j`-coordinate of the image of $`b_k`, the matrix $`M` inverts the Hessian of {lean}`f` along
+{lean}`bW`, and modulo {lean}`P'` the Hessian of {lean}`f` along $`y` is the transpose of $`M`. -/
 private theorem algebraMap_residueField_det_hessian_ne_zero {A A' W W' : Type*} [CommRing A]
     [CommRing A'] [CommRing W] [CommRing W'] [Algebra A W] [Algebra A A'] [Algebra W W']
     [Algebra A' W'] [Algebra A W'] [IsScalarTower A W W'] [IsScalarTower A A' W'] {ι : Type*}
@@ -244,11 +252,12 @@ private theorem algebraMap_residueField_det_hessian_ne_zero {A A' W W' : Type*} 
   simp only [Matrix.det_mul, map_mul, h0, zero_mul, Matrix.det_one, map_one] at this
   exact zero_ne_one this
 
-/-- **Nondegeneracy of the quadratic part.** In the setting of
-`algebraMap_residueField_det_hessian_ne_zero` with two coordinates, suppose that `f` equals
-`h + a y₀² + b y₀ y₁ + c y₁²` in `W'` for some `h ∈ A'`, where `yᵢ = ∂ᵢ f`. Then the discriminant
-`b² - 4ac` is nonzero in `κ(P')`. Indeed, as `h` is constant along `A'`, the Hessian of `f` along
-`y` is that of the quadratic form. -/
+/-- *Nondegeneracy of the quadratic part.* In the setting of
+{name}`algebraMap_residueField_det_hessian_ne_zero` with two coordinates, suppose that {lean}`f`
+equals $`h + a y_0^2 + b y_0 y_1 + c y_1^2` in {lean}`W'` for some $`h \in A'`, where
+$`y_i = \partial_i f`. Then the discriminant $`b^2 - 4ac` is nonzero in $`\kappa(P')`. Indeed, as
+{lean}`h` is constant along {lean}`A'`, the Hessian of {lean}`f` along $`y` is that of the quadratic
+form. -/
 private theorem discrim_ne_zero_of_eq_algebraMap_add_quadratic {A A' W W' : Type*} [CommRing A]
     [CommRing A'] [CommRing W] [CommRing W'] [Algebra A W] [Algebra A A'] [Algebra W W']
     [Algebra A' W'] [Algebra A W'] [IsScalarTower A W W'] [IsScalarTower A A' W']
@@ -279,15 +288,17 @@ private theorem discrim_ne_zero_of_eq_algebraMap_add_quadratic {A A' W W' : Type
   rw [← hdW', hQ] at hdet'
   exact (algebraMap_residueField_det_hessian_ne_zero_iff hy hD' a b c).mp hdet'
 
-/-- **Second-order normal form at a nondegenerate critical point.** Let `W` be a smooth
-`A`-algebra, `bW` a basis of `Ω[W⁄A]` with dual partial derivatives `∂₀, ∂₁`, and `P` a prime of
-`W`. Let `f ∈ W` be critical at `P`, in the sense that `∂₀ f, ∂₁ f ∈ P`, with Hessian determinant
-`det (∂ᵢ ∂ⱼ f)` not in `P`. Then there are an étale `A`-algebra `A'`, an étale `W`-algebra `W'`
-which is a smooth `A'`-algebra, a prime `P'` of `W'` above `P` with the same residue field,
-`h ∈ A'` and `a, b, c ∈ W'` with the following properties: the partial derivatives
-`s = ∂₀ f, t = ∂₁ f` are étale coordinates of `W'` over `A'` (their differentials form a basis of
-`Ω[W'⁄A']`), `f = h + a s² + b s t + c t²` in `W'`, and the discriminant `b² - 4ac` does not
-vanish at `P'`. -/
+/-- *Second-order normal form at a nondegenerate critical point.* Let {lean}`W` be a smooth
+{lean}`A`-algebra, {lean}`bW` a basis of {lean}`Ω[W⁄A]` with dual partial derivatives
+$`\partial_0, \partial_1`, and {lean}`P` a prime of {lean}`W`. Let $`f \in W` be critical at
+{lean}`P`, in the sense that $`\partial_0 f, \partial_1 f \in P`, with Hessian determinant
+$`\det(\partial_i \partial_j f)` not in {lean}`P`. Then there are an étale {lean}`A`-algebra $`A'`,
+an étale {lean}`W`-algebra $`W'` which is a smooth $`A'`-algebra, a prime $`P'` of $`W'` above
+{lean}`P` with the same residue field, $`h \in A'` and $`a, b, c \in W'` with the following
+properties: the partial derivatives $`s = \partial_0 f, t = \partial_1 f` are étale coordinates of
+$`W'` over $`A'` (their differentials form a basis of $`\Omega[W'/A']`),
+$`f = h + a s^2 + b s t + c t^2` in $`W'`, and the discriminant $`b^2 - 4ac` does not vanish at
+$`P'`. -/
 theorem exists_etale_eq_algebraMap_add_quadratic {A W : Type u} [CommRing A] [CommRing W]
     [Algebra A W] [Algebra.Smooth A W] (bW : Basis (Fin 2) W Ω[W⁄A]) (f : W) (P : Ideal W)
     [P.IsPrime] (hf : ∀ i, (bW.coord i).compDer (D A W) f ∈ P)

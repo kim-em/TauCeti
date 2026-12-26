@@ -9,27 +9,30 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 import Mathlib.RingTheory.Flat.Basic
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank at stalks along short exact sequences
 
-A short exact sequence `0 → K → X → Y → 0` with `Y` projective splits
-(`Function.Exact.exists_linearEquiv_prod_of_projective`), so when `X` is finite flat, `K` is a
-finite flat direct summand of `X` and the rank at every prime is additive along the sequence.
+A short exact sequence $`0 \to K \to X \to Y \to 0` with $`Y` projective splits
+({name}`Function.Exact.exists_linearEquiv_prod_of_projective`), so when $`X` is finite flat, $`K` is
+a finite flat direct summand of $`X` and the rank at every prime is additive along the sequence.
 
 ## Main results
 
-* `Function.Exact.rankAtStalk_eq_add`: rank is additive on a short exact sequence of a finite flat
-  module onto a projective one.
+* {forward}`Function.Exact.rankAtStalk_eq_add`: rank is additive on a short exact sequence of a
+  finite flat module onto a projective one.
 -/
 
 public section
 
 namespace Function.Exact
 
-/-- **Rank is additive on short exact sequences.** If `0 → K → X → Y → 0` is exact, `X` is finite
-flat and `Y` is projective (hence finite, as a quotient of `X`), then the rank of `X` at every
-prime is the sum of the ranks of `K` and `Y`. -/
+/-- *Rank is additive on short exact sequences.* If $`0 \to K \to X \to Y \to 0` is exact, {lean}`X`
+is finite flat and {lean}`Y` is projective (hence finite, as a quotient of {lean}`X`), then the rank
+of {lean}`X` at every prime is the sum of the ranks of {lean}`K` and {lean}`Y`. -/
 theorem rankAtStalk_eq_add {R K X Y : Type*} [CommRing R] [AddCommGroup K] [Module R K]
     [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] [Module.Finite R X]
     [Module.Flat R X] [Module.Projective R Y] {f : K →ₗ[R] X}

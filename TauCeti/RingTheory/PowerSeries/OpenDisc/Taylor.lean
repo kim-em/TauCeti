@@ -8,69 +8,75 @@ module
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.AnalyticSubst
 public import TauCeti.RingTheory.PowerSeries.Taylor
 import TauCeti.RingTheory.PowerSeries.Restricted.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor translation on an open nonarchimedean disc
 
-Over a complete ultrametric normed commutative ring, translation by a point `a`
-with `‖a‖ < R₀` preserves the algebra of series on the open disc of radius `R₀`.
-Its coefficients are the values at `a` of the Hasse derivatives, using the same
-`PowerSeries.taylor` as for entire series. Translation is continuous for the topology of all
-smaller-radius Gauss norms, composes by addition, and has inverse translation by `-a`.
-Evaluation of the translate at `b` is evaluation of the original series at `b + a`.
+Over a complete ultrametric normed commutative ring, translation by a point $`a`
+with $`\|a\| < R_0` preserves the algebra of series on the open disc of radius $`R_0`.
+Its coefficients are the values at $`a` of the Hasse derivatives, using the same
+{name}`PowerSeries.taylor` as for entire series. Translation is continuous for the topology of all
+smaller-radius Gauss norms, composes by addition, and has inverse translation by $`-a`.
+Evaluation of the translate at $`b` is evaluation of the original series at $`b + a`.
 
-Combined with rescaling (`PowerSeries.OnOpenDisc.rescale`), translation gives the affine changes
-of coordinates `X ↦ a + uX`: if `‖a‖ < R₀` and `‖u‖ S₀ ≤ R₀`, then `f(a + uX)` lies on the open
-disc of radius `S₀`, and its value at `b` is `f(ub + a)`.
+Combined with rescaling ({name}`PowerSeries.OnOpenDisc.rescale`), translation gives the affine
+changes of coordinates $`X \mapsto a + uX`: if $`\|a\| < R_0` and $`\|u\| S_0 \le R_0`, then
+$`f(a + uX)` lies on the open disc of radius $`S_0`, and its value at $`b` is $`f(ub + a)`.
 
-Translation preserves restrictedness on every closed disc containing `a`, by
-`PowerSeries.IsRestricted.taylor`. Applying this at a slightly larger radius inside the open
+Translation preserves restrictedness on every closed disc containing $`a`, by
+{name}`PowerSeries.IsRestricted.taylor`. Applying this at a slightly larger radius inside the open
 disc proves open-disc restrictedness. No radius needs to be realized by a scalar and no
 factorial is inverted. Translation preserves the Gauss norm on every closed disc of positive
-radius `r` with `‖a‖ ≤ r < R₀`.
+radius $`r` with $`\|a\| \le r < R_0`.
 
 ## Main definitions
 
-* `TauCeti.PowerSeries.OnOpenDisc.taylorHom`: translation by an interior point as an `R`-algebra
-  homomorphism on the open-disc algebra.
-* `TauCeti.PowerSeries.OnOpenDisc.taylorEquiv`: translation as an `R`-algebra automorphism, with
-  inverse translation by the negative centre.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.taylorHom`: translation by an interior point as an
+  $`R`-algebra homomorphism on the open-disc algebra.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.taylorEquiv`: translation as an $`R`-algebra
+  automorphism, with inverse translation by the negative centre.
 
 ## Main results
 
-* `PowerSeries.OnOpenDisc.taylor`: translation preserves the open-disc radius condition.
-* `PowerSeries.OnOpenDisc.taylor_smul`, `PowerSeries.OnOpenDisc.hasseDeriv_taylor`, and
-  `PowerSeries.OnOpenDisc.taylor_map`: translation commutes with scalar multiplication, Hasse
-  derivatives, and continuous coefficient homomorphisms.
-* `PowerSeries.OnOpenDisc.evalAt_taylor` and `PowerSeries.OnOpenDisc.hasSum_taylor`: the Taylor
-  identity `(taylor a f)(b) = f(b + a)` at points of the base ring and the convergent Taylor
-  expansion `f(b + a) = ∑ₖ (Δᵏ f)(a) bᵏ` on the open disc.
-* `PowerSeries.OnOpenDisc.rescale_taylor`, `PowerSeries.OnOpenDisc.evalAt_rescale_taylor`, and
-  `PowerSeries.OnOpenDisc.taylor_rescale`: when `‖a‖ < R₀` and `‖u‖ S₀ ≤ R₀`, the affine map
-  `X ↦ a + uX` sends the open disc of radius `S₀` into the open disc of radius `R₀`, so pulling
-  back along it carries series on the open disc of radius `R₀` to series on the open disc of
-  radius `S₀`; the pullback `f(a + uX)` evaluates at `b` as `f(ub + a)`, and translating `f(uX)`
-  by `b` rescales by `u` the translate of `f` by `ub`.
-* `TauCeti.PowerSeries.OnOpenDisc.continuous_taylorHom`: translation is continuous.
-* `TauCeti.PowerSeries.OnOpenDisc.taylorHom_taylorHom`: translations compose by addition.
-* `TauCeti.PowerSeries.OnOpenDisc.taylorHom_polynomialHom`: translation agrees with polynomial
-  Taylor translation.
-* `TauCeti.PowerSeries.OnOpenDisc.norm_restrict_taylorHom` and
-  `TauCeti.PowerSeries.OnOpenDisc.norm_restrict_taylorHom_lt`: translation preserves the Gauss norm
-  on every smaller positive-radius closed disc containing the centre, and preserves strict uniform
-  bounds across all smaller closed discs.
-* `TauCeti.PowerSeries.OnOpenDisc.taylorHom_analyticSubst` and
-  `TauCeti.PowerSeries.OnOpenDisc.taylorHom_eq_analyticSubst`: compatibility and agreement of
-  translation with analytic substitution.
-* `TauCeti.PowerSeries.OnOpenDisc.evalAt_taylorHom`: evaluation at an algebra point `b` after
-  translation is evaluation at `b + algebraMap R A a`.
+* {forward}`PowerSeries.OnOpenDisc.taylor`: translation preserves the open-disc radius condition.
+* {forward}`PowerSeries.OnOpenDisc.taylor_smul`,
+  {forward}`PowerSeries.OnOpenDisc.hasseDeriv_taylor`, and
+  {forward}`PowerSeries.OnOpenDisc.taylor_map`: translation commutes with scalar multiplication,
+  Hasse derivatives, and continuous coefficient homomorphisms.
+* {forward}`PowerSeries.OnOpenDisc.evalAt_taylor` and
+  {forward}`PowerSeries.OnOpenDisc.hasSum_taylor`: the Taylor identity
+  $`(\operatorname{taylor}(a, f))(b) = f(b + a)` at points of the base ring and the convergent
+  Taylor expansion $`f(b + a) = \sum_k (\Delta^k f)(a) b^k` on the open disc.
+* {forward}`PowerSeries.OnOpenDisc.rescale_taylor`,
+  {forward}`PowerSeries.OnOpenDisc.evalAt_rescale_taylor`, and
+  {forward}`PowerSeries.OnOpenDisc.taylor_rescale`: when $`\|a\| < R_0` and $`\|u\| S_0 \le R_0`,
+  the affine map $`X \mapsto a + uX` sends the open disc of radius $`S_0` into the open disc of
+  radius $`R_0`, so pulling back along it carries series on the open disc of radius $`R_0` to series
+  on the open disc of radius $`S_0`; the pullback $`f(a + uX)` evaluates at $`b` as $`f(ub + a)`,
+  and translating $`f(uX)` by $`b` rescales by $`u` the translate of $`f` by $`ub`.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.continuous_taylorHom`: translation is continuous.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.taylorHom_taylorHom`: translations compose by addition.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.taylorHom_polynomialHom`: translation agrees with
+  polynomial Taylor translation.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_restrict_taylorHom` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_restrict_taylorHom_lt`: translation preserves the
+  Gauss norm on every smaller positive-radius closed disc containing the centre, and preserves
+  strict uniform bounds across all smaller closed discs.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.taylorHom_analyticSubst` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.taylorHom_eq_analyticSubst`: compatibility and agreement
+  of translation with analytic substitution.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.evalAt_taylorHom`: evaluation at an algebra point $`b`
+  after translation is evaluation at $`b + \operatorname{algebraMap}(R, A, a)`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, §5.1.
-* The coefficient construction is `PowerSeries.taylor` in
-  `TauCeti.RingTheory.PowerSeries.Taylor`.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, §5.1.
+* The coefficient construction is {name}`PowerSeries.taylor` in
+  {module}`TauCeti.RingTheory.PowerSeries.Taylor`.
 -/
 
 public section
@@ -94,9 +100,9 @@ theorem OnOpenDisc.taylor (hf : f.OnOpenDisc R₀) (ha : ‖a‖ < R₀) :
       (le_max_right r ‖a‖ |>.trans hs.le))).onOpenDisc.isRestricted
         (by rw [abs_of_pos hr]; exact (le_max_left _ _).trans_lt hs)
 
-/-- **Affine changes of coordinates.** If `f` lies on the open disc of radius `R₀`, `‖a‖ < R₀` and
-`‖u‖ S₀ ≤ R₀`, then `f(a + uX)`, the rescaling by `u` of the translate of `f` by `a`, lies on the
-open disc of radius `S₀`. -/
+/-- *Affine changes of coordinates.* If {lean}`f` lies on the open disc of radius {lean}`R₀`,
+$`\|a\| < R_0` and $`\|u\| S_0 \le R_0`, then $`f(a + uX)`, the rescaling by {lean}`u` of the
+translate of {lean}`f` by {lean}`a`, lies on the open disc of radius {lean}`S₀`. -/
 theorem OnOpenDisc.rescale_taylor (hf : f.OnOpenDisc R₀) (ha : ‖a‖ < R₀) {u : R} {S₀ : ℝ}
     (hu : ‖u‖ * S₀ ≤ R₀) : (PowerSeries.rescale u (PowerSeries.taylor a f)).OnOpenDisc S₀ :=
   ((hf.taylor ha).mono hu).rescale
@@ -128,7 +134,7 @@ theorem OnOpenDisc.taylor_smul (hf : f.OnOpenDisc R₀) (c : R) (ha : ‖a‖ < 
     smul_eq_mul]
 
 omit [IsUltrametricDist R] in
-/-- **Hasse derivatives commute with translation** of series on an open disc. -/
+/-- *Hasse derivatives commute with translation* of series on an open disc. -/
 theorem OnOpenDisc.hasseDeriv_taylor (hf : f.OnOpenDisc R₀) (ha : ‖a‖ < R₀) (k : ℕ) :
     PowerSeries.hasseDeriv k (PowerSeries.taylor a f) =
       PowerSeries.taylor a (PowerSeries.hasseDeriv k f) := by
@@ -140,7 +146,7 @@ theorem OnOpenDisc.hasseDeriv_taylor (hf : f.OnOpenDisc R₀) (ha : ‖a‖ < R�
 
 omit [IsUltrametricDist R] in
 /-- Taylor translation on an open disc commutes with continuous coefficient homomorphisms:
-`taylor (φ a) (map φ f) = map φ (taylor a f)`. -/
+{lean}`taylor (φ a) (map φ f) = map φ (taylor a f)`. -/
 theorem OnOpenDisc.taylor_map {S : Type*} [CommSemiring S] [TopologicalSpace S] [T2Space S]
     (hf : f.OnOpenDisc R₀) (φ : R →+* S) (hφ : Continuous φ) (ha : ‖a‖ < R₀) :
     PowerSeries.taylor (φ a) (PowerSeries.map φ f) =
@@ -149,32 +155,34 @@ theorem OnOpenDisc.taylor_map {S : Type*} [CommSemiring S] [TopologicalSpace S] 
   rw [coeff_taylor, hasseDeriv_map, coeff_map, coeff_taylor]
   exact (hf.hasseDeriv n).evalAt_map φ hφ ha
 
-/-- **The Taylor identity on an open disc** at a point of the base ring: if `f` lies on the open
-disc of radius `R₀` and `‖a‖ < R₀`, `‖b‖ < R₀`, then the expansion of `f` at `a` evaluated at `b`
-is `f(b + a)`. Unlike `TauCeti.PowerSeries.OnOpenDisc.evalAt_taylorHom`, this needs no
-`NormOneClass` hypothesis. -/
+/-- *The Taylor identity on an open disc* at a point of the base ring: if {lean}`f` lies on the open
+disc of radius {lean}`R₀` and $`\|a\| < R_0`, $`\|b\| < R_0`, then the expansion of {lean}`f` at
+{lean}`a` evaluated at {lean}`b` is $`f(b + a)`. Unlike
+{forward}`TauCeti.PowerSeries.OnOpenDisc.evalAt_taylorHom`, this needs no {name}`NormOneClass`
+hypothesis. -/
 theorem OnOpenDisc.evalAt_taylor {b : R} (hf : f.OnOpenDisc R₀) (ha : ‖a‖ < R₀)
     (hb : ‖b‖ < R₀) : (PowerSeries.taylor a f).evalAt b = f.evalAt (b + a) :=
   (hf.isRestricted_max (norm_nonneg a) ha hb).evalAt_taylor (le_max_left _ _) (le_max_right _ _)
 
-/-- **The Taylor expansion on an open disc.** If `f` lies on the open disc of radius `R₀` and
-`‖a‖ < R₀`, `‖b‖ < R₀`, then `f(b + a) = ∑ₖ (Δᵏ f)(a) bᵏ`. -/
+/-- *The Taylor expansion on an open disc.* If {lean}`f` lies on the open disc of radius {lean}`R₀`
+and $`\|a\| < R_0`, $`\|b\| < R_0`, then $`f(b + a) = \sum_k (\Delta^k f)(a) b^k`. -/
 theorem OnOpenDisc.hasSum_taylor {b : R} (hf : f.OnOpenDisc R₀) (ha : ‖a‖ < R₀)
     (hb : ‖b‖ < R₀) :
     HasSum (fun k ↦ (PowerSeries.hasseDeriv k f).evalAt a * b ^ k) (f.evalAt (b + a)) :=
   (hf.isRestricted_max (norm_nonneg a) ha hb).hasSum_taylor (le_max_left _ _) (le_max_right _ _)
 
-/-- **Evaluation after an affine change of coordinates.** If `f` lies on the open disc of radius
-`R₀`, `‖a‖ < R₀` and `‖u‖ ‖b‖ < R₀`, then `f(a + uX)` takes the value `f(ub + a)` at `b`. -/
+/-- *Evaluation after an affine change of coordinates.* If {lean}`f` lies on the open disc of radius
+{lean}`R₀`, $`\|a\| < R_0` and $`\|u\| \|b\| < R_0`, then $`f(a + uX)` takes the value $`f(ub + a)`
+at {lean}`b`. -/
 theorem OnOpenDisc.evalAt_rescale_taylor {b : R} (hf : f.OnOpenDisc R₀) (ha : ‖a‖ < R₀) {u : R}
     (hub : ‖u‖ * ‖b‖ < R₀) :
     (PowerSeries.rescale u (PowerSeries.taylor a f)).evalAt b = f.evalAt (u * b + a) := by
   rw [evalAt_rescale, smul_eq_mul, hf.evalAt_taylor ha ((norm_mul_le u b).trans_lt hub)]
 
 omit [IsUltrametricDist R] in
-/-- **Intertwining of Taylor translation and rescaling** on an open disc: if `f` lies on the open
-disc of radius `R₀` and `‖u * b‖ < R₀`, then translating `f(u X)` by `b` is rescaling by `u` the
-translate of `f` by `u * b`. -/
+/-- *Intertwining of Taylor translation and rescaling* on an open disc: if {lean}`f` lies on the
+open disc of radius {lean}`R₀` and $`\|u \cdot b\| < R_0`, then translating $`f(u X)` by {lean}`b`
+is rescaling by {lean}`u` the translate of {lean}`f` by $`u \cdot b`. -/
 theorem OnOpenDisc.taylor_rescale (hf : f.OnOpenDisc R₀) {u b : R} (hub : ‖u * b‖ < R₀) :
     PowerSeries.taylor b (PowerSeries.rescale u f) =
       PowerSeries.rescale u (PowerSeries.taylor (u * b) f) := by
@@ -195,7 +203,7 @@ variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R]
 
 attribute [local instance] radius_pos
 
-/-- Translation `f(X) ↦ f(X + a)` on the open-disc algebra. -/
+/-- Translation $`f(X) \mapsto f(X + a)` on the open-disc algebra. -/
 noncomputable def taylorHom (ha : ‖a‖ < R₀) :
     OnOpenDisc.subring R R₀ →ₐ[R] OnOpenDisc.subring R R₀ where
   toFun f := ⟨taylor a f, OnOpenDisc.mem_subring.mpr <|
@@ -264,7 +272,8 @@ theorem taylorHom_zero [Fact (0 < R₀)] (f : OnOpenDisc.subring R R₀) :
     taylorHom (a := 0) (by simpa using (Fact.out : 0 < R₀)) f = f :=
   Subtype.ext (by simp)
 
-/-- Translation by an interior point, as an `R`-algebra automorphism of the open-disc algebra. -/
+/-- Translation by an interior point, as an {lean}`R`-algebra automorphism of the open-disc algebra.
+-/
 noncomputable def taylorEquiv (ha : ‖a‖ < R₀) :
     OnOpenDisc.subring R R₀ ≃ₐ[R] OnOpenDisc.subring R R₀ := by
   have : Fact (0 < R₀) := ⟨(norm_nonneg a).trans_lt ha⟩
@@ -292,8 +301,9 @@ theorem norm_restrict_taylorHom (ha : ‖a‖ < R₀) (r : Set.Ioo (0 : ℝ) R�
   exact (OnOpenDisc.mem_subring.mp f.property |>.isRestricted
     (by simpa only [abs_of_pos r.property.1] using r.property.2)).gaussNorm_taylor har
 
-/-- If `g` maps smaller closed discs of `S₀` strictly inside `R₀` and `‖b‖ < S₀`, then the
-translate `taylorHom hb g` also maps smaller closed discs of `S₀` strictly inside `R₀`. -/
+/-- If {lean}`g` maps smaller closed discs of {lean}`S₀` strictly inside {lean}`R₀` and
+$`\|b\| < S_0`, then the translate {lean}`taylorHom hb g` also maps smaller closed discs of
+{lean}`S₀` strictly inside {lean}`R₀`. -/
 theorem norm_restrict_taylorHom_lt {S₀ : ℝ} (hb : ‖b‖ < S₀) (g : OnOpenDisc.subring R S₀)
     (hg : ∀ s : Set.Ioo (0 : ℝ) S₀, ‖restrict s g‖ < R₀)
     (s : Set.Ioo (0 : ℝ) S₀) :
@@ -303,8 +313,8 @@ theorem norm_restrict_taylorHom_lt {S₀ : ℝ} (hb : ‖b‖ < S₀) (g : OnOpe
   exact (norm_restrict_taylorHom_le hb s t'
     ((le_max_left _ _).trans hst.le) ((le_max_right _ _).trans hst.le) g).trans_lt (hg t')
 
-/-- **Translating an analytic substitution** translates the inner series:
-`(f(g))(X + b) = f(g(X + b))`. No `NormOneClass R` hypothesis is needed. -/
+/-- *Translating an analytic substitution* translates the inner series:
+$`(f(g))(X + b) = f(g(X + b))`. No {lean}`NormOneClass R` hypothesis is needed. -/
 theorem taylorHom_analyticSubst {S₀ : ℝ} [Fact (0 < S₀)] (hb : ‖b‖ < S₀)
     (g : OnOpenDisc.subring R S₀)
     (hg : ∀ s : Set.Ioo (0 : ℝ) S₀, ‖restrict s g‖ < R₀)
@@ -318,8 +328,8 @@ theorem taylorHom_analyticSubst {S₀ : ℝ} [Fact (0 < S₀)] (hb : ‖b‖ < S
   exact AlgHom.congr_fun heq f
 
 omit [CompleteSpace R] in
-/-- The translated coordinate `a + X` has smaller-disc Gauss norm strictly below `R₀` whenever
-`‖a‖ < R₀`. -/
+/-- The translated coordinate $`a + X` has smaller-disc Gauss norm strictly below {lean}`R₀`
+whenever $`\|a\| < R_0`. -/
 theorem norm_restrict_algebraMap_add_X_lt [NormOneClass R] (ha : ‖a‖ < R₀)
     (s : Set.Ioo (0 : ℝ) R₀) :
     ‖restrict s (algebraMap R (OnOpenDisc.subring R R₀) a +
@@ -327,7 +337,7 @@ theorem norm_restrict_algebraMap_add_X_lt [NormOneClass R] (ha : ‖a‖ < R₀)
   refine (TauCeti.PowerSeries.norm_le_iff.mpr fun n ↦ ?_).trans_lt (max_lt ha s.property.2)
   rcases n with _ | _ | n <;> simp [coeff_X]
 
-/-- **Agreement of `taylorHom` with `analyticSubst`.** -/
+/-- *Agreement of {name}`taylorHom` with {name}`analyticSubst`.* -/
 theorem taylorHom_eq_analyticSubst [NormOneClass R] [Fact (0 < R₀)] (ha : ‖a‖ < R₀) :
     taylorHom ha =
       analyticSubst (algebraMap R _ a + OnOpenDisc.polynomialHom Polynomial.X)
@@ -335,8 +345,8 @@ theorem taylorHom_eq_analyticSubst [NormOneClass R] [Fact (0 < R₀)] (ha : ‖a
   eq_analyticSubst _ _ (taylorHom ha) (continuous_taylorHom ha)
     (by simp [polynomialHom_C, add_comm])
 
-/-- Evaluating a translate at an algebra point `b` evaluates the original series at
-`b + algebraMap R A a`. -/
+/-- Evaluating a translate at an algebra point {lean}`b` evaluates the original series at
+{lean}`b + algebraMap R A a`. -/
 theorem evalAt_taylorHom {A : Type*} [NormedRing A] [Algebra R A] [IsBoundedSMul R A]
     [CompleteSpace A] [IsUltrametricDist A] [NormOneClass A] {b : A}
     (ha : ‖a‖ < R₀) (hb : ‖b‖ < R₀) (f : OnOpenDisc.subring R R₀) :

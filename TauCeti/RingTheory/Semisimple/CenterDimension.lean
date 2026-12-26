@@ -11,54 +11,60 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import TauCeti.RingTheory.Semisimple.RegularIsotypicComponent
 import TauCeti.Algebra.Module.Submodule.RestrictScalars
 import TauCeti.RingTheory.SimpleModule.Isotypic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The center bounds the number of simple modules of a semisimple algebra
 
-A semisimple ring `R` has finitely many isomorphism classes of simple modules, indexed by the
-isotypic components of the regular module (`TauCeti.simpleSubmoduleClassesEquiv`). When `R` is an
-algebra over a field `k` with finite-dimensional center, this file bounds that number by the
+A semisimple ring $`R` has finitely many isomorphism classes of simple modules, indexed by the
+isotypic components of the regular module ({name}`TauCeti.simpleSubmoduleClassesEquiv`). When $`R`
+is an algebra over a field $`k` with finite-dimensional center, this file bounds that number by the
 dimension of the center:
 
-`Nat.card (isotypicComponents R R) ≤ Module.finrank k (Subalgebra.center k R)`.
+{lean}`∀ (k R : Type) [Field k] [Ring R] [Algebra k R], Nat.card (isotypicComponents R R) ≤ Module.finrank k (Subalgebra.center k R)`.
 
 The bound is the counting half of Artin-Wedderburn, obtained without choosing a presentation
-`R ≃+* ∏ᵢ Matₙᵢ(Dᵢ)`: for such a product the center is `∏ᵢ Z(Dᵢ)`, of dimension at least the number
-of blocks, and the argument here says exactly that intrinsically. Where
-`RingEquiv.card_blocks_eq` compares two presentations, this bound mentions none.
+$`R \simeq_{+*} \prod_i \operatorname{Mat}_{n_i}(D_i)`: for such a product the center is
+$`\prod_i Z(D_i)`, of dimension at least the number of blocks, and the argument here says exactly
+that intrinsically. Where
+{name (scope := "TauCeti.RingTheory.Semisimple.BlockCount")}`TauCeti.RingEquiv.card_blocks_eq`
+compares two presentations, this bound mentions none.
 
-The mechanism is that each isotypic component of the regular module contains a nonzero *central*
-element (`TauCeti.exists_ne_zero_mem_center_of_mem_isotypicComponents`). Writing `1 = ∑_c e_c` along
-the decomposition of `R` into its isotypic components, the summand `e_c` is central because for
-`z : R` the two decompositions `z = ∑_c z * e_c` and `z = ∑_c e_c * z` have their `c`-th terms in
-the same summand: the first because `c` is a left ideal, the second because an isotypic component of
-the regular module is *two-sided* (`TauCeti.isTwoSided_of_mem_isotypicComponents`, Mathlib's
-`isFullyInvariant_iff_isTwoSided` read on `isotypicComponents R R`). It is nonzero because the same
-uniqueness gives `x * e_c = x` for `x ∈ c`. Elements chosen one from each summand of an independent
-family are linearly independent, so the components are at most as many as the dimension of the
-center.
+The mechanism is that each isotypic component of the regular module contains a nonzero _central_
+element ({forward}`TauCeti.exists_ne_zero_mem_center_of_mem_isotypicComponents`). Writing
+$`1 = \sum_c e_c` along the decomposition of $`R` into its isotypic components, the summand $`e_c`
+is central because for $`z : R` the two decompositions $`z = \sum_c z \cdot e_c` and
+$`z = \sum_c e_c \cdot z` have their $`c`-th terms in the same summand: the first because $`c` is a
+left ideal, the second because an isotypic component of the regular module is _two-sided_
+({forward}`TauCeti.isTwoSided_of_mem_isotypicComponents`, Mathlib's
+{name}`isFullyInvariant_iff_isTwoSided` read on $`\operatorname{isotypicComponents}(R, R)`). It is
+nonzero because the same uniqueness gives $`x \cdot e_c = x` for $`x \in c`. Elements chosen one
+from each summand of an independent family are linearly independent, so the components are at most
+as many as the dimension of the center.
 
-Nothing here needs `R` itself to be finite-dimensional: only the center is assumed finite as a
-`k`-module, which is what a group algebra supplies through its class-sum basis. The central-element
+Nothing here needs $`R` itself to be finite-dimensional: only the center is assumed finite as a
+$`k`-module, which is what a group algebra supplies through its class-sum basis. The central-element
 construction works over any commutative semiring of scalars.
 
 ## Main results
 
-* `TauCeti.isTwoSided_of_mem_isotypicComponents`: an isotypic component of the regular module is a
-  two-sided ideal.
-* `TauCeti.mul_eq_zero_of_mem_isotypicComponents`: distinct isotypic components of the regular
-  module multiply to zero.
-* `TauCeti.exists_sum_eq_of_isotypicComponents`: every element is a sum of elements of the
+* {forward}`TauCeti.isTwoSided_of_mem_isotypicComponents`: an isotypic component of the regular
+  module is a two-sided ideal.
+* {forward}`TauCeti.mul_eq_zero_of_mem_isotypicComponents`: distinct isotypic components of the
+  regular module multiply to zero.
+* {forward}`TauCeti.exists_sum_eq_of_isotypicComponents`: every element is a sum of elements of the
   isotypic components of the regular module.
-* `TauCeti.exists_ne_zero_mem_center_of_mem_isotypicComponents`: it contains a nonzero central
-  element.
-* `TauCeti.card_isotypicComponents_le_finrank_center`: the number of isotypic components of the
-  regular module is at most the dimension of the center.
+* {forward}`TauCeti.exists_ne_zero_mem_center_of_mem_isotypicComponents`: it contains a nonzero
+  central element.
+* {forward}`TauCeti.card_isotypicComponents_le_finrank_center`: the number of isotypic components of
+  the regular module is at most the dimension of the center.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, GTM 131, §3.
-* C. W. Curtis and I. Reiner, *Representation Theory of Finite Groups and Associative Algebras*,
+* T. Y. Lam, _A First Course in Noncommutative Rings_, GTM 131, §3.
+* C. W. Curtis and I. Reiner, _Representation Theory of Finite Groups and Associative Algebras_,
   §25.
 -/
 
@@ -70,15 +76,16 @@ open scoped BigOperators
 
 variable {R : Type*} [Ring R]
 
-/-- **An isotypic component of the regular module is a two-sided ideal.** Mathlib's
-`Submodule.IsFullyInvariant.of_mem_isotypicComponents` makes it invariant under every endomorphism
-of the regular module, and those endomorphisms are the right multiplications. -/
+/-- *An isotypic component of the regular module is a two-sided ideal.* Mathlib's
+{name}`Submodule.IsFullyInvariant.of_mem_isotypicComponents` makes it invariant under every
+endomorphism of the regular module, and those endomorphisms are the right multiplications. -/
 theorem isTwoSided_of_mem_isotypicComponents {c : Ideal R} (hc : c ∈ isotypicComponents R R) :
     c.IsTwoSided :=
   isFullyInvariant_iff_isTwoSided.mp (Submodule.IsFullyInvariant.of_mem_isotypicComponents hc)
 
-/-- Left multiplication by an element `b` of an isotypic component `c` of the regular module kills
-every other isotypic component `c'`: `b c' ⊆ c ∩ c' = 0`, since `c` is a two-sided ideal. -/
+/-- Left multiplication by an element {lean}`b` of an isotypic component {lean}`c` of the regular
+module kills every other isotypic component {lean}`c'`: $`b c' \subseteq c \cap c' = 0`, since
+{lean}`c` is a two-sided ideal. -/
 theorem mul_eq_zero_of_mem_isotypicComponents {c c' : Ideal R}
     (hc : c ∈ isotypicComponents R R) (hc' : c' ∈ isotypicComponents R R) (hne : c' ≠ c)
     {b x : R} (hb : b ∈ c) (hx : x ∈ c') : b * x = 0 := by
@@ -87,9 +94,9 @@ theorem mul_eq_zero_of_mem_isotypicComponents {c c' : Ideal R}
     (sSupIndep_isotypicComponents R R).pairwiseDisjoint hc' hc hne
   exact (Submodule.disjoint_def.mp hdisj) _ (c'.smul_mem b hx) (Ideal.mul_mem_right x c hb)
 
-/-- **Every element of a semisimple ring is a sum over the isotypic components.** For the finite
-set `s` of isotypic components of the regular module, every `x` is `∑_{c ∈ s} μ c` with
-`μ c ∈ c`. -/
+/-- *Every element of a semisimple ring is a sum over the isotypic components.* For the finite set
+$`s` of isotypic components of the regular module, every {lean}`x` is $`\sum_{c \in s} \mu c` with
+$`\mu c \in c`. -/
 theorem exists_sum_eq_of_isotypicComponents [IsSemisimpleRing R] (x : R) :
     ∃ μ : Ideal R → R, (∀ c, μ c ∈ c) ∧
       ∑ c ∈ (isotypicComponents R R).toFinite.toFinset, μ c = x := by
@@ -103,7 +110,7 @@ section CommSemiring
 
 variable (k R : Type*) [CommSemiring k] [Ring R] [Algebra k R] [IsSemisimpleRing R]
 
-/-- The decomposition of `1` along the isotypic components of the regular module: a family of
+/-- The decomposition of $`1` along the isotypic components of the regular module: a family of
 nonzero central elements, one in each component. The public statements below read off the parts
 of this family that they need. -/
 private theorem exists_center_family :
@@ -145,9 +152,9 @@ private theorem exists_center_family :
       rw [← Finset.mul_sum, ← Finset.sum_mul, hv, mul_one, one_mul]
     exact huniq _ _ (hleft z) hright hsum c
 
-/-- **Every isotypic component of the regular module contains a nonzero central element.** It is the
-corresponding summand of the decomposition of `1`; only these two properties are recorded, being all
-that the dimension count below consumes. -/
+/-- *Every isotypic component of the regular module contains a nonzero central element.* It is the
+corresponding summand of the decomposition of $`1`; only these two properties are recorded, being
+all that the dimension count below consumes. -/
 theorem exists_ne_zero_mem_center_of_mem_isotypicComponents {c : Submodule R R}
     (hc : c ∈ isotypicComponents R R) :
     ∃ e : R, e ∈ c ∧ e ≠ 0 ∧ e ∈ Subalgebra.center k R := by
@@ -160,13 +167,14 @@ section Field
 
 variable (k R : Type*) [Field k] [Ring R] [Algebra k R] [IsSemisimpleRing R]
 
-/-- **The center bounds the number of isomorphism classes of simple modules.** Over a semisimple
-`k`-algebra whose center is finite-dimensional, the isotypic components of the regular module, which
-`TauCeti.simpleSubmoduleClassesEquiv` identifies with the isomorphism classes of simple modules, are
-at most as many as the dimension of the center.
+/-- *The center bounds the number of isomorphism classes of simple modules.* Over a semisimple
+{lean}`k`-algebra whose center is finite-dimensional, the isotypic components of the regular module,
+which {name}`TauCeti.simpleSubmoduleClassesEquiv` identifies with the isomorphism classes of simple
+modules, are at most as many as the dimension of the center.
 
 For a group algebra the right-hand side is the number of conjugacy classes, by
-`TauCeti.finrank_center_monoidAlgebra`. -/
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.ClassSum.Basis")}`TauCeti.finrank_center_monoidAlgebra`.
+-/
 theorem card_isotypicComponents_le_finrank_center [Module.Finite k (Subalgebra.center k R)] :
     Nat.card (isotypicComponents R R) ≤ Module.finrank k (Subalgebra.center k R) := by
   classical

@@ -8,47 +8,51 @@ module
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Taylor
 public import TauCeti.RingTheory.PowerSeries.Radius
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Series on an open disc and the radius of convergence
 
-A power series lies on the open disc of radius `R₀` (`PowerSeries.OnOpenDisc`) exactly when its
-radius (`PowerSeries.radius`) is at least `R₀`. The open-disc condition is stated at a real radius,
-whereas the radius lives in `ℝ≥0∞`, so this comparison lets statements about discs of possibly
-infinite radius use the open-disc algebra at every finite smaller radius.
+A power series lies on the open disc of radius $`R_0` ({name}`PowerSeries.OnOpenDisc`) exactly when
+its radius ({name}`PowerSeries.radius`) is at least $`R_0`. The open-disc condition is stated at a
+real radius, whereas the radius lives in $`\mathbb{R}\ge0\infty`, so this comparison lets statements
+about discs of possibly infinite radius use the open-disc algebra at every finite smaller radius.
 
-Over an ultrametric normed commutative ring, Taylor translation by a point `a` with `‖a‖` strictly
-below the radius does not decrease the radius. Over the complex numbers the translate is in general
-only guaranteed to converge on the largest disc about `a` inside the original disc, so this is a
-genuinely nonarchimedean phenomenon: in an ultrametric space every point of an open ball is a
-centre. Consequently, over a complete ultrametric ring, the expansion of a series about `a` and the
-expansion of its Taylor translate about any point `b` of the open disc of radius `r` about `a`
+Over an ultrametric normed commutative ring, Taylor translation by a point $`a` with $`\|a\|`
+strictly below the radius does not decrease the radius. Over the complex numbers the translate is in
+general only guaranteed to converge on the largest disc about $`a` inside the original disc, so this
+is a genuinely nonarchimedean phenomenon: in an ultrametric space every point of an open ball is a
+centre. Consequently, over a complete ultrametric ring, the expansion of a series about $`a` and the
+expansion of its Taylor translate about any point $`b` of the open disc of radius $`r` about $`a`
 agree on that whole disc.
 
 ## Main results
 
-* `PowerSeries.onOpenDisc_iff_ofReal_le_radius`: `f` lies on the open disc of radius `R₀` exactly
-  when `R₀ ≤ radius f`.
-* `PowerSeries.radius_le_radius_of_forall_onOpenDisc`: radii are compared through the open discs
-  of real radius on which the series lie; `PowerSeries.radius_le_radius_derivative`: in
-  particular, formal differentiation does not decrease the radius.
-* `PowerSeries.OnOpenDisc.le_radius_ofScalars`: the radius of the scalar formal multilinear series
-  is at least the open-disc radius.
-* `PowerSeries.exists_onOpenDisc_of_ofReal_lt_radius` and
-  `PowerSeries.exists_onOpenDisc_of_le_radius`: below the radius, a point lies in some open disc of
-  real radius on which the series (or two series) lie.
-* `PowerSeries.evalAt_add_of_le_radius` and `PowerSeries.evalAt_mul_of_le_radius`: evaluation at a
-  point of norm less than `r` is additive and multiplicative on series of radius at least `r`.
-* `PowerSeries.radius_le_radius_taylor`: Taylor translation by a point inside the radius does not
-  decrease the radius of a series over an ultrametric ring.
-* `PowerSeries.le_radius_taylor_sub` and `PowerSeries.evalAt_sub_eq_evalAt_taylor_sub`: over a
-  complete ultrametric ring, the Taylor translate of a series of radius at least `r` to any point
-  `b` of the open disc of radius `r` about `a` has radius at least `r` and represents the same
-  function on that whole disc.
+* {forward}`PowerSeries.onOpenDisc_iff_ofReal_le_radius`: $`f` lies on the open disc of radius
+  $`R_0` exactly when $`R_0 \le \operatorname{radius}(f)`.
+* {forward}`PowerSeries.radius_le_radius_of_forall_onOpenDisc`: radii are compared through the open
+  discs of real radius on which the series lie; {forward}`PowerSeries.radius_le_radius_derivative`:
+  in particular, formal differentiation does not decrease the radius.
+* {forward}`PowerSeries.OnOpenDisc.le_radius_ofScalars`: the radius of the scalar formal multilinear
+  series is at least the open-disc radius.
+* {forward}`PowerSeries.exists_onOpenDisc_of_ofReal_lt_radius` and
+  {forward}`PowerSeries.exists_onOpenDisc_of_le_radius`: below the radius, a point lies in some open
+  disc of real radius on which the series (or two series) lie.
+* {forward}`PowerSeries.evalAt_add_of_le_radius` and {forward}`PowerSeries.evalAt_mul_of_le_radius`:
+  evaluation at a point of norm less than $`r` is additive and multiplicative on series of radius at
+  least $`r`.
+* {forward}`PowerSeries.radius_le_radius_taylor`: Taylor translation by a point inside the radius
+  does not decrease the radius of a series over an ultrametric ring.
+* {forward}`PowerSeries.le_radius_taylor_sub` and
+  {forward}`PowerSeries.evalAt_sub_eq_evalAt_taylor_sub`: over a complete ultrametric ring, the
+  Taylor translate of a series of radius at least $`r` to any point $`b` of the open disc of radius
+  $`r` about $`a` has radius at least $`r` and represents the same function on that whole disc.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -62,7 +66,8 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] {f : R⟦X⟧}
 
-/-- A series lies on the open disc of radius `R₀` exactly when its radius is at least `R₀`. -/
+/-- A series lies on the open disc of radius {lean}`R₀` exactly when its radius is at least
+{lean}`R₀`. -/
 theorem onOpenDisc_iff_ofReal_le_radius {R₀ : ℝ} :
     f.OnOpenDisc R₀ ↔ ENNReal.ofReal R₀ ≤ f.radius := by
   refine ⟨fun hf ↦ ENNReal.le_of_forall_nnreal_lt fun s hs ↦ ?_, fun h ↦ ?_⟩
@@ -76,23 +81,23 @@ theorem onOpenDisc_iff_ofReal_le_radius {R₀ : ℝ} :
     rw [← ofReal_norm, Real.norm_eq_abs, abs_of_pos ht]
     exact ((ENNReal.ofReal_lt_ofReal_iff (ht.trans htR)).mpr htR).trans_le h
 
-/-- **Comparing radii through open discs.** If every open disc of real radius on which `f` lies
-also carries `g`, then the radius of `g` is at least that of `f`. -/
+/-- *Comparing radii through open discs.* If every open disc of real radius on which {lean}`f` lies
+also carries {lean}`g`, then the radius of {lean}`g` is at least that of {lean}`f`. -/
 theorem radius_le_radius_of_forall_onOpenDisc {S : Type*} [NormedRing S] {g : S⟦X⟧}
     (h : ∀ R₀ : ℝ, f.OnOpenDisc R₀ → g.OnOpenDisc R₀) : f.radius ≤ g.radius := by
   refine ENNReal.le_of_forall_nnreal_lt fun s hs ↦ ?_
   rw [← ENNReal.ofReal_coe_nnreal] at hs ⊢
   exact onOpenDisc_iff_ofReal_le_radius.mp (h s (onOpenDisc_iff_ofReal_le_radius.mpr hs.le))
 
-/-- If `t` lies strictly below the radius of `f`, then `f` lies on an open disc of some real
-radius `R₀ > t`. -/
+/-- If {lean}`t` lies strictly below the radius of {lean}`f`, then {lean}`f` lies on an open disc of
+some real radius $`R_0 > t`. -/
 theorem exists_onOpenDisc_of_ofReal_lt_radius {t : ℝ} (ht : ENNReal.ofReal t < f.radius) :
     ∃ R₀ : ℝ, t < R₀ ∧ f.OnOpenDisc R₀ := by
   obtain ⟨R₀, -, htR, hR⟩ := ENNReal.lt_iff_exists_real_btwn.mp ht
   exact ⟨R₀, (ENNReal.ofReal_lt_ofReal_iff'.mp htR).1, onOpenDisc_iff_ofReal_le_radius.mpr hR.le⟩
 
-/-- Two series whose radii are at least `r` both lie on one open disc of real radius containing a
-given point of norm less than `r` (in any seminormed group). -/
+/-- Two series whose radii are at least {lean}`r` both lie on one open disc of real radius
+containing a given point of norm less than {lean}`r` (in any seminormed group). -/
 theorem exists_onOpenDisc_of_le_radius {g : R⟦X⟧} {r : ℝ≥0∞} (hf : r ≤ f.radius)
     (hg : r ≤ g.radius) {E : Type*} [SeminormedAddGroup E] {y : E} (hy : ‖y‖ₑ < r) :
     ∃ R₀ : ℝ, ‖y‖ < R₀ ∧ f.OnOpenDisc R₀ ∧ g.OnOpenDisc R₀ := by
@@ -109,8 +114,8 @@ theorem radius_le_radius_derivative {R : Type*} [NormedCommRing R] (f : R⟦X⟧
     f.radius ≤ (d⁄dX f).radius :=
   radius_le_radius_of_forall_onOpenDisc fun _ hf ↦ hf.derivative
 
-/-- If `f` lies on the open disc of radius `R₀`, its scalar formal multilinear series
-over the normed algebra `E` has radius at least `R₀`. -/
+/-- If {lean}`f` lies on the open disc of radius {lean}`R₀`, its scalar formal multilinear series
+over the normed algebra {lean}`E` has radius at least {lean}`R₀`. -/
 theorem OnOpenDisc.le_radius_ofScalars {K : Type*} [NontriviallyNormedField K] (E : Type*)
     [NormedRing E] [NormedAlgebra K E] {f : K⟦X⟧} {R₀ : ℝ} (hf : f.OnOpenDisc R₀) :
     ENNReal.ofReal R₀ ≤ (FormalMultilinearSeries.ofScalars E fun n ↦ coeff n f).radius :=
@@ -121,15 +126,15 @@ section NormedCommRing
 variable {R A : Type*} [NormedCommRing R] [NormedRing A] [Algebra R A] [IsBoundedSMul R A]
   [CompleteSpace A] {f g : R⟦X⟧} {r : ℝ≥0∞} {y : A}
 
-/-- Evaluation at a point of norm less than `r` of a complete normed algebra is additive on series
-of radius at least `r`. -/
+/-- Evaluation at a point of norm less than {lean}`r` of a complete normed algebra is additive on
+series of radius at least {lean}`r`. -/
 theorem evalAt_add_of_le_radius (hf : r ≤ f.radius) (hg : r ≤ g.radius) (hy : ‖y‖ₑ < r) :
     (f + g).evalAt y = f.evalAt y + g.evalAt y := by
   obtain ⟨R₀, hR₀, hf₀, hg₀⟩ := exists_onOpenDisc_of_le_radius hf hg hy
   exact hf₀.evalAt_add hg₀ hR₀
 
-/-- Evaluation at a point of norm less than `r` of a complete normed algebra is multiplicative on
-series of radius at least `r`. -/
+/-- Evaluation at a point of norm less than {lean}`r` of a complete normed algebra is multiplicative
+on series of radius at least {lean}`r`. -/
 theorem evalAt_mul_of_le_radius (hf : r ≤ f.radius) (hg : r ≤ g.radius) (hy : ‖y‖ₑ < r) :
     (f * g).evalAt y = f.evalAt y * g.evalAt y := by
   obtain ⟨R₀, hR₀, hf₀, hg₀⟩ := exists_onOpenDisc_of_le_radius hf hg hy
@@ -141,9 +146,9 @@ section Ultrametric
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {f : R⟦X⟧} {a : R}
 
-/-- **Taylor translation preserves the radius bound.** Over an ultrametric normed commutative
-ring, the translate of `f` by a point `a` with `‖a‖` strictly below the radius of `f` has radius
-at least that of `f`. -/
+/-- *Taylor translation preserves the radius bound.* Over an ultrametric normed commutative ring,
+the translate of {lean}`f` by a point {lean}`a` with $`\|a\|` strictly below the radius of {lean}`f`
+has radius at least that of {lean}`f`. -/
 theorem radius_le_radius_taylor (ha : ‖a‖ₑ < f.radius) : f.radius ≤ (taylor a f).radius := by
   refine ENNReal.le_of_forall_nnreal_lt fun s hs ↦ ?_
   -- Choose a real radius `R₀` beyond both `s` and `‖a‖` but inside the radius of `f`.
@@ -154,16 +159,16 @@ theorem radius_le_radius_taylor (ha : ‖a‖ₑ < f.radius) : f.radius ≤ (tay
   rw [← ENNReal.ofReal_coe_nnreal]
   exact ENNReal.ofReal_le_ofReal ((le_max_left _ _).trans hR₀.le)
 
-/-- The Taylor translate of a series of radius at least `r` to a point of the open disc of radius
-`r` has radius at least `r`. -/
+/-- The Taylor translate of a series of radius at least {lean}`r` to a point of the open disc of
+radius {lean}`r` has radius at least {lean}`r`. -/
 theorem le_radius_taylor_sub {b : R} {r : ℝ≥0∞} (hf : r ≤ f.radius) (hb : b ∈ eball a r) :
     r ≤ (taylor (b - a) f).radius :=
   hf.trans (radius_le_radius_taylor ((TauCeti.mem_eball_iff_eNorm.mp hb).trans_le hf))
 
-/-- **Recentring a series on an open disc.** Over a complete ultrametric normed commutative ring,
-if `f` has radius at least `r` and `b` lies in the open disc of radius `r` about `a`, then the
-expansion of `f` about `a` and the expansion of its Taylor translate to `b` about `b` agree on the
-whole disc. -/
+/-- *Recentring a series on an open disc.* Over a complete ultrametric normed commutative ring, if
+{lean}`f` has radius at least {lean}`r` and {lean}`b` lies in the open disc of radius {lean}`r`
+about {lean}`a`, then the expansion of {lean}`f` about {lean}`a` and the expansion of its Taylor
+translate to {lean}`b` about {lean}`b` agree on the whole disc. -/
 theorem evalAt_sub_eq_evalAt_taylor_sub [CompleteSpace R] {b z : R} {r : ℝ≥0∞}
     (hf : r ≤ f.radius) (hb : b ∈ eball a r) (hz : z ∈ eball a r) :
     f.evalAt (z - a) = (taylor (b - a) f).evalAt (z - b) := by

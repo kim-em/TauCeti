@@ -7,21 +7,26 @@ module
 
 public import Mathlib.RingTheory.Regular.RegularSequence
 import TauCeti.Algebra.Module.Projective.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular sequences on modules of linear maps
 
-A regular element on a module `N` remains regular on `M →ₗ[R] N`. More generally, a weakly
-regular sequence on `N` of length at most two remains weakly regular on `M →ₗ[R] N`.
+A regular element on a module $`N` remains regular on the module of $`R`-linear maps $`M \to N`.
+More generally, a weakly regular sequence on $`N` of length at most two remains weakly regular on
+the module of $`R`-linear maps $`M \to N`.
 No local-ring, Noetherian, or finiteness hypotheses are needed for these transfer results.
 
 ## Main results
 
-* `IsSMulRegular.linearMap`: a regular element remains regular on the module of linear maps.
-* `IsSMulRegular.quotSMulTop_linearMap`: the second element remains regular after quotienting
-  the module of linear maps by the first regular element.
-* `RingTheory.Sequence.IsWeaklyRegular.linearMap`: weak regularity of sequences of length at
-  most two passes from the target to the module of linear maps.
+* {forward}`IsSMulRegular.linearMap`: a regular element remains regular on the module of linear
+  maps.
+* {forward}`IsSMulRegular.quotSMulTop_linearMap`: the second element remains regular after
+  quotienting the module of linear maps by the first regular element.
+* {forward}`RingTheory.Sequence.IsWeaklyRegular.linearMap`: weak regularity of sequences of length
+  at most two passes from the target to the module of linear maps.
 -/
 
 public section

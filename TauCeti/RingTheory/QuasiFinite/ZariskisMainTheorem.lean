@@ -6,35 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.ZariskisMainTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of Zariski's main theorem
 
 Mathlib's algebraic Zariski main theorem
-(`Algebra.QuasiFiniteAt.exists_fg_and_exists_notMem_and_awayMap_bijective`) is local: at a prime
-`p` of a finite type `R`-algebra `A` that is quasi-finite at `p`, it produces a module-finite
-subalgebra `A'` and some `r ∉ p` in `A'` with `A'[1/r] = A[1/r]`. When `A` is quasi-finite at every
-prime containing an ideal `I`, finitely many such basic opens cover the closed subset `V(I)` of
-`Spec A`, and the subalgebras can be merged into one. This file records the resulting statement, in
-the form in which it is used to reduce questions about quasi-finite algebras to finite ones: a
-single module-finite subalgebra `A'` and finitely many elements `r ∈ A'` generating the unit ideal
-of `A` modulo `I`, such that every element of `A` is moved into `A'` by a large enough power of
-each `r`. Taking `I = ⊥` gives the statement for algebras that are quasi-finite everywhere.
+({name}`Algebra.QuasiFiniteAt.exists_fg_and_exists_notMem_and_awayMap_bijective`) is local: at a
+prime $`p` of a finite type $`R`-algebra $`A` that is quasi-finite at $`p`, it produces a
+module-finite subalgebra $`A'` and some $`r \notin p` in $`A'` with $`A'[1/r] = A[1/r]`. When $`A`
+is quasi-finite at every prime containing an ideal $`I`, finitely many such basic opens cover the
+closed subset $`V(I)` of $`\operatorname{Spec} A`, and the subalgebras can be merged into one. This
+file records the resulting statement, in the form in which it is used to reduce questions about
+quasi-finite algebras to finite ones: a single module-finite subalgebra $`A'` and finitely many
+elements $`r \in A'` generating the unit ideal of $`A` modulo $`I`, such that every element of $`A`
+is moved into $`A'` by a large enough power of each $`r`. Taking $`I = \bot` gives the statement for
+algebras that are quasi-finite everywhere.
 
-The quotient criterion below checks quasi-finiteness at a prime using a quasi-finite quotient
-by an ideal contained in the extension of the contracted prime. It is deduced from Mathlib's
-`Algebra.QuasiFiniteAt.of_weaklyQuasiFiniteAt`, which derives `Algebra.QuasiFiniteAt R q` for a
-finite type `R`-algebra from quasi-finiteness at `q` modulo the extension of `q.under R`.
+The quotient criterion below checks quasi-finiteness at a prime using a quasi-finite quotient by an
+ideal contained in the extension of the contracted prime. It is deduced from Mathlib's
+{name}`Algebra.QuasiFiniteAt.of_weaklyQuasiFiniteAt`, which derives quasi-finiteness of $`A` over
+$`R` at $`q` for a finite type $`R`-algebra from quasi-finiteness at $`q` modulo the extension of
+the contraction $`q \cap R` of $`q` to $`R`.
 
 ## Main results
 
-* `Algebra.QuasiFiniteAt.of_quasiFinite_quotient`: quasi-finiteness from a quasi-finite quotient.
+* {forward}`Algebra.QuasiFiniteAt.of_quasiFinite_quotient`: quasi-finiteness from a quasi-finite
+  quotient.
 
-* `Ideal.exists_fg_subalgebra_and_span_sup_eq_top`: the global form of Zariski's main theorem
-  over the closed subset `V(I)`, for an algebra of finite type that is quasi-finite at every prime
-  containing `I`.
-* `Algebra.QuasiFinite.exists_fg_subalgebra_and_span_eq_top`: the global form of Zariski's main
-  theorem for a quasi-finite algebra of finite type.
+* {forward}`Ideal.exists_fg_subalgebra_and_span_sup_eq_top`: the global form of Zariski's main
+  theorem over the closed subset $`V(I)`, for an algebra of finite type that is quasi-finite at
+  every prime containing $`I`.
+* {forward}`Algebra.QuasiFinite.exists_fg_subalgebra_and_span_eq_top`: the global form of Zariski's
+  main theorem for a quasi-finite algebra of finite type.
 
 ## References
 
@@ -49,12 +55,13 @@ variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
 namespace Ideal
 
-/-- **Zariski's main theorem, global form over a closed subset.** Let `A` be an `R`-algebra of
-finite type that is quasi-finite at every prime containing the ideal `I`. Then `A` has a
-module-finite subalgebra `A'` and finitely many elements `r ∈ A'` generating the unit ideal of `A`
-modulo `I`, such that for every `x ∈ A` and every such `r`, all large enough powers of `r` move `x`
-into `A'`. Geometrically, the closed subset `V(I)` of `Spec A` is covered by finitely many basic
-opens `D(r)` on which `Spec A` agrees with the finite `R`-scheme `Spec A'`. -/
+/-- *Zariski's main theorem, global form over a closed subset.* Let {lean}`A` be an
+{lean}`R`-algebra of finite type that is quasi-finite at every prime containing the ideal {lean}`I`.
+Then {lean}`A` has a module-finite subalgebra $`A'` and finitely many elements $`r \in A'`
+generating the unit ideal of {lean}`A` modulo {lean}`I`, such that for every $`x \in A` and every
+such $`r`, all large enough powers of $`r` move $`x` into $`A'`. Geometrically, the closed subset
+$`V(I)` of $`\operatorname{Spec} A` is covered by finitely many basic opens $`D(r)` on which
+$`\operatorname{Spec} A` agrees with the finite {lean}`R`-scheme $`\operatorname{Spec} A'`. -/
 theorem exists_fg_subalgebra_and_span_sup_eq_top [Algebra.FiniteType R A] (I : Ideal A)
     (hI : ∀ (P : Ideal A) [P.IsPrime], I ≤ P → Algebra.QuasiFiniteAt R P) :
     ∃ (A' : Subalgebra R A) (s : Finset A), Module.Finite R A' ∧ (s : Set A) ⊆ A' ∧
@@ -98,11 +105,12 @@ end Ideal
 
 namespace Algebra.QuasiFinite
 
-/-- **Zariski's main theorem, global form.** A quasi-finite algebra `A` of finite type over `R`
-has a module-finite subalgebra `A'` and finitely many elements `r ∈ A'` generating the unit ideal
-of `A`, such that for every `x ∈ A` and every such `r`, all large enough powers of `r` move `x`
-into `A'`. Geometrically, `Spec A` is covered by finitely many basic opens `D(r)` on which it
-agrees with the finite `R`-scheme `Spec A'`. -/
+/-- *Zariski's main theorem, global form.* A quasi-finite algebra {lean}`A` of finite type over
+{lean}`R` has a module-finite subalgebra $`A'` and finitely many elements $`r \in A'` generating the
+unit ideal of {lean}`A`, such that for every $`x \in A` and every such $`r`, all large enough powers
+of $`r` move $`x` into $`A'`. Geometrically, $`\operatorname{Spec} A` is covered by finitely many
+basic opens $`D(r)` on which it agrees with the finite {lean}`R`-scheme $`\operatorname{Spec} A'`.
+-/
 theorem exists_fg_subalgebra_and_span_eq_top [Algebra.FiniteType R A] [Algebra.QuasiFinite R A] :
     ∃ (A' : Subalgebra R A) (s : Finset A), Module.Finite R A' ∧ (s : Set A) ⊆ A' ∧
       Ideal.span (s : Set A) = ⊤ ∧ ∀ r ∈ s, ∀ x : A, ∀ᶠ m in atTop, r ^ m * x ∈ A' := by
@@ -116,8 +124,8 @@ namespace Algebra.QuasiFiniteAt
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- A finite type algebra is quasi-finite at a prime `q` if its quotient by an ideal
-contained in the extension of `q.under R` is quasi-finite over the base. -/
+/-- A finite type algebra is quasi-finite at a prime {lean}`q` if its quotient by an ideal
+contained in the extension of {lean}`q.under R` is quasi-finite over the base. -/
 theorem of_quasiFinite_quotient [Algebra.FiniteType R A] (q : Ideal A) [q.IsPrime]
     (I : Ideal A) [Algebra.QuasiFinite R (A ⧸ I)]
     (hI : I ≤ (q.under R).map (algebraMap R A)) : Algebra.QuasiFiniteAt R q := by

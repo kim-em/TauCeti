@@ -9,33 +9,37 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.RingTheory.PowerSeries.PiTopology
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Recursions `b k = f k + X ^ d k * b (k + 1)` of power series
+# Recursions $`b(k) = f(k) + X^{d(k)} \cdot b(k + 1)` of power series
 
-Let `f : ℕ → R⟦X⟧` be a sequence of power series and `d : ℕ → ℕ` a sequence of positive exponents.
-The recursion
+Let $`f : \mathbb{N} \to R[\![X]\!]` be a sequence of power series and
+$`d : \mathbb{N} \to \mathbb{N}` a sequence of positive exponents. The recursion
 
-`b k = f k + X ^ d k * b (k + 1)`
+$`b(k) = f(k) + X^{d(k)} \cdot b(k + 1)`
 
-runs forward in `k`, so it cannot be solved by induction. It nevertheless has exactly one
-solution (`PowerSeries.existsUnique_forall_eq_add_X_pow_mul`), the `X`-adically convergent series
+runs forward in $`k`, so it cannot be solved by induction. It nevertheless has exactly one solution
+({forward}`PowerSeries.existsUnique_forall_eq_add_X_pow_mul`), the $`X`-adically convergent series
 
-`b k = ∑ j, X ^ (d k + ⋯ + d (k + j - 1)) * f (k + j)`,
+$`b(k) = \sum_{j} X^{d(k) + \cdots + d(k + j - 1)} \cdot f(k + j)`,
 
-whose `j`-th term has order at least `j`. Uniqueness is the vanishing of the solutions of the
-homogeneous recursion `b k = X ^ d k * b (k + 1)`
-(`PowerSeries.eq_zero_of_forall_eq_X_pow_mul`): each `b k` is divisible by every power of `X`.
+whose $`j`-th term has order at least $`j`. Uniqueness is the vanishing of the solutions of the
+homogeneous recursion $`b(k) = X^{d(k)} \cdot b(k + 1)`
+({forward}`PowerSeries.eq_zero_of_forall_eq_X_pow_mul`): each $`b(k)` is divisible by every power of
+$`X`.
 
-Such recursions arise in chain complexes over `𝔽[[U]]` whose differential relates neighbouring
-generators by powers of `U` that grow along the chain, as in the completed lattice complexes of
-plumbings: solving them is the step that has no polynomial counterpart.
+Such recursions arise in chain complexes over $`\mathbb{F}[[U]]` whose differential relates
+neighbouring generators by powers of $`U` that grow along the chain, as in the completed lattice
+complexes of plumbings: solving them is the step that has no polynomial counterpart.
 
 ## Main results
 
-* `PowerSeries.eq_zero_of_forall_eq_X_pow_mul`: the homogeneous recursion has only the zero
+* {forward}`PowerSeries.eq_zero_of_forall_eq_X_pow_mul`: the homogeneous recursion has only the zero
   solution.
-* `PowerSeries.existsUnique_forall_eq_add_X_pow_mul`: the recursion has a unique solution.
+* {forward}`PowerSeries.existsUnique_forall_eq_add_X_pow_mul`: the recursion has a unique solution.
 -/
 
 public section
@@ -49,9 +53,9 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- **The homogeneous recursion has only the zero solution.** If `b k = X ^ d k * b (k + 1)` with
-every `d k` positive, then by induction every `b k` is divisible by every power of `X`, so it
-vanishes. -/
+/-- *The homogeneous recursion has only the zero solution.* If {lean}`b k = X ^ d k * b (k + 1)`
+with every {lean}`d k` positive, then by induction every {lean}`b k` is divisible by every power of
+{name}`X`, so it vanishes. -/
 theorem eq_zero_of_forall_eq_X_pow_mul {b : ℕ → R⟦X⟧} {d : ℕ → ℕ} (hd : ∀ k, d k ≠ 0)
     (hb : ∀ k, b k = X ^ d k * b (k + 1)) (k : ℕ) : b k = 0 := by
   have hdvd : ∀ n k, (X : R⟦X⟧) ^ n ∣ b k := by
@@ -73,9 +77,9 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- **The recursion `b k = f k + X ^ d k * b (k + 1)` has a unique solution** when every exponent
-`d k` is positive. The solution is the `X`-adically convergent series
-`b k = ∑ j, X ^ (d k + ⋯ + d (k + j - 1)) * f (k + j)`. -/
+/-- *The recursion $`b(k) = f(k) + X^{d(k)} \cdot b(k + 1)` has a unique solution* when every
+exponent $`d(k)` is positive. The solution is the {name}`X`-adically convergent series
+$`b(k) = \sum_{j} X^{d(k) + \cdots + d(k + j - 1)} \cdot f(k + j)`. -/
 theorem existsUnique_forall_eq_add_X_pow_mul (f : ℕ → R⟦X⟧) {d : ℕ → ℕ} (hd : ∀ k, d k ≠ 0) :
     ∃! b : ℕ → R⟦X⟧, ∀ k, b k = f k + X ^ d k * b (k + 1) := by
   -- Sum the series in the topology of coefficientwise convergence, for the discrete topology

@@ -13,56 +13,65 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable range one for semilocal rings
 
-A possibly noncommutative ring `R` is semilocal when its quotient `R ⧸ Ring.jacobson R` by the
-Jacobson radical is a semisimple ring; local rings and Artinian rings are semilocal. This file
-proves Bass's theorem that every semilocal ring has Bass stable range at most `1`
-(`TauCeti.HasStableRangeLE R 1`). Through the stability theorems for `K₁`
-(`TauCeti.AlgebraicK1.mk_surjective` and
-`TauCeti.AlgebraicK1.quotientFinElementarySubgroupEquiv`), every class of `K₁(R)` of such a ring is
-then the class of a `1 × 1` invertible matrix, and `GLₙ(R) ⧸ Eₙ(R) ≃* K₁(R)` for `n ≥ 2`.
+A possibly noncommutative ring $`R` is semilocal when its quotient $`R / \operatorname{jacobson}(R)`
+by the Jacobson radical is a semisimple ring; local rings and Artinian rings are semilocal. This
+file proves Bass's theorem that every semilocal ring has Bass stable range at most $`1`
+({name}`TauCeti.HasStableRangeLE` applied to $`R` and $`1`). Through the stability theorems for
+$`K_1`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability")}`TauCeti.AlgebraicK1.mk_surjective`
+and
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability")}`TauCeti.AlgebraicK1.quotientFinElementarySubgroupEquiv`),
+every class of $`K_1(R)` of such a ring is then the class of a $`1 \times 1` invertible matrix, and
+$`\operatorname{GL}_n(R) / \operatorname{E}_n(R) \simeq_{*} K_1(R)` for $`n \ge 2`.
 
 ## Implementation notes
 
 The proof has three steps.
 
-* **Endomorphisms of a finite-dimensional vector space.** Let `f, g` be endomorphisms of a
-  finite-dimensional vector space `V` over a division ring with `range f + range g = V`. Choose a
-  complement `C ⊆ range g` of `range f`. It has the dimension of `ker f`, so an isomorphism
-  `ker f ≃ C`, lifted through `g` and composed with a projection onto `ker f`, gives `h` with
-  `f + g * h` injective, hence a unit. Matrix rings over division rings are opposites of such
-  endomorphism rings, and stable range is insensitive to passing to the opposite ring.
-* **Semisimple rings.** By the Wedderburn–Artin theorem a semisimple ring is a finite product of
+* *Endomorphisms of a finite-dimensional vector space.* Let $`f, g` be endomorphisms of a
+  finite-dimensional vector space $`V` over a division ring with
+  $`\operatorname{range}(f) + \operatorname{range}(g) = V`. Choose a complement
+  $`C \subseteq \operatorname{range}(g)` of $`\operatorname{range}(f)`. It has the dimension of
+  $`\ker f`, so an isomorphism $`\ker f \simeq C`, lifted through $`g` and composed with a
+  projection onto $`\ker f`, gives $`h` with $`f + g \cdot h` injective, hence a unit. Matrix rings
+  over division rings are opposites of such endomorphism rings, and stable range is insensitive to
+  passing to the opposite ring.
+* *Semisimple rings.* By the Wedderburn–Artin theorem a semisimple ring is a finite product of
   matrix rings over division rings, and stable range is computed factorwise.
-* **Lifting modulo the Jacobson radical.** Stable range does not change modulo a two-sided ideal
+* *Lifting modulo the Jacobson radical.* Stable range does not change modulo a two-sided ideal
   contained in the Jacobson radical: a row that becomes unimodular after reduction is already
-  unimodular, because `1 + x` is a unit for every `x` in the radical.
+  unimodular, because $`1 + x` is a unit for every $`x` in the radical.
 
-The hypothesis is containment in the Jacobson radical, not Mathlib's `Ideal.IsRadical`: the prime
-ideal `5ℤ` is radical in that sense, but `ℤ` does not have stable range one although `ℤ ⧸ 5ℤ` does.
+The hypothesis is containment in the Jacobson radical, not Mathlib's {name}`Ideal.IsRadical`: the
+prime ideal $`5\mathbb{Z}` is radical in that sense, but $`\mathbb{Z}` does not have stable range
+one although $`\mathbb{Z} / 5\mathbb{Z}` does.
 
 ## Main results
 
-* `TauCeti.hasStableRangeLE_one_moduleEnd`: the endomorphism ring of a finite-dimensional vector
-  space over a division ring has stable range at most `1`.
-* `TauCeti.hasStableRangeLE_one_matrix`: a matrix ring over a division ring has stable range at
-  most `1`.
-* `IsSemisimpleRing.hasStableRangeLE_one`: a semisimple ring has stable range at most `1`.
-* `TauCeti.hasStableRangeLE_iff_of_surjective_of_ker_le_jacobson` and
-  `TauCeti.hasStableRangeLE_quotient_iff_of_le_jacobson`: stable range does not change modulo a
-  two-sided ideal contained in the Jacobson radical.
-* `TauCeti.hasStableRangeLE_one_of_isSemisimpleRing`: a semilocal ring has stable range at most
-  `1`.
+* {forward}`TauCeti.hasStableRangeLE_one_moduleEnd`: the endomorphism ring of a finite-dimensional
+  vector space over a division ring has stable range at most $`1`.
+* {forward}`TauCeti.hasStableRangeLE_one_matrix`: a matrix ring over a division ring has stable
+  range at most $`1`.
+* {forward}`IsSemisimpleRing.hasStableRangeLE_one`: a semisimple ring has stable range at most $`1`.
+* {forward}`TauCeti.hasStableRangeLE_iff_of_surjective_of_ker_le_jacobson` and
+  {forward}`TauCeti.hasStableRangeLE_quotient_iff_of_le_jacobson`: stable range does not change
+  modulo a two-sided ideal contained in the Jacobson radical.
+* {forward}`TauCeti.hasStableRangeLE_one_of_isSemisimpleRing`: a semilocal ring has stable range at
+  most $`1`.
 
 ## References
 
-* H. Bass, *K-theory and stable algebra*, Publ. Math. IHÉS 22 (1964), §6.
-* L. N. Vaserstein, *Stable rank of rings and dimensionality of topological spaces*, Functional
+* H. Bass, _K-theory and stable algebra_, Publ. Math. IHÉS 22 (1964), §6.
+* L. N. Vaserstein, _Stable rank of rings and dimensionality of topological spaces_, Functional
   Analysis and Its Applications 5 (1971), 102–110, Lemma 3.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter I, Exercises 1.5(c) and 1.12(v).
 -/
 
@@ -74,9 +83,10 @@ namespace TauCeti
 
 /-! ## Endomorphisms of a finite-dimensional vector space and matrices over a division ring -/
 
-/-- The endomorphism ring of a finite-dimensional vector space `V` over a division ring `K` has
-stable range at most `1`: if `range f + range g = V`, then `f + g * h` is invertible for some
-endomorphism `h`. -/
+/-- The endomorphism ring of a finite-dimensional vector space {lean}`V` over a division ring
+{lean}`K` has stable range at most $`1`: if
+$`\operatorname{range}(f) + \operatorname{range}(g) = V`, then $`f + g \cdot h` is invertible for
+some endomorphism $`h`. -/
 theorem hasStableRangeLE_one_moduleEnd (K V : Type*) [DivisionRing K] [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] : HasStableRangeLE (Module.End K V) 1 := by
   refine hasStableRangeLE_one_iff.mpr fun f g x y hfg ↦ ?_
@@ -114,7 +124,7 @@ theorem hasStableRangeLE_one_moduleEnd (K V : Type*) [DivisionRing K] [AddCommGr
   have hπ : π v = ⟨v, hfv⟩ := Submodule.projectionOnto_apply_left hW ⟨v, hfv⟩
   simpa using congrArg Subtype.val (hπ.symm.trans hπv)
 
-/-- A matrix ring over a division ring has stable range at most `1`. -/
+/-- A matrix ring over a division ring has stable range at most $`1`. -/
 theorem hasStableRangeLE_one_matrix (D ι : Type*) [DivisionRing D] [Fintype ι] [DecidableEq ι] :
     HasStableRangeLE (Matrix ι ι D) 1 :=
   -- `Matrix ι ι D` is the opposite of the endomorphism ring of the vector space `ι → D`.
@@ -125,7 +135,7 @@ end TauCeti
 
 /-! ## Semisimple rings -/
 
-/-- A semisimple ring has stable range at most `1`. -/
+/-- A semisimple ring has stable range at most $`1`. -/
 theorem IsSemisimpleRing.hasStableRangeLE_one (R : Type*) [Ring R] [IsSemisimpleRing R] :
     TauCeti.HasStableRangeLE R 1 := by
   -- By the Wedderburn–Artin theorem `R` is a finite product of matrix rings over division rings.
@@ -158,8 +168,8 @@ theorem hasStableRangeLE_iff_of_surjective_of_ker_le_jacobson {R S : Type*} [Rin
   refine ⟨c, fun i ↦ d i * ↑u⁻¹, ?_⟩
   simp_rw [← mul_assoc, ← Finset.sum_mul, ← hx, ← hu, Units.mul_inv]
 
-/-- Stable range does not change modulo a two-sided ideal `I` contained in the Jacobson radical:
-`R ⧸ I` has stable range at most `s` exactly when `R` does. -/
+/-- Stable range does not change modulo a two-sided ideal {lean}`I` contained in the Jacobson
+radical: $`R / I` has stable range at most {lean}`s` exactly when {lean}`R` does. -/
 theorem hasStableRangeLE_quotient_iff_of_le_jacobson {R : Type*} [Ring R] {I : Ideal R}
     [I.IsTwoSided] (hI : I ≤ Ring.jacobson R) {s : ℕ} :
     HasStableRangeLE (R ⧸ I) s ↔ HasStableRangeLE R s :=
@@ -168,8 +178,8 @@ theorem hasStableRangeLE_quotient_iff_of_le_jacobson {R : Type*} [Ring R] {I : I
 
 /-! ## Semilocal rings -/
 
-/-- **Bass.** A semilocal ring, one whose quotient by its Jacobson radical is semisimple, has stable
-range at most `1`. -/
+/-- *Bass.* A semilocal ring, one whose quotient by its Jacobson radical is semisimple, has stable
+range at most $`1`. -/
 theorem hasStableRangeLE_one_of_isSemisimpleRing (R : Type*) [Ring R]
     [IsSemisimpleRing (R ⧸ Ring.jacobson R)] : HasStableRangeLE R 1 :=
   (hasStableRangeLE_quotient_iff_of_le_jacobson le_rfl).mp

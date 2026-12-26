@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 public import TauCeti.RingTheory.PruferDomain.Basic
 import TauCeti.RingTheory.PruferDomain.FractionalIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prüfer domains and Dedekind domains
@@ -17,17 +20,17 @@ domains.
 
 ## Main statements
 
-* `TauCeti.IsPruferDomain.of_isDedekindDomain`: a Dedekind domain is a Prüfer domain.
-* `TauCeti.isDedekindDomain_iff_isPruferDomain_and_isNoetherianRing`: the Dedekind domains are
-  the Noetherian Prüfer domains.
+* {forward}`TauCeti.IsPruferDomain.of_isDedekindDomain`: a Dedekind domain is a Prüfer domain.
+* {forward}`TauCeti.isDedekindDomain_iff_isPruferDomain_and_isNoetherianRing`: the Dedekind domains
+  are the Noetherian Prüfer domains.
 
 ## References
 
-* The instance uses Mathlib's `FractionalIdeal.coeIdeal_mul_inv`: nonzero ideals of a Dedekind
+* The instance uses Mathlib's {name}`FractionalIdeal.coeIdeal_mul_inv`: nonzero ideals of a Dedekind
   domain are invertible. The converse uses Mathlib's characterization
-  `isDedekindDomain_iff_mul_inv_cancel` of Dedekind domains by invertibility of nonzero
-  fractional ideals, with `TauCeti.IsPruferDomain.isUnit_of_fg` and
-  `FractionalIdeal.fg_of_isNoetherianRing`.
+  {name}`isDedekindDomain_iff_mul_inv_cancel` of Dedekind domains by invertibility of nonzero
+  fractional ideals, with {name}`TauCeti.IsPruferDomain.isUnit_of_fg` and
+  {name}`FractionalIdeal.fg_of_isNoetherianRing`.
 -/
 
 public section

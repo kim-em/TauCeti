@@ -13,26 +13,36 @@ import Mathlib.Algebra.Category.Ring.FilteredColimits
 import Mathlib.CategoryTheory.Limits.Types.Filtered
 import TauCeti.CategoryTheory.Limits.ConcreteCategory.Basic
 import TauCeti.RingTheory.Spectrum.Prime.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Locally constant functions on `PrimeSpectrum` preserve filtered colimits
+# Locally constant functions on {name}`PrimeSpectrum` preserve filtered colimits
 
-For any type `α : Type v`, `PrimeSpectrum.locallyConstantFunctor.{u, v} α` sends a commutative ring
-`R : CommRingCat.{u}` to `LocallyConstant (PrimeSpectrum R) α` and a ring homomorphism `f : R ⟶ S`
-to pullback along `PrimeSpectrum.comap f.hom`. This file proves it preserves filtered colimits
-(`PrimeSpectrum.preservesFilteredColimitsOfSize_locallyConstantFunctor`,
-`PrimeSpectrum.isColimitMapCoconeLocallyConstantFunctor`,
-`PrimeSpectrum.locallyConstantFunctor_isColimit_exists_rep`,
-`PrimeSpectrum.locallyConstantFunctor_isColimit_exists_of_rep_eq`).
+For any type $`\alpha : \operatorname{Type} v`,
+{forward_lean}`PrimeSpectrum.locallyConstantFunctor.{u, v} α` sends a commutative ring
+$`R : \operatorname{CommRingCat}_{u}` to
+$`\operatorname{LocallyConstant}(\operatorname{PrimeSpectrum}(R), \alpha)` and a ring homomorphism
+$`f : R \longrightarrow S` to pullback along {name}`PrimeSpectrum.comap` applied to
+{name}`CommRingCat.Hom.hom` of $`f`. This file proves it preserves filtered colimits
+({forward}`PrimeSpectrum.preservesFilteredColimitsOfSize_locallyConstantFunctor`,
+{forward}`PrimeSpectrum.isColimitMapCoconeLocallyConstantFunctor`,
+{forward}`PrimeSpectrum.locallyConstantFunctor_isColimit_exists_rep`,
+{forward}`PrimeSpectrum.locallyConstantFunctor_isColimit_exists_of_rep_eq`).
 
 ## Attribution
 
-Adapted from `New.Variety.isFilteredColimit_locConstSpec` in
-`grh/src/Lib/Cohomology/Etale/FilteredLimits.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to arbitrary target types `α : Type v` and
-categorical `CategoryTheory.Limits.PreservesFilteredColimitsOfSize` (Stacks Project Tag 09YQ;
-P. Scholze, *Berkovich Motives*, arXiv:2412.03382, Lemma 4.7).
+Adapted from the source's theorem on filtered colimits of locally constant functions on spectra in
+[grh/src/Lib/Cohomology/Etale/FilteredLimits.lean][FilteredLimits] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized to arbitrary target types $`\alpha : \operatorname{Type} v` and categorical
+{name}`CategoryTheory.Limits.PreservesFilteredColimitsOfSize` (Stacks Project Tag 09YQ; P. Scholze,
+_Berkovich Motives_, arXiv:2412.03382, Lemma 4.7).
+
+[FilteredLimits]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/FilteredLimits.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -43,17 +53,18 @@ open CategoryTheory Limits
 
 namespace PrimeSpectrum
 
-/-- The functor sending a commutative ring `R` to `LocallyConstant (PrimeSpectrum R) α`, acting on
-morphisms by pullback along `PrimeSpectrum.comap`. -/
+/-- The functor sending a commutative ring $`R` to
+$`\operatorname{LocallyConstant}(\operatorname{PrimeSpectrum}(R), \alpha)`, acting on morphisms by
+pullback along {name}`PrimeSpectrum.comap`. -/
 @[expose] def locallyConstantFunctor (α : Type v) : CommRingCat.{u} ⥤ Type (max u v) where
   obj R := LocallyConstant (PrimeSpectrum R) α
   map f := TypeCat.ofHom (LocallyConstant.comap ⟨comap f.hom, continuous_comap f.hom⟩)
   map_id _ := by ext; rfl
   map_comp _ _ := by ext; rfl
 
-/-- Not a simp lemma: rewriting `obj` inside the implicit type arguments of
-`(locallyConstantFunctor α).map f g` would take that term out of the simp-normal form used by
-`locallyConstantFunctor_map_apply`. -/
+/-- Not a simp lemma: rewriting {name (full := Prefunctor.obj)}`obj` inside the implicit type
+arguments of {forward_lean}`(locallyConstantFunctor α).map f g` would take that term out of the
+simp-normal form used by {forward}`locallyConstantFunctor_map_apply`. -/
 theorem locallyConstantFunctor_obj (α : Type v) (R : CommRingCat.{u}) :
     (locallyConstantFunctor.{u, v} α).obj R = LocallyConstant (PrimeSpectrum R) α :=
   rfl
@@ -65,8 +76,8 @@ theorem locallyConstantFunctor_map_apply {α : Type v} {R S : CommRingCat.{u}} (
       g.comap ⟨comap f.hom, continuous_comap f.hom⟩ :=
   rfl
 
-/-- Pointwise form of `locallyConstantFunctor_map_apply`. Not a simp lemma: simp already
-reaches the right-hand side through `locallyConstantFunctor_map_apply`. -/
+/-- Pointwise form of {name}`locallyConstantFunctor_map_apply`. Not a simp lemma: simp already
+reaches the right-hand side through {name}`locallyConstantFunctor_map_apply`. -/
 theorem locallyConstantFunctor_map_apply_apply {α : Type v} {R S : CommRingCat.{u}} (f : R ⟶ S)
     (g : LocallyConstant (PrimeSpectrum R) α) (p : PrimeSpectrum S) :
     DFunLike.coe (F := LocallyConstant (PrimeSpectrum S) α)
@@ -77,8 +88,9 @@ section FilteredColimit
 
 variable {J : Type w} [Category.{w'} J] [IsFiltered J]
 
-/-- If two locally constant functions on `Spec (L.obj j)` agree after pulling back to the filtered
-colimit `Spec c.pt`, they already agree at some later stage `i`. -/
+/-- If two locally constant functions on $`\operatorname{Spec}` of {lean}`L.obj j` agree after
+pulling back to the filtered colimit $`\operatorname{Spec}` of {lean}`c.pt`, they already agree at
+some later stage $`i`. -/
 theorem locallyConstantFunctor_isColimit_exists_of_rep_eq {α : Type v} {L : J ⥤ CommRingCat.{u}}
     [PreservesColimit L (forget CommRingCat.{u})] {c : Cocone L} (hc : IsColimit c) {j : J}
     (f g : LocallyConstant (PrimeSpectrum (L.obj j)) α)
@@ -109,8 +121,8 @@ theorem locallyConstantFunctor_isColimit_exists_of_rep_eq {α : Type v} {L : J �
   exact (mem_basicOpen e _).1 hnot
     (by rw [comap_asIdeal, Ideal.mem_comap, hu0]; exact p.asIdeal.zero_mem)
 
-/-- Every locally constant function on the spectrum of a filtered colimit `c.pt` of commutative
-rings is the pullback of a locally constant function at some finite stage `j`. -/
+/-- Every locally constant function on the spectrum of a filtered colimit {lean}`c.pt` of
+commutative rings is the pullback of a locally constant function at some finite stage $`j`. -/
 theorem locallyConstantFunctor_isColimit_exists_rep {α : Type v} {L : J ⥤ CommRingCat.{u}}
     [PreservesColimit L (forget CommRingCat.{u})] {c : Cocone L} (hc : IsColimit c)
     (y : LocallyConstant (PrimeSpectrum c.pt) α) :
@@ -150,8 +162,8 @@ theorem locallyConstantFunctor_isColimit_exists_rep {α : Type v} {L : J ⥤ Com
     simp only [mem_basicOpen, comap_asIdeal, Ideal.mem_comap, hgk, e]
     exact (mem_basicOpen _ _).1 ((mem_basicOpen_fiberIdempotent y.isLocallyConstant).2 rfl))
 
-/-- `PrimeSpectrum.locallyConstantFunctor α` sends filtered colimit cocones of commutative rings
-to colimit cocones in `Type (max u v)`. -/
+/-- {lean}`PrimeSpectrum.locallyConstantFunctor α` sends filtered colimit cocones of commutative
+rings to colimit cocones in {lean}`Type (max u v)`. -/
 def isColimitMapCoconeLocallyConstantFunctor {α : Type v} {L : J ⥤ CommRingCat.{u}}
     [PreservesColimit L (forget CommRingCat.{u})] {c : Cocone L} (hc : IsColimit c) :
     IsColimit ((locallyConstantFunctor.{u, v} α).mapCocone c) :=

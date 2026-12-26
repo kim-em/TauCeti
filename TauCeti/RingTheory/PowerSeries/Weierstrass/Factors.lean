@@ -11,59 +11,65 @@ import TauCeti.Algebra.Polynomial.Degree.IsMonicOfDegree
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.GaussNorm.Estimates
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weierstrass factors through division
 
-Let `R` be an ultrametric normed commutative ring, `c > 0` a radius and `g` a power series
-multiplicatively distinguished of degree `s` at `c` (`TauCeti.PowerSeries.IsMulDistinguished`).
-Weierstrass preparation writes `g = e * ω` with `e` a unit of the ring of series restricted at
-`c` and `ω` a monic polynomial of degree `s`. This file expresses both factors through
-Weierstrass division by `g`, and compares division by `g` with division by `ω`.
+Let $`R` be an ultrametric normed commutative ring, $`c > 0` a radius and $`g` a power series
+multiplicatively distinguished of degree $`s` at $`c`
+({name}`TauCeti.PowerSeries.IsMulDistinguished`). Weierstrass preparation writes
+$`g = e \cdot \omega` with $`e` a unit of the ring of series restricted at $`c` and $`\omega` a
+monic polynomial of degree $`s`. This file expresses both factors through Weierstrass division by
+$`g`, and compares division by $`g` with division by $`\omega`.
 
-Write `b` for the Weierstrass remainder of `X ^ s` on division by `g`. For every such
-factorization `g = e * ω`:
+Write $`b` for the Weierstrass remainder of $`X^s` on division by $`g`. For every such
+factorization $`g = e \cdot \omega`:
 
-```text
+```
 ω = X ^ s - b,    e * (X ^ s / g) = 1,
 f mod ω = f mod g,    f / ω = e * (f / g)    for every restricted f.
 ```
 
-So the polynomial factor is determined by a single division, without solving for `e`, and the
-two divisions have the same remainders: `g` and `ω` generate the same ideal, and the remainder
-is the canonical representative of a class modulo that ideal. Nothing is assumed of `ω` beyond
-being monic of degree `s`; it is then automatically multiplicatively distinguished of degree `s`,
-with Gauss norm `c ^ s`, by the norm identity of Weierstrass division applied to
-`X ^ s = g * e⁻¹ + (X ^ s - ω)`.
+So the polynomial factor is determined by a single division, without solving for $`e`, and the two
+divisions have the same remainders: $`g` and $`\omega` generate the same ideal, and the remainder is
+the canonical representative of a class modulo that ideal. Nothing is assumed of $`\omega` beyond
+being monic of degree $`s`; it is then automatically multiplicatively distinguished of degree $`s`,
+with Gauss norm $`c^s`, by the norm identity of Weierstrass division applied to
+$`X^s = g \cdot e^{-1} + (X^s - \omega)`.
 
-When `g` is itself a polynomial `p`, Weierstrass division of `p` by `ω` is polynomial division
-by the monic polynomial `ω`. The equation `p = ω * e + 0` is then a division with remainder, so
-`ω` divides `p` in `R[X]` and the unit factor `e` is the polynomial `p /ₘ ω`.
+When $`g` is itself a polynomial $`p`, Weierstrass division of $`p` by $`\omega` is polynomial
+division by the monic polynomial $`\omega`. The equation $`p = \omega \cdot e + 0` is then a
+division with remainder, so $`\omega` divides $`p` in $`R[X]` and the unit factor $`e` is the
+polynomial the quotient {name}`Polynomial.divByMonic` of $`p` by $`\omega`.
 
-The norm of `R` need not be multiplicative, and `R` may have nilpotents. Completeness of `R` is
-used only to name the Weierstrass quotient and remainder; the comparison of `ω` with `g` and the
-polynomial case hold without it.
+The norm of $`R` need not be multiplicative, and $`R` may have nilpotents. Completeness of $`R` is
+used only to name the Weierstrass quotient and remainder; the comparison of $`\omega` with $`g` and
+the polynomial case hold without it.
 
 ## Main results
 
-* `TauCeti.PowerSeries.IsMulDistinguished.isMulDistinguished_of_mul_eq`: a monic polynomial of
-  degree `s` which is a unit multiple of `g` is multiplicatively distinguished of degree `s`.
-* `TauCeti.PowerSeries.IsMulDistinguished.eq_X_pow_sub_weierstrassMod_of_mul_eq`: the
-  polynomial factor is `X ^ s` minus the Weierstrass remainder of `X ^ s`.
-* `TauCeti.PowerSeries.IsMulDistinguished.mul_weierstrassDiv_X_pow_eq_one_of_mul_eq`: the
-  Weierstrass quotient of `X ^ s` is the inverse of the unit factor.
-* `TauCeti.PowerSeries.IsMulDistinguished.weierstrassMod_eq_of_mul_eq` and
-  `TauCeti.PowerSeries.IsMulDistinguished.weierstrassDiv_eq_mul_of_mul_eq`: division by `ω` has
-  the same remainders as division by `g`, and quotients multiplied by `e`.
-* `TauCeti.PowerSeries.IsMulDistinguished.dvd_of_mul_eq` and
-  `TauCeti.PowerSeries.IsMulDistinguished.coe_divByMonic_eq_of_mul_eq`: for a polynomial `p`,
-  the polynomial factor divides `p` and the unit factor is `p /ₘ ω`.
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.isMulDistinguished_of_mul_eq`: a monic polynomial
+  of degree $`s` which is a unit multiple of $`g` is multiplicatively distinguished of degree $`s`.
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.eq_X_pow_sub_weierstrassMod_of_mul_eq`: the
+  polynomial factor is $`X^s` minus the Weierstrass remainder of $`X^s`.
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.mul_weierstrassDiv_X_pow_eq_one_of_mul_eq`: the
+  Weierstrass quotient of $`X^s` is the inverse of the unit factor.
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.weierstrassMod_eq_of_mul_eq` and
+  {forward}`TauCeti.PowerSeries.IsMulDistinguished.weierstrassDiv_eq_mul_of_mul_eq`: division by
+  $`\omega` has the same remainders as division by $`g`, and quotients multiplied by $`e`.
+* {forward}`TauCeti.PowerSeries.IsMulDistinguished.dvd_of_mul_eq` and
+  {forward}`TauCeti.PowerSeries.IsMulDistinguished.coe_divByMonic_eq_of_mul_eq`: for a polynomial
+  $`p`, the polynomial factor divides $`p` and the unit factor is the quotient
+  {name}`Polynomial.divByMonic` of $`p` by $`\omega`.
 
 ## References
 
-* F. Martin, *Overconvergent subanalytic subsets in the framework of Berkovich spaces*,
+* F. Martin, _Overconvergent subanalytic subsets in the framework of Berkovich spaces_,
   J. Eur. Math. Soc. 18 (2016), Proposition 1.27 and Corollary 1.28.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.1, Theorem 2, and §5.2.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.1, Theorem 2, and §5.2.2.
 -/
 
 public section
@@ -77,12 +83,13 @@ section Series
 
 variable {g : PowerSeries R}
 
-/-- **The polynomial factor of a Weierstrass factorization is a Weierstrass polynomial.** Over an
-ultrametric normed commutative ring, if a series `g` multiplicatively distinguished of degree `s`
-at a radius `c > 0` is `e * ω`, with `e` a unit of the ring of series restricted at `c` and `ω`
-a monic polynomial of degree `s`, then `ω` is multiplicatively distinguished of degree `s`, that
-is, has Gauss norm `c ^ s` (`TauCeti.PowerSeries.isMulDistinguished_iff_gaussNorm_eq`). The
-coefficient ring need not be complete. -/
+/-- *The polynomial factor of a Weierstrass factorization is a Weierstrass polynomial.* Over an
+ultrametric normed commutative ring, if a series {lean}`g` multiplicatively distinguished of degree
+{lean}`s` at a radius $`c > 0` is $`e \cdot \omega`, with {lean}`e` a unit of the ring of series
+restricted at {lean}`c` and {lean}`ω` a monic polynomial of degree {lean}`s`, then {lean}`ω` is
+multiplicatively distinguished of degree {lean}`s`, that is, has Gauss norm $`c^s`
+({name}`TauCeti.PowerSeries.isMulDistinguished_iff_gaussNorm_eq`). The coefficient ring need not be
+complete. -/
 theorem isMulDistinguished_of_mul_eq (hg : IsMulDistinguished c s g) (hc : 0 < c)
     (he : IsUnit e) (hω : ω.IsMonicOfDegree s)
     (h : (e : PowerSeries R) * (ω : PowerSeries R) = g) :
@@ -113,9 +120,9 @@ theorem isMulDistinguished_of_mul_eq (hg : IsMulDistinguished c s g) (hc : 0 < c
     gaussNorm_sub_le_of_le hc.le h1 h2 hXs.le hle
   rwa [← Polynomial.coe_sub, sub_sub_cancel] at hsub
 
-/-- Weierstrass division of a polynomial `p = e * ω` by its polynomial factor `ω`: the
-polynomial division `p = ω * (p /ₘ ω) + p %ₘ ω` and `p = ω * e + 0` are both Weierstrass
-divisions by `ω`, so they agree. -/
+/-- Weierstrass division of a polynomial $`p = e \cdot \omega` by its polynomial factor {lean}`ω`:
+the polynomial division {lean}`p = ω * (p /ₘ ω) + p %ₘ ω` and $`p = \omega \cdot e + 0` are both
+Weierstrass divisions by {lean}`ω`, so they agree. -/
 private theorem coe_divByMonic_eq_and_modByMonic_eq_zero {p : Polynomial R}
     (hω' : IsMulDistinguished c s (ω : PowerSeries R)) (hc : 0 < c) (hω : ω.IsMonicOfDegree s)
     (h : (e : PowerSeries R) * (ω : PowerSeries R) = p) :
@@ -131,24 +138,26 @@ private theorem coe_divByMonic_eq_and_modByMonic_eq_zero {p : Polynomial R}
     (fun _ _ ↦ by simp) hdiv
   exact ⟨hq, Polynomial.coe_eq_zero_iff.mp hr0⟩
 
-/-- **The unit factor of a prepared polynomial is a polynomial.** Over an ultrametric normed
-commutative ring, let `ω` be a monic polynomial of degree `s` which is multiplicatively
-distinguished of degree `s` at a radius `c > 0`, and let a polynomial `p` be `e * ω` with `e`
-restricted at `c`. Then `e` is the polynomial `p /ₘ ω`. When `p` is multiplicatively distinguished
-of degree `s` and `e` is a unit, the hypothesis on `ω` is
-`TauCeti.PowerSeries.IsMulDistinguished.isMulDistinguished_of_mul_eq`. -/
+/-- *The unit factor of a prepared polynomial is a polynomial.* Over an ultrametric normed
+commutative ring, let {lean}`ω` be a monic polynomial of degree {lean}`s` which is multiplicatively
+distinguished of degree {lean}`s` at a radius $`c > 0`, and let a polynomial {lean}`p` be
+$`e \cdot \omega` with {lean}`e` restricted at {lean}`c`. Then {lean}`e` is the polynomial
+{lean}`p /ₘ ω`. When {lean}`p` is multiplicatively distinguished of degree {lean}`s` and {lean}`e`
+is a unit, the hypothesis on {lean}`ω` is
+{name}`TauCeti.PowerSeries.IsMulDistinguished.isMulDistinguished_of_mul_eq`. -/
 theorem coe_divByMonic_eq_of_mul_eq {p : Polynomial R}
     (hω' : IsMulDistinguished c s (ω : PowerSeries R)) (hc : 0 < c) (hω : ω.IsMonicOfDegree s)
     (h : (e : PowerSeries R) * (ω : PowerSeries R) = p) :
     ((p /ₘ ω : Polynomial R) : PowerSeries R) = e :=
   (coe_divByMonic_eq_and_modByMonic_eq_zero hω' hc hω h).1
 
-/-- **The polynomial factor of a prepared polynomial divides it.** Over an ultrametric normed
-commutative ring, let `ω` be a monic polynomial of degree `s` which is multiplicatively
-distinguished of degree `s` at a radius `c > 0`, and let a polynomial `p` be `e * ω` with `e`
-restricted at `c`. Then `ω` divides `p` in `R[X]`. When `p` is multiplicatively distinguished
-of degree `s` and `e` is a unit, the hypothesis on `ω` is
-`TauCeti.PowerSeries.IsMulDistinguished.isMulDistinguished_of_mul_eq`. -/
+/-- *The polynomial factor of a prepared polynomial divides it.* Over an ultrametric normed
+commutative ring, let {lean}`ω` be a monic polynomial of degree {lean}`s` which is multiplicatively
+distinguished of degree {lean}`s` at a radius $`c > 0`, and let a polynomial {lean}`p` be
+$`e \cdot \omega` with {lean}`e` restricted at {lean}`c`. Then {lean}`ω` divides {lean}`p` in
+$`R[X]`. When {lean}`p` is multiplicatively distinguished of degree {lean}`s` and {lean}`e` is a
+unit, the hypothesis on {lean}`ω` is
+{name}`TauCeti.PowerSeries.IsMulDistinguished.isMulDistinguished_of_mul_eq`. -/
 theorem dvd_of_mul_eq {p : Polynomial R} (hω' : IsMulDistinguished c s (ω : PowerSeries R))
     (hc : 0 < c) (hω : ω.IsMonicOfDegree s)
     (h : (e : PowerSeries R) * (ω : PowerSeries R) = p) : ω ∣ p :=
@@ -164,7 +173,8 @@ variable [CompleteSpace R] {g : PowerSeries.IsRestricted.subring (R := R) c}
 
 include hg hc
 
-/-- The pair `(e⁻¹, X ^ s - ω)` is the Weierstrass division of `X ^ s` by `g = e * ω`. -/
+/-- The pair $`(e^{-1}, X^s - \omega)` is the Weierstrass division of $`X^s` by
+$`g = e \cdot \omega`. -/
 private theorem weierstrassDiv_X_pow_eq_and_weierstrassMod_X_pow_eq
     {v : PowerSeries.IsRestricted.subring (R := R) c} (hv : e * v = 1)
     (hω : ω.IsMonicOfDegree s) (h : (e : PowerSeries R) * (ω : PowerSeries R) = g) :
@@ -176,30 +186,30 @@ private theorem weierstrassDiv_X_pow_eq_and_weierstrassMod_X_pow_eq
     ((Polynomial.isMonicOfDegree_X_pow R s).degree_sub_lt hω)).mpr (Subtype.ext ?_)
   simpa using mul_add_X_pow_sub_eq hv h
 
-/-- **The Weierstrass polynomial is `X ^ s` minus a remainder.** Over a complete ultrametric
-normed commutative ring, let `g` be restricted and multiplicatively distinguished of degree `s`
-at a radius `c > 0`, and let `g = e * ω` with `e` a unit of the ring of series restricted at `c`
-and `ω` a monic polynomial of degree `s`. Then `ω = X ^ s - b`, where `b` is the Weierstrass
-remainder of `X ^ s` on division by `g`. -/
+/-- *The Weierstrass polynomial is $`X^s` minus a remainder.* Over a complete ultrametric normed
+commutative ring, let {lean}`g` be restricted and multiplicatively distinguished of degree {lean}`s`
+at a radius $`c > 0`, and let $`g = e \cdot \omega` with {lean}`e` a unit of the ring of series
+restricted at {lean}`c` and {lean}`ω` a monic polynomial of degree {lean}`s`. Then
+$`\omega = X^s - b`, where $`b` is the Weierstrass remainder of $`X^s` on division by {lean}`g`. -/
 theorem eq_X_pow_sub_weierstrassMod_of_mul_eq (he : IsUnit e) (hω : ω.IsMonicOfDegree s)
     (h : (e : PowerSeries R) * (ω : PowerSeries R) = g) :
     ω = Polynomial.X ^ s - hg.weierstrassMod hc (polynomialToRestricted c (Polynomial.X ^ s)) := by
   obtain ⟨v, hv⟩ := he.exists_right_inv
   rw [(weierstrassDiv_X_pow_eq_and_weierstrassMod_X_pow_eq hg hc hv hω h).2, sub_sub_cancel]
 
-/-- **The Weierstrass quotient of `X ^ s` inverts the unit factor.** Over a complete ultrametric
-normed commutative ring, let `g` be restricted and multiplicatively distinguished of degree `s`
-at a radius `c > 0`, and let `g = e * ω` with `e` a unit of the ring of series restricted at `c`
-and `ω` a monic polynomial of degree `s`. Then `e` times the Weierstrass quotient of `X ^ s` by
-`g` is `1`. -/
+/-- *The Weierstrass quotient of $`X^s` inverts the unit factor.* Over a complete ultrametric normed
+commutative ring, let {lean}`g` be restricted and multiplicatively distinguished of degree {lean}`s`
+at a radius $`c > 0`, and let $`g = e \cdot \omega` with {lean}`e` a unit of the ring of series
+restricted at {lean}`c` and {lean}`ω` a monic polynomial of degree {lean}`s`. Then {lean}`e` times
+the Weierstrass quotient of $`X^s` by {lean}`g` is $`1`. -/
 theorem mul_weierstrassDiv_X_pow_eq_one_of_mul_eq (he : IsUnit e) (hω : ω.IsMonicOfDegree s)
     (h : (e : PowerSeries R) * (ω : PowerSeries R) = g) :
     e * hg.weierstrassDiv hc (polynomialToRestricted c (Polynomial.X ^ s)) = 1 := by
   obtain ⟨v, hv⟩ := he.exists_right_inv
   rw [(weierstrassDiv_X_pow_eq_and_weierstrassMod_X_pow_eq hg hc hv hω h).1, hv]
 
-/-- Division by `ω` of a decomposition `f = g * q + r` by `g = e * ω`: it is
-`f = ω * (e * q) + r`. -/
+/-- Division by {lean}`ω` of a decomposition $`f = g \cdot q + r` by $`g = e \cdot \omega`: it is
+$`f = \omega \cdot (e \cdot q) + r`. -/
 private theorem weierstrassDiv_eq_and_weierstrassMod_eq_of_mul_eq
     (hω' : IsMulDistinguished c s (polynomialToRestricted c ω : PowerSeries R))
     (h : (e : PowerSeries R) * (ω : PowerSeries R) = g)
@@ -212,11 +222,12 @@ private theorem weierstrassDiv_eq_and_weierstrassMod_eq_of_mul_eq
   rw [← mul_assoc, hg']
   exact hg.mul_weierstrassDiv_add_weierstrassMod hc f
 
-/-- **Division by the Weierstrass polynomial has the same remainders.** Over a complete
-ultrametric normed commutative ring, let `g` be restricted and multiplicatively distinguished of
-degree `s` at a radius `c > 0`, and let `g = e * ω` with `e` restricted at `c` and `ω` a polynomial
-multiplicatively distinguished of degree `s`. Then every restricted `f` has the same Weierstrass
-remainder on division by `ω` as on division by `g`. -/
+/-- *Division by the Weierstrass polynomial has the same remainders.* Over a complete ultrametric
+normed commutative ring, let {lean}`g` be restricted and multiplicatively distinguished of degree
+{lean}`s` at a radius $`c > 0`, and let $`g = e \cdot \omega` with {lean}`e` restricted at {lean}`c`
+and {lean}`ω` a polynomial multiplicatively distinguished of degree {lean}`s`. Then every restricted
+{lean}`f` has the same Weierstrass remainder on division by {lean}`ω` as on division by {lean}`g`.
+-/
 theorem weierstrassMod_eq_of_mul_eq
     (hω' : IsMulDistinguished c s (polynomialToRestricted c ω : PowerSeries R))
     (h : (e : PowerSeries R) * (ω : PowerSeries R) = g)
@@ -224,11 +235,12 @@ theorem weierstrassMod_eq_of_mul_eq
     hω'.weierstrassMod hc f = hg.weierstrassMod hc f :=
   (weierstrassDiv_eq_and_weierstrassMod_eq_of_mul_eq hg hc hω' h f).2
 
-/-- **The quotients of division by `g` and by its Weierstrass polynomial.** Over a complete
-ultrametric normed commutative ring, let `g` be restricted and multiplicatively distinguished of
-degree `s` at a radius `c > 0`, and let `g = e * ω` with `e` restricted at `c` and `ω` a polynomial
-multiplicatively distinguished of degree `s`. Then the Weierstrass quotient of every restricted
-`f` by `ω` is `e` times its Weierstrass quotient by `g`. -/
+/-- *The quotients of division by {lean}`g` and by its Weierstrass polynomial.* Over a complete
+ultrametric normed commutative ring, let {lean}`g` be restricted and multiplicatively distinguished
+of degree {lean}`s` at a radius $`c > 0`, and let $`g = e \cdot \omega` with {lean}`e` restricted at
+{lean}`c` and {lean}`ω` a polynomial multiplicatively distinguished of degree {lean}`s`. Then the
+Weierstrass quotient of every restricted {lean}`f` by {lean}`ω` is {lean}`e` times its Weierstrass
+quotient by {lean}`g`. -/
 theorem weierstrassDiv_eq_mul_of_mul_eq
     (hω' : IsMulDistinguished c s (polynomialToRestricted c ω : PowerSeries R))
     (h : (e : PowerSeries R) * (ω : PowerSeries R) = g)

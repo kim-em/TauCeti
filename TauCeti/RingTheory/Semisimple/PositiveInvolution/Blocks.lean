@@ -10,43 +10,51 @@ public import TauCeti.RingTheory.Semisimple.Wedderburn.Real
 import TauCeti.Algebra.Star.Basic
 import TauCeti.RingTheory.CentralIdempotent
 import TauCeti.RingTheory.Semisimple.Star.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive involutions on finite-dimensional real algebras, block by block
 
-Let `E` be a finite-dimensional real algebra with an `ℝ`-linear involution `x ↦ star x` and a
-real linear functional `t` with `0 < t (x * star x)` for every nonzero `x`. This is the shape of
-`ℝ ⊗_ℚ End⁰(A)` for a polarized abelian variety `A`, with the Rosati involution and the trace of
-the rational representation.
+Let $`E` be a finite-dimensional real algebra with an $`\mathbb{R}`-linear involution
+$`x \mapsto \operatorname{star}(x)` and a real linear functional $`t` with
+$`0 < t(x \cdot \operatorname{star}(x))` for every nonzero $`x`. This is the shape of
+$`\mathbb{R} \otimes_{\mathbb{Q}} \operatorname{End}^0(A)` for a polarized abelian variety $`A`,
+with the Rosati involution and the trace of the rational representation.
 
-Such an involution is proper, so `E` is semisimple (`TauCeti.isSemisimpleRing_of_isProperStar`),
-and by the Artin–Wedderburn theorem over `ℝ`
-(`IsSemisimpleRing.exists_algEquiv_prod_pi_matrix_real_complex_quaternion`) it is a product of
-real, complex and quaternionic matrix algebras. The involution preserves every block of such a
-decomposition, because a proper involution fixes every central idempotent
-(`TauCeti.star_eq_self_of_mem_centralIdempotents`). On each block it induces a positive involution,
-which is the adjoint involution of a positive definite Hermitian form
-(`AlgEquiv.exists_posDef_map_star_eq_real`, `AlgEquiv.exists_posDef_map_star_eq_complex`,
-`AlgEquiv.exists_isHermitian_map_star_eq_quaternion`). The result is
-`TauCeti.exists_algEquiv_prod_pi_matrix_map_star_eq`: there is an isomorphism
+Such an involution is proper, so $`E` is semisimple
+({name}`TauCeti.isSemisimpleRing_of_isProperStar`), and by the Artin–Wedderburn theorem over
+$`\mathbb{R}` ({name}`IsSemisimpleRing.exists_algEquiv_prod_pi_matrix_real_complex_quaternion`) it
+is a product of real, complex and quaternionic matrix algebras. The involution preserves every block
+of such a decomposition, because a proper involution fixes every central idempotent
+({name}`TauCeti.star_eq_self_of_mem_centralIdempotents`). On each block it induces a positive
+involution, which is the adjoint involution of a positive definite Hermitian form
+({name}`AlgEquiv.exists_posDef_map_star_eq_real`,
+{name}`AlgEquiv.exists_posDef_map_star_eq_complex`,
+{name}`AlgEquiv.exists_isHermitian_map_star_eq_quaternion`). The result is
+{forward}`TauCeti.exists_algEquiv_prod_pi_matrix_map_star_eq`: there is an isomorphism
 
-`e : E ≃ₐ[ℝ] ∏ᵢ M_{rᵢ}(ℝ) × ∏ⱼ M_{cⱼ}(ℂ) × ∏ₖ M_{hₖ}(ℍ)`
+$`e : E \simeq_{\mathbb{R}\text{-alg}} \prod_i M_{r_i}(\mathbb{R}) \times \prod_j M_{c_j}(\mathbb{C}) \times \prod_k M_{h_k}(\mathbb{H})`
+(an $`\mathbb{R}`-algebra isomorphism)
 
-such that on each block `e (star x) = g * (e x)ᴴ * g⁻¹` for a positive definite Hermitian `g`
-depending on the block. Conjugating each block by a positive square root of its `g` then carries
-the involution to the conjugate transpose.
+such that on each block $`e(\operatorname{star}(x)) = g \cdot e(x)^{\mathsf{H}} \cdot g^{-1}` for a
+positive definite Hermitian $`g` depending on the block. Conjugating each block by a positive square
+root of its $`g` then carries the involution to the conjugate transpose.
 
 ## Implementation notes
 
-A block of `E` is described by an algebra map `p : E →ₐ[ℝ] A` onto it and a multiplicative linear
-section `s : A →ₗ[ℝ] E` with `s (p x) = s 1 * x`, where `s 1` is central. The induced involution
-on `A` is `a ↦ p (star (s a))`. It is put on `A` as a local `StarRing` instance, so that the matrix
-results apply to `A`; the block algebras are therefore kept as a variable type in that step.
+A block of $`E` is described by an $`\mathbb{R}`-algebra map $`p : E \to A` onto it and a
+multiplicative linear section $`s` from $`A` to $`E` (an $`\mathbb{R}`-linear map) with
+$`s(p(x)) = s(1) \cdot x`, where $`s(1)` is central. The induced involution on $`A` is
+$`a \mapsto p(\operatorname{star}(s(a)))`. It is put on $`A` as a local {name}`StarRing` instance,
+so that the matrix results apply to $`A`; the block algebras are therefore kept as a variable type
+in that step.
 
 ## References
 
-* D. Mumford, *Abelian varieties*, §21, Theorem 2 and its proof.
-* J. Voight, *Quaternion algebras*, v0.9.15, §8.4 (positive involutions).
+* D. Mumford, _Abelian varieties_, §21, Theorem 2 and its proof.
+* J. Voight, _Quaternion algebras_, v0.9.15, §8.4 (positive involutions).
 -/
 
 public section
@@ -63,8 +71,8 @@ namespace PositiveInvolutionBlock
 variable {E A : Type*} [Ring E] [Algebra ℝ E] [Ring A] [Algebra ℝ A]
   (p : E →ₐ[ℝ] A) (s : A →ₗ[ℝ] E)
 
-/-- The data of a block: `p` projects onto it, `s` is a multiplicative section of `p`, and
-`s (p x) = s 1 * x` with `s 1` central. -/
+/-- The data of a block: {lean}`p` projects onto it, {lean}`s` is a multiplicative section of
+{lean}`p`, and $`s(p(x)) = s(1) \cdot x` with {lean}`s 1` central. -/
 private structure IsBlock : Prop where
   s_mul : ∀ a b, s (a * b) = s a * s b
   p_s : ∀ a, p (s a) = a
@@ -111,19 +119,19 @@ private theorem IsBlock.equiv (h : IsBlock p s) {B : Type*} [Ring B] [Algebra �
 
 variable [StarRing E]
 
-/-- The idempotent `s 1` of a block is fixed by a proper involution. -/
+/-- The idempotent {lean}`s 1` of a block is fixed by a proper involution. -/
 private theorem IsBlock.star_s_one [IsProperStar E] (h : IsBlock p s) : star (s 1) = s 1 := by
   refine star_eq_self_of_mem_centralIdempotents
     (mem_centralIdempotents.mpr ⟨?_, Subring.mem_center_iff.mpr fun x ↦ ?_⟩)
   · rw [IsIdempotentElem, ← h.s_mul, one_mul]
   · exact (h.comm x).symm
 
-/-- The section carries the induced involution to the involution of `E`. -/
+/-- The section carries the induced involution to the involution of {lean}`E`. -/
 private theorem IsBlock.s_p_star_s [IsProperStar E] (h : IsBlock p s) (a : A) :
     s (p (star (s a))) = star (s a) := by
   rw [h.s_p, ← h.star_s_one, ← star_mul, ← h.s_mul, mul_one]
 
-/-- The projection of `star x` depends only on the projection of `x`. -/
+/-- The projection of {lean}`star x` depends only on the projection of {lean}`x`. -/
 private theorem IsBlock.p_star_s_p [IsProperStar E] (h : IsBlock p s) (x : E) :
     p (star (s (p x))) = p (star x) := by
   rw [h.s_p, star_mul, h.star_s_one, map_mul, h.p_s, mul_one]
@@ -138,7 +146,7 @@ private noncomputable abbrev starRing [IsProperStar E] (h : IsBlock p s) : StarR
   star_add a b := by
     simp only [map_add, star_add]
 
-/-- The functional `t ∘ s` is positive for the induced involution. -/
+/-- The functional $`t \circ s` is positive for the induced involution. -/
 private theorem pos [IsProperStar E] (h : IsBlock p s) {t : E →ₗ[ℝ] ℝ}
     (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) :
     letI := starRing h
@@ -153,7 +161,7 @@ private theorem pos [IsProperStar E] (h : IsBlock p s) {t : E →ₗ[ℝ] ℝ}
 
 variable [StarModule ℝ E]
 
-/-- The induced involution is `ℝ`-linear. -/
+/-- The induced involution is $`\mathbb{R}`-linear. -/
 private theorem starModule [IsProperStar E] (h : IsBlock p s) :
     letI := starRing h
     StarModule ℝ A := by
@@ -207,14 +215,16 @@ private theorem exists_quaternion (h : IsBlock p s) {m : Type*} [Fintype m] [Dec
 end PositiveInvolutionBlock
 
 open PositiveInvolutionBlock in
-/-- **Positive involutions on finite-dimensional real algebras, block by block.** Let `E` be a
-finite-dimensional real algebra with an `ℝ`-linear involution and a linear functional `t` with
-`0 < t (x * star x)` for every nonzero `x`. Then `E` is isomorphic to a product of a family of real,
-a family of complex and a family of quaternionic matrix algebras, all of positive size, by an
-isomorphism `e` that carries the involution, on each block, to `y ↦ g * yᴴ * g⁻¹` for a positive
-definite Hermitian matrix `g`: the adjoint involution of the Hermitian form
-`(v, w) ↦ star v ⬝ᵥ (g⁻¹ *ᵥ w)`. Over `ℍ[ℝ]`, positive definiteness of the Hermitian `g` means
-`0 < (star v ⬝ᵥ (g *ᵥ v)).re` for every nonzero `v`. -/
+/-- *Positive involutions on finite-dimensional real algebras, block by block.* Let {lean}`E` be a
+finite-dimensional real algebra with an $`\mathbb{R}`-linear involution and a linear functional
+{lean}`t` with $`0 < t(x \cdot \operatorname{star}(x))` for every nonzero $`x`. Then {lean}`E` is
+isomorphic to a product of a family of real, a family of complex and a family of quaternionic matrix
+algebras, all of positive size, by an isomorphism $`e` that carries the involution, on each block,
+to $`y \mapsto g \cdot y^{\mathsf{H}} \cdot g^{-1}` for a positive definite Hermitian matrix $`g`:
+the adjoint involution of the Hermitian form
+$`(v, w) \mapsto \operatorname{star}(v) \cdot_{v} (g^{-1} *_{v} w)`. Over $`\mathbb{H}[\mathbb{R}]`,
+positive definiteness of the Hermitian $`g` means
+$`0 < \operatorname{re}(\operatorname{star}(v) \cdot_{v} (g *_{v} v))` for every nonzero $`v`. -/
 theorem exists_algEquiv_prod_pi_matrix_map_star_eq {E : Type u} [Ring E] [Algebra ℝ E]
     [Module.Finite ℝ E] [StarRing E] [StarModule ℝ E] (t : E →ₗ[ℝ] ℝ)
     (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) :

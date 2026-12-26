@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.StrictHenselization.Neighbourhood
 public import Mathlib.Algebra.Category.CommAlgCat.FiniteType
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Small
 
+set_option doc.verso true
+
 /-!
 # Essential smallness of pointed étale neighbourhoods
 
@@ -18,10 +20,10 @@ finite-type algebras equipped with a map to the chosen commutative algebra.
 ## References
 
 * Stacks Project, Tag 04GW, for pointed étale neighbourhoods.
-* Tau Ceti, `TauCeti.RingTheory.Henselization.SmallModel`, for finite-type-algebra
+* Tau Ceti, {module -checked}`TauCeti.RingTheory.Henselization.SmallModel`, for finite-type-algebra
   essential smallness.
-* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at `9a20b3f`,
-  `StrictHenselizationConstruction.lean`, `PointedEtaleNeighborhood`.
+* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at commit 9a20b3f,
+  file StrictHenselizationConstruction.lean, the source's declaration PointedEtaleNeighborhood.
 -/
 
 public section

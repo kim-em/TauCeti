@@ -8,32 +8,37 @@ module
 public import TauCeti.RingTheory.PowerSeries.Pade.LowestTerms
 import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import TauCeti.RingTheory.PowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Padé approximant by its order of contact
 
-A rational function `r = p̂ / q̂` in lowest terms, of type `(m, n)` (`deg p̂ ≤ m`, `deg q̂ ≤ n`), is
-the Padé approximant `r_{mn}` of a power series `f` exactly when `f - r = O(z^{m+n+1-d})`, where
-`d` is the defect of `r` in `R_{mn}`; in the cross-multiplied form used here, when
-`X^{m+n+1-d}` divides `p̂ - f q̂` (`PowerSeries.eq_pade_iff`, Trefethen, Theorem 27.1).
+A rational function $`r = \hat{p} / \hat{q}` in lowest terms, of type $`(m, n)`
+($`\deg \hat{p} \le m`, $`\deg \hat{q} \le n`), is the Padé approximant $`r_{mn}` of a power series
+$`f` exactly when $`f - r = O(z^{m+n+1-d})`, where $`d` is the defect of $`r` in $`R_{mn}`; in the
+cross-multiplied form used here, when $`X^{m+n+1-d}` divides $`\hat{p} - f \hat{q}`
+({forward}`PowerSeries.eq_pade_iff`, Trefethen, Theorem 27.1).
 
-Both directions go through the Padé pair `(X^d p̂, X^d q̂)`, which has type `(m, n)` by the
-definition of the defect, and whose order condition is the order condition on `p̂ - f q̂` with `d`
-powers of `X` cancelled (`PowerSeries.isPadePair_X_pow_mul_iff`). Conversely, every Padé pair of
-`r_{mn}` is `(c p̂, c q̂)` with `deg c ≤ d`, and `c` takes away at most `deg c` powers of `X` from
-the order of `p̂ - f q̂`, by the additivity of the order of power series over a ring without zero
-divisors (`PowerSeries.X_pow_sub_natDegree_dvd_of_X_pow_dvd_mul`).
+Both directions go through the Padé pair $`(X^d \hat{p}, X^d \hat{q})`, which has type $`(m, n)` by
+the definition of the defect, and whose order condition is the order condition on
+$`\hat{p} - f \hat{q}` with $`d` powers of $`X` cancelled
+({forward}`PowerSeries.isPadePair_X_pow_mul_iff`). Conversely, every Padé pair of $`r_{mn}` is
+$`(c \hat{p}, c \hat{q})` with $`\deg c \le d`, and $`c` takes away at most $`\deg c` powers of $`X`
+from the order of $`\hat{p} - f \hat{q}`, by the additivity of the order of power series over a ring
+without zero divisors ({name}`PowerSeries.X_pow_sub_natDegree_dvd_of_X_pow_dvd_mul`).
 
 ## Main results
 
-* `PowerSeries.isPadePair_X_pow_mul_iff`: `(X^d p̂, X^d q̂)` is a Padé pair iff
-  `X^{m+n+1-d} ∣ p̂ - f q̂`.
-* `PowerSeries.eq_pade_iff`: a rational function of type `(m, n)` is `r_{mn}` iff
-  `X^{m+n+1-d} ∣ p̂ - f q̂`.
+* {forward}`PowerSeries.isPadePair_X_pow_mul_iff`: $`(X^d \hat{p}, X^d \hat{q})` is a Padé pair iff
+  $`X^{m+n+1-d} \mid \hat{p} - f \hat{q}`.
+* {forward}`PowerSeries.eq_pade_iff`: a rational function of type $`(m, n)` is $`r_{mn}` iff
+  $`X^{m+n+1-d} \mid \hat{p} - f \hat{q}`.
 
 ## References
 
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, SIAM, 2013, Chapter 27,
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, SIAM, 2013, Chapter 27,
   Theorem 27.1.
 -/
 
@@ -45,9 +50,9 @@ namespace PowerSeries
 
 variable {K : Type*} [Field K] {f : PowerSeries K} {m n : ℕ}
 
-/-- For a rational function `r = p̂ / q̂` of type `(m, n)` with defect `d` in `R_{mn}`, the pair
-`(X^d p̂, X^d q̂)` is a Padé pair of type `(m, n)` exactly when `X^{m+n+1-d}` divides
-`p̂ - f q̂`. -/
+/-- For a rational function $`r = \hat{p} / \hat{q}` of type $`(m, n)` with defect $`d` in
+$`R_{mn}`, the pair $`(X^d \hat{p}, X^d \hat{q})` is a Padé pair of type $`(m, n)` exactly when
+$`X^{m+n+1-d}` divides $`\hat{p} - f \hat{q}`. -/
 theorem isPadePair_X_pow_mul_iff {r : RatFunc K} (hnum : r.num.natDegree ≤ m)
     (hden : r.denom.natDegree ≤ n) :
     IsPadePair f m n (Polynomial.X ^ rationalDefect m n r * r.num)
@@ -72,10 +77,11 @@ theorem isPadePair_X_pow_mul_iff {r : RatFunc K} (hnum : r.num.natDegree ≤ m)
   exact ⟨fun h ↦ h.2.2.2, fun h ↦ ⟨hdeg.1, hdeg.2,
     mul_ne_zero (pow_ne_zero _ Polynomial.X_ne_zero) (denom_ne_zero r), h⟩⟩
 
-/-- **The Padé approximant by its order of contact** (Trefethen, Theorem 27.1): a rational
-function `r = p̂ / q̂` of type `(m, n)`, in lowest terms, is the Padé approximant `r_{mn}` of `f`
-exactly when `f - r = O(z^{m+n+1-d})`, `d` the defect of `r` in `R_{mn}`, in the form
-`X^{m+n+1-d} ∣ p̂ - f q̂`. Either side forces `q̂(0) ≠ 0`, since `m + n + 1 - d ≥ 1`. -/
+/-- *The Padé approximant by its order of contact* (Trefethen, Theorem 27.1): a rational function
+$`r = \hat{p} / \hat{q}` of type $`(m, n)`, in lowest terms, is the Padé approximant $`r_{mn}` of
+{lean}`f` exactly when $`f - r = O(z^{m+n+1-d})`, $`d` the defect of {lean}`r` in $`R_{mn}`, in the
+form $`X^{m+n+1-d} \mid \hat{p} - f \hat{q}`. Either side forces $`\hat{q}(0) \ne 0`, since
+$`m + n + 1 - d \ge 1`. -/
 theorem eq_pade_iff (f : PowerSeries K) (m n : ℕ) {r : RatFunc K}
     (hnum : r.num.natDegree ≤ m) (hden : r.denom.natDegree ≤ n) :
     r = pade f m n ↔

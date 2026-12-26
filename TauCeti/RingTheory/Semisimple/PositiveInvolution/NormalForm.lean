@@ -12,40 +12,47 @@ import TauCeti.Algebra.Quaternion.ReducedTrace
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal form of a positive involution on a finite-dimensional real algebra
 
-Let `E` be a finite-dimensional real algebra with an `ℝ`-linear involution `x ↦ star x` and a
-cyclic real linear functional `t`, `t (x * y) = t (y * x)`, with `0 < t (x * star x)` for every
-nonzero `x`. This is the shape of `ℝ ⊗_ℚ End⁰(A)` for a polarized abelian variety `A`, with the
-Rosati involution and the trace of the rational representation.
+Let $`E` be a finite-dimensional real algebra with an $`\mathbb{R}`-linear involution
+$`x \mapsto \operatorname{star}(x)` and a cyclic real linear functional $`t`,
+$`t(x \cdot y) = t(y \cdot x)`, with $`0 < t(x \cdot \operatorname{star}(x))` for every nonzero
+$`x`. This is the shape of $`\mathbb{R} \otimes_{\mathbb{Q}} \operatorname{End}^0(A)` for a
+polarized abelian variety $`A`, with the Rosati involution and the trace of the rational
+representation.
 
-`TauCeti.exists_starAlgEquiv_prod_pi_matrix_isRosatiPositive_iff` puts `(E, star)` in normal form:
-there is an isomorphism of real algebras with involution
+{forward}`TauCeti.exists_starAlgEquiv_prod_pi_matrix_isRosatiPositive_iff` puts
+$`(E, \operatorname{star})` in normal form: there is an isomorphism of real algebras with involution
 
-`E ≃⋆ₐ[ℝ] ∏ᵢ M_{rᵢ}(ℝ) × ∏ⱼ M_{cⱼ}(ℂ) × ∏ₖ M_{hₖ}(ℍ)`
+$`E \simeq_{\star\mathrm{a}[\mathbb{R}]} \prod_i M_{r_i}(\mathbb{R}) \times \prod_j M_{c_j}(\mathbb{C}) \times \prod_k M_{h_k}(\mathbb{H})`
 
 onto a product of real, complex and quaternionic matrix algebras with their conjugate transposes
-(the transpose on the real factors). Under it, an element `s` is Rosati-positive for `t`
-(`TauCeti.IsRosatiPositive t s`) exactly when every component of its image is a positive definite
-Hermitian matrix; over `ℍ[ℝ]`, positive definiteness of a Hermitian matrix `g` means that
-`(vᴴ g v).re > 0` for every nonzero column `v`.
+(the transpose on the real factors). Under it, an element $`s` is Rosati-positive for $`t`
+({name}`TauCeti.IsRosatiPositive` $`t` $`s`) exactly when every component of its image is a positive
+definite Hermitian matrix; over $`\mathbb{H}[\mathbb{R}]`, positive definiteness of a Hermitian
+matrix $`g` means that $`\operatorname{re}(v^H g v) > 0` for every nonzero column $`v`.
 
-The proof starts from the block decomposition `TauCeti.exists_algEquiv_prod_pi_matrix_map_star_eq`,
-which carries the involution to `y ↦ g * yᴴ * g⁻¹` for a positive definite Hermitian `g` on each
-block. The family of these `g` is a Rosati-positive unit of the product for the sum of the real
-parts of the traces on the real and complex blocks and of the reduced traces of the traces on the
-quaternionic blocks, and conjugating by its Rosati-positive square root
-(`TauCeti.IsRosatiPositive.exists_starAlgEquiv`) gives the `⋆`-algebra isomorphism. The positivity
-comparison holds because Rosati-positivity is intrinsic (`StarAlgEquiv.isRosatiPositive_map_iff`)
-and is checked blockwise for the standard trace (`TauCeti.isRosatiPositive_prod_iff`,
-`TauCeti.isRosatiPositive_pi_iff`, `Matrix.isRosatiPositive_iff_posDef`).
+The proof starts from the block decomposition
+{name}`TauCeti.exists_algEquiv_prod_pi_matrix_map_star_eq`, which carries the involution to
+$`y \mapsto g \cdot y^H \cdot g^{-1}` for a positive definite Hermitian $`g` on each block. The
+family of these $`g` is a Rosati-positive unit of the product for the sum of the real parts of the
+traces on the real and complex blocks and of the reduced traces of the traces on the quaternionic
+blocks, and conjugating by its Rosati-positive square root
+({name}`TauCeti.IsRosatiPositive.exists_starAlgEquiv`) gives the $`\star`-algebra isomorphism. The
+positivity comparison holds because Rosati-positivity is intrinsic
+({name}`StarAlgEquiv.isRosatiPositive_map_iff`) and is checked blockwise for the standard trace
+({name}`TauCeti.isRosatiPositive_prod_iff`, {name}`TauCeti.isRosatiPositive_pi_iff`,
+{name}`Matrix.isRosatiPositive_iff_posDef`).
 
 ## References
 
-* D. Mumford, *Abelian varieties*, §21, Theorem 2 and its proof.
-* J. Voight, *Quaternion algebras*, v0.9.15, §8.4.5–§8.4.9 (positive involutions).
+* D. Mumford, _Abelian varieties_, §21, Theorem 2 and its proof.
+* J. Voight, _Quaternion algebras_, v0.9.15, §8.4.5–§8.4.9 (positive involutions).
 -/
 
 public section
@@ -118,13 +125,14 @@ private theorem blockTrace_pos (x : Blocks dR dC dH) (hx : x ≠ 0) :
 end PositiveInvolutionNormalForm
 
 open PositiveInvolutionNormalForm in
-/-- **The normal form of a positive involution.** Let `E` be a finite-dimensional real algebra
-with an `ℝ`-linear involution and a cyclic linear functional `t` with `0 < t (x * star x)` for
-every nonzero `x`. Then there is an isomorphism `e` of real algebras with involution from `E` onto
-a product of a family of real, a family of complex and a family of quaternionic matrix algebras,
-all of positive size, with their conjugate transposes. An element `s` of `E` is Rosati-positive
-for `t` exactly when every component of `e s` is a positive definite Hermitian matrix, where over
-`ℍ[ℝ]` this means `0 < (star v ⬝ᵥ (M *ᵥ v)).re` for every nonzero `v`. -/
+/-- *The normal form of a positive involution.* Let {lean}`E` be a finite-dimensional real algebra
+with an $`\mathbb{R}`-linear involution and a cyclic linear functional {lean}`t` with
+$`0 < t(x \cdot \operatorname{star}(x))` for every nonzero $`x`. Then there is an isomorphism $`e`
+of real algebras with involution from {lean}`E` onto a product of a family of real, a family of
+complex and a family of quaternionic matrix algebras, all of positive size, with their conjugate
+transposes. An element $`s` of {lean}`E` is Rosati-positive for {lean}`t` exactly when every
+component of $`e(s)` is a positive definite Hermitian matrix, where over $`\mathbb{H}[\mathbb{R}]`
+this means $`0 < \operatorname{re}(\operatorname{star}(v) \cdot (M v))` for every nonzero $`v`. -/
 theorem exists_starAlgEquiv_prod_pi_matrix_isRosatiPositive_iff {E : Type u} [Ring E]
     [Algebra ℝ E] [Module.Finite ℝ E] [StarRing E] [StarModule ℝ E] (t : E →ₗ[ℝ] ℝ)
     (hcyc : ∀ x y : E, t (x * y) = t (y * x))

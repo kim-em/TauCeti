@@ -14,14 +14,16 @@ import Mathlib.Algebra.BigOperators.Intervals
 import TauCeti.RingTheory.PowerSeries.Inverse
 import TauCeti.RingTheory.QCalculus.FormalProduct
 
+set_option doc.verso true
+
 /-!
 # Formal Euler products over sets of residue classes
 
-For a finite set of starting exponents `s` and a positive stride `d`, take the product of
-`1 - X^(r + d*i)` over `r ∈ s` and `i ≥ 0`. Its coefficients stabilize in finite products.
-For starts smaller than `d`, it is also the product of one factor `1 - X^k` for each
-exponent `k` with remainder in `s` modulo `d`. The product over a disjoint union factors into the
-two corresponding products. With starts `1, …, d` the progressions exhaust the positive
+For a finite set of starting exponents $`s` and a positive stride $`d`, take the product of
+$`1 - X^{r + d\cdot i}` over $`r \in s` and $`i \ge 0`. Its coefficients stabilize in finite
+products. For starts smaller than $`d`, it is also the product of one factor $`1 - X^k` for each
+exponent $`k` with remainder in $`s` modulo $`d`. The product over a disjoint union factors into the
+two corresponding products. With starts $`1, \ldots, d` the progressions exhaust the positive
 exponents and recover Euler's product.
 -/
 
@@ -34,9 +36,9 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R]
 
-/-- The coefficientwise product of `1 - X^(r + d*i)` over `r ∈ s` and `i ≥ 0`.
-For `s ⊆ Icc 1 d`, this selects the corresponding residue classes among positive exponents,
-with the class of zero represented by the start `d`. -/
+/-- The coefficientwise product of $`1 - X^{r + d\cdot i}` over $`r \in s` and $`i \ge 0`.
+For {lean}`s ⊆ Icc 1 d`, this selects the corresponding residue classes among positive exponents,
+with the class of zero represented by the start {lean}`d`. -/
 noncomputable def formalQPochhammerResidueProduct (s : Finset ℕ) (d : ℕ+) : R⟦X⟧ :=
   mk fun n ↦ coeff n (∏ i ∈ range (n + 1), ∏ r ∈ s, (1 - X ^ (r + (d : ℕ) * i)))
 
@@ -55,8 +57,8 @@ private theorem X_pow_dvd_prod_residue_sub_one (s : Finset ℕ) {d i D : ℕ} (h
   rw [sub_sub_cancel_left, dvd_neg]
   exact pow_dvd_pow X (hi.trans (Nat.le_add_left _ _))
 
-/-- At degree `n`, the product is determined by the first `N` factors in every progression
-if `n < d * N`. -/
+/-- At degree {lean}`n`, the product is determined by the first {lean}`N` factors in every
+progression if $`n < d \cdot N`. -/
 theorem coeff_formalQPochhammerResidueProduct_eq_prod_qPochhammer (s : Finset ℕ) (d : ℕ+)
     {n N : ℕ} (h : n < (d : ℕ) * N) :
     coeff n (formalQPochhammerResidueProduct R s d) =
@@ -85,7 +87,8 @@ theorem hasProd_formalQPochhammerResidueProduct [TopologicalSpace R] (s : Finset
   have hni : n + 1 ≤ i := Nat.le_of_not_gt fun h ↦ hi (mem_range.mpr h)
   exact X_pow_dvd_prod_residue_sub_one s (hni.trans (Nat.le_mul_of_pos_left i d.pos))
 
-/-- At precision `D`, taking `N` factors of every progression suffices if `D ≤ d * N`. -/
+/-- At precision {lean}`D`, taking {lean}`N` factors of every progression suffices if
+$`D \le d \cdot N`. -/
 theorem jet_formalQPochhammerResidueProduct_eq_prod_qPochhammer (s : Finset ℕ) (d : ℕ+)
     {D N : ℕ} (h : D ≤ (d : ℕ) * N) :
     jet R D (formalQPochhammerResidueProduct R s d) =
@@ -93,9 +96,9 @@ theorem jet_formalQPochhammerResidueProduct_eq_prod_qPochhammer (s : Finset ℕ)
   jet_eq_jet_iff.mpr fun _ hn ↦
     coeff_formalQPochhammerResidueProduct_eq_prod_qPochhammer s d (hn.trans_le h)
 
-/-- If every start is smaller than the stride `d`, the residue product is the product of the
-factors `1 - X^k` over all exponents `k` whose remainder modulo `d` lies in `s`, with one factor
-for each exponent. -/
+/-- If every start is smaller than the stride {lean}`d`, the residue product is the product of the
+factors $`1 - X^k` over all exponents $`k` whose remainder modulo {lean}`d` lies in {lean}`s`, with
+one factor for each exponent. -/
 theorem hasProd_ite_formalQPochhammerResidueProduct [TopologicalSpace R] {s : Finset ℕ}
     {d : ℕ+} (hs : ∀ r ∈ s, r < (d : ℕ)) :
     HasProd (fun k : ℕ ↦ if k % (d : ℕ) ∈ s then 1 - (X : R⟦X⟧) ^ k else 1)
@@ -149,7 +152,7 @@ theorem formalQPochhammerResidueProduct_eq_prod_mul (s : Finset ℕ) (d : ℕ+) 
     fun _ _ h ↦ Nat.add_right_cancel h
   simp only [prod_image hadd.injOn, qPochhammer_succ', ← pow_add, prod_mul_distrib]
 
-/-- A zero start makes the first block contain the factor `1 - X^0 = 0`. -/
+/-- A zero start makes the first block contain the factor $`1 - X^0 = 0`. -/
 @[simp]
 theorem formalQPochhammerResidueProduct_eq_zero_of_zero_mem (s : Finset ℕ) (d : ℕ+)
     (hs : 0 ∈ s) : formalQPochhammerResidueProduct R s d = 0 := by
@@ -193,7 +196,7 @@ theorem formalQPochhammerResidueProduct_union {s t : Finset ℕ} (hst : Disjoint
     jet_formalQPochhammerResidueProduct_eq_prod_qPochhammer _ _ hD,
     jet_formalQPochhammerResidueProduct_eq_prod_qPochhammer _ _ hD, prod_union hst, map_mul]
 
-/-- The residue product over `s` is the product of the residue products of its single
+/-- The residue product over {lean}`s` is the product of the residue products of its single
 progressions. -/
 theorem prod_formalQPochhammerResidueProduct_singleton (s : Finset ℕ) (d : ℕ+) :
     ∏ r ∈ s, formalQPochhammerResidueProduct R {r} d = formalQPochhammerResidueProduct R s d := by

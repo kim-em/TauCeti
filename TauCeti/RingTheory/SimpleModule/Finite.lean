@@ -10,33 +10,37 @@ public import TauCeti.RingTheory.SimpleModule.Basic
 -- Non-public: Cauchy's theorem `exists_prime_orderOf_dvd_card'`, in its additive form, supplies the
 -- element of prime order that pins the exponent, and is used only inside a proof.
 import Mathlib.GroupTheory.Perm.Cycle.Type
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A finite simple module is an elementary abelian `p`-group
+# A finite simple module is an elementary abelian $`p`-group
 
-Let `R` be a ring and `M` a **finite** simple `R`-module. In a simple module a natural number `n`
+Let $`R` be a ring and $`M` a *finite* simple $`R`-module. In a simple module a natural number $`n`
 either kills no nonzero element or kills every element, by
-`TauCeti.forall_smul_eq_zero_of_ne_zero_of_smul_eq_zero`. Taking for `n` a prime `p` dividing
-`Nat.card M`, Cauchy's theorem produces a nonzero element killed by `p`, and that dichotomy forces
-`p • m = 0` for every `m`: the additive group of `M` is **elementary abelian of exponent `p`**
-(`TauCeti.exists_prime_forall_nsmul_eq_zero`). That prime is unique, by
-`TauCeti.eq_of_prime_forall_nsmul_eq_zero`.
+{name}`TauCeti.forall_smul_eq_zero_of_ne_zero_of_smul_eq_zero`. Taking for $`n` a prime $`p`
+dividing {forward_lean}`Nat.card M`, Cauchy's theorem produces a nonzero element killed by $`p`, and
+that dichotomy forces $`p \cdot m = 0` for every $`m`: the additive group of $`M` is *elementary
+abelian of exponent $`p`* ({forward}`TauCeti.exists_prime_forall_nsmul_eq_zero`). That prime is
+unique, by {name}`TauCeti.eq_of_prime_forall_nsmul_eq_zero`.
 
-With the exponent in hand, the behaviour of `M` at every prime `ℓ` is forced by the coprime
-multiplication results of `TauCeti/Algebra/Group/Exponent.lean`, which see neither the ring nor
-simplicity: for `ℓ ≠ p` the torsion subgroup `M[ℓ]` vanishes and the reduction `M / ℓM` — Mathlib's
-`ModN M ℓ` — is trivial, while for `ℓ = p` the torsion subgroup is everything and `ℓM` is zero, so
-the reduction is `M` itself. `TauCeti.exists_prime_torsionBy_modN_dichotomy` packages the two cases.
+With the exponent in hand, the behaviour of $`M` at every prime $`\mathcal{l}` is forced by the
+coprime multiplication results of {module}`TauCeti.Algebra.Group.Exponent`, which see neither the
+ring nor simplicity: for $`\mathcal{l} \ne p` the torsion subgroup $`M[\mathcal{l}]` vanishes and
+the reduction $`M / \ell M` — Mathlib's $`\operatorname{ModN}(M, \ell)` — is trivial, while for
+$`\mathcal{l} = p` the torsion subgroup is everything and $`\ell M` is zero, so the reduction is
+$`M` itself. {forward}`TauCeti.exists_prime_torsionBy_modN_dichotomy` packages the two cases.
 
 ## Main results
 
-* `TauCeti.exists_prime_forall_nsmul_eq_zero`: **a finite simple module has prime exponent.**
-* `TauCeti.exists_prime_torsionBy_modN_dichotomy`: **the torsion subgroup and the reduction of a
-  finite simple module at every prime**, the two cases together.
+* {forward}`TauCeti.exists_prime_forall_nsmul_eq_zero`: *a finite simple module has prime exponent.*
+* {forward}`TauCeti.exists_prime_torsionBy_modN_dichotomy`: *the torsion subgroup and the reduction
+  of a finite simple module at every prime*, the two cases together.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Section VII.3, (7.3.3)(i).
 -/
 
@@ -48,10 +52,10 @@ section SimpleModule
 
 variable (R M : Type*) [Ring R] [AddCommGroup M] [Module R M]
 
-/-- **A finite simple module is an elementary abelian `p`-group.** A simple module is nontrivial,
-so a prime `p` divides its cardinality; Cauchy's theorem produces an element of additive order `p`,
-which is nonzero and killed by `p`, and `TauCeti.forall_smul_eq_zero_of_ne_zero_of_smul_eq_zero`
-spreads that to the whole module. -/
+/-- *A finite simple module is an elementary abelian $`p`-group.* A simple module is nontrivial, so
+a prime $`p` divides its cardinality; Cauchy's theorem produces an element of additive order $`p`,
+which is nonzero and killed by $`p`, and
+{name}`TauCeti.forall_smul_eq_zero_of_ne_zero_of_smul_eq_zero` spreads that to the whole module. -/
 theorem exists_prime_forall_nsmul_eq_zero [Finite M] [IsSimpleModule R M] :
     ∃ p : ℕ, p.Prime ∧ ∀ m : M, p • m = 0 := by
   have hnt : Nontrivial M := IsSimpleModule.nontrivial R M
@@ -69,10 +73,10 @@ theorem exists_prime_forall_nsmul_eq_zero [Finite M] [IsSimpleModule R M] :
 
 end SimpleModule
 
-/-- **The torsion and the reduction of a finite simple module at a prime.** The prime exponent `p`
-of `TauCeti.exists_prime_forall_nsmul_eq_zero` splits the primes in two: at `p` itself the module is
-all torsion and the reduction `M / pM` is `M` again, and at every other prime both the torsion
-subgroup and the reduction vanish. -/
+/-- *The torsion and the reduction of a finite simple module at a prime.* The prime exponent $`p` of
+{name}`TauCeti.exists_prime_forall_nsmul_eq_zero` splits the primes in two: at $`p` itself the
+module is all torsion and the reduction $`M / pM` is {lean}`M` again, and at every other prime both
+the torsion subgroup and the reduction vanish. -/
 theorem exists_prime_torsionBy_modN_dichotomy (R M : Type*) [Ring R] [AddCommGroup M] [Module R M]
     [Finite M] [IsSimpleModule R M] :
     ∃ p : ℕ, p.Prime ∧ AddSubgroup.torsionBy M (p : ℤ) = ⊤ ∧

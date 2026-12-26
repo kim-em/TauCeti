@@ -9,56 +9,63 @@ public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Analysis.Analytic.RadiusLiminf
 public import TauCeti.RingTheory.PowerSeries.Entire.Basic
 public import TauCeti.RingTheory.PowerSeries.GaussNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radius of a power series
 
-The *radius* of a power series `f = ∑ aₙ Xⁿ` over a normed ring is the supremum, in `ℝ≥0∞`, of
-the nonnegative real radii `r` at which `f` is restricted, that is, at which `‖aₙ‖ rⁿ → 0`. It is
-an invariant of the coefficient norms alone: it does not refer to points at which `f` might be
-evaluated, so it does not depend on a choice of extension field, and an isometric change of
-coefficients preserves it. Polynomials, including zero, have radius `∞`.
+The _radius_ of a power series $`f = \sum a_n X^n` over a normed ring is the supremum, in
+$`\mathbb{R}\ge0\infty`, of the nonnegative real radii $`r` at which $`f` is restricted, that is, at
+which $`\|a_n\| r^n \to 0`. It is an invariant of the coefficient norms alone: it does not refer to
+points at which $`f` might be evaluated, so it does not depend on a choice of extension field, and
+an isometric change of coefficients preserves it. Polynomials, including zero, have radius
+$`\infty`.
 
 The series is restricted at every radius of absolute value strictly below its radius and at no
-radius strictly above it; at the radius itself the radius alone decides nothing.
-Restrictedness at `r` may be replaced by boundedness of the weighted coefficient norms
-`‖aₙ‖ rⁿ`, which makes the radius agree with Mathlib's `FormalMultilinearSeries.radius` of any
-formal multilinear series with the same coefficient norms. Through this comparison the
-**Cauchy–Hadamard formula** `1 / radius f = limsup ‖aₙ‖ ^ (1 / n)` follows from
-`FormalMultilinearSeries.radius_inv_eq_limsup`, and Mathlib's ratio tests for
-`FormalMultilinearSeries.ofScalars` apply to series over a nontrivially normed field.
+radius strictly above it; at the radius itself the radius alone decides nothing. Restrictedness at
+$`r` may be replaced by boundedness of the weighted coefficient norms $`\|a_n\| r^n`, which makes
+the radius agree with Mathlib's {name}`FormalMultilinearSeries.radius` of any formal multilinear
+series with the same coefficient norms. Through this comparison the *Cauchy–Hadamard formula*
+$`1 / \operatorname{radius}(f) = \limsup \|a_n\|^{1 / n}` follows from
+{name}`FormalMultilinearSeries.radius_inv_eq_limsup`, and Mathlib's ratio tests for
+{name}`FormalMultilinearSeries.ofScalars` apply to series over a nontrivially normed field.
 
 ## Main definitions
 
-* `PowerSeries.radius f`: the supremum of the radii `r ≥ 0` at which `f` is restricted.
+* {forward}`PowerSeries.radius` of $`f`: the supremum of the radii $`r \ge 0` at which $`f` is
+  restricted.
 
 ## Main results
 
-* `PowerSeries.isRestricted_of_lt_radius` and `PowerSeries.not_isRestricted_of_radius_lt`:
-  `f` is restricted at every `r` with `|r| < radius f` and at no `r` with `radius f < |r|`.
-* `PowerSeries.le_radius_of_bound`: bounded weighted coefficient norms at `r` give
-  `r ≤ radius f`.
-* `PowerSeries.inv_le_radius_of_norm_coeff_le_mul_pow`: a geometric bound `‖aₙ‖ ≤ B * Cⁿ` gives
-  `C⁻¹ ≤ radius f` (with `0⁻¹ = ∞`).
-* `PowerSeries.radius_eq_top_iff`: the radius is infinite exactly for entire series; in
-  particular `PowerSeries.radius_coe`: polynomials have infinite radius.
-* `PowerSeries.radius_pos_iff`: the radius is positive exactly when the series is restricted at
-  some positive radius.
-* `PowerSeries.radius_le_radius_ofScalars`: the scalar formal multilinear series has radius at
-  least that of the power series, without assuming `NormOneClass`.
-* `PowerSeries.radius_eq_radius_of_norm_eq` and `PowerSeries.radius_eq_radius_ofScalars`: the
-  radius is the radius of any formal multilinear series with the same coefficient norms.
-* `PowerSeries.radius_eq_liminf` and `PowerSeries.radius_inv_eq_limsup`: the Cauchy–Hadamard
-  formula.
-* `PowerSeries.radius_map`: isometric coefficient maps preserve the radius.
-* `PowerSeries.radius_mk_pow`: over a ring with multiplicative norm, the geometric series
-  `∑ aⁿ Xⁿ` has radius `‖a‖⁻¹`.
+* {forward}`PowerSeries.isRestricted_of_lt_radius` and
+  {forward}`PowerSeries.not_isRestricted_of_radius_lt`: $`f` is restricted at every $`r` with
+  $`|r| < \operatorname{radius}(f)` and at no $`r` with $`\operatorname{radius}(f) < |r|`.
+* {forward}`PowerSeries.le_radius_of_bound`: bounded weighted coefficient norms at $`r` give
+  $`r \le \operatorname{radius}(f)`.
+* {forward}`PowerSeries.inv_le_radius_of_norm_coeff_le_mul_pow`: a geometric bound
+  $`\|a_n\| \le B \cdot C^n` gives $`C^{-1} \le \operatorname{radius}(f)` (with $`0^{-1} = \infty`).
+* {forward}`PowerSeries.radius_eq_top_iff`: the radius is infinite exactly for entire series; in
+  particular {forward}`PowerSeries.radius_coe`: polynomials have infinite radius.
+* {forward}`PowerSeries.radius_pos_iff`: the radius is positive exactly when the series is
+  restricted at some positive radius.
+* {forward}`PowerSeries.radius_le_radius_ofScalars`: the scalar formal multilinear series has radius
+  at least that of the power series, without assuming {name}`NormOneClass`.
+* {forward}`PowerSeries.radius_eq_radius_of_norm_eq` and
+  {forward}`PowerSeries.radius_eq_radius_ofScalars`: the radius is the radius of any formal
+  multilinear series with the same coefficient norms.
+* {forward}`PowerSeries.radius_eq_liminf` and {forward}`PowerSeries.radius_inv_eq_limsup`: the
+  Cauchy–Hadamard formula.
+* {forward}`PowerSeries.radius_map`: isometric coefficient maps preserve the radius.
+* {forward}`PowerSeries.radius_mk_pow`: over a ring with multiplicative norm, the geometric series
+  $`\sum a^n X^n` has radius $`\|a\|^{-1}`.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition, Graduate
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition, Graduate
   Texts in Mathematics 58, Springer, 1984, Chapter IV §1.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -73,8 +80,8 @@ section NormedRing
 
 variable {R S : Type*} [NormedRing R] [NormedRing S] {f g : R⟦X⟧}
 
-/-- The *radius* of a power series `f = ∑ aₙ Xⁿ`: the supremum of the radii `r ≥ 0` at which `f`
-is restricted, that is, at which `‖aₙ‖ rⁿ → 0`. -/
+/-- The _radius_ of a power series $`f = \sum a_n X^n`: the supremum of the radii $`r \ge 0` at
+which {lean}`f` is restricted, that is, at which $`\|a_n\| r^n \to 0`. -/
 noncomputable def radius (f : R⟦X⟧) : ℝ≥0∞ :=
   ⨆ (r : ℝ≥0) (_ : f.IsRestricted r), (r : ℝ≥0∞)
 
@@ -82,7 +89,7 @@ noncomputable def radius (f : R⟦X⟧) : ℝ≥0∞ :=
 theorem radius_def (f : R⟦X⟧) : f.radius = ⨆ (r : ℝ≥0) (_ : f.IsRestricted r), (r : ℝ≥0∞) :=
   (rfl)
 
-/-- A series restricted at `r` has radius at least `|r|`. -/
+/-- A series restricted at {lean}`r` has radius at least $`|r|`. -/
 theorem le_radius_of_isRestricted {r : ℝ} (hf : f.IsRestricted r) : ‖r‖ₑ ≤ f.radius := by
   have hr : f.IsRestricted (‖r‖₊ : ℝ) := by rwa [coe_nnNorm, Real.norm_eq_abs, isRestricted_abs_iff]
   rw [eNorm_eq_nnNorm]
@@ -100,7 +107,8 @@ theorem isRestricted_of_lt_radius {r : ℝ} (h : ‖r‖ₑ < f.radius) : f.IsRe
 theorem not_isRestricted_of_radius_lt {r : ℝ} (h : f.radius < ‖r‖ₑ) : ¬f.IsRestricted r :=
   fun hf ↦ (le_radius_of_isRestricted hf).not_gt h
 
-/-- If the weighted coefficient norms `‖aₙ‖ rⁿ` are bounded, the radius is at least `r`. -/
+/-- If the weighted coefficient norms $`\|a_n\| r^n` are bounded, the radius is at least {lean}`r`.
+-/
 theorem le_radius_of_bound (C : ℝ) {r : ℝ≥0} (h : ∀ n, ‖coeff n f‖ * (r : ℝ) ^ n ≤ C) :
     (r : ℝ≥0∞) ≤ f.radius := by
   refine ENNReal.le_of_forall_nnreal_lt fun s hs ↦ ?_
@@ -108,8 +116,8 @@ theorem le_radius_of_bound (C : ℝ) {r : ℝ≥0} (h : ∀ n, ‖coeff n f‖ *
     ⟨C, by rintro _ ⟨n, rfl⟩; exact h n⟩ (by simpa using hs)
   simpa using le_radius_of_isRestricted hf
 
-/-- If the coefficient norms satisfy `‖coeff n f‖ ≤ B * (C : ℝ) ^ n` for all `n`, then the radius
-of `f` is at least `C⁻¹` (with `0⁻¹ = ∞`). -/
+/-- If the coefficient norms satisfy {lean}`∀ n, ‖coeff n f‖ ≤ B * (C : ℝ) ^ n` for all $`n`, then
+the radius of {lean}`f` is at least $`C^{-1}` (with $`0^{-1} = \infty`). -/
 theorem inv_le_radius_of_norm_coeff_le_mul_pow {B : ℝ} {C : ℝ≥0}
     (h : ∀ n, ‖coeff n f‖ ≤ B * (C : ℝ) ^ n) :
     (C : ℝ≥0∞)⁻¹ ≤ f.radius := by
@@ -156,8 +164,8 @@ theorem radius_pos_iff : 0 < f.radius ↔ ∃ r : ℝ, 0 < r ∧ f.IsRestricted 
     exact ⟨r, by simpa using hr, isRestricted_of_lt_radius (by simpa using hrf)⟩
   · exact (eNorm_pos.mpr hr.ne').trans_le (le_radius_of_isRestricted hf)
 
-/-- **Comparison with formal multilinear series.** The radius of `f` is the radius of any formal
-multilinear series whose terms have the norms of the coefficients of `f`. -/
+/-- *Comparison with formal multilinear series.* The radius of {lean}`f` is the radius of any formal
+multilinear series whose terms have the norms of the coefficients of {lean}`f`. -/
 theorem radius_eq_radius_of_norm_eq {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     (p : FormalMultilinearSeries 𝕜 E F) (h : ∀ n, ‖p n‖ = ‖coeff n f‖) :
@@ -170,13 +178,13 @@ theorem radius_eq_radius_of_norm_eq {𝕜 E F : Type*} [NontriviallyNormedField 
   · obtain ⟨C, -, hC⟩ := p.norm_mul_pow_le_of_lt_radius hr
     exact le_radius_of_bound C fun n ↦ by simpa [h] using hC n
 
-/-- The radius of `f` is the radius of the real scalar series with coefficients `‖aₙ‖`. -/
+/-- The radius of {lean}`f` is the radius of the real scalar series with coefficients $`\|a_n\|`. -/
 private theorem radius_eq_radius_ofScalars_norm (f : S⟦X⟧) :
     f.radius = (FormalMultilinearSeries.ofScalars ℝ fun n ↦ ‖coeff n f‖).radius :=
   radius_eq_radius_of_norm_eq _ fun n ↦ by simp
 
-/-- **Comparison of radii.** If the coefficients of `g` are no larger in norm than those of `f`,
-the radius of `g` is at least that of `f`. -/
+/-- *Comparison of radii.* If the coefficients of {lean}`g` are no larger in norm than those of
+{lean}`f`, the radius of {lean}`g` is at least that of {lean}`f`. -/
 theorem radius_le_radius_of_norm_coeff_le {g : S⟦X⟧} (h : ∀ n, ‖coeff n g‖ ≤ ‖coeff n f‖) :
     f.radius ≤ g.radius := by
   rw [radius_eq_radius_ofScalars_norm f, radius_eq_radius_ofScalars_norm g]
@@ -204,23 +212,23 @@ theorem min_radius_le_radius_mul (f g : R⟦X⟧) : min f.radius g.radius ≤ (f
   have hrs' : |(r : ℝ)| < |(s : ℝ)| := by simpa using hrs
   simpa using le_radius_of_isRestricted (hf.mul_of_abs_lt hg hrs')
 
-/-- **Cauchy–Hadamard formula**, `liminf` form: the radius of `∑ aₙ Xⁿ` is
-`liminf 1 / ‖aₙ‖ ^ (1 / n)`. -/
+/-- *Cauchy–Hadamard formula*, {name}`liminf` form: the radius of $`\sum a_n X^n` is
+$`\liminf 1 / \|a_n\|^{1 / n}`. -/
 theorem radius_eq_liminf :
     f.radius = liminf (fun n ↦ (1 / (‖coeff n f‖₊ ^ (1 / (n : ℝ)) : ℝ≥0) : ℝ≥0∞)) atTop := by
   rw [radius_eq_radius_ofScalars_norm, FormalMultilinearSeries.radius_eq_liminf]
   congr! 5 with n
   exact NNReal.eq (by simp)
 
-/-- **Cauchy–Hadamard formula**: the inverse of the radius of `∑ aₙ Xⁿ` is
-`limsup ‖aₙ‖ ^ (1 / n)`. -/
+/-- *Cauchy–Hadamard formula*: the inverse of the radius of $`\sum a_n X^n` is
+$`\limsup \|a_n\|^{1 / n}`. -/
 theorem radius_inv_eq_limsup :
     f.radius⁻¹ = limsup (fun n ↦ ((‖coeff n f‖₊ ^ (1 / (n : ℝ)) : ℝ≥0) : ℝ≥0∞)) atTop := by
   simpa [ENNReal.inv_liminf] using congr($(radius_eq_liminf (f := f))⁻¹)
 
-/-- Over a ring with multiplicative norm, the geometric series `∑ aⁿ Xⁿ` has radius `‖a‖⁻¹`.
-For `a ≠ 0` it is restricted at every smaller radius but not at `‖a‖⁻¹` itself; for `a = 0` it is
-the constant `1` and the radius is `∞`. -/
+/-- Over a ring with multiplicative norm, the geometric series $`\sum a^n X^n` has radius
+{lean}`‖a‖⁻¹`. For $`a \ne 0` it is restricted at every smaller radius but not at {lean}`‖a‖⁻¹`
+itself; for $`a = 0` it is the constant $`1` and the radius is $`\infty`. -/
 theorem radius_mk_pow [NormMulClass R] (a : R) :
     (mk fun n ↦ a ^ n).radius = (‖a‖₊ : ℝ≥0∞)⁻¹ := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -239,8 +247,8 @@ theorem radius_mk_pow [NormMulClass R] (a : R) :
 
 end NormedRing
 
-/-- The radius of a scalar power series `f` is a lower bound for the radius of
-`FormalMultilinearSeries.ofScalars E (coeff · f)` in any normed algebra `E`. -/
+/-- The radius of a scalar power series {lean}`f` is a lower bound for the radius of
+{lean}`FormalMultilinearSeries.ofScalars E (coeff · f)` in any normed algebra {lean}`E`. -/
 theorem radius_le_radius_ofScalars {K : Type*} [NontriviallyNormedField K] (E : Type*)
     [NormedRing E] [NormedAlgebra K E] (f : K⟦X⟧) :
     f.radius ≤ (FormalMultilinearSeries.ofScalars E fun n ↦ coeff n f).radius := by
@@ -253,9 +261,9 @@ theorem radius_le_radius_ofScalars {K : Type*} [NontriviallyNormedField K] (E : 
     (FormalMultilinearSeries.ofScalars_norm_le E _ n hn) (by positivity)).trans
       (by simpa only [abs_of_nonneg r.coe_nonneg] using hA n)
 
-/-- Over a nontrivially normed field `K`, the radius of `f` is the radius of the scalar formal
-multilinear series `FormalMultilinearSeries.ofScalars E (coeff · f)` in any normed `K`-algebra
-`E` with `‖1‖ = 1`. -/
+/-- Over a nontrivially normed field {lean}`K`, the radius of {lean}`f` is the radius of the scalar
+formal multilinear series {lean}`FormalMultilinearSeries.ofScalars E (coeff · f)` in any normed
+{lean}`K`-algebra {lean}`E` with $`\|1\| = 1`. -/
 theorem radius_eq_radius_ofScalars {K : Type*} [NontriviallyNormedField K] (E : Type*)
     [NormedRing E] [NormOneClass E] [NormedAlgebra K E] (f : K⟦X⟧) :
     f.radius = (FormalMultilinearSeries.ofScalars E fun n ↦ coeff n f).radius :=

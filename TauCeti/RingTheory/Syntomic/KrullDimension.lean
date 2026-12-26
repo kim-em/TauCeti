@@ -7,13 +7,17 @@ module
 
 public import TauCeti.RingTheory.RingHom.StandardSyntomic
 import Mathlib.RingTheory.Ideal.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of locally standard syntomic algebras over a field
 
-An algebra over a field `k` which is locally standard syntomic of relative dimension `n` has Krull
-dimension at most `n` (`TauCeti.ringKrullDim_le_of_locally_isStandardSyntomicOfRelativeDimension`):
-every prime lies in a standard syntomic chart, and such a chart has dimension at most `n`.
+An algebra over a field $`k` which is locally standard syntomic of relative dimension $`n` has Krull
+dimension at most $`n`
+({forward}`TauCeti.ringKrullDim_le_of_locally_isStandardSyntomicOfRelativeDimension`): every prime
+lies in a standard syntomic chart, and such a chart has dimension at most $`n`.
 -/
 
 public section
@@ -24,8 +28,8 @@ universe u
 
 variable {n : ℕ}
 
-/-- An algebra over a field which is locally standard syntomic of relative dimension `n` has Krull
-dimension at most `n`. -/
+/-- An algebra over a field which is locally standard syntomic of relative dimension {lean}`n` has
+Krull dimension at most {lean}`n`. -/
 theorem ringKrullDim_le_of_locally_isStandardSyntomicOfRelativeDimension {k A : Type u} [Field k]
     [CommRing A] [Algebra k A]
     (h : RingHom.Locally (IsStandardSyntomicOfRelativeDimension n) (algebraMap k A)) :

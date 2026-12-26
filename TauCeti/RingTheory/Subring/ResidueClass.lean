@@ -9,25 +9,32 @@ public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.GroupTheory.Coset.Basic
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue classes over a subring
 
-For a subring `R` of a ring `A`, `R.residueClass g x₀` is the class
-`x₀ + g R^ι`, where `g` is a unit of `A`. It is the additive coset through `x₀` of the
-lattice `R.latticeMultiple g = g R^ι`, so centre independence comes from Mathlib's coset API.
-These classes are the domains of local quadratic Gauss integrals.
+For a subring $`R` of a ring $`A`, $`\operatorname{residueClass}(R, g, x_0)` is the class
+$`x_0 + g R^{\iota}`, where $`g` is a unit of $`A`. It is the additive coset through $`x_0` of the
+lattice $`\operatorname{latticeMultiple}(R, g) = g R^{\iota}`, so centre independence comes from
+Mathlib's coset API. These classes are the domains of local quadratic Gauss integrals.
 
-The lattice `g R^ι` is stable under every matrix `M` whose conjugate `g⁻¹ M g` has entries in `R`
-(`Subring.mulVec_mem_latticeMultiple`).
+The lattice $`g R^{\iota}` is stable under every matrix $`M` whose conjugate $`g^{-1} M g` has
+entries in $`R` ({forward}`Subring.mulVec_mem_latticeMultiple`).
 
 ## References
 
-The corresponding finite-place constructions are `New.Floors.IntegralPlace.latticeMultiple`
-and `New.Floors.IntegralPlace.residueClass` in
-`grh/src/Lib/SiegelWeil/OneVector/ResidueClasses.lean` of
+The corresponding finite-place constructions are the source's
+New.Floors.IntegralPlace.latticeMultiple and the source's New.Floors.IntegralPlace.residueClass in
+[grh/src/Lib/SiegelWeil/OneVector/ResidueClasses.lean][ResidueClasses] of
 [grh-lean](https://github.com/lsernau/grh-lean), commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic PBC).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic
+PBC).
+
+[ResidueClasses]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/ResidueClasses.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -38,7 +45,7 @@ namespace Subring
 
 variable {A ι : Type*} [Ring A] (R : Subring A)
 
-/-- The lattice `g R^ι` of coordinate vectors whose coordinates lie in `g R`. -/
+/-- The lattice $`g R^{\iota}` of coordinate vectors whose coordinates lie in $`g R`. -/
 def latticeMultiple (g : Aˣ) : AddSubgroup (ι → A) :=
   AddSubgroup.pi Set.univ fun _ ↦ R.toAddSubgroup.comap (AddMonoidHom.mulLeft (↑g⁻¹ : A))
 
@@ -48,8 +55,9 @@ theorem mem_latticeMultiple (g : Aˣ) (d : ι → A) :
   simp [latticeMultiple, AddSubgroup.mem_pi]
 
 open Matrix in
-/-- The lattice `g R^ι` is stable under a matrix `M` whose conjugate `g⁻¹ M g` has all its entries
-in `R`; over a commutative ring, under every matrix with entries in `R`. -/
+/-- The lattice $`g R^{\iota}` is stable under a matrix {lean}`M` whose conjugate $`g^{-1} M g` has
+all its entries in {lean}`R`; over a commutative ring, under every matrix with entries in {lean}`R`.
+-/
 theorem mulVec_mem_latticeMultiple [Fintype ι] {g : Aˣ} {M : Matrix ι ι A}
     (hM : ∀ i j, (↑g⁻¹ : A) * M i j * g ∈ R) {d : ι → A} (hd : d ∈ R.latticeMultiple g) :
     M *ᵥ d ∈ R.latticeMultiple g := by
@@ -60,7 +68,7 @@ theorem mulVec_mem_latticeMultiple [Fintype ι] {g : Aˣ} {M : Matrix ι ι A}
   refine R.sum_mem fun j _ => ?_
   simpa [mul_assoc] using R.mul_mem (hM i j) (hd j)
 
-/-- The class `x₀ + g R^ι`, described by its coordinates. -/
+/-- The class $`x_0 + g R^{\iota}`, described by its coordinates. -/
 def residueClass (g : Aˣ) (x₀ : ι → A) : Set (ι → A) :=
   {x | ∀ i, (↑g⁻¹ : A) * (x i - x₀ i) ∈ R}
 
@@ -94,7 +102,7 @@ theorem residueClass_eq_pi (g : Aˣ) (x₀ : ι → A) :
     rw [← hi]
     simpa [← mul_assoc] using hy
 
-/-- A class is the additive coset through its centre of the lattice `g R^ι`. -/
+/-- A class is the additive coset through its centre of the lattice $`g R^{\iota}`. -/
 theorem residueClass_eq_vadd (g : Aˣ) (x₀ : ι → A) :
     R.residueClass g x₀ = x₀ +ᵥ ((R.latticeMultiple g : AddSubgroup (ι → A)) : Set (ι → A)) := by
   ext x
@@ -128,7 +136,7 @@ theorem neg_mem_residueClass (g : Aˣ) {x₀ x : ι → A}
   · dsimp
     noncomm_ring
 
-/-- Translating a class member by an element of the lattice `g R^ι` stays in the class. -/
+/-- Translating a class member by an element of the lattice $`g R^{\iota}` stays in the class. -/
 theorem add_mem_residueClass_of_mem_latticeMultiple (g : Aˣ) {x₀ x d : ι → A}
     (hx : x ∈ R.residueClass g x₀) (hd : d ∈ R.latticeMultiple g) :
     x + d ∈ R.residueClass g x₀ := by

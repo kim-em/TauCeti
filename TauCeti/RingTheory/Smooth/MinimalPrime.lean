@@ -13,44 +13,50 @@ import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
 import TauCeti.RingTheory.Ideal.GoingDown
 import TauCeti.RingTheory.Kaehler.BaseChange
 import TauCeti.RingTheory.Unramified.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic residue fields of a smooth algebra of relative dimension one
 
-Let `K` be a field and `B` a `K`-algebra which is smooth of relative dimension one: `Spec B` is
-covered by basic opens `D(t)` on which `B_t` is standard smooth of relative dimension one over `K`
-(`RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension 1)`). This is the ring of sections
-of a scheme smooth of relative dimension one over `K` on any affine open. This file proves that at
-every minimal prime `p` of `B` the residue field `κ(p)`, the function field of an irreducible
-component of `Spec B`, is transcendental over `K` and has one-dimensional Kähler differentials.
+Let $`K` be a field and $`B` a $`K`-algebra which is smooth of relative dimension one:
+$`\operatorname{Spec} B` is covered by basic opens $`D(t)` on which $`B_t` is standard smooth of
+relative dimension one over $`K` ({name}`RingHom.Locally` applied to
+{name}`RingHom.IsStandardSmoothOfRelativeDimension` with $`1`). This is the ring of sections of a
+scheme smooth of relative dimension one over $`K` on any affine open. This file proves that at every
+minimal prime $`p` of $`B` the residue field $`\kappa(p)`, the function field of an irreducible
+component of $`\operatorname{Spec} B`, is transcendental over $`K` and has one-dimensional Kähler
+differentials.
 
 These are the conditions on the generic fibre under which the normalization of a model of a curve
 over a possibly non-excellent discrete valuation ring is finite
-(`TauCeti.finite_integralClosure_of_forall_transcendental_and_finrank_kaehlerDifferential_eq_one`).
+({name (scope := "TauCeti.RingTheory.IntegralClosure.SeparatingCoordinate")}`TauCeti.finite_integralClosure_of_forall_transcendental_and_finrank_kaehlerDifferential_eq_one`).
 
-Choose `t ∉ p` with `B_t` standard smooth of relative dimension one. Then `B_t` is étale over a
-polynomial ring `K[X]` (`Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial`).
-The kernel of `B_t → κ(p)` is a minimal prime of `B_t`; by going down along the flat map
-`K[X] → B_t` it contracts to the zero ideal of `K[X]`. So the image of `X` in `κ(p)` is
-transcendental over `K`. Since `κ(p)` is formally unramified over `K[X]`, the module
-`Ω[κ(p)⁄K]` is spanned by the image of `d X`
-(`TauCeti.finrank_kaehlerDifferential_le_of_formallyUnramified_mvPolynomial`), so its dimension
-is at most one, and it is nonzero because `κ(p)` is not algebraic over `K`
-(`TauCeti.finrank_kaehlerDifferential_pos`).
+Choose $`t \notin p` with $`B_t` standard smooth of relative dimension one. Then $`B_t` is étale
+over a polynomial ring $`K[X]`
+({name}`Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial`). The kernel of
+$`B_t \to \kappa(p)` is a minimal prime of $`B_t`; by going down along the flat map $`K[X] \to B_t`
+it contracts to the zero ideal of $`K[X]`. So the image of $`X` in $`\kappa(p)` is transcendental
+over $`K`. Since $`\kappa(p)` is formally unramified over $`K[X]`, the module
+$`\Omega_{\kappa(p)/K}` is spanned by the image of $`dX`
+({name}`TauCeti.finrank_kaehlerDifferential_le_of_formallyUnramified_mvPolynomial`), so its
+dimension is at most one, and it is nonzero because $`\kappa(p)` is not algebraic over $`K`
+({name}`TauCeti.finrank_kaehlerDifferential_pos`).
 
 ## Main results
 
-All in the namespace `TauCeti`:
+All in the namespace TauCeti:
 
-* `transcendental_and_finrank_kaehlerDifferential_eq_one_of_formallyUnramified`: a field which
-  contains `K[X]` and is formally unramified over it is transcendental over `K`, with
-  one-dimensional Kähler differentials.
-* `transcendental_and_finrank_kaehlerDifferential_eq_one_of_isStandardSmoothOfRelativeDimension`:
-  the same for a field formally unramified over a standard smooth algebra `S` of relative
-  dimension one, when the kernel of `S → L` is a minimal prime of `S`.
-* `transcendental_and_finrank_kaehlerDifferential_residueField_eq_one`: the residue field
-  of a minimal prime of a `K`-algebra smooth of relative dimension one is transcendental over `K`,
+* {forward (full := TauCeti.transcendental_and_finrank_kaehlerDifferential_eq_one_of_formallyUnramified)}`transcendental_and_finrank_kaehlerDifferential_eq_one_of_formallyUnramified`:
+  a field which contains $`K[X]` and is formally unramified over it is transcendental over $`K`,
   with one-dimensional Kähler differentials.
+* {forward (full := TauCeti.transcendental_and_finrank_kaehlerDifferential_eq_one_of_isStandardSmoothOfRelativeDimension)}`transcendental_and_finrank_kaehlerDifferential_eq_one_of_isStandardSmoothOfRelativeDimension`:
+  the same for a field formally unramified over a standard smooth algebra $`S` of relative dimension
+  one, when the kernel of $`S \to L` is a minimal prime of $`S`.
+* {forward (full := TauCeti.transcendental_and_finrank_kaehlerDifferential_residueField_eq_one)}`transcendental_and_finrank_kaehlerDifferential_residueField_eq_one`:
+  the residue field of a minimal prime of a $`K`-algebra smooth of relative dimension one is
+  transcendental over $`K`, with one-dimensional Kähler differentials.
 
 ## References
 
@@ -67,9 +73,10 @@ namespace TauCeti
 
 universe u
 
-/-- **A field unramified over a polynomial ring in one variable.** Let `L` be a field over `K`,
-essentially of finite type, which contains the polynomial ring `K[X]` and is formally unramified
-over it. Then `L` is transcendental over `K` and `Ω[L⁄K]` is one-dimensional. -/
+/-- *A field unramified over a polynomial ring in one variable.* Let {lean}`L` be a field over
+{lean}`K`, essentially of finite type, which contains the polynomial ring $`K[X]` and is formally
+unramified over it. Then {lean}`L` is transcendental over {lean}`K` and {lean}`Ω[L⁄K]` is
+one-dimensional. -/
 theorem transcendental_and_finrank_kaehlerDifferential_eq_one_of_formallyUnramified
     {K L : Type*} [Field K] [Field L] [Algebra K L] [Algebra.EssFiniteType K L]
     [Algebra (MvPolynomial (Fin 1) K) L] [IsScalarTower K (MvPolynomial (Fin 1) K) L]
@@ -86,11 +93,11 @@ theorem transcendental_and_finrank_kaehlerDifferential_eq_one_of_formallyUnramif
   simpa using finrank_kaehlerDifferential_le_of_formallyUnramified_mvPolynomial
     (σ := Fin 1) (K := K) (L := L)
 
-/-- **Generic points of a standard smooth algebra of relative dimension one.** Let `S` be a
-standard smooth `K`-algebra of relative dimension one and `L` a field over `S`, essentially of
-finite type over `K` and formally unramified over `S`, such that the kernel of `S → L` is a minimal
-prime of `S`; for instance the residue field at a minimal prime. Then `L` is transcendental over
-`K` and `Ω[L⁄K]` is one-dimensional. -/
+/-- *Generic points of a standard smooth algebra of relative dimension one.* Let {lean}`S` be a
+standard smooth {lean}`K`-algebra of relative dimension one and {lean}`L` a field over {lean}`S`,
+essentially of finite type over {lean}`K` and formally unramified over {lean}`S`, such that the
+kernel of $`S \to L` is a minimal prime of {lean}`S`; for instance the residue field at a minimal
+prime. Then {lean}`L` is transcendental over {lean}`K` and {lean}`Ω[L⁄K]` is one-dimensional. -/
 theorem transcendental_and_finrank_kaehlerDifferential_eq_one_of_isStandardSmoothOfRelativeDimension
     {K S : Type u} {L : Type*} [Field K] [CommRing S] [Field L] [Algebra K S] [Algebra K L]
     [Algebra S L] [IsScalarTower K S L] [Algebra.IsStandardSmoothOfRelativeDimension 1 K S]
@@ -119,10 +126,10 @@ theorem transcendental_and_finrank_kaehlerDifferential_eq_one_of_isStandardSmoot
     rwa [Ideal.mem_under, RingHom.mem_ker, ← IsScalarTower.algebraMap_apply]
   rwa [hbot] at hf'
 
-/-- **Generic residue fields of a smooth algebra of relative dimension one.** Let `B` be a
-`K`-algebra over a field `K` which is locally standard smooth of relative dimension one. Then at
-every minimal prime `p` of `B`, the residue field `κ(p)` is transcendental over `K` and its module
-of Kähler differentials over `K` is one-dimensional. -/
+/-- *Generic residue fields of a smooth algebra of relative dimension one.* Let {lean}`B` be a
+{lean}`K`-algebra over a field {lean}`K` which is locally standard smooth of relative dimension one.
+Then at every minimal prime {lean}`p` of {lean}`B`, the residue field $`\kappa(p)` is transcendental
+over {lean}`K` and its module of Kähler differentials over {lean}`K` is one-dimensional. -/
 theorem transcendental_and_finrank_kaehlerDifferential_residueField_eq_one {K B : Type u}
     [Field K] [CommRing B] [Algebra K B]
     (hB : RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension 1) (algebraMap K B))

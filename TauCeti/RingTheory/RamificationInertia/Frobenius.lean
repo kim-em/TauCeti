@@ -9,24 +9,34 @@ public import TauCeti.RingTheory.Ideal.FiniteQuotient
 public import TauCeti.RingTheory.Ideal.Quotient.Frobenius
 public import TauCeti.RingTheory.RamificationInertia.Inertia
 
+set_option doc.verso true
+
 /-!
 # Residue-field Frobenius order and inertia degree
 
-Let `p` be a rational prime and `P` a maximal ideal of a commutative ring `R` containing `p`.
-The inertia degree `P.inertiaDeg ℤ` equals `Module.finrank (ZMod p) (R ⧸ P)`
-(`Ideal.inertiaDeg_eq_finrank_zmod`, in
-`TauCeti.RingTheory.RamificationInertia.Inertia`); when `R ⧸ P` is finite, combining this with
-`Ideal.finrank_zmod_quotient_dvd_iff_forall_mk_pow_eq` (from `FiniteField.orderOf_frobeniusAlgHom`)
-characterizes `P.inertiaDeg ℤ ∣ n` via Frobenius congruences on `R` or, through the generator
-reduction `Ideal.forall_pow_sub_mem_iff_of_adjoin_eq_top`, on `ℤ`-algebra generators.
-For an infinite Dedekind domain `R` (e.g. `𝓞 K`), this yields the degree-one norm criterion
-`P.absNorm = p ↔ ∀ x, x ^ p - x ∈ P`.
+Let $`p` be a rational prime and $`P` a maximal ideal of a commutative ring $`R` containing $`p`.
+The inertia degree $`\operatorname{inertiaDeg}_{\mathbb{Z}}(P)` equals
+$`\operatorname{finrank}_{\mathbb{Z}/p\mathbb{Z}}(R / P)` ({name}`Ideal.inertiaDeg_eq_finrank_zmod`,
+in {module}`TauCeti.RingTheory.RamificationInertia.Inertia`); when $`R / P` is finite, combining
+this with {name}`Ideal.finrank_zmod_quotient_dvd_iff_forall_mk_pow_eq` (from
+{name}`FiniteField.orderOf_frobeniusAlgHom`) characterizes
+$`\operatorname{inertiaDeg}_{\mathbb{Z}}(P) \mid n` via Frobenius congruences on $`R` or, through
+the generator reduction {name}`Ideal.forall_pow_sub_mem_iff_of_adjoin_eq_top`, on
+$`\mathbb{Z}`-algebra generators. For an infinite Dedekind domain $`R` (e.g. $`\mathcal{O} K`), this
+yields the degree-one norm criterion
+$`\operatorname{absNorm}(P) = p \iff \forall x,\ x^p - x \in P`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean`:
-`New.FinPlace.inertiaDeg_dvd_iff_forall_pow_eq` and `New.QuadField.q_eq_iff_chiK_ne_neg_one`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC),
+[src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean][ImaginaryQuadraticField]: the source's
+lemma characterizing divisibility of the inertia degree of a finite place by power congruences and
+the source's lemma characterizing when the residue field size of a quadratic field place equals its
+prime via the quadratic character not being minus one.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ImaginaryQuadraticField]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean
 -/
 
 public section
@@ -37,9 +47,9 @@ section InertiaDeg
 
 variable {R : Type*} [CommRing R] {P : Ideal R} [hPmax : P.IsMaximal] {p : ℕ} [hp : Fact p.Prime]
 
-/-- **Frobenius-order criterion for inertia degree.** For a maximal ideal `P` containing a rational
-prime `p` with finite residue field `R ⧸ P`, `P.inertiaDeg ℤ` divides `n` iff `x ^ p ^ n = x` in
-`R ⧸ P` for every `x : R`. -/
+/-- *Frobenius-order criterion for inertia degree.* For a maximal ideal {lean}`P` containing a
+rational prime {lean}`p` with finite residue field $`R / P`, {lean}`P.inertiaDeg ℤ` divides
+{lean}`n` iff $`x^{p^n} = x` in $`R / P` for every $`x : R`. -/
 theorem inertiaDeg_dvd_iff_forall_mk_pow_eq [Finite (R ⧸ P)] (hP : (p : R) ∈ P) (n : ℕ) :
     P.inertiaDeg ℤ ∣ n ↔ ∀ x : R, Ideal.Quotient.mk P x ^ p ^ n = Ideal.Quotient.mk P x := by
   have _ : CharP (R ⧸ P) p :=
@@ -48,14 +58,15 @@ theorem inertiaDeg_dvd_iff_forall_mk_pow_eq [Finite (R ⧸ P)] (hP : (p : R) ∈
   rw [inertiaDeg_eq_finrank_zmod (P := P) (p := p)]
   exact finrank_zmod_quotient_dvd_iff_forall_mk_pow_eq (P := P) (p := p) n
 
-/-- Ideal-membership form of `Ideal.inertiaDeg_dvd_iff_forall_mk_pow_eq`. -/
+/-- Ideal-membership form of {name}`Ideal.inertiaDeg_dvd_iff_forall_mk_pow_eq`. -/
 theorem inertiaDeg_dvd_iff_forall_pow_sub_mem [Finite (R ⧸ P)] (hP : (p : R) ∈ P) (n : ℕ) :
     P.inertiaDeg ℤ ∣ n ↔ ∀ x : R, x ^ p ^ n - x ∈ P := by
   simpa only [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_pow, sub_eq_zero] using
     inertiaDeg_dvd_iff_forall_mk_pow_eq hP n
 
-/-- Generator form of `Ideal.inertiaDeg_dvd_iff_forall_pow_sub_mem`: when `Algebra.adjoin ℤ s = ⊤`,
-`P.inertiaDeg ℤ ∣ n` iff `x ^ p ^ n - x ∈ P` for every `x ∈ s`. -/
+/-- Generator form of {name}`Ideal.inertiaDeg_dvd_iff_forall_pow_sub_mem`: when
+{lean}`Algebra.adjoin ℤ s = ⊤`, {lean}`P.inertiaDeg ℤ ∣ n` iff $`x^{p^n} - x \in P` for every
+$`x \in s`. -/
 theorem inertiaDeg_dvd_iff_of_adjoin_eq_top [Finite (R ⧸ P)] (hP : (p : R) ∈ P) {s : Set R}
     (hs : Algebra.adjoin ℤ s = ⊤) (n : ℕ) :
     P.inertiaDeg ℤ ∣ n ↔ ∀ x ∈ s, x ^ p ^ n - x ∈ P := by
@@ -70,8 +81,9 @@ section AbsNorm
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Infinite R]
   {P : Ideal R} [hPmax : P.IsMaximal] {p : ℕ} [hp : Fact p.Prime]
 
-/-- **Degree-one norm criterion via Frobenius.** For a maximal ideal `P` containing a rational prime
-`p` in an infinite Dedekind domain, `P.absNorm = p` iff `x ^ p - x ∈ P` for every `x : R`. -/
+/-- *Degree-one norm criterion via Frobenius.* For a maximal ideal {lean}`P` containing a rational
+prime {lean}`p` in an infinite Dedekind domain, {lean}`P.absNorm = p` iff $`x^p - x \in P` for every
+$`x : R`. -/
 theorem absNorm_eq_prime_iff_forall_pow_sub_mem (hP : (p : R) ∈ P) :
     P.absNorm = p ↔ ∀ x : R, x ^ p - x ∈ P := by
   have _ : CharP (R ⧸ P) p :=
@@ -95,8 +107,8 @@ theorem absNorm_eq_prime_iff_forall_pow_sub_mem (hP : (p : R) ∈ P) :
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
     simpa [sub_eq_zero] using Ideal.Quotient.eq_zero_iff_mem.2 (h x)
 
-/-- Generator form of `Ideal.absNorm_eq_prime_iff_forall_pow_sub_mem`: when
-`Algebra.adjoin ℤ s = ⊤`, `P.absNorm = p` iff `x ^ p - x ∈ P` for every `x ∈ s`. -/
+/-- Generator form of {name}`Ideal.absNorm_eq_prime_iff_forall_pow_sub_mem`: when
+{lean}`Algebra.adjoin ℤ s = ⊤`, {lean}`P.absNorm = p` iff $`x^p - x \in P` for every $`x \in s`. -/
 theorem absNorm_eq_prime_iff_of_adjoin_eq_top (hP : (p : R) ∈ P) {s : Set R}
     (hs : Algebra.adjoin ℤ s = ⊤) :
     P.absNorm = p ↔ ∀ x ∈ s, x ^ p - x ∈ P := by

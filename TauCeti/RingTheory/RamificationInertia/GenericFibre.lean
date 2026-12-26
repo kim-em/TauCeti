@@ -19,22 +19,27 @@ import TauCeti.RingTheory.IntegralClosure.ReducedArtinian
 import TauCeti.RingTheory.Localization.Normal
 import TauCeti.RingTheory.RamificationInertia.ResidueFieldIntegralClosure
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tame ramification along a divisor on the generic fibre
 
-Let `A` be a Noetherian integrally closed domain with fraction field `K`, `f ∈ A` a nonzero element
-generating a prime ideal, `S_f` a finite étale algebra over a localization `A_f` of `A` away from
-`f`, and `C` the integral closure of `A` in `S_f`. The generic fibre `K ⊗[A_f] S_f` is a finite
-product of fields `L`, and `C` is integrally closed in it. So the primes of `C` that are minimal
-over `f` are the primes of the integral closures of `A_(f)` in the fields `L`, and tame ramification
-of `C` along `f` (`TauCeti.Algebra.IsTamelyRamifiedAlong`) says that every `L` is tamely ramified
-with respect to the discrete valuation ring `A_(f)` (`TauCeti.Algebra.IsTamelyRamifiedWRT`).
+Let $`A` be a Noetherian integrally closed domain with fraction field $`K`, $`f \in A` a nonzero
+element generating a prime ideal, $`S_f` a finite étale algebra over a localization $`A_f` of $`A`
+away from $`f`, and $`C` the integral closure of $`A` in $`S_f`. The generic fibre
+$`K \otimes_{A_f} S_f` is a finite product of fields $`L`, and $`C` is integrally closed in it. So
+the primes of $`C` that are minimal over $`f` are the primes of the integral closures of $`A_f` in
+the fields $`L`, and tame ramification of $`C` along $`f`
+({name}`TauCeti.Algebra.IsTamelyRamifiedAlong`) says that every $`L` is tamely ramified with respect
+to the discrete valuation ring $`A_f` ({name}`TauCeti.Algebra.IsTamelyRamifiedWRT`).
 
 ## Main results
 
-* `TauCeti.Algebra.isTamelyRamifiedWRT_of_isTamelyRamifiedAlong`: if `C` is tamely ramified along
-  `f`, every field factor of the generic fibre is tamely ramified with respect to `A_(f)`.
+* {forward}`TauCeti.Algebra.isTamelyRamifiedWRT_of_isTamelyRamifiedAlong`: if $`C` is tamely
+  ramified along $`f`, every field factor of the generic fibre is tamely ramified with respect to
+  $`A_f`.
 
 ## References
 
@@ -56,10 +61,11 @@ variable {A : Type*} [CommRing A] [IsDomain A] {f : A} [(Ideal.span {f}).IsPrime
   {C : Type*} [CommRing C] [Algebra A C] [Algebra C Sf] [IsScalarTower A C Sf]
   [IsIntegralClosure C A Sf] {L : Type*} [Field L] [Algebra K L]
 
-/-- **Tameness along `f` on the generic fibre.** Let `A` be a Noetherian integrally closed domain in
-which `(f)` is prime, `S_f` a finite étale `A_f`-algebra, and `C` the integral closure of `A` in
-`S_f`. If `C` is tamely ramified along `f`, every field factor `L` of the generic fibre
-`K ⊗[A_f] S_f` is tamely ramified with respect to the discrete valuation ring `A_(f)`. -/
+/-- *Tameness along {lean}`f` on the generic fibre.* Let {lean}`A` be a Noetherian integrally closed
+domain in which $`(f)` is prime, $`S_f` a finite étale $`A_f`-algebra, and {lean}`C` the integral
+closure of {lean}`A` in $`S_f`. If {lean}`C` is tamely ramified along {lean}`f`, every field factor
+{lean}`L` of the generic fibre $`K \otimes_{A_f} S_f` is tamely ramified with respect to the
+discrete valuation ring $`A_f`. -/
 theorem isTamelyRamifiedWRT_of_isTamelyRamifiedAlong [IsNoetherianRing A]
     [IsIntegrallyClosed A] (hf₀ : f ∈ nonZeroDivisors A) (h : Algebra.IsTamelyRamifiedAlong A C f)
     (χ : K ⊗[Af] Sf →ₐ[K] L) (hχ : Function.Surjective χ)

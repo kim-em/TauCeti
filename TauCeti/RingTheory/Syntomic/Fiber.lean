@@ -10,38 +10,42 @@ import Mathlib.RingTheory.Localization.BaseChange
 import TauCeti.RingTheory.Extension.Presentation.Fiber
 import TauCeti.RingTheory.KrullDimension.Presentation
 import TauCeti.RingTheory.Syntomic.KrullDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibrewise criterion for syntomic ring maps
 
-A flat, finitely presented `R`-algebra `A` whose fibres `κ(p) ⊗[R] A` are all locally standard
-syntomic of relative dimension `n` over the residue fields `κ(p)` is itself locally standard
-syntomic of relative dimension `n` over `R`
-(`TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_fiber`). This is the affine form of the
-statement that a flat, locally finitely presented morphism with syntomic fibres of relative
-dimension `n` is syntomic of relative dimension `n`.
+A flat, finitely presented $`R`-algebra $`A` whose fibres $`\kappa(p) \otimes_{R} A` are all locally
+standard syntomic of relative dimension $`n` over the residue fields $`\kappa(p)` is itself locally
+standard syntomic of relative dimension $`n` over $`R`
+({forward}`TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_fiber`). This is the affine form
+of the statement that a flat, locally finitely presented morphism with syntomic fibres of relative
+dimension $`n` is syntomic of relative dimension $`n`.
 
-Let `q` be a prime of `A` over `p`. A standard syntomic chart `(κ(p) ⊗[R] A)[1/t]` of the fibre
-around `q` lifts, up to a unit of `κ(p)`, to an element `a ∉ q` of `A` whose fibre
-`κ(p) ⊗[R] A[1/a]` is that chart. Its complete-intersection presentation then lifts to a
-presentation of some localization `A[1/a][1/g]` with `n + c` generators and `c` relations
-(`Algebra.Presentation.exists_presentation_localizationAway_of_fiber`). The fibres of this
-localization have Krull dimension at least `n` by Krull's height theorem applied to the base
-changed presentation, and at most `n` because they are again locally standard syntomic of
-relative dimension `n` over a field
-(`TauCeti.ringKrullDim_le_of_locally_isStandardSyntomicOfRelativeDimension`, in
-`TauCeti.RingTheory.Syntomic.KrullDimension`).
+Let $`q` be a prime of $`A` over $`p`. A standard syntomic chart $`(\kappa(p) \otimes_{R} A)[1/t]`
+of the fibre around $`q` lifts, up to a unit of $`\kappa(p)`, to an element $`a \notin q` of $`A`
+whose fibre $`\kappa(p) \otimes_{R} A[1/a]` is that chart. Its complete-intersection presentation
+then lifts to a presentation of some localization $`A[1/a][1/g]` with $`n + c` generators and $`c`
+relations ({name}`Algebra.Presentation.exists_presentation_localizationAway_of_fiber`). The fibres
+of this localization have Krull dimension at least $`n` by Krull's height theorem applied to the
+base changed presentation, and at most $`n` because they are again locally standard syntomic of
+relative dimension $`n` over a field
+({name}`TauCeti.ringKrullDim_le_of_locally_isStandardSyntomicOfRelativeDimension`, in
+{module}`TauCeti.RingTheory.Syntomic.KrullDimension`).
 
 ## Main results
 
-* `TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away`: under the
-  fibrewise hypothesis, every prime `q` of `A` has a standard syntomic neighbourhood `A[1/g]` of
-  relative dimension `n` with `g ∉ q`.
-* `TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_fiber`: the fibrewise criterion.
+* {forward}`TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away`: under
+  the fibrewise hypothesis, every prime $`q` of $`A` has a standard syntomic neighbourhood $`A[1/g]`
+  of relative dimension $`n` with $`g \notin q`.
+* {forward}`TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_fiber`: the fibrewise
+  criterion.
 
 ## References
 
-* The Stacks Project, Commutative Algebra, Section *Syntomic morphisms*: a flat finitely presented
+* The Stacks Project, Commutative Algebra, Section _Syntomic morphisms_: a flat finitely presented
   ring map whose fibre is a local complete intersection at a prime is a relative global complete
   intersection near that prime.
 -/
@@ -56,9 +60,9 @@ universe u
 
 variable {n : ℕ}
 
-/-- If every fibre of `A` is locally standard syntomic of relative dimension `n`, so is every fibre
-of a localization `B = A[1/a]`, since `κ(p) ⊗[R] A[1/a]` is the localization of `κ(p) ⊗[R] A`
-away from `1 ⊗ a`. -/
+/-- If every fibre of {lean}`A` is locally standard syntomic of relative dimension {lean}`n`, so is
+every fibre of a localization $`B = A[1/a]`, since $`\kappa(p) \otimes_{R} A[1/a]` is the
+localization of $`\kappa(p) \otimes_{R} A` away from $`1 \otimes a`. -/
 private theorem locally_fiber_of_isLocalization_away {R A : Type u} [CommRing R] [CommRing A]
     [Algebra R A] (a : A) (B : Type u) [CommRing B] [Algebra R B] [Algebra A B]
     [IsScalarTower R A B] [IsLocalization.Away a B] (p : Ideal R) [p.IsPrime]
@@ -78,8 +82,9 @@ private theorem locally_fiber_of_isLocalization_away {R A : Type u} [CommRing R]
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- A standard syntomic chart of the fibre `κ(p) ⊗[R] A` around a prime `q` of `A` over `p` is, up
-to isomorphism, the fibre `κ(p) ⊗[R] A[1/a]` of a localization of `A` away from some `a ∉ q`. -/
+/-- A standard syntomic chart of the fibre $`\kappa(p) \otimes_{R} A` around a prime {lean}`q` of
+{lean}`A` over {lean}`p` is, up to isomorphism, the fibre $`\kappa(p) \otimes_{R} A[1/a]` of a
+localization of {lean}`A` away from some $`a \notin q`. -/
 private theorem exists_notMem_isStandardSyntomicOfRelativeDimension_fiber_localization_away
     {p : Ideal R} [p.IsPrime]
     (h : RingHom.Locally (IsStandardSyntomicOfRelativeDimension n)
@@ -116,10 +121,11 @@ private theorem exists_notMem_isStandardSyntomicOfRelativeDimension_fiber_locali
       ((IsLocalization.algEquiv (.powers ((1 : p.ResidueField) ⊗ₜ[R] a)) _ _).restrictScalars _)
   exact .of_algEquiv e.symm
 
-/-- A flat `R`-algebra `B` with a presentation by `n + c` generators and `c` relations, all of
-whose fibres are locally standard syntomic of relative dimension `n`, is standard syntomic of
-relative dimension `n`: its nonzero fibres have Krull dimension at most `n` because they are
-locally standard syntomic, and at least `n` by Krull's height theorem. -/
+/-- A flat {lean}`R`-algebra {lean}`B` with a presentation by $`n + c` generators and $`c`
+relations, all of whose fibres are locally standard syntomic of relative dimension {lean}`n`, is
+standard syntomic of relative dimension {lean}`n`: its nonzero fibres have Krull dimension at most
+{lean}`n` because they are locally standard syntomic, and at least {lean}`n` by Krull's height
+theorem. -/
 private theorem isStandardSyntomicOfRelativeDimension_of_presentation {B : Type u} [CommRing B]
     [Algebra R B] [Module.Flat R B] {ι σ : Type} [Finite ι] [Finite σ]
     (P : Algebra.Presentation R B ι σ) (hP : Nat.card ι = n + Nat.card σ)
@@ -135,9 +141,10 @@ private theorem isStandardSyntomicOfRelativeDimension_of_presentation {B : Type 
   rw [hdim] at h₁
   exact (WithBot.coe_le_coe.mpr h₁).trans Ideal.height_le_ringKrullDim_of_isPrime
 
-/-- Let `A` be a flat, finitely presented `R`-algebra all of whose fibres `κ(p) ⊗[R] A` are locally
-standard syntomic of relative dimension `n` over `κ(p)`. Then every prime `q` of `A` has a
-neighbourhood `A[1/g]`, `g ∉ q`, which is standard syntomic of relative dimension `n` over `R`. -/
+/-- Let {lean}`A` be a flat, finitely presented {lean}`R`-algebra all of whose fibres
+$`\kappa(p) \otimes_{R} A` are locally standard syntomic of relative dimension {lean}`n` over
+$`\kappa(p)`. Then every prime {lean}`q` of {lean}`A` has a neighbourhood $`A[1/g]`, $`g \notin q`,
+which is standard syntomic of relative dimension {lean}`n` over {lean}`R`. -/
 theorem exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away [Module.Flat R A]
     [Algebra.FinitePresentation R A]
     (h : ∀ (p : Ideal R) [p.IsPrime], RingHom.Locally (IsStandardSyntomicOfRelativeDimension n)
@@ -185,9 +192,10 @@ theorem exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away [M
   · exact haq h'
   · exact hg₀q h'
 
-/-- **The fibrewise criterion for syntomic ring maps.** A flat, finitely presented `R`-algebra `A`
-whose fibres `κ(p) ⊗[R] A` are all locally standard syntomic of relative dimension `n` over `κ(p)`
-is locally standard syntomic of relative dimension `n` over `R`. -/
+/-- *The fibrewise criterion for syntomic ring maps.* A flat, finitely presented {lean}`R`-algebra
+{lean}`A` whose fibres $`\kappa(p) \otimes_{R} A` are all locally standard syntomic of relative
+dimension {lean}`n` over $`\kappa(p)` is locally standard syntomic of relative dimension {lean}`n`
+over {lean}`R`. -/
 theorem locally_isStandardSyntomicOfRelativeDimension_of_fiber [Module.Flat R A]
     [Algebra.FinitePresentation R A]
     (h : ∀ (p : Ideal R) [p.IsPrime], RingHom.Locally (IsStandardSyntomicOfRelativeDimension n)

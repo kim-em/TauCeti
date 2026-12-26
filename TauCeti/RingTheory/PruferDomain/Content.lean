@@ -12,31 +12,36 @@ import TauCeti.RingTheory.Polynomial.ContentIdeal
 import TauCeti.RingTheory.PruferDomain.Ideal
 import TauCeti.RingTheory.PruferDomain.Localization
 import TauCeti.RingTheory.Valuation.ValuationRing.ContentIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The content formula for Prüfer domains
 
-A domain `R` is a Prüfer domain exactly when the content ideal is multiplicative on `R[X]`:
-`c(f * g) = c(f) * c(g)` for all polynomials `f` and `g`.
+A domain $`R` is a Prüfer domain exactly when the content ideal is multiplicative on $`R[X]`:
+$`c(f \cdot g) = c(f) \cdot c(g)` for all polynomials $`f` and $`g`.
 
-In a Prüfer domain, `Ideal.eq_of_localization_maximal` reduces the equality to the localizations
-at the maximal ideals, and `Polynomial.contentIdeal_map_eq_map_contentIdeal` moves the content
-ideals there. Each such localization is a valuation ring
-(`Ideal.valuationRing_localizationAtPrime`), where the formula is
-`Polynomial.contentIdeal_mul_of_preValuationRing`.
+In a Prüfer domain, {name}`Ideal.eq_of_localization_maximal` reduces the equality to the
+localizations at the maximal ideals, and {name}`Polynomial.contentIdeal_map_eq_map_contentIdeal`
+moves the content ideals there. Each such localization is a valuation ring
+({name}`Ideal.valuationRing_localizationAtPrime`), where the formula is
+{name}`Polynomial.contentIdeal_mul_of_preValuationRing`.
 
-Conversely, the formula for `f = c X + d` and `g = c X - d` gives `(c, d) ^ 2 ≤ (c ^ 2, d ^ 2)`,
-and for `f = c X + d` and `g = d X + c` it gives `(c, d) ^ 2 ≤ (c * d, c ^ 2 + d ^ 2)`. The first
-inclusion gives `a * b = u * a ^ 2 + v * b ^ 2`. Put `𝔞 = (a, b)` and `𝔟 = (u * a, v * b)`. Then
-`(𝔞 * 𝔟) ^ 2 = ((a * b) ^ 2)`, so for nonzero `a` and `b` the ideal `𝔞` divides a nonzero
-principal ideal, and `TauCeti.IsPruferDomain.of_forall_exists_mul_eq_span_singleton` applies.
+Conversely, the formula for $`f = c X + d` and $`g = c X - d` gives $`(c, d)^2 \le (c^2, d^2)`, and
+for $`f = c X + d` and $`g = d X + c` it gives $`(c, d)^2 \le (c \cdot d, c^2 + d^2)`. The first
+inclusion gives $`a \cdot b = u \cdot a^2 + v \cdot b^2`. Put $`\mathfrak{a} = (a, b)` and
+$`\mathfrak{b} = (u \cdot a, v \cdot b)`. Then
+$`(\mathfrak{a} \cdot \mathfrak{b})^2 = ((a \cdot b)^2)`, so for nonzero $`a` and $`b` the ideal
+$`\mathfrak{a}` divides a nonzero principal ideal, and
+{name}`TauCeti.IsPruferDomain.of_forall_exists_mul_eq_span_singleton` applies.
 
 ## Main statements
 
-* `Polynomial.contentIdeal_mul_of_isPruferDomain`: in a Prüfer domain, the content ideal of a
-  product is the product of the content ideals.
-* `TauCeti.isPruferDomain_iff_contentIdeal_mul`: a domain is a Prüfer domain exactly when the
-  content ideal is multiplicative.
+* {forward}`Polynomial.contentIdeal_mul_of_isPruferDomain`: in a Prüfer domain, the content ideal of
+  a product is the product of the content ideals.
+* {forward}`TauCeti.isPruferDomain_iff_contentIdeal_mul`: a domain is a Prüfer domain exactly when
+  the content ideal is multiplicative.
 
 ## References
 
@@ -55,8 +60,8 @@ open TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- In a Prüfer domain, the content ideal of `f * g` is the product of the content ideals of `f`
-and `g`. -/
+/-- In a Prüfer domain, the content ideal of $`f \cdot g` is the product of the content ideals of
+{lean}`f` and {lean}`g`. -/
 @[simp]
 theorem contentIdeal_mul_of_isPruferDomain [IsDomain R] [IsPruferDomain R] (f g : R[X]) :
     (f * g).contentIdeal = f.contentIdeal * g.contentIdeal := by
@@ -73,7 +78,7 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- If the content ideal is multiplicative, then `(c, d) ^ 2 ≤ (c ^ 2, d ^ 2)`. -/
+/-- If the content ideal is multiplicative, then $`(c, d)^2 \le (c^2, d^2)`. -/
 private theorem span_pair_mul_self_le_span_sq
     (h : ∀ f g : R[X], (f * g).contentIdeal = f.contentIdeal * g.contentIdeal) (c d : R) :
     span {c, d} * span {c, d} ≤ span {c ^ 2, d ^ 2} := by
@@ -93,7 +98,7 @@ private theorem span_pair_mul_self_le_span_sq
         rw [hfg, contentIdeal_add_of_disjoint_support hdisj, contentIdeal_C_mul_X_pow,
           contentIdeal_C, ← span_insert, span_pair_neg]
 
-/-- If the content ideal is multiplicative, then `(c, d) ^ 2 ≤ (c * d, c ^ 2 + d ^ 2)`. -/
+/-- If the content ideal is multiplicative, then $`(c, d)^2 \le (c \cdot d, c^2 + d^2)`. -/
 private theorem span_pair_mul_self_le_span_mul_add
     (h : ∀ f g : R[X], (f * g).contentIdeal = f.contentIdeal * g.contentIdeal) (c d : R) :
     span {c, d} * span {c, d} ≤ span {c * d, c ^ 2 + d ^ 2} := by
@@ -111,7 +116,7 @@ private theorem span_pair_mul_self_le_span_mul_add
         rw [contentIdeal_C_mul_X_pow, contentIdeal_C_mul_X, contentIdeal_C]
         simp [span_insert]
 
-/-- If the content ideal is multiplicative, then `(a, b)` divides `((a * b) ^ 2)`. -/
+/-- If the content ideal is multiplicative, then $`(a, b)` divides $`((a \cdot b)^2)`. -/
 private theorem exists_mul_eq_span_singleton
     (h : ∀ f g : R[X], (f * g).contentIdeal = f.contentIdeal * g.contentIdeal) (a b : R) :
     ∃ J : Ideal R, span {a, b} * J = span {(a * b) ^ 2} := by
@@ -153,8 +158,8 @@ private theorem exists_mul_eq_span_singleton
     exact hsq _ (u * a ^ 2) (by rwa [mul_comm (v * b ^ 2)])
       (by rwa [add_comm ((v * b ^ 2) ^ 2)])
 
-/-- A domain is a Prüfer domain exactly when the content ideal is multiplicative on `R[X]`:
-`c(f * g) = c(f) * c(g)` for all polynomials `f` and `g`. -/
+/-- A domain is a Prüfer domain exactly when the content ideal is multiplicative on $`R[X]`:
+$`c(f \cdot g) = c(f) \cdot c(g)` for all polynomials $`f` and $`g`. -/
 theorem isPruferDomain_iff_contentIdeal_mul [IsDomain R] :
     IsPruferDomain R ↔
       ∀ f g : R[X], (f * g).contentIdeal = f.contentIdeal * g.contentIdeal :=

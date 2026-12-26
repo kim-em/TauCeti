@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.PowerSeries.Weierstrass.Strassmann
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Order.Filter.TendstoCofinite
 
+set_option doc.verso true
+
 /-!
 # Polynomial intersections on a closed ultrametric disc
 
@@ -17,8 +19,8 @@ only finitely many zeros along a finite-to-one parameter. For an injective
 parameter, Strassmann's theorem bounds the number of zeros by the distinguished
 degree of the substituted series.
 
-Both results use `TauCeti.PowerSeries.IsRestricted.evalAt_aeval` from
-`TauCeti.RingTheory.PowerSeries.EvalAt` to evaluate the substituted series.
+Both results use {name}`TauCeti.PowerSeries.IsRestricted.evalAt_aeval` from
+{module}`TauCeti.RingTheory.PowerSeries.EvalAt` to evaluate the substituted series.
 -/
 
 public section

@@ -10,41 +10,50 @@ public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.RingTheory.IntegralDomain
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orthogonality of the characters of `ℤ ⧸ m`
+# Orthogonality of the characters of $`\mathbb{Z} / m`
 
-For a primitive `m`-th root of unity `ζ`, the maps `a ↦ (ζ ^ e) ^ a` are the characters of
-`ℤ ⧸ m`. This file records their orthogonality: summing `(ζ ^ e) ^ a` over `a < m` gives `m` when
-`m ∣ e` and `0` otherwise, for natural and for integral exponents `e`, and the analogous
-statements for products over several variables.
+For a primitive $`m`-th root of unity $`\zeta`, the maps $`a \mapsto (\zeta^e)^a` are the characters
+of $`\mathbb{Z} / m`. This file records their orthogonality: summing $`(\zeta^e)^a` over $`a < m`
+gives $`m` when $`m \mid e` and $`0` otherwise, for natural and for integral exponents $`e`, and the
+analogous statements for products over several variables.
 
-It also records the same orthogonality for a finite cyclic group `A`: a linear character `ω` of
-`A` taking a primitive `|A|`-th root of unity at a generator `a` exists as soon as the coefficients
-have enough roots of unity, and the powers `ω^i` are then the characters of `A`.
+It also records the same orthogonality for a finite cyclic group $`A`: a linear character $`\omega`
+of $`A` taking a primitive $`|A|`-th root of unity at a generator $`a` exists as soon as the
+coefficients have enough roots of unity, and the powers $`\omega^i` are then the characters of $`A`.
 
 ## Main results
 
-* `IsPrimitiveRoot.sum_pow_pow_eq`: in a commutative semiring with cancellation of nonzero
-  factors, `∑ a : Fin m, (ζ ^ e) ^ a` is `m` if `m ∣ e`, and zero otherwise;
-  `IsPrimitiveRoot.sum_range_pow_pow_eq` is the same sum over `Finset.range m`.
-* `IsPrimitiveRoot.sum_units_zpow_pow_eq`: the integral-exponent version for a unit in the same
-  semiring.
-* `IsPrimitiveRoot.sum_map_units_zpow_mul_eq`: integral-exponent orthogonality after mapping the
-  unit to another semiring.
-* `IsPrimitiveRoot.sum_zpow_pow_eq`: the same for an integral exponent `e`, in a semifield.
-* `IsPrimitiveRoot.sum_nthRootsFinset_inv_pow_mul_pow_eq`: orthogonality of the power characters
-  on the `n`-th roots of unity in a field.
-* `IsPrimitiveRoot.sum_prod_pow_pow_eq`: the version in several variables, summing
-  `∏ᵢ (ζ ^ eᵢ) ^ jᵢ` over `j : ι → Fin m`.
-* `IsPrimitiveRoot.sum_prod_pow_mul_inv_pow_eq`: in a semifield, for multi-indices `α, β` with
-  entries below `m`, summing `∏ᵢ (ζ ^ βᵢ * ζ⁻¹ ^ αᵢ) ^ jᵢ` over `j : ι → Fin m` gives `m ^ card ι`
-  when `β = α` and zero otherwise.
-* `IsCyclic.exists_forall_mem_zpowers_isPrimitiveRoot`: a finite cyclic group `A` has a generator
-  `a` and a linear character `ω` with `ω a` a primitive `|A|`-th root of unity.
-* `IsPrimitiveRoot.sum_monoidHom_pow_eq_zero`: for such `ω`, `∑ₓ ω(x)^j = 0` when `|A| ∤ j`.
-* `IsPrimitiveRoot.sum_range_monoidHom_pow_eq_ite`: for such `ω`, `∑_{i < |A|} ω(x)^i` is `|A|`
-  at `x = 1` and zero elsewhere.
+* {forward}`IsPrimitiveRoot.sum_pow_pow_eq`: in a commutative semiring with cancellation of nonzero
+  factors, $`\sum_{a : \operatorname{Fin}(m)} (\zeta^e)^a` is $`m` if $`m \mid e`, and zero
+  otherwise; {forward}`IsPrimitiveRoot.sum_range_pow_pow_eq` is the same sum over
+  {forward_lean}`Finset.range m`.
+* {forward}`IsPrimitiveRoot.sum_units_zpow_pow_eq`: the integral-exponent version for a unit in the
+  same semiring.
+* {forward}`IsPrimitiveRoot.sum_map_units_zpow_mul_eq`: integral-exponent orthogonality after
+  mapping the unit to another semiring.
+* {forward}`IsPrimitiveRoot.sum_zpow_pow_eq`: the same for an integral exponent $`e`, in a
+  semifield.
+* {forward}`IsPrimitiveRoot.sum_nthRootsFinset_inv_pow_mul_pow_eq`: orthogonality of the power
+  characters on the $`n`-th roots of unity in a field.
+* {forward}`IsPrimitiveRoot.sum_prod_pow_pow_eq`: the version in several variables, summing
+  $`\prod_i (\zeta^{e_i})^{j_i}` over $`j : \iota \to \operatorname{Fin}(m)`.
+* {forward}`IsPrimitiveRoot.sum_prod_pow_mul_inv_pow_eq`: in a semifield, for multi-indices
+  $`\alpha, \beta` with entries below $`m`, summing
+  $`\prod_i (\zeta^{\beta_i} \cdot (\zeta^{-1})^{\alpha_i})^{j_i}` over
+  $`j : \iota \to \operatorname{Fin}(m)` gives $`m^{\operatorname{card}(\iota)}` when
+  $`\beta = \alpha` and zero otherwise.
+* {forward}`IsCyclic.exists_forall_mem_zpowers_isPrimitiveRoot`: a finite cyclic group $`A` has a
+  generator $`a` and a linear character $`\omega` with $`\omega a` a primitive $`|A|`-th root of
+  unity.
+* {forward}`IsPrimitiveRoot.sum_monoidHom_pow_eq_zero`: for such $`\omega`,
+  $`\sum_x \omega(x)^j = 0` when $`|A| \nmid j`.
+* {forward}`IsPrimitiveRoot.sum_range_monoidHom_pow_eq_ite`: for such $`\omega`,
+  $`\sum_{i < |A|} \omega(x)^i` is $`|A|` at $`x = 1` and zero elsewhere.
 -/
 
 public section
@@ -53,9 +62,9 @@ namespace IsPrimitiveRoot
 
 variable {R : Type*} [CommSemiring R] [IsCancelMulZero R]
 
-/-- **Orthogonality of characters.** In a commutative semiring in which nonzero factors cancel,
-the sum of the powers `(ζ ^ e) ^ a` over `a < m` of a primitive `m`-th root of unity `ζ` is `m` if
-`m` divides `e`, and zero otherwise. -/
+/-- *Orthogonality of characters.* In a commutative semiring in which nonzero factors cancel, the
+sum of the powers $`(\zeta^e)^a` over $`a < m` of a primitive {lean}`m`-th root of unity {lean}`ζ`
+is {lean}`m` if {lean}`m` divides {lean}`e`, and zero otherwise. -/
 theorem sum_pow_pow_eq {ζ : R} {m : ℕ} (hζ : IsPrimitiveRoot ζ m) (e : ℕ) :
     ∑ a : Fin m, (ζ ^ e) ^ (a : ℕ) = if m ∣ e then (m : R) else 0 := by
   rw [Fin.sum_univ_eq_sum_range (fun a ↦ (ζ ^ e) ^ a)]
@@ -73,14 +82,16 @@ theorem sum_pow_pow_eq {ζ : R} {m : ℕ} (hζ : IsPrimitiveRoot ζ m) (e : ℕ)
       pow_zero]
     simp only [← pow_succ']
 
-/-- **Orthogonality of characters** over `Finset.range`: the sum of the powers `(ζ ^ e) ^ a` over
-`a < m` of a primitive `m`-th root of unity `ζ` is `m` if `m` divides `e`, and zero otherwise. -/
+/-- *Orthogonality of characters* over {name}`Finset.range`: the sum of the powers $`(\zeta^e)^a`
+over $`a < m` of a primitive {lean}`m`-th root of unity {lean}`ζ` is {lean}`m` if {lean}`m` divides
+{lean}`e`, and zero otherwise. -/
 theorem sum_range_pow_pow_eq {ζ : R} {m : ℕ} (hζ : IsPrimitiveRoot ζ m) (e : ℕ) :
     ∑ a ∈ Finset.range m, (ζ ^ e) ^ a = if m ∣ e then (m : R) else 0 := by
   rw [← hζ.sum_pow_pow_eq e, Fin.sum_univ_eq_sum_range (fun a ↦ (ζ ^ e) ^ a)]
 
-/-- For a unit whose image is a primitive `m`-th root of unity, the sum of the powers of its
-integer power `e` over the first `m` exponents is `m` if `m` divides `e` and zero otherwise. -/
+/-- For a unit whose image is a primitive {lean}`m`-th root of unity, the sum of the powers of its
+integer power {lean}`e` over the first {lean}`m` exponents is {lean}`m` if {lean}`m` divides
+{lean}`e` and zero otherwise. -/
 theorem sum_units_zpow_pow_eq {ζ : Rˣ} {m : ℕ} (hζ : IsPrimitiveRoot (ζ : R) m) (e : ℤ) :
     ∑ a : Fin m, (↑(ζ ^ e) : R) ^ (a : ℕ) = if (m : ℤ) ∣ e then (m : R) else 0 := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -105,9 +116,9 @@ theorem sum_map_units_zpow_mul_eq {S : Type*} [Semiring S] {ζ : Rˣ} {m : ℕ}
     ← ZMod.intCast_zmod_eq_zero_iff_dvd] at h
   simpa only [map_sum, hc, apply_ite, map_natCast, map_zero] using congrArg f h
 
-/-- **Orthogonality of characters, for an integral exponent.** In a semifield, the sum of the
-powers `(ζ ^ e) ^ a` over `a < m` of a primitive `m`-th root of unity `ζ` is `m` if `m` divides the
-integer `e`, and zero otherwise. -/
+/-- *Orthogonality of characters, for an integral exponent.* In a semifield, the sum of the powers
+$`(\zeta^e)^a` over $`a < m` of a primitive {lean}`m`-th root of unity {lean}`ζ` is {lean}`m` if
+{lean}`m` divides the integer {lean}`e`, and zero otherwise. -/
 theorem sum_zpow_pow_eq {K : Type*} [Semifield K] {ζ : K} {m : ℕ}
     (hζ : IsPrimitiveRoot ζ m) (e : ℤ) :
     ∑ a : Fin m, (ζ ^ e) ^ (a : ℕ) = if (m : ℤ) ∣ e then (m : K) else 0 := by
@@ -118,8 +129,8 @@ theorem sum_zpow_pow_eq {K : Type*} [Semifield K] {ζ : K} {m : ℕ}
   simpa only [Units.val_zpow_eq_zpow_val, Units.val_mk0] using hu.sum_units_zpow_pow_eq e
 
 open Finset Polynomial in
-/-- For `r, k < n`, the sum of `η⁻¹ ^ r * η ^ k` over the `n`-th roots of unity in a field
-containing a primitive `n`-th root is `n` if `k = r` and zero otherwise. -/
+/-- For $`r, k < n`, the sum of $`{\eta^{-1}}^r \cdot \eta^k` over the {lean}`n`-th roots of unity
+in a field containing a primitive {lean}`n`-th root is {lean}`n` if $`k = r` and zero otherwise. -/
 theorem sum_nthRootsFinset_inv_pow_mul_pow_eq {F : Type*} [Field F] {ζ : F} {n r k : ℕ}
     (hζ : IsPrimitiveRoot ζ n) (hr : r < n) (hk : k < n) :
     ∑ η ∈ nthRootsFinset n (1 : F), η⁻¹ ^ r * η ^ k = if k = r then (n : F) else 0 := by
@@ -135,18 +146,21 @@ theorem sum_nthRootsFinset_inv_pow_mul_pow_eq {F : Type*} [Field F] {ζ : F} {n 
   simp only [zpow_sub₀ (hζ.ne_zero (Nat.zero_lt_of_lt hr).ne'), zpow_natCast, mul_pow,
     div_eq_inv_mul, inv_pow, pow_right_comm ζ j]
 
-/-- **Orthogonality of characters in several variables.** In a commutative semiring in which
-nonzero factors cancel, the sum of `∏ᵢ (ζ ^ eᵢ) ^ jᵢ` over `j ∈ {0, …, m - 1} ^ ι`, for a primitive
-`m`-th root of unity `ζ`, is the product over `i` of `m` if `m` divides `eᵢ`, and zero otherwise. -/
+/-- *Orthogonality of characters in several variables.* In a commutative semiring in which nonzero
+factors cancel, the sum of $`\prod_i (\zeta^{e_i})^{j_i}` over $`j \in \{0, \ldots, m - 1\}^\iota`,
+for a primitive {lean}`m`-th root of unity {lean}`ζ`, is the product over $`i` of {lean}`m` if
+{lean}`m` divides $`e_i`, and zero otherwise. -/
 theorem sum_prod_pow_pow_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {ζ : R} {m : ℕ}
     (hζ : IsPrimitiveRoot ζ m) (e : ι → ℕ) :
     ∑ j : ι → Fin m, ∏ i, (ζ ^ e i) ^ (j i : ℕ) = ∏ i, if m ∣ e i then (m : R) else 0 := by
   simp only [← hζ.sum_pow_pow_eq, Fintype.prod_sum]
 
-/-- **Orthogonality of characters on `{0, …, m - 1} ^ ι`.** In a semifield, for a primitive `m`-th
-root of unity `ζ` and multi-indices `α, β : ι → ℕ` with all entries strictly less than `m`, summing
-`∏ i, (ζ ^ β i * (ζ⁻¹) ^ α i) ^ (j i : ℕ)` over `j : ι → Fin m` equals `m ^ card ι` when `β = α`
-and `0` otherwise. -/
+/-- *Orthogonality of characters on $`\{0, \ldots, m - 1\}^\iota`.* In a semifield, for a primitive
+{lean}`m`-th root of unity {lean}`ζ` and multi-indices $`\alpha, \beta : \iota \to \mathbb{N}` with
+all entries strictly less than {lean}`m`, summing
+$`\prod_i (\zeta^{\beta_i} \cdot (\zeta^{-1})^{\alpha_i})^{j_i}` over
+$`j : \iota \to \operatorname{Fin}(m)` equals $`m^{\operatorname{card}(\iota)}` when
+$`\beta = \alpha` and $`0` otherwise. -/
 theorem sum_prod_pow_mul_inv_pow_eq {K : Type*} [Semifield K] {ι : Type*}
     [Fintype ι] [DecidableEq ι] {ζ : K} {m : ℕ} (hζ : IsPrimitiveRoot ζ m) {α β : ι → ℕ}
     (hα : ∀ i, α i < m) (hβ : ∀ i, β i < m) :
@@ -172,9 +186,9 @@ theorem sum_prod_pow_mul_inv_pow_eq {K : Type*} [Semifield K] {ι : Type*}
 
 end IsPrimitiveRoot
 
-/-- **A faithful linear character of a finite cyclic group.** A finite cyclic group `A` has a
-generator `a` and a homomorphism `ω : A →* Mˣ` taking a primitive `|A|`-th root of unity at `a`,
-as soon as `M` has enough `|A|`-th roots of unity. -/
+/-- *A faithful linear character of a finite cyclic group.* A finite cyclic group {lean}`A` has a
+generator $`a` and a homomorphism $`\omega`, of type {lean}`A →* Mˣ`, taking a primitive $`|A|`-th
+root of unity at $`a`, as soon as {lean}`M` has enough $`|A|`-th roots of unity. -/
 theorem IsCyclic.exists_forall_mem_zpowers_isPrimitiveRoot (A M : Type*) [Group A] [IsCyclic A]
     [Finite A] [CommMonoid M] [HasEnoughRootsOfUnity M (Nat.card A)] :
     ∃ (a : A) (ω : A →* Mˣ),
@@ -191,9 +205,9 @@ namespace IsPrimitiveRoot
 
 variable {A : Type*} [Group A]
 
-/-- **Orthogonality for a linear character of a finite group taking a primitive root.** If a
-linear character `ω` of `A` with values in a domain takes a primitive `|A|`-th root of unity at
-some element, then the power sums `∑ₓ ω(x)^j` vanish when `|A| ∤ j`. -/
+/-- *Orthogonality for a linear character of a finite group taking a primitive root.* If a linear
+character {lean}`ω` of {lean}`A` with values in a domain takes a primitive $`|A|`-th root of unity
+at some element, then the power sums $`\sum_x \omega(x)^j` vanish when $`|A| \nmid j`. -/
 theorem sum_monoidHom_pow_eq_zero {R : Type*} [CommRing R] [IsDomain R] [Fintype A] {a : A}
     {ω : A →* Rˣ} (hω : IsPrimitiveRoot (ω a : R) (Nat.card A)) {j : ℕ}
     (hj : ¬ Nat.card A ∣ j) : ∑ x, (ω x : R) ^ j = 0 := by
@@ -201,9 +215,9 @@ theorem sum_monoidHom_pow_eq_zero {R : Type*} [CommRing R] [IsDomain R] [Fintype
     simpa using DFunLike.congr_fun h1 a
   simpa using sum_hom_units_eq_zero _ hne
 
-/-- **Orthogonality for a linear character of a finite cyclic group taking a primitive root.** If
-a linear character `ω` of `A` takes a primitive `|A|`-th root of unity at a generator `a`, then
-`∑_{i < |A|} ω(x)^i` is `|A|` at `x = 1` and zero elsewhere. -/
+/-- *Orthogonality for a linear character of a finite cyclic group taking a primitive root.* If a
+linear character {lean}`ω` of {lean}`A` takes a primitive $`|A|`-th root of unity at a generator
+{lean}`a`, then $`\sum_{i < |A|} \omega(x)^i` is $`|A|` at $`x = 1` and zero elsewhere. -/
 theorem sum_range_monoidHom_pow_eq_ite {R : Type*} [CommSemiring R] [IsCancelMulZero R]
     [Finite A] [DecidableEq A] {a : A} {ω : A →* Rˣ} (hω : IsPrimitiveRoot (ω a : R) (Nat.card A))
     (ha : ∀ x, x ∈ Subgroup.zpowers a) (x : A) :

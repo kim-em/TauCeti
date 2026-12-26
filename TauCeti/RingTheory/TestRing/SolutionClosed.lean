@@ -11,47 +11,70 @@ public import TauCeti.RingTheory.TestRing
 
 import Mathlib.Algebra.MvPolynomial.Rename
 import TauCeti.RingTheory.AdicCompletion.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solution-closed subrings and small-family factorization
 
-When constructing covering test rings or covering families of `p`-adic cells for a commutative ring
-`B`, the collection of all target rings is too large to form a product directly. A Skolem-style
-subring closure cuts down every ring homomorphism `φ : B →+* V` to a quotient of a single fixed
-polynomial ring `MvPolynomial (SolutionName B) B` living in the same universe as `B`, while
-preserving divisibility, polynomial roots, idempotent splitting, and principal adic completeness.
+When constructing covering test rings or covering families of $`p`-adic cells for a commutative ring
+$`B`, the collection of all target rings is too large to form a product directly. A Skolem-style
+subring closure cuts down every ring homomorphism $`\varphi` from $`B` to $`V` to a quotient of a
+single fixed polynomial ring {name}`MvPolynomial` ({forward}`TauCeti.TestRing.SolutionName` $`B`)
+$`B` living in the same universe as $`B`, while preserving divisibility, polynomial roots,
+idempotent splitting, and principal adic completeness.
 
 ## Main definitions
 
-* `TauCeti.TestRing.IsSolution`: encodes idempotent splitting (`o = 0`), principal `a 0`-adic
-  Cauchy limits (`o = 1`), and polynomial roots (`o = n + 2`).
-* `TauCeti.TestRing.SolutionName`: formal Skolem terms over `B`, living in the same universe as `B`.
-* `TauCeti.TestRing.IsSolutionClosed`: injective ring homomorphisms whose image is closed under
-  solvable `IsSolution` equations.
+* {forward}`TauCeti.TestRing.IsSolution`: encodes idempotent splitting ($`o = 0`), principal
+  $`a(0)`-adic Cauchy limits ($`o = 1`), and polynomial roots ($`o = n + 2`).
+* {forward}`TauCeti.TestRing.SolutionName`: formal Skolem terms over $`B`, living in the same
+  universe as $`B`.
+* {forward}`TauCeti.TestRing.IsSolutionClosed`: injective ring homomorphisms whose image is closed
+  under solvable {forward (full := TauCeti.TestRing.IsSolution)}`IsSolution` equations.
 
 ## Main results
 
-* `TauCeti.TestRing.isSolution_zero_iff`, `isSolution_one_iff`, and `isSolution_add_two_iff`:
-  `@[simp]` characterizations of the three equation families of `IsSolution`.
-* `TauCeti.TestRing.exists_isSolutionClosed`: every ring homomorphism `φ : B →+* V` extends to
-  `g : MvPolynomial (SolutionName B) B →+* V` with `g.comp MvPolynomial.C = φ` and
-  `IsSolutionClosed g.kerLift`.
-* `TauCeti.TestRing.IsSolutionClosed.exists_eval_eq_zero`, `map_dvd_iff`, and `sModEq_map_iff`:
-  reflection of polynomial roots, divisibility, and principal-ideal-power congruences along a
-  solution-closed homomorphism.
-* `TauCeti.TestRing.IsSolutionClosed.isAbsolutelyIntegrallyClosed`, `isTestRing`,
-  `preValuationRing`, `valuationRing`, and `isAdicComplete`: descent of absolute integral closure,
-  `IsTestRing`, `PreValuationRing`, `ValuationRing`, and principal `IsAdicComplete`.
+* {forward}`TauCeti.TestRing.isSolution_zero_iff`,
+  {forward (full := TauCeti.TestRing.isSolution_one_iff)}`isSolution_one_iff`, and
+  {forward (full := TauCeti.TestRing.isSolution_add_two_iff)}`isSolution_add_two_iff`:
+  {attr}`@[simp]` characterizations of the three equation families of
+  {forward (full := TauCeti.TestRing.IsSolution)}`IsSolution`.
+* {forward}`TauCeti.TestRing.exists_isSolutionClosed`: every ring homomorphism $`\varphi` from $`B`
+  to $`V` extends to a ring homomorphism $`g` from {name}`MvPolynomial`
+  ({forward}`TauCeti.TestRing.SolutionName` $`B`) $`B` to $`V` whose composite with
+  {name}`MvPolynomial.C` is $`\varphi`, and
+  {forward}`TauCeti.TestRing.IsSolutionClosed` of {name}`RingHom.kerLift` of $`g`.
+* {forward}`TauCeti.TestRing.IsSolutionClosed.exists_eval_eq_zero`, {name}`map_dvd_iff`, and
+  {forward (full := TauCeti.TestRing.IsSolutionClosed.sModEq_map_iff)}`sModEq_map_iff`: reflection
+  of polynomial roots, divisibility, and principal-ideal-power congruences along a solution-closed
+  homomorphism.
+* {forward}`TauCeti.TestRing.IsSolutionClosed.isAbsolutelyIntegrallyClosed`,
+  {forward (full := TauCeti.TestRing.IsSolutionClosed.isTestRing)}`isTestRing`,
+  {forward (full := TauCeti.TestRing.IsSolutionClosed.preValuationRing)}`preValuationRing`,
+  {forward (full := TauCeti.TestRing.IsSolutionClosed.valuationRing)}`valuationRing`, and
+  {forward (full := TauCeti.TestRing.IsSolutionClosed.isAdicComplete)}`isAdicComplete`: descent of
+  absolute integral closure, {forward_lean (ns := TauCeti.TestRing.IsSolutionClosed)}`IsTestRing`,
+  {name}`PreValuationRing`, {name}`ValuationRing`, and principal {name}`IsAdicComplete`.
 
 ## References
 
-* Adapted from `grh-lean`, https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC),
-  files `src/Lib/Cohomology/Etale/FilteredLimits.lean` (`New.Variety.Envelope.IsSolution`,
-  `SolutionName`, `IsSolutionClosed`, `exists_isSolutionClosed`, `IsSolutionClosed.map_dvd_iff`,
-  `IsSolutionClosed.isTest`) and `src/Lib/PadicComparison/Descent/TestCovers.lean`
-  (`New.Variety.isCell_of_isSolutionClosed`). Generalized to arbitrary universes and to principal
-  adic completeness at any element `a : W`.
+* Adapted from grh-lean, https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+  PBC), files [src/Lib/Cohomology/Etale/FilteredLimits.lean][FilteredLimits]
+  (New.Variety.Envelope.IsSolution,
+  {forward (full := TauCeti.TestRing.SolutionName)}`SolutionName`,
+  {forward (full := TauCeti.TestRing.IsSolutionClosed)}`IsSolutionClosed`,
+  {forward (full := TauCeti.TestRing.exists_isSolutionClosed)}`exists_isSolutionClosed`,
+  {forward (full := TauCeti.TestRing.IsSolutionClosed.map_dvd_iff)}`IsSolutionClosed.map_dvd_iff`,
+  IsSolutionClosed.isTest) and [src/Lib/PadicComparison/Descent/TestCovers.lean][TestCovers]
+  (New.Variety.isCell_of_isSolutionClosed). Generalized to arbitrary universes and to principal
+  adic completeness at any element $`a : W`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FilteredLimits]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/FilteredLimits.lean
+[TestCovers]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCovers.lean
 -/
 
 public section
@@ -60,55 +83,59 @@ namespace TauCeti.TestRing
 
 universe u v w
 
-/-- `IsSolution a x o` asserts that `x : V` solves equation `o` with coefficient sequence
-`a : ℕ → V`:
-* `o = 0`: `x` is idempotent with `a 0 ∣ x * a 1` and `a 1 ∣ (1 - x) * a 0`;
-* `o = 1`: `a 0 ^ n ∣ a (n + 1) - x` for all `n : ℕ`;
-* `o = n + 2`: `∑ k ∈ Finset.range n, a k * x ^ k = 0`. -/
+/-- $`\operatorname{IsSolution}(a, x, o)` asserts that $`x : V` solves equation $`o` with
+coefficient sequence $`a : \mathbb{N} \to V`:
+* $`o = 0`: {lean}`x` is idempotent with {lean}`a 0 ∣ x * a 1` and {lean}`a 1 ∣ (1 - x) * a 0`;
+* $`o = 1`: $`a 0^n \mid a (n + 1) - x` for all $`n : \mathbb{N}`;
+* $`o = n + 2`: $`\sum_{k \in \operatorname{range}(n)} a(k) x^k = 0`. -/
 def IsSolution {V : Type w} [CommRing V] (a : ℕ → V) (x : V) : ℕ → Prop
   | 0 => IsIdempotentElem x ∧ a 0 ∣ x * a 1 ∧ a 1 ∣ (1 - x) * a 0
   | 1 => ∀ n : ℕ, a 0 ^ n ∣ a (n + 1) - x
   | n + 2 => ∑ k ∈ Finset.range n, a k * x ^ k = 0
 
-/-- Characterization of `IsSolution` at index `0` (idempotent splitting). -/
+/-- Characterization of {name}`IsSolution` at index $`0` (idempotent splitting). -/
 @[simp]
 theorem isSolution_zero_iff {V : Type w} [CommRing V] (a : ℕ → V) (x : V) :
     IsSolution a x 0 ↔ IsIdempotentElem x ∧ a 0 ∣ x * a 1 ∧ a 1 ∣ (1 - x) * a 0 :=
   Iff.rfl
 
-/-- Characterization of `IsSolution` at index `1` (principal `a 0`-adic Cauchy limit). -/
+/-- Characterization of {name}`IsSolution` at index $`1` (principal {lean}`a 0`-adic Cauchy limit).
+-/
 @[simp]
 theorem isSolution_one_iff {V : Type w} [CommRing V] (a : ℕ → V) (x : V) :
     IsSolution a x 1 ↔ ∀ n : ℕ, a 0 ^ n ∣ a (n + 1) - x :=
   Iff.rfl
 
-/-- Characterization of `IsSolution` at index `n + 2` (polynomial root equation). -/
+/-- Characterization of {name}`IsSolution` at index $`n + 2` (polynomial root equation). -/
 @[simp]
 theorem isSolution_add_two_iff {V : Type w} [CommRing V] (a : ℕ → V) (x : V) (n : ℕ) :
     IsSolution a x (n + 2) ↔ ∑ k ∈ Finset.range n, a k * x ^ k = 0 :=
   Iff.rfl
 
-/-- Formal Skolem names for solutions over `B`: each term records an equation index `o` and a
-sequence of coefficient polynomials over `B` in finitely many previously named variables. Crucially
-`SolutionName B` stays in the same universe as `B`. -/
+/-- Formal Skolem names for solutions over {lean}`B`: each term records an equation index $`o` and a
+sequence of coefficient polynomials over {lean}`B` in finitely many previously named variables.
+Crucially {lean}`SolutionName B` stays in the same universe as {lean}`B`. -/
 inductive SolutionName (B : Type u) [CommSemiring B] : Type u
-  /-- Name for a solution of equation `o` whose `k`-th coefficient is `P k` evaluated at `t k`. -/
+  /-- Name for a solution of equation {lean}`o` whose $`k`-th coefficient is $`P(k)` evaluated at
+  $`t(k)`. -/
   | op (o : ℕ) (n : ℕ → ℕ) (P : ∀ k : ℕ, MvPolynomial (Fin (n k)) B)
       (t : ∀ k : ℕ, Fin (n k) → SolutionName B)
 
-/-- A ring homomorphism `g : W →+* V` is *solution-closed* if it is injective and every
-`IsSolution` equation with coefficients in `g(W)` that has a solution in `V` already has a solution
-in `g(W)`. -/
+/-- A ring homomorphism {lean}`g : W →+* V` is _solution-closed_ if it is injective and every
+{name}`IsSolution` equation with coefficients in $`g(W)` that has a solution in {lean}`V` already
+has a solution in $`g(W)`. -/
 structure IsSolutionClosed {W : Type v} {V : Type w} [CommRing W] [CommRing V]
     (g : W →+* V) : Prop where
-  /-- The homomorphism `g` is injective. -/
+  /-- The homomorphism {lean}`g` is injective. -/
   injective : Function.Injective g
-  /-- Every solvable `IsSolution` equation with coefficients in `g(W)` has a solution in `W`. -/
+  /-- Every solvable {name}`IsSolution` equation with coefficients in $`g(W)` has a solution in
+  {lean}`W`. -/
   exists_solution (o : ℕ) (a : ℕ → W) :
     (∃ x : V, IsSolution (g ∘ a) x o) → ∃ x : W, IsSolution (g ∘ a) (g x) o
 
-/-- Every ring homomorphism `φ : B →+* V` extends to a homomorphism `g` from the polynomial ring
-`MvPolynomial (SolutionName B) B` over `B` such that `g.kerLift` is solution-closed. -/
+/-- Every ring homomorphism {lean}`φ : B →+* V` extends to a homomorphism $`g` from the polynomial
+ring {lean}`MvPolynomial (SolutionName B) B` over {lean}`B` such that {name}`RingHom.kerLift` of
+$`g` is solution-closed. -/
 theorem exists_isSolutionClosed {B : Type u} {V : Type w} [CommRing B] [CommRing V]
     (φ : B →+* V) :
     ∃ g : MvPolynomial (SolutionName B) B →+* V,
@@ -139,7 +166,8 @@ namespace IsSolutionClosed
 
 variable {W : Type v} {V : Type w} [CommRing W] [CommRing V] {g : W →+* V}
 
-/-- If a polynomial over `W` has a root in `V`, then it already has a root in `W`. -/
+/-- If a polynomial over {lean}`W` has a root in {lean}`V`, then it already has a root in {lean}`W`.
+-/
 theorem exists_eval_eq_zero (h : IsSolutionClosed g) (P : Polynomial W) :
     (∃ x : V, P.eval₂ g x = 0) → ∃ w : W, P.eval w = 0 := by
   rintro ⟨x, hx⟩
@@ -149,7 +177,7 @@ theorem exists_eval_eq_zero (h : IsSolutionClosed g) (P : Polynomial W) :
   refine ⟨w, (P.eval_eq_sum_range w).trans (h.injective ?_)⟩
   simpa using hw
 
-/-- A solution-closed ring homomorphism reflects divisibility: `g x ∣ g y ↔ x ∣ y`. -/
+/-- A solution-closed ring homomorphism reflects divisibility: {lean}`g x ∣ g y ↔ x ∣ y`. -/
 theorem map_dvd_iff (h : IsSolutionClosed g) {x y : W} : g x ∣ g y ↔ x ∣ y := by
   refine ⟨fun ⟨c, hc⟩ ↦ ?_, map_dvd g⟩
   obtain ⟨z, hz⟩ := h.exists_eval_eq_zero (Polynomial.C x * Polynomial.X - Polynomial.C y)
@@ -167,7 +195,8 @@ theorem isAbsolutelyIntegrallyClosed (h : IsSolutionClosed g) [IsAbsolutelyInteg
       (by rwa [hP.natDegree_map])
     exact h.exists_eval_eq_zero P ⟨x, by rwa [← Polynomial.eval_map]⟩
 
-/-- The test-ring property (`IsTestRing`) descends along a solution-closed ring homomorphism. -/
+/-- The test-ring property ({name}`IsTestRing`) descends along a solution-closed ring homomorphism.
+-/
 theorem isTestRing (h : IsSolutionClosed g) [IsTestRing V] : IsTestRing W where
   toIsAbsolutelyIntegrallyClosed := h.isAbsolutelyIntegrallyClosed
   toIsReduced := isReduced_of_injective g h.injective
@@ -180,7 +209,8 @@ theorem isTestRing (h : IsSolutionClosed g) [IsTestRing V] : IsTestRing W where
       by simpa [← h.map_dvd_iff] using h_dvd_x,
       by simpa [← h.map_dvd_iff] using h_dvd_y⟩
 
-/-- Total divisibility (`PreValuationRing`) descends along a solution-closed ring homomorphism. -/
+/-- Total divisibility ({name}`PreValuationRing`) descends along a solution-closed ring
+homomorphism. -/
 theorem preValuationRing (h : IsSolutionClosed g) [PreValuationRing V] : PreValuationRing W where
   cond' x y := by
     obtain ⟨c, hc | hc⟩ := PreValuationRing.cond (g x) (g y)
@@ -203,8 +233,8 @@ theorem sModEq_map_iff (h : IsSolutionClosed g) {a x y : W} {n : ℕ} :
   rw [sModEq_span_singleton_pow_iff, sModEq_span_singleton_pow_iff, ← map_pow, ← map_sub,
     h.map_dvd_iff]
 
-/-- Principal adic completeness descends along a solution-closed ring homomorphism: if `V` is
-`(g a)`-adically complete, then `W` is `a`-adically complete. -/
+/-- Principal adic completeness descends along a solution-closed ring homomorphism: if {lean}`V` is
+{lean}`(g a)`-adically complete, then {lean}`W` is {lean}`a`-adically complete. -/
 theorem isAdicComplete (h : IsSolutionClosed g) {a : W} [hV : IsAdicComplete (Ideal.span {g a}) V] :
     IsAdicComplete (Ideal.span {a}) W where
   haus' x hx := by

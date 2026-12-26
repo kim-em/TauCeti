@@ -13,20 +13,22 @@ import TauCeti.RingTheory.KrullSchmidt.DirectSum
 import TauCeti.Order.CompactlyGenerated
 import TauCeti.RingTheory.Jacobson.MulOpposite
 
+set_option doc.verso true
+
 /-!
 # Arbitrary modules over Nakayama rings
 
 Every module over a semiprimary Nakayama ring is an internal direct sum of nonzero
 finite-length uniserial submodules. This includes infinitely generated modules on either side.
 
-We induct on a bound `n` for the Loewy length. A maximal independent family of uniserial
-submodules of length `n` splits off simultaneously. Each uniserial submodule in a complement
+We induct on a bound $`n` for the Loewy length. A maximal independent family of uniserial
+submodules of length $`n` splits off simultaneously. Each uniserial submodule in a complement
 must be shorter, and these generate the complement. Nilpotence of the radical supplies
 an initial bound independent of the module.
 
 ## References
 
-* D. Eisenbud and P. Griffith, *Serial Rings*, J. Algebra **17** (1971), Theorem 1.2.
+* D. Eisenbud and P. Griffith, _Serial Rings_, J. Algebra *17* (1971), Theorem 1.2.
 -/
 
 public section
@@ -40,8 +42,8 @@ universe u v
 variable {R : Type u} [Ring R] [IsSemiprimaryRing R]
   {M : Type v} [AddCommGroup M] [Module R M] {n : ℕ}
 
-/-- An independent sum of uniserial modules of length `n` splits off in any module
-annihilated by the `n`th power of the radical. The family can be infinite. -/
+/-- An independent sum of uniserial modules of length {lean}`n` splits off in any module
+annihilated by the {lean}`n`th power of the radical. The family can be infinite. -/
 theorem exists_isCompl_iSup_of_length_eq (hR : IsNakayama R)
     (hn : (Ring.jacobson R) ^ n • (⊤ : Submodule R M) = ⊥)
     {ι : Type*} {U : ι → Submodule R M} (hi : iSupIndep U)
@@ -73,7 +75,7 @@ private theorem jacobson_pow_smul_complement_eq_bot [IsSemiperfectRing R] (hR : 
   rw [← e.length_eq, Nat.cast_succ, ENat.lt_natCast_add_one_iff] at hlt
   exact (((U : Submodule R K).jacobson_pow_smul_eq_bot_iff_length_le n).mpr hlt).le
 
-/-- Split off the summands of length `n + 1`, decreasing the Loewy length bound by one. -/
+/-- Split off the summands of length $`n + 1`, decreasing the Loewy length bound by one. -/
 private theorem exists_isCompl_iSup_succ (hR : IsNakayama R)
     (hn : (Ring.jacobson R) ^ (n + 1) • (⊤ : Submodule R M) = ⊥) :
     ∃ (ι : Type v) (U : ι → Submodule R M) (K : Submodule R M), iSupIndep U ∧
@@ -101,7 +103,7 @@ private theorem exists_isCompl_iSup_succ (hR : IsNakayama R)
   rw [hz, Module.length_bot] at he
   exact (Nat.succ_ne_zero n) (by exact_mod_cast he.symm)
 
-/-- **Eisenbud–Griffith decomposition theorem.** An arbitrary left module over a semiprimary
+/-- *Eisenbud–Griffith decomposition theorem.* An arbitrary left module over a semiprimary
 Nakayama ring is an internal direct sum of nonzero finite-length uniserial submodules. -/
 theorem exists_uniserial_internalSum (hR : IsNakayama R) (M : Type v)
     [AddCommGroup M] [Module R M] :
@@ -142,7 +144,7 @@ theorem exists_uniserial_internalSum (hR : IsNakayama R) (M : Type v)
     · rw [iSup_sum]
       exact (congrArg ((⨆ i, U i) ⊔ ·) hW).trans hK.sup_eq_top
 
-/-- **Eisenbud–Griffith decomposition theorem for right modules.** The summands are
+/-- *Eisenbud–Griffith decomposition theorem for right modules.* The summands are
 submodules for the opposite action. -/
 theorem exists_uniserial_internalSum_op (hR : IsNakayama R) (M : Type v)
     [AddCommGroup M] [Module Rᵐᵒᵖ M] :

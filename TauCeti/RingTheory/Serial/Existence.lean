@@ -16,6 +16,8 @@ import TauCeti.RingTheory.KrullSchmidt.Projection
 import TauCeti.RingTheory.Uniserial.ProjectiveCover
 import Mathlib.Data.Finset.Max
 
+set_option doc.verso true
+
 /-!
 # Indecomposables over serial rings
 
@@ -23,17 +25,17 @@ Over a semiprimary Nakayama ring every finitely generated indecomposable left mo
 quotient of an indecomposable projective by a radical power. The proof works with a finite
 projective cover and uses the opposite dual only on finitely generated projectives.
 
-Write the cover as a map from a finite product of indecomposable projectives `P i`, with
-kernel `K`. Choose a projection of `K` of maximal length. Cover its image by an indecomposable
-projective `T` and lift to `K`. By right seriality, all components of the lift factor through
+Write the cover as a map from a finite product of indecomposable projectives $`P(i)`, with
+kernel $`K`. Choose a projection of $`K` of maximal length. Cover its image by an indecomposable
+projective $`T` and lift to $`K`. By right seriality, all components of the lift factor through
 a single component. The length comparison forces this component to fill the corresponding
-projection of `K`. Its factor maps give a section preserving the kernel. The resulting
+projection of $`K`. Its factor maps give a section preserving the kernel. The resulting
 quotient splits off and so is the entire indecomposable module.
 
 ## References
 
-* D. Eisenbud and P. Griffith, *Serial Rings*, J. Algebra **17** (1971), Theorem 1.2.
-* W. Crawley-Boevey, *Representations of Algebras* (2025), §1.11, p. 52.
+* D. Eisenbud and P. Griffith, _Serial Rings_, J. Algebra *17* (1971), Theorem 1.2.
+* W. Crawley-Boevey, _Representations of Algebras_ (2025), §1.11, p. 52.
 -/
 
 public section
@@ -51,7 +53,7 @@ section Projections
 variable {ι : Type v} {P : ι → Type*} [∀ i, AddCommGroup (P i)] [∀ i, Module R (P i)]
 
 /-- If one component fills a projected submodule of maximal finite length, a component
-through which all others factor also fills its projection. Its section preserves `K`. -/
+through which all others factor also fills its projection. Its section preserves {lean}`K`. -/
 private theorem exists_section_of_max_length
     {T : Type*} [AddCommGroup T] [Module R T]
     (K : Submodule R (∀ i, P i)) (f : T →ₗ[R] K) (i j : ι)
@@ -151,7 +153,7 @@ theorem IsNakayama.exists_indecomposable_projective_quotient (hR : IsNakayama R)
     hM.nonempty_linearEquiv_quotient_of_section hf.surjective (proj j) s hs hk
       (hf.isSuperfluous_ker.map (proj j)).ne_top⟩
 
-/-- **Radical quotient form of Nakayama's theorem.** Every finitely generated
+/-- *Radical quotient form of Nakayama's theorem.* Every finitely generated
 indecomposable module over a semiprimary Nakayama ring is obtained by dividing an
 indecomposable projective by a positive radical power, bounded by the projective length. -/
 theorem IsNakayama.exists_projective_radical_quotient (hR : IsNakayama R)

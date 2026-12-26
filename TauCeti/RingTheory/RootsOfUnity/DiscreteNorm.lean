@@ -10,16 +10,18 @@ public import Mathlib.Topology.Algebra.Valued.NormedValued
 public import TauCeti.RingTheory.RootsOfUnity.Ultrametric
 public import TauCeti.RingTheory.Valuation.Discrete.AddVal
 
+set_option doc.verso true
+
 /-!
 # Discrete valuation bounds for roots of unity
 
-If `‖(p : K)‖ < 1`, the ultrametric norm identity at a primitive p-power root gives a
+If $`\|(p : K)\| < 1`, the ultrametric norm identity at a primitive p-power root gives a
 lower bound on the integer-normalized order of p. In particular, a discretely normed field
 with p of norm less than one cannot have primitive roots of all p-power orders.
 
 ## References
 
-* J.-P. Serre, *Local Fields* (Springer, 1979), Chapter IV, §4.
+* J.-P. Serre, _Local Fields_ (Springer, 1979), Chapter IV, §4.
 -/
 
 open scoped NNReal WithZero
@@ -35,7 +37,7 @@ section DiscreteNorm
 variable (K : Type*) [NormedField K] [IsUltrametricDist K]
   [(NormedField.valuation (K := K)).IsRankOneDiscrete]
 
-/-- If `‖(p : K)‖ < 1`, a primitive p-power root of unity in a discretely normed field forces
+/-- If $`\|(p : K)\| < 1`, a primitive p-power root of unity in a discretely normed field forces
 the normalized order of p to be at least the Euler totient of the order of the root. -/
 theorem totient_le_ord_discreteNormalization_of_isPrimitiveRoot (hpK : ‖(p : K)‖ < 1)
     {n : ℕ} {ζ : K} (hζ : IsPrimitiveRoot ζ (p ^ (n + 1))) :

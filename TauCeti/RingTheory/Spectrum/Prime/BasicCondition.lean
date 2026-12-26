@@ -15,55 +15,62 @@ import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.Topology.LocallyClosed
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic locally closed conditions on a prime spectrum
 
-A basic condition on a commutative ring `A` is a pair `(a, s)` of an ideal `a` and an element
-`s`. It denotes the locally closed subset `V(a) ∩ D(s)` of `Spec A`. Its coordinate ring is
-`(A ⧸ a)[1/s]`, the localization of the quotient away from the image of `s`.
+A basic condition on a commutative ring $`A` is a pair $`(a, s)` of an ideal $`a` and an element
+$`s`. It denotes the locally closed subset $`V(a) \cap D(s)` of $`\operatorname{Spec} A`. Its
+coordinate ring is $`(A / a)[1/s]`, the localization of the quotient away from the image of $`s`.
 
 ## Main definitions
 
-* `TauCeti.BasicCondition`: a pair of an ideal (the equations) and an element (the inequation).
-* `TauCeti.BasicCondition.carrier`: the primes `p` with `a ≤ p` and `s ∉ p`.
-* `TauCeti.BasicCondition.coordinateRing`: the ring `(A ⧸ a)[1/s]`.
-* `TauCeti.BasicCondition.coefficientMap`: the ring map `A →+* (A ⧸ a)[1/s]`.
-* `TauCeti.BasicCondition.lift`: the ring map out of the coordinate ring that a ring map
-  `f : A →+* B` with `f a = 0` and `f s` a unit induces.
-* `TauCeti.BasicCondition.toResidueField`: the map from the coordinate ring to the residue field
-  of a prime of the condition.
-* `TauCeti.BasicCondition.primeSpectrumHomeomorph`: the homeomorphism between the prime spectrum
-  of the coordinate ring and the carrier.
+* {forward}`TauCeti.BasicCondition`: a pair of an ideal (the equations) and an element (the
+  inequation).
+* {forward}`TauCeti.BasicCondition.carrier`: the primes $`p` with $`a \le p` and $`s \notin p`.
+* {forward}`TauCeti.BasicCondition.coordinateRing`: the ring $`(A / a)[1/s]`.
+* {forward}`TauCeti.BasicCondition.coefficientMap`: the ring map from $`A` to $`(A / a)[1/s]`.
+* {forward}`TauCeti.BasicCondition.lift`: the ring map out of the coordinate ring that a ring map
+  $`f` from $`A` to $`B` with $`f(a) = 0` and $`f(s)` a unit induces.
+* {forward}`TauCeti.BasicCondition.toResidueField`: the map from the coordinate ring to the residue
+  field of a prime of the condition.
+* {forward}`TauCeti.BasicCondition.primeSpectrumHomeomorph`: the homeomorphism between the prime
+  spectrum of the coordinate ring and the carrier.
 
 ## Main statements
 
-* `TauCeti.BasicCondition.lift_comp_coefficientMap` and `TauCeti.BasicCondition.ringHom_ext`:
-  the universal property of the coordinate ring.
-* `TauCeti.BasicCondition.mem_carrier_ker_iff`: a ring map `φ` to a domain satisfies the
-  condition, in the sense that the point `ker φ` of `Spec A` lies in the carrier, exactly when it
-  kills `a` and not `s`. For a map to a field, `mem_carrier_ker_iff_exists_comp_coefficientMap_eq`
-  says that this happens exactly when `φ` factors through the coordinate ring.
-* `TauCeti.BasicCondition.range_comap_coefficientMap`: the image of the prime spectrum of the
-  coordinate ring in `Spec A` is the carrier, and `isEmbedding_comap_coefficientMap` says that
-  the map is an embedding.
-* `TauCeti.BasicCondition.isLocallyClosed_carrier`: the carrier is locally closed.
-* `TauCeti.BasicCondition.carrier_eq_empty_iff`: the carrier is empty if and only if the image of
-  `s` in `A ⧸ a` is nilpotent.
-* `TauCeti.BasicCondition.carrier_radical`: the carrier does not change when `a` is replaced by
-  its radical, and `isReduced_coordinateRing` says that the coordinate ring of a radical ideal is
-  reduced.
-* `TauCeti.BasicCondition.carrier_sup_mul`: the carrier of `(a ⊔ b, s * t)` is the intersection
-  of the carriers of `(a, s)` and `(b, t)`.
-* `TauCeti.BasicCondition.compl_carrier_of_eq_span`: for `a` spanned by the family `g`, the
-  complement of the carrier is `V(s) ∪ ⋃ i, D(g i)`.
-* `TauCeti.BasicCondition.exists_disjoint_refinement`: finitely many basic conditions with
+* {forward}`TauCeti.BasicCondition.lift_comp_coefficientMap` and
+  {forward}`TauCeti.BasicCondition.ringHom_ext`: the universal property of the coordinate ring.
+* {forward}`TauCeti.BasicCondition.mem_carrier_ker_iff`: a ring map $`\varphi` to a domain satisfies
+  the condition, in the sense that the point $`\ker \varphi` of $`\operatorname{Spec} A` lies in the
+  carrier, exactly when it kills $`a` and not $`s`. For a map to a field,
+  {forward (full := TauCeti.BasicCondition.mem_carrier_ker_iff_exists_comp_coefficientMap_eq)}`mem_carrier_ker_iff_exists_comp_coefficientMap_eq`
+  says that this happens exactly when $`\varphi` factors through the coordinate ring.
+* {forward}`TauCeti.BasicCondition.range_comap_coefficientMap`: the image of the prime spectrum of
+  the coordinate ring in $`\operatorname{Spec} A` is the carrier, and
+  {forward (full := TauCeti.BasicCondition.isEmbedding_comap_coefficientMap)}`isEmbedding_comap_coefficientMap`
+  says that the map is an embedding.
+* {forward}`TauCeti.BasicCondition.isLocallyClosed_carrier`: the carrier is locally closed.
+* {forward}`TauCeti.BasicCondition.carrier_eq_empty_iff`: the carrier is empty if and only if the
+  image of $`s` in $`A / a` is nilpotent.
+* {forward}`TauCeti.BasicCondition.carrier_radical`: the carrier does not change when $`a` is
+  replaced by its radical, and
+  {forward (full := TauCeti.BasicCondition.isReduced_coordinateRing)}`isReduced_coordinateRing` says
+  that the coordinate ring of a radical ideal is reduced.
+* {forward}`TauCeti.BasicCondition.carrier_sup_mul`: the carrier of $`(a \sqcup b, s \cdot t)` is
+  the intersection of the carriers of $`(a, s)` and $`(b, t)`.
+* {forward}`TauCeti.BasicCondition.compl_carrier_of_eq_span`: for $`a` spanned by the family $`g`,
+  the complement of the carrier is $`V(s) \cup \bigcup i, D(g i)`.
+* {forward}`TauCeti.BasicCondition.exists_disjoint_refinement`: finitely many basic conditions with
   finitely generated ideals have a finite refinement into pairwise disjoint basic conditions that
-  cover `Spec A`.
+  cover $`\operatorname{Spec} A`.
 
 ## References
 
-* Michael Wibmer, *Gröbner bases for families of affine or projective schemes*, J. Symbolic
+* Michael Wibmer, _Gröbner bases for families of affine or projective schemes_, J. Symbolic
   Comput. 42 (2007), 803-834. arXiv:math/0608019v1.
 -/
 
@@ -146,13 +153,13 @@ noncomputable def lift (hf : ∀ x ∈ c.equations, f x = 0) (hs : IsUnit (f c.i
   IsLocalization.Away.lift (Ideal.Quotient.mk c.equations c.inequation)
     (g := Ideal.Quotient.lift c.equations f hf) (by rwa [Ideal.Quotient.lift_mk])
 
-/-- The lift agrees with `f` after the coefficient map. -/
+/-- The lift agrees with {lean}`f` after the coefficient map. -/
 @[simp]
 theorem lift_coefficientMap (hf : ∀ x ∈ c.equations, f x = 0) (hs : IsUnit (f c.inequation))
     (x : A) : c.lift f hf hs (c.coefficientMap x) = f x := by
   rw [lift, coefficientMap_apply, IsLocalization.Away.lift_eq, Ideal.Quotient.lift_mk]
 
-/-- The lift composed with the coefficient map is `f`. -/
+/-- The lift composed with the coefficient map is {lean}`f`. -/
 @[simp]
 theorem lift_comp_coefficientMap (hf : ∀ x ∈ c.equations, f x = 0)
     (hs : IsUnit (f c.inequation)) : (c.lift f hf hs).comp c.coefficientMap = f :=
@@ -182,8 +189,9 @@ theorem toResidueField_coefficientMap (p : PrimeSpectrum A) (hp : p ∈ c.carrie
 
 /-! ### Field-valued specializations -/
 
-/-- A ring map `φ` to a domain defines the point `ker φ` of `Spec A`. This point satisfies a basic
-condition exactly when `φ` kills the equations and not the inequation. -/
+/-- A ring map {lean}`φ` to a domain defines the point $`\ker \varphi` of $`\operatorname{Spec} A`.
+This point satisfies a basic condition exactly when {lean}`φ` kills the equations and not the
+inequation. -/
 theorem mem_carrier_ker_iff {K : Type*} [CommRing K] [IsDomain K] (φ : A →+* K) :
     (⟨RingHom.ker φ, RingHom.ker_isPrime φ⟩ : PrimeSpectrum A) ∈ c.carrier ↔
       (∀ x ∈ c.equations, φ x = 0) ∧ φ c.inequation ≠ 0 := by
@@ -228,8 +236,8 @@ noncomputable def primeSpectrumHomeomorph : PrimeSpectrum c.coordinateRing ≃�
   c.isEmbedding_comap_coefficientMap.toHomeomorph.trans
     (Homeomorph.setCongr c.range_comap_coefficientMap)
 
-/-- After coercion to `PrimeSpectrum A`, the homeomorphism is the map of prime spectra along the
-coefficient map. -/
+/-- After coercion to {lean}`PrimeSpectrum A`, the homeomorphism is the map of prime spectra along
+the coefficient map. -/
 @[simp]
 theorem primeSpectrumHomeomorph_apply_coe (y : PrimeSpectrum c.coordinateRing) :
     (c.primeSpectrumHomeomorph y : PrimeSpectrum A) = comap c.coefficientMap y := by
@@ -258,8 +266,8 @@ theorem carrier_radical :
   simp only [carrier, zeroLocus_radical]
 
 /-- The coordinate ring of a condition with radical equations is reduced. With
-`carrier_radical`, the condition `(√a, s)` has the same carrier as `(a, s)` and a reduced
-coordinate ring. -/
+{name}`carrier_radical`, the condition $`(\sqrt{a}, s)` has the same carrier as $`(a, s)` and a
+reduced coordinate ring. -/
 theorem isReduced_coordinateRing (h : c.equations.IsRadical) : IsReduced c.coordinateRing :=
   have := (Ideal.isRadical_iff_quotient_reduced _).mp h
   inferInstance
@@ -268,16 +276,16 @@ theorem isReduced_coordinateRing (h : c.equations.IsRadical) : IsReduced c.coord
 example : IsReduced (⟨c.equations.radical, c.inequation⟩ : BasicCondition A).coordinateRing :=
   isReduced_coordinateRing _ (Ideal.radical_isRadical _)
 
-/-- The carrier of `(a ⊔ b, s * t)` is the intersection of the carriers of `(a, s)` and
-`(b, t)`. -/
+/-- The carrier of $`(a \sqcup b, s \cdot t)` is the intersection of the carriers of $`(a, s)` and
+$`(b, t)`. -/
 theorem carrier_sup_mul (d : BasicCondition A) :
     (⟨c.equations ⊔ d.equations, c.inequation * d.inequation⟩ : BasicCondition A).carrier =
       c.carrier ∩ d.carrier := by
   simp only [carrier, zeroLocus_sup, basicOpen_mul, TopologicalSpace.Opens.coe_inf]
   exact Set.inter_inter_inter_comm _ _ _ _
 
-/-- If the equations are spanned by the family `g`, then the complement of the carrier is
-`V(s) ∪ ⋃ i, D(g i)`. -/
+/-- If the equations are spanned by the family {lean}`g`, then the complement of the carrier is
+$`V(s) \cup \bigcup i, D(g i)`. -/
 theorem compl_carrier_of_eq_span {ι : Type*} {g : ι → A}
     (h : c.equations = Ideal.span (Set.range g)) :
     c.carrierᶜ = zeroLocus {c.inequation} ∪ ⋃ i, (basicOpen (g i) : Set (PrimeSpectrum A)) := by
@@ -287,8 +295,9 @@ theorem compl_carrier_of_eq_span {ι : Type*} {g : ι → A}
 
 /-! ### Finite disjoint refinements -/
 
-/-- For `T ⊆ E`, a prime lies in the carrier of `(span T, ∏ e ∈ E \ T, e)` exactly when the
-elements of `E` that it contains are those of `T`. -/
+/-- For $`T \subseteq E`, a prime lies in the carrier of
+{lean}`(⟨Ideal.span T, ∏ e ∈ E \ T, e⟩ : BasicCondition A)` exactly when the elements of {lean}`E`
+that it contains are those of {lean}`T`. -/
 theorem mem_carrier_span_prod_iff [DecidableEq A] {E T : Finset A} (hT : T ⊆ E)
     (p : PrimeSpectrum A) :
     p ∈ (⟨Ideal.span T, ∏ e ∈ E \ T, e⟩ : BasicCondition A).carrier ↔
@@ -362,8 +371,8 @@ example [IsNoetherianRing A] {ι : Type*} [Finite ι] (c : ι → BasicCondition
 
 end BasicCondition
 
-/-- A basic constructible set `V(g₁, ..., gₙ) \ V(f)` is the carrier of the basic condition
-`(span {g₁, ..., gₙ}, f)`. -/
+/-- A basic constructible set $`V(g_1, \ldots, g_n) \setminus V(f)` is the carrier of the basic
+condition $`(\operatorname{span}\{g_1, \ldots, g_n\}, f)`. -/
 theorem _root_.PrimeSpectrum.BasicConstructibleSetData.toSet_eq_carrier {A : Type*} [CommRing A]
     (C : BasicConstructibleSetData A) :
     C.toSet = (⟨Ideal.span (Set.range C.g), C.f⟩ : BasicCondition A).carrier := by

@@ -11,71 +11,76 @@ public import TauCeti.RingTheory.Robba.Amice.Basic
 public import TauCeti.RingTheory.Robba.OpenDisc
 public import TauCeti.RingTheory.Robba.Primitive
 import TauCeti.RingTheory.LaurentSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The derivation `d / dt` on the Robba and Amice rings
+# The derivation $`d / dt` on the Robba and Amice rings
 
-The termwise derivative `∑ aₙ tⁿ ↦ ∑ n aₙ tⁿ⁻¹` of two-sided coefficient families
-(`TauCeti.laurentDerivative`) satisfies the Leibniz rule for the convolution product whenever the
-convolution sums involved converge (`TauCeti.laurentDerivative_addRingConvolution`): the
-coefficient `(n + 1) aᵢ bⱼ` of `tⁿ` in `d (ab) / dt`, with `i + j = n + 1`, splits as
-`i aᵢ bⱼ + j aᵢ bⱼ`. Hence on every convolution ring of Laurent series (`TauCeti.IsConvolutionRing`)
-that is closed under termwise differentiation, `d / dt` is an `R`-linear derivation
-(`TauCeti.IsConvolutionRing.derivative`). It sends `c tⁿ` to `n c tⁿ⁻¹`, it maps series with
-coefficients in the closed unit ball to such series when the norm is ultrametric, and, when `R`
-has no additive torsion, its kernel consists of the constants.
+The termwise derivative $`\sum a_n t^n \mapsto \sum n a_n t^{n-1}` of two-sided coefficient families
+({name}`TauCeti.laurentDerivative`) satisfies the Leibniz rule for the convolution product whenever
+the convolution sums involved converge ({forward}`TauCeti.laurentDerivative_addRingConvolution`):
+the coefficient $`(n + 1) a_i b_j` of $`t^n` in $`d(ab) / dt`, with $`i + j = n + 1`, splits as
+$`i a_i b_j + j a_i b_j`. Hence on every convolution ring of Laurent series
+({name}`TauCeti.IsConvolutionRing`) that is closed under termwise differentiation, $`d / dt` is an
+$`R`-linear derivation ({forward}`TauCeti.IsConvolutionRing.derivative`). It sends $`c t^n` to
+$`n c t^{n-1}`, it maps series with coefficients in the closed unit ball to such series when the
+norm is ultrametric, and, when $`R` has no additive torsion, its kernel consists of the constants.
 
 Over a complete ultrametric normed commutative ring the termwise derivative preserves convergence
-on every annulus, boundedness of the coefficients, and decay of the coefficients at `-∞`. This
-gives the derivation `d / dt` of
+on every annulus, boundedness of the coefficients, and decay of the coefficients at $`-\infty`. This
+gives the derivation $`d / dt` of
 
-* the Robba ring `R` (`TauCeti.RobbaRing.derivative`), preserving each annular subalgebra
-  `r < |t| < 1`, the bounded Robba ring `R^bd = E†` and the integral subring `R^int`;
-* the bounded Robba ring itself (`TauCeti.RobbaRing.boundedDerivative`);
-* the Amice ring `E` (`TauCeti.AmiceRing.derivative`), preserving its integral subring `O_E`;
+* the Robba ring $`R` ({forward}`TauCeti.RobbaRing.derivative`), preserving each annular subalgebra
+  $`r < |t| < 1`, the bounded Robba ring $`R^{bd} = E^\dagger` and the integral subring $`R^{int}`;
+* the bounded Robba ring itself ({forward}`TauCeti.RobbaRing.boundedDerivative`);
+* the Amice ring $`E` ({forward}`TauCeti.AmiceRing.derivative`), preserving its integral subring
+  $`O_E`;
 
-and the embedding `R^bd → E` intertwines the derivations of the bounded Robba ring and the Amice
-ring, while on the power series converging on the open unit disc `d / dt` is the formal
+and the embedding $`R^{bd} \to E` intertwines the derivations of the bounded Robba ring and the
+Amice ring, while on the power series converging on the open unit disc $`d / dt` is the formal
 derivative. These are the derivations of the coefficient rings over which differential modules, and
 modules with both a connection and a Frobenius structure, are defined.
 
-Over a complete ultrametric field of characteristic zero, a series of the Robba ring is a
-derivative exactly when its residue, the coefficient of `t⁻¹`, vanishes
-(`TauCeti.RobbaRing.exists_derivative_eq_iff`): the cokernel of `d / dt` on the Robba ring is
-spanned by `t⁻¹`. This is the exactness of differentials on an annulus,
-`TauCeti.exists_laurentDerivative_eq_iff`, read in the ring. Over the Amice ring the residue is not
-the only obstruction, since the termwise primitive of a bounded family can be unbounded.
+Over a complete ultrametric field of characteristic zero, a series of the Robba ring is a derivative
+exactly when its residue, the coefficient of $`t^{-1}`, vanishes
+({forward}`TauCeti.RobbaRing.exists_derivative_eq_iff`): the cokernel of $`d / dt` on the Robba ring
+is spanned by $`t^{-1}`. This is the exactness of differentials on an annulus,
+{name}`TauCeti.exists_laurentDerivative_eq_iff`, read in the ring. Over the Amice ring the residue
+is not the only obstruction, since the termwise primitive of a bounded family can be unbounded.
 
 ## Main definitions
 
-* `TauCeti.IsConvolutionRing.derivative`: `d / dt` on a convolution ring closed under termwise
-  differentiation.
-* `TauCeti.RobbaRing.derivative`, `TauCeti.RobbaRing.boundedDerivative`,
-  `TauCeti.AmiceRing.derivative`: `d / dt` on the Robba ring, the bounded Robba ring and the Amice
-  ring.
+* {forward}`TauCeti.IsConvolutionRing.derivative`: $`d / dt` on a convolution ring closed under
+  termwise differentiation.
+* {forward}`TauCeti.RobbaRing.derivative`, {forward}`TauCeti.RobbaRing.boundedDerivative`,
+  {forward}`TauCeti.AmiceRing.derivative`: $`d / dt` on the Robba ring, the bounded Robba ring and
+  the Amice ring.
 
 ## Main results
 
-* `TauCeti.laurentDerivative_addRingConvolution`: the Leibniz rule for the termwise derivative of a
-  convolution.
-* `TauCeti.IsConvolutionRing.derivative_monomial`: `d (c tⁿ) / dt = n c tⁿ⁻¹`.
-* `TauCeti.IsConvolutionRing.derivative_mem_integral`: `d / dt` preserves integral series.
-* `TauCeti.IsConvolutionRing.derivative_eq_zero_iff`: without additive torsion, the series killed
-  by `d / dt` are the constants.
-* `TauCeti.RobbaRing.derivative_mem_annulus`, `TauCeti.RobbaRing.derivative_mem_bounded`:
-  `d / dt` preserves the annular subalgebras and the bounded Robba ring.
-* `TauCeti.RobbaRing.boundedToAmice_boundedDerivative`: the embedding of the bounded Robba ring in
-  the Amice ring commutes with `d / dt`.
-* `TauCeti.RobbaRing.ofOnOpenDisc_derivative`: on power series converging on the open unit disc,
-  `d / dt` is the formal derivative.
-* `TauCeti.RobbaRing.exists_derivative_eq_iff`: a Robba series is a derivative exactly when its
-  residue vanishes.
+* {forward}`TauCeti.laurentDerivative_addRingConvolution`: the Leibniz rule for the termwise
+  derivative of a convolution.
+* {forward}`TauCeti.IsConvolutionRing.derivative_monomial`: $`d(c t^n) / dt = n c t^{n-1}`.
+* {forward}`TauCeti.IsConvolutionRing.derivative_mem_integral`: $`d / dt` preserves integral series.
+* {forward}`TauCeti.IsConvolutionRing.derivative_eq_zero_iff`: without additive torsion, the series
+  killed by $`d / dt` are the constants.
+* {forward}`TauCeti.RobbaRing.derivative_mem_annulus`,
+  {forward}`TauCeti.RobbaRing.derivative_mem_bounded`: $`d / dt` preserves the annular subalgebras
+  and the bounded Robba ring.
+* {forward}`TauCeti.RobbaRing.boundedToAmice_boundedDerivative`: the embedding of the bounded Robba
+  ring in the Amice ring commutes with $`d / dt`.
+* {forward}`TauCeti.RobbaRing.ofOnOpenDisc_derivative`: on power series converging on the open unit
+  disc, $`d / dt` is the formal derivative.
+* {forward}`TauCeti.RobbaRing.exists_derivative_eq_iff`: a Robba series is a derivative exactly when
+  its residue vanishes.
 
 ## References
 
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview*, Int. J. Number
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_, Int. J. Number
   Theory 1 (2005), Example 4.1.11 and Definition 5.1.1.
-* K. S. Kedlaya, *Slope filtrations revisited*, Doc. Math. 10 (2005), Example 7.1.3.
+* K. S. Kedlaya, _Slope filtrations revisited_, Doc. Math. 10 (2005), Example 7.1.3.
 -/
 
 public section
@@ -96,9 +101,9 @@ section Leibniz
 variable {S : Type*} [Semiring S] [Ring R] [Module S R] [TopologicalSpace R]
   [IsTopologicalAddGroup R] [T2Space R]
 
-/-- **The Leibniz rule for the termwise derivative of a convolution**: if the convolutions
-`a ⋆ b`, `a' ⋆ b` and `a ⋆ b'` of two-sided coefficient families and of their termwise derivatives
-converge, then `(a ⋆ b)' = a' ⋆ b + a ⋆ b'`. -/
+/-- *The Leibniz rule for the termwise derivative of a convolution*: if the convolutions
+$`a \star b`, $`a' \star b` and $`a \star b'` of two-sided coefficient families and of their
+termwise derivatives converge, then $`(a \star b)' = a' \star b + a \star b'`. -/
 theorem laurentDerivative_addRingConvolution {a b : ℤ → R}
     (hab : AddConvolutionExists (.mul ℕ R) a b)
     (ha : AddConvolutionExists (.mul ℕ R) (laurentDerivative S a) b)
@@ -123,7 +128,7 @@ theorem laurentDerivative_addRingConvolution {a b : ℤ → R}
 
 end Leibniz
 
-/-! ### `d / dt` on a convolution ring -/
+/-! ### $`d / dt` on a convolution ring -/
 
 namespace IsConvolutionRing
 
@@ -132,8 +137,8 @@ section CommRing
 variable [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [T3Space R]
   {S : Submodule R (ℤ → R)} [IsConvolutionRing S]
 
-/-- **The derivation `d / dt`** of a convolution ring `S` of Laurent series that is closed under
-termwise differentiation: `∑ aₙ tⁿ ↦ ∑ n aₙ tⁿ⁻¹`. -/
+/-- *The derivation $`d / dt`* of a convolution ring {lean}`S` of Laurent series that is closed
+under termwise differentiation: $`\sum a_n t^n \mapsto \sum n a_n t^{n-1}`. -/
 noncomputable def derivative (hS : ∀ a ∈ S, laurentDerivative R a ∈ S) : Derivation R S S :=
   Derivation.mk' ((laurentDerivative R).restrict hS) fun f g ↦ Subtype.ext <| by
     simp only [LinearMap.coe_restrict_apply, coe_mul, smul_eq_mul, Submodule.coe_add]
@@ -144,18 +149,18 @@ noncomputable def derivative (hS : ∀ a ∈ S, laurentDerivative R a ∈ S) : D
 
 variable (hS : ∀ a ∈ S, laurentDerivative R a ∈ S)
 
-/-- The coefficient family of `df / dt` is the termwise derivative of that of `f`. -/
+/-- The coefficient family of $`df / dt` is the termwise derivative of that of {lean}`f`. -/
 @[simp, norm_cast]
 theorem coe_derivative (f : S) : (derivative hS f : ℤ → R) = laurentDerivative R f :=
   (rfl)
 
-/-- **`d (c tⁿ) / dt = n c tⁿ⁻¹`.** -/
+/-- *$`d(c t^n) / dt = n c t^{n-1}`.* -/
 @[simp]
 theorem derivative_monomial (n : ℤ) (c : R) :
     derivative hS (monomial n c) = monomial (n - 1) (n • c) :=
   Subtype.ext <| by simp
 
-/-- **The kernel of `d / dt` consists of the constants** when `R` has no additive torsion, for
+/-- *The kernel of $`d / dt` consists of the constants* when {lean}`R` has no additive torsion, for
 instance over a field of characteristic zero. -/
 theorem derivative_eq_zero_iff [IsAddTorsionFree R] {f : S} :
     derivative hS f = 0 ↔ f = algebraMap R S ((f : ℤ → R) 0) := by
@@ -168,8 +173,8 @@ section Integral
 variable [NormedCommRing R] [IsUltrametricDist R] [NormOneClass R]
   {S : Submodule R (ℤ → R)} [IsConvolutionRing S]
 
-/-- **`d / dt` preserves integral series**: over an ultrametric ring, the coefficients
-`(n + 1) aₙ₊₁` of the derivative of a series with coefficients in the closed unit ball lie there
+/-- *$`d / dt` preserves integral series*: over an ultrametric ring, the coefficients
+$`(n + 1) a_{n+1}` of the derivative of a series with coefficients in the closed unit ball lie there
 too. -/
 theorem derivative_mem_integral (hS : ∀ a ∈ S, laurentDerivative R a ∈ S) {f : S}
     (hf : f ∈ integral S) : derivative hS f ∈ integral S :=
@@ -188,7 +193,7 @@ section Coeff
 variable {S : Type*} [Semiring S] [SeminormedRing R] [IsUltrametricDist R] [Module S R]
   {a : ℤ → R}
 
-/-- The termwise derivative of a series converging on the annulus `r < |t| < 1` converges there. -/
+/-- The termwise derivative of a series converging on the annulus $`r < |t| < 1` converges there. -/
 theorem laurentDerivative_mem_annularCoeff {r : ℝ} (ha : a ∈ annularCoeff R r) :
     laurentDerivative S a ∈ annularCoeff R r :=
   mem_annularCoeff.2 fun ρ h₀ hr h₁ ↦ (mem_annularCoeff.1 ha ρ h₀ hr h₁).laurentDerivative h₀
@@ -216,20 +221,21 @@ theorem laurentDerivative_mem_amiceCoeff (ha : a ∈ amiceCoeff R) :
 
 end Coeff
 
-/-! ### `d / dt` on the Amice ring -/
+/-! ### $`d / dt` on the Amice ring -/
 
 namespace AmiceRing
 
 variable [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
 
 variable (R) in
-/-- **The derivation `d / dt` of the Amice ring** `E`, `∑ aₙ tⁿ ↦ ∑ n aₙ tⁿ⁻¹`. -/
+/-- *The derivation $`d / dt` of the Amice ring* $`E`, $`\sum a_n t^n \mapsto \sum n a_n t^{n-1}`.
+-/
 noncomputable abbrev derivative : Derivation R (AmiceRing R) (AmiceRing R) :=
   IsConvolutionRing.derivative fun _ ↦ laurentDerivative_mem_amiceCoeff
 
 end AmiceRing
 
-/-! ### `d / dt` on the Robba ring -/
+/-! ### $`d / dt` on the Robba ring -/
 
 namespace RobbaRing
 
@@ -238,25 +244,25 @@ open IsConvolutionRing
 variable [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
 
 variable (R) in
-/-- **The derivation `d / dt` of the Robba ring**, `∑ aₙ tⁿ ↦ ∑ n aₙ tⁿ⁻¹`. -/
+/-- *The derivation $`d / dt` of the Robba ring*, $`\sum a_n t^n \mapsto \sum n a_n t^{n-1}`. -/
 noncomputable abbrev derivative : Derivation R (RobbaRing R) (RobbaRing R) :=
   IsConvolutionRing.derivative fun _ ↦ laurentDerivative_mem_robbaCoeff
 
-/-- `d / dt` preserves the annular subalgebra of series converging on `r < |t| < 1`. -/
+/-- $`d / dt` preserves the annular subalgebra of series converging on $`r < |t| < 1`. -/
 theorem derivative_mem_annulus {r : ℝ} {f : RobbaRing R} (hf : f ∈ annulus R r) :
     derivative R f ∈ annulus R r := by
   rw [mem_annulus, coe_derivative]
   exact laurentDerivative_mem_annularCoeff (mem_annulus.1 hf)
 
-/-- `d / dt` preserves the bounded Robba ring. -/
+/-- $`d / dt` preserves the bounded Robba ring. -/
 theorem derivative_mem_bounded {f : RobbaRing R} (hf : f ∈ bounded R) :
     derivative R f ∈ bounded R := by
   rw [mem_bounded, coe_derivative]
   exact bddAbove_laurentDerivative (mem_bounded.1 hf)
 
 variable (R) in
-/-- **The derivation `d / dt` of the bounded Robba ring** `R^bd = E†`, the restriction of that of
-the Robba ring. -/
+/-- *The derivation $`d / dt` of the bounded Robba ring* $`R^{bd} = E^\dagger`, the restriction of
+that of the Robba ring. -/
 noncomputable def boundedDerivative : Derivation R (bounded R) (bounded R) where
   toFun f := ⟨derivative R (f : RobbaRing R), derivative_mem_bounded f.property⟩
   map_add' f g := Subtype.ext <| map_add (derivative R) (f : RobbaRing R) g
@@ -269,14 +275,14 @@ theorem coe_boundedDerivative (f : bounded R) :
     (boundedDerivative R f : RobbaRing R) = derivative R f :=
   (rfl)
 
-/-- **The embedding of the bounded Robba ring in the Amice ring commutes with `d / dt`.** -/
+/-- *The embedding of the bounded Robba ring in the Amice ring commutes with $`d / dt`.* -/
 theorem boundedToAmice_boundedDerivative (f : bounded R) :
     boundedToAmice R (boundedDerivative R f) = AmiceRing.derivative R (boundedToAmice R f) :=
   Subtype.ext <| by simp [coe_boundedDerivative]
 
-/-- **On power series converging on the open unit disc, `d / dt` is the formal derivative**: the
-inclusion into the Robba ring intertwines `TauCeti.PowerSeries.OnOpenDisc.derivative` with
-`d / dt`. -/
+/-- *On power series converging on the open unit disc, $`d / dt` is the formal derivative*: the
+inclusion into the Robba ring intertwines {name}`TauCeti.PowerSeries.OnOpenDisc.derivative` with
+$`d / dt`. -/
 theorem ofOnOpenDisc_derivative (f : PowerSeries.OnOpenDisc.subring R 1) :
     ofOnOpenDisc R (PowerSeries.OnOpenDisc.derivative f) = derivative R (ofOnOpenDisc R f) :=
   Subtype.ext <| by simp [coe_ofOnOpenDisc, laurentDerivative_coeff]
@@ -285,9 +291,9 @@ section Field
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K]
 
-/-- **The cokernel of `d / dt` on the Robba ring is spanned by `t⁻¹`**: over a complete ultrametric
-field of characteristic zero, a series of the Robba ring is the derivative of another one exactly
-when its residue, its coefficient of `t⁻¹`, vanishes. -/
+/-- *The cokernel of $`d / dt` on the Robba ring is spanned by $`t^{-1}`*: over a complete
+ultrametric field of characteristic zero, a series of the Robba ring is the derivative of another
+one exactly when its residue, its coefficient of $`t^{-1}`, vanishes. -/
 theorem exists_derivative_eq_iff {f : RobbaRing K} :
     (∃ g, derivative K g = f) ↔ (f : ℤ → K) (-1) = 0 := by
   refine ⟨fun ⟨g, hg⟩ ↦ by rw [← hg, coe_derivative]; exact laurentDerivative_apply_neg_one _,

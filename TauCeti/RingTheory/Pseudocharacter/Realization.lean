@@ -14,68 +14,78 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.RankTwoConjugacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix realizations of rank-two pseudocharacters
 
-Let `τ : S → A` be a `2`-dimensional pseudocharacter on an algebra `S` over a commutative ring
-`A`, and let `e ∈ S` be an idempotent with `τ e = 1`. For a pseudocharacter with an odd involution
-`c` and `2` invertible, `e = (1 + c) / 2` is such an idempotent. Set
+Let $`\tau : S \to A` be a $`2`-dimensional pseudocharacter on an algebra $`S` over a commutative
+ring $`A`, and let $`e \in S` be an idempotent with $`\tau e = 1`. For a pseudocharacter with an odd
+involution $`c` and $`2` invertible, $`e = (1 + c) / 2` is such an idempotent. Set
 
-* `a(u) = τ(e u)` and `d(u) = τ((1 - e) u)`, the *trace coordinates*, and
-* `x(y, z) = τ(e y (1 - e) z)`, the *off-diagonal pairing*.
+* $`a(u) = \tau(e u)` and $`d(u) = \tau((1 - e) u)`, the _trace coordinates_, and
+* $`x(y, z) = \tau(e y (1 - e) z)`, the _off-diagonal pairing_.
 
-The pairing has rank at most one: `x(y, z) x(y₀, z₀) = x(y, z₀) x(y₀, z)`. If some value
-`x(y₀, z₀)` is a unit of `A`, then
-`u ↦ !![a(u), x(u, z₀) / x(y₀, z₀); x(y₀, u), d(u)]` is an algebra map `S → M₂(A)` with trace `τ`
-that sends `e` to `diag(1, 0)` (`TauCeti.IsPseudocharacter.matrixModel`). It is the only such
-algebra map whose upper right entry at `y₀` is `1`. Every algebra map with trace `τ` that
-sends `e` to `diag(1, 0)` is conjugate to it by a diagonal matrix `diag(1, t)` with `t` a unit
-(`TauCeti.IsPseudocharacter.exists_eq_diagonal_mul_matrixModel_mul_diagonal`). In such an
-algebra map `ρ`, the trace coordinates are the diagonal entries and `x(y, z)` is the product
-`b(y) c(z)` of the upper right entry of `ρ(y)` and the lower left entry of `ρ(z)`.
+The pairing has rank at most one: $`x(y, z) x(y_0, z_0) = x(y, z_0) x(y_0, z)`. If some value
+$`x(y_0, z_0)` is a unit of $`A`, then
+$`u \mapsto \begin{pmatrix} a(u) & x(u, z_0) / x(y_0, z_0) \\ x(y_0, u) & d(u) \end{pmatrix}` is an
+algebra map $`S \to M_2(A)` with trace $`\tau` that sends $`e` to $`\operatorname{diag}(1, 0)`
+({forward}`TauCeti.IsPseudocharacter.matrixModel`). It is the only such algebra map whose upper
+right entry at $`y_0` is $`1`. Every algebra map with trace $`\tau` that sends $`e` to
+$`\operatorname{diag}(1, 0)` is conjugate to it by a diagonal matrix $`\operatorname{diag}(1, t)`
+with $`t` a unit
+({forward}`TauCeti.IsPseudocharacter.exists_eq_diagonal_mul_matrixModel_mul_diagonal`). In such an
+algebra map $`\rho`, the trace coordinates are the diagonal entries and $`x(y, z)` is the product
+$`b(y) c(z)` of the upper right entry of $`\rho(y)` and the lower left entry of $`\rho(z)`.
 
-So once a value of the off-diagonal pairing is inverted, the trace coordinates of `τ` recover
-every entry of a matrix realization normalized by `ρ(e) = diag(1, 0)` and `b(y₀) = 1`. Over a
-local ring `A` the pairing takes a unit value exactly when its values do not all lie in the
-maximal ideal. For `e = (1 + c) / 2` these values generate the reducibility ideal of `τ`
-(`TauCeti.IsPseudocharacter.reducibilityIdeal_oddGMAData`), so this happens exactly when that ideal
-is the unit ideal. When the pairing vanishes identically, the diagonal matrices
-`diag(a(u), d(u))` give an algebra map with trace `τ` instead.
+So once a value of the off-diagonal pairing is inverted, the trace coordinates of $`\tau` recover
+every entry of a matrix realization normalized by $`\rho(e) = \operatorname{diag}(1, 0)` and
+$`b(y_0) = 1`. Over a local ring $`A` the pairing takes a unit value exactly when its values do not
+all lie in the maximal ideal. For $`e = (1 + c) / 2` these values generate the reducibility ideal of
+$`\tau`
+({name (scope := "TauCeti.RingTheory.GeneralizedMatrixAlgebra.Pseudocharacter")}`TauCeti.IsPseudocharacter.reducibilityIdeal_oddGMAData`),
+so this happens exactly when that ideal is the unit ideal. When the pairing vanishes identically,
+the diagonal matrices $`\operatorname{diag}(a(u), d(u))` give an algebra map with trace $`\tau`
+instead.
 
 ## Main definitions
 
-* `TauCeti.IsPseudocharacter.matrixModel`: the algebra map
-  `u ↦ !![a(u), x(u, z₀) / x(y₀, z₀); x(y₀, u), d(u)]`, defined when `x(y₀, z₀)` is a unit or the
-  pairing vanishes identically.
+* {forward}`TauCeti.IsPseudocharacter.matrixModel`: the algebra map
+  $`u \mapsto \begin{pmatrix} a(u) & x(u, z_0) / x(y_0, z_0) \\ x(y_0, u) & d(u) \end{pmatrix}`,
+  defined when $`x(y_0, z_0)` is a unit or the pairing vanishes identically.
 
 ## Main results
 
-* `TauCeti.IsPseudocharacter.map_mul_mul`, `TauCeti.IsPseudocharacter.map_one_sub_mul_mul`,
-  `TauCeti.IsPseudocharacter.map_mul_mul_mul_one_sub_mul`,
-  `TauCeti.IsPseudocharacter.map_mul_mul_one_sub_mul_mul`: the product identities of the trace
-  coordinates and the off-diagonal pairing, `a(y z) = a(y) a(z) + x(y, z)` and its companions.
-* `TauCeti.IsPseudocharacter.map_mul_mul_one_sub_mul_mul_map_mul_mul_one_sub_mul`: the
+* {forward}`TauCeti.IsPseudocharacter.map_mul_mul`,
+  {forward}`TauCeti.IsPseudocharacter.map_one_sub_mul_mul`,
+  {forward}`TauCeti.IsPseudocharacter.map_mul_mul_mul_one_sub_mul`,
+  {forward}`TauCeti.IsPseudocharacter.map_mul_mul_one_sub_mul_mul`: the product identities of the
+  trace coordinates and the off-diagonal pairing, $`a(y z) = a(y) a(z) + x(y, z)` and its
+  companions.
+* {forward}`TauCeti.IsPseudocharacter.map_mul_mul_one_sub_mul_mul_map_mul_mul_one_sub_mul`: the
   off-diagonal pairing has rank at most one.
-* `TauCeti.IsPseudocharacter.trace_matrixModel`,
-  `TauCeti.IsPseudocharacter.matrixModel_apply_idempotent`: the model has trace `τ` and sends `e`
-  to `diag(1, 0)`.
-* `TauCeti.IsPseudocharacter.eq_matrixModel`,
-  `TauCeti.IsPseudocharacter.existsUnique_algHom_trace_eq`: if `x(y₀, z₀)` is a unit, the model
-  is the unique algebra map with trace `τ`, sending `e` to `diag(1, 0)`, with upper right entry `1`
-  at `y₀`.
-* `TauCeti.IsPseudocharacter.exists_eq_diagonal_mul_matrixModel_mul_diagonal`: every algebra map
-  with trace `τ` sending `e` to `diag(1, 0)` is the model conjugated by `diag(1, t)`.
+* {forward}`TauCeti.IsPseudocharacter.trace_matrixModel`,
+  {forward}`TauCeti.IsPseudocharacter.matrixModel_apply_idempotent`: the model has trace $`\tau` and
+  sends $`e` to $`\operatorname{diag}(1, 0)`.
+* {forward}`TauCeti.IsPseudocharacter.eq_matrixModel`,
+  {forward}`TauCeti.IsPseudocharacter.existsUnique_algHom_trace_eq`: if $`x(y_0, z_0)` is a unit,
+  the model is the unique algebra map with trace $`\tau`, sending $`e` to
+  $`\operatorname{diag}(1, 0)`, with upper right entry $`1` at $`y_0`.
+* {forward}`TauCeti.IsPseudocharacter.exists_eq_diagonal_mul_matrixModel_mul_diagonal`: every
+  algebra map with trace $`\tau` sending $`e` to $`\operatorname{diag}(1, 0)` is the model
+  conjugated by $`\operatorname{diag}(1, t)`.
 
-The entries of an algebra map `ρ : S → M₂(A)` with `ρ(e) = diag(1, 0)` are read off its trace by
-`Matrix.trace_apply_mul_of_apply_eq` and its companions in
-`TauCeti.LinearAlgebra.Matrix.Trace.FinTwo`.
+The entries of an algebra map $`\rho : S \to M_2(A)` with $`\rho(e) = \operatorname{diag}(1, 0)` are
+read off its trace by {name}`Matrix.trace_apply_mul_of_apply_eq` and its companions in
+{module}`TauCeti.LinearAlgebra.Matrix.Trace.FinTwo`.
 
 ## References
 
-* L. Pan, *The Fontaine–Mazur conjecture in the residually reducible case*, J. Amer. Math. Soc. 35
+* L. Pan, _The Fontaine–Mazur conjecture in the residually reducible case_, J. Amer. Math. Soc. 35
   (2022), §§2.1.3–2.1.6.
-* J. Bellaïche, G. Chenevier, *Families of Galois representations and Selmer groups*,
+* J. Bellaïche, G. Chenevier, _Families of Galois representations and Selmer groups_,
   Astérisque 324 (2009), §1.3.
 -/
 
@@ -94,11 +104,11 @@ section
 variable {d : ℕ} (hτ : IsPseudocharacter τ d)
 include hτ
 
-/-- Cyclic invariance of `τ`, with both sides given up to reassociation. -/
+/-- Cyclic invariance of {lean}`τ`, with both sides given up to reassociation. -/
 private lemma cyc (p q : S) {s r : S} (hs : s = p * q) (hr : q * p = r) : τ s = τ r := by
   rw [hs, hτ.map_mul_comm, hr]
 
-/-- The off-diagonal pairing vanishes when its second argument is `1`: `x(y, 1) = 0`. -/
+/-- The off-diagonal pairing vanishes when its second argument is $`1`: $`x(y, 1) = 0`. -/
 theorem map_mul_mul_one_sub_eq_zero {e : S} (he : IsIdempotentElem e) (y : S) :
     τ (e * y * (1 - e)) = 0 := by
   rw [hτ.cyc (e * y) (1 - e) (r := 0) (by noncomm_ring) (by
@@ -112,21 +122,21 @@ include hτ
 variable {e : S} (he : IsIdempotentElem e) (he1 : τ e = 1)
 include he he1
 
-/-- `map_mul_mul_mul_of_isIdempotentElem` for the complementary idempotent `1 - e`: the trace is
-multiplicative on the corner `(1 - e) S (1 - e)`, `τ((1 - e) y (1 - e) w) = d(y) d(w)`. -/
+/-- {name}`map_mul_mul_mul_of_isIdempotentElem` for the complementary idempotent $`1 - e`: the trace
+is multiplicative on the corner $`(1 - e) S (1 - e)`, $`\tau((1 - e) y (1 - e) w) = d(y) d(w)`. -/
 theorem map_one_sub_mul_mul_one_sub_mul (y w : S) :
     τ ((1 - e) * y * (1 - e) * w) = τ ((1 - e) * y) * τ ((1 - e) * w) :=
   hτ.map_mul_mul_mul_of_isIdempotentElem he.one_sub (hτ.map_one_sub_eq_one he1) y w
 
-/-- The trace coordinate `a(u) = τ(e u)` is multiplicative up to the off-diagonal pairing:
-`a(y z) = a(y) a(z) + x(y, z)`. -/
+/-- The trace coordinate $`a(u) = \tau(e u)` is multiplicative up to the off-diagonal pairing:
+$`a(y z) = a(y) a(z) + x(y, z)`. -/
 theorem map_mul_mul (y z : S) :
     τ (e * (y * z)) = τ (e * y) * τ (e * z) + τ (e * y * (1 - e) * z) := by
   rw [show e * (y * z) = e * y * e * z + e * y * (1 - e) * z by noncomm_ring, map_add,
     hτ.map_mul_mul_mul_of_isIdempotentElem he he1]
 
-/-- The trace coordinate `d(u) = τ((1 - e) u)` is multiplicative up to the off-diagonal pairing:
-`d(y z) = x(z, y) + d(y) d(z)`. -/
+/-- The trace coordinate $`d(u) = \tau((1 - e) u)` is multiplicative up to the off-diagonal pairing:
+$`d(y z) = x(z, y) + d(y) d(z)`. -/
 theorem map_one_sub_mul_mul (y z : S) :
     τ ((1 - e) * (y * z)) = τ (e * z * (1 - e) * y) + τ ((1 - e) * y) * τ ((1 - e) * z) := by
   have h : τ ((1 - e) * y * e * z) = τ (e * z * (1 - e) * y) :=
@@ -136,7 +146,7 @@ theorem map_one_sub_mul_mul (y z : S) :
   ring
 
 /-- The off-diagonal pairing in its first argument, on a product:
-`x(y z, z₀) = a(y) x(z, z₀) + x(y, z₀) d(z)`. -/
+$`x(y z, z_0) = a(y) x(z, z_0) + x(y, z_0) d(z)`. -/
 theorem map_mul_mul_mul_one_sub_mul (y z z₀ : S) :
     τ (e * (y * z) * (1 - e) * z₀) =
       τ (e * y) * τ (e * z * (1 - e) * z₀) + τ (e * y * (1 - e) * z₀) * τ ((1 - e) * z) := by
@@ -154,7 +164,7 @@ theorem map_mul_mul_mul_one_sub_mul (y z z₀ : S) :
   ring
 
 /-- The off-diagonal pairing in its second argument, on a product:
-`x(y₀, y z) = x(y₀, y) a(z) + d(y) x(y₀, z)`. -/
+$`x(y_0, y z) = x(y_0, y) a(z) + d(y) x(y_0, z)`. -/
 theorem map_mul_mul_one_sub_mul_mul (y₀ y z : S) :
     τ (e * y₀ * (1 - e) * (y * z)) =
       τ (e * y₀ * (1 - e) * y) * τ (e * z) + τ ((1 - e) * y) * τ (e * y₀ * (1 - e) * z) := by
@@ -173,10 +183,10 @@ theorem map_mul_mul_one_sub_mul_mul (y₀ y z : S) :
       e * y₀ * (1 - e) * y * (1 - e) * z by noncomm_ring, map_add, h₁, h₂, h₃, h₄, h₅, h₆]
   ring
 
-/-- **The off-diagonal pairing has rank at most one**: for an idempotent `e` of trace one, the
-pairing `x(y, z) = τ(e y (1 - e) z)` satisfies `x(y, z) x(y₀, z₀) = x(y, z₀) x(y₀, z)`. In a
-matrix realization with `e ↦ diag(1, 0)`, `x(y, z)` is the product `b(y) c(z)` of an upper right
-and a lower left entry. -/
+/-- *The off-diagonal pairing has rank at most one*: for an idempotent {lean}`e` of trace one, the
+pairing $`x(y, z) = \tau(e y (1 - e) z)` satisfies $`x(y, z) x(y_0, z_0) = x(y, z_0) x(y_0, z)`. In
+a matrix realization with $`e \mapsto \operatorname{diag}(1, 0)`, $`x(y, z)` is the product
+$`b(y) c(z)` of an upper right and a lower left entry. -/
 theorem map_mul_mul_one_sub_mul_mul_map_mul_mul_one_sub_mul (y z y₀ z₀ : S) :
     τ (e * y * (1 - e) * z) * τ (e * y₀ * (1 - e) * z₀) =
       τ (e * y * (1 - e) * z₀) * τ (e * y₀ * (1 - e) * z) := by
@@ -199,8 +209,8 @@ omit hτ he1 in
 private lemma map_mul_one_sub_mul_left (z : S) : τ (e * (1 - e) * z) = 0 := by
   rw [mul_sub, mul_one, he.eq, sub_self, zero_mul, map_zero]
 
-/-- The entries `x(y, z₀) / x(y₀, z₀)` and `x(y₀, z)` of the model multiply to `x(y, z)`, when
-either `x(y₀, z₀)` is a unit or the pairing vanishes. -/
+/-- The entries $`x(y, z_0) / x(y_0, z_0)` and $`x(y_0, z)` of the model multiply to $`x(y, z)`,
+when either $`x(y_0, z_0)` is a unit or the pairing vanishes. -/
 private lemma map_offDiag_mul_inverse_mul {y₀ z₀ : S}
     (hx : IsUnit (τ (e * y₀ * (1 - e) * z₀)) ∨ ∀ y z, τ (e * y * (1 - e) * z) = 0) (y z : S) :
     τ (e * y * (1 - e) * z₀) * Ring.inverse (τ (e * y₀ * (1 - e) * z₀)) *
@@ -211,11 +221,12 @@ private lemma map_offDiag_mul_inverse_mul {y₀ z₀ : S}
       Ring.mul_inverse_cancel_right _ _ hx]
   · simp [hx]
 
-/-- **The matrix model of a rank-two pseudocharacter.** For an idempotent `e` with `τ e = 1`, and
-`y₀ z₀` such that `x(y₀, z₀) = τ(e y₀ (1 - e) z₀)` is a unit or the pairing
-`x(y, z) = τ(e y (1 - e) z)` vanishes identically, the algebra map
-`u ↦ !![τ(e u), x(u, z₀) / x(y₀, z₀); x(y₀, u), τ((1 - e) u)]`. Here `/` is multiplication by
-`Ring.inverse`, so the upper right entries vanish when the pairing does. -/
+/-- *The matrix model of a rank-two pseudocharacter.* For an idempotent {lean}`e` with
+{lean}`τ e = 1`, and $`y_0 z_0` such that $`x(y_0, z_0) = \tau(e y_0 (1 - e) z_0)` is a unit or the
+pairing $`x(y, z) = \tau(e y (1 - e) z)` vanishes identically, the algebra map
+$`u \mapsto \begin{pmatrix} \tau(e u) & x(u, z_0) / x(y_0, z_0) \\ x(y_0, u) & \tau((1 - e) u) \end{pmatrix}`.
+Here $`/` is multiplication by {name}`Ring.inverse`, so the upper right entries vanish when the
+pairing does. -/
 noncomputable def matrixModel {y₀ z₀ : S}
     (hx : IsUnit (τ (e * y₀ * (1 - e) * z₀)) ∨ ∀ y z, τ (e * y * (1 - e) * z) = 0) :
     S →ₐ[A] Matrix (Fin 2) (Fin 2) A :=
@@ -249,13 +260,13 @@ theorem matrixModel_apply (u : S) :
         τ (e * y₀ * (1 - e) * u), τ ((1 - e) * u)] :=
   (rfl)
 
-/-- The matrix model has trace `τ`. -/
+/-- The matrix model has trace {lean}`τ`. -/
 @[simp]
 theorem trace_matrixModel (u : S) : (hτ.matrixModel he he1 hx u).trace = τ u := by
   rw [matrixModel_apply, Matrix.trace_fin_two_of, sub_mul, one_mul, map_sub]
   ring
 
-/-- The matrix model sends the idempotent `e` to `diag(1, 0)`. -/
+/-- The matrix model sends the idempotent {lean}`e` to $`\operatorname{diag}(1, 0)`. -/
 @[simp]
 theorem matrixModel_apply_idempotent : hτ.matrixModel he he1 hx e = !![1, 0; 0, 0] := by
   have h₁ : e * y₀ * (1 - e) * e = 0 := by
@@ -264,7 +275,8 @@ theorem matrixModel_apply_idempotent : hτ.matrixModel he he1 hx e = !![1, 0; 0,
   rw [matrixModel_apply, he.eq, he1, map_mul_one_sub_mul_left he, h₁, h₂]
   simp
 
-/-- When `x(y₀, z₀)` is a unit, the upper right entry of the matrix model at `y₀` is `1`. -/
+/-- When $`x(y_0, z_0)` is a unit, the upper right entry of the matrix model at {lean}`y₀` is $`1`.
+-/
 theorem matrixModel_apply_zero_one (hu : IsUnit (τ (e * y₀ * (1 - e) * z₀))) :
     hτ.matrixModel he he1 (.inl hu) y₀ 0 1 = 1 := by
   simp [matrixModel_apply, Ring.mul_inverse_cancel _ hu]
@@ -293,19 +305,22 @@ theorem matrixModel_offDiag_iff :
 variable (hu : IsUnit (τ (e * y₀ * (1 - e) * z₀)))
 include hu
 
-/-- **Uniqueness of the normalized realization.** If `x(y₀, z₀) = τ(e y₀ (1 - e) z₀)` is a unit,
-then an algebra map `ρ : S → M₂(A)` with trace `τ`, with `ρ(e) = diag(1, 0)` and with upper right
-entry `1` at `y₀` is the matrix model: its entries are the trace coordinates
-`!![τ(e u), x(u, z₀) / x(y₀, z₀); x(y₀, u), τ((1 - e) u)]`. -/
+/-- *Uniqueness of the normalized realization.* If $`x(y_0, z_0) = \tau(e y_0 (1 - e) z_0)` is a
+unit, then an algebra map $`\rho : S \to M_2(A)` with trace {lean}`τ`, with
+$`\rho(e) = \operatorname{diag}(1, 0)` and with upper right entry $`1` at {lean}`y₀` is the matrix
+model: its entries are the trace coordinates
+$`\begin{pmatrix} \tau(e u) & x(u, z_0) / x(y_0, z_0) \\ x(y_0, u) & \tau((1 - e) u) \end{pmatrix}`.
+-/
 theorem eq_matrixModel (ρ : S →ₐ[A] Matrix (Fin 2) (Fin 2) A) (hρ : ∀ u, (ρ u).trace = τ u)
     (hρe : ρ e = !![1, 0; 0, 0]) (hρ₀ : ρ y₀ 0 1 = 1) : ρ = hτ.matrixModel he he1 (.inl hu) :=
   AlgHom.ext <| Matrix.apply_eq_of_trace_eq_of_apply_eq (hτ.matrixModel he he1 (.inl hu)) ρ
     (fun u => by rw [trace_matrixModel, hρ]) (hτ.matrixModel_apply_idempotent he he1 _) hρe
     (hτ.matrixModel_apply_zero_one he he1 hu) hρ₀ (z₀ := z₀) (by rwa [trace_matrixModel])
 
-/-- **Existence and uniqueness of the normalized realization.** If `x(y₀, z₀) = τ(e y₀ (1 - e) z₀)`
-is a unit, there is exactly one algebra map `ρ : S → M₂(A)` with trace `τ`, with
-`ρ(e) = diag(1, 0)` and with upper right entry `1` at `y₀`. -/
+/-- *Existence and uniqueness of the normalized realization.* If
+$`x(y_0, z_0) = \tau(e y_0 (1 - e) z_0)` is a unit, there is exactly one algebra map
+$`\rho : S \to M_2(A)` with trace {lean}`τ`, with $`\rho(e) = \operatorname{diag}(1, 0)` and with
+upper right entry $`1` at {lean}`y₀`. -/
 theorem existsUnique_algHom_trace_eq :
     ∃! ρ : S →ₐ[A] Matrix (Fin 2) (Fin 2) A,
       (∀ u, (ρ u).trace = τ u) ∧ ρ e = !![1, 0; 0, 0] ∧ ρ y₀ 0 1 = 1 :=
@@ -314,9 +329,10 @@ theorem existsUnique_algHom_trace_eq :
       hτ.matrixModel_apply_zero_one he he1 hu⟩,
     fun ρ ⟨hρ, hρe, hρ₀⟩ => hτ.eq_matrixModel he he1 hu ρ hρ hρe hρ₀⟩
 
-/-- **Realizations are conjugate.** If `x(y₀, z₀) = τ(e y₀ (1 - e) z₀)` is a unit, then every
-algebra map `ρ : S → M₂(A)` with trace `τ` and `ρ(e) = diag(1, 0)` is the matrix model conjugated
-by `diag(1, t)` for a unit `t`, namely the inverse of the upper right entry of `ρ(y₀)`. -/
+/-- *Realizations are conjugate.* If $`x(y_0, z_0) = \tau(e y_0 (1 - e) z_0)` is a unit, then every
+algebra map $`\rho : S \to M_2(A)` with trace {lean}`τ` and $`\rho(e) = \operatorname{diag}(1, 0)`
+is the matrix model conjugated by $`\operatorname{diag}(1, t)` for a unit $`t`, namely the inverse
+of the upper right entry of $`\rho(y_0)`. -/
 theorem exists_eq_diagonal_mul_matrixModel_mul_diagonal (ρ : S →ₐ[A] Matrix (Fin 2) (Fin 2) A)
     (hρ : ∀ u, (ρ u).trace = τ u) (hρe : ρ e = !![1, 0; 0, 0]) :
     ∃ t : Aˣ, ∀ u, ρ u = Matrix.diagonal ![1, (t : A)] * hτ.matrixModel he he1 (.inl hu) u *

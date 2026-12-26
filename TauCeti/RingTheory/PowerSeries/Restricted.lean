@@ -13,47 +13,55 @@ public import Mathlib.RingTheory.PowerSeries.Trunc
 public import TauCeti.Analysis.Asymptotics.Lemmas
 public import TauCeti.RingTheory.Subring.Basic
 import TauCeti.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted power series and their coefficient algebra
 
-Mathlib's `PowerSeries.IsRestricted` asks the weighted coefficient norms of a power series to
+Mathlib's {name}`PowerSeries.IsRestricted` asks the weighted coefficient norms of a power series to
 tend to zero. A series whose coefficients vanish in every degree past some bound — a polynomial —
 satisfies that condition at every radius, and a series restricted at one radius is restricted at
 every smaller one. Without any ultrametric hypothesis, products of series restricted at one
 radius are restricted at every strictly smaller radius. Over an ultrametric
-normed ring, constant series make the restricted subring an `S`-algebra whenever the coefficient
-ring is an `S`-algebra. Scalar actions are coefficientwise, and scalar towers of the coefficients
+normed ring, constant series make the restricted subring an $`S`-algebra whenever the coefficient
+ring is an $`S`-algebra. Scalar actions are coefficientwise, and scalar towers of the coefficients
 extend to the restricted series. Over a commutative coefficient ring the polynomial inclusion is
 an algebra homomorphism; it gives the comparisons used in Weierstrass division and its quotients.
 
 ## Main results
 
-* `TauCeti.PowerSeries.isRestricted_of_forall_coeff_eq_zero`: a series with a vanishing tail is
-  restricted at every radius.
-* `TauCeti.PowerSeries.isRestricted_of_abs_le`: restrictedness passes to smaller radii, and
-  `TauCeti.PowerSeries.isRestrictedSubring_le_of_abs_le` is the resulting containment of subrings.
-* `TauCeti.PowerSeries.isRestricted_polynomial`: every polynomial is restricted, in particular
-  `X - a` (`TauCeti.PowerSeries.isRestricted_X_sub_C`).
-* `PowerSeries.IsRestricted.summable_norm_coeff_mul_pow`: weighted coefficient norms are
+* {forward}`TauCeti.PowerSeries.isRestricted_of_forall_coeff_eq_zero`: a series with a vanishing
+  tail is restricted at every radius.
+* {forward}`TauCeti.PowerSeries.isRestricted_of_abs_le`: restrictedness passes to smaller radii, and
+  {forward}`TauCeti.PowerSeries.isRestrictedSubring_le_of_abs_le` is the resulting containment of
+  subrings.
+* {forward}`TauCeti.PowerSeries.isRestricted_polynomial`: every polynomial is restricted, in
+  particular $`X - a` ({forward}`TauCeti.PowerSeries.isRestricted_X_sub_C`).
+* {forward}`PowerSeries.IsRestricted.summable_norm_coeff_mul_pow`: weighted coefficient norms are
   summable strictly inside the radius of restrictedness.
-* `PowerSeries.IsRestricted.mul_of_abs_lt`: over any normed ring, a product of series restricted
-  at `c'` is restricted at every `c` with `|c| < |c'|`.
-* `PowerSeries.IsRestricted.subring_zero` and `PowerSeries.IsRestricted.subring_abs`: the
-  restricted subring is everything at the radius `0`, and depends only on `|c|`.
-* `TauCeti.PowerSeries.not_isRestricted_mk_pow`: for `a ≠ 0` and a multiplicative norm, `∑ aⁿ Xⁿ`
-  is not restricted at the radius `‖a‖⁻¹`, and `TauCeti.PowerSeries.not_isRestricted_mk_one`:
-  over a nontrivial normed ring, `∑ Xⁿ` is not restricted at the radius `1`.
-* `PowerSeries.IsRestricted.rescale` and `PowerSeries.IsRestricted.rescale_of_le`: if `f(X)` is
-  restricted at `‖a‖ * c` (or at `r ≥ ‖a‖ * c` with `0 ≤ c`), then `f(aX)` is restricted at `c`.
-* `TauCeti.PowerSeries.coe_algebraMap_isRestrictedSubring` and
-  `TauCeti.PowerSeries.coe_smul_isRestrictedSubring`: scalar maps and scalar multiplication agree
-  with those on the ambient formal series.
-* `TauCeti.PowerSeries.polynomialToRestricted`: the polynomial inclusion as an algebra map.
-* `TauCeti.PowerSeries.exists_isUnit_isMonicOfDegree_mul_eq_of_isUnit_leadingCoeff`: move a unit
-  leading coefficient from a polynomial factor to its restricted-unit cofactor.
-* `PowerSeries.order_eq_of_isUnit_X_pow_mul_finprod_eq`: in `f = u * (X ^ a * ∏ᶠ m, g m)` with a
-  restricted unit `u` and constant-one polynomials `g m`, `f.order = a`.
+* {forward}`PowerSeries.IsRestricted.mul_of_abs_lt`: over any normed ring, a product of series
+  restricted at $`c'` is restricted at every $`c` with $`|c| < |c'|`.
+* {forward}`PowerSeries.IsRestricted.subring_zero` and
+  {forward}`PowerSeries.IsRestricted.subring_abs`: the restricted subring is everything at the
+  radius $`0`, and depends only on $`|c|`.
+* {forward}`TauCeti.PowerSeries.not_isRestricted_mk_pow`: for $`a \ne 0` and a multiplicative norm,
+  $`\sum a^n X^n` is not restricted at the radius $`\|a\|^{-1}`, and
+  {forward}`TauCeti.PowerSeries.not_isRestricted_mk_one`: over a nontrivial normed ring, $`\sum X^n`
+  is not restricted at the radius $`1`.
+* {forward}`PowerSeries.IsRestricted.rescale` and {forward}`PowerSeries.IsRestricted.rescale_of_le`:
+  if $`f(X)` is restricted at $`\|a\| \cdot c` (or at $`r \ge \|a\| \cdot c` with $`0 \le c`), then
+  $`f(aX)` is restricted at $`c`.
+* {forward}`TauCeti.PowerSeries.coe_algebraMap_isRestrictedSubring` and
+  {forward}`TauCeti.PowerSeries.coe_smul_isRestrictedSubring`: scalar maps and scalar multiplication
+  agree with those on the ambient formal series.
+* {forward}`TauCeti.PowerSeries.polynomialToRestricted`: the polynomial inclusion as an algebra map.
+* {forward}`TauCeti.PowerSeries.exists_isUnit_isMonicOfDegree_mul_eq_of_isUnit_leadingCoeff`: move a
+  unit leading coefficient from a polynomial factor to its restricted-unit cofactor.
+* {forward}`PowerSeries.order_eq_of_isUnit_X_pow_mul_finprod_eq`: in
+  $`f = u \cdot (X^a \cdot \prod_m g(m))` with a restricted unit $`u` and constant-one polynomials
+  $`g(m)`, $`\operatorname{order}(f) = a`.
 -/
 
 public section
@@ -62,9 +70,9 @@ namespace TauCeti.PowerSeries
 
 variable {R : Type*} [NormedRing R] {c : ℝ} {f : PowerSeries R}
 
-/-- A power series whose coefficients vanish in every degree `≥ n` is restricted at every radius:
+/-- A power series whose coefficients vanish in every degree $`\ge n` is restricted at every radius:
 its weighted coefficient norms are eventually zero. Such a series is a polynomial of degree less
-than `n`. -/
+than {lean}`n`. -/
 theorem isRestricted_of_forall_coeff_eq_zero {n : ℕ}
     (hf : ∀ m, n ≤ m → f.coeff m = 0) : f.IsRestricted c := by
   rw [PowerSeries.isRestricted_iff']
@@ -73,17 +81,17 @@ theorem isRestricted_of_forall_coeff_eq_zero {n : ℕ}
     simp [hf m hm]
   exact Filter.Tendsto.congr' h tendsto_const_nhds
 
-/-- **Restrictedness passes to smaller radii.** If the weighted coefficient norms of `f` tend to
-zero at the radius `c'`, they do so at every radius `c` with `|c| ≤ |c'|`, being dominated by the
-former. -/
+/-- *Restrictedness passes to smaller radii.* If the weighted coefficient norms of {lean}`f` tend to
+zero at the radius {lean}`c'`, they do so at every radius {lean}`c` with $`|c| \le |c'|`, being
+dominated by the former. -/
 theorem isRestricted_of_abs_le {c' : ℝ} (hf : f.IsRestricted c') (h : |c| ≤ |c'|) :
     f.IsRestricted c := by
   rw [← PowerSeries.isRestricted_abs_iff, PowerSeries.isRestricted_iff'] at hf ⊢
   refine squeeze_zero (fun n ↦ by positivity) (fun n ↦ ?_) hf
   gcongr
 
-/-- Over an ultrametric ring, the subring of series restricted at `c'` lies in the subring of
-series restricted at any `c` with `|c| ≤ |c'|`. -/
+/-- Over an ultrametric ring, the subring of series restricted at {lean}`c'` lies in the subring of
+series restricted at any {lean}`c` with $`|c| \le |c'|`. -/
 theorem isRestrictedSubring_le_of_abs_le [IsUltrametricDist R] {c' : ℝ} (h : |c| ≤ |c'|) :
     PowerSeries.IsRestricted.subring (R := R) c' ≤ PowerSeries.IsRestricted.subring c :=
   fun _ hf ↦ isRestricted_of_abs_le hf h
@@ -94,16 +102,16 @@ theorem isRestricted_polynomial (p : Polynomial R) : (p : PowerSeries R).IsRestr
     rw [Polynomial.coeff_coe]
     exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
 
-/-- The linear polynomial `X - a` is restricted at every radius. -/
+/-- The linear polynomial $`X - a` is restricted at every radius. -/
 theorem isRestricted_X_sub_C (a : R) :
     (PowerSeries.X - PowerSeries.C a : PowerSeries R).IsRestricted c := by
   have h := (isRestricted_polynomial (c := c) (Polynomial.X : Polynomial R)).sub
     (PowerSeries.isRestricted_C c a)
   rwa [Polynomial.coe_X] at h
 
-/-- **Rescaling changes the radius.** If `f(X)` is restricted at the radius `‖a‖ * c`, then
-`f(aX)` is restricted at the radius `c`. No multiplicativity of the norm is needed: the weighted
-coefficient norms of `f(aX)` are eventually dominated by those of `f`. -/
+/-- *Rescaling changes the radius.* If $`f(X)` is restricted at the radius $`\|a\| \cdot c`, then
+$`f(aX)` is restricted at the radius {lean}`c`. No multiplicativity of the norm is needed: the
+weighted coefficient norms of $`f(aX)` are eventually dominated by those of {lean}`f`. -/
 theorem _root_.PowerSeries.IsRestricted.rescale {R : Type*} [NormedCommRing R] {c : ℝ}
     {f : PowerSeries R} {a : R}
     (hf : f.IsRestricted (‖a‖ * c)) : (PowerSeries.rescale a f).IsRestricted c := by
@@ -114,8 +122,9 @@ theorem _root_.PowerSeries.IsRestricted.rescale {R : Type*} [NormedCommRing R] {
   gcongr
   exact (norm_mul_le _ _).trans (by gcongr)
 
-/-- **Rescaling at a bounded radius.** Over any normed commutative ring, if `f` is restricted at
-`r`, `0 ≤ s`, and `‖u‖ * s ≤ r`, then `rescale u f` is restricted at `s`. -/
+/-- *Rescaling at a bounded radius.* Over any normed commutative ring, if {lean}`f` is restricted at
+{lean}`r`, $`0 \le s`, and $`\|u\| \cdot s \le r`, then {lean}`PowerSeries.rescale u f` is
+restricted at {lean}`s`. -/
 theorem _root_.PowerSeries.IsRestricted.rescale_of_le {R : Type*} [NormedCommRing R] {r s : ℝ}
     {u : R} {f : PowerSeries R} (hf : f.IsRestricted r) (hs : 0 ≤ s) (hsr : ‖u‖ * s ≤ r) :
     (PowerSeries.rescale u f).IsRestricted s := by
@@ -123,8 +132,8 @@ theorem _root_.PowerSeries.IsRestricted.rescale_of_le {R : Type*} [NormedCommRin
   exact (isRestricted_of_abs_le hf
     (by rw [abs_of_nonneg hus, abs_of_nonneg (hus.trans hsr)]; exact hsr)).rescale
 
-/-- For `a ≠ 0` over a ring with multiplicative norm, the geometric series `∑ aⁿ Xⁿ` is not
-restricted at the radius `‖a‖⁻¹`: all its weighted coefficient norms there equal `1`. -/
+/-- For $`a \ne 0` over a ring with multiplicative norm, the geometric series $`\sum a^n X^n` is not
+restricted at the radius {lean}`‖a‖⁻¹`: all its weighted coefficient norms there equal $`1`. -/
 theorem not_isRestricted_mk_pow [NormMulClass R] {a : R} (ha : a ≠ 0) :
     ¬(PowerSeries.mk fun n ↦ a ^ n).IsRestricted ‖a‖⁻¹ := by
   intro hf
@@ -135,8 +144,8 @@ theorem not_isRestricted_mk_pow [NormMulClass R] {a : R} (ha : a ≠ 0) :
     one_pow] at h
   exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds h)
 
-/-- Over a nontrivial normed ring, the series `∑ Xⁿ` is not restricted at the radius `1`: all its
-weighted coefficient norms there equal `‖1‖ ≠ 0`. -/
+/-- Over a nontrivial normed ring, the series $`\sum X^n` is not restricted at the radius $`1`: all
+its weighted coefficient norms there equal $`\|1\| \ne 0`. -/
 theorem not_isRestricted_mk_one [Nontrivial R] :
     ¬(PowerSeries.mk 1 : PowerSeries R).IsRestricted 1 := by
   intro hf
@@ -144,7 +153,8 @@ theorem not_isRestricted_mk_one [Nontrivial R] :
   simp only [PowerSeries.coeff_mk, Pi.one_apply, one_pow, mul_one] at h
   exact norm_ne_zero_iff.mpr one_ne_zero (tendsto_nhds_unique tendsto_const_nhds h)
 
-/-- A series restricted at `c` has weighted coefficient norms at `|c|` bounded by some `A ≥ 0`. -/
+/-- A series restricted at {lean}`c` has weighted coefficient norms at $`|c|` bounded by some
+$`A \ge 0`. -/
 theorem _root_.PowerSeries.IsRestricted.exists_nonneg_norm_coeff_mul_pow_le
     (hf : f.IsRestricted c) :
     ∃ A, 0 ≤ A ∧ ∀ n, ‖f.coeff n‖ * |c| ^ n ≤ A := by
@@ -213,8 +223,8 @@ theorem polynomialToRestricted_injective (c : ℝ) :
   simpa only [coe_polynomialToRestricted] using
     congrArg (fun f : PowerSeries.IsRestricted.subring (R := R) c ↦ (f : PowerSeries R)) h
 
-/-- A restricted series whose coefficients vanish from degree `s` onward is the polynomial
-inclusion of its `s`-truncation. -/
+/-- A restricted series whose coefficients vanish from degree {lean}`s` onward is the polynomial
+inclusion of its {lean}`s`-truncation. -/
 theorem polynomialToRestricted_trunc_eq_of_coeff_eq_zero {s : ℕ}
     (r : PowerSeries.IsRestricted.subring (R := R) c)
     (hr : ∀ n, s ≤ n → (r : PowerSeries R).coeff n = 0) :
@@ -263,13 +273,13 @@ section Subring
 
 variable [IsUltrametricDist R]
 
-/-- Membership in the subring of series restricted at `c` is restrictedness at `c`. -/
+/-- Membership in the subring of series restricted at {lean}`c` is restrictedness at {lean}`c`. -/
 @[simp]
 theorem IsRestricted.mem_subring : f ∈ IsRestricted.subring c ↔ f.IsRestricted c :=
   Iff.rfl
 
-/-- At the radius `0` every series is restricted, its weighted coefficient norms vanishing past
-degree `0`, so the restricted subring is the whole ring of power series. -/
+/-- At the radius $`0` every series is restricted, its weighted coefficient norms vanishing past
+degree $`0`, so the restricted subring is the whole ring of power series. -/
 @[simp]
 theorem IsRestricted.subring_zero : IsRestricted.subring (R := R) 0 = ⊤ := by
   refine (Subring.eq_top_iff' _).mpr fun f ↦ ?_
@@ -301,11 +311,11 @@ theorem IsRestricted.summable_norm_coeff_mul_pow (hf : f.IsRestricted c') {t : �
     _ ≤ B * (|t| / |c'|) ^ n :=
       mul_le_mul_of_nonneg_right (hB n) (by positivity)
 
-/-- **Products of restricted series at a smaller radius.** Over any normed ring, if `f` and `g`
-are restricted at the radius `c'`, then `f * g` is restricted at every radius `c` with
-`|c| < |c'|`: the weighted coefficient norms of `f * g` at `c'` grow at most linearly, and the
-geometric factor `(|c| / |c'|)ⁿ` absorbs this growth. Over an ultrametric ring no radius is lost
-(`MvPowerSeries.IsRestricted.mul`). -/
+/-- *Products of restricted series at a smaller radius.* Over any normed ring, if {lean}`f` and
+{lean}`g` are restricted at the radius {lean}`c'`, then $`f \cdot g` is restricted at every radius
+{lean}`c` with $`|c| < |c'|`: the weighted coefficient norms of $`f \cdot g` at {lean}`c'` grow at
+most linearly, and the geometric factor $`(|c| / |c'|)^n` absorbs this growth. Over an ultrametric
+ring no radius is lost ({name}`MvPowerSeries.IsRestricted.mul`). -/
 theorem IsRestricted.mul_of_abs_lt (hf : f.IsRestricted c') (hg : g.IsRestricted c')
     (h : |c| < |c'|) : (f * g).IsRestricted c := by
   obtain ⟨A, hA0, hA⟩ := hf.exists_nonneg_norm_coeff_mul_pow_le
@@ -342,9 +352,9 @@ theorem IsRestricted.mul_of_abs_lt (hf : f.IsRestricted c') (hg : g.IsRestricted
       rw [Finset.sum_const, Finset.Nat.card_antidiagonal]
       ring
 
-/-- In a factorisation `f = u * (X ^ a * ∏ᶠ m, g m)` on a closed disc of radius `r`, where `u` is a
-restricted unit and every factor `g m` has constant coefficient `1`, the exponent `a` is the order
-of vanishing `f.order` at zero. -/
+/-- In a factorisation $`f = u \cdot (X^a \cdot \prod_m g(m))` on a closed disc of radius {lean}`r`,
+where {lean}`u` is a restricted unit and every factor $`g(m)` has constant coefficient $`1`, the
+exponent {lean}`a` is the order of vanishing {lean}`f.order` at zero. -/
 theorem order_eq_of_isUnit_X_pow_mul_finprod_eq {R ι : Type*} [NormedCommRing R]
     [IsUltrametricDist R] [Nontrivial R] {f : PowerSeries R} {r : ℝ}
     {u : IsRestricted.subring (R := R) r} (hu : IsUnit u) {a : ℕ} {g : ι → Polynomial R}

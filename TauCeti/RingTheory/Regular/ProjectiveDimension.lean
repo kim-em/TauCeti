@@ -24,93 +24,99 @@ import TauCeti.Algebra.Module.Projective.Quotient
 import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
 import TauCeti.RingTheory.Flat.NonZeroDivisors
 import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective dimension along the quotient by a nonzerodivisor
 
-Let `x` be a nonzerodivisor of a commutative ring `R`. A module `L` over `R ⧸ (x)` is also an
-`R`-module, and its projective dimension grows by at most one:
+Let $`x` be a nonzerodivisor of a commutative ring $`R`. A module $`L` over $`R / (x)` is also an
+$`R`-module, and its projective dimension grows by at most one:
 
-```text
+```
 pd_R L ≤ pd_{R ⧸ (x)} L + 1.
 ```
 
-In the other direction, reducing an `R`-module `M` on which `x` is regular does not increase the
+In the other direction, reducing an $`R`-module $`M` on which $`x` is regular does not increase the
 projective dimension:
 
-```text
+```
 pd_{R ⧸ (x)} (M ⧸ x M) ≤ pd_R M.
 ```
 
-A projective `R ⧸ (x)`-module is a retract of `G ⧸ x G` for a projective `R`-module `G`, and
-`0 → G → G → G ⧸ x G → 0`, the first map being multiplication by `x`, shows that `G ⧸ x G` has
-projective dimension at most one over `R`. Dimension shifting along a projective presentation over
-`R ⧸ (x)` then gives the bound in general, because restriction of scalars is exact.
+A projective $`R / (x)`-module is a retract of $`G / x G` for a projective $`R`-module $`G`, and
+$`0 \to G \to G \to G / x G \to 0`, the first map being multiplication by $`x`, shows that
+$`G / x G` has projective dimension at most one over $`R`. Dimension shifting along a projective
+presentation over $`R / (x)` then gives the bound in general, because restriction of scalars is
+exact.
 
 This is the change-of-rings step in the induction proving that every module over a regular local
-ring of dimension `d` has projective dimension at most `d`: there `x` is a parameter and
-`R ⧸ (x)` is regular of dimension `d - 1`.
+ring of dimension $`d` has projective dimension at most $`d`: there $`x` is a parameter and
+$`R / (x)` is regular of dimension $`d - 1`.
 
-When `x` is not a unit, the module `R ⧸ (x)` attains the first bound: it is projective over
-`R ⧸ (x)`, and it has projective dimension exactly one over `R` because it is not flat, hence not
+When $`x` is not a unit, the module $`R / (x)` attains the first bound: it is projective over
+$`R / (x)`, and it has projective dimension exactly one over $`R` because it is not flat, hence not
 projective.
 
-For the reduction, a projective presentation `0 → K → P → M → 0` stays short exact modulo `x`,
-because `x` is regular on `M`; the reduction of the projective module `P` is projective over
-`R ⧸ (x)`, and `x` is again regular on `K ⊆ P`, so induction on the projective dimension applies.
-This is the change-of-rings step in Serre's theorem that a Noetherian local ring whose residue
-field has finite projective dimension is regular.
+For the reduction, a projective presentation $`0 \to K \to P \to M \to 0` stays short exact modulo
+$`x`, because $`x` is regular on $`M`; the reduction of the projective module $`P` is projective
+over $`R / (x)`, and $`x` is again regular on $`K \subseteq P`, so induction on the projective
+dimension applies. This is the change-of-rings step in Serre's theorem that a Noetherian local ring
+whose residue field has finite projective dimension is regular.
 
-When every `R`-module has projective dimension at most a uniform finite bound, each projective
-syzygy step `0 → X₁ → P → X₃ → 0` over `R ⧸ (x)` has middle term of projective dimension at most
-one over `R`, so dimension shifting lowers the bound on `R`-projective dimension by one per step
-until it reaches one.
+When every $`R`-module has projective dimension at most a uniform finite bound, each projective
+syzygy step $`0 \to X_1 \to P \to X_3 \to 0` over $`R / (x)` has middle term of projective dimension
+at most one over $`R`, so dimension shifting lowers the bound on $`R`-projective dimension by one
+per step until it reaches one.
 
 ## Main results
 
-* `ModuleCat.hasProjectiveDimensionLT_restrictScalars_of_projective`: a projective
-  `R ⧸ (x)`-module has projective dimension at most one over `R`.
-* `ModuleCat.hasProjectiveDimensionLE_restrictScalars_quotient`: if an `R ⧸ (x)`-module has
-  projective dimension at most `n`, then it has projective dimension at most `n + 1` over `R`.
-* `ModuleCat.hasProjectiveDimensionLE_of_isScalarTower_quotient`: the same bound for an
-  `R`-module carrying a compatible `R ⧸ (x)`-module structure.
-* `ModuleCat.projectiveDimension_quotient_span_singleton_eq_one`: if `x` is not a unit, then
-  `R ⧸ (x)` has projective dimension exactly one over `R`.
-* `ModuleCat.hasProjectiveDimensionLE_quotient_smul_top`: if `x` is regular on an `R`-module `M`
-  of projective dimension at most `n`, then `M ⧸ x M` has projective dimension at most `n` over
-  `R ⧸ (x)`.
-* `ModuleCat.projectiveDimension_quotient_smul_top` and
-  `ModuleCat.hasProjectiveDimensionLE_quotient_smul_top_iff`: over a Noetherian local ring, if
-  `x ∈ 𝔪` is a nonzerodivisor which is regular on a finite module `M`, then `M ⧸ x M` has the
-  same projective dimension over `R ⧸ (x)` as `M` has over `R`.
-* `ModuleCat.hasProjectiveDimensionLE_restrictScalars_of_isSyzygy`: if every `R`-module has
-  projective dimension at most `r + 1 + k`, every `k`-th projective syzygy over `R ⧸ (x)` has
-  projective dimension at most `r + 1` over `R`.
-* `ModuleCat.hasProjectiveDimensionLE_one_restrictScalars_of_isSyzygy`: if every `R`-module has
-  projective dimension at most `d` and `d ≤ k + 1`, every `k`-th projective syzygy over `R ⧸ (x)`
-  has projective dimension at most one over `R`.
+* {forward}`ModuleCat.hasProjectiveDimensionLT_restrictScalars_of_projective`: a projective
+  $`R / (x)`-module has projective dimension at most one over $`R`.
+* {forward}`ModuleCat.hasProjectiveDimensionLE_restrictScalars_quotient`: if an $`R / (x)`-module
+  has projective dimension at most $`n`, then it has projective dimension at most $`n + 1` over
+  $`R`.
+* {forward}`ModuleCat.hasProjectiveDimensionLE_of_isScalarTower_quotient`: the same bound for an
+  $`R`-module carrying a compatible $`R / (x)`-module structure.
+* {forward}`ModuleCat.projectiveDimension_quotient_span_singleton_eq_one`: if $`x` is not a unit,
+  then $`R / (x)` has projective dimension exactly one over $`R`.
+* {forward}`ModuleCat.hasProjectiveDimensionLE_quotient_smul_top`: if $`x` is regular on an
+  $`R`-module $`M` of projective dimension at most $`n`, then $`M / x M` has projective dimension at
+  most $`n` over $`R / (x)`.
+* {forward}`ModuleCat.projectiveDimension_quotient_smul_top` and
+  {forward}`ModuleCat.hasProjectiveDimensionLE_quotient_smul_top_iff`: over a Noetherian local ring,
+  if $`x \in \mathfrak{m}` is a nonzerodivisor which is regular on a finite module $`M`, then
+  $`M / x M` has the same projective dimension over $`R / (x)` as $`M` has over $`R`.
+* {forward}`ModuleCat.hasProjectiveDimensionLE_restrictScalars_of_isSyzygy`: if every $`R`-module
+  has projective dimension at most $`r + 1 + k`, every $`k`-th projective syzygy over $`R / (x)` has
+  projective dimension at most $`r + 1` over $`R`.
+* {forward}`ModuleCat.hasProjectiveDimensionLE_one_restrictScalars_of_isSyzygy`: if every
+  $`R`-module has projective dimension at most $`d` and $`d \le k + 1`, every $`k`-th projective
+  syzygy over $`R / (x)` has projective dimension at most one over $`R`.
 
-Over a Noetherian local ring `R` with `x` in the maximal ideal, the reduction is an equality for
-a finite module `M`:
+Over a Noetherian local ring $`R` with $`x` in the maximal ideal, the reduction is an equality for
+a finite module $`M`:
 
-```text
+```
 pd_{R ⧸ (x)} (M ⧸ x M) = pd_R M.
 ```
 
-Indeed `pd_R (M ⧸ x M) = pd_R M + 1` (Mathlib's
-`ModuleCat.projectiveDimension_quotSMulTop_eq_succ_of_isSMulRegular`), and the first bound
-applied to `L = M ⧸ x M` gives `pd_R (M ⧸ x M) ≤ pd_{R ⧸ (x)} (M ⧸ x M) + 1`. If `M ⧸ x M` is zero,
-then so is `M`, by Nakayama's lemma.
+Indeed $`\operatorname{pd}_R(M / x M) = \operatorname{pd}_R(M) + 1` (Mathlib's
+{name}`ModuleCat.projectiveDimension_quotSMulTop_eq_succ_of_isSMulRegular`), and the first bound
+applied to $`L = M / x M` gives
+$`\operatorname{pd}_R(M / x M) \le \operatorname{pd}_{R / (x)}(M / x M) + 1`. If $`M / x M` is zero,
+then so is $`M`, by Nakayama's lemma.
 
 Apart from this equality, no finiteness or locality is assumed: the bounds hold for all modules.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Section 19, the lemmas preceding Theorem 19.2.
-* W. Bruns and J. Herzog, *Cohen–Macaulay Rings*, Lemma 1.3.5, for the equality over a Noetherian
+* H. Matsumura, _Commutative Ring Theory_, Section 19, the lemmas preceding Theorem 19.2.
+* W. Bruns and J. Herzog, _Cohen–Macaulay Rings_, Lemma 1.3.5, for the equality over a Noetherian
   local ring.
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5.
 -/
 
 public section
@@ -123,8 +129,8 @@ namespace ModuleCat
 
 variable {R : Type u} [CommRing R] [Small.{v} R] {x : R}
 
-/-- A projective module over `R ⧸ (x)`, for a nonzerodivisor `x`, has projective dimension at
-most one over `R`. -/
+/-- A projective module over $`R / (x)`, for a nonzerodivisor {lean}`x`, has projective dimension at
+most one over {lean}`R`. -/
 theorem hasProjectiveDimensionLT_restrictScalars_of_projective (hx : x ∈ nonZeroDivisors R)
     (P : ModuleCat.{v} (R ⧸ span {x})) [Projective P] :
     HasProjectiveDimensionLT ((restrictScalars.{v} (Ideal.Quotient.mk (span {x}))).obj P) 2 := by
@@ -171,9 +177,9 @@ theorem hasProjectiveDimensionLT_restrictScalars_of_projective (hx : x ∈ nonZe
         ≪≫ (restrictScalarsAlgebraMapIso (S := R ⧸ I) Q).symm) 2
   exact (ret.map F).hasProjectiveDimensionLT 2
 
-/-- **Change of rings for projective dimension.** If `x` is a nonzerodivisor of `R` and an
-`R ⧸ (x)`-module `L` has projective dimension at most `n`, then `L` has projective dimension at
-most `n + 1` as an `R`-module. -/
+/-- *Change of rings for projective dimension.* If {lean}`x` is a nonzerodivisor of {lean}`R` and an
+$`R / (x)`-module {lean}`L` has projective dimension at most {lean}`n`, then {lean}`L` has
+projective dimension at most $`n + 1` as an {lean}`R`-module. -/
 theorem hasProjectiveDimensionLE_restrictScalars_quotient (hx : x ∈ nonZeroDivisors R) (n : ℕ)
     (L : ModuleCat.{v} (R ⧸ span {x})) [HasProjectiveDimensionLE L n] :
     HasProjectiveDimensionLE ((restrictScalars.{v} (Ideal.Quotient.mk (span {x}))).obj L)
@@ -195,9 +201,9 @@ theorem hasProjectiveDimensionLE_restrictScalars_quotient (hx : x ∈ nonZeroDiv
     exact hSR.hasProjectiveDimensionLT_X₃ (n + 2) (ih _)
       (hasProjectiveDimensionLT_of_ge _ 2 (n + 3) (by omega))
 
-/-- **Change of rings for projective dimension**, for an `R`-module with a compatible
-`R ⧸ (x)`-module structure: if its projective dimension over `R ⧸ (x)` is at most `n`, then its
-projective dimension over `R` is at most `n + 1`. -/
+/-- *Change of rings for projective dimension*, for an {lean}`R`-module with a compatible
+$`R / (x)`-module structure: if its projective dimension over $`R / (x)` is at most {lean}`n`, then
+its projective dimension over {lean}`R` is at most $`n + 1`. -/
 theorem hasProjectiveDimensionLE_of_isScalarTower_quotient (hx : x ∈ nonZeroDivisors R) (n : ℕ)
     (L : Type v) [AddCommGroup L] [Module R L] [Module (R ⧸ span {x}) L]
     [IsScalarTower R (R ⧸ span {x}) L] [HasProjectiveDimensionLE (of (R ⧸ span {x}) L) n] :
@@ -205,8 +211,9 @@ theorem hasProjectiveDimensionLE_of_isScalarTower_quotient (hx : x ∈ nonZeroDi
   have := hasProjectiveDimensionLE_restrictScalars_quotient hx n (of (R ⧸ span {x}) L)
   hasProjectiveDimensionLT_of_iso (restrictScalarsAlgebraMapIso (S := R ⧸ span {x}) L) (n + 2)
 
-/-- The quotient `R ⧸ (x)` by a nonzerodivisor `x` that is not a unit has projective dimension
-exactly one over `R`: it is free over `R ⧸ (x)`, and it is not flat over `R`. -/
+/-- The quotient $`R / (x)` by a nonzerodivisor {lean}`x` that is not a unit has projective
+dimension exactly one over {lean}`R`: it is free over $`R / (x)`, and it is not flat over {lean}`R`.
+-/
 theorem projectiveDimension_quotient_span_singleton_eq_one (hx : x ∈ nonZeroDivisors R)
     (hx' : ¬ IsUnit x) : projectiveDimension (of R (Shrink.{v} (R ⧸ span {x}))) = 1 := by
   have : Module.Projective (R ⧸ span {x}) (Shrink.{v} (R ⧸ span {x})) :=
@@ -224,9 +231,9 @@ theorem projectiveDimension_quotient_span_singleton_eq_one (hx : x ∈ nonZeroDi
     (fun h ↦ hx' (Ideal.span_singleton_eq_top.mp h)) hx (Ideal.mem_span_singleton_self x)
     inferInstance
 
-/-- **Change of rings for projective dimension, by reduction.** If `x` is a nonzerodivisor of `R`
-which is regular on an `R`-module `M` of projective dimension at most `n`, then `M ⧸ x M` has
-projective dimension at most `n` over `R ⧸ (x)`. -/
+/-- *Change of rings for projective dimension, by reduction.* If {lean}`x` is a nonzerodivisor of
+{lean}`R` which is regular on an {lean}`R`-module {lean}`M` of projective dimension at most
+{lean}`n`, then $`M / x M` has projective dimension at most {lean}`n` over $`R / (x)`. -/
 theorem hasProjectiveDimensionLE_quotient_smul_top (hx : x ∈ nonZeroDivisors R) (n : ℕ)
     (M : ModuleCat.{v} R) (hM : IsSMulRegular M x) [HasProjectiveDimensionLE M n] :
     HasProjectiveDimensionLE (of (R ⧸ span {x}) (M ⧸ span {x} • (⊤ : Submodule R M))) n := by
@@ -261,9 +268,9 @@ theorem hasProjectiveDimensionLE_quotient_smul_top (hx : x ∈ nonZeroDivisors R
     exact hT.hasProjectiveDimensionLT_X₃ (n + 1) inferInstance
       (hasProjectiveDimensionLT_of_ge _ 1 _ (by omega))
 
-/-- Every `k`-th projective syzygy over `R ⧸ (x)`, for a nonzerodivisor `x`, lowers a uniform
-projective-dimension bound `r + 1 + k` over `R` to `r + 1`: each projective syzygy step has middle
-term of projective dimension at most one over `R`. -/
+/-- Every {lean}`k`-th projective syzygy over $`R / (x)`, for a nonzerodivisor {lean}`x`, lowers a
+uniform projective-dimension bound $`r + 1 + k` over {lean}`R` to $`r + 1`: each projective syzygy
+step has middle term of projective dimension at most one over {lean}`R`. -/
 theorem hasProjectiveDimensionLE_restrictScalars_of_isSyzygy
     (hx : x ∈ nonZeroDivisors R) {k r : ℕ}
     {M : ModuleCat.{v} (R ⧸ span {x})}
@@ -289,9 +296,9 @@ theorem hasProjectiveDimensionLE_restrictScalars_of_isSyzygy
         (hasProjectiveDimensionLT_of_ge (F.obj T.X₂) 2 (r + 2) (by omega)) hX₃_dim
     exact hasProjectiveDimensionLT_of_iso (F.mapIso e.symm) (r + 2)
 
-/-- Over `R ⧸ (x)`, for a nonzerodivisor `x` of a ring `R` of global dimension at most `d`, every
-`k`-th projective syzygy of an `R ⧸ (x)`-module with `d ≤ k + 1` (in particular every `d`-th
-syzygy) has projective dimension at most one over `R`. -/
+/-- Over $`R / (x)`, for a nonzerodivisor {lean}`x` of a ring {lean}`R` of global dimension at most
+{lean}`d`, every {lean}`k`-th projective syzygy of an $`R / (x)`-module with $`d \le k + 1` (in
+particular every {lean}`d`-th syzygy) has projective dimension at most one over {lean}`R`. -/
 theorem hasProjectiveDimensionLE_one_restrictScalars_of_isSyzygy
     (hx : x ∈ nonZeroDivisors R) {d k : ℕ} (hdk : d ≤ k + 1)
     {M : ModuleCat.{v} (R ⧸ span {x})}
@@ -309,9 +316,10 @@ open IsLocalRing
 
 variable [IsLocalRing R] [IsNoetherianRing R]
 
-/-- **Reduction modulo a regular element preserves projective dimension.** Over a Noetherian local
-ring `R`, let `x ∈ 𝔪` be a nonzerodivisor which is regular on a finite `R`-module `M`. Then
-`M ⧸ x M` has the same projective dimension over `R ⧸ (x)` as `M` has over `R`. -/
+/-- *Reduction modulo a regular element preserves projective dimension.* Over a Noetherian local
+ring {lean}`R`, let $`x \in \mathfrak{m}` be a nonzerodivisor which is regular on a finite
+{lean}`R`-module {lean}`M`. Then $`M / x M` has the same projective dimension over $`R / (x)` as
+{lean}`M` has over {lean}`R`. -/
 theorem projectiveDimension_quotient_smul_top (hx : x ∈ nonZeroDivisors R)
     (hxm : x ∈ maximalIdeal R) (M : ModuleCat.{v} R) [Module.Finite R M] (hM : IsSMulRegular M x) :
     projectiveDimension (of (R ⧸ span {x}) (M ⧸ span {x} • (⊤ : Submodule R M))) =
@@ -346,9 +354,10 @@ theorem projectiveDimension_quotient_smul_top (hx : x ∈ nonZeroDivisors R)
         ENat.WithBot.add_le_add_one_right_iff] at h
       exact (projectiveDimension_le_iff M n).mp h
 
-/-- Over a Noetherian local ring `R`, if `x ∈ 𝔪` is a nonzerodivisor which is regular on a finite
-`R`-module `M`, then `M ⧸ x M` has projective dimension at most `n` over `R ⧸ (x)` if and only if
-`M` has projective dimension at most `n` over `R`. -/
+/-- Over a Noetherian local ring {lean}`R`, if $`x \in \mathfrak{m}` is a nonzerodivisor which is
+regular on a finite {lean}`R`-module {lean}`M`, then $`M / x M` has projective dimension at most
+{lean}`n` over $`R / (x)` if and only if {lean}`M` has projective dimension at most {lean}`n` over
+{lean}`R`. -/
 theorem hasProjectiveDimensionLE_quotient_smul_top_iff (hx : x ∈ nonZeroDivisors R)
     (hxm : x ∈ maximalIdeal R) (M : ModuleCat.{v} R) [Module.Finite R M] (hM : IsSMulRegular M x)
     (n : ℕ) :

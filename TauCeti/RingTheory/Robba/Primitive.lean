@@ -11,66 +11,73 @@ public import TauCeti.RingTheory.LaurentSeries.Primitive
 public import TauCeti.RingTheory.Robba.Basic
 
 import TauCeti.Analysis.Normed.Field.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Termwise derivatives and primitives of Laurent series on annuli
 
-A two-sided coefficient family `a : ℤ → V` stands for the Laurent series `f = ∑_{n ∈ ℤ} aₙ tⁿ`, and
-it defines a function on the open annulus `{r < |t| < s}` when it converges
-(`TauCeti.LaurentConvergesAt`) at every radius `r < ρ < s`. This file differentiates and integrates
-such series term by term, and proves that a differential `f dt` on an open annulus over a field of
-characteristic zero has a primitive on the same annulus exactly when its residue, the coefficient
-`a₋₁` of `t⁻¹`, vanishes. The primitive is then unique up to an additive constant.
+A two-sided coefficient family $`a : \mathbb{Z} \to V` stands for the Laurent series
+$`f = \sum_{n \in \mathbb{Z}} a_n t^n`, and it defines a function on the open annulus
+$`\{r < |t| < s\}` when it converges ({name}`TauCeti.LaurentConvergesAt`) at every radius
+$`r < \rho < s`. This file differentiates and integrates such series term by term, and proves that a
+differential $`f \, dt` on an open annulus over a field of characteristic zero has a primitive on
+the same annulus exactly when its residue, the coefficient $`a_{-1}` of $`t^{-1}`, vanishes. The
+primitive is then unique up to an additive constant.
 
-The derivative `∑ aₙ tⁿ ↦ ∑ n aₙ tⁿ⁻¹` never has a `t⁻¹` term, so the residue is an obstruction.
-Conversely, for `a₋₁ = 0` the termwise primitive `∑_{n ≠ -1} aₙ tⁿ⁺¹ / (n + 1)` converges on the
-whole open annulus: the inverses `‖(n + 1)⁻¹‖` grow at most polynomially in `n`
-(`NormedField.exists_norm_inv_natCast_le_rpow`), and convergence at radii slightly larger and
-slightly smaller than `ρ` absorbs this growth at the two tails. Convergence at the single radius
-`ρ` is not enough: over `ℚ_p` the family with `a_{p^k - 1} = p ^ k` converges on `|t| = 1`, but
-its primitive `∑ t^(p^k)` does not. This is why annuli are open sets of radii here. Over an
-ultrametric field the derivative needs no such room: it preserves convergence at every radius and
-satisfies `|f'|_ρ ≤ ρ⁻¹ |f|_ρ`.
+The derivative $`\sum a_n t^n \mapsto \sum n a_n t^{n-1}` never has a $`t^{-1}` term, so the residue
+is an obstruction. Conversely, for $`a_{-1} = 0` the termwise primitive
+$`\sum_{n \ne -1} a_n t^{n+1} / (n + 1)` converges on the whole open annulus: the inverses
+$`\|(n + 1)^{-1}\|` grow at most polynomially in $`n`
+({name}`NormedField.exists_norm_inv_natCast_le_rpow`), and convergence at radii slightly larger and
+slightly smaller than $`\rho` absorbs this growth at the two tails. Convergence at the single radius
+$`\rho` is not enough: over $`\mathbb{Q}_p` the family with $`a_{p^k - 1} = p^k` converges on
+$`|t| = 1`, but its primitive $`\sum t^{p^k}` does not. This is why annuli are open sets of radii
+here. Over an ultrametric field the derivative needs no such room: it preserves convergence at every
+radius and satisfies $`|f'|_{\rho} \le \rho^{-1} |f|_{\rho}`.
 
-The obstruction is the reason the logarithm enters `p`-adic integration: on an annulus `dt / t`
+The obstruction is the reason the logarithm enters $`p`-adic integration: on an annulus $`dt / t`
 has no analytic primitive.
 
-The algebraic part adapts the formal primitive `TauCeti.laurentSeriesPrimitive`
-(`TauCeti/RingTheory/LaurentSeries/Primitive.lean`) from formal Laurent series, whose support is
+The algebraic part adapts the formal primitive {name}`TauCeti.laurentSeriesPrimitive`
+({module}`TauCeti.RingTheory.LaurentSeries.Primitive`) from formal Laurent series, whose support is
 bounded below, to coefficient families with unbounded negative support;
-`TauCeti.laurentPrimitive_coeff` identifies the two on formal Laurent series.
+{forward}`TauCeti.laurentPrimitive_coeff` identifies the two on formal Laurent series.
 
 ## Main definitions
 
-* `TauCeti.laurentDerivative`: the termwise derivative of a coefficient family.
-* `TauCeti.laurentPrimitive`: the termwise primitive with zero constant coefficient.
+* {forward}`TauCeti.laurentDerivative`: the termwise derivative of a coefficient family.
+* {forward}`TauCeti.laurentPrimitive`: the termwise primitive with zero constant coefficient.
 
 ## Main results
 
-* `TauCeti.laurentDerivative_apply_neg_one`: a derivative has zero residue.
-* `TauCeti.laurentDerivative_eq_zero_iff_eq_single`: without additive torsion, the families with
-  zero derivative are the constants.
-* `TauCeti.laurentDerivative_laurentPrimitive`, `TauCeti.laurentPrimitive_laurentDerivative`:
-  differentiation and integration are inverse up to the residue and the constant term.
-* `TauCeti.laurentDerivative_coeff`, `TauCeti.laurentPrimitive_coeff`: on formal Laurent series
-  the termwise operations are `LaurentSeries.derivative` and `TauCeti.laurentSeriesPrimitive`.
-* `TauCeti.LaurentConvergesAt.laurentDerivative`, `TauCeti.laurentGaussNorm_laurentDerivative_le`:
-  over an ultrametric group the derivative converges wherever the series does, with
-  `|f'|_ρ ≤ ρ⁻¹ |f|_ρ`.
-* `TauCeti.LaurentConvergesAt.laurentPrimitive`: the primitive converges at `ρ` when the series
-  converges at radii on both sides of `ρ`.
-* `TauCeti.exists_laurentDerivative_eq_iff`: on an open set of positive radii, a convergent
+* {forward}`TauCeti.laurentDerivative_apply_neg_one`: a derivative has zero residue.
+* {forward}`TauCeti.laurentDerivative_eq_zero_iff_eq_single`: without additive torsion, the families
+  with zero derivative are the constants.
+* {forward}`TauCeti.laurentDerivative_laurentPrimitive`,
+  {forward}`TauCeti.laurentPrimitive_laurentDerivative`: differentiation and integration are inverse
+  up to the residue and the constant term.
+* {forward}`TauCeti.laurentDerivative_coeff`, {forward}`TauCeti.laurentPrimitive_coeff`: on formal
+  Laurent series the termwise operations are {name}`LaurentSeries.derivative` and
+  {name}`TauCeti.laurentSeriesPrimitive`.
+* {forward}`TauCeti.LaurentConvergesAt.laurentDerivative`,
+  {forward}`TauCeti.laurentGaussNorm_laurentDerivative_le`: over an ultrametric group the derivative
+  converges wherever the series does, with $`|f'|_{\rho} \le \rho^{-1} |f|_{\rho}`.
+* {forward}`TauCeti.LaurentConvergesAt.laurentPrimitive`: the primitive converges at $`\rho` when
+  the series converges at radii on both sides of $`\rho`.
+* {forward}`TauCeti.exists_laurentDerivative_eq_iff`: on an open set of positive radii, a convergent
   Laurent series has a convergent primitive if and only if its residue vanishes.
-* `TauCeti.eq_laurentPrimitive_add_single_iff`, `TauCeti.existsUnique_laurentDerivative_eq`: the
-  primitives of a residue-free series differ by constants, and a convergent primitive is unique
-  once its constant coefficient is fixed.
+* {forward}`TauCeti.eq_laurentPrimitive_add_single_iff`,
+  {forward}`TauCeti.existsUnique_laurentDerivative_eq`: the primitives of a residue-free series
+  differ by constants, and a convergent primitive is unique once its constant coefficient is fixed.
 
 ## References
 
 * J. S. Balakrishnan, R. W. Bradshaw, K. S. Kedlaya, *Explicit Coleman integration for
   hyperelliptic curves*, ANTS IX, LNCS 6197 (2010), §2, Definition 1 and Remark 2.
-* A. Besser, *Coleman integration using the Tannakian formalism*, Math. Ann. 322 (2002), §5.
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview*, Int. J. Number
+* A. Besser, _Coleman integration using the Tannakian formalism_, Math. Ann. 322 (2002), §5.
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_, Int. J. Number
   Theory 1 (2005), Example 4.1.11 and Definition 5.1.1.
 -/
 
@@ -86,8 +93,8 @@ section Derivative
 
 variable (S : Type*) {V : Type*} [Semiring S] [AddCommGroup V] [Module S V]
 
-/-- The termwise derivative `∑ aₙ tⁿ ↦ ∑ n aₙ tⁿ⁻¹` of a two-sided Laurent coefficient family.
-Its coefficient at `n` is `(n + 1) • aₙ₊₁`. -/
+/-- The termwise derivative $`\sum a_n t^n \mapsto \sum n a_n t^{n-1}` of a two-sided Laurent
+coefficient family. Its coefficient at $`n` is $`(n + 1) \cdot a_{n+1}`. -/
 def laurentDerivative : (ℤ → V) →ₗ[S] ℤ → V where
   toFun a n := (n + 1) • a (n + 1)
   map_add' a b := funext fun n ↦ smul_add _ (a (n + 1)) (b (n + 1))
@@ -100,16 +107,16 @@ theorem laurentDerivative_apply (a : ℤ → V) (n : ℤ) :
     laurentDerivative S a n = (n + 1) • a (n + 1) :=
   (rfl)
 
-/-- The coefficient of `tⁿ⁻¹` in the derivative is `n aₙ`. -/
+/-- The coefficient of $`t^{n-1}` in the derivative is $`n a_n`. -/
 theorem laurentDerivative_apply_sub_one (a : ℤ → V) (n : ℤ) :
     laurentDerivative S a (n - 1) = n • a n := by
   simp
 
-/-- The residue of a derivative, its coefficient of `t⁻¹`, vanishes. -/
+/-- The residue of a derivative, its coefficient of $`t^{-1}`, vanishes. -/
 theorem laurentDerivative_apply_neg_one (a : ℤ → V) : laurentDerivative S a (-1) = 0 := by
   simp
 
-/-- The derivative of the monomial `c tⁿ` is `n c tⁿ⁻¹`. -/
+/-- The derivative of the monomial $`c t^n` is $`n c t^{n-1}`. -/
 @[simp]
 theorem laurentDerivative_single (n : ℤ) (c : V) :
     laurentDerivative S (Pi.single n c) = Pi.single (n - 1) (n • c) := by
@@ -120,7 +127,7 @@ theorem laurentDerivative_single (n : ℤ) (c : V) :
   · have h' : m + 1 ≠ n := by omega
     simp [h, h']
 
-/-- A family has zero derivative exactly when `n • aₙ = 0` for every `n`. -/
+/-- A family has zero derivative exactly when $`n \cdot a_n = 0` for every $`n`. -/
 theorem laurentDerivative_eq_zero_iff {a : ℤ → V} :
     laurentDerivative S a = 0 ↔ ∀ n : ℤ, n • a n = 0 := by
   refine ⟨fun h n ↦ ?_, fun h ↦ funext fun n ↦ by simp [h (n + 1)]⟩
@@ -154,14 +161,14 @@ section Ultrametric
 variable {S V : Type*} [Semiring S] [SeminormedAddCommGroup V] [IsUltrametricDist V]
   [Module S V] {ρ : ℝ} {a : ℤ → V}
 
-/-- In an ultrametric group the coefficient `(n + 1) aₙ₊₁` of the derivative has norm at most
-`‖aₙ₊₁‖`. -/
+/-- In an ultrametric group the coefficient $`(n + 1) a_{n+1}` of the derivative has norm at most
+$`\|a_{n+1}\|`. -/
 theorem norm_laurentDerivative_apply_le (a : ℤ → V) (n : ℤ) :
     ‖laurentDerivative S a n‖ ≤ ‖a (n + 1)‖ :=
   IsUltrametricDist.norm_zsmul_le _ _
 
-/-- In an ultrametric group the weighted coefficient norms of the derivative are bounded by `ρ⁻¹`
-times the shifted weighted coefficient norms of the series. -/
+/-- In an ultrametric group the weighted coefficient norms of the derivative are bounded by
+$`\rho^{-1}` times the shifted weighted coefficient norms of the series. -/
 theorem norm_laurentDerivative_apply_mul_zpow_le (hρ : 0 < ρ) (n : ℤ) :
     ‖laurentDerivative S a n‖ * ρ ^ n ≤ ρ⁻¹ * (‖a (n + 1)‖ * ρ ^ (n + 1)) :=
   calc ‖laurentDerivative S a n‖ * ρ ^ n ≤ ‖a (n + 1)‖ * ρ ^ n :=
@@ -170,7 +177,7 @@ theorem norm_laurentDerivative_apply_mul_zpow_le (hρ : 0 < ρ) (n : ℤ) :
         rw [zpow_add_one₀ hρ.ne']
         field_simp
 
-/-- Over an ultrametric group the derivative of a series converging on the circle `|t| = ρ`
+/-- Over an ultrametric group the derivative of a series converging on the circle $`|t| = \rho`
 converges there too. -/
 theorem LaurentConvergesAt.laurentDerivative (hρ : 0 < ρ) (ha : LaurentConvergesAt ρ a) :
     LaurentConvergesAt ρ (laurentDerivative S a) := by
@@ -180,8 +187,8 @@ theorem LaurentConvergesAt.laurentDerivative (hρ : 0 < ρ) (ha : LaurentConverg
   exact laurentConvergesAt_iff.2 <|
     squeeze_zero (fun n ↦ by positivity) (norm_laurentDerivative_apply_mul_zpow_le hρ) h
 
-/-- Over an ultrametric group, `|f'|_ρ ≤ ρ⁻¹ |f|_ρ` for a family whose weighted norms are bounded
-at `ρ`. -/
+/-- Over an ultrametric group, $`|f'|_{\rho} \le \rho^{-1} |f|_{\rho}` for a family whose weighted
+norms are bounded at {lean}`ρ`. -/
 theorem laurentGaussNorm_laurentDerivative_le (hρ : 0 < ρ)
     (ha : BddAbove (Set.range fun n ↦ ‖a n‖ * ρ ^ n)) :
     laurentGaussNorm ρ (laurentDerivative S a) ≤ ρ⁻¹ * laurentGaussNorm ρ a :=
@@ -196,9 +203,10 @@ section Primitive
 
 variable (K : Type*) {V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- The termwise primitive `∑ aₙ tⁿ ↦ ∑_{n ≠ -1} aₙ tⁿ⁺¹ / (n + 1)` of a two-sided Laurent
-coefficient family, with zero constant coefficient. Its coefficient at `n` is `n⁻¹ • aₙ₋₁`; since
-`(0 : K)⁻¹ = 0`, the residue term `a₋₁ t⁻¹` is discarded. -/
+/-- The termwise primitive $`\sum a_n t^n \mapsto \sum_{n \ne -1} a_n t^{n+1} / (n + 1)` of a
+two-sided Laurent coefficient family, with zero constant coefficient. Its coefficient at $`n` is
+$`n^{-1} \cdot a_{n-1}`; since $`(0 : K)^{-1} = 0`, the residue term $`a_{-1} t^{-1}` is discarded.
+-/
 noncomputable def laurentPrimitive : (ℤ → V) →ₗ[K] ℤ → V where
   toFun a n := (n : K)⁻¹ • a (n - 1)
   map_add' a b := by
@@ -219,7 +227,8 @@ theorem laurentPrimitive_apply (a : ℤ → V) (n : ℤ) :
 theorem laurentPrimitive_apply_zero (a : ℤ → V) : laurentPrimitive K a 0 = 0 := by
   simp
 
-/-- The primitive of the monomial `c tⁿ` is `(n + 1)⁻¹ c tⁿ⁺¹`; for `n = -1` it is zero. -/
+/-- The primitive of the monomial $`c t^n` is $`(n + 1)^{-1} c t^{n+1}`; for $`n = -1` it is zero.
+-/
 @[simp]
 theorem laurentPrimitive_single (n : ℤ) (c : V) :
     laurentPrimitive K (Pi.single n c) = Pi.single (n + 1) (((n : K) + 1)⁻¹ • c) := by
@@ -230,8 +239,9 @@ theorem laurentPrimitive_single (n : ℤ) (c : V) :
   · have h' : m - 1 ≠ n := by omega
     simp [h, h']
 
-/-- The termwise primitive of the coefficients of a formal Laurent series over a `ℚ`-module is the
-coefficient family of its formal primitive `TauCeti.laurentSeriesPrimitive`. -/
+/-- The termwise primitive of the coefficients of a formal Laurent series over a
+$`\mathbb{Q}`-module is the coefficient family of its formal primitive
+{name}`TauCeti.laurentSeriesPrimitive`. -/
 theorem laurentPrimitive_coeff (R : Type*) {W : Type*} [Semiring R] [AddCommGroup W] [Module ℚ W]
     [Module R W] (f : LaurentSeries W) :
     laurentPrimitive ℚ f.coeff = (laurentSeriesPrimitive R f).coeff := by
@@ -265,8 +275,8 @@ theorem laurentPrimitive_laurentDerivative (a : ℤ → V) :
   · have hcast : (n : K) ≠ 0 := Int.cast_ne_zero.mpr hn
     simp [hn, ← Int.cast_smul_eq_zsmul K, smul_smul, hcast]
 
-/-- The families with derivative `a` and constant coefficient `c` are exactly the family
-`laurentPrimitive K a + Pi.single 0 c`, provided the residue of `a` vanishes. -/
+/-- The families with derivative {lean}`a` and constant coefficient {lean}`c` are exactly the family
+{lean}`laurentPrimitive K a + Pi.single 0 c`, provided the residue of {lean}`a` vanishes. -/
 theorem eq_laurentPrimitive_add_single_iff {a g : ℤ → V} (ha : a (-1) = 0) (c : V) :
     g = laurentPrimitive K a + Pi.single 0 c ↔ laurentDerivative K g = a ∧ g 0 = c := by
   constructor
@@ -284,18 +294,19 @@ section Convergence
 variable {K V : Type*} [NormedField K] [SeminormedAddCommGroup V] [NormedSpace K V]
   {a : ℤ → V}
 
-/-- Weighted coefficient norm of the primitive at `ρ`, rewritten with a comparison radius `σ`:
-the factor `‖n⁻¹‖ (ρ / σ)ⁿ` carries the denominators, and the shifted weighted norm of the series
-at `σ` carries the decay. -/
+/-- Weighted coefficient norm of the primitive at {lean}`ρ`, rewritten with a comparison radius
+{lean}`σ`: the factor $`\|n^{-1}\| (\rho / \sigma)^n` carries the denominators, and the shifted
+weighted norm of the series at {lean}`σ` carries the decay. -/
 private theorem norm_laurentPrimitive_apply_mul_zpow_eq {ρ σ : ℝ} (hσ : σ ≠ 0) (n : ℤ) :
     ‖laurentPrimitive K a n‖ * ρ ^ n =
       ‖(n : K)⁻¹‖ * (ρ / σ) ^ n * (‖a (n - 1)‖ * σ ^ (n - 1)) * σ := by
   rw [laurentPrimitive_apply, norm_smul, div_zpow, zpow_sub_one₀ hσ]
   field_simp
 
-/-- **Convergence of the termwise primitive.** If a Laurent series converges on two circles
-`|t| = ρ₁` and `|t| = ρ₂` with `0 < ρ₁ < ρ < ρ₂`, its termwise primitive converges on `|t| = ρ`.
-The two auxiliary radii absorb the polynomial growth of `‖n⁻¹‖` at the two tails. -/
+/-- *Convergence of the termwise primitive.* If a Laurent series converges on two circles
+$`|t| = \rho_1` and $`|t| = \rho_2` with $`0 < \rho_1 < \rho < \rho_2`, its termwise primitive
+converges on $`|t| = \rho`. The two auxiliary radii absorb the polynomial growth of $`\|n^{-1}\|` at
+the two tails. -/
 theorem LaurentConvergesAt.laurentPrimitive {ρ₁ ρ ρ₂ : ℝ} (hρ₁ : 0 < ρ₁) (h₁ : ρ₁ < ρ)
     (h₂ : ρ < ρ₂) (ha₁ : LaurentConvergesAt ρ₁ a) (ha₂ : LaurentConvergesAt ρ₂ a) :
     LaurentConvergesAt ρ (laurentPrimitive K a) := by
@@ -316,8 +327,8 @@ theorem LaurentConvergesAt.laurentPrimitive {ρ₁ ρ ρ₂ : ℝ} (hρ₁ : 0 <
         ((hshift ha₂).mono_left atTop_le_cofinite)).mul_const ρ₂
     simpa only [← norm_laurentPrimitive_apply_mul_zpow_eq hρ₂.ne', zero_mul] using h
 
-/-- The termwise primitive converges on the circle `|t| = ρ`, `ρ > 0`, when the series converges
-on every circle of radius close to `ρ`. -/
+/-- The termwise primitive converges on the circle $`|t| = \rho`, $`\rho > 0`, when the series
+converges on every circle of radius close to {lean}`ρ`. -/
 theorem laurentConvergesAt_laurentPrimitive_of_eventually {ρ : ℝ} (hρ : 0 < ρ)
     (ha : ∀ᶠ σ in 𝓝 ρ, LaurentConvergesAt σ a) :
     LaurentConvergesAt ρ (laurentPrimitive K a) := by
@@ -326,7 +337,7 @@ theorem laurentConvergesAt_laurentPrimitive_of_eventually {ρ : ℝ} (hρ : 0 < 
   have h₂ := @hP (ρ + ε / 2) (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith)
   exact h₁.1.laurentPrimitive h₁.2 (by linarith) (by linarith) h₂.1
 
-/-- On an open set `I` of positive radii, the termwise primitive converges on every circle on
+/-- On an open set {lean}`I` of positive radii, the termwise primitive converges on every circle on
 which the series converges. -/
 theorem laurentConvergesAt_laurentPrimitive_of_isOpen {I : Set ℝ} (hI : IsOpen I)
     (hpos : I ⊆ Set.Ioi 0) (ha : ∀ ρ ∈ I, LaurentConvergesAt ρ a) :
@@ -336,10 +347,10 @@ theorem laurentConvergesAt_laurentPrimitive_of_isOpen {I : Set ℝ} (hI : IsOpen
 
 variable [CharZero K]
 
-/-- **Exactness of differentials on an annulus.** Let `I` be an open set of positive radii, such
-as the radii `r < ρ < s` of an open annulus, and let `a` converge on every circle `|t| = ρ` with
-`ρ ∈ I`. Then the differential `(∑ aₙ tⁿ) dt` has a primitive converging on the same circles if
-and only if its residue `a₋₁` vanishes. -/
+/-- *Exactness of differentials on an annulus.* Let {lean}`I` be an open set of positive radii, such
+as the radii $`r < \rho < s` of an open annulus, and let {lean}`a` converge on every circle
+$`|t| = \rho` with $`\rho \in I`. Then the differential $`(\sum a_n t^n) \, dt` has a primitive
+converging on the same circles if and only if its residue $`a_{-1}` vanishes. -/
 theorem exists_laurentDerivative_eq_iff {I : Set ℝ} (hI : IsOpen I) (hpos : I ⊆ Set.Ioi 0)
     (ha : ∀ ρ ∈ I, LaurentConvergesAt ρ a) :
     (∃ g : ℤ → V, (∀ ρ ∈ I, LaurentConvergesAt ρ g) ∧ laurentDerivative K g = a) ↔
@@ -348,9 +359,10 @@ theorem exists_laurentDerivative_eq_iff {I : Set ℝ} (hI : IsOpen I) (hpos : I 
   exact ⟨laurentPrimitive K a, laurentConvergesAt_laurentPrimitive_of_isOpen hI hpos ha,
     laurentDerivative_laurentPrimitive_of_apply_neg_one_eq_zero h⟩
 
-/-- **Uniqueness of primitives on an annulus.** On an open set `I` of positive radii, a convergent
-Laurent series with zero residue has exactly one primitive converging on the circles of radius in
-`I` with a prescribed constant coefficient `c`: two primitives differ by a constant. -/
+/-- *Uniqueness of primitives on an annulus.* On an open set {lean}`I` of positive radii, a
+convergent Laurent series with zero residue has exactly one primitive converging on the circles of
+radius in {lean}`I` with a prescribed constant coefficient {lean}`c`: two primitives differ by a
+constant. -/
 theorem existsUnique_laurentDerivative_eq {I : Set ℝ} (hI : IsOpen I) (hpos : I ⊆ Set.Ioi 0)
     (ha : ∀ ρ ∈ I, LaurentConvergesAt ρ a) (h : a (-1) = 0) (c : V) :
     ∃! g : ℤ → V, (∀ ρ ∈ I, LaurentConvergesAt ρ g) ∧ laurentDerivative K g = a ∧ g 0 = c := by

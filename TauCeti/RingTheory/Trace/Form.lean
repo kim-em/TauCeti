@@ -10,44 +10,57 @@ public import Mathlib.RingTheory.Spectrum.Maximal.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.Prod
 public import TauCeti.RingTheory.NormTrace.Pi
 import Mathlib.RingTheory.Artinian.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegeneracy of trace forms
 
-Nondegeneracy of the trace form `Algebra.traceForm K B` is invariant under algebra isomorphisms,
-holds on a finite product exactly when it holds on every factor, and forces `B` to be reduced when
-the base ring is reduced. These are the inputs that reduce the trace-form criterion
-for étaleness over a field to finite separable field extensions. Over a reduced ring, an element
-of an Artinian algebra lying in every maximal ideal is nilpotent, so it has trace zero.
+Nondegeneracy of the trace form {name}`Algebra.traceForm` of $`B` over $`K` is invariant under
+algebra isomorphisms, holds on a finite product exactly when it holds on every factor, and forces
+$`B` to be reduced when the base ring is reduced. These are the inputs that reduce the trace-form
+criterion for étaleness over a field to finite separable field extensions. Over a reduced ring, an
+element of an Artinian algebra lying in every maximal ideal is nilpotent, so it has trace zero.
 
 ## Main results
 
-* `TauCeti.Algebra.traceForm_nondegenerate_congr`: nondegeneracy of the trace form is invariant
-  under algebra isomorphisms.
-* `TauCeti.Algebra.traceForm_pi_nondegenerate_iff`: the trace form of a finite product is
+* {forward}`TauCeti.Algebra.traceForm_nondegenerate_congr`: nondegeneracy of the trace form is
+  invariant under algebra isomorphisms.
+* {forward}`TauCeti.Algebra.traceForm_pi_nondegenerate_iff`: the trace form of a finite product is
   nondegenerate iff the trace form of every factor is.
-* `TauCeti.Algebra.discr_ne_zero_iff_traceForm_nondegenerate`: over a domain, the discriminant of
-  a basis is nonzero iff the trace form is nondegenerate.
-* `TauCeti.Algebra.isReduced_of_traceForm_nondegenerate`: an algebra over a reduced ring with
-  nondegenerate trace form is reduced.
-* `TauCeti.Algebra.trace_eq_zero_of_forall_mem`: over a reduced ring, an element of an Artinian
-  algebra lying in every maximal ideal has trace zero.
-* `TauCeti.Algebra.finite_of_traceForm_nondegenerate`: an algebra over a commutative ring with
-  nondegenerate trace form is a finite module.
+* {forward}`TauCeti.Algebra.discr_ne_zero_iff_traceForm_nondegenerate`: over a domain, the
+  discriminant of a basis is nonzero iff the trace form is nondegenerate.
+* {forward}`TauCeti.Algebra.isReduced_of_traceForm_nondegenerate`: an algebra over a reduced ring
+  with nondegenerate trace form is reduced.
+* {forward}`TauCeti.Algebra.trace_eq_zero_of_forall_mem`: over a reduced ring, an element of an
+  Artinian algebra lying in every maximal ideal has trace zero.
+* {forward}`TauCeti.Algebra.finite_of_traceForm_nondegenerate`: an algebra over a commutative ring
+  with nondegenerate trace form is a finite module.
 
 ## References
 
 * Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `lean/Pcf/Stacks/Purity/DiscriminantFiber.lean` and
-  `lean/Pcf/Stacks/Purity/DiscriminantGlobal.lean`, namespace `Pcf.Stacks`:
-  `traceForm_nondegenerate_congr` is its `Algebra.traceForm_nondegenerate_of_algEquiv`;
-  `traceForm_pi_nondegenerate_iff` combines its `Algebra.traceForm_pi_nondegenerate` and
-  `Algebra.traceForm_pi_nondegenerate_factors`; `isReduced_of_traceForm_nondegenerate` is the
-  trace-pairing step of its `Algebra.isReduced_of_discr_ne_zero_of_basis`; and the source proves
-  `discr_ne_zero_iff_traceForm_nondegenerate` inline (in its
-  `Algebra.discr_ne_zero_of_formallyEtale_of_basis`).
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Stacks/Purity/DiscriminantFiber.lean][DiscriminantFiber] and
+  [lean/Pcf/Stacks/Purity/DiscriminantGlobal.lean][DiscriminantGlobal], namespace Pcf.Stacks:
+  {forward (full := TauCeti.Algebra.traceForm_nondegenerate_congr)}`traceForm_nondegenerate_congr`
+  is its the source's lemma on invariance of nondegeneracy under algebra isomorphisms;
+  {forward (full := TauCeti.Algebra.traceForm_pi_nondegenerate_iff)}`traceForm_pi_nondegenerate_iff`
+  combines its the source's lemma that nondegeneracy on every factor gives nondegeneracy on the
+  product and the source's lemma that nondegeneracy on the product gives nondegeneracy on every
+  factor;
+  {forward (full := TauCeti.Algebra.isReduced_of_traceForm_nondegenerate)}`isReduced_of_traceForm_nondegenerate`
+  is the trace-pairing step of its the source's lemma that a nonzero discriminant of a basis forces
+  the algebra to be reduced; and the source proves
+  {forward (full := TauCeti.Algebra.discr_ne_zero_iff_traceForm_nondegenerate)}`discr_ne_zero_iff_traceForm_nondegenerate`
+  inline (in its the source's lemma that a formally étale algebra with a basis has nonzero
+  discriminant).
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[DiscriminantFiber]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Purity/DiscriminantFiber.lean
+[DiscriminantGlobal]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Purity/DiscriminantGlobal.lean
 -/
 
 public section

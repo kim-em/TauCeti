@@ -9,53 +9,58 @@ public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import TauCeti.RingTheory.Spectrum.Prime.LocallyConstant.Basic
 import TauCeti.RingTheory.Idempotents.Prime
 import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank decomposition of a finite projective module
 
-Let `P` be a finitely generated projective module over a commutative ring `R`. Its rank
-`Module.rankAtStalk P` is a locally constant function on `Spec R` with finitely many values, but
-it need not be constant: over `R = k × k` the module `k × k²` has rank `1` at one point and `2` at
-the other. This file splits `P` into pieces of constant rank, characterizes connectedness of
-`Spec R` by constancy of ranks, and constructs a finite projective module of any prescribed
-locally constant rank.
+Let $`P` be a finitely generated projective module over a commutative ring $`R`. Its rank
+{name}`Module.rankAtStalk` of $`P` is a locally constant function on $`\operatorname{Spec} R` with
+finitely many values, but it need not be constant: over $`R = k \times k` the module $`k \times k^2`
+has rank $`1` at one point and $`2` at the other. This file splits $`P` into pieces of constant
+rank, characterizes connectedness of $`\operatorname{Spec} R` by constancy of ranks, and constructs
+a finite projective module of any prescribed locally constant rank.
 
-* **Rank pieces.** For an idempotent `e` and any `R`-module `M`, the piece `e • M` has the rank of
-  `M` on the basic open set of `e` and rank `0` elsewhere (`Module.rankAtStalk_smul_top`); in
-  particular `R e` has rank the indicator of that set. For each value `n` of the rank of `P`, the
-  fibre idempotent `eₙ` of the rank function (`PrimeSpectrum.fiberIdempotent`) cuts out the clopen
-  locus where `P` has rank `n`. The piece `eₙ • P` is a direct summand of `P`, hence finite
-  projective, of rank `n` there and `0` elsewhere, and `P` is the internal direct sum of these
-  pieces.
-* **Connectedness.** A nontrivial commutative ring has connected spectrum exactly when every finite
+* *Rank pieces.* For an idempotent $`e` and any $`R`-module $`M`, the piece $`e \cdot M` has the
+  rank of $`M` on the basic open set of $`e` and rank $`0` elsewhere
+  ({forward}`Module.rankAtStalk_smul_top`); in particular $`R e` has rank the indicator of that set.
+  For each value $`n` of the rank of $`P`, the fibre idempotent $`e_n` of the rank function
+  ({name}`PrimeSpectrum.fiberIdempotent`) cuts out the clopen locus where $`P` has rank $`n`. The
+  piece $`e_n \cdot P` is a direct summand of $`P`, hence finite projective, of rank $`n` there and
+  $`0` elsewhere, and $`P` is the internal direct sum of these pieces.
+* *Connectedness.* A nontrivial commutative ring has connected spectrum exactly when every finite
   projective module has constant rank.
-* **Clopen gluing.** Every locally constant function `f : Spec R → ℕ` is the rank of a finite
-  projective module: `PrimeSpectrum.ClopenGlued f` is the product, over the values `n` of `f`, of
-  `n` copies of `R eₙ`, a module free of rank one on the fibre `f ⁻¹' {n}` and zero elsewhere. The
-  constant function `n` gives `Rⁿ`.
+* *Clopen gluing.* Every locally constant function $`f : \operatorname{Spec} R \to \mathbb{N}` is
+  the rank of a finite projective module: {forward}`PrimeSpectrum.ClopenGlued` applied to $`f` is
+  the product, over the values $`n` of $`f`, of $`n` copies of $`R e_n`, a module free of rank one
+  on the fibre {forward_lean}`f ⁻¹' {n}` and zero elsewhere. The constant function $`n` gives
+  $`R^n`.
 
-Finite projective modules over a commutative ring are the finitely presented flat ones, which is
-the form in which Mathlib states local constancy of the rank
-(`Module.isLocallyConstant_rankAtStalk`); the rank pieces are stated in that form. The rank fibres
-are clopen but need not be connected; no decomposition of `Spec R` into connected components is
-used.
+Finite projective modules over a commutative ring are the finitely presented flat ones, which is the
+form in which Mathlib states local constancy of the rank
+({name}`Module.isLocallyConstant_rankAtStalk`); the rank pieces are stated in that form. The rank
+fibres are clopen but need not be connected; no decomposition of $`\operatorname{Spec} R` into
+connected components is used.
 
 ## Main declarations
 
-* `Module.rankAtStalk_smul_top`: the rank of the piece cut out by an idempotent.
-* `Module.rankAtStalk_smul_top_fiberIdempotent_rankAtStalk`: the piece of `P` at the rank value
-  `n` has rank `n` where `P` has rank `n`, and rank `0` elsewhere.
-* `Module.isInternal_smul_top_fiberIdempotent_rankAtStalk`: `P` is the internal direct sum of its
-  rank pieces.
-* `PrimeSpectrum.connectedSpace_iff_forall_exists_rankAtStalk_eq`: for a nontrivial ring, `Spec R`
-  is connected exactly when every finite projective module has constant rank.
-* `PrimeSpectrum.ClopenGlued`, `PrimeSpectrum.rankAtStalk_clopenGlued`: the clopen-glued module of
-  a locally constant function `f` is finite projective of rank `f`;
-  `PrimeSpectrum.nonempty_linearEquiv_clopenGlued_const`: for constant `n` it is `Rⁿ`.
+* {forward}`Module.rankAtStalk_smul_top`: the rank of the piece cut out by an idempotent.
+* {forward}`Module.rankAtStalk_smul_top_fiberIdempotent_rankAtStalk`: the piece of $`P` at the rank
+  value $`n` has rank $`n` where $`P` has rank $`n`, and rank $`0` elsewhere.
+* {forward}`Module.isInternal_smul_top_fiberIdempotent_rankAtStalk`: $`P` is the internal direct sum
+  of its rank pieces.
+* {forward}`PrimeSpectrum.connectedSpace_iff_forall_exists_rankAtStalk_eq`: for a nontrivial ring,
+  $`\operatorname{Spec} R` is connected exactly when every finite projective module has constant
+  rank.
+* {forward}`PrimeSpectrum.ClopenGlued`, {forward}`PrimeSpectrum.rankAtStalk_clopenGlued`: the
+  clopen-glued module of a locally constant function $`f` is finite projective of rank $`f`;
+  {forward}`PrimeSpectrum.nonempty_linearEquiv_clopenGlued_const`: for constant $`n` it is $`R^n`.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, §2, the
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, §2, the
   discussion of the rank of a projective module, pp. 71–72.
 -/
 
@@ -74,8 +79,9 @@ section Piece
 variable {e : R}
 
 open scoped Classical in
-/-- **The rank of the piece cut out by an idempotent**: at a prime `p`, the piece `e • M` has the
-rank of `M` if `e ∉ p`, that is on the basic open set of `e`, and rank `0` otherwise. -/
+/-- *The rank of the piece cut out by an idempotent*: at a prime {lean}`p`, the piece $`e \cdot M`
+has the rank of {lean}`M` if $`e \notin p`, that is on the basic open set of {lean}`e`, and rank
+$`0` otherwise. -/
 theorem rankAtStalk_smul_top (he : IsIdempotentElem e) (p : PrimeSpectrum R) :
     rankAtStalk (R := R) ↥(e • (⊤ : Submodule R M)) p =
       if e ∈ p.asIdeal then 0 else rankAtStalk M p := by
@@ -96,9 +102,9 @@ section RankPiece
 variable [Module.FinitePresentation R M] [Module.Flat R M]
 
 open scoped Classical in
-/-- **The rank pieces have constant rank on their locus**: the piece of a finitely presented flat
-module `M` cut out by the fibre idempotent of its rank at `n` has rank `n` where `M` has rank `n`,
-and rank `0` elsewhere. -/
+/-- *The rank pieces have constant rank on their locus*: the piece of a finitely presented flat
+module {lean}`M` cut out by the fibre idempotent of its rank at {lean}`n` has rank {lean}`n` where
+{lean}`M` has rank {lean}`n`, and rank $`0` elsewhere. -/
 theorem rankAtStalk_smul_top_fiberIdempotent_rankAtStalk (n : ℕ) (p : PrimeSpectrum R) :
     rankAtStalk (R := R)
         ↥(fiberIdempotent (isLocallyConstant_rankAtStalk (R := R) (M := M)) n •
@@ -107,9 +113,9 @@ theorem rankAtStalk_smul_top_fiberIdempotent_rankAtStalk (n : ℕ) (p : PrimeSpe
   rw [rankAtStalk_smul_top (isIdempotentElem_fiberIdempotent _ n), fiberIdempotent_mem_iff]
   by_cases h : rankAtStalk (R := R) M p = n <;> simp [h]
 
-/-- **The rank decomposition**: over a finite set `s` of ranks containing every rank of a finitely
-presented flat module `M`, `M` is the internal direct sum of its rank pieces, the pieces cut out by
-the fibre idempotents of its rank. -/
+/-- *The rank decomposition*: over a finite set {lean}`s` of ranks containing every rank of a
+finitely presented flat module {lean}`M`, {lean}`M` is the internal direct sum of its rank pieces,
+the pieces cut out by the fibre idempotents of its rank. -/
 theorem isInternal_smul_top_fiberIdempotent_rankAtStalk {s : Finset ℕ}
     (hs : Set.range (rankAtStalk (R := R) M) ⊆ s) :
     DirectSum.IsInternal fun n : s ↦
@@ -126,10 +132,10 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- **Connectedness of the spectrum through ranks**: the prime spectrum of a nontrivial commutative
-ring `R` is connected exactly when every finitely generated projective `R`-module has constant
-rank. The modules are quantified in the universe of `R`, which contains the witnesses `R e`, for
-idempotents `e`, of the converse. -/
+/-- *Connectedness of the spectrum through ranks*: the prime spectrum of a nontrivial commutative
+ring {lean}`R` is connected exactly when every finitely generated projective {lean}`R`-module has
+constant rank. The modules are quantified in the universe of {lean}`R`, which contains the witnesses
+$`R e`, for idempotents $`e`, of the converse. -/
 theorem connectedSpace_iff_forall_exists_rankAtStalk_eq [Nontrivial R] :
     ConnectedSpace (PrimeSpectrum R) ↔
       ∀ (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Projective R M],
@@ -154,24 +160,25 @@ theorem connectedSpace_iff_forall_exists_rankAtStalk_eq [Nontrivial R] :
 
 section ClopenGlued
 
-/-- **The clopen-glued module** of a locally constant function `f : Spec R → ℕ`: the product, over
-the finitely many values `n` of `f`, of `n` copies of the principal ideal `R eₙ` of the fibre
-idempotent `eₙ` of `f` at `n`. On the fibre `f ⁻¹' {n}` it is free of rank `n`; it is finite
-projective (`PrimeSpectrum.projective_clopenGlued`) of rank `f`
-(`PrimeSpectrum.rankAtStalk_clopenGlued`). -/
+/-- *The clopen-glued module* of a locally constant function
+$`f : \operatorname{Spec} R \to \mathbb{N}`: the product, over the finitely many values $`n` of
+{lean}`f`, of $`n` copies of the principal ideal $`R e_n` of the fibre idempotent $`e_n` of
+{lean}`f` at $`n`. On the fibre {forward_lean}`f ⁻¹' {n}` it is free of rank $`n`; it is finite
+projective ({forward}`PrimeSpectrum.projective_clopenGlued`) of rank {lean}`f`
+({forward}`PrimeSpectrum.rankAtStalk_clopenGlued`). -/
 abbrev ClopenGlued (f : LocallyConstant (PrimeSpectrum R) ℕ) : Type u :=
   Π n : f.range_finite.toFinset,
     Fin n → ↥(fiberIdempotent f.isLocallyConstant (n : ℕ) • (⊤ : Submodule R R))
 
 variable (f : LocallyConstant (PrimeSpectrum R) ℕ)
 
-/-- The clopen-glued module is projective: each factor `R eₙ` is a direct summand of `R`. It is
-finite as a finite product of cyclic modules. -/
+/-- The clopen-glued module is projective: each factor $`R e_n` is a direct summand of {lean}`R`. It
+is finite as a finite product of cyclic modules. -/
 instance projective_clopenGlued : Module.Projective R (ClopenGlued f) :=
   inferInstance
 
-/-- **Every locally constant rank is realized**: the clopen-glued module of a locally constant
-function `f : Spec R → ℕ` has rank `f`. -/
+/-- *Every locally constant rank is realized*: the clopen-glued module of a locally constant
+function $`f : \operatorname{Spec} R \to \mathbb{N}` has rank {lean}`f`. -/
 @[simp]
 theorem rankAtStalk_clopenGlued : Module.rankAtStalk (R := R) (ClopenGlued f) = f := by
   classical
@@ -185,8 +192,8 @@ theorem rankAtStalk_clopenGlued : Module.rankAtStalk (R := R) (ClopenGlued f) = 
     simp [Ne.symm (Subtype.coe_injective.ne hn)]]
   simp
 
-/-- **A constant rank glues to a free module**: the clopen-glued module of the constant function
-`n` is isomorphic to `Rⁿ`. -/
+/-- *A constant rank glues to a free module*: the clopen-glued module of the constant function
+{lean}`n` is isomorphic to $`R^n`. -/
 theorem nonempty_linearEquiv_clopenGlued_const (n : ℕ) :
     Nonempty (ClopenGlued (.const (PrimeSpectrum R) n) ≃ₗ[R] (Fin n → R)) := by
   cases subsingleton_or_nontrivial R

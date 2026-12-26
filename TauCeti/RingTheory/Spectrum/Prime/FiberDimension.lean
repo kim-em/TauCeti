@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.FittingIdeal.BaseChange
 public import Mathlib.RingTheory.Jacobson.Ring
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 
+set_option doc.verso true
+
 /-!
 # Fibre dimensions of finite modules
 
@@ -20,7 +22,7 @@ original dimension function on prime spectra. No flatness of the change of scala
 The fibre of a product of finite modules has dimension the sum of the dimensions of the fibres.
 
 Over a Jacobson ring the fibre dimensions of a finite module are determined by its closed fibres:
-if all closed points specializing a prime `p` have fibre dimension `k`, then so does `p`. This is
+if all closed points specializing a prime $`p` have fibre dimension $`k`, then so does $`p`. This is
 how a constant rank condition checked at closed points of a scheme of finite type over a field
 propagates to all points.
 
@@ -38,7 +40,7 @@ variable {R : Type*} [CommRing R] (p : Ideal R) [p.IsPrime]
   (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
 
 /-- Extending the residue field does not change the dimension of the fibre of a finite module.
-The field `K` may be any `R`-algebra whose structure map has kernel `p`. -/
+The field {lean}`K` may be any {lean}`R`-algebra whose structure map has kernel {lean}`p`. -/
 theorem finrank_tensorProduct_eq_finrank_fiber (K : Type*) [Field K] [Algebra R K]
     (hK : RingHom.ker (algebraMap R K) = p) :
     finrank K (K ⊗[R] M) = finrank p.ResidueField (p.Fiber M) := by
@@ -49,8 +51,9 @@ theorem finrank_tensorProduct_eq_finrank_fiber (K : Type*) [Field K] [Algebra R 
 
 variable {M}
 
-/-- Fibre dimensions commute with arbitrary base change of the ring: the fibre over `q` of
-`S ⊗[R] M` has the same dimension as the fibre of `M` at the inverse image of `q`. -/
+/-- Fibre dimensions commute with arbitrary base change of the ring: the fibre over {lean}`q` of
+$`S \otimes_{R} M` has the same dimension as the fibre of {lean}`M` at the inverse image of
+{lean}`q`. -/
 theorem finrank_fiber_baseChange {S : Type*} [CommRing S] [Algebra R S] (q : Ideal S)
     [q.IsPrime] :
     finrank q.ResidueField (q.Fiber (S ⊗[R] M)) =
@@ -73,8 +76,8 @@ theorem finrank_fiber_prod (N : Type*) [AddCommGroup N] [Module R N] [Module.Fin
   rw [(TensorProduct.prodRight R p.ResidueField p.ResidueField M N).finrank_eq, finrank_prod]
 
 /-- Over a Jacobson ring, the fibres of a finite module at closed points determine all fibre
-dimensions: if every maximal ideal containing the prime `p` has fibre dimension `k`, then the
-fibre at `p` has dimension `k` too. -/
+dimensions: if every maximal ideal containing the prime {lean}`p` has fibre dimension {lean}`k`,
+then the fibre at {lean}`p` has dimension {lean}`k` too. -/
 theorem finrank_fiber_eq_of_forall_isMaximal [IsJacobsonRing R] {k : ℕ}
     (h : ∀ (m : Ideal R) [m.IsMaximal], p ≤ m → finrank m.ResidueField (m.Fiber M) = k) :
     finrank p.ResidueField (p.Fiber M) = k := by

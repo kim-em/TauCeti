@@ -9,6 +9,8 @@ public import TauCeti.Order.Superfluous
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
 public import TauCeti.RingTheory.SimpleModule.Socle
 
+set_option doc.verso true
+
 /-!
 # Essential semisimple submodules
 
@@ -73,8 +75,8 @@ theorem exists_surjective_from_submodule_of_ne_zero (h : IsEssential (LinearMap.
   rw [← LinearMap.range_eq_top, LinearMap.range_submoduleComap, Submodule.submoduleOf_eq_top]
   exact h.range_le_range_of_ne_zero hf
 
-/-- A simple module maps nontrivially to an essential extension of `S` exactly when
-it is isomorphic to `S`. -/
+/-- A simple module maps nontrivially to an essential extension of {lean}`S` exactly when
+it is isomorphic to {lean}`S`. -/
 theorem nonempty_linearEquiv_iff_exists_ne_zero (h : IsEssential (LinearMap.range e))
     (he : Function.Injective e) (T : Type*) [AddCommGroup T] [Module R T] [IsSimpleModule R T] :
     Nonempty (T ≃ₗ[R] S) ↔ ∃ f : T →ₗ[R] I, f ≠ 0 := by

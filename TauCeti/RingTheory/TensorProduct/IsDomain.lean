@@ -15,52 +15,58 @@ import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import Mathlib.RingTheory.Adjoin.FG
 import TauCeti.LinearAlgebra.TensorProduct.Separation
 import TauCeti.RingTheory.Localization.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products over a field that are domains
 
-Let `K` be a field. If `A` is a `K`-algebra and `L` a `K`-algebra with `A ⊗[K] L` a domain, then
-`B ⊗[K] L` is again a domain for every localization `B` of `A` at nonzero elements, since it is the
-localization of `A ⊗[K] L` at their images, which stay nonzero because `A ⟶ A ⊗[K] L` is injective.
-In particular this passes from a domain `A` to its fraction field: if `A ⊗[K] L` is a domain then
-so is `Frac(A) ⊗[K] L`. This is how the function field of an integral scheme over `K` inherits
-"geometric integrality" from the coordinate rings of its affine opens.
+Let $`K` be a field. If $`A` is a $`K`-algebra and $`L` a $`K`-algebra with $`A \otimes_{K} L` a
+domain, then $`B \otimes_{K} L` is again a domain for every localization $`B` of $`A` at nonzero
+elements, since it is the localization of $`A \otimes_{K} L` at their images, which stay nonzero
+because $`A \longrightarrow A \otimes_{K} L` is injective. In particular this passes from a domain
+$`A` to its fraction field: if $`A \otimes_{K} L` is a domain then so is
+$`\operatorname{Frac}(A) \otimes_{K} L`. This is how the function field of an integral scheme over
+$`K` inherits "geometric integrality" from the coordinate rings of its affine opens.
 
-As an instance of this, for any `K`-algebra `D` that is a domain and any set of variables `σ`, the
-tensor product `K(X_σ) ⊗[K] D` of `D` with the rational function field
-`K(X_σ) = FractionRing (MvPolynomial σ K)` is again a domain. Indeed, `K[X_σ] ⊗[K] D` is the
-polynomial ring `D[X_σ]`, a domain.
+As an instance of this, for any $`K`-algebra $`D` that is a domain and any set of variables
+$`\sigma`, the tensor product $`K(X_{\sigma}) \otimes_{K} D` of $`D` with the rational function
+field $`K(X_{\sigma}) = \operatorname{FractionRing}(\operatorname{MvPolynomial}(\sigma, K))` is
+again a domain. Indeed, $`K[X_{\sigma}] \otimes_{K} D` is the polynomial ring $`D[X_{\sigma}]`, a
+domain.
 
 Since every field extension is algebraic over a purely transcendental one, this is the purely
-transcendental half of the comparison between the irreducible components of a scheme over `K`
-and those of its extension of scalars to a field extension of `K`.
+transcendental half of the comparison between the irreducible components of a scheme over $`K`
+and those of its extension of scalars to a field extension of $`K`.
 
-Over an algebraically closed field `K`, the tensor product of a commutative domain with any domain
-`K`-algebra is a domain (`TauCeti.isDomain_tensorProduct_of_isAlgClosed`); the second factor need
-not be commutative. In particular, the spectrum of a commutative domain over `K` stays
-irreducible after any extension of scalars, which is why
-the irreducible components of a geometric fibre do not depend on the chosen algebraically closed
-field.
+Over an algebraically closed field $`K`, the tensor product of a commutative domain with any domain
+$`K`-algebra is a domain ({forward}`TauCeti.isDomain_tensorProduct_of_isAlgClosed`); the second
+factor need not be commutative. In particular, the spectrum of a commutative domain over $`K` stays
+irreducible after any extension of scalars, which is why the irreducible components of a geometric
+fibre do not depend on the chosen algebraically closed field.
 
 ## Main results
 
-* `TauCeti.isDomain_tensorProduct_of_isLocalization`: localizing the first factor at nonzero
-  divisors preserves domains.
-* `TauCeti.isDomain_tensorProduct_of_isLocalization_tensorProduct_left`,
-  `TauCeti.isDomain_tensorProduct_of_isLocalization_tensorProduct_right`: if a localization `Q` of
-  `K ⊗[R] B` (or `A ⊗[R] K`) at nonzero divisors is tensored over the field `K` with a `K`-algebra
-  `L`, the result is a domain whenever `L ⊗[R] B` (or `A ⊗[R] L`) is a domain.
-* `TauCeti.isDomain_fractionRing_mvPolynomial_tensorProduct`: a rational function field over `K`
-  tensored with a domain is a domain.
-* `TauCeti.isDomain_tensorProduct_of_isAlgClosed`: over an algebraically closed field, the tensor
-  product of two domains is a domain.
-* `TauCeti.not_isDomain_tensorProduct_of_mul_self_mem_range`: if `A` contains an element `a ∉ K`
-  with `a * a ∈ K`, then `A ⊗[K] A` is not a domain, as `(a ⊗ 1 - 1 ⊗ a) * (a ⊗ 1 + 1 ⊗ a) = 0`.
-  Both factors are nonzero by `TauCeti.tmul_one_add_smul_one_tmul_ne_zero`.
+* {forward}`TauCeti.isDomain_tensorProduct_of_isLocalization`: localizing the first factor at
+  nonzero divisors preserves domains.
+* {forward}`TauCeti.isDomain_tensorProduct_of_isLocalization_tensorProduct_left`,
+  {forward}`TauCeti.isDomain_tensorProduct_of_isLocalization_tensorProduct_right`: if a localization
+  $`Q` of $`K \otimes_{R} B` (or $`A \otimes_{R} K`) at nonzero divisors is tensored over the field
+  $`K` with a $`K`-algebra $`L`, the result is a domain whenever $`L \otimes_{R} B` (or
+  $`A \otimes_{R} L`) is a domain.
+* {forward}`TauCeti.isDomain_fractionRing_mvPolynomial_tensorProduct`: a rational function field
+  over $`K` tensored with a domain is a domain.
+* {forward}`TauCeti.isDomain_tensorProduct_of_isAlgClosed`: over an algebraically closed field, the
+  tensor product of two domains is a domain.
+* {forward}`TauCeti.not_isDomain_tensorProduct_of_mul_self_mem_range`: if $`A` contains an element
+  $`a \notin K` with $`a \cdot a \in K`, then $`A \otimes_{K} A` is not a domain, as
+  $`(a \otimes 1 - 1 \otimes a) \cdot (a \otimes 1 + 1 \otimes a) = 0`. Both factors are nonzero by
+  {forward}`TauCeti.tmul_one_add_smul_one_tmul_ne_zero`.
 
 ## References
 
-* The Stacks Project, Chapter *Commutative Algebra*, Section *Geometrically irreducible
+* The Stacks Project, Chapter _Commutative Algebra_, Section *Geometrically irreducible
   algebras*.
 -/
 
@@ -72,8 +78,8 @@ namespace TauCeti
 
 variable {K : Type*} [Field K]
 
-/-- Let `B` be a localization of the `K`-algebra `A` at a submonoid of nonzero divisors. If
-`A ⊗[K] L` is a domain, then so is `B ⊗[K] L`. -/
+/-- Let {lean}`B` be a localization of the {lean}`K`-algebra {lean}`A` at a submonoid of nonzero
+divisors. If $`A \otimes_{K} L` is a domain, then so is $`B \otimes_{K} L`. -/
 theorem isDomain_tensorProduct_of_isLocalization {A : Type*} [CommRing A] [Algebra K A]
     (M : Submonoid A) (hM : M ≤ nonZeroDivisors A) (B : Type*) [CommRing B] [Algebra K B]
     [Algebra A B] [IsScalarTower K A B] [IsLocalization M B] (L : Type*) [CommRing L]
@@ -91,9 +97,9 @@ theorem isDomain_tensorProduct_of_isLocalization {A : Type*} [CommRing A] [Algeb
   exact IsLocalization.isDomain_of_le_nonZeroDivisors _
     (M := Algebra.algebraMapSubmonoid (A ⊗[K] L) M) (map_le_nonZeroDivisors_of_injective _ hinj hM)
 
-/-- Let `Q` be a localization of `K ⊗[R] B` at a submonoid of nonzero divisors (for instance, its
-fraction field), where `K` is a field over `R`. If `L` is a `K`-algebra such that `L ⊗[R] B` is a
-domain, then `Q ⊗[K] L` is a domain. -/
+/-- Let {lean}`Q` be a localization of $`K \otimes_{R} B` at a submonoid of nonzero divisors (for
+instance, its fraction field), where {lean}`K` is a field over {lean}`R`. If {lean}`L` is a
+{lean}`K`-algebra such that $`L \otimes_{R} B` is a domain, then $`Q \otimes_{K} L` is a domain. -/
 theorem isDomain_tensorProduct_of_isLocalization_tensorProduct_left
     {R B : Type*} [CommSemiring R] [CommSemiring B] [Algebra R K] [Algebra R B]
     (M : Submonoid (K ⊗[R] B)) (hM : M ≤ nonZeroDivisors (K ⊗[R] B))
@@ -107,9 +113,9 @@ theorem isDomain_tensorProduct_of_isLocalization_tensorProduct_left
   exact isDomain_tensorProduct_of_isLocalization M hM Q L
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
-/-- Let `Q` be a localization of `A ⊗[R] K` at a submonoid of nonzero divisors (for instance, its
-fraction field), where `K` is a field over `R`. If `L` is a `K`-algebra such that `A ⊗[R] L` is a
-domain, then `Q ⊗[K] L` is a domain. -/
+/-- Let {lean}`Q` be a localization of $`A \otimes_{R} K` at a submonoid of nonzero divisors (for
+instance, its fraction field), where {lean}`K` is a field over {lean}`R`. If {lean}`L` is a
+{lean}`K`-algebra such that $`A \otimes_{R} L` is a domain, then $`Q \otimes_{K} L` is a domain. -/
 theorem isDomain_tensorProduct_of_isLocalization_tensorProduct_right
     {R A : Type*} [CommSemiring R] [CommRing A] [Algebra R K] [Algebra R A]
     (M : Submonoid (A ⊗[R] K)) (hM : M ≤ nonZeroDivisors (A ⊗[R] K))
@@ -125,8 +131,8 @@ theorem isDomain_tensorProduct_of_isLocalization_tensorProduct_right
   have : IsDomain ((A ⊗[R] K) ⊗[K] L) := e.isDomain
   exact isDomain_tensorProduct_of_isLocalization M hM Q L
 
-/-- The tensor product of a domain over a field `K` with a rational function field over `K` is a
-domain. -/
+/-- The tensor product of a domain over a field {lean}`K` with a rational function field over
+{lean}`K` is a domain. -/
 instance isDomain_fractionRing_mvPolynomial_tensorProduct {σ D : Type*} [CommRing D] [IsDomain D]
     [Algebra K D] : IsDomain (FractionRing (MvPolynomial σ K) ⊗[K] D) := by
   have : IsDomain (MvPolynomial σ K ⊗[K] D) :=
@@ -135,7 +141,8 @@ instance isDomain_fractionRing_mvPolynomial_tensorProduct {σ D : Type*} [CommRi
   exact isDomain_tensorProduct_of_isLocalization (nonZeroDivisors (MvPolynomial σ K)) le_rfl _ D
 
 /-- Over an algebraically closed field, a finitely generated domain tensored with a domain has no
-zero divisors. This is the finitely generated case of `isDomain_tensorProduct_of_isAlgClosed`. -/
+zero divisors. This is the finitely generated case of
+{forward}`isDomain_tensorProduct_of_isAlgClosed`. -/
 private theorem eq_zero_or_eq_zero_of_mul_eq_zero_of_finiteType [IsAlgClosed K]
     {A B : Type*} [CommRing A] [NoZeroDivisors A] [Algebra K A] [Algebra.FiniteType K A]
     [Ring B] [NoZeroDivisors B] [Algebra K B] {x y : A ⊗[K] B} (h : x * y = 0) :
@@ -206,9 +213,9 @@ instance isDomain_tensorProduct_of_isAlgClosed [IsAlgClosed K] (A B : Type*) [Co
   · exact .inl (by rw [h0, map_zero])
   · exact .inr (by rw [h0, map_zero])
 
-/-- If `a ∈ A` is not in the image of `K`, then `a ⊗ 1 + c • (1 ⊗ a)` is nonzero in `A ⊗[K] A`
-for every `c : K`: a functional on `A` vanishing at `1` and not at `a`, applied to the left
-factor, sends it to a nonzero multiple of `1`. -/
+/-- If $`a \in A` is not in the image of {lean}`K`, then $`a \otimes 1 + c \cdot (1 \otimes a)` is
+nonzero in $`A \otimes_{K} A` for every $`c : K`: a functional on {lean}`A` vanishing at $`1` and
+not at {lean}`a`, applied to the left factor, sends it to a nonzero multiple of $`1`. -/
 theorem tmul_one_add_smul_one_tmul_ne_zero {A : Type*} [CommRing A] [Algebra K A] {a : A}
     (ha : a ∉ Set.range (algebraMap K A)) (c : K) :
     a ⊗ₜ[K] (1 : A) + c • ((1 : A) ⊗ₜ[K] a) ≠ 0 := by
@@ -227,9 +234,10 @@ theorem tmul_one_add_smul_one_tmul_ne_zero {A : Type*} [CommRing A] [Algebra K A
   have := subsingleton_of_zero_eq_one h1.symm
   exact ha ⟨0, Subsingleton.elim _ _⟩
 
-/-- If `A` contains an element `a` not in the image of `K` whose square `a * a` is in the image
-of `K`, then `A ⊗[K] A` is not a domain: `(a ⊗ 1 - 1 ⊗ a) * (a ⊗ 1 + 1 ⊗ a) = 0`, and both
-factors are nonzero. -/
+/-- If {lean}`A` contains an element {lean}`a` not in the image of {lean}`K` whose square
+$`a \cdot a` is in the image of {lean}`K`, then $`A \otimes_{K} A` is not a domain:
+$`(a \otimes 1 - 1 \otimes a) \cdot (a \otimes 1 + 1 \otimes a) = 0`, and both factors are nonzero.
+-/
 theorem not_isDomain_tensorProduct_of_mul_self_mem_range {A : Type*} [CommRing A] [Algebra K A]
     {a : A} (ha : a ∉ Set.range (algebraMap K A))
     (haa : a * a ∈ Set.range (algebraMap K A)) : ¬ IsDomain (A ⊗[K] A) := by

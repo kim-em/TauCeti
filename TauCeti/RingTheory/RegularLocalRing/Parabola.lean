@@ -9,22 +9,25 @@ public import Mathlib.RingTheory.RegularLocalRing.Polynomial
 public import TauCeti.RingTheory.RegularLocalRing.Basic
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import TauCeti.RingTheory.Derivation.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parabola and cusp at the origin
 
-Over a local regular ring `R` (for instance a field or a discrete valuation ring), localize the
-affine plane at the origin of the closed fibre. The equation `y - x²` is outside the square of
-the maximal ideal, and its quotient is regular. The nonzero cusp equation `y² - x³` lies in
+Over a local regular ring $`R` (for instance a field or a discrete valuation ring), localize the
+affine plane at the origin of the closed fibre. The equation $`y - x^2` is outside the square of
+the maximal ideal, and its quotient is regular. The nonzero cusp equation $`y^2 - x^3` lies in
 that square, so its quotient is not regular.
 
 The origin is represented as the inverse image under the constant-coefficient map of the
-maximal ideal of `R`; over a field this is the ideal `(x, y)`. The argument works in every
-characteristic: the partial derivative of the parabola equation with respect to `y` is one.
+maximal ideal of $`R`; over a field this is the ideal $`(x, y)`. The argument works in every
+characteristic: the partial derivative of the parabola equation with respect to $`y` is one.
 
 ## Main result
 
-* `TauCeti.IsRegularLocalRing.parabola_regular_and_cusp_not_regular`: all three assertions
+* {forward}`TauCeti.IsRegularLocalRing.parabola_regular_and_cusp_not_regular`: all three assertions
   of the localized parabola/cusp comparison.
 
 ## References

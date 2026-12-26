@@ -10,34 +10,45 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplicative characters of `ℚ≥0` and primitive roots of unity
+# Multiplicative characters of $`\mathbb{Q}\ge0` and primitive roots of unity
 
-For multiplicative characters `ζ, r, u : Multiplicative ℚ≥0 →* E` into an integral domain `E` such
-that `ζ a` is a primitive `a.den`-th root of unity for every `a`, `r (ofAdd 1) ≠ 0`, and
-`u (ofAdd 1) = r (ofAdd 1)`, the ratio `u / r` is uniquely determined at every `1 / n !` by a power
-of `ζ` modulo `n !`. Choosing these exponents `a n ∈ {0, …, n ! - 1}` produces an eventually
-`n !`-compatible index sequence `a : ℕ → ℕ` such that `(ζ ^ a m * r) t = u t` for all sufficiently
-large `m` (`TauCeti.exists_eventually_mod_of_isPrimitiveRoot`).
+For multiplicative characters $`\zeta, r, u` of $`\operatorname{Multiplicative}(\mathbb{Q}_{\ge 0})`
+into an integral domain $`E` such that $`\zeta a` is a primitive $`\operatorname{den}(a)`-th root of
+unity for every $`a`, $`r(\operatorname{ofAdd}(1)) \ne 0`, and
+$`u(\operatorname{ofAdd}(1)) = r(\operatorname{ofAdd}(1))`, the ratio $`u / r` is uniquely
+determined at every $`1 / n!` by a power of $`\zeta` modulo $`n!`. Choosing these exponents
+$`a(n) \in \{0, \dots, n! - 1\}` produces an eventually $`n!`-compatible index sequence
+$`a : \mathbb{N} \to \mathbb{N}` such that $`(\zeta^{a(m)} \cdot r)(t) = u(t)` for all sufficiently
+large $`m` ({forward}`TauCeti.exists_eventually_mod_of_isPrimitiveRoot`).
 
 ## Main results
 
-* `TauCeti.exists_eventually_mod_of_isPrimitiveRoot`: given multiplicative characters
-  `ζ, r, u : Multiplicative ℚ≥0 →* E` into an integral domain `E` with `ζ a` a primitive
-  `a.den`-th root of unity, `r (ofAdd 1) ≠ 0`, and `u (ofAdd 1) = r (ofAdd 1)`, constructs an
-  eventually `n !`-compatible index sequence `a : ℕ → ℕ` solving `(ζ ^ a m * r) t = u t` eventually
-  and uniquely determined modulo `n !` by the character equation at `1 / n !`.
+* {forward}`TauCeti.exists_eventually_mod_of_isPrimitiveRoot`: given multiplicative characters
+  $`\zeta, r, u` of $`\operatorname{Multiplicative}(\mathbb{Q}_{\ge 0})` into an integral domain
+  $`E` with $`\zeta a` a primitive $`\operatorname{den}(a)`-th root of unity,
+  $`r(\operatorname{ofAdd}(1)) \ne 0`, and
+  $`u(\operatorname{ofAdd}(1)) = r(\operatorname{ofAdd}(1))`, constructs an eventually
+  $`n!`-compatible index sequence $`a : \mathbb{N} \to \mathbb{N}` solving
+  $`(\zeta^{a(m)} \cdot r)(t) = u(t)` eventually and uniquely determined modulo $`n!` by the
+  character equation at $`1 / n!`.
 
 ## References
 
-* P. Scholze, *p-adic Hodge theory for rigid-analytic varieties*, Forum Math. Pi 1 (2013),
+* P. Scholze, _p-adic Hodge theory for rigid-analytic varieties_, Forum Math. Pi 1 (2013),
   Lemmas 4.5 and 5.5.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Publ. Math. IHÉS 128 (2018),
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Publ. Math. IHÉS 128 (2018),
   Lemma 7.3.
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/PadicComparison/ToricTower.lean` (`New.Variety.periodicSeq.existsUnique_hom`).
+  [src/Lib/PadicComparison/ToricTower.lean][ToricTower]
+  (the source's existence and uniqueness lemma for homomorphisms from periodic sequences).
+
+[ToricTower]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/ToricTower.lean
 -/
 
 public section
@@ -46,13 +57,17 @@ open Filter Nat NNRat Multiplicative
 
 namespace TauCeti
 
-/-- Given multiplicative characters `ζ, r, u : Multiplicative ℚ≥0 →* E` into an integral domain `E`
-such that `ζ a` is a primitive `a.den`-th root of unity for every `a`, `r (ofAdd 1) ≠ 0`, and
-`u (ofAdd 1) = r (ofAdd 1)`, there exists a sequence `a : ℕ → ℕ` such that:
-1. for every `t : Multiplicative ℚ≥0`, `(ζ ^ a m * r) t = u t` for all sufficiently large `m`;
-2. for every `n : ℕ`, `a m ≡ a n [MOD n !]` for all sufficiently large `m`;
-3. for every `n k : ℕ`, if `(ζ ^ k * r) (ofAdd (n ! : ℚ≥0)⁻¹) = u (ofAdd (n ! : ℚ≥0)⁻¹)`, then
-   `a n = k % n !`. -/
+/-- Given multiplicative characters $`\zeta, r, u` of
+$`\operatorname{Multiplicative}(\mathbb{Q}_{\ge 0})` into an integral domain {lean}`E` such that
+$`\zeta a` is a primitive $`\operatorname{den}(a)`-th root of unity for every $`a`,
+{lean}`r (ofAdd 1) ≠ 0`, and {lean}`u (ofAdd 1) = r (ofAdd 1)`, there exists a sequence
+$`a : \mathbb{N} \to \mathbb{N}` such that:
+1. for every $`t` in {lean}`Multiplicative ℚ≥0`, $`(\zeta^{a(m)} \cdot r)(t) = u(t)` for all
+   sufficiently large $`m`;
+2. for every $`n : \mathbb{N}`, $`a(m) \equiv a(n) \pmod{n!}` for all sufficiently large $`m`;
+3. for every $`n k : \mathbb{N}`, if
+   $`(\zeta^{k} \cdot r)(\operatorname{ofAdd}((n!)^{-1})) = u(\operatorname{ofAdd}((n!)^{-1}))`,
+   then $`a(n) = k \bmod n!`. -/
 theorem exists_eventually_mod_of_isPrimitiveRoot {E : Type*} [CommRing E] [IsDomain E]
     {ζ r u : Multiplicative ℚ≥0 →* E}
     (hr_ne : r (ofAdd 1) ≠ 0)

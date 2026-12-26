@@ -8,32 +8,36 @@ module
 public import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
 
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eisenstein polynomials from Weierstrass preparation
 
-Let `g = f * h` be a Weierstrass factorization of a power series `g` over a commutative ring `R`
-at an ideal `I`: `f` is a distinguished polynomial (monic, with all lower coefficients in `I`)
-and `h` is a unit. Since `g(0) = f(0) h(0)` with `h(0)` a unit, `f(0) ∉ I ^ 2` as soon as
-`g(0) ∉ I ^ 2`, and then `f` is Eisenstein at `I`.
+Let $`g = f \cdot h` be a Weierstrass factorization of a power series $`g` over a commutative ring
+$`R` at an ideal $`I`: $`f` is a distinguished polynomial (monic, with all lower coefficients in
+$`I`) and $`h` is a unit. Since $`g(0) = f(0) h(0)` with $`h(0)` a unit, $`f(0) \notin I^2` as soon
+as $`g(0) \notin I^2`, and then $`f` is Eisenstein at $`I`.
 
-Over a local ring `R` complete for its maximal ideal `𝔪`, this applies to `X ^ e u(X) + a` with
-`u(X)` a unit and `a ∈ 𝔪 \ 𝔪 ^ 2`: its reduction modulo `𝔪` is `X ^ e` times a unit, so
-Weierstrass preparation writes it as a monic Eisenstein polynomial of degree `e` times a unit.
-Over a discrete valuation ring and for `e ≥ 1` this is the converse of
-`Polynomial.IsEisensteinAt.exists_unitSeries_X_pow_mul_add_C_eq`.
+Over a local ring $`R` complete for its maximal ideal $`\mathfrak{m}`, this applies to
+$`X^e u(X) + a` with $`u(X)` a unit and $`a \in \mathfrak{m} \setminus \mathfrak{m}^2`: its
+reduction modulo $`\mathfrak{m}` is $`X^e` times a unit, so Weierstrass preparation writes it as a
+monic Eisenstein polynomial of degree $`e` times a unit. Over a discrete valuation ring and for
+$`e \ge 1` this is the converse of
+{name (scope := "TauCeti.RingTheory.Polynomial.Eisenstein.PowerSeries")}`Polynomial.IsEisensteinAt.exists_unitSeries_X_pow_mul_add_C_eq`.
 
 ## Main results
 
-* `PowerSeries.IsWeierstrassFactorizationAt.isEisensteinAt`: the polynomial of a Weierstrass
-  factorization of `g` at `I` is Eisenstein at `I` when `g(0) ∉ I ^ 2`.
-* `PowerSeries.exists_isEisensteinAt_X_pow_mul_add_C_eq`: over a complete local ring, for a unit
-  `u(X)` and `a ∈ 𝔪 \ 𝔪 ^ 2`, `X ^ e u(X) + a = P(X) U(X)` with `P` monic, Eisenstein at `𝔪`
-  and of degree `e`, and `U` a unit.
+* {forward}`PowerSeries.IsWeierstrassFactorizationAt.isEisensteinAt`: the polynomial of a
+  Weierstrass factorization of $`g` at $`I` is Eisenstein at $`I` when $`g(0) \notin I^2`.
+* {forward}`PowerSeries.exists_isEisensteinAt_X_pow_mul_add_C_eq`: over a complete local ring, for a
+  unit $`u(X)` and $`a \in \mathfrak{m} \setminus \mathfrak{m}^2`, $`X^e u(X) + a = P(X) U(X)` with
+  $`P` monic, Eisenstein at $`\mathfrak{m}` and of degree $`e`, and $`U` a unit.
 
 ## References
 
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, §7.1,
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, §7.1,
   Theorem 7.3 (Weierstrass preparation).
 -/
 
@@ -45,8 +49,9 @@ namespace PowerSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- The polynomial `f` of a Weierstrass factorization `g = f * h` at an ideal `I` is Eisenstein
-at `I` when the constant coefficient of `g` is not in `I ^ 2` (which forces `I ≠ ⊤`). -/
+/-- The polynomial {lean}`f` of a Weierstrass factorization $`g = f \cdot h` at an ideal {lean}`I`
+is Eisenstein at {lean}`I` when the constant coefficient of {lean}`g` is not in $`I^2` (which forces
+$`I \ne \top`). -/
 theorem IsWeierstrassFactorizationAt.isEisensteinAt {g h : R⟦X⟧} {f : R[X]} {I : Ideal R}
     (H : g.IsWeierstrassFactorizationAt f h I) (hg : constantCoeff g ∉ I ^ 2) :
     f.IsEisensteinAt I := by
@@ -58,10 +63,11 @@ theorem IsWeierstrassFactorizationAt.isEisensteinAt {g h : R⟦X⟧} {f : R[X]} 
   rw [H.eq_mul, map_mul, ← coeff_zero_eq_constantCoeff_apply, Polynomial.coeff_coe]
   exact Ideal.mul_mem_right _ _ hf
 
-/-- **Weierstrass preparation of `X ^ e u(X) + a`.** Over a local ring complete for its maximal
-ideal `𝔪`, let `u(X)` be a unit power series, `e ∈ ℕ` and `a ∈ 𝔪 \ 𝔪 ^ 2`. Then
-`X ^ e u(X) + a = P(X) U(X)` with `P` monic, Eisenstein at `𝔪` and of degree `e`, and `U` a unit.
-For `e = 0` the series is a unit and `P = 1`. -/
+/-- *Weierstrass preparation of $`X^e u(X) + a`.* Over a local ring complete for its maximal ideal
+$`\mathfrak{m}`, let $`u(X)` be a unit power series, $`e \in \mathbb{N}` and
+$`a \in \mathfrak{m} \setminus \mathfrak{m}^2`. Then $`X^e u(X) + a = P(X) U(X)` with $`P` monic,
+Eisenstein at $`\mathfrak{m}` and of degree {lean}`e`, and $`U` a unit. For $`e = 0` the series is a
+unit and $`P = 1`. -/
 theorem exists_isEisensteinAt_X_pow_mul_add_C_eq [IsLocalRing R]
     [IsAdicComplete (maximalIdeal R) R] (e : ℕ) (u : R⟦X⟧ˣ) {a : R}
     (ha : a ∈ maximalIdeal R) (ha2 : a ∉ maximalIdeal R ^ 2) :

@@ -11,15 +11,17 @@ public import TauCeti.RingTheory.FittingIdeal.Determinant
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Ideal.Colon
 
+set_option doc.verso true
+
 /-!
 # Annihilators of finite modules after scalar extension
 
 A finite module vanishes after scalar extension exactly when its extended annihilator is the
 unit ideal. Applied to a quotient, this detects whether a submodule spans after base change.
 
-Applied to the image of a finitely generated submodule `P` in `M ⧸ Q`, whose annihilator is the
-colon ideal `Q : P`, it detects containment of `P` in `Q` after flat base change. Over a local
-algebra this becomes the condition that `Q : P` is not contained in the prime below the maximal
+Applied to the image of a finitely generated submodule $`P` in $`M / Q`, whose annihilator is the
+colon ideal $`Q : P`, it detects containment of $`P` in $`Q` after flat base change. Over a local
+algebra this becomes the condition that $`Q : P` is not contained in the prime below the maximal
 ideal.
 -/
 
@@ -51,8 +53,9 @@ namespace Submodule
 
 open LinearMap
 
-/-- After flat scalar extension to `A`, a finitely generated submodule `P` is contained in the
-extension of `Q` exactly when the colon ideal `Q : P` generates the unit ideal of `A`. -/
+/-- After flat scalar extension to {lean}`A`, a finitely generated submodule {lean}`P` is contained
+in the extension of {lean}`Q` exactly when the colon ideal $`Q : P` generates the unit ideal of
+{lean}`A`. -/
 theorem baseChange_le_iff_map_colon_eq_top {R A M : Type*} [CommRing R] [CommRing A]
     [Algebra R A] [Module.Flat R A] [AddCommGroup M] [Module R M]
     {P Q : Submodule R M} (hP : P.FG) :
@@ -78,9 +81,9 @@ theorem baseChange_le_iff_map_colon_eq_top {R A M : Type*} [CommRing R] [CommRin
   exact ⟨fun h ↦ ⟨fun x y ↦ hinj (by simp [h])⟩,
     fun h ↦ LinearMap.ext fun x ↦ by simp only [Subsingleton.elim x 0, map_zero]⟩
 
-/-- After flat scalar extension to a local ring `A`, a finitely generated submodule `P` is
-contained in the extension of `Q` exactly when the colon ideal `Q : P` is not contained in the
-prime of `R` below the maximal ideal of `A`. -/
+/-- After flat scalar extension to a local ring {lean}`A`, a finitely generated submodule {lean}`P`
+is contained in the extension of {lean}`Q` exactly when the colon ideal $`Q : P` is not contained in
+the prime of {lean}`R` below the maximal ideal of {lean}`A`. -/
 theorem baseChange_le_iff_not_colon_le_comap {R A M : Type*} [CommRing R] [CommRing A]
     [IsLocalRing A] [Algebra R A] [Module.Flat R A] [AddCommGroup M] [Module R M]
     {P Q : Submodule R M} (hP : P.FG) :

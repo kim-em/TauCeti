@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.SimpleRing.Defs
 public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Algebra.Algebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms between products of simple rings
@@ -18,30 +21,31 @@ A ring isomorphism between arbitrary products of simple rings induces an equival
 index sets and isomorphisms between the matched factors. The original isomorphism acts
 coordinatewise through these factor isomorphisms, including on elements with infinite support.
 
-A coordinate central idempotent `δᵢ` is primitive among central idempotents: the only central
-idempotents `e` satisfying `e * δᵢ = e` are `0` and `δᵢ`. A ring isomorphism therefore carries
-`δᵢ` to exactly one coordinate central idempotent. Applying the inverse isomorphism gives a
-bijection of the indices. Multiplying an arbitrary product element by `δᵢ` then identifies its
-image at the matched coordinate and gives the factor isomorphism. The central-idempotent dichotomy
-used here is `TauCeti.centralIdempotents_eq_pair`.
+A coordinate central idempotent $`\delta_i` is primitive among central idempotents: the only central
+idempotents $`e` satisfying $`e \cdot \delta_i = e` are $`0` and $`\delta_i`. A ring isomorphism
+therefore carries $`\delta_i` to exactly one coordinate central idempotent. Applying the inverse
+isomorphism gives a bijection of the indices. Multiplying an arbitrary product element by
+$`\delta_i` then identifies its image at the matched coordinate and gives the factor isomorphism.
+The central-idempotent dichotomy used here is {name}`TauCeti.centralIdempotents_eq_pair`.
 
 No finiteness or semisimplicity hypothesis is needed. In particular, this applies to genuinely
 infinite products. The matrix-block specialization for Wedderburn presentations is
-`RingEquiv.card_blocks_eq` in `TauCeti/RingTheory/Semisimple/BlockCount.lean`.
+{name (scope := "TauCeti.RingTheory.Semisimple.BlockCount")}`RingEquiv.card_blocks_eq` in
+{module -checked}`TauCeti.RingTheory.Semisimple.BlockCount`.
 
 ## Main results
 
-* `RingEquiv.exists_equiv_factors`: an isomorphism between products of simple rings acts
+* {forward}`RingEquiv.exists_equiv_factors`: an isomorphism between products of simple rings acts
   coordinatewise through an equivalence of their index sets and matched factor isomorphisms.
-* `AlgEquiv.exists_equiv_factors`: the factor isomorphisms preserve the base algebra
+* {forward}`AlgEquiv.exists_equiv_factors`: the factor isomorphisms preserve the base algebra
   structure when the original isomorphism does.
-* `RingEquiv.card_eq_of_pi_of_isSimpleRing`: two presentations of a ring as products of simple
-  rings have equal `Nat.card` of their index sets.
+* {forward}`RingEquiv.card_eq_of_pi_of_isSimpleRing`: two presentations of a ring as products of
+  simple rings have equal {name}`Nat.card` of their index sets.
 
 ## References
 
-T. Y. Lam, *A First Course in Noncommutative Rings*, §3, or C. W. Curtis and I. Reiner,
-*Representation Theory of Finite Groups and Associative Algebras*, §25.
+T. Y. Lam, _A First Course in Noncommutative Rings_, §3, or C. W. Curtis and I. Reiner,
+_Representation Theory of Finite Groups and Associative Algebras_, §25.
 -/
 
 public section
@@ -175,12 +179,12 @@ private noncomputable def factorRingEquiv (i : ι) : A i ≃+* B (blockEquiv f i
 
 end
 
-/-- **A ring isomorphism between products of simple rings permutes their factors.**
+/-- *A ring isomorphism between products of simple rings permutes their factors.*
 
 The returned factor isomorphisms describe the original isomorphism coordinatewise: the value at
-`σ i` of the image of any product element depends only on its value at `i`. The images of the
-coordinate central idempotents determine `σ`, even when some factors are isomorphic. No finiteness
-or decidable-equality assumption on either index set is needed. -/
+$`\sigma i` of the image of any product element depends only on its value at $`i`. The images of the
+coordinate central idempotents determine $`\sigma`, even when some factors are isomorphic. No
+finiteness or decidable-equality assumption on either index set is needed. -/
 theorem exists_equiv_factors (f : (∀ i, A i) ≃+* (∀ j, B j)) :
     ∃ σ : ι ≃ κ, ∀ i, ∃ e : A i ≃+* B (σ i), ∀ a, f a (σ i) = e (a i) := by
   classical
@@ -196,10 +200,10 @@ theorem exists_equiv_factors (f : (∀ i, A i) ≃+* (∀ j, B j)) :
 
 end Products
 
-/-- Two presentations of a ring as products of simple rings have equal `Nat.card` of their
+/-- Two presentations of a ring as products of simple rings have equal {name}`Nat.card` of their
 index sets. In particular, two finite products have the same number of factors.
 
-The index sets are in fact equivalent, by `RingEquiv.exists_equiv_factors`. -/
+The index sets are in fact equivalent, by {name}`RingEquiv.exists_equiv_factors`. -/
 theorem card_eq_of_pi_of_isSimpleRing {R : Type*} [Ring R]
     {ι κ : Type*} {A : ι → Type*} {B : κ → Type*}
     [∀ i, Ring (A i)] [∀ i, IsSimpleRing (A i)]

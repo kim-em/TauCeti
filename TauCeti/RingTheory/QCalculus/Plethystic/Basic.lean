@@ -12,29 +12,39 @@ import TauCeti.RingTheory.PowerSeries.Expand
 import TauCeti.RingTheory.PowerSeries.LaurentSupport
 import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elementary plethystic exponential
 
 This file develops the elementary plethystic toolkit on power series with Laurent-series
-coefficients `(A⸨X⸩)⟦X⟧` (writing `q` for the inner Laurent variable and `t` for the outer
-power-series variable), directly via formal power-series substitution without general `λ`-rings,
-using `PowerSeries.adamsExpand` (`ψ ^ n`) from `TauCeti.RingTheory.PowerSeries.AdamsExpand`:
+coefficients $`(A(\!(X)\!))[\![X]\!]` (writing $`q` for the inner Laurent variable and $`t` for the
+outer power-series variable), directly via formal power-series substitution without general
+$`\lambda`-rings, using {name}`PowerSeries.adamsExpand` ($`\psi^n`) from
+{module}`TauCeti.RingTheory.PowerSeries.AdamsExpand`:
 
-* `PowerSeries.plethysticLogSum F` and `PowerSeries.plethysticLogSumHom`:
-  `∑_{n ≥ 1} ψ ^ n (F - C (constantCoeff F)) / n` (which agrees with `∑_{n ≥ 1} ψ ^ n (F) / n`
-  when `constantCoeff F = 0`, and whose `t ^ k` coefficient for `k ≥ 1` depends only on
-  `1 ≤ n ≤ k`).
-* `PowerSeries.plethysticExp F`, `PowerSeries.plethysticExpMonoidHom`, and
-  `PowerSeries.plethysticExpUnitsHom`: `PE(F) = exp (plethysticLogSum F)`, satisfying
-  additivity-to-multiplicativity (`_add`, `_neg`, `_sub`, `_nsmul`, `_zsmul`, `_sum`), Adams
-  compatibility (`PowerSeries.adamsExpand_subst_exp`, `PowerSeries.adamsExpand_plethysticExp`),
-  bidegree congruence (`PowerSeries.coeff_coeff_plethysticExp_eq_of_coeff_eq`),
-  monomial product formulas, and integrality over `ℤ⸨X⸩⟦X⟧`.
+* {forward}`PowerSeries.plethysticLogSum` applied to $`F` and
+  {forward}`PowerSeries.plethysticLogSumHom`:
+  $`\sum_{n \ge 1} \psi^n (F - C(\operatorname{constantCoeff}(F))) / n` (which agrees with
+  $`\sum_{n \ge 1} \psi^n (F) / n` when {forward_lean (ns := PowerSeries)}`constantCoeff F = 0`, and
+  whose $`t^k` coefficient for $`k \ge 1` depends only on $`1 \le n \le k`).
+* {forward}`PowerSeries.plethysticExp` applied to $`F`,
+  {forward}`PowerSeries.plethysticExpMonoidHom`, and {forward}`PowerSeries.plethysticExpUnitsHom`:
+  $`\operatorname{PE}(F) = \exp(\operatorname{plethysticLogSum}(F))`, satisfying
+  additivity-to-multiplicativity
+  ({forward}`PowerSeries.plethysticExp_add`, {forward}`PowerSeries.plethysticExp_neg`,
+  {forward}`PowerSeries.plethysticExp_sub`, {forward}`PowerSeries.plethysticExp_nsmul`,
+  {forward}`PowerSeries.plethysticExp_zsmul`, {forward}`PowerSeries.plethysticExp_sum`), Adams
+  compatibility ({forward}`PowerSeries.adamsExpand_subst_exp`,
+  {forward}`PowerSeries.adamsExpand_plethysticExp`), bidegree congruence
+  ({forward}`PowerSeries.coeff_coeff_plethysticExp_eq_of_coeff_eq`), monomial product formulas, and
+  integrality over $`\mathbb{Z}(\!(X)\!)[\![X]\!]`.
 
 ## References
 
-* W. J. G. Ong, notes of P. Scholze's course *V5A2 – The Habiro Ring of a Number Field*, Bonn,
+* W. J. G. Ong, notes of P. Scholze's course _V5A2 – The Habiro Ring of a Number Field_, Bonn,
   winter 2024/25 (6 March 2025 version,
   https://wgabrielong.github.io/academic-writing/notes/bonn-winter-24-25/V5A2-Habiro-Rings/Habiro_Rings_Notes.pdf),
   Definitions 5.4–5.5 and the monomial product calculation, pp. 26–27.
@@ -53,27 +63,29 @@ section Plethystic
 
 variable {A B : Type*} [CommRing A] [Algebra ℚ A] [CommRing B] [Algebra ℚ B]
 
-/-- The **plethystic logarithmic sum** `∑_{n ≥ 1} ψ ^ n (F - C (constantCoeff F)) / n` on
-`(A⸨X⸩)⟦X⟧`. Removing the `t`-constant term ensures `constantCoeff (plethysticLogSum F) = 0`, so
-this agrees with `∑_{n ≥ 1} ψ ^ n (F) / n` whenever `constantCoeff F = 0`, and its `t ^ k`
-coefficient only depends on `1 ≤ n ≤ k`. -/
+/-- The *plethystic logarithmic sum*
+$`\sum_{n \ge 1} \psi^n (F - C(\operatorname{constantCoeff}(F))) / n` on {lean}`(A⸨X⸩)⟦X⟧`. Removing
+the $`t`-constant term ensures {lean}`constantCoeff (plethysticLogSum F) = 0`, so this agrees with
+$`\sum_{n \ge 1} \psi^n (F) / n` whenever {lean}`constantCoeff F = 0`, and its $`t^k` coefficient
+only depends on $`1 \le n \le k`.
+-/
 noncomputable def plethysticLogSum (F : (A⸨X⸩)⟦X⟧) : (A⸨X⸩)⟦X⟧ :=
   PowerSeries.mk fun k ↦
     ∑ n ∈ range k, ((n + 1 : ℕ) : ℚ)⁻¹ • coeff k (adamsExpand A n.succPNat F)
 
-/-- Coefficient formula for `PowerSeries.plethysticLogSum`. -/
+/-- Coefficient formula for {name}`PowerSeries.plethysticLogSum`. -/
 @[simp] theorem coeff_plethysticLogSum (F : (A⸨X⸩)⟦X⟧) (k : ℕ) :
     coeff k (plethysticLogSum F) =
       ∑ n ∈ range k, ((n + 1 : ℕ) : ℚ)⁻¹ • coeff k (adamsExpand A n.succPNat F) :=
   coeff_mk k _
 
-/-- The `t`-constant term of `plethysticLogSum F` is `0`. -/
+/-- The $`t`-constant term of {lean}`plethysticLogSum F` is $`0`. -/
 @[simp] theorem constantCoeff_plethysticLogSum (F : (A⸨X⸩)⟦X⟧) :
     constantCoeff (plethysticLogSum F) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_plethysticLogSum]; simp
 
-/-- For any truncation `N ≥ k`, the `t ^ k` coefficient of `plethysticLogSum F` equals the sum over
-`n < N` whenever `k ≠ 0` (or `constantCoeff F = 0`). -/
+/-- For any truncation $`N \ge k`, the $`t^k` coefficient of {lean}`plethysticLogSum F` equals the
+sum over $`n < N` whenever $`k \ne 0` (or {lean}`constantCoeff F = 0`). -/
 theorem coeff_plethysticLogSum_eq_sum_range_of_le (F : (A⸨X⸩)⟦X⟧) {k N : ℕ}
     (hk : k ≠ 0 ∨ constantCoeff F = 0) (hN : k ≤ N) :
     coeff k (plethysticLogSum F) =
@@ -87,23 +99,23 @@ theorem coeff_plethysticLogSum_eq_sum_range_of_le (F : (A⸨X⸩)⟦X⟧) {k N :
     rw [coeff_adamsExpand_of_not_dvd n.succPNat F
       (Nat.not_dvd_of_pos_of_lt (Nat.pos_of_ne_zero hk0) hkn), smul_zero]
 
-/-- The plethystic logarithmic sum of `0` is `0`. -/
+/-- The plethystic logarithmic sum of $`0` is $`0`. -/
 @[simp] theorem plethysticLogSum_zero : plethysticLogSum (0 : (A⸨X⸩)⟦X⟧) = 0 := by ext k; simp
 
-/-- The plethystic logarithmic sum is additive: `plethysticLogSum (F + G) = plethysticLogSum F +
-plethysticLogSum G`. This is the additive law behind `plethysticExp` converting sums into
-products (`plethysticExp_add`). -/
+/-- The plethystic logarithmic sum is additive:
+{lean}`plethysticLogSum (F + G) = plethysticLogSum F + plethysticLogSum G`. This is the additive law
+behind {forward}`plethysticExp` converting sums into products ({forward}`plethysticExp_add`). -/
 theorem plethysticLogSum_add (F G : (A⸨X⸩)⟦X⟧) :
     plethysticLogSum (F + G) = plethysticLogSum F + plethysticLogSum G := by
   ext k; simp [Finset.sum_add_distrib, smul_add]
 
-/-- `plethysticLogSum` bundled as an additive monoid homomorphism. -/
+/-- {name}`plethysticLogSum` bundled as an additive monoid homomorphism. -/
 noncomputable def plethysticLogSumHom : (A⸨X⸩)⟦X⟧ →+ (A⸨X⸩)⟦X⟧ where
   toFun := plethysticLogSum
   map_zero' := plethysticLogSum_zero
   map_add' := plethysticLogSum_add
 
-/-- Applying `plethysticLogSumHom` agrees with `plethysticLogSum`. -/
+/-- Applying {name}`plethysticLogSumHom` agrees with {name}`plethysticLogSum`. -/
 @[simp] theorem plethysticLogSumHom_apply (F : (A⸨X⸩)⟦X⟧) :
     plethysticLogSumHom F = plethysticLogSum F := by
   rfl
@@ -118,28 +130,28 @@ theorem plethysticLogSum_sub (F G : (A⸨X⸩)⟦X⟧) :
     plethysticLogSum (F - G) = plethysticLogSum F - plethysticLogSum G :=
   (plethysticLogSumHom (A := A)).map_sub F G
 
-/-- The plethystic logarithmic sum commutes with `ℕ`-scalar multiplication. -/
+/-- The plethystic logarithmic sum commutes with $`\mathbb{N}`-scalar multiplication. -/
 theorem plethysticLogSum_nsmul (m : ℕ) (F : (A⸨X⸩)⟦X⟧) :
     plethysticLogSum (m • F) = m • plethysticLogSum F :=
   (plethysticLogSumHom (A := A)).map_nsmul m F
 
-/-- The plethystic logarithmic sum commutes with `ℤ`-scalar multiplication. -/
+/-- The plethystic logarithmic sum commutes with $`\mathbb{Z}`-scalar multiplication. -/
 theorem plethysticLogSum_zsmul (m : ℤ) (F : (A⸨X⸩)⟦X⟧) :
     plethysticLogSum (m • F) = m • plethysticLogSum F :=
   (plethysticLogSumHom (A := A)).map_zsmul m F
 
-/-- The plethystic logarithmic sum sends every `t`-constant series to `0`. -/
+/-- The plethystic logarithmic sum sends every $`t`-constant series to $`0`. -/
 @[simp] theorem plethysticLogSum_C (c : A⸨X⸩) : plethysticLogSum (C c) = 0 := by
   ext (_ | k)
   · simp [coeff_zero_eq_constantCoeff_apply]
   · simp [coeff_plethysticLogSum]
 
-/-- `plethysticLogSum` is invariant under removing the `t`-constant term. -/
+/-- {name}`plethysticLogSum` is invariant under removing the $`t`-constant term. -/
 theorem plethysticLogSum_sub_C_constantCoeff (F : (A⸨X⸩)⟦X⟧) :
     plethysticLogSum (F - C (constantCoeff F)) = plethysticLogSum F := by
   rw [plethysticLogSum_sub, plethysticLogSum_C, sub_zero]
 
-/-- Combined Adams dilation commutes with `plethysticLogSum`. -/
+/-- Combined Adams dilation commutes with {name}`plethysticLogSum`. -/
 theorem adamsExpand_plethysticLogSum (m : ℕ+) (F : (A⸨X⸩)⟦X⟧) :
     adamsExpand A m (plethysticLogSum F) = plethysticLogSum (adamsExpand A m F) := by
   apply PowerSeries.ext; intro k
@@ -162,7 +174,8 @@ theorem adamsExpand_plethysticLogSum (m : ℕ+) (F : (A⸨X⸩)⟦X⟧) :
     rw [adamsExpand_adamsExpand, coeff_adamsExpand_of_not_dvd (n.succPNat * m) F
       (fun h ↦ hmd (dvd_trans (dvd_mul_left _ _) h)), smul_zero]
 
-/-- Coefficientwise ring homomorphisms between `ℚ`-algebras commute with `plethysticLogSum`. -/
+/-- Coefficientwise ring homomorphisms between $`\mathbb{Q}`-algebras commute with
+{name}`plethysticLogSum`. -/
 theorem map_plethysticLogSum (φ : A →+* B) (F : (A⸨X⸩)⟦X⟧) :
     PowerSeries.map (HahnSeries.mapRingHom φ) (plethysticLogSum F) =
       plethysticLogSum (PowerSeries.map (HahnSeries.mapRingHom φ) F) := by
@@ -170,108 +183,114 @@ theorem map_plethysticLogSum (φ : A →+* B) (F : (A⸨X⸩)⟦X⟧) :
   exact Finset.sum_congr rfl fun n _ ↦ by
     rw [map_rat_smul (HahnSeries.mapRingHom φ), ← coeff_map, map_adamsExpand]
 
-/-- The **plethystic exponential** `PE(F) = exp (∑_{n ≥ 1} ψ ^ n (F - C (constantCoeff F)) / n)`
-on `(A⸨X⸩)⟦X⟧`, agreeing with `exp (∑_{n ≥ 1} ψ ^ n (F) / n)` when `constantCoeff F = 0`. -/
+/-- The *plethystic exponential*
+$`\operatorname{PE}(F) = \exp\left(\sum_{n \ge 1} \psi^n (F - C(\operatorname{constantCoeff}(F))) / n\right)`
+on {lean}`(A⸨X⸩)⟦X⟧`, agreeing with $`\exp (\sum_{n \ge 1} \psi^n (F) / n)` when
+{lean}`constantCoeff F = 0`. -/
 noncomputable def plethysticExp (F : (A⸨X⸩)⟦X⟧) : (A⸨X⸩)⟦X⟧ :=
   (PowerSeries.exp A⸨X⸩).subst (plethysticLogSum F)
 
-/-- Unfolding formula for `PowerSeries.plethysticExp`. -/
+/-- Unfolding formula for {name}`PowerSeries.plethysticExp`. -/
 theorem plethysticExp_def (F : (A⸨X⸩)⟦X⟧) :
     plethysticExp F = (PowerSeries.exp A⸨X⸩).subst (plethysticLogSum F) := by
   rfl
 
-/-- The constant coefficient of `PE(F)` is `1`. -/
+/-- The constant coefficient of $`\operatorname{PE}(F)` is $`1`. -/
 @[simp] theorem constantCoeff_plethysticExp (F : (A⸨X⸩)⟦X⟧) :
     constantCoeff (plethysticExp F) = 1 :=
   constantCoeff_subst_exp (constantCoeff_plethysticLogSum F)
 
-/-- The formal logarithm of `PE(F)` is `plethysticLogSum F`. -/
+/-- The formal logarithm of $`\operatorname{PE}(F)` is {lean}`plethysticLogSum F`. -/
 @[simp] theorem logOf_plethysticExp (F : (A⸨X⸩)⟦X⟧) :
     logOf (plethysticExp F) = plethysticLogSum F :=
   logOf_subst_exp (constantCoeff_plethysticLogSum F)
 
-/-- `PE(0) = 1`. -/
+/-- $`\operatorname{PE}(0) = 1`. -/
 @[simp] theorem plethysticExp_zero : plethysticExp (0 : (A⸨X⸩)⟦X⟧) = 1 :=
   (logOf_inj (constantCoeff_plethysticExp 0) constantCoeff_one).mp (by simp)
 
-/-- `PE` sends any `t`-constant series to `1`. -/
+/-- $`\operatorname{PE}` sends any $`t`-constant series to $`1`. -/
 @[simp] theorem plethysticExp_C (c : A⸨X⸩) : plethysticExp (C c) = 1 :=
   (logOf_inj (constantCoeff_plethysticExp _) constantCoeff_one).mp (by simp)
 
-/-- `plethysticExp` is invariant under removing the `t`-constant term. -/
+/-- {name}`plethysticExp` is invariant under removing the $`t`-constant term. -/
 theorem plethysticExp_sub_C_constantCoeff (F : (A⸨X⸩)⟦X⟧) :
     plethysticExp (F - C (constantCoeff F)) = plethysticExp F := by
   rw [plethysticExp_def, plethysticLogSum_sub_C_constantCoeff, ← plethysticExp_def]
 
-/-- **Additivity-to-multiplicativity**: `PE(F + G) = PE(F) * PE(G)`. -/
+/-- *Additivity-to-multiplicativity*:
+$`\operatorname{PE}(F + G) = \operatorname{PE}(F) \cdot \operatorname{PE}(G)`. -/
 theorem plethysticExp_add (F G : (A⸨X⸩)⟦X⟧) :
     plethysticExp (F + G) = plethysticExp F * plethysticExp G := by
   refine (logOf_inj (constantCoeff_plethysticExp _) (by simp)).mp ?_
   rw [logOf_mul (constantCoeff_plethysticExp F) (constantCoeff_plethysticExp G),
     logOf_plethysticExp, logOf_plethysticExp, logOf_plethysticExp, plethysticLogSum_add]
 
-/-- `plethysticExp` bundled as a monoid homomorphism from `Multiplicative ((A⸨X⸩)⟦X⟧)`. -/
+/-- {name}`plethysticExp` bundled as a monoid homomorphism from {lean}`Multiplicative ((A⸨X⸩)⟦X⟧)`.
+-/
 noncomputable def plethysticExpMonoidHom :
     Multiplicative (A⸨X⸩)⟦X⟧ →* (A⸨X⸩)⟦X⟧ where
   toFun x := plethysticExp x.toAdd
   map_one' := plethysticExp_zero
   map_mul' x y := plethysticExp_add x.toAdd y.toAdd
 
-/-- Applying `plethysticExpMonoidHom` agrees with `plethysticExp`. -/
+/-- Applying {name}`plethysticExpMonoidHom` agrees with {name}`plethysticExp`. -/
 @[simp] theorem plethysticExpMonoidHom_apply (x : Multiplicative (A⸨X⸩)⟦X⟧) :
     plethysticExpMonoidHom x = plethysticExp x.toAdd := by
   rfl
 
-/-- `PE` converts finite sums into finite products. -/
+/-- $`\operatorname{PE}` converts finite sums into finite products. -/
 theorem plethysticExp_sum {ι : Type*} (s : Finset ι) (f : ι → (A⸨X⸩)⟦X⟧) :
     plethysticExp (∑ i ∈ s, f i) = ∏ i ∈ s, plethysticExp (f i) := by
   have h := map_prod (plethysticExpMonoidHom (A := A)) (fun i ↦ Multiplicative.ofAdd (f i)) s
   simpa only [plethysticExpMonoidHom_apply, toAdd_prod, toAdd_ofAdd] using h
 
-/-- Every plethystic exponential `PE(F)` is a unit in `(A⸨X⸩)⟦X⟧`. -/
+/-- Every plethystic exponential $`\operatorname{PE}(F)` is a unit in {lean}`(A⸨X⸩)⟦X⟧`. -/
 theorem isUnit_plethysticExp (F : (A⸨X⸩)⟦X⟧) : IsUnit (plethysticExp F) :=
   isUnit_iff_constantCoeff.mpr (by simp)
 
-/-- `plethysticExp` bundled as a monoid homomorphism into `(A⸨X⸩)⟦X⟧ˣ`. -/
+/-- {name}`plethysticExp` bundled as a monoid homomorphism into {lean}`(A⸨X⸩)⟦X⟧ˣ`. -/
 noncomputable def plethysticExpUnitsHom :
     Multiplicative (A⸨X⸩)⟦X⟧ →* (A⸨X⸩)⟦X⟧ˣ where
   toFun x := (isUnit_plethysticExp x.toAdd).unit
   map_one' := Units.ext plethysticExp_zero
   map_mul' x y := Units.ext (plethysticExp_add x.toAdd y.toAdd)
 
-/-- Applying `plethysticExpUnitsHom` gives `(isUnit_plethysticExp x.toAdd).unit`. -/
+/-- Applying {name}`plethysticExpUnitsHom` gives {lean}`(isUnit_plethysticExp x.toAdd).unit`. -/
 theorem plethysticExpUnitsHom_apply (x : Multiplicative (A⸨X⸩)⟦X⟧) :
     plethysticExpUnitsHom x = (isUnit_plethysticExp x.toAdd).unit := by
   rfl
 
-/-- Coercing `plethysticExpUnitsHom x` to `(A⸨X⸩)⟦X⟧` yields `plethysticExp x.toAdd`. -/
+/-- Coercing {lean}`plethysticExpUnitsHom x` to {lean}`(A⸨X⸩)⟦X⟧` yields
+{lean}`plethysticExp x.toAdd`. -/
 @[simp] theorem coe_plethysticExpUnitsHom (x : Multiplicative (A⸨X⸩)⟦X⟧) :
     ((plethysticExpUnitsHom x : (A⸨X⸩)⟦X⟧ˣ) : (A⸨X⸩)⟦X⟧) = plethysticExp x.toAdd := by
   rfl
 
-/-- `PE(-F) * PE(F) = 1`. -/
+/-- $`\operatorname{PE}(-F) \cdot \operatorname{PE}(F) = 1`. -/
 theorem plethysticExp_neg_mul (F : (A⸨X⸩)⟦X⟧) :
     plethysticExp (-F) * plethysticExp F = 1 := by
   rw [← plethysticExp_add, neg_add_cancel, plethysticExp_zero]
 
-/-- `PE(-F) = PE(F)⁻¹ʳ`. -/
+/-- $`\operatorname{PE}(-F) = \operatorname{PE}(F)^{-1}`. -/
 theorem plethysticExp_neg (F : (A⸨X⸩)⟦X⟧) :
     plethysticExp (-F) = Ring.inverse (plethysticExp F) :=
   (isUnit_plethysticExp F).mul_right_cancel
     (by rw [plethysticExp_neg_mul, Ring.inverse_mul_cancel _ (isUnit_plethysticExp F)])
 
-/-- `PE(F - G) = PE(F) * PE(G)⁻¹ʳ`. -/
+/-- $`\operatorname{PE}(F - G) = \operatorname{PE}(F) \cdot \operatorname{PE}(G)^{-1}`. -/
 theorem plethysticExp_sub (F G : (A⸨X⸩)⟦X⟧) :
     plethysticExp (F - G) = plethysticExp F * Ring.inverse (plethysticExp G) := by
   rw [sub_eq_add_neg, plethysticExp_add, plethysticExp_neg]
 
-/-- `PE(m • F) = PE(F) ^ m` for `m : ℕ`. -/
+/-- $`\operatorname{PE}(m \cdot F) = \operatorname{PE}(F)^m` for $`m : \mathbb{N}`. -/
 theorem plethysticExp_nsmul (m : ℕ) (F : (A⸨X⸩)⟦X⟧) :
     plethysticExp (m • F) = plethysticExp F ^ m := by
   simpa [ofAdd_nsmul] using
     (plethysticExpMonoidHom (A := A)).map_pow (Multiplicative.ofAdd F) m
 
-/-- `PE(m • F) = (u ^ m : (A⸨X⸩)⟦X⟧ˣ)` for `m : ℤ`, where `u` is the unit `PE(F)`. -/
+/-- $`\operatorname{PE}(m \cdot F) = (u^m : (A(\!(X)\!))[\![X]\!]^\times)` for $`m : \mathbb{Z}`,
+where $`u` is the unit $`\operatorname{PE}(F)`. -/
 theorem plethysticExp_zsmul (m : ℤ) (F : (A⸨X⸩)⟦X⟧) :
     plethysticExp (m • F) = ((isUnit_plethysticExp F).unit ^ m : (A⸨X⸩)⟦X⟧ˣ) := by
   have h := congrArg Units.val
@@ -280,7 +299,7 @@ theorem plethysticExp_zsmul (m : ℤ) (F : (A⸨X⸩)⟦X⟧) :
     toAdd_zpow, toAdd_ofAdd] at h
   exact h
 
-/-- Combined Adams dilation commutes with substitution into `PowerSeries.exp`. -/
+/-- Combined Adams dilation commutes with substitution into {name}`PowerSeries.exp`. -/
 theorem adamsExpand_subst_exp (m : ℕ+) {G : (A⸨X⸩)⟦X⟧} (hG : HasSubst G) :
     adamsExpand A m ((PowerSeries.exp A⸨X⸩).subst G) =
       (PowerSeries.exp A⸨X⸩).subst (adamsExpand A m G) := by
@@ -289,14 +308,15 @@ theorem adamsExpand_subst_exp (m : ℕ+) {G : (A⸨X⸩)⟦X⟧} (hG : HasSubst 
   rw [adamsExpand_apply, map_subst_exp _ hG, adamsExpand_apply]
   exact PowerSeries.expand_subst (m : ℕ) m.ne_zero hsub' (PowerSeries.exp A⸨X⸩)
 
-/-- **Adams compatibility**: `ψ ^ m (PE(F)) = PE(ψ ^ m (F))`. -/
+/-- *Adams compatibility*: $`\psi^m(\operatorname{PE}(F)) = \operatorname{PE}(\psi^m(F))`. -/
 theorem adamsExpand_plethysticExp (m : ℕ+) (F : (A⸨X⸩)⟦X⟧) :
     adamsExpand A m (plethysticExp F) = plethysticExp (adamsExpand A m F) := by
   rw [plethysticExp_def,
     adamsExpand_subst_exp m (HasSubst.of_constantCoeff_zero' (constantCoeff_plethysticLogSum F)),
     adamsExpand_plethysticLogSum, ← plethysticExp_def]
 
-/-- Coefficientwise ring homomorphisms between `ℚ`-algebras commute with `plethysticExp`. -/
+/-- Coefficientwise ring homomorphisms between $`\mathbb{Q}`-algebras commute with
+{name}`plethysticExp`. -/
 theorem map_plethysticExp (φ : A →+* B) (F : (A⸨X⸩)⟦X⟧) :
     PowerSeries.map (HahnSeries.mapRingHom φ) (plethysticExp F) =
       plethysticExp (PowerSeries.map (HahnSeries.mapRingHom φ) F) := by
@@ -304,8 +324,8 @@ theorem map_plethysticExp (φ : A →+* B) (F : (A⸨X⸩)⟦X⟧) :
   exact map_subst_exp (HahnSeries.mapRingHom φ)
     (HasSubst.of_constantCoeff_zero' (constantCoeff_plethysticLogSum F))
 
-/-- The `t ^ k` coefficient of `PE(F)` only depends on the coefficients `coeff j F` for
-`1 ≤ j ≤ k`. -/
+/-- The $`t^k` coefficient of $`\operatorname{PE}(F)` only depends on the coefficients
+$`\operatorname{coeff}(j, F)` for $`1 \le j \le k`. -/
 theorem coeff_plethysticExp_eq_of_coeff_eq {F₁ F₂ : (A⸨X⸩)⟦X⟧} {k : ℕ}
     (h : ∀ j, 1 ≤ j → j ≤ k → coeff j F₁ = coeff j F₂) :
     coeff k (plethysticExp F₁) = coeff k (plethysticExp F₂) := by
@@ -329,9 +349,9 @@ theorem coeff_plethysticExp_eq_of_coeff_eq {F₁ F₂ : (A⸨X⸩)⟦X⟧} {k : 
     X_pow_dvd_subst_sub_subst (constantCoeff_plethysticLogSum F₁) hdvd (PowerSeries.exp A⸨X⸩)
   exact sub_eq_zero.mp (X_pow_dvd_iff.mp hexp k (Nat.lt_succ_self k))
 
-/-- Lower support bound propagation through `adamsExpand`: if positive `t`-coefficients of `F`
-vanish below `q`-degree `b` and `bound ≤ n * b` whenever `n ∣ a`, then `[q ^ s t ^ a] ψ ^ n (F) = 0`
-for `s < bound`. -/
+/-- Lower support bound propagation through {name}`adamsExpand`: if positive $`t`-coefficients of
+{lean}`F` vanish below $`q`-degree {lean}`b` and {lean}`bound ≤ n * b` whenever $`n \mid a`, then
+$`[q^s t^a] \psi^n (F) = 0` for {lean}`s < bound`. -/
 private theorem coeff_coeff_adamsExpand_eq_zero_of_lt {R : Type*} [CommRing R]
     {F : (R⸨X⸩)⟦X⟧} {b bound : ℤ} (n : ℕ+) {a : ℕ} (ha : 1 ≤ a) {s : ℤ} (hs : s < bound)
     (hbound : (n : ℕ) ∣ a → bound ≤ (n : ℤ) * b)
@@ -347,8 +367,9 @@ private theorem coeff_coeff_adamsExpand_eq_zero_of_lt {R : Type*} [CommRing R]
     exact hF _ ha_div _ hs_div
   · rfl
 
-/-- If every positive `t`-coefficient of `F` vanishes below `q`-degree `N ≥ 0`, then every
-positive `t`-coefficient of `plethysticLogSum F` vanishes below `q`-degree `N`. -/
+/-- If every positive $`t`-coefficient of {lean}`F` vanishes below $`q`-degree $`N \ge 0`, then
+every positive $`t`-coefficient of {lean}`plethysticLogSum F` vanishes below $`q`-degree {lean}`N`.
+-/
 theorem coeff_plethysticLogSum_eq_zero_of_lt {F : (A⸨X⸩)⟦X⟧} {N : ℤ} (hN : 0 ≤ N)
     (hF : ∀ a, 1 ≤ a → ∀ s < N, (coeff a F).coeff s = 0) :
     ∀ a, 1 ≤ a → ∀ s < N, (coeff a (plethysticLogSum F)).coeff s = 0 := by
@@ -358,8 +379,8 @@ theorem coeff_plethysticLogSum_eq_zero_of_lt {F : (A⸨X⸩)⟦X⟧} {N : ℤ} (
   rw [HahnSeries.coeff_smul, coeff_coeff_adamsExpand_eq_zero_of_lt n.succPNat ha hs
     (fun _ ↦ le_mul_of_one_le_left hN (by exact_mod_cast n.succPNat.pos)) hF, smul_zero]
 
-/-- Vanishing of `[q ^ s t ^ a]` on all powers of `plethysticLogSum F` implies vanishing on
-`plethysticExp F`. -/
+/-- Vanishing of $`[q^s t^a]` on all powers of {lean}`plethysticLogSum F` implies vanishing on
+{lean}`plethysticExp F`. -/
 private theorem coeff_coeff_plethysticExp_eq_zero_of_pow {F : (A⸨X⸩)⟦X⟧} {a : ℕ} {s : ℤ}
     (hpow : ∀ d : ℕ, (coeff a ((plethysticLogSum F) ^ d)).coeff s = 0) :
     (coeff a (plethysticExp F)).coeff s = 0 := by
@@ -369,8 +390,8 @@ private theorem coeff_coeff_plethysticExp_eq_zero_of_pow {F : (A⸨X⸩)⟦X⟧}
   rw [smul_eq_mul, coeff_exp, TauCeti.laurentSeries_algebraMap_mul_eq_smul, HahnSeries.coeff_smul,
     hpow d, smul_zero]
 
-/-- If every positive `t`-coefficient of `F` vanishes below `q`-degree `N ≥ 0`, then every
-positive `t`-coefficient of `PE(F)` vanishes below `q`-degree `N`. -/
+/-- If every positive $`t`-coefficient of {lean}`F` vanishes below $`q`-degree $`N \ge 0`, then
+every positive $`t`-coefficient of $`\operatorname{PE}(F)` vanishes below $`q`-degree {lean}`N`. -/
 theorem coeff_plethysticExp_eq_zero_of_lt {F : (A⸨X⸩)⟦X⟧} {N : ℤ} (hN : 0 ≤ N)
     (hF : ∀ a, 1 ≤ a → ∀ s < N, (coeff a F).coeff s = 0) :
     ∀ a, 1 ≤ a → ∀ s < N, (coeff a (plethysticExp F)).coeff s = 0 := by
@@ -382,8 +403,8 @@ theorem coeff_plethysticExp_eq_zero_of_lt {F : (A⸨X⸩)⟦X⟧} {N : ℤ} (hN 
   · simp [Nat.ne_of_gt ha]
   · exact hLpow (d + 1) (Nat.succ_pos d) a ha s hs
 
-/-- If every positive `t`-coefficient of `F` vanishes below `q`-degree `m ≤ 0`, then
-`plethysticLogSum F` satisfies the slope-`m` lower support bound. -/
+/-- If every positive $`t`-coefficient of {lean}`F` vanishes below $`q`-degree $`m \le 0`, then
+{lean}`plethysticLogSum F` satisfies the slope-{lean}`m` lower support bound. -/
 private theorem coeff_plethysticLogSum_eq_zero_of_lt_mul {F : (A⸨X⸩)⟦X⟧} {m : ℤ} (hm : m ≤ 0)
     (hF : ∀ j, 1 ≤ j → ∀ i < m, (coeff j F).coeff i = 0) :
     ∀ a : ℕ, ∀ s < (a : ℤ) * m, (coeff a (plethysticLogSum F)).coeff s = 0 := by
@@ -398,8 +419,8 @@ private theorem coeff_plethysticLogSum_eq_zero_of_lt_mul {F : (A⸨X⸩)⟦X⟧}
       (by exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero ha0) hd) hm)
     hF, smul_zero]
 
-/-- If every positive `t`-coefficient of `F` vanishes below `q`-degree `m ≤ 0`, then `PE(F)`
-satisfies the slope-`m` lower support bound. -/
+/-- If every positive $`t`-coefficient of {lean}`F` vanishes below $`q`-degree $`m \le 0`, then
+$`\operatorname{PE}(F)` satisfies the slope-{lean}`m` lower support bound. -/
 private theorem coeff_plethysticExp_eq_zero_of_lt_mul {F : (A⸨X⸩)⟦X⟧} {m : ℤ} (hm : m ≤ 0)
     (hF : ∀ j, 1 ≤ j → ∀ i < m, (coeff j F).coeff i = 0) :
     ∀ a : ℕ, ∀ s < (a : ℤ) * m, (coeff a (plethysticExp F)).coeff s = 0 := by
@@ -407,9 +428,10 @@ private theorem coeff_plethysticExp_eq_zero_of_lt_mul {F : (A⸨X⸩)⟦X⟧} {m
   exact fun a s hs ↦
     coeff_coeff_plethysticExp_eq_zero_of_pow fun d ↦ coeff_coeff_pow_eq_zero_of_lt_mul hL d a s hs
 
-/-- **Bidegree congruence** for `PE`: `[q ^ r t ^ k] PE(F₁) = [q ^ r t ^ k] PE(F₂)` whenever
-`F₁` and `F₂` agree in `t`-degrees `1 ≤ j ≤ k` below `q`-degree `N ≥ 0`, `F₁` vanishes in those
-`t`-degrees below `q`-degree `m ≤ 0`, and `r < k * m + N`. -/
+/-- *Bidegree congruence* for $`\operatorname{PE}`:
+$`[q^r t^k]\,\operatorname{PE}(F_1) = [q^r t^k]\,\operatorname{PE}(F_2)` whenever {lean}`F₁` and
+{lean}`F₂` agree in $`t`-degrees $`1 \le j \le k` below $`q`-degree $`N \ge 0`, {lean}`F₁` vanishes
+in those $`t`-degrees below $`q`-degree $`m \le 0`, and $`r < k \cdot m + N`. -/
 theorem coeff_coeff_plethysticExp_eq_of_coeff_eq {F₁ F₂ : (A⸨X⸩)⟦X⟧} {k : ℕ} {m N r : ℤ}
     (hm : m ≤ 0) (hN : 0 ≤ N) (hr : r < (k : ℤ) * m + N)
     (hm₁ : ∀ j, 1 ≤ j → j ≤ k → ∀ i < m, (coeff j F₁).coeff i = 0)
@@ -442,8 +464,8 @@ theorem coeff_coeff_plethysticExp_eq_of_coeff_eq {F₁ F₂ : (A⸨X⸩)⟦X⟧}
 
 /-! ### Monomial plethystic formulas -/
 
-/-- Logarithmic sum of a positive-degree monomial `q ^ i t ^ j` (`j ≠ 0`) is the `j`-fold
-expansion of `∑_{n ≥ 1} (q ^ i) ^ n t ^ n / n`. -/
+/-- Logarithmic sum of a positive-degree monomial $`q^i t^j` ($`j \ne 0`) is the {lean}`j`-fold
+expansion of $`\sum_{n \ge 1} (q^i)^n t^n / n`. -/
 theorem plethysticLogSum_single_mul_X_pow (i : ℤ) {j : ℕ} (hj : j ≠ 0) :
     plethysticLogSum (C (single i (1 : A)) * X ^ j) =
       PowerSeries.expand j hj (PowerSeries.mk fun n ↦ (n : ℚ)⁻¹ • (single i (1 : A)) ^ n) := by
@@ -470,8 +492,8 @@ theorem plethysticLogSum_single_mul_X_pow (i : ℤ) {j : ℕ} (hj : j ≠ 0) :
     have hne : k ≠ (n.succPNat : ℕ) * j := fun heq ↦ hjk ⟨n + 1, by simp [heq, mul_comm]⟩
     rw [adamsExpand_C_single_mul_X_pow, coeff_C_mul_X_pow, ite_eq_right hne, smul_zero]
 
-/-- **Negative monomial plethystic exponential**: for `j ≠ 0`,
-`PE(-q ^ i t ^ j) = 1 - q ^ i t ^ j`. -/
+/-- *Negative monomial plethystic exponential*: for $`j \ne 0`,
+$`\operatorname{PE}(-q^i t^j) = 1 - q^i t^j`. -/
 @[simp] theorem plethysticExp_neg_single_mul_X_pow (i : ℤ) {j : ℕ} (hj : j ≠ 0) :
     plethysticExp (-(C (single i (1 : A)) * X ^ j)) = 1 - C (single i (1 : A)) * X ^ j := by
   have hlog : plethysticLogSum (-(C (single i (1 : A)) * X ^ j)) =
@@ -483,14 +505,14 @@ theorem plethysticLogSum_single_mul_X_pow (i : ℤ) {j : ℕ} (hj : j ≠ 0) :
       TauCeti.laurentSeries_algebraMap_mul_eq_smul]
   rw [plethysticExp_def, hlog, subst_exp_logOf (by simp [hj])]
 
-/-- **Monomial plethystic exponential**: for `j ≠ 0`,
-`PE(q ^ i t ^ j) * (1 - q ^ i t ^ j) = 1`. -/
+/-- *Monomial plethystic exponential*: for $`j \ne 0`,
+$`\operatorname{PE}(q^i t^j) \cdot (1 - q^i t^j) = 1`. -/
 theorem plethysticExp_single_mul_X_pow_mul (i : ℤ) {j : ℕ} (hj : j ≠ 0) :
     plethysticExp (C (single i (1 : A)) * X ^ j) * (1 - C (single i (1 : A)) * X ^ j) = 1 := by
   rw [← plethysticExp_neg_single_mul_X_pow (A := A) i hj, mul_comm, plethysticExp_neg_mul]
 
-/-- **Monomial plethystic exponential**: for `j ≠ 0`,
-`PE(q ^ i t ^ j) = (1 - q ^ i t ^ j)⁻¹ʳ`. -/
+/-- *Monomial plethystic exponential*: for $`j \ne 0`,
+$`\operatorname{PE}(q^i t^j) = (1 - q^i t^j)^{-1}`. -/
 theorem plethysticExp_single_mul_X_pow (i : ℤ) {j : ℕ} (hj : j ≠ 0) :
     plethysticExp (C (single i (1 : A)) * X ^ j) =
       Ring.inverse (1 - C (single i (1 : A)) * X ^ j) := by
@@ -499,19 +521,20 @@ theorem plethysticExp_single_mul_X_pow (i : ℤ) {j : ℕ} (hj : j ≠ 0) :
   apply hu.mul_right_cancel
   rw [plethysticExp_single_mul_X_pow_mul i hj, Ring.inverse_mul_cancel _ hu]
 
-/-- `PE(t) = (1 - t)⁻¹ʳ`. -/
+/-- $`\operatorname{PE}(t) = (1 - t)^{-1}`. -/
 theorem plethysticExp_X : plethysticExp (X : (A⸨X⸩)⟦X⟧) = Ring.inverse (1 - X) := by
   simpa using plethysticExp_single_mul_X_pow (A := A) 0 one_ne_zero
 
-/-- `PE(t) * (1 - t) = 1`. -/
+/-- $`\operatorname{PE}(t) \cdot (1 - t) = 1`. -/
 theorem plethysticExp_X_mul : plethysticExp (X : (A⸨X⸩)⟦X⟧) * (1 - X) = 1 := by
   simpa using plethysticExp_single_mul_X_pow_mul (A := A) 0 one_ne_zero
 
-/-- `PE(-t) = 1 - t`. -/
+/-- $`\operatorname{PE}(-t) = 1 - t`. -/
 @[simp] theorem plethysticExp_neg_X : plethysticExp (-X : (A⸨X⸩)⟦X⟧) = 1 - X := by
   simpa using plethysticExp_neg_single_mul_X_pow (A := A) 0 one_ne_zero
 
-/-- The `t ^ k` coefficient of `plethysticLogSum (-t)` is `-(k : ℚ)⁻¹ • 1`. -/
+/-- The $`t^k` coefficient of $`\operatorname{plethysticLogSum}(-t)` is
+$`-(k : \mathbb{Q})^{-1} \cdot 1`. -/
 theorem coeff_plethysticLogSum_neg_X (k : ℕ) :
     coeff k (plethysticLogSum (-X : (A⸨X⸩)⟦X⟧)) = -((k : ℚ)⁻¹ • (1 : A⸨X⸩)) := by
   have h := congrArg (coeff k) (plethysticLogSum_single_mul_X_pow (A := A) 0 one_ne_zero)
@@ -520,11 +543,12 @@ theorem coeff_plethysticLogSum_neg_X (k : ℕ) :
 
 end Plethystic
 
-/-! ### Integrality of `PE(F)` for `F ∈ (ℤ⸨X⸩)⟦X⟧` -/
+/-! ### Integrality of $`\operatorname{PE}(F)` for $`F \in (\mathbb{Z}(\!(X)\!))[\![X]\!]` -/
 
 section Integrality
 
-/-- Integral realization and slope-`m` support bound for `PE(z • (q ^ i t ^ j))`. -/
+/-- Integral realization and slope-{lean}`m` support bound for
+$`\operatorname{PE}(z \cdot (q^i t^j))`. -/
 private theorem exists_plethysticExp_zsmul_single (i : ℤ) {j : ℕ} (hj : j ≠ 0) (z : ℤ)
     {m : ℤ} (hm : m ≤ 0) (hi : m ≤ i) :
     ∃ G : (ℤ⸨X⸩)⟦X⟧,
@@ -585,8 +609,8 @@ private theorem exists_plethysticExp_zsmul_single (i : ℤ) {j : ℕ} (hj : j �
       rw [zpow_negSucc, ← inv_pow, Units.val_pow_eq_pow_val]
       exact coeff_coeff_pow_eq_zero_of_lt_mul hV_bound (n + 1)
 
-/-- Integral realization and slope-`m` support bound for the `q < N` truncation of the first `k`
-positive `t`-coefficients of `F`. -/
+/-- Integral realization and slope-{lean}`m` support bound for the $`q < N` truncation of the first
+{lean}`k` positive $`t`-coefficients of {lean}`F`. -/
 private theorem exists_plethysticExp_lo (F : (ℤ⸨X⸩)⟦X⟧) (k : ℕ) {m N : ℤ} (hm : m ≤ 0)
     (hmle : ∀ j ∈ Icc 1 k, ∀ i < m, (coeff j F).coeff i = 0) :
     let Flo : (ℤ⸨X⸩)⟦X⟧ := ∑ j ∈ Icc 1 k, C (HahnSeries.truncLT N (coeff j F)) * X ^ j
@@ -628,8 +652,8 @@ private theorem exists_plethysticExp_lo (F : (ℤ⸨X⸩)⟦X⟧) (k : ℕ) {m N
       (fun _ _ h₁ h₂ ↦ coeff_coeff_mul_eq_zero_of_lt_mul h₁ h₂)
       coeff_coeff_one_eq_zero_of_lt_mul fun p _ ↦ (hGp p.val p.property).2
 
-/-- **Integrality over `ℚ`**: for any `F : (ℤ⸨X⸩)⟦X⟧`, `PE(F)` has integral coefficients, i.e.
-lies in the image of `(ℤ⸨X⸩)⟦X⟧ → (ℚ⸨X⸩)⟦X⟧`. -/
+/-- *Integrality over $`\mathbb{Q}`*: for any {lean}`F : (ℤ⸨X⸩)⟦X⟧`, $`\operatorname{PE}(F)` has
+integral coefficients, i.e. lies in the image of {lean}`(ℤ⸨X⸩)⟦X⟧ → (ℚ⸨X⸩)⟦X⟧`. -/
 private theorem exists_map_eq_plethysticExp_rat (F : (ℤ⸨X⸩)⟦X⟧) :
     ∃ G : (ℤ⸨X⸩)⟦X⟧,
       PowerSeries.map (HahnSeries.mapRingHom (Int.castRingHom ℚ)) G =
@@ -675,8 +699,9 @@ private theorem exists_map_eq_plethysticExp_rat (F : (ℤ⸨X⸩)⟦X⟧) :
     coeff_map, HahnSeries.coeff_mapRingHom]
   exact ⟨(coeff k Glo).coeff r, rfl⟩
 
-/-- **Integrality of the plethystic exponential**: for any `F : (ℤ⸨X⸩)⟦X⟧` and any `ℚ`-algebra
-`A`, `PE(F)` lies in the image of `(ℤ⸨X⸩)⟦X⟧ → (A⸨X⸩)⟦X⟧`. -/
+/-- *Integrality of the plethystic exponential*: for any {lean}`F : (ℤ⸨X⸩)⟦X⟧` and any
+$`\mathbb{Q}`-algebra {lean}`A`, $`\operatorname{PE}(F)` lies in the image of
+{lean}`(ℤ⸨X⸩)⟦X⟧ → (A⸨X⸩)⟦X⟧`. -/
 theorem exists_map_eq_plethysticExp {A : Type*} [CommRing A] [Algebra ℚ A] (F : (ℤ⸨X⸩)⟦X⟧) :
     ∃ G : (ℤ⸨X⸩)⟦X⟧,
       PowerSeries.map (HahnSeries.mapRingHom (Int.castRingHom A)) G =
@@ -689,7 +714,8 @@ theorem exists_map_eq_plethysticExp {A : Type*} [CommRing A] [Algebra ℚ A] (F 
     RingHom.eq_intCast' ((algebraMap ℚ A).comp (Int.castRingHom ℚ))] at hmap
   exact hmap
 
-/-- Over any nontrivial `ℚ`-algebra, the integral lift `G : (ℤ⸨X⸩)⟦X⟧` of `PE(F)` is unique. -/
+/-- Over any nontrivial $`\mathbb{Q}`-algebra, the integral lift $`G` in {lean}`(ℤ⸨X⸩)⟦X⟧` of
+$`\operatorname{PE}(F)` is unique. -/
 theorem existsUnique_map_eq_plethysticExp {A : Type*} [CommRing A] [Algebra ℚ A] [Nontrivial A]
     (F : (ℤ⸨X⸩)⟦X⟧) :
     ∃! G : (ℤ⸨X⸩)⟦X⟧,

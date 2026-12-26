@@ -9,29 +9,34 @@ public import Mathlib.Topology.Algebra.Group.Neighborhood
 public import Mathlib.Topology.UniformSpace.DiscreteUniformity
 public import Mathlib.Topology.UniformSpace.Pi
 public import TauCeti.RingTheory.TowerLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse-limit topology on a limit of a tower of discrete rings
 
-Let `R` be the limit of a tower of rings `A₀ ← A₁ ← A₂ ← ⋯` with projections `π n : R →+* A n`
-(`TauCeti.IsRingTowerLimit`). When every stage `A n` is discrete and `R` carries the topology
-induced by `r ↦ (π n r)_n` into the product of the stages, the inverse-limit topology, the kernels
-of the projections form a basis of neighbourhoods of zero
-(`TauCeti.IsRingTowerLimit.hasBasis_nhds_zero`). An additive map from `R` to a discrete group is
-then continuous exactly when it kills the kernel of some projection
-(`TauCeti.IsRingTowerLimit.continuous_iff_exists_π_eq_zero`). The compatible sequences form a
-closed subset of the product (`TauCeti.isClosed_ringTowerLimit`), so for the induced uniform
-structure of discrete stages the limit is complete (`TauCeti.IsRingTowerLimit.completeSpace`).
+Let $`R` be the limit of a tower of rings $`A_0 \leftarrow A_1 \leftarrow A_2 \leftarrow \cdots`
+with projections $`\pi(n)`, ring homomorphisms from $`R` to $`A(n)`
+({name}`TauCeti.IsRingTowerLimit`). When every stage $`A(n)` is discrete and $`R` carries the
+topology induced by $`r \mapsto (\pi n r)_n` into the product of the stages, the inverse-limit
+topology, the kernels of the projections form a basis of neighbourhoods of zero
+({forward}`TauCeti.IsRingTowerLimit.hasBasis_nhds_zero`). An additive map from $`R` to a discrete
+group is then continuous exactly when it kills the kernel of some projection
+({forward}`TauCeti.IsRingTowerLimit.continuous_iff_exists_π_eq_zero`). The compatible sequences form
+a closed subset of the product ({forward}`TauCeti.isClosed_ringTowerLimit`), so for the induced
+uniform structure of discrete stages the limit is complete
+({forward}`TauCeti.IsRingTowerLimit.completeSpace`).
 
 ## Main results
 
-* `TauCeti.isClosed_ringTowerLimit`: the compatible sequences form a closed subset of the product
-  of the discrete stages.
-* `TauCeti.IsRingTowerLimit.hasBasis_nhds_zero`: the kernels of the projections form a basis of
-  neighbourhoods of zero.
-* `TauCeti.IsRingTowerLimit.continuous_iff_exists_π_eq_zero`: an additive map to a discrete group
-  is continuous exactly when it kills the kernel of some projection.
-* `TauCeti.IsRingTowerLimit.completeSpace`: the limit is complete.
+* {forward}`TauCeti.isClosed_ringTowerLimit`: the compatible sequences form a closed subset of the
+  product of the discrete stages.
+* {forward}`TauCeti.IsRingTowerLimit.hasBasis_nhds_zero`: the kernels of the projections form a
+  basis of neighbourhoods of zero.
+* {forward}`TauCeti.IsRingTowerLimit.continuous_iff_exists_π_eq_zero`: an additive map to a discrete
+  group is continuous exactly when it kills the kernel of some projection.
+* {forward}`TauCeti.IsRingTowerLimit.completeSpace`: the limit is complete.
 -/
 
 public section
@@ -92,7 +97,7 @@ end IsRingTowerLimit
 end DiscreteTopology
 
 /-- The limit of a tower of rings with discrete uniform stages is complete for the uniform structure
-induced by `r ↦ (π n r)_n` into the product of the stages. -/
+induced by $`r \mapsto (\pi n r)_n` into the product of the stages. -/
 theorem IsRingTowerLimit.completeSpace [∀ n, UniformSpace (A n)] [∀ n, DiscreteUniformity (A n)]
     {τ : ∀ n, A (n + 1) →+* A n} {R : Type*} [Ring R] [UniformSpace R] {π : ∀ n, R →+* A n}
     (h : IsRingTowerLimit τ π) (hπ : IsUniformInducing fun r n ↦ π n r) : CompleteSpace R := by

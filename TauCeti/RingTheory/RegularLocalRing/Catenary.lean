@@ -10,20 +10,23 @@ public import TauCeti.RingTheory.UniversallyCatenary
 import Mathlib.RingTheory.RegularLocalRing.Polynomial
 import TauCeti.RingTheory.CohenMacaulay.Catenary
 import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular rings are universally catenary
 
 Regular rings are Cohen–Macaulay, so they are catenary
-(`TauCeti.Excellence.isCatenary_of_forall_isCohenMacaulay`). Since a polynomial ring in finitely
-many variables over a regular ring is again regular, regular rings are moreover universally
-catenary; in particular fields and `ℤ` are universally catenary, and every algebra of finite type
-over a field is catenary.
+({name}`TauCeti.Excellence.isCatenary_of_forall_isCohenMacaulay`). Since a polynomial ring in
+finitely many variables over a regular ring is again regular, regular rings are moreover universally
+catenary; in particular fields and $`\mathbb{Z}` are universally catenary, and every algebra of
+finite type over a field is catenary.
 
 ## Main results
 
-* `IsRegularRing.isCatenary` and `IsRegularRing.isUniversallyCatenary`: regular rings are catenary,
-  and even universally catenary.
+* {forward}`IsRegularRing.isCatenary` and {forward}`IsRegularRing.isUniversallyCatenary`: regular
+  rings are catenary, and even universally catenary.
 
 ## References
 
@@ -44,7 +47,7 @@ variable {R : Type u} [CommRing R] [IsRegularRing R]
 instance isCatenary : IsCatenary R :=
   isCatenary_of_forall_isCohenMacaulay fun _ _ ↦ TauCeti.IsRegularLocalRing.isCohenMacaulay
 
-/-- **Regular rings are universally catenary.** A polynomial ring in finitely many variables over a
+/-- *Regular rings are universally catenary.* A polynomial ring in finitely many variables over a
 regular ring is regular, hence catenary. This is the case of Stacks, Lemma 10.105.9 (00NM) for
 regular rings, which are Cohen–Macaulay. -/
 instance isUniversallyCatenary : IsUniversallyCatenary R :=

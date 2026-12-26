@@ -10,30 +10,37 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.ShiftPow
 import TauCeti.LinearAlgebra.Vandermonde
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Specialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebotarëv's theorem on roots of unity
 
-This file proves Chebotarëv's theorem on roots of unity: for a prime `p`, a root `ζ` of
-`Polynomial.cyclotomic (p ^ (r + 1)) A` in a characteristic-zero commutative ring `A`, and exponent
-families `a, b : ι → ℕ` on a finite index type `ι` that are injective modulo `p`, the square matrix
-`(ζ ^ (a i * b j))` has nonzero determinant (`Polynomial.IsRoot.det_pow_mul_ne_zero_of_cyclotomic`).
+This file proves Chebotarëv's theorem on roots of unity: for a prime $`p`, a root $`\zeta` of
+$`\operatorname{cyclotomic}(p^{r+1}, A)` in a characteristic-zero commutative ring $`A`, and
+exponent families $`a, b : \iota \to \mathbb{N}` on a finite index type $`\iota` that are injective
+modulo $`p`, the square matrix $`(\zeta^{a(i) \cdot b(j)})` has nonzero determinant
+({forward}`Polynomial.IsRoot.det_pow_mul_ne_zero_of_cyclotomic`).
 
-The proof uses the classical `(X - 1)`-expansion argument. Identifying `ι` with `Fin n`
-(`n = Fintype.card ι`) and setting `f(X) = det (X ^ (a i * b j))` over `ℤ`, the coefficients of
-`f(X + 1)` below degree `n * (n - 1) / 2` vanish (`TauCeti.coeff_det_X_add_one_pow_mul_eq_zero`),
-and the coefficient at degree `n * (n - 1) / 2` multiplied by `∏ k : Fin n, k!` equals
-`V(a) * V(b)` (`TauCeti.coeff_det_X_add_one_pow_mul_mul_prod_factorial`), where `V(a)` and `V(b)`
-are the integer Vandermonde determinants of `fun i ↦ (a i : ℤ)` and `fun j ↦ (b j : ℤ)`. If
-`f(ζ) = 0`, dividing out `(X - 1) ^ (n * (n - 1) / 2)` and specializing at `1` modulo `p`
-(`Polynomial.natCast_dvd_coeff_comp_X_add_one_of_cyclotomic_of_forall_lt_eq_zero_of_aeval_eq_zero`)
-shows `p` divides `V(a) * V(b)`, contradicting injectivity of `a` and `b` modulo `p`
-(`Nat.Prime.not_natCast_dvd_det_vandermonde_of_injective`).
+The proof uses the classical $`(X - 1)`-expansion argument. Identifying $`\iota` with
+{forward_lean}`Fin n` ($`n = \operatorname{card}(\iota)`) and setting
+$`f(X) = \det(X^{a(i) \cdot b(j)})` over $`\mathbb{Z}`, the coefficients of $`f(X + 1)` below degree
+$`n \cdot (n - 1) / 2` vanish ({name}`TauCeti.coeff_det_X_add_one_pow_mul_eq_zero`), and the
+coefficient at degree $`n \cdot (n - 1) / 2` multiplied by
+{forward_lean}`∏ k : Fin n, Nat.factorial k` equals $`V(a) \cdot V(b)`
+({name}`TauCeti.coeff_det_X_add_one_pow_mul_mul_prod_factorial`), where $`V(a)` and $`V(b)` are the
+integer Vandermonde determinants of $`i \mapsto (a(i) : \mathbb{Z})` and
+$`j \mapsto (b(j) : \mathbb{Z})`. If $`f(\zeta) = 0`, dividing out $`(X - 1)^{n \cdot (n - 1) / 2}`
+and specializing at $`1` modulo $`p`
+({name}`Polynomial.natCast_dvd_coeff_comp_X_add_one_of_cyclotomic_of_forall_lt_eq_zero_of_aeval_eq_zero`)
+shows $`p` divides $`V(a) \cdot V(b)`, contradicting injectivity of $`a` and $`b` modulo $`p`
+({name}`Nat.Prime.not_natCast_dvd_det_vandermonde_of_injective`).
 
 ## Main results
 
-* `Polynomial.IsRoot.det_pow_mul_ne_zero_of_cyclotomic`: Chebotarëv's theorem for a root of
-  `Polynomial.cyclotomic (p ^ (r + 1)) A` in any characteristic-zero commutative ring.
+* {forward}`Polynomial.IsRoot.det_pow_mul_ne_zero_of_cyclotomic`: Chebotarëv's theorem for a root of
+  $`\operatorname{cyclotomic}(p^{r+1}, A)` in any characteristic-zero commutative ring.
 
 ## References
 
@@ -47,10 +54,10 @@ public section
 open Polynomial
 open scoped Matrix
 
-/-- **Chebotarëv's theorem on roots of unity.** Let `ζ` be a root of the `p ^ (r + 1)`-th
-cyclotomic polynomial in a characteristic-zero commutative ring `A` for a prime `p`, and let
-`a, b : ι → ℕ` on a finite index type `ι` be injective modulo `p`. Then the square matrix
-`(ζ ^ (a i * b j))` has nonzero determinant. -/
+/-- *Chebotarëv's theorem on roots of unity.* Let {lean}`ζ` be a root of the $`p^{r + 1}`-th
+cyclotomic polynomial in a characteristic-zero commutative ring {lean}`A` for a prime {lean}`p`, and
+let $`a, b : \iota \to \mathbb{N}` on a finite index type {lean}`ι` be injective modulo {lean}`p`.
+Then the square matrix $`(\zeta^{a(i) \cdot b(j)})` has nonzero determinant. -/
 theorem Polynomial.IsRoot.det_pow_mul_ne_zero_of_cyclotomic {A ι : Type*} [CommRing A]
     [CharZero A] [Fintype ι] [DecidableEq ι] {p r : ℕ} {ζ : A}
     (hζ : (Polynomial.cyclotomic (p ^ (r + 1)) A).IsRoot ζ) (hp : p.Prime)

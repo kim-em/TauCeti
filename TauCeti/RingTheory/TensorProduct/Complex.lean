@@ -9,28 +9,35 @@ public import Mathlib.LinearAlgebra.Complex.Module
 public import TauCeti.RingTheory.TensorProduct.Maps
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Complex.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexifying a complex algebra over the reals
 
-For a complex algebra `A` with a compatible real algebra structure, the real tensor product
-`ℂ ⊗[ℝ] A` splits as a product: the real algebra map
+For a complex algebra $`A` with a compatible real algebra structure, the real tensor product
+$`\mathbb{C} \otimes_{\mathbb{R}} A` splits as a product: the real algebra map
 
-`ℂ ⊗[ℝ] A → A × A`, `a ⊗ x ↦ (a • x, conj a • x)`
+$`\mathbb{C} \otimes_{\mathbb{R}} A \to A \times A`,
+$`a \otimes x \mapsto (a \cdot x, \operatorname{conj}(a) \cdot x)`
 
-is an isomorphism (`TauCeti.complexTensorProductEquivProd`). Its components are the
-multiplication map and its twist by complex conjugation. For `A = ℂ` this is the splitting of the
-étale `ℝ`-algebra `ℂ` over `ℂ` along its two points `id` and `conj`; on points of the Weil
-restriction `Res_{ℂ/ℝ} 𝔾ₘ` it gives the splitting of the Deligne torus over `ℂ`. The splitting is
-natural in `A` (`TauCeti.complexTensorProductEquivProd_lTensor`), and a conjugate-linear algebra
-map exchanges the two components (`TauCeti.complexTensorProductEquivProd_lTensor_of_map_smul`). For
-`A = ℂ`, conjugation of the second factor exchanges the two components up to conjugation
-(`TauCeti.complexTensorProductEquivProd_lTensor_conjAe`).
+is an isomorphism ({forward}`TauCeti.complexTensorProductEquivProd`). Its components are the
+multiplication map and its twist by complex conjugation. For $`A = \mathbb{C}` this is the splitting
+of the étale $`\mathbb{R}`-algebra $`\mathbb{C}` over $`\mathbb{C}` along its two points {name}`id`
+and $`\operatorname{conj}`; on points of the Weil restriction
+$`\operatorname{Res}_{\mathbb{C}/\mathbb{R}} \mathbb{G}_m` it gives the splitting of the Deligne
+torus over $`\mathbb{C}`. The splitting is natural in $`A`
+({forward}`TauCeti.complexTensorProductEquivProd_lTensor`), and a conjugate-linear algebra map
+exchanges the two components ({forward}`TauCeti.complexTensorProductEquivProd_lTensor_of_map_smul`).
+For $`A = \mathbb{C}`, conjugation of the second factor exchanges the two components up to
+conjugation ({forward}`TauCeti.complexTensorProductEquivProd_lTensor_conjAe`).
 
-In particular, for nontrivial `A` the tensor product `ℂ ⊗[ℝ] A` has zero divisors. Explicit
-factors are `I ⊗ 1 - 1 ⊗ I` and `I ⊗ 1 + 1 ⊗ I`, where the second occurrence of `I` is mapped into
-`A`. So extending real scalars to `ℂ` never yields a domain when the algebra already contains `ℂ`.
-This is distinct from the nonreduced tensor products caused by inseparability.
+In particular, for nontrivial $`A` the tensor product $`\mathbb{C} \otimes_{\mathbb{R}} A` has zero
+divisors. Explicit factors are $`I \otimes 1 - 1 \otimes I` and $`I \otimes 1 + 1 \otimes I`, where
+the second occurrence of $`I` is mapped into $`A`. So extending real scalars to $`\mathbb{C}` never
+yields a domain when the algebra already contains $`\mathbb{C}`. This is distinct from the
+nonreduced tensor products caused by inseparability.
 -/
 
 public section
@@ -42,8 +49,8 @@ namespace TauCeti
 -- Use the given real algebra's module rather than restriction of the complex module.
 attribute [local instance high] Algebra.toModule
 
-/-- Complexifying a nontrivial complex algebra over the reals produces two nonzero elements
-whose product is zero. The factors are `I ⊗ 1 - 1 ⊗ I` and `I ⊗ 1 + 1 ⊗ I`. -/
+/-- Complexifying a nontrivial complex algebra over the reals produces two nonzero elements whose
+product is zero. The factors are $`I \otimes 1 - 1 \otimes I` and $`I \otimes 1 + 1 \otimes I`. -/
 theorem exists_ne_zero_mul_eq_zero_complex_tensorProduct (A : Type*) [Ring A]
     [Nontrivial A] [Algebra ℝ A] [Algebra ℂ A] [IsScalarTower ℝ ℂ A] :
     ∃ x y : ℂ ⊗[ℝ] A, x ≠ 0 ∧ y ≠ 0 ∧ x * y = 0 := by
@@ -79,21 +86,23 @@ theorem exists_ne_zero_mul_eq_zero_complex_tensorProduct (A : Type*) [Ring A]
     (a - b) * (a + b) = a * a - b * b := hab.mul_self_sub_mul_self_eq'.symm
     _ = 0 := by rw [ha, hb, sub_self]
 
-/-- A nontrivial complex algebra does not become a domain when tensored with `ℂ` over `ℝ`. -/
+/-- A nontrivial complex algebra does not become a domain when tensored with $`\mathbb{C}` over
+$`\mathbb{R}`. -/
 theorem not_isDomain_complex_tensorProduct (A : Type*) [Ring A] [Nontrivial A]
     [Algebra ℝ A] [Algebra ℂ A] [IsScalarTower ℝ ℂ A] : ¬ IsDomain (ℂ ⊗[ℝ] A) := by
   intro h
   obtain ⟨x, y, hx, hy, hxy⟩ := exists_ne_zero_mul_eq_zero_complex_tensorProduct A
   exact (mul_eq_zero.mp hxy).elim hx hy
 
-/-! ### The splitting of `ℂ ⊗[ℝ] A` -/
+/-! ## The splitting of $`\mathbb{C} \otimes_{\mathbb{R}} A` -/
 
 section Splitting
 
 variable (A : Type*) [Ring A] [Algebra ℝ A] [Algebra ℂ A] [IsScalarTower ℝ ℂ A]
 
-/-- The real algebra map `ℂ ⊗[ℝ] A → A × A`, `a ⊗ x ↦ (a • x, conj a • x)`, underlying
-`TauCeti.complexTensorProductEquivProd`. -/
+/-- The real algebra map $`\mathbb{C} \otimes_{\mathbb{R}} A \to A \times A`,
+$`a \otimes x \mapsto (a \cdot x, \operatorname{conj}(a) \cdot x)`, underlying
+{forward}`TauCeti.complexTensorProductEquivProd`. -/
 private noncomputable def complexTensorProductToProd : ℂ ⊗[ℝ] A →ₐ[ℝ] A × A :=
   (Algebra.TensorProduct.mulLeft.restrictScalars ℝ).prod
     ((Algebra.TensorProduct.mulLeft.restrictScalars ℝ).comp
@@ -103,7 +112,8 @@ private theorem complexTensorProductToProd_tmul (a : ℂ) (x : A) :
     complexTensorProductToProd A (a ⊗ₜ x) = (a • x, (starRingEnd ℂ a) • x) := by
   simp [complexTensorProductToProd, Algebra.smul_def, Complex.conjAe_coe]
 
-/-- The inverse of `complexTensorProductToProd`, `(u, v) ↦ 1 ⊗ (u + v) / 2 + I ⊗ (u - v) / 2i`. -/
+/-- The inverse of {name}`complexTensorProductToProd`,
+$`(u, v) \mapsto 1 \otimes (u + v) / 2 + I \otimes (u - v) / 2i`. -/
 private noncomputable def prodToComplexTensorProduct (p : A × A) : ℂ ⊗[ℝ] A :=
   1 ⊗ₜ ((1 / 2 : ℂ) • (p.1 + p.2)) + Complex.I ⊗ₜ ((-Complex.I / 2) • (p.1 - p.2))
 
@@ -128,10 +138,12 @@ private theorem complexTensorProductToProd_prodToComplexTensorProduct (p : A × 
   · linear_combination (1 / 2 : ℂ) * Complex.I_sq
   · linear_combination (-1 / 2 : ℂ) * Complex.I_sq
 
-/-- **The splitting of `ℂ ⊗[ℝ] A`.** For a complex algebra `A`, the real algebra map
-`ℂ ⊗[ℝ] A → A × A`, `a ⊗ x ↦ (a • x, conj a • x)`, is an isomorphism. Its two components are the
-multiplication map and its twist by complex conjugation; for `A = ℂ` they are the two points
-`id, conj : ℂ → ℂ` of the étale `ℝ`-algebra `ℂ`. -/
+/-- *The splitting of $`\mathbb{C} \otimes_{\mathbb{R}} A`.* For a complex algebra {lean}`A`, the
+real algebra map $`\mathbb{C} \otimes_{\mathbb{R}} A \to A \times A`,
+$`a \otimes x \mapsto (a \cdot x, \operatorname{conj}(a) \cdot x)`, is an isomorphism. Its two
+components are the multiplication map and its twist by complex conjugation; for $`A = \mathbb{C}`
+they are the two points $`\operatorname{id}, \operatorname{conj} : \mathbb{C} \to \mathbb{C}` of the
+étale $`\mathbb{R}`-algebra $`\mathbb{C}`. -/
 noncomputable def complexTensorProductEquivProd : ℂ ⊗[ℝ] A ≃ₐ[ℝ] A × A :=
   { complexTensorProductToProd A with
     invFun := prodToComplexTensorProduct A
@@ -145,14 +157,16 @@ theorem complexTensorProductEquivProd_tmul (a : ℂ) (x : A) :
     complexTensorProductEquivProd A (a ⊗ₜ x) = (a • x, (starRingEnd ℂ a) • x) :=
   complexTensorProductToProd_tmul A a x
 
-/-- The inverse of the splitting is `(u, v) ↦ 1 ⊗ (u + v) / 2 + I ⊗ (u - v) / 2i`. -/
+/-- The inverse of the splitting is
+$`(u, v) \mapsto 1 \otimes (u + v) / 2 + I \otimes (u - v) / 2i`. -/
 theorem complexTensorProductEquivProd_symm_apply (p : A × A) :
     (complexTensorProductEquivProd A).symm p =
       1 ⊗ₜ ((1 / 2 : ℂ) • (p.1 + p.2)) + Complex.I ⊗ₜ ((-Complex.I / 2) • (p.1 - p.2)) :=
   (rfl)
 
-/-- **Naturality of the splitting**: for a complex algebra map `h : A → B`, the splitting of
-`ℂ ⊗[ℝ] B` after `ℂ ⊗ h` is `h` applied to both components of the splitting of `ℂ ⊗[ℝ] A`. -/
+/-- *Naturality of the splitting*: for a complex algebra map $`h : A \to B`, the splitting of
+$`\mathbb{C} \otimes_{\mathbb{R}} B` after $`\mathbb{C} \otimes h` is {lean}`h` applied to both
+components of the splitting of $`\mathbb{C} \otimes_{\mathbb{R}} A`. -/
 theorem complexTensorProductEquivProd_lTensor {B : Type*} [Ring B] [Algebra ℝ B] [Algebra ℂ B]
     [IsScalarTower ℝ ℂ B] (h : A →ₐ[ℂ] B) (t : ℂ ⊗[ℝ] A) :
     complexTensorProductEquivProd B
@@ -162,9 +176,10 @@ theorem complexTensorProductEquivProd_lTensor {B : Type*} [Ring B] [Algebra ℝ 
   | tmul a x => simp
   | add t u ht hu => simp only [map_add, ht, hu, Prod.fst_add, Prod.snd_add, Prod.mk_add_mk]
 
-/-- **A conjugate-linear map exchanges the two components**: for a real algebra map `h : A → B`
-with `h (a • x) = conj a • h x`, the splitting of `ℂ ⊗[ℝ] B` after `ℂ ⊗ h` is `h` applied to the
-two components of the splitting of `ℂ ⊗[ℝ] A`, in the opposite order. -/
+/-- *A conjugate-linear map exchanges the two components*: for a real algebra map $`h : A \to B`
+with $`h(a \cdot x) = \operatorname{conj}(a) \cdot h(x)`, the splitting of
+$`\mathbb{C} \otimes_{\mathbb{R}} B` after $`\mathbb{C} \otimes h` is {lean}`h` applied to the two
+components of the splitting of $`\mathbb{C} \otimes_{\mathbb{R}} A`, in the opposite order. -/
 theorem complexTensorProductEquivProd_lTensor_of_map_smul {B : Type*} [Ring B] [Algebra ℝ B]
     [Algebra ℂ B] [IsScalarTower ℝ ℂ B] (h : A →ₐ[ℝ] B)
     (hh : ∀ (a : ℂ) (x : A), h (a • x) = starRingEnd ℂ a • h x) (t : ℂ ⊗[ℝ] A) :
@@ -174,8 +189,9 @@ theorem complexTensorProductEquivProd_lTensor_of_map_smul {B : Type*} [Ring B] [
   | tmul a x => simp [hh]
   | add t u ht hu => simp only [map_add, ht, hu, Prod.fst_add, Prod.snd_add, Prod.mk_add_mk]
 
-/-- **Complex conjugation exchanges the two components**: on `ℂ ⊗[ℝ] ℂ`, conjugating the second
-factor turns a pair `(u, v)` into `(conj v, conj u)`. -/
+/-- *Complex conjugation exchanges the two components*: on
+$`\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C}`, conjugating the second factor turns a pair $`(u, v)`
+into $`(\operatorname{conj}(v), \operatorname{conj}(u))`. -/
 theorem complexTensorProductEquivProd_lTensor_conjAe (t : ℂ ⊗[ℝ] ℂ) :
     complexTensorProductEquivProd ℂ
         (Algebra.TensorProduct.lTensor (S := ℂ) ℂ Complex.conjAe.toAlgHom t) =

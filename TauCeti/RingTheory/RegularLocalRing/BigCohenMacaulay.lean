@@ -13,44 +13,53 @@ import TauCeti.RingTheory.CohenMacaulay.Height
 import TauCeti.RingTheory.Regular.Tor
 import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced big Cohen–Macaulay modules over a regular local ring are faithfully flat
 
-Let `(A, 𝔪)` be a regular local ring and `C` a balanced big Cohen–Macaulay `A`-module: `C ≠ 𝔪 C`
-and every system of parameters of `A` is weakly regular on `C`. No finiteness is assumed on `C`.
-Then `C` is faithfully flat over `A` (`Module.IsBalancedBigCohenMacaulay.faithfullyFlat`). In
-particular a balanced big Cohen–Macaulay `A`-algebra is a faithfully flat `A`-algebra, which is
-what makes such algebras dominate the finite extensions of `A` faithfully flatly.
+Let $`(A, \mathfrak{m})` be a regular local ring and $`C` a balanced big Cohen–Macaulay $`A`-module:
+$`C \ne \mathfrak{m} C` and every system of parameters of $`A` is weakly regular on $`C`. No
+finiteness is assumed on $`C`. Then $`C` is faithfully flat over $`A`
+({forward}`Module.IsBalancedBigCohenMacaulay.faithfullyFlat`). In particular a balanced big
+Cohen–Macaulay $`A`-algebra is a faithfully flat $`A`-algebra, which is what makes such algebras
+dominate the finite extensions of $`A` faithfully flatly.
 
 Flatness uses only the weak regularity of systems of parameters
-(`TauCeti.IsRegularLocalRing.flat_of_forall_isWeaklyRegular`). Over a regular local ring of
-dimension `d` every module has projective dimension at most `d`, so `Torᵢ^A(M, C) = 0` for
-`i > d`. We show `Torᵢ^A(M, C) = 0` for every `i > 0` and every finite `M` by descending induction
-on `i`. A prime filtration reduces to `M = A ⧸ 𝔭` for a prime `𝔭`. As `A` is Cohen–Macaulay, `𝔭`
-is associated to `N = A ⧸ (x₁, …, x_h)` for an `A`-regular sequence `x₁, …, x_h` in `𝔭`, which
-extends to a system of parameters of `A` and so is weakly regular on `C`. Hence
-`Torᵢ^A(N, C) = 0` for `i > 0`. The sequence `0 → A ⧸ 𝔭 → N → N ⧸ (A ⧸ 𝔭) → 0` gives
-`Torᵢ^A(A ⧸ 𝔭, C) = 0` from `Torᵢ₊₁^A(N ⧸ (A ⧸ 𝔭), C) = 0`, the induction hypothesis. Finally
-`Tor₁^A(A ⧸ I, C) = 0` for every ideal `I` is flatness. Mathlib's `Tor` needs `A` and `C` in one
-universe, so a module in another universe is first lifted, together with `A`, to a common one.
+({forward}`TauCeti.IsRegularLocalRing.flat_of_forall_isWeaklyRegular`). Over a regular local ring of
+dimension $`d` every module has projective dimension at most $`d`, so
+$`\operatorname{Tor}_i^A(M, C) = 0` for $`i > d`. We show $`\operatorname{Tor}_i^A(M, C) = 0` for
+every $`i > 0` and every finite $`M` by descending induction on $`i`. A prime filtration reduces to
+$`M = A / \mathfrak{p}` for a prime $`\mathfrak{p}`. As $`A` is Cohen–Macaulay, $`\mathfrak{p}` is
+associated to $`N = A / (x_1, \ldots, x_h)` for an $`A`-regular sequence $`x_1, \ldots, x_h` in
+$`\mathfrak{p}`, which extends to a system of parameters of $`A` and so is weakly regular on $`C`.
+Hence $`\operatorname{Tor}_i^A(N, C) = 0` for $`i > 0`. The sequence
+$`0 \to A / \mathfrak{p} \to N \to N / (A / \mathfrak{p}) \to 0` gives
+$`\operatorname{Tor}_i^A(A / \mathfrak{p}, C) = 0` from
+$`\operatorname{Tor}_{i+1}^A(N / (A / \mathfrak{p}), C) = 0`, the induction hypothesis. Finally
+$`\operatorname{Tor}_1^A(A / I, C) = 0` for every ideal $`I` is flatness. Mathlib's
+$`\operatorname{Tor}` needs $`A` and $`C` in one universe, so a module in another universe is first
+lifted, together with $`A`, to a common one.
 
-The condition `C ≠ 𝔪 C` is what makes `C` faithfully flat: over a discrete valuation ring `A` with
-fraction field `K`, the module `K` is flat and the uniformizer is regular on it, but `K = 𝔪 K`.
+The condition $`C \ne \mathfrak{m} C` is what makes $`C` faithfully flat: over a discrete valuation
+ring $`A` with fraction field $`K`, the module $`K` is flat and the uniformizer is regular on it,
+but $`K = \mathfrak{m} K`.
 
 ## Main results
 
-* `TauCeti.IsRegularLocalRing.flat_of_forall_isWeaklyRegular`: a module over a regular local ring
-  on which every system of parameters is weakly regular is flat.
-* `Module.IsBalancedBigCohenMacaulay.flat`: a balanced big Cohen–Macaulay module over a regular
-  local ring is flat.
-* `Module.IsBalancedBigCohenMacaulay.faithfullyFlat`: it is faithfully flat.
+* {forward}`TauCeti.IsRegularLocalRing.flat_of_forall_isWeaklyRegular`: a module over a regular
+  local ring on which every system of parameters is weakly regular is flat.
+* {forward}`Module.IsBalancedBigCohenMacaulay.flat`: a balanced big Cohen–Macaulay module over a
+  regular local ring is flat.
+* {forward}`Module.IsBalancedBigCohenMacaulay.faithfullyFlat`: it is faithfully flat.
 
 ## References
 
-* Y. André, *La conjecture du facteur direct*, Publ. Math. IHÉS 127 (2018), Remarque 4.2.1 and
+* Y. André, _La conjecture du facteur direct_, Publ. Math. IHÉS 127 (2018), Remarque 4.2.1 and
   its footnote 7.
-* M. Hochster and C. Huneke, *Applications of the existence of big Cohen–Macaulay algebras*,
+* M. Hochster and C. Huneke, _Applications of the existence of big Cohen–Macaulay algebras_,
   Adv. Math. 113 (1995), §1.2 (d).
 -/
 
@@ -65,8 +74,9 @@ namespace TauCeti.IsRegularLocalRing
 
 variable {A : Type u} [CommRing A] [IsRegularLocalRing A]
 
-/-- `Torᵢ₊₁^A(A ⧸ (x₁, …, xₖ), C)` vanishes for an `A`-regular sequence `x₁, …, xₖ`: it extends
-to a system of parameters, so it is weakly regular on `C`. -/
+/-- $`\operatorname{Tor}_{i+1}^A(A / (x_1, \ldots, x_k), C)` vanishes for an {lean}`A`-regular
+sequence $`x_1, \ldots, x_k`: it extends to a system of parameters, so it is weakly regular on
+{lean}`C`. -/
 private theorem isZero_Tor_succ_quotient_ofList {C : ModuleCat.{u} A}
     (hC : ∀ xs : List A, IsSystemOfParameters A xs → IsWeaklyRegular C xs) {rs : List A}
     (hrs : IsRegular A rs) (n : ℕ) :
@@ -78,8 +88,8 @@ private theorem isZero_Tor_succ_quotient_ofList {C : ModuleCat.{u} A}
     ((TensorProduct.lid A C).isWeaklyRegular_congr rs |>.2 hC')
     (fun n ↦ isZero_Tor_succ_of_flat (of A A) C n) n
 
-/-- The descending step for a prime cyclic module: if `Torₙ₊₂^A(X, C)` vanishes for every finite
-`X`, then `Torₙ₊₁^A(A ⧸ 𝔭, C)` vanishes. -/
+/-- The descending step for a prime cyclic module: if $`\operatorname{Tor}_{n+2}^A(X, C)` vanishes
+for every finite $`X`, then $`\operatorname{Tor}_{n+1}^A(A / \mathfrak{p}, C)` vanishes. -/
 private theorem isZero_Tor_succ_quotient_prime {C : ModuleCat.{u} A}
     (hC : ∀ xs : List A, IsSystemOfParameters A xs → IsWeaklyRegular C xs) (n : ℕ)
     (h : ∀ X : ModuleCat.{u} A, Module.Finite A X →
@@ -111,8 +121,8 @@ private theorem isZero_Tor_succ_of_finite {C : ModuleCat.{u} A}
     exact (ModuleCat.shortComplex_shortExact (ModuleCat.shortComplexOfCompEqZero f g
       hfg.linearMap_comp_eq_zero) hfg hf hg).isZero_Tor_X₂ C h₁ h₃
 
-/-- `Torᵢ₊₁^A(X, C)` vanishes for every finite `X`, by descending induction on `i` starting above
-the global dimension of `A`. -/
+/-- $`\operatorname{Tor}_{i+1}^A(X, C)` vanishes for every finite {lean}`X`, by descending induction
+on $`i` starting above the global dimension of {lean}`A`. -/
 private theorem isZero_Tor_succ {C : ModuleCat.{u} A}
     (hC : ∀ xs : List A, IsSystemOfParameters A xs → IsWeaklyRegular C xs)
     (n : ℕ) (X : ModuleCat.{u} A) [Module.Finite A X] :
@@ -131,8 +141,8 @@ private theorem isZero_Tor_succ {C : ModuleCat.{u} A}
     intro n hn X _
     exact isZero_Tor_succ_of_finite hC n (ih (n + 1) (by omega)) X
 
-/-- The case of `flat_of_forall_isWeaklyRegular` where `C` lies in the universe of `A`: then
-`Tor₁^A(A ⧸ I, C) = 0` for every ideal `I`. -/
+/-- The case of {forward}`flat_of_forall_isWeaklyRegular` where {lean}`C` lies in the universe of
+{lean}`A`: then $`\operatorname{Tor}_1^A(A / I, C) = 0` for every ideal $`I`. -/
 private theorem flat_of_forall_isWeaklyRegular_of_univ (C : Type u) [AddCommGroup C] [Module A C]
     (hC : ∀ xs : List A, IsSystemOfParameters A xs → IsWeaklyRegular C xs) : Module.Flat A C := by
   refine Module.Flat.iff_rTensor_injective'.2 fun I ↦ ?_
@@ -142,9 +152,9 @@ private theorem flat_of_forall_isWeaklyRegular_of_univ (C : Type u) [AddCommGrou
   exact hS.rTensor_injective_of_isZero_Tor_one (of A C)
     (isZero_Tor_succ (C := of A C) hC 0 (of A (A ⧸ I)))
 
-/-- **Modules on which every system of parameters is weakly regular are flat.** Let `A` be a
-regular local ring and `C` an `A`-module, not necessarily finite, on which every system of
-parameters of `A` is weakly regular. Then `C` is flat over `A`. -/
+/-- *Modules on which every system of parameters is weakly regular are flat.* Let {lean}`A` be a
+regular local ring and {lean}`C` an {lean}`A`-module, not necessarily finite, on which every system
+of parameters of {lean}`A` is weakly regular. Then {lean}`C` is flat over {lean}`A`. -/
 theorem flat_of_forall_isWeaklyRegular (C : Type v) [AddCommGroup C] [Module A C]
     (hC : ∀ xs : List A, IsSystemOfParameters A xs → IsWeaklyRegular C xs) : Module.Flat A C := by
   -- Lift `A` and `C` to the common universe `max u v`, where `Tor` is available.
@@ -168,14 +178,14 @@ namespace Module.IsBalancedBigCohenMacaulay
 variable {A : Type u} [CommRing A] [IsRegularLocalRing A] {C : Type v} [AddCommGroup C]
   [Module A C]
 
-/-- **Balanced big Cohen–Macaulay modules over a regular local ring are flat.** The module need not
+/-- *Balanced big Cohen–Macaulay modules over a regular local ring are flat.* The module need not
 be finite. -/
 theorem flat (hC : IsBalancedBigCohenMacaulay A C) : Module.Flat A C :=
   TauCeti.IsRegularLocalRing.flat_of_forall_isWeaklyRegular C hC.isWeaklyRegular
 
-/-- **Balanced big Cohen–Macaulay modules over a regular local ring are faithfully flat.** André,
-Remarque 4.2.1. In particular a balanced big Cohen–Macaulay `A`-algebra is faithfully flat over
-`A`. -/
+/-- *Balanced big Cohen–Macaulay modules over a regular local ring are faithfully flat.* André,
+Remarque 4.2.1. In particular a balanced big Cohen–Macaulay {lean}`A`-algebra is faithfully flat
+over {lean}`A`. -/
 theorem faithfullyFlat (hC : IsBalancedBigCohenMacaulay A C) : Module.FaithfullyFlat A C :=
   (Module.FaithfullyFlat.iff_flat_and_proper_ideal A C).2 ⟨hC.flat, fun _ hI h ↦
     hC.top_ne_smul (top_le_iff.1 (h.ge.trans (Submodule.smul_mono_left (le_maximalIdeal hI)))).symm⟩

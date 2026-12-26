@@ -8,49 +8,54 @@ module
 public import TauCeti.RingTheory.PowerSeries.GaussNorm
 import TauCeti.RingTheory.PowerSeries.MulDistinguished
 import Mathlib.Algebra.Polynomial.Monic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass polynomials
 
-A *Weierstrass polynomial* of degree `s` at a radius `c > 0` is a monic polynomial `p` of degree
-`s` which, read as a restricted power series, is distinguished of degree `s` at `c`
-(`TauCeti.PowerSeries.IsDistinguished`). These are the polynomials produced by Weierstrass
+A _Weierstrass polynomial_ of degree $`s` at a radius $`c > 0` is a monic polynomial $`p` of degree
+$`s` which, read as a restricted power series, is distinguished of degree $`s` at $`c`
+({name}`TauCeti.PowerSeries.IsDistinguished`). These are the polynomials produced by Weierstrass
 preparation, and the divisors for which Weierstrass division of restricted series reduces to
 polynomial division with remainder.
 
-This file characterises Weierstrass polynomials by their coefficients and by their Gauss norm:
-`p` is one exactly when every weighted coefficient `‖pₖ‖ cᵏ` is at most `cˢ`, the weight of the
-leading term, or equivalently when the Gauss norm of `p` at `c` is `cˢ`. At the unit radius these
-say that every coefficient of `p` has norm at most one, and that `p` has Gauss norm one.
+This file characterises Weierstrass polynomials by their coefficients and by their Gauss norm: $`p`
+is one exactly when every weighted coefficient $`\|p_k\| c^k` is at most $`c^s`, the weight of the
+leading term, or equivalently when the Gauss norm of $`p` at $`c` is $`c^s`. At the unit radius
+these say that every coefficient of $`p` has norm at most one, and that $`p` has Gauss norm one.
 
 Over a ring with an ultrametric norm, Weierstrass polynomials are closed under products
-(`TauCeti.PowerSeries.IsDistinguished.mul`). If the norm is also multiplicative, as for a Tate
+({name}`TauCeti.PowerSeries.IsDistinguished.mul`). If the norm is also multiplicative, as for a Tate
 algebra over a complete nonarchimedean field, they are closed under taking monic factors: a monic
-polynomial of degree `s` has Gauss norm at least `cˢ`, so a product of two monic polynomials has
-Gauss norm `cˢ` exactly when both factors do. Multiplicativity of the norm cannot be dropped here.
-Over the dual numbers `K[ε]` of a nonarchimedean field `K`, with the norm
-`‖x + yε‖ = max ‖x‖ (C ‖y‖)` for some `C > 1`, the product `(X - ε) * (X + ε) = X ^ 2` is a
-Weierstrass polynomial at the unit radius, but `X - ε` is not.
+polynomial of degree $`s` has Gauss norm at least $`c^s`, so a product of two monic polynomials has
+Gauss norm $`c^s` exactly when both factors do. Multiplicativity of the norm cannot be dropped here.
+Over the dual numbers $`K[\varepsilon]` of a nonarchimedean field $`K`, with the norm
+$`\|x + y\varepsilon\| = \max(\|x\|, C\|y\|)` for some $`C > 1`, the product
+$`(X - \varepsilon) \cdot (X + \varepsilon) = X^2` is a Weierstrass polynomial at the unit radius,
+but $`X - \varepsilon` is not.
 
 ## Main results
 
-* `TauCeti.PowerSeries.isDistinguished_iff_of_isMonicOfDegree`: a monic polynomial of degree `s`
-  is distinguished of degree `s` at `c > 0` iff `‖pₖ‖ cᵏ ≤ cˢ` for every `k < s`.
-* `TauCeti.PowerSeries.pow_le_gaussNorm_of_isMonicOfDegree`: a monic polynomial of degree `s` has
-  Gauss norm at least `cˢ`.
-* `TauCeti.PowerSeries.isDistinguished_iff_gaussNorm_eq_of_isMonicOfDegree`: it is distinguished
-  of degree `s` iff its Gauss norm is `cˢ`.
-* `TauCeti.PowerSeries.isDistinguished_one_iff_of_isMonicOfDegree`: at the unit radius, it is
-  distinguished iff all its coefficients have norm at most one.
-* `TauCeti.PowerSeries.isDistinguished_mul_iff_of_isMonicOfDegree`: for a multiplicative
+* {forward}`TauCeti.PowerSeries.isDistinguished_iff_of_isMonicOfDegree`: a monic polynomial of
+  degree $`s` is distinguished of degree $`s` at $`c > 0` iff $`\|p_k\| c^k \le c^s` for every
+  $`k < s`.
+* {forward}`TauCeti.PowerSeries.pow_le_gaussNorm_of_isMonicOfDegree`: a monic polynomial of degree
+  $`s` has Gauss norm at least $`c^s`.
+* {forward}`TauCeti.PowerSeries.isDistinguished_iff_gaussNorm_eq_of_isMonicOfDegree`: it is
+  distinguished of degree $`s` iff its Gauss norm is $`c^s`.
+* {forward}`TauCeti.PowerSeries.isDistinguished_one_iff_of_isMonicOfDegree`: at the unit radius, it
+  is distinguished iff all its coefficients have norm at most one.
+* {forward}`TauCeti.PowerSeries.isDistinguished_mul_iff_of_isMonicOfDegree`: for a multiplicative
   ultrametric norm, a product of monic polynomials is a Weierstrass polynomial iff both factors
   are.
-* `TauCeti.PowerSeries.IsDistinguished.of_dvd`: for a multiplicative ultrametric norm, every monic
-  factor of a Weierstrass polynomial is a Weierstrass polynomial.
+* {forward}`TauCeti.PowerSeries.IsDistinguished.of_dvd`: for a multiplicative ultrametric norm,
+  every monic factor of a Weierstrass polynomial is a Weierstrass polynomial.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.1 (Weierstrass polynomials) and
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.1 (Weierstrass polynomials) and
   §5.2.6.
 -/
 
@@ -62,8 +67,9 @@ section SeminormedRing
 
 variable {R : Type*} [SeminormedRing R] [NormOneClass R] {c : ℝ} {s : ℕ} {p : Polynomial R}
 
-/-- A monic polynomial of degree `s` is distinguished of degree `s` at a radius `c > 0` iff each of
-its lower weighted coefficients `‖pₖ‖ cᵏ` is at most `cˢ`, the weight of its leading term. -/
+/-- A monic polynomial of degree {lean}`s` is distinguished of degree {lean}`s` at a radius $`c > 0`
+iff each of its lower weighted coefficients $`\|p_k\| c^k` is at most $`c^s`, the weight of its
+leading term. -/
 theorem isDistinguished_iff_of_isMonicOfDegree (hc : 0 < c) (hp : p.IsMonicOfDegree s) :
     IsDistinguished c s (p : PowerSeries R) ↔ ∀ k < s, ‖p.coeff k‖ * c ^ k ≤ c ^ s := by
   refine ⟨fun h k _ ↦ ?_, isDistinguished_of_isMonicOfDegree hc hp⟩
@@ -71,8 +77,8 @@ theorem isDistinguished_iff_of_isMonicOfDegree (hc : 0 < c) (hp : p.IsMonicOfDeg
   rw [hp.coeff_coe_self, norm_one, one_mul] at hnorm
   simpa [hnorm] using PowerSeries.le_gaussNorm norm c _ h.hasGaussNorm k
 
-/-- At the unit radius, a monic polynomial of degree `s` is distinguished of degree `s` iff all of
-its coefficients have norm at most one. -/
+/-- At the unit radius, a monic polynomial of degree {lean}`s` is distinguished of degree {lean}`s`
+iff all of its coefficients have norm at most one. -/
 theorem isDistinguished_one_iff_of_isMonicOfDegree (hp : p.IsMonicOfDegree s) :
     IsDistinguished 1 s (p : PowerSeries R) ↔ ∀ k, ‖p.coeff k‖ ≤ 1 := by
   rw [isDistinguished_iff_of_isMonicOfDegree one_pos hp]
@@ -89,15 +95,15 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] [NormOneClass R] {c : ℝ} {s : ℕ} {p : Polynomial R}
 
-/-- A monic polynomial of degree `s` has Gauss norm at least `cˢ` at every radius `c`: its leading
-term already has weighted norm `cˢ`. -/
+/-- A monic polynomial of degree {lean}`s` has Gauss norm at least $`c^s` at every radius {lean}`c`:
+its leading term already has weighted norm $`c^s`. -/
 theorem pow_le_gaussNorm_of_isMonicOfDegree (hp : p.IsMonicOfDegree s) :
     c ^ s ≤ (p : PowerSeries R).gaussNorm norm c := by
   simpa [hp.coeff_coe_self] using PowerSeries.le_gaussNorm norm c _
     (hasGaussNorm_of_isRestricted (isRestricted_polynomial p)) s
 
-/-- A monic polynomial of degree `s` is distinguished of degree `s` at a radius `c > 0` iff its
-Gauss norm at `c` is `cˢ`. -/
+/-- A monic polynomial of degree {lean}`s` is distinguished of degree {lean}`s` at a radius $`c > 0`
+iff its Gauss norm at {lean}`c` is $`c^s`. -/
 theorem isDistinguished_iff_gaussNorm_eq_of_isMonicOfDegree (hc : 0 < c)
     (hp : p.IsMonicOfDegree s) :
     IsDistinguished c s (p : PowerSeries R) ↔ (p : PowerSeries R).gaussNorm norm c = c ^ s :=
@@ -113,9 +119,9 @@ section NormMulClass
 variable {R : Type*} [NormedRing R] [IsUltrametricDist R] [NormMulClass R] {c : ℝ} {i j s : ℕ}
   {p q w : Polynomial R}
 
-/-- For a multiplicative ultrametric norm, a product of monic polynomials of degrees `i` and `j` is
-distinguished of degree `i + j` at a radius `c > 0` iff each factor is distinguished of its
-degree. -/
+/-- For a multiplicative ultrametric norm, a product of monic polynomials of degrees {lean}`i` and
+{lean}`j` is distinguished of degree $`i + j` at a radius $`c > 0` iff each factor is distinguished
+of its degree. -/
 theorem isDistinguished_mul_iff_of_isMonicOfDegree (hc : 0 < c) (hp : p.IsMonicOfDegree i)
     (hq : q.IsMonicOfDegree j) :
     IsDistinguished c (i + j) ((p : PowerSeries R) * (q : PowerSeries R)) ↔
@@ -140,9 +146,10 @@ theorem isDistinguished_mul_iff_of_isMonicOfDegree (hc : 0 < c) (hp : p.IsMonicO
     constructor <;> nlinarith
   · exact hpd.mul hqd hc (norm_mul _ _)
 
-/-- For a multiplicative ultrametric norm, a monic factor `p` of a monic polynomial `w` of degree
-`s` which is distinguished of degree `s` at a radius `c > 0` is distinguished of its own degree at
-`c`: monic factors of Weierstrass polynomials are Weierstrass polynomials. -/
+/-- For a multiplicative ultrametric norm, a monic factor {lean}`p` of a monic polynomial {lean}`w`
+of degree {lean}`s` which is distinguished of degree {lean}`s` at a radius $`c > 0` is distinguished
+of its own degree at {lean}`c`: monic factors of Weierstrass polynomials are Weierstrass
+polynomials. -/
 theorem IsDistinguished.of_dvd (hw : IsDistinguished c s (w : PowerSeries R)) (hc : 0 < c)
     (hwm : w.IsMonicOfDegree s) (hp : p.Monic) (hpw : p ∣ w) :
     IsDistinguished c p.natDegree (p : PowerSeries R) := by

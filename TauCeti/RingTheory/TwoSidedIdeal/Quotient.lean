@@ -8,38 +8,44 @@ module
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 public import TauCeti.RingTheory.TwoSidedIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of possibly nonunital rings by two-sided ideals
 
-For a two-sided ideal `I : TwoSidedIdeal A` of a possibly nonunital ring `A`, we equip `A ⧸ I` with
-its quotient nonunital ring structure, built on the additive subgroup quotient
-`A ⧸ AddSubgroup.ofClass I` so that additive and metric quotient instances transfer
-definitionally. When `A` is unital, `A ⧸ I` agrees definitionally with `A ⧸ I.asIdeal` and
+For a two-sided ideal $`I` of a possibly nonunital ring $`A`, we equip $`A / I` with its quotient
+nonunital ring structure, built on the additive subgroup quotient of $`A` by
+{name}`AddSubgroup.ofClass` of $`I` so that additive and metric quotient instances transfer
+definitionally. When $`A` is unital, $`A / I`
+agrees definitionally with the quotient of $`A` by {name}`TwoSidedIdeal.asIdeal` of $`I` and
 inherits its ring instance without diamonds at instance transparency. The algebra instance is not
-diamond free there: its module structure is not defeq at instance transparency to the `ℕ`- and
-`ℤ`-module structures of the additive group quotient, nor to other module structures put on the
-quotient.
+diamond free there: its module structure is not defeq at instance transparency to the $`\mathbb{N}`-
+and $`\mathbb{Z}`-module structures of the additive group quotient, nor to other module structures
+put on the quotient.
 
 ## Main definitions and results
 
-* `TwoSidedIdeal.instHasQuotient` and `TwoSidedIdeal.Quotient.nonUnitalRing`: the quotient `A ⧸ I`
-  of a possibly nonunital ring by a two-sided ideal.
-* `TwoSidedIdeal.Quotient.mk`: the canonical surjective nonunital ring homomorphism `A →ₙ+* A ⧸ I`,
-  with kernel `I` (`TwoSidedIdeal.Quotient.ker_mk`).
-* `TwoSidedIdeal.Quotient.mkRingHom` and `TwoSidedIdeal.Quotient.mkₐ`: the quotient map as a unital
-  ring homomorphism and as an algebra homomorphism, when `A` is unital, with kernel `I`
-  (`TwoSidedIdeal.Quotient.ker_mkₐ`).
-* `TwoSidedIdeal.Quotient.lift` and `TwoSidedIdeal.Quotient.factor`: universal descent of nonunital
-  ring homomorphisms through `A ⧸ I` and canonical maps between quotients.
-* `TwoSidedIdeal.Quotient.opEquiv`: the canonical ring isomorphism `(A ⧸ I)ᵐᵒᵖ ≃+* Aᵐᵒᵖ ⧸ I.op`,
-  together with quotient pushforward/pullback lemmas `TwoSidedIdeal.comap_map_mk` and
-  `TwoSidedIdeal.map_mk_eq_top_iff`.
-* `TwoSidedIdeal.quotEquivOfEq`: ring equivalence between quotients by equal two-sided ideals.
-* `TwoSidedIdeal.Quotient.comapMkRelIso`: order isomorphism between two-sided ideals of `A ⧸ I`
-  and two-sided ideals of `A` containing `I`, with endpoint lemmas
-  `TwoSidedIdeal.Quotient.comap_mk_eq_iff_eq_bot` and
-  `TwoSidedIdeal.Quotient.comap_mk_eq_top_iff`.
+* {forward}`TwoSidedIdeal.instHasQuotient` and {forward}`TwoSidedIdeal.Quotient.nonUnitalRing`: the
+  quotient $`A / I` of a possibly nonunital ring by a two-sided ideal.
+* {forward}`TwoSidedIdeal.Quotient.mk`: the canonical surjective nonunital ring homomorphism
+  from $`A` to $`A / I`, with kernel $`I` ({forward}`TwoSidedIdeal.Quotient.ker_mk`).
+* {forward}`TwoSidedIdeal.Quotient.mkRingHom` and {forward}`TwoSidedIdeal.Quotient.mkₐ`: the
+  quotient map as a unital ring homomorphism and as an algebra homomorphism, when $`A` is unital,
+  with kernel $`I` ({forward}`TwoSidedIdeal.Quotient.ker_mkₐ`).
+* {forward}`TwoSidedIdeal.Quotient.lift` and {forward}`TwoSidedIdeal.Quotient.factor`: universal
+  descent of nonunital ring homomorphisms through $`A / I` and canonical maps between quotients.
+* {forward}`TwoSidedIdeal.Quotient.opEquiv`: the canonical ring isomorphism from
+  $`(A / I)^{\mathrm{op}}` to the quotient of $`A^{\mathrm{op}}` by {name}`TwoSidedIdeal.op` of
+  $`I`, together with quotient pushforward/pullback lemmas {forward}`TwoSidedIdeal.comap_map_mk` and
+  {forward}`TwoSidedIdeal.map_mk_eq_top_iff`.
+* {forward}`TwoSidedIdeal.quotEquivOfEq`: ring equivalence between quotients by equal two-sided
+  ideals.
+* {forward}`TwoSidedIdeal.Quotient.comapMkRelIso`: order isomorphism between two-sided ideals of
+  $`A / I` and two-sided ideals of $`A` containing $`I`, with endpoint lemmas
+  {forward}`TwoSidedIdeal.Quotient.comap_mk_eq_iff_eq_bot` and
+  {forward}`TwoSidedIdeal.Quotient.comap_mk_eq_top_iff`.
 -/
 
 public section
@@ -50,9 +56,9 @@ section NonUnitalRing
 
 variable {A B C : Type*} [NonUnitalRing A]
 
-/-- The equivalence relation `x ≈ y ↔ -x + y ∈ I` associated to a two-sided ideal `I`, chosen to be
-definitionally equal to the `AddSubgroup` relation so that additive and normed quotient structures
-transfer directly. -/
+/-- The equivalence relation $`x \approx y \leftrightarrow -x + y \in I` associated to a two-sided
+ideal {lean}`I`, chosen to be definitionally equal to the {name}`AddSubgroup` relation so that
+additive and normed quotient structures transfer directly. -/
 @[expose] def quotientRel (I : TwoSidedIdeal A) : Setoid A :=
   QuotientAddGroup.leftRel (AddSubgroup.ofClass I)
 
@@ -61,13 +67,13 @@ theorem quotientRel_def {I : TwoSidedIdeal A} {x y : A} :
   rw [quotientRel, QuotientAddGroup.leftRel_apply, ← SetLike.mem_coe, AddSubgroup.coe_ofClass,
     SetLike.mem_coe, ← neg_mem_iff, neg_add_rev, neg_neg, add_comm, ← sub_eq_add_neg]
 
-/-- The quotient `A ⧸ I` of a possibly nonunital ring `A` by a two-sided ideal `I`. -/
+/-- The quotient $`A / I` of a possibly nonunital ring {lean}`A` by a two-sided ideal $`I`. -/
 instance instHasQuotient : HasQuotient A (TwoSidedIdeal A) :=
   ⟨fun I => Quotient I.quotientRel⟩
 
 namespace Quotient
 
-/-- On a `TwoSidedIdeal`, `quotientRel` is a ring congruence relation. -/
+/-- On a {name}`TwoSidedIdeal`, {name}`quotientRel` is a ring congruence relation. -/
 @[expose] protected def ringCon (I : TwoSidedIdeal A) : RingCon A where
   __ := QuotientAddGroup.con (AddSubgroup.ofClass I)
   mul' {a₁ b₁ a₂ b₂} (h₁ : I.quotientRel a₁ b₁) (h₂ : I.quotientRel a₂ b₂) :
@@ -92,7 +98,7 @@ instance nonUnitalCommRing {A : Type*} [NonUnitalCommRing A] (I : TwoSidedIdeal 
 example (I : TwoSidedIdeal A) : (nonUnitalRing I).toAddCommGroup = addCommGroup I := by
   with_reducible_and_instances rfl
 
-/-- The canonical nonunital ring homomorphism from `A` to `A ⧸ I`. -/
+/-- The canonical nonunital ring homomorphism from {lean}`A` to $`A / I`. -/
 def mk (I : TwoSidedIdeal A) : A →ₙ+* A ⧸ I where
   toFun := QuotientAddGroup.mk
   map_zero' := rfl
@@ -107,7 +113,7 @@ theorem quotientAddGroupMk_eq_mk (I : TwoSidedIdeal A) (x : A) :
 theorem mk_surjective (I : TwoSidedIdeal A) : Function.Surjective (mk I) :=
   QuotientAddGroup.mk_surjective
 
-/-- Induction principle on elements of `A ⧸ I` along `TwoSidedIdeal.Quotient.mk`. -/
+/-- Induction principle on elements of $`A / I` along {name}`TwoSidedIdeal.Quotient.mk`. -/
 @[elab_as_elim]
 protected theorem induction_on {I : TwoSidedIdeal A} {p : A ⧸ I → Prop} (x : A ⧸ I)
     (h : ∀ a : A, p (mk I a)) : p x :=
@@ -126,13 +132,13 @@ protected theorem eq {I : TwoSidedIdeal A} {x y : A} :
     mk I x = mk I y ↔ x - y ∈ I := by
   rw [← sub_eq_zero, ← map_sub, eq_zero_iff_mem]
 
-/-- The quotient `A ⧸ I` is a subsingleton if and only if `I = ⊤`. -/
+/-- The quotient $`A / I` is a subsingleton if and only if $`I = \top`. -/
 protected theorem subsingleton_iff {I : TwoSidedIdeal A} :
     Subsingleton (A ⧸ I) ↔ I = ⊤ := by
   rw [subsingleton_iff_forall_eq (0 : A ⧸ I), Quotient.forall]
   simp [eq_zero_iff_mem, eq_top_iff, IsMemLE.le_iff_mem_imp_mem]
 
-/-- The quotient `A ⧸ I` is nontrivial if and only if `I ≠ ⊤`. -/
+/-- The quotient $`A / I` is nontrivial if and only if $`I \ne \top`. -/
 protected theorem nontrivial_iff {I : TwoSidedIdeal A} :
     Nontrivial (A ⧸ I) ↔ I ≠ ⊤ := by
   rw [← not_subsingleton_iff_nontrivial, Quotient.subsingleton_iff]
@@ -142,14 +148,15 @@ theorem ker_mk (I : TwoSidedIdeal A) : TwoSidedIdeal.ker (mk I) = I := by
   ext x
   rw [TwoSidedIdeal.mem_ker, eq_zero_iff_mem]
 
-/-- Two nonunital ring homomorphisms out of `A ⧸ I` agree when their compositions with `mk I`
+/-- Two nonunital ring homomorphisms out of $`A / I` agree when their compositions with {lean}`mk I`
 agree. -/
 @[ext 1100]
 theorem nonUnitalRingHom_ext [NonUnitalNonAssocSemiring B] {I : TwoSidedIdeal A}
     ⦃f g : A ⧸ I →ₙ+* B⦄ (h : f.comp (mk I) = g.comp (mk I)) : f = g :=
   NonUnitalRingHom.ext <| Quotient.forall.mpr (DFunLike.congr_fun h)
 
-/-- Descend a nonunital ring homomorphism `f : A →ₙ+* B` vanishing on `I` to `A ⧸ I →ₙ+* B`. -/
+/-- Descend a nonunital ring homomorphism {lean}`f : A →ₙ+* B` vanishing on {lean}`I` to
+{lean}`A ⧸ I →ₙ+* B`. -/
 def lift (I : TwoSidedIdeal A) [NonUnitalNonAssocSemiring B] (f : A →ₙ+* B)
     (hf : ∀ a ∈ I, f a = 0) : A ⧸ I →ₙ+* B :=
   { QuotientAddGroup.lift (AddSubgroup.ofClass I) f.toAddMonoidHom hf with
@@ -182,7 +189,7 @@ theorem lift_injective_of_ker_le {I : TwoSidedIdeal A} [NonUnitalNonAssocSemirin
   rw [lift_mk] at ha
   exact eq_zero_iff_mem.mpr (hker ((TwoSidedIdeal.mem_ker f).mpr ha))
 
-/-- The canonical nonunital ring homomorphism `A ⧸ I →ₙ+* A ⧸ J` for `I ≤ J`. -/
+/-- The canonical nonunital ring homomorphism {lean}`A ⧸ I →ₙ+* A ⧸ J` for $`I \le J`. -/
 def factor {I J : TwoSidedIdeal A} (h : I ≤ J) : A ⧸ I →ₙ+* A ⧸ J :=
   lift I (mk J) fun _ hx => eq_zero_iff_mem.mpr (h hx)
 
@@ -212,8 +219,8 @@ theorem factor_surjective {I J : TwoSidedIdeal A} (h : I ≤ J) :
     Function.Surjective (factor h) :=
   lift_surjective_of_surjective _ (mk_surjective J)
 
-/-- Canonical ring isomorphism `(A ⧸ I)ᵐᵒᵖ ≃+* Aᵐᵒᵖ ⧸ I.op` identifying the opposite of a
-quotient ring with the quotient of the opposite ring by `I.op`. -/
+/-- Canonical ring isomorphism {lean}`(A ⧸ I)ᵐᵒᵖ ≃+* Aᵐᵒᵖ ⧸ I.op` identifying the opposite of a
+quotient ring with the quotient of the opposite ring by {lean}`I.op`. -/
 def opEquiv (I : TwoSidedIdeal A) : (A ⧸ I)ᵐᵒᵖ ≃+* Aᵐᵒᵖ ⧸ I.op :=
   let toFunAux : A ⧸ I →+ Aᵐᵒᵖ ⧸ I.op :=
     QuotientAddGroup.lift (AddSubgroup.ofClass I)
@@ -252,7 +259,8 @@ theorem opEquiv_symm_mk (I : TwoSidedIdeal A) (u : Aᵐᵒᵖ) :
 
 end Quotient
 
-/-- Pulling back the image of `I` in `A ⧸ J` along the quotient map recovers `I ⊔ J`. -/
+/-- Pulling back the image of {lean}`I` in $`A / J` along the quotient map recovers $`I \sqcup J`.
+-/
 @[simp]
 theorem comap_map_mk (I J : TwoSidedIdeal A) :
     TwoSidedIdeal.comap (Quotient.mk J) (TwoSidedIdeal.map (Quotient.mk J) I) = I ⊔ J := by
@@ -268,7 +276,7 @@ theorem comap_map_mk (I J : TwoSidedIdeal A) :
     refine ⟨x, hx, Quotient.eq.mpr ?_⟩
     simpa only [sub_add_cancel_left] using J.neg_mem hy
 
-/-- The image of `I` in `A ⧸ J` is the whole quotient if and only if `I ⊔ J = ⊤`. -/
+/-- The image of {lean}`I` in $`A / J` is the whole quotient if and only if $`I \sqcup J = \top`. -/
 @[simp]
 theorem map_mk_eq_top_iff {I J : TwoSidedIdeal A} :
     TwoSidedIdeal.map (Quotient.mk J) I = ⊤ ↔ I ⊔ J = ⊤ := by
@@ -304,9 +312,9 @@ theorem quotEquivOfEq_symm {I J : TwoSidedIdeal A} (h : I = J) :
 
 namespace Quotient
 
-/-- Correspondence theorem for two-sided ideals: two-sided ideals of `A ⧸ I` correspond
-order-isomorphically to two-sided ideals of `A` containing `I`, via `comap (mk I)` and
-`map (mk I)`. -/
+/-- Correspondence theorem for two-sided ideals: two-sided ideals of $`A / I` correspond
+order-isomorphically to two-sided ideals of {lean}`A` containing {lean}`I`, via {lean}`comap (mk I)`
+and {lean}`map (mk I)`. -/
 def comapMkRelIso (I : TwoSidedIdeal A) :
     TwoSidedIdeal (A ⧸ I) ≃o Set.Ici I where
   toFun J := ⟨J.comap (mk I), fun _ ha =>
@@ -340,21 +348,23 @@ theorem comapMkRelIso_symm_apply (I : TwoSidedIdeal A) (K : Set.Ici I) :
     (comapMkRelIso I).symm K = K.val.map (mk I) :=
   (rfl)
 
-/-- Under `comapMkRelIso`, the preimage ideal of `J : TwoSidedIdeal (A ⧸ I)` has carrier
-`(mk I) ⁻¹' J`. -/
+/-- Under {name}`comapMkRelIso`, the preimage ideal of {lean}`J : TwoSidedIdeal (A ⧸ I)` has carrier
+{lean}`(mk I) ⁻¹' J`. -/
 theorem coe_comapMkRelIso (I : TwoSidedIdeal A) (J : TwoSidedIdeal (A ⧸ I)) :
     ((comapMkRelIso I J).val : Set A) = mk I ⁻¹' (J : Set (A ⧸ I)) := by
   rw [comapMkRelIso_apply]
   ext a
   exact TwoSidedIdeal.mem_comap (mk I)
 
-/-- Pulling back `J : TwoSidedIdeal (A ⧸ I)` along `mk I` yields `I` if and only if `J = ⊥`. -/
+/-- Pulling back {lean}`J : TwoSidedIdeal (A ⧸ I)` along {lean}`mk I` yields {lean}`I` if and only
+if $`J = \bot`. -/
 @[simp]
 theorem comap_mk_eq_iff_eq_bot {I : TwoSidedIdeal A} {J : TwoSidedIdeal (A ⧸ I)} :
     J.comap (mk I) = I ↔ J = ⊥ := by
   rw [← comapMkRelIso_apply I J, ← Set.Ici.eq_bot_iff, map_eq_bot_iff]
 
-/-- Pulling back `J : TwoSidedIdeal (A ⧸ I)` along `mk I` yields `⊤` if and only if `J = ⊤`. -/
+/-- Pulling back {lean}`J : TwoSidedIdeal (A ⧸ I)` along {lean}`mk I` yields
+{lean}`(⊤ : TwoSidedIdeal A)` if and only if $`J = \top`. -/
 @[simp]
 theorem comap_mk_eq_top_iff {I : TwoSidedIdeal A} {J : TwoSidedIdeal (A ⧸ I)} :
     J.comap (mk I) = ⊤ ↔ J = ⊤ := by
@@ -387,7 +397,7 @@ instance isScalarTower {S : Type*} [CommSemiring S] [SMul R S] [Algebra S A]
 example (I : TwoSidedIdeal A) : (ring I).toNonUnitalRing = nonUnitalRing I := by
   with_reducible_and_instances rfl
 
-/-- The canonical unital ring homomorphism `A →+* A ⧸ I` when `A` is unital. -/
+/-- The canonical unital ring homomorphism {lean}`A →+* A ⧸ I` when {lean}`A` is unital. -/
 def mkRingHom (I : TwoSidedIdeal A) : A →+* A ⧸ I :=
   { mk I with map_one' := rfl }
 
@@ -412,7 +422,7 @@ theorem mkRingHom_comp_algebraMap (I : TwoSidedIdeal A) :
     (mkRingHom I).comp (algebraMap R A) = algebraMap R (A ⧸ I) := (rfl)
 
 variable (R) in
-/-- The canonical `R`-algebra homomorphism `A →ₐ[R] A ⧸ I`. -/
+/-- The canonical {lean}`R`-algebra homomorphism {lean}`A →ₐ[R] A ⧸ I`. -/
 def mkₐ (I : TwoSidedIdeal A) : A →ₐ[R] A ⧸ I :=
   { mkRingHom I with commutes' _ := rfl }
 

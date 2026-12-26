@@ -9,24 +9,26 @@ public import TauCeti.RingTheory.Syntomic.StandardSyntomic
 public import TauCeti.RingTheory.CohenMacaulay.Flat
 public import TauCeti.RingTheory.CohenMacaulay.Presentation
 
+set_option doc.verso true
+
 /-!
 # Cohen–Macaulay standard syntomic algebras
 
 A standard syntomic algebra over a field is a global complete intersection, so its local
 rings are Cohen–Macaulay by the presentation criterion in
-`TauCeti.RingTheory.CohenMacaulay.Presentation`.
+{module}`TauCeti.RingTheory.CohenMacaulay.Presentation`.
 
 This supplies the fibrewise Cohen–Macaulay input for duality of syntomic curves, in particular
 nodal curves. No reducedness or smoothness of the complete intersection is assumed.
 
 Since a standard syntomic algebra is flat and its fibres are standard syntomic over the residue
 fields, a standard syntomic algebra over a Cohen–Macaulay ring is again a Cohen–Macaulay ring
-(`TauCeti.Ring.IsCohenMacaulay.of_flat`).
+({name}`TauCeti.Ring.IsCohenMacaulay.of_flat`).
 
 ## References
 
-* The Stacks Project, Section 10.135, *Local complete intersections* (Tag 00S8).
-* H. Matsumura, *Commutative Ring Theory*, Corollary of Theorem 23.3.
+* The Stacks Project, Section 10.135, _Local complete intersections_ (Tag 00S8).
+* H. Matsumura, _Commutative Ring Theory_, Corollary of Theorem 23.3.
 -/
 
 public section

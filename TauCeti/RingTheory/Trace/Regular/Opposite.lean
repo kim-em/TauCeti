@@ -11,15 +11,16 @@ import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.LinearAlgebra.Basis.MulOpposite
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
 
+set_option doc.verso true
+
 /-!
 # Regular traces on the opposite algebra
 
-The nondegenerate regular trace pairing identifies right multiplication with the transpose of
-left multiplication. Consequently the opposite algebra has the same regular trace form. This is
-the discriminant comparison used in the last paragraph of §3 of Masser and Wüstholz,
-*Factorization estimates for abelian varieties*. For the same reason right multiplication by an
-element has its regular norm as determinant, which computes the index of a sublattice `O * a` in
-a lattice.
+The nondegenerate regular trace pairing identifies right multiplication with the transpose of left
+multiplication. Consequently the opposite algebra has the same regular trace form. This is the
+discriminant comparison used in the last paragraph of §3 of Masser and Wüstholz, _Factorization
+estimates for abelian varieties_. For the same reason right multiplication by an element has its
+regular norm as determinant, which computes the index of a sublattice $`O \cdot a` in a lattice.
 -/
 
 public section
@@ -30,8 +31,9 @@ namespace Algebra
 
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]
 
-/-- The isomorphism of `A` with its dual given by a nondegenerate regular trace form conjugates
-right multiplication by `a` to the transpose of left multiplication by `a`. -/
+/-- The isomorphism of {lean}`A` with its dual given by a nondegenerate regular trace form
+conjugates right multiplication by {lean}`a` to the transpose of left multiplication by {lean}`a`.
+-/
 theorem regularTraceForm_toDual_conj_mulRight (hB : (regularTraceForm K A).Nondegenerate)
     (a : A) :
     ((regularTraceForm K A).toDual hB).conj (mulRight K a) =

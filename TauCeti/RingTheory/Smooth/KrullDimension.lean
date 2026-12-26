@@ -12,39 +12,43 @@ public import TauCeti.RingTheory.Ideal.MinimalPrime.Localization
 public import TauCeti.RingTheory.RegularLocalRing.Basic
 public import TauCeti.RingTheory.Smooth.Regular
 import TauCeti.RingTheory.QuasiFinite.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of standard smooth algebras over a field
 
-Let `S` be a standard smooth algebra of relative dimension `n` over a field `k`. Then every
-maximal ideal of `S` has height `n`, and so `S` has Krull dimension `n` when it is nonzero. This
+Let $`S` be a standard smooth algebra of relative dimension $`n` over a field $`k`. Then every
+maximal ideal of $`S` has height $`n`, and so $`S` has Krull dimension $`n` when it is nonzero. This
 is the dimension count behind the relative dimension of a smooth scheme over a field: the local
 ring at a closed point has dimension equal to the relative dimension.
 
-By Mathlib's `Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial`, `S` is étale
-over the polynomial ring `P = k[X₁, …, Xₙ]`. Étale algebras are flat and quasi-finite, so heights
-of primes are preserved along `P → S` (`Ideal.height_eq_height_under_of_quasiFinite`). A maximal
-ideal `q` of `S` contracts to a maximal ideal of `P` (`Ideal.isMaximal_under_of_finiteType`),
-and every maximal ideal of `P` has height `n` (`MvPolynomial.height_eq_natCard_of_isMaximal`).
+By Mathlib's {name}`Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial`, $`S` is
+étale over the polynomial ring $`P = k[X_1, \ldots, X_n]`. Étale algebras are flat and quasi-finite,
+so heights of primes are preserved along $`P \to S`
+({name}`Ideal.height_eq_height_under_of_quasiFinite`). A maximal ideal $`q` of $`S` contracts to a
+maximal ideal of $`P` ({name}`Ideal.isMaximal_under_of_finiteType`), and every maximal ideal of $`P`
+has height $`n` ({name}`MvPolynomial.height_eq_natCard_of_isMaximal`).
 
-Moreover `Spec S` is pure-dimensional of dimension `n`: for every minimal prime `P` of `S`, the
-quotient `S ⧸ P` has dimension `n`. Choose a maximal ideal `m ⊇ P`. The local ring `S_m` is
-regular, hence a domain, so every prime contained in `m` contains `P`; thus a chain of primes
-below `m` realizing its height `n` is a chain in `V(P)`.
+Moreover $`\operatorname{Spec} S` is pure-dimensional of dimension $`n`: for every minimal prime
+$`P` of $`S`, the quotient $`S / P` has dimension $`n`. Choose a maximal ideal $`m \supseteq P`. The
+local ring $`S_m` is regular, hence a domain, so every prime contained in $`m` contains $`P`; thus a
+chain of primes below $`m` realizing its height $`n` is a chain in $`V(P)`.
 
 ## Main declarations
 
-* `TauCeti.height_eq_of_isStandardSmoothOfRelativeDimension`: every maximal ideal of a standard
-  smooth algebra of relative dimension `n` over a field has height `n`;
-* `TauCeti.ringKrullDim_eq_of_isStandardSmoothOfRelativeDimension`: a nonzero standard smooth
-  algebra of relative dimension `n` over a field has Krull dimension `n`;
-* `TauCeti.ringKrullDim_quotient_of_isStandardSmoothOfRelativeDimension` and
-  `TauCeti.isPureDimensional_primeSpectrum_of_isStandardSmoothOfRelativeDimension`: every
-  irreducible component of its spectrum has dimension `n`.
+* {forward}`TauCeti.height_eq_of_isStandardSmoothOfRelativeDimension`: every maximal ideal of a
+  standard smooth algebra of relative dimension $`n` over a field has height $`n`;
+* {forward}`TauCeti.ringKrullDim_eq_of_isStandardSmoothOfRelativeDimension`: a nonzero standard
+  smooth algebra of relative dimension $`n` over a field has Krull dimension $`n`;
+* {forward}`TauCeti.ringKrullDim_quotient_of_isStandardSmoothOfRelativeDimension` and
+  {forward}`TauCeti.isPureDimensional_primeSpectrum_of_isStandardSmoothOfRelativeDimension`: every
+  irreducible component of its spectrum has dimension $`n`.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 15.1, for the dimension formula along flat
+* H. Matsumura, _Commutative Ring Theory_, Theorem 15.1, for the dimension formula along flat
   local homomorphisms that underlies the preservation of heights.
 -/
 
@@ -57,8 +61,8 @@ variable (k : Type*) {S : Type*} [Field k] [CommRing S] [Algebra k S] (n : ℕ)
 
 include k
 
-/-- Every maximal ideal of a standard smooth algebra of relative dimension `n` over a field has
-height `n`. -/
+/-- Every maximal ideal of a standard smooth algebra of relative dimension {lean}`n` over a field
+has height {lean}`n`. -/
 theorem height_eq_of_isStandardSmoothOfRelativeDimension (q : Ideal S) [q.IsMaximal] :
     q.height = n := by
   -- `S` is étale over `P = k[X₁, …, Xₙ]`.
@@ -75,8 +79,8 @@ theorem height_eq_of_isStandardSmoothOfRelativeDimension (q : Ideal S) [q.IsMaxi
   rw [Ideal.height_eq_height_under_of_quasiFinite (R := P) q,
     MvPolynomial.height_eq_natCard_of_isMaximal (q.under P), Nat.card_fin]
 
-/-- A nonzero standard smooth algebra of relative dimension `n` over a field has Krull dimension
-`n`. -/
+/-- A nonzero standard smooth algebra of relative dimension {lean}`n` over a field has Krull
+dimension {lean}`n`. -/
 theorem ringKrullDim_eq_of_isStandardSmoothOfRelativeDimension [Nontrivial S] :
     ringKrullDim S = n := by
   refine le_antisymm ((ringKrullDim_le_iff_height_le _).mpr fun p hp ↦ ?_) ?_
@@ -87,8 +91,8 @@ theorem ringKrullDim_eq_of_isStandardSmoothOfRelativeDimension [Nontrivial S] :
     have := height_eq_of_isStandardSmoothOfRelativeDimension k n m
     exact_mod_cast this ▸ Ideal.height_le_ringKrullDim_of_ne_top hm.ne_top
 
-/-- For every minimal prime `P` of a standard smooth algebra `S` of relative dimension `n` over a
-field, the quotient `S ⧸ P` has Krull dimension `n`. -/
+/-- For every minimal prime {lean}`P` of a standard smooth algebra {lean}`S` of relative dimension
+{lean}`n` over a field, the quotient $`S / P` has Krull dimension {lean}`n`. -/
 theorem ringKrullDim_quotient_of_isStandardSmoothOfRelativeDimension {P : Ideal S}
     (hP : P ∈ minimalPrimes S) : ringKrullDim (S ⧸ P) = n := by
   have hPp : P.IsPrime := hP.1.1
@@ -114,8 +118,9 @@ theorem ringKrullDim_quotient_of_isStandardSmoothOfRelativeDimension {P : Ideal 
           q.property)⟩)
       fun _ _ h ↦ h
 
-/-- The spectrum of a standard smooth algebra of relative dimension `n` over a field is
-pure-dimensional of dimension `n`: each of its irreducible components has dimension `n`. -/
+/-- The spectrum of a standard smooth algebra of relative dimension {lean}`n` over a field is
+pure-dimensional of dimension {lean}`n`: each of its irreducible components has dimension {lean}`n`.
+-/
 theorem isPureDimensional_primeSpectrum_of_isStandardSmoothOfRelativeDimension :
     IsPureDimensional n (PrimeSpectrum S) :=
   isPureDimensional_primeSpectrum_iff.mpr fun _ hP ↦

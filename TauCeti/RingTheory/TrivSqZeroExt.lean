@@ -14,30 +14,37 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.Finiteness.Prod
 import TauCeti.RingTheory.KrullDimension.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ring-theoretic properties of trivial square-zero extensions
 
-For a commutative ring `R` and an `R`-module `M`, the trivial square-zero extension
-`TrivSqZeroExt R M` is the ring `R ⊕ M` in which `M` is an ideal of square zero. As an `R`-module
-it is `R × M`.
+For a commutative ring $`R` and an $`R`-module $`M`, the trivial square-zero extension
+{forward_lean}`TrivSqZeroExt R M` is the ring $`R \oplus M` in which $`M` is an ideal of square
+zero. As an $`R`-module it is $`R \times M`.
 
-This file records the standard finiteness and dimension invariants: over a local ring `R` the
-extension is local and the inclusion of `R` is a local homomorphism; it is finite, respectively
-Noetherian, when `M` is finite (and `R` is Noetherian); and, being integral over `R`, it has the
-Krull dimension of `R`. Over a free module of finite rank `n` it is free of rank `n + 1`.
+This file records the standard finiteness and dimension invariants: over a local ring $`R` the
+extension is local and the inclusion of $`R` is a local homomorphism; it is finite, respectively
+Noetherian, when $`M` is finite (and $`R` is Noetherian); and, being integral over $`R`, it has the
+Krull dimension of $`R`. Over a free module of finite rank $`n` it is free of rank $`n + 1`.
 
-Taking for `M` the residue field of a local ring `A` gives `A[z] ⧸ (z², 𝔪z)`, a finite local
-`A`-algebra with the dimension of `A` and of depth zero, which is not flat over `A` unless `A` is
-a field (`TrivSqZeroExt.depth_eq_zero`, `TrivSqZeroExt.not_flat`).
+Taking for $`M` the residue field of a local ring $`A` gives $`A[z] / (z^2, \mathfrak{m} z)`, a
+finite local $`A`-algebra with the dimension of $`A` and of depth zero, which is not flat over $`A`
+unless $`A` is a field
+({name (scope := "TauCeti.RingTheory.Depth.TrivSqZeroExt")}`TrivSqZeroExt.depth_eq_zero`,
+{name (scope := "TauCeti.RingTheory.Flat.TrivSqZeroExt")}`TrivSqZeroExt.not_flat`).
 
 ## Main results
 
-* `TrivSqZeroExt.isLocalRing`: the trivial square-zero extension of a local ring is local.
-* `TrivSqZeroExt.mem_maximalIdeal_iff`: its maximal ideal consists of the elements whose first
-  component lies in the maximal ideal of `R`.
-* `TrivSqZeroExt.ringKrullDim_eq`: `TrivSqZeroExt R M` has the Krull dimension of `R`.
-* `TrivSqZeroExt.finrank_eq_finrank_add_one`: `TrivSqZeroExt R M` has rank `finrank R M + 1`.
+* {forward}`TrivSqZeroExt.isLocalRing`: the trivial square-zero extension of a local ring is local.
+* {forward}`TrivSqZeroExt.mem_maximalIdeal_iff`: its maximal ideal consists of the elements whose
+  first component lies in the maximal ideal of $`R`.
+* {forward}`TrivSqZeroExt.ringKrullDim_eq`: {forward_lean}`TrivSqZeroExt R M` has the Krull
+  dimension of $`R`.
+* {forward}`TrivSqZeroExt.finrank_eq_finrank_add_one`: {forward_lean}`TrivSqZeroExt R M` has rank
+  $`\operatorname{finrank}(R, M) + 1`.
 -/
 public section
 
@@ -109,7 +116,7 @@ instance [Module.Free R M] : Module.Free R (TrivSqZeroExt R M) :=
   inferInstanceAs (Module.Free R (R × M))
 
 omit [Module Rᵐᵒᵖ M] [IsCentralScalar R M] in
-/-- The trivial square-zero extension by a free module of finite rank `n` has rank `n + 1`. -/
+/-- The trivial square-zero extension by a free module of finite rank $`n` has rank $`n + 1`. -/
 theorem finrank_eq_finrank_add_one [StrongRankCondition R] [Module.Free R M] [Module.Finite R M] :
     Module.finrank R (TrivSqZeroExt R M) = Module.finrank R M + 1 := by
   -- As a module, `TrivSqZeroExt R M` is the product `R × M`.
@@ -120,8 +127,8 @@ theorem finrank_eq_finrank_add_one [StrongRankCondition R] [Module.Free R M] [Mo
 instance [IsNoetherianRing R] [Module.Finite R M] : IsNoetherianRing (TrivSqZeroExt R M) :=
   .of_finite R _
 
-/-- Every element of the trivial square-zero extension is integral over `R`: it is the sum of an
-element of `R` and an element of `M`, whose square is zero. -/
+/-- Every element of the trivial square-zero extension is integral over {lean}`R`: it is the sum of
+an element of {lean}`R` and an element of {lean}`M`, whose square is zero. -/
 instance : Algebra.IsIntegral R (TrivSqZeroExt R M) where
   isIntegral x := by
     rw [← inl_fst_add_inr_snd_eq x, ← algebraMap_eq_inl]
@@ -129,7 +136,7 @@ instance : Algebra.IsIntegral R (TrivSqZeroExt R M) where
     rw [sq, inr_mul_inr]
     exact isIntegral_zero
 
-/-- The inclusion of `R` into its trivial square-zero extension is injective. -/
+/-- The inclusion of {lean}`R` into its trivial square-zero extension is injective. -/
 instance : FaithfulSMul R (TrivSqZeroExt R M) :=
   (faithfulSMul_iff_algebraMap_injective _ _).2 inl_injective
 

@@ -9,20 +9,25 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Trace.Defs
 import Mathlib.RingTheory.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace as a sum over the extensions of a ring map
 
-Mathlib's `trace_eq_sum_embeddings` writes the trace of a finite separable extension `L/K` as the
-sum of the `K`-algebra maps `L → Ω` into an algebraically closed `K`-algebra `Ω`. This file states
-it for an arbitrary ring map `φ₀ : K → Ω` in place of the algebra structure: `φ₀ (Tr_{L/K} x)` is
-the sum of `φ x` over the ring maps `φ : L → Ω` extending `φ₀`. Summing over all `φ₀` in a set
-then sums over all ring maps `L → Ω` whose restriction to `K` lies in that set, which is how traces
-of induced data, such as induced CM types, are computed.
+Mathlib's {name}`trace_eq_sum_embeddings` writes the trace of a finite separable extension $`L/K` as
+the sum of the $`K`-algebra maps $`L \to \Omega` into an algebraically closed $`K`-algebra
+$`\Omega`. This file states it for an arbitrary ring map $`\varphi_0 : K \to \Omega` in place of the
+algebra structure: $`\varphi_0 (\operatorname{Tr}_{L/K} x)` is the sum of $`\varphi x` over the ring
+maps $`\varphi : L \to \Omega` extending $`\varphi_0`. Summing over all $`\varphi_0` in a set then
+sums over all ring maps $`L \to \Omega` whose restriction to $`K` lies in that set, which is how
+traces of induced data, such as induced CM types, are computed.
 
 ## Main results
 
-* `RingHom.apply_trace_eq_finsum`: `φ₀ (Tr_{L/K} x) = ∑_{φ ∘ algebraMap K L = φ₀} φ x`.
+* {forward}`RingHom.apply_trace_eq_finsum`:
+  $`\varphi_0(\operatorname{Tr}_{L/K}(x)) = \sum_{\varphi \circ \operatorname{algebraMap}(K, L) = \varphi_0} \varphi(x)`.
 -/
 
 public section
@@ -32,9 +37,9 @@ namespace RingHom
 variable {K L Ω : Type*} [Field K] [Field L] [Field Ω] [Algebra K L] [FiniteDimensional K L]
   [Algebra.IsSeparable K L] [IsAlgClosed Ω]
 
-/-- For a finite separable extension `L/K` and a ring map `φ₀ : K → Ω` into an algebraically
-closed field, `φ₀ (Tr_{L/K} x)` is the sum of `φ x` over the ring maps `φ : L → Ω` extending
-`φ₀`. -/
+/-- For a finite separable extension $`L/K` and a ring map $`\varphi_0 : K \to \Omega` into an
+algebraically closed field, $`\varphi_0 (\operatorname{Tr}_{L/K} x)` is the sum of $`\varphi x` over
+the ring maps $`\varphi : L \to \Omega` extending {lean}`φ₀`. -/
 theorem apply_trace_eq_finsum (φ₀ : K →+* Ω) (x : L) :
     φ₀ (Algebra.trace K L x) = ∑ᶠ φ ∈ {φ : L →+* Ω | φ.comp (algebraMap K L) = φ₀}, φ x := by
   let : Algebra K Ω := φ₀.toAlgebra

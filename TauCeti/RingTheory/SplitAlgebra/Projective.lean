@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import TauCeti.RingTheory.SplitAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Splittings of projective faithfully flat algebras
 

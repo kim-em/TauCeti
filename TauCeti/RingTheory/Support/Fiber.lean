@@ -8,25 +8,31 @@ module
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.RingTheory.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support of a finite module and the rank of its reductions
 
-Let `M` be a finite module over a commutative ring `R` and `𝔭` a prime ideal of `R`. The reduction
-`M ⧸ 𝔭 M` is a module over the domain `R ⧸ 𝔭`. By Nakayama's lemma `𝔭` lies in the support of
-`M ⧸ 𝔭 M` exactly when it lies in the support of `M` (`Module.support_quotient`), and an element of
-`M ⧸ 𝔭 M` survives localization at `𝔭` exactly when no nonzero scalar of `R ⧸ 𝔭` kills it. Hence
-`𝔭` lies in the support of `M` exactly when `M ⧸ 𝔭 M` has positive rank over `R ⧸ 𝔭`.
+Let $`M` be a finite module over a commutative ring $`R` and $`\mathfrak{p}` a prime ideal of $`R`.
+The reduction $`M / \mathfrak{p} M` is a module over the domain $`R / \mathfrak{p}`. By Nakayama's
+lemma $`\mathfrak{p}` lies in the support of $`M / \mathfrak{p} M` exactly when it lies in the
+support of $`M` ({name}`Module.support_quotient`), and an element of $`M / \mathfrak{p} M` survives
+localization at $`\mathfrak{p}` exactly when no nonzero scalar of $`R / \mathfrak{p}` kills it.
+Hence $`\mathfrak{p}` lies in the support of $`M` exactly when $`M / \mathfrak{p} M` has positive
+rank over $`R / \mathfrak{p}`.
 
 Over a domain, a module that is not torsion has a vector killed by no nonzero scalar, so its
 support is the whole prime spectrum.
 
 ## Main results
 
-* `Module.mem_support_iff_rank_quotient_smul_top_pos`: for a finite module `M`, `𝔭` lies in the
-  support of `M` iff `M ⧸ 𝔭 M` has positive rank over `R ⧸ 𝔭`.
-* `Module.mem_support_of_not_isTorsion`: over a domain, every prime lies in the support of a
-  module that is not torsion.
+* {forward}`Module.mem_support_iff_rank_quotient_smul_top_pos`: for a finite module $`M`,
+  $`\mathfrak{p}` lies in the support of $`M` iff $`M / \mathfrak{p} M` has positive rank over
+  $`R / \mathfrak{p}`.
+* {forward}`Module.mem_support_of_not_isTorsion`: over a domain, every prime lies in the support of
+  a module that is not torsion.
 -/
 
 public section
@@ -35,8 +41,8 @@ namespace Module
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- A prime `𝔭` lies in the support of a finite module `M` exactly when the reduction `M ⧸ 𝔭 M`
-has positive rank over `R ⧸ 𝔭`. -/
+/-- A prime {lean}`𝔭` lies in the support of a finite module {lean}`M` exactly when the reduction
+$`M / \mathfrak{p} M` has positive rank over $`R / \mathfrak{p}`. -/
 theorem mem_support_iff_rank_quotient_smul_top_pos [Module.Finite R M] (𝔭 : PrimeSpectrum R) :
     𝔭 ∈ support R M ↔
       0 < Module.rank (R ⧸ 𝔭.asIdeal) (M ⧸ 𝔭.asIdeal • (⊤ : Submodule R M)) := by

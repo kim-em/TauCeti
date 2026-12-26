@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Tactic.TFAE
 public import TauCeti.RingTheory.TraceFunctional.Expectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting squares
 
-Let `τ` be a tracial linear functional on an algebra `A` over a field, and consider a square of
+Let $`\tau` be a tracial linear functional on an algebra $`A` over a field, and consider a square of
 subalgebras
 ```
 A₀ ⊆ A₁
  ∩     ∩
 B₀ ⊆ A
 ```
-in which `A₀`, `A₁` and `B₀` are finite-dimensional with nondegenerate trace pairing
-`(x, y) ↦ τ (x * y)`. Write `E_C = C.traceExpectation τ` for the `τ`-preserving conditional
-expectation onto such a subalgebra `C`. The square *commutes* when `E_{A₁} ∘ E_{B₀} = E_{A₀}`.
+in which $`A_0`, $`A_1` and $`B_0` are finite-dimensional with nondegenerate trace pairing
+$`(x, y) \mapsto \tau(x y)`. Write $`E_C` (that is, {name}`Subalgebra.traceExpectation` applied to
+$`C` and $`\tau`) for the $`\tau`-preserving conditional expectation onto such a subalgebra $`C`.
+The square _commutes_ when $`E_{A_1} \circ E_{B_0} = E_{A_0}`.
 
 Symmetric commuting squares of finite-dimensional algebras with a Markov trace are the input of
 Ocneanu's compactness theorem, which computes the relative commutants of the resulting hyperfinite
@@ -30,26 +34,29 @@ their invariance under trace-preserving isomorphisms.
 
 Only the algebraic structure is used: no positivity, normalization or Markov condition. For a
 faithful positive trace on a finite-dimensional C⋆-algebra the nondegeneracy hypotheses hold for
-every star-subalgebra, and each `E_C` is then the orthogonal projection of `L²(A, τ)` onto `C`.
+every star-subalgebra, and each $`E_C` is then the orthogonal projection of $`L^2(A, \tau)` onto
+$`C`.
 
 ## Main definitions
 
-* `Subalgebra.IsCommutingSquare A₀ A₁ B₀ τ`: the square commutes, `E_{A₁} ∘ E_{B₀} = E_{A₀}`.
+* {forward}`Subalgebra.IsCommutingSquare` A₀ A₁ B₀ τ: the square commutes,
+  $`E_{A_1} \circ E_{B_0} = E_{A_0}`.
 
 ## Main results
 
-* `Subalgebra.isCommutingSquare_tfae`: for `A₀ ≤ A₁` and `A₀ ≤ B₀`, the following are equivalent:
-  the square commutes; `E_{B₀} ∘ E_{A₁} = E_{A₀}`; `E_{B₀}` agrees with `E_{A₀}` on `A₁`; and
-  `E_{A₁}` commutes with `E_{B₀}` while `A₁ ⊓ B₀ = A₀`.
-* `Subalgebra.isCommutingSquare_comm`: the commuting condition is symmetric in `A₁` and `B₀`.
-* `Subalgebra.isCommutingSquare_map_iff`: commuting squares are carried to commuting squares by
-  trace-preserving algebra isomorphisms.
+* {forward}`Subalgebra.isCommutingSquare_tfae`: for $`A_0 \le A_1` and $`A_0 \le B_0`, the following
+  are equivalent: the square commutes; $`E_{B_0} \circ E_{A_1} = E_{A_0}`; $`E_{B_0}` agrees with
+  $`E_{A_0}` on $`A_1`; and $`E_{A_1}` commutes with $`E_{B_0}` while $`A_1 \sqcap B_0 = A_0`.
+* {forward}`Subalgebra.isCommutingSquare_comm`: the commuting condition is symmetric in $`A_1` and
+  $`B_0`.
+* {forward}`Subalgebra.isCommutingSquare_map_iff`: commuting squares are carried to commuting
+  squares by trace-preserving algebra isomorphisms.
 
 ## References
 
-* V. F. R. Jones and V. S. Sunder, *Introduction to subfactors*, LMS Lecture Note Series 234,
+* V. F. R. Jones and V. S. Sunder, _Introduction to subfactors_, LMS Lecture Note Series 234,
   Cambridge University Press, 1997, §5.1.
-* F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of algebras*,
+* F. M. Goodman, P. de la Harpe and V. F. R. Jones, _Coxeter graphs and towers of algebras_,
   MSRI Publications 14, Springer, 1989, §4.2.
 -/
 
@@ -59,8 +66,9 @@ namespace Subalgebra
 
 variable {K A A' : Type*} [Field K] [Ring A] [Algebra K A] [Ring A'] [Algebra K A']
 
-/-- The square of subalgebras `A₀ ⊆ A₁`, `A₀ ⊆ B₀` of `A` *commutes* for the trace `τ` when
-expecting onto `B₀` and then onto `A₁` is the expectation onto `A₀`. -/
+/-- The square of subalgebras $`A_0 \subseteq A_1`, $`A_0 \subseteq B_0` of {lean}`A` _commutes_ for
+the trace {lean}`τ` when expecting onto {lean}`B₀` and then onto {lean}`A₁` is the expectation onto
+{lean}`A₀`. -/
 def IsCommutingSquare (A₀ A₁ B₀ : Subalgebra K A) (τ : A →ₗ[K] K) : Prop :=
   A₁.traceExpectation τ ∘ₗ B₀.traceExpectation τ = A₀.traceExpectation τ
 
@@ -77,7 +85,8 @@ theorem isCommutingSquare_iff :
       A₀.traceExpectation τ a :=
   LinearMap.ext_iff
 
-/-- In a commuting square, expecting onto `B₀` and then onto `A₁` is expecting onto `A₀`. -/
+/-- In a commuting square, expecting onto {lean}`B₀` and then onto {lean}`A₁` is expecting onto
+{lean}`A₀`. -/
 theorem IsCommutingSquare.traceExpectation_traceExpectation (h : IsCommutingSquare A₀ A₁ B₀ τ)
     (a : A) :
     A₁.traceExpectation τ (B₀.traceExpectation τ a) = A₀.traceExpectation τ a :=
@@ -98,8 +107,8 @@ variable [FiniteDimensional K A₀] [FiniteDimensional K A₁] [FiniteDimensiona
 
 omit [FiniteDimensional K A₁] in
 include h₀ hB in
-/-- A square with `A₀ ≤ B₀` commutes exactly when the expectations onto `A₁` and onto `A₀`
-agree on `B₀`. -/
+/-- A square with $`A_0 \le B_0` commutes exactly when the expectations onto {lean}`A₁` and onto
+{lean}`A₀` agree on {lean}`B₀`. -/
 theorem isCommutingSquare_iff_forall_mem (hAB : A₀ ≤ B₀) :
     IsCommutingSquare A₀ A₁ B₀ τ ↔
       ∀ b ∈ B₀, A₁.traceExpectation τ b = A₀.traceExpectation τ b := by
@@ -108,7 +117,7 @@ theorem isCommutingSquare_iff_forall_mem (hAB : A₀ ≤ B₀) :
   · rw [h _ (traceExpectation_mem a), traceExpectation_traceExpectation_of_le h₀ hB hAB]
 
 include h₀ h₁ hB in
-/-- For a tracial functional, a commuting square stays commuting when `A₁` and `B₀` are
+/-- For a tracial functional, a commuting square stays commuting when {lean}`A₁` and {lean}`B₀` are
 exchanged. -/
 theorem IsCommutingSquare.symm (hτ : ∀ a b, τ (a * b) = τ (b * a)) (hAB : A₀ ≤ B₀)
     (h : IsCommutingSquare A₀ A₁ B₀ τ) : IsCommutingSquare A₀ B₀ A₁ τ := by
@@ -118,14 +127,14 @@ theorem IsCommutingSquare.symm (hτ : ∀ a b, τ (a * b) = τ (b * a)) (hAB : A
     traceExpectation_of_mem hB hy, apply_mul_traceExpectation h₁ hτ]
 
 include h₀ h₁ hB in
-/-- For a tracial functional, the commuting condition is symmetric in `A₁` and `B₀`. -/
+/-- For a tracial functional, the commuting condition is symmetric in {lean}`A₁` and {lean}`B₀`. -/
 theorem isCommutingSquare_comm (hτ : ∀ a b, τ (a * b) = τ (b * a)) (hA : A₀ ≤ A₁)
     (hAB : A₀ ≤ B₀) : IsCommutingSquare A₀ A₁ B₀ τ ↔ IsCommutingSquare A₀ B₀ A₁ τ :=
   ⟨IsCommutingSquare.symm h₀ h₁ hB hτ hAB, IsCommutingSquare.symm h₀ hB h₁ hτ hA⟩
 
 include h₀ h₁ hB in
 /-- A square commutes exactly when the expectations onto its two sides commute and the two sides
-intersect in the corner `A₀`. -/
+intersect in the corner {lean}`A₀`. -/
 theorem isCommutingSquare_iff_commute_and_inf_eq (hτ : ∀ a b, τ (a * b) = τ (b * a))
     (hA : A₀ ≤ A₁) (hAB : A₀ ≤ B₀) :
     IsCommutingSquare A₀ A₁ B₀ τ ↔
@@ -146,11 +155,11 @@ theorem isCommutingSquare_iff_commute_and_inf_eq (hτ : ∀ a b, τ (a * b) = τ
       rw [apply_traceExpectation_mul h₁ _ hy₁, apply_traceExpectation_mul hB _ hy₂]
 
 include h₀ h₁ hB in
-/-- **Commuting squares.** For a tracial functional and a square `A₀ ≤ A₁`, `A₀ ≤ B₀` of
-finite-dimensional subalgebras with nondegenerate trace pairings, the following are equivalent:
-the square commutes, `E_{A₁} ∘ E_{B₀} = E_{A₀}`; the reversed composite is `E_{A₀}`,
-`E_{B₀} ∘ E_{A₁} = E_{A₀}`; `E_{B₀}` agrees with `E_{A₀}` on `A₁`; and `E_{A₁}` commutes with
-`E_{B₀}` while `A₁ ⊓ B₀ = A₀`. -/
+/-- *Commuting squares.* For a tracial functional and a square $`A_0 \le A_1`, $`A_0 \le B_0` of
+finite-dimensional subalgebras with nondegenerate trace pairings, the following are equivalent: the
+square commutes, $`E_{A_1} \circ E_{B_0} = E_{A_0}`; the reversed composite is $`E_{A_0}`,
+$`E_{B_0} \circ E_{A_1} = E_{A_0}`; $`E_{B_0}` agrees with $`E_{A_0}` on {lean}`A₁`; and $`E_{A_1}`
+commutes with $`E_{B_0}` while $`A_1 \sqcap B_0 = A_0`. -/
 theorem isCommutingSquare_tfae (hτ : ∀ a b, τ (a * b) = τ (b * a)) (hA : A₀ ≤ A₁)
     (hAB : A₀ ≤ B₀) :
     List.TFAE [IsCommutingSquare A₀ A₁ B₀ τ, IsCommutingSquare A₀ B₀ A₁ τ,

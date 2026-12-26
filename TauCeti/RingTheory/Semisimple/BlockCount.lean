@@ -7,48 +7,55 @@ module
 
 import TauCeti.RingTheory.SimpleRing.Pi
 public import Mathlib.RingTheory.SimpleRing.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of the number of matrix blocks
 
-Artin--Wedderburn presents a semisimple ring `R` as a finite product of positive-size matrix
-algebras over division rings. `RingEquiv.card_blocks_eq` compares any two such presentations:
-the number of blocks is an invariant of the ring.
+Artin--Wedderburn presents a semisimple ring $`R` as a finite product of positive-size matrix
+algebras over division rings. {forward}`RingEquiv.card_blocks_eq` compares any two such
+presentations: the number of blocks is an invariant of the ring.
 
 Simplicity of the coefficient rings is all the argument uses. Positivity of the matrix sizes is
 essential: a zero-size matrix algebra is trivial, so any presentation could be padded with such
-blocks. These are the same `NeZero` hypotheses produced by
-`IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing`. Semisimplicity of `R` guarantees a
-Wedderburn presentation exists, but is not needed to compare presentations.
+blocks. These are the same {name}`NeZero` hypotheses produced by
+{name (scope := "Mathlib.RingTheory.SimpleModule.WedderburnArtin")}`IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing`.
+Semisimplicity of $`R` guarantees a Wedderburn presentation exists, but is not needed to compare
+presentations.
 
-The underlying factor matching and cardinality invariance for arbitrary products of simple rings
-are `RingEquiv.exists_equiv_factors` and `RingEquiv.card_eq_of_pi_of_isSimpleRing` in
-`TauCeti/RingTheory/SimpleRing/Pi.lean`. The finer uniqueness of the matrix sizes and division
-rings is `RingEquiv.wedderburn_blocks_unique` in
-`TauCeti/RingTheory/Semisimple/Wedderburn/Uniqueness.lean`, which applies
-`TauCeti.nonempty_ringEquiv_matrix_iff` to the matched matrix blocks.
+The underlying factor matching and cardinality invariance for arbitrary products of simple rings are
+{name}`RingEquiv.exists_equiv_factors` and {name}`RingEquiv.card_eq_of_pi_of_isSimpleRing` in
+{module}`TauCeti.RingTheory.SimpleRing.Pi`. The finer uniqueness of the matrix sizes and division
+rings is
+{name (scope := "TauCeti.RingTheory.Semisimple.Wedderburn.Uniqueness")}`RingEquiv.wedderburn_blocks_unique`
+in {module -checked}`TauCeti.RingTheory.Semisimple.Wedderburn.Uniqueness`, which applies
+{name (scope := "TauCeti.RingTheory.Semisimple.MatrixDivisionRing")}`TauCeti.nonempty_ringEquiv_matrix_iff`
+to the matched matrix blocks.
 
 ## Main results
 
-* `RingEquiv.card_blocks_eq`: two presentations as finite products of positive-size matrix
+* {forward}`RingEquiv.card_blocks_eq`: two presentations as finite products of positive-size matrix
   algebras over simple rings have the same number of blocks.
 
 ## References
 
-T. Y. Lam, *A First Course in Noncommutative Rings*, §3, or C. W. Curtis and I. Reiner,
-*Representation Theory of Finite Groups and Associative Algebras*, §25.
+T. Y. Lam, _A First Course in Noncommutative Rings_, §3, or C. W. Curtis and I. Reiner,
+_Representation Theory of Finite Groups and Associative Algebras_, §25.
 -/
 
 public section
 
 namespace RingEquiv
 
-/-- **Invariance of the block count.** Two presentations of the same ring as finite products of
+/-- *Invariance of the block count.* Two presentations of the same ring as finite products of
 positive-size matrix algebras over simple rings have the same number of blocks.
 
-This applies in particular to two Wedderburn presentations. The `NeZero` hypotheses are essential:
-a zero-size matrix algebra is trivial, so any presentation could be padded with empty blocks.
-Semisimplicity of `R` guarantees a Wedderburn presentation exists, but is not needed here. -/
+This applies in particular to two Wedderburn presentations. The {name}`NeZero` hypotheses are
+essential: a zero-size matrix algebra is trivial, so any presentation could be padded with empty
+blocks. Semisimplicity of {lean}`R` guarantees a Wedderburn presentation exists, but is not needed
+here. -/
 theorem card_blocks_eq {R : Type*} [Ring R] {m n : ℕ} {D : Fin m → Type*} {D' : Fin n → Type*}
     [∀ i, Ring (D i)] [∀ i, IsSimpleRing (D i)] [∀ i, Ring (D' i)] [∀ i, IsSimpleRing (D' i)]
     {d : Fin m → ℕ} {d' : Fin n → ℕ} [∀ i, NeZero (d i)] [∀ i, NeZero (d' i)]

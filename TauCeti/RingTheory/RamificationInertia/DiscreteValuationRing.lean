@@ -9,47 +9,62 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.RamificationInertia.Inertia
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 public import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification and inertia over local rings and discrete valuation rings
 
-Let `S → T` be a local homomorphism from a local ring to a discrete valuation ring such that the
-maximal ideal `𝔪_S` of `S` does not map to zero. Then `𝔪_S T` is a nonzero ideal of `T`, hence a
-power `𝔪_T ^ e` of the maximal ideal of `T`, and `e` is Mathlib's ramification index
-`(maximalIdeal T).ramificationIdx S`, the length of `T ⧸ 𝔪_S T`. For an extension of discrete
-valuation rings this is the ramification index of Stacks, Definition 15.113.1 (09E4): the
-exponent `e` with `π_S = u π_T ^ e` for uniformizers `π_S`, `π_T` and a unit `u`.
+Let $`S \to T` be a local homomorphism from a local ring to a discrete valuation ring such that the
+maximal ideal $`\mathfrak{m}_S` of $`S` does not map to zero. Then $`\mathfrak{m}_S T` is a nonzero
+ideal of $`T`, hence a power $`\mathfrak{m}_T^e` of the maximal ideal of $`T`, and $`e` is Mathlib's
+ramification index
+{lean}`fun (S T : Type) [CommRing S] [CommRing T] [IsLocalRing T] [Algebra S T] => (IsLocalRing.maximalIdeal T).ramificationIdx S`,
+the length of $`T / \mathfrak{m}_S T`. For an extension of discrete valuation rings this is the
+ramification index of Stacks, Definition 15.113.1 (09E4): the exponent $`e` with
+$`\pi_S = u \pi_T^e` for uniformizers $`\pi_S`, $`\pi_T` and a unit $`u`.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.inertiaDeg_maximalIdeal`:
-  `(maximalIdeal B).inertiaDeg A = Module.finrank (ResidueField A) (ResidueField B)`.
-* `TauCeti.IsDiscreteValuationRing.asIdeal_maximalIdeal` and `maximalIdeal_liesOver`: bridge from
-  `IsDiscreteValuationRing.maximalIdeal` to `IsLocalRing.maximalIdeal`.
-* `TauCeti.IsDiscreteValuationRing.map_maximalIdeal_eq_pow_ramificationIdx`: `𝔪_S T = 𝔪_T ^ e` with
-  `e` the ramification index of `𝔪_T` over `S`.
-* `TauCeti.IsDiscreteValuationRing.ramificationIdx_eq_of_map_maximalIdeal_eq_pow`: the index equals
-  any exponent satisfying this maximal-ideal identity.
-* `TauCeti.IsDiscreteValuationRing.exists_unit_mul_pow_ramificationIdx`: for a local homomorphism
-  of discrete valuation rings sending a uniformizer `π` to a nonzero element, `π` maps to a unit
-  times `ϖ ^ e` for any uniformizer `ϖ` of the target.
-* `TauCeti.IsDiscreteValuationRing.exists_unit_mul_pow_ramificationIdx_localization`: localization
-  version at a prime `P` of an `A`-algebra `C` lying over `𝔪_A` whose localization is a discrete
-  valuation ring in which `π` does not vanish.
-* `TauCeti.IsDiscreteValuationRing.mem_map_maximalIdeal_iff`: for an extension of discrete
-  valuation rings, `𝔪_S T` consists of the multiples of `ϖ ^ e` for a uniformizer `ϖ` of `T`.
-* `TauCeti.IsDiscreteValuationRing.addVal_algebraMap`: for an extension of discrete valuation
-  rings, `v_T = e · v_S` on `S`.
+* {forward}`TauCeti.IsLocalRing.inertiaDeg_maximalIdeal`:
+  $`\operatorname{inertiaDeg}_A(\mathfrak{m}_B) = \operatorname{finrank}_{\operatorname{ResidueField}(A)} \operatorname{ResidueField}(B)`.
+* {forward}`TauCeti.IsDiscreteValuationRing.asIdeal_maximalIdeal` and
+  {forward (full := TauCeti.IsDiscreteValuationRing.maximalIdeal_liesOver)}`maximalIdeal_liesOver`:
+  bridge from {name}`IsDiscreteValuationRing.maximalIdeal` to {name}`IsLocalRing.maximalIdeal`.
+* {forward}`TauCeti.IsDiscreteValuationRing.map_maximalIdeal_eq_pow_ramificationIdx`:
+  $`\mathfrak{m}_S T = \mathfrak{m}_T^e` with $`e` the ramification index of $`\mathfrak{m}_T` over
+  $`S`.
+* {forward}`TauCeti.IsDiscreteValuationRing.ramificationIdx_eq_of_map_maximalIdeal_eq_pow`: the
+  index equals any exponent satisfying this maximal-ideal identity.
+* {forward}`TauCeti.IsDiscreteValuationRing.exists_unit_mul_pow_ramificationIdx`: for a local
+  homomorphism of discrete valuation rings sending a uniformizer $`\pi` to a nonzero element, $`\pi`
+  maps to a unit times $`\varpi^e` for any uniformizer $`\varpi` of the target.
+* {forward}`TauCeti.IsDiscreteValuationRing.exists_unit_mul_pow_ramificationIdx_localization`:
+  localization version at a prime $`P` of an $`A`-algebra $`C` lying over $`\mathfrak{m}_A` whose
+  localization is a discrete valuation ring in which $`\pi` does not vanish.
+* {forward}`TauCeti.IsDiscreteValuationRing.mem_map_maximalIdeal_iff`: for an extension of discrete
+  valuation rings, $`\mathfrak{m}_S T` consists of the multiples of $`\varpi^e` for a uniformizer
+  $`\varpi` of $`T`.
+* {forward}`TauCeti.IsDiscreteValuationRing.addVal_algebraMap`: for an extension of discrete
+  valuation rings, $`v_T = e \cdot v_S` on $`S`.
 
 ## References
 
 * [Stacks Project, Definition 15.113.1](https://stacks.math.columbia.edu/tag/09E4).
 * Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0), `lean/Pcf/Bounding/Divisors.lean`:
-  `map_maximalIdeal_eq_pow_ramificationIdx` is the local form of its
-  `Pcf.heightOneRamificationIdx_eq_dvrExponent` with `Pcf.heightOneDvrExponent_spec`, stated
-  there at a height-one prime of a finite extension of normal Noetherian domains.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Bounding/Divisors.lean][Divisors]:
+  {forward (full := TauCeti.IsDiscreteValuationRing.map_maximalIdeal_eq_pow_ramificationIdx)}`map_maximalIdeal_eq_pow_ramificationIdx`
+  is the local form of its
+  [Pcf.heightOneRamificationIdx\_eq\_dvrExponent][Divisors-1096] with specification lemma
+  for that DVR exponent, stated there at a height-one prime of a finite extension of normal
+  Noetherian domains.
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[Divisors]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/Divisors.lean
+[Divisors-1096]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/Divisors.lean#L1096
 -/
 
 public section
@@ -59,8 +74,8 @@ open IsDiscreteValuationRing hiding maximalIdeal
 
 namespace TauCeti.IsLocalRing
 
-/-- For a local homomorphism `A → B` of local rings, `(maximalIdeal B).inertiaDeg A` equals the
-residue-field extension degree. -/
+/-- For a local homomorphism $`A \to B` of local rings, {lean}`(maximalIdeal B).inertiaDeg A` equals
+the residue-field extension degree. -/
 theorem inertiaDeg_maximalIdeal {A B : Type*} [CommRing A] [IsLocalRing A] [CommRing B]
     [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)] :
     (maximalIdeal B).inertiaDeg A = Module.finrank (ResidueField A) (ResidueField B) := by
@@ -73,11 +88,13 @@ end TauCeti.IsLocalRing
 
 namespace TauCeti.IsDiscreteValuationRing
 
-/-- The underlying ideal of `IsDiscreteValuationRing.maximalIdeal A` is `maximalIdeal A`. -/
+/-- The underlying ideal of {lean}`IsDiscreteValuationRing.maximalIdeal A` is
+{lean}`maximalIdeal A`. -/
 theorem asIdeal_maximalIdeal (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] :
     (_root_.IsDiscreteValuationRing.maximalIdeal A).asIdeal = maximalIdeal A := rfl
 
-/-- For a local homomorphism of DVRs, the height-one maximal ideal of `B` lies over that of `A`. -/
+/-- For a local homomorphism of DVRs, the height-one maximal ideal of {lean}`B` lies over that of
+{lean}`A`. -/
 instance maximalIdeal_liesOver {A B : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [Algebra A B]
     [IsLocalHom (algebraMap A B)] :
@@ -107,9 +124,9 @@ theorem ramificationIdx_eq_of_map_maximalIdeal_eq_pow {exponent : ℕ}
   rw [IsScalarTower.algebraMap_eq S T, ← Ideal.map_map, hexponent, Ideal.map_pow,
     IsLocalization.AtPrime.map_eq_maximalIdeal]
 
-/-- For a local homomorphism from a local ring `S` to a discrete valuation ring `T` under which
-the maximal ideal of `S` does not vanish, `𝔪_S T = 𝔪_T ^ e` with `e` the ramification index of the
-maximal ideal of `T` over `S`. -/
+/-- For a local homomorphism from a local ring {lean}`S` to a discrete valuation ring {lean}`T`
+under which the maximal ideal of {lean}`S` does not vanish, $`\mathfrak{m}_S T = \mathfrak{m}_T^e`
+with $`e` the ramification index of the maximal ideal of {lean}`T` over {lean}`S`. -/
 theorem map_maximalIdeal_eq_pow_ramificationIdx
     (h : (maximalIdeal S).map (algebraMap S T) ≠ ⊥) :
     (maximalIdeal S).map (algebraMap S T) =
@@ -120,9 +137,9 @@ theorem map_maximalIdeal_eq_pow_ramificationIdx
     rw [hn, hϖ.maximalIdeal_eq, Ideal.span_singleton_pow]
   rw [ramificationIdx_eq_of_map_maximalIdeal_eq_pow hpow, hpow]
 
-/-- For a local homomorphism `A → B` of discrete valuation rings with uniformizers `π` and `ϖ`
-such that `algebraMap A B π ≠ 0`, the image of `π` in `B` is a unit times
-`ϖ ^ (maximalIdeal B).ramificationIdx A`. -/
+/-- For a local homomorphism $`A \to B` of discrete valuation rings with uniformizers {lean}`π` and
+{lean}`ϖ` such that {lean}`algebraMap A B π ≠ 0`, the image of {lean}`π` in {lean}`B` is a unit
+times {lean}`ϖ ^ (maximalIdeal B).ramificationIdx A`. -/
 theorem exists_unit_mul_pow_ramificationIdx {A B : Type*} [CommRing A] [IsDomain A]
     [_root_.IsDiscreteValuationRing A] [CommRing B] [IsDomain B]
     [_root_.IsDiscreteValuationRing B] [Algebra A B] [IsLocalHom (algebraMap A B)]
@@ -139,10 +156,10 @@ theorem exists_unit_mul_pow_ramificationIdx {A B : Type*} [CommRing A] [IsDomain
   obtain ⟨u, hu⟩ := hmap.symm
   exact ⟨u, by rw [← hu, mul_comm]⟩
 
-/-- For a discrete valuation ring `A` with uniformizer `π` and a prime `P` of an `A`-algebra `C`
-lying over `maximalIdeal A` whose localization is a discrete valuation ring with uniformizer `ϖ`
-in which `π` does not vanish, the image of `π` in `Localization.AtPrime P` is a unit times
-`ϖ ^ P.ramificationIdx A`. -/
+/-- For a discrete valuation ring {lean}`A` with uniformizer {lean}`π` and a prime {lean}`P` of an
+{lean}`A`-algebra {lean}`C` lying over {lean}`maximalIdeal A` whose localization is a discrete
+valuation ring with uniformizer {lean}`ϖ` in which {lean}`π` does not vanish, the image of {lean}`π`
+in {lean}`Localization.AtPrime P` is a unit times {lean}`ϖ ^ P.ramificationIdx A`. -/
 theorem exists_unit_mul_pow_ramificationIdx_localization
     {A C : Type*} [CommRing A] [IsDomain A] [_root_.IsDiscreteValuationRing A]
     [CommRing C] [Algebra A C]
@@ -175,8 +192,9 @@ variable {S T : Type*} [CommRing S] [IsDomain S] [_root_.IsDiscreteValuationRing
   [CommRing T] [IsDomain T] [_root_.IsDiscreteValuationRing T] [Algebra S T]
   [IsLocalHom (algebraMap S T)] [FaithfulSMul S T]
 
-/-- For an extension of discrete valuation rings with ramification index `e` and a uniformizer `ϖ`
-of `T`, the extension to `T` of the maximal ideal of `S` consists of the multiples of `ϖ ^ e`. -/
+/-- For an extension of discrete valuation rings with ramification index $`e` and a uniformizer
+{lean}`ϖ` of {lean}`T`, the extension to {lean}`T` of the maximal ideal of {lean}`S` consists of the
+multiples of $`\varpi^e`. -/
 theorem mem_map_maximalIdeal_iff {ϖ : T} (hϖ : Irreducible ϖ) {x : T} :
     x ∈ (maximalIdeal S).map (algebraMap S T) ↔ ϖ ^ (maximalIdeal T).ramificationIdx S ∣ x := by
   obtain ⟨π, hπ⟩ := exists_irreducible S
@@ -185,8 +203,9 @@ theorem mem_map_maximalIdeal_iff {ϖ : T} (hϖ : Irreducible ϖ) {x : T} :
   rw [map_maximalIdeal_eq_pow_ramificationIdx hne, hϖ.maximalIdeal_eq, Ideal.span_singleton_pow,
     Ideal.mem_span_singleton]
 
-/-- For an extension of discrete valuation rings, the additive valuation of `T` restricts to `e`
-times that of `S`, where `e` is the ramification index of the maximal ideal of `T` over `S`. -/
+/-- For an extension of discrete valuation rings, the additive valuation of {lean}`T` restricts to
+$`e` times that of {lean}`S`, where $`e` is the ramification index of the maximal ideal of {lean}`T`
+over {lean}`S`. -/
 theorem addVal_algebraMap (s : S) :
     addVal T (algebraMap S T s) = (maximalIdeal T).ramificationIdx S • addVal S s := by
   obtain ⟨π, hπ⟩ := exists_irreducible S

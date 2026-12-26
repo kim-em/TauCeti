@@ -8,33 +8,41 @@ module
 public import Mathlib.RingTheory.RamificationInertia.Inertia
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 import TauCeti.Algebra.Algebra.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue degree and ramification index under a change of rings
 
-Let `R → S → T` be a tower of algebras. An ideal of `T` has the same residue degree over `R` as
-over `S` when `algebraMap R S` is bijective, and the same ramification index when that map is
-surjective. In particular, statements about two presentations of the same base ring, such as
-`ℤ` and the ring of integers of `ℚ`, can be transported into each other. Dually, the
-ramification index and the residue degree of an ideal over `R` are unchanged by an `R`-algebra
-isomorphism of the ring containing it, so they do not depend on the chosen model of, say, an
-integral closure. Along a flat integral extension `S → T`, each maximal ideal of `S` lies under
-a maximal ideal of `T` whose ramification index it divides.
+Let $`R \to S \to T` be a tower of algebras. An ideal of $`T` has the same residue degree over $`R`
+as over $`S` when the structure map $`R \to S` is bijective, and the same ramification index when
+that map is surjective. In particular, statements about two presentations of the same base ring,
+such as $`\mathbb{Z}` and the ring of integers of $`\mathbb{Q}`, can be transported into each other.
+Dually, the ramification index and the residue degree of an ideal over $`R` are unchanged by an
+$`R`-algebra isomorphism of the ring containing it, so they do not depend on the chosen model of,
+say, an integral closure. Along a flat integral extension $`S \to T`, each maximal ideal of $`S`
+lies under a maximal ideal of $`T` whose ramification index it divides.
 
 ## Main results
 
-* `Ideal.inertiaDeg_eq_of_bijective`: `r.inertiaDeg S = r.inertiaDeg R`.
-* `Ideal.ramificationIdx_eq_of_surjective`: `r.ramificationIdx S = r.ramificationIdx R`.
-* `Ideal.inertiaDeg_eq_one_of_surjective`: a prime ideal of `T` has residue degree `1` over `S`
-  when `algebraMap S T` is surjective.
-* `Ideal.inertiaDeg_ker_eq_one_of_surjective_comp`: the kernel of a ring map `S → T` to a
-  domain has residue degree one over `R` when the composite `R → S → T` is surjective.
-* `Ideal.ramificationIdx_map_algEquiv`: `(P.map e).ramificationIdx R = P.ramificationIdx R` for
-  an `R`-algebra isomorphism `e`.
-* `Ideal.inertiaDeg_map_algEquiv`: `(P.map e).inertiaDeg R = P.inertiaDeg R` for an `R`-algebra
-  isomorphism `e`.
-* `Ideal.exists_isMaximal_liesOver_ramificationIdx_dvd`: a maximal ideal `Q` of `S` lies under a
-  maximal ideal `P` of `T` with `Q.ramificationIdx R ∣ P.ramificationIdx R`.
+* {forward}`Ideal.inertiaDeg_eq_of_bijective`:
+  $`\operatorname{inertiaDeg}_S(r) = \operatorname{inertiaDeg}_R(r)`.
+* {forward}`Ideal.ramificationIdx_eq_of_surjective`:
+  $`\operatorname{ramificationIdx}_S(r) = \operatorname{ramificationIdx}_R(r)`.
+* {forward}`Ideal.inertiaDeg_eq_one_of_surjective`: a prime ideal of $`T` has residue degree $`1`
+  over $`S` when the structure map $`S \to T` is surjective.
+* {forward}`Ideal.inertiaDeg_ker_eq_one_of_surjective_comp`: the kernel of a ring map $`S \to T` to
+  a domain has residue degree one over $`R` when the composite $`R \to S \to T` is surjective.
+* {forward}`Ideal.ramificationIdx_map_algEquiv`:
+  $`\operatorname{ramificationIdx}_R(e(P)) = \operatorname{ramificationIdx}_R(P)` for an
+  $`R`-algebra isomorphism $`e`.
+* {forward}`Ideal.inertiaDeg_map_algEquiv`:
+  $`\operatorname{inertiaDeg}_R(e(P)) = \operatorname{inertiaDeg}_R(P)` for an $`R`-algebra
+  isomorphism $`e`.
+* {forward}`Ideal.exists_isMaximal_liesOver_ramificationIdx_dvd`: a maximal ideal $`Q` of $`S` lies
+  under a maximal ideal $`P` of $`T` with
+  $`\operatorname{ramificationIdx}_R(Q) \mid \operatorname{ramificationIdx}_R(P)`.
 -/
 
 public section
@@ -46,8 +54,8 @@ section ChangeOfBase
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra S T]
   [Algebra R T] [IsScalarTower R S T]
 
-/-- An ideal has the same residue degree over `S` as over `R` when `algebraMap R S` is
-bijective. -/
+/-- An ideal has the same residue degree over {lean}`S` as over {lean}`R` when
+{lean}`algebraMap R S` is bijective. -/
 theorem inertiaDeg_eq_of_bijective (h : Function.Bijective (algebraMap R S)) (r : Ideal T) :
     r.inertiaDeg S = r.inertiaDeg R := by
   let e := RingEquiv.ofBijective (algebraMap R S) h
@@ -55,8 +63,8 @@ theorem inertiaDeg_eq_of_bijective (h : Function.Bijective (algebraMap R S)) (r 
   have : IsScalarTower S R T := .of_algebraMap_rightInverse e.apply_symm_apply
   exact Nat.dvd_antisymm (inertiaDeg_above_dvd (r.under S) r) (inertiaDeg_above_dvd (r.under R) r)
 
-/-- An ideal has the same ramification index over `S` as over `R` when `algebraMap R S` is
-surjective. -/
+/-- An ideal has the same ramification index over {lean}`S` as over {lean}`R` when
+{lean}`algebraMap R S` is surjective. -/
 theorem ramificationIdx_eq_of_surjective
     (h : Function.Surjective (algebraMap R S)) (r : Ideal T) :
     r.ramificationIdx S = r.ramificationIdx R := by
@@ -70,8 +78,8 @@ theorem ramificationIdx_eq_of_surjective
 
 end ChangeOfBase
 
-/-- If the algebra map `S → T` is surjective, a prime ideal of `T` has inertia degree `1` over
-`S`. -/
+/-- If the algebra map $`S \to T` is surjective, a prime ideal of {lean}`T` has inertia degree $`1`
+over {lean}`S`. -/
 theorem inertiaDeg_eq_one_of_surjective {S T : Type*} [CommRing S] [CommRing T]
     [Algebra S T] (h : Function.Surjective (algebraMap S T)) (q : Ideal T) [q.IsPrime] :
     q.inertiaDeg S = 1 := by
@@ -81,8 +89,8 @@ theorem inertiaDeg_eq_one_of_surjective {S T : Type*} [CommRing S] [CommRing T]
   -- `ResidueField.map` of `algebraMap S T`.
   exact (RingHom.surjectiveOnStalks_of_surjective h).residueFieldMap_bijective _ q rfl
 
-/-- The kernel of a ring map to a domain has residue degree one over `R` if the map
-is surjective on the image of `R`. -/
+/-- The kernel of a ring map to a domain has residue degree one over {lean}`R` if the map
+is surjective on the image of {lean}`R`. -/
 theorem inertiaDeg_ker_eq_one_of_surjective_comp {R S T : Type*} [CommRing R] [CommRing S]
     [CommRing T] [IsDomain T] [Algebra R S] {φ : S →+* T}
     (h : Function.Surjective (φ.comp (algebraMap R S))) :
@@ -100,8 +108,9 @@ theorem inertiaDeg_ker_eq_one_of_surjective_comp {R S T : Type*} [CommRing R] [C
       apply inertiaDeg_eq_one_of_surjective
       rwa [IsScalarTower.algebraMap_eq R S T, RingHom.algebraMap_toAlgebra]
 
-/-- The ramification index over `R` is invariant under `R`-algebra isomorphisms: the image of an
-ideal `P` under `e : S ≃ₐ[R] T` has the same ramification index over `R` as `P`. -/
+/-- The ramification index over {lean}`R` is invariant under {lean}`R`-algebra isomorphisms: the
+image of an ideal {lean}`P` under {lean}`e : S ≃ₐ[R] T` has the same ramification index over
+{lean}`R` as {lean}`P`. -/
 theorem ramificationIdx_map_algEquiv {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T] (e : S ≃ₐ[R] T) (P : Ideal S) :
     (P.map (e : S →+* T)).ramificationIdx R = P.ramificationIdx R := by
@@ -122,9 +131,10 @@ theorem ramificationIdx_map_algEquiv {R S T : Type*} [CommRing R] [CommRing S] [
   rw [ramificationIdx_tower (q := P), ← ramificationIdx_eq_of_surjective hbij.2,
     ramificationIdx_eq_one (P.map (e : S →+* T)) T, mul_one]
 
-/-- The residue degree over `R` is invariant under `R`-algebra isomorphisms: the image of an ideal
-`P` under `e : S ≃ₐ[R] T` has the same residue degree over `R` as `P`, the residue fields being
-isomorphic over the residue field of `P.under R` (`Ideal.residueFieldAlgEquiv'`). -/
+/-- The residue degree over {lean}`R` is invariant under {lean}`R`-algebra isomorphisms: the image
+of an ideal {lean}`P` under {lean}`e : S ≃ₐ[R] T` has the same residue degree over {lean}`R` as
+{lean}`P`, the residue fields being isomorphic over the residue field of {lean}`P.under R`
+({name}`Ideal.residueFieldAlgEquiv'`). -/
 theorem inertiaDeg_map_algEquiv {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T] (e : S ≃ₐ[R] T) (P : Ideal S) :
     (P.map (e : S →+* T)).inertiaDeg R = P.inertiaDeg R := by
@@ -142,9 +152,9 @@ theorem inertiaDeg_map_algEquiv {R S T : Type*} [CommRing R] [CommRing S] [CommR
   rw [inertiaDeg_eq p P, inertiaDeg_eq p (P.map (e : S →+* T))]
   exact (residueFieldAlgEquiv' p P (P.map (e : S →+* T)) e hP').toLinearEquiv.finrank_eq.symm
 
-/-- Going up along a flat integral extension `S → T` keeps track of ramification: every maximal
-ideal `Q` of `S` lies under a maximal ideal `P` of `T` whose ramification index over `R` is
-divisible by that of `Q`. -/
+/-- Going up along a flat integral extension $`S \to T` keeps track of ramification: every maximal
+ideal {lean}`Q` of {lean}`S` lies under a maximal ideal $`P` of {lean}`T` whose ramification index
+over {lean}`R` is divisible by that of {lean}`Q`. -/
 theorem exists_isMaximal_liesOver_ramificationIdx_dvd (R : Type*) {S T : Type*} [CommRing R]
     [CommRing S] [CommRing T] [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
     [Algebra.IsIntegral S T] [FaithfulSMul S T] [Module.Flat S T] (Q : Ideal S) [Q.IsMaximal] :

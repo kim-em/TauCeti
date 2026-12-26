@@ -11,92 +11,98 @@ import TauCeti.RingTheory.PowerSeries.HasseDeriv.Eval
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Division
 import Mathlib.Analysis.Normed.Algebra.Ultra
 import TauCeti.Data.Multiset.Replicate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz lemma for restricted and bounded power series
 
-Let `K` be a complete ultrametric normed field and `f = ∑ aₙ Xⁿ` a power series over `K` restricted
-at a radius `c > 0`, so that `‖aₙ‖ cⁿ → 0` and `f` converges on the closed disc `‖x‖ ≤ c`. A zero
-`a` of `f` in that disc splits off a linear factor without loss of norm:
+Let $`K` be a complete ultrametric normed field and $`f = \sum a_n X^n` a power series over $`K`
+restricted at a radius $`c > 0`, so that $`\|a_n\| c^n \to 0` and $`f` converges on the closed disc
+$`\|x\| \le c`. A zero $`a` of $`f` in that disc splits off a linear factor without loss of norm:
 
-```text
+```
 f = (X - a) * q,    q restricted at c,    ‖f‖_c = c * ‖q‖_c
 ```
 
-for the Gauss norm `‖·‖_c`, by Weierstrass division by the distinguished polynomial `X - a`
-(`TauCeti.PowerSeries.gaussNorm_X_sub_C_mul`).
-Peeling off the zeros one at a time, counted with the multiplicity read off from the Hasse
-derivatives `D⁽ᵗ⁾ f`, gives the nonarchimedean **Schwarz lemma**: if the points `b` of a finite
-multiset `Z` in the closed disc of radius `c` satisfy `(D⁽ᵗ⁾ f)(b) = 0` for every `t` less than
-the multiplicity of `b` in `Z`, then at every point `x` of the closed disc of radius `c`, in any
-complete normed field extension of `K`,
+for the Gauss norm $`\|\cdot\|_c`, by Weierstrass division by the distinguished polynomial $`X - a`
+({name}`TauCeti.PowerSeries.gaussNorm_X_sub_C_mul`). Peeling off the zeros one at a time, counted
+with the multiplicity read off from the Hasse derivatives $`D^{(t)} f`, gives the nonarchimedean
+*Schwarz lemma*: if the points $`b` of a finite multiset $`Z` in the closed disc of radius $`c`
+satisfy $`(D^{(t)} f)(b) = 0` for every $`t` less than the multiplicity of $`b` in $`Z`, then at
+every point $`x` of the closed disc of radius $`c`, in any complete normed field extension of $`K`,
 
-```text
+```
 ‖f(x)‖ ≤ ‖f‖_c * ∏_{b ∈ Z} ‖x - b‖ / c.
 ```
 
-Unlike the archimedean Schwarz lemma there is no change of radius: every factor `‖x - b‖ / c` is
-at most `1`, and the bound is sharp for `f = ∏ (X - b)`.
+Unlike the archimedean Schwarz lemma there is no change of radius: every factor $`\|x - b\| / c` is
+at most $`1`, and the bound is sharp for $`f = \prod (X - b)`.
 
 This is the analytic estimate behind the interpolation and extrapolation steps of the method of
-linear forms in `p`-adic logarithms: an auxiliary function with many zeros of high multiplicity at
-the points of a grid is small at every other point of the disc. For distinct points with
-prescribed multiplicities it takes the form
-`‖f(x)‖ ≤ ‖f‖_c * ∏_{b ∈ s} (‖x - b‖ / c) ^ T b`. Since `D⁽ᵏ⁾ f` is again restricted at `c`, with
-`‖D⁽ᵏ⁾ f‖_c ≤ c⁻ᵏ ‖f‖_c`, and vanishes at each `b` to order `T b - k`, the same bound with
-exponents `T b - k` and an extra factor `c⁻ᵏ` holds for the Hasse derivatives of `f`. This is the
-form the extrapolation steps use, where vanishing of `f` to high order on a grid controls the
-derivatives of lower order at new points.
+linear forms in $`p`-adic logarithms: an auxiliary function with many zeros of high multiplicity at
+the points of a grid is small at every other point of the disc. For distinct points with prescribed
+multiplicities it takes the form
+$`\|f(x)\| \le \|f\|_c \cdot \prod_{b \in s} (\|x - b\| / c)^{T(b)}`. Since $`D^{(k)} f` is again
+restricted at $`c`, with $`\|D^{(k)} f\|_c \le c^{-k} \|f\|_c`, and vanishes at each $`b` to order
+$`T(b) - k`, the same bound with exponents $`T(b) - k` and an extra factor $`c^{-k}` holds for the
+Hasse derivatives of $`f`. This is the form the extrapolation steps use, where vanishing of $`f` to
+high order on a grid controls the derivatives of lower order at new points.
 
-When all zeros lie in a smaller closed disc of radius `s` (`0 ≤ s ≤ r`, `0 < r`), comparing the
-Gauss norms of each peeled factor `X - a` at the two radii `s` and `r` contracts the Gauss norm of
-`f` itself over any complete ultrametric normed commutative ring without zero divisors (with
-`‖1‖ = 1`):
+When all zeros lie in a smaller closed disc of radius $`s` ($`0 \le s \le r`, $`0 < r`), comparing
+the Gauss norms of each peeled factor $`X - a` at the two radii $`s` and $`r` contracts the Gauss
+norm of $`f` itself over any complete ultrametric normed commutative ring without zero divisors
+(with $`\|1\| = 1`):
 
-```text
+```
 ‖f‖_s ≤ ‖f‖_r * (s / r) ^ Z.card.
 ```
 
-Approximating `r` from below by radii `r' ∈ (s, r)`, at which bounded weighted coefficients force
-restrictedness (`PowerSeries.HasGaussNorm.isRestricted_of_abs_lt`), extends this contraction to
-every series with `HasGaussNorm norm r`, even when `f` is not restricted at `r`. Over a complete
-ultrametric normed field of characteristic zero, where iterated formal derivatives `d⁄dX^[j] f` and
-Hasse derivatives have the same zeros, specializing to `s = 1 < r` bounds every coefficient and
-every unit-disc value of `f` by `M * (r ^ (A.card * S))⁻¹` whenever `‖coeff k f‖ * r ^ k ≤ M` and
-the first `S` formal derivatives vanish on `A`.
+Approximating $`r` from below by radii $`r' \in (s, r)`, at which bounded weighted coefficients
+force restrictedness ({name}`PowerSeries.HasGaussNorm.isRestricted_of_abs_lt`), extends this
+contraction to every series with {name}`PowerSeries.HasGaussNorm` for {name}`norm` at radius $`r`,
+even when $`f` is not restricted at $`r`. Over a complete ultrametric normed field of characteristic
+zero, where iterated formal derivatives $`(d/dX)^{[j]} f` and Hasse derivatives have the same zeros,
+specializing to $`s = 1 < r` bounds every coefficient and every unit-disc value of $`f` by
+$`M \cdot (r^{\# A \cdot S})^{-1}` whenever $`\|\operatorname{coeff}(k, f)\| \cdot r^k \le M` and
+the first $`S` formal derivatives vanish on $`A`.
 
 ## Main results
 
-* `PowerSeries.IsRestricted.evalAt_eq_zero_iff`: the factor theorem for restricted series, over
-  any complete ultrametric normed commutative ring.
-* `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod`: the Schwarz lemma for a multiset
-  of zeros.
-* `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow`: the Schwarz lemma for distinct
-  zeros with multiplicities.
-* `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow_of_norm_le_imp`: the same bound
-  when some points of `s` lie outside the disc, using only the vanishing at the points inside it.
-* `PowerSeries.IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_prod_pow`: the Schwarz lemma
-  for the Hasse derivatives `D⁽ᵏ⁾ f`, whose zeros have multiplicities reduced by `k`.
-* `PowerSeries.HasGaussNorm.gaussNorm_le_gaussNorm_mul_div_pow`,
-  `PowerSeries.HasGaussNorm.gaussNorm_le_gaussNorm_mul_div_pow_sum` and
-  `PowerSeries.HasGaussNorm.gaussNorm_hasseDeriv_le_gaussNorm_mul_div_pow_sum`: two-radii
+* {forward}`PowerSeries.IsRestricted.evalAt_eq_zero_iff`: the factor theorem for restricted series,
+  over any complete ultrametric normed commutative ring.
+* {forward}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod`: the Schwarz lemma for a
+  multiset of zeros.
+* {forward}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow`: the Schwarz lemma for
+  distinct zeros with multiplicities.
+* {forward}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow_of_norm_le_imp`: the same
+  bound when some points of $`s` lie outside the disc, using only the vanishing at the points inside
+  it.
+* {forward}`PowerSeries.IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_prod_pow`: the Schwarz
+  lemma for the Hasse derivatives $`D^{(k)} f`, whose zeros have multiplicities reduced by $`k`.
+* {forward}`PowerSeries.HasGaussNorm.gaussNorm_le_gaussNorm_mul_div_pow`,
+  {forward}`PowerSeries.HasGaussNorm.gaussNorm_le_gaussNorm_mul_div_pow_sum` and
+  {forward}`PowerSeries.HasGaussNorm.gaussNorm_hasseDeriv_le_gaussNorm_mul_div_pow_sum`: two-radii
   Gauss-norm contraction from zeros in a smaller closed disc, for series with bounded weighted
   coefficient norms and their Hasse derivatives over complete ultrametric normed commutative rings
   without zero divisors.
-* `PowerSeries.gaussNorm_le_mul_div_pow_sum_of_ofScalarsSum_iterate_derivative_eq_zero`,
-  `PowerSeries.norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero` and
-  `PowerSeries.norm_ofScalarsSum_le_of_ofScalarsSum_iterate_derivative_eq_zero`: in characteristic
-  zero, vanishing of iterated formal derivatives forces small Gauss norm, coefficients and values.
+* {forward}`PowerSeries.gaussNorm_le_mul_div_pow_sum_of_ofScalarsSum_iterate_derivative_eq_zero`,
+  {forward}`PowerSeries.norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero` and
+  {forward}`PowerSeries.norm_ofScalarsSum_le_of_ofScalarsSum_iterate_derivative_eq_zero`: in
+  characteristic zero, vanishing of iterated formal derivatives forces small Gauss norm,
+  coefficients and values.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §1.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.1 (Weierstrass division).
-* A. Baker, *Transcendental Number Theory*, Cambridge University Press, 1975, Chapter 2,
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §1.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.1 (Weierstrass division).
+* A. Baker, _Transcendental Number Theory_, Cambridge University Press, 1975, Chapter 2,
   Lemmas 4 and 5.
-* M. Karatarakis, `mkaratarakis/mathlib4`, branch `baker-padic` (`65cdef5722`,
-  `Mathlib/NumberTheory/Transcendental/Baker/Padic/Series.lean`), for a formal-sequence version of
-  the unit-disc coefficient estimate at natural-number points.
+* M. Karatarakis, [mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4), branch
+  [baker-padic](https://github.com/mkaratarakis/mathlib4/tree/baker-padic) ([65cdef5722](https://github.com/mkaratarakis/mathlib4/commit/65cdef5722),
+  [Mathlib/NumberTheory/Transcendental/Baker/Padic/Series.lean](https://github.com/mkaratarakis/mathlib4/blob/65cdef5722/Mathlib/NumberTheory/Transcendental/Baker/Padic/Series.lean)),
+  for a formal-sequence version of the unit-disc coefficient estimate at natural-number points.
 -/
 
 public section
@@ -111,9 +117,9 @@ section CommRing
 variable {R : Type*} [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R] [CompleteSpace R]
   {c : ℝ} {f : PowerSeries R}
 
-/-- **Factor theorem for restricted series.** Over a complete ultrametric normed commutative ring,
-a series restricted at a radius `c > 0` vanishes at a point `a` of the closed disc of radius `c`
-exactly when it is `X - a` times a series restricted at `c`. -/
+/-- *Factor theorem for restricted series.* Over a complete ultrametric normed commutative ring, a
+series restricted at a radius $`c > 0` vanishes at a point {lean}`a` of the closed disc of radius
+{lean}`c` exactly when it is $`X - a` times a series restricted at {lean}`c`. -/
 theorem IsRestricted.evalAt_eq_zero_iff (hf : f.IsRestricted c) (hc : 0 < c) {a : R}
     (ha : ‖a‖ ≤ c) :
     f.evalAt a = 0 ↔ ∃ q : PowerSeries R, q.IsRestricted c ∧ f = (X - C a) * q := by
@@ -139,9 +145,10 @@ theorem IsRestricted.evalAt_eq_zero_iff (hf : f.IsRestricted c) (hc : 0 < c) {a 
 variable [NoZeroDivisors R] {q : PowerSeries R}
 
 omit [NormOneClass R] in
-/-- Splitting off a zero `a` keeps the vanishing conditions at the other points: if `f = (X - a) q`
-and the Hasse derivatives of `f` of order less than the multiplicity of each point in `a ::ₘ Z`
-vanish there, then those of `q` of order less than the multiplicity in `Z` vanish. -/
+/-- Splitting off a zero {lean}`a` keeps the vanishing conditions at the other points: if
+$`f = (X - a) q` and the Hasse derivatives of $`f` of order less than the multiplicity of each point
+in {lean}`a ::ₘ Z` vanish there, then those of {lean}`q` of order less than the multiplicity in
+{lean}`Z` vanish. -/
 private theorem IsRestricted.evalAt_hasseDeriv_eq_zero_of_X_sub_C_mul [DecidableEq R]
     (hq : q.IsRestricted c) {a : R} {Z : Multiset R} (hZ : ∀ b ∈ a ::ₘ Z, ‖b‖ ≤ c)
     (hzero : ∀ b ∈ a ::ₘ Z, ∀ t < (a ::ₘ Z).count b,
@@ -177,18 +184,18 @@ section Field
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K] {c : ℝ}
   {f : PowerSeries K}
 
-/-- **The Schwarz lemma for restricted series.** Let `f` be a power series over a complete
-ultrametric normed field `K`, restricted at a radius `c > 0`. Let `Z` be a finite multiset of
-points of the closed disc of radius `c` such that `f` vanishes at each `b ∈ Z` to at least the
-multiplicity of `b` in `Z`, in the sense that the Hasse derivatives `(D⁽ᵗ⁾ f)(b)` vanish for `t`
-below that multiplicity. Then at every point `x` of the closed disc of radius `c` in a complete
-normed field extension `L` of `K`,
+/-- *The Schwarz lemma for restricted series.* Let {lean}`f` be a power series over a complete
+ultrametric normed field {lean}`K`, restricted at a radius $`c > 0`. Let {lean}`Z` be a finite
+multiset of points of the closed disc of radius {lean}`c` such that {lean}`f` vanishes at each
+$`b \in Z` to at least the multiplicity of $`b` in {lean}`Z`, in the sense that the Hasse
+derivatives $`(D^{(t)} f)(b)` vanish for $`t` below that multiplicity. Then at every point {lean}`x`
+of the closed disc of radius {lean}`c` in a complete normed field extension {lean}`L` of {lean}`K`,
 
-```text
+```
 ‖f(x)‖ ≤ ‖f‖_c * ∏_{b ∈ Z} ‖x - b‖ / c,
 ```
 
-where `‖f‖_c` is the Gauss norm of `f` at `c`. -/
+where $`\|f\|_c` is the Gauss norm of {lean}`f` at {lean}`c`. -/
 theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_prod [DecidableEq K] {L : Type*}
     [NormedField L] [NormedAlgebra K L] [CompleteSpace L] (hf : f.IsRestricted c) (hc : 0 < c)
     {Z : Multiset K} (hZ : ∀ b ∈ Z, ‖b‖ ≤ c)
@@ -215,13 +222,13 @@ theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_prod [DecidableEq K] {L : Type
           (‖x - algebraMap K L a‖ / c * (Z.map fun b ↦ ‖x - algebraMap K L b‖ / c).prod) := by
           field_simp
 
-/-- **The Schwarz lemma for distinct zeros with multiplicities.** Let `f` be a power series over a
-complete ultrametric normed field `K`, restricted at a radius `c > 0`, and let `s` be a finite set
-of points of the closed disc of radius `c` at each of which the Hasse derivatives `(D⁽ᵗ⁾ f)(b)`
-vanish for `t < T b`. Then at every point `x` of the closed disc of radius `c` in a complete normed
-field extension `L` of `K`,
+/-- *The Schwarz lemma for distinct zeros with multiplicities.* Let {lean}`f` be a power series over
+a complete ultrametric normed field {lean}`K`, restricted at a radius $`c > 0`, and let {lean}`s` be
+a finite set of points of the closed disc of radius {lean}`c` at each of which the Hasse derivatives
+$`(D^{(t)} f)(b)` vanish for $`t < T(b)`. Then at every point {lean}`x` of the closed disc of radius
+{lean}`c` in a complete normed field extension {lean}`L` of {lean}`K`,
 
-```text
+```
 ‖f(x)‖ ≤ ‖f‖_c * ∏_{b ∈ s} (‖x - b‖ / c) ^ T b.
 ``` -/
 theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow {L : Type*} [NormedField L]
@@ -245,8 +252,8 @@ theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow {L : Type*} [NormedFi
   rwa [hprod] at h
 
 omit [CompleteSpace K] in
-/-- Points outside the closed disc of radius `c` only weaken Schwarz-type bounds: at a point `x` of
-the disc, their factors `‖x - b‖ / c` are at least `1`. -/
+/-- Points outside the closed disc of radius {lean}`c` only weaken Schwarz-type bounds: at a point
+{lean}`x` of the disc, their factors $`\|x - b\| / c` are at least $`1`. -/
 theorem _root_.TauCeti.prod_filter_norm_le_div_pow_le {L : Type*} [NormedField L]
     [NormedAlgebra K L] (hc : 0 < c) {x : L} (hx : ‖x‖ ≤ c) (s : Finset K) (T : K → ℕ) :
     ∏ b ∈ s.filter (‖·‖ ≤ c), (‖x - algebraMap K L b‖ / c) ^ T b ≤
@@ -259,13 +266,13 @@ theorem _root_.TauCeti.prod_filter_norm_le_div_pow_le {L : Type*} [NormedField L
   rw [add_sub_cancel, norm_sub_rev, norm_algebraMap'] at hb
   rcases le_max_iff.1 hb with h | h <;> linarith
 
-/-- **The Schwarz lemma with zeros anywhere.** In
-`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow`, the points of `s` need not lie
-in the closed disc of radius `c`: only the vanishing at the points of `s` inside the disc is used,
-and the points outside it contribute factors `‖x - b‖ / c ≥ 1`. So at every point `x` of the
-closed disc in a complete normed field extension `L` of `K`,
+/-- *The Schwarz lemma with zeros anywhere.* In
+{name}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow`, the points of {lean}`s` need
+not lie in the closed disc of radius {lean}`c`: only the vanishing at the points of {lean}`s` inside
+the disc is used, and the points outside it contribute factors $`\|x - b\| / c \ge 1`. So at every
+point {lean}`x` of the closed disc in a complete normed field extension {lean}`L` of {lean}`K`,
 
-```text
+```
 ‖f(x)‖ ≤ ‖f‖_c * ∏_{b ∈ s} (‖x - b‖ / c) ^ T b.
 ``` -/
 theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow_of_norm_le_imp {L : Type*}
@@ -280,17 +287,17 @@ theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow_of_norm_le_imp {L : T
   exact h.trans (mul_le_mul_of_nonneg_left (TauCeti.prod_filter_norm_le_div_pow_le hc hx s T)
     (gaussNorm_nonneg _ _ f fun _ ↦ norm_nonneg _))
 
-/-- **The Schwarz lemma for Hasse derivatives.** Let `f` be a power series over a complete
-ultrametric normed field `K`, restricted at a radius `c > 0`, and let `s` be a finite set of points
-of the closed disc of radius `c` at each of which the Hasse derivatives `(D⁽ᵗ⁾ f)(b)` vanish for
-`t < T b`. Then for every `k` and every point `x` of the closed disc of radius `c` in a complete
-normed field extension `L` of `K`,
+/-- *The Schwarz lemma for Hasse derivatives.* Let {lean}`f` be a power series over a complete
+ultrametric normed field {lean}`K`, restricted at a radius $`c > 0`, and let {lean}`s` be a finite
+set of points of the closed disc of radius {lean}`c` at each of which the Hasse derivatives
+$`(D^{(t)} f)(b)` vanish for $`t < T(b)`. Then for every {lean}`k` and every point {lean}`x` of the
+closed disc of radius {lean}`c` in a complete normed field extension {lean}`L` of {lean}`K`,
 
-```text
+```
 ‖(D⁽ᵏ⁾ f)(x)‖ ≤ c⁻ᵏ * ‖f‖_c * ∏_{b ∈ s} (‖x - b‖ / c) ^ (T b - k).
 ```
 
-For `k = 0` this is `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow`. -/
+For $`k = 0` this is {name}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow`. -/
 theorem IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_prod_pow {L : Type*}
     [NormedField L] [NormedAlgebra K L] [CompleteSpace L] (hf : f.IsRestricted c) (hc : 0 < c)
     {s : Finset K} {T : K → ℕ} (hs : ∀ b ∈ s, ‖b‖ ≤ c)
@@ -313,11 +320,12 @@ section NoZeroDivisors
 variable {R : Type*} [NormedCommRing R] [NoZeroDivisors R] [NormOneClass R] [IsUltrametricDist R]
   [CompleteSpace R] {f : PowerSeries R}
 
-/-- **Two-radii Gauss-norm contraction for restricted series.** Let `f` be a power series over a
-complete ultrametric normed commutative ring `R` without zero divisors (with `‖1‖ = 1`), restricted
-at a radius `r > 0`, and let `0 ≤ s ≤ r`. If `Z` is a finite multiset of points of the closed disc
-of radius `s` at each of which the Hasse derivatives `(D⁽ᵗ⁾ f)(b)` vanish for `t` below the
-multiplicity of `b` in `Z`, then `‖f‖_s ≤ ‖f‖_r * (s / r) ^ Z.card`. -/
+/-- *Two-radii Gauss-norm contraction for restricted series.* Let {lean}`f` be a power series over a
+complete ultrametric normed commutative ring {lean}`R` without zero divisors (with $`\|1\| = 1`),
+restricted at a radius $`r > 0`, and let $`0 \le s \le r`. If {lean}`Z` is a finite multiset of
+points of the closed disc of radius {lean}`s` at each of which the Hasse derivatives
+$`(D^{(t)} f)(b)` vanish for $`t` below the multiplicity of $`b` in {lean}`Z`, then
+$`\|f\|_s \le \|f\|_r \cdot (s / r)^{\# Z}`. -/
 private theorem IsRestricted.gaussNorm_le_gaussNorm_mul_div_pow [DecidableEq R] {r s : ℝ}
     (hf : f.IsRestricted r) (hr : 0 < r) (hs0 : 0 ≤ s) (hsr : s ≤ r) {Z : Multiset R}
     (hZ : ∀ b ∈ Z, ‖b‖ ≤ s)
@@ -347,18 +355,18 @@ private theorem IsRestricted.gaussNorm_le_gaussNorm_mul_div_pow [DecidableEq R] 
           ≤ s * (q.gaussNorm norm r * (s / r) ^ Z.card) := by gcongr
         _ = r * q.gaussNorm norm r * ((s / r) ^ Z.card * (s / r)) := by field_simp
 
-/-- **Two-radii Gauss-norm contraction for bounded series.** Let `f` be a power series over a
-complete ultrametric normed commutative ring `R` without zero divisors (with `‖1‖ = 1`), with
-bounded weighted coefficient norms at a radius `r > 0`, and let `0 ≤ s ≤ r`. If `Z` is a finite
-multiset of points of the closed disc of radius `s` at each of which the Hasse derivatives
-`(D⁽ᵗ⁾ f)(b)` vanish for `t` below the multiplicity of `b` in `Z`, then
+/-- *Two-radii Gauss-norm contraction for bounded series.* Let {lean}`f` be a power series over a
+complete ultrametric normed commutative ring {lean}`R` without zero divisors (with $`\|1\| = 1`),
+with bounded weighted coefficient norms at a radius $`r > 0`, and let $`0 \le s \le r`. If {lean}`Z`
+is a finite multiset of points of the closed disc of radius {lean}`s` at each of which the Hasse
+derivatives $`(D^{(t)} f)(b)` vanish for $`t` below the multiplicity of $`b` in {lean}`Z`, then
 
-```text
+```
 ‖f‖_s ≤ ‖f‖_r * (s / r) ^ Z.card.
 ```
 
-The series `f` need not be restricted at `r`: for `s < r` it is restricted at every intermediate
-radius `r' ∈ (s, r)`. -/
+The series {lean}`f` need not be restricted at {lean}`r`: for $`s < r` it is restricted at every
+intermediate radius $`r' \in (s, r)`. -/
 theorem HasGaussNorm.gaussNorm_le_gaussNorm_mul_div_pow [DecidableEq R] {r s : ℝ}
     (hf : f.HasGaussNorm norm r) (hr : 0 < r) (hs0 : 0 ≤ s) (hsr : s ≤ r) {Z : Multiset R}
     (hZ : ∀ b ∈ Z, ‖b‖ ≤ s)
@@ -379,13 +387,13 @@ theorem HasGaussNorm.gaussNorm_le_gaussNorm_mul_div_pow [DecidableEq R] {r s : �
     exact (hfr'.gaussNorm_le_gaussNorm_mul_div_pow hr'0 hs0 hr'.1.le hZ hzero).trans
       (mul_le_mul_of_nonneg_right hgr' (by positivity))
 
-/-- **Two-radii Gauss-norm contraction for distinct zeros with multiplicities.** Let `f` be a
-power series over a complete ultrametric normed commutative ring `R` without zero divisors (with
-`‖1‖ = 1`), with bounded weighted coefficient norms at a radius `r > 0`, let `0 ≤ s ≤ r`, and let
-`A` be a finite set of points of the closed disc of radius `s` at each of which `(D⁽ᵗ⁾ f)(b)`
-vanishes for `t < T b`. Then
+/-- *Two-radii Gauss-norm contraction for distinct zeros with multiplicities.* Let {lean}`f` be a
+power series over a complete ultrametric normed commutative ring {lean}`R` without zero divisors
+(with $`\|1\| = 1`), with bounded weighted coefficient norms at a radius $`r > 0`, let
+$`0 \le s \le r`, and let {lean}`A` be a finite set of points of the closed disc of radius {lean}`s`
+at each of which $`(D^{(t)} f)(b)` vanishes for $`t < T(b)`. Then
 
-```text
+```
 ‖f‖_s ≤ ‖f‖_r * (s / r) ^ ∑_{b ∈ A} T b.
 ``` -/
 theorem HasGaussNorm.gaussNorm_le_gaussNorm_mul_div_pow_sum {r s : ℝ}
@@ -403,13 +411,14 @@ theorem HasGaussNorm.gaussNorm_le_gaussNorm_mul_div_pow_sum {r s : ℝ}
       simp only [Z, Multiset.count_sum_replicate, ite_eq_left hbA] at ht
       exact hzero b hbA t ht)
 
-/-- **Two-radii Gauss-norm contraction for Hasse derivatives.** Let `f` be a power series over a
-complete ultrametric normed commutative ring `R` without zero divisors (with `‖1‖ = 1`), with
-bounded weighted coefficient norms at a radius `r > 0`, let `0 ≤ s ≤ r`, and let `A` be a finite
-set of points of the closed disc of radius `s` at each of which `(D⁽ᵗ⁾ f)(b)` vanishes for
-`t < T b`. Then for every `k`, since `D⁽ᵏ⁾ f` vanishes at each `b ∈ A` to order `T b - k`,
+/-- *Two-radii Gauss-norm contraction for Hasse derivatives.* Let {lean}`f` be a power series over a
+complete ultrametric normed commutative ring {lean}`R` without zero divisors (with $`\|1\| = 1`),
+with bounded weighted coefficient norms at a radius $`r > 0`, let $`0 \le s \le r`, and let
+{lean}`A` be a finite set of points of the closed disc of radius {lean}`s` at each of which
+$`(D^{(t)} f)(b)` vanishes for $`t < T(b)`. Then for every {lean}`k`, since $`D^{(k)} f` vanishes at
+each $`b \in A` to order $`T(b) - k`,
 
-```text
+```
 ‖D⁽ᵏ⁾ f‖_s ≤ r⁻ᵏ * ‖f‖_r * (s / r) ^ ∑_{b ∈ A} (T b - k).
 ``` -/
 theorem HasGaussNorm.gaussNorm_hasseDeriv_le_gaussNorm_mul_div_pow_sum {r s : ℝ}
@@ -435,13 +444,14 @@ section CharZero
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CharZero K] [CompleteSpace K]
 
-/-- **Two-radii Gauss-norm contraction from iterated formal derivatives.** Over a complete
-ultrametric normed field `K` of characteristic zero, if `‖coeff k f‖ * r ^ k ≤ M` for all `k` at a
-radius `r > 0`, `0 ≤ s ≤ r`, and at each point `a` of a finite set `A` in the closed disc of radius
-`s` the values of the iterated formal derivatives of `f` of order `< T a` (evaluated via
-`FormalMultilinearSeries.ofScalarsSum`) vanish, then
+/-- *Two-radii Gauss-norm contraction from iterated formal derivatives.* Over a complete ultrametric
+normed field {lean}`K` of characteristic zero, if $`\|\operatorname{coeff}(k, f)\| \cdot r^k \le M`
+for all $`k` at a radius $`r > 0`, $`0 \le s \le r`, and at each point $`a` of a finite set
+{lean}`A` in the closed disc of radius {lean}`s` the values of the iterated formal derivatives of
+{lean}`f` of order $`< T(a)` (evaluated via {name}`FormalMultilinearSeries.ofScalarsSum`) vanish,
+then
 
-```text
+```
 ‖f‖_s ≤ M * (s / r) ^ ∑_{a ∈ A} T a.
 ``` -/
 theorem gaussNorm_le_mul_div_pow_sum_of_ofScalarsSum_iterate_derivative_eq_zero
@@ -472,11 +482,11 @@ private theorem hasGaussNorm_one_and_gaussNorm_le {f : PowerSeries K} {r M : ℝ
       gaussNorm_le_mul_div_pow_sum_of_ofScalarsSum_iterate_derivative_eq_zero
         (zero_lt_one.trans hr) zero_le_one hr.le hM A (T := fun _ ↦ S) hA hvan⟩
 
-/-- **Many zeros in the unit disc force small coefficients.** Over a complete ultrametric normed
-field `K` of characteristic zero, if `‖coeff k f‖ * r ^ k ≤ M` for all `k` at a radius `r > 1`,
-and at each point `a` of a finite set `A` in the closed unit disc the values of the iterated formal
-derivatives of `f` of order `< S` vanish, then every coefficient of `f` has norm at most
-`M * (r ^ (A.card * S))⁻¹`. -/
+/-- *Many zeros in the unit disc force small coefficients.* Over a complete ultrametric normed field
+{lean}`K` of characteristic zero, if {lean}`‖coeff k f‖ * r ^ k ≤ M` for all {lean}`k` at a radius
+$`r > 1`, and at each point $`a` of a finite set {lean}`A` in the closed unit disc the values of the
+iterated formal derivatives of {lean}`f` of order $`< S` vanish, then every coefficient of {lean}`f`
+has norm at most {lean}`M * (r ^ (A.card * S))⁻¹`. -/
 theorem norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero {f : PowerSeries K}
     {r M : ℝ} (hr : 1 < r) (hM : ∀ k, ‖coeff k f‖ * r ^ k ≤ M) (A : Finset K)
     (hA : ∀ a ∈ A, ‖a‖ ≤ 1) (S : ℕ)
@@ -486,10 +496,11 @@ theorem norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero {f : PowerSerie
   obtain ⟨hf1, hg⟩ := hasGaussNorm_one_and_gaussNorm_le hr hM A hA S hvan
   simpa only [one_pow, mul_one] using (le_gaussNorm norm 1 f hf1 k).trans hg
 
-/-- **Many zeros in the unit disc force small values on the unit disc.** Over a complete
-ultrametric normed field `K` of characteristic zero, under the hypotheses of
-`PowerSeries.norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero`, the value of `f` at every
-point `x` of the closed unit disc has norm at most `M * (r ^ (A.card * S))⁻¹`. -/
+/-- *Many zeros in the unit disc force small values on the unit disc.* Over a complete ultrametric
+normed field {lean}`K` of characteristic zero, under the hypotheses of
+{name}`PowerSeries.norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero`, the value of {lean}`f`
+at every point {lean}`x` of the closed unit disc has norm at most {lean}`M * (r ^ (A.card * S))⁻¹`.
+-/
 theorem norm_ofScalarsSum_le_of_ofScalarsSum_iterate_derivative_eq_zero
     {f : PowerSeries K} {r M : ℝ} (hr : 1 < r) (hM : ∀ k, ‖coeff k f‖ * r ^ k ≤ M)
     (A : Finset K) (hA : ∀ a ∈ A, ‖a‖ ≤ 1) (S : ℕ)

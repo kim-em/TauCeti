@@ -10,27 +10,31 @@ public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import TauCeti.Algebra.Star.Basic
 public import TauCeti.Order.Essential
 
+set_option doc.verso true
+
 /-!
 # Annihilators of two-sided ideals
 
-Left and right annihilators `TwoSidedIdeal.annihilator` and `TwoSidedIdeal.rightAnnihilator` of a
-two-sided ideal, their antitone Galois connection, unital identifications with `Module.annihilator`,
-and pseudocomplement / essentiality equivalences for arbitrary two-sided ideals in proper star
-rings.
+Left and right annihilators {forward}`TwoSidedIdeal.annihilator` and
+{forward}`TwoSidedIdeal.rightAnnihilator` of a two-sided ideal, their antitone Galois connection,
+unital identifications with {name}`Module.annihilator`, and pseudocomplement / essentiality
+equivalences for arbitrary two-sided ideals in proper star rings.
 
 ## Main declarations
 
-* `TwoSidedIdeal.annihilator`, `TwoSidedIdeal.rightAnnihilator`,
-  `TwoSidedIdeal.gc_annihilator_rightAnnihilator`.
-* `TwoSidedIdeal.annihilator_eq_toTwoSided_annihilator`,
-  `TwoSidedIdeal.annihilator_eq_rightAnnihilator`, `TwoSidedIdeal.disjoint_annihilator`,
-  `TwoSidedIdeal.le_annihilator_iff_disjoint`, `TwoSidedIdeal.annihilator_eq_bot_iff_isEssential`.
+* {forward}`TwoSidedIdeal.annihilator`, {forward}`TwoSidedIdeal.rightAnnihilator`,
+  {forward}`TwoSidedIdeal.gc_annihilator_rightAnnihilator`.
+* {forward}`TwoSidedIdeal.annihilator_eq_toTwoSided_annihilator`,
+  {forward}`TwoSidedIdeal.annihilator_eq_rightAnnihilator`,
+  {forward}`TwoSidedIdeal.disjoint_annihilator`,
+  {forward}`TwoSidedIdeal.le_annihilator_iff_disjoint`,
+  {forward}`TwoSidedIdeal.annihilator_eq_bot_iff_isEssential`.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, §II.5.4.7.
-* G. J. Murphy, *C*-Algebras and Operator Theory*, §3.1.
-* T. Y. Lam, *Lectures on Modules and Rings*, §3D.
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_, §II.5.4.7.
+* G. J. Murphy, _C\*-Algebras and Operator Theory_, §3.1.
+* T. Y. Lam, _Lectures on Modules and Rings_, §3D.
 -/
 
 public section
@@ -44,7 +48,7 @@ section NonUnitalRing
 
 variable {R : Type*} [NonUnitalRing R] {I J : TwoSidedIdeal R} {a : R}
 
-/-- The left annihilator `{a | ∀ x ∈ I, a * x = 0}` of a two-sided ideal `I`, which is a
+/-- The left annihilator {lean}`{a | ∀ x ∈ I, a * x = 0}` of a two-sided ideal {lean}`I`, which is a
 two-sided ideal. -/
 def annihilator (I : TwoSidedIdeal R) : TwoSidedIdeal R :=
   .mk' {a | ∀ x ∈ I, a * x = 0} (fun _ _ ↦ zero_mul _)
@@ -53,8 +57,8 @@ def annihilator (I : TwoSidedIdeal R) : TwoSidedIdeal R :=
     (fun {b _} ha x hx ↦ by rw [mul_assoc, ha x hx, mul_zero])
     (fun {_ b} ha x hx ↦ by rw [mul_assoc, ha _ (I.mul_mem_left b x hx)])
 
-/-- The *right annihilator* `{a : R | ∀ x ∈ I, x * a = 0}` of a two-sided ideal `I`, bundled as a
-two-sided ideal of `R`. -/
+/-- The _right annihilator_ {lean}`{a : R | ∀ x ∈ I, x * a = 0}` of a two-sided ideal {lean}`I`,
+bundled as a two-sided ideal of {lean}`R`. -/
 def rightAnnihilator (I : TwoSidedIdeal R) : TwoSidedIdeal R :=
   .mk' {a : R | ∀ x ∈ I, x * a = 0}
     (fun _ _ => mul_zero _)
@@ -88,16 +92,17 @@ theorem mul_eq_zero_of_mem_rightAnnihilator {x : R} (hx : x ∈ I) (ha : a ∈ I
     x * a = 0 :=
   mem_rightAnnihilator.mp ha x hx
 
-/-- A two-sided ideal lies in the annihilator of `I` exactly when its elements annihilate `I`
-from the left. -/
+/-- A two-sided ideal lies in the annihilator of {lean}`I` exactly when its elements annihilate
+{lean}`I` from the left. -/
 theorem le_annihilator_iff : J ≤ I.annihilator ↔ ∀ a ∈ J, ∀ x ∈ I, a * x = 0 :=
   forall_congr' fun _ ↦ imp_congr_right fun _ ↦ mem_annihilator
 
-/-- `I.rightAnnihilator` is the largest two-sided ideal `J` killing `I` on the right. -/
+/-- {lean}`I.rightAnnihilator` is the largest two-sided ideal {lean}`J` killing {lean}`I` on the
+right. -/
 theorem le_rightAnnihilator_iff : J ≤ I.rightAnnihilator ↔ ∀ a ∈ J, ∀ x ∈ I, x * a = 0 :=
   forall_congr' fun _ => imp_congr_right fun _ => mem_rightAnnihilator
 
-/-- Pointwise set-product form of the universal property of `I.annihilator`. -/
+/-- Pointwise set-product form of the universal property of {lean}`I.annihilator`. -/
 theorem le_annihilator_iff_coe_mul_eq_singleton_zero :
     J ≤ I.annihilator ↔ (J : Set R) * (I : Set R) = {0} := by
   rw [le_annihilator_iff]
@@ -109,7 +114,7 @@ theorem le_annihilator_iff_coe_mul_eq_singleton_zero :
   · have hmem : a * x ∈ (J : Set R) * (I : Set R) := ⟨a, ha, x, hx, rfl⟩
     rwa [h, Set.mem_singleton_iff] at hmem
 
-/-- Pointwise set-product form of the universal property of `I.rightAnnihilator`. -/
+/-- Pointwise set-product form of the universal property of {lean}`I.rightAnnihilator`. -/
 theorem le_rightAnnihilator_iff_coe_mul_eq_singleton_zero :
     J ≤ I.rightAnnihilator ↔ (I : Set R) * (J : Set R) = {0} := by
   rw [le_rightAnnihilator_iff]
@@ -126,7 +131,7 @@ theorem le_annihilator_iff_le_rightAnnihilator :
   rw [le_annihilator_iff, le_rightAnnihilator_iff]
   exact ⟨fun h x hx a ha => h a ha x hx, fun h a ha x hx => h x hx a ha⟩
 
-/-- Antitone Galois connection between `annihilator` and `rightAnnihilator`. -/
+/-- Antitone Galois connection between {name}`annihilator` and {name}`rightAnnihilator`. -/
 theorem gc_annihilator_rightAnnihilator :
     GaloisConnection (OrderDual.toDual ∘ annihilator (R := R))
       (rightAnnihilator (R := R) ∘ OrderDual.ofDual) :=
@@ -212,7 +217,7 @@ theorem rightAnnihilator_iSup {ι : Sort*} (I : ι → TwoSidedIdeal R) :
     (⨆ i, I i).rightAnnihilator = ⨅ i, (I i).rightAnnihilator :=
   gc_annihilator_rightAnnihilator.u_iInf
 
-/-- Pulling back along a ring equivalence commutes with `annihilator`. -/
+/-- Pulling back along a ring equivalence commutes with {name}`annihilator`. -/
 @[simp]
 theorem annihilator_comap {B E : Type*} [NonUnitalRing B]
     [EquivLike E R B] [NonUnitalRingHomClass E R B] (e : E) (I : TwoSidedIdeal B) :
@@ -224,7 +229,7 @@ theorem annihilator_comap {B E : Type*} [NonUnitalRing B]
     simpa [map_mul, map_zero] using congrArg e hmul
   · exact EquivLike.injective e (by simpa [map_mul, map_zero] using h (e x) ((mem_comap e).mp hx))
 
-/-- Pulling back along a ring equivalence commutes with `rightAnnihilator`. -/
+/-- Pulling back along a ring equivalence commutes with {name}`rightAnnihilator`. -/
 @[simp]
 theorem rightAnnihilator_comap {B E : Type*} [NonUnitalRing B]
     [EquivLike E R B] [NonUnitalRingHomClass E R B] (e : E) (I : TwoSidedIdeal B) :
@@ -236,16 +241,16 @@ theorem rightAnnihilator_comap {B E : Type*} [NonUnitalRing B]
     simpa [map_mul, map_zero] using congrArg e hmul
   · exact EquivLike.injective e (by simpa [map_mul, map_zero] using h (e x) ((mem_comap e).mp hx))
 
-/-- Every two-sided ideal disjoint from `I` annihilates `I`. -/
+/-- Every two-sided ideal disjoint from {lean}`I` annihilates {lean}`I`. -/
 theorem le_annihilator_of_disjoint (h : Disjoint J I) : J ≤ I.annihilator :=
   le_annihilator_iff.2 fun a ha x hx ↦ (mem_bot R).1 <|
     h.le_bot ((mem_inf R).2 ⟨J.mul_mem_right a x ha, I.mul_mem_left a x hx⟩)
 
-/-- Any two-sided ideal with `I ⊓ J = ⊥` lies in `I.annihilator`. -/
+/-- Any two-sided ideal with $`I \sqcap J = \bot` lies in {lean}`I.annihilator`. -/
 theorem le_annihilator_of_inf_eq_bot (h : I ⊓ J = ⊥) : J ≤ I.annihilator :=
   le_annihilator_of_disjoint (disjoint_iff.mpr h).symm
 
-/-- Any two-sided ideal with `I ⊓ J = ⊥` lies in `I.rightAnnihilator`. -/
+/-- Any two-sided ideal with $`I \sqcap J = \bot` lies in {lean}`I.rightAnnihilator`. -/
 theorem le_rightAnnihilator_of_inf_eq_bot (h : I ⊓ J = ⊥) : J ≤ I.rightAnnihilator :=
   le_rightAnnihilator_iff.mpr fun a ha x hx =>
     (mem_bot _).mp <| h ▸ (⟨I.mul_mem_right x a hx, J.mul_mem_left x a ha⟩ : x * a ∈ I ⊓ J)
@@ -278,8 +283,8 @@ section Ring
 
 variable {R : Type*} [Ring R] (I : TwoSidedIdeal R)
 
-/-- In a unital ring, the annihilator of a two-sided ideal `I` is the module annihilator of `I`
-as a left `R`-module, made two-sided. -/
+/-- In a unital ring, the annihilator of a two-sided ideal {lean}`I` is the module annihilator of
+{lean}`I` as a left {lean}`R`-module, made two-sided. -/
 theorem annihilator_eq_toTwoSided_annihilator :
     I.annihilator = (Module.annihilator R I.asIdeal).toTwoSided := by
   ext a
@@ -290,8 +295,9 @@ theorem asIdeal_annihilator : I.annihilator.asIdeal = Module.annihilator R I := 
   rw [mem_asIdeal, mem_annihilator, Module.mem_annihilator]
   exact ⟨fun h x => Subtype.ext (h x x.property), fun h x hx => congrArg Subtype.val (h ⟨x, hx⟩)⟩
 
-/-- In a unital ring `R`, `I.rightAnnihilator.asIdealOpposite` coincides with
-`Module.annihilator Rᵐᵒᵖ I` for the right-multiplication `Rᵐᵒᵖ`-module structure on `I`. -/
+/-- In a unital ring {lean}`R`, {lean}`I.rightAnnihilator.asIdealOpposite` coincides with
+{lean}`Module.annihilator Rᵐᵒᵖ I` for the right-multiplication $`R^{mop}`-module structure on
+{lean}`I`. -/
 theorem asIdealOpposite_rightAnnihilator :
     I.rightAnnihilator.asIdealOpposite = Module.annihilator Rᵐᵒᵖ I := by
   ext r
@@ -334,8 +340,8 @@ theorem star_mem_rightAnnihilator (ha : a ∈ I.rightAnnihilator) : star a ∈ I
 theorem star_mem_rightAnnihilator_iff : star a ∈ I.rightAnnihilator ↔ a ∈ I.rightAnnihilator :=
   ⟨fun h ↦ star_star a ▸ star_mem_rightAnnihilator h, star_mem_rightAnnihilator⟩
 
-/-- In a ring with proper involution, the left and right annihilators of any two-sided ideal `I`
-coincide. -/
+/-- In a ring with proper involution, the left and right annihilators of any two-sided ideal
+{lean}`I` coincide. -/
 theorem annihilator_eq_rightAnnihilator (I : TwoSidedIdeal R) :
     I.annihilator = I.rightAnnihilator := by
   ext a
@@ -351,13 +357,13 @@ theorem annihilator_eq_rightAnnihilator (I : TwoSidedIdeal R) :
     exact mul_eq_zero_of_mem_rightAnnihilator
       (I.mul_mem_right _ (star x) (I.mul_mem_left a x hx)) hsa
 
-/-- In a proper star ring, an element left-annihilates a two-sided ideal `I` if and only if it
-right-annihilates `I`. -/
+/-- In a proper star ring, an element left-annihilates a two-sided ideal {lean}`I` if and only if it
+right-annihilates {lean}`I`. -/
 theorem mem_annihilator_iff_mul_eq_zero_right :
     a ∈ I.annihilator ↔ ∀ x ∈ I, x * a = 0 := by
   rw [I.annihilator_eq_rightAnnihilator, mem_rightAnnihilator]
 
-/-- In a proper star ring, any two-sided ideal meets its annihilator only in `0`. -/
+/-- In a proper star ring, any two-sided ideal meets its annihilator only in $`0`. -/
 theorem disjoint_annihilator (I : TwoSidedIdeal R) : Disjoint I I.annihilator := by
   refine disjoint_iff.2 <| eq_bot_iff.2 fun a ha ↦ (mem_bot R).2 ?_
   rw [mem_inf R] at ha
@@ -380,12 +386,13 @@ theorem inf_rightAnnihilator_eq_bot (I : TwoSidedIdeal R) : I ⊓ I.rightAnnihil
 theorem rightAnnihilator_inf_eq_bot (I : TwoSidedIdeal R) : I.rightAnnihilator ⊓ I = ⊥ := by
   rw [inf_comm, I.inf_rightAnnihilator_eq_bot]
 
-/-- In a proper star ring, the annihilator of any two-sided ideal `I` is the largest two-sided
-ideal disjoint from `I`. -/
+/-- In a proper star ring, the annihilator of any two-sided ideal {lean}`I` is the largest two-sided
+ideal disjoint from {lean}`I`. -/
 theorem le_annihilator_iff_disjoint : J ≤ I.annihilator ↔ Disjoint J I :=
   ⟨fun h ↦ I.disjoint_annihilator.symm.mono_left h, le_annihilator_of_disjoint⟩
 
-/-- In a proper star ring, a two-sided ideal `J` annihilates `I` if and only if `I ⊓ J = ⊥`. -/
+/-- In a proper star ring, a two-sided ideal {lean}`J` annihilates {lean}`I` if and only if
+$`I \sqcap J = \bot`. -/
 theorem le_annihilator_iff_inf_eq_bot : J ≤ I.annihilator ↔ I ⊓ J = ⊥ := by
   rw [le_annihilator_iff_disjoint, disjoint_comm, disjoint_iff]
 
@@ -411,8 +418,8 @@ section RingIsProperStar
 
 variable {R : Type*} [Ring R] [StarRing R] [IsProperStar R]
 
-/-- For any two-sided ideal `I` of a unital proper star ring `R`, `Module.annihilator R I` is
-closed under `star`. -/
+/-- For any two-sided ideal {lean}`I` of a unital proper star ring {lean}`R`,
+{lean}`Module.annihilator R I` is closed under {name}`star`. -/
 theorem star_mem_moduleAnnihilator {I : TwoSidedIdeal R} {a : R}
     (ha : a ∈ Module.annihilator R I) : star a ∈ Module.annihilator R I := by
   rw [← asIdeal_annihilator, mem_asIdeal] at ha ⊢

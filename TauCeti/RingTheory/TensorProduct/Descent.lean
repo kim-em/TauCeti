@@ -6,21 +6,24 @@ Authors: Codex
 module
 
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent for scalar extensions of algebra homomorphisms
 
 A property stable under base change is preserved by extension of the common scalar ring,
-as expressed by `RingHom.IsStableUnderBaseChange.tensorProduct_map`.
+as expressed by {forward}`RingHom.IsStableUnderBaseChange.tensorProduct_map`.
 
 A property of ring maps satisfying faithfully flat descent is reflected by faithfully flat
-extension of the common scalar ring. Use `RingHom.CodescendsAlong.of_tensorProduct_map`
+extension of the common scalar ring. Use {forward}`RingHom.CodescendsAlong.of_tensorProduct_map`
 to deduce such a property of an algebra homomorphism from the corresponding property
 after extending scalars. In particular, it applies to finiteness and faithful flatness
 once their faithfully flat descent properties are supplied.
 
 The source and target algebras and the extending ring share a universe because
-`RingHom.CodescendsAlong` concerns maps between rings in one fixed universe. The common
+{name}`RingHom.CodescendsAlong` concerns maps between rings in one fixed universe. The common
 base may lie in a different universe, and preservation under base change only needs it
 to be a commutative semiring.
 -/

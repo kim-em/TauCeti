@@ -20,62 +20,66 @@ import TauCeti.RingTheory.Spectrum.Prime.TensorProduct
 import TauCeti.RingTheory.TensorProduct.Maps
 import TauCeti.RingTheory.Valuation.Extension
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # v-covers of rings
 
-A ring homomorphism `f : A →+* B` is a *v-cover* when every homomorphism `A →+* V` to a
-valuation domain lifts along `f` after an injective local homomorphism `V →+* W` to another
-valuation domain. On spectra this is the v-cover condition of Bhatt–Scholze and Rydh for
-`Spec B → Spec A`; the test rings live in the universe of `A` and `B`, and their rank is
-unrestricted.
+A ring homomorphism $`f` from $`A` to $`B` is a _v-cover_ when every ring homomorphism
+$`A \to V` to a valuation domain lifts along $`f` after an injective local homomorphism
+$`V \to W` to another valuation domain. On spectra this is the v-cover condition of
+Bhatt–Scholze and Rydh for $`\operatorname{Spec} B \to \operatorname{Spec} A`; the test rings live
+in the universe of $`A` and $`B`, and their rank is unrestricted.
 
-The lifting problem for a single test map `φ : A →+* V` is governed by the prime spectrum of
-`V ⊗[A] B`: a lift exists exactly when some prime of `V ⊗[A] B` lying over the generic point of
-`Spec V` specializes to a prime lying over its closed point. The construction behind this,
-`TauCeti.exists_valuationRing_of_isPrime_le`, is general: in any algebra `T` over a local ring
-`V`, such a pair of primes `P ≤ Q` yields a valuation domain `W` and a map `T →+* W` whose
-restriction to `V` is injective and local; `W` is a valuation subring of the fraction field of
-`T ⧸ P` with the image of `Q` among its nonunits.
+The lifting problem for a single test map $`\varphi` from $`A` to $`V` is governed by the prime
+spectrum of $`V \otimes_{A} B`: a lift exists exactly when some prime of $`V \otimes_{A} B` lying
+over the generic point of $`\operatorname{Spec} V` specializes to a prime lying over its closed
+point. The construction behind this, {name}`TauCeti.exists_valuationRing_of_isPrime_le`, is general:
+in any algebra $`T` over a local ring $`V`, such a pair of primes $`P \le Q` yields a valuation
+domain $`W` and a map from $`T` to $`W` whose restriction to $`V` is injective and local; $`W` is a
+valuation subring of the fraction field of $`T / P` with the image of $`Q` among its nonunits.
 
 Since flat ring maps have going down, faithfully flat ring homomorphisms are v-covers; since
 integral ring maps have going up, so are integral ring homomorphisms surjective on spectra.
 
 ## Main definitions
 
-* `RingHom.IsVCover`: the valuative lifting property of a ring homomorphism.
+* {forward}`RingHom.IsVCover`: the valuative lifting property of a ring homomorphism.
 
 ## Main results
 
-* `RingHom.IsVCover.id`, `RingHom.IsVCover.comp`, `RingHom.IsVCover.of_comp`: identities are
-  v-covers, v-covers compose, and a map through which a v-cover factors is one.
-* `RingHom.IsVCover.of_comp_eq_id`, `RingHom.IsVCover.of_bijective`: a homomorphism with a
-  retraction, in particular a bijective one, is a v-cover.
-* `RingHom.IsVCover.respectsIso`, `RingHom.IsVCover.isStableUnderBaseChange`: v-covers respect
-  isomorphisms and are stable under base change.
-* `RingHom.IsVCover.comap_surjective`: a v-cover is surjective on prime spectra.
-* `RingHom.IsVCover.pi_of_span_eq_top`: a covering by basic opens is a v-cover.
-* `TauCeti.exists_lift_iff_exists_isPrime_le`: a single test map `A →+* V` lifts if and only if
-  the prime spectrum of `V ⊗[A] B` contains such a pair.
-* `RingHom.isVCover_iff_exists_isPrime_le`: `f` is a v-cover if and only if, for every test map
-  `A →+* V`, the prime spectrum of `V ⊗[A] B` contains such a pair.
-* `RingHom.isVCover_iff_exists_isPrime_le_of_valuationRing`: a homomorphism out of a valuation
-  domain `A` is a v-cover if and only if the specialization from the generic to the closed point
-  of `Spec A` lifts to the target.
-* `RingHom.IsVCover.of_faithfullyFlat`: faithfully flat ring homomorphisms are v-covers.
-* `RingHom.IsVCover.of_injective_of_isLocalHom`: injective local homomorphisms from a valuation
-  domain to a local domain are v-covers.
-* `RingHom.IsVCover.isPure`: a v-cover out of a valuation domain is pure.
-* `RingHom.IsVCover.of_isIntegral_of_comap_surjective`: integral ring homomorphisms that are
-  surjective on prime spectra are v-covers, the affine case of proper surjections.
+* {forward}`RingHom.IsVCover.id`, {forward}`RingHom.IsVCover.comp`,
+  {forward}`RingHom.IsVCover.of_comp`: identities are v-covers, v-covers compose, and a map through
+  which a v-cover factors is one.
+* {forward}`RingHom.IsVCover.of_comp_eq_id`, {forward}`RingHom.IsVCover.of_bijective`: a
+  homomorphism with a retraction, in particular a bijective one, is a v-cover.
+* {forward}`RingHom.IsVCover.respectsIso`, {forward}`RingHom.IsVCover.isStableUnderBaseChange`:
+  v-covers respect isomorphisms and are stable under base change.
+* {forward}`RingHom.IsVCover.comap_surjective`: a v-cover is surjective on prime spectra.
+* {forward}`RingHom.IsVCover.pi_of_span_eq_top`: a covering by basic opens is a v-cover.
+* {forward}`TauCeti.exists_lift_iff_exists_isPrime_le`: a single test map from $`A` to $`V` lifts if
+  and only if the prime spectrum of $`V \otimes_{A} B` contains such a pair.
+* {forward}`RingHom.isVCover_iff_exists_isPrime_le`: $`f` is a v-cover if and only if, for every
+  test map from $`A` to $`V`, the prime spectrum of $`V \otimes_{A} B` contains such a pair.
+* {forward}`RingHom.isVCover_iff_exists_isPrime_le_of_valuationRing`: a homomorphism out of a
+  valuation domain $`A` is a v-cover if and only if the specialization from the generic to the
+  closed point of $`\operatorname{Spec} A` lifts to the target.
+* {forward}`RingHom.IsVCover.of_faithfullyFlat`: faithfully flat ring homomorphisms are v-covers.
+* {forward}`RingHom.IsVCover.of_injective_of_isLocalHom`: injective local homomorphisms from a
+  valuation domain to a local domain are v-covers.
+* {forward}`RingHom.IsVCover.isPure`: a v-cover out of a valuation domain is pure.
+* {forward}`RingHom.IsVCover.of_isIntegral_of_comap_surjective`: integral ring homomorphisms that
+  are surjective on prime spectra are v-covers, the affine case of proper surjections.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*, Invent. Math.
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_, Invent. Math.
   209 (2017), Definition 2.1 and Remark 2.2.
-* D. Rydh, *Submersions and effective descent of étale morphisms*, Bull. Soc. Math. France 138
+* D. Rydh, _Submersions and effective descent of étale morphisms_, Bull. Soc. Math. France 138
   (2010), Definition 2.2 and Theorem 2.8.
-* B. Bhatt and A. Mathew, *The arc-topology*, Forum Math. Pi 9 (2021), Definition 1.1,
+* B. Bhatt and A. Mathew, _The arc-topology_, Forum Math. Pi 9 (2021), Definition 1.1,
   Lemma 2.3 and Lemma 2.4.
 -/
 
@@ -89,10 +93,10 @@ namespace TauCeti
 
 variable {A B : Type u} [CommRing A] [CommRing B]
 
-/-- Let `V` be a local ring and `B` an algebra over `A`, with `A →+* V` the structure map.
-It lifts along `A →+* B` after an injective local homomorphism `V →+* W` to a valuation domain
-if and only if there are primes `P ≤ Q` of `V ⊗[A] B` lying over the zero ideal and over the
-maximal ideal of `V`. -/
+/-- Let {lean}`V` be a local ring and {lean}`B` an algebra over {lean}`A`, with {lean}`A →+* V` the
+structure map. It lifts along {lean}`A →+* B` after an injective local homomorphism $`V \to W` to a
+valuation domain if and only if there are primes $`P \le Q` of $`V \otimes_{A} B` lying over the
+zero ideal and over the maximal ideal of {lean}`V`. -/
 theorem exists_lift_iff_exists_isPrime_le (V : Type u) [CommRing V] [IsLocalRing V]
     [Algebra A V] [Algebra A B] :
     (∃ (W : Type u) (_ : CommRing W) (_ : IsDomain W) (_ : ValuationRing W) (e : V →+* W)
@@ -124,16 +128,18 @@ namespace RingHom
 
 variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
 
-/-- A ring homomorphism `f : A →+* B` is a *v-cover* if every homomorphism `φ : A →+* V` to a
-valuation domain `V` lifts along `f` after an injective local homomorphism `e : V →+* W` to a
-valuation domain `W`: there is `ψ : B →+* W` with `ψ ∘ f = e ∘ φ`. The test rings live in the
-universe of `A` and `B`. -/
+/-- A ring homomorphism {lean}`f : A →+* B` is a _v-cover_ if every homomorphism
+$`\varphi : A \to V` to a valuation domain $`V` lifts along {lean}`f` after an injective local
+homomorphism $`e : V \to W` to a valuation domain $`W`: there is a ring homomorphism $`\psi`
+from $`B` to $`W` with $`\psi \circ f = e \circ \varphi`. The test rings live in the
+universe of {lean}`A` and {lean}`B`.
+-/
 def IsVCover (f : A →+* B) : Prop :=
   ∀ (V : Type u) [CommRing V] [IsDomain V] [ValuationRing V] (φ : A →+* V),
     ∃ (W : Type u) (_ : CommRing W) (_ : IsDomain W) (_ : ValuationRing W) (e : V →+* W)
       (ψ : B →+* W), Function.Injective e ∧ IsLocalHom e ∧ ψ.comp f = e.comp φ
 
-/-- Unfolding `RingHom.IsVCover`. -/
+/-- Unfolding {name}`RingHom.IsVCover`. -/
 theorem isVCover_iff (f : A →+* B) :
     f.IsVCover ↔
       ∀ (V : Type u) [CommRing V] [IsDomain V] [ValuationRing V] (φ : A →+* V),
@@ -143,8 +149,8 @@ theorem isVCover_iff (f : A →+* B) :
 
 namespace IsVCover
 
-/-- If every test homomorphism lifts along `f` without enlarging the valuation ring, then `f` is
-a v-cover. -/
+/-- If every test homomorphism lifts along {lean}`f` without enlarging the valuation ring, then
+{lean}`f` is a v-cover. -/
 theorem of_forall_exists_comp_eq {f : A →+* B}
     (h : ∀ (V : Type u) [CommRing V] [IsDomain V] [ValuationRing V] (φ : A →+* V),
       ∃ ψ : B →+* V, ψ.comp f = φ) :
@@ -167,8 +173,9 @@ protected theorem comp {f : A →+* B} {g : B →+* C} (hf : f.IsVCover) (hg : g
   refine ⟨W₂, i₁, i₂, i₃, e₂.comp e₁, ψ₂, he₂.comp he₁, inferInstance, ?_⟩
   rw [← RingHom.comp_assoc, hψ₂, RingHom.comp_assoc, hψ₁, RingHom.comp_assoc]
 
-/-- If a composite `g ∘ f` is a v-cover, then so is `f`. On spectra, if
-`Spec C → Spec B → Spec A` is a v-cover then so is `Spec B → Spec A`. -/
+/-- If a composite $`g \circ f` is a v-cover, then so is {lean}`f`. On spectra, if
+$`\operatorname{Spec} C \to \operatorname{Spec} B \to \operatorname{Spec} A` is a v-cover then so is
+$`\operatorname{Spec} B \to \operatorname{Spec} A`. -/
 theorem of_comp {f : A →+* B} {g : B →+* C} (h : (g.comp f).IsVCover) : f.IsVCover := by
   intro V _ _ _ φ
   obtain ⟨W, i₁, i₂, i₃, e, ψ, he, he', hψ⟩ := h V φ
@@ -197,8 +204,9 @@ theorem stableUnderComposition : StableUnderComposition IsVCover := by
 theorem respectsIso : RespectsIso IsVCover :=
   stableUnderComposition.respectsIso fun e => of_bijective e.bijective
 
-/-- v-covers are stable under base change: if `R →+* T` is a v-cover, then so is
-`S →+* S ⊗[R] T` for every `R`-algebra `S`. -/
+/-- v-covers are stable under base change: if the ring homomorphism from $`R` to $`T` is a v-cover,
+then so is the ring homomorphism from $`S` to $`S \otimes_{R} T` for every {lean}`R`-algebra
+{lean}`S`. -/
 theorem isStableUnderBaseChange : IsStableUnderBaseChange IsVCover := by
   refine IsStableUnderBaseChange.mk respectsIso ?_
   introv h
@@ -216,9 +224,10 @@ theorem comap_surjective {f : A →+* B} (h : f.IsVCover) :
   refine ⟨⟨RingHom.ker ψ, RingHom.ker_isPrime ψ⟩, PrimeSpectrum.ext ?_⟩
   simp [RingHom.comap_ker, hψ, RingHom.ker_comp_of_injective _ he]
 
-/-- A family of localizations `A →+* S i` away from elements `s i` generating the unit ideal
-gives a v-cover `A →+* ∏ i, S i`; on spectra, a covering of `Spec A` by basic opens is a v-cover.
-No enlargement of the valuation ring is needed. -/
+/-- A family of localizations from $`A` to $`S(i)` away from elements $`s(i)` generating the unit
+ideal gives a v-cover {lean}`RingHom.pi fun i => algebraMap A (S i)`; on spectra, a covering of
+$`\operatorname{Spec} A` by basic opens is a v-cover. No enlargement of the valuation ring is
+needed. -/
 theorem pi_of_span_eq_top {ι : Type u} (S : ι → Type u) [∀ i, CommRing (S i)]
     [∀ i, Algebra A (S i)] (s : ι → A) [∀ i, IsLocalization.Away (s i) (S i)]
     (hs : Ideal.span (Set.range s) = ⊤) :
@@ -237,12 +246,13 @@ theorem pi_of_span_eq_top {ι : Type u} (S : ι → Type u) [∀ i, CommRing (S 
 
 end IsVCover
 
-/-- A ring homomorphism `f : A →+* B` is a v-cover if and only if, for every homomorphism
-`φ : A →+* V` to a valuation domain, there are primes `P ≤ Q` of `V ⊗[A] B` lying over the zero
-ideal and over the maximal ideal of `V`. On spectra: the specialization from the generic to the
-closed point of `Spec V` lifts to the base change of `Spec B → Spec A` along `Spec V → Spec A`.
-For a single test map with given algebra structures, see
-`TauCeti.exists_lift_iff_exists_isPrime_le`. -/
+/-- A ring homomorphism {lean}`f : A →+* B` is a v-cover if and only if, for every homomorphism
+$`\varphi : A \to V` to a valuation domain, there are primes $`P \le Q` of $`V \otimes_{A} B`
+lying over the zero ideal and over the maximal ideal of $`V`. On spectra: the specialization from
+the generic to the closed point of $`\operatorname{Spec} V` lifts to the base change of
+$`\operatorname{Spec} B \to \operatorname{Spec} A` along
+$`\operatorname{Spec} V \to \operatorname{Spec} A`. For a single test map with given algebra
+structures, see {name}`TauCeti.exists_lift_iff_exists_isPrime_le`. -/
 theorem isVCover_iff_exists_isPrime_le (f : A →+* B) :
     f.IsVCover ↔ ∀ (V : Type u) [CommRing V] [IsDomain V] [ValuationRing V] (φ : A →+* V),
       letI := φ.toAlgebra
@@ -319,10 +329,10 @@ theorem of_isIntegral_of_injective {f : A →+* B} (hf : f.IsIntegral)
 
 end IsVCover
 
-/-- A ring homomorphism `f : A →+* B` out of a valuation domain is a v-cover if and only if some
-prime of `B` lying over the zero ideal of `A` is contained in a prime lying over the maximal ideal
-of `A`. On spectra: the specialization from the generic to the closed point of `Spec A` lifts to
-`Spec B`. -/
+/-- A ring homomorphism {lean}`f : A →+* B` out of a valuation domain is a v-cover if and only if
+some prime of {lean}`B` lying over the zero ideal of {lean}`A` is contained in a prime lying over
+the maximal ideal of {lean}`A`. On spectra: the specialization from the generic to the closed point
+of $`\operatorname{Spec} A` lifts to $`\operatorname{Spec} B`. -/
 theorem isVCover_iff_exists_isPrime_le_of_valuationRing [IsDomain A] [ValuationRing A]
     (f : A →+* B) :
     f.IsVCover ↔ ∃ P Q : Ideal B, P.IsPrime ∧ Q.IsPrime ∧ P ≤ Q ∧ P.comap f = ⊥ ∧

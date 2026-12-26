@@ -13,6 +13,8 @@ public import TauCeti.RingTheory.RegularLocalRing.RegularAlgebraMap.Reduced
 import TauCeti.RingTheory.AdicCompletion.Flat.Basic
 import TauCeti.RingTheory.RegularLocalRing.Normal
 
+set_option doc.verso true
+
 /-!
 # Local criteria for Nagata rings
 

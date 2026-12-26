@@ -17,36 +17,43 @@ import TauCeti.Analysis.Polynomial.Ultra
 import TauCeti.RingTheory.Polynomial.Gauss.Norm
 import TauCeti.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating a formal inverse in an ultrametric normed algebra
 
-Let `f` and `g` be power series over an ultrametric normed field `K` with `f.subst g = X`, so that
-`f` is a left inverse of `g` under formal composition. If their coefficients satisfy
-`‖cₙ‖ R ^ (n - 1) ≤ 1` for every `n`, then in every ultrametric normed `K`-algebra `A`, at every
-`x` with `‖x‖ < R` at which the two series converge, `f (g x) = x`. The algebra `A` need not be
-commutative or a field, and its norm need only be submultiplicative.
+Let $`f` and $`g` be power series over an ultrametric normed field $`K` with
+{forward_lean}`PowerSeries.subst (g : PowerSeries ℚ) (f : PowerSeries ℚ) = PowerSeries.X`, so that
+$`f` is a left inverse of $`g` under formal composition. If their coefficients satisfy
+$`\|c_n\| R^{n - 1} \le 1` for every $`n`, then in every ultrametric normed $`K`-algebra $`A`, at
+every $`x` with $`\|x\| < R` at which the two series converge, $`f(g(x)) = x`. The algebra $`A` need
+not be commutative or a field, and its norm need only be submultiplicative.
 
 The proof compares truncations. Below both truncation degrees, the composite of the truncation of
-`f` with the truncation of `g` agrees with `X` (`PowerSeries.coeff_trunc_comp_trunc`). The bound
-`‖cₙ‖ Rⁿ ≤ R` says that a polynomial has Gauss norm at most `R` at radius `R`; since the Gauss
-norm is nonarchimedean and submultiplicative, the composite of the truncations satisfies it too
-(`Polynomial.gaussNorm_comp_le`). Hence, with `S = ‖x‖ / R < 1`, its value at `x` differs from
-`x` by at most `R S ^ M` below degree `M` (`Polynomial.norm_aeval_le_mul_div_pow`).
-Letting the truncation degrees tend to infinity gives the identity. The argument adapts the proof
-of `TauCeti.log_exp_of_mem_maximalIdeal_pow` (`TauCeti.NumberTheory.LocalField.ExpLog`), with
-norms in place of the valuation of the valuative relation.
+$`f` with the truncation of $`g` agrees with $`X` ({name}`PowerSeries.coeff_trunc_comp_trunc`). The
+bound $`\|c_n\| R^n \le R` says that a polynomial has Gauss norm at most $`R` at radius $`R`; since
+the Gauss norm is nonarchimedean and submultiplicative, the composite of the truncations satisfies
+it too ({name}`Polynomial.gaussNorm_comp_le`). Hence, with $`S = \|x\| / R < 1`, its value at $`x`
+differs from $`x` by at most $`R S^M` below degree $`M`
+({name}`Polynomial.norm_aeval_le_mul_div_pow`). Letting the truncation degrees tend to infinity
+gives the identity. The argument adapts the proof of
+{name (scope := "TauCeti.NumberTheory.LocalField.ExpLog")}`TauCeti.log_exp_of_mem_maximalIdeal_pow`
+({module -checked}`TauCeti.NumberTheory.LocalField.ExpLog`), with norms in place of the valuation of
+the valuative relation.
 
-The coefficients of the exponential series and of the logarithm series over `ℚ_[p]` satisfy the
-bound for the radius `p ^ (-1 / (p - 1))`, by Legendre's formula, so this proves that the
-`p`-adic exponential and logarithm are mutually inverse on the disc of that radius in every
-complete ultrametric normed `ℚ_[p]`-algebra.
+The coefficients of the exponential series and of the logarithm series over $`\mathbb{Q}_p` satisfy
+the bound for the radius $`p^{-1 / (p - 1)}`, by Legendre's formula, so this proves that the
+$`p`-adic exponential and logarithm are mutually inverse on the disc of that radius in every
+complete ultrametric normed $`\mathbb{Q}_p`-algebra.
 
 ## Main results
 
-* `PowerSeries.eq_of_hasSum_of_subst_eq_X`: if `f.subst g = X` and the coefficients of `f` and
-  `g` satisfy `‖cₙ‖ R ^ (n - 1) ≤ 1`, then `f (g x) = x` for `‖x‖ < R` in an ultrametric normed
-  algebra.
+* {forward}`PowerSeries.eq_of_hasSum_of_subst_eq_X`: if
+  {forward_lean}`PowerSeries.subst (g : PowerSeries ℚ) (f : PowerSeries ℚ) = PowerSeries.X` and the
+  coefficients of $`f` and $`g` satisfy $`\|c_n\| R^{n - 1} \le 1`, then $`f(g(x)) = x` for
+  $`\|x\| < R` in an ultrametric normed algebra.
 -/
 
 public section
@@ -59,9 +66,10 @@ variable {K : Type*} [NormedField K]
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra K A] [IsUltrametricDist K] [IsUltrametricDist A]
 
-/-- **The truncation estimate.** If `f.subst g = X`, the coefficients of `f` and `g` satisfy
-`‖cₙ‖ R ^ (n - 1) ≤ 1` and `‖x‖ ≤ R`, then the composite of the truncations of `f` below degree
-`M` and of `g` below degree `N` takes a value at `x` within `R (‖x‖ / R) ^ min M N` of `x`. -/
+/-- *The truncation estimate.* If {lean}`f.subst g = X`, the coefficients of {lean}`f` and {lean}`g`
+satisfy $`\|c_n\| R^{n - 1} \le 1` and $`\|x\| \le R`, then the composite of the truncations of
+{lean}`f` below degree {lean}`M` and of {lean}`g` below degree {lean}`N` takes a value at {lean}`x`
+within {lean}`R * (‖x‖ / R) ^ min M N` of {lean}`x`. -/
 private theorem norm_aeval_trunc_aeval_trunc_sub_le {f g : K⟦X⟧} (hf0 : coeff 0 f = 0)
     (hg0 : coeff 0 g = 0) (hfg : f.subst g = X) {R : ℝ} (hR : 0 < R)
     (hf : ∀ n, ‖coeff n f‖ * R ^ (n - 1) ≤ 1) (hg : ∀ n, ‖coeff n g‖ * R ^ (n - 1) ≤ 1) {x : A}
@@ -107,10 +115,11 @@ private theorem norm_aeval_trunc_aeval_trunc_sub_le {f g : K⟦X⟧} (hf0 : coef
     · simp [h]
     · simpa using hR.le
 
-/-- **A formal left inverse is a left inverse on a disc.** Let `f` and `g` be power series over an
-ultrametric normed field `K` with `f.subst g = X`, whose coefficients satisfy
-`‖cₙ‖ R ^ (n - 1) ≤ 1`. Let `A` be an ultrametric normed `K`-algebra. If `x ∈ A` has `‖x‖ < R`,
-the series of `g` at `x` sums to `y` and the series of `f` at `y` sums to `z`, then `z = x`. -/
+/-- *A formal left inverse is a left inverse on a disc.* Let {lean}`f` and {lean}`g` be power series
+over an ultrametric normed field {lean}`K` with {lean}`f.subst g = X`, whose coefficients satisfy
+$`\|c_n\| R^{n - 1} \le 1`. Let {lean}`A` be an ultrametric normed {lean}`K`-algebra. If $`x \in A`
+has $`\|x\| < R`, the series of {lean}`g` at {lean}`x` sums to {lean}`y` and the series of {lean}`f`
+at {lean}`y` sums to {lean}`z`, then $`z = x`. -/
 theorem eq_of_hasSum_of_subst_eq_X {f g : K⟦X⟧} (hg0 : constantCoeff g = 0)
     (hfg : f.subst g = X) {R : ℝ} (hf : ∀ n, ‖coeff n f‖ * R ^ (n - 1) ≤ 1)
     (hg : ∀ n, ‖coeff n g‖ * R ^ (n - 1) ≤ 1) {x y z : A} (hx : ‖x‖ < R)

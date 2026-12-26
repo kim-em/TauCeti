@@ -13,25 +13,30 @@ import TauCeti.RingTheory.Jacobson.MulOpposite
 import TauCeti.RingTheory.Morita.Corner.Multiplication.Opposite
 import TauCeti.RingTheory.TwoSidedIdeal.Idempotent
 
+set_option doc.verso true
+
 /-!
 # The multiplication criterion for heredity ideals
 
-Let `e` be an idempotent of a ring `A` with semisimple radical quotient. The ideal `AeA`
-is left heredity precisely when `eAe` is semisimple and multiplication
-`Ae ⊗[eAe] eA → AeA` is bijective. Both conditions are invariant under passage to the
-opposite ring. For the criterion at a fixed idempotent it suffices that the image of `e`
+Let $`e` be an idempotent of a ring $`A` with semisimple radical quotient. The ideal $`AeA`
+is left heredity precisely when $`eAe` is semisimple and multiplication
+$`Ae \otimes_{eAe} eA \to AeA` is bijective. Both conditions are invariant under passage to
+the opposite ring. For the criterion at a fixed idempotent it suffices that the image of $`e`
 generate a semisimple left ideal in the radical quotient.
 
 When the radical quotient is semisimple, every idempotent ideal satisfying the radical
-condition has an idempotent generator. Thus `TwoSidedIdeal.isLeftHeredity_op_iff` applies
-to an arbitrary two-sided ideal. In particular the result holds for semiprimary rings.
+condition has an idempotent generator. Thus
+{forward}`TwoSidedIdeal.isLeftHeredity_op_iff` applies to an arbitrary two-sided ideal.
+In particular the result holds for semiprimary rings.
 
 ## References
 
-* V. Dlab and C. M. Ringel, [A construction for quasi-hereditary algebras](
-  https://www.numdam.org/item/CM_1989__70_2_155_0.pdf), p. 167, Lemmas 1 and 2.
+* V. Dlab and C. M. Ringel, [A construction for quasi-hereditary algebras][DlabRingel],
+  p. 167, Lemmas 1 and 2.
 * N. Gao, S. Koenig and C. Psaroudakis, [Recollements of abelian categories and ideals in
   heredity chains](https://arxiv.org/abs/1804.08848), Remark 2.2.
+
+[DlabRingel]: https://www.numdam.org/item/CM_1989__70_2_155_0.pdf
 -/
 
 public section
@@ -45,8 +50,8 @@ namespace IsIdempotentElem
 
 variable {e : A} (he : IsIdempotentElem e)
 
-/-- Suppose the image of `e` in the radical quotient generates a semisimple left ideal.
-Then `AeA` is left heredity precisely when `eAe` is semisimple and multiplication is bijective. -/
+/-- Suppose the image of {lean}`e` in the radical quotient generates a semisimple left ideal.
+Then $`AeA` is left heredity precisely when $`eAe` is semisimple and multiplication is bijective. -/
 theorem isLeftHeredity_span_iff
     [IsSemisimpleModule (A ⧸ Ring.jacobson A)
       (Ideal.span {Ideal.Quotient.mk (Ring.jacobson A) e} : Ideal (A ⧸ Ring.jacobson A))] :

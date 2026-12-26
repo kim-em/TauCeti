@@ -11,37 +11,46 @@ public import Mathlib.Basic.Real.Star
 public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 public import TauCeti.RingTheory.Semisimple.PositiveInvolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positivity of an involution after extension of scalars to `ℝ`
+# Positivity of an involution after extension of scalars to $`\mathbb{R}`
 
-Let `B` be a finite-dimensional `ℚ`-algebra with an involution `x ↦ x*` (a `StarRing` structure).
-The involution extends `ℝ`-linearly to `B_ℝ = ℝ ⊗[ℚ] B` (`r ⊗ x ↦ r ⊗ x*`, Mathlib's `StarRing`
-instance on tensor products of algebras), and the reduced trace `Trd_{B/ℚ}` extends to the
-`ℝ`-linear functional `Trd_ℝ (r ⊗ x) = r Trd(x)` on `B_ℝ`, Mathlib's
-`Module.Dual.baseChange ℝ (semisimpleReducedTrace ℚ B)`.
+Let $`B` be a finite-dimensional $`\mathbb{Q}`-algebra with an involution $`x \mapsto x^*` (a
+{name}`StarRing` structure). The involution extends $`\mathbb{R}`-linearly to
+$`B_{\mathbb{R}} = \mathbb{R} \otimes_{\mathbb{Q}} B` ($`r \otimes x \mapsto r \otimes x^*`,
+Mathlib's {name}`StarRing` instance on tensor products of algebras), and the reduced trace
+$`\operatorname{Trd}_{B/\mathbb{Q}}` extends to the $`\mathbb{R}`-linear functional
+$`\operatorname{Trd}_{\mathbb{R}}(r \otimes x) = r \operatorname{Trd}(x)` on $`B_{\mathbb{R}}`,
+Mathlib's {name}`Module.Dual.baseChange` over {lean}`ℝ` of
+{name (full := TauCeti.Algebra.semisimpleReducedTrace)}`semisimpleReducedTrace` for {lean}`ℚ` and
+$`B`.
 
-The involution is positive, `Trd(x x*) > 0` for every nonzero `x ∈ B`, exactly when its
-extension is positive on `B_ℝ`: `Trd_ℝ(v v*) > 0` for every nonzero `v ∈ B_ℝ`
-(`TauCeti.PositiveInvolution.iff_real`). Both conditions are positive definiteness of a quadratic
-form, `x ↦ Trd(x x*)` on `B` and its real extension on `B_ℝ`
-(`TauCeti.Algebra.semisimpleReducedTraceStarForm_baseChange_apply`), and positive definiteness of a
-rational form is preserved and reflected by extension of scalars to `ℝ`
-(`LinearMap.BilinForm.posDef_toQuadraticMap_baseChange_iff`). The form need not be symmetric.
+The involution is positive, $`\operatorname{Trd}(x x^*) > 0` for every nonzero $`x \in B`, exactly
+when its extension is positive on $`B_{\mathbb{R}}`: $`\operatorname{Trd}_{\mathbb{R}}(v v^*) > 0`
+for every nonzero $`v \in B_{\mathbb{R}}` ({forward}`TauCeti.PositiveInvolution.iff_real`). Both
+conditions are positive definiteness of a quadratic form, $`x \mapsto \operatorname{Trd}(x x^*)` on
+$`B` and its real extension on $`B_{\mathbb{R}}`
+({forward}`TauCeti.Algebra.semisimpleReducedTraceStarForm_baseChange_apply`), and positive
+definiteness of a rational form is preserved and reflected by extension of scalars to $`\mathbb{R}`
+({name}`LinearMap.BilinForm.posDef_toQuadraticMap_baseChange_iff`). The form need not be symmetric.
 
 ## Main declarations
 
-* `TauCeti.Algebra.semisimpleReducedTraceStarForm`: the `ℚ`-bilinear form `(x, y) ↦ Trd(x y*)`.
-* `TauCeti.Algebra.semisimpleReducedTraceStarForm_baseChange_apply`: the real extension of the form
-  is `(v, w) ↦ Trd_ℝ(v w*)`.
-* `TauCeti.PositiveInvolution.iff_real`: positivity of the involution is positivity of its real
-  extension.
-* `TauCeti.PositiveInvolution.baseChange_semisimpleReducedTrace_mul_star_pos`,
-  `TauCeti.PositiveInvolution.ofReal`: the two directions for bundled positive involutions.
+* {forward}`TauCeti.Algebra.semisimpleReducedTraceStarForm`: the $`\mathbb{Q}`-bilinear form
+  $`(x, y) \mapsto \operatorname{Trd}(x y^*)`.
+* {forward}`TauCeti.Algebra.semisimpleReducedTraceStarForm_baseChange_apply`: the real extension of
+  the form is $`(v, w) \mapsto \operatorname{Trd}_{\mathbb{R}}(v w^*)`.
+* {forward}`TauCeti.PositiveInvolution.iff_real`: positivity of the involution is positivity of its
+  real extension.
+* {forward}`TauCeti.PositiveInvolution.baseChange_semisimpleReducedTrace_mul_star_pos`,
+  {forward}`TauCeti.PositiveInvolution.ofReal`: the two directions for bundled positive involutions.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, Proposition 8.10 and Definition 8.11.
+* J. S. Milne, _Introduction to Shimura varieties_, Proposition 8.10 and Definition 8.11.
 -/
 
 public section
@@ -56,7 +65,8 @@ namespace Algebra
 
 variable [StarRing B]
 
-/-- The `ℚ`-bilinear trace form `(x, y) ↦ Trd(x y*)` of an involution. -/
+/-- The $`\mathbb{Q}`-bilinear trace form $`(x, y) \mapsto \operatorname{Trd}(x y^*)` of an
+involution. -/
 noncomputable def semisimpleReducedTraceStarForm : LinearMap.BilinForm ℚ B :=
   LinearMap.mk₂ ℚ (fun x y ↦ semisimpleReducedTrace ℚ B (x * star y))
     (fun x x' y ↦ by rw [add_mul, map_add])
@@ -71,8 +81,9 @@ theorem semisimpleReducedTraceStarForm_apply (x y : B) :
     semisimpleReducedTraceStarForm B x y = semisimpleReducedTrace ℚ B (x * star y) :=
   (rfl)
 
-/-- The real extension of the trace form is `(v, w) ↦ Trd_ℝ(v w*)`, for the real extension of the
-involution. -/
+/-- The real extension of the trace form is
+$`(v, w) \mapsto \operatorname{Trd}_{\mathbb{R}}(v w^*)`, for the real extension of the involution.
+-/
 @[simp]
 theorem semisimpleReducedTraceStarForm_baseChange_apply (v w : ℝ ⊗[ℚ] B) :
     (semisimpleReducedTraceStarForm B).baseChange ℝ v w =
@@ -91,9 +102,10 @@ namespace PositiveInvolution
 
 variable {B} [StarRing B] [FiniteDimensional ℚ B]
 
-/-- **Positivity after extension to `ℝ`.** An involution of a finite-dimensional `ℚ`-algebra is
-positive, `Trd(x x*) > 0` for every nonzero `x ∈ B`, exactly when its `ℝ`-linear extension is
-positive on `ℝ ⊗[ℚ] B`: `Trd_ℝ(v v*) > 0` for every nonzero `v`. -/
+/-- *Positivity after extension to $`\mathbb{R}`.* An involution of a finite-dimensional
+$`\mathbb{Q}`-algebra is positive, $`\operatorname{Trd}(x x^*) > 0` for every nonzero $`x \in B`,
+exactly when its $`\mathbb{R}`-linear extension is positive on $`\mathbb{R} \otimes_{\mathbb{Q}} B`:
+$`\operatorname{Trd}_{\mathbb{R}}(v v^*) > 0` for every nonzero $`v`. -/
 theorem iff_real :
     (∀ x : B, x ≠ 0 → 0 < Algebra.semisimpleReducedTrace ℚ B (x * star x)) ↔
       ∀ v : ℝ ⊗[ℚ] B, v ≠ 0 →
@@ -108,7 +120,7 @@ end PositiveInvolution
 
 variable {B} [FiniteDimensional ℚ B]
 
-/-- **A positive involution is positive on `ℝ ⊗[ℚ] B`.** -/
+/-- *A positive involution is positive on $`\mathbb{R} \otimes_{\mathbb{Q}} B`.* -/
 theorem PositiveInvolution.baseChange_semisimpleReducedTrace_mul_star_pos (P : PositiveInvolution B)
     {v : ℝ ⊗[ℚ] B} (hv : v ≠ 0) :
     letI := P.toStarRing
@@ -116,7 +128,7 @@ theorem PositiveInvolution.baseChange_semisimpleReducedTrace_mul_star_pos (P : P
   let := P.toStarRing
   exact iff_real.1 P.semisimpleReducedTrace_mul_star_pos v hv
 
-/-- **An involution positive on `ℝ ⊗[ℚ] B` is a positive involution.** -/
+/-- *An involution positive on $`\mathbb{R} \otimes_{\mathbb{Q}} B` is a positive involution.* -/
 def PositiveInvolution.ofReal [StarRing B]
     (h : ∀ v : ℝ ⊗[ℚ] B, v ≠ 0 →
       0 < Module.Dual.baseChange ℝ (Algebra.semisimpleReducedTrace ℚ B) (v * star v)) :

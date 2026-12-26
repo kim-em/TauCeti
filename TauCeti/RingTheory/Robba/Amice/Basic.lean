@@ -12,64 +12,70 @@ import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 import Mathlib.Topology.Instances.Int
 import TauCeti.Analysis.Normed.Group.Pi
 import TauCeti.RingTheory.Robba.OpenDisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Amice ring
 
-Let `R` be a complete normed ring with an ultrametric norm. The Amice ring `E` over `R` consists of
-the two-sided Laurent series `∑_{n ∈ ℤ} aₙ tⁿ` whose coefficients are bounded and tend to zero as
-`n → -∞`, with the convolution product `(ab)ₙ = ∑_{i ∈ ℤ} aᵢ bₙ₋ᵢ`. These are the bounded functions
-on the "boundary circle" `|t| = 1⁻` with no convergence condition inside: unlike the Robba ring,
-the negative tail only tends to zero, with no exponential decay, so the series need not converge on
-any annulus `r < |t| < 1` and `E` is not a ring of functions on an annulus. Its subring
-`O_E` consists of the series with coefficients in the closed unit ball. For a complete discretely
-valued field, `E` is a field with valuation ring `O_E` (`TauCeti.RingTheory.Robba.Amice.Field`);
-its residue field, the Laurent series over the residue field, is not constructed here.
+Let $`R` be a complete normed ring with an ultrametric norm. The Amice ring $`E` over $`R` consists
+of the two-sided Laurent series $`\sum_{n \in \mathbb{Z}} a_n t^n` whose coefficients are bounded
+and tend to zero as $`n \to -\infty`, with the convolution product
+$`(ab)_n = \sum_{i \in \mathbb{Z}} a_i b_{n-i}`. These are the bounded functions on the "boundary
+circle" $`|t| = 1^-` with no convergence condition inside: unlike the Robba ring, the negative tail
+only tends to zero, with no exponential decay, so the series need not converge on any annulus
+$`r < |t| < 1` and $`E` is not a ring of functions on an annulus. Its subring $`O_E` consists of the
+series with coefficients in the closed unit ball. For a complete discretely valued field, $`E` is a
+field with valuation ring $`O_E` ({module -checked}`TauCeti.RingTheory.Robba.Amice.Field`); its
+residue field, the Laurent series over the residue field, is not constructed here.
 
-The bounded Robba ring embeds in `E` (`TauCeti.RobbaRing.boundedToAmice`): the coefficients of a
-series converging on an annulus `r < |t| < 1` tend to zero at `-∞`. Its image consists exactly of
-the elements of `E` whose coefficients converge on some annulus
-(`TauCeti.RobbaRing.mem_range_boundedToAmice`), the identity `R^bd = R ∩ E`.
+The bounded Robba ring embeds in $`E` ({forward}`TauCeti.RobbaRing.boundedToAmice`): the
+coefficients of a series converging on an annulus $`r < |t| < 1` tend to zero at $`-\infty`. Its
+image consists exactly of the elements of $`E` whose coefficients converge on some annulus
+({forward}`TauCeti.RobbaRing.mem_range_boundedToAmice`), the identity $`R^{\mathrm{bd}} = R \cap E`.
 
-Each coefficient of a product converges because its terms `a_{n - y} b_y` tend to zero along the
-cofinite filter: as `y → -∞` because `b_y → 0` and `a` is bounded, and as `y → ∞` because
-`a_{n - y} → 0` and `b` is bounded.
+Each coefficient of a product converges because its terms $`a_{n - y} b_y` tend to zero along the
+cofinite filter: as $`y \to -\infty` because $`b_y \to 0` and $`a` is bounded, and as
+$`y \to \infty` because $`a_{n - y} \to 0` and $`b` is bounded.
 
-Over a complete ultrametric normed commutative ring, `1 - x` is a unit as soon as the Gauss norm
-`|x| = sup_n ‖aₙ‖` is less than `1`: its inverse is the geometric series `∑_k xᵏ`, which converges
-coefficientwise because `|xᵏ| ≤ ‖1‖ |x|ᵏ` (`TauCeti.AmiceRing.isUnit_one_sub`).
+Over a complete ultrametric normed commutative ring, $`1 - x` is a unit as soon as the Gauss norm
+$`|x| = \sup_n \|a_n\|` is less than $`1`: its inverse is the geometric series $`\sum_k x^k`, which
+converges coefficientwise because $`|x^k| \le \|1\| \, |x|^k`
+({forward}`TauCeti.AmiceRing.isUnit_one_sub`).
 
 ## Main definitions
 
-* `TauCeti.amiceCoeff`: the `R`-module of bounded families tending to zero at `-∞`.
-* `TauCeti.AmiceRing`: the Amice ring, with its `Ring`, `CommRing` and `Algebra` instances, its
-  Laurent monomials and its integral subring
-  `O_E = TauCeti.IsConvolutionRing.integral (amiceCoeff R)`, all from
-  `TauCeti.instIsConvolutionRingAmiceCoeff`.
-* `TauCeti.RobbaRing.boundedToAmice`: the embedding of the bounded Robba ring into `E`.
+* {forward}`TauCeti.amiceCoeff`: the $`R`-module of bounded families tending to zero at $`-\infty`.
+* {forward}`TauCeti.AmiceRing`: the Amice ring, with its {name}`Ring`, {name}`CommRing` and
+  {name}`Algebra` instances, its Laurent monomials and its integral subring
+  $`O_E` $`=` {forward_lean (ns := TauCeti)}`IsConvolutionRing.integral (amiceCoeff R)`, all from
+  {forward}`TauCeti.instIsConvolutionRingAmiceCoeff`.
+* {forward}`TauCeti.RobbaRing.boundedToAmice`: the embedding of the bounded Robba ring into $`E`.
 
 ## Main results
 
-* `TauCeti.coeff_coe_mem_amiceCoeff`: the coefficient family of a power series with bounded
+* {forward}`TauCeti.coeff_coe_mem_amiceCoeff`: the coefficient family of a power series with bounded
   coefficients, as a formal Laurent series, is an Amice family.
-* `TauCeti.addRingConvolution_mem_amiceCoeff`: the convolution of two Amice families is an Amice
-  family.
-* `TauCeti.instIsConvolutionRingAmiceCoeff`: over a complete ultrametric ring, the coefficients
-  of a product of Amice families are convergent convolution sums, and the triple products are
-  summable.
-* `TauCeti.AmiceRing.laurentGaussNorm_mul_le`: the Gauss norm on the Amice ring is
+* {forward}`TauCeti.addRingConvolution_mem_amiceCoeff`: the convolution of two Amice families is an
+  Amice family.
+* {forward}`TauCeti.instIsConvolutionRingAmiceCoeff`: over a complete ultrametric ring, the
+  coefficients of a product of Amice families are convergent convolution sums, and the triple
+  products are summable.
+* {forward}`TauCeti.AmiceRing.laurentGaussNorm_mul_le`: the Gauss norm on the Amice ring is
   submultiplicative.
-* `TauCeti.AmiceRing.isUnit_one_sub`: over a complete ultrametric normed commutative ring, `1 - x`
-  is a unit when the Gauss norm of `x` is less than `1`.
-* `TauCeti.RobbaRing.boundedToAmice_injective`, `TauCeti.RobbaRing.mem_range_boundedToAmice`: the
-  bounded Robba ring is the subring of the Amice ring of series converging on some annulus.
+* {forward}`TauCeti.AmiceRing.isUnit_one_sub`: over a complete ultrametric normed commutative ring,
+  $`1 - x` is a unit when the Gauss norm of $`x` is less than $`1`.
+* {forward}`TauCeti.RobbaRing.boundedToAmice_injective`,
+  {forward}`TauCeti.RobbaRing.mem_range_boundedToAmice`: the bounded Robba ring is the subring of
+  the Amice ring of series converging on some annulus.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview*, Int. J. Number
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_, Int. J. Number
   Theory 1 (2005), Definition 3.5.1.
-* K. S. Kedlaya, *A p-adic local monodromy theorem*, Ann. of Math. 160 (2004), §2.3.
+* K. S. Kedlaya, _A p-adic local monodromy theorem_, Ann. of Math. 160 (2004), §2.3.
 -/
 
 public section
@@ -87,8 +93,8 @@ section Coeff
 
 variable (R) [SeminormedRing R]
 
-/-- The `R`-module of coefficient families of the Amice ring: the families `a : ℤ → R` with bounded
-norms that tend to zero as `n → -∞`. -/
+/-- The {lean}`R`-module of coefficient families of the Amice ring: the families
+$`a : \mathbb{Z} \to R` with bounded norms that tend to zero as $`n \to -\infty`. -/
 def amiceCoeff : Submodule R (ℤ → R) where
   carrier := {a | BddAbove (Set.range fun n ↦ ‖a n‖) ∧ Tendsto a atBot (𝓝 0)}
   zero_mem' := ⟨⟨0, Set.forall_mem_range.2 fun _ ↦ by simp⟩, tendsto_const_nhds⟩
@@ -108,9 +114,9 @@ theorem mem_amiceCoeff {a : ℤ → R} :
     a ∈ amiceCoeff R ↔ BddAbove (Set.range fun n ↦ ‖a n‖) ∧ Tendsto a atBot (𝓝 0) :=
   (Iff.rfl)
 
-/-- The weighted coefficient norms at radius `1` of an Amice family are bounded above, so the
-Gauss-norm lemmas such as `TauCeti.le_laurentGaussNorm` and
-`TauCeti.laurentGaussNorm_addRingConvolution_le` apply to it at `ρ = 1`. -/
+/-- The weighted coefficient norms at radius $`1` of an Amice family are bounded above, so the
+Gauss-norm lemmas such as {name}`TauCeti.le_laurentGaussNorm` and
+{name}`TauCeti.laurentGaussNorm_addRingConvolution_le` apply to it at $`\rho = 1`. -/
 theorem bddAbove_of_mem_amiceCoeff {a : ℤ → R} (ha : a ∈ amiceCoeff R) :
     BddAbove (Set.range fun n ↦ ‖a n‖ * (1 : ℝ) ^ n) := by
   simpa using ha.1
@@ -129,13 +135,13 @@ theorem coeff_coe_mem_amiceCoeff {C : ℝ} {f : R⟦X⟧} (hf : ∀ k, ‖PowerS
   filter_upwards [eventually_lt_atBot 0] with n hn
   simp [PowerSeries.coeff_coe, hn]
 
-/-- The family equal to `1` in every negative degree and to `0` elsewhere is bounded but does not
-tend to zero at `-∞`, so it is not an Amice family. -/
+/-- The family equal to $`1` in every negative degree and to $`0` elsewhere is bounded but does not
+tend to zero at $`-\infty`, so it is not an Amice family. -/
 theorem indicator_Iio_one_notMem_amiceCoeff [NormOneClass R] :
     (Set.Iio 0).indicator 1 ∉ amiceCoeff R := fun h ↦
   not_tendsto_indicator_Iio_one_atBot h.2
 
-/-- A family in `amiceCoeff R` has a nonnegative bound on its coefficient norms. -/
+/-- A family in {lean}`amiceCoeff R` has a nonnegative bound on its coefficient norms. -/
 private theorem exists_norm_le_of_mem_amiceCoeff {a : ℤ → R} (ha : a ∈ amiceCoeff R) :
     ∃ A, 0 ≤ A ∧ ∀ n, ‖a n‖ ≤ A := by
   obtain ⟨A, hA⟩ := ha.1
@@ -149,8 +155,8 @@ section Convolution
 
 variable [SeminormedRing R] {a b c : ℤ → R}
 
-/-- The terms `a (n - y) * b y` of the `n`-th convolution coefficient of two Amice families tend
-to zero along the cofinite filter. -/
+/-- The terms $`a(n - y) \cdot b(y)` of the {lean}`n`-th convolution coefficient of two Amice
+families tend to zero along the cofinite filter. -/
 private theorem tendsto_mul_sub_of_mem_amiceCoeff (ha : a ∈ amiceCoeff R)
     (hb : b ∈ amiceCoeff R) (n : ℤ) : Tendsto (fun y ↦ a (n - y) * b y) cofinite (𝓝 0) := by
   obtain ⟨A, -, hA⟩ := exists_norm_le_of_mem_amiceCoeff ha
@@ -161,8 +167,8 @@ private theorem tendsto_mul_sub_of_mem_amiceCoeff (ha : a ∈ amiceCoeff R)
     tendsto_atTop_atBot.2 fun m ↦ ⟨n - m, fun y hy ↦ by omega⟩
   exact (ha.2.comp hsub).zero_mul_isBoundedUnder_le (isBoundedUnder_of ⟨B, fun y ↦ hB _⟩)
 
-/-- The products `a i * b j * c (n - i - j)` of three Amice families tend to zero along the
-cofinite filter of `ℤ × ℤ`. -/
+/-- The products $`a(i) \cdot b(j) \cdot c(n - i - j)` of three Amice families tend to zero along
+the cofinite filter of $`\mathbb{Z} \times \mathbb{Z}`. -/
 private theorem tendsto_mul_mul_sub_of_mem_amiceCoeff (ha : a ∈ amiceCoeff R)
     (hb : b ∈ amiceCoeff R) (hc : c ∈ amiceCoeff R) (n : ℤ) :
     Tendsto (fun p : ℤ × ℤ ↦ a p.1 * b p.2 * c (n - p.1 - p.2)) cofinite (𝓝 0) := by
@@ -192,8 +198,8 @@ private theorem tendsto_mul_mul_sub_of_mem_amiceCoeff (ha : a ∈ amiceCoeff R)
 
 variable [IsUltrametricDist R]
 
-/-- **The convolution of two Amice families is an Amice family**: its coefficient norms are bounded
-by the product of the bounds, and it tends to zero at `-∞`. -/
+/-- *The convolution of two Amice families is an Amice family*: its coefficient norms are bounded
+by the product of the bounds, and it tends to zero at $`-\infty`. -/
 theorem addRingConvolution_mem_amiceCoeff (ha : a ∈ amiceCoeff R) (hb : b ∈ amiceCoeff R) :
     a ⋆ᵣ₊ b ∈ amiceCoeff R := by
   obtain ⟨A, -, hA⟩ := exists_norm_le_of_mem_amiceCoeff ha
@@ -231,9 +237,9 @@ theorem addConvolutionExists_of_mem_amiceCoeff (ha : a ∈ amiceCoeff R) (hb : b
       (tendsto_mul_sub_of_mem_amiceCoeff ha hb n)).congr fun y ↦ by simp
 
 open DiscreteConvolution in
-/-- Over a complete ultrametric ring, the triple products `a i * b j * c k` over the triples with
-`i + j + k = n` of three Amice families form a summable family, indexed as in
-`DiscreteConvolution.addRingConvolution_assoc`. -/
+/-- Over a complete ultrametric ring, the triple products $`a(i) \cdot b(j) \cdot c(k)` over the
+triples with $`i + j + k = n` of three Amice families form a summable family, indexed as in
+{name}`DiscreteConvolution.addRingConvolution_assoc`. -/
 theorem summable_sigma_addFiber_mul_mul_of_mem_amiceCoeff (ha : a ∈ amiceCoeff R)
     (hb : b ∈ amiceCoeff R) (hc : c ∈ amiceCoeff R) (n : ℤ) :
     Summable fun σ : Σ p : addFiber n, addFiber p.val.1 ↦
@@ -250,8 +256,8 @@ theorem summable_sigma_addFiber_mul_mul_of_mem_amiceCoeff (ha : a ∈ amiceCoeff
   omega
 
 /-- Over a complete ultrametric seminormed ring the Amice coefficient families satisfy the
-`IsConvolutionRing` hypotheses; they form a ring under convolution when `R` is moreover normed
-(hence `T3`). -/
+{name}`IsConvolutionRing` hypotheses; they form a ring under convolution when {lean}`R` is moreover
+normed (hence $`T_3`). -/
 instance instIsConvolutionRingAmiceCoeff : IsConvolutionRing (amiceCoeff R) where
   single_mem := single_mem_amiceCoeff
   addRingConvolution_mem := addRingConvolution_mem_amiceCoeff
@@ -263,10 +269,10 @@ end Convolution
 /-! ### The Amice ring -/
 
 variable (R) in
-/-- **The Amice ring** `E` over `R`: the Laurent series `∑_{n ∈ ℤ} aₙ tⁿ` with bounded
-coefficients tending to zero as `n → -∞`, with the convolution product. Its ring structure needs
-`R` normed (not just seminormed), complete and ultrametric
-(`TauCeti.instIsConvolutionRingAmiceCoeff` and `TauCeti.IsConvolutionRing.instRing`). -/
+/-- *The Amice ring* $`E` over {lean}`R`: the Laurent series $`\sum_{n \in \mathbb{Z}} a_n t^n` with
+bounded coefficients tending to zero as $`n \to -\infty`, with the convolution product. Its ring
+structure needs {lean}`R` normed (not just seminormed), complete and ultrametric
+({name}`TauCeti.instIsConvolutionRingAmiceCoeff` and {name}`TauCeti.IsConvolutionRing.instRing`). -/
 abbrev AmiceRing [SeminormedRing R] : Type _ :=
   amiceCoeff R
 
@@ -277,18 +283,18 @@ open IsConvolutionRing
 /-! ### The geometric series -/
 
 /-- Every coefficient of an element of the Amice ring has norm at most its Gauss norm
-`sup_n ‖aₙ‖`. -/
+$`\sup_n \|a_n\|`. -/
 theorem norm_coe_apply_le_laurentGaussNorm {R : Type*} [SeminormedRing R] (f : AmiceRing R)
     (n : ℤ) : ‖(f : ℤ → R) n‖ ≤ laurentGaussNorm 1 (f : ℤ → R) := by
   simpa using le_laurentGaussNorm (bddAbove_of_mem_amiceCoeff f.property) n
 
-/-- The coefficients of an element of the Amice ring all have norm at most `1` exactly when its
-Gauss norm is at most `1`. -/
+/-- The coefficients of an element of the Amice ring all have norm at most $`1` exactly when its
+Gauss norm is at most $`1`. -/
 theorem forall_norm_coe_apply_le_one_iff {R : Type*} [SeminormedRing R] {f : AmiceRing R} :
     (∀ n, ‖(f : ℤ → R) n‖ ≤ 1) ↔ laurentGaussNorm 1 (f : ℤ → R) ≤ 1 := by
   simpa using (laurentGaussNorm_le_iff (C := 1) (bddAbove_of_mem_amiceCoeff f.property)).symm
 
-/-- **The Gauss norm is submultiplicative** on the Amice ring: `|fg| ≤ |f| |g|`. -/
+/-- *The Gauss norm is submultiplicative* on the Amice ring: $`|fg| \le |f| |g|`. -/
 theorem laurentGaussNorm_mul_le {R : Type*} [SeminormedRing R] [IsUltrametricDist R]
     [CompleteSpace R] (f g : AmiceRing R) :
     laurentGaussNorm 1 ((f * g : AmiceRing R) : ℤ → R) ≤
@@ -301,7 +307,7 @@ section Ring
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
 
-/-- The coefficients of a power `xᵏ` in the Amice ring have norm at most `‖1‖ |x|ᵏ`. -/
+/-- The coefficients of a power $`x^k` in the Amice ring have norm at most $`\|1\| \, |x|^k`. -/
 private theorem norm_coe_pow_apply_le (x : AmiceRing R) (k : ℕ) (n : ℤ) :
     ‖((x ^ k : AmiceRing R) : ℤ → R) n‖ ≤ ‖(1 : R)‖ * laurentGaussNorm 1 (x : ℤ → R) ^ k := by
   refine (norm_coe_apply_le_laurentGaussNorm _ n).trans ?_
@@ -312,9 +318,9 @@ private theorem norm_coe_pow_apply_le (x : AmiceRing R) (k : ℕ) (n : ℤ) :
     exact (laurentGaussNorm_mul_le _ _).trans
       (mul_le_mul_of_nonneg_right ih (laurentGaussNorm_nonneg _ _))
 
-/-- If the Gauss norm of `x` is less than `1`, the coefficientwise sum `∑_k xᵏ` converges, and it
-is an Amice family: its coefficients are bounded by `‖1‖`, and below some degree the finitely many
-powers that are not already small are small. -/
+/-- If the Gauss norm of {lean}`x` is less than $`1`, the coefficientwise sum $`\sum_k x^k`
+converges, and it is an Amice family: its coefficients are bounded by $`\|1\|`, and below some
+degree the finitely many powers that are not already small are small. -/
 private theorem summable_coe_pow_apply_and_tsum_mem_amiceCoeff {x : AmiceRing R}
     (hx : laurentGaussNorm 1 (x : ℤ → R) < 1) :
     (∀ n, Summable fun k : ℕ ↦ ((x ^ k : AmiceRing R) : ℤ → R) n) ∧
@@ -344,9 +350,9 @@ private theorem summable_coe_pow_apply_and_tsum_mem_amiceCoeff {x : AmiceRing R}
   · exact (hn k (Finset.mem_range.2 hk)).le
   · exact (norm_coe_pow_apply_le x k n).trans (hM k hk).le
 
-/-- **The geometric series in the Amice ring**: over a complete ultrametric normed commutative
-ring, if the Gauss norm of `x` is less than `1`, then `1 - x` is a unit. The proof inverts it by
-the coefficientwise geometric series `∑_k xᵏ`. -/
+/-- *The geometric series in the Amice ring*: over a complete ultrametric normed commutative ring,
+if the Gauss norm of {lean}`x` is less than $`1`, then $`1 - x` is a unit. The proof inverts it by
+the coefficientwise geometric series $`\sum_k x^k`. -/
 theorem isUnit_one_sub {x : AmiceRing R} (hx : laurentGaussNorm 1 (x : ℤ → R) < 1) :
     IsUnit (1 - x) := by
   set r := laurentGaussNorm 1 (x : ℤ → R)
@@ -396,8 +402,8 @@ theorem coe_mem_amiceCoeff {f : RobbaRing R} (hf : f ∈ bounded R) :
   ⟨mem_bounded.1 hf, tendsto_atBot_of_mem_robbaCoeff f.property⟩
 
 variable (R) in
-/-- **The embedding of the bounded Robba ring `R^bd` into the Amice ring `E`**, the identity on
-coefficients. -/
+/-- *The embedding of the bounded Robba ring $`R^{\mathrm{bd}}` into the Amice ring $`E`*, the
+identity on coefficients. -/
 noncomputable def boundedToAmice : bounded R →ₐ[R] AmiceRing R where
   toFun f := ⟨f.val, coe_mem_amiceCoeff f.property⟩
   map_one' := Subtype.ext <| by simp
@@ -416,15 +422,15 @@ theorem boundedToAmice_injective : Function.Injective (boundedToAmice R) :=
   fun _ _ h ↦ Subtype.ext <| Subtype.ext <| by
     simpa using congr_arg (fun g : AmiceRing R ↦ (g : ℤ → R)) h
 
-/-- The embedding of the bounded Robba ring into the Amice ring sends each monomial `c tⁿ` to the
-monomial `c tⁿ`. -/
+/-- The embedding of the bounded Robba ring into the Amice ring sends each monomial $`c t^n` to the
+monomial $`c t^n`. -/
 @[simp]
 theorem boundedToAmice_monomial (n : ℤ) (c : R) :
     boundedToAmice R ⟨monomial n c, monomial_mem_bounded n c⟩ = (monomial n c : AmiceRing R) :=
   Subtype.ext <| by simp
 
-/-- **`R^bd = R ∩ E`**: an element of the Amice ring comes from the bounded Robba ring exactly when
-its coefficients converge on some annulus `r < |t| < 1`. -/
+/-- *$`R^{\mathrm{bd}} = R \cap E`*: an element of the Amice ring comes from the bounded Robba ring
+exactly when its coefficients converge on some annulus $`r < |t| < 1`. -/
 theorem mem_range_boundedToAmice {g : AmiceRing R} :
     g ∈ (boundedToAmice R).range ↔ (g : ℤ → R) ∈ robbaCoeff R := by
   refine ⟨?_, fun hg ↦

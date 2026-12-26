@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Spectrum.Prime.LocallyConstant.Basic
 
+set_option doc.verso true
+
 /-!
 # Base change of clopen coefficient factors
 
@@ -51,8 +53,8 @@ theorem fiberRingMap_algebraMap (f : LocallyConstant (PrimeSpectrum R) α) (φ :
       algebraMap S (g.fiberRing a) (φ x) :=
   Ideal.quotient_map_mkₐ _ _ _
 
-/-- An algebra whose spectrum maps into the fibre over `a` is an algebra over the fibre ring: the
-structure map factors through it. -/
+/-- An algebra whose spectrum maps into the fibre over {lean}`a` is an algebra over the fibre ring:
+the structure map factors through it. -/
 theorem nonempty_algHom_fiberRing [Algebra R S] (f : LocallyConstant (PrimeSpectrum R) α) {a : α}
     (h : ∀ q : PrimeSpectrum S, f (q.comap (algebraMap R S)) = a) :
     Nonempty (f.fiberRing a →ₐ[R] S) := by

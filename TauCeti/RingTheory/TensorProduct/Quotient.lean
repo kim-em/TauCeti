@@ -8,38 +8,48 @@ module
 public import Mathlib.RingTheory.TensorProduct.Pi
 public import Mathlib.RingTheory.TensorProduct.Quotient
 public import TauCeti.RingTheory.TensorProduct.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of quotient algebras
 
-This file complements `Mathlib.RingTheory.TensorProduct.Quotient` with algebra equivalences for
-tensor products involving quotient algebras:
+This file complements {module}`Mathlib.RingTheory.TensorProduct.Quotient` with algebra equivalences
+for tensor products involving quotient algebras:
 
-* `TauCeti.quotient_map_isPushout`: quotienting an algebra by an extended ideal is base change.
-* **Double-quotient comparison** (`Algebra.TensorProduct.quotientTensorQuotientEquiv`): quotienting
-  both factors of a tensor product is the same as quotienting the tensor product by the sum of the
-  two extended ideals. This is the algebra analogue of Mathlib's linear
-  `TensorProduct.quotientTensorQuotientEquiv`, constructed from `Algebra.TensorProduct.map_ker` and
-  `Ideal.quotientKerAlgEquivOfSurjective`.
-* **Ideals killed under base change** (`Algebra.TensorProduct.tensorQuotientEquivOfLeKer`,
-  `Algebra.TensorProduct.tensorQuotientEquivOfLeMap`,
-  `Algebra.TensorProduct.ker_includeRight_of_surjective`): when an ideal `J` of an `R`-algebra `T`
-  lies in the kernel of `Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T` (in particular,
-  when `A = R ⧸ I` and `J ≤ I.map (algebraMap R T)`), its extended ideal in `A ⊗[R] T` is `⊥`, so
-  `Algebra.TensorProduct.tensorQuotientEquiv` collapses to an equivalence `A ⊗[R] (T ⧸ J) ≃ₐ[S]
-  A ⊗[R] T`; conversely, whenever `algebraMap R S` is surjective, the kernel of `includeRight` into
-  `S ⊗[R] T` is `(RingHom.ker (algebraMap R S)).map (algebraMap R T)`.
-* **Quotients of multivariate polynomials** (`MvPolynomial.quotientTensorQuotientEquivSum`):
-  transporting the double-quotient comparison along `MvPolynomial.tensorEquivSum`, the tensor
-  product of quotients of `R[X_σ]` and `R[X_ι]` is the quotient of `R[X_(σ ⊕ ι)]` by the images of
-  the two ideals under `rename Sum.inl` and `rename Sum.inr`.
-* **Base change of finite products of quotients**
-  (`TauCeti.Algebra.TensorProduct.tensorPiQuotEquiv`): base change of a finite product of quotient
-  rings is the product of the quotients by the extended ideals. This comparison is used for base
-  change and descent of totally split algebras.
-* **Normal forms and annihilation in `M ⊗[R] (R ⧸ I)`** (`Ideal.exists_tmul_one_eq`,
-  `TensorProduct.smul_eq_zero_of_mem_of_quotient`): every element of `M ⊗[R] (R ⧸ I)` has the form
-  `x ⊗ 1`, and every element of `I` annihilates `M ⊗[R] (R ⧸ I)`.
+* {forward}`TauCeti.quotient_map_isPushout`: quotienting an algebra by an extended ideal is base
+  change.
+* *Double-quotient comparison* ({forward}`Algebra.TensorProduct.quotientTensorQuotientEquiv`):
+  quotienting both factors of a tensor product is the same as quotienting the tensor product by the
+  sum of the two extended ideals. This is the algebra analogue of Mathlib's linear
+  {name}`TensorProduct.quotientTensorQuotientEquiv`, constructed from
+  {name}`Algebra.TensorProduct.map_ker` and {name}`Ideal.quotientKerAlgEquivOfSurjective`.
+* *Ideals killed under base change* ({forward}`Algebra.TensorProduct.tensorQuotientEquivOfLeKer`,
+  {forward}`Algebra.TensorProduct.tensorQuotientEquivOfLeMap`,
+  {forward}`Algebra.TensorProduct.ker_includeRight_of_surjective`): when an ideal $`J` of an
+  $`R`-algebra $`T` lies in the kernel of the $`R`-algebra map
+  {name}`Algebra.TensorProduct.includeRight` from $`T` to $`A \otimes_{R} T` (in particular, when
+  $`A = R / I` and $`J \le \operatorname{map}(\operatorname{algebraMap}(R, T))(I)`), its extended
+  ideal in $`A \otimes_{R} T` is $`\bot`, so {name}`Algebra.TensorProduct.tensorQuotientEquiv`
+  collapses to an equivalence $`A \otimes_{R} (T / J) \simeq A \otimes_{R} T` of $`S`-algebras;
+  conversely, whenever $`\operatorname{algebraMap}(R, S)` is surjective, the kernel of
+  {name}`Algebra.TensorProduct.includeRight` into $`S \otimes_{R} T` is
+  $`\operatorname{map}(\operatorname{algebraMap}(R, T))(\ker(\operatorname{algebraMap}(R, S)))`.
+* *Quotients of multivariate polynomials* ({forward}`MvPolynomial.quotientTensorQuotientEquivSum`):
+  transporting the double-quotient comparison along {name}`MvPolynomial.tensorEquivSum`, the tensor
+  product of quotients of $`R[X_{\sigma}]` and $`R[X_{\iota}]` is the quotient of
+  $`R[X_{\sigma \oplus \iota}]` by the images of the two ideals under
+  {name (full := MvPolynomial.rename)}`rename` {name}`Sum.inl` and
+  {name (full := MvPolynomial.rename)}`rename` {name}`Sum.inr`.
+* *Base change of finite products of quotients*
+  ({forward}`TauCeti.Algebra.TensorProduct.tensorPiQuotEquiv`): base change of a finite product of
+  quotient rings is the product of the quotients by the extended ideals. This comparison is used for
+  base change and descent of totally split algebras.
+* *Normal forms and annihilation in $`M \otimes_{R} (R / I)`* ({forward}`Ideal.exists_tmul_one_eq`,
+  {forward}`TensorProduct.smul_eq_zero_of_mem_of_quotient`): every element of
+  $`M \otimes_{R} (R / I)` has the form $`x \otimes 1`, and every element of $`I` annihilates
+  $`M \otimes_{R} (R / I)`.
 -/
 
 public section
@@ -56,7 +66,8 @@ theorem Ideal.tmul_one_eq_zero_iff_mem_map {R B : Type*} [CommRing R] [CommRing 
   rw [← Algebra.TensorProduct.quotIdealMapEquivTensorQuot_mk B I, map_eq_zero_iff e e.injective,
     Ideal.Quotient.eq_zero_iff_mem]
 
-/-- The quotient of `B` by the extension of `I` is the base change of `B` along `A → A ⧸ I`. -/
+/-- The quotient of {lean}`B` by the extension of {lean}`I` is the base change of {lean}`B` along
+$`A \to A / I`. -/
 theorem TauCeti.quotient_map_isPushout {A : Type*} (B : Type*)
     [CommRing A] [CommRing B] [Algebra A B] (I : Ideal A) :
     Algebra.IsPushout A B (A ⧸ I) (B ⧸ I.map (algebraMap A B)) := by
@@ -126,8 +137,8 @@ variable {R : Type*} (S : Type*) {T A : Type*}
   [CommRing R] [CommRing S] [Algebra R S] [CommRing T] [Algebra R T]
   [CommRing A] [Algebra R A] [Algebra S A] [IsScalarTower R S A]
 
-/-- Quotienting `T` by an ideal killed by `includeRight : T →ₐ[R] A ⊗[R] T` leaves `A ⊗[R] T`
-unchanged as an `S`-algebra. -/
+/-- Quotienting {lean}`T` by an ideal killed by {lean}`includeRight : T →ₐ[R] A ⊗[R] T` leaves
+$`A \otimes_{R} T` unchanged as an {lean}`S`-algebra. -/
 noncomputable def tensorQuotientEquivOfLeKer {J : Ideal T}
     (hJ : J ≤ RingHom.ker (includeRight (R := R) (A := A) (B := T) : T →+* A ⊗[R] T)) :
     A ⊗[R] (T ⧸ J) ≃ₐ[S] A ⊗[R] T :=
@@ -136,8 +147,8 @@ noncomputable def tensorQuotientEquivOfLeKer {J : Ideal T}
       ((Ideal.map_eq_bot_iff_le_ker includeRightRingHom).mpr hJ)).trans <|
       AlgEquiv.quotientBot S (A ⊗[R] T)
 
-/-- `tensorQuotientEquivOfLeKer` acts on pure tensors by dropping the quotient map in the right
-factor. -/
+/-- {name}`tensorQuotientEquivOfLeKer` acts on pure tensors by dropping the quotient map in the
+right factor. -/
 @[simp]
 theorem tensorQuotientEquivOfLeKer_tmul {J : Ideal T}
     (hJ : J ≤ RingHom.ker (includeRight (R := R) (A := A) (B := T) : T →+* A ⊗[R] T))
@@ -147,7 +158,7 @@ theorem tensorQuotientEquivOfLeKer_tmul {J : Ideal T}
     tensorQuotientEquiv_apply_tmul (R := R), Ideal.quotientEquivAlgOfEq_mk,
     AlgEquiv.quotientBot_mk]
 
-/-- The inverse of `tensorQuotientEquivOfLeKer` reduces the right factor modulo `J`. -/
+/-- The inverse of {name}`tensorQuotientEquivOfLeKer` reduces the right factor modulo {lean}`J`. -/
 @[simp]
 theorem tensorQuotientEquivOfLeKer_symm_tmul {J : Ideal T}
     (hJ : J ≤ RingHom.ker (includeRight (R := R) (A := A) (B := T) : T →+* A ⊗[R] T))
@@ -163,8 +174,8 @@ section Map
 
 variable {R T : Type*} [CommRing R] [CommRing T] [Algebra R T]
 
-/-- Quotienting `T` by an ideal contained in `IT` leaves `(R ⧸ I) ⊗[R] T` unchanged as an
-`(R ⧸ I)`-algebra. -/
+/-- Quotienting {lean}`T` by an ideal contained in $`IT` leaves $`(R / I) \otimes_{R} T` unchanged
+as an $`(R / I)`-algebra. -/
 noncomputable def tensorQuotientEquivOfLeMap (I : Ideal R) {J : Ideal T}
     (hJ : J ≤ I.map (algebraMap R T)) :
     (R ⧸ I) ⊗[R] (T ⧸ J) ≃ₐ[R ⧸ I] (R ⧸ I) ⊗[R] T :=
@@ -173,23 +184,24 @@ noncomputable def tensorQuotientEquivOfLeMap (I : Ideal R) {J : Ideal T}
       ← quotIdealMapEquivQuotTensor_mk T I x,
       Ideal.Quotient.eq_zero_iff_mem.mpr (hJ hx), map_zero]
 
-/-- `tensorQuotientEquivOfLeMap` acts on pure tensors by dropping the quotient map in the right
-factor. -/
+/-- {name}`tensorQuotientEquivOfLeMap` acts on pure tensors by dropping the quotient map in the
+right factor. -/
 @[simp]
 theorem tensorQuotientEquivOfLeMap_tmul (I : Ideal R) {J : Ideal T}
     (hJ : J ≤ I.map (algebraMap R T)) (x : R ⧸ I) (t : T) :
     tensorQuotientEquivOfLeMap I hJ (x ⊗ₜ[R] Ideal.Quotient.mk J t) = x ⊗ₜ[R] t :=
   tensorQuotientEquivOfLeKer_tmul (R ⧸ I) _ x t
 
-/-- The inverse of `tensorQuotientEquivOfLeMap` reduces the right factor modulo `J`. -/
+/-- The inverse of {name}`tensorQuotientEquivOfLeMap` reduces the right factor modulo {lean}`J`. -/
 @[simp]
 theorem tensorQuotientEquivOfLeMap_symm_tmul (I : Ideal R) {J : Ideal T}
     (hJ : J ≤ I.map (algebraMap R T)) (x : R ⧸ I) (t : T) :
     (tensorQuotientEquivOfLeMap I hJ).symm (x ⊗ₜ[R] t) = x ⊗ₜ[R] Ideal.Quotient.mk J t :=
   tensorQuotientEquivOfLeKer_symm_tmul (R ⧸ I) _ x t
 
-/-- If `algebraMap R S` is surjective, then the kernel of `includeRight : T →ₐ[R] S ⊗[R] T` is
-the extension of `ker (algebraMap R S)` to `T`. -/
+/-- If {lean}`algebraMap R S` is surjective, then the kernel of
+{lean}`includeRight : T →ₐ[R] S ⊗[R] T` is the extension of {lean}`RingHom.ker (algebraMap R S)` to
+{lean}`T`. -/
 theorem ker_includeRight_of_surjective {S : Type*} [CommRing S] [Algebra R S]
     (hS : Function.Surjective (algebraMap R S)) :
     RingHom.ker (includeRight (R := R) (A := S) (B := T)).toRingHom =
@@ -215,9 +227,12 @@ section QuotientSum
 
 variable {R σ ι : Type*} [CommRing R]
 
-/-- The tensor product of quotients of `R[X_σ]` and `R[X_ι]` is the quotient of `R[X_(σ ⊕ ι)]` by
-the images of the two ideals under `rename Sum.inl` and `rename Sum.inr`. The equivalence sends
-`[p] ⊗ [q]` to the class of `rename Sum.inl p * rename Sum.inr q`. -/
+/-- The tensor product of quotients of $`R[X_{\sigma}]` and $`R[X_{\iota}]` is the quotient of
+$`R[X_{\sigma \oplus \iota}]` by the images of the two ideals under
+{name (full := MvPolynomial.rename)}`rename` {name}`Sum.inl` and
+{name (full := MvPolynomial.rename)}`rename` {name}`Sum.inr`. The equivalence sends
+$`[p] \otimes [q]` to the class of
+$`\operatorname{rename}(\operatorname{inl})(p) \cdot \operatorname{rename}(\operatorname{inr})(q)`. -/
 noncomputable def quotientTensorQuotientEquivSum (I : Ideal (MvPolynomial σ R))
     (J : Ideal (MvPolynomial ι R)) :
     (MvPolynomial σ R ⧸ I) ⊗[R] (MvPolynomial ι R ⧸ J) ≃ₐ[R]
@@ -231,8 +246,8 @@ noncomputable def quotientTensorQuotientEquivSum (I : Ideal (MvPolynomial σ R))
       rw [Ideal.map_sup, ← AlgEquiv.toAlgHom_toRingHom, Ideal.map_mapₐ, Ideal.map_mapₐ]
       congr 2 <;> ext p <;> simp))
 
-/-- `quotientTensorQuotientEquivSum` sends `[p] ⊗ [q]` to the class of
-`rename Sum.inl p * rename Sum.inr q`. -/
+/-- {name}`quotientTensorQuotientEquivSum` sends $`[p] \otimes [q]` to the class of
+{lean}`rename Sum.inl p * rename Sum.inr q`. -/
 @[simp]
 theorem quotientTensorQuotientEquivSum_tmul (I : Ideal (MvPolynomial σ R))
     (J : Ideal (MvPolynomial ι R)) (p : MvPolynomial σ R) (q : MvPolynomial ι R) :
@@ -243,7 +258,8 @@ theorem quotientTensorQuotientEquivSum_tmul (I : Ideal (MvPolynomial σ R))
     ← mul_one p, ← one_mul q, ← Algebra.TensorProduct.tmul_mul_tmul, map_mul, mul_one, one_mul,
     tensorEquivSum_tmul_one, tensorEquivSum_one_tmul, Algebra.algebraMap_self, map_id]
 
-/-- `quotientTensorQuotientEquivSum` sends `[p] ⊗ 1` to the class of `rename Sum.inl p`. -/
+/-- {name}`quotientTensorQuotientEquivSum` sends $`[p] \otimes 1` to the class of
+{lean}`rename Sum.inl p`. -/
 @[simp]
 theorem quotientTensorQuotientEquivSum_tmul_one (I : Ideal (MvPolynomial σ R))
     (J : Ideal (MvPolynomial ι R)) (p : MvPolynomial σ R) :
@@ -251,7 +267,8 @@ theorem quotientTensorQuotientEquivSum_tmul_one (I : Ideal (MvPolynomial σ R))
       Ideal.Quotient.mk _ (rename Sum.inl p) := by
   simpa only [map_one, mul_one] using quotientTensorQuotientEquivSum_tmul I J p 1
 
-/-- `quotientTensorQuotientEquivSum` sends `1 ⊗ [q]` to the class of `rename Sum.inr q`. -/
+/-- {name}`quotientTensorQuotientEquivSum` sends $`1 \otimes [q]` to the class of
+{lean}`rename Sum.inr q`. -/
 @[simp]
 theorem quotientTensorQuotientEquivSum_one_tmul (I : Ideal (MvPolynomial σ R))
     (J : Ideal (MvPolynomial ι R)) (q : MvPolynomial ι R) :
@@ -259,8 +276,8 @@ theorem quotientTensorQuotientEquivSum_one_tmul (I : Ideal (MvPolynomial σ R))
       Ideal.Quotient.mk _ (rename Sum.inr q) := by
   simpa only [map_one, one_mul] using quotientTensorQuotientEquivSum_tmul I J 1 q
 
-/-- The inverse of `quotientTensorQuotientEquivSum` sends the class of `rename Sum.inl p` to
-`[p] ⊗ 1`. -/
+/-- The inverse of {name}`quotientTensorQuotientEquivSum` sends the class of
+{lean}`rename Sum.inl p` to $`[p] \otimes 1`. -/
 @[simp]
 theorem quotientTensorQuotientEquivSum_symm_mk_rename_inl (I : Ideal (MvPolynomial σ R))
     (J : Ideal (MvPolynomial ι R)) (p : MvPolynomial σ R) :
@@ -268,8 +285,8 @@ theorem quotientTensorQuotientEquivSum_symm_mk_rename_inl (I : Ideal (MvPolynomi
       Ideal.Quotient.mk I p ⊗ₜ 1 := by
   rw [AlgEquiv.symm_apply_eq, quotientTensorQuotientEquivSum_tmul_one]
 
-/-- The inverse of `quotientTensorQuotientEquivSum` sends the class of `rename Sum.inr q` to
-`1 ⊗ [q]`. -/
+/-- The inverse of {name}`quotientTensorQuotientEquivSum` sends the class of
+{lean}`rename Sum.inr q` to $`1 \otimes [q]`. -/
 @[simp]
 theorem quotientTensorQuotientEquivSum_symm_mk_rename_inr (I : Ideal (MvPolynomial σ R))
     (J : Ideal (MvPolynomial ι R)) (q : MvPolynomial ι R) :
@@ -330,7 +347,7 @@ end TauCeti.Algebra.TensorProduct
 
 section ModuleQuotient
 
-/-- Every element of `M ⊗[R] (R ⧸ I)` has the form `x ⊗ 1`. -/
+/-- Every element of $`M \otimes_{R} (R / I)` has the form $`x \otimes 1`. -/
 theorem Ideal.exists_tmul_one_eq {R M : Type*} [CommRing R] [AddCommMonoid M] [Module R M]
     (I : Ideal R) (d : M ⊗[R] (R ⧸ I)) :
     ∃ x : M, x ⊗ₜ[R] (1 : R ⧸ I) = d := by
@@ -343,7 +360,7 @@ theorem Ideal.exists_tmul_one_eq {R M : Type*} [CommRing R] [AddCommMonoid M] [M
     obtain ⟨y, rfl⟩ := hy
     exact ⟨x + y, TensorProduct.add_tmul _ _ _⟩
 
-/-- Every element `r ∈ I` annihilates `M ⊗[R] (R ⧸ I)`. -/
+/-- Every element $`r \in I` annihilates $`M \otimes_{R} (R / I)`. -/
 theorem TensorProduct.smul_eq_zero_of_mem_of_quotient
     {R M : Type*} [CommRing R] [AddCommMonoid M] [Module R M]
     {I : Ideal R} (d : M ⊗[R] (R ⧸ I)) {r : R} (hr : r ∈ I) :

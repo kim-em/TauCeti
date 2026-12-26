@@ -11,52 +11,60 @@ public import Mathlib.RingTheory.TensorProduct.Free
 public import Mathlib.RingTheory.Trace.Basic
 import TauCeti.LinearAlgebra.Dual.Basis
 import TauCeti.RingTheory.NormTrace.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication tables and weighted Hermite matrices
 
-Let `A` be a commutative algebra over a commutative ring `K` with a finite basis `b`. For
-`h : A`, the weighted Hermite matrix `weightedHermiteMatrix b h` is the matrix of the bilinear
-form `(x, y) ↦ Tr_{A/K} (x h y)` in the basis `b`. Its `(i, j)` entry is
-`Tr_{A/K} (h b_i b_j)`.
+Let $`A` be a commutative algebra over a commutative ring $`K` with a finite basis $`b`. For
+$`h : A`, the weighted Hermite matrix {forward}`TauCeti.weightedHermiteMatrix` applied to $`b` and
+$`h` is the matrix of the bilinear form $`(x, y) \mapsto \operatorname{Tr}_{A/K} (x h y)` in the
+basis $`b`. Its $`(i, j)` entry is $`\operatorname{Tr}_{A/K} (h b_i b_j)`.
 
-A multiplication table over `Fin n` records the coordinates of the unit and the structure
-constants `c[i, j, k]`, the coordinates of the products `b_i b_j`. This file proves that
+A multiplication table over {forward_lean}`Fin n` records the coordinates of the unit and the
+structure constants $`c[i, j, k]`, the coordinates of the products $`b_i b_j`. This file proves that
 products, multiplication matrices and weighted Hermite matrices can be computed from the table
 alone.
 
 ## Main definitions
 
-* `TauCeti.weightedHermiteMatrix b h`: the matrix `traceMatrix K b * leftMulMatrix b h`.
-* `TauCeti.MultiplicationTable K n`: a unit vector and structure constants indexed by `Fin n`.
-* `TauCeti.MultiplicationTable.Represents t b`: the table `t` gives the coordinates in `b` of
-  the unit and of the products of two basis vectors.
-* `TauCeti.MultiplicationTable.mulCoords`, `TauCeti.MultiplicationTable.leftMulMatrix` and
-  `TauCeti.MultiplicationTable.hermiteMatrix`: the coordinate product, the multiplication
+* {forward}`TauCeti.weightedHermiteMatrix` applied to $`b` and $`h`: the matrix
+  $`\operatorname{traceMatrix}(K, b) \cdot \operatorname{leftMulMatrix}(b, h)`.
+* {forward_lean}`TauCeti.MultiplicationTable K n`: a unit vector and structure constants indexed by
+  {forward_lean}`Fin n`.
+* {forward}`TauCeti.MultiplicationTable.Represents` applied to $`t` and $`b`: the table $`t` gives
+  the coordinates in $`b` of the unit and of the products of two basis vectors.
+* {forward}`TauCeti.MultiplicationTable.mulCoords`,
+  {forward}`TauCeti.MultiplicationTable.leftMulMatrix` and
+  {forward}`TauCeti.MultiplicationTable.hermiteMatrix`: the coordinate product, the multiplication
   matrix and the weighted Hermite matrix computed from the table.
 
 ## Main statements
 
-* `TauCeti.weightedHermiteMatrix_apply`: the entries are `Tr_{A/K} (h * b i * b j)`.
-* `TauCeti.weightedHermiteMatrix_eq_toMatrix`: the weighted Hermite matrix is the matrix of
-  `(traceForm K A).compl₂ (lmul K A h)`.
-* `TauCeti.weightedHermiteMatrix_mul_basis_toMatrix`: the change-of-basis law `Pᵀ H P`.
-* `TauCeti.weightedHermiteMatrix_baseChange`: after extension of scalars to `T`, the weighted
-  Hermite matrix of `1 ⊗ h` in the extended basis is the image of that of `h` under
-  `K → T`.
-* `TauCeti.MultiplicationTable.mulCoords_eq_repr_mul`: on a represented table the coordinate
-  product is the multiplication of `A`.
-* `TauCeti.MultiplicationTable.iterate_mulCoords_unit`: iterated coordinate multiplication on
-  the unit vector gives the coordinates of the powers.
-* `TauCeti.MultiplicationTable.leftMulMatrix_eq`: the table multiplication matrix is
-  `Algebra.leftMulMatrix b h`, so its trace is `Algebra.trace K A h`.
-* `TauCeti.MultiplicationTable.hermiteMatrix_eq_weightedHermiteMatrix`: the table formula
+* {forward}`TauCeti.weightedHermiteMatrix_apply`: the entries are
+  $`\operatorname{Tr}_{A/K}(h \cdot b(i) \cdot b(j))`.
+* {forward}`TauCeti.weightedHermiteMatrix_eq_toMatrix`: the weighted Hermite matrix is the matrix of
+  $`(x, y) \mapsto \operatorname{Tr}_{A/K}(x \cdot (h y))`.
+* {forward}`TauCeti.weightedHermiteMatrix_mul_basis_toMatrix`: the change-of-basis law $`P^T H P`.
+* {forward}`TauCeti.weightedHermiteMatrix_baseChange`: after extension of scalars to $`T`, the
+  weighted Hermite matrix of $`1 \otimes h` in the extended basis is the image of that of $`h` under
+  $`K \to T`.
+* {forward}`TauCeti.MultiplicationTable.mulCoords_eq_repr_mul`: on a represented table the
+  coordinate product is the multiplication of $`A`.
+* {forward}`TauCeti.MultiplicationTable.iterate_mulCoords_unit`: iterated coordinate multiplication
+  on the unit vector gives the coordinates of the powers.
+* {forward}`TauCeti.MultiplicationTable.leftMulMatrix_eq`: the table multiplication matrix is
+  {name}`Algebra.leftMulMatrix` applied to $`b` and $`h`, so its trace is {name}`Algebra.trace` over
+  $`K` and $`A` applied to $`h`.
+* {forward}`TauCeti.MultiplicationTable.hermiteMatrix_eq_weightedHermiteMatrix`: the table formula
   gives the weighted Hermite matrix.
 
 ## References
 
 * S. Basu, R. Pollack, M.-F. Roy,
-  [*Algorithms in Real Algebraic Geometry*](https://doi.org/10.1007/3-540-33099-2),
+  [_Algorithms in Real Algebraic Geometry_](https://doi.org/10.1007/3-540-33099-2),
   2nd ed., Springer, 2006. §4.6, pp. 150-152, for the weighted Hermite matrix, and
   Algorithms 12.4-12.5, pp. 453-454, for the computation from a multiplication table.
 -/
@@ -71,8 +79,9 @@ section WeightedHermiteMatrix
 
 variable {K A ι : Type*} [CommRing K] [CommRing A] [Algebra K A] [Fintype ι] [DecidableEq ι]
 
-/-- The Hermite matrix of the trace pairing weighted by an element `h` of a finite algebra:
-the matrix `traceMatrix K b * leftMulMatrix b h` in the basis `b`. -/
+/-- The Hermite matrix of the trace pairing weighted by an element {lean}`h` of a finite algebra:
+the matrix $`\operatorname{traceMatrix}(K, b) \cdot \operatorname{leftMulMatrix}(b, h)` in the basis
+{lean}`b`. -/
 noncomputable def weightedHermiteMatrix (b : Module.Basis ι K A) (h : A) : Matrix ι ι K :=
   Algebra.traceMatrix K b * Algebra.leftMulMatrix b h
 
@@ -90,7 +99,8 @@ theorem weightedHermiteMatrix_apply (b : Module.Basis ι K A) (h : A) (i j : ι)
   simpa [weightedHermiteMatrix_def, Matrix.mul_apply, Matrix.mulVec, dotProduct,
     Algebra.leftMulMatrix_eq_repr_mul] using entry
 
-/-- The weighted Hermite matrix is the matrix in `b` of the trace form twisted by `h`. -/
+/-- The weighted Hermite matrix is the matrix in {lean}`b` of the trace form twisted by {lean}`h`.
+-/
 theorem weightedHermiteMatrix_eq_toMatrix (b : Module.Basis ι K A) (h : A) :
     weightedHermiteMatrix b h =
       LinearMap.BilinForm.toMatrix b ((Algebra.traceForm K A).compl₂ (Algebra.lmul K A h)) := by
@@ -103,12 +113,12 @@ theorem weightedHermiteMatrix_isSymm (b : Module.Basis ι K A) (h : A) :
   IsSymm.ext fun i j => by
     rw [weightedHermiteMatrix_apply, weightedHermiteMatrix_apply, mul_right_comm]
 
-/-- At the weight `0` the weighted Hermite matrix is zero. -/
+/-- At the weight $`0` the weighted Hermite matrix is zero. -/
 @[simp]
 theorem weightedHermiteMatrix_zero (b : Module.Basis ι K A) : weightedHermiteMatrix b 0 = 0 := by
   rw [weightedHermiteMatrix_def, map_zero, Matrix.mul_zero]
 
-/-- At the weight `1` the weighted Hermite matrix is the trace matrix. -/
+/-- At the weight $`1` the weighted Hermite matrix is the trace matrix. -/
 @[simp]
 theorem weightedHermiteMatrix_one (b : Module.Basis ι K A) :
     weightedHermiteMatrix b 1 = Algebra.traceMatrix K b := by
@@ -126,9 +136,9 @@ theorem weightedHermiteMatrix_smul (b : Module.Basis ι K A) (c : K) (h : A) :
     weightedHermiteMatrix b (c • h) = c • weightedHermiteMatrix b h := by
   rw [weightedHermiteMatrix_def, map_smul, Matrix.mul_smul, weightedHermiteMatrix_def]
 
-/-- The change-of-basis law: if the columns of `P = b.toMatrix c` are the vectors of `c` in the
-coordinates of `b`, then the weighted Hermite matrix in `c` is `Pᵀ H P`, with `H` the weighted
-Hermite matrix in `b`. -/
+/-- The change-of-basis law: if the columns of $`P` = {lean}`b.toMatrix c` are the vectors of
+{lean}`c` in the coordinates of {lean}`b`, then the weighted Hermite matrix in {lean}`c` is
+$`P^T H P`, with $`H` the weighted Hermite matrix in {lean}`b`. -/
 theorem weightedHermiteMatrix_mul_basis_toMatrix {ι' : Type*} [Fintype ι'] [DecidableEq ι']
     (b : Module.Basis ι K A) (c : Module.Basis ι' K A) (h : A) :
     (b.toMatrix c)ᵀ * weightedHermiteMatrix b h * b.toMatrix c = weightedHermiteMatrix c h := by
@@ -136,9 +146,10 @@ theorem weightedHermiteMatrix_mul_basis_toMatrix {ι' : Type*} [Fintype ι'] [De
     LinearMap.BilinForm.toMatrix_mul_basis_toMatrix]
 
 open scoped TensorProduct in
-/-- Extension of scalars: for a commutative `K`-algebra `T`, the weighted Hermite matrix of
-`1 ⊗ h` in the extended basis `1 ⊗ b` of `T ⊗[K] A` over `T` is the weighted Hermite matrix of `h`
-in `b` with its entries mapped by `algebraMap K T`. -/
+/-- Extension of scalars: for a commutative {lean}`K`-algebra {lean}`T`, the weighted Hermite matrix
+of $`1 \otimes h` in the extended basis $`1 \otimes b` of $`T \otimes_{K} A` over {lean}`T` is the
+weighted Hermite matrix of {lean}`h` in {lean}`b` with its entries mapped by {lean}`algebraMap K T`.
+-/
 theorem weightedHermiteMatrix_baseChange (T : Type*) [CommRing T] [Algebra K T]
     (b : Module.Basis ι K A) (h : A) :
     weightedHermiteMatrix (Algebra.TensorProduct.basis T b) ((1 : T) ⊗ₜ[K] h) =
@@ -149,12 +160,14 @@ theorem weightedHermiteMatrix_baseChange (T : Type*) [CommRing T] [Algebra K T]
 
 end WeightedHermiteMatrix
 
-/-- Coordinates of the unit and of the products of basis vectors indexed by `Fin n`. -/
+/-- Coordinates of the unit and of the products of basis vectors indexed by {lean}`Fin n`. -/
 @[ext]
 structure MultiplicationTable (K : Type*) (n : ℕ) where
   /-- The coordinates of the unit. -/
   unit : Fin n → K
-  /-- The structure constants: `product i j k` is the `k`-th coordinate of `b i * b j`. -/
+  /-- The structure constants:
+  {forward_lean (ns := TauCeti.MultiplicationTable.Represents)}`product i j k` is the $`k`-th
+  coordinate of $`b(i) \cdot b(j)`. -/
   product : Fin n → Fin n → Fin n → K
 
 namespace MultiplicationTable
@@ -178,7 +191,7 @@ theorem represents_iff :
       (∀ k, t.unit k = b.repr 1 k) ∧ ∀ i j k, t.product i j k = b.repr (b i * b j) k :=
   (Iff.rfl)
 
-/-- On a represented table the unit vector is the coordinate vector of `1`. -/
+/-- On a represented table the unit vector is the coordinate vector of $`1`. -/
 theorem Represents.unit_eq (ht : t.Represents b) : t.unit = b.repr 1 :=
   funext (represents_iff.1 ht).1
 
@@ -202,17 +215,17 @@ def mulCoords [NonUnitalNonAssocSemiring K] (t : MultiplicationTable K n)
     (v w : Fin n → K) (k : Fin n) : K :=
   ∑ i, ∑ j, v i * w j * t.product i j k
 
-/-- The `k`-th entry of the coordinate product. -/
+/-- The {lean}`k`-th entry of the coordinate product. -/
 theorem mulCoords_apply [NonUnitalNonAssocSemiring K] (t : MultiplicationTable K n)
     (v w : Fin n → K) (k : Fin n) : t.mulCoords v w k = ∑ i, ∑ j, v i * w j * t.product i j k :=
   (rfl)
 
-/-- The `j`-th column is the coordinate product of the weight with the `j`-th basis vector. -/
+/-- The $`j`-th column is the coordinate product of the weight with the $`j`-th basis vector. -/
 def leftMulMatrix [NonUnitalNonAssocSemiring K] (t : MultiplicationTable K n) (v : Fin n → K) :
     Matrix (Fin n) (Fin n) K :=
   Matrix.of fun k j => ∑ i, v i * t.product i j k
 
-/-- The `(k, j)` entry of the table multiplication matrix. -/
+/-- The $`(k, j)` entry of the table multiplication matrix. -/
 theorem leftMulMatrix_apply [NonUnitalNonAssocSemiring K] (t : MultiplicationTable K n)
     (v : Fin n → K) (k j : Fin n) : t.leftMulMatrix v k j = ∑ i, v i * t.product i j k :=
   (rfl)
@@ -225,7 +238,7 @@ def hermiteMatrix [NonUnitalNonAssocSemiring K] (t : MultiplicationTable K n) (v
   let weightedTrace (k : Fin n) := ∑ i, v i * unitGram i k
   Matrix.of fun i j => ∑ k, t.product i j k * weightedTrace k
 
-/-- The `(i, j)` entry of the table formula, with the three contractions written out. -/
+/-- The $`(i, j)` entry of the table formula, with the three contractions written out. -/
 theorem hermiteMatrix_apply [NonUnitalNonAssocSemiring K] (t : MultiplicationTable K n)
     (v : Fin n → K) (i j : Fin n) :
     t.hermiteMatrix v i j = ∑ k, t.product i j k *
@@ -244,8 +257,8 @@ theorem mulCoords_eq_repr_mul (t : MultiplicationTable K n) (b : Module.Basis (F
   simp only [smul_mul_smul_comm, map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply,
     _root_.smul_apply, smul_eq_mul, mulCoords_apply, ht.product_eq]
 
-/-- On a represented table, iterating the coordinate multiplication by `x` on the unit vector
-gives the coordinates of the powers of `x`. -/
+/-- On a represented table, iterating the coordinate multiplication by {lean}`x` on the unit vector
+gives the coordinates of the powers of {lean}`x`. -/
 theorem iterate_mulCoords_unit (t : MultiplicationTable K n) (b : Module.Basis (Fin n) K A)
     (ht : t.Represents b) (x : A) (m : ℕ) :
     (t.mulCoords fun i => b.repr x i)^[m] t.unit = fun k => b.repr (x ^ m) k := by
@@ -271,7 +284,8 @@ section Trace
 
 variable [CommRing K] [CommRing A] [Algebra K A]
 
-/-- On a represented table, the trace of the multiplication matrix of `h` is the trace of `h`. -/
+/-- On a represented table, the trace of the multiplication matrix of {lean}`h` is the trace of
+{lean}`h`. -/
 theorem trace_leftMulMatrix (t : MultiplicationTable K n) (b : Module.Basis (Fin n) K A)
     (ht : t.Represents b) (h : A) :
     (t.leftMulMatrix fun i => b.repr h i).trace = Algebra.trace K A h := by

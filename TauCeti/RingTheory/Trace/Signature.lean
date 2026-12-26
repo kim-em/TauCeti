@@ -15,37 +15,44 @@ import Mathlib.RingTheory.Idempotents
 import Mathlib.RingTheory.Trace.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Signature
 import TauCeti.RingTheory.Trace.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signature of the trace form of a finite-dimensional real algebra
 
-Let `A` be a finite-dimensional commutative `ℝ`-algebra. Its residue fields `A ⧸ 𝔪` at the maximal
-ideals are finite extensions of `ℝ`, so each is `ℝ` or `ℂ`; write `r₁` and `r₂` for the numbers of
-maximal ideals of each kind. This file proves that the trace form `(α, β) ↦ Tr_{A/ℝ} (α β)` has
-positive index of inertia `r₁ + r₂` and negative index `r₂`.
+Let $`A` be a finite-dimensional commutative $`\mathbb{R}`-algebra. Its residue fields
+$`A / \mathfrak{m}` at the maximal ideals are finite extensions of $`\mathbb{R}`, so each is
+$`\mathbb{R}` or $`\mathbb{C}`; write $`r_1` and $`r_2` for the numbers of maximal ideals of each
+kind. This file proves that the trace form
+$`(\alpha, \beta) \mapsto \operatorname{Tr}_{A/\mathbb{R}} (\alpha \beta)` has positive index of
+inertia $`r_1 + r_2` and negative index $`r_2`.
 
-For the polynomial algebra `A = ℝ[x] ⧸ I` of a zero-dimensional ideal this computes the signature
-of the trace form from the points of `I`: the real points are the maximal ideals with residue field
-`ℝ`, and the pairs of complex-conjugate non-real points are those with residue field `ℂ`.
+For the polynomial algebra $`A = \mathbb{R}[x] / I` of a zero-dimensional ideal this computes the
+signature of the trace form from the points of $`I`: the real points are the maximal ideals with
+residue field $`\mathbb{R}`, and the pairs of complex-conjugate non-real points are those with
+residue field $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.sigPos_sigNeg_traceForm`: the trace form has positive index `r₁ + r₂` and negative
-  index `r₂`.
+* {forward}`TauCeti.sigPos_sigNeg_traceForm`: the trace form has positive index $`r_1 + r_2` and
+  negative index $`r_2`.
 
 ## Implementation notes
 
-The proof avoids the structure of the local factors of `A`. The trace of a nilpotent element
-vanishes, so the kernel of the surjection `A → ∏ 𝔪, A ⧸ 𝔪`, the nilradical, lies in the radical
-of the trace form; this bounds the sum of the two indices by `∑ 𝔪, dim (A ⧸ 𝔪) = r₁ + 2 r₂`.
-Lifting the idempotents `e_𝔪` of the product to `A` gives `r₁ + r₂` pairwise orthogonal vectors of
-positive trace (an idempotent `e ≠ 0` has trace `dim (e A) > 0`). Lifting, for each residue field
-`ℂ`, an element `i` with `i² = -1` placed in that factor gives `r₂` pairwise orthogonal vectors
-`w` with `Tr (w²) = -Tr (e_𝔪) < 0`.
+The proof avoids the structure of the local factors of $`A`. The trace of a nilpotent element
+vanishes, so the kernel of the surjection $`A \to \prod_{\mathfrak{m}} A / \mathfrak{m}`, the
+nilradical, lies in the radical of the trace form; this bounds the sum of the two indices by
+$`\sum_{\mathfrak{m}} \dim(A / \mathfrak{m}) = r_1 + 2 r_2`. Lifting the idempotents
+$`e_{\mathfrak{m}}` of the product to $`A` gives $`r_1 + r_2` pairwise orthogonal vectors of
+positive trace (an idempotent $`e \ne 0` has trace $`\dim(e(A)) > 0`). Lifting, for each residue
+field $`\mathbb{C}`, an element $`i` with $`i^2 = -1` placed in that factor gives $`r_2` pairwise
+orthogonal vectors $`w` with $`\operatorname{Tr} (w^2) = -\operatorname{Tr} (e_{\mathfrak{m}}) < 0`.
 
 ## References
 
-* D. A. Cox, *Stickelberger and the Eigenvalue Theorem*, arXiv:2007.12573, Theorem 5.1, after
+* D. A. Cox, _Stickelberger and the Eigenvalue Theorem_, arXiv:2007.12573, Theorem 5.1, after
   Scheja and Storch.
 -/
 
@@ -57,7 +64,7 @@ namespace TauCeti
 
 variable (A : Type*) [CommRing A] [Algebra ℝ A] [Module.Finite ℝ A]
 
-/-- The map from `A` to the product of its residue fields at the maximal ideals. -/
+/-- The map from {lean}`A` to the product of its residue fields at the maximal ideals. -/
 private noncomputable abbrev residueMap :
     A →ₐ[ℝ] ∀ 𝔪 : MaximalSpectrum A, A ⧸ 𝔪.asIdeal :=
   AlgHom.pi fun 𝔪 ↦ Ideal.Quotient.mkₐ ℝ 𝔪.asIdeal
@@ -66,8 +73,8 @@ variable {A}
 
 omit [Module.Finite ℝ A] in
 /-- The map to the residue fields factors through Mathlib's isomorphism
-`IsArtinianRing.quotNilradicalEquivPi` between `A ⧸ nilradical A` and the product of the residue
-fields. -/
+{name}`IsArtinianRing.quotNilradicalEquivPi` between {lean}`A ⧸ nilradical A` and the product of the
+residue fields. -/
 private theorem residueMap_eq_quotNilradicalEquivPi [IsArtinianRing A] (x : A) :
     residueMap A x = IsArtinianRing.quotNilradicalEquivPi A (Ideal.Quotient.mk _ x) := by
   ext 𝔪
@@ -82,7 +89,7 @@ private theorem residueMap_surjective : Function.Surjective (residueMap A) := by
     Ideal.Quotient.mk_surjective) y
   exact ⟨x, residueMap_eq_quotNilradicalEquivPi x⟩
 
-/-- An element of `A` vanishing in every residue field is nilpotent. -/
+/-- An element of {lean}`A` vanishing in every residue field is nilpotent. -/
 private theorem isNilpotent_of_residueMap_eq_zero {x : A} (hx : residueMap A x = 0) :
     IsNilpotent x := by
   have : IsArtinianRing A := IsArtinianRing.of_finite ℝ A
@@ -90,7 +97,7 @@ private theorem isNilpotent_of_residueMap_eq_zero {x : A} (hx : residueMap A x =
   refine (IsArtinianRing.quotNilradicalEquivPi A).injective ?_
   rw [← residueMap_eq_quotNilradicalEquivPi, hx, map_zero]
 
-/-- The trace of an element of `A` vanishing in every residue field is zero. -/
+/-- The trace of an element of {lean}`A` vanishing in every residue field is zero. -/
 private theorem trace_eq_zero_of_residueMap_eq_zero {x : A} (hx : residueMap A x = 0) :
     Algebra.trace ℝ A x = 0 :=
   (Algebra.isNilpotent_trace_of_isNilpotent (isNilpotent_of_residueMap_eq_zero hx)).eq_zero
@@ -100,8 +107,8 @@ private theorem polar_traceForm_eq_zero {x y : A} (h : residueMap A (x * y) = 0)
   rw [LinearMap.BilinMap.polar_toQuadraticMap, Algebra.traceForm_apply, Algebra.traceForm_apply,
     mul_comm y x, trace_eq_zero_of_residueMap_eq_zero h, add_zero]
 
-/-- A residue field of `A` is `ℝ` or `ℂ`: it has dimension `1` or `2`, and in dimension `2` it
-contains a square root of `-1`. -/
+/-- A residue field of {lean}`A` is $`\mathbb{R}` or $`\mathbb{C}`: it has dimension $`1` or $`2`,
+and in dimension $`2` it contains a square root of $`-1`. -/
 private theorem finrank_residueField (𝔪 : MaximalSpectrum A) :
     finrank ℝ (A ⧸ 𝔪.asIdeal) = 1 ∨
       finrank ℝ (A ⧸ 𝔪.asIdeal) = 2 ∧ ∃ u : A ⧸ 𝔪.asIdeal, u * u = -1 := by
@@ -140,9 +147,9 @@ private theorem pi_single_one_ne_zero [DecidableEq (MaximalSpectrum A)] (𝔪 : 
   have : Nontrivial (A ⧸ 𝔪.asIdeal) := Ideal.Quotient.nontrivial_iff.mpr 𝔪.isMaximal.ne_top
   simp
 
-/-- The idempotents `Pi.single 𝔪 1` of the product of the residue fields lift to orthogonal
-idempotents of `A`, since the kernel of the map to the product consists of nilpotent elements.
-Being nonzero idempotents, the lifts have positive trace. -/
+/-- The idempotents of the product of the residue fields ({name}`Pi.single` at $`\mathfrak{m}` of
+$`1`) lift to orthogonal idempotents of {lean}`A`, since the kernel of the map to the product
+consists of nilpotent elements. Being nonzero idempotents, the lifts have positive trace. -/
 private theorem exists_idempotents [DecidableEq (MaximalSpectrum A)] :
     ∃ e : MaximalSpectrum A → A, OrthogonalIdempotents e ∧
       (∀ 𝔪, residueMap A (e 𝔪) = Pi.single 𝔪 1) ∧ ∀ 𝔪, 0 < Algebra.trace ℝ A (e 𝔪) := by
@@ -171,7 +178,7 @@ private theorem card_le_sigPos_traceForm [Fintype (MaximalSpectrum A)] :
     exact htr 𝔪
 
 /-- There are at least as many negative squares in the trace form as maximal ideals with residue
-field of dimension `2`. -/
+field of dimension $`2`. -/
 private theorem card_le_sigNeg_traceForm [Fintype (MaximalSpectrum A)] :
     Fintype.card {𝔪 : MaximalSpectrum A // finrank ℝ (A ⧸ 𝔪.asIdeal) = 2} ≤
       sigNeg (Algebra.traceForm ℝ A).toQuadraticMap := by
@@ -201,9 +208,10 @@ private theorem card_le_sigNeg_traceForm [Fintype (MaximalSpectrum A)] :
 variable (A)
 
 /-- The positive and negative indices of the trace form of a finite-dimensional commutative real
-algebra `A`: the trace form has `r₁ + r₂` positive and `r₂` negative squares, where `r₁` and `r₂`
-are the numbers of maximal ideals `𝔪` of `A` whose residue field `A ⧸ 𝔪` has dimension `1` and `2`
-over `ℝ` (the residue field is `ℝ` or `ℂ`). -/
+algebra {lean}`A`: the trace form has $`r_1 + r_2` positive and $`r_2` negative squares, where
+$`r_1` and $`r_2` are the numbers of maximal ideals $`\mathfrak{m}` of {lean}`A` whose residue field
+$`A / \mathfrak{m}` has dimension $`1` and $`2` over $`\mathbb{R}` (the residue field is
+$`\mathbb{R}` or $`\mathbb{C}`). -/
 theorem sigPos_sigNeg_traceForm :
     sigPos (Algebra.traceForm ℝ A).toQuadraticMap =
         Nat.card {𝔪 : MaximalSpectrum A // finrank ℝ (A ⧸ 𝔪.asIdeal) = 1} +

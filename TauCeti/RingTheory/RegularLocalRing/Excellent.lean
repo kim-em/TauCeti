@@ -9,35 +9,38 @@ public import TauCeti.RingTheory.RegularLocalRing.GRing
 public import TauCeti.RingTheory.RegularLocalRing.J2
 public import TauCeti.RingTheory.UniversallyCatenary
 import TauCeti.RingTheory.RegularLocalRing.Catenary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-excellent and excellent rings
 
-A ring is *quasi-excellent* if it is a G-ring (`TauCeti.Excellence.IsGRing`: Noetherian with
-geometrically regular formal fibres) and J-2 (`TauCeti.Excellence.IsJ2`: every algebra of finite
-type has open regular locus). It is *excellent* if moreover it is universally catenary
-(`TauCeti.Excellence.IsUniversallyCatenary`). Stacks, Definition 15.53.1. Quasi-excellence is the
-hypothesis under which normalizations of reduced schemes of finite type are finite; excellence adds
-the dimension theory of catenary rings.
+A ring is _quasi-excellent_ if it is a G-ring ({name}`TauCeti.Excellence.IsGRing`: Noetherian with
+geometrically regular formal fibres) and J-2 ({name}`TauCeti.Excellence.IsJ2`: every algebra of
+finite type has open regular locus). It is _excellent_ if moreover it is universally catenary
+({name}`TauCeti.Excellence.IsUniversallyCatenary`). Stacks, Definition 15.53.1. Quasi-excellence is
+the hypothesis under which normalizations of reduced schemes of finite type are finite; excellence
+adds the dimension theory of catenary rings.
 
 Both conditions pass to localizations and are invariant under ring isomorphisms. Perfect fields are
-excellent: they are Artinian, hence G-rings, J-2 by `TauCeti.Excellence.IsJ2.of_perfectField`, and
-regular, hence universally catenary.
+excellent: they are Artinian, hence G-rings, J-2 by {name}`TauCeti.Excellence.IsJ2.of_perfectField`,
+and regular, hence universally catenary.
 
 ## Main definitions and results
 
-* `TauCeti.Excellence.IsQuasiExcellentRing R`: `R` is a G-ring and J-2
-  (`TauCeti.Excellence.isQuasiExcellentRing_iff`).
-* `TauCeti.Excellence.IsExcellentRing R`: `R` is quasi-excellent and universally catenary
-  (`TauCeti.Excellence.isExcellentRing_iff`).
-* `Submonoid.isQuasiExcellentRing_of_isLocalization`, `Submonoid.isExcellentRing_of_isLocalization`:
-  localizations of quasi-excellent, respectively excellent, rings are quasi-excellent, respectively
-  excellent.
-* `TauCeti.Excellence.IsExcellentRing.of_perfectField`: a perfect field is excellent.
+* {forward}`TauCeti.Excellence.IsQuasiExcellentRing` $`R`: $`R` is a G-ring and J-2
+  ({forward}`TauCeti.Excellence.isQuasiExcellentRing_iff`).
+* {forward}`TauCeti.Excellence.IsExcellentRing` $`R`: $`R` is quasi-excellent and universally
+  catenary ({forward}`TauCeti.Excellence.isExcellentRing_iff`).
+* {forward}`Submonoid.isQuasiExcellentRing_of_isLocalization`,
+  {forward}`Submonoid.isExcellentRing_of_isLocalization`: localizations of quasi-excellent,
+  respectively excellent, rings are quasi-excellent, respectively excellent.
+* {forward}`TauCeti.Excellence.IsExcellentRing.of_perfectField`: a perfect field is excellent.
 
 ## References
 
-* The Stacks Project, Section 15.53 (*Excellent rings*), Definition 15.53.1.
+* The Stacks Project, Section 15.53 (_Excellent rings_), Definition 15.53.1.
 -/
 
 public section
@@ -46,12 +49,12 @@ universe u v
 
 namespace TauCeti.Excellence
 
-/-- A ring `R` is *quasi-excellent* if it is a G-ring and J-2: it is Noetherian, its formal fibres
-are geometrically regular, and every `R`-algebra of finite type has open regular locus. No
-catenarity is required. Stacks, Definition 15.53.1 (1). -/
+/-- A ring {lean}`R` is _quasi-excellent_ if it is a G-ring and J-2: it is Noetherian, its formal
+fibres are geometrically regular, and every {lean}`R`-algebra of finite type has open regular locus.
+No catenarity is required. Stacks, Definition 15.53.1 (1). -/
 class IsQuasiExcellentRing (R : Type u) [CommRing R] : Prop extends IsGRing R, IsJ2 R
 
-/-- A ring `R` is *excellent* if it is quasi-excellent and universally catenary.
+/-- A ring {lean}`R` is _excellent_ if it is quasi-excellent and universally catenary.
 Stacks, Definition 15.53.1 (2). -/
 class IsExcellentRing (R : Type u) [CommRing R] : Prop extends IsQuasiExcellentRing R,
     IsUniversallyCatenary R
@@ -104,7 +107,7 @@ theorem isQuasiExcellentRing_of_isLocalization [IsQuasiExcellentRing R] (M : Sub
   __ := IsGRing.of_isLocalization (S := S) M
   __ := M.isJ2_of_isLocalization (S := S)
 
-/-- The localization `Localization M` of a quasi-excellent ring is quasi-excellent. -/
+/-- The localization {lean}`Localization M` of a quasi-excellent ring is quasi-excellent. -/
 instance isQuasiExcellentRing_localization [IsQuasiExcellentRing R] (M : Submonoid R) :
     IsQuasiExcellentRing (Localization M) :=
   M.isQuasiExcellentRing_of_isLocalization
@@ -115,7 +118,7 @@ theorem isExcellentRing_of_isLocalization [IsExcellentRing R] (M : Submonoid R)
   __ := M.isQuasiExcellentRing_of_isLocalization (S := S)
   __ := M.isUniversallyCatenary_of_isLocalization (S := S)
 
-/-- The localization `Localization M` of an excellent ring is excellent. -/
+/-- The localization {lean}`Localization M` of an excellent ring is excellent. -/
 instance isExcellentRing_localization [IsExcellentRing R] (M : Submonoid R) :
     IsExcellentRing (Localization M) :=
   M.isExcellentRing_of_isLocalization

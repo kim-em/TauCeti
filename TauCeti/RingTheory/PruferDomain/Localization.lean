@@ -13,6 +13,9 @@ import Mathlib.RingTheory.LocalProperties.IntegrallyClosed
 import TauCeti.RingTheory.FractionalIdeal.Inverse
 import TauCeti.RingTheory.Localization.Ideal
 import TauCeti.RingTheory.Valuation.ValuationRing.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prüfer domains and their localizations
@@ -23,25 +26,26 @@ every nonzero ideal with two generators is invertible.
 
 ## Main statements
 
-* `Ideal.valuationRing_localizationAtPrime`, `Ideal.valuationRing_of_isLocalizationAtPrime`: the
-  localizations of a Prüfer domain at prime ideals are valuation rings.
-* `TauCeti.IsPruferDomain.of_valuationRing_localization`: if the localization at every maximal
-  ideal is a valuation ring, then `R` is a Prüfer domain.
-* `TauCeti.IsPruferDomain.isIntegrallyClosed`: a Prüfer domain is integrally closed.
-* `TauCeti.isPruferDomain_iff_isUnit_span_pair`: it suffices that every nonzero ideal with two
-  generators is invertible.
-* `TauCeti.isPruferDomain_tfae_valuationRing_localization`: `R` is a Prüfer domain exactly when
-  its localization at every prime ideal is a valuation ring, exactly when its localization at
+* {forward}`Ideal.valuationRing_localizationAtPrime`,
+  {forward}`Ideal.valuationRing_of_isLocalizationAtPrime`: the localizations of a Prüfer domain at
+  prime ideals are valuation rings.
+* {forward}`TauCeti.IsPruferDomain.of_valuationRing_localization`: if the localization at every
+  maximal ideal is a valuation ring, then $`R` is a Prüfer domain.
+* {forward}`TauCeti.IsPruferDomain.isIntegrallyClosed`: a Prüfer domain is integrally closed.
+* {forward}`TauCeti.isPruferDomain_iff_isUnit_span_pair`: it suffices that every nonzero ideal with
+  two generators is invertible.
+* {forward}`TauCeti.isPruferDomain_tfae_valuationRing_localization`: $`R` is a Prüfer domain exactly
+  when its localization at every prime ideal is a valuation ring, exactly when its localization at
   every maximal ideal is a valuation ring.
 
 ## References
 
-* F. Gotti, *Ideal theory and Prüfer domains: Prüfer domains I*, lecture notes, MIT,
-  [author's page](https://math.mit.edu/~fgotti/docs/Courses/B.%20Ideal%20Theory/14.%20Prufer%20Domains%20I/Prufer%20Domain%20I.pdf):
+* F. Gotti, _Ideal theory and Prüfer domains: Prüfer domains I_, lecture notes, MIT, [author's
+  page](https://math.mit.edu/~fgotti/docs/Courses/B.%20Ideal%20Theory/14.%20Prufer%20Domains%20I/Prufer%20Domain%20I.pdf):
   Propositions 5 and 6.
 * The step from ideals with two generators to valuation rings is
-  `Ideal.valuationRing_localizationAtPrime_of_isUnit_span_pair` in
-  `TauCeti/RingTheory/Valuation/ValuationRing/Localization.lean`.
+  {name}`Ideal.valuationRing_localizationAtPrime_of_isUnit_span_pair` in
+  {module}`TauCeti.RingTheory.Valuation.ValuationRing.Localization`.
 -/
 
 public section
@@ -58,7 +62,8 @@ instance _root_.Ideal.valuationRing_localizationAtPrime [IsPruferDomain R] (P : 
   P.valuationRing_localizationAtPrime_of_isUnit_span_pair (K := FractionRing R)
     fun _ _ h => IsPruferDomain.isUnit_coeIdeal _ (Submodule.fg_span (Set.toFinite _)) h
 
-/-- In a Prüfer domain, every localization `S` of `R` at a prime ideal `P` is a valuation ring. -/
+/-- In a Prüfer domain, every localization {lean}`S` of {lean}`R` at a prime ideal {lean}`P` is a
+valuation ring. -/
 theorem _root_.Ideal.valuationRing_of_isLocalizationAtPrime [IsPruferDomain R] (P : Ideal R)
     [P.IsPrime] (S : Type*) [CommRing S] [IsDomain S] [Algebra R S]
     [IsLocalization.AtPrime S P] : ValuationRing S :=
@@ -66,8 +71,8 @@ theorem _root_.Ideal.valuationRing_of_isLocalizationAtPrime [IsPruferDomain R] (
     (IsLocalization.algEquiv P.primeCompl (Localization.AtPrime P) S).toRingHom
     (IsLocalization.algEquiv P.primeCompl (Localization.AtPrime P) S).surjective
 
-/-- If the localization of `R` at every maximal ideal is a valuation ring, then `R` is a Prüfer
-domain. -/
+/-- If the localization of {lean}`R` at every maximal ideal is a valuation ring, then {lean}`R` is a
+Prüfer domain. -/
 theorem IsPruferDomain.of_valuationRing_localization
     (h : ∀ (P : Ideal R) [P.IsMaximal], ValuationRing (Localization P.primeCompl)) :
     IsPruferDomain R where
@@ -100,10 +105,11 @@ instance (priority := 100) IsPruferDomain.isIntegrallyClosed [IsPruferDomain R] 
 
 variable (R)
 
-/-- A domain is a Prüfer domain exactly when its localization at every prime ideal is a
-valuation ring, exactly when its localization at every maximal ideal is a valuation ring. The
-third condition is the hypothesis of
-`Module.Flat.flat_iff_torsion_eq_bot_of_valuationRing_localization_isMaximal`. -/
+/-- A domain is a Prüfer domain exactly when its localization at every prime ideal is a valuation
+ring, exactly when its localization at every maximal ideal is a valuation ring. The third condition
+is the hypothesis of
+{name (scope := "Mathlib.RingTheory.Flat.TorsionFree")}`Module.Flat.flat_iff_torsion_eq_bot_of_valuationRing_localization_isMaximal`.
+-/
 theorem isPruferDomain_tfae_valuationRing_localization :
     List.TFAE
       [IsPruferDomain R,

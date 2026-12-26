@@ -10,27 +10,32 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.RingTheory.TensorProduct.DirectLimit
 public import TauCeti.RingTheory.IntegralClosure.FilteredColimits
 import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality of tensor products of algebra morphisms
 
-If `f : S →ₐ[R] S'` and `g : T →ₐ[R] T'` are integral `R`-algebra homomorphisms, then their tensor
-product `Algebra.TensorProduct.map f g : S ⊗[R] T →ₐ[R] S' ⊗[R] T'` is also integral
-(`RingHom.IsIntegral.tensorProductMap`). This is the integrality counterpart of
-`RingHom.Finite.tensorProductMap`.
+If $`f` from $`S` to $`S'` and $`g` from $`T` to $`T'` are integral $`R`-algebra homomorphisms, then
+their tensor product {name}`Algebra.TensorProduct.map` of $`f` and $`g`, from
+$`S \otimes_R T` to $`S' \otimes_R T'`, is also integral
+({forward}`RingHom.IsIntegral.tensorProductMap`). This is the integrality counterpart of
+{name (scope := "Mathlib.RingTheory.TensorProduct.Finite")}`RingHom.Finite.tensorProductMap`.
 
 ## Main results
 
-* `RingHom.IsIntegral.tensorProductMap`: tensor product of two integral `R`-algebra homomorphisms
-  is integral.
+* {forward}`RingHom.IsIntegral.tensorProductMap`: tensor product of two integral $`R`-algebra
+  homomorphisms is integral.
 -/
 
 public section
 
 open scoped TensorProduct
 
-/-- The tensor product `Algebra.TensorProduct.map f g : S ⊗[R] T →ₐ[R] S' ⊗[R] T'` of two integral
-`R`-algebra homomorphisms `f : S →ₐ[R] S'` and `g : T →ₐ[R] T'` is integral. -/
+/-- The tensor product {lean}`Algebra.TensorProduct.map f g : S ⊗[R] T →ₐ[R] S' ⊗[R] T'` of two
+integral {lean}`R`-algebra homomorphisms {lean}`f : S →ₐ[R] S'` and {lean}`g : T →ₐ[R] T'` is
+integral. -/
 theorem RingHom.IsIntegral.tensorProductMap
     {R S S' T T' : Type*} [CommRing R] [CommRing S] [CommRing T] [CommRing S'] [CommRing T']
     [Algebra R S] [Algebra R T] [Algebra R S'] [Algebra R T']

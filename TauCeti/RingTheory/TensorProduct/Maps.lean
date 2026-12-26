@@ -13,113 +13,136 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import TauCeti.Algebra.Algebra.Subalgebra.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basic
 import TauCeti.RingTheory.TensorProduct.LiftEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps between tensor products of algebras
 
-The base change `Algebra.TensorProduct.map (AlgHom.id R S) f : S ⊗[R] B → S ⊗[R] C` of an
-algebra map `f : B →ₐ[R] C` agrees with `LinearMap.lTensor S` applied to the underlying
-linear map of `f`, and similarly on the right with `LinearMap.rTensor S`. This lets results
-about base change of linear maps, such as flatness preserving injectivity and exactness, be
-applied to base change of algebra maps.
+The base change {name}`Algebra.TensorProduct.map` ({name}`AlgHom.id` $`R` $`S`) $`f`, a map
+$`S \otimes_{R} B \to S \otimes_{R} C`, of an $`R`-algebra map $`f` from $`B` to $`C` agrees with
+{name}`LinearMap.lTensor` $`S` applied to the underlying linear map of $`f`, and similarly on the
+right with {name}`LinearMap.rTensor` $`S`. This lets results about base change of linear maps, such
+as flatness preserving injectivity and exactness, be applied to base change of algebra maps.
 
-For an `S`-algebra `B` over `R` which need not be commutative, the multiplication maps
-`S ⊗[R] B → B` and `B ⊗[R] S → B` are `S`-algebra maps, because `S` acts through its central
-image in `B`. Mathlib's `Algebra.TensorProduct.lmul''` and `Algebra.TensorProduct.productMap`
-require a commutative target.
+For an $`S`-algebra $`B` over $`R` which need not be commutative, the multiplication maps
+$`S \otimes_{R} B \to B` and $`B \otimes_{R} S \to B` are $`S`-algebra maps, because $`S` acts
+through its central image in $`B`. Mathlib's {name}`Algebra.TensorProduct.lmul''` and
+{name}`Algebra.TensorProduct.productMap` require a commutative target.
 
-For commutative `R`-algebras `A` and `B`, the tensor product `A ⊗[R] B` is the pushout of
-`A ← R → B` in commutative semirings. Mathlib's `Algebra.TensorProduct.productMap` expresses this
-universal property for algebra homomorphisms into an `R`-algebra, and
-`Algebra.TensorProduct.ringHom_ext` is its uniqueness half for ring homomorphisms.
-`Algebra.TensorProduct.liftRingHomOfCommute` is the existence half for ring homomorphisms: ring
-homomorphisms `x : A →+* T` and `y : B →+* T` which agree on `R` and have commuting images
-induce `a ⊗ b ↦ x a * y b`, for any semirings `A`, `B` and `T`, with no `R`-algebra structure
-on `T` involved; `Algebra.TensorProduct.liftRingHom` is its case of a commutative `T`. This is
-the form needed when `T` already carries an `R`-algebra structure which `x` and `y` do not
-respect, for instance when `T` is itself a tensor product over `R` and `x` twists the first
-factor by a ring automorphism.
+For commutative $`R`-algebras $`A` and $`B`, the tensor product $`A \otimes_{R} B` is the pushout of
+$`A \leftarrow R \to B` in commutative semirings. Mathlib's {name}`Algebra.TensorProduct.productMap`
+expresses this universal property for algebra homomorphisms into an $`R`-algebra, and
+{name}`Algebra.TensorProduct.ringHom_ext` is its uniqueness half for ring homomorphisms.
+{forward}`Algebra.TensorProduct.liftRingHomOfCommute` is the existence half for ring homomorphisms:
+ring homomorphisms $`x` from $`A` to $`T` and $`y` from $`B` to $`T` which agree on $`R` and have
+commuting images induce $`a \otimes b \mapsto x(a) \cdot y(b)`, for any semirings $`A`, $`B` and
+$`T`, with no $`R`-algebra structure on $`T` involved; {forward}`Algebra.TensorProduct.liftRingHom`
+is its case of a commutative $`T`. This is the form needed when $`T` already carries an $`R`-algebra
+structure which $`x` and $`y` do not respect, for instance when $`T` is itself a tensor product over
+$`R` and $`x` twists the first factor by a ring automorphism.
 
-Mathlib's `LinearMap.tensorProduct` and `LinearMap.tensorProductEnd` send `a ⊗ f` to `a` times the
-base change of `f`, but their generated computation lemmas unfold to `TensorProduct.liftAux`; this
-file records their values on pure tensors as `simp` lemmas of higher priority than the generated
-ones, so the public `LinearMap.baseChange` API applies.
+Mathlib's {name}`LinearMap.tensorProduct` and {name}`LinearMap.tensorProductEnd` send $`a \otimes f`
+to $`a` times the base change of $`f`, but their generated computation lemmas unfold to
+{name}`TensorProduct.liftAux`; this file records their values on pure tensors as {tactic}`simp`
+lemmas of higher priority than the generated ones, so the public {name}`LinearMap.baseChange` API
+applies.
 
 ## Main declarations
 
-* `Subalgebra.toSubmodule_baseChange`: the underlying submodule of `C.baseChange T` is
-  `(Subalgebra.toSubmodule C).baseChange T`.
-* `Subalgebra.toSubmodule_comap_includeRight`: the underlying submodule of the inverse image of a
-  subalgebra under `s ↦ 1 ⊗ s`.
-* `Subalgebra.baseChange_bot`: the base change of the bottom subalgebra is the bottom subalgebra.
-* `AlgHom.lTensor_toLinearMap_apply`: `f.toLinearMap.lTensor S` is
-  `Algebra.TensorProduct.map (AlgHom.id R S) f`.
-* `AlgHom.rTensor_toLinearMap_apply`: `f.toLinearMap.rTensor S` is
-  `Algebra.TensorProduct.map f (AlgHom.id R S)`.
-* `Algebra.TensorProduct.rTensor_comp`, `Subalgebra.rTensor_val_comp_rTensor_inclusion`:
-  composition of right tensor-product maps and its specialization to coefficient inclusions.
-* `Ideal.map_rTensor_map_rTensor`, `Ideal.map_rTensor_inclusion_map_rTensor_inclusion`:
-  extension of an ideal along successive coefficient tensor maps equals extension along the
-  composite.
-* `AlgHom.lTensor_rTensor_comm`: scalar extension of an algebra map commutes with changing the
-  coefficient algebra.
-* `AlgHom.productMap_comp_lTensor`: precomposition of a product map along its second factor.
-* `AlgHom.productMap_comp_lTensor_of_comp_eq`: naturality of a product map under a compatible
-  map of coefficient algebras.
-* `AlgHom.productMap_comp_lTensor_algEquiv`: precomposition on the scalar factor by an
+* {forward}`Subalgebra.toSubmodule_baseChange`: the underlying submodule of
+  {name}`Subalgebra.baseChange` $`T` $`C` is {name}`Submodule.baseChange` $`T`
+  ({name}`Subalgebra.toSubmodule` $`C`).
+* {forward}`Subalgebra.toSubmodule_comap_includeRight`: the underlying submodule of the inverse
+  image of a subalgebra under $`s \mapsto 1 \otimes s`.
+* {forward}`Subalgebra.baseChange_bot`: the base change of the bottom subalgebra is the bottom
+  subalgebra.
+* {forward}`AlgHom.lTensor_toLinearMap_apply`: {name}`LinearMap.lTensor` $`S` of
+  {name}`AlgHom.toLinearMap` $`f` is {name}`Algebra.TensorProduct.map` ({name}`AlgHom.id` $`R` $`S`)
+  $`f`.
+* {forward}`AlgHom.rTensor_toLinearMap_apply`: {name}`LinearMap.rTensor` $`S` of
+  {name}`AlgHom.toLinearMap` $`f` is {name}`Algebra.TensorProduct.map` $`f` ({name}`AlgHom.id` $`R`
+  $`S`).
+* {forward}`Algebra.TensorProduct.rTensor_comp`,
+  {forward}`Subalgebra.rTensor_val_comp_rTensor_inclusion`: composition of right tensor-product maps
+  and its specialization to coefficient inclusions.
+* {forward}`Ideal.map_rTensor_map_rTensor`,
+  {forward}`Ideal.map_rTensor_inclusion_map_rTensor_inclusion`: extension of an ideal along
+  successive coefficient tensor maps equals extension along the composite.
+* {forward}`AlgHom.lTensor_rTensor_comm`: scalar extension of an algebra map commutes with changing
+  the coefficient algebra.
+* {forward}`AlgHom.productMap_comp_lTensor`: precomposition of a product map along its second
+  factor.
+* {forward}`AlgHom.productMap_comp_lTensor_of_comp_eq`: naturality of a product map under a
+  compatible map of coefficient algebras.
+* {forward}`AlgHom.productMap_comp_lTensor_algEquiv`: precomposition on the scalar factor by an
   automorphism transports the other factor by the inverse automorphism.
-* `AlgHom.map_comp_productMap_includeRight`: changing the coefficient algebra of a product map
-  postcomposes its first factor and preserves the canonical inclusion of the second factor.
-* `AlgHom.apply_one_tmul_algebraMap`: an algebra map out of `K ⊗[R] S` sends
-  `1 ⊗ₜ algebraMap A S a` to the image of `a` in `L` through `A → K → L`.
-* `LinearMap.tensorProduct_tmul`, `LinearMap.tensorProductEnd_tmul`: the extension of linear maps
-  and of endomorphisms sends `a ⊗ f` to `a • f.baseChange A`.
-* `Algebra.TensorProduct.mulLeft`, `Algebra.TensorProduct.mulRight`: the
-  multiplication maps `s ⊗ b ↦ s • b` and `b ⊗ t ↦ b * t`.
-* `Algebra.TensorProduct.liftRingHomOfCommute x y h hxy`: the ring homomorphism
-  `a ⊗ b ↦ x a * y b` for ring homomorphisms with commuting images, and
-  `Algebra.TensorProduct.liftRingHom x y h` for a commutative target.
-* `Algebra.TensorProduct.map_productMap_eq_zero_of_comp_eq`: if `p : T → U` equalizes
-  `f, g : S → T`, then `p` kills `productMap f g e` (`s ⊗ t ↦ f s * g t`) for every `e` in the
-  kernel of multiplication `S ⊗[R] S → S`.
-* `Algebra.TensorProduct.productMap_mem_of_comp_eq`: if `f, g` agree modulo an ideal `J` of `T`,
-  then `productMap f g e ∈ J` for every such `e`.
-* `AlgHom.productMap_comp_includeLeft_includeRight`: an algebra map `g` out of `H₁ ⊗[R] H₂` is
-  the `productMap` of its restrictions along the two canonical inclusions; `H₁` and `H₂` need not
-  be commutative.
-* `Algebra.TensorProduct.mulLeft_map`, `Algebra.TensorProduct.mulLeft_map_includeRight`:
-  naturality of tensor multiplication and cancellation of an inserted middle factor `1`.
-* `Algebra.TensorProduct.map_rTensor_eq_rTensor_lTensor`: `g ⊗ φ` after `f ⊗ id` is
-  `(g ∘ f) ⊗ id` after `id ⊗ φ`, for algebra maps `g, φ` and a linear map `f`.
-* `Algebra.TensorProduct.map_assoc_tmul_one`: applying `f : B ⊗[R] C → D` after
-  reassociating `y ⊗ 1` is the base change of `b ↦ f (b ⊗ 1)`.
-* `Algebra.TensorProduct.assoc_comp_includeLeft_comp_includeLeft`,
-  `Algebra.TensorProduct.assoc_comp_includeLeft_comp_includeRight`,
-  `Algebra.TensorProduct.assoc_comp_includeRight`: the associator restricted to each of the three
-  tensor factors.
-* `Algebra.TensorProduct.map_comm_comp_map_includeLeft`,
-  `Algebra.TensorProduct.map_comm_comp_map_includeRight`: the flip of the first two factors
-  after `includeLeft ⊗ id` or `includeRight ⊗ id`.
-* `Algebra.TensorProduct.map_comp_map_of_comp_eq_left`,
-  `Algebra.TensorProduct.map_comp_map_of_comp_eq_right`: `g ⊗ id` and `id ⊗ g` commute with
-  tensor maps when `g` commutes with their factors.
-* `Algebra.TensorProduct.mapRingHom_id_eq_map`, `Algebra.TensorProduct.mapRingHom_id_surjective`,
-  `Algebra.TensorProduct.ker_mapRingHom_id`: over the identity of the base, `mapRingHom` is
-  `Algebra.TensorProduct.map`; for surjective maps it is surjective, and its kernel is generated
-  by the two kernels.
-* `Algebra.TensorProduct.coe_rid`: the right unitor `A ⊗[R] R ≃ₐ[S] A` is, as a function, the
-  linear right unitor over `R`, whatever the scalars `S`.
-* `AlgHom.sectionBaseChange`: the base change `T ⊗[A] B →ₐ[T] T` of an `A`-algebra map
-  `s : B →ₐ[A] A`, that is, the pullback to `Spec T` of the section of `Spec B → Spec A` given by
-  `s`, with its value `AlgHom.sectionBaseChange_sum_tmul` on sums of pure tensors, its
-  naturality `AlgHom.sectionBaseChange_rTensor` in `T`, and its transitivity
-  `AlgHom.sectionBaseChange_sectionBaseChange` along `A → A' → T`.
-* `AlgHom.semilinearTwist y σ φ hφ`: the twist `(σ⁻¹ ⊗ T) ∘ y ∘ φ` of an algebra map
-  `y : D →ₐ[C] C ⊗[A] T` by a ring homomorphism `φ` semilinear over an automorphism `σ` of `C`.
-* `AlgEquiv.ofCommRight e he`: swaps the tensor factors of `e : T ⊗[A] B ≃ₐ[T] S` sending
-  `1 ⊗ b` to `algebraMap B S b`, producing a `B`-algebra equivalence `B ⊗[A] T ≃ₐ[B] S`.
-* `AlgEquiv.ofCommRight_comp_lTensor`: compatibility of `AlgEquiv.ofCommRight` with
-  towers `A → B → C` via `Algebra.TensorProduct.cancelBaseChange`.
+* {forward}`AlgHom.map_comp_productMap_includeRight`: changing the coefficient algebra of a product
+  map postcomposes its first factor and preserves the canonical inclusion of the second factor.
+* {forward}`AlgHom.apply_one_tmul_algebraMap`: an algebra map out of $`K \otimes_{R} S` sends
+  $`1 \otimes \operatorname{algebraMap}(A, S, a)` to the image of $`a` in $`L` through
+  $`A \to K \to L`.
+* {forward}`LinearMap.tensorProduct_tmul`, {forward}`LinearMap.tensorProductEnd_tmul`: the extension
+  of linear maps and of endomorphisms sends $`a \otimes f` to $`a` times
+  {name}`LinearMap.baseChange` $`A` $`f`.
+* {forward}`Algebra.TensorProduct.mulLeft`, {forward}`Algebra.TensorProduct.mulRight`: the
+  multiplication maps $`s \otimes b \mapsto s \cdot b` and $`b \otimes t \mapsto b \cdot t`.
+* {forward}`Algebra.TensorProduct.liftRingHomOfCommute` $`x` $`y` $`h` $`hxy`: the ring homomorphism
+  $`a \otimes b \mapsto x(a) \cdot y(b)` for ring homomorphisms with commuting images, and
+  {forward}`Algebra.TensorProduct.liftRingHom` $`x` $`y` $`h` for a commutative target.
+* {forward}`Algebra.TensorProduct.map_productMap_eq_zero_of_comp_eq`: if $`p : T \to U` equalizes
+  $`f, g : S \to T`, then $`p` kills $`\operatorname{productMap}(f, g, e)`
+  ($`s \otimes t \mapsto f(s) \cdot g(t)`) for every $`e` in the kernel of multiplication
+  $`S \otimes_{R} S \to S`.
+* {forward}`Algebra.TensorProduct.productMap_mem_of_comp_eq`: if $`f, g` agree modulo an ideal $`J`
+  of $`T`, then $`\operatorname{productMap}(f, g, e) \in J` for every such $`e`.
+* {forward}`AlgHom.productMap_comp_includeLeft_includeRight`: an algebra map $`g` out of
+  $`H_1 \otimes_{R} H_2` is the {name (full := Algebra.TensorProduct.productMap)}`productMap` of its
+  restrictions along the two canonical inclusions; $`H_1` and $`H_2` need not be commutative.
+* {forward}`Algebra.TensorProduct.mulLeft_map`,
+  {forward}`Algebra.TensorProduct.mulLeft_map_includeRight`: naturality of tensor multiplication and
+  cancellation of an inserted middle factor $`1`.
+* {forward}`Algebra.TensorProduct.map_rTensor_eq_rTensor_lTensor`: $`g \otimes \varphi` after
+  $`f \otimes id` is $`(g \circ f) \otimes id` after $`id \otimes \varphi`, for algebra maps
+  $`g, \varphi` and a linear map $`f`.
+* {forward}`Algebra.TensorProduct.map_assoc_tmul_one`: applying $`f : B \otimes_{R} C \to D` after
+  reassociating $`y \otimes 1` is the base change of $`b \mapsto f (b \otimes 1)`.
+* {forward}`Algebra.TensorProduct.assoc_comp_includeLeft_comp_includeLeft`,
+  {forward}`Algebra.TensorProduct.assoc_comp_includeLeft_comp_includeRight`,
+  {forward}`Algebra.TensorProduct.assoc_comp_includeRight`: the associator restricted to each of the
+  three tensor factors.
+* {forward}`Algebra.TensorProduct.map_comm_comp_map_includeLeft`,
+  {forward}`Algebra.TensorProduct.map_comm_comp_map_includeRight`: the flip of the first two factors
+  after {name}`Algebra.TensorProduct.includeLeft` $`\otimes \operatorname{id}` or
+  {name}`Algebra.TensorProduct.includeRight` $`\otimes \operatorname{id}`.
+* {forward}`Algebra.TensorProduct.map_comp_map_of_comp_eq_left`,
+  {forward}`Algebra.TensorProduct.map_comp_map_of_comp_eq_right`: $`g \otimes id` and
+  $`id \otimes g` commute with tensor maps when $`g` commutes with their factors.
+* {forward}`Algebra.TensorProduct.mapRingHom_id_eq_map`,
+  {forward}`Algebra.TensorProduct.mapRingHom_id_surjective`,
+  {forward}`Algebra.TensorProduct.ker_mapRingHom_id`: over the identity of the base,
+  {name (full := Algebra.TensorProduct.mapRingHom)}`mapRingHom` is
+  {name}`Algebra.TensorProduct.map`; for surjective maps it is surjective, and its kernel is
+  generated by the two kernels.
+* {forward}`Algebra.TensorProduct.coe_rid`: the right unitor $`A \otimes_{R} R \to A` (an
+  $`S`-algebra equivalence) is, as a function, the linear right unitor over $`R`, whatever the
+  scalars $`S`.
+* {forward}`AlgHom.sectionBaseChange`: the base change $`T \otimes_{A} B \to T` (a $`T`-algebra map)
+  of an $`A`-algebra map $`s : B \to A`, that is, the pullback to $`\operatorname{Spec} T` of the
+  section of $`\operatorname{Spec} B \to \operatorname{Spec} A` given by $`s`, with its value
+  {forward}`AlgHom.sectionBaseChange_sum_tmul` on sums of pure tensors, its naturality
+  {forward}`AlgHom.sectionBaseChange_rTensor` in $`T`, and its transitivity
+  {forward}`AlgHom.sectionBaseChange_sectionBaseChange` along $`A \to A' \to T`.
+* {forward}`AlgHom.semilinearTwist` applied to y, σ, φ and hφ: the twist
+  $`(\sigma^{-1} \otimes T) \circ y \circ \varphi` of an algebra map $`y : D \to C \otimes_{A} T`
+  over $`C` by a ring homomorphism $`\varphi` semilinear over an automorphism $`\sigma` of $`C`.
+* {forward}`AlgEquiv.ofCommRight` applied to $`e` and $`he`: swaps the tensor factors of $`e`, a
+  $`T`-algebra equivalence from $`T \otimes_{A} B` to $`S`, sending $`1 \otimes b` to
+  {name}`algebraMap` $`B` $`S` $`b`, producing a $`B`-algebra equivalence from $`B \otimes_{A} T` to
+  $`S`.
+* {forward}`AlgEquiv.ofCommRight_comp_lTensor`: compatibility of {forward}`AlgEquiv.ofCommRight`
+  with towers $`A \to B \to C` via {name}`Algebra.TensorProduct.cancelBaseChange`.
 -/
 
 public section
@@ -190,8 +213,8 @@ theorem Subalgebra.toSubmodule_baseChange {R S : Type*} [CommSemiring R] [Semiri
   -- The algebra tensor map and the base change of the linear inclusion have the same function.
   rfl
 
-/-- The underlying submodule of the inverse image of a subalgebra of `T ⊗[R] S` under
-`s ↦ 1 ⊗ s` is the inverse image of its underlying submodule. -/
+/-- The underlying submodule of the inverse image of a subalgebra of $`T \otimes_{R} S` under
+$`s \mapsto 1 \otimes s` is the inverse image of its underlying submodule. -/
 theorem Subalgebra.toSubmodule_comap_includeRight {R S T : Type*} [CommSemiring R] [Semiring S]
     [Algebra R S] [CommSemiring T] [Algebra R T] (D : Subalgebra T (T ⊗[R] S)) :
     Subalgebra.toSubmodule
@@ -210,8 +233,8 @@ theorem Subalgebra.baseChange_mono {R S : Type*} [CommSemiring R] [Semiring S] [
     Subalgebra.toSubmodule_baseChange]
   exact Submodule.baseChange_mono T (Subalgebra.toSubmodule.monotone h)
 
-/-- The base change of the bottom subalgebra is the bottom subalgebra: `t ⊗ r = (r t) ⊗ 1` for
-`r` in the image of `R`. -/
+/-- The base change of the bottom subalgebra is the bottom subalgebra:
+$`t \otimes r = (r t) \otimes 1` for $`r` in the image of {lean}`R`. -/
 @[simp]
 theorem Subalgebra.baseChange_bot {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
     (T : Type*) [CommSemiring T] [Algebra R T] :
@@ -247,8 +270,9 @@ theorem AlgHom.rTensor_toLinearMap_apply {R B C : Type*} (S : Type*) [CommSemiri
   | tmul b s => simp
   | add x y hx hy => simp [hx, hy]
 
-/-- The natural map `A ⊗[R] (M →ₗ[R] N) → (A ⊗[R] M →ₗ[A] A ⊗[R] N)` sends `a ⊗ f` to
-`a • f.baseChange A`, so that `LinearMap.baseChange_tmul` computes its values on pure tensors. -/
+/-- The natural map {lean}`A ⊗[R] (M →ₗ[R] N) → (A ⊗[R] M →ₗ[A] A ⊗[R] N)` sends $`a \otimes f` to
+{lean}`a • f.baseChange A`, so that {name}`LinearMap.baseChange_tmul` computes its values on pure
+tensors. -/
 @[simp high]
 theorem LinearMap.tensorProduct_tmul {R A M N : Type*} [CommSemiring R] [CommSemiring A]
     [Algebra R A] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] (a : A)
@@ -257,8 +281,8 @@ theorem LinearMap.tensorProduct_tmul {R A M N : Type*} [CommSemiring R] [CommSem
     LinearMap.coe_restrictScalars, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.smul_apply,
     LinearMap.baseChangeHom_apply]
 
-/-- The natural algebra map `A ⊗[R] Module.End R M → Module.End A (A ⊗[R] M)` sends `a ⊗ f` to
-`a • f.baseChange A`. -/
+/-- The natural algebra map {lean}`A ⊗[R] Module.End R M → Module.End A (A ⊗[R] M)` sends
+$`a \otimes f` to {lean}`a • f.baseChange A`. -/
 @[simp high]
 theorem LinearMap.tensorProductEnd_tmul {R A M : Type*} [CommSemiring R] [CommSemiring A]
     [Algebra R A] [AddCommMonoid M] [Module R M] (a : A) (f : Module.End R M) :
@@ -349,10 +373,10 @@ section LiftRingHomOfCommute
 variable {R A B T : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B]
   [Algebra R B] [Semiring T]
 
-/-- The ring homomorphism `A ⊗[R] B →+* T`, `a ⊗ b ↦ x a * y b`, induced by ring homomorphisms
-`x : A →+* T` and `y : B →+* T` which agree on `R` and have commuting images. This is the
-ring-homomorphism form of `Algebra.TensorProduct.lift`: no `R`-algebra structure on `T` is
-involved, and `T` need not be commutative. -/
+/-- The ring homomorphism {lean}`A ⊗[R] B →+* T`, $`a \otimes b \mapsto x(a) \cdot y(b)`, induced by
+ring homomorphisms {lean}`x : A →+* T` and {lean}`y : B →+* T` which agree on {lean}`R` and have
+commuting images. This is the ring-homomorphism form of {name}`Algebra.TensorProduct.lift`: no
+{lean}`R`-algebra structure on {lean}`T` is involved, and {lean}`T` need not be commutative. -/
 noncomputable def liftRingHomOfCommute (x : A →+* T) (y : B →+* T)
     (h : x.comp (algebraMap R A) = y.comp (algebraMap R B))
     (hxy : ∀ a b, Commute (x a) (y b)) : A ⊗[R] B →+* T :=
@@ -400,10 +424,11 @@ section LiftRingHom
 variable {R A B T : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B]
   [Algebra R B] [CommSemiring T]
 
-/-- The ring homomorphism `A ⊗[R] B →+* T`, `a ⊗ b ↦ x a * y b`, induced by ring homomorphisms
-`x : A →+* T` and `y : B →+* T` into a commutative semiring which agree on `R`: the case of
-`liftRingHomOfCommute` where the images commute automatically. The sources `A` and `B` need not
-be commutative, and no `R`-algebra structure on `T` is involved. -/
+/-- The ring homomorphism {lean}`A ⊗[R] B →+* T`, $`a \otimes b \mapsto x(a) \cdot y(b)`, induced by
+ring homomorphisms {lean}`x : A →+* T` and {lean}`y : B →+* T` into a commutative semiring which
+agree on {lean}`R`: the case of {name}`liftRingHomOfCommute` where the images commute automatically.
+The sources {lean}`A` and {lean}`B` need not be commutative, and no {lean}`R`-algebra structure on
+{lean}`T` is involved. -/
 noncomputable def liftRingHom (x : A →+* T) (y : B →+* T)
     (h : x.comp (algebraMap R A) = y.comp (algebraMap R B)) : A ⊗[R] B →+* T :=
   liftRingHomOfCommute x y h fun _ _ ↦ .all _ _
@@ -433,14 +458,18 @@ section MapInclude
 variable {R A B C : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
   [Semiring C] [Algebra R C]
 
-/-- The flip of the first two factors after `includeLeft ⊗ id` is `includeRight ⊗ id`. -/
+/-- The flip of the first two factors after {name}`Algebra.TensorProduct.includeLeft`
+$`\otimes \operatorname{id}` is {name}`Algebra.TensorProduct.includeRight`
+$`\otimes \operatorname{id}`. -/
 theorem map_comm_comp_map_includeLeft :
     (map (Algebra.TensorProduct.comm R A B).toAlgHom (AlgHom.id R C)).comp
         (map (includeLeft : A →ₐ[R] A ⊗[R] B) (AlgHom.id R C)) =
       map (includeRight : A →ₐ[R] B ⊗[R] A) (AlgHom.id R C) := by
   rw [← map_comp, AlgHom.comp_id, comm_comp_includeLeft]
 
-/-- The flip of the first two factors after `includeRight ⊗ id` is `includeLeft ⊗ id`. -/
+/-- The flip of the first two factors after {name}`Algebra.TensorProduct.includeRight`
+$`\otimes \operatorname{id}` is {name}`Algebra.TensorProduct.includeLeft`
+$`\otimes \operatorname{id}`. -/
 theorem map_comm_comp_map_includeRight :
     (map (Algebra.TensorProduct.comm R A B).toAlgHom (AlgHom.id R C)).comp
         (map (includeRight : B →ₐ[R] A ⊗[R] B) (AlgHom.id R C)) =
@@ -450,13 +479,15 @@ theorem map_comm_comp_map_includeRight :
 variable {D E F : Type*} [Semiring D] [Algebra R D] [Semiring E] [Algebra R E] [Semiring F]
   [Algebra R F]
 
-/-- A map `g' ⊗ id` after `φ ⊗ χ` is `ψ ⊗ χ` after `g ⊗ id` when `ψ ∘ g = g' ∘ φ`. -/
+/-- A map $`g' \otimes id` after $`\varphi \otimes \chi` is $`\psi \otimes \chi` after
+$`g \otimes id` when $`\psi \circ g = g' \circ \varphi`. -/
 theorem map_comp_map_of_comp_eq_left {φ : A →ₐ[R] B} {g : A →ₐ[R] C} {g' : B →ₐ[R] D}
     {ψ : C →ₐ[R] D} (χ : E →ₐ[R] F) (hg : ψ.comp g = g'.comp φ) :
     (map g' (AlgHom.id R F)).comp (map φ χ) = (map ψ χ).comp (map g (AlgHom.id R E)) := by
   rw [← map_comp, ← map_comp, ← hg, AlgHom.id_comp, AlgHom.comp_id]
 
-/-- A map `id ⊗ g'` after `χ ⊗ φ` is `χ ⊗ ψ` after `id ⊗ g` when `ψ ∘ g = g' ∘ φ`. -/
+/-- A map $`id \otimes g'` after $`\chi \otimes \varphi` is $`\chi \otimes \psi` after
+$`id \otimes g` when $`\psi \circ g = g' \circ \varphi`. -/
 theorem map_comp_map_of_comp_eq_right {φ : A →ₐ[R] B} {g : A →ₐ[R] C} {g' : B →ₐ[R] D}
     {ψ : C →ₐ[R] D} (χ : E →ₐ[R] F) (hg : ψ.comp g = g'.comp φ) :
     (map (AlgHom.id R F) g').comp (map χ φ) = (map χ ψ).comp (map (AlgHom.id R E) g) := by
@@ -464,7 +495,7 @@ theorem map_comp_map_of_comp_eq_right {φ : A →ₐ[R] B} {g : A →ₐ[R] C} {
 
 end MapInclude
 
-/-- Applying `liftRingHom` after tensor reassociation separates the first factor from the
+/-- Applying {name}`liftRingHom` after tensor reassociation separates the first factor from the
 remaining two factors. -/
 theorem liftRingHom_assoc_symm_tmul {R A B C T : Type*} [CommSemiring R]
     [Semiring A] [Algebra R A] [Semiring B] [Algebra R B] [Semiring C] [Algebra R C]
@@ -481,8 +512,9 @@ theorem liftRingHom_assoc_symm_tmul {R A B C T : Type*} [CommSemiring R]
 variable {R S A B : Type*} [CommSemiring R] [CommSemiring S] [Semiring A] [Algebra R A]
   [Semiring B] [Algebra R B]
 
-/-- Reassociating `y ⊗ 1 ∈ (A ⊗[R] B) ⊗[R] C` and applying `f : B ⊗[R] C → D` to the last two
-factors is the base change of `b ↦ f (b ⊗ 1)`. -/
+/-- Reassociating $`y \otimes 1 \in (A \otimes_{R} B) \otimes_{R} C` and applying
+$`f : B \otimes_{R} C \to D` to the last two factors is the base change of
+$`b \mapsto f (b \otimes 1)`. -/
 theorem map_assoc_tmul_one {C D : Type*} [Semiring C] [Algebra R C] [Semiring D] [Algebra R D]
     (f : B ⊗[R] C →ₐ[R] D) (y : A ⊗[R] B) :
     map (AlgHom.id R A) f (Algebra.TensorProduct.assoc R R R A B C (y ⊗ₜ 1)) =
@@ -491,9 +523,10 @@ theorem map_assoc_tmul_one {C D : Type*} [Semiring C] [Algebra R C] [Semiring D]
   | tmul a b => simp
   | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, hx, hy]
 
-/-- Applying `g ⊗ φ` after `f ⊗ id`, for algebra maps `g, φ` and a linear map `f` into the source
-of `g`, is applying `id ⊗ φ` and then `(g ∘ f) ⊗ id`. For `g` the identity this lets tensor
-constructions on the image of `f` pass through a change of the coefficient algebra. -/
+/-- Applying $`g \otimes \varphi` after $`f \otimes id`, for algebra maps $`g, \varphi` and a linear
+map {lean}`f` into the source of {lean}`g`, is applying $`id \otimes \varphi` and then
+$`(g \circ f) \otimes id`. For {lean}`g` the identity this lets tensor constructions on the image of
+{lean}`f` pass through a change of the coefficient algebra. -/
 theorem map_rTensor_eq_rTensor_lTensor {M C D : Type*} [AddCommMonoid M] [Module R M]
     [Semiring C] [Algebra R C] [Semiring D] [Algebra R D] (g : A →ₐ[R] C) (φ : B →ₐ[R] D)
     (f : M →ₗ[R] A) (z : M ⊗[R] B) :
@@ -506,22 +539,25 @@ section AssocInclude
 
 variable {C : Type*} [Semiring C] [Algebra R C]
 
-/-- Restricting the associator `(A ⊗[R] B) ⊗[R] C ≃ A ⊗[R] (B ⊗[R] C)` to the left factor `A`
-gives the inclusion of the left factor. -/
+/-- Restricting the associator
+$`(A \otimes_{R} B) \otimes_{R} C \simeq A \otimes_{R} (B \otimes_{R} C)` to the left factor
+{lean}`A` gives the inclusion of the left factor. -/
 theorem assoc_comp_includeLeft_comp_includeLeft :
     (((Algebra.TensorProduct.assoc R R R A B C).toAlgHom.comp includeLeft).comp includeLeft :
       A →ₐ[R] A ⊗[R] (B ⊗[R] C)) = includeLeft :=
   AlgHom.ext fun _ ↦ rfl
 
-/-- Restricting the associator `(A ⊗[R] B) ⊗[R] C ≃ A ⊗[R] (B ⊗[R] C)` to the middle factor `B`
-gives the inclusion of `B` into the left factor of `B ⊗[R] C`. -/
+/-- Restricting the associator
+$`(A \otimes_{R} B) \otimes_{R} C \simeq A \otimes_{R} (B \otimes_{R} C)` to the middle factor
+{lean}`B` gives the inclusion of {lean}`B` into the left factor of $`B \otimes_{R} C`. -/
 theorem assoc_comp_includeLeft_comp_includeRight :
     (((Algebra.TensorProduct.assoc R R R A B C).toAlgHom.comp includeLeft).comp includeRight :
       B →ₐ[R] A ⊗[R] (B ⊗[R] C)) = includeRight.comp includeLeft :=
   AlgHom.ext fun _ ↦ rfl
 
-/-- Restricting the associator `(A ⊗[R] B) ⊗[R] C ≃ A ⊗[R] (B ⊗[R] C)` to the right factor `C`
-gives the inclusion of `C` into the right factor of `B ⊗[R] C`. -/
+/-- Restricting the associator
+$`(A \otimes_{R} B) \otimes_{R} C \simeq A \otimes_{R} (B \otimes_{R} C)` to the right factor
+{lean}`C` gives the inclusion of {lean}`C` into the right factor of $`B \otimes_{R} C`. -/
 theorem assoc_comp_includeRight :
     ((Algebra.TensorProduct.assoc R R R A B C).toAlgHom.comp includeRight :
       C →ₐ[R] A ⊗[R] (B ⊗[R] C)) = includeRight.comp includeRight :=
@@ -531,7 +567,7 @@ end AssocInclude
 
 variable [Algebra S B]
 
-/-- The image of `S` in the right factor is central in `A ⊗[R] B`. -/
+/-- The image of {lean}`S` in the right factor is central in $`A \otimes_{R} B`. -/
 theorem commute_one_tmul_algebraMap (x : A ⊗[R] B) (t : S) :
     Commute x (1 ⊗ₜ algebraMap S B t) := by
   induction x using TensorProduct.inductionOn with
@@ -540,8 +576,8 @@ theorem commute_one_tmul_algebraMap (x : A ⊗[R] B) (t : S) :
 
 variable [Algebra R S] [IsScalarTower R S B]
 
-/-- The multiplication map `S ⊗[R] B →ₐ[S] B`, `s ⊗ b ↦ s • b`, for an `S`-algebra `B` which
-need not be commutative. -/
+/-- The multiplication map {lean}`S ⊗[R] B →ₐ[S] B`, $`s \otimes b \mapsto s \cdot b`, for an
+{lean}`S`-algebra {lean}`B` which need not be commutative. -/
 noncomputable def mulLeft : S ⊗[R] B →ₐ[S] B :=
   lift (Algebra.ofId S B) (AlgHom.id R B)
     (fun s b ↦ by rw [Algebra.ofId_apply]; exact Algebra.commute_algebraMap_left s _)
@@ -551,7 +587,7 @@ theorem mulLeft_tmul (s : S) (b : B) :
     (mulLeft (s ⊗ₜ[R] b) : B) = algebraMap S B s * b := by
   simp [mulLeft]
 
-/-- Tensor multiplication commutes with an algebra map over `S`. -/
+/-- Tensor multiplication commutes with an algebra map over {lean}`S`. -/
 @[simp]
 theorem mulLeft_map {C : Type*} [Semiring C] [Algebra R C] [Algebra S C]
     [IsScalarTower R S C] (f : B →ₐ[S] C) (x : S ⊗[R] B) :
@@ -561,7 +597,7 @@ theorem mulLeft_map {C : Type*} [Semiring C] [Algebra R C] [Algebra S C]
   | add x y hx hy => simp only [map_add, hx, hy]
 
 omit [Algebra S B] [IsScalarTower R S B] in
-/-- Multiplying the first two factors cancels insertion of `1` in the middle factor. -/
+/-- Multiplying the first two factors cancels insertion of $`1` in the middle factor. -/
 @[simp]
 theorem mulLeft_map_includeRight (x : S ⊗[R] B) :
     mulLeft (map (AlgHom.id R S) (includeRight : B →ₐ[R] S ⊗[R] B) x) = x := by
@@ -569,8 +605,8 @@ theorem mulLeft_map_includeRight (x : S ⊗[R] B) :
   | tmul s b => simp [algebraMap_apply, tmul_mul_tmul]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- The multiplication map `B ⊗[R] S →ₐ[S] B`, `b ⊗ t ↦ b * t`, for an `S`-algebra `B` which
-need not be commutative. -/
+/-- The multiplication map {lean}`B ⊗[R] S →ₐ[S] B`, $`b \otimes t \mapsto b \cdot t`, for an
+{lean}`S`-algebra {lean}`B` which need not be commutative. -/
 noncomputable def mulRight : B ⊗[R] S →ₐ[S] B :=
   lift (AlgHom.id S B) (IsScalarTower.toAlgHom R S B)
     (fun b t ↦ by rw [IsScalarTower.coe_toAlgHom']; exact Algebra.commute_algebraMap_right t b)
@@ -595,9 +631,9 @@ theorem lmul'_map_self {R A C : Type*} [CommSemiring R] [CommSemiring A]
 
 section Product
 
-/-- If two algebra maps `f, g : S → T` agree after composing with `p : T → U`, then `p` kills
-`productMap f g e` (the map `s ⊗ t ↦ f s * g t` applied to `e`) for every element `e` of the
-kernel of multiplication `S ⊗[R] S → S`. -/
+/-- If two algebra maps $`f, g : S \to T` agree after composing with $`p : T \to U`, then {lean}`p`
+kills {lean}`productMap f g e` (the map $`s \otimes t \mapsto f(s) \cdot g(t)` applied to {lean}`e`)
+for every element {lean}`e` of the kernel of multiplication $`S \otimes_{R} S \to S`. -/
 theorem map_productMap_eq_zero_of_comp_eq {R S T U : Type*} [CommSemiring R] [CommSemiring S]
     [CommSemiring T] [Semiring U] [Algebra R S] [Algebra R T] [Algebra R U]
     {e : S ⊗[R] S} (he : lmul' R e = 0)
@@ -610,9 +646,9 @@ theorem map_productMap_eq_zero_of_comp_eq {R S T U : Type*} [CommSemiring R] [Co
     · simpa using DFunLike.congr_fun hfg.symm s
   simpa only [AlgHom.comp_apply, he, map_zero] using DFunLike.congr_fun hp e
 
-/-- If two algebra maps `f, g : S → T` agree modulo an ideal `J` of `T`, then `productMap f g`
-(the map `s ⊗ t ↦ f s * g t`) sends every element of the kernel of multiplication
-`S ⊗[R] S → S` into `J`. -/
+/-- If two algebra maps $`f, g : S \to T` agree modulo an ideal {lean}`J` of {lean}`T`, then
+{lean}`productMap f g` (the map $`s \otimes t \mapsto f(s) \cdot g(t)`) sends every element of the
+kernel of multiplication $`S \otimes_{R} S \to S` into {lean}`J`. -/
 theorem productMap_mem_of_comp_eq {R S T : Type*} [CommSemiring R] [CommSemiring S] [CommRing T]
     [Algebra R S] [Algebra R T]
     {e : S ⊗[R] S} (he : lmul' R e = 0) (J : Ideal T)
@@ -633,15 +669,17 @@ variable {R S S' T T' : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring S
   {fS : S →+* S'} {fT : T →+* T'} (HS : fS.comp (algebraMap R S) = algebraMap R S')
   (HT : fT.comp (algebraMap R T) = algebraMap R T')
 
-/-- Over the identity of `R`, the ring homomorphism `mapRingHom` of ring homomorphisms commuting
-with the structure maps is `Algebra.TensorProduct.map` of the corresponding `R`-algebra maps. -/
+/-- Over the identity of {lean}`R`, the ring homomorphism {name}`mapRingHom` of ring homomorphisms
+commuting with the structure maps is {name}`Algebra.TensorProduct.map` of the corresponding
+{lean}`R`-algebra maps. -/
 theorem mapRingHom_id_eq_map :
     mapRingHom (RingHom.id R) fS fT HS HT =
       (map ({ fS with commutes' := RingHom.congr_fun HS } : S →ₐ[R] S')
         ({ fT with commutes' := RingHom.congr_fun HT } : T →ₐ[R] T') : S ⊗[R] T →+* S' ⊗[R] T') :=
   ringHom_ext (by ext; simp) (by ext; simp)
 
-/-- `mapRingHom` of surjective ring homomorphisms over the identity of `R` is surjective. -/
+/-- {name}`mapRingHom` of surjective ring homomorphisms over the identity of {lean}`R` is
+surjective. -/
 theorem mapRingHom_id_surjective (hS : Function.Surjective fS) (hT : Function.Surjective fT) :
     Function.Surjective (mapRingHom (RingHom.id R) fS fT HS HT) := by
   rw [mapRingHom_id_eq_map HS HT, RingHom.coe_coe, ← AlgHom.coe_toLinearMap, toLinearMap_map,
@@ -655,9 +693,10 @@ variable {R S S' T T' : Type*} [CommRing R] [CommRing S] [CommRing S'] [CommRing
   (HS : fS.comp (algebraMap R S) = algebraMap R S')
   (HT : fT.comp (algebraMap R T) = algebraMap R T')
 
-/-- **Right exactness of the tensor product for ring homomorphisms.** The kernel of `mapRingHom`
-of surjective ring homomorphisms `fS`, `fT` over the identity of `R` is generated by the images of
-`ker fS` and `ker fT` (`Algebra.TensorProduct.map_ker`). -/
+/-- *Right exactness of the tensor product for ring homomorphisms.* The kernel of {name}`mapRingHom`
+of surjective ring homomorphisms {lean}`fS`, {lean}`fT` over the identity of {lean}`R` is generated
+by the images of {lean}`RingHom.ker fS` and {lean}`RingHom.ker fT`
+({name}`Algebra.TensorProduct.map_ker`). -/
 theorem ker_mapRingHom_id (hS : Function.Surjective fS) (hT : Function.Surjective fT) :
     RingHom.ker (mapRingHom (RingHom.id R) fS fT HS HT) =
       (RingHom.ker fS).map (includeLeft : S →ₐ[R] S ⊗[R] T) ⊔
@@ -668,8 +707,8 @@ theorem ker_mapRingHom_id (hS : Function.Surjective fS) (hT : Function.Surjectiv
 
 end MapRingHom
 
-/-- The right unitor `A ⊗[R] R ≃ A` is the same function whichever scalars `S` it is linear
-over: it is the linear right unitor `a ⊗ r ↦ r • a` over `R`. -/
+/-- The right unitor $`A \otimes_{R} R \simeq A` is the same function whichever scalars {lean}`S` it
+is linear over: it is the linear right unitor $`a \otimes r \mapsto r \cdot a` over {lean}`R`. -/
 theorem coe_rid (R S A : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S] [Semiring A]
     [Algebra R A] [Algebra S A] [IsScalarTower R S A] :
     ⇑(Algebra.TensorProduct.rid R S A) = _root_.TensorProduct.rid R A := by
@@ -691,8 +730,10 @@ theorem apply_tensorProduct_rid {R A B : Type*} [CommSemiring R] [Semiring A] [S
   simpa only [← Algebra.TensorProduct.coe_rid R R A, ← Algebra.TensorProduct.coe_rid R R B,
     AlgHom.toLinearMap_apply] using (LinearMap.rid_rTensor_apply f.toLinearMap t).symm
 
-/-- An algebra map `χ : K ⊗[R] S →ₐ[K] L` sends `1 ⊗ₜ algebraMap A S a`, for `a` in a ring `A`
-below `R`, to the image `algebraMap K L (algebraMap A K a)` of `a` in `L` through `A → K → L`. -/
+/-- An algebra map {lean}`χ : K ⊗[R] S →ₐ[K] L` sends
+$`1 \otimes \operatorname{algebraMap}(A, S, a)`, for {lean}`a` in a ring {lean}`A` below {lean}`R`,
+to the image {lean}`algebraMap K L (algebraMap A K a)` of {lean}`a` in {lean}`L` through
+$`A \to K \to L`. -/
 theorem apply_one_tmul_algebraMap {A R K S L : Type*} [CommSemiring A] [CommSemiring R]
     [Algebra A R] [CommSemiring K] [Algebra R K] [Algebra A K] [IsScalarTower A R K] [Semiring S]
     [Algebra R S] [Algebra A S] [IsScalarTower A R S] [Semiring L] [Algebra K L]
@@ -718,9 +759,10 @@ end ProductMap
 
 variable {A B : Type*} [CommSemiring A] [Semiring B] [Algebra A B]
 
-/-- The base change `T ⊗[A] B →ₐ[T] T`, `t ⊗ b ↦ t * s b`, of an `A`-algebra map
-`s : B →ₐ[A] A`. Geometrically, `s` is a section of `Spec B → Spec A`, and this is its pullback
-along `Spec T → Spec A`. -/
+/-- The base change {lean}`T ⊗[A] B →ₐ[T] T`, $`t \otimes b \mapsto t \cdot s(b)`, of an
+{lean}`A`-algebra map {lean}`s : B →ₐ[A] A`. Geometrically, {lean}`s` is a section of
+$`\operatorname{Spec} B \to \operatorname{Spec} A`, and this is its pullback along
+$`\operatorname{Spec} T \to \operatorname{Spec} A`. -/
 noncomputable def sectionBaseChange (s : B →ₐ[A] A) (T : Type*) [CommSemiring T] [Algebra A T] :
     T ⊗[A] B →ₐ[T] T :=
   liftEquiv A T B T ((Algebra.ofId A T).comp s)
@@ -730,16 +772,17 @@ theorem sectionBaseChange_tmul (s : B →ₐ[A] A) {T : Type*} [CommSemiring T] 
     (b : B) : s.sectionBaseChange T (t ⊗ₜ b) = t * algebraMap A T (s b) := by
   simp [sectionBaseChange]
 
-/-- The base change of a section `s` takes `∑ j ∈ u, tⱼ ⊗ bⱼ` to `∑ j ∈ u, s(bⱼ) • tⱼ`; for
-`tⱼ = Xⱼ` and a basis `b`, the generic element goes to the linear form with coefficients
-`s(bⱼ)`. -/
+/-- The base change of a section {lean}`s` takes $`\sum_{j \in u} t_j \otimes b_j` to
+$`\sum_{j \in u} s(b_j) \cdot t_j`; for $`t_j = X_j` and a basis {lean}`b`, the generic element goes
+to the linear form with coefficients $`s(b_j)`. -/
 theorem sectionBaseChange_sum_tmul (s : B →ₐ[A] A) {T : Type*} [CommSemiring T] [Algebra A T]
     {κ : Type*} (u : Finset κ) (t : κ → T) (b : κ → B) :
     s.sectionBaseChange T (∑ j ∈ u, t j ⊗ₜ b j) = ∑ j ∈ u, s (b j) • t j := by
   simp [Algebra.smul_def, mul_comm]
 
 /-- The base change of a section is natural in the base: it commutes with
-`Algebra.TensorProduct.rTensor B φ` for an `A`-algebra map `φ : T →ₐ[A] T'`. -/
+{lean}`Algebra.TensorProduct.rTensor (R := A) B φ` for an {lean}`A`-algebra
+map {lean}`φ : T →ₐ[A] T'`. -/
 @[simp]
 theorem sectionBaseChange_rTensor (s : B →ₐ[A] A) {T T' : Type*} [CommSemiring T] [Algebra A T]
     [CommSemiring T'] [Algebra A T'] (φ : T →ₐ[A] T') (x : T ⊗[A] B) :
@@ -747,9 +790,9 @@ theorem sectionBaseChange_rTensor (s : B →ₐ[A] A) {T T' : Type*} [CommSemiri
   simpa only [sectionBaseChange, ← AlgHom.comp_assoc, Algebra.comp_ofId] using
     liftEquiv_rTensor_apply ((Algebra.ofId A T).comp s) φ φ (fun _ ↦ rfl) x
 
-/-- Base change of a section is transitive: along `A → A' → T`, base changing `s` to `A'` and
-then to `T` is base changing `s` to `T`, through the identification
-`T ⊗[A'] (A' ⊗[A] B) ≃ T ⊗[A] B`. -/
+/-- Base change of a section is transitive: along $`A \to A' \to T`, base changing {lean}`s` to
+{lean}`A'` and then to {lean}`T` is base changing {lean}`s` to {lean}`T`, through the identification
+$`T \otimes_{A'} (A' \otimes_{A} B) \simeq T \otimes_{A} B`. -/
 @[simp]
 theorem sectionBaseChange_sectionBaseChange {B : Type*} [CommSemiring B] [Algebra A B]
     (s : B →ₐ[A] A) {A' T : Type*} [CommSemiring A'] [Algebra A A'] [CommSemiring T]
@@ -771,10 +814,12 @@ section SemilinearTwist
 variable {C D T : Type*} [CommSemiring C] [Algebra A C] [Semiring D] [Semiring T] [Algebra A T]
   [Algebra C D]
 
-/-- The **semilinear twist** of an algebra map `y : D →ₐ[C] C ⊗[A] T`, where `C` is a commutative
-`A`-algebra, by a ring homomorphism `φ : E →+* D` semilinear over an `A`-algebra automorphism
-`σ` of `C`, in the sense that `φ (c • e) = σ c • φ e`: the composite `(σ⁻¹ ⊗ T) ∘ y ∘ φ`. Neither
-`y ∘ φ` nor `σ⁻¹ ⊗ T` is `C`-linear, but their composite is. -/
+/-- The *semilinear twist* of an algebra map {lean}`y : D →ₐ[C] C ⊗[A] T`, where {lean}`C` is a
+commutative {lean}`A`-algebra, by a ring homomorphism {lean}`φ : E →+* D` semilinear over an
+{lean}`A`-algebra automorphism {lean}`σ` of {lean}`C`, in the sense that
+$`\varphi (c \cdot e) = \sigma c \cdot \varphi e`: the composite
+$`(\sigma^{-1} \otimes T) \circ y \circ \varphi`. Neither $`y \circ \varphi` nor
+$`\sigma^{-1} \otimes T` is {lean}`C`-linear, but their composite is. -/
 noncomputable def semilinearTwist {E : Type*} [Semiring E] [Algebra C E] (y : D →ₐ[C] C ⊗[A] T)
     (σ : C ≃ₐ[A] C) (φ : E →+* D) (hφ : ∀ c, φ (algebraMap C E c) = algebraMap C D (σ c)) :
     E →ₐ[C] C ⊗[A] T where
@@ -800,30 +845,30 @@ open scoped TensorProduct
 variable {A B T S : Type*} [CommSemiring A] [CommSemiring B] [CommSemiring T] [Semiring S]
   [Algebra A B] [Algebra A T] [Algebra B S] [Algebra T S]
 
-/-- From a `T`-algebra equivalence `e : T ⊗[A] B ≃ₐ[T] S` sending `1 ⊗ b` to `algebraMap B S b`,
-precomposing with `Algebra.TensorProduct.comm` produces a `B`-algebra equivalence
-`B ⊗[A] T ≃ₐ[B] S`. -/
+/-- From a {lean}`T`-algebra equivalence {lean}`e : T ⊗[A] B ≃ₐ[T] S` sending $`1 \otimes b` to
+{name}`algebraMap` $`B` $`S` $`b`, precomposing with {name}`Algebra.TensorProduct.comm` produces a
+{lean}`B`-algebra equivalence {lean}`B ⊗[A] T ≃ₐ[B] S`. -/
 noncomputable def ofCommRight (e : T ⊗[A] B ≃ₐ[T] S)
     (he : ∀ b : B, e (1 ⊗ₜ[A] b) = algebraMap B S b) : B ⊗[A] T ≃ₐ[B] S :=
   AlgEquiv.ofCommutes
     (e := (Algebra.TensorProduct.comm A B T).toRingEquiv.trans e.toRingEquiv)
     fun b ↦ by simp [Algebra.TensorProduct.algebraMap_apply, he]
 
-/-- `AlgEquiv.ofCommRight` swaps tensor factors and applies `e`. -/
+/-- {name}`AlgEquiv.ofCommRight` swaps tensor factors and applies {lean}`e`. -/
 @[simp]
 theorem ofCommRight_apply (e : T ⊗[A] B ≃ₐ[T] S)
     (he : ∀ b : B, e (1 ⊗ₜ[A] b) = algebraMap B S b) (z : B ⊗[A] T) :
     e.ofCommRight he z = e (Algebra.TensorProduct.comm A B T z) := (rfl)
 
-/-- The inverse of `AlgEquiv.ofCommRight` applies `e.symm` and swaps tensor factors. -/
+/-- The inverse of {name}`AlgEquiv.ofCommRight` applies {lean}`e.symm` and swaps tensor factors. -/
 @[simp]
 theorem ofCommRight_symm_apply (e : T ⊗[A] B ≃ₐ[T] S)
     (he : ∀ b : B, e (1 ⊗ₜ[A] b) = algebraMap B S b) (s : S) :
     (e.ofCommRight he).symm s = (Algebra.TensorProduct.comm A B T).symm (e.symm s) := (rfl)
 
-/-- In a tower `A → B → C`, when `e₁₃ : T ⊗[A] C ≃ₐ[T] S₂` factors through `e₁₂ : T ⊗[A] B ≃ₐ[T] S₁`
-and `e₂₃ : S₁ ⊗[B] C ≃ₐ[S₁] S₂`, their swapped equivalences form a commutative
-triangle with `Algebra.TensorProduct.cancelBaseChange`. -/
+/-- In a tower $`A \to B \to C`, when {lean}`e₁₃ : T ⊗[A] C ≃ₐ[T] S₂` factors through
+{lean}`e₁₂ : T ⊗[A] B ≃ₐ[T] S₁` and {lean}`e₂₃ : S₁ ⊗[B] C ≃ₐ[S₁] S₂`, their swapped equivalences
+form a commutative triangle with {name}`Algebra.TensorProduct.cancelBaseChange`. -/
 theorem ofCommRight_comp_lTensor {C S₁ S₂ : Type*} [CommSemiring C] [CommSemiring S₁]
     [Semiring S₂] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
     [Algebra B S₁] [Algebra T S₁] [Algebra C S₂] [Algebra S₁ S₂] [Algebra T S₂]

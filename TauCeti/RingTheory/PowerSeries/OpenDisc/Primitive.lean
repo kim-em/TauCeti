@@ -18,8 +18,8 @@ set_option doc.verso true
 # Primitives of series on an open disc
 
 Over a normed field $`K` of characteristic zero, the normalised formal primitive
-`∫ f dX = ∑ aₙ Xⁿ⁺¹ / (n + 1)` divides the coefficients by natural numbers, whose inverses have at
-most polynomial size
+$`\int f \, dX = \sum a_n X^{n+1} / (n + 1)` divides the coefficients by natural numbers, whose
+inverses have at most polynomial size
 ({name (scope := "TauCeti.Analysis.Normed.Field.NatCast")}`NormedField.tendsto_norm_inv_natCast_mul_pow`).
 Like the derivative, the primitive therefore only loses an arbitrarily small amount of radius: for
 $`0 \le r < s`,
@@ -33,14 +33,16 @@ series on the open disc of radius $`R_0` lies on the same open disc
 ({forward}`PowerSeries.OnOpenDisc.primitive`), and a series lies on an open disc exactly when its
 derivative does ({forward}`PowerSeries.onOpenDisc_derivative_iff`). When $`\|(p : K)\| < 1` for some
 natural number $`p > 1`, for instance $`p`-adically, the radius cannot be kept on a closed disc
-(`TauCeti.exists_isRestricted_not_isRestricted_primitive`); the open condition absorbs the loss.
+({name (scope := "TauCeti.RingTheory.PowerSeries.Primitive.Restricted")}`TauCeti.exists_isRestricted_not_isRestricted_primitive`);
+the open condition absorbs the loss.
 
 Bundled, the primitive is a $`K`-linear endomorphism
-{forward}`TauCeti.PowerSeries.OnOpenDisc.primitive` of `PowerSeries.OnOpenDisc.subring K R₀`, a
+{forward}`TauCeti.PowerSeries.OnOpenDisc.primitive` of the subring
+{name}`PowerSeries.OnOpenDisc.subring` of series over $`K` on the open disc of radius $`R_0`, a
 right inverse of the derivative, so that the derivative is surjective on open-disc series. Over an
-ultrametric field, the estimate above bounds each Gauss norm of `∫ f dX` at a radius $`r < R_0` by a
-Gauss norm of $`f` at a larger radius below $`R_0`, so the primitive is continuous for the Gauss
-topology.
+ultrametric field, the estimate above bounds each Gauss norm of $`\int f \, dX` at a radius
+$`r < R_0` by a Gauss norm of $`f` at a larger radius below $`R_0`, so the primitive is continuous
+for the Gauss topology.
 
 ## Main definitions
 
@@ -109,8 +111,8 @@ namespace TauCeti.PowerSeries.OnOpenDisc
 
 variable {K : Type*} [NormedField K] [CharZero K] {R₀ : ℝ}
 
-/-- The normalised primitive `∑ aₙ Xⁿ ↦ ∑ aₙ Xⁿ⁺¹ / (n + 1)` as a {lean}`K`-linear endomorphism of
-the series on the open disc of radius {lean}`R₀`. -/
+/-- The normalised primitive $`\sum a_n X^n \mapsto \sum a_n X^{n+1} / (n + 1)` as a
+{lean}`K`-linear endomorphism of the series on the open disc of radius {lean}`R₀`. -/
 noncomputable def primitive : OnOpenDisc.subring K R₀ →ₗ[K] OnOpenDisc.subring K R₀ where
   toFun f := ⟨PowerSeries.primitive (f : K⟦X⟧),
     OnOpenDisc.mem_subring.mpr (OnOpenDisc.mem_subring.mp f.property).primitive⟩

@@ -12,46 +12,55 @@ public import TauCeti.Algebra.Star.Rosati
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive Hermitian involutions on matrix algebras are standard
 
-Let `D` be a real algebra with involution carrying a cyclic real functional `τ`,
-`τ (a * b) = τ (b * a)`, with `τ (a * star a) > 0` for every nonzero `a`: for instance `ℝ` or `ℂ`
-with the real part, or the Hamilton quaternions `ℍ[ℝ]` with the real part. Then `τ ∘ trace` is a
-cyclic positive functional on the matrix algebra `Matrix n n D` with its conjugate transpose
-(`Matrix.map_trace_mul_comm`, `Matrix.map_trace_mul_conjTranspose_self_pos`), and a
-matrix `g` is Rosati-positive for it exactly when `g` is Hermitian and `τ (vᴴ g v) > 0` for every
-nonzero column `v` (`Matrix.isRosatiPositive_iff`).
+Let $`D` be a real algebra with involution carrying a cyclic real functional $`\tau`,
+$`\tau(a \cdot b) = \tau(b \cdot a)`, with $`\tau(a \cdot \operatorname{star}(a)) > 0` for every
+nonzero $`a`: for instance $`\mathbb{R}` or $`\mathbb{C}` with the real part, or the Hamilton
+quaternions $`\mathbb{H}[\mathbb{R}]` with the real part. Then $`\tau \circ \operatorname{trace}` is
+a cyclic positive functional on the matrix algebra {forward_lean}`Matrix n n D` with its conjugate
+transpose ({name}`Matrix.map_trace_mul_comm`, {name}`Matrix.map_trace_mul_conjTranspose_self_pos`),
+and a matrix $`g` is Rosati-positive for it exactly when $`g` is Hermitian and
+$`\tau(v^{\mathsf{H}} g v) > 0` for every nonzero column $`v`
+({forward}`Matrix.isRosatiPositive_iff`).
 
-On a matrix algebra over `ℝ`, `ℂ` or `ℍ[ℝ]`, a positive involution is the adjoint
-`y ↦ G⁻¹ * yᴴ * G` for the Hermitian form `(v, w) ↦ vᴴ G w` with a positive definite Gram matrix
-`G`. Writing `g = G⁻¹`, again positive definite, this adjoint is `y ↦ g * yᴴ * g⁻¹`; the results
-below take `g`, so a caller holding the Gram matrix `G` passes `g = G⁻¹`. Conjugating by the
-positive square root of `g` turns this involution into the conjugate transpose. So an algebra
-isomorphism `e` from a real algebra with involution onto `Matrix n n D` that carries the involution
-to such an adjoint becomes, after an inner automorphism, an isomorphism of algebras with
-involution onto `Matrix n n D` with its conjugate transpose
-(`AlgEquiv.exists_starAlgEquiv_of_isHermitian`). The special cases are stated for positive definite
-matrices over `ℝ` and `ℂ` (`AlgEquiv.exists_starAlgEquiv_of_posDef`) and for quaternionic matrices
-(`AlgEquiv.exists_starAlgEquiv_quaternion`). This is the normalization step in the
-classification of positive involutions on finite-dimensional real semisimple algebras, applied
-to each simple factor.
+On a matrix algebra over $`\mathbb{R}`, $`\mathbb{C}` or $`\mathbb{H}[\mathbb{R}]`, a positive
+involution is the adjoint $`y \mapsto G^{-1} \cdot y^{\mathsf{H}} \cdot G` for the Hermitian form
+$`(v, w) \mapsto v^{\mathsf{H}} G w` with a positive definite Gram matrix $`G`. Writing
+$`g = G^{-1}`, again positive definite, this adjoint is
+$`y \mapsto g \cdot y^{\mathsf{H}} \cdot g^{-1}`; the results below take $`g`, so a caller holding
+the Gram matrix $`G` passes $`g = G^{-1}`. Conjugating by the positive square root of $`g` turns
+this involution into the conjugate transpose. So an algebra isomorphism $`e` from a real algebra
+with involution onto {forward_lean}`Matrix n n D` that carries the involution to such an adjoint
+becomes, after an inner automorphism, an isomorphism of algebras with involution onto
+{forward_lean}`Matrix n n D` with its conjugate transpose
+({forward}`AlgEquiv.exists_starAlgEquiv_of_isHermitian`). The special cases are stated for positive
+definite matrices over $`\mathbb{R}` and $`\mathbb{C}`
+({forward}`AlgEquiv.exists_starAlgEquiv_of_posDef`) and for quaternionic matrices
+({forward}`AlgEquiv.exists_starAlgEquiv_quaternion`). This is the normalization step in the
+classification of positive involutions on finite-dimensional real semisimple algebras, applied to
+each simple factor.
 
 ## Main results
 
-* `Matrix.isRosatiPositive_iff`: Rosati-positivity for `τ ∘ trace` is positive definiteness of
-  the Hermitian form `v ↦ τ (vᴴ g v)`.
-* `Matrix.isRosatiPositive_iff_posDef`: over `ℝ` and `ℂ`, Rosati-positivity for the real part of
-  the trace is positive definiteness.
-* `AlgEquiv.exists_starAlgEquiv_of_isHermitian`: an algebra isomorphism onto `Matrix n n D` carrying
-  the involution to `y ↦ g * yᴴ * g⁻¹` for a positive definite Hermitian `g` (the adjoint for the
-  Gram matrix `g⁻¹`) is conjugate to an isomorphism of algebras with involution.
+* {forward}`Matrix.isRosatiPositive_iff`: Rosati-positivity for $`\tau \circ \operatorname{trace}`
+  is positive definiteness of the Hermitian form $`v \mapsto \tau(v^{\mathsf{H}} g v)`.
+* {forward}`Matrix.isRosatiPositive_iff_posDef`: over $`\mathbb{R}` and $`\mathbb{C}`,
+  Rosati-positivity for the real part of the trace is positive definiteness.
+* {forward}`AlgEquiv.exists_starAlgEquiv_of_isHermitian`: an algebra isomorphism onto
+  {forward_lean}`Matrix n n D` carrying the involution to
+  $`y \mapsto g \cdot y^{\mathsf{H}} \cdot g^{-1}` for a positive definite Hermitian $`g` (the
+  adjoint for the Gram matrix $`g^{-1}`) is conjugate to an isomorphism of algebras with involution.
 
 ## References
 
-* J. Voight, *Quaternion Algebras*, GTM 288, Springer (2021), §8.4.
-* D. Mumford, *Abelian Varieties*, §21, for the classification of positive involutions.
+* J. Voight, _Quaternion Algebras_, GTM 288, Springer (2021), §8.4.
+* D. Mumford, _Abelian Varieties_, §21, for the classification of positive involutions.
 -/
 
 public section
@@ -62,9 +71,9 @@ namespace Matrix
 
 variable {n D : Type*} [Fintype n] [NonUnitalNonAssocSemiring D] [StarAddMonoid D] [Module ℝ D]
 
-/-- **Rosati-positive matrices.** For a cyclic real functional `τ` on `D`, a matrix `g` is
-Rosati-positive for `τ ∘ trace` exactly when it is Hermitian and the Hermitian form
-`v ↦ τ (vᴴ g v)` is positive definite. -/
+/-- *Rosati-positive matrices.* For a cyclic real functional {lean}`τ` on {lean}`D`, a matrix
+{lean}`g` is Rosati-positive for $`\tau \circ \operatorname{trace}` exactly when it is Hermitian and
+the Hermitian form $`v \mapsto \tau(v^{\mathsf{H}} g v)` is positive definite. -/
 theorem isRosatiPositive_iff (τ : D →ₗ[ℝ] ℝ) (hcyc : ∀ a b : D, τ (a * b) = τ (b * a))
     (g : Matrix n n D) :
     TauCeti.IsRosatiPositive (τ ∘ₗ traceLinearMap n ℝ D) g ↔
@@ -93,8 +102,8 @@ theorem isRosatiPositive_iff (τ : D →ₗ[ℝ] ℝ) (hcyc : ∀ a b : D, τ (a
     · simp [h0]
     · exact (h _ h0).le
 
-/-- **Rosati-positive matrices over `ℝ` and `ℂ`.** A matrix is Rosati-positive for the real part of
-the trace exactly when it is positive definite. -/
+/-- *Rosati-positive matrices over $`\mathbb{R}` and $`\mathbb{C}`.* A matrix is Rosati-positive for
+the real part of the trace exactly when it is positive definite. -/
 @[simp]
 theorem isRosatiPositive_iff_posDef {𝕜 : Type*} [RCLike 𝕜] (g : Matrix n n 𝕜) :
     TauCeti.IsRosatiPositive (RCLike.reLm ∘ₗ traceLinearMap n ℝ 𝕜) g ↔ g.PosDef := by
@@ -108,13 +117,14 @@ namespace AlgEquiv
 
 variable {E n D : Type*} [Semiring E] [Algebra ℝ E] [Star E] [Fintype n] [DecidableEq n]
 
-/-- **Standard form of a positive Hermitian involution.** Let `D` be a finite-dimensional real
-algebra with involution and a cyclic real functional `τ` with `τ (a * star a) > 0` for every
-nonzero `a`.
-If `e : E ≃ₐ[ℝ] Matrix n n D` carries the involution of `E` to `y ↦ g * yᴴ * g⁻¹` for a Hermitian
-unit `g` with `τ (vᴴ g v) > 0` for every nonzero `v`, then conjugating `e` by a Hermitian square
-root `u` of `g` gives an isomorphism of algebras with involution onto `Matrix n n D` with its
-conjugate transpose. -/
+/-- *Standard form of a positive Hermitian involution.* Let {lean}`D` be a finite-dimensional real
+algebra with involution and a cyclic real functional {lean}`τ` with
+$`\tau(a \cdot \operatorname{star}(a)) > 0` for every nonzero $`a`. If
+{lean}`e : E ≃ₐ[ℝ] Matrix n n D` carries the involution of {lean}`E` to
+$`y \mapsto g \cdot y^{\mathsf{H}} \cdot g^{-1}` for a Hermitian unit {lean}`g` with
+$`\tau(v^{\mathsf{H}} g v) > 0` for every nonzero $`v`, then conjugating {lean}`e` by a Hermitian
+square root $`u` of {lean}`g` gives an isomorphism of algebras with involution onto
+{lean}`Matrix n n D` with its conjugate transpose. -/
 theorem exists_starAlgEquiv_of_isHermitian [Ring D] [StarRing D] [Algebra ℝ D] [StarModule ℝ D]
     [Module.Finite ℝ D] (τ : D →ₗ[ℝ] ℝ) (hcyc : ∀ a b : D, τ (a * b) = τ (b * a))
     (hτ : ∀ a : D, a ≠ 0 → 0 < τ (a * star a)) (e : E ≃ₐ[ℝ] Matrix n n D)
@@ -134,10 +144,11 @@ theorem exists_starAlgEquiv_of_isHermitian [Ring D] [StarRing D] [Algebra ℝ D]
     (.of_finite ℝ _) e (by simpa [Matrix.star_eq_conjTranspose] using he)
   exact ⟨f, u, ((hiff _).mp hu).1, ((hiff _).mp hu).2, huu, hf⟩
 
-/-- **Standard form over `ℝ` and `ℂ`.** If `e : E ≃ₐ[ℝ] Matrix n n 𝕜` carries the involution of
-`E` to `y ↦ g * yᴴ * g⁻¹` for a positive definite matrix `g`, then conjugating `e` by the positive
-definite square root `u` of `g` gives an isomorphism of algebras with involution onto
-`Matrix n n 𝕜` with its conjugate transpose. -/
+/-- *Standard form over $`\mathbb{R}` and $`\mathbb{C}`.* If {lean}`e : E ≃ₐ[ℝ] Matrix n n 𝕜`
+carries the involution of {lean}`E` to $`y \mapsto g \cdot y^{\mathsf{H}} \cdot g^{-1}` for a
+positive definite matrix {lean}`g`, then conjugating {lean}`e` by the positive definite square root
+$`u` of {lean}`g` gives an isomorphism of algebras with involution onto {lean}`Matrix n n 𝕜` with
+its conjugate transpose. -/
 theorem exists_starAlgEquiv_of_posDef {𝕜 : Type*} [RCLike 𝕜] (e : E ≃ₐ[ℝ] Matrix n n 𝕜)
     {g : Matrix n n 𝕜} (hg : g.PosDef) (he : ∀ x, e (star x) = g * (e x)ᴴ * g⁻¹) :
     ∃ (f : E ≃⋆ₐ[ℝ] Matrix n n 𝕜) (u : Matrix n n 𝕜),
@@ -155,11 +166,12 @@ theorem exists_starAlgEquiv_of_posDef {𝕜 : Type*} [RCLike 𝕜] (e : E ≃ₐ
     huu, by simpa [Matrix.coe_units_inv] using hf⟩
   simpa using hupos v hv
 
-/-- **Standard form over the quaternions.** If `e : E ≃ₐ[ℝ] Matrix n n ℍ[ℝ]` carries the
-involution of `E` to `y ↦ g * yᴴ * g⁻¹` for a Hermitian unit `g` whose Hermitian form has positive
-real part `(vᴴ g v).re > 0` at every nonzero `v`, then conjugating `e` by a Hermitian square root
-`u` of `g` with the same positivity gives an isomorphism of algebras with involution onto
-`Matrix n n ℍ[ℝ]` with its conjugate transpose. -/
+/-- *Standard form over the quaternions.* If {lean}`e : E ≃ₐ[ℝ] Matrix n n ℍ[ℝ]` carries the
+involution of {lean}`E` to $`y \mapsto g \cdot y^{\mathsf{H}} \cdot g^{-1}` for a Hermitian unit
+{lean}`g` whose Hermitian form has positive real part $`\operatorname{re}(v^{\mathsf{H}} g v) > 0`
+at every nonzero $`v`, then conjugating {lean}`e` by a Hermitian square root $`u` of {lean}`g` with
+the same positivity gives an isomorphism of algebras with involution onto {lean}`Matrix n n ℍ[ℝ]`
+with its conjugate transpose. -/
 theorem exists_starAlgEquiv_quaternion (e : E ≃ₐ[ℝ] Matrix n n ℍ[ℝ])
     {g : (Matrix n n ℍ[ℝ])ˣ} (hg : (g : Matrix n n ℍ[ℝ]).IsHermitian)
     (hgpos : ∀ v : n → ℍ[ℝ], v ≠ 0 → 0 < (star v ⬝ᵥ ((g : Matrix n n ℍ[ℝ]) *ᵥ v)).re)

@@ -14,53 +14,60 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.NumberTheory.Padics.Basic
 import TauCeti.NumberTheory.Padics.Choose
 import TauCeti.RingTheory.PowerSeries.TateAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The logarithm `log (1 + t)` in the Robba ring
+# The logarithm $`\log (1 + t)` in the Robba ring
 
-Over a complete ultrametric normed field `K` of characteristic zero, the logarithm series
+Over a complete ultrametric normed field $`K` of characteristic zero, the logarithm series
 
-`log (1 + t) = ∑_{n ≥ 1} (-1)ⁿ⁺¹ tⁿ / n`,
+$`\log (1 + t) = \sum_{n \ge 1} (-1)^{n+1} t^n / n`,
 
-Mathlib's `PowerSeries.log K`, converges on the whole open unit disc `|t| < 1`
-(`PowerSeries.onOpenDisc_log`). Through the inclusion `TauCeti.RobbaRing.ofOnOpenDisc` of the power
-series on the open unit disc it is an element `TauCeti.RobbaRing.log K` of the Robba ring, lying in
-every annular subalgebra `TauCeti.RobbaRing.annulus K r` and with no terms of nonpositive degree.
-Once the Robba variable is the cyclotomic coordinate `π = [ε] - 1`, this element is Fontaine's
-period `t = log (1 + π)`.
+Mathlib's {name}`PowerSeries.log` over $`K`, converges on the whole open unit disc $`|t| < 1`
+({name}`PowerSeries.onOpenDisc_log`). Through the inclusion {name}`TauCeti.RobbaRing.ofOnOpenDisc`
+of the power series on the open unit disc it is an element {forward}`TauCeti.RobbaRing.log` over
+$`K` of the Robba ring, lying in every annular subalgebra {name}`TauCeti.RobbaRing.annulus` of
+$`K` at radius $`r`, and with no terms of nonpositive degree. Once the Robba variable is the
+cyclotomic coordinate $`\pi = [\varepsilon] - 1`, this element is Fontaine's period
+$`t = \log (1 + \pi)`.
 
-When some positive integer `q` has `‖q‖ < 1`, for instance `q = p` in an extension of `ℚ_p`, the
-coefficient `± 1 / qᵏ` of `t^(qᵏ)` has norm `‖q‖⁻ᵏ`, so `log (1 + t)` does not have bounded
-coefficients: it is not in the bounded Robba ring, although it converges on the full open disc.
+When some positive integer $`q` has $`\|q\| < 1`, for instance $`q = p` in an extension of
+$`\mathbb{Q}_p`, the coefficient $`\pm 1 / q^k` of $`t^{q^k}` has norm $`\|q\|^{-k}`, so
+$`\log (1 + t)` does not have bounded coefficients: it is not in the bounded Robba ring, although it
+converges on the full open disc.
 
-Over a normed `ℚ_p`-algebra `K`, `log (1 + t)` is the limit of the polynomials
-`((1 + t) ^ (p ^ m) - 1) / p ^ m` in every Gauss norm `|·|_ρ` with `0 ≤ ρ < 1`. The coefficient of
-`t ^ (j + 1)` in `((1 + t) ^ N - 1) / N` is `C(N, j + 1) / N = C(N - 1, j) / (j + 1)`, and the
-binomial estimate `‖C(N - 1, j) - (-1)ʲ‖ ≤ (j + 1) ‖N‖` of `TauCeti.NumberTheory.Padics.Choose`
-(`TauCeti.norm_natCast_choose_pred_sub_neg_one_pow_le`) bounds its distance to the coefficient
-`(-1)ʲ / (j + 1)` of `log (1 + t)` by `(j + 1)² ‖N‖`.
+Over a normed $`\mathbb{Q}_p`-algebra $`K`, $`\log (1 + t)` is the limit of the polynomials
+$`((1 + t)^{p^m} - 1) / p^m` in every Gauss norm $`|\cdot|_{\rho}` with $`0 \le \rho < 1`. The
+coefficient of $`t^{j + 1}` in $`((1 + t)^N - 1) / N` is $`C(N, j + 1) / N = C(N - 1, j) / (j + 1)`,
+and the binomial estimate $`\|C(N - 1, j) - (-1)^j\| \le (j + 1) \|N\|` of
+{module}`TauCeti.NumberTheory.Padics.Choose`
+({name}`TauCeti.norm_natCast_choose_pred_sub_neg_one_pow_le`) bounds its distance to the coefficient
+$`(-1)^j / (j + 1)` of $`\log (1 + t)` by $`(j + 1)^2 \|N\|`.
 
 ## Main definitions
 
-* `TauCeti.RobbaRing.log`: the element `log (1 + t)` of the Robba ring.
+* {forward}`TauCeti.RobbaRing.log`: the element $`\log (1 + t)` of the Robba ring.
 
 ## Main results
 
-* `TauCeti.RobbaRing.coe_log_natCast`, `TauCeti.RobbaRing.coe_log_of_nonpos`: its coefficients
-  are `(-1)ⁿ⁺¹ / n` in degree `n ≥ 1` and zero in degrees `n ≤ 0`.
-* `TauCeti.RobbaRing.log_mem_annulus`: it lies in every annular subalgebra.
-* `TauCeti.RobbaRing.log_notMem_bounded`: it is not in the bounded Robba ring when some positive
-  integer has norm less than `1`.
-* `TauCeti.RobbaRing.tendsto_laurentGaussNorm_one_add_pow_sub_log`: over a normed `ℚ_p`-algebra,
-  `((1 + t) ^ (p ^ m) - 1) / p ^ m → log (1 + t)` in every Gauss norm `|·|_ρ`, `0 ≤ ρ < 1`.
-* `TauCeti.RobbaRing.tendsto_onOpenDisc_one_add_pow_sub_log`: the same limit in the topology of
-  the power series on the open unit disc.
+* {forward}`TauCeti.RobbaRing.coe_log_natCast`, {forward}`TauCeti.RobbaRing.coe_log_of_nonpos`: its
+  coefficients are $`(-1)^{n+1} / n` in degree $`n \ge 1` and zero in degrees $`n \le 0`.
+* {forward}`TauCeti.RobbaRing.log_mem_annulus`: it lies in every annular subalgebra.
+* {forward}`TauCeti.RobbaRing.log_notMem_bounded`: it is not in the bounded Robba ring when some
+  positive integer has norm less than $`1`.
+* {forward}`TauCeti.RobbaRing.tendsto_laurentGaussNorm_one_add_pow_sub_log`: over a normed
+  $`\mathbb{Q}_p`-algebra, $`((1 + t)^{p^m} - 1) / p^m \to \log (1 + t)` in every Gauss norm
+  $`|\cdot|_{\rho}`, $`0 \le \rho < 1`.
+* {forward}`TauCeti.RobbaRing.tendsto_onOpenDisc_one_add_pow_sub_log`: the same limit in the
+  topology of the power series on the open unit disc.
 
 ## References
 
-* L. Berger, *An introduction to the theory of p-adic representations*, in *Geometric aspects of
+* L. Berger, _An introduction to the theory of p-adic representations_, in *Geometric aspects of
   Dwork theory*, de Gruyter (2004), §§IV.2 and V.1.1.
-* L. Berger, *Représentations p-adiques et équations différentielles*, Invent. Math. 148 (2002).
+* L. Berger, _Représentations p-adiques et équations différentielles_, Invent. Math. 148 (2002).
 -/
 
 public section
@@ -78,50 +85,52 @@ variable (K : Type*) [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
 variable [CharZero K]
 
-/-- **The logarithm `log (1 + t) = ∑_{n ≥ 1} (-1)ⁿ⁺¹ tⁿ / n`** as an element of the Robba ring:
-the image of the power series `PowerSeries.log K`, which converges on the open unit disc
-(`PowerSeries.onOpenDisc_log`). With the cyclotomic variable `π` in place of `t` it is Fontaine's
-period `t = log (1 + π)`. -/
+/-- *The logarithm $`\log (1 + t) = \sum_{n \ge 1} (-1)^{n+1} t^n / n`* as an element of the Robba
+ring: the image of the power series {lean}`PowerSeries.log K`, which converges on the open unit disc
+({name}`PowerSeries.onOpenDisc_log`). With the cyclotomic variable $`\pi` in place of $`t` it is
+Fontaine's period $`t = \log (1 + \pi)`. -/
 noncomputable def log : RobbaRing K :=
   ofOnOpenDisc K
     ⟨PowerSeries.log K, PowerSeries.OnOpenDisc.mem_subring.2 PowerSeries.onOpenDisc_log⟩
 
-/-- `log (1 + t)` is the image of the power series `PowerSeries.log K` on the open unit disc. -/
+/-- $`\log (1 + t)` is the image of the power series {lean}`PowerSeries.log K` on the open unit
+disc. -/
 theorem log_def : log K =
     ofOnOpenDisc K
       ⟨PowerSeries.log K, PowerSeries.OnOpenDisc.mem_subring.2 PowerSeries.onOpenDisc_log⟩ :=
   (rfl)
 
-/-- The coefficient of `tⁿ` in `log (1 + t)` is `(-1)ⁿ⁺¹ / n`; for `n = 0` both sides are `0`. -/
+/-- The coefficient of $`t^n` in $`\log (1 + t)` is $`(-1)^{n+1} / n`; for $`n = 0` both sides are
+$`0`. -/
 @[simp]
 theorem coe_log_natCast (n : ℕ) : (log K : ℤ → K) n = (-1) ^ (n + 1) / n := by
   simp only [log, coe_ofOnOpenDisc_natCast]
   exact PowerSeries.coeff_log_eq_neg_one_pow_div n
 
-/-- `log (1 + t)` has no terms of nonpositive degree. -/
+/-- $`\log (1 + t)` has no terms of nonpositive degree. -/
 @[simp]
 theorem coe_log_of_nonpos {n : ℤ} (hn : n ≤ 0) : (log K : ℤ → K) n = 0 := by
   rcases hn.lt_or_eq with hn | rfl
   · exact coe_ofOnOpenDisc_of_neg K _ hn
   · simpa using coe_log_natCast K 0
 
-/-- The constant term of `log (1 + t)` is `0`. -/
+/-- The constant term of $`\log (1 + t)` is $`0`. -/
 theorem coe_log_zero : (log K : ℤ → K) 0 = 0 :=
   coe_log_of_nonpos K le_rfl
 
-/-- The linear coefficient of `log (1 + t)` is `1`. -/
+/-- The linear coefficient of $`\log (1 + t)` is $`1`. -/
 @[simp]
 theorem coe_log_one : (log K : ℤ → K) 1 = 1 := by
   simpa using coe_log_natCast K 1
 
-/-- **`log (1 + t)` converges on the whole open unit disc**, so it lies in every annular subalgebra
-`r < |t| < 1` of the Robba ring. -/
+/-- *$`\log (1 + t)` converges on the whole open unit disc*, so it lies in every annular subalgebra
+$`r < |t| < 1` of the Robba ring. -/
 theorem log_mem_annulus (r : ℝ) : log K ∈ annulus K r :=
   ofOnOpenDisc_mem_annulus K _ r
 
-/-- **`log (1 + t)` is not in the bounded Robba ring** as soon as some positive integer `q` has
-`‖q‖ < 1`, for instance `q = p` over an extension of `ℚ_p`: the coefficient of `t^(qᵏ)` has norm
-`‖q‖⁻ᵏ`. -/
+/-- *$`\log (1 + t)` is not in the bounded Robba ring* as soon as some positive integer {lean}`q`
+has $`\|q\| < 1`, for instance $`q = p` over an extension of $`\mathbb{Q}_p`: the coefficient of
+$`t^{q^k}` has norm $`\|q\|^{-k}`. -/
 theorem log_notMem_bounded {q : ℕ} (hq₀ : q ≠ 0) (hq₁ : ‖(q : K)‖ < 1) :
     log K ∉ bounded K := by
   intro h
@@ -134,13 +143,14 @@ theorem log_notMem_bounded {q : ℕ} (hq₀ : q ≠ 0) (hq₁ : ‖(q : K)‖ < 
   rw [one_div, ← inv_pow] at this
   exact absurd hk (not_lt.2 this)
 
-/-! ### `log (1 + t)` as a limit of polynomials -/
+/-! ### $`\log (1 + t)` as a limit of polynomials -/
 
 variable {p : ℕ} [Fact p.Prime] [NormedAlgebra ℚ_[p] K]
 
-/-- **`log (1 + t) = lim ((1 + t) ^ (p ^ m) - 1) / p ^ m`.** Over a complete normed `ℚ_p`-algebra
-`K`, the polynomials `((1 + t) ^ (p ^ m) - 1) / p ^ m` converge to `log (1 + t)` in every Gauss
-norm `|·|_ρ` with `0 ≤ ρ < 1`, the seminorms of the open unit disc. -/
+/-- *$`\log (1 + t) = \lim ((1 + t)^{p^m} - 1) / p^m`.* Over a complete normed
+$`\mathbb{Q}_p`-algebra {lean}`K`, the polynomials $`((1 + t)^{p^m} - 1) / p^m` converge to
+$`\log (1 + t)` in every Gauss norm $`|\cdot|_{\rho}` with $`0 \le \rho < 1`, the seminorms of the
+open unit disc. -/
 theorem tendsto_laurentGaussNorm_one_add_pow_sub_log {ρ : ℝ} (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1) :
     Tendsto (fun m : ℕ ↦ laurentGaussNorm ρ
       ((((p : K) ^ m)⁻¹ • ((1 + monomial 1 1 : RobbaRing K) ^ p ^ m - 1) - log K :
@@ -187,11 +197,11 @@ theorem tendsto_laurentGaussNorm_one_add_pow_sub_log {ρ : ℝ} (hρ₀ : 0 ≤ 
         simpa using coe_one_add_monomial_pow_natCast K (p ^ m) 0
       simp [h0, hCp]
 
-/-- **`log (1 + X) = lim ((1 + X) ^ (p ^ m) - 1) / p ^ m` on the open unit disc.** Over a complete
-normed `ℚ_p`-algebra `K`, the polynomials `((1 + X) ^ (p ^ m) - 1) / p ^ m` converge to the power
-series `log (1 + X)` in the topology of the open unit disc. This is
-`TauCeti.RobbaRing.tendsto_laurentGaussNorm_one_add_pow_sub_log` transported along the Gauss-norm
-preserving inclusion `TauCeti.RobbaRing.ofOnOpenDisc`. -/
+/-- *$`\log (1 + X) = \lim ((1 + X)^{p^m} - 1) / p^m` on the open unit disc.* Over a complete normed
+$`\mathbb{Q}_p`-algebra {lean}`K`, the polynomials $`((1 + X)^{p^m} - 1) / p^m` converge to the
+power series $`\log (1 + X)` in the topology of the open unit disc. This is
+{name}`TauCeti.RobbaRing.tendsto_laurentGaussNorm_one_add_pow_sub_log` transported along the
+Gauss-norm preserving inclusion {name}`TauCeti.RobbaRing.ofOnOpenDisc`. -/
 theorem tendsto_onOpenDisc_one_add_pow_sub_log :
     Tendsto (fun m : ℕ ↦ ((p : K) ^ m)⁻¹ •
         PowerSeries.OnOpenDisc.polynomialHom (R₀ := 1) ((1 + Polynomial.X) ^ p ^ m - 1)) atTop

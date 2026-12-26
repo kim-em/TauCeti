@@ -8,60 +8,68 @@ module
 public import Mathlib.Algebra.Ring.Subring.Basic
 public import TauCeti.RingTheory.Jacobson.Basic
 import TauCeti.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of towers of rings
 
-A tower of rings is a sequence `A₀ ← A₁ ← A₂ ← ⋯` of rings with transition homomorphisms
-`τ n : A (n + 1) →+* A n`. A ring `R` with homomorphisms `π n : R →+* A n` is a limit of the tower
-(`TauCeti.IsRingTowerLimit`) when the `π n` are compatible with the transitions and every
-compatible sequence `(xₙ)` is `(π n r)` for exactly one `r : R`. The compatible sequences
-themselves form such a limit, the subring `TauCeti.ringTowerLimit τ` of `∀ n, A n`. A limit
-receives a unique ring homomorphism from every ring with compatible homomorphisms to the tower
-(`TauCeti.IsRingTowerLimit.liftRingHom`), so two limits of one tower are isomorphic
-(`TauCeti.IsRingTowerLimit.ringEquiv`).
+A tower of rings is a sequence $`A_0 \leftarrow A_1 \leftarrow A_2 \leftarrow \cdots` of rings with
+transition homomorphisms $`\tau n` from $`A (n + 1)` to $`A n`. A ring $`R` with homomorphisms
+$`\pi n` from $`R` to $`A n` is a limit of the tower ({forward}`TauCeti.IsRingTowerLimit`) when the
+$`\pi n` are compatible with the transitions and every compatible sequence $`(x_n)` is $`(\pi n r)`
+for exactly one $`r : R`. The compatible sequences themselves form such a limit, the subring
+{forward}`TauCeti.ringTowerLimit` of $`\tau` in $`\prod_n A n`. A limit receives a unique ring
+homomorphism from every ring with compatible homomorphisms to the tower
+({forward}`TauCeti.IsRingTowerLimit.liftRingHom`),
+so two limits of one tower are isomorphic ({forward}`TauCeti.IsRingTowerLimit.ringEquiv`).
 
-The main result is unit reflection. Suppose every transition reflects units (`IsLocalHom`). Then
-an element of the limit is a unit as soon as its image in some `Aₙ`, for instance in `A₀`, is one
-(`TauCeti.IsRingTowerLimit.isUnit_iff_isUnit_π`). Hence every projection `R → Aₙ` is a local
-homomorphism and its kernel lies in the Jacobson radical of `R`
-(`TauCeti.IsRingTowerLimit.ker_le_jacobson`). This applies when every transition is surjective and
-its kernel consists of nilpotent elements; the kernels need not be nilpotent ideals
-(`TauCeti.IsRingTowerLimit.isUnit_iff_isUnit_π_of_isNilpotent_ker`). In particular every maximal
-left ideal of `R` contains the kernel of `R → A₀` (`Ring.jacobson_le_of_isMaximal`), so every
-residue field of a commutative limit is reached through `A₀`. This is what lets a bound on the
-residue fibres of a complex over `A₀` control the residue fibres of a complex over the limit, in
-the effectivity of compatible systems of perfect complexes.
+The main result is unit reflection. Suppose every transition reflects units ({name}`IsLocalHom`).
+Then an element of the limit is a unit as soon as its image in some $`A_n`, for instance in $`A_0`,
+is one ({forward}`TauCeti.IsRingTowerLimit.isUnit_iff_isUnit_π`). Hence every projection
+$`R \to A_n` is a local homomorphism and its kernel lies in the Jacobson radical of $`R`
+({forward}`TauCeti.IsRingTowerLimit.ker_le_jacobson`). This applies when every transition is
+surjective and its kernel consists of nilpotent elements; the kernels need not be nilpotent ideals
+({forward}`TauCeti.IsRingTowerLimit.isUnit_iff_isUnit_π_of_isNilpotent_ker`). In particular every
+maximal left ideal of $`R` contains the kernel of $`R \to A_0`
+({name}`Ring.jacobson_le_of_isMaximal`), so every residue field of a commutative limit is reached
+through $`A_0`. This is what lets a bound on the residue fibres of a complex over $`A_0` control the
+residue fibres of a complex over the limit, in the effectivity of compatible systems of perfect
+complexes.
 
-The hypothesis must include the first transition `A₁ → A₀`. For a field `k` the tower
-`k[t] ⧸ (tⁿ)` has limit `k[[t]]` and first term `A₀ = 0`; the kernel of `A₁ = k → A₀` contains
-the non-nilpotent `1`, and `t` maps to a unit of `A₀` without being a unit of `k[[t]]`.
+The hypothesis must include the first transition $`A_1 \to A_0`. For a field $`k` the tower
+$`k[t] / (t^n)` has limit $`k[[t]]` and first term $`A_0 = 0`; the kernel of $`A_1 = k \to A_0`
+contains the non-nilpotent $`1`, and $`t` maps to a unit of $`A_0` without being a unit of
+$`k[[t]]`.
 
 ## Main definitions
 
-* `TauCeti.IsRingTowerLimit τ π`: the homomorphisms `π n : R →+* A n` exhibit `R` as the limit of
-  the tower with transitions `τ`.
-* `TauCeti.ringTowerLimit τ`: the subring of compatible sequences, with projections
-  `TauCeti.ringTowerLimit.π τ n`.
-* `TauCeti.IsRingTowerLimit.lift`, `TauCeti.IsRingTowerLimit.liftRingHom`: the element with given
-  compatible coordinates, and the ring homomorphism with given compatible components.
-* `TauCeti.IsRingTowerLimit.ringEquiv`: the isomorphism between two limits of one tower.
+* {forward}`TauCeti.IsRingTowerLimit` for $`\tau` and $`\pi`: the homomorphisms $`\pi n` from $`R`
+  to $`A n` exhibit $`R` as the limit of the tower with transitions $`\tau`.
+* {forward}`TauCeti.ringTowerLimit` of $`\tau`: the subring of compatible sequences, with
+  projections {forward}`TauCeti.ringTowerLimit.π` at $`\tau` and $`n`.
+* {forward}`TauCeti.IsRingTowerLimit.lift`, {forward}`TauCeti.IsRingTowerLimit.liftRingHom`: the
+  element with given compatible coordinates, and the ring homomorphism with given compatible
+  components.
+* {forward}`TauCeti.IsRingTowerLimit.ringEquiv`: the isomorphism between two limits of one tower.
 
 ## Main results
 
-* `TauCeti.isRingTowerLimit_ringTowerLimit`: the compatible sequences form a limit.
-* `TauCeti.IsRingTowerLimit.isUnit_iff_isUnit_π`: in a tower whose transitions reflect units, an
-  element of the limit is a unit exactly when its image in `Aₙ` is.
-* `TauCeti.IsRingTowerLimit.isLocalHom`: the projections of such a limit are local homomorphisms.
-* `TauCeti.IsRingTowerLimit.ker_le_jacobson`: their kernels lie in the Jacobson radical.
-* `TauCeti.IsRingTowerLimit.isUnit_iff_isUnit_π_of_isNilpotent_ker`,
-  `TauCeti.IsRingTowerLimit.ker_le_jacobson_of_isNilpotent_ker`: the same for a tower of
+* {forward}`TauCeti.isRingTowerLimit_ringTowerLimit`: the compatible sequences form a limit.
+* {forward}`TauCeti.IsRingTowerLimit.isUnit_iff_isUnit_π`: in a tower whose transitions reflect
+  units, an element of the limit is a unit exactly when its image in $`A_n` is.
+* {forward}`TauCeti.IsRingTowerLimit.isLocalHom`: the projections of such a limit are local
+  homomorphisms.
+* {forward}`TauCeti.IsRingTowerLimit.ker_le_jacobson`: their kernels lie in the Jacobson radical.
+* {forward}`TauCeti.IsRingTowerLimit.isUnit_iff_isUnit_π_of_isNilpotent_ker`,
+  {forward}`TauCeti.IsRingTowerLimit.ker_le_jacobson_of_isNilpotent_ker`: the same for a tower of
   surjections whose kernels consist of nilpotent elements.
 
 ## References
 
 * [Stacks Project, Tag 0CQG](https://stacks.math.columbia.edu/tag/0CQG), proof of
-  Lemma 15.99.3: the kernel of `lim Aₙ → A₀` lies in the Jacobson radical.
+  Lemma 15.99.3: the kernel of $`\lim A_n \to A_0` lies in the Jacobson radical.
 -/
 
 public section
@@ -70,17 +78,18 @@ namespace TauCeti
 
 variable {A : ℕ → Type*} [∀ n, Ring (A n)] (τ : ∀ n, A (n + 1) →+* A n)
 
-/-- The ring homomorphisms `π n : R →+* A n` exhibit `R` as the limit of the tower of rings with
-transitions `τ n : A (n + 1) →+* A n`: they are compatible with the transitions, and every
-compatible sequence `(xₙ)` is `(π n r)` for exactly one `r : R`. -/
+/-- The ring homomorphisms $`\pi n` from $`R` to $`A n` exhibit {lean}`R` as the limit of the tower
+of rings with transitions $`\tau n` from $`A (n + 1)` to $`A n`: they are compatible with the
+transitions, and every compatible sequence $`(x_n)` is $`(\pi n r)` for exactly one $`r : R`. -/
 structure IsRingTowerLimit {R : Type*} [Ring R] (π : ∀ n, R →+* A n) : Prop where
   /-- The projections are compatible with the transitions. -/
   comp_eq (n : ℕ) : (τ n).comp (π (n + 1)) = π n
   /-- Every compatible sequence is the sequence of coordinates of exactly one element. -/
   existsUnique (x : ∀ n, A n) (hx : ∀ n, τ n (x (n + 1)) = x n) : ∃! r : R, ∀ n, π n r = x n
 
-/-- The compatible sequences of the tower of rings with transitions `τ n : A (n + 1) →+* A n`: the
-subring of `∀ n, A n` of the `x` with `τ n (x (n + 1)) = x n` for every `n`. -/
+/-- The compatible sequences of the tower of rings with transitions $`\tau n` from $`A (n + 1)` to
+$`A n`: the subring of {lean}`∀ n, A n` of the $`x` with $`\tau n (x (n + 1)) = x n` for every $`n`.
+-/
 def ringTowerLimit : Subring (∀ n, A n) where
   carrier := {x | ∀ n, τ n (x (n + 1)) = x n}
   mul_mem' hx hy n := by simp [hx n, hy n]
@@ -95,7 +104,7 @@ theorem mem_ringTowerLimit {x : ∀ n, A n} :
     x ∈ ringTowerLimit τ ↔ ∀ n, τ n (x (n + 1)) = x n :=
   Iff.rfl
 
-/-- The projection of the compatible sequences to the `n`-th term of the tower. -/
+/-- The projection of the compatible sequences to the {lean}`n`-th term of the tower. -/
 def ringTowerLimit.π (n : ℕ) : ringTowerLimit τ →+* A n :=
   (Pi.evalRingHom A n).comp (ringTowerLimit τ).subtype
 
@@ -117,8 +126,8 @@ include h
 theorem τ_π (n : ℕ) (r : R) : τ n (π (n + 1) r) = π n r :=
   RingHom.congr_fun (h.comp_eq n) r
 
-/-- The kernels of the projections of a limit shrink along the tower: an element killed by `π m`
-is killed by `π n` for every `n ≤ m`. -/
+/-- The kernels of the projections of a limit shrink along the tower: an element killed by
+{lean}`π m` is killed by {lean}`π n` for every $`n \le m`. -/
 theorem π_eq_zero_of_le {n m : ℕ} (hnm : n ≤ m) {r : R} (hr : π m r = 0) : π n r = 0 := by
   induction m, hnm using Nat.le_induction with
   | base => exact hr
@@ -200,15 +209,15 @@ section Units
 variable (hloc : ∀ n, IsLocalHom (τ n))
 include hloc
 
-/-- In a tower whose transitions reflect units, an element of the limit has a unit image in `Aₙ`
-exactly when it has a unit image in `A₀`. -/
+/-- In a tower whose transitions reflect units, an element of the limit has a unit image in $`A_n`
+exactly when it has a unit image in $`A_0`. -/
 theorem isUnit_π_iff_isUnit_π_zero (n : ℕ) (r : R) : IsUnit (π n r) ↔ IsUnit (π 0 r) := by
   induction n with
   | zero => rfl
   | succ n ih => rw [← ih, ← h.τ_π n r, isUnit_map_iff (τ n)]
 
-/-- **Unit reflection**: in a tower whose transitions reflect units, an element of the limit is a
-unit exactly when its image in `Aₙ` is a unit, for any single `n`. The transitions need not be
+/-- *Unit reflection*: in a tower whose transitions reflect units, an element of the limit is a unit
+exactly when its image in $`A_n` is a unit, for any single {lean}`n`. The transitions need not be
 surjective. -/
 theorem isUnit_iff_isUnit_π (n : ℕ) (r : R) : IsUnit r ↔ IsUnit (π n r) := by
   refine ⟨fun hr => hr.map (π n), fun hr => ?_⟩
@@ -242,8 +251,8 @@ section IsNilpotentKer
 variable (hsurj : ∀ n, Function.Surjective (τ n)) (hnil : ∀ n x, τ n x = 0 → IsNilpotent x)
 include hsurj hnil
 
-/-- **Unit reflection** in a tower of surjections whose kernels consist of nilpotent elements: an
-element of the limit is a unit exactly when its image in `Aₙ` is a unit. The kernels need not be
+/-- *Unit reflection* in a tower of surjections whose kernels consist of nilpotent elements: an
+element of the limit is a unit exactly when its image in $`A_n` is a unit. The kernels need not be
 nilpotent ideals. -/
 theorem isUnit_iff_isUnit_π_of_isNilpotent_ker (n : ℕ) (r : R) : IsUnit r ↔ IsUnit (π n r) :=
   h.isUnit_iff_isUnit_π

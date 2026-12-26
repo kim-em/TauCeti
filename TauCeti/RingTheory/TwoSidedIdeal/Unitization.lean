@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Module.Submodule.Unitization
 public import TauCeti.RingTheory.TwoSidedIdeal.Annihilator
 public import TauCeti.RingTheory.TwoSidedIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Left `Unitization` module actions on two-sided ideals
+# Left {name}`Unitization` module actions on two-sided ideals
 
-Left `Unitization R A`-module structure `(r, a) • x = r • x + a * x` on `R`-invariant two-sided
-ideals `I : TwoSidedIdeal A` and identification of `I.annihilator` as a pullback of
-`(Module.annihilator (Unitization R A) I).toTwoSided`.
+Left {forward_lean}`Unitization R A`-module structure $`(r, a) \cdot x = r \cdot x + a \cdot x` on
+$`R`-invariant two-sided ideals $`I`, a {name}`TwoSidedIdeal` of $`A` and identification of
+`I.annihilator` as a pullback of `(Module.annihilator (Unitization R A) I).toTwoSided`.
 -/
 
 public section
@@ -26,9 +29,10 @@ section CommSemiring
 variable {R A : Type*} [CommSemiring R] [NonUnitalRing A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A]
 
-/-- Left `Unitization R A`-module structure `(r, a) • x = r • x + a * x` on an `R`-invariant
-two-sided ideal `I : TwoSidedIdeal A`. Provided as an `@[instance_reducible]` definition taking the
-scalar-absorption hypothesis explicitly rather than a global instance. -/
+/-- Left {lean}`Unitization R A`-module structure $`(r, a) \cdot x = r \cdot x + a \cdot x` on an
+{lean}`R`-invariant two-sided ideal {lean}`I : TwoSidedIdeal A`. Provided as an
+{attr}`@[instance_reducible]` definition taking the scalar-absorption hypothesis explicitly rather
+than a global instance. -/
 @[instance_reducible]
 def unitizationModuleOfSMulMem (I : TwoSidedIdeal A)
     (hsmul : ∀ (r : R) {x : A}, x ∈ I → r • x ∈ I) : Module (Unitization R A) I :=
@@ -41,8 +45,8 @@ theorem coe_unitizationModuleOfSMulMem_smul (I : TwoSidedIdeal A)
       u.fst • (x : A) + u.snd * (x : A) :=
   (I.toSubmoduleOfSMulMem hsmul).coe_unitizationModule_smul I.mul_mem_left u x
 
-/-- Coercing `(r, a) • x` from `I` into `Unitization R A` agrees with multiplication in
-`Unitization R A`. -/
+/-- Coercing $`(r, a) \cdot x` from {lean}`I` into {lean}`Unitization R A` agrees with
+multiplication in {lean}`Unitization R A`. -/
 theorem inr_coe_unitizationModuleOfSMulMem_smul (I : TwoSidedIdeal A)
     (hsmul : ∀ (r : R) {x : A}, x ∈ I → r • x ∈ I) (u : Unitization R A) (x : I) :
     (letI := I.unitizationModuleOfSMulMem hsmul; (((u • x : I) : A) : Unitization R A)) =
@@ -57,9 +61,9 @@ theorem mem_annihilator_unitizationOfSMulMem_iff (I : TwoSidedIdeal A)
 
 end CommSemiring
 
-/-- For an `R`-invariant two-sided ideal `I` of a nonunital `R`-algebra `A`, `I.annihilator` is
-the preimage of `(Module.annihilator (Unitization R A) I).toTwoSided` under
-`Unitization.inrNonUnitalAlgHom R A`. -/
+/-- For an {lean}`R`-invariant two-sided ideal {lean}`I` of a nonunital {lean}`R`-algebra {lean}`A`,
+{lean}`I.annihilator` is the preimage of `(Module.annihilator (Unitization R A) I).toTwoSided` under
+{lean}`Unitization.inrNonUnitalAlgHom R A`. -/
 theorem annihilator_eq_comap_annihilator_unitization_of_smul_mem {R A : Type*} [CommRing R]
     [NonUnitalRing A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
     (I : TwoSidedIdeal A) (hsmul : ∀ (r : R) {x : A}, x ∈ I → r • x ∈ I) :

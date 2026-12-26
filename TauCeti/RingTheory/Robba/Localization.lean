@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import TauCeti.RingTheory.Robba.Amice.Basic
 
+set_option doc.verso true
+
 /-!
 # Inverting a small constant in integral Laurent series
 
@@ -19,9 +21,9 @@ the value group is required.
 
 ## References
 
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview*, Int. J. Number
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_, Int. J. Number
   Theory 1 (2005), Definition 3.5.1.
-* K. S. Kedlaya, *A p-adic local monodromy theorem*, Ann. of Math. 160 (2004), §2.3.
+* K. S. Kedlaya, _A p-adic local monodromy theorem_, Ann. of Math. 160 (2004), §2.3.
 -/
 
 public section

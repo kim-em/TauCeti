@@ -15,24 +15,27 @@ set_option doc.verso true
 /-!
 # Bounded coefficient maps on power series on an open disc
 
-A bounded ring homomorphism `φ : R →+* S` between normed rings (`‖φ x‖ ≤ C * ‖x‖`) carries power
-series on the open disc of radius $`R_0` over $`R` coefficientwise to power series on the open disc
-of the same radius over $`S`, giving a ring homomorphism
-{forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom`. Neither commutativity nor an ultrametric norm is
-needed for the ring homomorphism or for lifting along strict surjections: if every $`s \in S` lifts
-along $`\varphi` to some $`r \in R` with $`\|r\| \le C' \cdot \|s\|`, then
+A bounded ring homomorphism $`\varphi` from $`R` to $`S` between normed rings
+($`\|\varphi(x)\| \le C \cdot \|x\|`) carries power series on the open disc of radius $`R_0` over
+$`R` coefficientwise to power series on the open disc of the same radius over $`S`, giving a ring
+homomorphism {forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom`. Neither commutativity nor an
+ultrametric norm is needed for the ring homomorphism or for lifting along strict surjections: if
+every $`s \in S` lifts along $`\varphi` to some $`r \in R` with $`\|r\| \le C' \cdot \|s\|`, then
 {forward (full := TauCeti.PowerSeries.OnOpenDisc.mapHom)}`mapHom` is surjective, with a
 coefficientwise norm-controlled lift.
 
 Over ultrametric rings, {forward (full := TauCeti.PowerSeries.OnOpenDisc.mapHom)}`mapHom` satisfies
-the bound `‖restrict r (mapHom φ hφ f)‖ ≤ C * ‖restrict r f‖` on every smaller positive closed disc,
-so it is uniformly continuous for the open-disc Gauss uniformities, and is a uniform embedding when
-$`\varphi` preserves norms. Evaluating a mapped series at a point of a complete commutative target
-sums $`\varphi(a_n) b^n` on the whole open disc, with a Gauss-norm bound over an ultrametric target
-with $`\|1\| = 1`. Over complete commutative ultrametric rings
-{forward (full := TauCeti.PowerSeries.OnOpenDisc.mapHom)}`mapHom` commutes with point evaluation,
-with Taylor translation when $`\|\varphi a\| < R_0`, and with analytic substitution when the mapped
-inner series satisfies `∀ s, ‖restrict s (mapHom φ hφ g)‖ < R₀` (for instance when $`C \le 1`).
+the bound
+$`\|\operatorname{restrict}(r, \operatorname{mapHom}(\varphi, h_\varphi, f))\| \le C \cdot \|\operatorname{restrict}(r, f)\|`
+on every smaller positive closed disc, so it is uniformly continuous for the open-disc Gauss
+uniformities, and is a uniform embedding when $`\varphi` preserves norms. Evaluating a mapped series
+at a point of a complete commutative target sums $`\varphi(a_n) b^n` on the whole open disc, with a
+Gauss-norm bound over an ultrametric target with $`\|1\| = 1`. Over complete commutative ultrametric
+rings {forward (full := TauCeti.PowerSeries.OnOpenDisc.mapHom)}`mapHom` commutes with point
+evaluation, with Taylor translation when $`\|\varphi a\| < R_0`, and with analytic substitution when
+the mapped inner series satisfies
+$`\forall s,\ \|\operatorname{restrict}(s, \operatorname{mapHom}(\varphi, h_\varphi, g))\| < R_0`
+(for instance when $`C \le 1`).
 
 ## Main definitions
 
@@ -49,8 +52,8 @@ inner series satisfies `∀ s, ‖restrict s (mapHom φ hφ g)‖ < R₀` (for i
   {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_restrict_mapHom_le`,
   {forward}`TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_mapHom`, and
   {forward}`TauCeti.PowerSeries.OnOpenDisc.isUniformEmbedding_mapHom`: compatibility with
-  `ofIsRestricted`, closed-disc Gauss bounds, uniform continuity, and uniform embeddings from
-  norm-preserving maps.
+  {name}`TauCeti.PowerSeries.OnOpenDisc.ofIsRestricted`, closed-disc Gauss bounds, uniform
+  continuity, and uniform embeddings from norm-preserving maps.
 * {forward}`TauCeti.PowerSeries.OnOpenDisc.hasSum_evalAt_mapHom` and
   {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_evalAt_mapHom_le`: evaluation of mapped series.
 * {forward}`TauCeti.PowerSeries.OnOpenDisc.evalAt_mapHom`,
@@ -77,8 +80,8 @@ variable {R S : Type*} [NormedRing R] [NormedRing S] {R₀ : ℝ}
   (φ : R →+* S) {C : ℝ} (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖)
 
 /-- *Bounded coefficient map on an open disc.* A ring homomorphism {lean}`φ : R →+* S` satisfying
-`‖φ x‖ ≤ C * ‖x‖` induces a coefficientwise ring homomorphism on series on the open disc of
-radius {lean}`R₀`. -/
+$`\|\varphi(x)\| \le C \cdot \|x\|` induces a coefficientwise ring homomorphism on series on the
+open disc of radius {lean}`R₀`. -/
 noncomputable def mapHom : OnOpenDisc.subring R R₀ →+* OnOpenDisc.subring S R₀ :=
   ((PowerSeries.map φ).comp (OnOpenDisc.subring R R₀).subtype).codRestrict _ fun f ↦
     OnOpenDisc.mem_subring.mpr ((OnOpenDisc.mem_subring.mp f.property).map φ hφ)
@@ -159,8 +162,9 @@ theorem radiusHom_mapHom {R₁ : ℝ} (h : R₁ ≤ R₀) (f : OnOpenDisc.subrin
 
 /-- *Coefficientwise bounded lifts on an open disc.* If every $`s \in S` lifts along {lean}`φ` to
 some $`r \in R` with $`\|r\| \le C' \cdot \|s\|`, then every open-disc series {lean}`g` over
-{lean}`S` lifts to an open-disc series $`f` over {lean}`R` with `‖coeff n f‖ ≤ C' * ‖coeff n g‖`.
-Neither ultrametricity nor completeness is needed. -/
+{lean}`S` lifts to an open-disc series $`f` over {lean}`R` with
+{lean}`∀ (f : OnOpenDisc.subring R R₀) n, ‖coeff n (f : R⟦X⟧)‖ ≤ C' * ‖coeff n (g : S⟦X⟧)‖`. Neither
+ultrametricity nor completeness is needed. -/
 theorem exists_mapHom_eq_and_norm_coeff_le {C' : ℝ}
     (hlift : ∀ s, ∃ r, φ r = s ∧ ‖r‖ ≤ C' * ‖s‖) (g : OnOpenDisc.subring S R₀) :
     ∃ f : OnOpenDisc.subring R R₀, mapHom φ hφ f = g ∧
@@ -223,8 +227,8 @@ attribute [local instance] radius_pos
 
 variable (φ : R →+* S) {C : ℝ} (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖)
 
-/-- Restricting {lean}`mapHom φ hφ f` to a smaller positive closed disc applies `restrictedMap φ hφ`
-to {lean}`restrict r f`. -/
+/-- Restricting {lean}`mapHom φ hφ f` to a smaller positive closed disc applies
+{lean}`TauCeti.MvPowerSeries.restrictedMap φ hφ` to {lean}`restrict r f`. -/
 @[simp]
 theorem restrict_mapHom (r : Set.Ioo (0 : ℝ) R₀) (f : OnOpenDisc.subring R R₀) :
     restrict r (mapHom φ hφ f) = TauCeti.MvPowerSeries.restrictedMap φ hφ (restrict r f) := by
@@ -232,7 +236,7 @@ theorem restrict_mapHom (r : Set.Ioo (0 : ℝ) R₀) (f : OnOpenDisc.subring R R
   rw [coe_restrict, coe_mapHom, TauCeti.PowerSeries.coe_restrictedMap_powerSeries, coe_restrict]
 
 /-- Bounded coefficient maps commute with the closed-to-open-disc inclusion {name}`ofIsRestricted`
-via `restrictedMap`. -/
+via {name (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap`. -/
 @[simp]
 theorem mapHom_ofIsRestricted (f : IsRestricted.subring (R := R) R₀) :
     mapHom φ hφ (ofIsRestricted f) =

@@ -18,50 +18,58 @@ import TauCeti.FieldTheory.RealClosure.AlgebraicClosed
 import TauCeti.LinearAlgebra.QuadraticForm.Signature
 import TauCeti.RingTheory.Trace.Form
 import TauCeti.RingTheory.Trace.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted trace forms of finite-dimensional algebras over a real closed field
 
-Let `R` be a real closed field, such as `ℝ`, let `A` be a finite-dimensional commutative
-`R`-algebra and `h ∈ A`. The trace form of `A` twisted by `h` is the symmetric bilinear form
-`(x, y) ↦ Tr_{A/R} (x h y)`, whose quadratic form is `x ↦ Tr_{A/R} (x² h)`. This file computes
-its indices of inertia from the residues of `h` at the maximal ideals of `A`, and its signature
-from the values of `h` under the `R`-algebra maps `A → R`. For the quotient `A = R[x] ⧸ I` by a
-zero-dimensional ideal, these maps are the points of `I` with coordinates in `R`, so the signature
-counts those points at which `h` is positive minus those at which it is negative; for
-`A = R[X] ⧸ (f)` they are the roots of `f` in `R`.
+Let $`R` be a real closed field, such as $`\mathbb{R}`, let $`A` be a finite-dimensional commutative
+$`R`-algebra and $`h \in A`. The trace form of $`A` twisted by $`h` is the symmetric bilinear form
+$`(x, y) \mapsto \operatorname{Tr}_{A/R} (x h y)`, whose quadratic form is
+$`x \mapsto \operatorname{Tr}_{A/R} (x^2 h)`. This file computes its indices of inertia from the
+residues of $`h` at the maximal ideals of $`A`, and its signature from the values of $`h` under the
+$`R`-algebra maps $`A \to R`. For the quotient $`A = R[x] / I` by a zero-dimensional ideal, these
+maps are the points of $`I` with coordinates in $`R`, so the signature counts those points at which
+$`h` is positive minus those at which it is negative; for $`A = R[X] / (f)` they are the roots of
+$`f` in $`R`.
 
 ## Main results
 
-* `TauCeti.sigPos_sigNeg_traceForm_compl₂_lmul`: the positive index of the trace form twisted by
-  `h` is the number of maximal ideals `𝔪` at which the residue of `h` is a nonzero square in
-  `A ⧸ 𝔪`, and its negative index the number at which the residue of `-h` is.
-* `TauCeti.sigPos_sub_sigNeg_traceForm_compl₂_lmul`: its signature is the number of `R`-algebra
-  maps `φ : A → R` with `φ h > 0` minus the number with `φ h < 0`.
+* {forward}`TauCeti.sigPos_sigNeg_traceForm_compl₂_lmul`: the positive index of the trace form
+  twisted by $`h` is the number of maximal ideals $`\mathfrak{m}` at which the residue of $`h` is a
+  nonzero square in $`A / \mathfrak{m}`, and its negative index the number at which the residue of
+  $`-h` is.
+* {forward}`TauCeti.sigPos_sub_sigNeg_traceForm_compl₂_lmul`: its signature is the number of
+  $`R`-algebra maps $`\varphi : A \to R` with $`\varphi h > 0` minus the number with
+  $`\varphi h < 0`.
 
 ## Implementation notes
 
-The residue fields `A ⧸ 𝔪` are finite extensions of `R`, so each is isomorphic to `R` or to the
-algebraically closed field `R[i]` (`TauCeti.RealClosure.nonempty_algEquiv_or`). Where `h ∉ 𝔪`,
-the residue `c` of `h` is a nonzero square exactly when `c > 0` in the first case and always in
-the second, so the dimension of `A ⧸ 𝔪` is the number of the signs `±1` for which `±c` is a
-square.
+The residue fields $`A / \mathfrak{m}` are finite extensions of $`R`, so each is isomorphic to $`R`
+or to the algebraically closed field $`R[i]` ({name}`TauCeti.RealClosure.nonempty_algEquiv_or`).
+Where $`h \notin \mathfrak{m}`, the residue $`c` of $`h` is a nonzero square exactly when $`c > 0`
+in the first case and always in the second, so the dimension of $`A / \mathfrak{m}` is the number of
+the signs $`\pm1` for which $`\pm c` is a square.
 
-The proof squeezes the two indices between two bounds. Every element `x` lying in each maximal
-ideal not containing `h` lies in the radical of the form, since `x h y` then lies in every maximal
-ideal of the Artinian ring `A`, hence is nilpotent and has trace zero. The map from `A` to the
-product of the residue fields at the maximal ideals not containing `h` is onto by the Chinese
+The proof squeezes the two indices between two bounds. Every element $`x` lying in each maximal
+ideal not containing $`h` lies in the radical of the form, since $`x h y` then lies in every maximal
+ideal of the Artinian ring $`A`, hence is nilpotent and has trace zero. The map from $`A` to the
+product of the residue fields at the maximal ideals not containing $`h` is onto by the Chinese
 remainder theorem, so the sum of the two indices is at most the sum of the dimensions of those
-residue fields. Conversely, if `h` is congruent to `r²` modulo `𝔪` with `r ∉ 𝔪`, an element `u`
-of `A` that is an inverse of `r` modulo `𝔪` and lies in every other maximal ideal has `u² h`
-congruent to the lift `e` of the idempotent of `𝔪` in the product of the residue fields, so
-`Tr (u² h) = Tr e > 0`; these elements, one for each such `𝔪`, are pairwise orthogonal. The
-negative index is the positive index of the form twisted by `-h`.
+residue fields. Conversely, if $`h` is congruent to $`r^2` modulo $`\mathfrak{m}` with
+$`r \notin \mathfrak{m}`, an element $`u` of $`A` that is an inverse of $`r` modulo $`\mathfrak{m}`
+and lies in every other maximal ideal has $`u^2 h` congruent to the lift $`e` of the idempotent of
+$`\mathfrak{m}` in the product of the residue fields, so
+$`\operatorname{Tr}(u^2(h)) = \operatorname{Tr} e > 0`; these elements, one for each such
+$`\mathfrak{m}`, are pairwise orthogonal. The negative index is the positive index of the form
+twisted by $`-h`.
 
 ## References
 
-* D. A. Cox, *Stickelberger and the Eigenvalue Theorem*, arXiv:2007.12573, Theorem 5.3.
-* B. Sturmfels, *Solving Systems of Polynomial Equations*, CBMS Regional Conference Series in
+* D. A. Cox, _Stickelberger and the Eigenvalue Theorem_, arXiv:2007.12573, Theorem 5.3.
+* B. Sturmfels, _Solving Systems of Polynomial Equations_, CBMS Regional Conference Series in
   Mathematics 97, AMS, 2002, Theorem 2.8.
 -/
 
@@ -75,13 +83,14 @@ namespace TauCeti
 
 variable {R A : Type*} [Field R] [CommRing A] [Algebra R A]
 
-/-- The quadratic form of the trace form twisted by `h` is `x ↦ Tr (x h x)`. -/
+/-- The quadratic form of the trace form twisted by {lean}`h` is
+$`x \mapsto \operatorname{Tr}(x h x)`. -/
 private theorem traceForm_compl₂_lmul_toQuadraticMap_apply (h x : A) :
     LinearMap.BilinMap.toQuadraticMap ((Algebra.traceForm R A).compl₂ (Algebra.lmul R A h)) x =
       Algebra.trace R A (x * (h * x)) := by
   simp [Algebra.traceForm_apply]
 
-/-- The polar form of the quadratic form of the trace form twisted by `h`. -/
+/-- The polar form of the quadratic form of the trace form twisted by {lean}`h`. -/
 private theorem polar_traceForm_compl₂_lmul_toQuadraticMap (h x y : A) :
     polar (LinearMap.BilinMap.toQuadraticMap
         ((Algebra.traceForm R A).compl₂ (Algebra.lmul R A h))) x y =
@@ -90,9 +99,9 @@ private theorem polar_traceForm_compl₂_lmul_toQuadraticMap (h x y : A) :
 
 variable [LinearOrder R] [IsStrictOrderedRing R] [Module.Finite R A]
 
-/-- An element of `A` that is `1` modulo the maximal ideal `𝔪` and lies in every other maximal
-ideal has positive trace: it differs by a nilpotent element from a nonzero idempotent, whose trace
-is the dimension of its image. -/
+/-- An element of {lean}`A` that is $`1` modulo the maximal ideal {lean}`𝔪` and lies in every other
+maximal ideal has positive trace: it differs by a nilpotent element from a nonzero idempotent, whose
+trace is the dimension of its image. -/
 private theorem trace_pos_of_mk_eq_one {𝔪 : MaximalSpectrum A} {y : A}
     (hy : Ideal.Quotient.mk 𝔪.asIdeal y = 1) (hy' : ∀ 𝔫, 𝔫 ≠ 𝔪 → y ∈ 𝔫.asIdeal) :
     0 < Algebra.trace R A y := by
@@ -123,8 +132,8 @@ private theorem trace_pos_of_mk_eq_one {𝔪 : MaximalSpectrum A} {y : A}
     simpa [hfy] using congr_fun hfe 𝔪
   exact hye ▸ he.trace_pos he0
 
-/-- The positive index of the trace form twisted by `h` is at least the number of maximal ideals
-at which the residue of `h` is a nonzero square. -/
+/-- The positive index of the trace form twisted by {lean}`h` is at least the number of maximal
+ideals at which the residue of {lean}`h` is a nonzero square. -/
 private theorem card_le_sigPos_traceForm_compl₂_lmul (h : A) :
     Nat.card {𝔪 : MaximalSpectrum A //
         h ∉ 𝔪.asIdeal ∧ IsSquare (Ideal.Quotient.mk 𝔪.asIdeal h)} ≤
@@ -167,9 +176,9 @@ private theorem card_le_sigPos_traceForm_compl₂_lmul (h : A) :
     rw [map_mul, map_mul, hu₀]
     exact hr 𝔪
 
-/-- The sum of the two indices of the trace form twisted by `h` is at most the sum of the
-dimensions of the residue fields at the maximal ideals not containing `h`: the kernel of the map to
-the product of these residue fields lies in the radical of the form. -/
+/-- The sum of the two indices of the trace form twisted by {lean}`h` is at most the sum of the
+dimensions of the residue fields at the maximal ideals not containing {lean}`h`: the kernel of the
+map to the product of these residue fields lies in the radical of the form. -/
 private theorem sigPos_add_sigNeg_traceForm_compl₂_lmul_le (h : A) :
     sigPos (LinearMap.BilinMap.toQuadraticMap
           ((Algebra.traceForm R A).compl₂ (Algebra.lmul R A h))) +
@@ -211,9 +220,10 @@ variable [IsRealClosed R]
 
 open scoped Classical in
 omit [Module.Finite R A] in
-/-- At a maximal ideal `𝔪` not containing `h`, the dimension of the residue field `A ⧸ 𝔪` is the
-number of signs `ε = ±1` for which the residue of `ε h` is a square: the residue field is `R`,
-where exactly one of the residues of `h` and `-h` is a square, or `R[i]`, where both are. -/
+/-- At a maximal ideal {lean}`𝔪` not containing {lean}`h`, the dimension of the residue field
+$`A / \mathfrak{m}` is the number of signs $`\varepsilon = \pm1` for which the residue of
+$`\varepsilon h` is a square: the residue field is {lean}`R`, where exactly one of the residues of
+{lean}`h` and $`-h` is a square, or $`R[i]`, where both are. -/
 private theorem finrank_quotient_eq_ite_add_ite {h : A} {𝔪 : MaximalSpectrum A}
     [Algebra.IsAlgebraic R (A ⧸ 𝔪.asIdeal)] (hh : h ∉ 𝔪.asIdeal) :
     finrank R (A ⧸ 𝔪.asIdeal) =
@@ -231,14 +241,14 @@ private theorem finrank_quotient_eq_ite_add_ite {h : A} {𝔪 : MaximalSpectrum 
     simp [IsAlgClosed.isSquare]
 
 variable (R) in
-/-- **The type of the trace form twisted by `h`.** For a real closed field `R`, a
-finite-dimensional commutative `R`-algebra `A` and `h ∈ A`, the quadratic form
-`x ↦ Tr_{A/R} (x h x)` has positive index the number of maximal ideals `𝔪` at which the residue
-of `h` is a nonzero square in `A ⧸ 𝔪`, and negative index the number at which the residue of `-h`
-is a nonzero square. The residue field is
-`R` or `R[i]`; a maximal ideal not containing `h` is counted once if its residue field is `R`, in
-the positive or the negative index according to the sign of `h` there, and in both if it is `R[i]`;
-maximal ideals containing `h` are not counted. -/
+/-- *The type of the trace form twisted by {lean}`h`.* For a real closed field {lean}`R`, a
+finite-dimensional commutative {lean}`R`-algebra {lean}`A` and $`h \in A`, the quadratic form
+$`x \mapsto \operatorname{Tr}_{A/R} (x h x)` has positive index the number of maximal ideals
+$`\mathfrak{m}` at which the residue of {lean}`h` is a nonzero square in $`A / \mathfrak{m}`, and
+negative index the number at which the residue of $`-h` is a nonzero square. The residue field is
+{lean}`R` or $`R[i]`; a maximal ideal not containing {lean}`h` is counted once if its residue field
+is {lean}`R`, in the positive or the negative index according to the sign of {lean}`h` there, and in
+both if it is $`R[i]`; maximal ideals containing {lean}`h` are not counted. -/
 theorem sigPos_sigNeg_traceForm_compl₂_lmul (h : A) :
     sigPos (LinearMap.BilinMap.toQuadraticMap
         ((Algebra.traceForm R A).compl₂ (Algebra.lmul R A h))) =
@@ -285,9 +295,10 @@ theorem sigPos_sigNeg_traceForm_compl₂_lmul (h : A) :
   omega
 
 omit [Module.Finite R A] in
-/-- The `R`-algebra maps `φ : A → R` with `φ h > 0` correspond, through their kernels, to the
-maximal ideals at which the residue of `h` is a nonzero square and that of `-h` is not: these are
-the maximal ideals with residue field `R` at which `h` is positive. -/
+/-- The {lean}`R`-algebra maps $`\varphi : A \to R` with $`\varphi h > 0` correspond, through their
+kernels, to the maximal ideals at which the residue of {lean}`h` is a nonzero square and that of
+$`-h` is not: these are the maximal ideals with residue field {lean}`R` at which {lean}`h` is
+positive. -/
 private theorem natCard_algHom_pos (h : A) [∀ 𝔪 : MaximalSpectrum A,
       Algebra.IsAlgebraic R (A ⧸ 𝔪.asIdeal)] :
     Nat.card {φ : A →ₐ[R] R // 0 < φ h} =
@@ -325,10 +336,10 @@ private theorem natCard_algHom_pos (h : A) [∀ 𝔪 : MaximalSpectrum A,
     · exact absurd ((IsSquare.map_iff e).1 (IsAlgClosed.isSquare _)) hnsq
 
 variable (R) in
-/-- **The signature of the trace form twisted by `h`.** For a real closed field `R`, a
-finite-dimensional commutative `R`-algebra `A` and `h ∈ A`, the signature of the quadratic form
-`x ↦ Tr_{A/R} (x h x)` is the number of `R`-algebra maps `φ : A → R` with `φ h > 0` minus the
-number with `φ h < 0`. -/
+/-- *The signature of the trace form twisted by {lean}`h`.* For a real closed field {lean}`R`, a
+finite-dimensional commutative {lean}`R`-algebra {lean}`A` and $`h \in A`, the signature of the
+quadratic form $`x \mapsto \operatorname{Tr}_{A/R} (x h x)` is the number of {lean}`R`-algebra maps
+$`\varphi : A \to R` with $`\varphi h > 0` minus the number with $`\varphi h < 0`. -/
 theorem sigPos_sub_sigNeg_traceForm_compl₂_lmul (h : A) :
     (sigPos (LinearMap.BilinMap.toQuadraticMap
         ((Algebra.traceForm R A).compl₂ (Algebra.lmul R A h))) : ℤ) -

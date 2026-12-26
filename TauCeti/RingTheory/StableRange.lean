@@ -7,71 +7,83 @@ module
 
 public import TauCeti.LinearAlgebra.Unimodular
 public import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bass stable range of a ring
 
-A row `a : Fin n → R` over a possibly noncommutative ring `R` is unimodular when
-`Module.IsUnimodular R a` holds for the left `R`-module `Fin n → R`: some `R`-linear functional
-takes the value `1` at `a`, equivalently `∑ i, a i * b i = 1` for some `b : Fin n → R`, so the
-entries of `a` generate `R` as a right ideal.
+A row $`a : \operatorname{Fin}(n) \to R` over a possibly noncommutative ring $`R` is unimodular when
+{name}`Module.IsUnimodular` for $`R` and $`a` holds for the left $`R`-module
+{forward_lean}`Fin n → R`: some $`R`-linear functional takes the value $`1` at $`a`, equivalently
+$`\sum_i a(i) \cdot b(i) = 1` for some $`b : \operatorname{Fin}(n) \to R`, so the entries of $`a`
+generate $`R` as a right ideal.
 
-A ring `R` has **Bass stable range at most `s`**, written `TauCeti.HasStableRangeLE R s`, when
-every unimodular `(s + 1)`-row `(a₀, …, aₛ)` can be shortened to a unimodular `s`-row
-`(aᵢ + aₛ * cᵢ)ᵢ < s`. This condition controls elementary row and column reduction of invertible
-matrices of finite size: over a ring of stable range at most `s`, `GLₙ(R)` surjects onto `K₁(R)`
-for `n ≥ s`, and `GLₙ(R) / Eₙ(R) ≃* K₁(R)` for `n ≥ s + 1`.
+A ring $`R` has *Bass stable range at most $`s`*, written {forward}`TauCeti.HasStableRangeLE` $`R`
+$`s`, when every unimodular $`(s + 1)`-row $`(a_0, \ldots, a_s)` can be shortened to a unimodular
+$`s`-row $`(a_i + a_s \cdot c_i)_i < s`. This condition controls elementary row and column reduction
+of invertible matrices of finite size: over a ring of stable range at most $`s`,
+$`\operatorname{GL}_n(R)` surjects onto $`K_1(R)` for $`n \ge s`, and
+$`\operatorname{GL}_n(R) / E_n(R) \simeq_{*} K_1(R)` for $`n \ge s + 1`.
 
-This file develops the ring-theoretic properties of `HasStableRangeLE`:
-* Only subsingleton rings have stable range at most `0`, while every possibly noncommutative local
-  ring (in particular every division ring and field) has stable range at most `1`. The ring `ℤ`
-  does not have stable range at most `1`, witnessed by the unimodular row `(2, 5)`.
-* **Stable range one in unit form:** `R` has stable range at most `1` exactly when `aR + bR = R`
-  forces `a + b * c` to be a unit for some `c`. Such a ring is Dedekind-finite: a one-sided inverse
-  is two-sided.
-* **Vaserstein's first theorem:** `HasStableRangeLE R s` allows shortening the final coordinate of
-  a unimodular row `(a, d)` on `ι ⊕ Unit` into any chosen finite subset of `ι` of cardinality at
-  least `s`. Consequently `HasStableRangeLE R s` is monotone in `s` and equivalent to shortening
-  all unimodular `(m + 1)`-rows of length `m ≥ s`.
+This file develops the ring-theoretic properties of
+{forward (full := TauCeti.HasStableRangeLE)}`HasStableRangeLE`:
+* Only subsingleton rings have stable range at most $`0`, while every possibly noncommutative local
+  ring (in particular every division ring and field) has stable range at most $`1`. The ring
+  $`\mathbb{Z}` does not have stable range at most $`1`, witnessed by the unimodular row $`(2, 5)`.
+* *Stable range one in unit form:* $`R` has stable range at most $`1` exactly when $`aR + bR = R`
+  forces $`a + b \cdot c` to be a unit for some $`c`. Such a ring is Dedekind-finite: a one-sided
+  inverse is two-sided.
+* *Vaserstein's first theorem:* {forward}`TauCeti.HasStableRangeLE` $`R` $`s` allows shortening the
+  final coordinate of a unimodular row $`(a, d)` on {forward_lean}`ι ⊕ Unit` into any chosen finite
+  subset of $`\iota` of cardinality at least $`s`. Consequently {forward}`TauCeti.HasStableRangeLE`
+  $`R` $`s` is monotone in $`s` and equivalent to shortening all unimodular $`(m + 1)`-rows of
+  length $`m \ge s`.
 * Passage along surjective ring homomorphisms, invariance under ring equivalence, and compatibility
   with products of rings, binary and indexed.
-* **Vaserstein's second theorem:** `HasStableRangeLE Rᵐᵒᵖ s ↔ HasStableRangeLE R s`, so left and
-  right stable range agree for every ring.
+* *Vaserstein's second theorem:*
+  {forward_lean (ns := TauCeti)}`∀ (R : Type) [Ring R] (s : ℕ), HasStableRangeLE Rᵐᵒᵖ s ↔ HasStableRangeLE R s`,
+  so left and right stable range agree for every ring.
 
 ## Main definitions
 
-* `TauCeti.HasStableRangeLE`: Bass stable range of `R` is at most `s`.
+* {forward}`TauCeti.HasStableRangeLE`: Bass stable range of $`R` is at most $`s`.
 
 ## Main results
 
-* `TauCeti.hasStableRangeLE_zero_iff`: `HasStableRangeLE R 0 ↔ Subsingleton R`.
-* `TauCeti.hasStableRangeLE_one_of_isLocalRing`: a local ring has stable range at most `1`.
-* `TauCeti.not_hasStableRangeLE_one_int`: `ℤ` does not have stable range at most `1`.
-* `TauCeti.HasStableRangeLE.isDedekindFiniteMonoid`: a ring of stable range at most `1` is
+* {forward}`TauCeti.hasStableRangeLE_zero_iff`:
+  {forward_lean (ns := TauCeti)}`∀ (R : Type) [Ring R], HasStableRangeLE R 0 ↔ Subsingleton R`.
+* {forward}`TauCeti.hasStableRangeLE_one_of_isLocalRing`: a local ring has stable range at most
+  $`1`.
+* {forward}`TauCeti.not_hasStableRangeLE_one_int`: $`\mathbb{Z}` does not have stable range at most
+  $`1`.
+* {forward}`TauCeti.HasStableRangeLE.isDedekindFiniteMonoid`: a ring of stable range at most $`1` is
   Dedekind-finite.
-* `TauCeti.hasStableRangeLE_one_iff`: the unit form of stable range at most `1`.
-* `TauCeti.HasStableRangeLE.exists_isUnimodular_add_mul_of_subset`: shortening into any finite
-  subset of cardinality at least `s`.
-* `TauCeti.HasStableRangeLE.exists_add_smul_dotProduct_eq_one`: the same shortening in
+* {forward}`TauCeti.hasStableRangeLE_one_iff`: the unit form of stable range at most $`1`.
+* {forward}`TauCeti.HasStableRangeLE.exists_isUnimodular_add_mul_of_subset`: shortening into any
+  finite subset of cardinality at least $`s`.
+* {forward}`TauCeti.HasStableRangeLE.exists_add_smul_dotProduct_eq_one`: the same shortening in
   coordinates, with a functional vanishing at the shortened coordinate.
-* `TauCeti.hasStableRangeLE_iff_forall_le`: equivalence with shortening all rows of length at least
-  `s + 1` (Vaserstein).
-* `TauCeti.HasStableRangeLE.mono`: monotonicity in the bound `s`.
-* `TauCeti.HasStableRangeLE.of_surjective` and `RingEquiv.hasStableRangeLE_iff`: quotient
-  monotonicity and ring-isomorphism invariance.
-* `TauCeti.hasStableRangeLE_prod_iff`, `TauCeti.hasStableRangeLE_pi_iff`: stable range of a
-  product ring `R × S` and of an indexed product `Π i, R i`.
-* `TauCeti.hasStableRangeLE_mop_iff`: `HasStableRangeLE Rᵐᵒᵖ s ↔ HasStableRangeLE R s`
+* {forward}`TauCeti.hasStableRangeLE_iff_forall_le`: equivalence with shortening all rows of length
+  at least $`s + 1` (Vaserstein).
+* {forward}`TauCeti.HasStableRangeLE.mono`: monotonicity in the bound $`s`.
+* {forward}`TauCeti.HasStableRangeLE.of_surjective` and {forward}`RingEquiv.hasStableRangeLE_iff`:
+  quotient monotonicity and ring-isomorphism invariance.
+* {forward}`TauCeti.hasStableRangeLE_prod_iff`, {forward}`TauCeti.hasStableRangeLE_pi_iff`: stable
+  range of a product ring $`R \times S` and of an indexed product $`\Pi i, R i`.
+* {forward}`TauCeti.hasStableRangeLE_mop_iff`:
+  {forward_lean (ns := TauCeti)}`∀ (R : Type) [Ring R] (s : ℕ), HasStableRangeLE Rᵐᵒᵖ s ↔ HasStableRangeLE R s`
   (Vaserstein).
-* `TauCeti.HasStableRangeLE.exists_dotProduct_add_op_smul_eq_one`: the left-handed form of the
-  coordinate shortening, deduced from the right-handed one through `Rᵐᵒᵖ`.
+* {forward}`TauCeti.HasStableRangeLE.exists_dotProduct_add_op_smul_eq_one`: the left-handed form of
+  the coordinate shortening, deduced from the right-handed one through $`R^{mop}`.
 
 ## References
 
-* H. Bass, *Algebraic K-Theory*, W. A. Benjamin (1968), Chapter V, §3.
-* L. N. Vaserstein, *Stable rank of rings and dimensionality of topological spaces*, Functional
+* H. Bass, _Algebraic K-Theory_, W. A. Benjamin (1968), Chapter V, §3.
+* L. N. Vaserstein, _Stable rank of rings and dimensionality of topological spaces_, Functional
   Analysis and Its Applications 5 (1971), 102–110, Theorems 1 and 2.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter I, Exercise 1.5.
 -/
 
@@ -81,15 +93,15 @@ universe u
 
 namespace TauCeti
 
-/-- Bass stable range at most `s`: every unimodular row `(a₀, …, aₛ)` of `Rˢ⁺¹` can be shortened
-to a unimodular row `(aᵢ + aₛ cᵢ)ᵢ<ₛ`. Unimodular is Mathlib's `Module.IsUnimodular` for the left
-module `Fin n → R`: some linear functional takes the value `1`, that is `∑ aᵢ bᵢ = 1` for some
-`bᵢ`. -/
+/-- Bass stable range at most {lean}`s`: every unimodular row $`(a_0, \ldots, a_s)` of $`R^{s+1}`
+can be shortened to a unimodular row $`(a_i + a_s c_i)_{i < s}`. Unimodular is Mathlib's
+{name}`Module.IsUnimodular` for the left module {forward_lean}`Fin n → R`: some linear functional
+takes the value $`1`, that is $`\sum a_i b_i = 1` for some $`b_i`. -/
 def HasStableRangeLE (R : Type u) [Ring R] (s : ℕ) : Prop :=
   ∀ a : Fin (s + 1) → R, Module.IsUnimodular R a →
     ∃ c : Fin s → R, Module.IsUnimodular R (fun i ↦ a (Fin.castSucc i) + a (Fin.last s) * c i)
 
-/-- Unfolded characterization of `TauCeti.HasStableRangeLE`. -/
+/-- Unfolded characterization of {name}`TauCeti.HasStableRangeLE`. -/
 theorem hasStableRangeLE_def (R : Type u) [Ring R] (s : ℕ) :
     HasStableRangeLE R s ↔
       ∀ a : Fin (s + 1) → R, Module.IsUnimodular R a →
@@ -97,9 +109,9 @@ theorem hasStableRangeLE_def (R : Type u) [Ring R] (s : ℕ) :
           Module.IsUnimodular R (fun i ↦ a (Fin.castSucc i) + a (Fin.last s) * c i) :=
   (Iff.rfl)
 
-/-- Explicit coordinate-sum characterization of `TauCeti.HasStableRangeLE`: whenever
-`∑ i, a i * b i = 1`, there exist `c, d : Fin s → R` with
-`∑ i, (a (Fin.castSucc i) + a (Fin.last s) * c i) * d i = 1`. -/
+/-- Explicit coordinate-sum characterization of {name}`TauCeti.HasStableRangeLE`: whenever
+$`\sum_i a(i) \cdot b(i) = 1`, there exist $`c, d : \operatorname{Fin}(s) \to R` with
+$`\sum_i (a(\operatorname{castSucc}(i)) + a(\operatorname{last}(s)) \cdot c(i)) \cdot d(i) = 1`. -/
 theorem hasStableRangeLE_iff_exists_sum_eq_one {R : Type*} [Ring R] {s : ℕ} :
     HasStableRangeLE R s ↔
       ∀ a b : Fin (s + 1) → R, ∑ i, a i * b i = 1 →
@@ -118,13 +130,13 @@ theorem hasStableRangeLE_iff_exists_sum_eq_one {R : Type*} [Ring R] {s : ℕ} :
 
 /-! ## Zero, subsingleton, and local rings -/
 
-/-- Every subsingleton ring has stable range at most `s` for every `s`. -/
+/-- Every subsingleton ring has stable range at most {lean}`s` for every {lean}`s`. -/
 theorem HasStableRangeLE.of_subsingleton (R : Type*) [Ring R] [Subsingleton R] (s : ℕ) :
     HasStableRangeLE R s :=
   fun _ _ ↦ ⟨0, Module.isUnimodular_of_apply_eq_one (f := 0) (Subsingleton.elim _ _)⟩
 
-/-- A ring has stable range at most `0` if and only if it is subsingleton: shortening the
-unimodular `1`-row `(1)` produces the zero vector of `Fin 0 → R`, forcing `0 = 1`. -/
+/-- A ring has stable range at most $`0` if and only if it is subsingleton: shortening the
+unimodular $`1`-row $`(1)` produces the zero vector of {lean}`Fin 0 → R`, forcing $`0 = 1`. -/
 @[simp]
 theorem hasStableRangeLE_zero_iff {R : Type*} [Ring R] :
     HasStableRangeLE R 0 ↔ Subsingleton R := by
@@ -136,8 +148,8 @@ theorem hasStableRangeLE_zero_iff {R : Type*} [Ring R] :
   exact subsingleton_of_zero_eq_one (by simpa using hd)
 
 /-- Every possibly noncommutative local ring (in particular every division ring and field) has
-stable range at most `1`: in a unimodular pair `(a₀, a₁)` one coordinate is a unit, so `c = 0`
-works when `a₀` is a unit and `c = 1` works when `a₀` is a nonunit and `a₁` is a unit. -/
+stable range at most $`1`: in a unimodular pair $`(a_0, a_1)` one coordinate is a unit, so $`c = 0`
+works when $`a_0` is a unit and $`c = 1` works when $`a_0` is a nonunit and $`a_1` is a unit. -/
 theorem hasStableRangeLE_one_of_isLocalRing (R : Type*) [Ring R] [IsLocalRing R] :
     HasStableRangeLE R 1 := by
   intro a ha
@@ -151,8 +163,9 @@ theorem hasStableRangeLE_one_of_isLocalRing (R : Type*) [Ring R] [IsLocalRing R]
     have hu : IsUnit (a 1 + a 0) := isUnit_add_of_isUnit_of_not_isUnit ha1 ha0
     simpa [add_comm] using hu
 
-/-- **`ℤ` does not have stable range at most `1`**: the row `(2, 5)` is unimodular, since
-`2 * 3 + 5 * (-1) = 1`, but no `2 + 5 * c` is a unit of `ℤ`, since `2 + 5 * c` is never `±1`. -/
+/-- *$`\mathbb{Z}` does not have stable range at most $`1`*: the row $`(2, 5)` is unimodular, since
+$`2 \cdot 3 + 5 \cdot (-1) = 1`, but no $`2 + 5 \cdot c` is a unit of $`\mathbb{Z}`, since
+$`2 + 5 \cdot c` is never $`\pm1`. -/
 theorem not_hasStableRangeLE_one_int : ¬ HasStableRangeLE ℤ 1 := fun h ↦ by
   obtain ⟨c, d, hcd⟩ := hasStableRangeLE_iff_exists_sum_eq_one.mp h ![2, 5] ![3, -1]
     (by simp [Fin.sum_univ_two])
@@ -161,7 +174,8 @@ theorem not_hasStableRangeLE_one_int : ¬ HasStableRangeLE ℤ 1 := fun h ↦ by
 
 /-! ## Stable range one -/
 
-/-- A ring of stable range at most `1` is Dedekind-finite: if `x * y = 1` then `y * x = 1`. -/
+/-- A ring of stable range at most $`1` is Dedekind-finite: if $`x \cdot y = 1` then
+$`y \cdot x = 1`. -/
 theorem HasStableRangeLE.isDedekindFiniteMonoid {R : Type*} [Ring R] (hR : HasStableRangeLE R 1) :
     IsDedekindFiniteMonoid R := by
   refine ⟨fun {x y} hxy ↦ ?_⟩
@@ -182,9 +196,9 @@ theorem HasStableRangeLE.isDedekindFiniteMonoid {R : Type*} [Ring R] (hR : HasSt
       _ = y := by rw [hwx, one_mul]
   exact hwy ▸ hwx
 
-/-- **Stable range one in unit form.** A ring `R` has stable range at most `1` exactly when, for
-all `a` and `b` generating `R` as a right ideal, some `a + b * c` is a unit, not merely right
-invertible. -/
+/-- *Stable range one in unit form.* A ring {lean}`R` has stable range at most $`1` exactly when,
+for all $`a` and $`b` generating {lean}`R` as a right ideal, some $`a + b \cdot c` is a unit, not
+merely right invertible. -/
 theorem hasStableRangeLE_one_iff {R : Type*} [Ring R] :
     HasStableRangeLE R 1 ↔ ∀ a b x y : R, a * x + b * y = 1 → ∃ c, IsUnit (a + b * c) := by
   constructor
@@ -202,7 +216,7 @@ theorem hasStableRangeLE_one_iff {R : Type*} [Ring R] :
 
 /-! ## Subset shortening and longer rows (Vaserstein's first theorem) -/
 
-/-- Zero out coordinates in `T` and extend by `0` on `Unit`. -/
+/-- Zero out coordinates in {lean}`T` and extend by $`0` on {name}`Unit`. -/
 private def sumElimComplLinearMap {R ι : Type*} [Semiring R] (T : Finset ι)
     [DecidablePred (· ∈ T)] : (ι → R) →ₗ[R] (ι ⊕ Unit → R) where
   toFun x := Sum.elim (fun i ↦ if i ∈ T then 0 else x i) 0
@@ -239,9 +253,9 @@ private theorem sumElim_eq_sum_single_add_compl {R ι : Type*} [Semiring R] [Dec
       simp [hi, hzero]
   · simp [sumElimComplLinearMap]
 
-/-- **Subset shortening (Vaserstein).** Over a ring of stable range at most `s`, a unimodular
-vector `(a, d)` on `ι ⊕ Unit` can be shortened into `a` using a multiplier supported on any
-chosen finite subset `S : Finset ι` of cardinality at least `s`. -/
+/-- *Subset shortening (Vaserstein).* Over a ring of stable range at most {lean}`s`, a unimodular
+vector $`(a, d)` on {lean}`ι ⊕ Unit` can be shortened into {lean}`a` using a multiplier supported on
+any chosen finite subset {lean}`S : Finset ι` of cardinality at least {lean}`s`. -/
 theorem HasStableRangeLE.exists_isUnimodular_add_mul_of_subset {R ι : Type*} [Ring R] {s : ℕ}
     (hR : HasStableRangeLE R s) {S : Finset ι} (hS : s ≤ S.card) {a : ι → R} {d : R}
     (ha : Module.IsUnimodular R (Sum.elim a (fun _ : Unit ↦ d))) :
@@ -282,8 +296,8 @@ theorem HasStableRangeLE.exists_isUnimodular_add_mul_of_subset {R ι : Type*} [R
   simp only [r₀, tu, add_mul, Finset.sum_add_distrib, Finset.mul_sum, mul_assoc]
   abel
 
-/-- Over a ring of stable range at most `s`, any unimodular vector `(a, d)` on `ι ⊕ Unit` with
-`s ≤ Fintype.card ι` can be shortened into `a`. -/
+/-- Over a ring of stable range at most {lean}`s`, any unimodular vector $`(a, d)` on
+{lean}`ι ⊕ Unit` with {lean}`s ≤ Fintype.card ι` can be shortened into {lean}`a`. -/
 theorem HasStableRangeLE.exists_isUnimodular_add_mul {R ι : Type*} [Ring R] [Fintype ι] {s : ℕ}
     (hR : HasStableRangeLE R s) (hι : s ≤ Fintype.card ι) {a : ι → R} {d : R}
     (ha : Module.IsUnimodular R (Sum.elim a (fun _ : Unit ↦ d))) :
@@ -292,9 +306,9 @@ theorem HasStableRangeLE.exists_isUnimodular_add_mul {R ι : Type*} [Ring R] [Fi
     (by simpa using hι) ha
   exact ⟨c, hc⟩
 
-/-- Over a ring of stable range at most `s`, any unimodular vector `a : ι → R` with
-`s + 1 ≤ Fintype.card ι` can have a chosen coordinate `i₀ : ι` shortened into the remaining
-coordinates `{i : ι // i ≠ i₀}`. -/
+/-- Over a ring of stable range at most {lean}`s`, any unimodular vector $`a : \iota \to R` with
+{lean}`s + 1 ≤ Fintype.card ι` can have a chosen coordinate $`i_0 : \iota` shortened into the
+remaining coordinates {lean}`{i : ι // i ≠ i₀}`. -/
 theorem HasStableRangeLE.exists_isUnimodular_add_mul_subtype_ne {R ι : Type*} [Ring R] [Fintype ι]
     {s : ℕ} (hR : HasStableRangeLE R s) (hι : s + 1 ≤ Fintype.card ι) {a : ι → R}
     (ha : Module.IsUnimodular R a) (i₀ : ι) :
@@ -312,10 +326,10 @@ theorem HasStableRangeLE.exists_isUnimodular_add_mul_subtype_ne {R ι : Type*} [
     exact ha
   exact hR.exists_isUnimodular_add_mul hcard ha'
 
-/-- Shortening a chosen coordinate, in coordinates: over a ring of stable range at most `s`, a
-unimodular vector `a : ι → R` with `s + 1 ≤ Fintype.card ι` becomes unimodular through a
-functional `b` vanishing at `i₀` after adding the multiples `a i₀ * c i` of its coordinate `i₀` to
-the others, where `c i₀ = 0`. -/
+/-- Shortening a chosen coordinate, in coordinates: over a ring of stable range at most {lean}`s`, a
+unimodular vector $`a : \iota \to R` with {lean}`s + 1 ≤ Fintype.card ι` becomes unimodular through
+a functional $`b` vanishing at {lean}`i₀` after adding the multiples $`a(i_0) \cdot c(i)` of its
+coordinate {lean}`i₀` to the others, where $`c i_0 = 0`. -/
 theorem HasStableRangeLE.exists_add_smul_dotProduct_eq_one {R ι : Type*} [Ring R] [Fintype ι]
     {s : ℕ} (hR : HasStableRangeLE R s) (hι : s + 1 ≤ Fintype.card ι)
     {a : ι → R} (ha : Module.IsUnimodular R a) (i₀ : ι) :
@@ -330,8 +344,8 @@ theorem HasStableRangeLE.exists_add_smul_dotProduct_eq_one {R ι : Type*} [Ring 
   simp only [ext, ↓reduceDIte, mul_zero, zero_add]
   exact Finset.sum_congr rfl fun i _ => by simp [i.property]
 
-/-- **Vaserstein's first theorem:** `HasStableRangeLE R s` holds if and only if every unimodular
-`(m + 1)`-row of length `m ≥ s` can be shortened to a unimodular `m`-row. -/
+/-- *Vaserstein's first theorem:* {lean}`HasStableRangeLE R s` holds if and only if every unimodular
+$`(m + 1)`-row of length $`m \ge s` can be shortened to a unimodular $`m`-row. -/
 theorem hasStableRangeLE_iff_forall_le {R : Type*} [Ring R] {s : ℕ} :
     HasStableRangeLE R s ↔
       ∀ ⦃m : ℕ⦄, s ≤ m → ∀ a : Fin (m + 1) → R, Module.IsUnimodular R a →
@@ -353,16 +367,17 @@ theorem hasStableRangeLE_iff_forall_le {R : Type*} [Ring R] {s : ℕ} :
     exact ha
   exact hR.exists_isUnimodular_add_mul (by simpa using hm) ha'
 
-/-- `TauCeti.HasStableRangeLE` is monotone in the bound `s`. -/
+/-- {name}`TauCeti.HasStableRangeLE` is monotone in the bound {lean}`s`. -/
 theorem HasStableRangeLE.mono {R : Type*} [Ring R] {s t : ℕ} (hR : HasStableRangeLE R s)
     (hst : s ≤ t) : HasStableRangeLE R t :=
   fun a ha ↦ hasStableRangeLE_iff_forall_le.mp hR hst a ha
 
 /-! ## Surjective homomorphisms, ring equivalences, and products -/
 
-/-- Stable range does not increase under a surjective ring homomorphism: a unimodular `(s + 1)`-row
-in `S` lifts to a unimodular `(s + 2)`-row in `R` by appending the defect `1 - ∑ aᵢ bᵢ ∈ ker f`,
-shortens first to a unimodular `(s + 1)`-row lifting the given row, and then shortens to `s`. -/
+/-- Stable range does not increase under a surjective ring homomorphism: a unimodular $`(s + 1)`-row
+in {lean}`S` lifts to a unimodular $`(s + 2)`-row in {lean}`R` by appending the defect
+$`1 - \sum a_i b_i \in \ker f`, shortens first to a unimodular $`(s + 1)`-row lifting the given row,
+and then shortens to {lean}`s`. -/
 theorem HasStableRangeLE.of_surjective {R S : Type*} [Ring R] [Ring S] {s : ℕ}
     (hR : HasStableRangeLE R s) {f : R →+* S} (hf : Function.Surjective f) :
     HasStableRangeLE S s := by
@@ -383,7 +398,8 @@ theorem HasStableRangeLE.of_surjective {R S : Type*} [Ring R] [Ring S] {s : ℕ}
   have hfd := congrArg f hd
   simpa [map_sum, ha, hfk] using hfd
 
-/-- Stable range of a product ring `R × S` is the maximum of the stable ranges of `R` and `S`. -/
+/-- Stable range of a product ring $`R \times S` is the maximum of the stable ranges of {lean}`R`
+and {lean}`S`. -/
 @[simp]
 theorem hasStableRangeLE_prod_iff {R S : Type*} [Ring R] [Ring S] {s : ℕ} :
     HasStableRangeLE (R × S) s ↔ HasStableRangeLE R s ∧ HasStableRangeLE S s := by
@@ -401,9 +417,9 @@ theorem hasStableRangeLE_prod_iff {R S : Type*} [Ring R] [Ring S] {s : ℕ} :
   · exact (map_sum (RingHom.fst R S) _ _).trans h₁
   · exact (map_sum (RingHom.snd R S) _ _).trans h₂
 
-/-- Stable range of an indexed product of rings `Π i, R i` is the supremum of the stable ranges of
-the factors: a unimodular row is shortened componentwise. No finiteness of the index type is
-needed. -/
+/-- Stable range of an indexed product of rings {lean}`Π i, R i` is the supremum of the stable
+ranges of the factors: a unimodular row is shortened componentwise. No finiteness of the index type
+is needed. -/
 @[simp]
 theorem hasStableRangeLE_pi_iff {ι : Type*} {R : ι → Type*} [∀ i, Ring (R i)] {s : ℕ} :
     HasStableRangeLE (Π i, R i) s ↔ ∀ i, HasStableRangeLE (R i) s := by
@@ -416,8 +432,8 @@ theorem hasStableRangeLE_pi_iff {ι : Type*} {R : ι → Type*} [∀ i, Ring (R 
 
 /-! ## Opposite ring (Vaserstein's second theorem) -/
 
-/-- One direction of Vaserstein's second theorem: if `R` has stable range at most `s`, then so
-does `Rᵐᵒᵖ`. -/
+/-- One direction of Vaserstein's second theorem: if {lean}`R` has stable range at most {lean}`s`,
+then so does $`R^{mop}`. -/
 private theorem hasStableRangeLE_mop_of_hasStableRangeLE {R : Type*} [Ring R] {s : ℕ}
     (hR : HasStableRangeLE R s) : HasStableRangeLE Rᵐᵒᵖ s := by
   refine hasStableRangeLE_iff_exists_sum_eq_one.mpr fun a b hab ↦ ?_
@@ -464,7 +480,7 @@ private theorem hasStableRangeLE_mop_of_hasStableRangeLE {R : Type*} [Ring R] {s
       sub_add_cancel]
   simpa [x, xs, ys, map_sum, hδ, mul_assoc] using hgoal
 
-/-- **Vaserstein's second theorem:** a ring and its opposite ring have the same Bass stable
+/-- *Vaserstein's second theorem:* a ring and its opposite ring have the same Bass stable
 range. -/
 @[simp]
 theorem hasStableRangeLE_mop_iff {R : Type*} [Ring R] {s : ℕ} :
@@ -479,10 +495,12 @@ theorem hasStableRangeLE_mop_iff {R : Type*} [Ring R] {s : ℕ} :
   exact (hasStableRangeLE_mop_of_hasStableRangeLE h).of_surjective (f := unop₂)
     fun r ↦ ⟨MulOpposite.op (MulOpposite.op r), rfl⟩
 
-/-- The left-handed form of `HasStableRangeLE.exists_add_smul_dotProduct_eq_one`: over a ring of
-stable range at most `s`, a vector `a : ι → R` with a left inverse `b ⬝ᵥ a = 1` and
-`s + 1 ≤ Fintype.card ι` keeps a left inverse `b` vanishing at `i₀` after adding the right
-multiples `c i * a i₀` of its coordinate `i₀` to the others, where `c i₀ = 0`. -/
+/-- The left-handed form of {name}`HasStableRangeLE.exists_add_smul_dotProduct_eq_one`: over a ring
+of stable range at most {lean}`s`, a vector $`a : \iota \to R` with a left inverse
+{lean}`∃ b : ι → R, b ⬝ᵥ a = 1` and {lean}`s + 1 ≤ Fintype.card ι` keeps a left inverse $`b`
+vanishing at {lean}`i₀` after adding the right multiples $`c(i) \cdot a(i_0)` of its coordinate
+{lean}`i₀` to the others, where $`c i_0 = 0`.
+-/
 theorem HasStableRangeLE.exists_dotProduct_add_op_smul_eq_one {R ι : Type*} [Ring R] [Fintype ι]
     {s : ℕ} (hR : HasStableRangeLE R s) (hι : s + 1 ≤ Fintype.card ι)
     {a : ι → R} (ha : ∃ b : ι → R, b ⬝ᵥ a = 1) (i₀ : ι) :

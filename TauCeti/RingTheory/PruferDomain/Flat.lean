@@ -12,21 +12,24 @@ import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.Localization.Algebra
 import TauCeti.RingTheory.LocalRing.Module
 import TauCeti.RingTheory.PruferDomain.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat modules over Prüfer domains
 
-A domain `R` is a Prüfer domain exactly when every torsion-free `R`-module in the universe of `R`
-is flat, exactly when every finitely generated ideal of `R` is flat. The flatness instance for a
+A domain $`R` is a Prüfer domain exactly when every torsion-free $`R`-module in the universe of $`R`
+is flat, exactly when every finitely generated ideal of $`R` is flat. The flatness instance for a
 Prüfer domain holds for torsion-free modules in every universe.
 
 ## Main statements
 
-* `TauCeti.flat_of_isPruferDomain`: a torsion-free module over a Prüfer domain is flat.
-* `TauCeti.IsPruferDomain.of_forall_flat_span_pair`: if every ideal of `R` with two generators is
-  flat, then `R` is a Prüfer domain.
-* `TauCeti.isPruferDomain_tfae_flat`: `R` is a Prüfer domain; every torsion-free `R`-module in the
-  universe of `R` is flat; every finitely generated ideal of `R` is flat.
+* {forward}`TauCeti.flat_of_isPruferDomain`: a torsion-free module over a Prüfer domain is flat.
+* {forward}`TauCeti.IsPruferDomain.of_forall_flat_span_pair`: if every ideal of $`R` with two
+  generators is flat, then $`R` is a Prüfer domain.
+* {forward}`TauCeti.isPruferDomain_tfae_flat`: $`R` is a Prüfer domain; every torsion-free
+  $`R`-module in the universe of $`R` is flat; every finitely generated ideal of $`R` is flat.
 
 ## References
 
@@ -44,7 +47,8 @@ namespace TauCeti
 variable {R : Type u} [CommRing R] [IsDomain R]
 
 /-- Every torsion-free module over a Prüfer domain is flat. Mathlib proves the same for Dedekind
-domains with `IsDedekindDomain.flat_iff_torsion_eq_bot` and the flatness instance next to it. -/
+domains with {name}`IsDedekindDomain.flat_iff_torsion_eq_bot` and the flatness instance next to it.
+-/
 instance (priority := 100) flat_of_isPruferDomain [IsPruferDomain R] {M : Type*}
     [AddCommMonoid M] [Module R M] [Module.IsTorsionFree R M] : Module.Flat R M :=
   letI := Module.addCommMonoidToAddCommGroup R (M := M)
@@ -52,7 +56,7 @@ instance (priority := 100) flat_of_isPruferDomain [IsPruferDomain R] {M : Type*}
   (Module.Flat.flat_iff_torsion_eq_bot_of_valuationRing_localization_isMaximal
     fun _ _ => inferInstance).2 (Submodule.isTorsionFree_iff_torsion_eq_bot.1 ‹_›)
 
-/-- If every ideal of `R` with two generators is flat, then `R` is a Prüfer domain. -/
+/-- If every ideal of {lean}`R` with two generators is flat, then {lean}`R` is a Prüfer domain. -/
 theorem IsPruferDomain.of_forall_flat_span_pair
     (h : ∀ a b : R, Module.Flat R (Ideal.span ({a, b} : Set R))) : IsPruferDomain R := by
   refine IsPruferDomain.of_valuationRing_localization fun P _ => ?_
@@ -82,8 +86,8 @@ theorem IsPruferDomain.of_forall_flat_span_pair
   exact (hfg.map _).isPrincipal_of_flat_of_isLocalRing
 
 variable (R) in
-/-- The following are equivalent: `R` is a Prüfer domain; every torsion-free `R`-module in the
-universe of `R` is flat; every finitely generated ideal of `R` is flat. -/
+/-- The following are equivalent: {lean}`R` is a Prüfer domain; every torsion-free {lean}`R`-module
+in the universe of {lean}`R` is flat; every finitely generated ideal of {lean}`R` is flat. -/
 theorem isPruferDomain_tfae_flat :
     List.TFAE
       [IsPruferDomain R,

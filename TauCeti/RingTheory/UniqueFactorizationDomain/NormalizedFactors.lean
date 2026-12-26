@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements on normalized factors
 
 In a unique factorization monoid with a normalization, an element is irreducible exactly when its
 normalized factors, counted with multiplicity, consist of a single element. This complements
-Mathlib's `UniqueFactorizationMonoid.normalizedFactors_irreducible`, which computes the normalized
-factors of an irreducible element.
+Mathlib's {name}`UniqueFactorizationMonoid.normalizedFactors_irreducible`, which computes the
+normalized factors of an irreducible element.
 
-A multiplicative equivalence that commutes with the normalizations maps the normalized factors of
-an element, with their multiplicities, to those of its image. Mathlib's
-`UniqueFactorizationMonoid.normalizedFactorsEquiv` is the underlying bijection of sets of factors.
+A multiplicative equivalence that commutes with the normalizations maps the normalized factors of an
+element, with their multiplicities, to those of its image. Mathlib's
+{name}`UniqueFactorizationMonoid.normalizedFactorsEquiv` is the underlying bijection of sets of
+factors.
 
 ## Main results
 
-* `UniqueFactorizationMonoid.card_normalizedFactors_eq_one_iff`: `a` has exactly one normalized
-  factor, counted with multiplicity, if and only if `a` is irreducible.
-* `UniqueFactorizationMonoid.normalizedFactors_map_mulEquiv`: normalized factors are compatible
-  with multiplicative equivalences that commute with the normalizations.
+* {forward}`UniqueFactorizationMonoid.card_normalizedFactors_eq_one_iff`: $`a` has exactly one
+  normalized factor, counted with multiplicity, if and only if $`a` is irreducible.
+* {forward}`UniqueFactorizationMonoid.normalizedFactors_map_mulEquiv`: normalized factors are
+  compatible with multiplicative equivalences that commute with the normalizations.
 -/
 
 public section
@@ -46,8 +50,8 @@ theorem card_normalizedFactors_eq_one_iff {a : α} :
   exact hprod.irreducible
     (irreducible_of_normalized_factor q (hq ▸ Multiset.mem_singleton_self q))
 
-/-- A multiplicative equivalence `f` that commutes with `normalize` maps the multiset of
-normalized factors of `a` to that of `f a`. -/
+/-- A multiplicative equivalence {lean}`f` that commutes with {name}`normalize` maps the multiset of
+normalized factors of {lean}`a` to that of {lean}`f a`. -/
 theorem normalizedFactors_map_mulEquiv {β F : Type*} [CommMonoidWithZero β]
     [NormalizationMonoid β] [UniqueFactorizationMonoid β] [EquivLike F α β] [MulEquivClass F α β]
     {f : F} (hf : ∀ x, normalize (f x) = f (normalize x)) (a : α) :

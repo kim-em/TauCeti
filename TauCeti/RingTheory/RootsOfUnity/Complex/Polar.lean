@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.RootsOfUnity.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex numbers with a real nonnegative power
 
-A complex number `z` whose `m`-th power is real and nonnegative has polar form `z = ‖z‖ ζ` with
-`ζ` an `m`-th root of unity: for `z ≠ 0` take `ζ = z / ‖z‖`, whose `m`-th power is
-`z ^ m / ‖z ^ m‖ = 1`. The order on `ℂ` is the one of the `ComplexOrder` scope, in which
-`0 ≤ w` means that `w` is real and nonnegative.
+A complex number $`z` whose $`m`-th power is real and nonnegative has polar form $`z = \|z\| \zeta`
+with $`\zeta` an $`m`-th root of unity: for $`z \ne 0` take $`\zeta = z / \|z\|`, whose $`m`-th
+power is $`z^m / \|z^m\| = 1`. The order on $`\mathbb{C}` is the one of the ComplexOrder scope, in
+which $`0 \le w` means that $`w` is real and nonnegative.
 
 ## Main results
 
-* `Complex.exists_rootsOfUnity_eq_norm_mul_of_pow_nonneg`: if `0 ≤ z ^ m`, then `z = ‖z‖ ζ` for
-  some `ζ ∈ rootsOfUnity m ℂ`. This `ζ` is unique when `z ≠ 0`, by
-  `rootsOfUnity.eq_of_mul_eq_mul_left`.
+* {forward}`Complex.exists_rootsOfUnity_eq_norm_mul_of_pow_nonneg`: if $`0 \le z^m`, then
+  $`z = \|z\| \zeta` for some {forward_lean}`ζ ∈ rootsOfUnity m ℂ`. This $`\zeta` is unique when
+  $`z \ne 0`, by
+  {name (scope := "TauCeti.RingTheory.RootsOfUnity.Basic")}`rootsOfUnity.eq_of_mul_eq_mul_left`.
 -/
 
 public section
@@ -28,8 +32,8 @@ open scoped ComplexOrder
 
 namespace Complex
 
-/-- A complex number whose `m`-th power is real and nonnegative is its norm times an `m`-th root
-of unity. -/
+/-- A complex number whose {lean}`m`-th power is real and nonnegative is its norm times an
+{lean}`m`-th root of unity. -/
 theorem exists_rootsOfUnity_eq_norm_mul_of_pow_nonneg {m : ℕ} {z : ℂ} (h : 0 ≤ z ^ m) :
     ∃ ζ : rootsOfUnity m ℂ, z = ‖z‖ * ((ζ : ℂˣ) : ℂ) := by
   rcases eq_or_ne z 0 with hz | hz

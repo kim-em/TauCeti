@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible algebra maps out of a relative tensor product
 
-For algebras `A` and `B` over `C`, itself an algebra over `k`, maps from `A ⊗[C] B`
-to a commutative `k`-algebra are pairs of `k`-algebra maps agreeing on `C`. The target
-need not have a prescribed `C`-algebra structure. `AlgHom.tensorProductLift`
-is the algebra-map version of `Algebra.TensorProduct.liftRingHom`.
+For algebras $`A` and $`B` over $`C`, itself an algebra over $`k`, maps from $`A \otimes_{C} B`
+to a commutative $`k`-algebra are pairs of $`k`-algebra maps agreeing on $`C`. The target
+need not have a prescribed $`C`-algebra structure. {forward}`AlgHom.tensorProductLift`
+is the algebra-map version of {name}`Algebra.TensorProduct.liftRingHom`.
 
 This universal property identifies points of an affine fibre product with compatible pairs
 of points, without fixing their common image in the base.
@@ -35,8 +38,8 @@ section Lift
 
 variable [CommSemiring R] [Algebra k R]
 
-/-- Extend two `k`-algebra maps agreeing on `C` to `A ⊗[C] B`. No `C`-algebra structure
-on the target is prescribed. -/
+/-- Extend two {lean}`k`-algebra maps agreeing on {lean}`C` to $`A \otimes_{C} B`. No
+{lean}`C`-algebra structure on the target is prescribed. -/
 noncomputable def tensorProductLift (x : A →ₐ[k] R) (y : B →ₐ[k] R)
     (h : x.comp (IsScalarTower.toAlgHom k C A) =
       y.comp (IsScalarTower.toAlgHom k C B)) : A ⊗[C] B →ₐ[k] R :=

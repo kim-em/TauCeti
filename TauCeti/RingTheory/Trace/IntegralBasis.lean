@@ -9,28 +9,31 @@ public import Mathlib.RingTheory.DedekindDomain.Different
 public import Mathlib.RingTheory.Localization.NormTrace
 public import Mathlib.LinearAlgebra.Basis.Submodule
 public import Mathlib.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An integral-basis presentation of the complementary module
 
-Let `A` have fraction field `K`, and let the finite free `A`-algebra `B` become the
-finite separable field extension `L / K` after inverting the nonzero elements of `A`.
-The trace-dual basis of an `A`-basis of `B` is an `A`-basis of the complementary
-module `Bᵛ = {x ∈ L | Tr(x B) ⊆ A}`, constructed as
-`Module.Basis.traceDualIntegralBasis`.
+Let $`A` have fraction field $`K`, and let the finite free $`A`-algebra $`B` become the
+finite separable field extension $`L / K` after inverting the nonzero elements of $`A`.
+The trace-dual basis of an $`A`-basis of $`B` is an $`A`-basis of the complementary
+module $`B^\vee = \{x \in L \mid \operatorname{Tr}(x B) \subseteq A\}`, constructed as
+{forward}`Module.Basis.traceDualIntegralBasis`.
 
-The inclusion `B → Bᵛ` is represented by the trace Gram matrix, including when `B`
+The inclusion $`B \to B^v` is represented by the trace Gram matrix, including when $`B`
 is a nonmaximal order. The equivalence
-`Module.Basis.traceDualQuotientEquiv` presents `Bᵛ / B` as its cokernel. In particular
-it reduces computation of the complementary-module quotient to linear algebra over `A`, without any
-separability assumption on residue fields or a monogenicity assumption on `B`.
+{forward}`Module.Basis.traceDualQuotientEquiv` presents $`B^v / B` as its cokernel. In particular
+it reduces computation of the complementary-module quotient to linear algebra over $`A`, without any
+separability assumption on residue fields or a monogenicity assumption on $`B`.
 
-The construction uses Mathlib's `Module.Basis.traceDual`,
-`Submodule.traceDual_span_of_basis`, and localization of bases.
+The construction uses Mathlib's {name}`Module.Basis.traceDual`,
+{name}`Submodule.traceDual_span_of_basis`, and localization of bases.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III, §3 (the complementary module and discriminant).
+* J.-P. Serre, _Local Fields_, Chapter III, §3 (the complementary module and discriminant).
 -/
 
 public section
@@ -98,9 +101,9 @@ theorem algebraMap_traceDualIntegralBasis_repr
     LinearEquiv.ofEq_symm, LinearEquiv.coe_ofEq_apply]
 
 omit [DecidableEq ι] in
-/-- The inclusion of the finite free algebra `B` into its complementary module inside `L`.
-The image lies in the trace dual because localization identifies traces of products in `B`
-with images of their traces in `A`. -/
+/-- The inclusion of the finite free algebra {lean}`B` into its complementary module inside
+{lean}`L`. The image lies in the trace dual because localization identifies traces of products in
+{lean}`B` with images of their traces in {lean}`A`. -/
 noncomputable def algebraToTraceDual :
     B →ₗ[A] (Algebra.traceForm K L).dualSubmodule
       ((1 : Submodule B L).restrictScalars A) := by
@@ -115,7 +118,7 @@ noncomputable def algebraToTraceDual :
   exact Submodule.mem_one.mpr ⟨Algebra.trace A B (x * y), rfl⟩
 
 omit [Algebra.IsSeparable K L] [DecidableEq ι] in
-/-- The inclusion into the complementary module is the usual embedding in `L`. -/
+/-- The inclusion into the complementary module is the usual embedding in {lean}`L`. -/
 @[simp]
 theorem coe_algebraToTraceDual (x : B) :
     (b.algebraToTraceDual (K := K) (L := L) x : L) = algebraMap B L x :=
@@ -183,7 +186,8 @@ noncomputable def traceDualQuotientEquiv :
   rw [← LinearMap.range_comp, b.traceDualIntegralBasis_equivFun_comp_algebraToTraceDual,
     LinearMap.range_comp, LinearEquiv.range, Submodule.map_top]
 
-/-- On representatives, the cokernel presentation sends `x` to its trace-pairing coordinates. -/
+/-- On representatives, the cokernel presentation sends {lean}`x` to its trace-pairing coordinates.
+-/
 @[simp]
 theorem traceDualQuotientEquiv_mk
     (x : (Algebra.traceForm K L).dualSubmodule

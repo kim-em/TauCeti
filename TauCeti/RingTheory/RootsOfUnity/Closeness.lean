@@ -11,19 +11,21 @@ import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
 
+set_option doc.verso true
+
 /-!
 # Adic closeness of roots of unity
 
-If two roots have the same `p ^ e`-th power, then the `p ^ e`-th power of their
-difference belongs to `(p)`. This includes pairs whose ratio has order dividing
-`p ^ e`, and gives topological nilpotence in any adic topology whose ideal of
-definition contains `p`. If `ω` solves a cyclotomic equation of order other than
-one or a prime power, then `1 - ω` is a unit. Such a shift is excluded by an adic
+If two roots have the same $`p^e`-th power, then the $`p^e`-th power of their
+difference belongs to $`(p)`. This includes pairs whose ratio has order dividing
+$`p^e`, and gives topological nilpotence in any adic topology whose ideal of
+definition contains $`p`. If $`\omega` solves a cyclotomic equation of order other than
+one or a prime power, then $`1 - \omega` is a unit. Such a shift is excluded by an adic
 topology with a proper ideal of definition.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), Lemma 5.1.
 -/
 
@@ -33,8 +35,8 @@ namespace TauCeti
 
 variable {B : Type*} [CommRing B]
 
-/-- Equality of `p ^ e`-th powers implies that the same power of the difference lies in `(p)`.
-In particular this applies to two roots of unity whose ratio has `p ^ e`-th power one. -/
+/-- Equality of $`p^e`-th powers implies that the same power of the difference lies in $`(p)`.
+In particular this applies to two roots of unity whose ratio has $`p^e`-th power one. -/
 theorem sub_pow_prime_pow_mem_span {p e : ℕ} (hp : p.Prime) {a b : B}
     (hab : a ^ p ^ e = b ^ p ^ e) :
     (a - b) ^ p ^ e ∈ Ideal.span {(p : B)} := by
@@ -62,8 +64,8 @@ namespace IsAdic
 
 variable {B : Type*} [CommRing B] [TopologicalSpace B]
 
-/-- For an adic topology whose ideal of definition contains `p`, two elements with equal
-`p ^ e`-th powers have a topologically nilpotent difference. -/
+/-- For an adic topology whose ideal of definition contains {lean}`p`, two elements with equal
+$`p^e`-th powers have a topologically nilpotent difference. -/
 theorem isTopologicallyNilpotent_sub_of_pow_prime_pow_eq {p e : ℕ}
     {I : Ideal B} (hI : IsAdic I) (hpI : (p : B) ∈ I) (hp : p.Prime) {a b : B}
     (hab : a ^ p ^ e = b ^ p ^ e) : IsTopologicallyNilpotent (a - b) := by
@@ -77,8 +79,8 @@ namespace Polynomial.IsRoot
 
 variable {B : Type*} [CommRing B] {n : ℕ} {a : B}
 
-/-- When `a` solves a cyclotomic equation of order other than one or a prime power,
-`1 - a` is a unit over any commutative coefficient ring. -/
+/-- When {lean}`a` solves a cyclotomic equation of order other than one or a prime power,
+$`1 - a` is a unit over any commutative coefficient ring. -/
 theorem isUnit_one_sub_of_cyclotomic_of_not_isPrimePow (ha : (cyclotomic n B).IsRoot a)
     (hn₁ : n ≠ 1) (hn : ¬IsPrimePow n) : IsUnit (1 - a) := by
   have he : (cyclotomic n B).eval 1 = 1 :=

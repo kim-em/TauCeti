@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.RingTheory.Polynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime spectrum of a polynomial ring
@@ -25,13 +28,13 @@ are each equivalent to the corresponding property of the base.
 
 ## Main results
 
-* `Polynomial.range_comap_evalRingHom_zero`: the image of evaluation at zero on prime spectra
-  consists of the prime ideals containing `X`.
-* `MvPolynomial.irreducibleSpace_primeSpectrum`: affine space over an irreducible
+* {forward}`Polynomial.range_comap_evalRingHom_zero`: the image of evaluation at zero on prime
+  spectra consists of the prime ideals containing $`X`.
+* {forward}`MvPolynomial.irreducibleSpace_primeSpectrum`: affine space over an irreducible
   base is irreducible.
-* `MvPolynomial.isDomain_localizationAway_iff`: the coordinate ring of a principal
+* {forward}`MvPolynomial.isDomain_localizationAway_iff`: the coordinate ring of a principal
   open with a section is a domain precisely when the base ring is.
-* `MvPolynomial.irreducibleSpace_localizationAway_iff`: a principal open with a
+* {forward}`MvPolynomial.irreducibleSpace_localizationAway_iff`: a principal open with a
   section is irreducible precisely when its base is.
 -/
 

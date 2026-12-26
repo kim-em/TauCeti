@@ -11,10 +11,12 @@ public import TauCeti.RingTheory.PowerSeries.Jet
 import TauCeti.RingTheory.PowerSeries.ProdOneSubXPow
 import TauCeti.RingTheory.QCalculus.FormalProduct
 
+set_option doc.verso true
+
 /-!
 # Jets of finite q-products
 
-At a positive power of `X`, the self q-Pochhammer product stabilizes in each power-series jet.
+At a positive power of $`X`, the self q-Pochhammer product stabilizes in each power-series jet.
 The Gaussian factorial identity then gives an inverse for this product in the jet.
 A separate fixed-lower-index formula only requires the complementary index to grow.
 -/
@@ -25,8 +27,8 @@ open Finset PowerSeries
 
 namespace TauCeti
 
-/-- For a positive power of `X`, the self q-Pochhammer product has the same `D`-jet
-at every length at least `D`. -/
+/-- For a positive power of {name}`X`, the self q-Pochhammer product has the same {lean}`D`-jet
+at every length at least {lean}`D`. -/
 theorem jet_qPochhammer_X_pow_eq {R : Type*} [CommRing R] {d D N : ℕ}
     (hd : 0 < d) (hN : D ≤ N) :
     jet R D (qPochhammer (X ^ d) (X ^ d) N) = jet R D (qPochhammer (X ^ d) (X ^ d) D) := by
@@ -37,8 +39,8 @@ theorem jet_qPochhammer_X_pow_eq {R : Type*} [CommRing R] {d D N : ℕ}
     have hiD : D ≤ i := by simpa using hi
     nlinarith), sub_zero]
 
-/-- The Gaussian coefficient at a positive power of `X` inverts the self q-Pochhammer
-product in the `D`-jet when `r ≤ m` and both `r` and `m - r` are at least `D`. -/
+/-- The Gaussian coefficient at a positive power of {name}`X` inverts the self q-Pochhammer product
+in the {lean}`D`-jet when $`r \le m` and both {lean}`r` and $`m - r` are at least {lean}`D`. -/
 theorem jet_gaussianBinomial_mul_qPochhammer {R : Type*} [CommRing R]
     {d D m r : ℕ} (hd : 0 < d) (hr : D ≤ r) (hrm : D ≤ m - r) (hrm' : r ≤ m) :
     jet R D (gaussianBinomial (X ^ d) m r) * jet R D (qPochhammer (X ^ d) (X ^ d) D) = 1 := by
@@ -54,13 +56,16 @@ theorem jet_gaussianBinomial_mul_qPochhammer {R : Type*} [CommRing R]
     exact isUnit_one_sub_X_pow (by positivity)
   exact (hu.map (jet R D)).mul_right_cancel (h.trans (one_mul _).symm)
 
-/-- The Gaussian coefficient with fixed lower index `k` inverts the length-`k` product
-in all jets of precision at most `d * (m + 1)`, where `m` is the complementary index.
-This bound also covers the zero jet when `d = 0`.
+/-- The Gaussian coefficient with fixed lower index {lean}`k` inverts the length-{lean}`k` product
+in all jets of precision at most {lean}`d * (m + 1)`, where {lean}`m` is the complementary index.
+This bound also covers the zero jet when {lean}`d = 0`.
 
 Adapted from the [Axiom Math fixed-index Gaussian stabilization
-proof](https://github.com/AxiomMath/RogersRamanujan-artifacts/blob/c85c657fdcf7f523b0686f815bf6d92da370f36e/jacobi-triple-product/solution.lean#L429-L507),
-by applying the native denominator-free product identity in a jet. -/
+proof][axiom-gauss],
+by applying the native denominator-free product identity in a jet.
+
+[axiom-gauss]: https://github.com/AxiomMath/RogersRamanujan-artifacts/blob/c85c657fdcf7f523b0686f815bf6d92da370f36e/jacobi-triple-product/solution.lean#L429-L507
+-/
 theorem jet_gaussianBinomial_add_mul_qPochhammer {R : Type*} [CommRing R]
     {d D m k : ℕ} (hD : D ≤ d * (m + 1)) :
     jet R D (gaussianBinomial (X ^ d) (k + m) k) *
@@ -73,8 +78,8 @@ theorem jet_gaussianBinomial_add_mul_qPochhammer {R : Type*} [CommRing R]
   rw [map_sub, map_one, ← pow_mul,
     jet_X_pow_eq_zero_of_le (hD.trans (Nat.mul_le_mul_left d h)), sub_zero]
 
-/-- With lower index `k` fixed, the Gaussian coefficient at `X` agrees with the inverse of
-the length-`k` self q-Pochhammer product in jets of precision at most `m + 1`. -/
+/-- With lower index {lean}`k` fixed, the Gaussian coefficient at {name}`X` agrees with the inverse
+of the length-{lean}`k` self q-Pochhammer product in jets of precision at most $`m + 1`. -/
 theorem jet_gaussianBinomial_eq_jet_invOfUnit {R : Type*} [CommRing R]
     {D m k : ℕ} (hD : D ≤ m + 1) :
     jet R D (gaussianBinomial X (k + m) k) =

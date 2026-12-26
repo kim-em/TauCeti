@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.Submodule.Essential
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
 
+set_option doc.verso true
+
 /-!
 # Essential uniserial submodules
 

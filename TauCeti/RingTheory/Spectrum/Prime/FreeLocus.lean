@@ -19,6 +19,9 @@ import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 import TauCeti.RingTheory.Flat.Pi
 import TauCeti.RingTheory.Ideal.Pure
 import TauCeti.RingTheory.Localization.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free locus over a reduced ring, and of a filtered module
@@ -30,52 +33,53 @@ minimal primes where it is locally free.
 A module with an exhaustive increasing filtration is free at every prime where all the
 subquotients of the filtration are free. No finiteness is assumed, so this applies to modules
 that are not finitely generated over the base, as in the proof of generic freeness in
-`TauCeti.RingTheory.Spectrum.Prime.GenericFreeness`.
+{module -checked}`TauCeti.RingTheory.Spectrum.Prime.GenericFreeness`.
 If a surjection has torsion kernel, then its target is free at every prime where its source is
 free.
 
-The rank of `R^k` at every prime is `k`, with no nontriviality hypothesis on `R`: a ring with a
-prime ideal is nontrivial.
-Every locus where the rank of a finitely presented flat module `M` lies in a given set is the
-basic open set of an idempotent. In particular its support is the basic open set of an idempotent
-`e`, and `M × R ⧸ (e)` has positive rank at every prime. If the rank of `M` is at most `n`, adding
-`n` factors `R ⧸ (1 - e j)` of rank `0` or `1` pads `M` to constant rank `n`. The rank of a base
-change of a finite flat module is constant when the base change sees the elements cutting out the
-rank loci uniformly.
-At a maximal ideal `P`, the rank of a finite flat module is the dimension of its reduction modulo
-`P`, the form in which Mathlib's freeness criterion over semilocal rings,
-`Module.free_of_flat_of_finrank_eq`, takes its hypothesis.
+The rank of $`R^k` at every prime is $`k`, with no nontriviality hypothesis on $`R`: a ring with a
+prime ideal is nontrivial. Every locus where the rank of a finitely presented flat module $`M` lies
+in a given set is the basic open set of an idempotent. In particular its support is the basic open
+set of an idempotent $`e`, and $`M \times R / (e)` has positive rank at every prime. If the rank of
+$`M` is at most $`n`, adding $`n` factors $`R / (1 - e j)` of rank $`0` or $`1` pads $`M` to
+constant rank $`n`. The rank of a base change of a finite flat module is constant when the base
+change sees the elements cutting out the rank loci uniformly. At a maximal ideal $`P`, the rank of a
+finite flat module is the dimension of its reduction modulo $`P`, the form in which Mathlib's
+freeness criterion over semilocal rings, {name}`Module.free_of_flat_of_finrank_eq`, takes its
+hypothesis.
 
 ## Main declarations
 
-* `Module.exists_finset_span_eq_top_free_tensor_away`: a finitely presented flat module is free
-  after inverting any one of finitely many elements generating the unit ideal.
-* `Module.mem_freeLocus_of_mem_minimalPrimes`: over a reduced ring, every module is free at the
-  minimal primes.
-* `Module.iInter_freeLocus_subquotient_subset_freeLocus`: a filtered module is free wherever all
-  subquotients of the filtration are.
-* `Module.mem_freeLocus_of_surjective_of_ker_le_torsion`: if a surjection has torsion kernel, the
-  free locus of its source is contained in the free locus of its target.
-* `Module.rankAtStalk_fin_fun`: the free module `R^k` has rank `k` at every prime.
-* `Module.rankAtStalk_prod_of_subsingleton`: adding a module that vanishes at `p` does not change
-  the rank at `p`.
-* `Module.exists_isIdempotentElem_basicOpen_eq_rankAtStalk_preimage`: the locus where the rank of
-  a finitely presented flat module lies in a given set is the basic open set of an idempotent.
-* `Module.exists_isIdempotentElem_basicOpen_eq_support`: the support of a finitely presented flat
-  module is the basic open set of an idempotent.
-* `Module.rankAtStalk_quotient_span_one_sub`: for an idempotent `e`, `R ⧸ (1 - e)` has rank `1`
-  on the basic open set of `e` and rank `0` off it.
-* `Module.exists_rankAtStalk_prod_quotient_eq_max`: adding the complement of the support of a
-  finitely presented flat module gives a module of positive rank at every prime.
-* `Module.exists_rankAtStalk_prod_pi_quotient_eq`: a finitely presented flat module of rank at
-  most `n` is a direct factor of a module of constant rank `n`.
-* `Module.finrank_quotient_tensorProduct_eq_rankAtStalk`: the rank of a finite flat module at a
-  maximal ideal `P` is the dimension of its reduction modulo `P`.
-* `TauCeti.Module.finrank_eq_of_rankAtStalk_eq`: a free module of constant rank `n` over a
-  nontrivial ring has `Module.finrank` equal to `n`.
-* `TauCeti.Module.finrank_tensorProduct_eq_of_rankAtStalk_eq`: a finite flat module of constant rank
-  `n` whose base change to a nontrivial ring is free has a base change of `Module.finrank` `n`.
-* `TauCeti.Module.exists_rankAtStalk_tensorProduct_eq`: a finite flat module whose rank is
+* {forward}`Module.exists_finset_span_eq_top_free_tensor_away`: a finitely presented flat module is
+  free after inverting any one of finitely many elements generating the unit ideal.
+* {forward}`Module.mem_freeLocus_of_mem_minimalPrimes`: over a reduced ring, every module is free at
+  the minimal primes.
+* {forward}`Module.iInter_freeLocus_subquotient_subset_freeLocus`: a filtered module is free
+  wherever all subquotients of the filtration are.
+* {forward}`Module.mem_freeLocus_of_surjective_of_ker_le_torsion`: if a surjection has torsion
+  kernel, the free locus of its source is contained in the free locus of its target.
+* {forward}`Module.rankAtStalk_fin_fun`: the free module $`R^k` has rank $`k` at every prime.
+* {forward}`Module.rankAtStalk_prod_of_subsingleton`: adding a module that vanishes at $`p` does not
+  change the rank at $`p`.
+* {forward}`Module.exists_isIdempotentElem_basicOpen_eq_rankAtStalk_preimage`: the locus where the
+  rank of a finitely presented flat module lies in a given set is the basic open set of an
+  idempotent.
+* {forward}`Module.exists_isIdempotentElem_basicOpen_eq_support`: the support of a finitely
+  presented flat module is the basic open set of an idempotent.
+* {forward}`Module.rankAtStalk_quotient_span_one_sub`: for an idempotent $`e`, $`R / (1 - e)` has
+  rank $`1` on the basic open set of $`e` and rank $`0` off it.
+* {forward}`Module.exists_rankAtStalk_prod_quotient_eq_max`: adding the complement of the support of
+  a finitely presented flat module gives a module of positive rank at every prime.
+* {forward}`Module.exists_rankAtStalk_prod_pi_quotient_eq`: a finitely presented flat module of rank
+  at most $`n` is a direct factor of a module of constant rank $`n`.
+* {forward}`Module.finrank_quotient_tensorProduct_eq_rankAtStalk`: the rank of a finite flat module
+  at a maximal ideal $`P` is the dimension of its reduction modulo $`P`.
+* {forward}`TauCeti.Module.finrank_eq_of_rankAtStalk_eq`: a free module of constant rank $`n` over a
+  nontrivial ring has {name}`Module.finrank` equal to $`n`.
+* {forward}`TauCeti.Module.finrank_tensorProduct_eq_of_rankAtStalk_eq`: a finite flat module of
+  constant rank $`n` whose base change to a nontrivial ring is free has a base change of
+  {name}`Module.finrank` $`n`.
+* {forward}`TauCeti.Module.exists_rankAtStalk_tensorProduct_eq`: a finite flat module whose rank is
   constant on the primes under a base change acquires constant rank after that base change.
 
 ## References
@@ -133,8 +137,9 @@ theorem exists_free_tensor_away {ι : Type*} (s : Finset ι) (M : ι → Type*)
   let : Module.Free (Localization.Away (r j)) (LocalizedModule.Away (r j) (M i)) := hfree j
   exact free_tensor_away_of_dvd (M i) (Finset.dvd_prod_of_mem r (Finset.mem_attach s j))
 
-/-- **Finitely presented flat modules are Zariski-locally free.** There are finitely many elements
-of `R` generating the unit ideal such that `M` becomes free after inverting any one of them. -/
+/-- *Finitely presented flat modules are Zariski-locally free.* There are finitely many elements of
+{lean}`R` generating the unit ideal such that {lean}`M` becomes free after inverting any one of
+them. -/
 theorem exists_finset_span_eq_top_free_tensor_away (M : Type*) [AddCommGroup M] [Module R M]
     [Module.FinitePresentation R M] [Module.Flat R M] :
     ∃ s : Finset R, Ideal.span (s : Set R) = ⊤ ∧
@@ -183,8 +188,8 @@ section Filtration
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- A module is free at every prime at which all subquotients `N (j + 1) ⧸ N j` of an exhaustive
-increasing filtration `⊥ = N 0 ≤ N 1 ≤ ⋯` are free.
+/-- A module is free at every prime at which all subquotients $`N (j + 1) / N j` of an exhaustive
+increasing filtration $`\bot = N 0 \le N 1 \le \cdots` are free.
 
 No finiteness is assumed, so this applies to filtrations of modules that are not finitely
 generated over the base ring. -/
@@ -224,8 +229,8 @@ theorem iInter_freeLocus_subquotient_subset_freeLocus (N : ℕ → Submodule R M
 
 end Filtration
 
-/-- If `q : M →ₗ[R] N` is surjective with torsion kernel and `M` is free at `p`, then `N` is free
-at `p`. -/
+/-- If {lean}`q : M →ₗ[R] N` is surjective with torsion kernel and {lean}`M` is free at {lean}`p`,
+then {lean}`N` is free at {lean}`p`. -/
 theorem mem_freeLocus_of_surjective_of_ker_le_torsion {R M N : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (q : M →ₗ[R] N)
     (hq : Function.Surjective q) (htors : LinearMap.ker q ≤ Submodule.torsion R M)
@@ -235,13 +240,14 @@ theorem mem_freeLocus_of_surjective_of_ker_le_torsion {R M N : Type*} [CommRing 
     ⟨LocalizedModule.map_injective_of_ker_le_torsion p.asIdeal.primeCompl q htors,
       LocalizedModule.map_surjective p.asIdeal.primeCompl q hq⟩)
 
-/-- The free module `R^k` has rank `k` at every prime of `R`. -/
+/-- The free module $`R^k` has rank {lean}`k` at every prime of {lean}`R`. -/
 theorem rankAtStalk_fin_fun {R : Type*} [CommRing R] (k : ℕ) (p : PrimeSpectrum R) :
     rankAtStalk (R := R) (Fin k → R) p = k := by
   have : Nontrivial R := PrimeSpectrum.nonempty_iff_nontrivial.mp ⟨p⟩
   simp
 
-/-- Adding a module whose localization at `p` vanishes does not change the rank at `p`. -/
+/-- Adding a module whose localization at {lean}`p` vanishes does not change the rank at {lean}`p`.
+-/
 theorem rankAtStalk_prod_of_subsingleton {R M N : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [AddCommGroup N] [Module R N] {p : PrimeSpectrum R}
     [Subsingleton (LocalizedModule p.asIdeal.primeCompl N)] :
@@ -276,8 +282,8 @@ theorem exists_isIdempotentElem_basicOpen_eq_support {R : Type*} (M : Type*) [Co
   exact ⟨e, he, hU.trans (Set.ext fun p ↦ rankAtStalk_pos_iff_mem_support p)⟩
 
 open scoped Classical in
-/-- For an idempotent `e`, the quotient `R ⧸ (1 - e)`, the localization away from `e`, has rank `1`
-at the primes in the basic open set of `e` and rank `0` at the others. -/
+/-- For an idempotent {lean}`e`, the quotient $`R / (1 - e)`, the localization away from {lean}`e`,
+has rank $`1` at the primes in the basic open set of {lean}`e` and rank $`0` at the others. -/
 theorem rankAtStalk_quotient_span_one_sub {R : Type*} [CommRing R] {e : R}
     (he : IsIdempotentElem e) (p : PrimeSpectrum R) :
     rankAtStalk (R := R) (R ⧸ Ideal.span {1 - e}) p = if e ∈ p.asIdeal then 0 else 1 := by
@@ -294,9 +300,9 @@ theorem rankAtStalk_quotient_span_one_sub {R : Type*} [CommRing R] {e : R}
   · have := h₀.mpr hp
     omega
 
-/-- **Padding to constant rank.** A finitely presented flat module `M` of rank at most `n` is a
-direct factor of a module of constant rank `n`: for suitable idempotents `e j`, `j < n`, the module
-`M × ∏_{j < n} R ⧸ (1 - e j)` has rank `n` at every prime. -/
+/-- *Padding to constant rank.* A finitely presented flat module {lean}`M` of rank at most {lean}`n`
+is a direct factor of a module of constant rank {lean}`n`: for suitable idempotents $`e(j)`,
+$`j < n`, the module $`M \times \prod_{j < n} R / (1 - e j)` has rank {lean}`n` at every prime. -/
 theorem exists_rankAtStalk_prod_pi_quotient_eq {R : Type*} (M : Type*) [CommRing R]
     [AddCommGroup M] [Module R M] [Module.FinitePresentation R M] [Module.Flat R M] {n : ℕ}
     (hn : ∀ p : PrimeSpectrum R, rankAtStalk (R := R) M p ≤ n) :
@@ -327,8 +333,9 @@ theorem exists_rankAtStalk_prod_pi_quotient_eq {R : Type*} (M : Type*) [CommRing
   have := hn p
   omega
 
-/-- Adding the complement `R ⧸ (e)` of the support of a finitely presented flat module `M` gives
-a module of rank `max 1 (rank M)` at every prime, hence one of positive rank everywhere. -/
+/-- Adding the complement $`R / (e)` of the support of a finitely presented flat module {lean}`M`
+gives a module of rank $`\max(1, \operatorname{rank} M)` at every prime, hence one of positive rank
+everywhere. -/
 theorem exists_rankAtStalk_prod_quotient_eq_max {R : Type*} (M : Type*) [CommRing R]
     [AddCommGroup M] [Module R M] [Module.FinitePresentation R M] [Module.Flat R M] :
     ∃ e : R, IsIdempotentElem e ∧ ∀ p : PrimeSpectrum R,
@@ -352,8 +359,8 @@ theorem exists_rankAtStalk_prod_quotient_eq_max {R : Type*} (M : Type*) [CommRin
     omega
 
 open scoped TensorProduct in
-/-- The rank of a finite flat module at a maximal ideal `P` is the dimension of its reduction
-modulo `P` over the field `R ⧸ P`. -/
+/-- The rank of a finite flat module at a maximal ideal {lean}`P` is the dimension of its reduction
+modulo {lean}`P` over the field $`R / P`. -/
 theorem finrank_quotient_tensorProduct_eq_rankAtStalk {R : Type*} (M : Type*) [CommRing R]
     [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Flat R M] (P : MaximalSpectrum R) :
     finrank (R ⧸ P.asIdeal) ((R ⧸ P.asIdeal) ⊗[R] M) = rankAtStalk M P.toPrimeSpectrum := by
@@ -377,8 +384,8 @@ namespace TauCeti.Module
 open _root_.Module
 
 open scoped TensorProduct in
-/-- If a finite flat module `M` has the same rank at all primes of `R` lying under primes of `T'`,
-then the base change of `M` to `T'` has constant rank. -/
+/-- If a finite flat module {lean}`M` has the same rank at all primes of {lean}`R` lying under
+primes of {lean}`T'`, then the base change of {lean}`M` to {lean}`T'` has constant rank. -/
 theorem exists_rankAtStalk_tensorProduct_eq {R T' M : Type*} [CommRing R] [CommRing T']
     [Algebra R T'] [AddCommGroup M] [Module R M] [Module.Flat R M] [Module.Finite R M]
     (h : ∀ q q' : PrimeSpectrum T', rankAtStalk (R := R) M (q.comap (algebraMap R T')) =
@@ -390,7 +397,8 @@ theorem exists_rankAtStalk_tensorProduct_eq {R T' M : Type*} [CommRing R] [CommR
       rw [rankAtStalk_baseChange, Pi.natCast_apply, h q₀ q, Nat.cast_id]⟩
   · exact ⟨0, funext fun q ↦ (hne ⟨q⟩).elim⟩
 
-/-- A free module of constant rank `n` over a nontrivial ring has `Module.finrank` equal to `n`. -/
+/-- A free module of constant rank {lean}`n` over a nontrivial ring has {name}`Module.finrank` equal
+to {lean}`n`. -/
 theorem finrank_eq_of_rankAtStalk_eq {R M : Type*} [CommRing R] [Nontrivial R] [AddCommGroup M]
     [Module R M] [Module.Free R M] {n : ℕ} (h : rankAtStalk (R := R) M = n) :
     Module.finrank R M = n := by
@@ -398,8 +406,9 @@ theorem finrank_eq_of_rankAtStalk_eq {R M : Type*} [CommRing R] [Nontrivial R] [
   simpa [rankAtStalk_eq_finrank_of_free] using congrFun h p
 
 open scoped TensorProduct in
-/-- If a finite flat module `M` has constant rank `n` and its base change to a nontrivial ring `T`
-is free, then that base change has `Module.finrank` equal to `n`. -/
+/-- If a finite flat module {lean}`M` has constant rank {lean}`n` and its base change to a
+nontrivial ring {lean}`T` is free, then that base change has {name}`Module.finrank` equal to
+{lean}`n`. -/
 theorem finrank_tensorProduct_eq_of_rankAtStalk_eq {R T M : Type*} [CommRing R] [CommRing T]
     [Algebra R T] [Nontrivial T] [AddCommGroup M] [Module R M] [Module.Flat R M]
     [Module.Finite R M] [Module.Free T (T ⊗[R] M)] {n : ℕ} (h : rankAtStalk (R := R) M = n) :

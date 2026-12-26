@@ -10,26 +10,34 @@ public import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.RingTheory.Idempotents.Lifting.Basic
 import TauCeti.RingTheory.Spectrum.Prime.Idempotent
 import TauCeti.Topology.LocallyConstant.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of locally constant functions on prime spectra
 
-For a ring homomorphism `f : R →+* S`, pullback along `PrimeSpectrum.comap f` on locally constant
-functions is controlled by whether `f` lifts idempotents:
+For a ring homomorphism $`f` from $`R` to $`S`, pullback along {name}`PrimeSpectrum.comap` of $`f`
+on locally constant functions is controlled by whether $`f` lifts idempotents:
 
-* `PrimeSpectrum.locallyConstant_comap_surjective_of_surjOn_isIdempotentElem` and
-  `PrimeSpectrum.locallyConstant_comap_surjective_iff`: idempotent lifting implies surjectivity of
-  `LocallyConstant.comap` along `Spec f` for any nonempty target `α`, and is equivalent to it for
-  any nontrivial target `α`.
-* `PrimeSpectrum.locallyConstant_comap_surjective_of_dvd_partition`: the divisibility-partition
-  consequence for locally constant functions.
+* {forward}`PrimeSpectrum.locallyConstant_comap_surjective_of_surjOn_isIdempotentElem` and
+  {forward}`PrimeSpectrum.locallyConstant_comap_surjective_iff`: idempotent lifting implies
+  surjectivity of {name}`LocallyConstant.comap` along $`\operatorname{Spec} f` for any nonempty
+  target $`\alpha`, and is equivalent to it for any nontrivial target $`\alpha`.
+* {forward}`PrimeSpectrum.locallyConstant_comap_surjective_of_dvd_partition`: the
+  divisibility-partition consequence for locally constant functions.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.comapAddMonoidHom_surjective_of_isComparableRing` in
-`src/Lib/PadicComparison/Descent/TestCategory.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's surjectivity lemma for the pullback additive monoid
+homomorphism over comparable rings in
+[src/Lib/PadicComparison/Descent/TestCategory.lean][TestCategory] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[TestCategory]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCategory.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -38,8 +46,8 @@ namespace PrimeSpectrum
 
 variable {R S : Type*}
 
-/-- If `f : R →+* S` lifts idempotents, then pullback along `PrimeSpectrum.comap f` is surjective
-on locally constant functions valued in any nonempty type `α`. -/
+/-- If {lean}`f : R →+* S` lifts idempotents, then pullback along {lean}`PrimeSpectrum.comap f` is
+surjective on locally constant functions valued in any nonempty type {lean}`α`. -/
 theorem locallyConstant_comap_surjective_of_surjOn_isIdempotentElem [CommRing R] [CommSemiring S]
     (f : R →+* S) {α : Type*} [Nonempty α]
     (hf : Set.SurjOn f {e | IsIdempotentElem e} {e | IsIdempotentElem e}) :
@@ -50,9 +58,9 @@ theorem locallyConstant_comap_surjective_of_surjOn_isIdempotentElem [CommRing R]
   LocallyConstant.comap_surjective_of_forall_isClopen_preimage _
     ((exists_isClopen_preimage_comap_iff f).mpr hf)
 
-/-- For any nontrivial type `α`, pullback of `α`-valued locally constant functions along
-`PrimeSpectrum.comap f` is surjective if and only if `f` maps the idempotents of `R` onto the
-idempotents of `S`. -/
+/-- For any nontrivial type {lean}`α`, pullback of {lean}`α`-valued locally constant functions along
+{lean}`PrimeSpectrum.comap f` is surjective if and only if {lean}`f` maps the idempotents of
+{lean}`R` onto the idempotents of {lean}`S`. -/
 theorem locallyConstant_comap_surjective_iff [CommRing R] [CommSemiring S] (f : R →+* S)
     {α : Type*} [Nontrivial α] :
     Function.Surjective
@@ -63,9 +71,9 @@ theorem locallyConstant_comap_surjective_iff [CommRing R] [CommSemiring S] (f : 
   (LocallyConstant.comap_surjective_iff_forall_isClopen_preimage _).trans
     (exists_isClopen_preimage_comap_iff f)
 
-/-- If any two elements `a, b : S` admit an idempotent `e : R` with `a ∣ f e * b` and
-`b ∣ (1 - f e) * a`, then pullback along `PrimeSpectrum.comap f` is surjective on locally constant
-functions valued in any nonempty type `α`. -/
+/-- If any two elements $`a, b : S` admit an idempotent $`e : R` with $`a \mid f(e) \cdot b` and
+$`b \mid (1 - f(e)) \cdot a`, then pullback along {lean}`PrimeSpectrum.comap f` is surjective on
+locally constant functions valued in any nonempty type {lean}`α`. -/
 theorem locallyConstant_comap_surjective_of_dvd_partition [CommRing R] [CommRing S] (f : R →+* S)
     {α : Type*} [Nonempty α]
     (h : ∀ a b : S, ∃ e : R, IsIdempotentElem e ∧ a ∣ f e * b ∧ b ∣ (1 - f e) * a) :

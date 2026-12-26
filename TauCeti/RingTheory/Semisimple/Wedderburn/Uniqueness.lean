@@ -8,36 +8,40 @@ module
 public import TauCeti.RingTheory.Semisimple.MatrixDivisionRing
 import Mathlib.RingTheory.SimpleRing.Matrix
 import TauCeti.RingTheory.SimpleRing.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Wedderburn blocks
 
 Artin--Wedderburn presents a semisimple ring as a finite product of matrix rings over division
-rings. `RingEquiv.wedderburn_blocks_unique` proves that two such presentations have the same
-matrix sizes and division rings after one permutation of the blocks. More generally, it compares
-products over arbitrary index sets, with each matrix block indexed by any finite nonempty type;
-the products themselves need not be semisimple.
+rings. {forward}`RingEquiv.wedderburn_blocks_unique` proves that two such presentations have the
+same matrix sizes and division rings after one permutation of the blocks. More generally, it
+compares products over arbitrary index sets, with each matrix block indexed by any finite nonempty
+type; the products themselves need not be semisimple.
 
-The generic factor matching in `RingEquiv.exists_equiv_factors` permutes the factors of the two
-products. The single-block classification `TauCeti.nonempty_ringEquiv_matrix_iff` then identifies
-the matrix size and coefficient division ring of each matched pair.
+The generic factor matching in {name}`RingEquiv.exists_equiv_factors` permutes the factors of the
+two products. The single-block classification {name}`TauCeti.nonempty_ringEquiv_matrix_iff` then
+identifies the matrix size and coefficient division ring of each matched pair.
 
 ## Main results
 
-* `RingEquiv.wedderburn_blocks_unique`: two products of matrix rings over division rings with
-  finite nonempty row indices have matching degrees and coefficients after a permutation of blocks.
+* {forward}`RingEquiv.wedderburn_blocks_unique`: two products of matrix rings over division rings
+  with finite nonempty row indices have matching degrees and coefficients after a permutation of
+  blocks.
 
 ## References
 
-See T. Y. Lam, *A First Course in Noncommutative Rings*, GTM 131, section 3, or C. W. Curtis and
-I. Reiner, *Representation Theory of Finite Groups and Associative Algebras*, section 26.
+See T. Y. Lam, _A First Course in Noncommutative Rings_, GTM 131, section 3, or C. W. Curtis and
+I. Reiner, _Representation Theory of Finite Groups and Associative Algebras_, section 26.
 -/
 
 public section
 
 namespace RingEquiv
 
-/-- **Uniqueness of every block in a product of matrix rings over division rings.** Two such
+/-- *Uniqueness of every block in a product of matrix rings over division rings.* Two such
 presentations differ only by a permutation of the blocks: corresponding matrix sizes agree and
 their coefficient division rings are isomorphic. The block index sets are arbitrary; each matrix
 index type is finite and nonempty. The common source only needs addition and multiplication.

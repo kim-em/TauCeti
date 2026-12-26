@@ -8,34 +8,39 @@ module
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import TauCeti.Algebra.BigOperators.Finset.Periodic
 import TauCeti.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products over the `l`-th roots of an element
+# Products over the $`l`-th roots of an element
 
-Let `ζ` be a primitive `l`-th root of unity in an integral domain `R` and let `α ^ l = x`. Then
-the `l`-th roots of `x` are the `ζ ^ i α`, `i < l`, each counted once, and products over them
-are values of `X ^ l - x`: for `0 < l`,
-`∏_{δ ^ l = x} (δ + s) = (-1) ^ l ((-s) ^ l - x)`.
+Let $`\zeta` be a primitive $`l`-th root of unity in an integral domain $`R` and let
+$`\alpha^l = x`. Then the $`l`-th roots of $`x` are the $`\zeta^i \alpha`, $`i < l`, each counted
+once, and products over them are values of $`X^l - x`: for $`0 < l`,
+$`\prod_{\delta^l = x} (\delta + s) = (-1)^l ((-s)^l - x)`.
 
-More generally, for `0 < k`, `d = gcd(k, n)`, `k = d k₁` and `n = d n₁`, the `n`-th powers of
-the `k`-th roots of `γ` run `d` times through the `k₁`-th roots of `γ ^ n₁`, so
-`∏_{β ^ k = γ} (β ^ n + s) = ((-1) ^ k₁ ((-s) ^ k₁ - γ ^ n₁)) ^ d`. These products evaluate
-the resultant of two binomials and Swan's discriminant of a trinomial.
+More generally, for $`0 < k`, $`d = \gcd(k, n)`, $`k = d k_1` and $`n = d n_1`, the $`n`-th powers
+of the $`k`-th roots of $`\gamma` run $`d` times through the $`k_1`-th roots of $`\gamma^n_1`, so
+$`\prod_{\beta^k = \gamma} (\beta^n + s) = ((-1)^k_1 ((-s)^k_1 - \gamma^n_1))^d`. These products
+evaluate the resultant of two binomials and Swan's discriminant of a trinomial.
 
 ## Main results
 
-* `IsPrimitiveRoot.prod_nthRoots_add`: the product of `δ + s` over the `l`-th roots `δ` of `x`.
-* `IsPrimitiveRoot.prod_nthRoots_pow_add`: the product of `β ^ n + s` over the `k`-th roots `β`
-  of `γ`.
+* {forward}`IsPrimitiveRoot.prod_nthRoots_add`: the product of $`\delta + s` over the $`l`-th roots
+  $`\delta` of $`x`.
+* {forward}`IsPrimitiveRoot.prod_nthRoots_pow_add`: the product of $`\beta^n + s` over the $`k`-th
+  roots $`\beta` of $`\gamma`.
 
-Both statements are adapted from B. Braams, `lean-POLY`, file `POLY/Resultant/Trinomial.lean`
-(`POLY.Polynomial.prod_nthRoots_add`, `POLY.Polynomial.prod_nthRoots_pow_add`),
-<https://github.com/bjbraams/lean-POLY>, where both are stated over an algebraically closed field of
-characteristic zero.
+Both statements are adapted from B. Braams,
+[bjbraams/lean-POLY](https://github.com/bjbraams/lean-POLY), file POLY/Resultant/Trinomial.lean (the
+source's lemma on the product of a sum over the $`l`-th roots, the source's lemma on the product of
+a sum of powers over the $`k`-th roots), {url}`https://github.com/bjbraams/lean-POLY`, where both
+are stated over an algebraically closed field of characteristic zero.
 
 ## References
 
-* R. G. Swan, *Factorization of polynomials over finite fields*, Pacific J. Math. 12 (1962),
+* R. G. Swan, _Factorization of polynomials over finite fields_, Pacific J. Math. 12 (1962),
   1099–1106, Lemma 3.
 -/
 
@@ -47,8 +52,9 @@ namespace IsPrimitiveRoot
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- If `ζ` is a primitive `l`-th root of unity, `0 < l` and `α ^ l = x`, then the product of
-`δ + s` over the `l`-th roots `δ` of `x` is `(-1) ^ l ((-s) ^ l - x)`. -/
+/-- If {lean}`ζ` is a primitive {lean}`l`-th root of unity, $`0 < l` and $`\alpha^l = x`, then the
+product of $`\delta + s` over the {lean}`l`-th roots $`\delta` of {lean}`x` is
+$`(-1)^l ((-s)^l - x)`. -/
 theorem prod_nthRoots_add {l : ℕ} {ζ α x : R} (hζ : IsPrimitiveRoot ζ l) (hα : α ^ l = x)
     (hl : 0 < l) (s : R) :
     ((nthRoots l x).map (· + s)).prod = (-1) ^ l * ((-s) ^ l - x) := by
@@ -67,9 +73,9 @@ theorem prod_nthRoots_add {l : ℕ} {ζ α x : R} (hζ : IsPrimitiveRoot ζ l) (
   simp only [eval_sub, eval_pow, eval_X, eval_C] at he
   rw [← he, ← mul_assoc, TauCeti.neg_one_pow_mul_neg_one_pow, one_mul]
 
-/-- If `ζ` is a primitive `k`-th root of unity, `0 < k` and `α ^ k = γ`, then with
-`d = gcd(k, n)`, the product of `β ^ n + s` over the `k`-th roots `β` of `γ` is
-`((-1) ^ (k / d) ((-s) ^ (k / d) - γ ^ (n / d))) ^ d`. -/
+/-- If {lean}`ζ` is a primitive {lean}`k`-th root of unity, $`0 < k` and $`\alpha^k = \gamma`, then
+with $`d = \gcd(k, n)`, the product of $`\beta^n + s` over the {lean}`k`-th roots $`\beta` of
+{lean}`γ` is $`((-1)^{k / d} ((-s)^{k / d} - \gamma^{n / d}))^d`. -/
 theorem prod_nthRoots_pow_add {k : ℕ} {ζ α γ : R} (hζ : IsPrimitiveRoot ζ k) (hα : α ^ k = γ)
     (hk : 0 < k) (n : ℕ) (s : R) :
     ((nthRoots k γ).map fun β ↦ β ^ n + s).prod =

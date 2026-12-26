@@ -9,27 +9,30 @@ public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Mathlib.RingTheory.RamificationInertia.Basic
 
 import TauCeti.RingTheory.Ideal.PrimesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute norms of the primes above a prime
 
-Let `B / A` be a finite extension of Dedekind domains, with `B` torsion-free over `A`, and let `v`
-be a nonzero prime of `A`. Each prime `w` of `B` above `v` has absolute norm
-`N w = N v ^ f(w | v)`, where `f` is the residue degree, so the fundamental identity
-`∑_{w | v} e(w | v) f(w | v) = [B : A]` becomes the multiplicative identity
+Let $`B / A` be a finite extension of Dedekind domains, with $`B` torsion-free over $`A`, and let
+$`v` be a nonzero prime of $`A`. Each prime $`w` of $`B` above $`v` has absolute norm
+$`N w = N v^f(w | v)`, where $`f` is the residue degree, so the fundamental identity
+$`\sum_{w | v} e(w | v) f(w | v) = [B : A]` becomes the multiplicative identity
 
 ```
 ∏_{w | v} N w ^ e(w | v) = N v ^ [B : A].
 ```
 
-At a prime `v` over which every prime of `B` is unramified, the primes above `v` therefore have
-norms multiplying to `N v ^ [B : A]`. This is how a rational prime contributes to the norm-type
+At a prime $`v` over which every prime of $`B` is unramified, the primes above $`v` therefore have
+norms multiplying to $`N(v)^{[B : A]}`. This is how a rational prime contributes to the norm-type
 heights of a number field, such as the square-class height.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.finprod_absNorm_pow_ramificationIdx`:
-  `∏_{w | v} N w ^ e(w | v) = N v ^ [B : A]`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.finprod_absNorm_pow_ramificationIdx`:
+  $`\prod_{w \mid v} N(w)^{e(w \mid v)} = N(v)^{[B : A]}`.
 -/
 
 public section
@@ -41,9 +44,9 @@ open Module
 variable {A B : Type*} [CommRing A] [IsDedekindDomain A] [CommRing B] [IsDedekindDomain B]
   [Algebra A B] [Module.IsTorsionFree A B] [Module.Finite A B]
 
-/-- **The norms of the primes above a prime.** In a finite torsion-free extension `B / A` of
-Dedekind domains, the absolute norms of the primes `w` of `B` above a nonzero prime `v` of `A`,
-each raised to its ramification index, multiply to `N v ^ [B : A]`. -/
+/-- *The norms of the primes above a prime.* In a finite torsion-free extension $`B / A` of Dedekind
+domains, the absolute norms of the primes $`w` of {lean}`B` above a nonzero prime {lean}`v` of
+{lean}`A`, each raised to its ramification index, multiply to $`N(v)^{[B : A]}`. -/
 theorem finprod_absNorm_pow_ramificationIdx (v : HeightOneSpectrum A) :
     ∏ᶠ w : {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal},
         Ideal.absNorm w.val.asIdeal ^ w.val.asIdeal.ramificationIdx A =

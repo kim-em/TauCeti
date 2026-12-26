@@ -9,50 +9,56 @@ public import TauCeti.RingTheory.RingHom.StandardSyntomic
 import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Syntomic algebras
 
-An algebra `S` over a commutative ring `R` is *syntomic* if `S` is covered by finitely many
-principal open subsets `D(g)` of `Spec S` on each of which `S[1/g]` is a standard syntomic
-`R`-algebra (`TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension`), of a relative dimension that
-may depend on `g`. By Stacks Lemmas 10.136.4 and 10.136.15 this is the usual notion of a syntomic
-ring map: flat, of finite presentation, with fibres that are local complete intersections.
+An algebra $`S` over a commutative ring $`R` is _syntomic_ if $`S` is covered by finitely many
+principal open subsets $`D(g)` of $`\operatorname{Spec} S` on each of which $`S[1/g]` is a standard
+syntomic $`R`-algebra ({name}`TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension`), of a relative
+dimension that may depend on $`g`. By Stacks Lemmas 10.136.4 and 10.136.15 this is the usual notion
+of a syntomic ring map: flat, of finite presentation, with fibres that are local complete
+intersections.
 
 Syntomic algebras are the stages of ind-syntomic algebras
-(`TauCeti/RingTheory/Syntomic/IndSyntomic.lean`), the ring maps that Česnavičius–Scholze use to
-refine André's flatness lemma. Unlike `TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension n`,
-the relative dimension is not fixed and may vary from chart to chart.
+({module -checked}`TauCeti.RingTheory.Syntomic.IndSyntomic`), the ring maps that Česnavičius–Scholze
+use to refine André's flatness lemma. The relative dimension is not fixed and may vary from chart
+to chart, unlike in the scheme-theoretic notion of relative dimension $`n` from
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Basic")}`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension`
 
 ## Main definitions and results
 
-* `TauCeti.Algebra.IsSyntomic R S`: `S` is a syntomic `R`-algebra.
-* `TauCeti.Algebra.isSyntomic_iff_locally`: for rings in one universe, `S` is syntomic over `R`
-  iff the structure map is locally standard syntomic of some relative dimension, in the sense of
-  Mathlib's `RingHom.Locally`.
-* `TauCeti.Algebra.IsSyntomic.of_isStandardSyntomicOfRelativeDimension`: standard syntomic algebras
-  are syntomic.
-* `TauCeti.Algebra.IsSyntomic.of_locally`: an algebra that is locally standard syntomic of one
-  relative dimension `n` is syntomic.
-* `TauCeti.Algebra.IsSyntomic.flat`, `TauCeti.Algebra.IsSyntomic.finitePresentation`: syntomic
-  algebras are flat and of finite presentation.
-* `TauCeti.Algebra.IsSyntomic.of_algEquiv`: being syntomic is invariant under isomorphism.
-* `TauCeti.Algebra.IsSyntomic.baseChange`: syntomic algebras are stable under base change.
-* `TauCeti.Algebra.IsSyntomic.trans`: syntomic algebras are stable under composition
+* {forward}`TauCeti.Algebra.IsSyntomic` for $`R` and $`S`: $`S` is a syntomic $`R`-algebra.
+* {forward}`TauCeti.Algebra.isSyntomic_iff_locally`: for rings in one universe, $`S` is syntomic
+  over $`R` iff the structure map is locally standard syntomic of some relative dimension, in the
+  sense of Mathlib's {name}`RingHom.Locally`.
+* {forward}`TauCeti.Algebra.IsSyntomic.of_isStandardSyntomicOfRelativeDimension`: standard syntomic
+  algebras are syntomic.
+* {forward}`TauCeti.Algebra.IsSyntomic.of_locally`: an algebra that is locally standard syntomic of
+  one relative dimension $`n` is syntomic.
+* {forward}`TauCeti.Algebra.IsSyntomic.flat`,
+  {forward}`TauCeti.Algebra.IsSyntomic.finitePresentation`: syntomic algebras are flat and of finite
+  presentation.
+* {forward}`TauCeti.Algebra.IsSyntomic.of_algEquiv`: being syntomic is invariant under isomorphism.
+* {forward}`TauCeti.Algebra.IsSyntomic.baseChange`: syntomic algebras are stable under base change.
+* {forward}`TauCeti.Algebra.IsSyntomic.trans`: syntomic algebras are stable under composition
   (Stacks Lemma 10.136.17).
 
 ## Implementation notes
 
-The cover in the definition is a `Finset`, as in Stacks Definition 10.136.1 read through
-Lemma 10.136.15; arbitrary covers give the same notion (`RingHom.locally_iff_finite`).
-The comparison with `RingHom.Locally` and the composition theorem are stated for rings in a single
-universe, the setting of Mathlib's `RingHom.Locally`.
+The cover in the definition is a {name}`Finset`, as in Stacks Definition 10.136.1 read through Lemma
+10.136.15; arbitrary covers give the same notion ({name}`RingHom.locally_iff_finite`). The
+comparison with {name}`RingHom.Locally` and the composition theorem are stated for rings in a single
+universe, the setting of Mathlib's {name}`RingHom.Locally`.
 
 ## References
 
 * [Stacks Project, Section 10.136](https://stacks.math.columbia.edu/tag/00SL), Lemmas 10.136.4,
   10.136.15 and 10.136.17
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, §2.3.3 and footnote 11
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, §2.3.3 and footnote 11
 -/
 
 public section
@@ -63,16 +69,18 @@ universe u v w
 
 namespace TauCeti.Algebra
 
-/-- An `R`-algebra `S` is *syntomic* if finitely many `g ∈ S` generate the unit ideal and each
-localization `S[1/g]` is a standard syntomic `R`-algebra of some relative dimension (Stacks,
-Lemmas 10.136.4 and 10.136.15). -/
+/-- An {lean}`R`-algebra {lean}`S` is _syntomic_ if finitely many $`g \in S` generate the unit ideal
+and each localization $`S[1/g]` is a standard syntomic {lean}`R`-algebra of some relative dimension
+(Stacks, Lemmas 10.136.4 and 10.136.15). -/
 class IsSyntomic (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S] : Prop where
-  /-- A finite cover of `Spec S` by principal opens on which `S` is standard syntomic. -/
+  /-- A finite cover of $`\operatorname{Spec} S` by principal opens on which {lean}`S` is standard
+  syntomic. -/
   exists_cover : ∃ s : Finset S, Ideal.span (s : Set S) = ⊤ ∧
     ∀ g ∈ s, ∃ n : ℕ, IsStandardSyntomicOfRelativeDimension n R (Localization.Away g)
 
-/-- For rings in one universe, an `R`-algebra `S` is syntomic if and only if its structure map is
-locally standard syntomic of some relative dimension, in the sense of `RingHom.Locally`. -/
+/-- For rings in one universe, an {lean}`R`-algebra {lean}`S` is syntomic if and only if its
+structure map is locally standard syntomic of some relative dimension, in the sense of
+{name}`RingHom.Locally`. -/
 theorem isSyntomic_iff_locally {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] :
     IsSyntomic R S ↔ RingHom.Locally
       (fun f ↦ ∃ n, TauCeti.IsStandardSyntomicOfRelativeDimension n f) (algebraMap R S) := by
@@ -91,7 +99,7 @@ theorem of_isStandardSyntomicOfRelativeDimension (n : ℕ)
   ⟨⟨{1}, by simp, fun g _ ↦
     ⟨n, IsStandardSyntomicOfRelativeDimension.trans_localization_away (S := S) g⟩⟩⟩
 
-/-- An algebra that is locally standard syntomic of one relative dimension `n` is syntomic. -/
+/-- An algebra that is locally standard syntomic of one relative dimension {lean}`n` is syntomic. -/
 theorem of_locally {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] {n : ℕ}
     (h : RingHom.Locally (TauCeti.IsStandardSyntomicOfRelativeDimension n) (algebraMap R S)) :
     IsSyntomic R S :=
@@ -126,8 +134,8 @@ theorem of_algEquiv [h : IsSyntomic R S] (e : S ≃ₐ[R] S') : IsSyntomic R S' 
     exact ⟨n, hn.of_algEquiv (IsLocalization.algEquivOfAlgEquiv (Localization.Away g)
       (Localization.Away (e g)) e (Submonoid.map_powers e g))⟩
 
-/-- Syntomic algebras are stable under base change: if `S` is syntomic over `R`, then
-`T ⊗[R] S` is syntomic over `T`. -/
+/-- Syntomic algebras are stable under base change: if {lean}`S` is syntomic over {lean}`R`, then
+$`T \otimes_{R} S` is syntomic over {lean}`T`. -/
 instance baseChange [h : IsSyntomic R S] (T : Type w) [CommRing T] [Algebra R T] :
     IsSyntomic T (T ⊗[R] S) := by
   classical
@@ -143,8 +151,9 @@ instance baseChange [h : IsSyntomic R S] (T : Type w) [CommRing T] [Algebra R T]
     exact ⟨n, IsStandardSyntomicOfRelativeDimension.of_algEquiv
       (IsLocalization.Away.tensorProductEquivTMulRight R T g (Localization.Away g))⟩
 
-/-- Syntomic algebras are stable under composition (Stacks, Lemma 10.136.17): if `S` is syntomic
-over `R` and `T` is syntomic over `S`, then `T` is syntomic over `R`. -/
+/-- Syntomic algebras are stable under composition (Stacks, Lemma 10.136.17): if {lean}`S` is
+syntomic over {lean}`R` and {lean}`T` is syntomic over {lean}`S`, then {lean}`T` is syntomic over
+{lean}`R`. -/
 theorem trans {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] [Algebra R S]
     [Algebra S T] [Algebra R T] [IsScalarTower R S T] [hS : IsSyntomic R S] [hT : IsSyntomic S T] :
     IsSyntomic R T := by

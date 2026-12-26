@@ -9,35 +9,41 @@ public import TauCeti.FieldTheory.RatFunc.Defect
 public import TauCeti.RingTheory.PowerSeries.Pade.Basic
 import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.FieldTheory.RatFunc.NumDenom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Padé approximant in lowest terms
 
-Write the Padé approximant `r_{mn} = pade f m n` of a power series `f` over a field in lowest
-terms, `r_{mn} = p̂ / q̂` with `p̂ = (pade f m n).num` and `q̂ = (pade f m n).denom` relatively
-prime and `q̂` monic. Then `q̂(0) ≠ 0`, `(p̂, q̂)` is of type `(m, n)`, and every Padé pair of type
-`(m, n)` is `(c p̂, c q̂)` for a polynomial `c` whose degree is at most the defect of `r_{mn}` in
-`R_{mn}`. In particular a power series that is itself a rational function `p₀ / q₀` of type
-`(m, n)` is its own Padé approximant.
+Write the Padé approximant $`r_{mn} = \operatorname{pade}(f, m, n)` of a power series $`f` over a
+field in lowest terms, $`r_{mn} = \hat{p} / \hat{q}` with $`\hat{p}` the numerator
+{name}`RatFunc.num` of $`\operatorname{pade}(f, m, n)` and $`\hat{q}` the denominator
+{name}`RatFunc.denom` of $`\operatorname{pade}(f, m, n)` relatively prime and $`\hat{q}` monic. Then
+$`\hat{q}(0) \ne 0`, $`(\hat{p}, \hat{q})` is of type $`(m, n)`, and every Padé pair of type
+$`(m, n)` is $`(c \hat{p}, c \hat{q})` for a polynomial $`c` whose degree is at most the defect of
+$`r_{mn}` in $`R_{mn}`. In particular a power series that is itself a rational function $`p_0 / q_0`
+of type $`(m, n)` is its own Padé approximant.
 
-The denominator `q̂` cannot vanish at `0`: otherwise `p̂(0) ≠ 0` by coprimality, so `p̂ - f q̂` is a
-unit of the power series ring, and for a Padé pair `(c p̂, c q̂)` the order condition
-`X^{m+n+1} ∣ c (p̂ - f q̂)` forces `X^{m+n+1} ∣ c`, impossible for `c ≠ 0` of degree at most `n`.
+The denominator $`\hat{q}` cannot vanish at $`0`: otherwise $`\hat{p}(0) \ne 0` by coprimality, so
+$`\hat{p} - f \hat{q}` is a unit of the power series ring, and for a Padé pair
+$`(c \hat{p}, c \hat{q})` the order condition $`X^{m+n+1} \mid c (\hat{p} - f \hat{q})` forces
+$`X^{m+n+1} \mid c`, impossible for $`c \ne 0` of degree at most $`n`.
 
 ## Main results
 
-* `PowerSeries.IsPadePair.exists_eq_mul_num_pade`: every Padé pair is `(c p̂, c q̂)` with
-  `deg c` at most the defect.
-* `PowerSeries.natDegree_num_pade_le`, `PowerSeries.natDegree_denom_pade_le`: `(p̂, q̂)` is of
-  type `(m, n)`.
-* `PowerSeries.eval_zero_denom_pade_ne_zero`: `q̂(0) ≠ 0`.
-* `PowerSeries.pade_lowest_terms`: the four statements together.
-* `PowerSeries.pade_eq_of_rational`: if `f q₀ = p₀` with `q₀ ≠ 0`, `deg p₀ ≤ m` and
-  `deg q₀ ≤ n`, then `pade f m n = p₀ / q₀`.
+* {forward}`PowerSeries.IsPadePair.exists_eq_mul_num_pade`: every Padé pair is
+  $`(c \hat{p}, c \hat{q})` with $`\deg c` at most the defect.
+* {forward}`PowerSeries.natDegree_num_pade_le`, {forward}`PowerSeries.natDegree_denom_pade_le`:
+  $`(\hat{p}, \hat{q})` is of type $`(m, n)`.
+* {forward}`PowerSeries.eval_zero_denom_pade_ne_zero`: $`\hat{q}(0) \ne 0`.
+* {forward}`PowerSeries.pade_lowest_terms`: the four statements together.
+* {forward}`PowerSeries.pade_eq_of_rational`: if $`f q_0 = p_0` with $`q_0 \ne 0`, $`\deg p_0 \le m`
+  and $`\deg q_0 \le n`, then $`\operatorname{pade}(f, m, n) = p_0 / q_0`.
 
 ## References
 
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, SIAM, 2013, Chapter 27,
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, SIAM, 2013, Chapter 27,
   Theorems 27.2 and 27.4, (27.12).
 -/
 
@@ -49,9 +55,10 @@ namespace PowerSeries
 
 variable {K : Type*} [Field K] {f : PowerSeries K} {m n : ℕ} {p q : K[X]}
 
-/-- **Every Padé pair is a multiple of the reduced approximant**: a Padé pair `(p, q)` of type
-`(m, n)` is `(c p̂, c q̂)` for the numerator `p̂` and denominator `q̂` of `pade f m n` in lowest
-terms and a polynomial `c` of degree at most the defect of `pade f m n` in `R_{mn}`. -/
+/-- *Every Padé pair is a multiple of the reduced approximant*: a Padé pair $`(p, q)` of type
+$`(m, n)` is $`(c \hat{p}, c \hat{q})` for the numerator $`\hat{p}` and denominator $`\hat{q}` of
+{lean}`pade f m n` in lowest terms and a polynomial $`c` of degree at most the defect of
+{lean}`pade f m n` in $`R_{mn}`. -/
 theorem IsPadePair.exists_eq_mul_num_pade (h : IsPadePair f m n p q) :
     ∃ c : K[X], c.natDegree ≤ rationalDefect m n (pade f m n) ∧
       p = c * (pade f m n).num ∧ q = c * (pade f m n).denom := by
@@ -69,7 +76,7 @@ theorem IsPadePair.exists_eq_mul_num_pade (h : IsPadePair f m n p q) :
     rw [rationalDefect_of_ne_zero m n hr]
     omega
 
-/-- The numerator of `pade f m n` in lowest terms has degree at most `m`. -/
+/-- The numerator of {lean}`pade f m n` in lowest terms has degree at most {lean}`m`. -/
 theorem natDegree_num_pade_le (f : PowerSeries K) (m n : ℕ) :
     (pade f m n).num.natDegree ≤ m := by
   obtain ⟨p, q, h⟩ := exists_isPadePair f m n
@@ -80,7 +87,7 @@ theorem natDegree_num_pade_le (f : PowerSeries K) (m n : ℕ) :
   exact (natDegree_le_of_dvd (dvd_mul_left _ c) (mul_ne_zero hc h0)).trans
     (hp ▸ h.natDegree_num_le)
 
-/-- The denominator of `pade f m n` in lowest terms has degree at most `n`. -/
+/-- The denominator of {lean}`pade f m n` in lowest terms has degree at most {lean}`n`. -/
 theorem natDegree_denom_pade_le (f : PowerSeries K) (m n : ℕ) :
     (pade f m n).denom.natDegree ≤ n := by
   obtain ⟨p, q, h⟩ := exists_isPadePair f m n
@@ -88,7 +95,7 @@ theorem natDegree_denom_pade_le (f : PowerSeries K) (m n : ℕ) :
   exact (natDegree_le_of_dvd (dvd_mul_left _ c) (hq ▸ h.den_ne_zero)).trans
     (hq ▸ h.natDegree_den_le)
 
-/-- **The reduced denominator does not vanish at `0`**: `(pade f m n).denom.eval 0 ≠ 0`. -/
+/-- *The reduced denominator does not vanish at $`0`*: {lean}`(pade f m n).denom.eval 0 ≠ 0`. -/
 theorem eval_zero_denom_pade_ne_zero (f : PowerSeries K) (m n : ℕ) :
     (pade f m n).denom.eval 0 ≠ 0 := by
   intro h0
@@ -118,9 +125,9 @@ theorem eval_zero_denom_pade_ne_zero (f : PowerSeries K) (m n : ℕ) :
         h.natDegree_den_le).trans_lt (by omega))
   exact h.den_ne_zero (by rw [hq, hc, zero_mul])
 
-/-- **The Padé approximant in lowest terms**: `r_{mn} = p̂ / q̂` in lowest terms has
-`q̂(0) ≠ 0` and is of type `(m, n)`, and every Padé pair is `(c p̂, c q̂)` with `deg c` at most
-the defect of `r_{mn}` in `R_{mn}`. -/
+/-- *The Padé approximant in lowest terms*: $`r_{mn} = \hat{p} / \hat{q}` in lowest terms has
+$`\hat{q}(0) \ne 0` and is of type $`(m, n)`, and every Padé pair is $`(c \hat{p}, c \hat{q})` with
+$`\deg c` at most the defect of $`r_{mn}` in $`R_{mn}`. -/
 theorem pade_lowest_terms (f : PowerSeries K) (m n : ℕ) :
     (pade f m n).denom.eval 0 ≠ 0 ∧ (pade f m n).num.natDegree ≤ m ∧
       (pade f m n).denom.natDegree ≤ n ∧
@@ -130,8 +137,8 @@ theorem pade_lowest_terms (f : PowerSeries K) (m n : ℕ) :
   ⟨eval_zero_denom_pade_ne_zero f m n, natDegree_num_pade_le f m n, natDegree_denom_pade_le f m n,
     fun _ _ h ↦ h.exists_eq_mul_num_pade⟩
 
-/-- **A rational power series is its own Padé approximant**: if `f q₀ = p₀` with `q₀ ≠ 0`,
-`deg p₀ ≤ m` and `deg q₀ ≤ n`, then `pade f m n = p₀ / q₀`. -/
+/-- *A rational power series is its own Padé approximant*: if $`f q_0 = p_0` with $`q_0 \ne 0`,
+$`\deg p_0 \le m` and $`\deg q_0 \le n`, then {lean}`pade f m n = p₀ / q₀`. -/
 theorem pade_eq_of_rational (f : PowerSeries K) {p₀ q₀ : K[X]} (hq₀ : q₀ ≠ 0)
     (hf : f * (q₀ : PowerSeries K) = (p₀ : PowerSeries K)) {m n : ℕ}
     (hm : p₀.natDegree ≤ m) (hn : q₀.natDegree ≤ n) :

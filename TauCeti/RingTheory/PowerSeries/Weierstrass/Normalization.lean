@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Preparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling Weierstrass factors
 
-Over an ultrametric normed commutative ring, a polynomial-times-restricted-unit
-factorization with unit leading coefficient and distinguished degree is a scalar rescaling
-of any monic preparation (`IsMulDistinguished.eq_smul_and_smul_eq`). Such factorizations
-are unique when the polynomial factors have constant coefficient one. A monic preparation
-of a constant-one series can also be rescaled so that both factors have constant coefficient
-one. No entire-convergence or completeness hypothesis is needed for these rescalings.
+Over an ultrametric normed commutative ring, a polynomial-times-restricted-unit factorization with
+unit leading coefficient and distinguished degree is a scalar rescaling of any monic preparation
+({forward (full := TauCeti.PowerSeries.IsMulDistinguished.eq_smul_and_smul_eq)}`IsMulDistinguished.eq_smul_and_smul_eq`).
+Such factorizations are unique when the polynomial factors have constant coefficient one. A monic
+preparation of a constant-one series can also be rescaled so that both factors have constant
+coefficient one. No entire-convergence or completeness hypothesis is needed for these rescalings.
 
 ## References
 
-* R. F. Coleman, *p-adic Banach spaces and families of modular forms*, Appendix A3.
+* R. F. Coleman, _p-adic Banach spaces and families of modular forms_, Appendix A3.
 -/
 
 public section

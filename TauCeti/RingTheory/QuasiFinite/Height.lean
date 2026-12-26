@@ -12,47 +12,52 @@ public import TauCeti.RingTheory.KrullDimension.Integral
 public import TauCeti.RingTheory.QuasiFinite.Basic
 import TauCeti.RingTheory.Ideal.GoingDown
 import TauCeti.RingTheory.Ideal.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights of primes along quasi-finite algebras
 
-Along a quasi-finite `R`-algebra `S`, comparable primes of `S` lying over the same prime of `R` are
-equal (`Algebra.QuasiFinite.eq_of_le_of_under_eq`), so contraction `Spec S → Spec R` is strictly
-monotone and the height of an ideal `P` of `S` is at most the height of `P ∩ R`. Applied to the
-local ring `S_q`, this bounds the height of a prime `q` at which `S` is quasi-finite by the height
-of the prime below it. No Noetherian hypothesis is needed. Going down gives the reverse inequality
-(`Ideal.height_under_le_height_of_hasGoingDown`), so along a quasi-finite algebra with going down,
-for instance an étale algebra, heights are preserved.
+Along a quasi-finite $`R`-algebra $`S`, comparable primes of $`S` lying over the same prime of $`R`
+are equal ({name}`Algebra.QuasiFinite.eq_of_le_of_under_eq`), so contraction
+$`\operatorname{Spec} S \to \operatorname{Spec} R` is strictly monotone and the height of an ideal
+$`P` of $`S` is at most the height of $`P \cap R`. Applied to the local ring $`S_q`, this bounds the
+height of a prime $`q` at which $`S` is quasi-finite by the height of the prime below it. No
+Noetherian hypothesis is needed. Going down gives the reverse inequality
+({name}`Ideal.height_under_le_height_of_hasGoingDown`), so along a quasi-finite algebra with going
+down, for instance an étale algebra, heights are preserved.
 
-Let `S` be a finite type `R`-algebra which is a domain containing `R`. At a prime `q` of `S` at
-which `S` is quasi-finite over `R`, lying over a prime `p` of `R` with `R_p` integrally closed,
-the heights of `q` and `p` agree, with no going down hypothesis on `S`. Geometrically: a
+Let $`S` be a finite type $`R`-algebra which is a domain containing $`R`. At a prime $`q` of $`S` at
+which $`S` is quasi-finite over $`R`, lying over a prime $`p` of $`R` with $`R_p` integrally closed,
+the heights of $`q` and $`p` agree, with no going down hypothesis on $`S`. Geometrically: a
 quasi-finite dominant morphism of integral schemes onto a scheme which is normal at the image
 point preserves the dimension of the local rings. This is the dimension equality behind the purity
 of the branch locus, where the local ring of the target is regular, hence normal.
 
 For this equality, Zariski's main theorem
-(`Algebra.QuasiFiniteAt.exists_fg_and_exists_notMem_and_awayMap_bijective`, Stacks 00Q9) gives a
-module-finite subalgebra `S'` of `S` and `r ∈ S' ∖ q` with `S'[1/r] = S[1/r]`, so `q` has the same
-height as `q ∩ S'`. The finite extension `R ⊆ S'` preserves heights over a normal `R_p`
-(`Ideal.height_eq_height_of_isIntegral_of_isIntegrallyClosed`, through going down, Stacks 00H8).
-No Noetherian hypothesis is needed.
+({name}`Algebra.QuasiFiniteAt.exists_fg_and_exists_notMem_and_awayMap_bijective`, Stacks 00Q9) gives
+a module-finite subalgebra $`S'` of $`S` and $`r \in S' \setminus q` with $`S'[1/r] = S[1/r]`, so
+$`q` has the same height as $`q \cap S'`. The finite extension $`R \subseteq S'` preserves heights
+over a normal $`R_p` ({name}`Ideal.height_eq_height_of_isIntegral_of_isIntegrallyClosed`, through
+going down, Stacks 00H8). No Noetherian hypothesis is needed.
 
 ## Main results
 
-* `TauCeti.primeSpectrumComap_strictMono_of_quasiFinite`: contraction of primes along a
+* {forward}`TauCeti.primeSpectrumComap_strictMono_of_quasiFinite`: contraction of primes along a
   quasi-finite algebra is strictly monotone.
-* `Ideal.height_le_height_under_of_quasiFinite`: along a quasi-finite algebra, the height of an
-  ideal `P` is at most the height of `P ∩ R`.
-* `Ideal.height_eq_height_under_of_quasiFinite`: along a quasi-finite algebra satisfying going
-  down, for instance an étale algebra, the height of an ideal `P` equals the height of `P ∩ R`.
-* `Ideal.height_le_height_of_quasiFiniteAt`: a prime `q` at which the algebra is quasi-finite has
-  height at most that of the prime below it.
-* `Ideal.ringKrullDim_localization_atPrime_eq_height_under`: if the localization `S_P` at a prime
-  `P` is quasi-finite over `R` and satisfies going down, it has Krull dimension the height of the
-  prime below `P`.
-* `Ideal.height_eq_height_of_quasiFiniteAt`: equality, for a domain containing `R` and a normal
-  local ring `R_p`, without going down.
+* {forward}`Ideal.height_le_height_under_of_quasiFinite`: along a quasi-finite algebra, the height
+  of an ideal $`P` is at most the height of $`P \cap R`.
+* {forward}`Ideal.height_eq_height_under_of_quasiFinite`: along a quasi-finite algebra satisfying
+  going down, for instance an étale algebra, the height of an ideal $`P` equals the height of
+  $`P \cap R`.
+* {forward}`Ideal.height_le_height_of_quasiFiniteAt`: a prime $`q` at which the algebra is
+  quasi-finite has height at most that of the prime below it.
+* {forward}`Ideal.ringKrullDim_localization_atPrime_eq_height_under`: if the localization $`S_P` at
+  a prime $`P` is quasi-finite over $`R` and satisfies going down, it has Krull dimension the height
+  of the prime below $`P`.
+* {forward}`Ideal.height_eq_height_of_quasiFiniteAt`: equality, for a domain containing $`R` and a
+  normal local ring $`R_p`, without going down.
 
 ## References
 
@@ -82,14 +87,16 @@ end TauCeti
 
 namespace Ideal
 
-/-- Along a quasi-finite `R`-algebra `S`, the height of an ideal `P` of `S` is at most the height of
-`P ∩ R`: comparable primes of `S` lying over the same prime are equal. -/
+/-- Along a quasi-finite {lean}`R`-algebra {lean}`S`, the height of an ideal {lean}`P` of {lean}`S`
+is at most the height of $`P \cap R`: comparable primes of {lean}`S` lying over the same prime are
+equal. -/
 theorem height_le_height_under_of_quasiFinite [Algebra.QuasiFinite R S] (P : Ideal S) :
     P.height ≤ (P.under R).height :=
   height_le_height_under_of_strictMono TauCeti.primeSpectrumComap_strictMono_of_quasiFinite P
 
-/-- Let `S` be an `R`-algebra which is quasi-finite and satisfies going down, for instance a flat
-quasi-finite algebra. Then the height of an ideal `P` of `S` is the height of `P ∩ R`. -/
+/-- Let {lean}`S` be an {lean}`R`-algebra which is quasi-finite and satisfies going down, for
+instance a flat quasi-finite algebra. Then the height of an ideal {lean}`P` of {lean}`S` is the
+height of $`P \cap R`. -/
 @[stacks 00ON]
 theorem height_eq_height_under_of_quasiFinite [Algebra.HasGoingDown R S]
     [Algebra.QuasiFinite R S] (P : Ideal S) :
@@ -97,8 +104,9 @@ theorem height_eq_height_under_of_quasiFinite [Algebra.HasGoingDown R S]
   (height_le_height_under_of_quasiFinite P).antisymm
     (height_under_le_height_of_hasGoingDown P)
 
-/-- Let `q` be a prime of an `R`-algebra `S` lying over `p`, at which `S` is quasi-finite over
-`R`. Then the height of `q` is at most the height of `p`. No Noetherian hypothesis is needed. -/
+/-- Let {lean}`q` be a prime of an {lean}`R`-algebra {lean}`S` lying over {lean}`p`, at which
+{lean}`S` is quasi-finite over {lean}`R`. Then the height of {lean}`q` is at most the height of
+{lean}`p`. No Noetherian hypothesis is needed. -/
 theorem height_le_height_of_quasiFiniteAt (p : Ideal R) (q : Ideal S) [q.IsPrime] [q.LiesOver p]
     [Algebra.QuasiFiniteAt R q] : q.height ≤ p.height := by
   obtain rfl := q.over_def p
@@ -109,9 +117,10 @@ theorem height_le_height_of_quasiFiniteAt (p : Ideal R) (q : Ideal S) [q.IsPrime
     ← IsLocalization.height_under q.primeCompl, Localization.AtPrime.under_maximalIdeal] at h
 
 variable (R) in
-/-- Let `P` be a prime of an `R`-algebra `S` such that the localization `S_P` is quasi-finite over
-`R` and satisfies going down, for instance when `S` is flat over `R` and quasi-finite at `P`. Then
-`S_P` has Krull dimension the height of the prime of `R` below `P`. -/
+/-- Let {lean}`P` be a prime of an {lean}`R`-algebra {lean}`S` such that the localization $`S_P` is
+quasi-finite over {lean}`R` and satisfies going down, for instance when {lean}`S` is flat over
+{lean}`R` and quasi-finite at {lean}`P`. Then $`S_P` has Krull dimension the height of the prime of
+{lean}`R` below {lean}`P`. -/
 theorem ringKrullDim_localization_atPrime_eq_height_under (P : Ideal S) [P.IsPrime]
     [Algebra.HasGoingDown R (Localization.AtPrime P)] [Algebra.QuasiFiniteAt R P] :
     ringKrullDim (Localization.AtPrime P) = (P.under R).height := by
@@ -119,9 +128,10 @@ theorem ringKrullDim_localization_atPrime_eq_height_under (P : Ideal S) [P.IsPri
     height_eq_height_under_of_quasiFinite (R := R), ← under_under (B := S),
     Localization.AtPrime.under_maximalIdeal]
 
-/-- Let `S` be a finite type `R`-algebra which is a domain containing `R`, and `q` a prime of `S`
-over `p` at which `S` is quasi-finite over `R`. If `R_p` is integrally closed, then `q` and `p`
-have the same height. No Noetherian hypothesis is needed. -/
+/-- Let {lean}`S` be a finite type {lean}`R`-algebra which is a domain containing {lean}`R`, and
+{lean}`q` a prime of {lean}`S` over {lean}`p` at which {lean}`S` is quasi-finite over {lean}`R`. If
+$`R_p` is integrally closed, then {lean}`q` and {lean}`p` have the same height. No Noetherian
+hypothesis is needed. -/
 theorem height_eq_height_of_quasiFiniteAt [Algebra.FiniteType R S]
     [IsDomain S] [FaithfulSMul R S] (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime]
     [q.LiesOver p] [Algebra.QuasiFiniteAt R q] [IsIntegrallyClosed (Localization.AtPrime p)] :

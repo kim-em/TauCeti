@@ -8,48 +8,55 @@ module
 public import Mathlib.RingTheory.LaurentSeries
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Basic
 public import TauCeti.RingTheory.Robba.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series on the open unit disc in the Robba ring
 
-A power series `f = ∑_{n ≥ 0} aₙ Xⁿ` over a normed ring lies on the open unit disc
-(`PowerSeries.OnOpenDisc f 1`) when `‖aₙ‖ ρⁿ → 0` for every radius `0 < ρ < 1`. Its coefficient
-family, extended by zero to negative degrees, is the coefficient family of `f` as a formal Laurent
-series, and it converges at a radius `ρ` exactly when `f` is restricted at `ρ`
-(`TauCeti.laurentConvergesAt_coeff_coe_iff_isRestricted`). So `f` converges on the whole punctured
-open unit disc and lies in every annular subalgebra of the Robba ring.
+A power series $`f = \sum_{n \ge 0} a_n X^n` over a normed ring lies on the open unit disc
+({name}`PowerSeries.OnOpenDisc` at radius $`1`) when $`\|a_n\| \rho^n \to 0` for every radius
+$`0 < \rho < 1`. Its coefficient family, extended by zero to negative degrees, is the coefficient
+family of $`f` as a formal Laurent series, and it converges at a radius $`\rho` exactly when $`f`
+is restricted at $`\rho` ({forward}`TauCeti.laurentConvergesAt_coeff_coe_iff_isRestricted`). So
+$`f` converges on the whole punctured open unit disc and lies in every annular subalgebra of the
+Robba ring.
 
 Products of power series are Cauchy products, which are the convolutions of coefficient families
 supported in nonnegative degrees. This gives an injective algebra map
-`TauCeti.RobbaRing.ofOnOpenDisc` from the power series on the open unit disc, often written `R⁺` or
-`B⁺_rig`, to the Robba ring. Its image consists exactly of the elements with no terms of negative
-degree (`TauCeti.RobbaRing.mem_range_ofOnOpenDisc`): a Laurent series without negative terms that
-converges on an annulus `r < |t| < 1` converges on the whole disc `|t| < 1`.
+{forward}`TauCeti.RobbaRing.ofOnOpenDisc` from the power series on the open unit disc, often written
+$`R^+` or $`B^+_{\mathrm{rig}}`, to the Robba ring. Its image consists exactly of the elements with
+no terms of negative degree ({forward}`TauCeti.RobbaRing.mem_range_ofOnOpenDisc`): a Laurent
+series without negative terms that converges on an annulus $`r < |t| < 1` converges on the whole
+disc $`|t| < 1`.
 
 ## Main definitions
 
-* `TauCeti.RobbaRing.ofOnOpenDisc`: the inclusion of the power series on the open unit disc into
-  the Robba ring.
+* {forward}`TauCeti.RobbaRing.ofOnOpenDisc`: the inclusion of the power series on the open unit disc
+  into the Robba ring.
 
 ## Main results
 
-* `TauCeti.laurentConvergesAt_coeff_coe_iff_isRestricted`: a power series converges on the circle
-  of radius `ρ` as a Laurent series exactly when it is restricted at `ρ`.
-* `TauCeti.laurentGaussNorm_coeff_coe`, `TauCeti.RobbaRing.laurentGaussNorm_ofOnOpenDisc`: the
-  Gauss norm of a power series as a Laurent series is its Gauss norm as a power series.
-* `TauCeti.norm_coeff_coe_le`: a bound on the coefficient norms of a power series bounds those of
-  its coefficient family as a Laurent series.
-* `TauCeti.coeff_coe_mul_eq_addRingConvolution`: the coefficient family of a product of power
-  series is the convolution of their coefficient families.
-* `TauCeti.RobbaRing.ofOnOpenDisc_injective`, `TauCeti.RobbaRing.ofOnOpenDisc_mem_annulus`: the
-  inclusion is injective and lands in every annular subalgebra.
-* `TauCeti.RobbaRing.mem_range_ofOnOpenDisc`: its image is the set of elements with no terms of
-  negative degree.
-* `TauCeti.RobbaRing.ofOnOpenDisc_polynomialHom`: a polynomial `P` maps to `P(t)`.
-* `TauCeti.RobbaRing.coe_one_add_monomial_pow_natCast`: the binomial theorem, the coefficient of
-  `tⁿ` in `(1 + t) ^ N` is `C(N, n)`.
-* `TauCeti.RobbaRing.isUnit_one_add_monomial`: `1 + t` is a unit, with inverse the geometric
-  series `∑_{n ≥ 0} (-t)ⁿ`.
+* {forward}`TauCeti.laurentConvergesAt_coeff_coe_iff_isRestricted`: a power series converges on the
+  circle of radius $`\rho` as a Laurent series exactly when it is restricted at $`\rho`.
+* {forward}`TauCeti.laurentGaussNorm_coeff_coe`,
+  {forward}`TauCeti.RobbaRing.laurentGaussNorm_ofOnOpenDisc`: the Gauss norm of a power series as a
+  Laurent series is its Gauss norm as a power series.
+* {forward}`TauCeti.norm_coeff_coe_le`: a bound on the coefficient norms of a power series bounds
+  those of its coefficient family as a Laurent series.
+* {forward}`TauCeti.coeff_coe_mul_eq_addRingConvolution`: the coefficient family of a product of
+  power series is the convolution of their coefficient families.
+* {forward}`TauCeti.RobbaRing.ofOnOpenDisc_injective`,
+  {forward}`TauCeti.RobbaRing.ofOnOpenDisc_mem_annulus`: the inclusion is injective and lands in
+  every annular subalgebra.
+* {forward}`TauCeti.RobbaRing.mem_range_ofOnOpenDisc`: its image is the set of elements with no
+  terms of negative degree.
+* {forward}`TauCeti.RobbaRing.ofOnOpenDisc_polynomialHom`: a polynomial $`P` maps to $`P(t)`.
+* {forward}`TauCeti.RobbaRing.coe_one_add_monomial_pow_natCast`: the binomial theorem, the
+  coefficient of $`t^n` in $`(1 + t)^N` is $`C(N, n)`.
+* {forward}`TauCeti.RobbaRing.isUnit_one_add_monomial`: $`1 + t` is a unit, with inverse the
+  geometric series $`\sum_{n \ge 0} (-t)^n`.
 -/
 
 public section
@@ -59,10 +66,10 @@ open scoped PowerSeries LaurentSeries DiscreteConvolution
 
 namespace TauCeti
 
-/-- **A power series converges on a circle as a Laurent series exactly when it is restricted
-there**: the coefficient family of `f` as a formal Laurent series, which vanishes in negative
-degrees, satisfies `‖aₙ‖ ρⁿ → 0` along the cofinite filter of `ℤ` exactly when
-`‖coeff n f‖ ρⁿ → 0`. -/
+/-- *A power series converges on a circle as a Laurent series exactly when it is restricted
+there*: the coefficient family of {lean}`f` as a formal Laurent series, which vanishes in negative
+degrees, satisfies $`\|a_n\| \rho^n \to 0` along the cofinite filter of $`\mathbb{Z}` exactly when
+$`\|\operatorname{coeff}_n(f)\| \rho^n \to 0`. -/
 theorem laurentConvergesAt_coeff_coe_iff_isRestricted {R : Type*} [NormedRing R] {ρ : ℝ}
     {f : R⟦X⟧} : LaurentConvergesAt ρ (f : R⸨X⸩).coeff ↔ f.IsRestricted ρ := by
   rw [laurentConvergesAt_iff, PowerSeries.isRestricted_iff]
@@ -78,9 +85,9 @@ theorem laurentConvergesAt_coeff_coe_iff_isRestricted {R : Type*} [NormedRing R]
     obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hn
     simp
 
-/-- **The Gauss norm of a power series as a Laurent series**: at every radius `ρ`, the Gauss norm
-`sup_n ‖aₙ‖ ρⁿ` of the coefficient family of `f` as a formal Laurent series, which vanishes in
-negative degrees, is the Gauss norm `PowerSeries.gaussNorm` of `f`. -/
+/-- *The Gauss norm of a power series as a Laurent series*: at every radius {lean}`ρ`, the Gauss
+norm $`\sup_n \|a_n\| \rho^n` of the coefficient family of {lean}`f` as a formal Laurent series,
+which vanishes in negative degrees, is the Gauss norm {name}`PowerSeries.gaussNorm` of {lean}`f`. -/
 theorem laurentGaussNorm_coeff_coe {R : Type*} [NormedRing R] (ρ : ℝ) (f : R⟦X⟧) :
     laurentGaussNorm ρ (f : R⸨X⸩).coeff = f.gaussNorm norm ρ := by
   have hnat (k : ℕ) : ‖(f : R⸨X⸩).coeff k‖ * ρ ^ (k : ℤ) = ‖PowerSeries.coeff k f‖ * ρ ^ k := by
@@ -119,10 +126,11 @@ theorem norm_coeff_coe_le {R : Type*} [SeminormedRing R] {C : ℝ} {f : R⟦X⟧
   · lift n to ℕ using hn
     simpa using hf n
 
-/-- **Products of power series are convolutions**: the coefficient family of a product `f g` of
-power series, as a formal Laurent series, is the convolution `(fg)ₙ = ∑_{i ∈ ℤ} fᵢ gₙ₋ᵢ` of the
-coefficient families of `f` and `g`. These families vanish in negative degrees, so each
-convolution sum is the finite Cauchy product sum. -/
+/-- *Products of power series are convolutions*: the coefficient family of a product
+{lean}`f * g` of power series, as a formal Laurent series, is the convolution
+$`(fg)_n = \sum_{i \in \mathbb{Z}} f_i g_{n-i}` of the coefficient families of {lean}`f` and
+{lean}`g`. These families vanish in negative degrees, so each convolution sum is the finite Cauchy
+product sum. -/
 theorem coeff_coe_mul_eq_addRingConvolution {R : Type*} [Semiring R] [TopologicalSpace R]
     (f g : R⟦X⟧) :
     ((f * g : R⟦X⟧) : R⸨X⸩).coeff = (f : R⸨X⸩).coeff ⋆ᵣ₊ (g : R⸨X⸩).coeff := by
@@ -154,8 +162,9 @@ private theorem coeff_coe_mem_annularCoeff (f : PowerSeries.OnOpenDisc.subring R
 
 variable [IsUltrametricDist R] [CompleteSpace R]
 
-/-- **The inclusion of the power series on the open unit disc into the Robba ring**: a power series
-`∑_{n ≥ 0} aₙ Xⁿ` converging on `|t| < 1` is the Laurent series `∑_{n ≥ 0} aₙ tⁿ`. -/
+/-- *The inclusion of the power series on the open unit disc into the Robba ring*: a power series
+$`\sum_{n \ge 0} a_n X^n` converging on $`|t| < 1` is the Laurent series $`\sum_{n \ge 0} a_n t^n`.
+-/
 noncomputable def ofOnOpenDisc : PowerSeries.OnOpenDisc.subring R 1 →ₐ[R] RobbaRing R where
   toFun f := ⟨((f : R⟦X⟧) : R⸨X⸩).coeff,
     annularCoeff_le_robbaCoeff zero_lt_one (coeff_coe_mem_annularCoeff R f 0)⟩
@@ -174,14 +183,14 @@ noncomputable def ofOnOpenDisc : PowerSeries.OnOpenDisc.subring R 1 →ₐ[R] Ro
     ext n
     by_cases hn : n = 0 <;> simp [hn]
 
-/-- The coefficient family of the image of a power series `f` is that of `f` as a formal Laurent
-series. -/
+/-- The coefficient family of the image of a power series {lean}`f` is that of {lean}`f` as a formal
+Laurent series. -/
 theorem coe_ofOnOpenDisc (f : PowerSeries.OnOpenDisc.subring R 1) :
     (ofOnOpenDisc R f : ℤ → R) = ((f : R⟦X⟧) : R⸨X⸩).coeff :=
   (rfl)
 
-/-- The coefficient of `tⁿ` in the image of a power series `f` is the coefficient of `Xⁿ` in
-`f`. -/
+/-- The coefficient of $`t^n` in the image of a power series {lean}`f` is the coefficient of $`X^n`
+in {lean}`f`. -/
 @[simp]
 theorem coe_ofOnOpenDisc_natCast (f : PowerSeries.OnOpenDisc.subring R 1) (n : ℕ) :
     (ofOnOpenDisc R f : ℤ → R) n = PowerSeries.coeff n (f : R⟦X⟧) := by
@@ -193,7 +202,7 @@ theorem coe_ofOnOpenDisc_of_neg (f : PowerSeries.OnOpenDisc.subring R 1) {n : �
     (ofOnOpenDisc R f : ℤ → R) n = 0 := by
   simp [coe_ofOnOpenDisc, PowerSeries.coeff_coe, hn]
 
-/-- The variable `X` maps to the variable `t` of the Robba ring. -/
+/-- The variable $`X` maps to the variable $`t` of the Robba ring. -/
 theorem ofOnOpenDisc_polynomialHom_X :
     ofOnOpenDisc R (PowerSeries.OnOpenDisc.polynomialHom Polynomial.X) = monomial 1 1 := by
   ext n
@@ -204,8 +213,8 @@ theorem ofOnOpenDisc_polynomialHom_X :
       Polynomial.coeff_X, coe_monomial, Pi.single_apply]
     grind
 
-/-- **The inclusion on polynomials**: a polynomial `P` maps to its evaluation `P(t)` at the
-variable `t` of the Robba ring. -/
+/-- *The inclusion on polynomials*: a polynomial {lean}`P` maps to its evaluation $`P(t)` at the
+variable $`t` of the Robba ring. -/
 @[simp]
 theorem ofOnOpenDisc_polynomialHom (P : Polynomial R) :
     ofOnOpenDisc R (PowerSeries.OnOpenDisc.polynomialHom P) =
@@ -214,40 +223,40 @@ theorem ofOnOpenDisc_polynomialHom (P : Polynomial R) :
   congr 1
   exact Polynomial.algHom_ext (by simpa using ofOnOpenDisc_polynomialHom_X R)
 
-/-- `(1 + t) ^ N` is the image of the polynomial `(1 + X) ^ N`, whose coefficients are binomial
+/-- $`(1 + t)^N` is the image of the polynomial $`(1 + X)^N`, whose coefficients are binomial
 coefficients. -/
 private theorem one_add_monomial_pow (N : ℕ) : (1 + monomial 1 1 : RobbaRing R) ^ N =
     ofOnOpenDisc R (PowerSeries.OnOpenDisc.polynomialHom ((1 + Polynomial.X) ^ N)) := by
   simp
 
-/-- **The binomial theorem in the Robba ring**: the coefficient of `tⁿ` in `(1 + t) ^ N` is
-`C(N, n)`. -/
+/-- *The binomial theorem in the Robba ring*: the coefficient of $`t^n` in $`(1 + t)^N` is
+$`C(N, n)`. -/
 @[simp]
 theorem coe_one_add_monomial_pow_natCast (N n : ℕ) :
     (((1 + monomial 1 1 : RobbaRing R) ^ N : RobbaRing R) : ℤ → R) n = N.choose n := by
   rw [one_add_monomial_pow, coe_ofOnOpenDisc_natCast, PowerSeries.OnOpenDisc.coe_polynomialHom,
     Polynomial.coeff_coe, Polynomial.coeff_one_add_X_pow]
 
-/-- `(1 + t) ^ N` has no terms of negative degree. -/
+/-- $`(1 + t)^N` has no terms of negative degree. -/
 @[simp]
 theorem coe_one_add_monomial_pow_of_neg (N : ℕ) {n : ℤ} (hn : n < 0) :
     (((1 + monomial 1 1 : RobbaRing R) ^ N : RobbaRing R) : ℤ → R) n = 0 := by
   rw [one_add_monomial_pow, coe_ofOnOpenDisc_of_neg R _ hn]
 
-/-- `1 + t` is the image of the polynomial `1 + X`. -/
+/-- $`1 + t` is the image of the polynomial $`1 + X`. -/
 theorem one_add_monomial_eq_ofOnOpenDisc : (1 + monomial 1 1 : RobbaRing R) =
     ofOnOpenDisc R (PowerSeries.OnOpenDisc.polynomialHom (1 + Polynomial.X)) := by
   simp
 
-/-- `1 + t` is a unit of the Robba ring: its inverse is the geometric series `∑_{n ≥ 0} (-t)ⁿ`,
-which converges on the open unit disc. -/
+/-- $`1 + t` is a unit of the Robba ring: its inverse is the geometric series
+$`\sum_{n \ge 0} (-t)^n`, which converges on the open unit disc. -/
 theorem isUnit_one_add_monomial : IsUnit (1 + monomial 1 1 : RobbaRing R) := by
   rw [one_add_monomial_eq_ofOnOpenDisc]
   convert (PowerSeries.OnOpenDisc.invOneAddX (R := R))⁻¹.isUnit.map (ofOnOpenDisc R)
   exact Subtype.ext (by simp)
 
-/-- **The inclusion preserves Gauss norms**: at every radius `ρ`, the Gauss norm of the image of a
-power series `f` is the Gauss norm `PowerSeries.gaussNorm` of `f`. -/
+/-- *The inclusion preserves Gauss norms*: at every radius {lean}`ρ`, the Gauss norm of the image of
+a power series {lean}`f` is the Gauss norm {name}`PowerSeries.gaussNorm` of {lean}`f`. -/
 theorem laurentGaussNorm_ofOnOpenDisc (ρ : ℝ) (f : PowerSeries.OnOpenDisc.subring R 1) :
     laurentGaussNorm ρ (ofOnOpenDisc R f : ℤ → R) = (f : R⟦X⟧).gaussNorm norm ρ :=
   laurentGaussNorm_coeff_coe ρ _
@@ -257,14 +266,14 @@ theorem ofOnOpenDisc_injective : Function.Injective (ofOnOpenDisc R) := fun f g 
   Subtype.ext <| PowerSeries.ext fun n ↦ by
     simpa using congrArg (fun F : RobbaRing R ↦ (F : ℤ → R) n) h
 
-/-- **A power series on the open unit disc converges on every annulus** `r < |t| < 1`. -/
+/-- *A power series on the open unit disc converges on every annulus* $`r < |t| < 1`. -/
 theorem ofOnOpenDisc_mem_annulus (f : PowerSeries.OnOpenDisc.subring R 1) (r : ℝ) :
     ofOnOpenDisc R f ∈ annulus R r :=
   mem_annulus.2 (coeff_coe_mem_annularCoeff R f r)
 
-/-- **The power series on the open unit disc are the elements of the Robba ring with no terms of
-negative degree.** A Laurent series without negative terms converging on some annulus
-`r < |t| < 1` converges on the whole open unit disc. -/
+/-- *The power series on the open unit disc are the elements of the Robba ring with no terms of
+negative degree.* A Laurent series without negative terms converging on some annulus
+$`r < |t| < 1` converges on the whole open unit disc. -/
 theorem mem_range_ofOnOpenDisc {g : RobbaRing R} :
     g ∈ (ofOnOpenDisc R).range ↔ ∀ n < 0, (g : ℤ → R) n = 0 := by
   refine ⟨fun ⟨f, hf⟩ n hn ↦ hf ▸ coe_ofOnOpenDisc_of_neg R f hn, fun h ↦ ?_⟩

@@ -14,6 +14,9 @@ import Mathlib.RingTheory.TensorProduct.Pi
 import Mathlib.RingTheory.TensorProduct.Quotient
 import Mathlib.RingTheory.Unramified.Field
 import TauCeti.RingTheory.Ideal.MinimalPrime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducedness of smooth algebras
@@ -32,16 +35,17 @@ reducedness of geometric fibres used in the study of smooth affine group schemes
 
 ## Main declarations
 
-* `TauCeti.isReduced_of_smooth`: a smooth algebra over a reduced commutative ring is reduced.
-* `TauCeti.isReduced_quotient_map_of_smooth`: if `A` is smooth over `R` and `R ⧸ I` is reduced,
-  then `A ⧸ I A` is reduced.
-* `TauCeti.isGeometricallyReduced_of_smooth`: the instance making a smooth algebra over any
+* {forward}`TauCeti.isReduced_of_smooth`: a smooth algebra over a reduced commutative ring is
+  reduced.
+* {forward}`TauCeti.isReduced_quotient_map_of_smooth`: if $`A` is smooth over $`R` and $`R / I` is
+  reduced, then $`A / I A` is reduced.
+* {forward}`TauCeti.isGeometricallyReduced_of_smooth`: the instance making a smooth algebra over any
   commutative ring geometrically reduced.
 
 ## References
 
 * [The Stacks Project, Lemma 10.163.7](https://stacks.math.columbia.edu/tag/033B).
-* The Stacks Project, Section 10.140, *Smooth algebras over fields*.
+* The Stacks Project, Section 10.140, _Smooth algebras over fields_.
 -/
 
 public section
@@ -115,8 +119,8 @@ theorem isReduced_of_smooth
   exact isReduced_of_injective _
     (e.toRingEquiv.trans (Algebra.TensorProduct.comm R₀ R A₀).toRingEquiv).injective
 
-/-- If `R ⧸ I` is reduced and `A` is smooth over `R`, then `A ⧸ I A` is reduced: it is the base
-change `(R ⧸ I) ⊗[R] A`, which is smooth over `R ⧸ I`. -/
+/-- If $`R / I` is reduced and {lean}`A` is smooth over {lean}`R`, then $`A / I A` is reduced: it is
+the base change $`(R / I) \otimes_{R} A`, which is smooth over $`R / I`. -/
 theorem isReduced_quotient_map_of_smooth
     (R : Type u) (A : Type v) [CommRing R] [CommRing A] [Algebra R A] [Algebra.Smooth R A]
     (I : Ideal R) [IsReduced (R ⧸ I)] : IsReduced (A ⧸ I.map (algebraMap R A)) := by

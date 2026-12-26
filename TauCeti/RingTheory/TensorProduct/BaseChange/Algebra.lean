@@ -7,29 +7,35 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of an algebra tower
 
-Let `F` be a commutative semiring, `C → k` a map of commutative `F`-algebras and `R` a commutative
-`F`-algebra. Then `k ⊗_F R` is a `C ⊗_F R`-algebra through `algebraMap C k ⊗ id`
-(`TauCeti.baseChangeTensorAlgebra`), and as such it is the base change `(C ⊗_F R) ⊗_C k` of `k`
-along `C → C ⊗_F R` (`TauCeti.isPushout_baseChangeTensorAlgebra`). So a basis `κ` of `k` over
-`C` gives, through Mathlib's `IsBaseChange.basis`, the basis `κ_i ⊗ 1` of `k ⊗_F R` over
-`C ⊗_F R`, in which multiplication by `x ⊗ r` has the matrix of multiplication by `x` in `κ`, with
-entries tensored with `r`.
+Let $`F` be a commutative semiring, $`C \to k` a map of commutative $`F`-algebras and $`R` a
+commutative $`F`-algebra. Then $`k \otimes_F R` is a $`C \otimes_F R`-algebra through
+$`\operatorname{algebraMap}(C, k) \otimes \operatorname{id}`
+({forward}`TauCeti.baseChangeTensorAlgebra`), and as such it is the base change
+$`(C \otimes_F R) \otimes_C k` of $`k` along $`C \to C \otimes_F R`
+({forward}`TauCeti.isPushout_baseChangeTensorAlgebra`). So a basis $`\kappa` of $`k` over $`C`
+gives, through Mathlib's {name}`IsBaseChange.basis`, the basis $`\kappa_i \otimes 1` of
+$`k \otimes_F R` over $`C \otimes_F R`, in which multiplication by $`x \otimes r` has the matrix of
+multiplication by $`x` in $`\kappa`, with entries tensored with $`r`.
 
 ## Main definitions
 
-* `TauCeti.baseChangeTensorAlgebra F C k R`: the `C ⊗_F R`-algebra structure on `k ⊗_F R` given by
-  `algebraMap C k ⊗ id`.
+* {forward}`TauCeti.baseChangeTensorAlgebra` $`F` $`C` $`k` $`R`: the $`C \otimes_F R`-algebra
+  structure on $`k \otimes_F R` given by
+  $`\operatorname{algebraMap}(C, k) \otimes \operatorname{id}`.
 
 ## Main results
 
-* `TauCeti.isPushout_baseChangeTensorAlgebra`: `k ⊗_F R` is the pushout of `C ⊗_F R` and `k`
-  over `C`.
-* `TauCeti.leftMulMatrix_baseChangeTensorAlgebra_basis_tmul`: the matrix of multiplication by
-  `x ⊗ r` in `κ_i ⊗ 1`.
+* {forward}`TauCeti.isPushout_baseChangeTensorAlgebra`: $`k \otimes_F R` is the pushout of
+  $`C \otimes_F R` and $`k` over $`C`.
+* {forward}`TauCeti.leftMulMatrix_baseChangeTensorAlgebra_basis_tmul`: the matrix of multiplication
+  by $`x \otimes r` in $`\kappa_i \otimes 1`.
 -/
 
 public section
@@ -43,7 +49,8 @@ section CommSemiring
 variable (F C k R : Type*) [CommSemiring F] [CommSemiring C] [CommSemiring k] [CommSemiring R]
   [Algebra F C] [Algebra F k] [Algebra C k] [IsScalarTower F C k] [Algebra F R]
 
-/-- The `C ⊗_F R`-algebra structure on `k ⊗_F R` given by `algebraMap C k ⊗ id`. -/
+/-- The $`C \otimes_F R`-algebra structure on $`k \otimes_F R` given by
+$`\operatorname{algebraMap}(C, k) \otimes \operatorname{id}`. -/
 @[instance_reducible]
 noncomputable def baseChangeTensorAlgebra : Algebra (C ⊗[F] R) (k ⊗[F] R) :=
   (Algebra.TensorProduct.map (IsScalarTower.toAlgHom F C k) (AlgHom.id F R)).toRingHom.toAlgebra
@@ -52,7 +59,8 @@ attribute [local instance] baseChangeTensorAlgebra
 
 variable {F C k R}
 
-/-- The algebra map of `TauCeti.baseChangeTensorAlgebra` is `algebraMap C k ⊗ id`. -/
+/-- The algebra map of {name}`TauCeti.baseChangeTensorAlgebra` is
+$`\operatorname{algebraMap}(C, k) \otimes \operatorname{id}`. -/
 theorem algebraMap_baseChangeTensorAlgebra :
     algebraMap (C ⊗[F] R) (k ⊗[F] R) =
       (Algebra.TensorProduct.map (IsScalarTower.toAlgHom F C k) (AlgHom.id F R)).toRingHom :=
@@ -63,19 +71,20 @@ theorem algebraMap_baseChangeTensorAlgebra_tmul (c : C) (r : R) :
     algebraMap (C ⊗[F] R) (k ⊗[F] R) (c ⊗ₜ r) = algebraMap C k c ⊗ₜ r :=
   (rfl)
 
-/-- `C → C ⊗_F R → k ⊗_F R` is `C → k → k ⊗_F R`. -/
+/-- $`C \to C \otimes_F R \to k \otimes_F R` is $`C \to k \to k \otimes_F R`. -/
 theorem isScalarTower_baseChangeTensorAlgebra : IsScalarTower C (C ⊗[F] R) (k ⊗[F] R) :=
   .of_algebraMap_eq fun c ↦ by simp [Algebra.TensorProduct.algebraMap_apply]
 
 attribute [local instance] isScalarTower_baseChangeTensorAlgebra
 
-/-- `k ⊗_F R` is the base change `(C ⊗_F R) ⊗_C k` of `k` along `C → C ⊗_F R`. -/
+/-- $`k \otimes_F R` is the base change $`(C \otimes_F R) \otimes_C k` of {lean}`k` along
+$`C \to C \otimes_F R`. -/
 theorem isPushout_baseChangeTensorAlgebra : Algebra.IsPushout C (C ⊗[F] R) k (k ⊗[F] R) :=
   (Algebra.IsPushout.tensorProduct_tensorProduct F R C k (by ext; simp)).symm
 
-/-- In the basis `κ_i ⊗ 1` of `k ⊗_F R` over `C ⊗_F R` obtained by base change of a basis `κ` of
-`k` over `C`, multiplication by `x ⊗ r` has the matrix of multiplication by `x` in `κ`, with
-entries tensored with `r`. -/
+/-- In the basis $`\kappa_i \otimes 1` of $`k \otimes_F R` over $`C \otimes_F R` obtained by base
+change of a basis {lean}`κ` of {lean}`k` over {lean}`C`, multiplication by $`x \otimes r` has the
+matrix of multiplication by {lean}`x` in {lean}`κ`, with entries tensored with {lean}`r`. -/
 theorem leftMulMatrix_baseChangeTensorAlgebra_basis_tmul {ι : Type*} [Fintype ι] [DecidableEq ι]
     (κ : Module.Basis ι C k) (x : k) (r : R) (i j : ι) :
     Algebra.leftMulMatrix ((isPushout_baseChangeTensorAlgebra (F := F) (R := R)).out.basis κ)

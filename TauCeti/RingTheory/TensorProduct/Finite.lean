@@ -12,26 +12,32 @@ import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.RingTheory.TensorProduct.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of tensor products over a larger scalar ring
 
-Let `S` be an `R`-algebra, `M` a finite `S`-module and `N` a finite `R`-module. Then `M ⊗[R] N`,
-with `S` acting through `M`, is a finite `S`-module. This is the finiteness counterpart of
-Mathlib's `Module.Free.tensor`; Mathlib's `Module.Finite.tensorProduct` is the case `S = R` and
-`Module.Finite.base_change` the case `M = S`.
+Let $`S` be an $`R`-algebra, $`M` a finite $`S`-module and $`N` a finite $`R`-module. Then
+$`M \otimes_{R} N`, with $`S` acting through $`M`, is a finite $`S`-module. This is the finiteness
+counterpart of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.FreeModule.Basic")}`Module.Free.tensor`; Mathlib's
+{name}`Module.Finite.tensorProduct` is the case $`S = R` and {name}`Module.Finite.base_change` the
+case $`M = S`.
 
 Conversely, tensoring with a nonzero free module reflects finiteness: a coordinate functional of
-such a module is onto the scalars, so it exhibits `M` as a quotient of the tensor product.
+such a module is onto the scalars, so it exhibits $`M` as a quotient of the tensor product.
 
 ## Main results
 
-* `Module.Finite.tensor`: `M ⊗[R] N` is finite over `S`.
-* `Module.Finite.of_tensorProduct_left`: if `M ⊗[R] N` is finite and `N` is free and nonzero,
-  then `M` is finite.
-* `Module.Finite.of_tensorProduct_self`: a free module whose tensor square is finite is finite.
-* `Module.Finite.of_baseChange`: a free module whose base change to a nontrivial algebra is finite
-  is finite.
+* {forward}`Module.Finite.tensor`: $`M \otimes_{R} N` is finite over $`S`.
+* {forward}`Module.Finite.of_tensorProduct_left`: if $`M \otimes_{R} N` is finite and $`N` is free
+  and nonzero, then $`M` is finite.
+* {forward}`Module.Finite.of_tensorProduct_self`: a free module whose tensor square is finite is
+  finite.
+* {forward}`Module.Finite.of_baseChange`: a free module whose base change to a nontrivial algebra is
+  finite is finite.
 -/
 
 public section
@@ -43,16 +49,17 @@ namespace Module.Finite
 variable {R S M N : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S] [AddCommMonoid M]
   [Module R M] [Module S M] [IsScalarTower R S M] [AddCommMonoid N] [Module R N]
 
-/-- The tensor product of a finite `S`-module with a finite `R`-module is a finite `S`-module. -/
+/-- The tensor product of a finite {lean}`S`-module with a finite {lean}`R`-module is a finite
+{lean}`S`-module. -/
 instance tensor [Module.Finite S M] [Module.Finite R N] : Module.Finite S (M ⊗[R] N) := by
   obtain ⟨n, f, hf⟩ := Module.Finite.exists_fin' R N
   exact .of_surjective ((AlgebraTensorModule.lTensor S M f) ∘ₗ
     (TensorProduct.piScalarRight R S M (Fin n)).symm.toLinearMap)
     ((LinearMap.lTensor_surjective M hf).comp (LinearEquiv.surjective _))
 
-/-- If `M ⊗[R] N` is finite and `N` is free and nonzero, then `M` is finite: a coordinate
-functional of `N` is onto `R`, so `M ≃ M ⊗[R] R` is a quotient of `M ⊗[R] N`. No freeness or
-finiteness of `M` is assumed. -/
+/-- If $`M \otimes_{R} N` is finite and {lean}`N` is free and nonzero, then {lean}`M` is finite: a
+coordinate functional of {lean}`N` is onto {lean}`R`, so $`M \simeq M \otimes_{R} R` is a quotient
+of $`M \otimes_{R} N`. No freeness or finiteness of {lean}`M` is assumed. -/
 theorem of_tensorProduct_left [Module.Free R N] [Nontrivial N]
     (h : Module.Finite R (M ⊗[R] N)) : Module.Finite R M := by
   let b := Module.Free.chooseBasis R N

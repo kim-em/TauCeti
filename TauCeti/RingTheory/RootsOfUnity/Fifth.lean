@@ -10,16 +10,18 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # A square root of five from a fifth root of unity
 
-For a primitive fifth root of unity `ζ`, the element `1 + 2 * (ζ + ζ⁻¹)` squares to `5`.
-This gives an explicit generator of the quadratic subfield of the fifth cyclotomic field.
-The identity itself holds in arbitrary characteristic.
+For a primitive fifth root of unity $`\zeta`, the element $`1 + 2 \cdot (\zeta + \zeta^{-1})`
+squares to $`5`. This gives an explicit generator of the quadratic subfield of the fifth cyclotomic
+field. The identity itself holds in arbitrary characteristic.
 
 ## Reference
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 1.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 1.
 -/
 
 public section

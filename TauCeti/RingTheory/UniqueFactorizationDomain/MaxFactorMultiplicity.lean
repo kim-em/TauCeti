@@ -8,12 +8,15 @@ module
 public import Mathlib.Algebra.Squarefree.Basic
 public import Mathlib.Data.Finset.Lattice.Fold
 
+set_option doc.verso true
+
 /-!
 # Maximum irreducible-factor multiplicity
 
-`UniqueFactorizationMonoid.maxFactorMultiplicity a` is the largest count of an irreducible
-factor in `normalizedFactors a`, with value zero for zero and units. For a nonzero nonunit,
-it is the greatest exponent `m` such that an irreducible `p` satisfies `p ^ m ∣ a`.
+{forward}`UniqueFactorizationMonoid.maxFactorMultiplicity` of $`a` is the largest count of an
+irreducible factor in $`\operatorname{normalizedFactors}(a)`, with value zero for zero and units.
+For a nonzero nonunit, it is the greatest exponent $`m` such that an irreducible $`p` satisfies
+$`p^m \mid a`.
 
 For a polynomial over a field, this counts repeated irreducible factors, rather than repeated
 factor degrees. In ramified reduction, it bounds the number of distinct integral roots that can
@@ -21,7 +24,7 @@ reduce to the same residue root, and hence the size of equal-part blocks in the 
 between factor degrees and Frobenius cycle lengths.
 
 The motivating application is Bary-Soroker, Koukoulopoulos and Kozma,
-*Irreducibility of random polynomials: general measures*, §11.2, Lemma 11.3.
+_Irreducibility of random polynomials: general measures_, §11.2, Lemma 11.3.
 The construction uses Mathlib's normalized factors and multiplicity API and works in any
 normalized unique factorization monoid.
 -/
@@ -33,7 +36,7 @@ namespace UniqueFactorizationMonoid
 variable {R : Type*} [CommMonoidWithZero R] [NormalizationMonoid R]
   [UniqueFactorizationMonoid R]
 
-/-- The largest multiplicity of a normalized irreducible factor of `a`.
+/-- The largest multiplicity of a normalized irreducible factor of {lean}`a`.
 The empty supremum is zero, so zero and units have value zero. -/
 noncomputable def maxFactorMultiplicity (a : R) : ℕ := by
   classical

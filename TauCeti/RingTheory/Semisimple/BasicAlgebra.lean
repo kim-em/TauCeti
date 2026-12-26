@@ -18,77 +18,85 @@ public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib.LinearAlgebra.Matrix.Unique
 import TauCeti.RingTheory.Jacobson.Quotient
 import TauCeti.RingTheory.Nilpotent.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic algebras
 
-A ring `A` is **basic** when its quotient by the Jacobson radical, `A ⧸ Ring.jacobson A`, is a
-finite product of division rings.  The definition states this as the quotient being *semisimple* and
-*reduced*, which says the same thing (`TauCeti.isBasic_iff_pi_divisionRing`): Artin--Wedderburn
-writes a semisimple ring as a finite product of matrix algebras over division rings, one block for
-each simple module, and a matrix algebra of size at least two is never reduced, the matrix unit
-`Eᵢⱼ` with `i ≠ j` being nonzero and square-zero (`Matrix.isReduced_iff_subsingleton`).  So over
-a semisimple ring reducedness says exactly that **every block has size one**, that is, that the
-ring is a product of division rings rather than of matrix algebras over them; equivalently, that no
-indecomposable projective is repeated in a decomposition of the regular module.
+A ring $`A` is *basic* when its quotient $`A / J(A)` by the Jacobson radical $`J(A)`
+({name}`Ring.jacobson`) is a finite product of division rings. The definition states this as the
+quotient being _semisimple_ and _reduced_, which says the same thing
+({forward}`TauCeti.isBasic_iff_pi_divisionRing`):
+Artin--Wedderburn writes a semisimple ring as a finite product of matrix algebras over division
+rings, one block for each simple module, and a matrix algebra of size at least two is never reduced,
+the matrix unit $`E_{ij}` with $`i \ne j` being nonzero and square-zero
+({name}`Matrix.isReduced_iff_subsingleton`). So over a semisimple ring reducedness says exactly that
+*every block has size one*, that is, that the ring is a product of division rings rather than of
+matrix algebras over them; equivalently, that no indecomposable projective is repeated in a
+decomposition of the regular module.
 
-That reformulation is the main result.  Its ring-level form,
-`TauCeti.isReduced_iff_pi_divisionRing`, holds for an arbitrary semisimple ring and mentions no
-algebra structure.
+That reformulation is the main result. Its ring-level form,
+{forward}`TauCeti.isReduced_iff_pi_divisionRing`, holds for an arbitrary semisimple ring and
+mentions no algebra structure.
 
 The condition is aimed at a finite-dimensional algebra over a field, where the quotient by the
-radical is semisimple because the algebra is Artinian.  Whenever that quotient is semisimple -- in
+radical is semisimple because the algebra is Artinian. Whenever that quotient is semisimple -- in
 particular for every Artinian, or more generally semiprimary, ring -- the semisimplicity clause is
-automatic and basicness is reducedness alone (`TauCeti.isBasic_iff_isReduced`).  Outside that
-setting the clause has to be asked for: `ℤ` has zero Jacobson radical and is reduced, but is not a
-product of division rings and is not a basic ring.
+automatic and basicness is reducedness alone ({forward}`TauCeti.isBasic_iff_isReduced`). Outside
+that setting the clause has to be asked for: $`\mathbb{Z}` has zero Jacobson radical and is reduced,
+but is not a product of division rings and is not a basic ring.
 
 Basicness is the normalization step of Morita theory: every finite-dimensional algebra is Morita
-equivalent to a basic one, obtained by keeping one indecomposable projective per simple module.
-That reduction is `TauCeti.IsSemiperfectRing.exists_isBasic_isMoritaEquivalent`, in
-`TauCeti.RingTheory.Morita.BasicAlgebra`.  The model example is on the quiver side: the path
-algebra of a finite acyclic quiver is basic (`TauCeti.PathAlgebra.isBasic`).
+equivalent to a basic one, obtained by keeping one indecomposable projective per simple module. That
+reduction is
+{name (scope := "TauCeti.RingTheory.Morita.BasicAlgebra")}`TauCeti.IsSemiperfectRing.exists_isBasic_isMoritaEquivalent`,
+in {module -checked}`TauCeti.RingTheory.Morita.BasicAlgebra`. The model example is on the quiver
+side: the path algebra of a finite acyclic quiver is basic
+({name (scope := "TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient")}`TauCeti.PathAlgebra.isBasic`).
 
 ## Main definitions
 
-* `TauCeti.IsBasic`: a ring whose quotient by the Jacobson radical is semisimple and reduced.
+* {forward}`TauCeti.IsBasic`: a ring whose quotient by the Jacobson radical is semisimple and
+  reduced.
 
 ## Main results
 
-* `TauCeti.isBasic_def`: unfolding lemma for `TauCeti.IsBasic`.
-* `RingEquiv.isBasic_iff`: basicness is invariant under a ring equivalence.
-* `TauCeti.isReduced_iff_pi_divisionRing`: a semisimple ring is reduced if and only if it is a
-  finite product of division rings.
-* `TauCeti.isBasic_iff_pi_divisionRing`: a ring is basic if and only if its quotient by the
+* {forward}`TauCeti.isBasic_def`: unfolding lemma for {forward}`TauCeti.IsBasic`.
+* {forward}`RingEquiv.isBasic_iff`: basicness is invariant under a ring equivalence.
+* {forward}`TauCeti.isReduced_iff_pi_divisionRing`: a semisimple ring is reduced if and only if it
+  is a finite product of division rings.
+* {forward}`TauCeti.isBasic_iff_pi_divisionRing`: a ring is basic if and only if its quotient by the
   Jacobson radical is a finite product of division rings.
-* `TauCeti.isBasic_iff_isReduced`: a ring whose quotient by the Jacobson radical is semisimple is
-  basic if and only if that quotient is reduced.
-* `TauCeti.isBasic_of_commRing`: a commutative ring whose quotient by the Jacobson radical is
-  semisimple is basic.
-* `TauCeti.IsBasic.exists_completeOrthogonalIdempotents`: a finite-dimensional basic algebra over
-  an algebraically closed field has a complete family of nonzero orthogonal idempotents whose
-  classes span the quotient by the Jacobson radical.
+* {forward}`TauCeti.isBasic_iff_isReduced`: a ring whose quotient by the Jacobson radical is
+  semisimple is basic if and only if that quotient is reduced.
+* {forward}`TauCeti.isBasic_of_commRing`: a commutative ring whose quotient by the Jacobson radical
+  is semisimple is basic.
+* {forward}`TauCeti.IsBasic.exists_completeOrthogonalIdempotents`: a finite-dimensional basic
+  algebra over an algebraically closed field has a complete family of nonzero orthogonal idempotents
+  whose classes span the quotient by the Jacobson radical.
 
 ## Implementation notes
 
-Mathlib's `Matrix.uniqueRingEquiv` fixes the `Fintype` structure on the one-element index type to
-the one manufactured from `Unique`, so its type does not match a matrix ring formed with a `Fintype`
-structure coming from elsewhere -- the two are equal but not definitionally so, and the
-multiplication of a matrix ring depends on which one is used.  The proof of
-`TauCeti.isReduced_iff_pi_divisionRing` therefore rewrites the `Fin.fintype` structure of a
-one-element Artin--Wedderburn block along `Subsingleton.elim` first.
+Mathlib's {name}`Matrix.uniqueRingEquiv` fixes the {name}`Fintype` structure on the one-element
+index type to the one manufactured from {name}`Unique`, so its type does not match a matrix ring
+formed with a {name}`Fintype` structure coming from elsewhere -- the two are equal but not
+definitionally so, and the multiplication of a matrix ring depends on which one is used. The proof
+of {forward}`TauCeti.isReduced_iff_pi_divisionRing` therefore rewrites the {name}`Fin.fintype`
+structure of a one-element Artin--Wedderburn block along {name}`Subsingleton.elim` first.
 
-`TauCeti.IsBasic` keeps its body private; `TauCeti.isBasic_def` is the unfolding lemma through which
-importing modules use the definition.
+{forward}`TauCeti.IsBasic` keeps its body private; {forward}`TauCeti.isBasic_def` is the unfolding
+lemma through which importing modules use the definition.
 
-`TauCeti.IsBasic` takes only the ring, with no base field and no finite-dimensionality over it:
-neither appears in the condition.  Dropping them is what puts semisimplicity of the quotient into
+{forward}`TauCeti.IsBasic` takes only the ring, with no base field and no finite-dimensionality over
+it: neither appears in the condition. Dropping them is what puts semisimplicity of the quotient into
 the definition: over a finite-dimensional algebra it is automatic, but for a general ring
-reducedness alone is strictly weaker than being a product of division rings.  The formulation as
-reducedness of the quotient is `TauCeti.isBasic_iff_isReduced`, which asks only for that
-semisimplicity, as an instance.  A finite-dimensional algebra over a field supplies it through
-`IsArtinianRing.of_finite` and the instances making an Artinian ring semiprimary and the quotient
-of a semiprimary ring by its radical semisimple.
+reducedness alone is strictly weaker than being a product of division rings. The formulation as
+reducedness of the quotient is {forward}`TauCeti.isBasic_iff_isReduced`, which asks only for that
+semisimplicity, as an instance. A finite-dimensional algebra over a field supplies it through
+{name}`IsArtinianRing.of_finite` and the instances making an Artinian ring semiprimary and the
+quotient of a semiprimary ring by its radical semisimple.
 
 ## References
 
@@ -105,10 +113,10 @@ universe u v w
 
 /-! ### Reduced semisimple rings are products of division rings -/
 
-/-- **A semisimple ring is reduced exactly when it is a finite product of division rings.**  Read
-through Artin--Wedderburn, reducedness says that every block `Matₙᵢ(Dᵢ)` has `nᵢ = 1`, a larger
-matrix block carrying a nonzero square-zero matrix unit; the converse is immediate, a division ring
-having no nonzero nilpotent element. -/
+/-- *A semisimple ring is reduced exactly when it is a finite product of division rings.* Read
+through Artin--Wedderburn, reducedness says that every block $`\operatorname{Mat}_{ni}(D_i)` has
+$`n_i = 1`, a larger matrix block carrying a nonzero square-zero matrix unit; the converse is
+immediate, a division ring having no nonzero nilpotent element. -/
 theorem isReduced_iff_pi_divisionRing (R : Type u) [Ring R] [IsSemisimpleRing R] :
     IsReduced R ↔ ∃ (n : ℕ) (D : Fin n → Type u) (_ : ∀ i, DivisionRing (D i)),
       Nonempty (R ≃+* ∀ i, D i) := by
@@ -126,21 +134,21 @@ theorem isReduced_iff_pi_divisionRing (R : Type u) [Ring R] [IsSemisimpleRing R]
 
 /-! ### Basic algebras -/
 
-/-- A ring is **basic** when its quotient by the Jacobson radical is a finite product of division
+/-- A ring is *basic* when its quotient by the Jacobson radical is a finite product of division
 rings, stated as that quotient being semisimple and reduced; the two readings agree by
-`TauCeti.isBasic_iff_pi_divisionRing`.  When the quotient is semisimple anyway, as for a
+{forward}`TauCeti.isBasic_iff_pi_divisionRing`.  When the quotient is semisimple anyway, as for a
 finite-dimensional algebra over a field, the condition is reducedness alone -- every Wedderburn
-block has size one -- which is `TauCeti.isBasic_iff_isReduced`. -/
+block has size one -- which is {forward}`TauCeti.isBasic_iff_isReduced`. -/
 def IsBasic (A : Type v) [Ring A] : Prop :=
   IsSemisimpleRing (A ⧸ Ring.jacobson A) ∧ IsReduced (A ⧸ Ring.jacobson A)
 
-/-- Unfolding lemma for `TauCeti.IsBasic`: it is semisimplicity together with reducedness of the
-quotient by the Jacobson radical. -/
+/-- Unfolding lemma for {name}`TauCeti.IsBasic`: it is semisimplicity together with reducedness of
+the quotient by the Jacobson radical. -/
 @[simp]
 theorem isBasic_def (A : Type v) [Ring A] :
     IsBasic A ↔ IsSemisimpleRing (A ⧸ Ring.jacobson A) ∧ IsReduced (A ⧸ Ring.jacobson A) := Iff.rfl
 
-/-- **Basicness is invariant under ring equivalence.**  A ring equivalence carries the Jacobson
+/-- *Basicness is invariant under ring equivalence.*  A ring equivalence carries the Jacobson
 radical onto the Jacobson radical, hence descends to an equivalence of the quotients, along which
 both semisimplicity and reducedness transport. -/
 theorem _root_.RingEquiv.isBasic_iff {A : Type v} {B : Type w} [Ring A] [Ring B] (e : A ≃+* B) :
@@ -150,8 +158,8 @@ theorem _root_.RingEquiv.isBasic_iff {A : Type v} {B : Type w} [Ring A] [Ring B]
     ⟨fun _ => isReduced_of_injective q.symm q.symm.injective,
       fun _ => isReduced_of_injective q q.injective⟩
 
-/-- **A ring is basic exactly when its quotient by the Jacobson radical is a finite product of
-division rings.**  This is `TauCeti.isReduced_iff_pi_divisionRing`, read at that quotient; the
+/-- *A ring is basic exactly when its quotient by the Jacobson radical is a finite product of
+division rings.*  This is {name}`TauCeti.isReduced_iff_pi_divisionRing`, read at that quotient; the
 semisimplicity asked for by the definition is what makes the criterion applicable, and it comes
 back from a product of division rings, each of which is a semisimple ring. -/
 theorem isBasic_iff_pi_divisionRing (A : Type v) [Ring A] :
@@ -160,15 +168,15 @@ theorem isBasic_iff_pi_divisionRing (A : Type v) [Ring A] :
   refine ⟨fun ⟨_, h⟩ => (isReduced_iff_pi_divisionRing _).mp h, fun ⟨n, D, _, ⟨e⟩⟩ => ?_⟩
   exact ⟨e.symm.isSemisimpleRing, isReduced_of_injective e e.injective⟩
 
-/-- **A ring with semisimple quotient by its Jacobson radical is basic exactly when that quotient
-is reduced.**  The semisimplicity half of `TauCeti.IsBasic` is then automatic and only reducedness
-is a condition.  This covers every Artinian, and more generally every semiprimary, ring, in
+/-- *A ring with semisimple quotient by its Jacobson radical is basic exactly when that quotient is
+reduced.* The semisimplicity half of {name}`TauCeti.IsBasic` is then automatic and only reducedness
+is a condition. This covers every Artinian, and more generally every semiprimary, ring, in
 particular every finite-dimensional algebra over a field. -/
 theorem isBasic_iff_isReduced (A : Type v) [Ring A] [IsSemisimpleRing (A ⧸ Ring.jacobson A)] :
     IsBasic A ↔ IsReduced (A ⧸ Ring.jacobson A) :=
   and_iff_right ‹_›
 
-/-- **A commutative ring with semisimple quotient by its Jacobson radical is basic**, a commutative
+/-- *A commutative ring with semisimple quotient by its Jacobson radical is basic*, a commutative
 semisimple ring being reduced.  This covers every commutative Artinian ring, in particular every
 finite-dimensional commutative algebra over a field. -/
 theorem isBasic_of_commRing (A : Type v) [CommRing A] [IsSemisimpleRing (A ⧸ Ring.jacobson A)] :
@@ -177,7 +185,7 @@ theorem isBasic_of_commRing (A : Type v) [CommRing A] [IsSemisimpleRing (A ⧸ R
 
 /-! ### Idempotents of a basic algebra over an algebraically closed field -/
 
-/-- **The block idempotents of a basic algebra.** A finite-dimensional basic algebra over an
+/-- *The block idempotents of a basic algebra.* A finite-dimensional basic algebra over an
 algebraically closed field has a complete family of nonzero orthogonal idempotents whose classes
 span its quotient by the Jacobson radical. -/
 theorem IsBasic.exists_completeOrthogonalIdempotents {k : Type w} {A : Type v} [Field k]

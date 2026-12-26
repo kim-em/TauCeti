@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.Jacobson.Semiperfect
 public import TauCeti.RingTheory.Uniserial.Basic
 import TauCeti.Algebra.Module.ProjectiveCover.Semiperfect
 
+set_option doc.verso true
+
 /-!
 # Projective covers of uniserial modules
 

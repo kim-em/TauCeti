@@ -15,12 +15,14 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
 
+set_option doc.verso true
+
 /-!
 # Smoothness from the rank of the differentials
 
-For a local quotient of a formally smooth algebra with `r` independent differentials and
-`c` defining equations, the fibre of the differentials has dimension at least `r - c`.
-If its dimension is at most `r - c`, the conormal map is injective and the quotient is
+For a local quotient of a formally smooth algebra with $`r` independent differentials and
+$`c` defining equations, the fibre of the differentials has dimension at least $`r - c`.
+If its dimension is at most $`r - c`, the conormal map is injective and the quotient is
 formally smooth. This criterion identifies the smooth part of complete intersection curves
 using the first Fitting ideal of their differentials.
 
@@ -28,7 +30,7 @@ using the first Fitting ideal of their differentials.
 
 * The Stacks Project, Tag 00T7 (standard smooth algebras and their differentials).
 * The local conormal criterion is Mathlib's
-  `Algebra.FormallySmooth.iff_injective_lTensor_residueField`.
+  {name}`Algebra.FormallySmooth.iff_injective_lTensor_residueField`.
 -/
 
 public section
@@ -42,9 +44,9 @@ namespace Algebra.Extension
 variable {R S ι σ : Type*} [CommRing R] [CommRing S] [Algebra R S] [IsLocalRing S]
   [Fintype ι] [Fintype σ]
 
-/-- A local quotient of a formally smooth algebra with `r` independent differentials and
-`c` equations is formally smooth if the residue-field fibre of its differentials has
-dimension at most `r - c`. The additive bound avoids truncated subtraction. -/
+/-- A local quotient of a formally smooth algebra with $`r` independent differentials and
+$`c` equations is formally smooth if the residue-field fibre of its differentials has
+dimension at most $`r - c`. The additive bound avoids truncated subtraction. -/
 theorem formallySmooth_of_finrank_kaehlerDifferential_add_le
     (P : Extension R S) [FormallySmooth R P.Ring]
     (b : Basis ι P.Ring Ω[P.Ring⁄R]) (s : σ → P.Ring)
@@ -92,8 +94,8 @@ open KaehlerDifferential TauCeti
 variable {R S ι σ : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [Finite ι] [Finite σ]
 
-/-- A finite presentation with at least `n` more variables than relations is smooth at every
-prime outside the `n`-th Fitting locus of its differentials. This is the Jacobian criterion
+/-- A finite presentation with at least {lean}`n` more variables than relations is smooth at every
+prime outside the {lean}`n`-th Fitting locus of its differentials. This is the Jacobian criterion
 expressed without choosing a minor of the Jacobian matrix. -/
 theorem isSmoothAt_of_not_fittingIdeal_le (P : Presentation R S ι σ) {n : ℕ}
     (hcard : n + Nat.card σ ≤ Nat.card ι) (q : Ideal S) [q.IsPrime] :

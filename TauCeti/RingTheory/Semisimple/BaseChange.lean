@@ -25,54 +25,62 @@ import TauCeti.Algebra.TensorProduct.Module
 import TauCeti.RingTheory.SimpleModule.Basic
 import TauCeti.RingTheory.SimpleModule.Subalgebra
 import TauCeti.RingTheory.Unramified.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimplicity is preserved by base change when the centre is separable
 
-Let `k` be a field and `L / k` any field extension. A finite-dimensional semisimple `k`-algebra `B`
-whose centre is a separable `k`-algebra has semisimple base change `L ⊗[k] B`. Over a perfect field
-this holds for every finite-dimensional semisimple `B`, and a finite-dimensional semisimple module
-`M` over a `k`-algebra `A` has semisimple base change `L ⊗[k] M` over `L ⊗[k] A`.
+Let $`k` be a field and $`L / k` any field extension. A finite-dimensional semisimple $`k`-algebra
+$`B` whose centre is a separable $`k`-algebra has semisimple base change $`L \otimes_{k} B`. Over a
+perfect field this holds for every finite-dimensional semisimple $`B`, and a finite-dimensional
+semisimple module $`M` over a $`k`-algebra $`A` has semisimple base change $`L \otimes_{k} M` over
+$`L \otimes_{k} A`.
 
-The proof for algebras follows the structure of `B`. By Wedderburn–Artin, `B` is a finite product
-of matrix algebras `Mₙ(D)` over division algebras `D` finite-dimensional over `k`, and base change
-commutes with finite products and matrix algebras, so it suffices to treat `L ⊗[k] D`. The centre
-`Z` of `D` is a finite field extension of `k`, and `D` is central simple over `Z`. It is separable
-over `k` when `k` is perfect, and also when the centre of `B` is separable: an element `z` of `Z`,
-as a scalar matrix in its own factor and `0` in the others, is central in `B`, and its minimal
-polynomial over `k` annihilates `z`. Then `L ⊗[k] D = D ⊗[Z] (Z ⊗[k] L)`, and `Z ⊗[k] L`
-is a reduced Artinian ring (a separable base change is reduced), hence a finite product of fields
-`F`. Each `D ⊗[Z] F` is simple, as the tensor product of a central simple algebra with a simple
-one, and Artinian, so `L ⊗[k] D` is a finite product of simple Artinian rings.
+The proof for algebras follows the structure of $`B`. By Wedderburn–Artin, $`B` is a finite product
+of matrix algebras $`M_n(D)` over division algebras $`D` finite-dimensional over $`k`, and base
+change commutes with finite products and matrix algebras, so it suffices to treat
+$`L \otimes_{k} D`. The centre $`Z` of $`D` is a finite field extension of $`k`, and $`D` is central
+simple over $`Z`. It is separable over $`k` when $`k` is perfect, and also when the centre of $`B`
+is separable: an element $`z` of $`Z`, as a scalar matrix in its own factor and $`0` in the others,
+is central in $`B`, and its minimal polynomial over $`k` annihilates $`z`. Then
+$`L \otimes_{k} D = D \otimes_{Z} (Z \otimes_{k} L)`, and $`Z \otimes_{k} L` is a reduced Artinian
+ring (a separable base change is reduced), hence a finite product of fields $`F`. Each
+$`D \otimes_{Z} F` is simple, as the tensor product of a central simple algebra with a simple one,
+and Artinian, so $`L \otimes_{k} D` is a finite product of simple Artinian rings.
 
-For modules, the action of `A` on `M` factors through its image `B` in `End_k(M)`, a
-finite-dimensional semisimple algebra (`Subalgebra.isSemisimpleRing_of_isSemisimpleModule`, in
-`TauCeti.RingTheory.SimpleModule.Subalgebra`), and the action of
-`L ⊗[k] A` on `L ⊗[k] M` factors through the semisimple ring `L ⊗[k] B`.
+For modules, the action of $`A` on $`M` factors through its image $`B` in
+$`\operatorname{End}_k(M)`, a finite-dimensional semisimple algebra
+({name}`Subalgebra.isSemisimpleRing_of_isSemisimpleModule`, in
+{module}`TauCeti.RingTheory.SimpleModule.Subalgebra`), and the action of $`L \otimes_{k} A` on
+$`L \otimes_{k} M` factors through the semisimple ring $`L \otimes_{k} B`.
 
-Separability of the centre is essential. For `k = 𝔽_p(s)` and `B = k(s^{1/p})`, the field `B` is
-semisimple, but `B ⊗[k] B` contains the nonzero nilpotent `s^{1/p} ⊗ 1 - 1 ⊗ s^{1/p}`, so it is
-not semisimple. Finite-dimensionality is essential too: for `B = k(t)`, the ring `k(t) ⊗[k] k(t)`
-is a domain that is not a field, so it is not semisimple.
+Separability of the centre is essential. For $`k = \mathbb{F}_p(s)` and $`B = k(s^{1/p})`, the field
+$`B` is semisimple, but $`B \otimes_{k} B` contains the nonzero nilpotent
+$`s^{1/p} \otimes 1 - 1 \otimes s^{1/p}`, so it is not semisimple. Finite-dimensionality is
+essential too: for $`B = k(t)`, the ring $`k(t) \otimes_{k} k(t)` is a domain that is not a field,
+so it is not semisimple.
 
 ## Main results
 
-* `TauCeti.isSemisimpleRing_tensorProduct_of_isSeparable_center`: **base change of a
-  finite-dimensional semisimple algebra with separable centre is semisimple** (an instance).
-* `TauCeti.isSemisimpleRing_tensorProduct_of_perfectField`: **base change of a finite-dimensional
-  semisimple algebra over a perfect field is semisimple** (an instance).
-* `TauCeti.isSemisimpleModule_tensorProduct_of_perfectField`: **base change of a
-  finite-dimensional semisimple module over a perfect field is semisimple**, over the base change
+* {forward}`TauCeti.isSemisimpleRing_tensorProduct_of_isSeparable_center`: *base change of a
+  finite-dimensional semisimple algebra with separable centre is semisimple* (an instance).
+* {forward}`TauCeti.isSemisimpleRing_tensorProduct_of_perfectField`: *base change of a
+  finite-dimensional semisimple algebra over a perfect field is semisimple* (an instance).
+* {forward}`TauCeti.isSemisimpleModule_tensorProduct_of_perfectField`: *base change of a
+  finite-dimensional semisimple module over a perfect field is semisimple*, over the base change
   of the algebra.
-* `TauCeti.isSemisimpleRing_tensorProduct_of_isCentral`: `D ⊗[Z] R` is semisimple for `D` finite
-  central simple over a field `Z` and `R` a reduced commutative Artinian `Z`-algebra.
+* {forward}`TauCeti.isSemisimpleRing_tensorProduct_of_isCentral`: $`D \otimes_{Z} R` is semisimple
+  for $`D` finite central simple over a field $`Z` and $`R` a reduced commutative Artinian
+  $`Z`-algebra.
 
 ## References
 
 * Stacks Project, tag 030U (separable base change is reduced; here the instance
-  `TauCeti.Algebra.FormallyUnramified.isReduced_tensorProduct_field`) and tag 074H (base
+  {name}`TauCeti.Algebra.FormallyUnramified.isReduced_tensorProduct_field`) and tag 074H (base
   change of a central simple algebra).
-* N. Bourbaki, *Algebra, Chapter 8*, §12, no. 7, for the behaviour of semisimplicity under
+* N. Bourbaki, _Algebra, Chapter 8_, §12, no. 7, for the behaviour of semisimplicity under
   extension of scalars.
 -/
 
@@ -85,10 +93,10 @@ namespace TauCeti
 
 /-! ### Base change of a central simple algebra to a reduced Artinian ring -/
 
-/-- **A central simple algebra tensored with a reduced Artinian ring is semisimple.** For `D`
-finite-dimensional central simple over a field `Z` and `R` a reduced commutative Artinian
-`Z`-algebra, `R` is a finite product of fields `F`, so `D ⊗[Z] R` is the product of the simple
-Artinian rings `D ⊗[Z] F`. -/
+/-- *A central simple algebra tensored with a reduced Artinian ring is semisimple.* For {lean}`D`
+finite-dimensional central simple over a field {lean}`Z` and {lean}`R` a reduced commutative
+Artinian {lean}`Z`-algebra, {lean}`R` is a finite product of fields $`F`, so $`D \otimes_{Z} R` is
+the product of the simple Artinian rings $`D \otimes_{Z} F`. -/
 theorem isSemisimpleRing_tensorProduct_of_isCentral {Z D R : Type*} [Field Z] [Ring D]
     [Algebra Z D] [Algebra.IsCentral Z D] [IsSimpleRing D] [FiniteDimensional Z D] [CommRing R]
     [Algebra Z R] [IsArtinianRing R] [IsReduced R] : IsSemisimpleRing (D ⊗[Z] R) := by
@@ -110,9 +118,9 @@ section SeparableCenter
 
 variable {k : Type*} [Field k] (L : Type*) [Field L] [Algebra k L]
 
-/-- The base change of a finite-dimensional division algebra with separable centre is semisimple:
-it is `D ⊗[Z] (Z ⊗[k] L)` for the centre `Z` of `D`, and `Z ⊗[k] L` is reduced since `Z / k` is
-separable. -/
+/-- The base change of a finite-dimensional division algebra with separable centre is semisimple: it
+is $`D \otimes_{Z} (Z \otimes_{k} L)` for the centre $`Z` of {lean}`D`, and $`Z \otimes_{k} L` is
+reduced since $`Z / k` is separable. -/
 private theorem isSemisimpleRing_tensorProduct_divisionRing (D : Type*) [DivisionRing D]
     [Algebra k D] [FiniteDimensional k D] [Algebra.IsSeparable k (Subalgebra.center k D)] :
     IsSemisimpleRing (L ⊗[k] D) := by
@@ -136,7 +144,7 @@ variable {n : ℕ} {D : Fin n → Type*} {d : Fin n → ℕ} [∀ i, DivisionRin
 
 /-- A finite product of matrix algebras over finite-dimensional division algebras with separable
 centres has semisimple base change: base change commutes with finite products and with matrix
-algebras, and each `L ⊗[k] D i` is semisimple. -/
+algebras, and each $`L \otimes_{k} D i` is semisimple. -/
 private theorem isSemisimpleRing_tensorProduct_of_algEquiv_pi_matrix {B : Type*} [Ring B]
     [Algebra k B] [∀ i, FiniteDimensional k (D i)]
     [∀ i, Algebra.IsSeparable k (Subalgebra.center k (D i))]
@@ -149,13 +157,14 @@ private theorem isSemisimpleRing_tensorProduct_of_algEquiv_pi_matrix {B : Type*}
   exact ((Algebra.TensorProduct.congr AlgEquiv.refl e).trans
     (Algebra.TensorProduct.piRight k k L _)).symm.toRingEquiv.isSemisimpleRing
 
-/-- **Base change of a finite-dimensional semisimple algebra with separable centre is
-semisimple.** For a field `k`, a finite-dimensional semisimple `k`-algebra `B` whose centre is a
-separable `k`-algebra and any field extension `L / k`, the ring `L ⊗[k] B` is semisimple.
+/-- *Base change of a finite-dimensional semisimple algebra with separable centre is semisimple.*
+For a field {lean}`k`, a finite-dimensional semisimple {lean}`k`-algebra {lean}`B` whose centre is a
+separable {lean}`k`-algebra and any field extension $`L / k`, the ring $`L \otimes_{k} B` is
+semisimple.
 
 The separability hypothesis is needed: see the module docstring. Over a perfect field the
 conclusion holds for every finite-dimensional semisimple algebra
-(`TauCeti.isSemisimpleRing_tensorProduct_of_perfectField`). -/
+({forward}`TauCeti.isSemisimpleRing_tensorProduct_of_perfectField`). -/
 instance isSemisimpleRing_tensorProduct_of_isSeparable_center (B : Type*) [Ring B] [Algebra k B]
     [FiniteDimensional k B] [IsSemisimpleRing B] [Algebra.IsSeparable k (Subalgebra.center k B)] :
     IsSemisimpleRing (L ⊗[k] B) := by
@@ -172,12 +181,12 @@ section PerfectField
 
 variable {k : Type*} [Field k] [PerfectField k] (L : Type*) [Field L] [Algebra k L]
 
-/-- **Base change of a finite-dimensional semisimple algebra over a perfect field is
-semisimple.** For a perfect field `k`, a finite-dimensional semisimple `k`-algebra `B` and any
-field extension `L / k`, the ring `L ⊗[k] B` is semisimple.
+/-- *Base change of a finite-dimensional semisimple algebra over a perfect field is semisimple.* For
+a perfect field {lean}`k`, a finite-dimensional semisimple {lean}`k`-algebra {lean}`B` and any field
+extension $`L / k`, the ring $`L \otimes_{k} B` is semisimple.
 
-Both hypotheses on `B` and `k` are needed: see the module docstring. In characteristic zero every
-field is perfect, so this applies to every field extension of characteristic zero. -/
+Both hypotheses on {lean}`B` and {lean}`k` are needed: see the module docstring. In characteristic
+zero every field is perfect, so this applies to every field extension of characteristic zero. -/
 instance isSemisimpleRing_tensorProduct_of_perfectField (B : Type*) [Ring B] [Algebra k B]
     [FiniteDimensional k B] [IsSemisimpleRing B] : IsSemisimpleRing (L ⊗[k] B) := by
   obtain ⟨n, D, d, _, _, _, -, ⟨e⟩⟩ :=
@@ -189,16 +198,17 @@ instance isSemisimpleRing_tensorProduct_of_perfectField (B : Type*) [Ring B] [Al
 variable {A M : Type*} [Ring A] [Algebra k A] [AddCommGroup M] [Module k M] [Module A M]
   [IsScalarTower k A M]
 
-/-- **Base change of a finite-dimensional semisimple module over a perfect field is semisimple.**
-Let `k` be a perfect field, `A` a `k`-algebra and `M` an `A`-module that is semisimple and
-finite-dimensional over `k`. For every field extension `L / k`, the base change `L ⊗[k] M` is a
-semisimple module over `L ⊗[k] A`, for any action of `L ⊗[k] A` on `L ⊗[k] M` given on pure
-tensors by `(l ⊗ a) • (l' ⊗ m) = (l * l') ⊗ (a • m)`, such as the one obtained from
-`TauCeti.BialgebraModule.tensorPairAction` by `Module.compHom`.
+/-- *Base change of a finite-dimensional semisimple module over a perfect field is semisimple.* Let
+{lean}`k` be a perfect field, {lean}`A` a {lean}`k`-algebra and {lean}`M` an {lean}`A`-module that
+is semisimple and finite-dimensional over {lean}`k`. For every field extension $`L / k`, the base
+change $`L \otimes_{k} M` is a semisimple module over $`L \otimes_{k} A`, for any action of
+$`L \otimes_{k} A` on $`L \otimes_{k} M` given on pure tensors by
+$`(l \otimes a) \cdot (l' \otimes m) = (l \cdot l') \otimes (a \cdot m)`, such as the one obtained
+from {name}`TauCeti.BialgebraModule.tensorPairAction` by {name}`Module.compHom`.
 
-The action of `A` factors through its image `B` in `End_k(M)`, which is a finite-dimensional
-semisimple algebra, so the action of `L ⊗[k] A` factors through the semisimple ring
-`L ⊗[k] B`. -/
+The action of {lean}`A` factors through its image $`B` in $`\operatorname{End}_k(M)`, which is a
+finite-dimensional semisimple algebra, so the action of $`L \otimes_{k} A` factors through the
+semisimple ring $`L \otimes_{k} B`. -/
 theorem isSemisimpleModule_tensorProduct_of_perfectField [FiniteDimensional k M]
     [IsSemisimpleModule A M] [Module (L ⊗[k] A) (L ⊗[k] M)]
     (h : ∀ (l l' : L) (a : A) (m : M), (l ⊗ₜ[k] a) • (l' ⊗ₜ[k] m) = (l * l') ⊗ₜ[k] (a • m)) :

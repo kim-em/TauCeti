@@ -13,43 +13,52 @@ public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.RingTheory.TensorProduct.IsIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars of multivariate polynomials
 
-Under the identification `A ⊗[R] R[X_σ] ≃ A[X_σ]` of `MvPolynomial.algebraTensorAlgEquiv`, the
-power `(u + a v) ^ i` of polynomials `u, v` over `R` and a scalar `a` of `A` is the image of the
-tensor `∑ₗ (i choose l) aˡ ⊗ uⁱ⁻ˡ vˡ`. Contracting the `A`-leg of this tensor against a
-linear functional gives a weighted sum of the binomial terms. For `A = R[t]` and `a = -t`,
-coefficient functionals extract individual terms: the coefficient of `tⁿ` in `(u - t v) ^ i`
-is `(-1)ⁿ (i choose n) uⁱ⁻ⁿ vⁿ`.
+Under the identification $`A \otimes_{R} R[X_{\sigma}] \simeq A[X_{\sigma}]` of
+{name}`MvPolynomial.algebraTensorAlgEquiv`, the power $`(u + a v)^i` of polynomials $`u, v` over
+$`R` and a scalar $`a` of $`A` is the image of the tensor
+$`\sum_{l} \binom{i}{l} a^{l} \otimes u^{i-l} v^{l}`. Contracting the $`A`-leg of this tensor
+against a linear functional gives a weighted sum of the binomial terms. For $`A = R[t]` and
+$`a = -t`, coefficient functionals extract individual terms: the coefficient of $`t^n` in
+$`(u - t v)^i` is $`(-1)^{n} \binom{i}{n} u^{i-n} v^{n}`.
 
-An element of `R[X_σ] ⊗[R] N` is determined by its coefficients, the images of the coefficient
-functionals `MvPolynomial.lcoeff R e` on the polynomial leg.
+An element of $`R[X_{\sigma}] \otimes_{R} N` is determined by its coefficients, the images of the
+coefficient functionals {name}`MvPolynomial.lcoeff` $`R` $`e` on the polynomial leg.
 
-Mathlib's `MvPolynomial.tensorEquivSum : S[X_σ] ⊗[R] R[X_ι] ≃ₐ[S] S[X_(σ ⊕ ι)]` sends `p ⊗ 1` to
-`rename Sum.inl p` and `1 ⊗ q` to `rename Sum.inr q` (with coefficients pushed to `S`).
+Mathlib's {name}`MvPolynomial.tensorEquivSum`, the isomorphism
+$`S[X_{\sigma}] \otimes_{R} R[X_{\iota}] \simeq_{S} S[X_{\sigma \oplus \iota}]`, sends
+$`p \otimes 1` to {name}`MvPolynomial.rename` {name}`Sum.inl` $`p` and $`1 \otimes q` to
+{name}`MvPolynomial.rename` {name}`Sum.inr` $`q` (with coefficients pushed to $`S`).
 
-Evaluating `S[X_ι]` at `1 ⊗ₜ yᵢ` inside `S ⊗[R] A` factors as `(algebraTensorAlgEquiv R S).symm`
-followed by `lTensor S (aeval y)`
-(`MvPolynomial.aeval_one_tmul_eq_lTensor_comp_algebraTensorAlgEquiv_symm`,
-`MvPolynomial.aeval_one_tmul_eq_map_algebraTensorAlgEquiv_symm`). Consequently, module-finiteness
-and integrality of `MvPolynomial.aeval y` are preserved under arbitrary base change `S / R`
-(`MvPolynomial.finite_aeval_one_tmul`, `MvPolynomial.isIntegral_aeval_one_tmul`).
+Evaluating $`S[X_{\iota}]` at $`1 \otimes y_i` inside $`S \otimes_{R} A` factors as the inverse
+({name}`AlgEquiv.symm`) of {name}`MvPolynomial.algebraTensorAlgEquiv` for $`R` and $`S` followed by
+{name}`Algebra.TensorProduct.lTensor` $`S` applied to {name}`MvPolynomial.aeval` $`y`
+({forward}`MvPolynomial.aeval_one_tmul_eq_lTensor_comp_algebraTensorAlgEquiv_symm`,
+{forward}`MvPolynomial.aeval_one_tmul_eq_map_algebraTensorAlgEquiv_symm`). Consequently,
+module-finiteness and integrality of {name}`MvPolynomial.aeval` $`y` are preserved under arbitrary
+base change $`S / R` ({forward}`MvPolynomial.finite_aeval_one_tmul`,
+{forward}`MvPolynomial.isIntegral_aeval_one_tmul`).
 
 ## Main declarations
 
-* `MvPolynomial.algebraTensorAlgEquiv_sum_tmul_pow_mul_pow`: the binomial expansion of
-  `(u + a v) ^ i` on the tensor side.
-* `MvPolynomial.ext_lid_rTensor_lcoeff`: elements of `R[X_σ] ⊗[R] N` with the same coefficients
-  are equal.
-* `MvPolynomial.tensorEquivSum_tmul_one`, `MvPolynomial.tensorEquivSum_one_tmul`:
-  `MvPolynomial.tensorEquivSum` on the two factor inclusions.
-* `MvPolynomial.aeval_one_tmul_eq_lTensor_comp_algebraTensorAlgEquiv_symm`,
-  `MvPolynomial.aeval_one_tmul_eq_map_algebraTensorAlgEquiv_symm`: `aeval (1 ⊗ₜ y ·)` factors
-  through `MvPolynomial.algebraTensorAlgEquiv` and `Algebra.TensorProduct.lTensor`.
-* `MvPolynomial.finite_aeval_one_tmul`, `MvPolynomial.isIntegral_aeval_one_tmul`: scalar extension
-  preserves module-finiteness and integrality of `MvPolynomial.aeval`.
+* {forward}`MvPolynomial.algebraTensorAlgEquiv_sum_tmul_pow_mul_pow`: the binomial expansion of
+  $`(u + a v)^i` on the tensor side.
+* {forward}`MvPolynomial.ext_lid_rTensor_lcoeff`: elements of $`R[X_{\sigma}] \otimes_{R} N` with
+  the same coefficients are equal.
+* {forward}`MvPolynomial.tensorEquivSum_tmul_one`, {forward}`MvPolynomial.tensorEquivSum_one_tmul`:
+  {name}`MvPolynomial.tensorEquivSum` on the two factor inclusions.
+* {forward}`MvPolynomial.aeval_one_tmul_eq_lTensor_comp_algebraTensorAlgEquiv_symm`,
+  {forward}`MvPolynomial.aeval_one_tmul_eq_map_algebraTensorAlgEquiv_symm`:
+  $`\operatorname{aeval}(i \mapsto 1 \otimes y_i)` factors through
+  {name}`MvPolynomial.algebraTensorAlgEquiv` and {name}`Algebra.TensorProduct.lTensor`.
+* {forward}`MvPolynomial.finite_aeval_one_tmul`, {forward}`MvPolynomial.isIntegral_aeval_one_tmul`:
+  scalar extension preserves module-finiteness and integrality of {name}`MvPolynomial.aeval`.
 -/
 
 public section
@@ -62,8 +71,9 @@ section Binomial
 
 variable {R : Type*} [CommSemiring R] {σ : Type*} {A : Type*} [CommSemiring A] [Algebra R A]
 
-/-- The binomial expansion of `(u + a v) ^ i` under `A ⊗[R] R[X_σ] ≃ A[X_σ]`: it is the image of
-`∑ₗ (i choose l) aˡ ⊗ uⁱ⁻ˡ vˡ`. -/
+/-- The binomial expansion of $`(u + a v)^i` under
+$`A \otimes_{R} R[X_{\sigma}] \simeq A[X_{\sigma}]`: it is the image of
+$`\sum_{l} \binom{i}{l} a^{l} \otimes u^{i-l} v^{l}`. -/
 theorem algebraTensorAlgEquiv_sum_tmul_pow_mul_pow (a : A) (u v : MvPolynomial σ R) (i : ℕ) :
     algebraTensorAlgEquiv R A
         (∑ l ∈ Finset.range (i + 1), ((i.choose l : R) • a ^ l) ⊗ₜ[R] (u ^ (i - l) * v ^ l)) =
@@ -80,7 +90,7 @@ section Ext
 
 variable {R : Type*} [CommSemiring R] {σ : Type*} {N : Type*} [AddCommMonoid N] [Module R N]
 
-/-- Elements of `R[X_σ] ⊗[R] N` with the same coefficients are equal. -/
+/-- Elements of $`R[X_{\sigma}] \otimes_{R} N` with the same coefficients are equal. -/
 theorem ext_lid_rTensor_lcoeff {x y : MvPolynomial σ R ⊗[R] N}
     (h : ∀ e, TensorProduct.lid R N ((lcoeff R e).rTensor N x) =
       TensorProduct.lid R N ((lcoeff R e).rTensor N y)) : x = y := by
@@ -100,7 +110,7 @@ section TensorEquivSum
 
 variable {R σ ι S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
 
-/-- `MvPolynomial.tensorEquivSum` sends `p ⊗ 1` to `rename Sum.inl p`. -/
+/-- {name}`MvPolynomial.tensorEquivSum` sends $`p \otimes 1` to {lean}`rename Sum.inl p`. -/
 @[simp]
 theorem tensorEquivSum_tmul_one (p : MvPolynomial σ S) :
     tensorEquivSum R σ ι S (p ⊗ₜ 1) = rename Sum.inl p := by
@@ -112,7 +122,8 @@ theorem tensorEquivSum_tmul_one (p : MvPolynomial σ S) :
       map_mul]
     simp
 
-/-- `MvPolynomial.tensorEquivSum` sends `1 ⊗ q` to `rename Sum.inr (map (algebraMap R S) q)`. -/
+/-- {name}`MvPolynomial.tensorEquivSum` sends $`1 \otimes q` to
+{lean}`rename Sum.inr (map (algebraMap R S) q)`. -/
 @[simp]
 theorem tensorEquivSum_one_tmul (q : MvPolynomial ι R) :
     tensorEquivSum R σ ι S (1 ⊗ₜ q) = rename Sum.inr (map (algebraMap R S) q) := by
@@ -132,8 +143,9 @@ section CommSemiring
 
 variable {ι R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
 
-/-- Evaluating polynomials over `S` at `1 ⊗ₜ[R] y i` in `S ⊗[R] A` factors as the `S`-algebra
-isomorphism `(algebraTensorAlgEquiv R S).symm` followed by `lTensor S (aeval y)`. -/
+/-- Evaluating polynomials over {lean}`S` at $`1 \otimes_{R} y(i)` in $`S \otimes_{R} A` factors as
+the {lean}`S`-algebra isomorphism {lean}`(algebraTensorAlgEquiv R S).symm` followed by
+{name}`Algebra.TensorProduct.lTensor` $`S` applied to {name}`MvPolynomial.aeval` $`y`. -/
 theorem aeval_one_tmul_eq_lTensor_comp_algebraTensorAlgEquiv_symm {S : Type*} [CommSemiring S]
     [Algebra R S] (y : ι → A) :
     aeval (R := S) (fun i ↦ (1 : S) ⊗ₜ[R] y i) =
@@ -141,8 +153,9 @@ theorem aeval_one_tmul_eq_lTensor_comp_algebraTensorAlgEquiv_symm {S : Type*} [C
         (algebraTensorAlgEquiv R S).symm.toAlgHom :=
   algHom_ext fun i ↦ by simp
 
-/-- Evaluating a polynomial over `S` at `1 ⊗ₜ[R] y i` in `S ⊗[R] A` agrees with transporting along
-`(algebraTensorAlgEquiv R S).symm` and applying `id_S ⊗ aeval y`. -/
+/-- Evaluating a polynomial over {lean}`S` at $`1 \otimes_{R} y(i)` in $`S \otimes_{R} A` agrees
+with transporting along {lean}`(algebraTensorAlgEquiv R S).symm` and applying
+$`\operatorname{id}_{S} \otimes \operatorname{aeval}(y)`. -/
 theorem aeval_one_tmul_eq_map_algebraTensorAlgEquiv_symm {S : Type*} [CommSemiring S]
     [Algebra R S] (y : ι → A) (p : MvPolynomial ι S) :
     aeval (R := S) (fun i ↦ (1 : S) ⊗ₜ[R] y i) p =
@@ -166,8 +179,8 @@ section CommRing
 
 variable {ι R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- Module-finiteness of `MvPolynomial.aeval y` is preserved under base change to any `R`-algebra
-`S`. -/
+/-- Module-finiteness of {name}`MvPolynomial.aeval` $`y` is preserved under base change to any
+{lean}`R`-algebra {lean}`S`. -/
 theorem finite_aeval_one_tmul (S : Type*) [CommRing S] [Algebra R S] {y : ι → A}
     (hfin : (aeval (R := R) y).Finite) :
     (aeval (R := S) (fun i ↦ (1 : S) ⊗ₜ[R] y i)).Finite := by
@@ -175,7 +188,8 @@ theorem finite_aeval_one_tmul (S : Type*) [CommRing S] [Algebra R S] {y : ι →
   exact (RingHom.Finite.tensorProductMap (AlgHom.Finite.id R S) hfin).comp
     (RingHom.Finite.of_surjective _ (algebraTensorAlgEquiv R S).symm.surjective)
 
-/-- Integrality of `MvPolynomial.aeval y` is preserved under base change to any `R`-algebra `S`. -/
+/-- Integrality of {name}`MvPolynomial.aeval` $`y` is preserved under base change to any
+{lean}`R`-algebra {lean}`S`. -/
 theorem isIntegral_aeval_one_tmul (S : Type*) [CommRing S] [Algebra R S] {y : ι → A}
     (hint : (aeval (R := R) y).toRingHom.IsIntegral) :
     (aeval (R := S) (fun i ↦ (1 : S) ⊗ₜ[R] y i)).toRingHom.IsIntegral := by

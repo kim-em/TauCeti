@@ -8,6 +8,9 @@ module
 public import TauCeti.RingTheory.StrictHenselization.Noetherian
 public import TauCeti.RingTheory.RegularLocalRing.Descent
 public import TauCeti.RingTheory.RegularLocalRing.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of strict henselizations
@@ -24,9 +27,9 @@ henselizations in general.
 
 ## Main results
 
-* `TauCeti.StrictHenselization.isRegularLocalRing_iff`: regularity is equivalent for the base
-  and its pointed étale colimit.
-* `TauCeti.StrictHenselization.isRegularLocalRing`: the pointed étale colimit of a regular
+* {forward}`TauCeti.StrictHenselization.isRegularLocalRing_iff`: regularity is equivalent for the
+  base and its pointed étale colimit.
+* {forward}`TauCeti.StrictHenselization.isRegularLocalRing`: the pointed étale colimit of a regular
   local ring is regular local.
 
 ## References

@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.PowerSeries.GaussNorm
 import TauCeti.Analysis.Normed.Group.Ultra
 
+set_option doc.verso true
+
 /-!
 # Stability of Gauss norms and dominant coefficients
 

@@ -10,29 +10,35 @@ public import Mathlib.RingTheory.RingHom.Smooth
 import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.Algebra.Category.Ring.FinitePresentation
 import Mathlib.RingTheory.Smooth.NoetherianDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ring-map properties that spread out of filtered colimits
 
-Let `Q` be a property of ring homomorphisms that is stable under base change, and suppose that
-every `Q`-algebra `B` over a ring `A` is the base change `A ⊗[A₀] B₀` of a `Q`-algebra `B₀` over a
-ring `A₀ → A` of finite type over `ℤ`; the map `A₀ → A` need not be injective. Then `Q` spreads out
-of small filtered colimits of commutative rings (`MorphismProperty.PreIndSpreads`): a `Q`-map out
-of the colimit `A = colim Aᵢ` is the pushout of a `Q`-map out of some stage `Aⱼ`
-(`RingHom.IsStableUnderBaseChange.preIndSpreads_of_exists_finiteType`). Indeed, `A₀` is of
-finite presentation over `ℤ`, so its inclusion into `A` factors through some `Aⱼ`, and
-`Aⱼ ⊗[A₀] B₀` works.
+Let $`Q` be a property of ring homomorphisms that is stable under base change, and suppose that
+every $`Q`-algebra $`B` over a ring $`A` is the base change $`A \otimes_{A_0} B_0` of a $`Q`-algebra
+$`B_0` over a ring $`A_0 \to A` of finite type over $`\mathbb{Z}`; the map $`A_0 \to A` need not be
+injective. Then $`Q` spreads out of small filtered colimits of commutative rings
+({name (full := CategoryTheory.MorphismProperty.PreIndSpreads)}`MorphismProperty.PreIndSpreads`): a
+$`Q`-map out of the colimit $`A = \operatorname{colim}(A_i)` is the pushout of a $`Q`-map out of
+some stage $`A_j` ({forward}`RingHom.IsStableUnderBaseChange.preIndSpreads_of_exists_finiteType`).
+Indeed, $`A_0` is of finite presentation over $`\mathbb{Z}`, so its inclusion into $`A` factors
+through some $`A_j`, and $`A_j \otimes_{A_0} B_0` works.
 
-By the Noetherian descent of smooth algebras (`Algebra.Smooth.exists_subalgebra_fg`), smooth ring
-maps satisfy this criterion with `A₀` a finitely generated subring of `A`
-(`RingHom.Smooth.preIndSpreads`); so do étale ring maps
-(`RingHom.Etale.preIndSpreads`, in `TauCeti.RingTheory.RingHom.Etale`).
+By the Noetherian descent of smooth algebras ({name}`Algebra.Smooth.exists_subalgebra_fg`), smooth
+ring maps satisfy this criterion with $`A_0` a finitely generated subring of $`A`
+({forward}`RingHom.Smooth.preIndSpreads`); so do étale ring maps
+({name (scope := "TauCeti.RingTheory.RingHom.Etale")}`RingHom.Etale.preIndSpreads`, in
+{module -checked}`TauCeti.RingTheory.RingHom.Etale`).
 
 ## Main results
 
-* `RingHom.IsStableUnderBaseChange.preIndSpreads_of_exists_finiteType`: the criterion above.
-* `RingHom.Smooth.preIndSpreads`: smooth ring maps out of a small filtered colimit of commutative
-  rings are pushouts of smooth ring maps out of a stage.
+* {forward}`RingHom.IsStableUnderBaseChange.preIndSpreads_of_exists_finiteType`: the criterion
+  above.
+* {forward}`RingHom.Smooth.preIndSpreads`: smooth ring maps out of a small filtered colimit of
+  commutative rings are pushouts of smooth ring maps out of a stage.
 
 ## References
 
@@ -55,10 +61,10 @@ namespace RingHom
 -- `Ring.DirectLimit.exists_etale_finite_algEquiv_tensorProduct`
 -- (`TauCeti/RingTheory/Etale/DirectLimit.lean`) for finite étale algebras over a directed colimit
 -- of rings.
-/-- A property `Q` of ring maps spreads out of small filtered colimits of commutative rings if it
-is stable under base change and every `Q`-algebra `B` over `A` is, up to `A`-isomorphism, the base
-change `A ⊗[A₀] B₀` of a `Q`-algebra `B₀` over a ring `A₀` of finite type over `ℤ` with a map
-`A₀ → A`. The map `A₀ → A` need not be injective. -/
+/-- A property $`Q` of ring maps spreads out of small filtered colimits of commutative rings if it
+is stable under base change and every $`Q`-algebra $`B` over $`A` is, up to $`A`-isomorphism, the
+base change $`A \otimes_{A_0} B_0` of a $`Q`-algebra $`B_0` over a ring $`A_0` of finite type over
+$`\mathbb{Z}` with a map $`A_0 \to A`. The map $`A_0 \to A` need not be injective. -/
 theorem IsStableUnderBaseChange.preIndSpreads_of_exists_finiteType
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
     (hQ : IsStableUnderBaseChange Q)

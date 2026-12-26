@@ -9,40 +9,44 @@ public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Mathlib.RingTheory.RootsOfUnity.Minpoly
 public import TauCeti.RingTheory.RootsOfUnity.Adjoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The average of a multiset of complex roots of unity
 
-A sum of `d` complex roots of unity has absolute value at most `d`. This file proves an arithmetic
-sharpening: if the **average** of the summands happens to be an algebraic integer, then the sum is
-either `0` or of absolute value exactly `d`, with nothing in between possible.
+A sum of $`d` complex roots of unity has absolute value at most $`d`. This file proves an arithmetic
+sharpening: if the *average* of the summands happens to be an algebraic integer, then the sum is
+either $`0` or of absolute value exactly $`d`, with nothing in between possible.
 
-The proof is Kronecker's theorem. Fix a primitive `n`-th root of unity `ζ`; the number field
-`ℚ(ζ)` contains every `n`-th root of unity, hence the sum `x` and its average `α = x / d`. A field
-embedding of `ℚ(ζ)` into `ℂ` sends each summand to an `n`-th root of unity, so it sends `x` to a
-sum of `d` complex numbers of modulus one; therefore `‖α‖ ≤ 1` at *every* embedding, not just the
-inclusion we started with. A nonzero algebraic integer with that property is a root of unity
-(`NumberField.Embeddings.pow_eq_one_of_norm_le_one`), so `‖α‖ = 1`.
+The proof is Kronecker's theorem. Fix a primitive $`n`-th root of unity $`\zeta`; the number field
+$`\mathbb{Q}(\zeta)` contains every $`n`-th root of unity, hence the sum $`x` and its average
+$`\alpha = x / d`. A field embedding of $`\mathbb{Q}(\zeta)` into $`\mathbb{C}` sends each summand
+to an $`n`-th root of unity, so it sends $`x` to a sum of $`d` complex numbers of modulus one;
+therefore $`\|\alpha\| \le 1` at _every_ embedding, not just the inclusion we started with. A
+nonzero algebraic integer with that property is a root of unity
+({name}`NumberField.Embeddings.pow_eq_one_of_norm_le_one`), so $`\|\alpha\| = 1`.
 
-The hypothesis on the average is what makes the statement bite: without it the bound `‖x‖ ≤ d` is
-all there is, and intermediate absolute values really do occur, `1 + i` being a sum of two fourth
-roots of unity of absolute value `√2`.
+The hypothesis on the average is what makes the statement bite: without it the bound $`\|x\| \le d`
+is all there is, and intermediate absolute values really do occur, $`1 + i` being a sum of two
+fourth roots of unity of absolute value $`\sqrt{2}`.
 
 ## Main statements
 
-* `TauCeti.sum_eq_zero_or_norm_sum_eq_card_of_isIntegral`: a multiset of `n`-th roots of unity
-  whose average is integral over `ℤ` has sum `0`, or a sum whose absolute value is its
-  cardinality.
-* `TauCeti.norm_map_multiset_sum_le_card`: the image in `ℂ` of a sum of `n`-th roots of unity has
-  absolute value at most the number of summands, under any ring homomorphism.
-* `TauCeti.map_inv_pow_eq_conj`: a ring map to `ℂ` sends `ζ⁻ⁱ` to the conjugate of the image of
-  `ζⁱ`, for a root of unity `ζ`.
+* {forward}`TauCeti.sum_eq_zero_or_norm_sum_eq_card_of_isIntegral`: a multiset of $`n`-th roots of
+  unity whose average is integral over $`\mathbb{Z}` has sum $`0`, or a sum whose absolute value is
+  its cardinality.
+* {forward}`TauCeti.norm_map_multiset_sum_le_card`: the image in $`\mathbb{C}` of a sum of $`n`-th
+  roots of unity has absolute value at most the number of summands, under any ring homomorphism.
+* {forward}`TauCeti.map_inv_pow_eq_conj`: a ring map to $`\mathbb{C}` sends $`\zeta^{-i}` to the
+  conjugate of the image of $`\zeta^i`, for a root of unity $`\zeta`.
 
 ## References
 
 * Kronecker's theorem on algebraic integers in the closed unit disc, in Mathlib as
-  `NumberField.Embeddings.pow_eq_one_of_norm_le_one`.
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Theorem 3.8, where this is the
+  {name}`NumberField.Embeddings.pow_eq_one_of_norm_le_one`.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Theorem 3.8, where this is the
   Kronecker half of Burnside's vanishing theorem for character values, applied to the average once
   the arithmetic half has shown that average to be an algebraic integer.
 -/
@@ -51,8 +55,9 @@ public section
 
 namespace TauCeti
 
-/-- A ring homomorphism into `ℂ` sends a multiset of `n`-th roots of unity to complex numbers of
-modulus one, so it sends their sum to a complex number of modulus at most the cardinality. -/
+/-- A ring homomorphism into $`\mathbb{C}` sends a multiset of {lean}`n`-th roots of unity to
+complex numbers of modulus one, so it sends their sum to a complex number of modulus at most the
+cardinality. -/
 theorem norm_map_multiset_sum_le_card {K : Type*} [Semiring K] {n : ℕ} (hn : n ≠ 0)
     {t : Multiset K} (ht : ∀ ν ∈ t, ν ^ n = 1) (φ : K →+* ℂ) :
     ‖φ t.sum‖ ≤ Multiset.card t := by
@@ -64,14 +69,16 @@ theorem norm_map_multiset_sum_le_card {K : Type*} [Semiring K] {n : ℕ} (hn : n
     _ ≤ ((t.map φ).map (‖·‖)).sum := norm_multiset_sum_le _
     _ = Multiset.card t := by rw [hmap]; simp
 
-/-- **The average of a multiset of roots of unity is `0` or of modulus one, once it is an
-algebraic integer.** If every element of a multiset `s` of complex numbers is an `n`-th root of
-unity and the average `s.sum / #s` is integral over `ℤ`, then either `s.sum = 0` or
-`‖s.sum‖ = #s`.
+/-- *The average of a multiset of roots of unity is $`0` or of modulus one, once it is an algebraic
+integer.* If every element of a multiset {lean}`s` of complex numbers is an {lean}`n`-th root of
+unity and the average {lean}`s.sum / (Multiset.card s : ℂ)` is integral over $`\mathbb{Z}`, then
+either {lean}`s.sum = 0` or {lean}`‖s.sum‖ = Multiset.card s`.
 
-This is Kronecker's theorem applied inside `ℚ(ζ)` for `ζ` a primitive `n`-th root of unity: the
-average is an algebraic integer all of whose conjugates lie in the closed unit disc, because each
-conjugate is again an average of `#s` complex numbers of modulus one. -/
+This is Kronecker's theorem applied inside $`\mathbb{Q}(\zeta)` for $`\zeta` a primitive
+{lean}`n`-th root of unity: the average is an algebraic integer all of whose conjugates lie in the
+closed unit disc, because each conjugate is again an average of {lean}`Multiset.card s` complex
+numbers of modulus one.
+-/
 theorem sum_eq_zero_or_norm_sum_eq_card_of_isIntegral {n : ℕ} (hn : n ≠ 0) {s : Multiset ℂ}
     (hs : ∀ μ ∈ s, μ ^ n = 1) (hint : IsIntegral ℤ (s.sum / (Multiset.card s : ℂ))) :
     s.sum = 0 ∨ ‖s.sum‖ = Multiset.card s := by
@@ -124,8 +131,8 @@ theorem sum_eq_zero_or_norm_sum_eq_card_of_isIntegral {n : ℕ} (hn : n ≠ 0) {
     exact hnorm
 
 open scoped ComplexConjugate in
-/-- For an `n`-th root of unity `ζ` with `n ≠ 0`, each ring map to `ℂ` sends `ζ⁻ⁱ` to the complex
-conjugate of the image of `ζⁱ`. -/
+/-- For an {lean}`n`-th root of unity {lean}`ζ` with $`n \ne 0`, each ring map to $`\mathbb{C}`
+sends $`\zeta^{-i}` to the complex conjugate of the image of $`\zeta^i`. -/
 theorem map_inv_pow_eq_conj {E F : Type*} [Field E] [FunLike F E ℂ] [RingHomClass F E ℂ]
     {n : ℕ} {ζ : E} (hn : n ≠ 0) (hζ : ζ ^ n = 1) (σ : F) (i : ℕ) :
     σ (ζ⁻¹ ^ i) = conj (σ (ζ ^ i)) := by

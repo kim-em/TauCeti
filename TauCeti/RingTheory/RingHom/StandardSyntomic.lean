@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.RingHom.StandardSmooth
 public import Mathlib.RingTheory.RingHom.Locally
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.RingTheory.RingHom.FinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard syntomic ring homomorphisms
@@ -22,27 +25,33 @@ Consequently the property of being locally standard syntomic is local on both so
 base, giving the affine input for syntomic morphisms of schemes. Standard smooth ring maps
 are standard syntomic with the same relative dimension.
 
-Use `TauCeti.IsStandardSyntomicOfRelativeDimension n f` for the ring-map predicate;
-given a proof `hf`, its consequences are available as `hf.flat` and `hf.finitePresentation`.
-Locally standard syntomic ring maps are also flat and finitely presented
-(`TauCeti.flat_of_locally_isStandardSyntomicOfRelativeDimension`,
-`TauCeti.finitePresentation_of_locally_isStandardSyntomicOfRelativeDimension`), and to be locally
-standard syntomic it suffices to have a standard syntomic basic open neighbourhood of every closed
-point (`TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_forall_isMaximal`). Conversely, a
-locally standard syntomic algebra has a standard syntomic basic open meeting `V(I)` for every
-proper ideal `I`, and this is a neighbourhood of the point `I` when `I` is prime
-(`TauCeti.exists_disjoint_powers_isStandardSyntomicOfRelativeDimension_of_locally`).
-The theorem `TauCeti.isStandardSyntomicOfRelativeDimension_iff n f` relates an arbitrary
-ring map to its induced algebra structure. With `hf` as above, both conversions use the
-public bridge:
+Use {forward}`TauCeti.IsStandardSyntomicOfRelativeDimension` applied to $`n` and $`f` for the
+ring-map predicate; given a proof hf, its consequences are available as
+{forward}`TauCeti.IsStandardSyntomicOfRelativeDimension.flat` applied to hf and
+{forward}`TauCeti.IsStandardSyntomicOfRelativeDimension.finitePresentation` applied to hf. Locally
+standard syntomic ring maps are also flat and finitely presented
+({forward}`TauCeti.flat_of_locally_isStandardSyntomicOfRelativeDimension`,
+{forward}`TauCeti.finitePresentation_of_locally_isStandardSyntomicOfRelativeDimension`), and to be
+locally standard syntomic it suffices to have a standard syntomic basic open neighbourhood of every
+closed point ({forward}`TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_forall_isMaximal`).
+Conversely, a locally standard syntomic algebra has a standard syntomic basic open meeting $`V(I)`
+for every proper ideal $`I`, and this is a neighbourhood of the point $`I` when $`I` is prime
+({forward}`TauCeti.exists_disjoint_powers_isStandardSyntomicOfRelativeDimension_of_locally`). The
+theorem {forward}`TauCeti.isStandardSyntomicOfRelativeDimension_iff` applied to $`n` and $`f`
+relates an arbitrary ring map to its induced algebra structure. With hf as above, both conversions
+use the public bridge:
 
 ```lean
-have hAlg := (TauCeti.isStandardSyntomicOfRelativeDimension_iff n f).mp hf
-have hRing := (TauCeti.isStandardSyntomicOfRelativeDimension_iff n f).mpr hAlg
+example (n : ℕ) {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (hf : TauCeti.IsStandardSyntomicOfRelativeDimension n f) :
+    TauCeti.IsStandardSyntomicOfRelativeDimension n f := by
+  have hAlg := (TauCeti.isStandardSyntomicOfRelativeDimension_iff n f).mp hf
+  have hRing := (TauCeti.isStandardSyntomicOfRelativeDimension_iff n f).mpr hAlg
+  exact hRing
 ```
 
 The relative dimension is the first explicit argument, as in
-`RingHom.IsStandardSmoothOfRelativeDimension`.
+{name}`RingHom.IsStandardSmoothOfRelativeDimension`.
 
 For example, the proof methods supply both ring-map consequences:
 
@@ -53,9 +62,9 @@ example (n : ℕ) {R S : Type*} [CommRing R] [CommRing S]
   exact ⟨hf.flat, hf.finitePresentation⟩
 ```
 
-The ring-homomorphism bridge follows Mathlib's `RingHom.IsStandardSmoothOfRelativeDimension`
-in `Mathlib/RingTheory/RingHom/StandardSmooth.lean`, by Christian Merten. The underlying
-complete-intersection definition follows the Stacks Project, *Syntomic morphisms*.
+The ring-homomorphism bridge follows Mathlib's {name}`RingHom.IsStandardSmoothOfRelativeDimension`
+in {module}`Mathlib.RingTheory.RingHom.StandardSmooth`, by Christian Merten. The underlying
+complete-intersection definition follows the Stacks Project, _Syntomic morphisms_.
 -/
 
 public section
@@ -64,7 +73,7 @@ namespace TauCeti
 
 universe u v
 
-/-- A ring homomorphism is standard syntomic of relative dimension `n` if its target,
+/-- A ring homomorphism is standard syntomic of relative dimension {lean}`n` if its target,
 with the algebra structure induced by the homomorphism, is such an algebra. -/
 def IsStandardSyntomicOfRelativeDimension (n : ℕ) {R : Type u} {S : Type v}
     [CommRing R] [CommRing S] (f : R →+* S) : Prop :=
@@ -72,7 +81,7 @@ def IsStandardSyntomicOfRelativeDimension (n : ℕ) {R : Type u} {S : Type v}
 
 variable {n : ℕ} {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- A ring map is standard syntomic of relative dimension `n` exactly when its target
+/-- A ring map is standard syntomic of relative dimension {lean}`n` exactly when its target
 is standard syntomic for the induced algebra structure. -/
 theorem isStandardSyntomicOfRelativeDimension_iff (n : ℕ) (f : R →+* S) :
     IsStandardSyntomicOfRelativeDimension n f ↔
@@ -209,9 +218,9 @@ theorem finitePresentation_of_locally_isStandardSyntomicOfRelativeDimension
     RingHom.finitePresentation_ofLocalizationSpanTarget f).mp <|
       RingHom.locally_of_locally (·.finitePresentation) hf
 
-/-- If every maximal ideal of `S` avoids some `g` such that `S[1/g]` is standard syntomic of
-relative dimension `n` over `R`, then `S` is locally standard syntomic of relative dimension `n`
-over `R`. -/
+/-- If every maximal ideal of {lean}`S` avoids some $`g` such that $`S[1/g]` is standard syntomic of
+relative dimension {lean}`n` over {lean}`R`, then {lean}`S` is locally standard syntomic of relative
+dimension {lean}`n` over {lean}`R`. -/
 theorem locally_isStandardSyntomicOfRelativeDimension_of_forall_isMaximal [Algebra R S]
     (h : ∀ m : Ideal S, m.IsMaximal →
       ∃ g ∉ m, Algebra.IsStandardSyntomicOfRelativeDimension n R (Localization.Away g)) :
@@ -225,10 +234,10 @@ theorem locally_isStandardSyntomicOfRelativeDimension_of_forall_isMaximal [Algeb
     isStandardSyntomicOfRelativeDimension_algebraMap]
   exact hstd
 
-/-- A locally standard syntomic algebra has a standard syntomic basic open meeting `V(I)` for
-every proper ideal `I`: for some `g` whose powers avoid `I`, the localization `S[1/g]` is standard
-syntomic of relative dimension `n` over `R`. When `I` is prime, this is a neighbourhood of the
-point `I`. -/
+/-- A locally standard syntomic algebra has a standard syntomic basic open meeting $`V(I)` for every
+proper ideal {lean}`I`: for some $`g` whose powers avoid {lean}`I`, the localization $`S[1/g]` is
+standard syntomic of relative dimension {lean}`n` over {lean}`R`. When {lean}`I` is prime, this is a
+neighbourhood of the point {lean}`I`. -/
 theorem exists_disjoint_powers_isStandardSyntomicOfRelativeDimension_of_locally [Algebra R S]
     (h : RingHom.Locally (IsStandardSyntomicOfRelativeDimension n) (algebraMap R S))
     (I : Ideal S) (hI : I ≠ ⊤) :

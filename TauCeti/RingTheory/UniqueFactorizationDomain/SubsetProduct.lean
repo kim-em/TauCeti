@@ -7,15 +7,18 @@ module
 
 public import Mathlib.RingTheory.Radical.Basic
 import Mathlib.Algebra.BigOperators.Associated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products over a finite set of primes
 
-In a unique factorization monoid whose only unit is `1`, the passage from a finite set `S` of
-primes to the product `∏ p ∈ S, p` loses no information: the normalized factors of the product
-are exactly the elements of `S`, distinct sets of primes have distinct products, and the divisors
-of the product are exactly the products of the subsets of `S`. The last two facts need only a
-cancellative monoid with zero whose only unit is `1`, not unique factorization.
+In a unique factorization monoid whose only unit is $`1`, the passage from a finite set $`S` of
+primes to the product $`\prod_{p \in S} p` loses no information: the normalized factors of the
+product are exactly the elements of $`S`, distinct sets of primes have distinct products, and the
+divisors of the product are exactly the products of the subsets of $`S`. The last two facts need
+only a cancellative monoid with zero whose only unit is $`1`, not unique factorization.
 
 These are the facts that turn a divisibility statement about a product of distinct primes into a
 statement about subsets of the set of factors. The hypothesis on the units is what makes the
@@ -23,16 +26,17 @@ conclusions equalities rather than statements up to associates; the motivating e
 multiplicative monoid of ideals of a Dedekind domain.
 
 For products of powers no hypothesis on the units is needed. The normalized factors of
-`∏ p ∈ S, p ^ e p`, for a finite set `S` of normalized irreducible elements, are the `p ∈ S`, each
-`e p` times (`TauCeti.normalizedFactors_finset_prod_pow`,
-`TauCeti.count_normalizedFactors_finset_prod_pow`). Conversely, a nonzero normalized element is the
-product of its normalized factors with their multiplicities, over any finite set that contains
-them (`TauCeti.finset_prod_pow_count_normalizedFactors`).
+$`\prod_{p \in S} p^{e(p)}`, for a finite set $`S` of normalized irreducible elements, are the
+$`p \in S`, each $`e(p)` times ({forward}`TauCeti.normalizedFactors_finset_prod_pow`,
+{forward}`TauCeti.count_normalizedFactors_finset_prod_pow`). Conversely, a nonzero normalized
+element is the product of its normalized factors with their multiplicities, over any finite set that
+contains them ({forward}`TauCeti.finset_prod_pow_count_normalizedFactors`).
 
-Without the hypothesis on the units, the product of the prime factors of `a` satisfying an
-associate-invariant predicate `s` is divisible by exactly the primes dividing `a` that satisfy
-`s` (`prime_dvd_prod_filter_primeFactors_iff`). This is how one builds an element with
-prescribed prime divisors among those of `a`.
+Without the hypothesis on the units, the product of the prime factors of $`a` satisfying an
+associate-invariant predicate $`s` is divisible by exactly the primes dividing $`a` that satisfy
+$`s`
+({forward (full := TauCeti.prime_dvd_prod_filter_primeFactors_iff)}`prime_dvd_prod_filter_primeFactors_iff`).
+This is how one builds an element with prescribed prime divisors among those of $`a`.
 -/
 
 public section
@@ -60,8 +64,8 @@ section ProdPow
 
 variable {S : Finset α}
 
-/-- The normalized factors of `∏ p ∈ S, p ^ e p`, for a finite set `S` of normalized irreducible
-elements, are the `p ∈ S`, each `e p` times. -/
+/-- The normalized factors of {lean}`∏ p ∈ S, p ^ e p`, for a finite set {lean}`S` of normalized
+irreducible elements, are the $`p \in S`, each $`e(p)` times. -/
 theorem normalizedFactors_finset_prod_pow (hS : ∀ p ∈ S, normalize p = p ∧ Irreducible p)
     (e : α → ℕ) : normalizedFactors (∏ p ∈ S, p ^ e p) = ∑ p ∈ S, e p • {p} := by
   have hprod : ∏ p ∈ S, p ^ e p = (∑ p ∈ S, e p • {p} : Multiset α).prod := by
@@ -76,8 +80,8 @@ theorem normalizedFactors_finset_prod_pow (hS : ∀ p ∈ S, normalize p = p ∧
   rw [hprod, normalizedFactors_prod_eq _ fun q hq ↦ (hmem hq).2,
     Multiset.map_congr rfl fun q hq ↦ (hmem hq).1, Multiset.map_id']
 
-/-- In `∏ q ∈ S, q ^ e q`, for a finite set `S` of normalized irreducible elements, each `p ∈ S`
-occurs `e p` times as a normalized factor. -/
+/-- In {lean}`∏ q ∈ S, q ^ e q`, for a finite set {lean}`S` of normalized irreducible elements, each
+$`p \in S` occurs {lean}`e p` times as a normalized factor. -/
 theorem count_normalizedFactors_finset_prod_pow [DecidableEq α]
     (hS : ∀ p ∈ S, normalize p = p ∧ Irreducible p) (e : α → ℕ) {p : α} (hp : p ∈ S) :
     (normalizedFactors (∏ q ∈ S, q ^ e q)).count p = e p := by
@@ -94,8 +98,9 @@ section StrongNormalization
 variable {α : Type*} [CommMonoidWithZero α] [StrongNormalizationMonoid α]
   [UniqueFactorizationMonoid α] [DecidableEq α]
 
-/-- A nonzero normalized element `a` whose normalized factors lie in a finite set `S` is
-`∏ p ∈ S, p ^ m p`, where `m p` is the number of times that `p` occurs as a normalized factor. -/
+/-- A nonzero normalized element {lean}`a` whose normalized factors lie in a finite set {lean}`S` is
+$`\prod_{p \in S} p^{m(p)}`, where $`m(p)` is the number of times that $`p` occurs as a normalized
+factor. -/
 theorem finset_prod_pow_count_normalizedFactors {a : α} (ha : a ≠ 0) (hna : normalize a = a)
     {S : Finset α} (hS : (normalizedFactors a).toFinset ⊆ S) :
     ∏ p ∈ S, p ^ (normalizedFactors a).count p = a := by
@@ -137,8 +142,8 @@ theorem dvd_finset_prod_iff_of_prime (hS : ∀ p ∈ S, Prime p) {a : α} :
 
 end UniqueUnitsCancel
 
-/-- A prime divides the product of the prime factors of `a ≠ 0` satisfying an
-associate-invariant predicate `s` exactly when it divides `a` and satisfies `s`. -/
+/-- A prime divides the product of the prime factors of $`a \ne 0` satisfying an associate-invariant
+predicate {lean}`s` exactly when it divides {lean}`a` and satisfies {lean}`s`. -/
 theorem prime_dvd_prod_filter_primeFactors_iff {a p : α} (ha : a ≠ 0) (hp : Prime p)
     (s : α → Prop) [DecidablePred s] (hs : ∀ {q r : α}, Associated q r → (s q ↔ s r)) :
     p ∣ ∏ q ∈ (primeFactors a).filter s, q ↔ p ∣ a ∧ s p := by

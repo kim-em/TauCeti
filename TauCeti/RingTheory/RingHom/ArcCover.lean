@@ -17,75 +17,84 @@ import TauCeti.Algebra.Algebra.Prod
 import TauCeti.RingTheory.KrullDimension.Basic
 import TauCeti.RingTheory.Valuation.Extension
 import TauCeti.RingTheory.Valuation.PrimeSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arc-covers of rings
 
-A ring homomorphism `f : A →+* B` is an *arc-cover* when every homomorphism `A →+* V` to a
-valuation domain of rank at most one lifts along `f`, after an injective local homomorphism
-`V →+* W` to another valuation domain of rank at most one. On spectra this is the arc-cover
-condition of Bhatt and Mathew for `Spec B → Spec A`; the test rings live in the universe of `A`
-and `B`. Unlike the v-topology, only valuation rings of rank at most one are tested.
+A ring homomorphism $`f` from $`A` to $`B` is an _arc-cover_ when every homomorphism $`A \to V` to a
+valuation domain of rank at most one lifts along $`f`, after an injective local homomorphism
+$`V \to W` to another valuation domain of rank at most one. On spectra this is the arc-cover
+condition of Bhatt and Mathew for $`\operatorname{Spec} B \to \operatorname{Spec} A`; the test rings
+live in the universe of $`A` and $`B`. Unlike the v-topology, only valuation rings of rank at most
+one are tested.
 
-The main theorem is that a Milnor square gives an arc-cover: if `f : A →+* B` carries an ideal
-`I` of `A` bijectively onto an ideal of `B`, then `A →+* A ⧸ I × B` is an arc-cover. A map
-`A →+* V` either kills `I`, and factors through `A ⧸ I`, or it extends along `f`; the extension
-stays inside `V` because a rank-one valuation is archimedean. Milnor squares are the source of
-arc-covers that are not v-covers, and they are the squares on which the excision criterion for
-arc-sheaves is tested.
+The main theorem is that a Milnor square gives an arc-cover: if $`f` from $`A` to $`B` carries an
+ideal $`I` of $`A` bijectively onto an ideal of $`B`, then the homomorphism from $`A` to
+$`A / I \times B` is an arc-cover. A map from $`A` to $`V` either kills $`I`, and factors through
+$`A / I`, or it extends along $`f`; the extension stays inside $`V` because a rank-one valuation is
+archimedean. Milnor squares are the source of arc-covers that are not v-covers, and they are the
+squares on which the excision criterion for arc-sheaves is tested.
 
-Every v-cover is an arc-cover, since an extension of valuation domains `V →+* W` with `V` of rank
-at most one can be followed by a homomorphism to a valuation domain of rank at most one which is
-still an extension. Over a valuation domain `V` of rank at most one the converse holds: lifting the
-identity of `V` factors an extension of `V`, which is faithfully flat and hence a v-cover, through
-the arc-cover. Thus `V →+* B` is an arc-cover exactly when the specialization from the generic to
-the closed point of `Spec V` lifts to `Spec B`, and after base change to such a `V` every arc-cover
-becomes a v-cover. For a prime `p` of a valuation domain `V`, the Milnor square
-`V, V ⧸ p, V_p, κ(p)` gives the arc-cover `V →+* V ⧸ p × V_p`; when `p` is neither zero nor
-maximal, as for the middle prime of a valuation domain of rank two, it is not a v-cover.
+Every v-cover is an arc-cover, since an extension of valuation domains from $`V` to $`W` with $`V`
+of rank at most one can be followed by a homomorphism to a valuation domain of rank at most one
+which is still an extension. Over a valuation domain $`V` of rank at most one the converse holds:
+lifting the identity of $`V` factors an extension of $`V`, which is faithfully flat and hence a
+v-cover, through the arc-cover. Thus a homomorphism from $`V` to $`B` is an arc-cover exactly when
+the specialization from the generic to the closed point of $`\operatorname{Spec} V` lifts to
+$`\operatorname{Spec} B`, and after base change to such a $`V` every arc-cover becomes a v-cover.
+For a prime $`p` of a valuation domain $`V`, the Milnor square $`V, V / p, V_p, \kappa(p)` gives the
+arc-cover from $`V` to $`V / p \times V_p`; when $`p` is neither zero nor maximal, as for the middle
+prime of a valuation domain of rank two, it is not a v-cover.
 
-Arc-covers are detected by purity. Out of a valuation domain `V` of rank at most one, a
+Arc-covers are detected by purity. Out of a valuation domain $`V` of rank at most one, a
 homomorphism is an arc-cover exactly when it is pure, that is, universally injective as a map of
-`V`-modules. Hence `f : A →+* B` is an arc-cover exactly when every base change
-`V →+* V ⊗[A] B` to a valuation domain of rank at most one is pure. Plain injectivity does not
-suffice: for a nonfield `V` of rank one, `V →+* Frac V` is injective but neither pure nor an
-arc-cover.
+$`V`-modules. Hence $`f` from $`A` to $`B` is an arc-cover exactly when every base change
+$`V \to V \otimes_{A} B` to a valuation domain of rank at most one is pure. Plain injectivity does
+not suffice: for a nonfield $`V` of rank one, the map from $`V` to $`\operatorname{Frac} V` is
+injective but neither pure nor an arc-cover.
 
 ## Main definitions
 
-* `RingHom.IsArcCover`: the rank-at-most-one valuative lifting property of a ring homomorphism.
+* {forward}`RingHom.IsArcCover`: the rank-at-most-one valuative lifting property of a ring
+  homomorphism.
 
 ## Main results
 
-* `RingHom.IsArcCover.id`, `RingHom.IsArcCover.comp`, `RingHom.IsArcCover.of_comp`: identities
-  are arc-covers, arc-covers compose, and a map through which an arc-cover factors is one.
-* `RingHom.IsArcCover.of_comp_eq_id`, `RingHom.IsArcCover.of_bijective`: a homomorphism with a
-  retraction, in particular a bijective one, is an arc-cover.
-* `RingHom.IsArcCover.respectsIso`, `RingHom.IsArcCover.isStableUnderBaseChange`: arc-covers
-  respect isomorphisms and are stable under base change.
-* `RingHom.IsArcCover.of_surjective_of_ker_le_nilradical`: a surjection with nil kernel is an
-  arc-cover, although it need not be flat.
-* `RingHom.IsArcCover.comap_surjective`: an arc-cover is surjective on prime spectra.
-* `RingHom.exists_comp_eq_of_injOn`: a homomorphism to a valuation domain of rank at most one
-  which does not kill `I` extends along a map carrying `I` bijectively onto an ideal.
-* `RingHom.isArcCover_quotientMk_prod`: a Milnor square gives an arc-cover.
-* `RingHom.IsVCover.isArcCover`: every v-cover is an arc-cover.
-* `RingHom.isArcCover_iff_isVCover`: out of a valuation domain of rank at most one, arc-covers and
-  v-covers agree; `RingHom.IsArcCover.isVCover_algebraMap_tensorProduct` is the base-changed form.
-* `RingHom.isArcCover_iff_exists_isPrime_le_of_valuationRing`: out of a valuation domain of rank
-  at most one, a homomorphism is an arc-cover if and only if the generic-to-closed specialization
-  lifts.
-* `RingHom.isArcCover_iff_isPure`: out of a valuation domain of rank at most one, a homomorphism
-  is an arc-cover if and only if it is pure.
-* `RingHom.isArcCover_iff_forall_isPure`: a homomorphism is an arc-cover if and only if its base
-  change to every valuation domain of rank at most one is pure.
-* `TauCeti.ValuationRing.isArcCover_quotientMk_prod_algebraMap` and
-  `TauCeti.ValuationRing.not_isVCover_quotientMk_prod_algebraMap`: the prime-splitting cover of a
-  valuation domain is an arc-cover, and not a v-cover when the prime is neither zero nor maximal.
+* {forward}`RingHom.IsArcCover.id`, {forward}`RingHom.IsArcCover.comp`,
+  {forward}`RingHom.IsArcCover.of_comp`: identities are arc-covers, arc-covers compose, and a map
+  through which an arc-cover factors is one.
+* {forward}`RingHom.IsArcCover.of_comp_eq_id`, {forward}`RingHom.IsArcCover.of_bijective`: a
+  homomorphism with a retraction, in particular a bijective one, is an arc-cover.
+* {forward}`RingHom.IsArcCover.respectsIso`, {forward}`RingHom.IsArcCover.isStableUnderBaseChange`:
+  arc-covers respect isomorphisms and are stable under base change.
+* {forward}`RingHom.IsArcCover.of_surjective_of_ker_le_nilradical`: a surjection with nil kernel is
+  an arc-cover, although it need not be flat.
+* {forward}`RingHom.IsArcCover.comap_surjective`: an arc-cover is surjective on prime spectra.
+* {forward}`RingHom.exists_comp_eq_of_injOn`: a homomorphism to a valuation domain of rank at most
+  one which does not kill $`I` extends along a map carrying $`I` bijectively onto an ideal.
+* {forward}`RingHom.isArcCover_quotientMk_prod`: a Milnor square gives an arc-cover.
+* {forward}`RingHom.IsVCover.isArcCover`: every v-cover is an arc-cover.
+* {forward}`RingHom.isArcCover_iff_isVCover`: out of a valuation domain of rank at most one,
+  arc-covers and v-covers agree; {forward}`RingHom.IsArcCover.isVCover_algebraMap_tensorProduct` is
+  the base-changed form.
+* {forward}`RingHom.isArcCover_iff_exists_isPrime_le_of_valuationRing`: out of a valuation domain of
+  rank at most one, a homomorphism is an arc-cover if and only if the generic-to-closed
+  specialization lifts.
+* {forward}`RingHom.isArcCover_iff_isPure`: out of a valuation domain of rank at most one, a
+  homomorphism is an arc-cover if and only if it is pure.
+* {forward}`RingHom.isArcCover_iff_forall_isPure`: a homomorphism is an arc-cover if and only if its
+  base change to every valuation domain of rank at most one is pure.
+* {forward}`TauCeti.ValuationRing.isArcCover_quotientMk_prod_algebraMap` and
+  {forward}`TauCeti.ValuationRing.not_isVCover_quotientMk_prod_algebraMap`: the prime-splitting
+  cover of a valuation domain is an arc-cover, and not a v-cover when the prime is neither zero nor
+  maximal.
 
 ## References
 
-* B. Bhatt and A. Mathew, *The arc-topology*, Forum Math. Pi 9 (2021), Definition 1.2,
+* B. Bhatt and A. Mathew, _The arc-topology_, Forum Math. Pi 9 (2021), Definition 1.2,
   Example 1.3, Proposition 2.1, Lemma 2.3, Lemma 2.4, Corollary 2.5, Lemma 2.7,
   Corollary 2.9 and Proposition 2.11.
 -/
@@ -99,10 +108,11 @@ namespace RingHom
 
 variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
 
-/-- A ring homomorphism `f : A →+* B` is an *arc-cover* if every homomorphism `φ : A →+* V` to
-a valuation domain `V` of rank at most one lifts along `f` after an injective local homomorphism
-`e : V →+* W` to a valuation domain `W` of rank at most one: there is `ψ : B →+* W` with
-`ψ ∘ f = e ∘ φ`. The test rings live in the universe of `A` and `B`. -/
+/-- A ring homomorphism {lean}`f : A →+* B` is an _arc-cover_ if every homomorphism
+$`\varphi \colon A \to V` to a valuation domain $`V` of rank at most one lifts along {lean}`f` after
+an injective local homomorphism $`e \colon V \to W` to a valuation domain $`W` of rank at most one:
+there is a homomorphism $`\psi` from $`B` to $`W` with $`\psi \circ f = e \circ \varphi`. The test
+rings live in the universe of {lean}`A` and {lean}`B`. -/
 def IsArcCover (f : A →+* B) : Prop :=
   ∀ (V : Type u) [CommRing V] [IsDomain V] [ValuationRing V] [Ring.KrullDimLE 1 V]
     (φ : A →+* V),
@@ -110,7 +120,7 @@ def IsArcCover (f : A →+* B) : Prop :=
       (_ : Ring.KrullDimLE 1 W) (e : V →+* W) (ψ : B →+* W),
       Function.Injective e ∧ IsLocalHom e ∧ ψ.comp f = e.comp φ
 
-/-- Unfolding `RingHom.IsArcCover`. -/
+/-- Unfolding {name}`RingHom.IsArcCover`. -/
 theorem isArcCover_iff (f : A →+* B) :
     f.IsArcCover ↔
       ∀ (V : Type u) [CommRing V] [IsDomain V] [ValuationRing V] [Ring.KrullDimLE 1 V]
@@ -122,8 +132,8 @@ theorem isArcCover_iff (f : A →+* B) :
 
 namespace IsArcCover
 
-/-- If every test homomorphism lifts along `f` without enlarging the valuation ring, then `f` is
-an arc-cover. -/
+/-- If every test homomorphism lifts along {lean}`f` without enlarging the valuation ring, then
+{lean}`f` is an arc-cover. -/
 theorem of_forall_exists_comp_eq {f : A →+* B}
     (h : ∀ (V : Type u) [CommRing V] [IsDomain V] [ValuationRing V] [Ring.KrullDimLE 1 V]
       (φ : A →+* V), ∃ ψ : B →+* V, ψ.comp f = φ) :
@@ -146,7 +156,8 @@ protected theorem comp {f : A →+* B} {g : B →+* C} (hf : f.IsArcCover) (hg :
   refine ⟨W₂, i₁, i₂, i₃, i₄, e₂.comp e₁, ψ₂, he₂.comp he₁, inferInstance, ?_⟩
   rw [← RingHom.comp_assoc, hψ₂, RingHom.comp_assoc, hψ₁, RingHom.comp_assoc]
 
-/-- If a composite `g ∘ f` is an arc-cover, then so is `f`: restrict a lift along `g ∘ f`. -/
+/-- If a composite $`g \circ f` is an arc-cover, then so is {lean}`f`: restrict a lift along
+$`g \circ f`. -/
 theorem of_comp {f : A →+* B} {g : B →+* C} (h : (g.comp f).IsArcCover) :
     f.IsArcCover := by
   intro V _ _ _ _ φ
@@ -178,8 +189,9 @@ theorem stableUnderComposition : StableUnderComposition IsArcCover := by
 theorem respectsIso : RespectsIso IsArcCover :=
   stableUnderComposition.respectsIso fun e => of_bijective e.bijective
 
-/-- Arc-covers are stable under base change: if `R →+* T` is an arc-cover, then so is
-`S →+* S ⊗[R] T` for every `R`-algebra `S`. -/
+/-- Arc-covers are stable under base change: if the homomorphism from $`R` to $`T` is an arc-cover,
+then so is the homomorphism from $`S` to $`S \otimes_{R} T` for every {lean}`R`-algebra {lean}`S`.
+-/
 theorem isStableUnderBaseChange : IsStableUnderBaseChange IsArcCover := by
   refine IsStableUnderBaseChange.mk respectsIso ?_
   introv h
@@ -194,7 +206,7 @@ theorem isStableUnderBaseChange : IsStableUnderBaseChange IsArcCover := by
 
 /-- A surjective ring homomorphism whose kernel consists of nilpotent elements is an arc-cover,
 since every homomorphism to a domain kills nilpotent elements. For instance the reduction
-`k[ε]/(ε²) →+* k` is an arc-cover, although it is not flat. -/
+from $`k[\varepsilon]/(\varepsilon^2)` to $`k` is an arc-cover, although it is not flat. -/
 theorem of_surjective_of_ker_le_nilradical {f : A →+* B}
     (hf : Function.Surjective f) (hker : RingHom.ker f ≤ nilradical A) : f.IsArcCover := by
   refine of_forall_exists_comp_eq fun V _ _ _ _ φ => ?_
@@ -216,9 +228,9 @@ end IsArcCover
 
 section Milnor
 
-/-- Let `f : A →+* B` carry the ideal `I` bijectively onto an ideal of `B`. Then every
-homomorphism `φ : A →+* V` to a valuation domain of rank at most one which does not kill `I`
-extends along `f`. -/
+/-- Let {lean}`f : A →+* B` carry the ideal {lean}`I` bijectively onto an ideal of {lean}`B`. Then
+every homomorphism {lean}`φ : A →+* V` to a valuation domain of rank at most one which does not kill
+{lean}`I` extends along {lean}`f`. -/
 theorem exists_comp_eq_of_injOn {A B V : Type*} [CommRing A] [CommRing B] (f : A →+* B)
     {I : Ideal A} [CommRing V] [IsDomain V] [ValuationRing V] [Ring.KrullDimLE 1 V]
     (hinj : Set.InjOn f I) (himage : (I.map f : Set B) ⊆ f '' I)
@@ -274,10 +286,11 @@ theorem exists_comp_eq_of_injOn {A B V : Type*} [CommRing A] [CommRing B] (f : A
 
 variable (f : A →+* B) {I : Ideal A}
 
-/-- A Milnor square gives an arc-cover: if `f : A →+* B` carries the ideal `I` bijectively onto
-an ideal of `B`, then `A →+* A ⧸ I × B` is an arc-cover. On spectra,
-`Spec (A ⧸ I) ⊔ Spec B → Spec A` is an arc-cover, and no enlargement of the valuation ring is
-needed. -/
+/-- A Milnor square gives an arc-cover: if {lean}`f : A →+* B` carries the ideal {lean}`I`
+bijectively onto an ideal of {lean}`B`, then the homomorphism from $`A` to $`A / I \times B` is an
+arc-cover. On spectra,
+$`\operatorname{Spec} (A / I) \sqcup \operatorname{Spec} B \to \operatorname{Spec} A` is an
+arc-cover, and no enlargement of the valuation ring is needed. -/
 theorem isArcCover_quotientMk_prod (hinj : Set.InjOn f I) (himage : (I.map f : Set B) ⊆ f '' I) :
     ((Ideal.Quotient.mk I).prod f).IsArcCover := by
   refine IsArcCover.of_forall_exists_comp_eq fun V _ _ _ _ φ => ?_
@@ -317,10 +330,11 @@ theorem IsArcCover.isVCover {f : A →+* B} (hf : f.IsArcCover) : f.IsVCover := 
 theorem isArcCover_iff_isVCover (f : A →+* B) : f.IsArcCover ↔ f.IsVCover :=
   ⟨IsArcCover.isVCover, IsVCover.isArcCover⟩
 
-/-- A ring homomorphism `f : A →+* B` out of a valuation domain of rank at most one is an
-arc-cover if and only if some prime of `B` lying over the zero ideal of `A` is contained in a prime
-lying over the maximal ideal of `A`. On spectra: the specialization from the generic to the closed
-point of `Spec A` lifts to `Spec B`. When `A` is a field this says that `B` is nonzero. -/
+/-- A ring homomorphism {lean}`f : A →+* B` out of a valuation domain of rank at most one is an
+arc-cover if and only if some prime of {lean}`B` lying over the zero ideal of {lean}`A` is contained
+in a prime lying over the maximal ideal of {lean}`A`. On spectra: the specialization from the
+generic to the closed point of $`\operatorname{Spec} A` lifts to $`\operatorname{Spec} B`. When
+{lean}`A` is a field this says that {lean}`B` is nonzero. -/
 theorem isArcCover_iff_exists_isPrime_le_of_valuationRing (f : A →+* B) :
     f.IsArcCover ↔ ∃ P Q : Ideal B, P.IsPrime ∧ Q.IsPrime ∧ P ≤ Q ∧ P.comap f = ⊥ ∧
       Q.comap f = IsLocalRing.maximalIdeal A :=
@@ -370,10 +384,10 @@ theorem isArcCover_iff_isPure (f : A →+* B) : f.IsArcCover ↔ f.IsPure :=
   ⟨fun hf ↦ hf.isVCover.isPure, IsPure.isArcCover⟩
 
 omit [IsDomain A] [ValuationRing A] [Ring.KrullDimLE 1 A] in
-/-- **Affine arc-cover criterion.** A homomorphism `f : A →+* B` is an arc-cover if and only if,
-for every homomorphism `A →+* V` to a valuation domain of rank at most one, the base change
-`V →+* V ⊗[A] B` is pure: for every `V`-module `M`, the map `M → M ⊗[V] (V ⊗[A] B)` is
-injective. -/
+/-- *Affine arc-cover criterion.* A homomorphism {lean}`f : A →+* B` is an arc-cover if and only if,
+for every homomorphism $`A \to V` to a valuation domain of rank at most one, the base change
+from $`V` to $`V \otimes_{A} B` is pure: for every $`V`-module $`M`, the map
+$`M \to M \otimes_{V} (V \otimes_{A} B)` is injective. -/
 theorem isArcCover_iff_forall_isPure (f : A →+* B) :
     f.IsArcCover ↔ ∀ (V : Type u) [CommRing V] [IsDomain V] [ValuationRing V]
       [Ring.KrullDimLE 1 V] (φ : A →+* V),
@@ -407,9 +421,10 @@ namespace TauCeti.ValuationRing
 
 variable {V : Type u} [CommRing V] [IsDomain V] [ValuationRing V] (p : Ideal V) [p.IsPrime]
 
-/-- The prime-splitting arc-cover: for a prime `p` of a valuation domain `V`, the homomorphism
-`V →+* V ⧸ p × V_p` is an arc-cover. On spectra, `Spec V` is covered by the two closed intervals
-`Spec (V ⧸ p)` and `Spec V_p` meeting at `p`. -/
+/-- The prime-splitting arc-cover: for a prime {lean}`p` of a valuation domain {lean}`V`, the
+homomorphism from $`V` to $`V / p \times V_p` is an arc-cover. On spectra, $`\operatorname{Spec} V`
+is covered by the two closed intervals $`\operatorname{Spec} (V / p)` and $`\operatorname{Spec} V_p`
+meeting at {lean}`p`. -/
 theorem isArcCover_quotientMk_prod_algebraMap :
     ((Ideal.Quotient.mk p).prod (algebraMap V (Localization.AtPrime p))).IsArcCover := by
   -- `V →+* V_p` carries `p` bijectively onto `p V_p`.
@@ -418,10 +433,11 @@ theorem isArcCover_quotientMk_prod_algebraMap :
   obtain ⟨x, hx, rfl⟩ := PreValuationRing.exists_mem_algebraMap_eq_of_mem_map le_rfl hz
   exact ⟨x, hx, rfl⟩
 
-/-- If the prime `p` of a valuation domain `V` is neither zero nor maximal, then the
-prime-splitting arc-cover `V →+* V ⧸ p × V_p` is not a v-cover: the identity of `V` lifts through
-neither factor after an extension of valuation domains. For instance, for the middle prime of a
-valuation domain of rank two, this cover separates the arc-topology from the v-topology. -/
+/-- If the prime {lean}`p` of a valuation domain {lean}`V` is neither zero nor maximal, then the
+prime-splitting arc-cover from $`V` to $`V / p \times V_p` is not a v-cover: the identity of
+{lean}`V` lifts through neither factor after an extension of valuation domains. For instance, for
+the middle prime of a valuation domain of rank two, this cover separates the arc-topology from the
+v-topology. -/
 theorem not_isVCover_quotientMk_prod_algebraMap (hp0 : p ≠ ⊥)
     (hpm : p ≠ IsLocalRing.maximalIdeal V) :
     ¬((Ideal.Quotient.mk p).prod (algebraMap V (Localization.AtPrime p))).IsVCover := by

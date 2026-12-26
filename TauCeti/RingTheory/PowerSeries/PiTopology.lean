@@ -10,37 +10,40 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 public import Mathlib.RingTheory.PowerSeries.Evaluation
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import TauCeti.RingTheory.PowerSeries.CoeffProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Infinite sums, products, and the `(X)`-adic topology on power series
+# Infinite sums, products, and the $`(X)`-adic topology on power series
 
-If all but finitely many factors agree with `1` to each prescribed degree, their product
+If all but finitely many factors agree with $`1` to each prescribed degree, their product
 converges coefficientwise. Each coefficient is computed from any finite cutoff containing all
 factors that can affect it. Over a discrete commutative ring, the coefficientwise topology on
-`R⟦X⟧` coincides with the `(X)`-adic topology.
+$`R[\![X]\!]` coincides with the $`(X)`-adic topology.
 
 ## Main results
 
-* `TauCeti.hasSum_X_pow_mk_of_finite_fibers`: coefficientwise convergence of monomials
-  with finite degree fibres, using Mathlib's `PowerSeries.WithPiTopology.hasSum_iff_hasSum_coeff`
-  and `hasSum_sum_of_ne_finset_zero`. For distinct degrees,
-  `TauCeti.hasSum_X_pow_mk_range` gives the range indicator as the coefficient function.
+* {forward}`TauCeti.hasSum_X_pow_mk_of_finite_fibers`: coefficientwise convergence of monomials with
+  finite degree fibres, using Mathlib's {name}`PowerSeries.WithPiTopology.hasSum_iff_hasSum_coeff`
+  and {name}`hasSum_sum_of_ne_finset_zero`. For distinct degrees,
+  {forward}`TauCeti.hasSum_X_pow_mk_range` gives the range indicator as the coefficient function.
 
-* `PowerSeries.HasEval.X_add_C`: adding a topologically nilpotent constant to `X` gives an
+* {forward}`PowerSeries.HasEval.X_add_C`: adding a topologically nilpotent constant to $`X` gives an
   admissible evaluation point in the coefficientwise topology.
-* `PowerSeries.WithPiTopology.continuous_map`: continuous coefficient maps induce continuous
-  maps of formal series.
-* `PowerSeries.WithPiTopology.continuous_derivative`: the formal derivative is continuous for the
-  coefficientwise topology.
-* `PowerSeries.WithPiTopology.hasProd_of_hasProd_bot`: a product converging for discrete
+* {forward}`PowerSeries.WithPiTopology.continuous_map`: continuous coefficient maps induce
+  continuous maps of formal series.
+* {forward}`PowerSeries.WithPiTopology.continuous_derivative`: the formal derivative is continuous
+  for the coefficientwise topology.
+* {forward}`PowerSeries.WithPiTopology.hasProd_of_hasProd_bot`: a product converging for discrete
   coefficients converges for every coefficient topology.
-* `PowerSeries.WithPiTopology.hasProd_of_X_pow_dvd_sub_one`: convergence and finite-cutoff
-  coefficients for products whose factors approach `1` modulo increasing powers of `X`.
-* `PowerSeries.WithPiTopology.isAdic_span_X`: over a discrete commutative ring, the
-  coefficientwise topology on `R⟦X⟧` is `(X)`-adic.
-* `PowerSeries.WithPiTopology.one_add_tsum_pow_succ_mul_one_sub_of_constantCoeff_eq_zero`: the
-  geometric series `1 + ∑_{j ≥ 0} f ^ (j + 1)` inverts `1 - f` when `f` has constant coefficient
-  `0`.
+* {forward}`PowerSeries.WithPiTopology.hasProd_of_X_pow_dvd_sub_one`: convergence and finite-cutoff
+  coefficients for products whose factors approach $`1` modulo increasing powers of $`X`.
+* {forward}`PowerSeries.WithPiTopology.isAdic_span_X`: over a discrete commutative ring, the
+  coefficientwise topology on $`R[\![X]\!]` is $`(X)`-adic.
+* {forward}`PowerSeries.WithPiTopology.one_add_tsum_pow_succ_mul_one_sub_of_constantCoeff_eq_zero`:
+  the geometric series $`1 + \sum_{j \ge 0} f^{j + 1}` inverts $`1 - f` when $`f` has constant
+  coefficient $`0`.
 -/
 
 public section
@@ -100,7 +103,7 @@ end TauCeti
 
 namespace PowerSeries
 
-/-- A topologically nilpotent constant shift of `X` is an admissible evaluation point
+/-- A topologically nilpotent constant shift of {name}`X` is an admissible evaluation point
 for the coefficientwise topology over a linearly topologized ring. -/
 theorem HasEval.X_add_C {R : Type*} [CommRing R] [TopologicalSpace R]
     [IsLinearTopology R R] {c : R} (hc : HasEval c) : HasEval (X + C c : R⟦X⟧) := by
@@ -121,8 +124,8 @@ theorem continuous_map {R A : Type*} [Semiring R] [Semiring A]
     (tendsto_iff_coeff_tendsto A _ _ _).mpr fun n ↦ ?_
   simpa only [coeff_map, Function.comp_def] using (hφ.comp (continuous_coeff R n)).tendsto f
 
-/-- The formal derivative `d⁄dX` is continuous for the coefficientwise topology, since each
-coefficient of `d⁄dX f` is a multiple of a coefficient of `f`. -/
+/-- The formal derivative $`\frac{d}{dX}` is continuous for the coefficientwise topology, since each
+coefficient of $`\frac{d}{dX} f` is a multiple of a coefficient of $`f`. -/
 @[fun_prop]
 theorem continuous_derivative {R : Type*} [CommSemiring R] [TopologicalSpace R]
     [IsTopologicalSemiring R] : Continuous (derivative (R := R)) := by
@@ -148,9 +151,11 @@ theorem hasProd_of_hasProd_bot {R ι : Type*} [CommSemiring R] [TopologicalSpace
 
 variable {R ι : Type*} [CommRing R] [TopologicalSpace R]
 
-/-- **Infinite products through finite cutoffs.** If, for each `n`, every factor `g i` with
-`i ∉ F n` is congruent to `1` modulo `X ^ (n + 1)`, then the product of all the `g i` converges
-in the coefficientwise topology, and its `n`-th coefficient is that of `∏ i ∈ F n, g i`. -/
+/-- *Infinite products through finite cutoffs.* If, for each $`n`, every factor $`g(i)` with
+$`i \notin F n` is congruent to $`1` modulo $`X^{n + 1}`, then the product of all the $`g(i)`
+converges in the coefficientwise topology, and its $`n`-th coefficient is that of
+$`\prod_{i \in F(n)} g(i)`.
+-/
 theorem hasProd_of_X_pow_dvd_sub_one {g : ι → R⟦X⟧} (F : ℕ → Finset ι)
     (hF : ∀ n i, i ∉ F n → X ^ (n + 1) ∣ g i - 1) :
     HasProd g (mk fun n ↦ coeff n (∏ i ∈ F n, g i)) := by
@@ -160,7 +165,7 @@ theorem hasProd_of_X_pow_dvd_sub_one {g : ι → R⟦X⟧} (F : ℕ → Finset �
   rw [coeff_mk]
   exact coeff_prod_eq_coeff_prod_of_X_pow_dvd_sub_one hs fun i hi ↦ hF n i (mem_sdiff.1 hi).2
 
-/-- **The coefficientwise topology over a discrete ring is `(X)`-adic.** -/
+/-- *The coefficientwise topology over a discrete ring is $`(X)`-adic.* -/
 theorem isAdic_span_X [DiscreteTopology R] :
     IsAdic (Ideal.span {(X : R⟦X⟧)}) := by
   rw [isAdic_iff]
@@ -188,8 +193,8 @@ theorem isAdic_span_X [DiscreteTopology R] :
         Filter.principal_mono.mpr (hf_anti (le_max_right _ _))⟩
     simpa only [Filter.mem_principal] using (Filter.mem_iInf_of_directed hdir s).mp (hle hs)
 
-/-- **The geometric series from its first term**: `1 + ∑_{j ≥ 0} f ^ (j + 1)` inverts `1 - f`
-when `f` has constant coefficient `0`. -/
+/-- *The geometric series from its first term*: $`1 + \sum_{j \ge 0} f^{j + 1}` inverts $`1 - f`
+when {lean}`f` has constant coefficient $`0`. -/
 theorem one_add_tsum_pow_succ_mul_one_sub_of_constantCoeff_eq_zero {R : Type*} [Ring R]
     [TopologicalSpace R] [IsTopologicalRing R] [T2Space R] {f : R⟦X⟧}
     (h : constantCoeff f = 0) :

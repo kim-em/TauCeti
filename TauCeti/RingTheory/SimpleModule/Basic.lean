@@ -13,27 +13,31 @@ public import TauCeti.Algebra.Module.Generator
 -- `TauCeti.Module.IsGenerator.of_isSimpleRing`.
 import Mathlib.RingTheory.SimpleRing.Congr
 import TauCeti.Algebra.Module.Torsion.QuotientLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple and semisimple modules: commuting scalars, products, linear maps, idempotents
 
-Mathlib closes `IsSemisimpleModule` under submodules, quotients, `Finsupp`, and finite dependent
-products `Π i, M i`. The dependent product covers a binary product only when both factors lie in
-the same universe, since the family `M : ι → Type u` is universe-monomorphic; this file supplies
-the binary case with the two factors in unrelated universes.
+Mathlib closes {name}`IsSemisimpleModule` under submodules, quotients, {name}`Finsupp`, and finite
+dependent products $`\Pi i, M i`. The dependent product covers a binary product only when both
+factors lie in the same universe, since the family $`M : \iota \to \operatorname{Type} u` is
+universe-monomorphic; this file supplies the binary case with the two factors in unrelated
+universes.
 
-For a **simple** module it records that a scalar commuting with `R`, such as a natural number,
-either kills no nonzero element or kills every element, and the same for an element of `R`
-commuting with `R` modulo the annihilator. The image of `R` in the endomorphisms of a simple
+For a *simple* module it records that a scalar commuting with $`R`, such as a natural number,
+either kills no nonzero element or kills every element, and the same for an element of $`R`
+commuting with $`R` modulo the annihilator. The image of $`R` in the endomorphisms of a simple
 module is a prime ring.
 
-It also records which elements a linear map from a semisimple module can connect: some
-`R`-linear map sends `w : M` to `x : N` exactly when every scalar killing `w` kills `x`. The target
-module `N` can be arbitrary. Specializing to endomorphisms gives a containment between torsion
-ideals useful in centralizer arguments.
+It also records which elements a linear map from a semisimple module can connect: some $`R`-linear
+map sends $`w : M` to $`x : N` exactly when every scalar killing $`w` kills $`x`. The target module
+$`N` can be arbitrary. Specializing to endomorphisms gives a containment between torsion ideals
+useful in centralizer arguments.
 
 Over a semisimple ring, the torsion ideal of an element is a direct summand of the ring, so the
-element generates a copy of the projective left ideal `R f` for an idempotent `f`. Minimal graded
+element generates a copy of the projective left ideal $`R f` for an idempotent $`f`. Minimal graded
 projective covers over an algebra with semisimple degree-zero part are assembled from such
 idempotents.
 The regular module over a semisimple ring also detects every nonzero module, with no
@@ -41,27 +45,29 @@ finite-generation hypothesis.
 
 ## Main results
 
-* `TauCeti.forall_smul_eq_zero_of_ne_zero_of_smul_eq_zero`: in a simple module, a scalar commuting
-  with `R` that kills one nonzero element kills every element.
-* `TauCeti.smul_eq_zero_or_of_mul_mul_smul_eq_zero`: the image of `R` in the endomorphisms of a
-  simple module is a prime ring.
-* `TauCeti.smul_eq_zero_of_forall_commutator_smul_eq_zero`: in a simple module, an element of `R`
-  that commutes with `R` modulo the annihilator and kills one nonzero element kills every element.
-* `IsSemisimpleModule.prod`: a product of two semisimple modules is semisimple.
-* `LinearMap.exists_isIdempotentElem_comp_eq_disjoint_ker`: a linear map out of a semisimple
-  module is unchanged by an idempotent endomorphism whose range meets the kernel trivially.
-* `IsSemisimpleModule.exists_apply_eq_iff`: a linear map from a semisimple module
-  sends `w` to `x` if and only if the torsion ideal of `w` is contained in that of `x`.
-* `IsSemisimpleRing.exists_isIdempotentElem_smul_eq_zero_iff`: over a semisimple ring,
-  every cyclic submodule `R ∙ v` is isomorphic to `R f` for an idempotent `f` fixing `v`.
-* `IsSemisimpleRing.subsingleton_of_subsingleton_linearMap`: vanishing of all linear maps
+* {forward}`TauCeti.forall_smul_eq_zero_of_ne_zero_of_smul_eq_zero`: in a simple module, a scalar
+  commuting with $`R` that kills one nonzero element kills every element.
+* {forward}`TauCeti.smul_eq_zero_or_of_mul_mul_smul_eq_zero`: the image of $`R` in the endomorphisms
+  of a simple module is a prime ring.
+* {forward}`TauCeti.smul_eq_zero_of_forall_commutator_smul_eq_zero`: in a simple module, an element
+  of $`R` that commutes with $`R` modulo the annihilator and kills one nonzero element kills every
+  element.
+* {forward}`IsSemisimpleModule.prod`: a product of two semisimple modules is semisimple.
+* {forward}`LinearMap.exists_isIdempotentElem_comp_eq_disjoint_ker`: a linear map out of a
+  semisimple module is unchanged by an idempotent endomorphism whose range meets the kernel
+  trivially.
+* {forward}`IsSemisimpleModule.exists_apply_eq_iff`: a linear map from a semisimple module
+  sends $`w` to $`x` if and only if the torsion ideal of $`w` is contained in that of $`x`.
+* {forward}`IsSemisimpleRing.exists_isIdempotentElem_smul_eq_zero_iff`: over a semisimple ring,
+  every cyclic submodule $`R \cdot v` is isomorphic to $`R f` for an idempotent $`f` fixing $`v`.
+* {forward}`IsSemisimpleRing.subsingleton_of_subsingleton_linearMap`: vanishing of all linear maps
   to the regular module detects the zero module over a semisimple ring.
-* `RingHom.isSemisimpleModule_iff_of_surjective`: semisimplicity is unchanged by pulling the
-  action back along a surjective ring map.
-* `TauCeti.isSimpleModule_iff_of_isScalarTower_quotient`: an `R ⧸ I`-module is simple over `R`
-  exactly when it is simple over `R ⧸ I`.
-* `TauCeti.Module.IsGenerator.of_isSimpleRing`: every nontrivial module over a simple semisimple
-  ring is a generator of the module category.
+* {forward}`RingHom.isSemisimpleModule_iff_of_surjective`: semisimplicity is unchanged by pulling
+  the action back along a surjective ring map.
+* {forward}`TauCeti.isSimpleModule_iff_of_isScalarTower_quotient`: an $`R / I`-module is simple over
+  $`R` exactly when it is simple over $`R / I`.
+* {forward}`TauCeti.Module.IsGenerator.of_isSimpleRing`: every nontrivial module over a simple
+  semisimple ring is a generator of the module category.
 -/
 
 public section
@@ -80,17 +86,19 @@ theorem _root_.LinearMap.ker_eq_of_le_of_ne_top [IsSimpleModule R N] (f : M →�
   have hker := LinearMap.isCoatom_ker_of_surjective (f.surjective_of_ne_zero hf)
   exact ((hker.le_iff.mp hle).resolve_left hU).symm
 
-/-- **In a simple module a commuting scalar that kills one nonzero element kills every element.**
-The scalar `c` may act through any action commuting with the `R`-action: a natural number or an
-integer, an element of the center of `R`, or an `R`-linear endomorphism of `M`. -/
+/-- *In a simple module a commuting scalar that kills one nonzero element kills every element.* The
+scalar {lean}`c` may act through any action commuting with the {lean}`R`-action: a natural number or
+an integer, an element of the center of {lean}`R`, or an {lean}`R`-linear endomorphism of {lean}`M`.
+-/
 theorem forall_smul_eq_zero_of_ne_zero_of_smul_eq_zero {S : Type*} [SMul S M]
     [SMulCommClass R S M] [IsSimpleModule R M] {c : S} {m₀ : M} (hm₀ : m₀ ≠ 0) (h : c • m₀ = 0)
     (m : M) : c • m = 0 := by
   obtain ⟨r, rfl⟩ := _root_.IsSimpleModule.toSpanSingleton_surjective R hm₀ m
   simp only [LinearMap.toSpanSingleton_apply, ← smul_comm r c, h, smul_zero]
 
-/-- **The image of `R` in the endomorphisms of a simple module is a prime ring.** If `x * r * y`
-acts on the simple module `M` by zero for every `r`, then `x` or `y` acts by zero. -/
+/-- *The image of {lean}`R` in the endomorphisms of a simple module is a prime ring.* If
+$`x \cdot r \cdot y` acts on the simple module {lean}`M` by zero for every $`r`, then {lean}`x` or
+{lean}`y` acts by zero. -/
 theorem smul_eq_zero_or_of_mul_mul_smul_eq_zero [IsSimpleModule R M] {x y : R}
     (h : ∀ r : R, ∀ m : M, (x * r * y) • m = 0) :
     (∀ m : M, x • m = 0) ∨ ∀ m : M, y • m = 0 := by
@@ -98,9 +106,10 @@ theorem smul_eq_zero_or_of_mul_mul_smul_eq_zero [IsSimpleModule R M] {x y : R}
   obtain ⟨r, rfl⟩ := _root_.IsSimpleModule.toSpanSingleton_surjective R hm₂ m₁
   exact hm₁ (by simpa only [LinearMap.toSpanSingleton_apply, mul_smul] using h r m₂)
 
-/-- An element `a` of `R` that kills a nonzero vector `m₀` of the simple module `M` and commutes
-with every element of `R` modulo the annihilator of `M` kills all of `M`. Compare
-`TauCeti.forall_smul_eq_zero_of_ne_zero_of_smul_eq_zero`, for scalars commuting with `R`. -/
+/-- An element {lean}`a` of {lean}`R` that kills a nonzero vector {lean}`m₀` of the simple module
+{lean}`M` and commutes with every element of {lean}`R` modulo the annihilator of {lean}`M` kills all
+of {lean}`M`. Compare {name}`TauCeti.forall_smul_eq_zero_of_ne_zero_of_smul_eq_zero`, for scalars
+commuting with {lean}`R`. -/
 theorem smul_eq_zero_of_forall_commutator_smul_eq_zero [IsSimpleModule R M] {m₀ : M}
     (hm₀ : m₀ ≠ 0) {a : R} (ha : a • m₀ = 0) (hra : ∀ r : R, ∀ m : M, (a * r - r * a) • m = 0)
     (m : M) : a • m = 0 := by
@@ -110,7 +119,7 @@ theorem smul_eq_zero_of_forall_commutator_smul_eq_zero [IsSimpleModule R M] {m�
 
 end SimpleModule
 
-/-- **A product of two semisimple modules is semisimple.** -/
+/-- *A product of two semisimple modules is semisimple.* -/
 instance _root_.IsSemisimpleModule.prod [IsSemisimpleModule R M] [IsSemisimpleModule R N] :
     IsSemisimpleModule R (M × N) := by
   -- The plan is that of Mathlib's binary-product `IsSemisimpleRing` instance, one level down:
@@ -121,9 +130,10 @@ instance _root_.IsSemisimpleModule.prod [IsSemisimpleModule R M] [IsSemisimpleMo
   rw [LinearMap.range_inl, LinearMap.range_inr, Submodule.fst_sup_snd] at hsup
   exact .congr Submodule.topEquiv.symm
 
-/-- **A semisimple module has an idempotent endomorphism cutting out a complement of a kernel.**
-For a linear map `q` out of a semisimple module `M`, there is an idempotent `e` with `q ∘ e = q`
-whose range meets `ker q` only in `0`: the projection onto a complement of `ker q`. -/
+/-- *A semisimple module has an idempotent endomorphism cutting out a complement of a kernel.* For a
+linear map {lean}`q` out of a semisimple module {lean}`M`, there is an idempotent $`e` with
+$`q \circ e = q` whose range meets $`\ker q` only in $`0`: the projection onto a complement of
+$`\ker q`. -/
 theorem _root_.LinearMap.exists_isIdempotentElem_comp_eq_disjoint_ker [IsSemisimpleModule R M]
     (q : M →ₗ[R] N) :
     ∃ e : Module.End R M, IsIdempotentElem e ∧ q ∘ₗ e = q ∧
@@ -135,10 +145,10 @@ theorem _root_.LinearMap.exists_isIdempotentElem_comp_eq_disjoint_ker [IsSemisim
   rw [map_sub, sub_eq_zero] at hker
   exact hker.symm
 
-/-- **Linear maps from a semisimple module with a prescribed value.** Some `R`-linear map from
-the semisimple module `M` to an arbitrary module `N` sends `w` to `x` exactly when every scalar
-annihilating `w` annihilates `x`, that is, when
-`Ideal.torsionOf R M w ≤ Ideal.torsionOf R N x`. -/
+/-- *Linear maps from a semisimple module with a prescribed value.* Some {lean}`R`-linear map from
+the semisimple module {lean}`M` to an arbitrary module {lean}`N` sends {lean}`w` to {lean}`x`
+exactly when every scalar annihilating {lean}`w` annihilates {lean}`x`, that is, when
+{lean}`Ideal.torsionOf R M w ≤ Ideal.torsionOf R N x`. -/
 theorem _root_.IsSemisimpleModule.exists_apply_eq_iff [IsSemisimpleModule R M] {w : M} {x : N} :
     (∃ f : M →ₗ[R] N, f w = x) ↔ Ideal.torsionOf R M w ≤ Ideal.torsionOf R N x := by
   refine ⟨?_, fun h => ?_⟩
@@ -162,10 +172,11 @@ theorem _root_.IsSemisimpleModule.exists_apply_eq_iff [IsSemisimpleModule R M] {
     -- `Submodule R R` forms of the kernel condition block rewriting with `Submodule.liftQ_apply`
     exact one_smul R x
 
-/-- **Cyclic modules over a semisimple ring are generated by idempotents.** Over a semisimple ring,
-every element `v` of a module is fixed by an idempotent `f` whose left multiples meet the
-annihilator `Ideal.torsionOf R M v` only in zero: `c • v = 0` exactly when `c * f = 0`. Thus
-`c * f ↦ c • v` identifies the projective left ideal `R f` with the cyclic submodule `R ∙ v`. -/
+/-- *Cyclic modules over a semisimple ring are generated by idempotents.* Over a semisimple ring,
+every element {lean}`v` of a module is fixed by an idempotent $`f` whose left multiples meet the
+annihilator {lean}`Ideal.torsionOf R M v` only in zero: $`c \cdot v = 0` exactly when
+$`c \cdot f = 0`. Thus $`c \cdot f \mapsto c \cdot v` identifies the projective left ideal $`R f`
+with the cyclic submodule $`R \cdot v`. -/
 theorem _root_.IsSemisimpleRing.exists_isIdempotentElem_smul_eq_zero_iff [IsSemisimpleRing R]
     (v : M) :
     ∃ f : R, IsIdempotentElem f ∧ f • v = v ∧ ∀ c : R, c • v = 0 ↔ c * f = 0 := by
@@ -180,8 +191,9 @@ theorem _root_.IsSemisimpleRing.exists_isIdempotentElem_smul_eq_zero_iff [IsSemi
     rw [mul_assoc, hu.eq]
   · exact fun hc => ⟨c, hc.symm⟩
 
-/-- The regular module over a semisimple ring detects nonzero modules: if every linear map
-from `M` to `R` is zero, then `M` is zero. No finite-generation hypothesis is needed. -/
+/-- The regular module over a semisimple ring detects nonzero modules: if every linear map from
+{lean}`M` to {lean}`R` is zero, then {lean}`M` is zero. No finite-generation hypothesis is needed.
+-/
 theorem _root_.IsSemisimpleRing.subsingleton_of_subsingleton_linearMap [IsSemisimpleRing R]
     (h : Subsingleton (M →ₗ[R] R)) : Subsingleton M := by
   refine subsingleton_of_forall_eq 0 fun x => ?_
@@ -192,9 +204,10 @@ theorem _root_.IsSemisimpleRing.subsingleton_of_subsingleton_linearMap [IsSemisi
   have he0 : e = 0 := by simpa only [h.elim f 0, LinearMap.zero_apply] using hf.symm
   simpa only [he0, zero_smul] using hex.symm
 
-/-- **Every nontrivial module over a simple semisimple ring is a generator.** Its trace ideal
-`⨆ f : M →ₗ[R] R, range f` is a nonzero two-sided ideal of `R` (by
-`IsSemisimpleRing.subsingleton_of_subsingleton_linearMap`), hence equals `⊤` by simplicity of `R`.
+/-- *Every nontrivial module over a simple semisimple ring is a generator.* Its trace ideal
+{lean}`⨆ f : M →ₗ[R] R, LinearMap.range f` is a nonzero two-sided ideal of {lean}`R` (by
+{name}`IsSemisimpleRing.subsingleton_of_subsingleton_linearMap`), hence equals {lean}`(⊤ : Ideal R)`
+by simplicity of {lean}`R`.
 -/
 instance Module.IsGenerator.of_isSimpleRing [IsSimpleRing R] [IsSemisimpleRing R] [Nontrivial M] :
     Module.IsGenerator R M := by
@@ -219,9 +232,9 @@ instance Module.IsGenerator.of_isSimpleRing [IsSimpleRing R] [IsSemisimpleRing R
 
 /-! ### Semisimplicity along a surjective ring map -/
 
-/-- **Semisimplicity along a surjective ring map.** If `σ : R →+* S` is surjective and compatible
-with the actions of `R` and `S` on `M`, then `M` is semisimple over `R` exactly when it is
-semisimple over `S`. -/
+/-- *Semisimplicity along a surjective ring map.* If {lean}`σ : R →+* S` is surjective and
+compatible with the actions of {lean}`R` and {lean}`S` on {lean}`M`, then {lean}`M` is semisimple
+over {lean}`R` exactly when it is semisimple over {lean}`S`. -/
 theorem _root_.RingHom.isSemisimpleModule_iff_of_surjective {R S M : Type*} [Ring R] [Ring S]
     [AddCommGroup M] [Module R M] [Module S M] (σ : R →+* S) (hσ : Function.Surjective σ)
     (h : ∀ (r : R) (m : M), σ r • m = r • m) :
@@ -230,7 +243,7 @@ theorem _root_.RingHom.isSemisimpleModule_iff_of_surjective {R S M : Type*} [Rin
   exact LinearMap.isSemisimpleModule_iff_of_bijective (M' := M) (N' := M) (σ := σ)
     ⟨⟨id, fun _ _ ↦ rfl⟩, fun r m ↦ (h r m).symm⟩ Function.bijective_id
 
-/-- **Simplicity over `R` and over `R ⧸ I` agree** for an `R ⧸ I`-module. -/
+/-- *Simplicity over {lean}`R` and over $`R / I` agree* for an $`R / I`-module. -/
 theorem isSimpleModule_iff_of_isScalarTower_quotient {I : Ideal R} [I.IsTwoSided]
     [Module (R ⧸ I) M] [IsScalarTower R (R ⧸ I) M] :
     IsSimpleModule R M ↔ IsSimpleModule (R ⧸ I) M :=

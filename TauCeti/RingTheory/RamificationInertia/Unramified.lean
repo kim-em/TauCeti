@@ -8,6 +8,9 @@ module
 public import Mathlib.NumberTheory.RamificationInertia.Unramified
 public import TauCeti.RingTheory.LocalRing.Localization
 import Mathlib.RingTheory.DedekindDomain.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramifiedness, residue separability, and radical extensions of ideals
@@ -17,7 +20,7 @@ is one and its residue field extension is separable. The separability condition 
 the selected prime, rather than every prime above its contraction. This distinction matters
 over imperfect residue fields, where ramification index one alone does not imply unramifiedness.
 At a maximal prime over a maximal ideal the residue fields may be replaced by the quotient fields.
-In an integral extension with Dedekind target, `Algebra.IsUnramifiedIn.isRadical_map` shows
+In an integral extension with Dedekind target, {forward}`Algebra.IsUnramifiedIn.isRadical_map` shows
 that an ideal extended from an unramified maximal ideal is radical.
 -/
 
@@ -45,8 +48,8 @@ theorem isUnramifiedAt_iff_ramificationIdx_eq_one_and_isSeparable_residueField
       IsLocalRing.isMaximal_iff]
   rw [Algebra.isUnramifiedAt_iff_map_eq R (q.under R) q, he, and_comm]
 
-/-- At a maximal prime `q` over a maximal ideal `p`, unramifiedness is ramification index one
-together with separability of the extension of quotient fields `(S ⧸ q) / (R ⧸ p)`. -/
+/-- At a maximal prime {lean}`q` over a maximal ideal {lean}`p`, unramifiedness is ramification
+index one together with separability of the extension of quotient fields $`(S / q) / (R / p)`. -/
 theorem isUnramifiedAt_iff_ramificationIdx_eq_one_and_isSeparable_quotient
     (p : Ideal R) [p.IsMaximal] (q : Ideal S) [q.IsMaximal] [q.LiesOver p]
     [Algebra.EssFiniteType R S] :
@@ -57,9 +60,10 @@ theorem isUnramifiedAt_iff_ramificationIdx_eq_one_and_isSeparable_quotient
   rw [isUnramifiedAt_iff_ramificationIdx_eq_one_and_isSeparable_residueField,
     Algebra.isSeparable_residueField_iff]
 
-/-- At a maximal ideal `q` of `S` lying over the maximal ideal of a local ring `R`, separability
-of `(S ⧸ q) / (R ⧸ maximalIdeal R)` is equivalent to separability of
-`ResidueField (Localization.AtPrime q) / ResidueField R`. -/
+/-- At a maximal ideal {lean}`q` of {lean}`S` lying over the maximal ideal of a local ring
+{lean}`R`, separability of $`(S / q) / (R / \operatorname{maximalIdeal}(R))` is equivalent to
+separability of {lean}`IsLocalRing.ResidueField (Localization.AtPrime q)` /
+{lean}`IsLocalRing.ResidueField R`. -/
 theorem isSeparable_quotient_iff_residueField [IsLocalRing R] (q : Ideal S) [q.IsMaximal]
     [q.LiesOver (IsLocalRing.maximalIdeal R)] :
     letI := Ideal.Quotient.field (IsLocalRing.maximalIdeal R)

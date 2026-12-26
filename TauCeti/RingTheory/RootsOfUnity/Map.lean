@@ -8,10 +8,12 @@ module
 public import TauCeti.RingTheory.RootsOfUnity.PPower
 import TauCeti.Algebra.Group.Primary.Basic
 
-/-!
-# Maps on groups of `p`-power roots of unity
+set_option doc.verso true
 
-A monoid homomorphism restricts to a homomorphism on the groups of `p`-power roots of unity.
+/-!
+# Maps on groups of $`p`-power roots of unity
+
+A monoid homomorphism restricts to a homomorphism on the groups of $`p`-power roots of unity.
 These maps preserve identity and composition; a monoid isomorphism yields a group isomorphism.
 -/
 
@@ -22,7 +24,7 @@ namespace TauCeti
 variable (p : ℕ)
 variable {K L : Type*} [CommMonoid K] [CommMonoid L]
 
-/-- The map on `p`-power roots of unity induced by a monoid homomorphism. -/
+/-- The map on {lean}`p`-power roots of unity induced by a monoid homomorphism. -/
 def pPowerRootsOfUnityMap (f : K →* L) :
     pPowerRootsOfUnity p K →* pPowerRootsOfUnity p L :=
   MonoidHom.codRestrict
@@ -43,7 +45,7 @@ def pPowerRootsOfUnityMap (f : K →* L) :
     (pPowerRootsOfUnityMap p f x : Lˣ) = Units.map f x := by
   simp [pPowerRootsOfUnityMap]
 
-/-- Injective monoid homomorphisms induce injective maps on `p`-power roots of unity. -/
+/-- Injective monoid homomorphisms induce injective maps on {lean}`p`-power roots of unity. -/
 theorem pPowerRootsOfUnityMap_injective (f : K →* L)
     (hf : Function.Injective f) :
     Function.Injective (pPowerRootsOfUnityMap p f) := by
@@ -51,7 +53,7 @@ theorem pPowerRootsOfUnityMap_injective (f : K →* L)
   apply Subtype.ext
   exact Units.map_injective hf (congrArg Subtype.val h)
 
-/-- The identity monoid map acts trivially on the `p`-power roots. -/
+/-- The identity monoid map acts trivially on the {lean}`p`-power roots. -/
 @[simp] theorem pPowerRootsOfUnityMap_id :
     pPowerRootsOfUnityMap p (MonoidHom.id K) = MonoidHom.id _ := by
   ext x
@@ -65,7 +67,7 @@ theorem pPowerRootsOfUnityMap_injective (f : K →* L)
   ext x
   simp
 
-/-- A monoid isomorphism identifies its two groups of `p`-power roots of unity. -/
+/-- A monoid isomorphism identifies its two groups of {lean}`p`-power roots of unity. -/
 noncomputable def pPowerRootsOfUnityEquiv (f : K ≃* L) :
     pPowerRootsOfUnity p K ≃* pPowerRootsOfUnity p L :=
   (Units.mapEquiv f).primaryComponent p

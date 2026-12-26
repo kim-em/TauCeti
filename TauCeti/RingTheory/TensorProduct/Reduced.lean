@@ -19,30 +19,33 @@ import TauCeti.RingTheory.Localization.TensorProduct
 import TauCeti.RingTheory.Polynomial.Nilpotent
 import TauCeti.RingTheory.Smooth.GeometricallyReduced
 import TauCeti.RingTheory.TensorProduct.IsDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced tensor products after separable field extensions
 
 Extending the scalars of a reduced algebra by a separable algebraic field extension gives a reduced
-algebra, since the finite subextensions are étale. Consequently, if `F / E` is a separable algebraic
-extension of fields over `k` and `E ⊗[k] A` is reduced, then so is `F ⊗[k] A`.
-In particular, every reduced algebra over a perfect field is geometrically reduced.
-Localizing the first factor of a reduced tensor product keeps it reduced, so `RatFunc k ⊗[k] A` is
-reduced for every reduced `k`-algebra `A`.
-The tensor product of two reduced algebras over a perfect field is therefore reduced, with
-no finite-generation hypothesis on either factor.
-This supplies the reduced tensor square needed to form reductions of affine groups.
+algebra, since the finite subextensions are étale. Consequently, if $`F / E` is a separable
+algebraic extension of fields over $`k` and $`E \otimes_{k} A` is reduced, then so is
+$`F \otimes_{k} A`. In particular, every reduced algebra over a perfect field is geometrically
+reduced. Localizing the first factor of a reduced tensor product keeps it reduced, so
+{name}`RatFunc` $`k \otimes_{k} A` is reduced for every reduced $`k`-algebra $`A`. The tensor
+product of two reduced algebras over a perfect field is therefore reduced, with no finite-generation
+hypothesis on either factor. This supplies the reduced tensor square needed to form reductions of
+affine groups.
 
-Over an arbitrary field `k`, an algebra `A` is geometrically reduced as soon as `L ⊗[k] A` (or
-`A ⊗[k] L`) is reduced for one algebraically closed field `L` over `k`, since the algebraic
-closure of `k` embeds in `L` and the tensor product over a field preserves injections. Conversely,
-over any commutative ring `R`, geometric reducedness is preserved by arbitrary base change
-(`S ⊗[R] A` and `A ⊗[R] S`) and by localization, and in particular passes to any total quotient ring
-or `FractionRing` of `A ⊗[R] K`.
+Over an arbitrary field $`k`, an algebra $`A` is geometrically reduced as soon as $`L \otimes_{k} A`
+(or $`A \otimes_{k} L`) is reduced for one algebraically closed field $`L` over $`k`, since the
+algebraic closure of $`k` embeds in $`L` and the tensor product over a field preserves injections.
+Conversely, over any commutative ring $`R`, geometric reducedness is preserved by arbitrary base
+change ($`S \otimes_{R} A` and $`A \otimes_{R} S`) and by localization, and in particular passes to
+any total quotient ring or {name}`FractionRing` of $`A \otimes_{R} K`.
 
-Separability cannot be dropped: over a field `k` of prime characteristic `p`, if `A` contains an
-element `a ∉ k` with `a ^ p ∈ k`, then `a ⊗ 1 - 1 ⊗ a` is a nonzero nilpotent of `A ⊗[k] A`
-(`TauCeti.not_isReduced_tensorProduct_of_pow_char_mem_range`).
+Separability cannot be dropped: over a field $`k` of prime characteristic $`p`, if $`A` contains an
+element $`a \notin k` with $`a^p \in k`, then $`a \otimes 1 - 1 \otimes a` is a nonzero nilpotent of
+$`A \otimes_{k} A` ({forward}`TauCeti.not_isReduced_tensorProduct_of_pow_char_mem_range`).
 
 ## References
 
@@ -57,7 +60,8 @@ open scoped TensorProduct
 
 namespace Algebra.IsGeometricallyReduced
 
-/-- Geometric reducedness over any commutative ring is invariant under `R`-algebra isomorphism. -/
+/-- Geometric reducedness over any commutative ring is invariant under {lean}`R`-algebra
+isomorphism. -/
 theorem of_algEquiv {R A B : Type*} [CommRing R] [Ring A] [Ring B] [Algebra R A] [Algebra R B]
     [IsGeometricallyReduced R A] (e : A ≃ₐ[R] B) : IsGeometricallyReduced R B :=
   ⟨fun p _ ↦
@@ -66,8 +70,8 @@ theorem of_algEquiv {R A B : Type*} [CommRing R] [Ring A] [Ring B] [Algebra R A]
       e.symm
     isReduced_of_injective f f.injective⟩
 
-/-- A `k`-algebra `A` is geometrically reduced as soon as `L ⊗[k] A` is reduced for one
-algebraically closed field `L` over `k`. -/
+/-- A {lean}`k`-algebra {lean}`A` is geometrically reduced as soon as $`L \otimes_{k} A` is reduced
+for one algebraically closed field {lean}`L` over {lean}`k`. -/
 theorem of_isReduced_tensorProduct {k A : Type*} [Field k] [Ring A] [Algebra k A]
     (L : Type*) [Field L] [Algebra k L] [IsAlgClosed L] [IsReduced (L ⊗[k] A)] :
     IsGeometricallyReduced k A := by
@@ -76,8 +80,8 @@ theorem of_isReduced_tensorProduct {k A : Type*} [Field k] [Ring A] [Algebra k A
     (Algebra.TensorProduct.map (IsAlgClosed.lift : AlgebraicClosure k →ₐ[k] L) 1)
     (Module.Flat.rTensor_preserves_injective_linearMap _ (RingHom.injective _))
 
-/-- A `k`-algebra `A` is geometrically reduced as soon as `A ⊗[k] L` is reduced for one
-algebraically closed field `L` over `k`. -/
+/-- A {lean}`k`-algebra {lean}`A` is geometrically reduced as soon as $`A \otimes_{k} L` is reduced
+for one algebraically closed field {lean}`L` over {lean}`k`. -/
 theorem of_isReduced_tensorProduct' {k A : Type*} [Field k] [Ring A] [Algebra k A]
     (L : Type*) [Field L] [Algebra k L] [IsAlgClosed L] [IsReduced (A ⊗[k] L)] :
     IsGeometricallyReduced k A :=
@@ -107,8 +111,8 @@ instance isReduced_tensorProduct_of_isSeparable {k : Type*} [Field k] {A L : Typ
     Algebra.FinitePresentation.of_finiteType.mp inferInstance⟩
   exact isReduced_of_smooth A (A ⊗[k] B)
 
-/-- Let `F / E` be a separable algebraic extension of fields over `k`. If `E ⊗[k] A` is reduced,
-then so is `F ⊗[k] A`. -/
+/-- Let $`F / E` be a separable algebraic extension of fields over {lean}`k`. If $`E \otimes_{k} A`
+is reduced, then so is $`F \otimes_{k} A`. -/
 theorem isReduced_tensorProduct_of_isReduced_of_isSeparable (k : Type*) [CommRing k] {E F : Type*}
     [Field E] [Field F] [Algebra k E] [Algebra E F] [Algebra k F] [IsScalarTower k E F]
     [Algebra.IsSeparable E F] (A : Type*) [CommRing A] [Algebra k A] [hE : IsReduced (E ⊗[k] A)] :
@@ -118,8 +122,8 @@ theorem isReduced_tensorProduct_of_isReduced_of_isSeparable (k : Type*) [CommRin
     (Algebra.TensorProduct.comm E F (E ⊗[k] A))
   exact isReduced_of_injective e e.injective
 
-/-- Let `B` be a localization of the `k`-algebra `A`. If `A ⊗[k] L` is reduced, then so is
-`B ⊗[k] L`. -/
+/-- Let {lean}`B` be a localization of the {lean}`k`-algebra {lean}`A`. If $`A \otimes_{k} L` is
+reduced, then so is $`B \otimes_{k} L`. -/
 theorem isReduced_tensorProduct_of_isLocalization {k : Type*} [CommRing k] {A : Type*} [CommRing A]
     [Algebra k A] (M : Submonoid A) (B : Type*) [CommRing B] [Algebra k B] [Algebra A B]
     [IsScalarTower k A B] [IsLocalization M B] (L : Type*) [CommRing L] [Algebra k L]
@@ -135,8 +139,8 @@ theorem isReduced_tensorProduct_of_isLocalization {k : Type*} [CommRing k] {A : 
     (Localization (Algebra.algebraMapSubmonoid (A ⊗[k] L) M))
   exact isReduced_of_injective e e.injective
 
-/-- The tensor product of a reduced algebra over a domain `k` with the rational function field
-`RatFunc k` is reduced. -/
+/-- The tensor product of a reduced algebra over a domain {lean}`k` with the rational function field
+{lean}`RatFunc k` is reduced. -/
 instance isReduced_ratFunc_tensorProduct {k : Type*} [CommRing k] [IsDomain k] {A : Type*}
     [CommRing A] [IsReduced A] [Algebra k A] : IsReduced (RatFunc k ⊗[k] A) := by
   -- `k[X] ⊗[k] A = A[X]` is reduced, and `RatFunc k` is a localization of `k[X]`
@@ -187,7 +191,7 @@ instance instIsReducedTensorProductOfPerfectField
 
 end PerfectField
 
-/-- Geometric reducedness is preserved by arbitrary commutative base change `S ⊗[R] A`. -/
+/-- Geometric reducedness is preserved by arbitrary commutative base change $`S \otimes_{R} A`. -/
 instance isGeometricallyReduced_tensorProduct_left {R S A : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [CommRing A] [Algebra R A] [Algebra.IsGeometricallyReduced R A] :
     Algebra.IsGeometricallyReduced S (S ⊗[R] A) := by
@@ -229,16 +233,16 @@ section RightAlgebra
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
   Algebra.TensorProduct.right_isScalarTower
 
-/-- Geometric reducedness is preserved by arbitrary commutative base change `A ⊗[R] S` with the
-right `S`-algebra structure. -/
+/-- Geometric reducedness is preserved by arbitrary commutative base change $`A \otimes_{R} S` with
+the right {lean}`S`-algebra structure. -/
 theorem isGeometricallyReduced_tensorProduct_right {R A : Type*} [CommRing R] [CommRing A]
     [Algebra R A] [Algebra.IsGeometricallyReduced R A] (S : Type*) [CommRing S] [Algebra R S] :
     Algebra.IsGeometricallyReduced S (A ⊗[R] S) :=
   Algebra.IsGeometricallyReduced.of_algEquiv (Algebra.TensorProduct.commRight R S A)
 
-/-- If `A` is a geometrically reduced `R`-algebra and `K` is any commutative `R`-algebra, then any
-total quotient ring `Q` of `A ⊗[R] K` (viewed as a `K`-algebra via the right tensor factor) is
-geometrically reduced over `K`. -/
+/-- If {lean}`A` is a geometrically reduced {lean}`R`-algebra and {lean}`K` is any commutative
+{lean}`R`-algebra, then any total quotient ring {lean}`Q` of $`A \otimes_{R} K` (viewed as a
+{lean}`K`-algebra via the right tensor factor) is geometrically reduced over {lean}`K`. -/
 theorem isGeometricallyReduced_of_isFractionRing_tensorProduct
     {R A K Q : Type*} [CommRing R] [CommRing A] [Algebra R A] [Algebra.IsGeometricallyReduced R A]
     [CommRing K] [Algebra R K] [CommRing Q] [Algebra (A ⊗[R] K) Q] [Algebra K Q]
@@ -247,8 +251,8 @@ theorem isGeometricallyReduced_of_isFractionRing_tensorProduct
   have := isGeometricallyReduced_tensorProduct_right (R := R) (A := A) K
   isGeometricallyReduced_of_isLocalization (nonZeroDivisors (A ⊗[R] K)) Q
 
-/-- If `A` is a geometrically reduced `R`-algebra, then `FractionRing (A ⊗[R] K)` is geometrically
-reduced over `K` for every commutative `R`-algebra `K`. -/
+/-- If {lean}`A` is a geometrically reduced {lean}`R`-algebra, then {lean}`FractionRing (A ⊗[R] K)`
+is geometrically reduced over {lean}`K` for every commutative {lean}`R`-algebra {lean}`K`. -/
 theorem isGeometricallyReduced_fractionRing_tensorProduct
     (R A K : Type*) [CommRing R] [CommRing A] [Algebra R A] [Algebra.IsGeometricallyReduced R A]
     [CommRing K] [Algebra R K] :
@@ -257,9 +261,10 @@ theorem isGeometricallyReduced_fractionRing_tensorProduct
 
 end RightAlgebra
 
-/-- If `k` has prime characteristic `p` and `A` contains an element `a` not in the image of `k`
-with `a ^ p` in the image of `k`, then `A ⊗[k] A` is not reduced: `a ⊗ 1 - 1 ⊗ a` is a nonzero
-nilpotent, as its `p`-th power is `a ^ p ⊗ 1 - 1 ⊗ a ^ p = 0`. -/
+/-- If {lean}`k` has prime characteristic {lean}`p` and {lean}`A` contains an element {lean}`a` not
+in the image of {lean}`k` with $`a^p` in the image of {lean}`k`, then $`A \otimes_{k} A` is not
+reduced: $`a \otimes 1 - 1 \otimes a` is a nonzero nilpotent, as its {lean}`p`-th power is
+$`a^p \otimes 1 - 1 \otimes a^p = 0`. -/
 theorem not_isReduced_tensorProduct_of_pow_char_mem_range {k A : Type*} [Field k] [CommRing A]
     [Algebra k A] (p : ℕ) [Fact p.Prime] [CharP k p] {a : A}
     (ha : a ∉ Set.range (algebraMap k A)) (hap : a ^ p ∈ Set.range (algebraMap k A)) :

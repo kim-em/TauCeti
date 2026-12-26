@@ -8,6 +8,9 @@ module
 public import TauCeti.RingTheory.Jacobson.Semiprimary
 public import TauCeti.RingTheory.Length
 public import TauCeti.RingTheory.Uniserial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The descending radical filtration of a uniserial module
@@ -20,15 +23,15 @@ The order isomorphism below packages this classification as an equivalence of or
 
 ## Main results
 
-* `TauCeti.length_radicalPower` computes the length of every term.
-* `TauCeti.radicalPowerOrderIso` identifies the submodule lattice with a finite chain in
+* {forward}`TauCeti.length_radicalPower` computes the length of every term.
+* {forward}`TauCeti.radicalPowerOrderIso` identifies the submodule lattice with a finite chain in
   reverse order.
-* `TauCeti.compositionSeries_eq_radicalCompositionSeries` identifies every full composition
+* {forward}`TauCeti.compositionSeries_eq_radicalCompositionSeries` identifies every full composition
   series with this same chain.
 
 ## References
 
-* W. Crawley-Boevey, *Representations of Algebras* (2025), §1.11, Lemma (3)(iii).
+* W. Crawley-Boevey, _Representations of Algebras_ (2025), §1.11, Lemma (3)(iii).
 -/
 
 public section
@@ -114,7 +117,7 @@ quotient. The ambient uniserial module may have infinite length. -/
   simpa only [RelSeries.apply_zero, ht₀, Fin.val_rev_zero, Nat.pred_succ, ht] using
     (compositionSeries_apply_eq_radicalPower R M t ht₁ 0).symm
 
-/-- The length of the `n`th radical power is the ambient length minus `n` in `ℕ∞`.
+/-- The length of the {lean}`n`th radical power is the ambient length minus {lean}`n` in {lean}`ℕ∞`.
 This holds even when a nonzero radical term has no maximal submodule. -/
 theorem length_radicalPower (n : ℕ) :
     Module.length R (radicalPower R M n) = Module.length R M - (n : ℕ∞) := by
@@ -202,8 +205,8 @@ theorem length_quotient_radicalPower (n : ℕ) :
         comap_radicalPower_succ, length_radicalPower_layer R M hn, ih]
       simp [min_eq_left hlength.le, min_eq_left hsucc, add_comm]
 
-/-- Cap both indices at the ambient length, then subtract the capped `i` from the capped
-`j` using truncated subtraction. Reversed indices give a subquotient of length zero. -/
+/-- Cap both indices at the ambient length, then subtract the capped {lean}`i` from the capped
+{lean}`j` using truncated subtraction. Reversed indices give a subquotient of length zero. -/
 theorem length_radicalPower_quotient (i j : ℕ) :
     Module.length R (radicalPower R M i ⧸
       (radicalPower R M j).comap (radicalPower R M i).subtype) =
@@ -221,8 +224,8 @@ theorem length_radicalPower_quotient (i j : ℕ) :
 
 end Ranked
 
-/-- For `j ≤ (Module.length R M).toNat`, containment of the `i`th power in the `j`th is
-equivalent to `j ≤ i`. At infinite length this bound allows only `j = 0`. -/
+/-- For {lean}`j ≤ (Module.length R M).toNat`, containment of the {lean}`i`th power in the
+{lean}`j`th is equivalent to $`j \le i`. At infinite length this bound allows only $`j = 0`. -/
 theorem radicalPower_le_radicalPower_iff {i j : ℕ} (hj : j ≤ (Module.length R M).toNat) :
     radicalPower R M i ≤ radicalPower R M j ↔ j ≤ i := by
   by_cases hinf : Module.length R M = ⊤
@@ -306,7 +309,7 @@ private theorem radicalCompositionSeries_step (i : Fin (Module.length R M).toNat
   omega
 
 /-- The canonical composition series, in Mathlib's increasing convention. Its entry of rank
-`i` is the radical power of index `d − i`, where `d` is the natural-number value of
+$`i` is the radical power of index $`d - i`, where $`d` is the natural-number value of
 the composition length. At infinite length this series consists only of the top submodule. -/
 noncomputable def radicalCompositionSeries :
     CompositionSeries (Submodule R M) where
@@ -314,7 +317,8 @@ noncomputable def radicalCompositionSeries :
   toFun i := radicalPower R M ((Module.length R M).toNat - i.val)
   step := radicalCompositionSeries_step R M
 
-/-- At index `i` the increasing series takes the radical power of index `length − i`. -/
+/-- At index {lean}`i` the increasing series takes the radical power of index
+{lean}`(Module.length R M).toNat - i.val`. -/
 @[simp] theorem radicalCompositionSeries_apply
     (i : Fin ((radicalCompositionSeries R M).length + 1)) :
     radicalCompositionSeries R M i = radicalPower R M ((Module.length R M).toNat - i.val) := by

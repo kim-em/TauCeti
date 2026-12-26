@@ -12,38 +12,44 @@ import TauCeti.RingTheory.AdicCompletion.DerivedComplete.CompleteFiltration
 import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Quotient
 import TauCeti.RingTheory.Ideal.Dual
 import TauCeti.RingTheory.Ideal.Quotient.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A transversal prism is complete for the ideals `I_r`
+# A transversal prism is complete for the ideals $`I_r`
 
-Let `(A, I)` be a transversal prism and `I_r = I · φ(I) A ⋯ φ^(r - 1)(I) A`
-(`TauCeti.Prismatic.BKTwist.Ir`). Following Bhatt and Lurie (§2.2), `A` is the inverse limit of
-the quotients `A / I_r`, and also of the quotients `A / φ(I_r) A`: the decreasing filtrations
-`r ↦ I_r` and `r ↦ φ(I_r) A` of `A` are complete and separated
-(`TauCeti.IsCompleteFiltration`). These are the inverse systems along which the Breuil–Kisin twist
-`A{1} = lim_r I_r / I_r ^ 2` is built, and, through `φ^* I_r ≃ I⁻¹ I_(r + 1)`, its Frobenius.
+Let $`(A, I)` be a transversal prism and $`I_r = I \cdot \varphi(I) A \cdots \varphi^{r - 1}(I) A`
+({name}`TauCeti.Prismatic.BKTwist.Ir`). Following Bhatt and Lurie (§2.2), $`A` is the inverse limit
+of the quotients $`A / I_r`, and also of the quotients $`A / \varphi(I_r) A`: the decreasing
+filtrations $`r \mapsto I_r` and $`r \mapsto \varphi(I_r) A` of $`A` are complete and separated
+({name}`TauCeti.IsCompleteFiltration`). These are the inverse systems along which the Breuil–Kisin
+twist $`A\{1\} = \lim_r I_r / I_r^2` is built, and, through
+$`\varphi^* I_r \simeq I^{-1} I_{r + 1}`, its Frobenius.
 
-These topologies are finer than the `(p, I)`-adic one, as `I_r ⊆ (p, I) ^ r`. They differ from it
-unless `A = 0`: `p` is not topologically nilpotent for them, as `A / I_r` has no `p`-torsion. Both
-results apply the completeness criterion
-`TauCeti.IsDerivedComplete.isCompleteFiltration_of_le_pow` for `J = (p, I)` and `g = p`. Its main
-input is that, modulo `p`, the ideals `I_r` cut out a separated filtration: `⋂_r (I_r + (p)) = (p)`
-(`TauCeti.Prism.IsTransversal.iInf_Ir_sup_span_natCast`). An element `x` of this intersection
-is, modulo `p`, a combination `∑ aᵢ fᵢ(y)` with `aᵢ ∈ I`, `fᵢ : I → A` and `y ∈ I_(r + 1)`
-congruent to `x`; since `I_(r + 1) = I · φ(I_r) A` and `φ(I_r) A ⊆ I_r + (p)`, the `fᵢ(y)` lie in
-the intersection again. So the intersection is `I` times itself modulo `p`, and it vanishes by
-derived Nakayama, because `A / p` is derived `I`-complete. Transversality makes `fᵢ(y)`
-independent of `r` modulo `p`.
+These topologies are finer than the $`(p, I)`-adic one, as $`I_r \subseteq (p, I)^r`. They differ
+from it unless $`A = 0`: $`p` is not topologically nilpotent for them, as $`A / I_r` has no
+$`p`-torsion. Both results apply the completeness criterion
+{name}`TauCeti.IsDerivedComplete.isCompleteFiltration_of_le_pow` for $`J = (p, I)` and $`g = p`. Its
+main input is that, modulo $`p`, the ideals $`I_r` cut out a separated filtration:
+$`\bigcap_r (I_r + (p)) = (p)` ({forward}`TauCeti.Prism.IsTransversal.iInf_Ir_sup_span_natCast`). An
+element $`x` of this intersection is, modulo $`p`, a combination $`\sum a_i f_i(y)` with
+$`a_i \in I`, $`f_i : I \to A` and $`y \in I_{r + 1}` congruent to $`x`; since
+$`I_{r + 1} = I \cdot \varphi(I_r) A` and $`\varphi(I_r) A \subseteq I_r + (p)`, the $`f_i(y)` lie
+in the intersection again. So the intersection is $`I` times itself modulo $`p`, and it vanishes by
+derived Nakayama, because $`A / p` is derived $`I`-complete. Transversality makes $`f_i(y)`
+independent of $`r` modulo $`p`.
 
 ## Main results
 
-* `TauCeti.Prism.IsTransversal.iInf_Ir_sup_span_natCast`: `⋂_r (I_r + (p)) = (p)`.
-* `TauCeti.Prism.IsTransversal.isCompleteFiltration_Ir`: `A = lim_r A / I_r`.
-* `TauCeti.Prism.IsTransversal.isCompleteFiltration_map_Ir`: `A = lim_r A / φ(I_r) A`.
+* {forward}`TauCeti.Prism.IsTransversal.iInf_Ir_sup_span_natCast`: $`\bigcap_r (I_r + (p)) = (p)`.
+* {forward}`TauCeti.Prism.IsTransversal.isCompleteFiltration_Ir`: $`A = \lim_r A / I_r`.
+* {forward}`TauCeti.Prism.IsTransversal.isCompleteFiltration_map_Ir`:
+  $`A = \lim_r A / \varphi(I_r) A`.
 
 ## References
 
-* B. Bhatt and J. Lurie, *Absolute prismatic cohomology*, arXiv:2201.06120, §2.2 and
+* B. Bhatt and J. Lurie, _Absolute prismatic cohomology_, arXiv:2201.06120, §2.2 and
   Construction 2.2.14.
 -/
 
@@ -58,10 +64,11 @@ variable {p : ℕ} [Fact p.Prime] {B : Type*} [CommRing B] [DeltaRing p B] {P : 
 variable (hP : P.IsTransversal)
 include hP
 
-/-- Modulo `p`, the intersection `K = ⋂_r (I_r + (p))` of a transversal prism is `I K`. Write an
-element of `K` as `y_r + (p)` with `y_r ∈ I_(r + 1) = I · φ(I_r) B`; for a functional `f` on `I`,
-`f(y_r) ∈ φ(I_r) B ⊆ I_r + (p)`, and `f(y_0) ≡ f(y_r)` modulo `p` by transversality. As `I` is
-projective, `y_0 ∈ K I` (`Module.forall_dual_apply_mem_iff`). -/
+/-- Modulo {lean}`p`, the intersection $`K = \bigcap_r (I_r + (p))` of a transversal prism is
+$`I K`. Write an element of $`K` as $`y_r + (p)` with $`y_r \in I_{r + 1} = I \cdot \varphi(I_r) B`;
+for a functional $`f` on $`I`, $`f(y_r) \in \varphi(I_r) B \subseteq I_r + (p)`, and
+$`f(y_0) \equiv f(y_r)` modulo {lean}`p` by transversality. As $`I` is projective, $`y_0 \in K I`
+({name}`Module.forall_dual_apply_mem_iff`). -/
 private theorem iInf_Ir_sup_span_le :
     ⨅ r, (Ir (frobenius p B) P.ideal r ⊔ span {(p : B)}) ≤
       P.ideal * (⨅ r, (Ir (frobenius p B) P.ideal r ⊔ span {(p : B)})) ⊔ span {(p : B)} := by
@@ -100,8 +107,8 @@ private theorem iInf_Ir_sup_span_le :
   rw [← hyz 0]
   exact add_mem (mem_sup_left hmem) (mem_sup_right (hz 0))
 
-/-- **`B ⧸ p` is separated for the ideals `I_r`.** For a transversal prism `(B, I)`,
-`⋂_r (I_r + (p)) = (p)`. -/
+/-- *$`B / p` is separated for the ideals $`I_r`.* For a transversal prism $`(B, I)`,
+$`\bigcap_r (I_r + (p)) = (p)`. -/
 theorem iInf_Ir_sup_span_natCast :
     ⨅ r, (Ir (frobenius p B) P.ideal r ⊔ span {(p : B)}) = span {(p : B)} := by
   set K := ⨅ r, (Ir (frobenius p B) P.ideal r ⊔ span {(p : B)})
@@ -136,9 +143,9 @@ theorem iInf_Ir_sup_span_natCast :
   have hx' := (hmem x).mpr hx
   rwa [hbot, Submodule.mem_bot, Submodule.Quotient.mk_eq_zero] at hx'
 
-/-- **A transversal prism is complete for the ideals `I_r`.** For a transversal prism `(B, I)`,
-the filtration `r ↦ I_r` of `B` is complete and separated, so that `B = lim_r B / I_r` (Bhatt and
-Lurie, §2.2). -/
+/-- *A transversal prism is complete for the ideals $`I_r`.* For a transversal prism $`(B, I)`, the
+filtration $`r \mapsto I_r` of {lean}`B` is complete and separated, so that $`B = \lim_r B / I_r`
+(Bhatt and Lurie, §2.2). -/
 theorem isCompleteFiltration_Ir : IsCompleteFiltration (Ir (frobenius p B) P.ideal) := by
   have hφ := isFrobeniusLift_frobenius p B
   refine P.isDerivedComplete.isCompleteFiltration_of_le_pow
@@ -149,9 +156,9 @@ theorem isCompleteFiltration_Ir : IsCompleteFiltration (Ir (frobenius p B) P.ide
   rw [map_natCast]
   exact hP.isLeftRegular_natCast_quotient_Ir r
 
-/-- **A transversal prism is complete for the ideals `φ(I_r) B`.** For a transversal prism
-`(B, I)`, the filtration `r ↦ φ(I_r) B` of `B` is complete and separated, so that
-`B = lim_r B / φ(I_r) B` (Bhatt and Lurie, §2.2). -/
+/-- *A transversal prism is complete for the ideals $`\varphi(I_r) B`.* For a transversal prism
+$`(B, I)`, the filtration $`r \mapsto \varphi(I_r) B` of {lean}`B` is complete and separated, so
+that $`B = \lim_r B / \varphi(I_r) B` (Bhatt and Lurie, §2.2). -/
 theorem isCompleteFiltration_map_Ir :
     IsCompleteFiltration fun r => (Ir (frobenius p B) P.ideal r).map (frobenius p B) := by
   have hφ := isFrobeniusLift_frobenius p B

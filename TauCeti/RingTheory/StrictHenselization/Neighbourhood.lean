@@ -11,33 +11,41 @@ public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.RingTheory.Etale.JacobianOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed étale neighbourhoods
 
 Étale algebras with a map to a fixed commutative algebra form the indexing category for strict
-henselization. For `R : Type u` and `Ω : Type v`, source algebras live in `Type (max u v)`. The
-target is lifted to this universe, so the base algebra and tensor-product refinements belong to
-the same category even when the base and target have different universes. The structure map of a
-neighbourhood therefore lands in `ULift Ω`, and `Neighbourhood.point` is the corresponding
-`R`-algebra map to `Ω`.
+henselization. For {forward_lean}`(R : Type u)` and {forward_lean}`(Ω : Type v)`, source algebras
+live in {forward_lean}`Type (max u v)`. The target is lifted to this universe, so the base algebra
+and tensor-product refinements belong to the same category even when the base and target have
+different universes. The structure map of a neighbourhood therefore lands in
+{forward_lean}`ULift Ω`, and
+{forward (full := TauCeti.StrictHenselization.Neighbourhood.point)}`Neighbourhood.point` is the
+corresponding $`R`-algebra map to $`\Omega`.
 
 Localizing a neighbourhood at an element whose point is a unit gives a refinement in which that
 element is a unit. A polynomial with a simple root at the point has a root with that same image in
 a further neighbourhood.
 
-This file records the underlying `R`-algebra map to `Ω` (`Neighbourhood.point`), constructors
-`Neighbourhood.mk'` and `Neighbourhood.homMk'` from algebra maps compatible with the points, an
-extensionality lemma for morphisms, and the refinement `Neighbourhood.away` of a neighbourhood by
-inverting an element that is a unit at the point.
+This file records the underlying $`R`-algebra map to $`\Omega`
+({forward (full := TauCeti.StrictHenselization.Neighbourhood.point)}`Neighbourhood.point`),
+constructors {forward (full := TauCeti.StrictHenselization.Neighbourhood.mk')}`Neighbourhood.mk'`
+and {forward (full := TauCeti.StrictHenselization.Neighbourhood.homMk')}`Neighbourhood.homMk'` from
+algebra maps compatible with the points, an extensionality lemma for morphisms, and the refinement
+{forward (full := TauCeti.StrictHenselization.Neighbourhood.away)}`Neighbourhood.away` of a
+neighbourhood by inverting an element that is a unit at the point.
 
 ## References
 
 * Stacks Project, Tags 04GP and 04GW.
-* `TauCeti.JacobianOpenAlgebra`, for adjoining a root and inverting its derivative without a
+* {name}`TauCeti.JacobianOpenAlgebra`, for adjoining a root and inverting its derivative without a
   monicness assumption.
-* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at `9a20b3f`,
-  `StrictHenselizationConstruction.lean`, `PointedEtaleNeighborhood`.
+* Taylor Dupuy, Thomas Tucker, and Zhuoran Wang, pcfawd-formalization at commit 9a20b3f,
+  file StrictHenselizationConstruction.lean, the source's PointedEtaleNeighborhood structure.
 -/
 
 public section
@@ -50,7 +58,7 @@ namespace TauCeti.StrictHenselization
 
 variable (R : Type u) (Ω : Type v) [CommRing R] [CommRing Ω] [Algebra R Ω]
 
-/-- An étale algebra equipped with a point valued in the universe lift of `Ω`. -/
+/-- An étale algebra equipped with a point valued in the universe lift of {lean}`Ω`. -/
 def IsPointedNeighbourhood : ObjectProperty (Over (CommAlgCat.of R (ULift.{u} Ω))) :=
   fun point ↦ Algebra.Etale R point.left
 
@@ -71,11 +79,11 @@ variable {R Ω}
 instance etale (B : Neighbourhood R Ω) : Algebra.Etale R B.obj.left :=
   (isPointedNeighbourhood_iff R Ω B.obj).mp B.property
 
-/-- The `R`-algebra map to `Ω` underlying the point of a pointed neighbourhood. -/
+/-- The {lean}`R`-algebra map to {lean}`Ω` underlying the point of a pointed neighbourhood. -/
 def point (B : Neighbourhood R Ω) : B.obj.left →ₐ[R] Ω :=
   ULift.algEquiv.toAlgHom.comp B.obj.hom.hom
 
-/-- The point of a neighbourhood is the structure map followed by `ULift.down`. -/
+/-- The point of a neighbourhood is the structure map followed by {name}`ULift.down`. -/
 theorem point_apply (B : Neighbourhood R Ω) (x : B.obj.left) :
     B.point x = (B.obj.hom.hom x).down :=
   (rfl)
@@ -111,7 +119,7 @@ theorem point_comp_hom {B C : Neighbourhood R Ω} (f : B ⟶ C) :
   ext x
   exact congrArg ULift.down (DFunLike.congr_fun (congrArg CommAlgCat.Hom.hom f.hom.w) x)
 
-/-- The elementwise form of `point_comp_hom`. -/
+/-- The elementwise form of {name}`point_comp_hom`. -/
 @[simp]
 theorem point_hom_apply {B C : Neighbourhood R Ω} (f : B ⟶ C) (x : B.obj.left) :
     C.point (f.hom.left.hom x) = B.point x :=
@@ -124,15 +132,15 @@ theorem isUnit_point_of_isUnit_hom {B C : Neighbourhood R Ω} {y : B.obj.left} (
   rw [← point_hom_apply f y]
   exact hf.map C.point
 
-/-- The pointed neighbourhood given by an étale `R`-algebra `A` and an `R`-algebra map
-`A → Ω`. -/
+/-- The pointed neighbourhood given by an étale {lean}`R`-algebra {lean}`A` and an {lean}`R`-algebra
+map $`A \to \Omega`. -/
 -- Exposed because the carrier of `mk' A pt` is `A` by definitional unfolding.
 @[expose] def mk' (A : Type (max u v)) [CommRing A] [Algebra R A] [Algebra.Etale R A]
     (pt : A →ₐ[R] Ω) : Neighbourhood R Ω :=
   ⟨Over.mk (CommAlgCat.ofHom (ULift.algEquiv.symm.toAlgHom.comp pt)),
     (isPointedNeighbourhood_iff R Ω _).2 (by simpa only [Over.mk_left] using ‹Algebra.Etale R A›)⟩
 
-/-- The point of `mk' A pt` is `pt`. -/
+/-- The point of {lean}`mk' A pt` is {lean}`pt`. -/
 @[simp]
 theorem point_mk' (A : Type (max u v)) [CommRing A] [Algebra R A] [Algebra.Etale R A]
     (pt : A →ₐ[R] Ω) : (mk' A pt).point = pt :=
@@ -146,27 +154,27 @@ def homMk' {B C : Neighbourhood R Ω} (f : B.obj.left →ₐ[R] C.obj.left)
       ext x
       exact DFunLike.congr_fun h x)))
 
-/-- The underlying algebra map of `homMk' f h` is `f`. -/
+/-- The underlying algebra map of {lean}`homMk' f h` is {lean}`f`. -/
 @[simp]
 theorem homMk'_hom_left_hom {B C : Neighbourhood R Ω} (f : B.obj.left →ₐ[R] C.obj.left)
     (h : C.point.comp f = B.point) : (homMk' f h).hom.left.hom = f :=
   (rfl)
 
-/-- Inverting an element `y` of a pointed neighbourhood that is a unit at the point gives a
+/-- Inverting an element {lean}`y` of a pointed neighbourhood that is a unit at the point gives a
 pointed neighbourhood, with the point extended to the localization. -/
 -- Exposed because `point_away` and `awayHom` state the carrier is `Localization.Away y`.
 @[expose] noncomputable def away (B : Neighbourhood R Ω) (y : B.obj.left)
     (hy : IsUnit (B.point y)) : Neighbourhood R Ω :=
   mk' (Localization.Away y) (IsLocalization.Away.liftAlgHom y (f := B.point) hy)
 
-/-- The point of `away B y hy` extends the point of `B`. -/
+/-- The point of {lean}`away B y hy` extends the point of {lean}`B`. -/
 @[simp]
 theorem point_away (B : Neighbourhood R Ω) (y : B.obj.left) (hy : IsUnit (B.point y)) :
     (away B y hy).point =
       IsLocalization.Away.liftAlgHom (S := Localization.Away y) y (f := B.point) hy :=
   (rfl)
 
-/-- The refinement from a pointed neighbourhood to its inversion at `y`. -/
+/-- The refinement from a pointed neighbourhood to its inversion at {lean}`y`. -/
 noncomputable def awayHom (B : Neighbourhood R Ω) (y : B.obj.left)
     (hy : IsUnit (B.point y)) : B ⟶ away B y hy :=
   homMk' (IsScalarTower.toAlgHom R B.obj.left (Localization.Away y)) (by
@@ -174,21 +182,21 @@ noncomputable def awayHom (B : Neighbourhood R Ω) (y : B.obj.left)
     ext x
     exact IsLocalization.Away.lift_eq (S := Localization.Away y) _ hy x)
 
-/-- The refinement `awayHom` is the localization map. -/
+/-- The refinement {name}`awayHom` is the localization map. -/
 @[simp]
 theorem awayHom_hom_left_hom (B : Neighbourhood R Ω) (y : B.obj.left)
     (hy : IsUnit (B.point y)) :
     (awayHom B y hy).hom.left.hom = IsScalarTower.toAlgHom R B.obj.left (Localization.Away y) :=
   (rfl)
 
-/-- The refinement `awayHom` sends `y` to a unit. -/
+/-- The refinement {name}`awayHom` sends {lean}`y` to a unit. -/
 theorem isUnit_awayHom (B : Neighbourhood R Ω) (y : B.obj.left) (hy : IsUnit (B.point y)) :
     IsUnit ((awayHom B y hy).hom.left.hom y) := by
   rw [awayHom_hom_left_hom]
   exact IsLocalization.Away.algebraMap_isUnit (S := Localization.Away y) y
 
-/-- The universal property of `away`: a morphism `f : B ⟶ C` that sends `y` to a unit factors
-through `awayHom B y _`. -/
+/-- The universal property of {name}`away`: a morphism $`f : B \longrightarrow C` that sends
+{lean}`y` to a unit factors through {lean}`awayHom B y _`. -/
 noncomputable def awayLift {B C : Neighbourhood R Ω} (y : B.obj.left)
     (f : B ⟶ C) (hf : IsUnit (f.hom.left.hom y)) :
     away B y (isUnit_point_of_isUnit_hom f hf) ⟶ C :=
@@ -205,8 +213,8 @@ noncomputable def awayLift {B C : Neighbourhood R Ω} (y : B.obj.left)
         (IsLocalization.Away.lift_eq (S := Localization.Away y) y
           (isUnit_point_of_isUnit_hom f hf) x).symm))
 
-/-- The underlying algebra map of `awayLift` is the localization lift of the underlying map of
-`f`. -/
+/-- The underlying algebra map of {name}`awayLift` is the localization lift of the underlying map of
+{lean}`f`. -/
 @[simp]
 theorem awayLift_hom_left_hom {B C : Neighbourhood R Ω} (y : B.obj.left)
     (f : B ⟶ C) (hf : IsUnit (f.hom.left.hom y)) :
@@ -214,7 +222,7 @@ theorem awayLift_hom_left_hom {B C : Neighbourhood R Ω} (y : B.obj.left)
       IsLocalization.Away.liftAlgHom (S := Localization.Away y) y (f := f.hom.left.hom) hf :=
   (rfl)
 
-/-- The factorization `awayLift` composed with `awayHom` is the original morphism. -/
+/-- The factorization {name}`awayLift` composed with {name}`awayHom` is the original morphism. -/
 @[simp]
 theorem awayHom_comp_awayLift {B C : Neighbourhood R Ω} (y : B.obj.left)
     (f : B ⟶ C) (hf : IsUnit (f.hom.left.hom y)) :
@@ -223,7 +231,7 @@ theorem awayHom_comp_awayLift {B C : Neighbourhood R Ω} (y : B.obj.left)
   ext x
   exact IsLocalization.Away.lift_eq (S := Localization.Away y) y hf x
 
-/-- Morphisms out of `away B y hy` are determined by their composite with `awayHom`. -/
+/-- Morphisms out of {lean}`away B y hy` are determined by their composite with {name}`awayHom`. -/
 theorem away_hom_ext {B C : Neighbourhood R Ω} {y : B.obj.left} {hy : IsUnit (B.point y)}
     {g h : away B y hy ⟶ C} (H : awayHom B y hy ≫ g = awayHom B y hy ≫ h) : g = h :=
   hom_ext (Localization.algHom_ext (Submonoid.powers y) (congrArg (fun k => k.hom.left.hom) H))
@@ -238,7 +246,7 @@ theorem exists_refinement_isUnit (B : Neighbourhood R Ω) (b : B.obj.left)
 
 /-- A simple root at the point of a pointed étale neighbourhood lifts to a root in a further
 pointed étale neighbourhood, with exactly the prescribed image under its point. Inverting the
-derivative after adjoining the root makes the refinement étale even when `p` is not monic. -/
+derivative after adjoining the root makes the refinement étale even when {lean}`p` is not monic. -/
 theorem exists_refinement_isRoot (B : Neighbourhood R Ω)
     (p : Polynomial B.obj.left) (a : Ω)
     (ha : p.eval₂ B.point.toRingHom a = 0)

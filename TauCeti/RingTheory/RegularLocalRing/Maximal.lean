@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.RegularLocalRing.Basic
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 
+set_option doc.verso true
+
 /-!
 # Testing regularity at maximal ideals
 

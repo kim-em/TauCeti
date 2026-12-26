@@ -10,45 +10,52 @@ public import TauCeti.RingTheory.RingHom.Free
 public import TauCeti.RingTheory.SplitAlgebra.Basic
 
 import TauCeti.LinearAlgebra.Dual.Divisibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hochster's endomorphism criterion for splitting
 
-Let `(R, 𝔪)` be a local ring and `σ : R →+* R` an endomorphism over which `R` is free
-(`RingHom.Free σ`), and let `S` be an `R`-algebra with a ring endomorphism `τ` restricting to `σ`
-on `R`. If some `R`-linear functional `λ : S → R` has `λ 1 ∉ σʲ(𝔪) R` for some `j`, then `S` is
-split over `R`: writing `λ 1` in a basis of `R` over `σʲ`, one coordinate is a unit, and the
-corresponding coordinate functional `μ`, which is linear along `σʲ`, gives the retraction
-`μ ∘ λ ∘ τʲ`.
+Let $`(R, \mathfrak{m})` be a local ring and $`\sigma : R \to R` (a ring homomorphism) an
+endomorphism over which $`R` is free ({name}`RingHom.Free` σ), and let $`S` be an $`R`-algebra with
+a ring endomorphism $`\tau` restricting to $`\sigma` on $`R`. If some $`R`-linear functional
+$`\lambda : S \to R` has $`\lambda(1) \notin \sigma^j(\mathfrak{m}) R` for some $`j`, then $`S` is
+split over $`R`: writing $`\lambda(1)` in a basis of $`R` over $`\sigma^j`, one coordinate is a
+unit, and the corresponding coordinate functional $`\mu`, which is linear along $`\sigma^j`, gives
+the retraction $`\mu \circ \lambda \circ \tau^j`.
 
-Hochster's criterion makes this applicable to every nonzero functional. Suppose that `r ∈ R` is
-`0` or a nonzerodivisor with `⋂ₙ rⁿ R = 0` and that `⋂ⱼ σʲ(𝔪) R ⊆ r R`. If every functional
-took its value at `1` in `r R`, then, since `λ s` is the value at `1` of `λ ∘ (s * ·)`, every
-value of every functional would lie in `r R`; dividing by `r` repeatedly, it would lie in
-`⋂ₙ rⁿ R = 0`. So a nonzero functional yields one whose value at `1` lies outside `r R`, hence
-outside some `σʲ(𝔪) R`, and `S` is split over `R` as soon as `Hom_R(S, R) ≠ 0`. With `r = 0`
-and `σ` the Frobenius this is the splitting criterion behind the direct summand theorem in
-characteristic `p`.
+Hochster's criterion makes this applicable to every nonzero functional. Suppose that $`r \in R` is
+$`0` or a nonzerodivisor with $`\bigcap_n r^n R = 0` and that
+$`\bigcap_j \sigma^j(\mathfrak{m}) R \subseteq r R`. If every functional took its value at $`1` in
+$`r R`, then, since $`\lambda(s)` is the value at $`1` of $`\lambda \circ (s \cdot {-})`, every
+value of every functional would lie in $`r R`; dividing by $`r` repeatedly, it would lie in
+$`\bigcap_n r^n R = 0`. So a nonzero functional yields one whose value at $`1` lies outside $`r R`,
+hence outside some $`\sigma^j(\mathfrak{m}) R`, and $`S` is split over $`R` as soon as
+$`\operatorname{Hom}_R(S, R) \ne 0`. With $`r = 0` and $`\sigma` the Frobenius this is the splitting
+criterion behind the direct summand theorem in characteristic $`p`.
 
-No injectivity is asked of `τ` or of the structure map `R → S`; the latter is injective once `S`
-is split.
+No injectivity is asked of $`\tau` or of the structure map $`R \to S`; the latter is injective once
+$`S` is split.
 
 ## Main results
 
-* `TauCeti.SplitAlgebra.of_map_one_notMem_map_maximalIdeal`: a functional `λ` with
-  `λ 1 ∉ σ(𝔪) R`, for `σ` free and compatible with an endomorphism of `S`, gives a splitting.
-* `TauCeti.exists_linearMap_map_one_notMem_span_singleton`: if `r` is `0` or a nonzerodivisor
-  with `⋂ₙ rⁿ R = 0`, every algebra with a nonzero functional to `R` has a functional whose value
-  at `1` lies outside `r R`.
-* `TauCeti.SplitAlgebra.of_ne_zero_of_endomorphism`: Hochster's endomorphism criterion.
-* `TauCeti.SplitAlgebra.of_ne_zero_of_frobenius`: the case `r = 0`, `σ` the Frobenius of a local
-  ring of characteristic `p` that is free over its Frobenius and has `⋂ⱼ 𝔪^[pʲ] R = 0`.
+* {forward}`TauCeti.SplitAlgebra.of_map_one_notMem_map_maximalIdeal`: a functional $`\lambda` with
+  $`\lambda(1) \notin \sigma(\mathfrak{m}) R`, for $`\sigma` free and compatible with an
+  endomorphism of $`S`, gives a splitting.
+* {forward}`TauCeti.exists_linearMap_map_one_notMem_span_singleton`: if $`r` is $`0` or a
+  nonzerodivisor with $`\bigcap_n r^n R = 0`, every algebra with a nonzero functional to $`R` has a
+  functional whose value at $`1` lies outside $`r R`.
+* {forward}`TauCeti.SplitAlgebra.of_ne_zero_of_endomorphism`: Hochster's endomorphism criterion.
+* {forward}`TauCeti.SplitAlgebra.of_ne_zero_of_frobenius`: the case $`r = 0`, $`\sigma` the
+  Frobenius of a local ring of characteristic $`p` that is free over its Frobenius and has
+  $`\bigcap_j \mathfrak{m}^{[p^j]} R = 0`.
 
 ## References
 
-* M. Hochster, *Contracted ideals from integral extensions of regular rings*, Nagoya Math. J. 51
+* M. Hochster, _Contracted ideals from integral extensions of regular rings_, Nagoya Math. J. 51
   (1973), §1, Theorem 2.
-* Y. André, *La conjecture du facteur direct*, Publ. Math. IHÉS 127 (2018), Annexe A.3,
+* Y. André, _La conjecture du facteur direct_, Publ. Math. IHÉS 127 (2018), Annexe A.3,
   Proposition A.3.1, implication (c) ⇒ (b).
 -/
 
@@ -64,9 +71,10 @@ section Semiring
 
 variable {S : Type*} [Semiring S] [Algebra R S]
 
-/-- Let `(R, 𝔪)` be a local ring that is free over an endomorphism `φ`, and let `τ` be an
-endomorphism of the `R`-algebra `S` restricting to `φ` on `R`. If an `R`-linear functional
-`l : S → R` has `l 1 ∉ φ(𝔪) R`, then `S` is split over `R`. -/
+/-- Let $`(R, \mathfrak{m})` be a local ring that is free over an endomorphism {lean}`φ`, and let
+{lean}`τ` be an endomorphism of the {lean}`R`-algebra {lean}`S` restricting to {lean}`φ` on
+{lean}`R`. If an {lean}`R`-linear functional $`l : S \to R` has
+$`l 1 \notin \varphi(\mathfrak{m}) R`, then {lean}`S` is split over {lean}`R`. -/
 theorem SplitAlgebra.of_map_one_notMem_map_maximalIdeal [IsLocalRing R] {φ : R →+* R}
     (hφ : φ.Free) {τ : S →+* S} (hτ : ∀ a, τ (algebraMap R S a) = algebraMap R S (φ a))
     {l : S →ₗ[R] R} (hl : l 1 ∉ (maximalIdeal R).map φ) : SplitAlgebra R S := by
@@ -76,9 +84,9 @@ theorem SplitAlgebra.of_map_one_notMem_map_maximalIdeal [IsLocalRing R] {φ : R 
   · rw [hτs, map_smul, smul_eq_mul, hμ, RingHom.id_apply, smul_eq_mul]
   · simpa using hμ1
 
-/-- Let `r ∈ R` be `0` or a nonzerodivisor with `⋂ₙ rⁿ R = 0`. If an `R`-algebra `S` has a
-nonzero `R`-linear functional `l : S → R`, then some `R`-linear functional takes at `1` a value
-outside `r R`. -/
+/-- Let $`r \in R` be $`0` or a nonzerodivisor with $`\bigcap_n r^n R = 0`. If an {lean}`R`-algebra
+{lean}`S` has a nonzero {lean}`R`-linear functional $`l : S \to R`, then some {lean}`R`-linear
+functional takes at $`1` a value outside $`r R`. -/
 theorem exists_linearMap_map_one_notMem_span_singleton {r : R}
     (hr : ⨅ n, Ideal.span {r} ^ n = ⊥) (hr' : r = 0 ∨ IsSMulRegular R r) {l : S →ₗ[R] R}
     (hl : l ≠ 0) : ∃ l' : S →ₗ[R] R, l' 1 ∉ Ideal.span {r} := by
@@ -101,10 +109,11 @@ theorem exists_linearMap_map_one_notMem_span_singleton {r : R}
       exact Ideal.mul_mem_mul (Ideal.mem_span_singleton_self r) (ih μ s)
   simpa [← Ideal.mem_bot, ← hr] using fun n ↦ hpow n l s
 
-/-- **Hochster's endomorphism criterion.** Let `(R, 𝔪)` be a local ring and `σ` an endomorphism
-over which `R` is free, and let `r ∈ R` be `0` or a nonzerodivisor with `⋂ₙ rⁿ R = 0` and
-`⋂ⱼ σʲ(𝔪) R ⊆ r R`. Let `S` be an `R`-algebra with an endomorphism `τ` restricting to `σ` on `R`.
-If some `R`-linear functional `S → R` is nonzero, then `S` is split over `R`. -/
+/-- *Hochster's endomorphism criterion.* Let $`(R, \mathfrak{m})` be a local ring and {lean}`σ` an
+endomorphism over which {lean}`R` is free, and let $`r \in R` be $`0` or a nonzerodivisor with
+$`\bigcap_n r^n R = 0` and $`\bigcap_j \sigma^j(\mathfrak{m}) R \subseteq r R`. Let {lean}`S` be an
+{lean}`R`-algebra with an endomorphism {lean}`τ` restricting to {lean}`σ` on {lean}`R`. If some
+{lean}`R`-linear functional $`S \to R` is nonzero, then {lean}`S` is split over {lean}`R`. -/
 theorem SplitAlgebra.of_ne_zero_of_endomorphism [IsLocalRing R] {r : R}
     (hr : ⨅ n, Ideal.span {r} ^ n = ⊥) (hr' : r = 0 ∨ IsSMulRegular R r) {σ : R →+* R}
     (hσ : σ.Free) (hσr : ⨅ j, (maximalIdeal R).map (σ ^ j) ≤ Ideal.span {r}) {τ : S →+* S}
@@ -120,10 +129,12 @@ theorem SplitAlgebra.of_ne_zero_of_endomorphism [IsLocalRing R] {r : R}
 
 end Semiring
 
-/-- **Hochster's criterion in characteristic `p`.** Let `(R, 𝔪)` be a local ring of exponential
-characteristic `p` that is free over its Frobenius, with `⋂ⱼ 𝔪^[pʲ] R = 0`, where `𝔪^[pʲ]` is
-generated by the `pʲ`-th powers of elements of `𝔪`. Then every `R`-algebra `S` of exponential
-characteristic `p` with a nonzero `R`-linear functional `S → R` is split over `R`. -/
+/-- *Hochster's criterion in characteristic {lean}`p`.* Let $`(R, \mathfrak{m})` be a local ring of
+exponential characteristic {lean}`p` that is free over its Frobenius, with
+$`\bigcap_j \mathfrak{m}^{[p^j]} R = 0`, where $`\mathfrak{m}^{[p^j]}` is generated by the $`p^j`-th
+powers of elements of $`\mathfrak{m}`. Then every {lean}`R`-algebra {lean}`S` of exponential
+characteristic {lean}`p` with a nonzero {lean}`R`-linear functional $`S \to R` is split over
+{lean}`R`. -/
 theorem SplitAlgebra.of_ne_zero_of_frobenius {S : Type*} [CommSemiring S] [Algebra R S]
     [IsLocalRing R] (p : ℕ) [ExpChar R p] [ExpChar S p] (hR : (frobenius R p).Free)
     (hm : ⨅ j, (maximalIdeal R).map (iterateFrobenius R p j) = ⊥) {l : S →ₗ[R] R}

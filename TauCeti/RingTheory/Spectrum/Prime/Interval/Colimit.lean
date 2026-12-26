@@ -7,33 +7,37 @@ module
 
 public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import TauCeti.RingTheory.Spectrum.Prime.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered colimits of interval rings
 
-A family of closed intervals `[P i, Q i]` in the prime spectrum of a commutative ring, indexed
+A family of closed intervals $`[P(i), Q(i)]` in the prime spectrum of a commutative ring, indexed
 by a directed order along which the intervals shrink (the lower endpoints increase and the upper
-endpoints decrease), gives a filtered diagram of interval rings and restriction maps. If `p` is
-the union of the lower endpoints and `q` the intersection of the upper endpoints, then the ring
-of `[p,q]` is the colimit of this diagram. Bhatt and Mathew use this in their induction on the
+endpoints decrease), gives a filtered diagram of interval rings and restriction maps. If $`p` is
+the union of the lower endpoints and $`q` the intersection of the upper endpoints, then the ring
+of $`[p,q]` is the colimit of this diagram. Bhatt and Mathew use this in their induction on the
 prime intervals of a valuation ring: a finitary functor commutes with these colimits.
 
-* `PrimeSpectrum.intervalRingDiagram` is the diagram of interval rings in `CommRingCat`, and
-  `PrimeSpectrum.intervalRingCocone` is its cocone with vertex the ring of `[p,q]`, for any
-  `p` above the lower endpoints and `q` below the upper endpoints.
-* `PrimeSpectrum.exists_intervalRingMap_eq` and `PrimeSpectrum.exists_intervalRingMap_eq_zero`
-  are the elementwise form of the colimit property: every element of the ring of `[p,q]` comes
-  from some stage, and an element of a stage that dies in the ring of `[p,q]` already dies at
-  a later stage.
-* `PrimeSpectrum.isColimitIntervalRingCocone` is the colimit property in `CommRingCat`.
+* {forward}`PrimeSpectrum.intervalRingDiagram` is the diagram of interval rings in
+  {name}`CommRingCat`, and {forward}`PrimeSpectrum.intervalRingCocone` is its cocone with vertex the
+  ring of $`[p,q]`, for any $`p` above the lower endpoints and $`q` below the upper endpoints.
+* {forward}`PrimeSpectrum.exists_intervalRingMap_eq` and
+  {forward}`PrimeSpectrum.exists_intervalRingMap_eq_zero` are the elementwise form of the colimit
+  property: every element of the ring of $`[p,q]` comes from some stage, and an element of a stage
+  that dies in the ring of $`[p,q]` already dies at a later stage.
+* {forward}`PrimeSpectrum.isColimitIntervalRingCocone` is the colimit property in
+  {name}`CommRingCat`.
 
 No valuation hypothesis is needed. Over a valuation ring the primes form a chain, and the union
-and the intersection of a nonempty chain of primes are prime, so there the endpoints `p` and `q`
+and the intersection of a nonempty chain of primes are prime, so there the endpoints $`p` and $`q`
 exist for every shrinking family of intervals.
 
 ## References
 
-* Bhargav Bhatt and Akhil Mathew, *The arc-topology*, Definition 4.6 and Proposition 4.8.
+* Bhargav Bhatt and Akhil Mathew, _The arc-topology_, Definition 4.6 and Proposition 4.8.
 -/
 
 public section
@@ -50,8 +54,8 @@ section
 
 variable {ι : Type*} [Preorder ι] {P Q : ι → PrimeSpectrum R}
 
-/-- The diagram of interval rings of a family of closed intervals `[P i, Q i]` that shrink
-along `ι`, with the restriction maps as transition maps. -/
+/-- The diagram of interval rings of a family of closed intervals $`[P(i), Q(i)]` that shrink
+along {lean}`ι`, with the restriction maps as transition maps. -/
 @[expose, simps]
 noncomputable def intervalRingDiagram (hP : Monotone P) (hQ : Antitone Q) : ι ⥤ CommRingCat.{u}
     where
@@ -65,7 +69,7 @@ noncomputable def intervalRingDiagram (hP : Monotone P) (hQ : Antitone Q) : ι �
     simp
 
 /-- The interval rings of a shrinking family of intervals restrict compatibly to the ring of any
-interval `[p,q]` contained in all of them. -/
+interval $`[p,q]` contained in all of them. -/
 @[expose, simps]
 noncomputable def intervalRingCocone (hP : Monotone P) (hQ : Antitone Q) {p q : PrimeSpectrum R}
     (hp : ∀ i, P i ≤ p) (hq : ∀ i, q ≤ Q i) : Cocone (intervalRingDiagram hP hQ) where
@@ -77,16 +81,16 @@ noncomputable def intervalRingCocone (hP : Monotone P) (hQ : Antitone Q) {p q : 
         exact intervalRingMap_intervalRingMap (P i) (Q i) (hP f.le) (hQ f.le) (hp j) (hq j) x }
 
 omit [Preorder ι] in
-/-- An element outside an upper endpoint `q` that contains the intersection of the `Q i` lies
-outside some `Q i`. -/
+/-- An element outside an upper endpoint {lean}`q` that contains the intersection of the $`Q(i)`
+lies outside some $`Q(i)`. -/
 private theorem exists_notMem_of_iInf_le {q : PrimeSpectrum R}
     (hq' : ⨅ i, (Q i).asIdeal ≤ q.asIdeal) {s : R} (hs : s ∉ q.asIdeal) :
     ∃ i, s ∉ (Q i).asIdeal :=
   not_forall.mp fun h ↦ hs (hq' (Ideal.mem_iInf.mpr h))
 
 omit [Preorder ι] in
-/-- Every element of the ring of `[p,q]` comes from the ring of some `[P i, Q i]`, when `q`
-contains the intersection of the upper endpoints. -/
+/-- Every element of the ring of $`[p,q]` comes from the ring of some $`[P(i), Q(i)]`, when
+{lean}`q` contains the intersection of the upper endpoints. -/
 theorem exists_intervalRingMap_eq {p q : PrimeSpectrum R} (hp : ∀ i, P i ≤ p)
     (hq : ∀ i, q ≤ Q i) (hq' : ⨅ i, (Q i).asIdeal ≤ q.asIdeal) (x : IntervalRing p q) :
     ∃ i, ∃ y : IntervalRing (P i) (Q i), (P i).intervalRingMap (Q i) (hp i) (hq i) y = x := by
@@ -103,9 +107,9 @@ theorem exists_intervalRingMap_eq {p q : PrimeSpectrum R} (hp : ∀ i, P i ≤ p
   rw [hx, ← intervalRingMap_algebraMap (P i) (Q i) (hp i) (hq i), ← map_mul, hy,
     intervalRingMap_algebraMap]
 
-/-- An element of the ring of some `[P i, Q i]` that vanishes in the ring of `[p,q]` already
-vanishes at a later stage, when `p` is contained in the union of the lower endpoints and `q`
-contains the intersection of the upper endpoints. -/
+/-- An element of the ring of some {lean}`[P i, Q i]` that vanishes in the ring of $`[p,q]` already
+vanishes at a later stage, when {lean}`p` is contained in the union of the lower endpoints and
+{lean}`q` contains the intersection of the upper endpoints. -/
 theorem exists_intervalRingMap_eq_zero [IsDirectedOrder ι] (hP : Monotone P) (hQ : Antitone Q)
     {p q : PrimeSpectrum R} (hp : ∀ i, P i ≤ p) (hq : ∀ i, q ≤ Q i)
     (hp' : p.asIdeal ≤ ⨆ i, (P i).asIdeal) (hq' : ⨅ i, (Q i).asIdeal ≤ q.asIdeal) {i : ι}
@@ -138,9 +142,9 @@ theorem exists_intervalRingMap_eq_zero [IsDirectedOrder ι] (hP : Monotone P) (h
 
 end
 
-/-- The ring of `[p,q]` is the colimit in `CommRingCat` of the rings of a family of intervals
-`[P i, Q i]` shrinking along a directed order, when `p` is the union of the lower endpoints and
-`q` is the intersection of the upper endpoints. -/
+/-- The ring of $`[p,q]` is the colimit in {name}`CommRingCat` of the rings of a family of intervals
+$`[P(i), Q(i)]` shrinking along a directed order, when {lean}`p` is the union of the lower endpoints
+and {lean}`q` is the intersection of the upper endpoints. -/
 noncomputable def isColimitIntervalRingCocone {ι : Type u} [Preorder ι] [IsDirectedOrder ι]
     {P Q : ι → PrimeSpectrum R} (hP : Monotone P) (hQ : Antitone Q)
     {p q : PrimeSpectrum R} (hp : ∀ i, P i ≤ p) (hq : ∀ i, q ≤ Q i)

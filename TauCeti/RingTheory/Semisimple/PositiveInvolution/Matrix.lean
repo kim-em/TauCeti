@@ -16,55 +16,67 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.CentralSimple.SkolemNoether
 import TauCeti.Algebra.Quaternion.Basic
 import TauCeti.Algebra.Central.Quaternion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive involutions on real, complex and quaternionic matrix algebras
 
-Let `E` be a real algebra with an involution `x ↦ star x` and a real linear functional `t`
-with `0 < t (x * star x)` for every nonzero `x`, and let `e : E ≃ₐ[ℝ] Matrix n n D` identify `E`
-with a matrix algebra over `D = ℝ`, `ℂ` or the real quaternions `ℍ[ℝ]`. Then the involution is
-the adjoint involution of a positive definite Hermitian form: there is a positive definite
-Hermitian matrix `g` with `e (star x) = g * (e x)ᴴ * g⁻¹` for every `x`, that is, `e (star x)`
-is the adjoint of `e x` for the form `(v, w) ↦ star v ⬝ᵥ (g⁻¹ *ᵥ w)`.
+Let $`E` be a real algebra with an involution $`x \mapsto \operatorname{star}(x)` and a real linear
+functional $`t` with $`0 < t(x \cdot \operatorname{star}(x))` for every nonzero $`x`, and let an
+$`\mathbb{R}`-algebra isomorphism $`e` from $`E` to $`\operatorname{Matrix}(n, n, D)` identify $`E`
+with a matrix algebra over $`D = \mathbb{R}`, $`\mathbb{C}` or the real quaternions
+$`\mathbb{H}[\mathbb{R}]`. Then the involution is the adjoint involution of a positive definite
+Hermitian form: there is a positive definite Hermitian matrix $`g` with
+$`e(\operatorname{star}(x)) = g \cdot e(x)^H \cdot g^{-1}` for every $`x`, that is,
+$`e(\operatorname{star}(x))` is the adjoint of $`e(x)` for the form
+$`(v, w) \mapsto \operatorname{star}(v) \cdot (g^{-1} w)`.
 
-This identifies a positive involution on each simple factor of a finite-dimensional real
-algebra, such as the Rosati involution on `ℝ ⊗ End⁰(A)` for a polarized abelian variety `A`.
-Conjugating by a positive square root of `g` then carries the involution to the conjugate
-transpose, which is the real normal form of positive involutions.
+This identifies a positive involution on each simple factor of a finite-dimensional real algebra,
+such as the Rosati involution on $`\mathbb{R} \otimes \operatorname{End}^0(A)` for a polarized
+abelian variety $`A`. Conjugating by a positive square root of $`g` then carries the involution to
+the conjugate transpose, which is the real normal form of positive involutions.
 
 The argument runs as follows.
 
-* `y ↦ e (star (e.symm (star y)))` is an automorphism of the matrix algebra. Over `ℝ` and `ℍ[ℝ]`
-  it is `ℝ`-linear and the matrix algebra is central over `ℝ`. Over `ℂ`, positivity forces the
-  involution to act on the centre by complex conjugation (if it fixed the element `c` over `i`,
-  then `t (c * star c) = t (c * c) = -t 1 < 0`), so the automorphism is `ℂ`-linear. By the
-  Skolem–Noether theorem (`TauCeti.exists_unit_conj_of_algEquiv`) it is inner, which gives a unit
-  `u` with `e (star x) = u * (e x)ᴴ * u⁻¹`.
-* Since the involution has order two, `u * (u⁻¹)ᴴ` is central, so `u = c • uᴴ` for a central
-  scalar `c` with `c * star c = 1`. Over `ℂ`, a scalar multiple of `u` is Hermitian. Over `ℝ` and
-  `ℍ[ℝ]` the scalar is `c = ±1`, and `c = -1` contradicts positivity: for a nonzero
-  skew-Hermitian `u` the value `wᴴ u w` is purely imaginary, and replacing `w` by `w * γ` for a
-  suitable quaternion `γ` changes its sign.
-* For a rank-one `x = v wᴴ` one computes `e (x * star x) = v (wᴴ u w) vᴴ u⁻¹`. When `u` is
-  Hermitian, `wᴴ u w` is real, so positivity forces `w ↦ wᴴ u w` to have constant sign on nonzero
-  vectors, and `u` or `-u` is positive definite.
+* $`y \mapsto e(\operatorname{star}(e^{-1}(\operatorname{star}(y))))` is an automorphism of the
+  matrix algebra. Over $`\mathbb{R}` and $`\mathbb{H}[\mathbb{R}]` it is $`\mathbb{R}`-linear and
+  the matrix algebra is central over $`\mathbb{R}`. Over $`\mathbb{C}`, positivity forces the
+  involution to act on the centre by complex conjugation (if it fixed the element $`c` over $`i`,
+  then $`t(c \cdot \operatorname{star}(c)) = t(c \cdot c) = -t(1) < 0`), so the automorphism is
+  $`\mathbb{C}`-linear. By the Skolem–Noether theorem ({name}`TauCeti.exists_unit_conj_of_algEquiv`)
+  it is inner, which gives a unit $`u` with
+  $`e(\operatorname{star}(x)) = u \cdot e(x)^H \cdot u^{-1}`.
+* Since the involution has order two, $`u \cdot (u^{-1})^H` is central, so $`u = c \cdot u^H` for a
+  central scalar $`c` with {forward_lean}`c * star c = 1`. Over $`\mathbb{C}`, a scalar multiple of
+  $`u` is Hermitian. Over $`\mathbb{R}` and $`\mathbb{H}[\mathbb{R}]` the scalar is $`c = \pm1`, and
+  $`c = -1` contradicts positivity: for a nonzero skew-Hermitian $`u` the value $`w^H u w` is purely
+  imaginary, and replacing $`w` by $`w \cdot \gamma` for a suitable quaternion $`\gamma` changes its
+  sign.
+* For a rank-one $`x = v w^H` one computes
+  $`e(x \cdot \operatorname{star}(x)) = v (w^H u w) v^H u^{-1}`. When $`u` is Hermitian, $`w^H u w`
+  is real, so positivity forces $`w \mapsto w^H u w` to have constant sign on nonzero vectors, and
+  $`u` or $`-u` is positive definite.
 
 ## Main results
 
-* `AlgEquiv.exists_posDef_map_star_eq_real`: the case `D = ℝ`.
-* `AlgEquiv.exists_posDef_map_star_eq_complex`: the case `D = ℂ`.
-* `AlgEquiv.exists_isHermitian_map_star_eq_quaternion`: the case `D = ℍ[ℝ]`, where positive
-  definiteness of a Hermitian quaternionic matrix `g` means `0 < (star v ⬝ᵥ (g *ᵥ v)).re` for
-  `v ≠ 0`.
+* {forward}`AlgEquiv.exists_posDef_map_star_eq_real`: the case $`D = \mathbb{R}`.
+* {forward}`AlgEquiv.exists_posDef_map_star_eq_complex`: the case $`D = \mathbb{C}`.
+* {forward}`AlgEquiv.exists_isHermitian_map_star_eq_quaternion`: the case
+  $`D = \mathbb{H}[\mathbb{R}]`, where positive definiteness of a Hermitian quaternionic matrix $`g`
+  means $`0 < \operatorname{re}(\operatorname{star}(v) \cdot (g v))` for $`v \ne 0`.
 
-Without positivity, `Matrix.exists_forall_eq_inv_mul_transpose_mul` describes an involutive
-anti-automorphism of a matrix algebra over a field as `x ↦ g⁻¹ * xᵀ * g`; the results here add
-the conjugate transpose over `ℂ` and `ℍ[ℝ]` and the definiteness of the form.
+Without positivity,
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Involution")}`Matrix.exists_forall_eq_inv_mul_transpose_mul`
+describes an involutive anti-automorphism of a matrix algebra over a field as
+$`x \mapsto g^{-1} \cdot x^T \cdot g`; the results here add the conjugate transpose over
+$`\mathbb{C}` and $`\mathbb{H}[\mathbb{R}]` and the definiteness of the form.
 
 ## References
 
-* J. Voight, *Quaternion algebras*, v0.9.15, §8.4 (positive involutions).
-* D. Mumford, *Abelian varieties*, §21, Theorem 2 and its proof.
+* J. Voight, _Quaternion algebras_, v0.9.15, §8.4 (positive involutions).
+* D. Mumford, _Abelian varieties_, §21, Theorem 2 and its proof.
 -/
 
 public section
@@ -78,7 +90,8 @@ variable {E : Type*} [Ring E] [Algebra ℝ E] [StarRing E] [StarModule ℝ E]
   {n : Type*} [Fintype n] [DecidableEq n]
   {D : Type*} [DivisionRing D] [StarRing D] [Algebra ℝ D] [StarModule ℝ D]
 
-/-- The `ℝ`-algebra automorphism `y ↦ e (star (e.symm (star y)))` of the matrix algebra, the
+/-- The $`\mathbb{R}`-algebra automorphism
+$`y \mapsto e(\operatorname{star}(e^{-1}(\operatorname{star}(y))))` of the matrix algebra, the
 composite of the two involutions. -/
 private noncomputable def starConj (e : E ≃ₐ[ℝ] Matrix n n D) :
     Matrix n n D ≃ₐ[ℝ] Matrix n n D :=
@@ -95,16 +108,16 @@ private theorem starConj_apply (e : E ≃ₐ[ℝ] Matrix n n D) (y : Matrix n n 
     starConj e y = e (star (e.symm (star y))) :=
   rfl
 
-/-- If the automorphism `starConj e` is conjugation by `u`, then `e` carries the involution of
-`E` to `y ↦ u * star y * u⁻¹`. -/
+/-- If the automorphism {lean}`starConj e` is conjugation by {lean}`u`, then {lean}`e` carries the
+involution of {lean}`E` to $`y \mapsto u \cdot \operatorname{star}(y) \cdot u^{-1}`. -/
 private theorem map_star_eq_of_starConj {e : E ≃ₐ[ℝ] Matrix n n D} {u : (Matrix n n D)ˣ}
     (hu : ∀ y, starConj e y = u * y * (↑u⁻¹ : Matrix n n D)) (x : E) :
     e (star x) = u * star (e x) * (↑u⁻¹ : Matrix n n D) := by
   simpa [starConj_apply] using hu (star (e x))
 
 omit [StarModule ℝ E] [StarModule ℝ D] in
-/-- If `e` carries the involution of `E` to `y ↦ u * star y * u⁻¹`, then `u * star u⁻¹` is
-central. -/
+/-- If {lean}`e` carries the involution of {lean}`E` to
+$`y \mapsto u \cdot \operatorname{star}(y) \cdot u^{-1}`, then {lean}`u * star u⁻¹` is central. -/
 private theorem commute_mul_star_inv {e : E ≃ₐ[ℝ] Matrix n n D} {u : (Matrix n n D)ˣ}
     (hconj : ∀ x, e (star x) = u * star (e x) * (↑u⁻¹ : Matrix n n D)) (y : Matrix n n D) :
     y * (u * star (↑u⁻¹ : Matrix n n D)) = u * star (↑u⁻¹ : Matrix n n D) * y := by
@@ -125,8 +138,10 @@ private theorem commute_mul_star_inv {e : E ≃ₐ[ℝ] Matrix n n D} {u : (Matr
     _ = u * star (↑u⁻¹ : Matrix n n D) * e x := by rw [hz, mul_one]
 
 omit [StarModule ℝ E] [StarModule ℝ D] in
-/-- If `e` carries the involution of `E` to `y ↦ u * star y * u⁻¹` and `Matrix n n D` is central
-over a field `K`, then `star u = c • u` for a scalar `c : K` with `c * star c = 1`. -/
+/-- If {lean}`e` carries the involution of {lean}`E` to
+$`y \mapsto u \cdot \operatorname{star}(y) \cdot u^{-1}` and {lean}`Matrix n n D` is central over a
+field {lean}`K`, then $`\operatorname{star}(u) = c \cdot u` for a scalar $`c : K` with
+{forward_lean}`c * star c = 1`. -/
 private theorem exists_star_eq_smul (K : Type*) [Field K] [StarRing K] [Algebra K D]
     [StarModule K D] [Algebra.IsCentral K (Matrix n n D)] [Nonempty n]
     {e : E ≃ₐ[ℝ] Matrix n n D} {u : (Matrix n n D)ˣ}
@@ -147,8 +162,8 @@ private theorem exists_star_eq_smul (K : Type*) [Field K] [StarRing K] [Algebra 
   exact u.ne_zero ((smul_eq_zero.1 h').resolve_left (sub_ne_zero.2 h))
 
 omit [StarModule ℝ E] [StarModule ℝ D] in
-/-- Positivity of the involution on the rank-one element `v wᴴ`, when the involution is
-`y ↦ u * star y * u⁻¹`. -/
+/-- Positivity of the involution on the rank-one element $`v w^H`, when the involution is
+$`y \mapsto u \cdot \operatorname{star}(y) \cdot u^{-1}`. -/
 private theorem pos_of_conj {e : E ≃ₐ[ℝ] Matrix n n D} {u : (Matrix n n D)ˣ} (t : E →ₗ[ℝ] ℝ)
     (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x))
     (hconj : ∀ x, e (star x) = u * star (e x) * (↑u⁻¹ : Matrix n n D)) {v w : n → D} (hv : v ≠ 0)
@@ -165,9 +180,10 @@ private theorem pos_of_conj {e : E ≃ₐ[ℝ] Matrix n n D} {u : (Matrix n n D)
     vecMulVec_mul_vecMulVec]
 
 omit [StarModule ℝ E] [StarModule ℝ D] in
-/-- **The Hermitian case.** If `e` carries the involution to `y ↦ u * star y * u⁻¹` for a
-Hermitian unit `u`, and the self-adjoint elements of `D` are real scalars, then `u` or `-u`
-has positive real values `star w ⬝ᵥ (± u *ᵥ w)` on nonzero vectors `w`. -/
+/-- *The Hermitian case.* If {lean}`e` carries the involution to
+$`y \mapsto u \cdot \operatorname{star}(y) \cdot u^{-1}` for a Hermitian unit {lean}`u`, and the
+self-adjoint elements of {lean}`D` are real scalars, then {lean}`u` or $`-u` has positive real
+values $`\operatorname{star}(w) \cdot (\pm u w)` on nonzero vectors $`w`. -/
 private theorem exists_of_star_eq (hreal : ∀ a : D, star a = a → ∃ r : ℝ, algebraMap ℝ D r = a)
     (e : E ≃ₐ[ℝ] Matrix n n D) (t : E →ₗ[ℝ] ℝ) (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x))
     (u : (Matrix n n D)ˣ) (hu : star (u : Matrix n n D) = u)
@@ -201,10 +217,12 @@ private theorem exists_of_star_eq (hreal : ∀ a : D, star a = a → ∃ r : ℝ
       · simp [neg_mulVec, hr]
 
 omit [StarModule ℝ E] [StarModule ℝ D] in
-/-- A skew-Hermitian unit `u` cannot define a positive involution `y ↦ u * star y * u⁻¹` when the
-sign of every skew element `a` of `D` can be flipped by a congruence `a ↦ star γ * a * γ` up to
-a positive factor: the values of `t` on `x * star x` for `x = v wᴴ` and `x = v (w γ)ᴴ` would
-have opposite signs. -/
+/-- A skew-Hermitian unit {lean}`u` cannot define a positive involution
+$`y \mapsto u \cdot \operatorname{star}(y) \cdot u^{-1}` when the sign of every skew element $`a` of
+{lean}`D` can be flipped by a congruence
+$`a \mapsto \operatorname{star}(\gamma) \cdot a \cdot \gamma` up to a positive factor: the values of
+{lean}`t` on $`x \cdot \operatorname{star}(x)` for $`x = v w^H` and $`x = v (w \gamma)^H` would have
+opposite signs. -/
 private theorem false_of_star_eq_neg [Nonempty n]
     (hflip : ∀ a : D, star a = -a →
       ∃ γ : D, γ ≠ 0 ∧ ∃ s : ℝ, 0 < s ∧ star γ * a * γ = -(s • a))
@@ -232,10 +250,11 @@ private theorem false_of_star_eq_neg [Nonempty n]
     map_neg, map_smul, smul_eq_mul] at h₂
   nlinarith
 
-/-- **Real and quaternionic case.** Over a central division algebra `D` over `ℝ` whose
-self-adjoint elements are real scalars, and in which the sign of every skew element can be
-flipped by a congruence `a ↦ star γ * a * γ` up to a positive factor, a positive involution on
-`Matrix n n D` is the adjoint involution of a positive definite Hermitian form. -/
+/-- *Real and quaternionic case.* Over a central division algebra {lean}`D` over $`\mathbb{R}` whose
+self-adjoint elements are real scalars, and in which the sign of every skew element can be flipped
+by a congruence $`a \mapsto \operatorname{star}(\gamma) \cdot a \cdot \gamma` up to a positive
+factor, a positive involution on {lean}`Matrix n n D` is the adjoint involution of a positive
+definite Hermitian form. -/
 private theorem exists_of_isCentral [Algebra.IsCentral ℝ D] [FiniteDimensional ℝ D]
     (hreal : ∀ a : D, star a = a → ∃ r : ℝ, algebraMap ℝ D r = a)
     (hflip : ∀ a : D, star a = -a →
@@ -260,9 +279,10 @@ private theorem exists_of_isCentral [Algebra.IsCentral ℝ D] [FiniteDimensional
     · exact (false_of_star_eq_neg hflip t hpos hconj (by simpa using hu₂)).elim
 
 omit [StarModule ℝ E] in
-/-- Over `ℂ`, positivity forces the involution to act by `c ↦ -c` on the central element `c` of
-`E` corresponding to the scalar `I`: since `c * c = -1`, the scalar `e (star c)` is `I` or `-I`,
-and `star c = c` would give `t (c * star c) = t (c * c) = -t 1 < 0`. -/
+/-- Over $`\mathbb{C}`, positivity forces the involution to act by $`c \mapsto -c` on the central
+element $`c` of {lean}`E` corresponding to the scalar $`I`: since $`c \cdot c = -1`, the scalar
+$`e(\operatorname{star}(c))` is $`I` or $`-I`, and $`\operatorname{star}(c) = c` would give
+$`t(c \cdot \operatorname{star}(c)) = t(c \cdot c) = -t(1) < 0`. -/
 private theorem star_symm_algebraMap_I [Nonempty n] (e : E ≃ₐ[ℝ] Matrix n n ℂ)
     (t : E →ₗ[ℝ] ℝ) (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) :
     star (e.symm (algebraMap ℂ (Matrix n n ℂ) Complex.I)) =
@@ -299,7 +319,8 @@ private theorem star_symm_algebraMap_I [Nonempty n] (e : E ≃ₐ[ℝ] Matrix n 
     linarith
   · exact e.injective (by rw [ha, eq_neg_of_add_eq_zero_left h, map_neg, map_neg, hec])
 
-/-- Over `ℂ` the composite `starConj e` of the two involutions is `ℂ`-linear. -/
+/-- Over $`\mathbb{C}` the composite {lean}`starConj e` of the two involutions is
+$`\mathbb{C}`-linear. -/
 private theorem starConj_algebraMap_complex [Nonempty n] (e : E ≃ₐ[ℝ] Matrix n n ℂ)
     (t : E →ₗ[ℝ] ℝ) (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) (z : ℂ) :
     starConj e (algebraMap ℂ (Matrix n n ℂ) z) = algebraMap ℂ (Matrix n n ℂ) z := by
@@ -316,10 +337,12 @@ private theorem starConj_algebraMap_complex [Nonempty n] (e : E ≃ₐ[ℝ] Matr
   rw [hz, map_add, map_mul, hI, AlgEquiv.commutes, AlgEquiv.commutes]
 
 omit [StarModule ℝ E] in
-/-- Over `ℂ`, if `e` carries the involution to `y ↦ u * star y * u⁻¹`, then a nonzero scalar
-multiple `g = μ • u` is Hermitian and defines the same involution: `star u = c • u` for a
-scalar `c` with `c * star c = 1`, and `μ = 1 + c` (or `μ = I` when `c = -1`) satisfies
-`star μ * c = μ`. -/
+/-- Over $`\mathbb{C}`, if {lean}`e` carries the involution to
+$`y \mapsto u \cdot \operatorname{star}(y) \cdot u^{-1}`, then a nonzero scalar multiple
+$`g = \mu \cdot u` is Hermitian and defines the same involution:
+$`\operatorname{star}(u) = c \cdot u` for a scalar $`c` with {forward_lean}`c * star c = 1`, and
+$`\mu = 1 + c` (or $`\mu = I` when $`c = -1`) satisfies $`\operatorname{star}(\mu) \cdot c = \mu`.
+-/
 private theorem exists_star_eq_of_conj_complex [Nonempty n] {e : E ≃ₐ[ℝ] Matrix n n ℂ}
     {u : (Matrix n n ℂ)ˣ} (hconj : ∀ x, e (star x) = u * star (e x) * (↑u⁻¹ : Matrix n n ℂ)) :
     ∃ g : (Matrix n n ℂ)ˣ, star (g : Matrix n n ℂ) = g ∧
@@ -346,8 +369,8 @@ private theorem exists_star_eq_of_conj_complex [Nonempty n] {e : E ≃ₐ[ℝ] M
   rw [hconj x, hg, hginv, smul_mul_assoc, smul_mul_assoc, mul_smul_comm, smul_smul,
     mul_inv_cancel₀ hμ, one_smul]
 
-/-- **Complex case.** By `starConj_algebraMap_complex` the Skolem–Noether theorem applies over
-`ℂ`, and a scalar multiple of the resulting unit is Hermitian. -/
+/-- *Complex case.* By {name}`starConj_algebraMap_complex` the Skolem–Noether theorem applies over
+$`\mathbb{C}`, and a scalar multiple of the resulting unit is Hermitian. -/
 private theorem exists_complex (e : E ≃ₐ[ℝ] Matrix n n ℂ) (t : E →ₗ[ℝ] ℝ)
     (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) :
     ∃ g : (Matrix n n ℂ)ˣ, star (g : Matrix n n ℂ) = g ∧
@@ -367,10 +390,10 @@ private theorem exists_complex (e : E ≃ₐ[ℝ] Matrix n n ℂ) (t : E →ₗ[
       exists_star_eq_of_conj_complex (map_star_eq_of_starConj (e := e) (u := u) fun y => hu y)
     exact exists_of_star_eq hreal e t hpos g hg hconj
 
-/-- **Positive involutions on real matrix algebras.** Let `t` be a real linear functional on a
-real algebra `E` with an involution, with `0 < t (x * star x)` for `x ≠ 0`, and let
-`e : E ≃ₐ[ℝ] Matrix n n ℝ`. Then there is a positive definite matrix `g` with
-`e (star x) = g * (e x)ᴴ * g⁻¹` for every `x`. -/
+/-- *Positive involutions on real matrix algebras.* Let {lean}`t` be a real linear functional on a
+real algebra {lean}`E` with an involution, with $`0 < t(x \cdot \operatorname{star}(x))` for
+$`x \ne 0`, and let {lean}`e : E ≃ₐ[ℝ] Matrix n n ℝ`. Then there is a positive definite matrix $`g`
+with $`e(\operatorname{star}(x)) = g \cdot e(x)^H \cdot g^{-1}` for every $`x`. -/
 theorem exists_posDef_map_star_eq_real (e : E ≃ₐ[ℝ] Matrix n n ℝ) (t : E →ₗ[ℝ] ℝ)
     (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) :
     ∃ g : Matrix n n ℝ, g.PosDef ∧ ∀ x, e (star x) = g * (e x)ᴴ * g⁻¹ := by
@@ -384,11 +407,12 @@ theorem exists_posDef_map_star_eq_real (e : E ≃ₐ[ℝ] Matrix n n ℝ) (t : E
   obtain ⟨r, hr, h⟩ := hgpos w hw
   rwa [h, Algebra.algebraMap_self_apply]
 
-/-- **Positive involutions on complex matrix algebras.** Let `t` be a real linear functional on
-a real algebra `E` with an involution, with `0 < t (x * star x)` for `x ≠ 0`, and let
-`e : E ≃ₐ[ℝ] Matrix n n ℂ` be an isomorphism of real algebras. Then there is a positive definite
-Hermitian matrix `g` with `e (star x) = g * (e x)ᴴ * g⁻¹` for every `x`. In particular the
-involution induces complex conjugation on the centre `ℂ`. -/
+/-- *Positive involutions on complex matrix algebras.* Let {lean}`t` be a real linear functional on
+a real algebra {lean}`E` with an involution, with $`0 < t(x \cdot \operatorname{star}(x))` for
+$`x \ne 0`, and let {lean}`e : E ≃ₐ[ℝ] Matrix n n ℂ` be an isomorphism of real algebras. Then there
+is a positive definite Hermitian matrix $`g` with
+$`e(\operatorname{star}(x)) = g \cdot e(x)^H \cdot g^{-1}` for every $`x`. In particular the
+involution induces complex conjugation on the centre $`\mathbb{C}`. -/
 theorem exists_posDef_map_star_eq_complex (e : E ≃ₐ[ℝ] Matrix n n ℂ) (t : E →ₗ[ℝ] ℝ)
     (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) :
     ∃ g : Matrix n n ℂ, g.PosDef ∧ ∀ x, e (star x) = g * (e x)ᴴ * g⁻¹ := by
@@ -399,11 +423,12 @@ theorem exists_posDef_map_star_eq_complex (e : E ≃ₐ[ℝ] Matrix n n ℂ) (t 
   rw [h, Complex.coe_algebraMap]
   exact_mod_cast hr
 
-/-- **Positive involutions on quaternionic matrix algebras.** Let `t` be a real linear functional
-on a real algebra `E` with an involution, with `0 < t (x * star x)` for `x ≠ 0`, and let
-`e : E ≃ₐ[ℝ] Matrix n n ℍ[ℝ]`. Then there is an invertible Hermitian quaternionic matrix `g`,
-positive definite in the sense that `0 < (star v ⬝ᵥ (g *ᵥ v)).re` for `v ≠ 0`, with
-`e (star x) = g * (e x)ᴴ * g⁻¹` for every `x`. -/
+/-- *Positive involutions on quaternionic matrix algebras.* Let {lean}`t` be a real linear
+functional on a real algebra {lean}`E` with an involution, with
+$`0 < t(x \cdot \operatorname{star}(x))` for $`x \ne 0`, and let
+{lean}`e : E ≃ₐ[ℝ] Matrix n n ℍ[ℝ]`. Then there is an invertible Hermitian quaternionic matrix $`g`,
+positive definite in the sense that $`0 < \operatorname{re}(\operatorname{star}(v) \cdot (g v))` for
+$`v \ne 0`, with $`e(\operatorname{star}(x)) = g \cdot e(x)^H \cdot g^{-1}` for every $`x`. -/
 theorem exists_isHermitian_map_star_eq_quaternion (e : E ≃ₐ[ℝ] Matrix n n ℍ[ℝ])
     (t : E →ₗ[ℝ] ℝ) (hpos : ∀ x : E, x ≠ 0 → 0 < t (x * star x)) :
     ∃ g : (Matrix n n ℍ[ℝ])ˣ, (g : Matrix n n ℍ[ℝ]).IsHermitian ∧

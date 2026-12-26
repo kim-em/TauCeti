@@ -8,20 +8,23 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 import Mathlib.LinearAlgebra.TensorProduct.Quotient
 import Mathlib.RingTheory.Flat.LocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalk ranks under surjections
 
-A surjection from a finite module cannot increase the rank at any prime.
-For quotients of scalar extensions of finite flat modules,
-`Module.rankAtStalk_quotient_tensorProduct_le` transports an ambient stalk-rank bound to the
-quotient. This bounds the varying quotient ranks without requiring the quotient to be flat.
+A surjection from a finite module cannot increase the rank at any prime. For quotients of scalar
+extensions of finite flat modules, {forward}`Module.rankAtStalk_quotient_tensorProduct_le`
+transports an ambient stalk-rank bound to the quotient. This bounds the varying quotient ranks
+without requiring the quotient to be flat.
 
 Conversely, a surjection between finite flat modules of the same rank at every maximal ideal is
-bijective (`Module.bijective_of_surjective_of_rankAtStalk_eq`). For modules killed by an ideal `I`,
-such as the graded pieces of an `I`-filtration, these are conditions on the base changes to
-`R ⧸ I`, which are the modules themselves, and
-`Module.bijective_of_surjective_of_rankAtStalk_quotient_tensorProduct_eq` gives the same
+bijective ({name}`Module.bijective_of_surjective_of_rankAtStalk_eq`). For modules killed by an ideal
+$`I`, such as the graded pieces of an $`I`-filtration, these are conditions on the base changes to
+$`R / I`, which are the modules themselves, and
+{forward}`Module.bijective_of_surjective_of_rankAtStalk_quotient_tensorProduct_eq` gives the same
 conclusion.
 -/
 
@@ -50,10 +53,10 @@ theorem Module.rankAtStalk_quotient_tensorProduct_le {R M A : Type*}
   rw [Module.rankAtStalk_baseChange] at h
   exact h.trans (hd _)
 
-/-- **Surjections of locally free modules over `R ⧸ I` of the same rank are bijective.** Let
-`f : M → N` be a surjection of `R`-modules, with `M` killed by an ideal `I`, such that
-`(R ⧸ I) ⊗[R] M` and `(R ⧸ I) ⊗[R] N` are finite flat over `R ⧸ I` of the same rank at every
-maximal ideal. Then `f` is bijective. -/
+/-- *Surjections of locally free modules over $`R / I` of the same rank are bijective.* Let
+$`f : M \to N` be a surjection of {lean}`R`-modules, with {lean}`M` killed by an ideal {lean}`I`,
+such that $`(R / I) \otimes_{R} M` and $`(R / I) \otimes_{R} N` are finite flat over $`R / I` of the
+same rank at every maximal ideal. Then {lean}`f` is bijective. -/
 theorem Module.bijective_of_surjective_of_rankAtStalk_quotient_tensorProduct_eq {R M N : Type*}
     [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {I : Ideal R}
     (hI : I • (⊤ : Submodule R M) = ⊥) [Module.Finite (R ⧸ I) ((R ⧸ I) ⊗[R] M)]

@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.StrictHenselization.Local
 public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 public import Mathlib.RingTheory.Henselian
 
+set_option doc.verso true
+
 /-!
 # Henselianity of the pointed étale colimit
 
@@ -25,8 +27,8 @@ same image, giving the required lift in the colimit.
 ## References
 
 * Stacks Project, Tag 04GP, henselianity of the strict henselization.
-* `TauCeti.RingTheory.Henselization.Henselian`, for descent of a monic polynomial to one
-  neighbourhood and adjoining a root by a standard étale refinement.
+* {module -checked}`TauCeti.RingTheory.Henselization.Henselian`, for descent of a monic polynomial
+  to one neighbourhood and adjoining a root by a standard étale refinement.
 -/
 
 public section

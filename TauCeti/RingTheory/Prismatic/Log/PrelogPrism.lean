@@ -8,60 +8,70 @@ module
 public import TauCeti.RingTheory.DeltaRing.Log.Basic
 public import TauCeti.RingTheory.Prismatic.Hom
 public import TauCeti.RingTheory.Prismatic.Rigidity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prelog prisms
 
-Fix a prime `p`. A *prelog prism* `(A, I, M)` (Koshikawa, Definition 3.3) is a `δ_log`-ring
-`(A, α : M →* A, δ_log)` together with an ideal `I` of `A` such that `(A, I)` is a prism: `I`
-defines an effective Cartier divisor, `A` is derived `(p, I)`-complete and `p ∈ I + φ(I) A`.
-No condition is imposed on the monoid `M`. A prelog prism `P` is *bounded* if its underlying prism
-is (`P.IsBounded`), and of *rank one* if `δ_log = 0` (`P.IsRankOne`); these are the predicates
-`TauCeti.Prism.IsBounded` and `TauCeti.DeltaLogStructure.IsRankOne` of the underlying prism and
-`δ_log`-structure. A map of prelog prisms is a map of
-`δ_log`-rings whose ring homomorphism carries the ideal of the source into that of the target;
-it is in particular a map of the underlying prisms, so by rigidity of prisms (Bhatt and Scholze,
-Lemma 3.5) the source ideal generates the target ideal.
+Fix a prime $`p`. A _prelog prism_ $`(A, I, M)` (Koshikawa, Definition 3.3) is a
+$`\delta_{\log}`-ring $`(A, \alpha : M \to A, \delta_{\log})` with $`\alpha` a monoid homomorphism
+together with an ideal $`I` of $`A` such that $`(A, I)` is a prism: $`I` defines an effective
+Cartier divisor, $`A` is derived $`(p, I)`-complete and $`p \in I + \varphi(I) A`. No condition is
+imposed on the monoid $`M`. A prelog prism $`P` is _bounded_ if its underlying prism is
+({name (scope := "TauCeti.RingTheory.Prismatic.Prism")}`TauCeti.Prism.IsBounded` of $`P`), and of
+_rank one_ if $`\delta_{\log} = 0`
+({name (scope := "TauCeti.RingTheory.DeltaRing.Log.Basic")}`TauCeti.DeltaLogStructure.IsRankOne` of
+$`P`); these are the predicates {name}`TauCeti.Prism.IsBounded` and
+{name}`TauCeti.DeltaLogStructure.IsRankOne` of the underlying prism and $`\delta_{\log}`-structure.
+A map of prelog prisms is a map of $`\delta_{\log}`-rings whose ring homomorphism carries the ideal
+of the source into that of the target; it is in particular a map of the underlying prisms, so by
+rigidity of prisms (Bhatt and Scholze, Lemma 3.5) the source ideal generates the target ideal.
 
 Prelog prisms are the base objects of logarithmic prismatic cohomology: prelog prismatic
 envelopes are prelog prisms, the relative log prismatic site of a log formal scheme is built over
 a bounded prelog prism, and log prisms are the log structures associated with bounded prelog
 prisms.
 
-Since the prism condition only involves the underlying `δ`-ring, rigidity passes to prelog
-prisms. For a prelog prism `(A, I, M)` and a `δ`-algebra `B` over `A` which is derived
-`(p, I B)`-complete, `(B, I B, M)`, with the composite prelog structure and the base-changed
-`δ_log`, is a prelog prism exactly when `B` has no `I`-torsion
-(`TauCeti.PrelogPrism.exists_ideal_eq_map_iff`).
+Since the prism condition only involves the underlying $`\delta`-ring, rigidity passes to prelog
+prisms. For a prelog prism $`(A, I, M)` and a $`\delta`-algebra $`B` over $`A` which is derived
+$`(p, I B)`-complete, $`(B, I B, M)`, with the composite prelog structure and the base-changed
+$`\delta_{\log}`, is a prelog prism exactly when $`B` has no $`I`-torsion
+({forward}`TauCeti.PrelogPrism.exists_ideal_eq_map_iff`).
 
-The basic examples on a prism `(A, I)` are the trivial log structure `Aˣ → A` with its unique
-`δ_log`-structure, and the rank-one charts with `δ ∘ α = 0`, among them the zero chart
-`ℕ → A`, `1 ↦ 0`. When the monoid is trivial, prelog prisms are exactly prisms.
+The basic examples on a prism $`(A, I)` are the trivial log structure $`A^x \to A` with its unique
+$`\delta_{\log}`-structure, and the rank-one charts with $`\delta \circ \alpha = 0`, among them the
+zero chart $`\mathbb{N} \to A`, $`1 \mapsto 0`. When the monoid is trivial, prelog prisms are
+exactly prisms.
 
 ## Main definitions
 
-* `TauCeti.PrelogPrism p α`: a prelog prism structure on the prelog `δ`-ring `α : M →* A`.
-* `TauCeti.PrelogPrism.Hom`: maps of prelog prisms, with identities and composition, and
-  `TauCeti.PrelogPrism.Hom.toPrismHom`, the underlying map of prisms.
-* `TauCeti.PrelogPrism.prismEquivOfSubsingleton`: over a trivial monoid, prelog prisms are prisms.
-* `TauCeti.PrelogPrism.ofDeltaEqZero`: the rank-one prelog prism of a prism and a prelog structure
-  on which `δ` vanishes.
-* `TauCeti.PrelogPrism.zeroChart`: the rank-one zero chart `ℕ → A`, `1 ↦ 0`, on a prism.
-* `TauCeti.PrelogPrism.units`: the trivial log structure `Aˣ → A` on a prism, and
-  `TauCeti.PrelogPrism.Hom.units`, its functoriality in maps of prisms.
-* `TauCeti.PrelogPrism.baseChange`: the prelog prism `(B, I B, M)` of a `δ`-algebra `B` over `A`
-  without `I`-torsion, with `TauCeti.PrelogPrism.toBaseChange`.
+* {forward}`TauCeti.PrelogPrism` (at $`p`, over $`\alpha`): a prelog prism structure on the
+  prelog $`\delta`-ring $`\alpha : M \to A` (a monoid homomorphism).
+* {forward}`TauCeti.PrelogPrism.Hom`: maps of prelog prisms, with identities and composition, and
+  {forward}`TauCeti.PrelogPrism.Hom.toPrismHom`, the underlying map of prisms.
+* {forward}`TauCeti.PrelogPrism.prismEquivOfSubsingleton`: over a trivial monoid, prelog prisms are
+  prisms.
+* {forward}`TauCeti.PrelogPrism.ofDeltaEqZero`: the rank-one prelog prism of a prism and a prelog
+  structure on which $`\delta` vanishes.
+* {forward}`TauCeti.PrelogPrism.zeroChart`: the rank-one zero chart $`\mathbb{N} \to A`,
+  $`1 \mapsto 0`, on a prism.
+* {forward}`TauCeti.PrelogPrism.units`: the trivial log structure $`A^x \to A` on a prism, and
+  {forward}`TauCeti.PrelogPrism.Hom.units`, its functoriality in maps of prisms.
+* {forward}`TauCeti.PrelogPrism.baseChange`: the prelog prism $`(B, I B, M)` of a $`\delta`-algebra
+  $`B` over $`A` without $`I`-torsion, with {forward}`TauCeti.PrelogPrism.toBaseChange`.
 
 ## Main results
 
-* `TauCeti.PrelogPrism.Hom.map_ideal_eq`: rigidity, `I B = J` for a map of prelog prisms.
-* `TauCeti.PrelogPrism.exists_ideal_eq_map_iff`: `(B, I B, M)` is a prelog prism exactly when
-  `B` has no `I`-torsion.
+* {forward}`TauCeti.PrelogPrism.Hom.map_ideal_eq`: rigidity, $`I B = J` for a map of prelog prisms.
+* {forward}`TauCeti.PrelogPrism.exists_ideal_eq_map_iff`: $`(B, I B, M)` is a prelog prism exactly
+  when $`B` has no $`I`-torsion.
 
 ## References
 
-* T. Koshikawa, *Logarithmic prismatic cohomology I*, §3, Definition 3.3 and Example 3.4.
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022), §3,
+* T. Koshikawa, _Logarithmic prismatic cohomology I_, §3, Definition 3.3 and Example 3.4.
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022), §3,
   Lemma 3.5.
 -/
 
@@ -73,8 +83,9 @@ open DeltaRing
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- A **prelog prism** (Koshikawa, Definition 3.3): a `δ_log`-structure on the prelog `δ`-ring
-`α : M →* A` together with a prism structure `(A, I)` on the underlying `δ`-ring. -/
+/-- A *prelog prism* (Koshikawa, Definition 3.3): a $`\delta_{\log}`-structure on the prelog
+$`\delta`-ring {lean}`α : M →* A` together with a prism structure $`(A, I)` on the underlying
+$`\delta`-ring. -/
 structure PrelogPrism (p : ℕ) [Fact p.Prime] {A M : Type*} [CommRing A] [DeltaRing p A]
     [Monoid M] (α : M →* A) extends DeltaLogStructure p α, Prism p A
 
@@ -84,8 +95,8 @@ variable {A B C D M N L K : Type*} [CommRing A] [CommRing B] [CommRing C] [CommR
   [DeltaRing p A] [DeltaRing p B] [DeltaRing p C] [DeltaRing p D] [Monoid M] [Monoid N]
   [Monoid L] [Monoid K] {α : M →* A} {β : N →* B} {γ : L →* C} {κ : K →* D}
 
-/-- Two prelog prisms on the same prelog `δ`-ring are equal when their `δ_log`-operations and
-their ideals agree. -/
+/-- Two prelog prisms on the same prelog $`\delta`-ring are equal when their
+$`\delta_{\log}`-operations and their ideals agree. -/
 @[ext]
 theorem ext {P Q : PrelogPrism p α} (hδ : P.deltaLog = Q.deltaLog) (hI : P.ideal = Q.ideal) :
     P = Q := by
@@ -97,8 +108,8 @@ theorem ext {P Q : PrelogPrism p α} (hδ : P.deltaLog = Q.deltaLog) (hI : P.ide
 
 section Maps
 
-/-- A **map of prelog prisms** `(A, I, M) → (B, J, N)` (Koshikawa, Definition 3.3): a morphism of
-`δ_log`-rings whose ring homomorphism carries `I` into `J`. -/
+/-- A *map of prelog prisms* $`(A, I, M) \to (B, J, N)` (Koshikawa, Definition 3.3): a morphism of
+$`\delta_{\log}`-rings whose ring homomorphism carries $`I` into $`J`. -/
 structure Hom (P : PrelogPrism p α) (Q : PrelogPrism p β) extends
     DeltaLogStructure.Hom P.toDeltaLogStructure Q.toDeltaLogStructure where
   /-- The ideal of the source is carried into the ideal of the target. -/
@@ -132,8 +143,8 @@ theorem toPrismHom_toRingHom (f : Hom P Q) : f.toPrismHom.toRingHom = f.ringHom 
 theorem map_mem (f : Hom P Q) {x : A} (hx : x ∈ P.ideal) : f.ringHom x ∈ Q.ideal :=
   f.map_ideal_le (Ideal.mem_map_of_mem _ hx)
 
-/-- **Rigidity** (Bhatt and Scholze, Lemma 3.5): a map of prelog prisms `(A, I, M) → (B, J, N)`
-has `I B = J`. -/
+/-- *Rigidity* (Bhatt and Scholze, Lemma 3.5): a map of prelog prisms $`(A, I, M) \to (B, J, N)`
+has $`I B = J`. -/
 @[simp]
 theorem map_ideal_eq (f : Hom P Q) : P.ideal.map f.ringHom = Q.ideal :=
   f.toPrismHom.map_ideal_eq
@@ -207,8 +218,8 @@ end Maps
 
 section TrivialMonoid
 
-/-- Over a trivial monoid, prelog prisms are prisms: the only `δ_log`-structure is the rank-one
-one (Koshikawa, after Definition 3.3). -/
+/-- Over a trivial monoid, prelog prisms are prisms: the only $`\delta_{\log}`-structure is the
+rank-one one (Koshikawa, after Definition 3.3). -/
 def prismEquivOfSubsingleton [Subsingleton M] : PrelogPrism p α ≃ Prism p A where
   toFun P := P.toPrism
   invFun P := ⟨default, P⟩
@@ -234,8 +245,8 @@ section RankOne
 
 variable (P : Prism p A)
 
-/-- The **rank-one prelog prism** of a prism `(A, I)` and a prelog structure `α` on which `δ`
-vanishes, with `δ_log = 0` (Koshikawa, Example 3.4). -/
+/-- The *rank-one prelog prism* of a prism $`(A, I)` and a prelog structure {lean}`α` on which
+$`\delta` vanishes, with $`\delta_{\log} = 0` (Koshikawa, Example 3.4). -/
 def ofDeltaEqZero (h : ∀ m, delta p (α m) = 0) : PrelogPrism p α where
   toDeltaLogStructure := .ofDeltaEqZero h
   toPrism := P
@@ -253,8 +264,9 @@ theorem isRankOne_ofDeltaEqZero (h : ∀ m, delta p (α m) = 0) :
     (ofDeltaEqZero P h).IsRankOne :=
   DeltaLogStructure.isRankOne_ofDeltaEqZero h
 
-/-- The **zero chart** on a prism `(A, I)`: the rank-one prelog prism `(A, I, ℕ → A)` with
-`1 ↦ 0` (Koshikawa, Example 3.4). The monoid `ℕ` is written multiplicatively, and `n ↦ 0 ^ n`. -/
+/-- The *zero chart* on a prism $`(A, I)`: the rank-one prelog prism $`(A, I, \mathbb{N} \to A)`
+with $`1 \mapsto 0` (Koshikawa, Example 3.4). The monoid $`\mathbb{N}` is written multiplicatively,
+and $`n \mapsto 0^n`. -/
 def zeroChart : PrelogPrism p (powersHom A (0 : A)) :=
   ofDeltaEqZero P fun n ↦ delta_pow_eq_zero delta_zero n.toAdd
 
@@ -269,7 +281,7 @@ theorem deltaLog_zeroChart (n : Multiplicative ℕ) : (zeroChart P).deltaLog n =
 theorem isRankOne_zeroChart : (zeroChart P).IsRankOne :=
   isRankOne_ofDeltaEqZero P _
 
-/-- A map of prisms induces a map of their zero charts, the identity on `ℕ`. -/
+/-- A map of prisms induces a map of their zero charts, the identity on $`\mathbb{N}`. -/
 def Hom.zeroChart {P : Prism p A} {Q : Prism p B} (f : Prism.Hom P Q) :
     Hom (zeroChart P) (zeroChart Q) where
   ringHom := f.toRingHom
@@ -305,9 +317,9 @@ section Units
 
 variable (P : Prism p A)
 
-/-- The **trivial log structure** on a prism `(A, I)`: the prelog prism `(A, I, Aˣ)` with the
-inclusion of units as prelog structure and its unique `δ_log`-structure
-`δ_log u = δ u * u⁻¹ ^ p` (Koshikawa, Example 3.4). -/
+/-- The *trivial log structure* on a prism $`(A, I)`: the prelog prism $`(A, I, A^x)` with the
+inclusion of units as prelog structure and its unique $`\delta_{\log}`-structure
+$`\delta_{\log}(u) = \delta(u) \cdot (u^{-1})^p` (Koshikawa, Example 3.4). -/
 def units : PrelogPrism p (Units.coeHom A) where
   toDeltaLogStructure := .units p A
   toPrism := P
@@ -320,7 +332,7 @@ theorem toPrism_units : (units P).toPrism = P :=
 theorem toDeltaLogStructure_units : (units P).toDeltaLogStructure = .units p A :=
   (rfl)
 
-/-- A map of prisms induces a map of their trivial log structures, `Units.map` on units. -/
+/-- A map of prisms induces a map of their trivial log structures, {name}`Units.map` on units. -/
 def Hom.units {P : Prism p A} {Q : Prism p B} (f : Prism.Hom P Q) : Hom (units P) (units Q) where
   ringHom := f.toRingHom
   monoidHom := Units.map f.toRingHom
@@ -356,9 +368,10 @@ section BaseChange
 variable [Algebra A B] (P : PrelogPrism p α) (hf : IsDeltaMap p (algebraMap A B))
   (hB : IsDerivedComplete (Ideal.span {(p : B)} ⊔ P.ideal.map (algebraMap A B)) B)
 
-/-- The **base change** `(B, I B, M)` of a prelog prism `(A, I, M)` along a `δ`-algebra `B` over
-`A` that is derived `(p, I B)`-complete and has no `I`-torsion (Koshikawa, after Example 3.4): the
-prelog structure is the composite `M → A → B` and `δ_log` is the composite `M → A → B`. -/
+/-- The *base change* $`(B, I B, M)` of a prelog prism $`(A, I, M)` along a $`\delta`-algebra
+{lean}`B` over {lean}`A` that is derived $`(p, I B)`-complete and has no $`I`-torsion (Koshikawa,
+after Example 3.4): the prelog structure is the composite $`M \to A \to B` and $`\delta_{\log}` is
+the composite $`M \to A \to B`. -/
 def baseChange (ht : ∀ b : B, (∀ a ∈ P.ideal, algebraMap A B a * b = 0) → b = 0) :
     PrelogPrism p (((algebraMap A B : A →+* B) : A →* B).comp α) where
   toDeltaLogStructure := P.toDeltaLogStructure.map (algebraMap A B) hf.map_delta
@@ -380,7 +393,8 @@ theorem ideal_baseChange (ht : ∀ b : B, (∀ a ∈ P.ideal, algebraMap A B a *
     (P.baseChange hf hB ht).ideal = P.ideal.map (algebraMap A B) :=
   P.toPrism.baseChange_ideal hf hB ht
 
-/-- The map of prelog prisms `(A, I, M) → (B, I B, M)` to the base change, the identity on `M`. -/
+/-- The map of prelog prisms $`(A, I, M) \to (B, I B, M)` to the base change, the identity on
+{lean}`M`. -/
 def toBaseChange (ht : ∀ b : B, (∀ a ∈ P.ideal, algebraMap A B a * b = 0) → b = 0) :
     Hom P (P.baseChange hf hB ht) where
   toHom := P.toDeltaLogStructure.toMap (algebraMap A B) hf.map_delta
@@ -398,10 +412,10 @@ theorem toBaseChange_monoidHom
   DeltaLogStructure.toMap_monoidHom _ _ _
 
 include hB in
-/-- **Base-change criterion for prelog prisms** (Koshikawa, after Example 3.4; Bhatt and
-Scholze, Lemma 3.5). Let `(A, I, M)` be a prelog prism and `B` a `δ`-algebra over `A` that is
-derived `(p, I B)`-complete. Then `(B, I B, M)`, with the composite prelog structure and `δ_log`,
-is a prelog prism exactly when `B` has no `I`-torsion. -/
+/-- *Base-change criterion for prelog prisms* (Koshikawa, after Example 3.4; Bhatt and Scholze,
+Lemma 3.5). Let $`(A, I, M)` be a prelog prism and {lean}`B` a $`\delta`-algebra over {lean}`A` that
+is derived $`(p, I B)`-complete. Then $`(B, I B, M)`, with the composite prelog structure and
+$`\delta_{\log}`, is a prelog prism exactly when {lean}`B` has no $`I`-torsion. -/
 theorem exists_ideal_eq_map_iff :
     (∃ Q : PrelogPrism p (((algebraMap A B : A →+* B) : A →* B).comp α),
         Q.toDeltaLogStructure = P.toDeltaLogStructure.map (algebraMap A B) hf.map_delta ∧

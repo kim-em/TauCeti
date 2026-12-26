@@ -9,49 +9,66 @@ public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
 public import TauCeti.RingTheory.RegularLocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular locus of a commutative ring
 
-The *regular locus* of a commutative ring `R` is the set of primes `p` of `R` whose localization
-`R_p` is a regular local ring (Stacks, Section 15.48, opening paragraph). It is defined for every
+The _regular locus_ of a commutative ring $`R` is the set of primes $`p` of $`R` whose localization
+$`R_p` is a regular local ring (Stacks, Section 15.48, opening paragraph). It is defined for every
 commutative ring, with no Noetherian hypothesis, and it need not be open: openness for all
 finite type algebras is the J-2 condition of Stacks, Definition 15.48.1 (07P7).
 
 ## Main definitions and results
 
-* `TauCeti.Excellence.regularLocus R`: the primes `p` of `R` with `R_p` a regular local ring.
-* `TauCeti.Excellence.mem_regularLocus_iff_of_isLocalization`: membership can be tested on any
-  localization of `R` at the prime, not only on `Localization.AtPrime`.
-* `TauCeti.Excellence.regularLocus_eq_univ`: a regular ring is regular at every prime, and
-  `TauCeti.Excellence.regularLocus_eq_univ_iff`: conversely, a Noetherian ring regular at every
-  prime is a regular ring.
-* `TauCeti.Excellence.algebraMap_eq_zero_of_mem_regularLocus_of_isNilpotent`: a nilpotent element
-  of `R` vanishes in every localization at a prime of the regular locus.
-* `TauCeti.Excellence.regularLocus_ringEquiv`: a ring isomorphism `R ≃+* S` identifies the regular
-  loci through the induced homeomorphism of prime spectra.
-* `Submonoid.preimage_comap_regularLocus`: the regular locus of a localization of `R` is the
-  preimage of the regular locus of `R`.
-* `TauCeti.Excellence.regularLocus_eq_empty_of_subsingleton`: the zero ring has empty regular
-  locus, as its spectrum is empty.
-* `TauCeti.Excellence.regularLocus_trivSqZeroExt_eq_empty`: the dual numbers `k[ε]/(ε²)` over a
-  commutative ring `k` have empty regular locus, since a regular local ring is a domain.
+* {forward}`TauCeti.Excellence.regularLocus` of $`R`: the primes $`p` of $`R` with $`R_p` a regular
+  local ring.
+* {forward}`TauCeti.Excellence.mem_regularLocus_iff_of_isLocalization`: membership can be tested on
+  any localization of $`R` at the prime, not only on {name}`Localization.AtPrime`.
+* {forward}`TauCeti.Excellence.regularLocus_eq_univ`: a regular ring is regular at every prime, and
+  {forward}`TauCeti.Excellence.regularLocus_eq_univ_iff`: conversely, a Noetherian ring regular at
+  every prime is a regular ring.
+* {forward}`TauCeti.Excellence.algebraMap_eq_zero_of_mem_regularLocus_of_isNilpotent`: a nilpotent
+  element of $`R` vanishes in every localization at a prime of the regular locus.
+* {forward}`TauCeti.Excellence.regularLocus_ringEquiv`: a ring isomorphism $`R \simeq_{+*} S`
+  identifies the regular loci through the induced homeomorphism of prime spectra.
+* {forward}`Submonoid.preimage_comap_regularLocus`: the regular locus of a localization of $`R` is
+  the preimage of the regular locus of $`R`.
+* {forward}`TauCeti.Excellence.regularLocus_eq_empty_of_subsingleton`: the zero ring has empty
+  regular locus, as its spectrum is empty.
+* {forward}`TauCeti.Excellence.regularLocus_trivSqZeroExt_eq_empty`: the dual numbers
+  $`k[\varepsilon]/(\varepsilon^2)` over a commutative ring $`k` have empty regular locus, since a
+  regular local ring is a domain.
 
 ## References
 
 * [Stacks Project, Section 15.48](https://stacks.math.columbia.edu/tag/07P6).
 * Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `a39c3781b9850b9f3d5cbc9920322a3b8e365ef2` (Apache-2.0),
-  `lean/Pcf/Bounding/FiniteTypeRegularLocus.lean`: `regularLocus` and `regularLocus_eq_univ` are
-  its `Pcf.primeRegularLocus` and `Pcf.primeRegularLocus_eq_univ`, and `regularLocus_ringEquiv`
-  follows the comap-preimage form of its `Pcf.preimage_primeRegularLocus_of_isLocalization`
-  together with its `Pcf.isRegularLocalRing_iff_of_ringEquiv`;
-  `Submonoid.preimage_comap_regularLocus` is the comap-preimage form of
-  `Pcf.preimage_primeRegularLocus_of_isLocalization` for an arbitrary localization. New here, with
-  no source in that project: `mem_regularLocus_iff_of_isLocalization`, `regularLocus_eq_univ_iff`,
-  `algebraMap_eq_zero_of_mem_regularLocus_of_isNilpotent`, the empty-locus results and the
-  examples.
+  [a39c3781b9850b9f3d5cbc9920322a3b8e365ef2][pcfawdformalization-a39c378] (Apache-2.0),
+  [lean/Pcf/Bounding/FiniteTypeRegularLocus.lean][FiniteTypeRegularLocus]:
+  {forward (full := TauCeti.Excellence.regularLocus)}`regularLocus` and
+  {forward (full := TauCeti.Excellence.regularLocus_eq_univ)}`regularLocus_eq_univ` are its prime
+  regular locus definition and lemma that the prime regular locus of a regular ring is everything,
+  and {forward (full := TauCeti.Excellence.regularLocus_ringEquiv)}`regularLocus_ringEquiv` follows
+  the comap-preimage form of its lemma on the preimage of the prime regular locus under a
+  localization together with its
+  [Pcf.isRegularLocalRing\_iff\_of\_ringEquiv][FiniteTypeRegularLocus-37];
+  {forward}`Submonoid.preimage_comap_regularLocus` is the comap-preimage form of
+  [Pcf.preimage\_primeRegularLocus\_of\_isLocalization][FiniteTypeRegularLocus-92] for an
+  arbitrary localization. New here, with
+  no source in that project:
+  {forward (full := TauCeti.Excellence.mem_regularLocus_iff_of_isLocalization)}`mem_regularLocus_iff_of_isLocalization`,
+  {forward (full := TauCeti.Excellence.regularLocus_eq_univ_iff)}`regularLocus_eq_univ_iff`,
+  {forward (full := TauCeti.Excellence.algebraMap_eq_zero_of_mem_regularLocus_of_isNilpotent)}`algebraMap_eq_zero_of_mem_regularLocus_of_isNilpotent`,
+  the empty-locus results and the examples.
+
+[pcfawdformalization-a39c378]: https://github.com/tdupu/pcfawd-formalization/tree/a39c3781b9850b9f3d5cbc9920322a3b8e365ef2
+[FiniteTypeRegularLocus]: https://github.com/tdupu/pcfawd-formalization/blob/a39c3781b9850b9f3d5cbc9920322a3b8e365ef2/lean/Pcf/Bounding/FiniteTypeRegularLocus.lean
+[FiniteTypeRegularLocus-37]: https://github.com/tdupu/pcfawd-formalization/blob/a39c3781b9850b9f3d5cbc9920322a3b8e365ef2/lean/Pcf/Bounding/FiniteTypeRegularLocus.lean#L37
+[FiniteTypeRegularLocus-92]: https://github.com/tdupu/pcfawd-formalization/blob/a39c3781b9850b9f3d5cbc9920322a3b8e365ef2/lean/Pcf/Bounding/FiniteTypeRegularLocus.lean#L92
 -/
 
 public section
@@ -60,8 +77,8 @@ namespace TauCeti.Excellence
 
 variable (R : Type*) [CommRing R]
 
-/-- The *regular locus* of `R`: the primes `p` such that `R_p` is a regular local ring. It need not
-be open. Stacks, Section 15.48. -/
+/-- The _regular locus_ of {lean}`R`: the primes $`p` such that $`R_p` is a regular local ring. It
+need not be open. Stacks, Section 15.48. -/
 def regularLocus : Set (PrimeSpectrum R) :=
   {p | IsRegularLocalRing (Localization.AtPrime p.asIdeal)}
 
@@ -72,8 +89,8 @@ theorem mem_regularLocus {p : PrimeSpectrum R} :
     p ∈ regularLocus R ↔ IsRegularLocalRing (Localization.AtPrime p.asIdeal) :=
   Iff.rfl
 
-/-- A prime `p` lies in the regular locus exactly when some, equivalently every, localization `S`
-of `R` at `p` is a regular local ring. -/
+/-- A prime {lean}`p` lies in the regular locus exactly when some, equivalently every, localization
+{lean}`S` of {lean}`R` at {lean}`p` is a regular local ring. -/
 theorem mem_regularLocus_iff_of_isLocalization {p : PrimeSpectrum R} (S : Type*) [CommRing S]
     [Algebra R S] [IsLocalization.AtPrime S p.asIdeal] :
     p ∈ regularLocus R ↔ IsRegularLocalRing S := by
@@ -94,8 +111,9 @@ theorem regularLocus_eq_univ_iff [IsNoetherianRing R] :
   ⟨fun h ↦ isRegularRing_iff.mpr fun q hq ↦
     mem_regularLocus.mp (Set.eq_univ_iff_forall.mp h ⟨q, hq⟩), fun _ ↦ regularLocus_eq_univ R⟩
 
-/-- A ring isomorphism `e : R ≃+* S` identifies the regular loci: a prime `p` of `S` is in the
-regular locus of `S` exactly when its contraction to `R` is in the regular locus of `R`. -/
+/-- A ring isomorphism {lean}`e : R ≃+* S` identifies the regular loci: a prime $`p` of {lean}`S` is
+in the regular locus of {lean}`S` exactly when its contraction to {lean}`R` is in the regular locus
+of {lean}`R`. -/
 theorem regularLocus_ringEquiv {S : Type*} [CommRing S] (e : R ≃+* S) :
     PrimeSpectrum.comap (e : R →+* S) ⁻¹' regularLocus R = regularLocus S := by
   ext p
@@ -108,8 +126,9 @@ theorem regularLocus_ringEquiv {S : Type*} [CommRing S] (e : R ≃+* S) :
   rw [Set.mem_preimage, mem_regularLocus, mem_regularLocus]
   exact ⟨fun _ ↦ .of_ringEquiv f, fun _ ↦ .of_ringEquiv f.symm⟩
 
-/-- The regular locus of a localization `S` of `R` is the preimage of the regular locus of `R`:
-the local ring of `S` at a prime `p` is the local ring of `R` at the contraction of `p`. -/
+/-- The regular locus of a localization {lean}`S` of {lean}`R` is the preimage of the regular locus
+of {lean}`R`: the local ring of {lean}`S` at a prime $`p` is the local ring of {lean}`R` at the
+contraction of $`p`. -/
 theorem _root_.Submonoid.preimage_comap_regularLocus {S : Type*} [CommRing S] [Algebra R S]
     (M : Submonoid R) [IsLocalization M S] :
     PrimeSpectrum.comap (algebraMap R S) ⁻¹' regularLocus R = regularLocus S := by
@@ -121,8 +140,8 @@ theorem _root_.Submonoid.preimage_comap_regularLocus {S : Type*} [CommRing S] [A
   rw [Set.mem_preimage, mem_regularLocus (p := p)]
   exact mem_regularLocus_iff_of_isLocalization _
 
-/-- A nilpotent element of `R` vanishes in every localization `S` of `R` at a prime of the regular
-locus, since a regular local ring is a domain. -/
+/-- A nilpotent element of {lean}`R` vanishes in every localization {lean}`S` of {lean}`R` at a
+prime of the regular locus, since a regular local ring is a domain. -/
 theorem algebraMap_eq_zero_of_mem_regularLocus_of_isNilpotent {p : PrimeSpectrum R}
     (hp : p ∈ regularLocus R) (S : Type*) [CommRing S] [Algebra R S]
     [IsLocalization.AtPrime S p.asIdeal] {a : R} (ha : IsNilpotent a) : algebraMap R S a = 0 :=
@@ -136,9 +155,10 @@ theorem regularLocus_eq_empty_of_subsingleton [Subsingleton R] : regularLocus R 
 
 variable (k : Type*) [CommRing k]
 
-/-- The dual numbers `k[ε]/(ε²)` over a commutative ring `k` have empty regular locus: in every
-localization at a prime, `ε` is a nonzero element with `ε² = 0`, whereas nilpotents vanish in the
-localizations at primes of the regular locus. -/
+/-- The dual numbers $`k[\varepsilon]/(\varepsilon^2)` over a commutative ring {lean}`k` have empty
+regular locus: in every localization at a prime, $`\varepsilon` is a nonzero element with
+$`\varepsilon^2 = 0`, whereas nilpotents vanish in the localizations at primes of the regular locus.
+-/
 theorem regularLocus_trivSqZeroExt_eq_empty : regularLocus (TrivSqZeroExt k k) = ∅ := by
   refine Set.eq_empty_of_forall_notMem fun p hp ↦ ?_
   set ε : TrivSqZeroExt k k := TrivSqZeroExt.inr 1

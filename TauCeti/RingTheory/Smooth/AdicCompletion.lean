@@ -7,28 +7,32 @@ module
 
 public import Mathlib.RingTheory.Smooth.AdicCompletion
 public import TauCeti.RingTheory.AdicCompletion.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting maps from formally smooth algebras to their adic completions
 
-Let `A` be a formally smooth `R`-algebra, `J` an ideal of `A` and `S` a ring complete and separated
-for an ideal `K`. A ring homomorphism `A → S ⧸ K` which kills `J` and whose restriction to `R` is
-the reduction of a given `s : R → S` lifts to a ring homomorphism from the `J`-adic completion of
-`A` to `S` with restriction `s` to `R`
-(`Algebra.FormallySmooth.exists_adicCompletion_ringHom_lift`). The ring `S` is not assumed to be an
-`R`-algebra, so `s` can be twisted by an endomorphism of `R`, as for Frobenius lifts.
+Let $`A` be a formally smooth $`R`-algebra, $`J` an ideal of $`A` and $`S` a ring complete and
+separated for an ideal $`K`. A ring homomorphism $`A \to S / K` which kills $`J` and whose
+restriction to $`R` is the reduction of a given $`s : R \to S` lifts to a ring homomorphism from the
+$`J`-adic completion of $`A` to $`S` with restriction $`s` to $`R`
+({forward}`Algebra.FormallySmooth.exists_adicCompletion_ringHom_lift`). The ring $`S` is not assumed
+to be an $`R`-algebra, so $`s` can be twisted by an endomorphism of $`R`, as for Frobenius lifts.
 
-Let `I` be an ideal of `R` and `Â` the completion of `A` at `I A`. For an `R`-algebra `S` complete
-and separated for `I S`, every `R`-algebra map `A → S ⧸ I S` lifts to an `R`-algebra map `Â → S`
-(`Algebra.FormallySmooth.exists_adicCompletion_lift`).
+Let $`I` be an ideal of $`R` and {forward_lean}`Â` the completion of $`A` at $`I A`. For an
+$`R`-algebra $`S` complete and separated for $`I S`, every $`R`-algebra map $`A \to S / I S` lifts
+to an $`R`-algebra map {forward_lean}`Â → S`
+({forward}`Algebra.FormallySmooth.exists_adicCompletion_lift`).
 
 ## Main results
 
-* `Algebra.FormallySmooth.exists_adicCompletion_ringHom_lift`: ring homomorphisms from a formally
-  smooth algebra into the reduction of a complete ring lift to its completion, with a prescribed
-  restriction to the base.
-* `Algebra.FormallySmooth.exists_adicCompletion_lift`: maps from a formally smooth algebra into the
-  reduction of a complete algebra lift to its completion.
+* {forward}`Algebra.FormallySmooth.exists_adicCompletion_ringHom_lift`: ring homomorphisms from a
+  formally smooth algebra into the reduction of a complete ring lift to its completion, with a
+  prescribed restriction to the base.
+* {forward}`Algebra.FormallySmooth.exists_adicCompletion_lift`: maps from a formally smooth algebra
+  into the reduction of a complete algebra lift to its completion.
 -/
 
 public section
@@ -38,10 +42,11 @@ namespace Algebra.FormallySmooth
 variable {R A S : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing S]
   [FormallySmooth R A]
 
-/-- Let `A` be a formally smooth `R`-algebra, `J` an ideal of `A` and `S` a ring complete and
-separated for an ideal `K`. Every ring homomorphism `g : A →+* S ⧸ K` which kills `J` and whose
-restriction to `R` is the reduction of `s : R →+* S` lifts to a ring homomorphism from the `J`-adic
-completion of `A` to `S` whose restriction to `R` is `s`. -/
+/-- Let {lean}`A` be a formally smooth {lean}`R`-algebra, {lean}`J` an ideal of {lean}`A` and
+{lean}`S` a ring complete and separated for an ideal {lean}`K`. Every ring homomorphism
+{lean}`g : A →+* S ⧸ K` which kills {lean}`J` and whose restriction to {lean}`R` is the reduction of
+{lean}`s : R →+* S` lifts to a ring homomorphism from the {lean}`J`-adic completion of {lean}`A` to
+{lean}`S` whose restriction to {lean}`R` is {lean}`s`. -/
 theorem exists_adicCompletion_ringHom_lift {J : Ideal A} {K : Ideal S} [IsAdicComplete K S]
     {s : R →+* S} {g : A →+* S ⧸ K}
     (hg : g.comp (algebraMap R A) = (Ideal.Quotient.mk K).comp s) (hJ : J ≤ RingHom.ker g) :
@@ -63,9 +68,10 @@ theorem exists_adicCompletion_ringHom_lift {J : Ideal A} {K : Ideal S} [IsAdicCo
   rw [IsScalarTower.algebraMap_eq R A, ← RingHom.comp_assoc]
   exact (AdicCompletion.liftOfComplete_algebraMap _ hJK _).trans (φ.commutes r)
 
-/-- For an ideal `I` of `R`, a formally smooth `R`-algebra `A` and an `R`-algebra `S` complete and
-separated for `I S`, every `R`-algebra map `A → S ⧸ I S` lifts to an `R`-algebra map from the
-`I`-adic completion of `A` to `S`. -/
+/-- For an ideal {lean}`I` of {lean}`R`, a formally smooth {lean}`R`-algebra {lean}`A` and an
+{lean}`R`-algebra {lean}`S` complete and separated for $`I S`, every {lean}`R`-algebra map
+$`A \to S / I S` lifts to an {lean}`R`-algebra map from the {lean}`I`-adic completion of {lean}`A`
+to {lean}`S`. -/
 theorem exists_adicCompletion_lift [Algebra R S] (I : Ideal R)
     [IsAdicComplete (I.map (algebraMap R S)) S] (g : A →ₐ[R] S ⧸ I.map (algebraMap R S)) :
     ∃ h : AdicCompletion (I.map (algebraMap R A)) A →ₐ[R] S,

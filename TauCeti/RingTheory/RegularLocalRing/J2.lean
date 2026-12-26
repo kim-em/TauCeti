@@ -8,13 +8,16 @@ module
 public import Mathlib.FieldTheory.Perfect
 public import TauCeti.RingTheory.RegularLocalRing.Locus
 import TauCeti.RingTheory.RegularLocalRing.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # J-2 rings
 
-A Noetherian ring `R` is *J-2* if every `R`-algebra of finite type has open regular locus (Stacks,
+A Noetherian ring $`R` is _J-2_ if every $`R`-algebra of finite type has open regular locus (Stacks,
 Definition 15.48.1 (3)). The regular locus of a ring need not be open, and J-2 asks for openness
-not only for `R` but for all algebras of finite type over it. Together with the G-ring condition
+not only for $`R` but for all algebras of finite type over it. Together with the G-ring condition
 it makes up quasi-excellence, the hypothesis under which the regular and normal loci of schemes of
 finite type are open and normalizations are finite.
 
@@ -22,36 +25,38 @@ Being J-2 passes to algebras essentially of finite type, hence to quotients, loc
 polynomial rings in finitely many variables. A perfect field is J-2: over a perfect field the
 regular locus of an algebra essentially of finite type is its smooth locus, which is open for
 algebras of finite presentation. Consequently every algebra of finite type over a perfect field,
-for instance `ℚ[x, y] ⧸ (y ^ 2 - x ^ 3)`, has open regular locus.
+for instance $`\mathbb{Q}[x, y] / (y^2 - x^3)`, has open regular locus.
 
 ## Main definitions and results
 
-* `TauCeti.Excellence.IsJ2 R`: `R` is Noetherian and every finite type `R`-algebra has open regular
-  locus; `TauCeti.Excellence.isJ2_iff` unfolds it.
-* `TauCeti.Excellence.IsJ2.isOpen_regularLocus`: a J-2 ring has open regular locus.
-* `TauCeti.Excellence.IsJ2.isOpen_regularLocus_of_essFiniteType`: an algebra essentially of finite
-  type over a J-2 ring, in any universe, has open regular locus.
-* `TauCeti.Excellence.IsJ2.of_essFiniteType`: an algebra essentially of finite type over a J-2
-  ring is J-2. Quotients, localizations and polynomial rings in finitely many variables over J-2
+* {forward}`TauCeti.Excellence.IsJ2` of $`R`: $`R` is Noetherian and every finite type $`R`-algebra
+  has open regular locus; {forward}`TauCeti.Excellence.isJ2_iff` unfolds it.
+* {forward}`TauCeti.Excellence.IsJ2.isOpen_regularLocus`: a J-2 ring has open regular locus.
+* {forward}`TauCeti.Excellence.IsJ2.isOpen_regularLocus_of_essFiniteType`: an algebra essentially of
+  finite type over a J-2 ring, in any universe, has open regular locus.
+* {forward}`TauCeti.Excellence.IsJ2.of_essFiniteType`: an algebra essentially of finite type over a
+  J-2 ring is J-2. Quotients, localizations and polynomial rings in finitely many variables over J-2
   rings are J-2.
-* `TauCeti.Excellence.IsJ2.of_perfectField`: a perfect field is J-2.
+* {forward}`TauCeti.Excellence.IsJ2.of_perfectField`: a perfect field is J-2.
 
 ## Implementation notes
 
-The definition and its transfer API follow `TauCeti.RingTheory.UniversallyCatenary`: the
-same-universe quantifier of `TauCeti.Excellence.IsUniversallyCatenary`, its extension to algebras
-of finite type and essentially of finite type in any universe, and the surjection, ring
-isomorphism, quotient, localization and polynomial ring results.
+The definition and its transfer API follow
+{module -checked}`TauCeti.RingTheory.UniversallyCatenary`: the same-universe quantifier of
+{name (scope := "TauCeti.RingTheory.UniversallyCatenary")}`TauCeti.Excellence.IsUniversallyCatenary`,
+its extension to algebras of finite type and essentially of finite type in any universe, and the
+surjection, ring isomorphism, quotient, localization and polynomial ring results.
 
-That a perfect field is J-2 rests on `TauCeti.Excellence.regularLocus_eq_smoothLocus`, whose two
-inclusions come from `TauCeti.formallySmooth_of_isRegularLocalRing` and
-`TauCeti.IsRegularLocalRing.of_formallySmooth`, and on Mathlib's `Algebra.isOpen_smoothLocus` for
-the openness of the smooth locus of a finitely presented algebra.
+That a perfect field is J-2 rests on {name}`TauCeti.Excellence.regularLocus_eq_smoothLocus`, whose
+two inclusions come from {name}`TauCeti.formallySmooth_of_isRegularLocalRing` and
+{name (scope := "TauCeti.RingTheory.Smooth.Regular")}`TauCeti.IsRegularLocalRing.of_formallySmooth`,
+and on Mathlib's {name}`Algebra.isOpen_smoothLocus` for the openness of the smooth locus of a
+finitely presented algebra.
 
 ## References
 
-* The Stacks Project, Section 15.48 (*Japanese rings and J-rings*), Definition 15.48.1.
-* The Stacks Project, Section 10.140 (*Smooth algebras over fields*).
+* The Stacks Project, Section 15.48 (_Japanese rings and J-rings_), Definition 15.48.1.
+* The Stacks Project, Section 10.140 (_Smooth algebras over fields_).
 -/
 
 public section
@@ -60,10 +65,10 @@ universe u v w
 
 namespace TauCeti.Excellence
 
-/-- A commutative ring `R` is *J-2* if it is Noetherian and every `R`-algebra of finite type has
-open regular locus. The condition is stated for algebras in the universe of `R`; see
-`IsJ2.isOpen_regularLocus_of_finiteType` for algebras in an arbitrary universe.
-Stacks, Definition 15.48.1 (3). -/
+/-- A commutative ring {lean}`R` is _J-2_ if it is Noetherian and every {lean}`R`-algebra of finite
+type has open regular locus. The condition is stated for algebras in the universe of {lean}`R`; see
+{forward}`IsJ2.isOpen_regularLocus_of_finiteType` for algebras in an arbitrary universe. Stacks,
+Definition 15.48.1 (3). -/
 class IsJ2 (R : Type u) [CommRing R] : Prop where
   /-- A J-2 ring is Noetherian. -/
   isNoetherianRing : IsNoetherianRing R
@@ -85,8 +90,8 @@ namespace IsJ2
 variable {R : Type u} {B : Type v} [CommRing R] [CommRing B] [Algebra R B]
 
 /-- An algebra of finite type over a J-2 ring has open regular locus. The algebra may live in any
-universe: it is a quotient of a polynomial ring over `R` in finitely many variables, which lives in
-the universe of `R`. -/
+universe: it is a quotient of a polynomial ring over {lean}`R` in finitely many variables, which
+lives in the universe of {lean}`R`. -/
 theorem isOpen_regularLocus_of_finiteType [IsJ2 R] [Algebra.FiniteType R B] :
     IsOpen (regularLocus B) := by
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.1 ‹Algebra.FiniteType R B›
@@ -109,7 +114,7 @@ theorem isOpen_regularLocus_of_essFiniteType [IsJ2 R] [Algebra.EssFiniteType R B
   exact this.preimage (PrimeSpectrum.continuous_comap _)
 
 /-- An algebra essentially of finite type over a J-2 ring is J-2: it is Noetherian, and an algebra
-of finite type over it is essentially of finite type over `R`. -/
+of finite type over it is essentially of finite type over {lean}`R`. -/
 theorem of_essFiniteType [IsJ2 R] [Algebra.EssFiniteType R B] : IsJ2 B where
   isNoetherianRing := Algebra.EssFiniteType.isNoetherianRing R B
   forall_isOpen_regularLocus C _ _ _ := by
@@ -187,9 +192,9 @@ instance IsJ2.mvPolynomial {σ : Type v} {R : Type u} [Finite σ] [CommRing R] [
 instance IsJ2.polynomial {R : Type u} [CommRing R] [IsJ2 R] : IsJ2 (Polynomial R) :=
   IsJ2.of_essFiniteType (R := R)
 
-/-- **A perfect field is J-2**: the regular locus of an algebra of finite type over it is its smooth
-locus (`TauCeti.Excellence.regularLocus_eq_smoothLocus`), which is open since the algebra is
-finitely presented (`Algebra.isOpen_smoothLocus`). -/
+/-- *A perfect field is J-2*: the regular locus of an algebra of finite type over it is its smooth
+locus ({name}`TauCeti.Excellence.regularLocus_eq_smoothLocus`), which is open since the algebra is
+finitely presented ({name}`Algebra.isOpen_smoothLocus`). -/
 instance IsJ2.of_perfectField (k : Type u) [Field k] [PerfectField k] : IsJ2 k where
   isNoetherianRing := inferInstance
   forall_isOpen_regularLocus B _ _ hB := by

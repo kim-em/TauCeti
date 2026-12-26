@@ -7,29 +7,39 @@ module
 
 public import TauCeti.Algebra.Colimit.DirectLimit
 public import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change commutes with directed colimits of algebras
 
-Let `B i` be a directed system of `A`-algebras, indexed by a nonempty directed preorder, with
-`A`-algebra transition maps `f i j`, and let `DirectLimit B f` be its colimit, an `A`-algebra.
-For an `A`-algebra `M`, the base changes `B i ⊗[A] M` form a directed system of `A`-algebras, and
-`(colim B i) ⊗[A] M ≃ₐ[A] colim (B i ⊗[A] M)`.
+Let $`B(i)` be a directed system of $`A`-algebras, indexed by a nonempty directed preorder, with
+$`A`-algebra transition maps $`f(i, j)`, and let $`\operatorname{DirectLimit}(B, f)` be its colimit,
+an $`A`-algebra. For an $`A`-algebra $`M`, the base changes $`B i \otimes_{A} M` form a directed
+system of $`A`-algebras, and
+$`(\operatorname{colim} B(i)) \otimes_{A} M \simeq_{A\text{-alg}} \operatorname{colim}(B(i) \otimes_{A} M)`.
 
-This is the algebra version of Mathlib's linear equivalence `TensorProduct.directLimitLeft`
-(`Mathlib/LinearAlgebra/TensorProduct/DirectLimit.lean`), stated for the generic `DirectLimit`
-of algebras rather than `Module.DirectLimit`, and carries the same final name component. The two
-directions are built separately from the universal properties of `DirectLimit.Algebra.lift` and
-`Algebra.TensorProduct.lift`, so that the equivalence is one of `A`-algebras.
+This is the algebra version of Mathlib's linear equivalence
+{name (scope := "Mathlib.LinearAlgebra.TensorProduct.DirectLimit")}`TensorProduct.directLimitLeft`
+({module -checked}`Mathlib.LinearAlgebra.TensorProduct.DirectLimit`), stated for the generic
+{name}`DirectLimit` of algebras rather than
+{name (scope := "Mathlib.Algebra.Colimit.Module")}`Module.DirectLimit`, and carries the same final
+name component. The two directions are built separately from the universal properties of
+{name}`DirectLimit.Algebra.lift` and {name}`Algebra.TensorProduct.lift`, so that the equivalence is
+one of $`A`-algebras.
 
 ## Main declarations
 
-* `TauCeti.DirectedSystem.algebraRTensor`: the directed system `B i ⊗[A] M`.
-* `TauCeti.rTensor_comp_eq_of_le`: an equality after base change persists at later stages.
-* `TauCeti.directLimitLeft`:
-  `(colim B i) ⊗[A] M ≃ₐ[A] colim (B i ⊗[A] M)`, with `directLimitLeft_tmul_of`,
-  `directLimitLeft_rTensor_of`, `directLimitLeft_symm_of` and the composite forms
-  `directLimitLeft_comp_rTensor_of` and `directLimitLeft_symm_comp_of`.
+* {forward}`TauCeti.DirectedSystem.algebraRTensor`: the directed system $`B i \otimes_{A} M`.
+* {forward}`TauCeti.rTensor_comp_eq_of_le`: an equality after base change persists at later stages.
+* {forward}`TauCeti.directLimitLeft`:
+  $`(\operatorname{colim} B(i)) \otimes_{A} M \simeq_{A\text{-alg}} \operatorname{colim}(B(i) \otimes_{A} M)`,
+  with {forward (full := TauCeti.directLimitLeft_tmul_of)}`directLimitLeft_tmul_of`,
+  {forward (full := TauCeti.directLimitLeft_rTensor_of)}`directLimitLeft_rTensor_of`,
+  {forward (full := TauCeti.directLimitLeft_symm_of)}`directLimitLeft_symm_of` and the composite
+  forms {forward (full := TauCeti.directLimitLeft_comp_rTensor_of)}`directLimitLeft_comp_rTensor_of`
+  and {forward (full := TauCeti.directLimitLeft_symm_comp_of)}`directLimitLeft_symm_comp_of`.
 -/
 
 public section
@@ -42,8 +52,8 @@ variable {A ι : Type*} [CommSemiring A] [Preorder ι] {B : ι → Type*} [∀ i
   [∀ i, Algebra A (B i)] {f : ∀ i j, i ≤ j → B i →ₐ[A] B j} [DirectedSystem B (f · · ·)]
   (M : Type*) [Semiring M] [Algebra A M]
 
-/-- Base change along a fixed `A`-algebra `M` turns a directed system of `A`-algebras `B i` into
-the directed system of `A`-algebras `B i ⊗[A] M`. -/
+/-- Base change along a fixed {lean}`A`-algebra {lean}`M` turns a directed system of
+{lean}`A`-algebras $`B(i)` into the directed system of {lean}`A`-algebras $`B i \otimes_{A} M`. -/
 instance DirectedSystem.algebraRTensor :
     DirectedSystem (B · ⊗[A] M) fun i j h ↦ Algebra.TensorProduct.rTensor M (f i j h) where
   map_self i x := by
@@ -75,14 +85,16 @@ theorem rTensor_comp_eq_of_le {X Y : Type*} [Semiring X] [Algebra A X]
 
 variable [IsDirectedOrder ι] [Nonempty ι]
 
-/-- The map `colim (B i ⊗[A] M) → (colim B i) ⊗[A] M` induced by the base changes of the
-canonical maps `B i → colim B i`. -/
+/-- The map
+$`\operatorname{colim}(B(i) \otimes_{A} M) \to (\operatorname{colim}(B, i)) \otimes_{A} M` induced
+by the base changes of the canonical maps $`B(i) \to \operatorname{colim}(B, i)`. -/
 private noncomputable def fromDirectLimit :
     DirectLimit (B · ⊗[A] M) (fun i j h ↦ rTensor M (f i j h)) →ₐ[A] DirectLimit B f ⊗[A] M :=
   DirectLimit.Algebra.lift _ _ _ (fun i ↦ rTensor M (of B f i)) fun i j hij x ↦ by
     rw [← AlgHom.comp_apply, ← map_comp, of_comp_f, AlgHom.comp_id]
 
-/-- The image of `1 ⊗ m` in `colim (B i ⊗[A] M)` does not depend on the stage it is taken at. -/
+/-- The image of $`1 \otimes m` in $`\operatorname{colim}(B(i) \otimes_{A} M)` does not depend on
+the stage it is taken at. -/
 private theorem of_one_tmul (i j : ι) (m : M) :
     of (B · ⊗[A] M) (fun i j h ↦ rTensor M (f i j h)) j (1 ⊗ₜ m) =
       of (B · ⊗[A] M) (fun i j h ↦ rTensor M (f i j h)) i (1 ⊗ₜ m) := by
@@ -91,7 +103,9 @@ private theorem of_one_tmul (i j : ι) (m : M) :
     ← of_f (G := (B · ⊗[A] M)) (f := fun i j h ↦ rTensor M (f i j h)) hik]
   simp only [map_tmul, map_one, AlgHom.id_apply]
 
-/-- The map `(colim B i) ⊗[A] M → colim (B i ⊗[A] M)`, sending `[b] ⊗ m` to `[b ⊗ m]`. -/
+/-- The map
+$`(\operatorname{colim}(B, i)) \otimes_{A} M \to \operatorname{colim}(B(i) \otimes_{A} M)`, sending
+$`[b] \otimes m` to $`[b \otimes m]`. -/
 private noncomputable def toDirectLimit :
     DirectLimit B f ⊗[A] M →ₐ[A] DirectLimit (B · ⊗[A] M) (fun i j h ↦ rTensor M (f i j h)) :=
   lift (DirectLimit.Algebra.lift _ _ _
@@ -124,7 +138,8 @@ private theorem toDirectLimit_tmul_of (i : ι) (b : B i) (m : M) :
 
 variable (f) in
 /-- Base change commutes with directed colimits of algebras:
-`(colim B i) ⊗[A] M ≃ₐ[A] colim (B i ⊗[A] M)`. -/
+$`(\operatorname{colim} B(i)) \otimes_{A} M \simeq_{A\text{-alg}} \operatorname{colim}(B(i) \otimes_{A} M)`.
+-/
 noncomputable def directLimitLeft :
     DirectLimit B f ⊗[A] M ≃ₐ[A] DirectLimit (B · ⊗[A] M) (fun i j h ↦ rTensor M (f i j h)) :=
   AlgEquiv.ofAlgHom (toDirectLimit (f := f) M) (fromDirectLimit M)
@@ -153,14 +168,14 @@ theorem directLimitLeft_rTensor_of (i : ι) (x : B i ⊗[A] M) :
       of (B · ⊗[A] M) (fun i j h ↦ rTensor M (f i j h)) i x := by
   rw [← directLimitLeft_symm_of, AlgEquiv.apply_symm_apply]
 
-/-- `directLimitLeft_rTensor_of` as an equality of algebra maps. -/
+/-- {name}`directLimitLeft_rTensor_of` as an equality of algebra maps. -/
 @[simp]
 theorem directLimitLeft_comp_rTensor_of (i : ι) :
     (directLimitLeft f M : DirectLimit B f ⊗[A] M →ₐ[A] _).comp (rTensor M (of B f i)) =
       of (B · ⊗[A] M) (fun i j h ↦ rTensor M (f i j h)) i :=
   AlgHom.ext (directLimitLeft_rTensor_of M i)
 
-/-- `directLimitLeft_symm_of` as an equality of algebra maps. -/
+/-- {name}`directLimitLeft_symm_of` as an equality of algebra maps. -/
 @[simp]
 theorem directLimitLeft_symm_comp_of (i : ι) :
     ((directLimitLeft f M).symm : _ →ₐ[A] DirectLimit B f ⊗[A] M).comp

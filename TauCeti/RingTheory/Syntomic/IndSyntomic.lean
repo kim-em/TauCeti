@@ -7,36 +7,40 @@ module
 
 public import TauCeti.RingTheory.Syntomic.Basic
 import Mathlib.RingTheory.Flat.EquationalCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ind-syntomic algebras
 
-An algebra `S` over a commutative ring `R` is *ind-syntomic* if every `R`-algebra map from a
-finitely presented `R`-algebra to `S` factors through a syntomic `R`-algebra
-(`TauCeti.Algebra.IsSyntomic`). By Stacks Lemma 10.127.4 this is equivalent to `S` being a filtered
-colimit of syntomic `R`-algebras. Česnavičius–Scholze's version of André's flatness lemma produces
-ind-syntomic, rather than merely faithfully flat, extensions of perfectoid rings in which monic
-polynomials acquire roots; the root-adjoining algebras `R[T^{1/p^∞}]` are the basic examples.
-Ind-syntomic does not include faithful flatness.
+An algebra $`S` over a commutative ring $`R` is _ind-syntomic_ if every $`R`-algebra map from a
+finitely presented $`R`-algebra to $`S` factors through a syntomic $`R`-algebra
+({name}`TauCeti.Algebra.IsSyntomic`). By Stacks Lemma 10.127.4 this is equivalent to $`S` being a
+filtered colimit of syntomic $`R`-algebras. Česnavičius–Scholze's version of André's flatness lemma
+produces ind-syntomic, rather than merely faithfully flat, extensions of perfectoid rings in which
+monic polynomials acquire roots; the root-adjoining algebras $`R[T^{1/p^{\infty}}]` are the basic
+examples. Ind-syntomic does not include faithful flatness.
 
 ## Main definitions and results
 
-* `TauCeti.Algebra.IsIndSyntomic R S`: `S` is an ind-syntomic `R`-algebra.
-* `TauCeti.Algebra.IsIndSyntomic.of_isSyntomic`: syntomic algebras are ind-syntomic.
-* `TauCeti.Algebra.IsIndSyntomic.of_algEquiv`: being ind-syntomic is invariant under isomorphism.
-* `TauCeti.Algebra.IsIndSyntomic.flat`: ind-syntomic algebras are flat.
+* {forward}`TauCeti.Algebra.IsIndSyntomic` $`R` $`S`: $`S` is an ind-syntomic $`R`-algebra.
+* {forward}`TauCeti.Algebra.IsIndSyntomic.of_isSyntomic`: syntomic algebras are ind-syntomic.
+* {forward}`TauCeti.Algebra.IsIndSyntomic.of_algEquiv`: being ind-syntomic is invariant under
+  isomorphism.
+* {forward}`TauCeti.Algebra.IsIndSyntomic.flat`: ind-syntomic algebras are flat.
 
 ## Implementation notes
 
-The definition is the factorization form, which needs no colimit diagram. The base ring, the
-algebra and the test algebras all live in one universe `u`. Flatness follows from the equational
-criterion: a relation `∑ fᵢ xᵢ = 0` in `S` is the image of the universal relation in the finitely
-presented algebra `R[X₁, …, Xₗ] ⧸ (∑ fᵢ Xᵢ)`, which becomes trivial in a syntomic, hence flat,
-algebra through which the map to `S` factors.
+The definition is the factorization form, which needs no colimit diagram. The base ring, the algebra
+and the test algebras all live in one universe $`u`. Flatness follows from the equational criterion:
+a relation $`\sum_i f_i x_i = 0` in $`S` is the image of the universal relation in the finitely
+presented algebra $`R[X_1, \ldots, X_l] / (\sum_i f_i X_i)`, which becomes trivial in a syntomic,
+hence flat, algebra through which the map to $`S` factors.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, §2.3.3
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, §2.3.3
 * [Stacks Project, Lemma 10.127.4](https://stacks.math.columbia.edu/tag/07C3)
 -/
 
@@ -46,9 +50,10 @@ universe u
 
 namespace TauCeti.Algebra
 
-/-- An `R`-algebra `S` is *ind-syntomic* if every `R`-algebra map from a finitely presented
-`R`-algebra to `S` factors through a syntomic `R`-algebra (Česnavičius–Scholze §2.3.3;
-equivalently, by Stacks Lemma 10.127.4, `S` is a filtered colimit of syntomic `R`-algebras). -/
+/-- An {lean}`R`-algebra {lean}`S` is _ind-syntomic_ if every {lean}`R`-algebra map from a finitely
+presented {lean}`R`-algebra to {lean}`S` factors through a syntomic {lean}`R`-algebra
+(Česnavičius–Scholze §2.3.3; equivalently, by Stacks Lemma 10.127.4, {lean}`S` is a filtered colimit
+of syntomic {lean}`R`-algebras). -/
 class IsIndSyntomic (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] : Prop where
   /-- Every map from a finitely presented algebra factors through a syntomic algebra. -/
   exists_factorization (B : Type u) [CommRing B] [Algebra R B]

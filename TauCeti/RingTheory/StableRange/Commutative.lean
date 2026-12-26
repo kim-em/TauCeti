@@ -13,54 +13,59 @@ import TauCeti.RingTheory.Ideal.PrimeAvoidance
 import TauCeti.RingTheory.KrullDimension.Zero
 import TauCeti.RingTheory.KrullDimension.Regular
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bass stable range of commutative rings
 
-This file bounds the Bass stable range `TauCeti.HasStableRangeLE` of several classes of commutative
-rings, the bounds used for elementary reduction of invertible matrices in algebraic `K₁`.
+This file bounds the Bass stable range {name}`TauCeti.HasStableRangeLE` of several classes of
+commutative rings, the bounds used for elementary reduction of invertible matrices in algebraic
+$`K_1`.
 
-* A commutative **semilocal** ring, one with finitely many maximal ideals, has stable range at
-  most `1`. If `a` and `b` are coprime, then `a` is a unit modulo `b`; units lift along the
-  quotient map `R → R ⧸ (b)` of a semilocal ring, so some `a + b * c` is a unit.
-* A commutative ring of Krull dimension at most zero has stable range at most `1`, even
-  without Noetherianity: for a unimodular pair `(a, b)`, one can choose `c` so that `a + b * c`
-  is a unit. The coefficient comes from `TauCeti.span_singleton_sup_nilradical_colon_eq_top`.
-  This supplies the stable range hypothesis for special linear lifting over such rings.
-* **Bass's reduction step.** If every unimodular row `(a₀, …, aₛ₊₁)` has an element
-  `x ∈ a₀ + (a₁, …, aₛ₊₁)` with `R ⧸ (x)` of stable range at most `s`, then `R` has stable range
-  at most `s + 1`: the row `(a₁, …, aₛ₊₁)` is unimodular modulo `x`, and a shortening of it
-  modulo `x` lifts to a shortening of `(a₀, …, aₛ₊₁)`. Two choices of `x` are useful: any nonzero
-  element of the row, and, by prime avoidance for the coset `a₀ + (a₁, …, aₛ₊₁)`, an element
-  outside every minimal prime when there are finitely many of those.
-* **Bass's bound.** A commutative noetherian ring of Krull dimension at most `d` has stable range
-  at most `d + 1`. Dividing by an element outside every minimal prime lowers the Krull dimension,
-  so the reduction step gives the bound by induction on `d`, starting in dimension zero.
-  A Dedekind domain such as `ℤ` or a ring of
-  `S`-integers therefore has stable range at most `2`.
+* A commutative *semilocal* ring, one with finitely many maximal ideals, has stable range at
+  most $`1`. If $`a` and $`b` are coprime, then $`a` is a unit modulo $`b`; units lift along the
+  quotient map $`R \to R / (b)` of a semilocal ring, so some $`a + b \cdot c` is a unit.
+* A commutative ring of Krull dimension at most zero has stable range at most $`1`, even without
+  Noetherianity: for a unimodular pair $`(a, b)`, one can choose $`c` so that $`a + b \cdot c` is a
+  unit. The coefficient comes from {name}`TauCeti.span_singleton_sup_nilradical_colon_eq_top`. This
+  supplies the stable range hypothesis for special linear lifting over such rings.
+* *Bass's reduction step.* If every unimodular row $`(a_0, \ldots, a_{s+1})` has an element
+  $`x \in a_0 + (a_1, \ldots, a_{s+1})` with $`R / (x)` of stable range at most $`s`, then $`R` has
+  stable range at most $`s + 1`: the row $`(a_1, \ldots, a_{s+1})` is unimodular modulo $`x`, and a
+  shortening of it modulo $`x` lifts to a shortening of $`(a_0, \ldots, a_{s+1})`. Two choices of
+  $`x` are useful: any nonzero element of the row, and, by prime avoidance for the coset
+  $`a_0 + (a_1, \ldots, a_{s+1})`, an element outside every minimal prime when there are finitely
+  many of those.
+* *Bass's bound.* A commutative noetherian ring of Krull dimension at most $`d` has stable range
+  at most $`d + 1`. Dividing by an element outside every minimal prime lowers the Krull dimension,
+  so the reduction step gives the bound by induction on $`d`, starting in dimension zero.
+  A Dedekind domain such as $`\mathbb{Z}` or a ring of
+  $`S`-integers therefore has stable range at most $`2`.
 
 ## Main results
 
-* `IsCoprime.exists_isUnit_add_mul`: in a semilocal ring, coprime `a`, `b` have a unit
-  of the form `a + b * c`.
-* `TauCeti.hasStableRangeLE_one_of_finite_maximalSpectrum`: commutative semilocal rings have
-  stable range at most `1`.
-* `TauCeti.hasStableRangeLE_one_of_krullDimLE_zero`: zero-dimensional commutative rings have
-  stable range at most `1`.
-* `TauCeti.hasStableRangeLE_succ_of_forall_exists`: Bass's reduction step.
-* `TauCeti.hasStableRangeLE_succ_of_forall_ne_zero` and
-  `TauCeti.hasStableRangeLE_succ_of_forall_notMem_minimalPrimes`: the reduction step through
-  nonzero elements and through elements outside every minimal prime.
-* `TauCeti.hasStableRangeLE_of_ringKrullDim_le`: Bass's bound `sr(R) ≤ dim R + 1` for commutative
-  noetherian rings.
+* {forward}`IsCoprime.exists_isUnit_add_mul`: in a semilocal ring, coprime $`a`, $`b` have a unit
+  of the form $`a + b \cdot c`.
+* {forward}`TauCeti.hasStableRangeLE_one_of_finite_maximalSpectrum`: commutative semilocal rings
+  have stable range at most $`1`.
+* {forward}`TauCeti.hasStableRangeLE_one_of_krullDimLE_zero`: zero-dimensional commutative rings
+  have stable range at most $`1`.
+* {forward}`TauCeti.hasStableRangeLE_succ_of_forall_exists`: Bass's reduction step.
+* {forward}`TauCeti.hasStableRangeLE_succ_of_forall_ne_zero` and
+  {forward}`TauCeti.hasStableRangeLE_succ_of_forall_notMem_minimalPrimes`: the reduction step
+  through nonzero elements and through elements outside every minimal prime.
+* {forward}`TauCeti.hasStableRangeLE_of_ringKrullDim_le`: Bass's bound $`sr(R) \le \dim R + 1` for
+  commutative noetherian rings.
 
 ## References
 
-* H. Bass, *K-theory and stable algebra*, Publ. Math. IHÉS 22 (1964), §4 and §6.
-* H. Bass, *Algebraic K-Theory*, W. A. Benjamin (1968), Chapter V, §3, Theorem 3.5.
-* I. Kaplansky, *Commutative Rings*, revised edition, University of Chicago Press (1974),
+* H. Bass, _K-theory and stable algebra_, Publ. Math. IHÉS 22 (1964), §4 and §6.
+* H. Bass, _Algebraic K-Theory_, W. A. Benjamin (1968), Chapter V, §3, Theorem 3.5.
+* I. Kaplansky, _Commutative Rings_, revised edition, University of Chicago Press (1974),
   Theorem 124.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter I, Exercise 1.5, and Chapter III, Lemma 1.4.
 -/
 
@@ -76,8 +81,8 @@ section Semilocal
 
 variable {R : Type*} [CommRing R] [Finite (MaximalSpectrum R)]
 
-/-- In a commutative semilocal ring, if `a` and `b` are coprime then `a + b * c` is a unit for some
-`c`. -/
+/-- In a commutative semilocal ring, if {lean}`a` and {lean}`b` are coprime then $`a + b \cdot c` is
+a unit for some $`c`. -/
 theorem _root_.IsCoprime.exists_isUnit_add_mul {a b : R} (hab : IsCoprime a b) :
     ∃ c, IsUnit (a + b * c) := by
   -- Lift the unit `a` of `R ⧸ (b)` to a unit `w` of `R`; then `w - a` is a multiple of `b`.
@@ -93,9 +98,9 @@ theorem _root_.IsCoprime.exists_isUnit_add_mul {a b : R} (hab : IsCoprime a b) :
   obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hmem
   exact ⟨c, by rw [mul_comm, hc, add_sub_cancel]; exact w.isUnit⟩
 
-/-- **Semilocal rings have stable range one.** A commutative ring with finitely many maximal ideals
+/-- *Semilocal rings have stable range one.* A commutative ring with finitely many maximal ideals
 (in particular a commutative local ring, or a commutative artinian ring) has Bass stable range at
-most `1`. -/
+most $`1`. -/
 theorem hasStableRangeLE_one_of_finite_maximalSpectrum (R : Type*) [CommRing R]
     [Finite (MaximalSpectrum R)] : HasStableRangeLE R 1 := by
   refine hasStableRangeLE_iff_exists_sum_eq_one.mpr fun a b hab ↦ ?_
@@ -112,10 +117,11 @@ section Reduction
 
 variable {R : Type*} [CommRing R]
 
-/-- **Bass's reduction step.** Suppose every unimodular row `(a₀, …, aₛ₊₁)` over a commutative
-ring `R` has an element `x ∈ a₀ + (a₁, …, aₛ₊₁)` whose quotient `R ⧸ (x)` has stable range at
-most `s`. Then `R` has stable range at most `s + 1`: the row `(a₁, …, aₛ₊₁)` is unimodular modulo
-`x`, its shortening modulo `x` lifts, and `x` itself restores unimodularity in `R`. -/
+/-- *Bass's reduction step.* Suppose every unimodular row $`(a_0, \ldots, a_{s+1})` over a
+commutative ring {lean}`R` has an element $`x \in a_0 + (a_1, \ldots, a_{s+1})` whose quotient
+$`R / (x)` has stable range at most {lean}`s`. Then {lean}`R` has stable range at most $`s + 1`: the
+row $`(a_1, \ldots, a_{s+1})` is unimodular modulo $`x`, its shortening modulo $`x` lifts, and $`x`
+itself restores unimodularity in {lean}`R`. -/
 theorem hasStableRangeLE_succ_of_forall_exists {s : ℕ}
     (h : ∀ a : Fin (s + 2) → R, Module.IsUnimodular R a → ∃ x,
       x - a 0 ∈ Ideal.span (Set.range fun i : Fin (s + 1) ↦ a i.succ) ∧
@@ -166,9 +172,9 @@ theorem hasStableRangeLE_succ_of_forall_exists {s : ℕ}
   rw [e1]
   linear_combination -r * ht - hr
 
-/-- **Bass's reduction step for nonzero elements.** If the quotient of a commutative ring `R` by
-every nonzero principal ideal has stable range at most `s`, then `R` has stable range at most
-`s + 1`. -/
+/-- *Bass's reduction step for nonzero elements.* If the quotient of a commutative ring {lean}`R` by
+every nonzero principal ideal has stable range at most {lean}`s`, then {lean}`R` has stable range at
+most $`s + 1`. -/
 theorem hasStableRangeLE_succ_of_forall_ne_zero {s : ℕ}
     (h : ∀ x : R, x ≠ 0 → HasStableRangeLE (R ⧸ Ideal.span {x}) s) :
     HasStableRangeLE R (s + 1) := by
@@ -188,10 +194,10 @@ theorem hasStableRangeLE_succ_of_forall_ne_zero {s : ℕ}
     exact ⟨a j.succ, by simpa [h0] using hj, h _ hi⟩
   · exact ⟨a 0, by simp, h _ h0⟩
 
-/-- **Bass's reduction step through minimal primes.** Let `R` be a commutative ring with finitely
-many minimal primes. If `R ⧸ (x)` has stable range at most `s` for every `x` outside all minimal
-primes of `R`, then `R` has stable range at most `s + 1`. Coset prime avoidance moves the leading
-entry of a unimodular row outside every minimal prime. -/
+/-- *Bass's reduction step through minimal primes.* Let {lean}`R` be a commutative ring with
+finitely many minimal primes. If $`R / (x)` has stable range at most {lean}`s` for every $`x`
+outside all minimal primes of {lean}`R`, then {lean}`R` has stable range at most $`s + 1`. Coset
+prime avoidance moves the leading entry of a unimodular row outside every minimal prime. -/
 theorem hasStableRangeLE_succ_of_forall_notMem_minimalPrimes {s : ℕ}
     (hfin : (minimalPrimes R).Finite)
     (h : ∀ x : R, (∀ p ∈ minimalPrimes R, x ∉ p) → HasStableRangeLE (R ⧸ Ideal.span {x}) s) :
@@ -231,9 +237,9 @@ theorem hasStableRangeLE_one_of_krullDimLE_zero (R : Type*) [CommRing R]
   exact hP.ne_top (P.eq_top_iff_one.mpr (hab ▸
     P.add_mem (P.mul_mem_right x haP) (P.mul_mem_right y hbP)))
 
-/-- **Bass's bound** (Bass, Theorem V.3.5). A commutative noetherian ring of Krull dimension at
-most `d` has stable range at most `d + 1`. For instance a Dedekind domain such as `ℤ`, or a ring
-of `S`-integers, has stable range at most `2`. -/
+/-- *Bass's bound* (Bass, Theorem V.3.5). A commutative noetherian ring of Krull dimension at most
+{lean}`d` has stable range at most $`d + 1`. For instance a Dedekind domain such as $`\mathbb{Z}`,
+or a ring of $`S`-integers, has stable range at most $`2`. -/
 theorem hasStableRangeLE_of_ringKrullDim_le (A : Type*) [CommRing A] [IsNoetherianRing A]
     (d : ℕ) (h : ringKrullDim A ≤ d) : HasStableRangeLE A (d + 1) := by
   induction d generalizing A with

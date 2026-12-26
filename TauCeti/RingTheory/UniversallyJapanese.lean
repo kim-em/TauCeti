@@ -13,41 +13,44 @@ import Mathlib.Algebra.CharP.Two
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.RingTheory.NoetherNormalization
 import TauCeti.RingTheory.IntegralClosure.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universally Japanese rings
 
-A commutative ring `R` is *universally Japanese* if every domain of finite type over `R` is
+A commutative ring $`R` is _universally Japanese_ if every domain of finite type over $`R` is
 Japanese (Stacks, Definition 10.162.1 (032R)). Unlike the Nagata condition, this asks nothing of
-`R` itself beyond its finite-type domains, and in particular does not ask `R` to be Noetherian.
+$`R` itself beyond its finite-type domains, and in particular does not ask $`R` to be Noetherian.
 For Noetherian rings the two notions agree (Stacks, Proposition 10.162.15 (0334)); this file
 proves the direction from universally Japanese to Nagata. Combined with the stability of the
 universally Japanese property under finite-type algebras, this shows that every algebra of finite
 type over a Noetherian universally Japanese ring is Nagata.
 
-The basic example is a field. By Noether normalization, a domain of finite type over a field `k`
-is a finite extension of a polynomial ring `k[X_1, …, X_r]`, which is Japanese
-(`TauCeti.Ring.IsJapanese.mvPolynomial`), and finite extension domains of Japanese domains are
-Japanese (`TauCeti.Ring.IsJapanese.of_finite`). Hence algebras of finite type over a field are
+The basic example is a field. By Noether normalization, a domain of finite type over a field $`k`
+is a finite extension of a polynomial ring $`k[X_1, \ldots, X_r]`, which is Japanese
+({name}`TauCeti.Ring.IsJapanese.mvPolynomial`), and finite extension domains of Japanese domains are
+Japanese ({name}`TauCeti.Ring.IsJapanese.of_finite`). Hence algebras of finite type over a field are
 Nagata.
 
 ## Main definitions and results
 
-* `TauCeti.Ring.IsUniversallyJapanese R`: the ring `R` is universally Japanese.
-* `TauCeti.Ring.IsUniversallyJapanese.isJapanese`: a domain of finite type over a universally
-  Japanese ring, in any universe, is Japanese.
-* `TauCeti.Ring.IsUniversallyJapanese.of_finiteType`: an algebra of finite type over a universally
-  Japanese ring is universally Japanese (Stacks, Lemma 10.162.4 (032S)); in particular being
-  universally Japanese is invariant under ring isomorphisms
-  (`RingEquiv.isUniversallyJapanese`).
-* `TauCeti.Ring.IsUniversallyJapanese.isNagata`: a Noetherian universally Japanese ring is Nagata
-  (one direction of Stacks, Proposition 10.162.15 (0334)), and
-  `TauCeti.Ring.IsUniversallyJapanese.isNagata_of_finiteType`: so is every algebra of finite type
-  over it, for instance every algebra of finite type over a field.
-* `TauCeti.Ring.IsUniversallyJapanese.of_field`: a field is universally Japanese (Stacks,
+* {forward}`TauCeti.Ring.IsUniversallyJapanese` applied to $`R`: the ring $`R` is universally Japanese.
+* {forward}`TauCeti.Ring.IsUniversallyJapanese.isJapanese`: a domain of finite type over a
+  universally Japanese ring, in any universe, is Japanese.
+* {forward}`TauCeti.Ring.IsUniversallyJapanese.of_finiteType`: an algebra of finite type over a
+  universally Japanese ring is universally Japanese (Stacks, Lemma 10.162.4 (032S)); in particular
+  being universally Japanese is invariant under ring isomorphisms
+  ({forward}`RingEquiv.isUniversallyJapanese`).
+* {forward}`TauCeti.Ring.IsUniversallyJapanese.isNagata`: a Noetherian universally Japanese ring is
+  Nagata (one direction of Stacks, Proposition 10.162.15 (0334)), and
+  {forward}`TauCeti.Ring.IsUniversallyJapanese.isNagata_of_finiteType`: so is every algebra of
+  finite type over it, for instance every algebra of finite type over a field.
+* {forward}`TauCeti.Ring.IsUniversallyJapanese.of_field`: a field is universally Japanese (Stacks,
   Proposition 10.162.16 (0335), part (1)).
-* `TauCeti.Ring.IsUniversallyJapanese.of_forall_isIdempotentElem`: a ring all of whose elements
-  are idempotent, such as a Boolean ring, is universally Japanese. Such a ring need not be
+* {forward}`TauCeti.Ring.IsUniversallyJapanese.of_forall_isIdempotentElem`: a ring all of whose
+  elements are idempotent, such as a Boolean ring, is universally Japanese. Such a ring need not be
   Noetherian, so universally Japanese rings need not be Nagata.
 
 ## References
@@ -61,9 +64,10 @@ universe u v
 
 namespace TauCeti.Ring
 
-/-- A commutative ring `R` is *universally Japanese* if every domain of finite type over `R` is
-Japanese. Stacks, Definition 10.162.1 (032R). The definition quantifies over algebras in the
-universe of `R`; `IsUniversallyJapanese.isJapanese` gives the property in every universe. -/
+/-- A commutative ring {lean}`R` is _universally Japanese_ if every domain of finite type over
+{lean}`R` is Japanese. Stacks, Definition 10.162.1 (032R). The definition quantifies over algebras
+in the universe of {lean}`R`; {forward}`IsUniversallyJapanese.isJapanese` gives the property in
+every universe. -/
 class IsUniversallyJapanese (R : Type u) [CommRing R] : Prop where
   isJapanese_of_finiteType (S : Type u) [CommRing S] [IsDomain S] [Algebra R S]
     [Algebra.FiniteType R S] : IsJapanese S
@@ -122,8 +126,8 @@ theorem isNagata_of_finiteType (S : Type v) [CommRing S] [Algebra R S] [Algebra.
   have := of_finiteType R S
   isNagata
 
-/-- A field is universally Japanese: by Noether normalization, a domain of finite type over a
-field `k` is a finite extension of a polynomial ring over `k`, which is Japanese. Stacks,
+/-- A field is universally Japanese: by Noether normalization, a domain of finite type over a field
+{lean}`k` is a finite extension of a polynomial ring over {lean}`k`, which is Japanese. Stacks,
 Proposition 10.162.16 (0335), part (1). -/
 instance of_field (k : Type u) [Field k] : IsUniversallyJapanese k where
   isJapanese_of_finiteType S _ _ _ _ := by
@@ -135,10 +139,10 @@ instance of_field (k : Type u) [Field k] : IsUniversallyJapanese k where
     exact IsJapanese.of_finite (MvPolynomial (Fin s) k) S
 
 /-- A ring in which every element is idempotent, such as a Boolean ring, is universally Japanese.
-Every idempotent of a domain is `0` or `1`, so a domain of finite type over such a ring has
-characteristic two and is of finite type over the field `ZMod 2`. Such a ring need not be
-Noetherian, for instance the ring of all `ZMod 2`-valued sequences; so being universally Japanese
-does not imply being Nagata without the Noetherian hypothesis of `isNagata`. -/
+Every idempotent of a domain is $`0` or $`1`, so a domain of finite type over such a ring has
+characteristic two and is of finite type over the field {lean}`ZMod 2`. Such a ring need not be
+Noetherian, for instance the ring of all {lean}`ZMod 2`-valued sequences; so being universally
+Japanese does not imply being Nagata without the Noetherian hypothesis of {name}`isNagata`. -/
 theorem of_forall_isIdempotentElem (h : ∀ r : R, IsIdempotentElem r) :
     IsUniversallyJapanese R where
   isJapanese_of_finiteType S _ _ _ _ := by

@@ -44,7 +44,7 @@ theory.
 No ultrametric hypothesis is needed for the algebraic structure: products and Hasse derivatives
 only lose an arbitrarily small amount of radius, which the open condition absorbs. Thus over any
 normed ring the series on the open disc of radius $`R_0` form a subring
-`PowerSeries.OnOpenDisc.subring R R₀`, stable under Hasse derivatives and bounded coefficient
+{forward}`PowerSeries.OnOpenDisc.subring`, stable under Hasse derivatives and bounded coefficient
 maps.
 
 The geometric series $`\sum a^n X^n` lies on the open disc of radius $`\|a\|^{-1}`

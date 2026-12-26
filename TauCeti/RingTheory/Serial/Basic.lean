@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Finiteness.Projective
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
 
+set_option doc.verso true
+
 /-!
 # Serial and Nakayama rings
 
@@ -18,8 +20,8 @@ the semiperfect setting, where the regular module is a finite sum of such projec
 
 ## References
 
-* D. Eisenbud and P. Griffith, *Serial Rings*, J. Algebra **17** (1971), 389–400, §1.
-* W. Crawley-Boevey, *Representations of Algebras* (2025), §1.11.
+* D. Eisenbud and P. Griffith, _Serial Rings_, J. Algebra *17* (1971), 389–400, §1.
+* W. Crawley-Boevey, _Representations of Algebras_ (2025), §1.11.
 -/
 
 public section

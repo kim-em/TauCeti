@@ -10,22 +10,27 @@ public import TauCeti.RingTheory.Syntomic.StandardSyntomic
 import TauCeti.RingTheory.Extension.Presentation.LocalizationAway
 import TauCeti.RingTheory.Finiteness.Nakayama.Basic
 import TauCeti.RingTheory.KrullDimension.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A local presentation criterion for standard syntomic algebras over a field
 
-Let `P` present a `k`-algebra `A` as `P.Ring = k[x₁, …, x_m]` modulo `I = P.ker`, and let `q` be
-a prime of `A`. Suppose that some field-valued point `P.Ring → F` kills the inverse image of `q`
-and satisfies `dim_F (F ⊗[P.Ring] P.ker) + n ≤ m`, and that all primes of `A` near `q` have
-height at most `n`. Then `q` has a standard syntomic neighbourhood `A[1/g]` of relative dimension
-`n` over `k`
-(`TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_finrank_le`).
-By Nakayama's lemma the kernel `I` needs at most `m - n` generators after inverting one element,
+Let $`P` present a $`k`-algebra $`A` as the ring {name}`Algebra.Generators.Ring` of $`P`, which is
+$`k[x_1, \ldots, x_m]`, modulo $`I`, the kernel {name}`Algebra.Generators.ker` of $`P`, and let $`q`
+be a prime of $`A`. Suppose that some field-valued point from the ring
+{name}`Algebra.Generators.Ring` of $`P` to a field $`F` kills the inverse image of $`q` and
+satisfies $`\dim_F(F \otimes_{k[x_1, \ldots, x_m]} I) + n \le m`, and that all primes of $`A` near
+$`q` have height at most $`n`. Then $`q` has a standard syntomic neighbourhood $`A[1/g]` of relative
+dimension $`n` over $`k`
+({forward}`TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_finrank_le`).
+By Nakayama's lemma the kernel $`I` needs at most $`m - n` generators after inverting one element,
 and Krull's height theorem forces the localization to have the expected dimension.
 
 This is the common last step of descending standard syntomic algebras along field extensions
-(`TauCeti.RingTheory.Syntomic.Descent`) and along étale maps of the source
-(`TauCeti.RingTheory.Syntomic.SourceDescent`).
+({module -checked}`TauCeti.RingTheory.Syntomic.Descent`) and along étale maps of the source
+({module -checked}`TauCeti.RingTheory.Syntomic.SourceDescent`).
 -/
 
 public section
@@ -36,12 +41,14 @@ namespace TauCeti
 
 variable {n : ℕ} {k A : Type*} [Field k] [CommRing A] [Algebra k A]
 
-/-- **A presentation criterion for standard syntomic charts.** Let `P` present a `k`-algebra `A`
-with finitely many generators indexed by `ι`, and let `q` be a prime of `A`. Suppose that some
-field-valued point `P.Ring → F`, killing the inverse image of `q` in `P.Ring`, satisfies
-`dim_F (F ⊗[P.Ring] P.ker) + n ≤ #ι`, and that every prime of `A` avoiding some `a ∉ q` has height
-at most `n`. Then `q` has a neighbourhood `A[1/g]`, `g ∉ q`, which is standard syntomic of
-relative dimension `n` over `k`. -/
+/-- *A presentation criterion for standard syntomic charts.* Let {lean}`P` present a
+{lean}`k`-algebra {lean}`A` with finitely many generators indexed by {lean}`ι`, and let {lean}`q` be
+a prime of {lean}`A`. Suppose that some field-valued point {lean}`P.Ring → F`, killing the inverse
+image of {lean}`q` in {lean}`P.Ring`, satisfies
+{lean}`Module.finrank F (F ⊗[P.Ring] P.ker) + n ≤ Nat.card ι`,
+and that every prime of {lean}`A` avoiding some $`a \notin q` has height at most {lean}`n`.
+Then {lean}`q` has a neighbourhood $`A[1/g]`, $`g \notin q`, which is standard syntomic of
+relative dimension {lean}`n` over {lean}`k`. -/
 theorem exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_finrank_le
     {ι : Type*} [Finite ι] (P : _root_.Algebra.Generators k A ι) (q : Ideal A)
     [q.IsPrime] (F : Type*) [Field F] [_root_.Algebra P.Ring F]

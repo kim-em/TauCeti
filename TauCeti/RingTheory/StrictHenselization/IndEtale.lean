@@ -7,20 +7,25 @@ module
 
 public import TauCeti.RingTheory.Etale.IndEtale
 public import TauCeti.RingTheory.StrictHenselization.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict henselization is ind-étale
 
-The colimit `algebra R Ω` of the pointed étale neighbourhoods of `R → Ω` is, by construction, a
-filtered colimit of étale `R`-algebras. Hence it is an ind-étale `R`-algebra, and in particular
-`R → algebra R Ω` is flat. For a local ring `R` and a separable closure `Ω` of its residue field
-this is the flatness of the strict henselization: the colimit description is Stacks, Tag 04GW,
-and a filtered colimit of flat modules is flat (Stacks, Lemma 10.39.3 (05UU)).
+The colimit $`\operatorname{algebra}(R, \Omega)` of the pointed étale neighbourhoods of
+$`R \to \Omega` is, by construction, a filtered colimit of étale $`R`-algebras. Hence it is an
+ind-étale $`R`-algebra, and in particular $`R \to \operatorname{algebra}(R, \Omega)` is flat. For a
+local ring $`R` and a separable closure $`\Omega` of its residue field this is the flatness of the
+strict henselization: the colimit description is Stacks, Tag 04GW, and a filtered colimit of flat
+modules is flat (Stacks, Lemma 10.39.3 (05UU)).
 
 ## Main results
 
-* `TauCeti.StrictHenselization.indEtale`: `algebra R Ω` is an ind-étale `R`-algebra. Flatness of
-  `R → algebra R Ω` follows by `TauCeti.Algebra.IndEtale.flat`.
+* {forward}`TauCeti.StrictHenselization.indEtale`: $`\operatorname{algebra}(R, \Omega)` is an
+  ind-étale $`R`-algebra. Flatness of $`R \to \operatorname{algebra}(R, \Omega)` follows by
+  {name}`TauCeti.Algebra.IndEtale.flat`.
 
 ## References
 
@@ -38,8 +43,9 @@ namespace TauCeti.StrictHenselization
 
 variable (R Ω : Type u) [CommRing R] [CommRing Ω] [Algebra R Ω]
 
-/-- The colimit of the pointed étale neighbourhoods of `R → Ω` is an ind-étale `R`-algebra: it is
-the colimit of étale `R`-algebras indexed by their essentially small filtered category. -/
+/-- The colimit of the pointed étale neighbourhoods of $`R \to \Omega` is an ind-étale
+{lean}`R`-algebra: it is the colimit of étale {lean}`R`-algebras indexed by their essentially small
+filtered category. -/
 instance indEtale : Algebra.IndEtale R (algebra R Ω) :=
   -- `diagram R Ω` is indexed by a small model; reindexing along the equivalence with the small
   -- model returns to the filtered category of neighbourhoods itself.

@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Teichmuller
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of the inverse of reduction on perfection
 
-The inverse of `Perfection.quotientMulEquiv` commutes with shifting compatible root sequences.
-Its `n`-th coordinate is therefore the Teichmüller map applied after `n` shifts. These formulas
-extend Mathlib's zeroth-coordinate formula `Perfection.coeff_zero_symm_quotientMulEquiv`.
+The inverse of {name}`Perfection.quotientMulEquiv` commutes with shifting compatible root sequences.
+Its $`n`-th coordinate is therefore the Teichmüller map applied after $`n` shifts. These formulas
+extend Mathlib's zeroth-coordinate formula {name}`Perfection.coeff_zero_symm_quotientMulEquiv`.
 
-The Teichmüller map is natural (`Perfection.teichmuller₀_map`): a ring homomorphism `f : R →+* S`
-carrying `I` into `J`, between `I`-adically and `J`-adically complete rings, intertwines
-`teichmuller₀ p I` and `teichmuller₀ p J` with the induced map of perfections, because `f`
-preserves the congruences characterising the Teichmüller lifts.
+The Teichmüller map is natural ({forward}`Perfection.teichmuller₀_map`): a ring homomorphism $`f`
+from $`R` to $`S` carrying $`I` into $`J`, between $`I`-adically and $`J`-adically complete rings,
+intertwines the Teichmüller maps {name}`Perfection.teichmuller₀` for $`I` and for $`J` with the
+induced map of perfections, because $`f` preserves the congruences characterising the Teichmüller
+lifts.
 -/
 
 public section
@@ -47,7 +51,7 @@ theorem semiconj_symm_quotientMulEquiv_pthRootMonoidHom :
   simp only [coe_pthRootMonoidHom_eq_powMulEquiv_symm,
     quotientMulEquiv_symm_powMulEquiv, MulEquiv.apply_symm_apply]
 
-/-- The `n`-th coordinate of inverse reduction is Teichmüller after `n` shifts. -/
+/-- The {lean}`n`-th coordinate of inverse reduction is Teichmüller after {lean}`n` shifts. -/
 @[simp]
 theorem coeffMonoidHom_symm_quotientMulEquiv (x : Perfection (R ⧸ I) p) (n : ℕ) :
     coeffMonoidHom R p n ((quotientMulEquiv p I).symm x) =
@@ -61,9 +65,9 @@ theorem coeffMonoidHom_symm_quotientMulEquiv (x : Perfection (R ⧸ I) p) (n : �
 
 variable {S : Type*} [CommRing S] {J : Ideal S} [CharP (S ⧸ J) p] [IsAdicComplete J S]
 
-/-- **Naturality of the Teichmüller map**: a ring homomorphism `f : R →+* S` carrying `I` into `J`
-satisfies `teichmuller₀ p J (Perfection.map p (Ideal.quotientMap J f h) x) =
-f (teichmuller₀ p I x)`. -/
+/-- *Naturality of the Teichmüller map*: a ring homomorphism {lean}`f : R →+* S` carrying {lean}`I`
+into {lean}`J` satisfies
+{lean}`teichmuller₀ p J (Perfection.map p (Ideal.quotientMap J f h) x) = f (teichmuller₀ p I x)`. -/
 theorem teichmuller₀_map (f : R →+* S) (h : I ≤ J.comap f) (x : Perfection (R ⧸ I) p) :
     teichmuller₀ p J (map p (Ideal.quotientMap J f h) x) = f (teichmuller₀ p I x) := by
   refine teichmuller₀_spec fun n ↦ ⟨f (coeff _ p n x).out, ?_, ?_⟩

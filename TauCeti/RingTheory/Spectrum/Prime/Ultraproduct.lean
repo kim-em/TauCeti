@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Compactification.StoneCech
 public import TauCeti.RingTheory.Localization.Ultraproduct
 
+set_option doc.verso true
+
 /-!
 # Ultraproduct fibres of product spectra
 
@@ -20,7 +22,7 @@ using the valuation rings obtained by ultraproducts.
 
 ## References
 
-* B. Bhatt and A. Mathew, *The arc-topology*, Remark 3.16 and Construction 3.17.
+* B. Bhatt and A. Mathew, _The arc-topology_, Remark 3.16 and Construction 3.17.
 -/
 
 public section
@@ -151,7 +153,7 @@ theorem comap_eventuallyOneMap {C : ι → Type*} [∀ i, CommSemiring (C i)]
   simp
 
 /-- The spectrum of the ultraproduct embeds with image the fibre over the ultrafilter.
-Together with `localization_comap_isEmbedding` this identifies the subspace topology. -/
+Together with {name}`localization_comap_isEmbedding` this identifies the subspace topology. -/
 theorem range_comap_eventuallyOne (U : Ultrafilter ι) (L : Type*) [CommSemiring L]
     [Algebra (∀ i, B i) L] [IsLocalization (Submonoid.eventuallyOne (U : Filter ι) B) L] :
     Set.range (comap (algebraMap (∀ i, B i) L)) =

@@ -8,37 +8,41 @@ module
 public import TauCeti.RingTheory.TwoSidedIdeal.Operations
 import Mathlib.Algebra.BigOperators.Pi
 import TauCeti.Algebra.Ring.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets generating the unit two-sided ideal
 
-A subset `s` of an associative ring generates the unit two-sided ideal,
-`TwoSidedIdeal.span s = ⊤`, exactly when `1` is a finite sum of products `a * x * b` with `x ∈ s`.
-For a single idempotent `e` this is the condition that `e` is **full**, the hypothesis under which
-the corner ring `eRe` is Morita equivalent to `R`.
+A subset $`s` of an associative ring generates the unit two-sided ideal, {name}`TwoSidedIdeal.span`
+of $`s` equals $`\top`, exactly when $`1` is a finite sum of products $`a \cdot x \cdot b` with
+$`x \in s`. For a single idempotent $`e` this is the condition that $`e` is *full*, the hypothesis
+under which the corner ring $`eRe` is Morita equivalent to $`R`.
 
-This file records how the condition behaves under the operations used to build full idempotents:
-it is carried forward along any unital ring homomorphism, and in a finite product of rings it
-holds exactly when it holds in every factor. These permanence results also hold for
-nonassociative rings. Both rest on `TwoSidedIdeal.apply_mem_span_image_of_mem_span` from
-`TauCeti.RingTheory.TwoSidedIdeal.Operations`: a homomorphism of nonunital rings maps the
-two-sided ideal spanned by `s` into the one spanned by the image of `s`. For the inclusion
-`Pi.single i` of a factor, which is not unital, this places `Pi.single i 1` in the span.
+This file records how the condition behaves under the operations used to build full idempotents: it
+is carried forward along any unital ring homomorphism, and in a finite product of rings it holds
+exactly when it holds in every factor. These permanence results also hold for nonassociative rings.
+Both rest on {name}`TwoSidedIdeal.apply_mem_span_image_of_mem_span` from
+{module}`TauCeti.RingTheory.TwoSidedIdeal.Operations`: a homomorphism of nonunital rings maps the
+two-sided ideal spanned by $`s` into the one spanned by the image of $`s`. For the inclusion
+{name}`Pi.single` at $`i` of a factor, which is not unital, this places {name}`Pi.single` applied to
+$`i` and $`1` in the span.
 
 ## Main results
 
-* `TwoSidedIdeal.span_image_eq_top`: the image of a generating set under a ring homomorphism
-  generates.
-* `TwoSidedIdeal.span_eq_top_iff_forall_span_image_eval_eq_top`: a subset of a finite product
-  generates exactly when its image in every factor does.
+* {forward}`TwoSidedIdeal.span_image_eq_top`: the image of a generating set under a ring
+  homomorphism generates.
+* {forward}`TwoSidedIdeal.span_eq_top_iff_forall_span_image_eval_eq_top`: a subset of a finite
+  product generates exactly when its image in every factor does.
 -/
 
 public section
 
 namespace TwoSidedIdeal
 
-/-- **Generation of the unit two-sided ideal is carried along ring homomorphisms.** If `s` generates
-`R` as a two-sided ideal, then so does `f '' s` in `S`. -/
+/-- *Generation of the unit two-sided ideal is carried along ring homomorphisms.* If {lean}`s`
+generates {lean}`R` as a two-sided ideal, then so does $`f '' s` in {lean}`S`. -/
 theorem span_image_eq_top {R S F : Type*} [NonAssocRing R] [NonAssocRing S] [FunLike F R S]
     [RingHomClass F R S] (f : F) {s : Set R} (hs : span s = ⊤) : span (f '' s) = ⊤ :=
   eq_top _ (map_one f ▸ apply_mem_span_image_of_mem_span f (x := 1) (hs ▸ mem_top R))

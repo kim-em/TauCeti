@@ -11,40 +11,44 @@ import TauCeti.RingTheory.Extension.Cotangent.Rank
 import TauCeti.RingTheory.Extension.Cotangent.StandardEtale
 import TauCeti.RingTheory.KrullDimension.GoingDown
 import TauCeti.RingTheory.Syntomic.LocalCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of standard syntomic algebras along étale maps of the source
 
-Being a local complete intersection over a field descends along étale maps of the source. If `A`
-is of finite type over a field `k` and `B` is an `A`-algebra which is locally standard syntomic of
-relative dimension `n` over `k`, then every prime of `A` under a prime of `B` at which `B` is étale
-over `A` has a standard syntomic neighbourhood
-(`TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_isEtaleAt`). When
-`B` is faithfully flat over `A`, it follows that `A` is locally standard syntomic of relative
-dimension `n` over `k`
-(`TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_etale_of_faithfullyFlat`). This is the
-affine input for descending syntomicity, and with it nodality of relative curves, along étale
+Being a local complete intersection over a field descends along étale maps of the source. If $`A` is
+of finite type over a field $`k` and $`B` is an $`A`-algebra which is locally standard syntomic of
+relative dimension $`n` over $`k`, then every prime of $`A` under a prime of $`B` at which $`B` is
+étale over $`A` has a standard syntomic neighbourhood
+({forward}`TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_isEtaleAt`).
+When $`B` is faithfully flat over $`A`, it follows that $`A` is locally standard syntomic of
+relative dimension $`n` over $`k`
+({forward}`TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_etale_of_faithfullyFlat`). This
+is the affine input for descending syntomicity, and with it nodality of relative curves, along étale
 covers of the source.
 
-The proof bounds the number of equations needed near a prime of `A`. Present `A` as
-`k[x₁, …, x_m] ⧸ I`, and shrink `B` around a prime `Q` until it is standard étale over `A`, with
-presentation `A[y, w] ⧸ (f, w g - 1)`, and standard syntomic over `k`. Presenting `B` over `k` by
-the generators `x, y, w`, the fibre of the conormal module at `Q` has dimension two more than that
-of `I` (`Algebra.Generators.finrank_tensor_cotangent_comp_of_isStandardEtale`), and comparison with
-the standard syntomic presentation of `B` bounds the fibre of `I` at `Q` by `m - n`. The image of
-`Spec B → Spec A` is an open neighbourhood of `Q ∩ A`, and on it heights are at most
-`dim B ≤ n`, since flat maps satisfy going down
-(`Ideal.exists_notMem_forall_height_le_ringKrullDim_of_hasGoingDown`).
-The presentation criterion
-`TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_finrank_le`
+The proof bounds the number of equations needed near a prime of $`A`. Present $`A` as
+$`k[x_1, \ldots, x_m] / I`, and shrink $`B` around a prime $`Q` until it is standard étale over
+$`A`, with presentation $`A[y, w] / (f, w g - 1)`, and standard syntomic over $`k`. Presenting $`B`
+over $`k` by the generators $`x, y, w`, the fibre of the conormal module at $`Q` has dimension two
+more than that of $`I`
+({name}`Algebra.Generators.finrank_tensor_cotangent_comp_of_isStandardEtale`), and comparison with
+the standard syntomic presentation of $`B` bounds the fibre of $`I` at $`Q` by $`m - n`. The image
+of $`\operatorname{Spec} B \to \operatorname{Spec} A` is an open neighbourhood of $`Q \cap A`, and
+on it heights are at most $`\dim B \le n`, since flat maps satisfy going down
+({name}`Ideal.exists_notMem_forall_height_le_ringKrullDim_of_hasGoingDown`). The presentation
+criterion
+{name}`TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_finrank_le`
 then gives the standard syntomic neighbourhood.
 
 ## Main results
 
-* `TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_isEtaleAt`:
-  every prime of `A` under a prime of the étale locus of a locally standard syntomic `A`-algebra
+* {forward}`TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_isEtaleAt`:
+  every prime of $`A` under a prime of the étale locus of a locally standard syntomic $`A`-algebra
   has a standard syntomic neighbourhood.
-* `TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_etale_of_faithfullyFlat`: local
+* {forward}`TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_etale_of_faithfullyFlat`: local
   complete intersections over a field descend along faithfully flat étale maps.
 
 ## References
@@ -64,8 +68,9 @@ universe u
 variable {n : ℕ} {k A B : Type u} [Field k] [CommRing A] [Algebra k A] [CommRing B] [Algebra k B]
   [Algebra A B] [IsScalarTower k A B]
 
-/-- The case of `exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_isEtaleAt`
-where `B` is standard étale over `A` and standard syntomic over `k`. -/
+/-- The case of
+{forward}`exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_isEtaleAt` where
+{lean}`B` is standard étale over {lean}`A` and standard syntomic over {lean}`k`. -/
 private theorem exists_notMem_isStandardSyntomicOfRelativeDimension_of_isStandardEtale
     [Algebra.FiniteType k A] [Algebra.IsStandardEtale A B]
     [Algebra.IsStandardSyntomicOfRelativeDimension n k B] (Q : Ideal B) [Q.IsPrime] :
@@ -104,10 +109,11 @@ private theorem exists_notMem_isStandardSyntomicOfRelativeDimension_of_isStandar
     P.toGenerators _ F hF hfin ha fun p hp hap ↦ WithBot.coe_le_coe.mp ((hdim p hp hap).trans
       (Algebra.IsStandardSyntomicOfRelativeDimension.ringKrullDim_le_of_field n k B))
 
-/-- **Local complete intersections descend along étale maps.** Let `A` be a finite type algebra
-over a field `k`, and `B` an `A`-algebra which is locally standard syntomic of relative dimension
-`n` over `k`. Then every prime of `A` under a prime `Q` of `B` at which `B` is étale over `A` has
-a neighbourhood `A[1/g]` which is standard syntomic of relative dimension `n` over `k`. -/
+/-- *Local complete intersections descend along étale maps.* Let {lean}`A` be a finite type algebra
+over a field {lean}`k`, and {lean}`B` an {lean}`A`-algebra which is locally standard syntomic of
+relative dimension {lean}`n` over {lean}`k`. Then every prime of {lean}`A` under a prime {lean}`Q`
+of {lean}`B` at which {lean}`B` is étale over {lean}`A` has a neighbourhood $`A[1/g]` which is
+standard syntomic of relative dimension {lean}`n` over {lean}`k`. -/
 theorem exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_isEtaleAt
     [Algebra.FiniteType k A]
     (h : RingHom.Locally (IsStandardSyntomicOfRelativeDimension n) (algebraMap k B))
@@ -147,9 +153,10 @@ theorem exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of
   rw [← Ideal.under_def, ← hQ]
   exact exists_notMem_isStandardSyntomicOfRelativeDimension_of_isStandardEtale Q₂
 
-/-- **Local complete intersections descend along étale covers.** Let `A` be a finite type algebra
-over a field `k`, and `B` a faithfully flat étale `A`-algebra. If `B` is locally standard syntomic
-of relative dimension `n` over `k`, then so is `A`. -/
+/-- *Local complete intersections descend along étale covers.* Let {lean}`A` be a finite type
+algebra over a field {lean}`k`, and {lean}`B` a faithfully flat étale {lean}`A`-algebra. If
+{lean}`B` is locally standard syntomic of relative dimension {lean}`n` over {lean}`k`, then so is
+{lean}`A`. -/
 theorem locally_isStandardSyntomicOfRelativeDimension_of_etale_of_faithfullyFlat
     [Algebra.FiniteType k A] [Algebra.Etale A B] [Module.FaithfullyFlat A B]
     (h : RingHom.Locally (IsStandardSyntomicOfRelativeDimension n) (algebraMap k B)) :

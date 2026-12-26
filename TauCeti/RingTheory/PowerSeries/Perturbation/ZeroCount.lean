@@ -7,46 +7,52 @@ module
 
 public import TauCeti.RingTheory.PowerSeries.Perturbation.Basic
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.ZeroCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of zero counts under Gauss-small perturbations
 
-Let `f` and `g` be power series over an ultrametric normed field `K`, both restricted at a radius
-`r > 0`, with `‖f - g‖_r < ‖f‖_r`. Such a perturbation preserves the Gauss norm and the first and
-last indices attaining it, the lowest dominant degree `l` and the distinguished degree `d`
-(`TauCeti.PowerSeries.isLowestDominant_iff_of_gaussNorm_sub_lt` and
-`TauCeti.PowerSeries.isDistinguished_iff_of_gaussNorm_sub_lt`). In a complete normed field
-extension `L` over which the disc polynomials split, the zeros of a series counted with
-multiplicity number `d` in the closed disc `‖x‖ ≤ r`, `l` in the open disc `‖x‖ < r` and `d - l`
-on the sphere `‖x‖ = r` (`TauCeti.PowerSeries.IsDistinguished.card_zeroMultiset_eq_of_splits`
-and its companions). Hence `f` and `g` have the same number of zeros in each of these three
-regions, counted with multiplicity.
+Let $`f` and $`g` be power series over an ultrametric normed field $`K`, both restricted at a radius
+$`r > 0`, with $`\|f - g\|_r < \|f\|_r`. Such a perturbation preserves the Gauss norm and the first
+and last indices attaining it, the lowest dominant degree $`l` and the distinguished degree $`d`
+({name}`TauCeti.PowerSeries.isLowestDominant_iff_of_gaussNorm_sub_lt` and
+{name}`TauCeti.PowerSeries.isDistinguished_iff_of_gaussNorm_sub_lt`). In a complete normed field
+extension $`L` over which the disc polynomials split, the zeros of a series counted with
+multiplicity number $`d` in the closed disc $`\|x\| \le r`, $`l` in the open disc $`\|x\| < r` and
+$`d - l` on the sphere $`\|x\| = r`
+({name}`TauCeti.PowerSeries.IsDistinguished.card_zeroMultiset_eq_of_splits` and its companions).
+Hence $`f` and $`g` have the same number of zeros in each of these three regions, counted with
+multiplicity.
 
-The zeros themselves move under the perturbation: `X` and `X - c` with `0 < ‖c‖ < r` each have
-one zero in the open disc of radius `r`, at different points. Only the counts are stable.
+The zeros themselves move under the perturbation: $`X` and $`X - c` with $`0 < \|c\| < r` each have
+one zero in the open disc of radius $`r`, at different points. Only the counts are stable.
 
 Without a splitting hypothesis on the disc polynomials, both series are prepared over a complete
-`K`, and the counts agree in every algebraically closed complete extension `L`, for instance `ℂ_p`
-over `ℚ_p`. The strict inequality is necessary: `1` and `1 - X / a` with `‖a‖ = r` differ by a
-series of Gauss norm `1 = ‖1‖_r`, and the second has a zero on the sphere while the first has none.
+$`K`, and the counts agree in every algebraically closed complete extension $`L`, for instance
+$`\mathbb{C}_p` over $`\mathbb{Q}_p`. The strict inequality is necessary: $`1` and $`1 - X / a` with
+$`\|a\| = r` differ by a series of Gauss norm $`1 = \|1\|_r`, and the second has a zero on the
+sphere while the first has none.
 
 ## Main results
 
-* `TauCeti.PowerSeries.card_zeroMultiset_eq_of_gaussNorm_sub_lt_of_splits`,
-  `TauCeti.PowerSeries.card_filter_zeroMultiset_norm_lt_eq_of_gaussNorm_sub_lt_of_splits` and
-  `TauCeti.PowerSeries.card_filter_zeroMultiset_norm_eq_eq_of_gaussNorm_sub_lt_of_splits`: a
-  Gauss-small perturbation preserves the numbers of zeros in the closed disc, the open disc and
-  on the sphere, in an extension where both disc polynomials split.
-* `TauCeti.PowerSeries.card_zeroMultiset_eq_of_gaussNorm_sub_lt`,
-  `TauCeti.PowerSeries.card_filter_zeroMultiset_norm_lt_eq_of_gaussNorm_sub_lt` and
-  `TauCeti.PowerSeries.card_filter_zeroMultiset_norm_eq_eq_of_gaussNorm_sub_lt`: the same over a
-  complete `K`, in every algebraically closed complete extension.
+* {forward}`TauCeti.PowerSeries.card_zeroMultiset_eq_of_gaussNorm_sub_lt_of_splits`,
+  {forward}`TauCeti.PowerSeries.card_filter_zeroMultiset_norm_lt_eq_of_gaussNorm_sub_lt_of_splits`
+  and
+  {forward}`TauCeti.PowerSeries.card_filter_zeroMultiset_norm_eq_eq_of_gaussNorm_sub_lt_of_splits`:
+  a Gauss-small perturbation preserves the numbers of zeros in the closed disc, the open disc and on
+  the sphere, in an extension where both disc polynomials split.
+* {forward}`TauCeti.PowerSeries.card_zeroMultiset_eq_of_gaussNorm_sub_lt`,
+  {forward}`TauCeti.PowerSeries.card_filter_zeroMultiset_norm_lt_eq_of_gaussNorm_sub_lt` and
+  {forward}`TauCeti.PowerSeries.card_filter_zeroMultiset_norm_eq_eq_of_gaussNorm_sub_lt`: the same
+  over a complete $`K`, in every algebraically closed complete extension.
 
 ## References
 
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §§1 and 3.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.2.
 -/
 
 public section
@@ -63,11 +69,12 @@ section Splits
 
 variable {e e' : PowerSeries.IsRestricted.subring (R := K) r} {P Q : Polynomial K}
 
-/-- **Closed-disc zero counts are stable, split case.** Let `f = e * P` and `g = e' * Q` over an
-ultrametric normed field, with `e` and `e'` units of the ring of series restricted at `r > 0` and
-`P`, `Q` monic of the distinguished degree `d` of `f` at `r`. If `‖f - g‖_r < ‖f‖_r`, then in
-any complete normed field extension over which `P` and `Q` split, `f` and `g` have the same
-number of zeros in the closed disc of radius `r`, counted with multiplicity. -/
+/-- *Closed-disc zero counts are stable, split case.* Let $`f = e \cdot P` and $`g = e' \cdot Q`
+over an ultrametric normed field, with {lean}`e` and {lean}`e'` units of the ring of series
+restricted at $`r > 0` and {lean}`P`, {lean}`Q` monic of the distinguished degree {lean}`d` of
+{lean}`f` at {lean}`r`. If $`\|f - g\|_r < \|f\|_r`, then in any complete normed field extension
+over which {lean}`P` and {lean}`Q` split, {lean}`f` and {lean}`g` have the same number of zeros in
+the closed disc of radius {lean}`r`, counted with multiplicity. -/
 theorem card_zeroMultiset_eq_of_gaussNorm_sub_lt_of_splits (hr : 0 < r)
     (hd : IsDistinguished r d f) (h : (f - g).gaussNorm norm r < f.gaussNorm norm r)
     (he : IsUnit e) (hP : P.IsMonicOfDegree d) (hf : (e : PowerSeries K) * P = f)
@@ -80,11 +87,12 @@ theorem card_zeroMultiset_eq_of_gaussNorm_sub_lt_of_splits (hr : 0 < r)
   rw [hd.card_zeroMultiset_eq_of_splits hr he hP hf hsP,
     hd'.card_zeroMultiset_eq_of_splits hr he' hQ hg hsQ]
 
-/-- **Open-disc zero counts are stable, split case.** Let `f = e * P` and `g = e' * Q` over an
-ultrametric normed field, with `e` and `e'` units of the ring of series restricted at `r > 0` and
-`P`, `Q` monic of the distinguished degree `d` of `f` at `r`. If `‖f - g‖_r < ‖f‖_r`, then in
-any complete normed field extension over which `P` and `Q` split, `f` and `g` have the same
-number of zeros in the open disc of radius `r`, counted with multiplicity. -/
+/-- *Open-disc zero counts are stable, split case.* Let $`f = e \cdot P` and $`g = e' \cdot Q` over
+an ultrametric normed field, with {lean}`e` and {lean}`e'` units of the ring of series restricted at
+$`r > 0` and {lean}`P`, {lean}`Q` monic of the distinguished degree {lean}`d` of {lean}`f` at
+{lean}`r`. If $`\|f - g\|_r < \|f\|_r`, then in any complete normed field extension over which
+{lean}`P` and {lean}`Q` split, {lean}`f` and {lean}`g` have the same number of zeros in the open
+disc of radius {lean}`r`, counted with multiplicity. -/
 theorem card_filter_zeroMultiset_norm_lt_eq_of_gaussNorm_sub_lt_of_splits (hr : 0 < r)
     (hd : IsDistinguished r d f) (h : (f - g).gaussNorm norm r < f.gaussNorm norm r)
     (he : IsUnit e) (hP : P.IsMonicOfDegree d) (hf : (e : PowerSeries K) * P = f)
@@ -102,11 +110,12 @@ theorem card_filter_zeroMultiset_norm_lt_eq_of_gaussNorm_sub_lt_of_splits (hr : 
   rw [hl.card_filter_zeroMultiset_norm_lt_eq_of_splits hd hr he hP hf hsP,
     hl'.card_filter_zeroMultiset_norm_lt_eq_of_splits hd' hr he' hQ hg hsQ]
 
-/-- **Sphere zero counts are stable, split case.** Let `f = e * P` and `g = e' * Q` over an
-ultrametric normed field, with `e` and `e'` units of the ring of series restricted at `r > 0` and
-`P`, `Q` monic of the distinguished degree `d` of `f` at `r`. If `‖f - g‖_r < ‖f‖_r`, then in
-any complete normed field extension over which `P` and `Q` split, `f` and `g` have the same
-number of zeros `x` with `‖x‖ = r`, counted with multiplicity. -/
+/-- *Sphere zero counts are stable, split case.* Let $`f = e \cdot P` and $`g = e' \cdot Q` over an
+ultrametric normed field, with {lean}`e` and {lean}`e'` units of the ring of series restricted at
+$`r > 0` and {lean}`P`, {lean}`Q` monic of the distinguished degree {lean}`d` of {lean}`f` at
+{lean}`r`. If $`\|f - g\|_r < \|f\|_r`, then in any complete normed field extension over which
+{lean}`P` and {lean}`Q` split, {lean}`f` and {lean}`g` have the same number of zeros $`x` with
+$`\|x\| = r`, counted with multiplicity. -/
 theorem card_filter_zeroMultiset_norm_eq_eq_of_gaussNorm_sub_lt_of_splits (hr : 0 < r)
     (hd : IsDistinguished r d f) (h : (f - g).gaussNorm norm r < f.gaussNorm norm r)
     (he : IsUnit e) (hP : P.IsMonicOfDegree d) (hf : (e : PowerSeries K) * P = f)
@@ -130,10 +139,10 @@ section IsAlgClosed
 
 variable [CompleteSpace K] [IsAlgClosed L]
 
-/-- **Closed-disc zero counts are stable.** Let `f` and `g` be power series over a complete
-ultrametric normed field, restricted at `r > 0`, with `‖f - g‖_r < ‖f‖_r`. In any algebraically
-closed complete normed field extension, `f` and `g` have the same number of zeros in the closed
-disc of radius `r`, counted with multiplicity. -/
+/-- *Closed-disc zero counts are stable.* Let {lean}`f` and {lean}`g` be power series over a
+complete ultrametric normed field, restricted at $`r > 0`, with $`\|f - g\|_r < \|f\|_r`. In any
+algebraically closed complete normed field extension, {lean}`f` and {lean}`g` have the same number
+of zeros in the closed disc of radius {lean}`r`, counted with multiplicity. -/
 theorem card_zeroMultiset_eq_of_gaussNorm_sub_lt (hr : 0 < r) (hfr : f.IsRestricted r)
     (hgr : g.IsRestricted r) (h : (f - g).gaussNorm norm r < f.gaussNorm norm r) :
     (f.zeroMultiset r L).card = (g.zeroMultiset r L).card := by
@@ -143,10 +152,10 @@ theorem card_zeroMultiset_eq_of_gaussNorm_sub_lt (hr : 0 < r) (hfr : f.IsRestric
   have hd' := (isDistinguished_iff_of_gaussNorm_sub_lt hr.le hfn hgn h).mp hd
   rw [hd.card_zeroMultiset_eq hr hfr, hd'.card_zeroMultiset_eq hr hgr]
 
-/-- **Open-disc zero counts are stable.** Let `f` and `g` be power series over a complete
-ultrametric normed field, restricted at `r > 0`, with `‖f - g‖_r < ‖f‖_r`. In any algebraically
-closed complete normed field extension, `f` and `g` have the same number of zeros in the open
-disc of radius `r`, counted with multiplicity. -/
+/-- *Open-disc zero counts are stable.* Let {lean}`f` and {lean}`g` be power series over a complete
+ultrametric normed field, restricted at $`r > 0`, with $`\|f - g\|_r < \|f\|_r`. In any
+algebraically closed complete normed field extension, {lean}`f` and {lean}`g` have the same number
+of zeros in the open disc of radius {lean}`r`, counted with multiplicity. -/
 theorem card_filter_zeroMultiset_norm_lt_eq_of_gaussNorm_sub_lt (hr : 0 < r)
     (hfr : f.IsRestricted r) (hgr : g.IsRestricted r)
     (h : (f - g).gaussNorm norm r < f.gaussNorm norm r) :
@@ -158,10 +167,10 @@ theorem card_filter_zeroMultiset_norm_lt_eq_of_gaussNorm_sub_lt (hr : 0 < r)
   have hl' := (isLowestDominant_iff_of_gaussNorm_sub_lt hr.le hfn hgn h).mp hl
   rw [hl.card_filter_zeroMultiset_norm_lt_eq hr hfr, hl'.card_filter_zeroMultiset_norm_lt_eq hr hgr]
 
-/-- **Sphere zero counts are stable.** Let `f` and `g` be power series over a complete ultrametric
-normed field, restricted at `r > 0`, with `‖f - g‖_r < ‖f‖_r`. In any algebraically closed
-complete normed field extension, `f` and `g` have the same number of zeros `x` with `‖x‖ = r`,
-counted with multiplicity. -/
+/-- *Sphere zero counts are stable.* Let {lean}`f` and {lean}`g` be power series over a complete
+ultrametric normed field, restricted at $`r > 0`, with $`\|f - g\|_r < \|f\|_r`. In any
+algebraically closed complete normed field extension, {lean}`f` and {lean}`g` have the same number
+of zeros $`x` with $`\|x\| = r`, counted with multiplicity. -/
 theorem card_filter_zeroMultiset_norm_eq_eq_of_gaussNorm_sub_lt (hr : 0 < r)
     (hfr : f.IsRestricted r) (hgr : g.IsRestricted r)
     (h : (f - g).gaussNorm norm r < f.gaussNorm norm r) :

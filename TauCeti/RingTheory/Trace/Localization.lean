@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Localization.Finiteness
 public import Mathlib.RingTheory.Localization.NormTrace
 public import TauCeti.RingTheory.Localization.FiniteFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of algebra traces and localization
@@ -21,8 +24,10 @@ smooth curves. The localization step uses the native finite-free total-fraction-
 
 ## Main results
 
-* `Algebra.trace_eq_zero_iff_of_isLocalization`: trace vanishing can be tested after localization.
-* `Algebra.trace_ne_zero_of_isSeparable_fractionRing`: separable fraction fields give nonzero trace.
+* {forward}`Algebra.trace_eq_zero_iff_of_isLocalization`: trace vanishing can be tested after
+  localization.
+* {forward}`Algebra.trace_ne_zero_of_isSeparable_fractionRing`: separable fraction fields give
+  nonzero trace.
 -/
 
 public section

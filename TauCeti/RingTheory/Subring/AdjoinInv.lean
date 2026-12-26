@@ -8,11 +8,13 @@ module
 public import Mathlib.Algebra.Ring.Subring.Basic
 import Mathlib.Algebra.Group.Units.Basic
 
+set_option doc.verso true
+
 /-!
 # Clearing powers of a normalizing denominator
 
-In the subring obtained by adjoining the inverse of an ambient unit `z`, every element has
-a right denominator that is a power of `z`, provided `z` belongs to the original subring
+In the subring obtained by adjoining the inverse of an ambient unit $`z`, every element has
+a right denominator that is a power of $`z`, provided $`z` belongs to the original subring
 and coefficients can be moved to its right.
 -/
 
@@ -22,8 +24,8 @@ namespace Subring
 
 variable {A : Type*} [Ring A]
 
-/-- Inverting a unit `z` of the ambient ring gives precisely the elements whose right
-denominators can be cleared by a power of `z`, if `z ∈ S` and `S z ⊆ z S`. -/
+/-- Inverting a unit {lean}`z` of the ambient ring gives precisely the elements whose right
+denominators can be cleared by a power of {lean}`z`, if $`z \in S` and $`S z \subseteq z S`. -/
 theorem mem_closure_insert_inv_iff (S : Subring A) {z : Aˣ} (hz : (z : A) ∈ S)
     (hn : ∀ a ∈ S, ∃ b ∈ S, a * (z : A) = z * b) {f : A} :
     f ∈ closure (insert (↑z⁻¹ : A) (S : Set A)) ↔ ∃ n : ℕ, f * (z : A) ^ n ∈ S := by

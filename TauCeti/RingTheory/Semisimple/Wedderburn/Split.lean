@@ -12,6 +12,9 @@ import Mathlib.RingTheory.SimpleRing.Matrix
 import TauCeti.RingTheory.SimpleRing.Pi
 import TauCeti.RingTheory.Semisimple.IsotypicEnd
 import TauCeti.RingTheory.Semisimple.MatrixDivisionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split Wedderburn presentations and scalar endomorphisms
@@ -29,12 +32,12 @@ Conversely, a split presentation makes the endomorphism algebra of every simple
 left ideal isomorphic to the base field. Thus scalar endomorphisms characterize
 split semisimple algebras over arbitrary fields, including nonclosed fields and
 positive characteristic. A central element of a split algebra is a scalar matrix in every
-factor (`TauCeti.SplitWedderburnAlgebraPresentation.exists_equiv_apply_eq_scalar`).
+factor ({forward}`TauCeti.SplitWedderburnAlgebraPresentation.exists_equiv_apply_eq_scalar`).
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, §3.
-* Mathlib's `IsSemisimpleRing.exists_algEquiv_pi_matrix_end_mulOpposite` supplies
+* T. Y. Lam, _A First Course in Noncommutative Rings_, §3.
+* Mathlib's {name}`IsSemisimpleRing.exists_algEquiv_pi_matrix_end_mulOpposite` supplies
   the endomorphism-algebra presentation used here.
 -/
 
@@ -102,9 +105,9 @@ theorem nonempty_end_algEquiv_self (P : SplitWedderburnAlgebraPresentation k A)
   exact nonempty_algEquiv_of_algEquiv_matrix
     ((e.conjAlgEquiv k).trans (endVecAlgEquivMatrixEnd (Fin n) k A S)) f
 
-/-- **Central elements act by scalars.** In an algebra with a split Wedderburn presentation
-`A ≃ ∏ᵢ Mₙᵢ(k)`, an element commuting with every element of `A` is a scalar matrix in every
-factor. -/
+/-- *Central elements act by scalars.* In an algebra with a split Wedderburn presentation
+$`A \simeq \prod_i M_{n_i}(k)`, an element commuting with every element of {lean}`A` is a scalar
+matrix in every factor. -/
 theorem exists_equiv_apply_eq_scalar (P : SplitWedderburnAlgebraPresentation k A) {x : A}
     (hx : ∀ y : A, Commute x y) :
     ∃ c : Fin P.blockCount → k, ∀ i, P.equiv x i = Matrix.scalar (Fin (P.degree i)) (c i) := by

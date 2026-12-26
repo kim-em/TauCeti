@@ -10,23 +10,26 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.Data.Fintype.Card
 import TauCeti.RingTheory.Algebraic.LinearIndependent
 import TauCeti.RingTheory.PowerSeries.Cartier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ore relations for algebraic power series over a finite field
 
-Let `K` be a finite field with `q` elements and let `f ∈ K⟦X⟧` be algebraic over `K[X]`. Then `f`
-satisfies an *Ore relation* `∑_{i ≤ m} aᵢ • f ^ q ^ i = 0` with polynomial coefficients
-`aᵢ ∈ K[X]` and `a₀ ≠ 0` (`PowerSeries.exists_ore_relation`).
+Let $`K` be a finite field with $`q` elements and let $`f \in K[[X]]` be algebraic over $`K[X]`.
+Then $`f` satisfies an _Ore relation_ $`\sum_{i \le m} a_i \cdot f^{q^i} = 0` with polynomial
+coefficients $`a_i \in K[X]` and $`a_0 \ne 0` ({forward}`PowerSeries.exists_ore_relation`).
 
-Dividing an Ore relation by `a₀` writes `f` in terms of its own iterated Frobenius powers; this
-is how Christol's theorem shows that the Cartier operators preserve a finite set containing `f`,
-so that the coefficient sequence of `f` is `q`-automatic.
+Dividing an Ore relation by $`a_0` writes $`f` in terms of its own iterated Frobenius powers; this
+is how Christol's theorem shows that the Cartier operators preserve a finite set containing $`f`,
+so that the coefficient sequence of $`f` is $`q`-automatic.
 
 ## References
 
 * G. Christol, T. Kamae, M. Mendès France, G. Rauzy, *Suites algébriques, automates et
   substitutions*, Bull. Soc. Math. France 108 (1980), Section 7.
-* B. Adamczewski, R. Yassawi, *A note on Christol's theorem*, Section 1.
+* B. Adamczewski, R. Yassawi, _A note on Christol's theorem_, Section 1.
 -/
 
 public section
@@ -37,9 +40,9 @@ namespace PowerSeries
 
 variable {K : Type*} [Field K] [Fintype K]
 
-/-- The descent step: if a relation `∑_{i ≤ n} aᵢ • f ^ q ^ i = 0` has `a₀ = 0` and
-`a_{j + 1} ≠ 0`, a Cartier operator turns it into a relation `∑_{i < n} bᵢ • f ^ q ^ i = 0` with
-`b_j ≠ 0` and `bᵢ = 0` whenever `a_{i + 1} = 0`. -/
+/-- The descent step: if a relation $`\sum_{i \le n} a_i \cdot f^{q^i} = 0` has $`a_0 = 0` and
+$`a_{j + 1} \ne 0`, a Cartier operator turns it into a relation
+$`\sum_{i < n} b_i \cdot f^{q^i} = 0` with $`b_j \ne 0` and $`b_i = 0` whenever $`a_{i + 1} = 0`. -/
 private lemma exists_relation_of_relation_of_coeff_zero_eq_zero {f : K⟦X⟧} {n j : ℕ}
     {a : ℕ → K[X]} (h0 : a 0 = 0) (hj : a (j + 1) ≠ 0)
     (hrel : ∑ i ∈ Finset.range (n + 1), a i • f ^ (Fintype.card K ^ i) = 0) :
@@ -65,9 +68,9 @@ private lemma exists_relation_of_relation_of_coeff_zero_eq_zero {f : K⟦X⟧} {
     rw [pow_succ, pow_mul, mul_comm (a (i + 1) : K⟦X⟧), cartier_pow_card_mul r hr, (hb i).2,
       mul_comm]
 
-/-- **Ore relations for algebraic power series.** Over a finite field `K` with `q` elements, a
-power series `f` algebraic over `K[X]` satisfies a relation `∑_{i ≤ m} aᵢ • f ^ q ^ i = 0` with
-coefficients `aᵢ ∈ K[X]` and `a₀ ≠ 0`. -/
+/-- *Ore relations for algebraic power series.* Over a finite field {lean}`K` with $`q` elements, a
+power series {lean}`f` algebraic over $`K[X]` satisfies a relation
+$`\sum_{i \le m} a_i \cdot f^{q^i} = 0` with coefficients $`a_i \in K[X]` and $`a_0 \ne 0`. -/
 theorem exists_ore_relation {f : K⟦X⟧} (hf : IsAlgebraic K[X] f) :
     ∃ (m : ℕ) (a : ℕ → K[X]), a 0 ≠ 0 ∧
       ∑ i ∈ Finset.range (m + 1), a i • f ^ (Fintype.card K ^ i) = 0 := by

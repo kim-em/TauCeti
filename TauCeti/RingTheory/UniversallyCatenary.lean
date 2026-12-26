@@ -12,35 +12,38 @@ public import TauCeti.RingTheory.Catenary
 
 import Mathlib.RingTheory.Localization.Submodule
 import Mathlib.RingTheory.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universally catenary rings
 
-A commutative ring `R` is *universally catenary* if it is Noetherian and every `R`-algebra of
+A commutative ring $`R` is _universally catenary_ if it is Noetherian and every $`R`-algebra of
 finite type is catenary (Stacks, Definition 10.105.3 (00NL)). This is the dimension-theoretic
 half of excellence: an excellent ring is a quasi-excellent universally catenary ring.
 
-The defining condition quantifies over algebras in the universe of `R`; it then holds for algebras
+The defining condition quantifies over algebras in the universe of $`R`; it then holds for algebras
 in every universe, and even for algebras essentially of finite type, since such an algebra is a
-localization of a quotient of a polynomial ring over `R` in finitely many variables.
+localization of a quotient of a polynomial ring over $`R` in finitely many variables.
 
 ## Main definitions and results
 
-* `TauCeti.Excellence.IsUniversallyCatenary R`: the ring `R` is universally catenary.
-* `TauCeti.Excellence.IsUniversallyCatenary.isCatenary_of_essFiniteType`: an algebra essentially
-  of finite type over a universally catenary ring, in any universe, is catenary; in particular a
-  universally catenary ring is catenary.
-* `TauCeti.Excellence.isUniversallyCatenary_iff_mvPolynomial`: a ring is universally catenary if
-  and only if it is Noetherian and every polynomial ring over it in finitely many variables is
-  catenary.
-* `TauCeti.Excellence.IsUniversallyCatenary.of_essFiniteType`: an algebra essentially of finite
-  type over a universally catenary ring is universally catenary; in particular so are quotients,
-  localizations and polynomial rings in finitely many variables (Stacks, Lemma 10.105.4 (00NJ)
-  and Lemma 10.105.7 (00NK)).
-* `TauCeti.Excellence.isUniversallyCatenary_iff_forall_isMaximal`: a Noetherian ring is
+* {forward}`TauCeti.Excellence.IsUniversallyCatenary` $`R`: the ring $`R` is universally catenary.
+* {forward}`TauCeti.Excellence.IsUniversallyCatenary.isCatenary_of_essFiniteType`: an algebra
+  essentially of finite type over a universally catenary ring, in any universe, is catenary; in
+  particular a universally catenary ring is catenary.
+* {forward}`TauCeti.Excellence.isUniversallyCatenary_iff_mvPolynomial`: a ring is universally
+  catenary if and only if it is Noetherian and every polynomial ring over it in finitely many
+  variables is catenary.
+* {forward}`TauCeti.Excellence.IsUniversallyCatenary.of_essFiniteType`: an algebra essentially of
+  finite type over a universally catenary ring is universally catenary; in particular so are
+  quotients, localizations and polynomial rings in finitely many variables (Stacks, Lemma 10.105.4
+  (00NJ) and Lemma 10.105.7 (00NK)).
+* {forward}`TauCeti.Excellence.isUniversallyCatenary_iff_forall_isMaximal`: a Noetherian ring is
   universally catenary if and only if its localizations at all maximal ideals are; equivalently,
   its localizations at all prime ideals are
-  (`TauCeti.Excellence.isUniversallyCatenary_iff_forall_isPrime`).
+  ({forward}`TauCeti.Excellence.isUniversallyCatenary_iff_forall_isPrime`).
 -/
 
 public section
@@ -49,10 +52,10 @@ universe u v
 
 namespace TauCeti.Excellence
 
-/-- A commutative ring `R` is *universally catenary* if it is Noetherian and every `R`-algebra of
-finite type is catenary. The condition is stated for algebras in the universe of `R`; see
-`IsUniversallyCatenary.isCatenary_of_finiteType` for algebras in an arbitrary universe.
-Stacks, Definition 10.105.3 (00NL). -/
+/-- A commutative ring {lean}`R` is _universally catenary_ if it is Noetherian and every
+{lean}`R`-algebra of finite type is catenary. The condition is stated for algebras in the universe
+of {lean}`R`; see {forward}`IsUniversallyCatenary.isCatenary_of_finiteType` for algebras in an
+arbitrary universe. Stacks, Definition 10.105.3 (00NL). -/
 class IsUniversallyCatenary (R : Type u) [CommRing R] : Prop where
   /-- A universally catenary ring is Noetherian. -/
   isNoetherianRing : IsNoetherianRing R
@@ -67,8 +70,8 @@ namespace IsUniversallyCatenary
 variable {R : Type u} {B : Type v} [CommRing R] [CommRing B] [Algebra R B]
 
 /-- An algebra of finite type over a universally catenary ring is catenary. The algebra may live in
-any universe: it is a quotient of a polynomial ring over `R` in finitely many variables, which lives
-in the universe of `R`. -/
+any universe: it is a quotient of a polynomial ring over {lean}`R` in finitely many variables, which
+lives in the universe of {lean}`R`. -/
 theorem isCatenary_of_finiteType [IsUniversallyCatenary R] [Algebra.FiniteType R B] :
     IsCatenary B := by
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.1 ‹Algebra.FiniteType R B›
@@ -88,7 +91,7 @@ instance isCatenary [IsUniversallyCatenary R] : IsCatenary R :=
 
 /-- An algebra essentially of finite type over a universally catenary ring is universally
 catenary: it is Noetherian, and an algebra of finite type over it is essentially of finite type
-over `R`. -/
+over {lean}`R`. -/
 theorem of_essFiniteType [IsUniversallyCatenary R] [Algebra.EssFiniteType R B] :
     IsUniversallyCatenary B where
   isNoetherianRing := Algebra.EssFiniteType.isNoetherianRing R B

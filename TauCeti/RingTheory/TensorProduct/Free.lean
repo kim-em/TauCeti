@@ -8,34 +8,40 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.RingTheory.TensorProduct.Free
 public import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases of scalar extensions
 
-Let `R → S → T` be a tower of commutative semirings, `U` a commutative `R`-algebra and
-`u : U →ₐ[R] T` an `R`-algebra map. The `S`-algebra map `S ⊗[R] U → T`, `x ⊗ y ↦ x * u y`, is
-bijective as soon as `u` carries a basis of `U` over `R` to a basis of `T` over `S`: it carries the
-basis `1 ⊗ bᵢ` of `S ⊗[R] U` over `S` (Mathlib's `Algebra.TensorProduct.basis`) to that basis of
-`T`.
+Let $`R \to S \to T` be a tower of commutative semirings, $`U` a commutative $`R`-algebra and
+$`u \colon U \to T` an $`R`-algebra map. The $`S`-algebra map $`S \otimes_{R} U \to T`,
+$`x \otimes y \mapsto x \cdot u(y)`, is bijective as soon as $`u` carries a basis of $`U` over $`R`
+to a basis of $`T` over $`S`: it carries the basis $`1 \otimes b_i` of $`S \otimes_{R} U` over $`S`
+(Mathlib's {name}`Algebra.TensorProduct.basis`) to that basis of $`T`.
 
-The coordinates in these bases are natural in the algebra: for `φ : A →ₐ[R] A'`, the coordinates
-of `(φ ⊗ id) x` in the basis `1 ⊗ bᵢ` of `A' ⊗[R] M` are `φ` applied to those of `x`.
+The coordinates in these bases are natural in the algebra: for an $`R`-algebra map
+$`\varphi \colon A \to A'`, the coordinates of $`(\varphi \otimes id) x` in the basis
+$`1 \otimes b_i` of $`A' \otimes_{R} M` are $`\varphi` applied to those of $`x`.
 
-When `includeLeft : B →ₐ[R] B ⊗[R] K` is injective for a division semiring `K`, rescaling a
-`B`-basis `b` of a `B`-module `M` by any family of nonzero scalars `c j : K` yields a `B`-linearly
-independent family `b j ⊗ₜ[R] c j` in `M ⊗[R] K`.
+When the $`R`-algebra map $`\operatorname{includeLeft} \colon B \to B \otimes_{R} K` is injective
+for a division semiring $`K`, rescaling a $`B`-basis $`b` of a $`B`-module $`M` by any family of
+nonzero scalars $`c(j) \in K` yields a $`B`-linearly independent family $`b(j) \otimes_{R} c(j)` in
+$`M \otimes_{R} K`.
 
 ## Main results
 
-* `Algebra.TensorProduct.lift_bijective_of_basis`: the lift `S ⊗[R] U → T` of `S → T` and `u` is
-  bijective if `u` carries a basis of `U` over `R` to a basis of `T` over `S`.
-* `Algebra.TensorProduct.basis_repr_rTensor`: the coordinates of `(φ ⊗ id) x` are `φ` applied to
-  the coordinates of `x`.
-* `Algebra.TensorProduct.basis_toMatrix_basis`: the change-of-basis matrix between two
+* {forward}`Algebra.TensorProduct.lift_bijective_of_basis`: the lift $`S \otimes_{R} U \to T` of
+  $`S \to T` and $`u` is bijective if $`u` carries a basis of $`U` over $`R` to a basis of $`T` over
+  $`S`.
+* {forward}`Algebra.TensorProduct.basis_repr_rTensor`: the coordinates of $`(\varphi \otimes id) x`
+  are $`\varphi` applied to the coordinates of $`x`.
+* {forward}`Algebra.TensorProduct.basis_toMatrix_basis`: the change-of-basis matrix between two
   base-changed bases is the image of the change-of-basis matrix.
-* `Algebra.TensorProduct.linearIndependent_basis_tmul`: rescaling a `B`-basis `b` of `M` by
-  nonzero scalars `c j : K` preserves `B`-linear independence in `M ⊗[R] K` when
-  `includeLeft : B →ₐ[R] B ⊗[R] K` is injective.
+* {forward}`Algebra.TensorProduct.linearIndependent_basis_tmul`: rescaling a $`B`-basis $`b` of $`M`
+  by nonzero scalars $`c(j) \in K` preserves $`B`-linear independence in $`M \otimes_{R} K` when
+  the $`R`-algebra map $`\operatorname{includeLeft} \colon B \to B \otimes_{R} K` is injective.
 -/
 
 public section
@@ -44,9 +50,10 @@ open scoped TensorProduct
 
 namespace Algebra.TensorProduct
 
-/-- **A lift of tensor products carrying a basis to a basis is bijective.** If `u : U →ₐ[R] T`
-carries a basis `bᵢ` of `U` over `R` to a basis of `T` over `S`, then the `S`-algebra map
-`S ⊗[R] U → T`, `x ⊗ y ↦ x * u y`, is bijective. -/
+/-- *A lift of tensor products carrying a basis to a basis is bijective.* If {lean}`u : U →ₐ[R] T`
+carries a basis $`b_i` of {lean}`U` over {lean}`R` to a basis of {lean}`T` over {lean}`S`, then the
+{lean}`S`-algebra map $`S \otimes_{R} U \to T`, $`x \otimes y \mapsto x \cdot u(y)`, is bijective.
+-/
 theorem lift_bijective_of_basis {R S U T : Type*} [CommSemiring R] [CommSemiring S]
     [CommSemiring U] [CommSemiring T] [Algebra R S] [Algebra R U] [Algebra S T] [Algebra R T]
     [IsScalarTower R S T] (u : U →ₐ[R] T) {ι : Type*}
@@ -61,8 +68,9 @@ theorem lift_bijective_of_basis {R S U T : Type*} [CommSemiring R] [CommSemiring
   rw [← AlgHom.coe_toLinearMap, hψ]
   exact (b.equiv bT (Equiv.refl ι)).bijective
 
-/-- The coordinates of `(φ ⊗ id) x` in the basis `1 ⊗ bᵢ` of `A' ⊗[R] M` are `φ` applied to the
-coordinates of `x` in the basis `1 ⊗ bᵢ` of `A ⊗[R] M`. -/
+/-- The coordinates of $`(\varphi \otimes id) x` in the basis $`1 \otimes b_i` of
+$`A' \otimes_{R} M` are {lean}`φ` applied to the coordinates of {lean}`x` in the basis
+$`1 \otimes b_i` of $`A \otimes_{R} M`. -/
 @[simp]
 theorem basis_repr_rTensor {R A A' M ι : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [Semiring A'] [Algebra R A'] [AddCommMonoid M] [Module R M] (b : Module.Basis ι R M)
@@ -72,8 +80,9 @@ theorem basis_repr_rTensor {R A A' M ι : Type*} [CommSemiring R] [Semiring A] [
   | tmul a m => simp
   | add x y hx hy => simp_all
 
-/-- The change-of-basis matrix between the base-changed bases `1 ⊗ bᵢ` and `1 ⊗ b'ⱼ` of
-`A ⊗[R] M` is the image in `A` of the change-of-basis matrix between `b` and `b'`. -/
+/-- The change-of-basis matrix between the base-changed bases $`1 \otimes b_i` and $`1 \otimes b'_j`
+of $`A \otimes_{R} M` is the image in {lean}`A` of the change-of-basis matrix between {lean}`b` and
+{lean}`b'`. -/
 @[simp]
 theorem basis_toMatrix_basis {R A M ι κ : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
     [AddCommMonoid M] [Module R M] (b : Module.Basis ι R M) (b' : Module.Basis κ R M) :
@@ -81,8 +90,9 @@ theorem basis_toMatrix_basis {R A M ι κ : Type*} [CommSemiring R] [CommSemirin
   ext i j
   simp [Module.Basis.toMatrix_apply, basis_repr_tmul]
 
-/-- If `b` is a `B`-basis of `M`, `includeLeft : B →ₐ[R] B ⊗[R] K` is injective, and `c j ≠ 0`
-for all `j`, then the elements `b j ⊗ₜ[R] c j` are `B`-linearly independent in `M ⊗[R] K`. -/
+/-- If {lean}`b` is a {lean}`B`-basis of {lean}`M`, {lean}`includeLeft : B →ₐ[R] B ⊗[R] K` is
+injective, and $`c j \ne 0` for all $`j`, then the elements $`b(j) \otimes_{R} c(j)` are
+{lean}`B`-linearly independent in $`M \otimes_{R} K`. -/
 theorem linearIndependent_basis_tmul {R B M K κ : Type*}
     [CommSemiring R] [CommRing B] [AddCommGroup M] [DivisionSemiring K]
     [Algebra R B] [Module B M] [Module R M] [IsScalarTower R B M] [Algebra R K]

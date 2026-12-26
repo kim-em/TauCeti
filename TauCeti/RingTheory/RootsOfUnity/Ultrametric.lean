@@ -9,48 +9,67 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
 public import Mathlib.Data.Nat.Factorization.Defs
 public import TauCeti.Analysis.Normed.Ring.Ultra
 import Mathlib.Data.Nat.Factorization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Distance from `1` of primitive roots of unity in ultrametric fields
+# Distance from $`1` of primitive roots of unity in ultrametric fields
 
-Let `K` be a normed field with an ultrametric norm and `ζ ∈ K` a primitive `k`-th root of unity,
-`k ≠ 0`. Every power of `ζ` is at most as far from `1` as `ζ`, and each primitive `k`-th root of
-unity is a power of every other, so all primitive `k`-th roots of unity are at the same distance
-from `1`. The cyclotomic polynomial `Φ_k = ∏ (X - η)`, the product over these roots `η`, then
-gives `‖ζ - 1‖ ^ φ(k) = ‖Φ_k(1)‖`. For `k = p ^ (n + 1)` a prime power `Φ_k(1) = p`, so
+Let $`K` be a normed field with an ultrametric norm and $`\zeta \in K` a primitive $`k`-th root of
+unity, $`k \ne 0`. Every power of $`\zeta` is at most as far from $`1` as $`\zeta`, and each
+primitive $`k`-th root of unity is a power of every other, so all primitive $`k`-th roots of unity
+are at the same distance from $`1`. The cyclotomic polynomial $`\Phi_k = \prod (X - \eta)`, the
+product over these roots $`\eta`, then gives $`\|\zeta - 1\|^{\varphi}(k) = \|\Phi_k(1)\|`. For
+$`k = p^{n + 1}` a prime power $`\Phi_k(1) = p`, so
 
-`‖ζ - 1‖ ^ φ(p ^ (n + 1)) = ‖p‖`.
+$`\|\zeta - 1\|^{\varphi}(p^{n + 1}) = \|p\|`.
 
-Over a normed field over `ℚ_p`, where `‖p‖ = p⁻¹`, this is the value `1 / (pⁿ (p - 1))` of the
-normalised valuation of `ζ - 1`, which computes the coordinates of finite-order characters of
-`ℤ_pˣ` from their conductors.
+Over a normed field over $`\mathbb{Q}_p`, where $`\|p\| = p^{-1}`, this is the value
+$`1 / (p^n (p - 1))` of the normalised valuation of $`\zeta - 1`, which computes the coordinates of
+finite-order characters of $`\mathbb{Z}_p^x` from their conductors.
 
-Following Mathlib's `IsPrimitiveRoot.norm'_eq_one`, the primed names distinguish the norm `‖·‖`
-from `Algebra.norm`, which the unprimed names `IsPrimitiveRoot.norm_sub_one_*` refer to.
+Following Mathlib's {name}`IsPrimitiveRoot.norm'_eq_one`, the primed names distinguish the norm
+$`\|\cdot\|` from {name}`Algebra.norm`, which the unprimed names refer to. These are
+{name (scope := "Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots")}`IsPrimitiveRoot.norm_sub_one_of_prime_ne_two`
+and its primed variant
+{name (scope := "Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots")}`IsPrimitiveRoot.norm_sub_one_of_prime_ne_two'`
+together with
+{name (scope := "Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots")}`IsPrimitiveRoot.norm_sub_one_two`
 
 ## Main results
 
-* `IsPrimitiveRoot.norm'_sub_one_eq`: two primitive `k`-th roots of unity are at the same
-  distance from `1`.
-* `IsPrimitiveRoot.norm'_sub_one_pow_totient`: `‖ζ - 1‖ ^ φ(k) = ‖Φ_k(1)‖`.
-* `IsPrimitiveRoot.norm'_sub_one_pow_totient_prime_pow`: `‖ζ - 1‖ ^ φ(p ^ (n + 1)) = ‖p‖`.
-* `IsPrimitiveRoot.norm'_pow_sub_one_eq_pow`: `‖ζ ^ j - 1‖ = ‖ζ - 1‖ ^ (p ^ j.factorization p)`
-  for a primitive `p ^ (h + 1)`-th root `ζ` (`p` prime), `j ≠ 0`, and `j.factorization p ≤ h`.
-* `TauCeti.le_norm_pow_sub_one_of_pow_prime_pow_eq_one`: `c ≤ ‖ζ ^ j - 1‖` whenever `p` is
-  prime, `ζ ^ p ^ h = 1`, `1 ≤ j ≤ m`, and `‖(p : K)‖ < c ≤ ‖ζ - 1‖ ^ m`.
+* {forward}`IsPrimitiveRoot.norm'_sub_one_eq`: two primitive $`k`-th roots of unity are at the same
+  distance from $`1`.
+* {forward}`IsPrimitiveRoot.norm'_sub_one_pow_totient`:
+  $`\|\zeta - 1\|^{\varphi}(k) = \|\Phi_k(1)\|`.
+* {forward}`IsPrimitiveRoot.norm'_sub_one_pow_totient_prime_pow`:
+  $`\|\zeta - 1\|^{\varphi}(p^{n + 1}) = \|p\|`.
+* {forward}`IsPrimitiveRoot.norm'_pow_sub_one_eq_pow`:
+  $`\|\zeta^j - 1\| = \|\zeta - 1\|^{p^{\operatorname{factorization}(j)(p)}}` for a primitive
+  $`p^{h + 1}`-th root $`\zeta` ($`p` prime), $`j \ne 0`, and
+  {forward_lean}`(j : ℕ).factorization (p : ℕ) ≤ (h : ℕ)`.
+* {forward}`TauCeti.le_norm_pow_sub_one_of_pow_prime_pow_eq_one`: $`c \le \|\zeta^j - 1\|` whenever
+  $`p` is prime, $`\zeta^{p^h} = 1`, $`1 \le j \le m`, and $`\|(p : K)\| < c \le \|\zeta - 1\|^m`.
 
 ## Provenance
 
-`IsPrimitiveRoot.norm'_pow_sub_one_eq_pow` and
-`TauCeti.le_norm_pow_sub_one_of_pow_prime_pow_eq_one` are adapted from
-`New.Selmer.ellVal_pow_sub_one_of_isPrimitiveRoot` and `New.Selmer.ellVal_pow_sub_one_le` in
-`grh/src/Lib/General/NumberTheory/GaussValuation.lean` of https://github.com/lsernau/grh-lean
-(commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from `intQpBar ℓ` to arbitrary ultrametric normed fields and stated with norms.
+{forward}`IsPrimitiveRoot.norm'_pow_sub_one_eq_pow` and
+{forward}`TauCeti.le_norm_pow_sub_one_of_pow_prime_pow_eq_one` are adapted from the source's lemma
+on the valuation of $`\zeta^j - 1` for a primitive root $`\zeta` and the source's lower-bound lemma
+on the valuation of $`\zeta^j - 1` in
+[grh/src/Lib/General/NumberTheory/GaussValuation.lean][GaussValuation] of
+https://github.com/lsernau/grh-lean (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from $`\operatorname{intQpBar}(\mathcal{l})` to arbitrary ultrametric normed
+fields and stated with norms.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., GTM 83, Chapters 1–2.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., GTM 83, Chapters 1–2.
+
+[GaussValuation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/GaussValuation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -61,8 +80,8 @@ namespace IsPrimitiveRoot
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {k : ℕ} {ζ η : K}
 
-/-- In an ultrametric normed field, two primitive `k`-th roots of unity, `k ≠ 0`, are at the same
-distance from `1`. -/
+/-- In an ultrametric normed field, two primitive {lean}`k`-th roots of unity, $`k \ne 0`, are at
+the same distance from $`1`. -/
 theorem norm'_sub_one_eq (hζ : IsPrimitiveRoot ζ k) (hη : IsPrimitiveRoot η k) (hk : k ≠ 0) :
     ‖η - 1‖ = ‖ζ - 1‖ := by
   have : NeZero k := ⟨hk⟩
@@ -73,8 +92,9 @@ theorem norm'_sub_one_eq (hζ : IsPrimitiveRoot ζ k) (hη : IsPrimitiveRoot η 
     exact TauCeti.norm_pow_sub_one_le_norm_sub_one (hζ.isOfFinOrder hk).norm_eq_one.le i
   exact (key hζ hη).antisymm (key hη hζ)
 
-/-- In an ultrametric normed field, a primitive `k`-th root of unity `ζ`, `k ≠ 0`, satisfies
-`‖ζ - 1‖ ^ φ(k) = ‖Φ_k(1)‖`, where `Φ_k` is the `k`-th cyclotomic polynomial. -/
+/-- In an ultrametric normed field, a primitive {lean}`k`-th root of unity {lean}`ζ`, $`k \ne 0`,
+satisfies $`\|\zeta - 1\|^{\varphi}(k) = \|\Phi_k(1)\|`, where $`\Phi_k` is the {lean}`k`-th
+cyclotomic polynomial. -/
 theorem norm'_sub_one_pow_totient (hζ : IsPrimitiveRoot ζ k) (hk : k ≠ 0) :
     ‖ζ - 1‖ ^ k.totient = ‖(cyclotomic k K).eval 1‖ := by
   rw [cyclotomic_eq_prod_X_sub_primitiveRoots hζ, eval_prod, norm_prod, ← hζ.card_primitiveRoots,
@@ -83,16 +103,17 @@ theorem norm'_sub_one_pow_totient (hζ : IsPrimitiveRoot ζ k) (hk : k ≠ 0) :
   rw [eval_sub, eval_X, eval_C, norm_sub_rev 1 η,
     (isPrimitiveRoot_of_mem_primitiveRoots hη).norm'_sub_one_eq hζ hk]
 
-/-- In an ultrametric normed field, a primitive `p ^ (n + 1)`-th root of unity `ζ`, `p` prime,
-satisfies `‖ζ - 1‖ ^ φ(p ^ (n + 1)) = ‖p‖`. -/
+/-- In an ultrametric normed field, a primitive $`p^{n + 1}`-th root of unity {lean}`ζ`, {lean}`p`
+prime, satisfies $`\|\zeta - 1\|^{\varphi}(p^{n + 1}) = \|p\|`. -/
 theorem norm'_sub_one_pow_totient_prime_pow {p n : ℕ} [Fact p.Prime]
     (hζ : IsPrimitiveRoot ζ (p ^ (n + 1))) :
     ‖ζ - 1‖ ^ (p ^ (n + 1)).totient = ‖(p : K)‖ := by
   rw [hζ.norm'_sub_one_pow_totient (pow_ne_zero _ (Fact.out : p.Prime).ne_zero),
     eval_one_cyclotomic_prime_pow]
 
-/-- In an ultrametric normed field, if `ζ` is a primitive `p ^ (h + 1)`-th root of unity (`p` prime)
-and `j ≠ 0` has `j.factorization p ≤ h`, then `‖ζ ^ j - 1‖ = ‖ζ - 1‖ ^ (p ^ j.factorization p)`. -/
+/-- In an ultrametric normed field, if {lean}`ζ` is a primitive $`p^{h + 1}`-th root of unity
+({lean}`p` prime) and $`j \ne 0` has {lean}`j.factorization p ≤ h`, then
+{lean}`‖ζ ^ j - 1‖ = ‖ζ - 1‖ ^ (p ^ j.factorization p)`. -/
 theorem norm'_pow_sub_one_eq_pow {p h j : ℕ} (hp : p.Prime)
     (hζ : IsPrimitiveRoot ζ (p ^ (h + 1))) (hj : j ≠ 0) (hjh : j.factorization p ≤ h) :
     ‖ζ ^ j - 1‖ = ‖ζ - 1‖ ^ (p ^ j.factorization p) := by
@@ -124,8 +145,8 @@ end IsPrimitiveRoot
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- In an ultrametric normed field, if `ζ ^ p ^ h = 1` (`p` prime) and
-`‖(p : K)‖ < c ≤ ‖ζ - 1‖ ^ m`, then `c ≤ ‖ζ ^ j - 1‖` for every `1 ≤ j ≤ m`. -/
+/-- In an ultrametric normed field, if $`\zeta^{p^h} = 1` ({lean}`p` prime) and
+$`\|(p : K)\| < c \le \|\zeta - 1\|^m`, then $`c \le \|\zeta^j - 1\|` for every $`1 \le j \le m`. -/
 theorem TauCeti.le_norm_pow_sub_one_of_pow_prime_pow_eq_one {p h m j : ℕ} (hp : p.Prime) {ζ : K}
     (hζ : ζ ^ p ^ h = 1) (hj : 1 ≤ j) (hjm : j ≤ m) {c : ℝ}
     (hc : ‖(p : K)‖ < c) (hζc : c ≤ ‖ζ - 1‖ ^ m) :

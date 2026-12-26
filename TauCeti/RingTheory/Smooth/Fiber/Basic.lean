@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Smooth.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness at a prime from flatness and the closed fibre of the local ring
 
-Let `S` be a finitely presented `R`-algebra and `q` a prime of `S` over the prime `p` of `R`.
-Mathlib's `Algebra.IsSmoothAt.of_formallySmooth_fiber` makes `S` smooth over `R` at `q` when `S`
-is flat over `R` and the whole fibre over `p` is formally smooth. This file proves the pointwise
-form: it suffices that the local ring `S_q` is flat over `R_p` and that its closed fibre
-`κ(p) ⊗[R_p] S_q` is formally smooth over `κ(p)`.
+Let $`S` be a finitely presented $`R`-algebra and $`q` a prime of $`S` over the prime $`p` of $`R`.
+Mathlib's {name}`Algebra.IsSmoothAt.of_formallySmooth_fiber` makes $`S` smooth over $`R` at $`q`
+when $`S` is flat over $`R` and the whole fibre over $`p` is formally smooth. This file proves the
+pointwise form: it suffices that the local ring $`S_q` is flat over $`R_p` and that its closed fibre
+$`\kappa(p) \otimes_{R_p} S_q` is formally smooth over $`\kappa(p)`.
 
 ## Main results
 
-* `Algebra.IsSmoothAt.of_flat_of_formallySmooth_residueField_tensor`: smoothness at `q` from
-  flatness of `S_q` over `R_p` and formal smoothness of its closed fibre.
+* {forward}`Algebra.IsSmoothAt.of_flat_of_formallySmooth_residueField_tensor`: smoothness at $`q`
+  from flatness of $`S_q` over $`R_p` and formal smoothness of its closed fibre.
 
 ## References
 
@@ -35,14 +38,14 @@ namespace Algebra
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- **Smoothness at a prime from flatness and a smooth closed fibre.** Let `S` be a finitely
-presented `R`-algebra and `q` a prime of `S` over the prime `p` of `R`. If `S_q` is flat over
-`R_p` and its closed fibre `κ(p) ⊗[R_p] S_q` is formally smooth over `κ(p)`, then `S` is smooth
-over `R` at `q`.
+/-- *Smoothness at a prime from flatness and a smooth closed fibre.* Let {lean}`S` be a finitely
+presented {lean}`R`-algebra and {lean}`q` a prime of {lean}`S` over the prime {lean}`p` of
+{lean}`R`. If $`S_q` is flat over $`R_p` and its closed fibre $`\kappa(p) \otimes_{R_p} S_q` is
+formally smooth over $`\kappa(p)`, then {lean}`S` is smooth over {lean}`R` at {lean}`q`.
 
-The proof presents `S_q` as a localization of the finitely presented `R_p`-algebra `S_p`, as in
-Mathlib's proof of `Algebra.IsSmoothAt.of_formallySmooth_fiber` (Andrew Yang), and applies
-`Algebra.FormallySmooth.of_formallySmooth_residueField_tensor`. -/
+The proof presents $`S_q` as a localization of the finitely presented $`R_p`-algebra $`S_p`, as in
+Mathlib's proof of {name}`Algebra.IsSmoothAt.of_formallySmooth_fiber` (Andrew Yang), and applies
+{name}`Algebra.FormallySmooth.of_formallySmooth_residueField_tensor`. -/
 theorem IsSmoothAt.of_flat_of_formallySmooth_residueField_tensor [FinitePresentation R S]
     (p : Ideal R) (q : Ideal S) [p.IsPrime] [q.IsPrime] [q.LiesOver p] :
     letI := Localization.AtPrime.algebraOfLiesOver p q

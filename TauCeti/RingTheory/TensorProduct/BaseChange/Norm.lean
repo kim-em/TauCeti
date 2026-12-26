@@ -7,20 +7,24 @@ module
 
 public import TauCeti.RingTheory.NormTrace.BaseChange
 public import TauCeti.RingTheory.TensorProduct.BaseChange.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative norm of a base-changed algebra tower on pure tensors
 
-Let `F` be a commutative ring, `C → k` a map of commutative `F`-algebras with `k` free over `C`,
-and `R` a commutative `F`-algebra. Then `k ⊗_F R` is a `C ⊗_F R`-algebra through
-`algebraMap C k ⊗ id` (`TauCeti.baseChangeTensorAlgebra`), the base change of `k` along
-`C → C ⊗_F R` (`TauCeti.isPushout_baseChangeTensorAlgebra`), so the norm of `a ⊗ 1` is that of `a`
-tensored with `1` (`TauCeti.Algebra.norm_baseChange_tmul`).
+Let $`F` be a commutative ring, $`C \to k` a map of commutative $`F`-algebras with $`k` free over
+$`C`, and $`R` a commutative $`F`-algebra. Then $`k \otimes_F R` is a $`C \otimes_F R`-algebra
+through $`\operatorname{algebraMap}(C, k) \otimes \operatorname{id}`
+({name}`TauCeti.baseChangeTensorAlgebra`), the base change of $`k` along $`C \to C \otimes_F R`
+({name}`TauCeti.isPushout_baseChangeTensorAlgebra`), so the norm of $`a \otimes 1` is that of $`a`
+tensored with $`1` ({name}`TauCeti.Algebra.norm_baseChange_tmul`).
 
 ## Main results
 
-* `TauCeti.norm_baseChangeTensorAlgebra_tmul_one`:
-  `Nm_{k ⊗_F R / C ⊗_F R}(a ⊗ 1) = Nm_{k/C}(a) ⊗ 1`.
+* {forward}`TauCeti.norm_baseChangeTensorAlgebra_tmul_one`:
+  $`\operatorname{Nm}_{k \otimes_F R / C \otimes_F R}(a \otimes 1) = \operatorname{Nm}_{k/C}(a) \otimes 1`.
 -/
 
 public section
@@ -34,8 +38,9 @@ variable {F C k R : Type*} [CommRing F] [CommRing C] [CommRing k] [CommRing R] [
 
 attribute [local instance] baseChangeTensorAlgebra isScalarTower_baseChangeTensorAlgebra
 
-/-- For `k` free over `C` and `a ∈ k`, the norm of `a ⊗ 1` from `k ⊗_F R` to `C ⊗_F R` is
-`Nm_{k/C}(a) ⊗ 1`. If `k` has infinite rank over `C`, both sides are `1`. -/
+/-- For {lean}`k` free over {lean}`C` and $`a \in k`, the norm of $`a \otimes 1` from
+$`k \otimes_F R` to $`C \otimes_F R` is $`\operatorname{Nm}_{k/C}(a) \otimes 1`. If {lean}`k` has
+infinite rank over {lean}`C`, both sides are $`1`. -/
 @[simp]
 theorem norm_baseChangeTensorAlgebra_tmul_one [Module.Free C k] (a : k) :
     Algebra.norm (C ⊗[F] R) (a ⊗ₜ[F] (1 : R)) = Algebra.norm C a ⊗ₜ 1 := by

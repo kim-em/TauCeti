@@ -7,19 +7,22 @@ module
 
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive valuations of power series coefficients
 
-An additive valuation `v` on the coefficient ring satisfies the ultrametric inequality
-`min (v x) (v y) ≤ v (x + y)` (`AddValuation.map_add`). Since taking a coefficient is additive,
-the coefficients of a sum of power series satisfy the same inequality. This is the coefficientwise
-estimate behind lower bounds for the Newton polygon of a sum.
+An additive valuation $`v` on the coefficient ring satisfies the ultrametric inequality
+$`\min(v(x), v(y)) \le v(x + y)` ({name}`AddValuation.map_add`). Since taking a coefficient is
+additive, the coefficients of a sum of power series satisfy the same inequality. This is the
+coefficientwise estimate behind lower bounds for the Newton polygon of a sum.
 
 ## Main results
 
-* `PowerSeries.min_addValuation_coeff_le_addValuation_coeff_add`:
-  `min (v (coeff n f)) (v (coeff n g)) ≤ v (coeff n (f + g))`.
+* {forward}`PowerSeries.min_addValuation_coeff_le_addValuation_coeff_add`:
+  $`\min(v(\operatorname{coeff}(n, f)), v(\operatorname{coeff}(n, g))) \le v(\operatorname{coeff}(n, f + g))`.
 -/
 
 public section

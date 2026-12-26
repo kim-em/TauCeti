@@ -11,40 +11,43 @@ import TauCeti.RingTheory.Localization.AtPrime.FractionRing
 import TauCeti.RingTheory.Localization.Normal
 import TauCeti.RingTheory.PruferDomain.Localization
 import TauCeti.RingTheory.Valuation.ValuationRing.Overring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Overrings and integral closures of Prüfer domains
 
-An *overring* of a domain `R` with fraction field `K` is a ring between `R` and `K`, that is, an
-`R`-subalgebra of `K`. This file shows that a domain is a Prüfer domain exactly when all its
+An _overring_ of a domain $`R` with fraction field $`K` is a ring between $`R` and $`K`, that is, an
+$`R`-subalgebra of $`K`. This file shows that a domain is a Prüfer domain exactly when all its
 overrings are Prüfer domains, exactly when all its overrings are integrally closed, and that the
 integral closure of a Prüfer domain in an integrally closed domain into which it maps injectively
 is a Prüfer domain (Krull).
 
 Both results reduce to valuation rings through the local criterion
-`TauCeti.IsPruferDomain.of_valuationRing_localization`. For an overring `T` and a maximal ideal
-`N` of `T`, the localization `T_N` contains `R_P` for `P = N ∩ R`, so it is a valuation ring
-(`Ideal.valuationRing_localizationAtPrime_of_under`). Conversely, if all overrings are integrally
-closed, then for a maximal ideal `M` of `R` the local ring `R_M`, realized as an overring, has
-only integrally closed overrings, so it is a valuation ring
-(`TauCeti.valuationRing_of_forall_isIntegrallyClosed`). For the integral closure, and more
-generally for an integrally closed domain `C` algebraic over `R`, the localization `C_M` at a
-maximal ideal is an integrally closed local domain algebraic over the valuation ring `R_P`, so it
-is a valuation ring by Kaplansky's criterion (`ValuationRing.of_isAlgebraic`).
+{name}`TauCeti.IsPruferDomain.of_valuationRing_localization`. For an overring $`T` and a maximal
+ideal $`N` of $`T`, the localization $`T_N` contains $`R_P` for $`P = N \cap R`, so it is a
+valuation ring ({name}`Ideal.valuationRing_localizationAtPrime_of_under`). Conversely, if all
+overrings are integrally closed, then for a maximal ideal $`M` of $`R` the local ring $`R_M`,
+realized as an overring, has only integrally closed overrings, so it is a valuation ring
+({name}`TauCeti.valuationRing_of_forall_isIntegrallyClosed`). For the integral closure, and more
+generally for an integrally closed domain $`C` algebraic over $`R`, the localization $`C_M` at a
+maximal ideal is an integrally closed local domain algebraic over the valuation ring $`R_P`, so it
+is a valuation ring by Kaplansky's criterion ({name}`ValuationRing.of_isAlgebraic`).
 
 ## Main statements
 
-* `TauCeti.isPruferDomain_tfae_overring`: `R` is a Prüfer domain exactly when every overring of
-  `R` is a Prüfer domain, exactly when every overring of `R` is integrally closed.
-* `TauCeti.IsPruferDomain.of_isAlgebraic`: an integrally closed domain that is algebraic over a
-  Prüfer domain `R`, and into which `R` maps injectively, is a Prüfer domain.
-* `TauCeti.isPruferDomain_integralClosure`: the integral closure of a Prüfer domain `R` in an
-  integrally closed domain `L` into which `R` maps injectively is a Prüfer domain.
+* {forward}`TauCeti.isPruferDomain_tfae_overring`: $`R` is a Prüfer domain exactly when every
+  overring of $`R` is a Prüfer domain, exactly when every overring of $`R` is integrally closed.
+* {forward}`TauCeti.IsPruferDomain.of_isAlgebraic`: an integrally closed domain that is algebraic
+  over a Prüfer domain $`R`, and into which $`R` maps injectively, is a Prüfer domain.
+* {forward}`TauCeti.isPruferDomain_integralClosure`: the integral closure of a Prüfer domain $`R` in
+  an integrally closed domain $`L` into which $`R` maps injectively is a Prüfer domain.
 
 ## References
 
-* F. Gotti, *Ideal theory and Prüfer domains: Prüfer domains II*, lecture notes, MIT,
-  [author's page](https://math.mit.edu/~fgotti/docs/Courses/B.%20Ideal%20Theory/15.%20Prufer%20Domains%20II/Prufer%20Domains%20II.pdf):
+* F. Gotti, _Ideal theory and Prüfer domains: Prüfer domains II_, lecture notes, MIT, [author's
+  page](https://math.mit.edu/~fgotti/docs/Courses/B.%20Ideal%20Theory/15.%20Prufer%20Domains%20II/Prufer%20Domains%20II.pdf):
   Proposition 4 and Theorems 7 and 9.
 -/
 
@@ -55,9 +58,10 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] [IsDomain R]
 
 variable (R) in
-/-- **Overrings of Prüfer domains.** The following are equivalent for a domain `R` with fraction
-field `K`: `R` is a Prüfer domain; every overring of `R`, that is, every `R`-subalgebra of `K`, is
-a Prüfer domain; every overring of `R` is integrally closed. -/
+/-- *Overrings of Prüfer domains.* The following are equivalent for a domain {lean}`R` with fraction
+field {lean}`K`: {lean}`R` is a Prüfer domain; every overring of {lean}`R`, that is, every
+{lean}`R`-subalgebra of {lean}`K`, is a Prüfer domain; every overring of {lean}`R` is integrally
+closed. -/
 theorem isPruferDomain_tfae_overring (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] :
     List.TFAE
       [IsPruferDomain R,
@@ -80,9 +84,9 @@ theorem isPruferDomain_tfae_overring (K : Type*) [Field K] [Algebra R K] [IsFrac
   tfae_finish
 
 variable (R) in
-/-- **Integrally closed domains algebraic over a Prüfer domain.** Let `R` be a Prüfer domain and
-`C` an integrally closed domain into which `R` maps injectively, with every element of `C`
-algebraic over `R`. Then `C` is a Prüfer domain. -/
+/-- *Integrally closed domains algebraic over a Prüfer domain.* Let {lean}`R` be a Prüfer domain and
+{lean}`C` an integrally closed domain into which {lean}`R` maps injectively, with every element of
+{lean}`C` algebraic over {lean}`R`. Then {lean}`C` is a Prüfer domain. -/
 theorem IsPruferDomain.of_isAlgebraic [IsPruferDomain R] {C : Type*} [CommRing C] [IsDomain C]
     [IsIntegrallyClosed C] [Algebra R C] [FaithfulSMul R C] [Algebra.IsAlgebraic R C] :
     IsPruferDomain C :=
@@ -97,9 +101,9 @@ theorem IsPruferDomain.of_isAlgebraic [IsPruferDomain R] {C : Type*} [CommRing C
       .extendScalars (IsLocalization.injective _ (M.under R).primeCompl_le_nonZeroDivisors)
     exact ValuationRing.of_isAlgebraic (Localization.AtPrime (M.under R))
 
-/-- **Krull's theorem.** The integral closure of a Prüfer domain `R` in an integrally closed domain
-`L` into which `R` maps injectively is a Prüfer domain. This covers every algebraic
-extension `L` of the fraction field of `R`. -/
+/-- *Krull's theorem.* The integral closure of a Prüfer domain {lean}`R` in an integrally closed
+domain {lean}`L` into which {lean}`R` maps injectively is a Prüfer domain. This covers every
+algebraic extension {lean}`L` of the fraction field of {lean}`R`. -/
 instance isPruferDomain_integralClosure [IsPruferDomain R] (L : Type*) [CommRing L] [IsDomain L]
     [IsIntegrallyClosed L] [Algebra R L] [FaithfulSMul R L] :
     IsPruferDomain (integralClosure R L) :=

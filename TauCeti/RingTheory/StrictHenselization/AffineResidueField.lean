@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.StrictHenselization.ResidueField
 import TauCeti.Algebra.Polynomial.AlgebraMap
 
+set_option doc.verso true
+
 /-!
 # The strict henselization at a point of an affine scheme
 
@@ -52,7 +54,7 @@ private theorem exists_toTarget_eq_algebraMap_residueField
   simpa only [AlgHom.comp_apply, IsScalarTower.toAlgHom_apply,
     IsLocalRing.ResidueField.algebraMap_eq] using DFunLike.congr_fun hcomp x
 
-/-- For a commutative target algebra separable over `κ(p)`, every element of the target
+/-- For a commutative target algebra separable over $`\kappa(p)`, every element of the target
 comes from a pointed étale neighbourhood. -/
 theorem toTarget_surjective_of_residueField (p : Ideal R) [p.IsPrime]
     [Algebra p.ResidueField Ω] [IsScalarTower R p.ResidueField Ω]

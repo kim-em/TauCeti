@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.TraceFunctional.Radical
 public import Mathlib.RingTheory.HopkinsLevitzki
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimplicity of trace quotients
@@ -17,16 +20,20 @@ need not be a field, and no characteristic assumption is required.
 
 ## Provenance
 
-`LinearMap.isSemisimpleRing_quotient_traceRadical` adapts the radical argument of
-`New.exists_wedderburn` in `src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean`
-in grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). The formulation for arbitrary algebras and Artinian trace
-quotients is new here.
+{forward}`LinearMap.isSemisimpleRing_quotient_traceRadical` adapts the radical argument of
+the source's Wedderburn existence theorem in
+[src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean][SemisimpleRepresentations] in
+grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC). The formulation for arbitrary algebras and Artinian trace quotients
+is new here.
 
 ## References
 
-* R. Rouquier, *Caractérisation des caractères et pseudo-caractères*, J. Algebra 180 (1996),
+* R. Rouquier, _Caractérisation des caractères et pseudo-caractères_, J. Algebra 180 (1996),
   571–586. https://www.math.ucla.edu/~rouquier/papers.html
+
+[SemisimpleRepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Algebra.ConstMulAction
 
+set_option doc.verso true
+
 /-!
 # Continuity of automorphisms on the prime spectrum
 

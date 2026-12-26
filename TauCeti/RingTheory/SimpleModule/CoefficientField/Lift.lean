@@ -7,62 +7,67 @@ module
 
 public import TauCeti.Algebra.MonoidAlgebra.QuotientCoefficients
 public import TauCeti.RingTheory.SimpleModule.CoefficientField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting a simple monoid-algebra module to its coefficient field
 
-Let `S` be a finite simple module over the monoid algebra `R[Δ]`, killed by a prime `ℓ`, and
-let `I` be an ideal of `R` such that every element of `I` annihilates `S` through the algebra
-map — as provided, for a suitable `I` with `R ⧸ I` a finite field of characteristic `ℓ`, by
-`TauCeti.exists_isField_quotient_forall_algebraMap_smul_eq_zero`. The scalar action of `R` on
-`S` then factors through the quotient `R ⧸ I`, and the whole monoid-algebra action lifts along
-`R → R ⧸ I`: `S` carries a module structure over `(R ⧸ I)[Δ]`, namely
-`Module.compHom S (TauCeti.coefficientFieldLiftHom R Δ S I hann)`, whose generators act exactly
-as the original generators of `R[Δ]` do. With this structure `S` is still simple, and a group
-element `z` that does not act as the identity on `S` over `R[Δ]` still does not over
-`(R ⧸ I)[Δ]`: the lifted module satisfies the nontriviality condition on `z`.
+Let $`S` be a finite simple module over the monoid algebra $`R[\Delta]`, killed by a prime
+$`\mathcal{l}`, and let $`I` be an ideal of $`R` such that every element of $`I` annihilates $`S`
+through the algebra map — as provided, for a suitable $`I` with $`R / I` a finite field of
+characteristic $`\mathcal{l}`, by
+{name}`TauCeti.exists_isField_quotient_forall_algebraMap_smul_eq_zero`. The scalar action of $`R` on
+$`S` then factors through the quotient $`R / I`, and the whole monoid-algebra action lifts along
+$`R \to R / I`: $`S` carries a module structure over $`(R / I)[\Delta]`, namely
+{name}`Module.compHom` applied to S and {name}`TauCeti.coefficientFieldLiftHom` with arguments R, Δ,
+S, I, hann, whose generators act exactly as the original generators of $`R[\Delta]` do. With this
+structure $`S` is still simple, and a group element $`z` that does not act as the identity on $`S`
+over $`R[\Delta]` still does not over $`(R / I)[\Delta]`: the lifted module satisfies the
+nontriviality condition on $`z`.
 
-The actions are assembled in the endomorphism ring over `ℤ`: recording both the scalar and
+The actions are assembled in the endomorphism ring over $`\mathbb{Z}`: recording both the scalar and
 the group action as additive endomorphisms puts them in a single ring, where they commute,
-without introducing an additional module structure over the base ring on `S`. The scalar
-half of the assembly is stated for a general `R`-algebra `A`, at the same level of generality
-as `TauCeti.centralScalarRingHom`. The general scalar layer lives in
-`TauCeti/Algebra/Module/CentralScalar.lean`, and the lifted monoid-algebra action itself in
-`TauCeti/Algebra/MonoidAlgebra/QuotientCoefficients.lean`; this file records the two
+without introducing an additional module structure over the base ring on $`S`. The scalar
+half of the assembly is stated for a general $`R`-algebra $`A`, at the same level of generality
+as {name}`TauCeti.centralScalarRingHom`. The general scalar layer lives in
+{module}`TauCeti.Algebra.Module.CentralScalar`, and the lifted monoid-algebra action itself in
+{module}`TauCeti.Algebra.MonoidAlgebra.QuotientCoefficients`; this file records the two
 consequences for simple modules.
 
 ## Main definitions
 
-* `TauCeti.coefficientFieldLiftHom`: the action of `(R ⧸ I)[Δ]` on `S` by additive
+* {name}`TauCeti.coefficientFieldLiftHom`: the action of $`(R / I)[\Delta]` on $`S` by additive
   endomorphisms, assembled from the factored scalar action and the group action. The lifted
-  module structure on `S` is `Module.compHom S` of this homomorphism.
-* `TauCeti.centralScalarIntRingHom` and `TauCeti.quotientScalarIntRingHom`: for a module `S`
-  over an `R`-algebra `A`, the scalar action of `R` on `S` recorded in `Module.End ℤ S`, and
-  its descent to `R ⧸ I` when `I` annihilates `S`.
+  module structure on $`S` is {name}`Module.compHom` S of this homomorphism.
+* {name}`TauCeti.centralScalarIntRingHom` and {name}`TauCeti.quotientScalarIntRingHom`: for a module
+  $`S` over an $`R`-algebra $`A`, the scalar action of $`R` on $`S` recorded in {name}`Module.End` ℤ
+  S, and its descent to $`R / I` when $`I` annihilates $`S`.
 
 ## Main results
 
-* `Ideal.coefficientFieldLift_smul_mapRingHom`: under the lifted module structure, the
-  action of `(R ⧸ I)[Δ]` on `S` agrees with the original action of `R[Δ]` along
-  `MonoidAlgebra.mapRingHom Δ (Ideal.Quotient.mk I)`.
-* `Ideal.isSimpleModule_monoidAlgebraQuotient`: the lifted module structure is simple.
-* `TauCeti.exists_isField_quotient_monoidAlgebra_lift`: for a finite simple `R[Δ]`-module
-  killed by `ℓ` on which `z` does not act as the identity, some quotient of `R` is a finite
-  field of characteristic `ℓ` and the lifted `(R ⧸ I)[Δ]`-module structure on `S` is simple
-  with `z` still not acting as the identity.
+* {name}`Ideal.coefficientFieldLift_smul_mapRingHom`: under the lifted module structure, the
+  action of $`(R / I)[\Delta]` on $`S` agrees with the original action of $`R[\Delta]` along
+  {name}`MonoidAlgebra.mapRingHom` applied to Δ and {name}`Ideal.Quotient.mk` I.
+* {forward}`Ideal.isSimpleModule_monoidAlgebraQuotient`: the lifted module structure is simple.
+* {forward}`TauCeti.exists_isField_quotient_monoidAlgebra_lift`: for a finite simple
+  $`R[\Delta]`-module killed by $`\mathcal{l}` on which $`z` does not act as the identity, some
+  quotient of $`R` is a finite field of characteristic $`\mathcal{l}` and the lifted
+  $`(R / I)[\Delta]`-module structure on $`S` is simple with $`z` still not acting as the identity.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III (the coefficient field
-  of a simple module in characteristic `ℓ`).
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III (the coefficient field
+  of a simple module in characteristic $`\mathcal{l}`).
 -/
 
 public section
 
-/-- **Simplicity of the lifted module.** With the `(R ⧸ I)[Δ]`-module structure on `S`
-lifted along `R → R ⧸ I` — that is, `Module.compHom S
-(TauCeti.coefficientFieldLiftHom R Δ S I hann)` — a simple `R[Δ]`-module `S` is simple as
-an `(R ⧸ I)[Δ]`-module. -/
+/-- *Simplicity of the lifted module.* With the $`(R / I)[\Delta]`-module structure on {lean}`S`
+lifted along $`R \to R / I` — that is,
+{lean}`Module.compHom S (TauCeti.coefficientFieldLiftHom R Δ S I hann)` — a simple
+$`R[\Delta]`-module {lean}`S` is simple as an $`(R / I)[\Delta]`-module. -/
 theorem Ideal.isSimpleModule_monoidAlgebraQuotient {R Δ S : Type*} [CommRing R] [Monoid Δ]
     [AddCommGroup S] [Module (MonoidAlgebra R Δ) S] [IsSimpleModule (MonoidAlgebra R Δ) S]
     (I : Ideal R) (hann : ∀ r ∈ I, ∀ s : S, (algebraMap R (MonoidAlgebra R Δ) r) • s = 0) :
@@ -85,12 +90,12 @@ theorem Ideal.isSimpleModule_monoidAlgebraQuotient {R Δ S : Type*} [CommRing R]
 
 namespace TauCeti
 
-/-- **The coefficient field of a finite simple monoid-algebra module, with the lifted
-action.** Let `S` be a finite simple module over the monoid algebra `R[Δ]`, killed by a prime
-`ℓ`, and suppose `z : Δ` does not act as the identity on `S`. Then some ideal `I` of `R` has
-`R ⧸ I` a finite field of characteristic `ℓ`, every element of `I` annihilates `S` through the
-algebra map, the lifted `(R ⧸ I)[Δ]`-module structure on `S` is simple, and `z` does not act
-as the identity for the lifted action either. -/
+/-- *The coefficient field of a finite simple monoid-algebra module, with the lifted action.* Let
+{lean}`S` be a finite simple module over the monoid algebra $`R[\Delta]`, killed by a prime
+{lean}`ℓ`, and suppose $`z : \Delta` does not act as the identity on {lean}`S`. Then some ideal $`I`
+of {lean}`R` has $`R / I` a finite field of characteristic {lean}`ℓ`, every element of $`I`
+annihilates {lean}`S` through the algebra map, the lifted $`(R / I)[\Delta]`-module structure on
+{lean}`S` is simple, and {lean}`z` does not act as the identity for the lifted action either. -/
 theorem exists_isField_quotient_monoidAlgebra_lift {R Δ S : Type*} [CommRing R] [Monoid Δ]
     [AddCommGroup S] [Module (MonoidAlgebra R Δ) S] [IsSimpleModule (MonoidAlgebra R Δ) S]
     [Finite S] {ℓ : ℕ} (hℓ : ℓ.Prime) (hkill : ∀ s : S, ℓ • s = 0) {z : Δ}

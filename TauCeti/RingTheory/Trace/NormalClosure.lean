@@ -10,11 +10,13 @@ public import Mathlib.FieldTheory.Normal.Closure
 public import Mathlib.RingTheory.Trace.Defs
 import Mathlib.RingTheory.Trace.Basic
 
+set_option doc.verso true
+
 /-!
 # The field trace in a normal closure
 
-For a finite separable extension `L/K`, the trace of `x` is the sum of its images under the
-`K`-embeddings of `L` into its normal closure in an algebraically closed field `Ω`.
+For a finite separable extension $`L/K`, the trace of $`x` is the sum of its images under the
+$`K`-embeddings of $`L` into its normal closure in an algebraically closed field $`\Omega`.
 -/
 
 public section

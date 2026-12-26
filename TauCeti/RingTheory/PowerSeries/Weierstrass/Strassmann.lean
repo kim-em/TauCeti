@@ -15,63 +15,67 @@ import Mathlib.Analysis.Normed.Field.Instances
 import Mathlib.Analysis.Normed.Module.Completion
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.RingTheory.PowerSeries.RootBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strassmann's theorem
 
-Let `K` be an ultrametric normed field and `f = ∑ aₙ Xⁿ` a nonzero power series over `K`
-restricted at a radius `c > 0`, so that `‖aₙ‖ cⁿ → 0`. Let `s` be the largest index at which the
-weighted coefficient norm `‖aₙ‖ cⁿ` attains its maximum, so that `f` is distinguished of degree `s`
-at `c` (`TauCeti.PowerSeries.IsDistinguished`). **Strassmann's theorem** says that `f` has at most
-`s` distinct zeros in the closed disc of radius `c`, and this holds in every complete normed field
-`L` containing `K` isometrically.
+Let $`K` be an ultrametric normed field and $`f = \sum a_n X^n` a nonzero power series over $`K`
+restricted at a radius $`c > 0`, so that $`\|a_n\| c^n \to 0`. Let $`s` be the largest index at
+which the weighted coefficient norm $`\|a_n\| c^n` attains its maximum, so that $`f` is
+distinguished of degree $`s` at $`c` ({name}`TauCeti.PowerSeries.IsDistinguished`). *Strassmann's
+theorem* says that $`f` has at most $`s` distinct zeros in the closed disc of radius $`c`, and this
+holds in every complete normed field $`L` containing $`K` isometrically.
 
-Weierstrass preparation, applied over `L`, writes `f = e * ω` with `ω` a monic polynomial of
-degree `s` and `e` a unit of the ring of series restricted at `c`. Evaluation at a point `x` with
-`‖x‖ ≤ c` is a ring homomorphism on that ring, so it sends `e` to a unit, and the zeros of `f` in
-the disc are roots of `ω`. The field `L` is automatically ultrametric, since `K` is and `L` is a
-normed `K`-algebra.
+Weierstrass preparation, applied over $`L`, writes $`f = e \cdot \omega` with $`\omega` a monic
+polynomial of degree $`s` and $`e` a unit of the ring of series restricted at $`c`. Evaluation at a
+point $`x` with $`\|x\| \le c` is a ring homomorphism on that ring, so it sends $`e` to a unit, and
+the zeros of $`f` in the disc are roots of $`\omega`. The field $`L` is automatically ultrametric,
+since $`K` is and $`L` is a normed $`K`-algebra.
 
-When `K` is complete, at points of `K` and counting zeros with their multiplicities, the orders of
-the good zeros of `f` in the closed disc add up to at most `s`, since they are root multiplicities
-of `ω`. Every root of a polynomial `P` with `f = u * P`, `u` a unit of the ring of series
-restricted at `c` and `P` of degree at most `s`, lies in the closed disc, so over an algebraically
-closed `K` the bound is an equality: the zeros of `f` in the closed disc, counted with
-multiplicity, number exactly `s`.
+When $`K` is complete, at points of $`K` and counting zeros with their multiplicities, the orders of
+the good zeros of $`f` in the closed disc add up to at most $`s`, since they are root multiplicities
+of $`\omega`. Every root of a polynomial $`P` with $`f = u \cdot P`, $`u` a unit of the ring of
+series restricted at $`c` and $`P` of degree at most $`s`, lies in the closed disc, so over an
+algebraically closed $`K` the bound is an equality: the zeros of $`f` in the closed disc, counted
+with multiplicity, number exactly $`s`.
 
-As a consequence, a nonzero series restricted at `c` has only finitely many zeros in the closed disc
-of radius `c`, so a series restricted at `c` that vanishes on an infinite subset of that disc is
-zero. The bound is sharp: `X ^ p - X` over `ℚ_p` is distinguished of degree `p` at
-the unit radius and vanishes at the `p` Teichmüller representatives in `ℤ_p`.
+As a consequence, a nonzero series restricted at $`c` has only finitely many zeros in the closed
+disc of radius $`c`, so a series restricted at $`c` that vanishes on an infinite subset of that disc
+is zero. The bound is sharp: $`X^p - X` over $`\mathbb{Q}_p` is distinguished of degree $`p` at the
+unit radius and vanishes at the $`p` Teichmüller representatives in $`\mathbb{Z}_p`.
 
-The identity principle extends to series with coefficients in a normed space `E` over `K` that
-carries a jointly injective family of continuous linear maps `φⱼ : E → Lⱼ` into normed field
-extensions of `K`: each `φⱼ` turns such a series into a restricted series over the completion of
-`Lⱼ`.
+The identity principle extends to series with coefficients in a normed space $`E` over $`K` that
+carries a jointly injective family of continuous linear maps $`\varphi_j : E \to L_j` into normed
+field extensions of $`K`: each $`\varphi_j` turns such a series into a restricted series over the
+completion of $`L_j`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.IsDistinguished.encard_setOf_evalAt_eq_zero_le`: Strassmann's theorem.
-* `TauCeti.PowerSeries.IsDistinguished.sum_le_of_isGoodZero`: Strassmann's theorem with
+* {forward}`TauCeti.PowerSeries.IsDistinguished.encard_setOf_evalAt_eq_zero_le`: Strassmann's
+  theorem.
+* {forward}`TauCeti.PowerSeries.IsDistinguished.sum_le_of_isGoodZero`: Strassmann's theorem with
   multiplicities.
-* `TauCeti.PowerSeries.IsDistinguished.norm_le_of_mem_roots_of_isUnit_mul`: the prepared
+* {forward}`TauCeti.PowerSeries.IsDistinguished.norm_le_of_mem_roots_of_isUnit_mul`: the prepared
   polynomial has its roots in the closed disc.
-* `TauCeti.PowerSeries.IsDistinguished.exists_card_eq_isGoodZero`: over an algebraically closed
-  field, a series distinguished of degree `s` at `c > 0` has exactly `s` zeros in the closed disc,
-  counted with multiplicity.
-* `PowerSeries.IsRestricted.finite_setOf_norm_le_and_evalAt_eq_zero`: a nonzero restricted
+* {forward}`TauCeti.PowerSeries.IsDistinguished.exists_card_eq_isGoodZero`: over an algebraically
+  closed field, a series distinguished of degree $`s` at $`c > 0` has exactly $`s` zeros in the
+  closed disc, counted with multiplicity.
+* {forward}`PowerSeries.IsRestricted.finite_setOf_norm_le_and_evalAt_eq_zero`: a nonzero restricted
   series has finitely many zeros in the closed disc.
-* `PowerSeries.IsRestricted.eq_zero_of_infinite_of_evalAt_eq_zero`: the identity principle for
-  restricted series.
-* `TauCeti.PowerSeries.eq_zero_of_hasSum_pow_smul`: the identity principle for series with
+* {forward}`PowerSeries.IsRestricted.eq_zero_of_infinite_of_evalAt_eq_zero`: the identity principle
+  for restricted series.
+* {forward}`TauCeti.PowerSeries.eq_zero_of_hasSum_pow_smul`: the identity principle for series with
   coefficients in a normed space with a jointly injective family of functionals into field
   extensions.
 
 ## References
 
-* R. Strassmann, *Über den Wertevorrat von Potenzreihen im Gebiet der p-adischen Zahlen*,
+* R. Strassmann, _Über den Wertevorrat von Potenzreihen im Gebiet der p-adischen Zahlen_,
   J. Reine Angew. Math. 159 (1928), 13–28.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.2, Theorem 1 (Weierstrass
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.2, Theorem 1 (Weierstrass
   preparation), from which the bound is deduced.
 -/
 
@@ -83,9 +87,10 @@ section RootBound
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {c : ℝ} {s : ℕ} {f : PowerSeries K}
 
-/-- **The prepared polynomial has its roots in the closed disc.** If `f` is distinguished of degree
-`s` at `c > 0` and `f = u * P` with `u` a unit of the ring of series restricted at `c` and `P` a
-polynomial of degree at most `s`, then every root of `P` has norm at most `c`. -/
+/-- *The prepared polynomial has its roots in the closed disc.* If {lean}`f` is distinguished of
+degree {lean}`s` at $`c > 0` and $`f = u \cdot P` with {lean}`u` a unit of the ring of series
+restricted at {lean}`c` and {lean}`P` a polynomial of degree at most {lean}`s`, then every root of
+{lean}`P` has norm at most {lean}`c`. -/
 theorem IsDistinguished.norm_le_of_mem_roots_of_isUnit_mul (hf : IsDistinguished c s f)
     (hc : 0 < c) {u : _root_.PowerSeries.IsRestricted.subring (R := K) c} (hu : IsUnit u)
     {P : Polynomial K} (hPdeg : P.natDegree ≤ s)
@@ -113,7 +118,7 @@ theorem IsDistinguished.norm_le_of_mem_roots_of_isUnit_mul (hf : IsDistinguished
 
 end RootBound
 
-/-- **Strassmann's theorem over a complete field**: the case of zeros in the coefficient field
+/-- *Strassmann's theorem over a complete field*: the case of zeros in the coefficient field
 itself, from which the general case is deduced by extension of scalars. -/
 private theorem IsDistinguished.encard_setOf_evalAt_eq_zero_le_of_completeSpace
     {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K] {c : ℝ} {s : ℕ}
@@ -140,9 +145,9 @@ variable {K L : Type*} [NormedField K] [IsUltrametricDist K]
   [NormedField L] [NormedAlgebra K L] [CompleteSpace L] {c : ℝ} {s : ℕ} {f : PowerSeries K}
 
 omit [IsUltrametricDist K] [CompleteSpace L] in
-/-- At a radius `c ≤ 0` a distinguished series has no zero of norm at most `c`: such a point is
-`0` and the radius is `0`, where the distinguished degree is `0`, so the constant coefficient is
-nonzero. -/
+/-- At a radius $`c \le 0` a distinguished series has no zero of norm at most {lean}`c`: such a
+point is $`0` and the radius is $`0`, where the distinguished degree is $`0`, so the constant
+coefficient is nonzero. -/
 private theorem IsDistinguished.evalAt_ne_zero_of_nonpos (hf : IsDistinguished c s f)
     (hc : c ≤ 0) {x : L} (hx : ‖x‖ ≤ c) : f.evalAt x ≠ 0 := by
   have hx0 : x = 0 := norm_le_zero_iff.mp (hx.trans hc)
@@ -156,11 +161,11 @@ private theorem IsDistinguished.evalAt_ne_zero_of_nonpos (hf : IsDistinguished c
     ← _root_.PowerSeries.coeff_zero_eq_constantCoeff_apply, ← hs]
   exact hf.coeff_ne_zero
 
-/-- **Strassmann's theorem.** Let `f` be a power series over an ultrametric normed field
-`K`, restricted at a radius `c` and distinguished of degree `s` there, that is, `s` is the
-largest index at which the weighted coefficient norm `‖aₙ‖ cⁿ` attains the Gauss norm. Then `f` has
-at most `s` zeros of norm at most `c` in any complete normed field extension `L` of `K`. For
-`c ≤ 0` there are none. -/
+/-- *Strassmann's theorem.* Let {lean}`f` be a power series over an ultrametric normed field
+{lean}`K`, restricted at a radius {lean}`c` and distinguished of degree {lean}`s` there, that is,
+{lean}`s` is the largest index at which the weighted coefficient norm $`\|a_n\| c^n` attains the
+Gauss norm. Then {lean}`f` has at most {lean}`s` zeros of norm at most {lean}`c` in any complete
+normed field extension {lean}`L` of {lean}`K`. For $`c \le 0` there are none. -/
 theorem IsDistinguished.encard_setOf_evalAt_eq_zero_le (hf : IsDistinguished c s f)
     (hfr : f.IsRestricted c) :
     {x : L | ‖x‖ ≤ c ∧ f.evalAt x = 0}.encard ≤ s := by
@@ -176,9 +181,10 @@ theorem IsDistinguished.encard_setOf_evalAt_eq_zero_le (hf : IsDistinguished c s
 
 variable [CompleteSpace K]
 
-/-- **Strassmann's theorem with multiplicities.** Let `f` be restricted at `c` and
-distinguished of degree `s` there. If `f` has a good zero of order `h a` at each point `a` of a
-finite set `S` in the closed disc of radius `c`, then `∑_{a ∈ S} h a ≤ s`. -/
+/-- *Strassmann's theorem with multiplicities.* Let {lean}`f` be restricted at {lean}`c` and
+distinguished of degree {lean}`s` there. If {lean}`f` has a good zero of order $`h(a)` at each point
+$`a` of a finite set {lean}`S` in the closed disc of radius {lean}`c`, then
+$`\sum_{a \in S} h a \le s`. -/
 theorem IsDistinguished.sum_le_of_isGoodZero (hfd : IsDistinguished c s f)
     (hfr : f.IsRestricted c) {S : Finset K} {h : K → ℕ}
     (hS : ∀ a ∈ S, ‖a‖ ≤ c ∧ f.IsGoodZero a (h a)) :
@@ -201,10 +207,11 @@ theorem IsDistinguished.sum_le_of_isGoodZero (hfd : IsDistinguished c s f)
         Multiset.sum_count_eq_card fun a ha ↦ Finset.mem_union_right _ (Multiset.mem_toFinset.2 ha)
     _ ≤ P.natDegree := Polynomial.card_roots' P
 
-/-- **Zeros in a closed disc, with multiplicity.** Over an algebraically closed field, the zeros
-of a series `f` restricted at `c > 0` and distinguished of degree `s` there, in the closed disc of
-radius `c` and counted with multiplicity, form a multiset `Z` with exactly `s` elements: `f` has a
-good zero of order `Z.count a` at every `a` of norm at most `c`. -/
+/-- *Zeros in a closed disc, with multiplicity.* Over an algebraically closed field, the zeros of a
+series {lean}`f` restricted at $`c > 0` and distinguished of degree {lean}`s` there, in the closed
+disc of radius {lean}`c` and counted with multiplicity, form a multiset $`Z` with exactly {lean}`s`
+elements: {lean}`f` has a good zero of order $`\operatorname{count}_Z(a)` at every $`a` of norm at
+most {lean}`c`. -/
 theorem IsDistinguished.exists_card_eq_isGoodZero [IsAlgClosed K] [DecidableEq K]
     (hfd : IsDistinguished c s f) (hc : 0 < c) (hfr : f.IsRestricted c) :
     ∃ Z : Multiset K, Multiset.card Z = s ∧ (∀ a ∈ Z, ‖a‖ ≤ c) ∧
@@ -227,9 +234,9 @@ open TauCeti.PowerSeries
 variable {K L : Type*} [NormedField K] [IsUltrametricDist K]
   [NormedField L] [NormedAlgebra K L] [CompleteSpace L] {c : ℝ} {f : PowerSeries K}
 
-/-- A nonzero power series over an ultrametric normed field, restricted at a radius `c`, has only
-finitely many zeros of norm at most `c` in any complete normed field extension. For `c ≤ 0` the
-closed disc is at most `{0}`. -/
+/-- A nonzero power series over an ultrametric normed field, restricted at a radius {lean}`c`, has
+only finitely many zeros of norm at most {lean}`c` in any complete normed field extension. For
+$`c \le 0` the closed disc is at most {lean}`({0} : Set L)`. -/
 theorem IsRestricted.finite_setOf_norm_le_and_evalAt_eq_zero (hfr : f.IsRestricted c)
     (hf0 : f ≠ 0) : {x : L | ‖x‖ ≤ c ∧ f.evalAt x = 0}.Finite := by
   rcases le_or_gt c 0 with hc | hc
@@ -237,9 +244,9 @@ theorem IsRestricted.finite_setOf_norm_le_and_evalAt_eq_zero (hfr : f.IsRestrict
   obtain ⟨s, hs⟩ := exists_isDistinguished hc hfr hf0
   exact Set.finite_of_encard_le_coe (hs.encard_setOf_evalAt_eq_zero_le hfr)
 
-/-- **Identity principle for restricted series.** A power series over an ultrametric
-normed field, restricted at a radius `c`, that vanishes on an infinite set of points of norm at
-most `c` in a complete normed field extension is zero. -/
+/-- *Identity principle for restricted series.* A power series over an ultrametric normed field,
+restricted at a radius {lean}`c`, that vanishes on an infinite set of points of norm at most
+{lean}`c` in a complete normed field extension is zero. -/
 theorem IsRestricted.eq_zero_of_infinite_of_evalAt_eq_zero (hfr : f.IsRestricted c)
     {S : Set L} (hS : S.Infinite) (hSc : ∀ x ∈ S, ‖x‖ ≤ c) (hfS : ∀ x ∈ S, f.evalAt x = 0) :
     f = 0 := by
@@ -258,8 +265,8 @@ variable {K E : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Normed
   [NormedSpace K E] {ι : Type*} {L : ι → Type*} [∀ j, NormedField (L j)]
   [∀ j, NormedAlgebra K (L j)]
 
-/-- **Identity principle for module-valued series** over complete extensions: the case in which
-the fields `Lⱼ` are complete, from which the general case is deduced by completing them. -/
+/-- *Identity principle for module-valued series* over complete extensions: the case in which
+the fields $`L_j` are complete, from which the general case is deduced by completing them. -/
 private theorem eq_zero_of_hasSum_pow_smul_of_completeSpace [∀ j, CompleteSpace (L j)]
     (φ : ∀ j, E →L[K] L j)
     (hφ : ∀ e, (∀ j, φ j e = 0) → e = 0) {r : ℝ} {β : ℕ → E}
@@ -294,11 +301,11 @@ private theorem eq_zero_of_hasSum_pow_smul_of_completeSpace [∀ j, CompleteSpac
         ((h x hx).map (φ j) (φ j).continuous).tsum_eq
   simpa [hf_def] using congrArg (_root_.PowerSeries.coeff k) hzero
 
-/-- **Identity principle for module-valued series.** Let `E` be a normed space over an ultrametric
-nontrivially normed field `K`, with a jointly injective family of continuous linear maps
-`φⱼ : E → Lⱼ` into normed field extensions of `K`. A sequence `β` in `E` with
-`‖β k‖ rᵏ → 0`, whose series `∑ₖ xᵏ • β k` sums to zero at every point of an infinite subset of
-the disc of radius `r`, is zero. -/
+/-- *Identity principle for module-valued series.* Let {lean}`E` be a normed space over an
+ultrametric nontrivially normed field {lean}`K`, with a jointly injective family of continuous
+linear maps $`\varphi_j : E \to L_j` into normed field extensions of {lean}`K`. A sequence {lean}`β`
+in {lean}`E` with $`\|\beta k\| r^k \to 0`, whose series $`\sum_k x^k \bullet \beta(k)` sums to zero
+at every point of an infinite subset of the disc of radius {lean}`r`, is zero. -/
 theorem eq_zero_of_hasSum_pow_smul (φ : ∀ j, E →L[K] L j)
     (hφ : ∀ e, (∀ j, φ j e = 0) → e = 0) {r : ℝ} {β : ℕ → E}
     (hβ : Tendsto (fun k ↦ ‖β k‖ * r ^ k) atTop (𝓝 0)) {S : Set K} (hS : S.Infinite)

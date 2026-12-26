@@ -11,52 +11,58 @@ public import TauCeti.Topology.Algebra.Valued.DiscreteValuationRing
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 import TauCeti.RingTheory.Robba.OpenDisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Amice ring over a discretely valued field is a field
 
-Let `K` be a complete nonarchimedean field. The Amice ring `E` over `K`
-(`TauCeti.AmiceRing K`) consists of the Laurent series `f = ∑_{n ∈ ℤ} aₙ tⁿ` with bounded
-coefficients tending to zero as `n → -∞`, and carries the Gauss norm `|f| = sup_n ‖aₙ‖`
-(`TauCeti.laurentGaussNorm 1`). This file shows that when the valuation ring of `K` is a
-discrete valuation ring, `E` is a field, its Gauss norm is multiplicative, and its integral
-subring `O_E`, the series with all coefficients in the closed unit ball, is a valuation ring of
-`E`. The Amice field is the coefficient field of Frobenius and differential modules on the
+Let $`K` be a complete nonarchimedean field. The Amice ring $`E` over $`K`
+({lean}`fun (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] => TauCeti.AmiceRing K`)
+consists of the Laurent series $`f = \sum_{n \in \mathbb{Z}} a_n t^n` with bounded coefficients
+tending to zero as $`n \to -\infty`, and carries the Gauss norm $`|f| = \sup_n \|a_n\|`
+({name}`TauCeti.laurentGaussNorm` with radius $`1`). This file shows that when the valuation ring of
+$`K` is a discrete valuation ring, $`E` is a field, its Gauss norm is multiplicative, and its
+integral subring $`O_E`, the series with all coefficients in the closed unit ball, is a valuation
+ring of $`E`. The Amice field is the coefficient field of Frobenius and differential modules on the
 boundary of the open unit disc; it contains the bounded Robba ring
-(`TauCeti.RobbaRing.boundedToAmice`).
+({name}`TauCeti.RobbaRing.boundedToAmice`).
 
-Discreteness enters through the coefficients of largest norm. When `K` is discretely valued, a
-nonzero `f ∈ E` has a coefficient of norm `|f|`, and since `aₙ → 0` at `-∞` there is a first
-such index `N`; every earlier coefficient has norm at most `‖ϖ‖ |f|` for a uniformizer `ϖ`.
+Discreteness enters through the coefficients of largest norm. When $`K` is discretely valued, a
+nonzero $`f \in E` has a coefficient of norm $`|f|`, and since $`a_n \to 0` at $`-\infty` there is a
+first such index $`N`; every earlier coefficient has norm at most $`\|\varpi\| |f|` for a
+uniformizer $`\varpi`.
 
-* Multiplicativity: in the product `fg` the coefficient of `t^(N + L)`, for the first indices `N`
-  of `f` and `L` of `g`, is `a_N b_L` plus a convergent sum of terms of norm at most
-  `‖ϖ‖ ‖a_N‖ ‖b_L‖`, so it has norm `|f| |g|`.
-* Inverses: `g = a_N⁻¹ t⁻ᴺ f` has `g₀ = 1`, all coefficients in the unit ball and those of
-  negative degree in `ϖ 𝒪[K]`. Its part `g⁺` of nonnegative degree is a power series over `𝒪[K]`
-  with constant coefficient `1`, hence a unit with integral inverse `v`, and
-  `g = g⁺ (1 + v g⁻)` with `|v g⁻| ≤ ‖ϖ‖ < 1`, so `g` is a unit by the geometric series
-  (`TauCeti.AmiceRing.isUnit_one_sub`).
+* Multiplicativity: in the product $`fg` the coefficient of $`t^{N + L}`, for the first indices $`N`
+  of $`f` and $`L` of $`g`, is $`a_N b_L` plus a convergent sum of terms of norm at most
+  $`\|\varpi\| \|a_N\| \|b_L\|`, so it has norm $`|f| |g|`.
+* Inverses: $`g = a_N^{-1} t^{-N} f` has $`g_0 = 1`, all coefficients in the unit ball and those of
+  negative degree in $`\varpi \mathcal{O}[K]`. Its part $`g^+` of nonnegative degree is a power
+  series over $`\mathcal{O}[K]` with constant coefficient $`1`, hence a unit with integral inverse
+  $`v`, and $`g = g^+ (1 + v g^-)` with $`|v g^-| \le \|\varpi\| < 1`, so $`g` is a unit by the
+  geometric series ({name}`TauCeti.AmiceRing.isUnit_one_sub`).
 
 ## Main results
 
-* `TauCeti.AmiceRing.laurentGaussNorm_mul`: over a discretely valued field the Gauss norm is
-  multiplicative.
-* `TauCeti.AmiceRing.isField` and the instance `TauCeti.AmiceRing.instField`: over a complete
-  discretely valued field the Amice ring is a field. The instance keeps the coefficientwise
-  actions of `ℚ≥0` and `ℚ`.
-* `TauCeti.AmiceRing.gaussAbsoluteValue`: the Gauss norm as an absolute value on the Amice ring.
-* `TauCeti.AmiceRing.laurentGaussNorm_inv`: the Gauss norm of an inverse is the inverse of the
-  Gauss norm.
-* `TauCeti.AmiceRing.valuationSubring`: the integral subring `O_E` is a valuation ring of the
-  Amice field; its elements are those of Gauss norm at most `1`
-  (`TauCeti.AmiceRing.mem_valuationSubring_iff_laurentGaussNorm_le_one`).
+* {forward}`TauCeti.AmiceRing.laurentGaussNorm_mul`: over a discretely valued field the Gauss norm
+  is multiplicative.
+* {forward}`TauCeti.AmiceRing.isField` and the instance {forward}`TauCeti.AmiceRing.instField`: over
+  a complete discretely valued field the Amice ring is a field. The instance keeps the
+  coefficientwise actions of $`\mathbb{Q}\ge0` and $`\mathbb{Q}`.
+* {forward}`TauCeti.AmiceRing.gaussAbsoluteValue`: the Gauss norm as an absolute value on the Amice
+  ring.
+* {forward}`TauCeti.AmiceRing.laurentGaussNorm_inv`: the Gauss norm of an inverse is the inverse of
+  the Gauss norm.
+* {forward}`TauCeti.AmiceRing.valuationSubring`: the integral subring $`O_E` is a valuation ring of
+  the Amice field; its elements are those of Gauss norm at most $`1`
+  ({forward}`TauCeti.AmiceRing.mem_valuationSubring_iff_laurentGaussNorm_le_one`).
 
 ## References
 
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview*, Int. J. Number
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_, Int. J. Number
   Theory 1 (2005), Definition 3.5.1.
-* K. S. Kedlaya, *A p-adic local monodromy theorem*, Ann. of Math. 160 (2004), §2.3.
+* K. S. Kedlaya, _A p-adic local monodromy theorem_, Ann. of Math. 160 (2004), §2.3.
 -/
 
 public section
@@ -76,13 +82,13 @@ section IntegralPowerSeries
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-/-- The coefficients of a power series over `𝒪[K]` have norm at most `1`. -/
+/-- The coefficients of a power series over $`\mathcal{O}[K]` have norm at most $`1`. -/
 private theorem norm_coeff_map_subtype_le_one (P : 𝒪[K]⟦X⟧) (k : ℕ) :
     ‖PowerSeries.coeff k (PowerSeries.map 𝒪[K].subtype P)‖ ≤ 1 := by
   simpa using Valued.integer.mem_iff.1 (PowerSeries.coeff k P).property
 
-/-- A power series over `𝒪[K]` as an element of the Amice ring over `K`, through its coefficient
-family as a formal Laurent series. -/
+/-- A power series over $`\mathcal{O}[K]` as an element of the Amice ring over {lean}`K`, through
+its coefficient family as a formal Laurent series. -/
 private noncomputable def ofIntegralPowerSeries (P : 𝒪[K]⟦X⟧) : AmiceRing K :=
   ⟨_, coeff_coe_mem_amiceCoeff (norm_coeff_map_subtype_le_one P)⟩
 
@@ -93,15 +99,15 @@ private theorem coe_ofIntegralPowerSeries (P : 𝒪[K]⟦X⟧) :
 
 variable [CompleteSpace K]
 
-/-- The embedding of power series over `𝒪[K]` into the Amice ring is multiplicative. -/
+/-- The embedding of power series over $`\mathcal{O}[K]` into the Amice ring is multiplicative. -/
 private theorem ofIntegralPowerSeries_mul (P Q : 𝒪[K]⟦X⟧) :
     ofIntegralPowerSeries (P * Q) = ofIntegralPowerSeries P * ofIntegralPowerSeries Q := by
   ext n
   rw [coe_mul, coe_ofIntegralPowerSeries, coe_ofIntegralPowerSeries, coe_ofIntegralPowerSeries,
     map_mul, coeff_coe_mul_eq_addRingConvolution]
 
-/-- A power series `P` over `𝒪[K]` with constant coefficient `1` gives a unit `g⁺` of the Amice ring
-with an inverse `v` whose Gauss norm is at most `1`. -/
+/-- A power series {lean}`P` over $`\mathcal{O}[K]` with constant coefficient $`1` gives a unit
+$`g^+` of the Amice ring with an inverse $`v` whose Gauss norm is at most $`1`. -/
 private theorem exists_mul_eq_one_of_constantCoeff_eq_one {P : 𝒪[K]⟦X⟧}
     (hP : PowerSeries.constantCoeff P = 1) :
     ∃ v : AmiceRing K, laurentGaussNorm 1 (v : ℤ → K) ≤ 1 ∧ ofIntegralPowerSeries P * v = 1 := by
@@ -120,9 +126,9 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   [IsDiscreteValuationRing 𝒪[K]]
 
 omit [CompleteSpace K] in
-/-- A nonzero element `f` of the Amice ring over a discretely valued field has a first coefficient
-of largest norm: there is `N` with `a_N ≠ 0`, `|f| = ‖a_N‖`, and `‖aₙ‖ ≤ ‖ϖ‖ ‖a_N‖` for `n < N`,
-for a uniformizer `ϖ`. -/
+/-- A nonzero element {lean}`f` of the Amice ring over a discretely valued field has a first
+coefficient of largest norm: there is $`N` with $`a_N \ne 0`, $`|f| = \|a_N\|`, and
+$`\|a_n\| \le \|\varpi\| \|a_N\|` for $`n < N`, for a uniformizer {lean}`ϖ`. -/
 private theorem exists_laurentGaussNorm_eq {ϖ : 𝒪[K]} (hϖ : Irreducible ϖ) {f : AmiceRing K}
     (hf : f ≠ 0) : ∃ N, (f : ℤ → K) N ≠ 0 ∧ laurentGaussNorm 1 (f : ℤ → K) = ‖(f : ℤ → K) N‖ ∧
       ∀ n < N, ‖(f : ℤ → K) n‖ ≤ ‖ϖ‖ * ‖(f : ℤ → K) N‖ := by
@@ -155,8 +161,8 @@ private theorem exists_laurentGaussNorm_eq {ϖ : 𝒪[K]} (hϖ : Irreducible ϖ)
   · refine hϖ.norm_le_mul_of_norm_lt (lt_of_le_of_ne (hN ▸ hmax n) fun h ↦ ?_)
     exact (hleast n (h.trans hN)).not_gt hn
 
-/-- **The Gauss norm is multiplicative** on the Amice ring over a discretely valued field:
-`|fg| = |f| |g|`. -/
+/-- *The Gauss norm is multiplicative* on the Amice ring over a discretely valued field:
+$`|fg| = |f| |g|`. -/
 theorem laurentGaussNorm_mul (f g : AmiceRing K) :
     laurentGaussNorm 1 ((f * g : AmiceRing K) : ℤ → K) =
       laurentGaussNorm 1 (f : ℤ → K) * laurentGaussNorm 1 (g : ℤ → K) := by
@@ -202,8 +208,8 @@ theorem laurentGaussNorm_mul (f g : AmiceRing K) :
   exact h.symm
 
 variable (K) in
-/-- **The Gauss absolute value** `f ↦ |f| = sup_n ‖aₙ‖` on the Amice ring over a complete discretely
-valued field. It is multiplicative by `TauCeti.AmiceRing.laurentGaussNorm_mul`. -/
+/-- *The Gauss absolute value* $`f \mapsto |f| = \sup_n \|a_n\|` on the Amice ring over a complete
+discretely valued field. It is multiplicative by {name}`TauCeti.AmiceRing.laurentGaussNorm_mul`. -/
 noncomputable def gaussAbsoluteValue : AbsoluteValue (AmiceRing K) ℝ where
   toFun f := laurentGaussNorm 1 (f : ℤ → K)
   map_mul' := laurentGaussNorm_mul
@@ -261,7 +267,7 @@ private theorem isUnit_of_ne_zero {f : AmiceRing K} (hf : f ≠ 0) : IsUnit f :=
   rw [hdecomp]
   exact (IsUnit.of_mul_eq_one v hgv).mul (isUnit_one_sub hw)
 
-/-- **The Amice ring over a complete discretely valued field is a field.** -/
+/-- *The Amice ring over a complete discretely valued field is a field.* -/
 theorem isField : IsField (AmiceRing K) where
   exists_pair_ne := ⟨0, 1, fun h ↦ by
     simpa using congr_arg (fun f : AmiceRing K ↦ (f : ℤ → K) 0) h⟩
@@ -269,7 +275,8 @@ theorem isField : IsField (AmiceRing K) where
   mul_inv_cancel hf := (isUnit_of_ne_zero hf).exists_right_inv
 
 /-- The field structure of the Amice ring over a complete discretely valued field. Its actions of
-`ℚ≥0` and `ℚ` are the coefficientwise ones, which the Amice ring has as a submodule of `ℤ → K`. -/
+$`\mathbb{Q}\ge0` and $`\mathbb{Q}` are the coefficientwise ones, which the Amice ring has as a
+submodule of $`\mathbb{Z} \to K`. -/
 noncomputable instance instField : Field (AmiceRing K) :=
   -- The casts from `ℚ≥0` and `ℚ` are those of `F`, which is a local instance here so that
   -- `map_nnratCast` and `map_ratCast` can identify them with the images under `algebraMap K`.
@@ -287,15 +294,15 @@ noncomputable instance instField : Field (AmiceRing K) :=
       simp [Rat.smul_def] }
 
 /-- The Gauss norm of an inverse in the Amice field is the inverse of the Gauss norm:
-`|f⁻¹| = |f|⁻¹`. -/
+$`|f^{-1}| = |f|^{-1}`. -/
 theorem laurentGaussNorm_inv (f : AmiceRing K) :
     laurentGaussNorm 1 ((f⁻¹ : AmiceRing K) : ℤ → K) = (laurentGaussNorm 1 (f : ℤ → K))⁻¹ :=
   map_inv₀ (gaussAbsoluteValue K) f
 
 variable (K) in
-/-- **The valuation ring `O_E` of the Amice field**: the elements of the Amice ring over a complete
+/-- *The valuation ring $`O_E` of the Amice field*: the elements of the Amice ring over a complete
 discretely valued field with all coefficients in the closed unit ball. As a subring it is
-`IsConvolutionRing.integral (amiceCoeff K)`. -/
+{lean}`IsConvolutionRing.integral (amiceCoeff K)`. -/
 noncomputable def valuationSubring : ValuationSubring (AmiceRing K) where
   toSubring := integral (amiceCoeff K)
   mem_or_inv_mem' f := by
@@ -311,7 +318,7 @@ theorem mem_valuationSubring {f : AmiceRing K} :
     f ∈ valuationSubring K ↔ ∀ n, ‖(f : ℤ → K) n‖ ≤ 1 :=
   mem_integral
 
-/-- An element of the Amice field lies in `O_E` exactly when its Gauss norm is at most `1`. -/
+/-- An element of the Amice field lies in $`O_E` exactly when its Gauss norm is at most $`1`. -/
 theorem mem_valuationSubring_iff_laurentGaussNorm_le_one {f : AmiceRing K} :
     f ∈ valuationSubring K ↔ laurentGaussNorm 1 (f : ℤ → K) ≤ 1 :=
   mem_valuationSubring.trans forall_norm_coe_apply_le_one_iff

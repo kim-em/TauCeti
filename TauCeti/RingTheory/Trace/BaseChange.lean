@@ -9,27 +9,30 @@ public import TauCeti.LinearAlgebra.BilinearForm.Dual.BaseChange
 public import TauCeti.RingTheory.NormTrace.BaseChange
 public import Mathlib.RingTheory.DedekindDomain.Different
 public import Mathlib.RingTheory.Localization.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complementary modules under scalar extension
 
-For a finite separable field extension `L / K`, the complementary module of a lattice
+For a finite separable field extension $`L / K`, the complementary module of a lattice
 is its dual for the trace pairing. This file proves that extending a free lattice and
 then taking its trace dual gives the span of the original trace dual.
 
-The scalar-extended algebra `K' ⊗[K] L` is allowed to split into several fields. In
+The scalar-extended algebra $`K' \otimes_{K} L` is allowed to split into several fields. In
 particular, the result applies before projecting a semilocal completion to one factor;
 it requires no separability of residue fields. The final theorem applies directly to
-a finite free algebra whose generic fiber is `L / K`, without choosing an integral basis.
+a finite free algebra whose generic fiber is $`L / K`, without choosing an integral basis.
 
-`TauCeti.Algebra.traceForm_baseChange` identifies the trace form after scalar extension
+{forward}`TauCeti.Algebra.traceForm_baseChange` identifies the trace form after scalar extension
 with the scalar extension of the trace form, for any free algebra over a commutative ring.
-The lattice results are expressed using Mathlib's `Submodule.traceDual` and specialize
+The lattice results are expressed using Mathlib's {name}`Submodule.traceDual` and specialize
 the bilinear scalar-extension theorem using Mathlib's localization of bases.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III, §4, Proposition 10.
+* J.-P. Serre, _Local Fields_, Chapter III, §4, Proposition 10.
 -/
 
 public section
@@ -62,8 +65,8 @@ variable {A A' K K' B L ι : Type*}
   [IsScalarTower A K L] [IsScalarTower A B L]
   [Algebra.IsSeparable K L] [Finite ι]
 
-/-- A trace-dual lattice commutes with extension to a field `K'`, including when
-the scalar-extended algebra `K' ⊗[K] L` is a product of fields. The hypothesis presents
+/-- A trace-dual lattice commutes with extension to a field {lean}`K'`, including when
+the scalar-extended algebra $`K' \otimes_{K} L` is a product of fields. The hypothesis presents
 the lattice by a basis of the original field extension. -/
 theorem traceDual_baseChange_of_basis (I : Submodule B L) (b : Basis ι K L)
     (hb : I.restrictScalars A = span A (Set.range b)) :

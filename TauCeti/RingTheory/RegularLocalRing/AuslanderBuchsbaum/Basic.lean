@@ -10,18 +10,21 @@ public import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import Mathlib.RingTheory.IntegralDomain
 import TauCeti.RingTheory.Depth.AuslanderBuchsbaum
 import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auslander–Buchsbaum over a regular local ring
 
-Serre's projective-dimension bound and `TauCeti.IsRegularLocalRing.depth_eq_ringKrullDim`
+Serre's projective-dimension bound and {name}`TauCeti.IsRegularLocalRing.depth_eq_ringKrullDim`
 specialize the Auslander–Buchsbaum formula to
-`ModuleCat.projectiveDimension_add_depth_eq_ringKrullDim`.
-Consequently, `ModuleCat.projectiveDimension_lt_ringKrullDim_iff_depth_ne_zero` characterizes
-modules of positive depth. With finite residue field,
-`TauCeti.projectiveDimension_lt_ringKrullDim_iff_forall_finite_eq_bot` compares the same
+{forward}`ModuleCat.projectiveDimension_add_depth_eq_ringKrullDim`. Consequently,
+{forward}`ModuleCat.projectiveDimension_lt_ringKrullDim_iff_depth_ne_zero` characterizes modules of
+positive depth. With finite residue field,
+{forward}`TauCeti.projectiveDimension_lt_ringKrullDim_iff_forall_finite_eq_bot` compares the same
 bound with the absence of nonzero finite submodules, using
-`Ideal.FG.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes`.
+{name}`Ideal.FG.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes`.
 -/
 
 public section

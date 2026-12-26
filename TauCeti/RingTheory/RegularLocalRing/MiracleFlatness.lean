@@ -17,46 +17,53 @@ import TauCeti.RingTheory.RegularLocalRing.DimensionTwo
 
 import TauCeti.RingTheory.Regular.Pair
 import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Miracle flatness
 
-Let `R → S` be a local homomorphism of Noetherian local rings with `R` regular and `S`
-Cohen–Macaulay. If `dim S = dim R + dim S ⧸ 𝔪_R S`, then `S` is flat over `R` (Stacks, Lemma
-10.128.1 (00R4)). A regular system of parameters `x₁, …, x_d` of `R` generates `𝔪_R`, and the
-dimension formula says that its image cuts the dimension of `S` down to that of the closed fibre
-`S ⧸ 𝔪_R S`. As `S` is Cohen–Macaulay, the images of the `xᵢ` therefore form an `S`-regular
-sequence (`Module.IsCohenMacaulay.isRegular_map_algebraMap`), and a local homomorphism carrying
+Let $`R \to S` be a local homomorphism of Noetherian local rings with $`R` regular and $`S`
+Cohen–Macaulay. If $`\dim S = \dim R + \dim S / \mathfrak{m}_R S`, then $`S` is flat over $`R`
+(Stacks, Lemma 10.128.1 (00R4)). A regular system of parameters $`x_1, \ldots, x_d` of $`R`
+generates $`\mathfrak{m}_R`, and the dimension formula says that its image cuts the dimension of
+$`S` down to that of the closed fibre $`S / \mathfrak{m}_R S`. As $`S` is Cohen–Macaulay, the images
+of the $`x_i` therefore form an $`S`-regular sequence
+({name}`Module.IsCohenMacaulay.isRegular_map_algebraMap`), and a local homomorphism carrying
 generators of the maximal ideal of the source to a regular sequence is flat
-(`Module.Flat.of_isWeaklyRegular_map_algebraMap`). The algebra `S` need not be finite over `R`;
-this matters for the localizations `B_𝔮` of a finite algebra `B` at its maximal ideals, which are
-in general not finite over `R`.
+({name}`Module.Flat.of_isWeaklyRegular_map_algebraMap`). The algebra $`S` need not be finite over
+$`R`; this matters for the localizations $`B_{\mathfrak{q}}` of a finite algebra $`B` at its maximal
+ideals, which are in general not finite over $`R`.
 
 The file also proves finite normal cases in dimension two, where Cohen–Macaulayness of the target
-comes from normality. A finite torsion-free algebra `B` over a two-dimensional regular local ring
-`A` is free if every localization of `B` at a maximal ideal is a normal domain; here `B` need not be
-local. As a corollary, a finite injective algebra over `A` that is a normal domain is flat.
+comes from normality. A finite torsion-free algebra $`B` over a two-dimensional regular local ring
+$`A` is free if every localization of $`B` at a maximal ideal is a normal domain; here $`B` need not
+be local. As a corollary, a finite injective algebra over $`A` that is a normal domain is flat.
 
-The proof of freeness shows that a pair `x, y` generating the maximal ideal of `A` is a regular
-sequence on `B`, and then applies `TauCeti.IsRegularLocalRing.free_of_isWeaklyRegular`. Here `x` is
-regular because `B` is torsion free, and regularity of `y` modulo `x` may be checked after
-localizing at the maximal ideals `𝔮` of `B`. As `A` is factorial, hence integrally closed, going
-down along `A → B` gives `B_𝔮` dimension two, and the normal domain `B_𝔮` is then Cohen–Macaulay,
-so `x, y` is a regular sequence on `B_𝔮`. For a normal domain `B`, every localization is a normal
-domain, which gives the flatness corollary.
+The proof of freeness shows that a pair $`x, y` generating the maximal ideal of $`A` is a regular
+sequence on $`B`, and then applies {name}`TauCeti.IsRegularLocalRing.free_of_isWeaklyRegular`. Here
+$`x` is regular because $`B` is torsion free, and regularity of $`y` modulo $`x` may be checked
+after localizing at the maximal ideals $`\mathfrak{q}` of $`B`. As $`A` is factorial, hence
+integrally closed, going down along $`A \to B` gives $`B_{\mathfrak{q}}` dimension two, and the
+normal domain $`B_{\mathfrak{q}}` is then Cohen–Macaulay, so $`x, y` is a regular sequence on
+$`B_{\mathfrak{q}}`. For a normal domain $`B`, every localization is a normal domain, which gives
+the flatness corollary.
 
 ## Main results
 
-* `TauCeti.Algebra.flat_of_isCohenMacaulay`: **miracle flatness**, Stacks, Lemma 10.128.1 (00R4).
-* `TauCeti.Algebra.free_of_normal_dim_two`: a finite torsion-free algebra over a two-dimensional
-  regular local ring whose localizations at maximal ideals are normal domains is free.
-* `TauCeti.Algebra.flat_of_normal_dim_two`: a finite injective normal domain over a
+* {forward}`TauCeti.Algebra.flat_of_isCohenMacaulay`: *miracle flatness*, Stacks, Lemma 10.128.1
+  (00R4).
+* {forward}`TauCeti.Algebra.free_of_normal_dim_two`: a finite torsion-free algebra over a
+  two-dimensional regular local ring whose localizations at maximal ideals are normal domains is
+  free.
+* {forward}`TauCeti.Algebra.flat_of_normal_dim_two`: a finite injective normal domain over a
   two-dimensional regular local ring is flat, as a corollary.
 
 ## References
 
 * [The Stacks Project, Lemma 10.128.1](https://stacks.math.columbia.edu/tag/00R4), miracle
-  flatness. Its induction on `dim R` is packaged here in the regular-sequence form of the local
+  flatness. Its induction on $`\dim R` is packaged here in the regular-sequence form of the local
   flatness criterion.
 * The Stacks Project, Lemma 58.21.3 (0BMA), whose proof in dimension two needs the flatness of
   finite normal algebras that are not local.
@@ -68,9 +75,9 @@ open IsLocalRing Ideal RingTheory.Sequence
 
 namespace TauCeti.Algebra
 
-/-- **Miracle flatness.** Let `R → S` be a local homomorphism of Noetherian local rings with `R`
-regular and `S` Cohen–Macaulay. If `dim S = dim R + dim S ⧸ 𝔪_R S`, then `S` is flat over `R`.
-Here `S` need not be finite over `R`. -/
+/-- *Miracle flatness.* Let $`R \to S` be a local homomorphism of Noetherian local rings with
+{lean}`R` regular and {lean}`S` Cohen–Macaulay. If $`\dim S = \dim R + \dim S / \mathfrak{m}_R S`,
+then {lean}`S` is flat over {lean}`R`. Here {lean}`S` need not be finite over {lean}`R`. -/
 @[stacks 00R4]
 theorem flat_of_isCohenMacaulay {R S : Type*} [CommRing R] [IsRegularLocalRing R] [CommRing S]
     [IsLocalRing S] [IsNoetherianRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
@@ -124,7 +131,7 @@ theorem free_of_normal_dim_two [Module.IsTorsionFree A B] (hdim : ringKrullDim A
   exact mem_span_singleton'.mpr ⟨d, mul_comm _ _⟩
 
 /-- A finite injective algebra over a two-dimensional regular local ring is flat if it is a
-normal domain. The algebra need not be local; see `free_of_normal_dim_two` for freeness. -/
+normal domain. The algebra need not be local; see {name}`free_of_normal_dim_two` for freeness. -/
 theorem flat_of_normal_dim_two [IsDomain B] [IsIntegrallyClosed B]
     (hinj : Function.Injective (algebraMap A B)) (hdim : ringKrullDim A = 2) :
     Module.Flat A B := by

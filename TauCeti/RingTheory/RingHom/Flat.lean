@@ -9,28 +9,32 @@ public import Mathlib.RingTheory.Flat.EquationalCriterion
 public import Mathlib.RingTheory.RingHom.Flat
 
 import TauCeti.RingTheory.Flat.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat ring homomorphisms
 
-A commutative square whose horizontal maps are isomorphisms transports flatness after
-localizing the targets at corresponding submonoids
-(`RingHom.flat_localization_comp_iff_of_ringEquiv`). Applied at corresponding primes, this lets
-symmetry arguments reduce flatness of a morphism to flatness at one point.
+A commutative square whose horizontal maps are isomorphisms transports flatness after localizing the
+targets at corresponding submonoids ({forward}`RingHom.flat_localization_comp_iff_of_ringEquiv`).
+Applied at corresponding primes, this lets symmetry arguments reduce flatness of a morphism to
+flatness at one point.
 
-The file also states the equational criterion for flatness for a ring homomorphism
-`g : A →+* B`, without an `Algebra A B` instance
-(`RingHom.Flat.exists_eq_sum_mul_of_sum_mul_eq_zero`). This form applies to endomorphisms such
-as Frobenius, where `B = A` already carries its own `A`-module structure. It is deduced from
-`Module.Flat.isTrivialRelation_of_sum_smul_eq_zero`.
+The file also states the equational criterion for flatness for a ring homomorphism $`g` from $`A` to
+$`B`, without an {name}`Algebra` instance from $`A` to $`B`
+({forward}`RingHom.Flat.exists_eq_sum_mul_of_sum_mul_eq_zero`). This form applies to endomorphisms
+such as Frobenius, where $`B = A` already carries its own $`A`-module structure. It is deduced from
+{name}`Module.Flat.isTrivialRelation_of_sum_smul_eq_zero`.
 
 Since a relation involves only finitely many elements, the equational criterion also shows that
-flatness of `f : A →+* B` is detected on subrings `A' ⊆ A` and `B' ⊆ B` with `f(A') ⊆ B'`
-containing any prescribed finite sets (`RingHom.Flat.of_forall_finite_exists_restrict`).
+flatness of a ring homomorphism $`f` from $`A` to $`B` is detected on subrings $`A' \subseteq A` and
+$`B' \subseteq B` with $`f(A') \subseteq B'` containing any prescribed finite sets
+({forward}`RingHom.Flat.of_forall_finite_exists_restrict`).
 
-A map into a finite product is flat iff each of its components is (`TauCeti.flat_pi_iff`,
-with `RingHom.Flat.of_pi` for any index type); the underlying identification with flatness of
-the product module is `TauCeti.flat_pi_iff_module`.
+A map into a finite product is flat iff each of its components is ({forward}`TauCeti.flat_pi_iff`,
+with {forward}`RingHom.Flat.of_pi` for any index type); the underlying identification with flatness
+of the product module is {forward}`TauCeti.flat_pi_iff_module`.
 
 ## References
 
@@ -43,10 +47,11 @@ namespace RingHom
 
 variable {R S R' S' : Type*} [CommRing R] [CommRing S] [CommRing R'] [CommRing S']
 
-/-- A commutative square `eS ∘ f = g ∘ eR` whose horizontal maps are ring isomorphisms
-transports flatness after localizing the targets at corresponding submonoids: if `M.map eS = M'`,
-`T` is a localization of `S` at `M` and `T'` is a localization of `S'` at `M'`, then `S → T` after
-`f` is flat exactly when `S' → T'` after `g` is. -/
+/-- A commutative square {lean}`eS ∘ f = g ∘ eR` whose horizontal maps are ring isomorphisms
+transports flatness after localizing the targets at corresponding submonoids: if
+{lean}`M.map eS = M'`, {lean}`T` is a localization of {lean}`S` at {lean}`M` and {lean}`T'` is a
+localization of {lean}`S'` at {lean}`M'`, then $`S \to T` after {lean}`f` is flat exactly when
+$`S' \to T'` after {lean}`g` is. -/
 theorem flat_localization_comp_iff_of_ringEquiv {T T' : Type*} [CommRing T] [CommRing T']
     [Algebra S T] [Algebra S' T'] (f : R →+* S) (g : R' →+* S') (eR : R ≃+* R') (eS : S ≃+* S')
     (h : eS.toRingHom.comp f = g.comp eR.toRingHom) {M : Submonoid S} {M' : Submonoid S'}
@@ -61,9 +66,10 @@ theorem flat_localization_comp_iff_of_ringEquiv {T T' : Type*} [CommRing T] [Com
   rw [← Flat.comp_iff_of_bijective_left (g := e.toRingHom) e.bijective, he,
     Flat.comp_iff_of_bijective_right eR.bijective]
 
-/-- **Equational criterion for flatness** of a ring homomorphism: if `g : A →+* B` is flat, every
-relation `∑ⱼ g (fⱼ) xⱼ = 0` in `B` is trivial, that is, `xⱼ = ∑ᵢ g (aⱼᵢ) yᵢ` for some `aⱼᵢ ∈ A` and
-`yᵢ ∈ B` with `∑ⱼ fⱼ aⱼᵢ = 0` for every `i`. -/
+/-- *Equational criterion for flatness* of a ring homomorphism: if {lean}`g : A →+* B` is flat,
+every relation $`\sum_j g(f_j) x_j = 0` in {lean}`B` is trivial, that is,
+$`x_j = \sum_i g(a_{ji}) y_i` for some $`a_{ji} \in A` and $`y_i \in B` with
+$`\sum_j f_j a_{ji} = 0` for every $`i`. -/
 @[stacks 00HK]
 theorem Flat.exists_eq_sum_mul_of_sum_mul_eq_zero {A B : Type*} [CommRing A] [CommRing B]
     {g : A →+* B} (hg : g.Flat) {ι : Type*} [Fintype ι] {f : ι → A} {x : ι → B}
@@ -75,9 +81,10 @@ theorem Flat.exists_eq_sum_mul_of_sum_mul_eq_zero {A B : Type*} [CommRing A] [Co
     (M := B) (f := f) (x := x) (by simpa [Algebra.smul_def, RingHom.algebraMap_toAlgebra] using h)
   exact ⟨k, a, y, fun j ↦ by simpa [Algebra.smul_def, RingHom.algebraMap_toAlgebra] using hxy j, ha⟩
 
-/-- **Flatness is detected on finitely generated pieces.** Let `f : A →+* B` be a ring
-homomorphism such that any finite subsets `s ⊆ A` and `t ⊆ B` lie in subrings `A' ⊇ s` and
-`B' ⊇ t` with `f(A') ⊆ B'` and the restriction `A' →+* B'` flat. Then `f` is flat. -/
+/-- *Flatness is detected on finitely generated pieces.* Let {lean}`f : A →+* B` be a ring
+homomorphism such that any finite subsets $`s \subseteq A` and $`t \subseteq B` lie in subrings
+$`A' \supseteq s` and $`B' \supseteq t` with $`f(A') \subseteq B'` and the restriction of $`f` as a
+ring homomorphism from $`A'` to $`B'` flat. Then {lean}`f` is flat. -/
 theorem Flat.of_forall_finite_exists_restrict {A B σA σB : Type*} [CommRing A] [CommRing B]
     [SetLike σA A] [SubringClass σA A] [SetLike σB B] [SubringClass σB B] {f : A →+* B}
     (h : ∀ s : Set A, s.Finite → ∀ t : Set B, t.Finite → ∃ (A' : σA) (B' : σB)
@@ -101,9 +108,9 @@ end RingHom
 
 namespace TauCeti
 
-/-- For the algebra structures induced by the components `f i`, flatness of
-`RingHom.pi f : A →+* ∏ Bᵢ` is flatness of the product module `∏ Bᵢ`: the algebra structure
-induced by `RingHom.pi f` is the product algebra structure. -/
+/-- For the algebra structures induced by the components $`f(i)`, flatness of
+{lean}`(RingHom.pi f : A →+* ∀ i, B i)` is flatness of the product module $`\prod_i B_i`: the
+algebra structure induced by {lean}`RingHom.pi f` is the product algebra structure. -/
 theorem flat_pi_iff_module {ι : Type*} {A : Type*} {B : ι → Type*} [CommRing A]
     [∀ i, CommRing (B i)] (f : ∀ i, A →+* B i) :
     letI (i : ι) : Algebra A (B i) := (f i).toAlgebra
@@ -114,7 +121,7 @@ end TauCeti
 
 namespace RingHom
 
-/-- Each component of a flat map into a product is flat. No finiteness of `ι` is needed. -/
+/-- Each component of a flat map into a product is flat. No finiteness of {lean}`ι` is needed. -/
 theorem Flat.of_pi {ι : Type*} {A : Type*} {B : ι → Type*} [CommRing A] [∀ i, CommRing (B i)]
     {f : ∀ i, A →+* B i} (h : (RingHom.pi f).Flat) (i : ι) : (f i).Flat := by
   classical
@@ -130,7 +137,7 @@ end RingHom
 
 namespace TauCeti
 
-/-- A map into a finite product is flat iff each of its components is. The finiteness of `ι`
+/-- A map into a finite product is flat iff each of its components is. The finiteness of {lean}`ι`
 cannot be dropped in the reverse direction: over a non-coherent ring an infinite product of flat
 modules need not be flat. -/
 theorem flat_pi_iff {ι : Type*} [_root_.Finite ι] {A : Type*} {B : ι → Type*} [CommRing A]

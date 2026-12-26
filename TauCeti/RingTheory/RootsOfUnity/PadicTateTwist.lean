@@ -17,73 +17,87 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RingTheory.RootsOfUnity.PPower
 import TauCeti.RingTheory.RootsOfUnity.Basic
 import TauCeti.Topology.Algebra.Module.AutomaticContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-adic Tate twist
+# The $`p`-adic Tate twist
 
-The `p`-adic Tate twist `ℤ_p(1)` over a commutative monoid `K` is the inverse limit of its
-groups of `p ^ n`-th roots of unity along the `p`-th power maps.  Written additively, this is the
+The $`p`-adic Tate twist $`\mathbb{Z}_p(1)` over a commutative monoid $`K` is the inverse limit of
+its groups of $`p^n`-th roots of unity along the $`p`-th power maps. Written additively, this is the
 Tate module of the unit group:
 
-`PadicTateTwist p K = TateModule p (Additive Kˣ)`.
+$`\operatorname{PadicTateTwist}(p, K) = \operatorname{TateModule}(p, \operatorname{Additive}(K^\times))`.
 
-This file identifies the finite levels with `Additive (rootsOfUnity (p ^ n) K)`.  When `K` has
-enough `p`-power roots of unity (for example, a separably closed field in which `p` is nonzero),
-the twist is a free `ℤ_p`-module of rank one.
-For a prime `p`, the twist over a commutative monoid is trivial unless `K` has a primitive
-`p ^ n`-th root of unity for every `n`. For a field extension `K / F`, the group `Gal(K / F)` acts
-on it componentwise, and this action is scalar multiplication by Mathlib's `p`-adic cyclotomic
-character. These are the coefficient module and action used by `p`-adic Weil pairings.
+This file identifies the finite levels with
+$`\operatorname{Additive}(\operatorname{rootsOfUnity}(p^n, K))`. When $`K` has enough $`p`-power
+roots of unity (for example, a separably closed field in which $`p` is nonzero), the twist is a free
+$`\mathbb{Z}_p`-module of rank one. For a prime $`p`, the twist over a commutative monoid is trivial
+unless $`K` has a primitive $`p^n`-th root of unity for every $`n`. For a field extension $`K / F`,
+the group $`\operatorname{Gal}(K / F)` acts on it componentwise, and this action is scalar
+multiplication by Mathlib's $`p`-adic cyclotomic character. These are the coefficient module and
+action used by $`p`-adic Weil pairings.
 
-For `ℓ` nonzero and prime to `p`, the powers `ℓ ^ n` are levels of the prime-to-`p` Tate module
-`ℤ̂^{(p')}(1) = lim_{p ∤ m} μ_m`, and keeping the components at these levels is a continuous,
-Galois-equivariant homomorphism `ℤ̂^{(p')}(1) → ℤ_ℓ(1)`. Together these components identify
-`ℤ̂^{(p')}(1)` with the product `∏_{ℓ ∤ p} ℤ_ℓ(1)` over the primes `ℓ` prime to `p`, for any
-commutative monoid. This is the Chinese remainder theorem at each level: a root of unity of order
-dividing `m` is determined by its `ℓ`-primary parts `ζ ^ (m / ℓ ^ v_ℓ(m))`, and any family of
-`ℓ ^ v_ℓ(m)`-th roots of unity is the family of `ℓ`-primary parts of one `m`-th root of unity.
-When all the `ℓ`-power roots of unity exist, each factor is noncanonically `ℤ_ℓ`, so that
-`ℤ̂^{(p')}(1)` is, as a topological group, the product `∏_{ℓ ∤ p} ℤ_ℓ`.
+For $`\mathcal{l}` nonzero and prime to $`p`, the powers $`\mathcal{l}^n` are levels of the
+prime-to-$`p` Tate module $`\hat{\mathbb{Z}}^{(p')}(1) = \lim_{p \nmid m} \mu_m`, and keeping the
+components at these levels is a continuous, Galois-equivariant homomorphism
+$`\hat{\mathbb{Z}}^{(p')}(1) \to \mathbb{Z}_{\mathcal{l}}(1)`. Together these components identify
+$`\hat{\mathbb{Z}}^{(p')}(1)` with the product
+$`\prod_{\mathcal{l} \nmid p} \mathbb{Z}_{\mathcal{l}}(1)` over the primes $`\mathcal{l}` prime to
+$`p`, for any commutative monoid. This is the Chinese remainder theorem at each level: a root of
+unity of order dividing $`m` is determined by its $`\mathcal{l}`-primary parts
+$`\zeta^{m / \mathcal{l}^v_{\mathcal{l}}(m)}`, and any family of
+$`\mathcal{l}^v_{\mathcal{l}}(m)`-th roots of unity is the family of $`\mathcal{l}`-primary parts of
+one $`m`-th root of unity. When all the $`\mathcal{l}`-power roots of unity exist, each factor is
+noncanonically $`\mathbb{Z}_{\mathcal{l}}`, so that $`\hat{\mathbb{Z}}^{(p')}(1)` is, as a
+topological group, the product $`\prod_{\mathcal{l} \nmid p} \mathbb{Z}_{\mathcal{l}}`.
 
 ## Main definitions
 
-* `TauCeti.PadicTateTwist`: the inverse limit `ℤ_p(1)`.
-* `TauCeti.PadicTateTwist.proj`: projection to `μ_{p^n}`, in additive notation.
-* `TauCeti.PadicTateTwist.galoisRepresentation`: the componentwise action of field
+* {forward}`TauCeti.PadicTateTwist`: the inverse limit $`\mathbb{Z}_p(1)`.
+* {forward}`TauCeti.PadicTateTwist.proj`: projection to $`\mu_{p^n}`, in additive notation.
+* {forward}`TauCeti.PadicTateTwist.galoisRepresentation`: the componentwise action of field
   automorphisms.
-* `TauCeti.PrimeToPTateModule.toPadicTateTwist`: the `ℓ`-adic component `ℤ̂^{(p')}(1) → ℤ_ℓ(1)`
-  of the prime-to-`p` Tate module, for `ℓ` prime to `p`.
-* `TauCeti.PrimeToPTateModule.continuousMulEquivPiPadicTateTwist`: the isomorphism of topological
-  groups `ℤ̂^{(p')}(1) ≃ₜ* ∏_{ℓ ∤ p} ℤ_ℓ(1)` given by all the `ℓ`-adic components.
-* `TauCeti.PrimeToPTateModule.piPadicTateTwistReindex`: for a prime `p`, the reindexing of
-  `∏_{ℓ ∤ p} ℤ_ℓ(1)` as the product over the primes `ℓ ≠ p`.
+* {forward}`TauCeti.PrimeToPTateModule.toPadicTateTwist`: the $`\mathcal{l}`-adic component
+  $`\hat{\mathbb{Z}}^{(p')}(1) \to \mathbb{Z}_{\mathcal{l}}(1)` of the prime-to-$`p` Tate module,
+  for $`\mathcal{l}` prime to $`p`.
+* {forward}`TauCeti.PrimeToPTateModule.continuousMulEquivPiPadicTateTwist`: the isomorphism of
+  topological groups
+  $`\hat{\mathbb{Z}}^{(p')}(1) \simeq_{t*} \prod_{\mathcal{l} \nmid p} \mathbb{Z}_{\mathcal{l}}(1)`
+  given by all the $`\mathcal{l}`-adic components.
+* {forward}`TauCeti.PrimeToPTateModule.piPadicTateTwistReindex`: for a prime $`p`, the reindexing of
+  $`\prod_{\mathcal{l} \nmid p} \mathbb{Z}_{\mathcal{l}}(1)` as the product over the primes
+  $`\mathcal{l} \ne p`.
 
 ## Main results
 
-* `TauCeti.PadicTateTwist.levelAddEquivRootsOfUnity`: the `n`-th level is `μ_{p^n}`.
-* `TauCeti.PadicTateTwist.instCompactSpace`: for nonzero `p`, `ℤ_p(1)` is compact over a domain.
-* `TauCeti.PadicTateTwist.subsingleton_of_expChar`: over a reduced ring of exponential
-  characteristic `p`, `ℤ_p(1) = 0`.
-* `TauCeti.PadicTateTwist.nonempty_linearEquiv`: when `K` has enough `p`-power roots of unity,
-  `ℤ_p(1)` is noncanonically linearly equivalent to `ℤ_p`.
-* `TauCeti.PadicTateTwist.nonempty_continuousAddEquiv`: in that case `ℤ_p(1)` is also
-  noncanonically isomorphic to `ℤ_p` as a topological group.
-* `TauCeti.PadicTateTwist.bijective_toSpanSingleton_of_proj_one_ne_zero`: in that case an element
-  with nontrivial first component generates `ℤ_p(1)`.
-* `TauCeti.PadicTateTwist.galoisRepresentation_apply_eq_smul`: the Galois action is scalar
+* {forward}`TauCeti.PadicTateTwist.levelAddEquivRootsOfUnity`: the $`n`-th level is $`\mu_{p^n}`.
+* {forward}`TauCeti.PadicTateTwist.instCompactSpace`: for nonzero $`p`, $`\mathbb{Z}_p(1)` is
+  compact over a domain.
+* {forward}`TauCeti.PadicTateTwist.subsingleton_of_expChar`: over a reduced ring of exponential
+  characteristic $`p`, $`\mathbb{Z}_p(1) = 0`.
+* {forward}`TauCeti.PadicTateTwist.nonempty_linearEquiv`: when $`K` has enough $`p`-power roots of
+  unity, $`\mathbb{Z}_p(1)` is noncanonically linearly equivalent to $`\mathbb{Z}_p`.
+* {forward}`TauCeti.PadicTateTwist.nonempty_continuousAddEquiv`: in that case $`\mathbb{Z}_p(1)` is
+  also noncanonically isomorphic to $`\mathbb{Z}_p` as a topological group.
+* {forward}`TauCeti.PadicTateTwist.bijective_toSpanSingleton_of_proj_one_ne_zero`: in that case an
+  element with nontrivial first component generates $`\mathbb{Z}_p(1)`.
+* {forward}`TauCeti.PadicTateTwist.galoisRepresentation_apply_eq_smul`: the Galois action is scalar
   multiplication by the cyclotomic character.
-* `TauCeti.PadicTateTwist.continuous_galoisRepresentation`: this action is jointly continuous.
-* `TauCeti.PrimeToPTateModule.proj_toPadicTateTwist`: the components of the `ℓ`-adic component
-  are the components of level `ℓ ^ n`.
-* `TauCeti.PrimeToPTateModule.toPadicTateTwist_smul`: the `ℓ`-adic component is
+* {forward}`TauCeti.PadicTateTwist.continuous_galoisRepresentation`: this action is jointly
+  continuous.
+* {forward}`TauCeti.PrimeToPTateModule.proj_toPadicTateTwist`: the components of the
+  $`\mathcal{l}`-adic component are the components of level $`\mathcal{l}^n`.
+* {forward}`TauCeti.PrimeToPTateModule.toPadicTateTwist_smul`: the $`\mathcal{l}`-adic component is
   Galois-equivariant.
-* `TauCeti.PrimeToPTateModule.proj_continuousMulEquivPiPadicTateTwist_apply`,
-  `TauCeti.PrimeToPTateModule.proj_continuousMulEquivPiPadicTateTwist_symm_apply`: the
-  decomposition and its inverse on the levels `ℓ ^ n`.
+* {forward}`TauCeti.PrimeToPTateModule.proj_continuousMulEquivPiPadicTateTwist_apply`,
+  {forward}`TauCeti.PrimeToPTateModule.proj_continuousMulEquivPiPadicTateTwist_symm_apply`: the
+  decomposition and its inverse on the levels $`\mathcal{l}^n`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.7.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.7.
 -/
 
 public section
@@ -92,8 +106,9 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The `p`-adic Tate twist `ℤ_p(1)`, realised as the Tate module of the multiplicative group.
-Its `n`-th component is the group `μ_{p^n}` of `p ^ n`-th roots of unity. -/
+/-- The {lean}`p`-adic Tate twist $`\mathbb{Z}_p(1)`, realised as the Tate module of the
+multiplicative group. Its $`n`-th component is the group $`\mu_{p^n}` of $`p^n`-th roots of unity.
+-/
 abbrev PadicTateTwist (p : ℕ) (K : Type*) [CommMonoid K] := TateModule p (Additive Kˣ)
 
 namespace PadicTateTwist
@@ -102,7 +117,7 @@ section Basic
 
 variable {p : ℕ} {K : Type*} [CommMonoid K]
 
-/-- The `p ^ n`-torsion in the additive unit group is the group of `p ^ n`-th roots of unity,
+/-- The $`p^n`-torsion in the additive unit group is the group of $`p^n`-th roots of unity,
 written additively. -/
 def levelAddEquivRootsOfUnity (n : ℕ) :
     TateModuleLevel p (Additive Kˣ) n ≃+ Additive (rootsOfUnity (p ^ n) K) where
@@ -127,7 +142,7 @@ theorem coe_levelAddEquivRootsOfUnity_symm (n : ℕ) (ζ : Additive (rootsOfUnit
     ((levelAddEquivRootsOfUnity n).symm ζ : Additive Kˣ) = Additive.ofMul (ζ.toMul : Kˣ) :=
   (rfl)
 
-/-- Projection of `ℤ_p(1)` to its `p ^ n`-th roots-of-unity level. -/
+/-- Projection of $`\mathbb{Z}_p(1)` to its $`p^n`-th roots-of-unity level. -/
 def proj (n : ℕ) : PadicTateTwist p K →+ Additive (rootsOfUnity (p ^ n) K) :=
   (levelAddEquivRootsOfUnity n).toAddMonoidHom.comp (TateModule.proj n)
 
@@ -142,7 +157,7 @@ theorem coe_proj (x : PadicTateTwist p K) (n : ℕ) :
     ((proj n x).toMul : Kˣ) = (TateModule.proj n x : Additive Kˣ).toMul :=
   (rfl)
 
-/-- Consecutive components of `ℤ_p(1)` are related by the `p`-th power map. -/
+/-- Consecutive components of $`\mathbb{Z}_p(1)` are related by the {lean}`p`-th power map. -/
 @[simp]
 theorem coe_tateModuleProj_succ_pow (x : PadicTateTwist p K) (n : ℕ) :
     ((TateModule.proj (n + 1) x : Additive Kˣ).toMul : Kˣ) ^ p =
@@ -151,24 +166,25 @@ theorem coe_tateModuleProj_succ_pow (x : PadicTateTwist p K) (n : ℕ) :
   rw [tateModuleTransition_apply] at h
   simpa only [toMul_nsmul] using congrArg Additive.toMul h
 
-/-- A point of `ℤ_p(1)` is determined by all of its roots-of-unity components. -/
+/-- A point of $`\mathbb{Z}_p(1)` is determined by all of its roots-of-unity components. -/
 @[ext]
 theorem ext {x y : PadicTateTwist p K} (h : ∀ n, proj n x = proj n y) : x = y :=
   TateModule.ext fun n ↦ (levelAddEquivRootsOfUnity n).injective (h n)
 
-/-- A point of the `n`-th level of `ℤ_p(1)` is determined by its value in `K`. -/
+/-- A point of the {lean}`n`-th level of $`\mathbb{Z}_p(1)` is determined by its value in {lean}`K`.
+-/
 theorem tateModuleLevel_ext {n : ℕ} {a b : TateModuleLevel p (Additive Kˣ) n}
     (h : ((a : Additive Kˣ).toMul : K) = ((b : Additive Kˣ).toMul : K)) : a = b :=
   Subtype.ext <| Additive.toMul.injective <| Units.ext h
 
-/-- A point of `ℤ_p(1)` is determined by the values in `K` of its components. -/
+/-- A point of $`\mathbb{Z}_p(1)` is determined by the values in {lean}`K` of its components. -/
 theorem ext_coe_tateModuleProj {x y : PadicTateTwist p K}
     (h : ∀ n, ((TateModule.proj n x : Additive Kˣ).toMul : K) =
       ((TateModule.proj n y : Additive Kˣ).toMul : K)) : x = y :=
   TateModule.ext fun n ↦ tateModuleLevel_ext (h n)
 
-/-- The `n`-th component of `c • x` is the `n`-th component of `x` raised to the residue of `c`
-modulo `p ^ n`. -/
+/-- The {lean}`n`-th component of $`c \cdot x` is the {lean}`n`-th component of {lean}`x` raised to
+the residue of {lean}`c` modulo $`p^n`. -/
 theorem coe_tateModuleProj_smul [Fact p.Prime] (c : ℤ_[p]) (x : PadicTateTwist p K) (n : ℕ) :
     ((TateModule.proj n (c • x) : Additive Kˣ).toMul : K) =
       ((TateModule.proj n x : Additive Kˣ).toMul : K) ^ (c.toZModPow n).val := by
@@ -181,13 +197,14 @@ section Compact
 
 variable {p : ℕ} {K : Type*} [NeZero p] [CommRing K] [IsDomain K]
 
-/-- For nonzero `p`, every finite level of the `p`-adic Tate twist over a domain is finite. -/
+/-- For nonzero {lean}`p`, every finite level of the {lean}`p`-adic Tate twist over a domain is
+finite. -/
 noncomputable instance instFiniteLevel (n : ℕ) :
     Finite (TateModuleLevel p (Additive Kˣ) n) :=
   Finite.of_injective (levelAddEquivRootsOfUnity n) (levelAddEquivRootsOfUnity n).injective
 
-/-- For nonzero `p`, the `p`-adic Tate twist over a domain is compact in its inverse-limit
-topology. -/
+/-- For nonzero {lean}`p`, the {lean}`p`-adic Tate twist over a domain is compact in its
+inverse-limit topology. -/
 noncomputable instance instCompactSpace : CompactSpace (PadicTateTwist p K) :=
   inferInstance
 
@@ -197,8 +214,8 @@ section Subsingleton
 
 variable {p : ℕ} {K : Type*} [CommMonoid K] [Fact p.Prime]
 
-/-- For a prime `p`, if a commutative monoid `K` has no primitive `p ^ N`-th root of unity for
-some `N`, then the `p`-adic Tate twist over `K` is trivial. -/
+/-- For a prime {lean}`p`, if a commutative monoid {lean}`K` has no primitive $`p^N`-th root of
+unity for some {lean}`N`, then the {lean}`p`-adic Tate twist over {lean}`K` is trivial. -/
 theorem subsingleton_of_not_exists_isPrimitiveRoot {N : ℕ}
     (h : ¬ ∃ ζ : K, IsPrimitiveRoot ζ (p ^ N)) : Subsingleton (PadicTateTwist p K) := by
   -- every `p`-power torsion unit is killed by `p ^ N`
@@ -218,8 +235,9 @@ theorem subsingleton_of_not_exists_isPrimitiveRoot {N : ℕ}
 
 end Subsingleton
 
-/-- **In exponential characteristic `p`, `PadicTateTwist p K = 0`** for a reduced ring `K`: such a
-ring has no nontrivial `p ^ n`-th root of unity (`TauCeti.subsingleton_rootsOfUnity_prime_pow`). -/
+/-- *In exponential characteristic {lean}`p`, $`\operatorname{PadicTateTwist}(p, K) = 0`* for a
+reduced ring {lean}`K`: such a ring has no nontrivial $`p^n`-th root of unity
+({name}`TauCeti.subsingleton_rootsOfUnity_prime_pow`). -/
 theorem subsingleton_of_expChar (p : ℕ) (K : Type*) [CommRing K] [IsReduced K] [ExpChar K p] :
     Subsingleton (PadicTateTwist p K) :=
   ⟨fun _ _ ↦ ext fun n ↦ Additive.toMul.injective <|
@@ -229,8 +247,8 @@ section RankOne
 
 variable {p : ℕ} {K : Type*} [CommMonoid K]
 
-/-- If `K` has enough `p ^ n`-th roots of unity, then the `n`-th level of `ℤ_p(1)` has `p ^ n`
-elements. -/
+/-- If {lean}`K` has enough $`p^n`-th roots of unity, then the {lean}`n`-th level of
+$`\mathbb{Z}_p(1)` has $`p^n` elements. -/
 theorem natCard_tateModuleLevel [NeZero p] (n : ℕ) [HasEnoughRootsOfUnity K (p ^ n)] :
     Nat.card (TateModuleLevel p (Additive Kˣ) n) = p ^ n := by
   rw [Nat.card_congr (levelAddEquivRootsOfUnity n).toEquiv,
@@ -240,25 +258,27 @@ theorem natCard_tateModuleLevel [NeZero p] (n : ℕ) [HasEnoughRootsOfUnity K (p
 variable [Fact p.Prime] [∀ n, HasEnoughRootsOfUnity K (p ^ n)]
 
 variable (p K) in
-/-- If `K` has enough `p`-power roots of unity, then `ℤ_p(1)` is noncanonically linearly
-equivalent to `ℤ_p`. -/
+/-- If {lean}`K` has enough {lean}`p`-power roots of unity, then $`\mathbb{Z}_p(1)` is
+noncanonically linearly equivalent to $`\mathbb{Z}_p`. -/
 theorem nonempty_linearEquiv : Nonempty (PadicTateTwist p K ≃ₗ[ℤ_[p]] ℤ_[p]) :=
   ⟨(TateModule.nonempty_linearEquiv_of_natCard (r := 1)
       (fun n ↦ by simpa using natCard_tateModuleLevel n)).some.trans
     (LinearEquiv.funUnique (Fin 1) ℤ_[p] ℤ_[p])⟩
 
-/-- If `K` has enough `p`-power roots of unity, then `ℤ_p(1)` is a free `ℤ_p`-module. -/
+/-- If {lean}`K` has enough {lean}`p`-power roots of unity, then $`\mathbb{Z}_p(1)` is a free
+$`\mathbb{Z}_p`-module. -/
 instance free : Module.Free ℤ_[p] (PadicTateTwist p K) :=
   TateModule.free_of_natCard (r := 1) (fun n ↦ by simpa using natCard_tateModuleLevel n)
 
-/-- If `K` has enough `p`-power roots of unity, then `ℤ_p(1)` is finitely generated over
-`ℤ_p`. -/
+/-- If {lean}`K` has enough {lean}`p`-power roots of unity, then $`\mathbb{Z}_p(1)` is finitely
+generated over $`\mathbb{Z}_p`. -/
 instance finite : Module.Finite ℤ_[p] (PadicTateTwist p K) :=
   TateModule.finite_of_natCard (r := 1) (fun n ↦ by simpa using natCard_tateModuleLevel n)
 
-/-- If `K` has enough `p`-power roots of unity, an element `x` of `ℤ_p(1)` with nontrivial first
-component generates it: `c ↦ c • x` is a bijection from `ℤ_[p]` onto `ℤ_p(1)`. Otherwise `x`
-would lie in `p • ℤ_p(1)`, so its first component would vanish. -/
+/-- If {lean}`K` has enough {lean}`p`-power roots of unity, an element {lean}`x` of
+$`\mathbb{Z}_p(1)` with nontrivial first component generates it: $`c \mapsto c \cdot x` is a
+bijection from $`\mathbb{Z}_p` onto $`\mathbb{Z}_p(1)`. Otherwise {lean}`x` would lie in
+$`p \cdot \mathbb{Z}_p(1)`, so its first component would vanish. -/
 theorem bijective_toSpanSingleton_of_proj_one_ne_zero {x : PadicTateTwist p K}
     (hx : TateModule.proj 1 x ≠ 0) :
     Function.Bijective (LinearMap.toSpanSingleton ℤ_[p] _ x) := by
@@ -276,13 +296,14 @@ theorem bijective_toSpanSingleton_of_proj_one_ne_zero {x : PadicTateTwist p K}
   rw [← smul_eq_mul, map_smul, LinearEquiv.symm_apply_apply]
 
 variable (p K) in
-/-- If `K` has enough `p`-power roots of unity, then `ℤ_p(1)` has rank one over `ℤ_p`. -/
+/-- If {lean}`K` has enough {lean}`p`-power roots of unity, then $`\mathbb{Z}_p(1)` has rank one
+over $`\mathbb{Z}_p`. -/
 theorem finrank : Module.finrank ℤ_[p] (PadicTateTwist p K) = 1 :=
   TateModule.finrank_eq_of_natCard (r := 1) (fun n ↦ by simpa using natCard_tateModuleLevel n)
 
 variable (p K) in
-/-- If `K` has enough `p`-power roots of unity, then `ℤ_p(1)` is noncanonically isomorphic to
-`ℤ_p` as a topological group. -/
+/-- If {lean}`K` has enough {lean}`p`-power roots of unity, then $`\mathbb{Z}_p(1)` is
+noncanonically isomorphic to $`\mathbb{Z}_p` as a topological group. -/
 theorem nonempty_continuousAddEquiv : Nonempty (PadicTateTwist p K ≃ₜ+ ℤ_[p]) := by
   obtain ⟨e⟩ := nonempty_linearEquiv p K
   exact ⟨{ e.toAddEquiv with
@@ -298,7 +319,7 @@ variable {p : ℕ} {F K : Type*} [Field F] [Field K] [Algebra F K] [Fact p.Prime
 private def unitsMap (σ : K ≃ₐ[F] K) : Additive Kˣ →+ Additive Kˣ :=
   (Units.mapEquiv σ.toRingEquiv.toMulEquiv).toAdditive.toAddMonoidHom
 
-/-- The componentwise action of `Gal(K/F)` on the `p`-adic Tate twist. -/
+/-- The componentwise action of $`\operatorname{Gal}(K/F)` on the {lean}`p`-adic Tate twist. -/
 def galoisRepresentation : Representation ℤ_[p] (K ≃ₐ[F] K) (PadicTateTwist p K) where
   toFun σ := TateModule.mapLinearMap (unitsMap σ)
   map_one' := LinearMap.ext fun x ↦ TateModule.ext fun n ↦ Subtype.ext <| by
@@ -320,8 +341,9 @@ theorem coe_tateModuleProj_galoisRepresentation (σ : K ≃ₐ[F] K) (x : PadicT
   simp [galoisRepresentation, unitsMap, TateModule.mapLinearMap_apply,
     TateModule.proj_map, TateModule.levelMap_apply]
 
-/-- The Galois action on `ℤ_p(1)` is scalar multiplication by the `p`-adic cyclotomic character.
-When `K` lacks some primitive `p`-power root of unity, `ℤ_p(1)` is trivial. -/
+/-- The Galois action on $`\mathbb{Z}_p(1)` is scalar multiplication by the {lean}`p`-adic
+cyclotomic character. When {lean}`K` lacks some primitive {lean}`p`-power root of unity,
+$`\mathbb{Z}_p(1)` is trivial. -/
 @[simp]
 theorem galoisRepresentation_apply_eq_smul
     (σ : K ≃ₐ[F] K) (x : PadicTateTwist p K) :
@@ -352,7 +374,7 @@ theorem galoisRepresentation_apply_eq_smul
   exact cyclotomicCharacter.spec p σ.toRingEquiv _
     hxpow
 
-/-- The Galois action on `ℤ_p(1)` is jointly continuous. -/
+/-- The Galois action on $`\mathbb{Z}_p(1)` is jointly continuous. -/
 theorem continuous_galoisRepresentation :
     Continuous fun q : (K ≃ₐ[F] K) × PadicTateTwist p K ↦
       galoisRepresentation (p := p) (F := F) q.1 q.2 := by
@@ -366,7 +388,7 @@ end Galois
 
 end PadicTateTwist
 
-/-! ### The `ℓ`-adic component of the prime-to-`p` Tate module -/
+/-! ### The $`\mathcal{l}`-adic component of the prime-to-$`p` Tate module -/
 
 namespace PrimeToPTateModule
 
@@ -376,11 +398,13 @@ section Basic
 
 variable {p : ℕ} {E : Type*} [CommMonoid E] (ℓ : ℕ) [NeZero ℓ]
 
-/-- **The `ℓ`-adic component of the prime-to-`p` Tate module.** For `ℓ` nonzero and prime to `p`,
-the powers `ℓ ^ n` are among the levels of `ℤ̂^{(p')}(1) = lim_{p ∤ m} μ_m(E)`, and keeping only
-those components is a continuous homomorphism to the `ℓ`-adic Tate twist
-`ℤ_ℓ(1) = lim_n μ_{ℓ ^ n}(E)`, written multiplicatively. For a prime `ℓ ≠ p` this is the
-specialization of `ℤ̂^{(p')}(1)` at the prime `ℓ`. -/
+/-- *The {lean}`ℓ`-adic component of the prime-to-{lean}`p` Tate module.* For {lean}`ℓ` nonzero and
+prime to {lean}`p`, the powers $`\mathcal{l}^n` are among the levels of
+$`\hat{\mathbb{Z}}^{(p')}(1) = \lim_{p \nmid m} \mu_m(E)`, and keeping only those components is a
+continuous homomorphism to the {lean}`ℓ`-adic Tate twist
+$`\mathbb{Z}_{\mathcal{l}}(1) = \lim_n \mu_{\mathcal{l}^n}(E)`, written multiplicatively. For a
+prime $`\mathcal{l} \ne p` this is the specialization of $`\hat{\mathbb{Z}}^{(p')}(1)` at the prime
+{lean}`ℓ`. -/
 def toPadicTateTwist (hℓ : ℓ.Coprime p) :
     PrimeToPTateModule p E →ₜ* Multiplicative (PadicTateTwist ℓ E) where
   toMonoidHom := AddMonoidHom.toMultiplicativeRight <| TateModule.lift
@@ -404,8 +428,8 @@ def toPadicTateTwist (hℓ : ℓ.Coprime p) :
 
 variable {ℓ} {hℓ : ℓ.Coprime p}
 
-/-- The `ℓ ^ n`-th roots-of-unity component of the `ℓ`-adic component of `x` is the level-`ℓ ^ n`
-component of `x`. -/
+/-- The $`\mathcal{l}^n`-th roots-of-unity component of the {lean}`ℓ`-adic component of {lean}`x` is
+the level-$`\mathcal{l}^n` component of {lean}`x`. -/
 @[simp]
 theorem proj_toPadicTateTwist (x : PrimeToPTateModule p E) (n : ℕ) :
     PadicTateTwist.proj n (toPadicTateTwist ℓ hℓ x).toAdd =
@@ -420,8 +444,9 @@ section Galois
 variable {p : ℕ} {F K : Type*} [Field F] [Field K] [Algebra F K] {ℓ : ℕ} [Fact ℓ.Prime]
   {hℓ : ℓ.Coprime p}
 
-/-- **The `ℓ`-adic component is Galois-equivariant**: it carries the action of `Gal(K/F)` on
-`ℤ̂^{(p')}(1)` through the roots of unity to the Galois representation on `ℤ_ℓ(1)`. -/
+/-- *The {lean}`ℓ`-adic component is Galois-equivariant*: it carries the action of
+$`\operatorname{Gal}(K/F)` on $`\hat{\mathbb{Z}}^{(p')}(1)` through the roots of unity to the Galois
+representation on $`\mathbb{Z}_{\mathcal{l}}(1)`. -/
 theorem toPadicTateTwist_smul (σ : K ≃ₐ[F] K) (x : PrimeToPTateModule p K) :
     toPadicTateTwist ℓ hℓ (σ • x) =
       .ofAdd (galoisRepresentation (p := ℓ) σ (toPadicTateTwist ℓ hℓ x).toAdd) := by
@@ -433,21 +458,24 @@ theorem toPadicTateTwist_smul (σ : K ≃ₐ[F] K) (x : PrimeToPTateModule p K) 
 
 end Galois
 
-/-! ### The product of the `ℓ`-adic components -/
+/-! ### The product of the $`\mathcal{l}`-adic components -/
 
 section Decomposition
 
 variable {p : ℕ} {E : Type*} [CommMonoid E]
 
-/-! The inverse of the decomposition is assembled level by level. Given a family `y` of points
-of `ℤ_ℓ(1)`, `piRoot y ℓ n ∈ μ_{ℓ ^ n}(E)` is the level-`n` component of its `ℓ`-th member, and
-`piLevel y m ∈ μ_m(E)` is the root of unity whose `ℓ`-primary parts `ζ ^ (m / ℓ ^ v_ℓ(m))` are the
-`piRoot y ℓ (v_ℓ(m))`: the product over the primes `ℓ ∣ m` of these roots raised to the inverse of
-`m / ℓ ^ v_ℓ(m)` modulo `ℓ ^ v_ℓ(m)`. -/
+/-! The inverse of the decomposition is assembled level by level. Given a family $`y` of points of
+$`\mathbb{Z}_{\mathcal{l}}(1)`,
+$`\operatorname{piRoot}(y, \mathcal{l}, n) \in \mu_{\mathcal{l}^n}(E)` is the level-$`n` component
+of its $`\mathcal{l}`-th member, and $`\operatorname{piLevel}(y, m) \in \mu_m(E)` is the root of
+unity whose $`\mathcal{l}`-primary parts $`\zeta^{m / \mathcal{l}^v_{\mathcal{l}}(m)}` are the
+$`\operatorname{piRoot}(y, \mathcal{l}, v_{\mathcal{l}}(m))`: the product over the primes
+$`\mathcal{l} \mid m` of these roots raised to the inverse of $`m / \mathcal{l}^v_{\mathcal{l}}(m)`
+modulo $`\mathcal{l}^v_{\mathcal{l}}(m)`. -/
 
-/-- The level-`n` component of the `ℓ`-th member of `y`, as a unit of `E`, and `1` when `ℓ` is not
-a prime prime to `p`. Taking `ℓ` in `ℕ` lets the inverse be written as a product over the prime
-factors of a level. -/
+/-- The level-{lean}`n` component of the {lean}`ℓ`-th member of {lean}`y`, as a unit of {lean}`E`,
+and $`1` when {lean}`ℓ` is not a prime prime to {lean}`p`. Taking {lean}`ℓ` in $`\mathbb{N}` lets
+the inverse be written as a product over the prime factors of a level. -/
 private noncomputable def piRoot
     (y : ∀ ℓ : {ℓ : ℕ // ℓ.Prime ∧ ℓ.Coprime p}, Multiplicative (PadicTateTwist ℓ E))
     (ℓ n : ℕ) : Eˣ :=
@@ -484,8 +512,9 @@ private theorem isLocallyConstant_piRoot (ℓ n : ℕ) :
       fun z ↦ ((levelAddEquivRootsOfUnity n z).toMul : Eˣ)
   · exact IsLocallyConstant.const _
 
-/-- The `m`-th root of unity whose `ℓ`-primary part is `piRoot y ℓ (v_ℓ(m))` for every prime
-`ℓ ∣ m` (`piLevel_pow_ordCompl`). -/
+/-- The {lean}`m`-th root of unity whose $`\mathcal{l}`-primary part is
+$`\operatorname{piRoot}(y, \mathcal{l}, v_{\mathcal{l}}(m))` for every prime $`\mathcal{l} \mid m`
+({forward}`TauCeti.PrimeToPTateModule.piLevel_pow_ordCompl`). -/
 private noncomputable def piLevel (m : ℕ) : Eˣ :=
   ∏ ℓ ∈ m.primeFactors,
     piRoot y ℓ (m.factorization ℓ) ^ ((ordCompl[ℓ] m : ZMod (ordProj[ℓ] m))⁻¹).val
@@ -534,7 +563,8 @@ private theorem isLocallyConstant_piLevel (m : ℕ) :
     simp_rw [Finset.prod_insert ha]
     exact ((isLocallyConstant_piRoot a _).comp (· ^ _)).mul ih
 
-/-- The point of `ℤ̂^{(p')}(1)` with components `piLevel y m`, the inverse of the decomposition. -/
+/-- The point of $`\hat{\mathbb{Z}}^{(p')}(1)` with components {lean}`piLevel y` at each level $`m`,
+the inverse of the decomposition. -/
 private noncomputable def ofPi : PrimeToPTateModule p E :=
   mk (fun m ↦ ⟨piLevel y m, (mem_rootsOfUnity _ _).2 (piLevel_pow_self y m)⟩) <|
     mem_primeToPTateModuleSubgroup_iff.2 fun m _ h ↦ piLevel_pow_div y m.property.1 h
@@ -560,7 +590,7 @@ private theorem toPadicTateTwist_ofPi {ℓ : ℕ} [NeZero ℓ] (hℓ : ℓ.Prime
       piLevel_pow_ordCompl y (by simp [Nat.primeFactors_prime_pow hn.ne' hℓ]),
       hℓ.factorization_pow, Finsupp.single_eq_same]
 
-/-- A point of `ℤ̂^{(p')}(1)` is determined by its components at the prime powers. -/
+/-- A point of $`\hat{\mathbb{Z}}^{(p')}(1)` is determined by its components at the prime powers. -/
 private theorem eq_of_forall_proj_pow_eq {x x' : PrimeToPTateModule p E}
     (h : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : ℓ.Coprime p) (n : ℕ),
       proj ⟨ℓ ^ n, pow_ne_zero n hℓ.ne_zero, hℓp.pow_left n⟩ x =
@@ -576,10 +606,13 @@ private theorem eq_of_forall_proj_pow_eq {x x' : PrimeToPTateModule p E}
   exact congrArg Subtype.val (h ℓ hℓ (Nat.Coprime.coprime_dvd_left hℓm m.property.2) _)
 
 variable (p E) in
-/-- **The prime-to-`p` Tate module is the product of its `ℓ`-adic components**: the
-`ℓ`-adic components `toPadicTateTwist`, over all primes `ℓ` prime to `p`, form an isomorphism of
-topological groups `ℤ̂^{(p')}(1) ≃ₜ* ∏_{ℓ ∤ p} ℤ_ℓ(1)`. It holds for every commutative monoid `E`,
-by the Chinese remainder theorem at each level `μ_m(E)`. -/
+/-- *The prime-to-{lean}`p` Tate module is the product of its $`\mathcal{l}`-adic components*: the
+$`\mathcal{l}`-adic components {name}`toPadicTateTwist`, over all primes $`\mathcal{l}` prime to
+{lean}`p`, form an isomorphism of topological groups
+$`\hat{\mathbb{Z}}^{(p')}(1) \simeq_{t*} \prod_{\mathcal{l} \nmid p} \mathbb{Z}_{\mathcal{l}}(1)`.
+It holds for every commutative monoid {lean}`E`, by the Chinese remainder theorem at each level
+$`\mu_m(E)`.
+-/
 noncomputable def continuousMulEquivPiPadicTateTwist :
     PrimeToPTateModule p E ≃ₜ*
       ∀ ℓ : {ℓ : ℕ // ℓ.Prime ∧ ℓ.Coprime p}, Multiplicative (PadicTateTwist ℓ E) where
@@ -602,7 +635,7 @@ noncomputable def continuousMulEquivPiPadicTateTwist :
     refine IsLocallyConstant.desc _ Subtype.val ?_ Subtype.val_injective
     simpa only [Function.comp_def, coe_proj_ofPi] using isLocallyConstant_piLevel m
 
-/-- The `ℓ`-th member of the decomposition is the `ℓ`-adic component. -/
+/-- The {lean}`ℓ`-th member of the decomposition is the {lean}`ℓ`-adic component. -/
 @[simp]
 theorem continuousMulEquivPiPadicTateTwist_apply {ℓ : ℕ} (hℓ : ℓ.Prime ∧ ℓ.Coprime p)
     (x : PrimeToPTateModule p E) :
@@ -611,8 +644,8 @@ theorem continuousMulEquivPiPadicTateTwist_apply {ℓ : ℕ} (hℓ : ℓ.Prime �
   unfold continuousMulEquivPiPadicTateTwist
   rfl
 
-/-- The level-`n` component of the `ℓ`-th member of the decomposition of `x` is the level-`ℓ ^ n`
-component of `x`. -/
+/-- The level-{lean}`n` component of the {lean}`ℓ`-th member of the decomposition of {lean}`x` is
+the level-$`\mathcal{l}^n` component of {lean}`x`. -/
 @[simp]
 theorem proj_continuousMulEquivPiPadicTateTwist_apply (x : PrimeToPTateModule p E)
     (ℓ : {ℓ : ℕ // ℓ.Prime ∧ ℓ.Coprime p}) (n : ℕ) :
@@ -622,8 +655,8 @@ theorem proj_continuousMulEquivPiPadicTateTwist_apply (x : PrimeToPTateModule p 
   have : NeZero ℓ := ⟨hℓ.1.ne_zero⟩
   rw [continuousMulEquivPiPadicTateTwist_apply hℓ, proj_toPadicTateTwist]
 
-/-- The level-`ℓ ^ n` component of the point with `ℓ`-adic components `y` is the level-`n`
-component of `y ℓ`. -/
+/-- The level-$`\mathcal{l}^n` component of the point with {lean}`ℓ`-adic components {lean}`y` is
+the level-{lean}`n` component of {lean}`y ℓ`. -/
 @[simp]
 theorem proj_continuousMulEquivPiPadicTateTwist_symm_apply
     (y : ∀ ℓ : {ℓ : ℕ // ℓ.Prime ∧ ℓ.Coprime p}, Multiplicative (PadicTateTwist ℓ E))
@@ -636,8 +669,9 @@ theorem proj_continuousMulEquivPiPadicTateTwist_symm_apply
     ofMul_toMul]
 
 variable (E) in
-/-- For a prime `p`, reindexing a product of `ℓ`-adic Tate twists from the primes prime to `p`,
-the index of `continuousMulEquivPiPadicTateTwist`, to the primes different from `p`. -/
+/-- For a prime {lean}`p`, reindexing a product of $`\mathcal{l}`-adic Tate twists from the primes
+prime to {lean}`p`, the index of {name}`continuousMulEquivPiPadicTateTwist`, to the primes different
+from {lean}`p`. -/
 def piPadicTateTwistReindex (hp : p.Prime) :
     (∀ ℓ : {ℓ : ℕ // ℓ.Prime ∧ ℓ.Coprime p}, Multiplicative (PadicTateTwist ℓ E)) ≃ₜ*
       ∀ ℓ : {ℓ : Nat.Primes // (ℓ : ℕ) ≠ p}, Multiplicative (PadicTateTwist ℓ E) where
@@ -649,7 +683,8 @@ def piPadicTateTwistReindex (hp : p.Prime) :
   continuous_toFun := continuous_pi fun _ ↦ continuous_apply _
   continuous_invFun := continuous_pi fun _ ↦ continuous_apply _
 
-/-- The member of the reindexed family at a prime `ℓ ≠ p` is the original member at `ℓ`. -/
+/-- The member of the reindexed family at a prime $`\mathcal{l} \ne p` is the original member at
+{lean}`ℓ`. -/
 @[simp]
 theorem piPadicTateTwistReindex_apply (hp : p.Prime)
     (y : ∀ ℓ : {ℓ : ℕ // ℓ.Prime ∧ ℓ.Coprime p}, Multiplicative (PadicTateTwist ℓ E))

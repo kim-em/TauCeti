@@ -13,40 +13,46 @@ public import TauCeti.RingTheory.PowerSeries.Basic
 public import TauCeti.RingTheory.PowerSeries.DerivedComplete
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.DistinguishedQuotient
 import TauCeti.RingTheory.Polynomial.Eisenstein.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Breuil–Kisin prism
 
-For a perfect field `k` of characteristic `p` and an Eisenstein polynomial `E ∈ W(k)[u]` at `(p)`
-of positive degree, `(W(k)⟦u⟧, (E))` is an oriented prism, the **Breuil–Kisin prism** (Bhatt and
-Scholze, Example 2.20 (4) and Example 3.3; `TauCeti.Prism.breuilKisin`), with Frobenius
-`φ(u) = u ^ p` on the `δ`-ring `W(k)⟦u⟧` of `TauCeti.instDeltaRingPowerSeriesWittVector`. The
-prism conditions:
+For a perfect field $`k` of characteristic $`p` and an Eisenstein polynomial $`E \in W(k)[u]` at
+$`(p)` of positive degree, $`(W(k)[[u]], (E))` is an oriented prism, the *Breuil–Kisin prism* (Bhatt
+and Scholze, Example 2.20 (4) and Example 3.3; {forward}`TauCeti.Prism.breuilKisin`), with Frobenius
+$`\varphi(u) = u^p` on the $`\delta`-ring $`W(k)[[u]]` of
+{name}`TauCeti.instDeltaRingPowerSeriesWittVector`. The prism conditions:
 
-* `E` is a nonzerodivisor, since `W(k)⟦u⟧` is a domain and `E ≠ 0`, so `(E)` is invertible;
-* `E` is distinguished (`TauCeti.isDistinguished_coe_of_isEisensteinAt`), so `p ∈ (E, φ(E))`;
-* `W(k)⟦u⟧` is derived `(p, E)`-complete (`TauCeti.isDerivedComplete_powerSeries`), since
-  `W(k)` is `p`-adically complete and the constant coefficient of `E` lies in `(p)`.
+* $`E` is a nonzerodivisor, since $`W(k)[[u]]` is a domain and $`E \ne 0`, so $`(E)` is invertible;
+* $`E` is distinguished ({name}`TauCeti.isDistinguished_coe_of_isEisensteinAt`), so
+  $`p \in (E, \varphi(E))`;
+* $`W(k)[[u]]` is derived $`(p, E)`-complete ({name}`TauCeti.isDerivedComplete_powerSeries`), since
+  $`W(k)` is $`p`-adically complete and the constant coefficient of $`E` lies in $`(p)`.
 
-The general construction is `TauCeti.Prism.ofIsDistinguished`. The prism is transversal, hence
-bounded: the leading coefficient of `E` is a unit of `W(k)`, so `p` is a nonzerodivisor on
-`W(k)⟦u⟧ ⧸ (E)` by `Polynomial.IsWeaklyEisensteinAt.isLeftRegular_algebraMap_quotient_span_coe`.
+The general construction is {name}`TauCeti.Prism.ofIsDistinguished`. The prism is transversal, hence
+bounded: the leading coefficient of $`E` is a unit of $`W(k)`, so $`p` is a nonzerodivisor on
+$`W(k)[[u]] / (E)` by
+{name}`Polynomial.IsWeaklyEisensteinAt.isLeftRegular_algebraMap_quotient_span_coe`.
 
 ## Main definitions
 
-* `TauCeti.Prism.breuilKisin`: the Breuil–Kisin prism `(W(k)⟦u⟧, (E))`.
-* `TauCeti.Prism.Orientation.breuilKisin`: its orientation `E`.
+* {forward}`TauCeti.Prism.breuilKisin`: the Breuil–Kisin prism $`(W(k)[[u]], (E))`.
+* {forward}`TauCeti.Prism.Orientation.breuilKisin`: its orientation $`E`.
 
 ## Main results
 
-* `TauCeti.Prism.breuilKisin_ideal`: the ideal of the Breuil–Kisin prism is `(E)`.
-* `TauCeti.Prism.isOrientable_breuilKisin`: it is orientable.
-* `TauCeti.Prism.isTransversal_breuilKisin`, `TauCeti.Prism.isBounded_breuilKisin`: it is
-  transversal (`p` is a nonzerodivisor on `W(k)⟦u⟧ ⧸ (E)`), hence bounded.
+* {forward}`TauCeti.Prism.breuilKisin_ideal`: the ideal of the Breuil–Kisin prism is $`(E)`.
+* {forward}`TauCeti.Prism.isOrientable_breuilKisin`: it is orientable.
+* {forward}`TauCeti.Prism.isTransversal_breuilKisin`,
+  {forward}`TauCeti.Prism.isBounded_breuilKisin`: it is transversal ($`p` is a nonzerodivisor on
+  $`W(k)[[u]] / (E)`), hence bounded.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Example 2.20 (4) and Example 3.3.
 -/
 
@@ -69,8 +75,8 @@ variable (hE : E.IsEisensteinAt (Ideal.span {(p : WittVector p k)})) (hE₀ : 0 
 
 namespace Prism
 
-/-- **The Breuil–Kisin prism** `(W(k)⟦u⟧, (E))` for a perfect field `k` of characteristic `p`
-and an Eisenstein polynomial `E` at `(p)` of positive degree (Bhatt and Scholze,
+/-- *The Breuil–Kisin prism* $`(W(k)[[u]], (E))` for a perfect field {lean}`k` of characteristic
+{lean}`p` and an Eisenstein polynomial {lean}`E` at $`(p)` of positive degree (Bhatt and Scholze,
 Example 2.20 (4)). -/
 def breuilKisin : Prism p (WittVector p k)⟦X⟧ :=
   ofIsDistinguished (Polynomial.isRegular_coe_of_ne_zero (Polynomial.ne_zero_of_natDegree_gt hE₀))
@@ -79,13 +85,13 @@ def breuilKisin : Prism p (WittVector p k)⟦X⟧ :=
       simpa only [map_natCast] using isDerivedComplete_powerSeries (p : WittVector p k)
         (by rw [Polynomial.constantCoeff_coe]; exact hE.mem hE₀))
 
-/-- The ideal of the Breuil–Kisin prism is `(E)`. -/
+/-- The ideal of the Breuil–Kisin prism is $`(E)`. -/
 @[simp]
 theorem breuilKisin_ideal :
     (breuilKisin hE hE₀).ideal = Ideal.span {(E : (WittVector p k)⟦X⟧)} :=
   ofIsDistinguished_ideal _ _ _
 
-/-- The orientation `E` of the Breuil–Kisin prism. -/
+/-- The orientation {lean}`E` of the Breuil–Kisin prism. -/
 def Orientation.breuilKisin : Orientation (breuilKisin hE hE₀) :=
   Orientation.ofIsDistinguished _ _ _
 
@@ -98,7 +104,7 @@ theorem Orientation.breuilKisin_gen :
 theorem isOrientable_breuilKisin : (breuilKisin hE hE₀).IsOrientable :=
   (Orientation.breuilKisin hE hE₀).isOrientable
 
-/-- **The Breuil–Kisin prism is transversal**: `p` is a nonzerodivisor on `W(k)⟦u⟧ ⧸ (E)`. -/
+/-- *The Breuil–Kisin prism is transversal*: {lean}`p` is a nonzerodivisor on $`W(k)[[u]] / (E)`. -/
 theorem isTransversal_breuilKisin : (breuilKisin hE hE₀).IsTransversal := by
   have hE' : E.IsEisensteinAt (IsLocalRing.maximalIdeal (WittVector p k)) :=
     (WittVector.irreducible p (k := k)).maximalIdeal_eq ▸ hE
@@ -106,7 +112,7 @@ theorem isTransversal_breuilKisin : (breuilKisin hE hE₀).IsTransversal := by
   exact hE.isWeaklyEisensteinAt.isLeftRegular_algebraMap_quotient_span_coe
     hE'.isUnit_leadingCoeff WittVector.isRegular_natCast
 
-/-- **The Breuil–Kisin prism is bounded.** -/
+/-- *The Breuil–Kisin prism is bounded.* -/
 theorem isBounded_breuilKisin : (breuilKisin hE hE₀).IsBounded :=
   (isTransversal_breuilKisin hE hE₀).isBounded
 

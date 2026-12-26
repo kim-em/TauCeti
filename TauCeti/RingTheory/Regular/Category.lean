@@ -10,17 +10,22 @@ public import Mathlib.RingTheory.QuotSMulTop
 public import Mathlib.RingTheory.Regular.Category
 
 import Mathlib.RingTheory.Regular.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting of the short exact sequence of a regular element
 
-For a module `M` over a commutative ring `R` and an element `r` regular on `M`, the projection
-`M ⟶ M ⧸ r M` in Mathlib's short exact sequence `0 ⟶ M ⟶ M ⟶ M ⧸ r M ⟶ 0`, with first map
-multiplication by `r`, is a split epimorphism exactly when `r M = M`
-(`IsSMulRegular.isSplitEpi_smulShortComplex_g_iff`).
+For a module $`M` over a commutative ring $`R` and an element $`r` regular on $`M`, the projection
+$`M \longrightarrow M / r M` in Mathlib's short exact sequence
+$`0 \longrightarrow M \longrightarrow M \longrightarrow M / r M \longrightarrow 0`, with first map
+multiplication by $`r`, is a split epimorphism exactly when $`r M = M`
+({forward}`IsSMulRegular.isSplitEpi_smulShortComplex_g_iff`).
 
-The first two terms of this sequence are `M` itself, so they are projective when `M` is
-(`ModuleCat.smulShortComplex_X₁_projective`, `ModuleCat.smulShortComplex_X₂_projective`).
+The first two terms of this sequence are $`M` itself, so they are projective when $`M` is
+({forward}`ModuleCat.smulShortComplex_X₁_projective`,
+{forward}`ModuleCat.smulShortComplex_X₂_projective`).
 -/
 
 public section
@@ -33,11 +38,13 @@ namespace ModuleCat
 
 variable {R : Type u} [CommRing R] (M : ModuleCat.{v} R) [Projective M] (r : R)
 
-/-- The first term of `ModuleCat.smulShortComplex M r` is `M`, so it is projective when `M` is. -/
+/-- The first term of {lean}`ModuleCat.smulShortComplex M r` is {lean}`M`, so it is projective when
+{lean}`M` is. -/
 instance smulShortComplex_X₁_projective : Projective (M.smulShortComplex r).X₁ :=
   inferInstanceAs (Projective M)
 
-/-- The middle term of `ModuleCat.smulShortComplex M r` is `M`, so it is projective when `M` is. -/
+/-- The middle term of {lean}`ModuleCat.smulShortComplex M r` is {lean}`M`, so it is projective when
+{lean}`M` is. -/
 instance smulShortComplex_X₂_projective : Projective (M.smulShortComplex r).X₂ :=
   inferInstanceAs (Projective M)
 
@@ -47,8 +54,8 @@ namespace IsSMulRegular
 
 variable {R : Type u} [CommRing R] {M : ModuleCat.{v} R} {r : R}
 
-/-- If `r` is regular on `M`, the projection `M ⟶ M ⧸ r M` is a split epimorphism exactly when
-`r M = M`. -/
+/-- If {lean}`r` is regular on {lean}`M`, the projection $`M \longrightarrow M / r M` is a split
+epimorphism exactly when $`r M = M`. -/
 theorem isSplitEpi_smulShortComplex_g_iff (hr : IsSMulRegular M r) :
     IsSplitEpi (M.smulShortComplex r).g ↔ r • (⊤ : Submodule R M) = ⊤ := by
   rw [← Submodule.Quotient.subsingleton_iff]

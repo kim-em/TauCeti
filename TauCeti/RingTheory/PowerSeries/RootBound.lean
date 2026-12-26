@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
 public import TauCeti.RingTheory.PowerSeries.GaussNorm
 public import Mathlib.Algebra.Polynomial.Splits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root bounds and root counts for distinguished polynomials
@@ -19,39 +22,42 @@ power-multiplicative seminorm, without completeness or commutativity. It supplie
 bound for quotients of preparation polynomials at nested radii.
 
 The polynomial root estimate is
-`Polynomial.Monic.exists_apply_pow_le_apply_coeff_of_eval_eq_zero`.
+{name}`Polynomial.Monic.exists_apply_pow_le_apply_coeff_of_eval_eq_zero`.
 
-Over an ultrametric normed field the two dominant degrees of a nonzero polynomial `P` at a
-radius `c > 0` count its roots, with multiplicity: the distinguished degree (the last index
-attaining the Gauss norm) bounds the number of roots in the closed disc `‖x‖ ≤ c`, and the
-lowest dominant degree (the first such index) bounds the number in the open disc `‖x‖ < c`.
-When `P` splits both bounds are equalities, so their difference counts the roots on the sphere
-`‖x‖ = c`. The linear factor `X - b` has distinguished degree `1` or `0` according as `‖b‖ ≤ c`
-or not, and lowest dominant degree `1` or `0` according as `‖b‖ < c` or not; both degrees add
-under products, and the factor of `P` without roots contributes nonnegative degrees. No
-valuation, Newton polygon or completeness is involved; the counts in terms of the endpoints of a
-finite Newton face for a real additive valuation are
-`Polynomial.card_filter_roots_lt_addValuation` and `Polynomial.card_filter_roots_le_addValuation`.
+Over an ultrametric normed field the two dominant degrees of a nonzero polynomial $`P` at a radius
+$`c > 0` count its roots, with multiplicity: the distinguished degree (the last index attaining the
+Gauss norm) bounds the number of roots in the closed disc $`\|x\| \le c`, and the lowest dominant
+degree (the first such index) bounds the number in the open disc $`\|x\| < c`. When $`P` splits both
+bounds are equalities, so their difference counts the roots on the sphere $`\|x\| = c`. The linear
+factor $`X - b` has distinguished degree $`1` or $`0` according as $`\|b\| \le c` or not, and lowest
+dominant degree $`1` or $`0` according as $`\|b\| < c` or not; both degrees add under products, and
+the factor of $`P` without roots contributes nonnegative degrees. No valuation, Newton polygon or
+completeness is involved; the counts in terms of the endpoints of a finite Newton face for a real
+additive valuation are
+{name (scope := "TauCeti.NumberTheory.NewtonPolygon.Roots")}`Polynomial.card_filter_roots_lt_addValuation`
+and
+{name (scope := "TauCeti.NumberTheory.NewtonPolygon.Roots")}`Polynomial.card_filter_roots_le_addValuation`.
 
 ## Main results
 
-* `TauCeti.PowerSeries.IsDistinguished.norm_le_of_eval_eq_zero`: over an ultrametric seminormed
-  ring with power-multiplicative seminorm, the roots of a monic polynomial distinguished in its
-  full degree at a radius `c > 0` lie in the closed disc of radius `c`.
-* `TauCeti.PowerSeries.gaussNorm_X_sub_C`: the Gauss norm of `X - b` at a radius `c` is `max c ‖b‖`.
-* `TauCeti.PowerSeries.IsDistinguished.card_filter_roots_norm_le_le` and
-  `TauCeti.PowerSeries.IsDistinguished.card_filter_roots_norm_le_eq`: the distinguished degree
-  bounds, and for a split polynomial equals, the number of roots in the closed disc.
-* `TauCeti.PowerSeries.IsLowestDominant.card_filter_roots_norm_lt_le` and
-  `TauCeti.PowerSeries.IsLowestDominant.card_filter_roots_norm_lt_eq`: the same for the lowest
-  dominant degree and the open disc.
-* `TauCeti.PowerSeries.card_filter_roots_norm_eq_eq`: for a split polynomial the difference of the
-  two degrees is the number of roots on the sphere.
+* {forward}`TauCeti.PowerSeries.IsDistinguished.norm_le_of_eval_eq_zero`: over an ultrametric
+  seminormed ring with power-multiplicative seminorm, the roots of a monic polynomial distinguished
+  in its full degree at a radius $`c > 0` lie in the closed disc of radius $`c`.
+* {forward}`TauCeti.PowerSeries.gaussNorm_X_sub_C`: the Gauss norm of $`X - b` at a radius $`c` is
+  $`\max c \|b\|`.
+* {forward}`TauCeti.PowerSeries.IsDistinguished.card_filter_roots_norm_le_le` and
+  {forward}`TauCeti.PowerSeries.IsDistinguished.card_filter_roots_norm_le_eq`: the distinguished
+  degree bounds, and for a split polynomial equals, the number of roots in the closed disc.
+* {forward}`TauCeti.PowerSeries.IsLowestDominant.card_filter_roots_norm_lt_le` and
+  {forward}`TauCeti.PowerSeries.IsLowestDominant.card_filter_roots_norm_lt_eq`: the same for the
+  lowest dominant degree and the open disc.
+* {forward}`TauCeti.PowerSeries.card_filter_roots_norm_eq_eq`: for a split polynomial the difference
+  of the two degrees is the number of roots on the sphere.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.2.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.2.
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -62,8 +68,8 @@ namespace TauCeti.PowerSeries
 variable {R : Type*} [SeminormedRing R] [IsUltrametricDist R] {c : ℝ} {s : ℕ}
 
 /-- Over an ultrametric seminormed ring with power-multiplicative seminorm, every root of a
-monic polynomial distinguished in its full degree at a radius `c > 0` lies in the closed disc
-`‖x‖ ≤ c`. The coefficient ring need not be complete, commutative or a field, and its seminorm
+monic polynomial distinguished in its full degree at a radius $`c > 0` lies in the closed disc
+$`\|x\| \le c`. The coefficient ring need not be complete, commutative or a field, and its seminorm
 need not be multiplicative. -/
 theorem IsDistinguished.norm_le_of_eval_eq_zero (hR : IsPowMul (‖·‖ : R → ℝ)) {P : Polynomial R}
     (hP : IsDistinguished c s (P : PowerSeries R)) (hc : 0 < c)
@@ -88,9 +94,10 @@ section LinearFactor
 
 variable {R : Type*} [NormedRing R] [NormOneClass R] {c : ℝ}
 
-/-- The Gauss norm at a radius `c` of the linear series `X - b` is `max c ‖b‖`. This is the
-power series counterpart of `Polynomial.gaussNorm_X_sub_C`, for a norm that need not be
-multiplicative. -/
+/-- The Gauss norm at a radius {lean}`c` of the linear series $`X - b` is {lean}`max c ‖b‖`. This is
+the power series counterpart of
+{name (scope := "TauCeti.RingTheory.Polynomial.Gauss.Norm")}`Polynomial.gaussNorm_X_sub_C`, for a
+norm that need not be multiplicative. -/
 @[simp]
 theorem gaussNorm_X_sub_C (b : R) :
     (PowerSeries.X - PowerSeries.C b : PowerSeries R).gaussNorm norm c = max c ‖b‖ := by
@@ -105,8 +112,9 @@ theorem gaussNorm_X_sub_C (b : R) :
   · simpa using PowerSeries.le_gaussNorm norm c _ hb 1
   · simpa using PowerSeries.le_gaussNorm norm c _ hb 0
 
-/-- A linear polynomial `X - b` whose root lies outside the closed disc of radius `c > 0` is
-distinguished of degree `0` at `c`: its Gauss norm `‖b‖` is attained only by the constant term. -/
+/-- A linear polynomial $`X - b` whose root lies outside the closed disc of radius $`c > 0` is
+distinguished of degree $`0` at {lean}`c`: its Gauss norm $`\|b\|` is attained only by the constant
+term. -/
 theorem isDistinguished_zero_X_sub_C (hc : 0 < c) {b : R} (hb : c < ‖b‖) :
     IsDistinguished c 0 (PowerSeries.X - PowerSeries.C b) := by
   have : Nontrivial R := NormOneClass.nontrivial
@@ -119,8 +127,8 @@ theorem isDistinguished_zero_X_sub_C (hc : 0 < c) {b : R} (hb : c < ‖b‖) :
   · simpa using hb
   · simpa [PowerSeries.coeff_X, PowerSeries.coeff_C] using hc.trans hb
 
-/-- A linear polynomial `X - b` whose root lies outside the open disc of radius `c > 0` has
-lowest dominant degree `0` at `c`: its Gauss norm `‖b‖` is attained by the constant term. -/
+/-- A linear polynomial $`X - b` whose root lies outside the open disc of radius $`c > 0` has lowest
+dominant degree $`0` at {lean}`c`: its Gauss norm $`\|b\|` is attained by the constant term. -/
 theorem isLowestDominant_zero_X_sub_C (hc : 0 < c) {b : R} (hb : c ≤ ‖b‖) :
     IsLowestDominant c 0 (PowerSeries.X - PowerSeries.C b) := by
   have hn := gaussNorm_X_sub_C (c := c) b
@@ -144,8 +152,8 @@ private theorem exists_prod_roots_mul_eq (hP : (P : PowerSeries K) ≠ 0) :
 
 variable [IsUltrametricDist K]
 
-/-- A product of linear factors `∏ (X - a)` is distinguished at the radius `c > 0` of degree the
-number of its roots in the closed disc of radius `c`, counted with multiplicity. -/
+/-- A product of linear factors $`\prod (X - a)` is distinguished at the radius $`c > 0` of degree
+the number of its roots in the closed disc of radius {lean}`c`, counted with multiplicity. -/
 theorem isDistinguished_multiset_prod_X_sub_C (hc : 0 < c) (s : Multiset K) :
     IsDistinguished c (s.filter (‖·‖ ≤ c)).card
       ((s.map fun a ↦ (Polynomial.X - Polynomial.C a : Polynomial K)).prod : PowerSeries K) := by
@@ -159,8 +167,8 @@ theorem isDistinguished_multiset_prod_X_sub_C (hc : 0 < c) (s : Multiset K) :
     · simpa [ha] using
         (isDistinguished_zero_X_sub_C hc (not_le.mp ha)).mul ih hc (norm_mul _ _)
 
-/-- A product of linear factors `∏ (X - a)` has lowest dominant degree at the radius `c > 0` the
-number of its roots in the open disc of radius `c`, counted with multiplicity. -/
+/-- A product of linear factors $`\prod (X - a)` has lowest dominant degree at the radius $`c > 0`
+the number of its roots in the open disc of radius {lean}`c`, counted with multiplicity. -/
 theorem isLowestDominant_multiset_prod_X_sub_C (hc : 0 < c) (s : Multiset K) :
     IsLowestDominant c (s.filter (‖·‖ < c)).card
       ((s.map fun a ↦ (Polynomial.X - Polynomial.C a : Polynomial K)).prod : PowerSeries K) := by
@@ -175,9 +183,9 @@ theorem isLowestDominant_multiset_prod_X_sub_C (hc : 0 < c) (s : Multiset K) :
     · simpa [ha] using
         (isLowestDominant_zero_X_sub_C hc (not_lt.mp ha)).mul ih hc (norm_mul _ _)
 
-/-- **Roots in the closed disc.** A polynomial over an ultrametric normed field distinguished of
-degree `d` at the radius `c` has at most `d` roots `x` with `‖x‖ ≤ c`, counted with
-multiplicity. -/
+/-- *Roots in the closed disc.* A polynomial over an ultrametric normed field distinguished of
+degree {lean}`d` at the radius {lean}`c` has at most {lean}`d` roots $`x` with $`\|x\| \le c`,
+counted with multiplicity. -/
 theorem IsDistinguished.card_filter_roots_norm_le_le
     (hP : IsDistinguished c d (P : PowerSeries K)) :
     (P.roots.filter (‖·‖ ≤ c)).card ≤ d := by
@@ -203,9 +211,9 @@ theorem IsDistinguished.card_filter_roots_norm_le_le
     rw [Multiset.filter_eq_nil.mpr hroot]
     simp
 
-/-- **Roots in the closed disc of a split polynomial.** A split polynomial over an ultrametric
-normed field distinguished of degree `d` at the radius `c > 0` has exactly `d` roots `x` with
-`‖x‖ ≤ c`, counted with multiplicity. -/
+/-- *Roots in the closed disc of a split polynomial.* A split polynomial over an ultrametric normed
+field distinguished of degree {lean}`d` at the radius $`c > 0` has exactly {lean}`d` roots $`x` with
+$`\|x\| \le c`, counted with multiplicity. -/
 theorem IsDistinguished.card_filter_roots_norm_le_eq (hP : IsDistinguished c d (P : PowerSeries K))
     (hc : 0 < c) (hs : P.Splits) : (P.roots.filter (‖·‖ ≤ c)).card = d := by
   have hlc : P.leadingCoeff ≠ 0 :=
@@ -216,9 +224,9 @@ theorem IsDistinguished.card_filter_roots_norm_le_eq (hP : IsDistinguished c d (
     ← hs.eq_prod_roots, zero_add] at h
   exact hP.unique h |>.symm
 
-/-- **Roots in the open disc.** A polynomial over an ultrametric normed field with lowest dominant
-degree `l` at the radius `c` has at most `l` roots `x` with `‖x‖ < c`, counted with
-multiplicity. -/
+/-- *Roots in the open disc.* A polynomial over an ultrametric normed field with lowest dominant
+degree {lean}`l` at the radius {lean}`c` has at most {lean}`l` roots $`x` with $`\|x\| < c`, counted
+with multiplicity. -/
 theorem IsLowestDominant.card_filter_roots_norm_lt_le
     (hP : IsLowestDominant c l (P : PowerSeries K)) :
     (P.roots.filter (‖·‖ < c)).card ≤ l := by
@@ -231,9 +239,9 @@ theorem IsLowestDominant.card_filter_roots_norm_lt_le
   · rw [Multiset.filter_eq_nil.mpr fun x _ hx ↦ (hx.trans_le hc).not_ge (norm_nonneg x)]
     simp
 
-/-- **Roots in the open disc of a split polynomial.** A split polynomial over an ultrametric normed
-field with lowest dominant degree `l` at the radius `c > 0` has exactly `l` roots `x` with
-`‖x‖ < c`, counted with multiplicity. -/
+/-- *Roots in the open disc of a split polynomial.* A split polynomial over an ultrametric normed
+field with lowest dominant degree {lean}`l` at the radius $`c > 0` has exactly {lean}`l` roots $`x`
+with $`\|x\| < c`, counted with multiplicity. -/
 theorem IsLowestDominant.card_filter_roots_norm_lt_eq
     (hP : IsLowestDominant c l (P : PowerSeries K)) (hc : 0 < c) (hs : P.Splits) :
     (P.roots.filter (‖·‖ < c)).card = l := by
@@ -245,9 +253,9 @@ theorem IsLowestDominant.card_filter_roots_norm_lt_eq
     ← hs.eq_prod_roots, zero_add] at h
   exact hP.unique h |>.symm
 
-/-- **Roots on the sphere of a split polynomial.** A split polynomial over an ultrametric normed
-field distinguished of degree `d` and with lowest dominant degree `l` at the radius `c > 0` has
-exactly `d - l` roots `x` with `‖x‖ = c`, counted with multiplicity. -/
+/-- *Roots on the sphere of a split polynomial.* A split polynomial over an ultrametric normed field
+distinguished of degree {lean}`d` and with lowest dominant degree {lean}`l` at the radius $`c > 0`
+has exactly $`d - l` roots $`x` with $`\|x\| = c`, counted with multiplicity. -/
 theorem card_filter_roots_norm_eq_eq (hd : IsDistinguished c d (P : PowerSeries K))
     (hl : IsLowestDominant c l (P : PowerSeries K)) (hc : 0 < c) (hs : P.Splits) :
     (P.roots.filter (‖·‖ = c)).card = d - l := by

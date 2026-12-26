@@ -9,29 +9,34 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime spectrum of a power series ring
 
-The power series ring `R⟦X⟧` over a commutative ring `R` is `X`-adically complete, so `X` lies in
-its Jacobson radical. The zero locus `V(X)` is the image of `Spec R` under the closed embedding
-induced by the constant coefficient homomorphism `R⟦X⟧ → R`, that is, by `X ↦ 0`. So an open subset
-of `Spec R⟦X⟧` containing the image of `Spec R` is all of `Spec R⟦X⟧`
-(`PrimeSpectrum.zeroLocus_subset_iff_eq_top_of_le_jacobson`).
+The power series ring $`R[[X]]` over a commutative ring $`R` is $`X`-adically complete, so $`X` lies
+in its Jacobson radical. The zero locus $`V(X)` is the image of $`\operatorname{Spec} R` under the
+closed embedding induced by the constant coefficient homomorphism $`R[[X]] \to R`
+({name}`PowerSeries.constantCoeff`), that is, by $`X \mapsto 0`. So an open subset of
+$`\operatorname{Spec} R[[X]]` containing the image of $`\operatorname{Spec} R` is all of
+$`\operatorname{Spec} R[[X]]` ({name}`PrimeSpectrum.zeroLocus_subset_iff_eq_top_of_le_jacobson`).
 
 ## Main results
 
-* `PowerSeries.range_comap_constantCoeff_subset_iff_eq_top`: an open subset of `Spec R⟦X⟧`
-  contains the image of `Spec R` under the map induced by `X ↦ 0` exactly when it is the whole
-  spectrum.
+* {forward}`PowerSeries.range_comap_constantCoeff_subset_iff_eq_top`: an open subset of
+  $`\operatorname{Spec} R[[X]]` contains the image of $`\operatorname{Spec} R` under the map induced
+  by $`X \mapsto 0` exactly when it is the whole spectrum.
 -/
 
 public section
 
 open PowerSeries TopologicalSpace
 
-/-- An open subset of the prime spectrum of the power series ring `R⟦X⟧` contains the image of the
-prime spectrum of `R` under the map induced by `X ↦ 0` exactly when it is the whole spectrum. -/
+/-- An open subset of the prime spectrum of the power series ring {lean}`R⟦X⟧` contains the image of
+the prime spectrum of {lean}`R` under the map induced by $`X \mapsto 0` exactly when it is the whole
+spectrum. -/
 theorem PowerSeries.range_comap_constantCoeff_subset_iff_eq_top {R : Type*} [CommRing R]
     {U : Opens (PrimeSpectrum R⟦X⟧)} :
     Set.range (PrimeSpectrum.comap (constantCoeff (R := R))) ⊆ U ↔ U = ⊤ := by

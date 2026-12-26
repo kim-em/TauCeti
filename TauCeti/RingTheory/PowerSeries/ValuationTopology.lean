@@ -9,18 +9,20 @@ public import TauCeti.RingTheory.LaurentSeries.Convergence
 public import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
 
+set_option doc.verso true
+
 /-!
 # The valuation topology on formal power series
 
-The scope `TauCeti.PowerSeries.WithValuationTopology` gives `K⟦X⟧` the subspace topology
-from the valued field `K⸨X⸩`. No topology on the coefficient field is used. Convergence means
+The scope TauCeti.PowerSeries.WithValuationTopology gives $`K[\![X]\!]` the subspace topology
+from the valued field $`K(\!(X)\!)`. No topology on the coefficient field is used. Convergence means
 eventual agreement of each coefficient, or equivalently eventual agreement modulo every
-power of `X`. These are the finite-jet neighbourhoods of a formal coordinate.
+power of $`X`. These are the finite-jet neighbourhoods of a formal coordinate.
 
 Substitution by a series with zero constant coefficient is continuous, including substitution
-by zero. Consequently every algebra endomorphism of `K⟦X⟧` is automatically continuous, and
+by zero. Consequently every algebra endomorphism of $`K[\![X]\!]` is automatically continuous, and
 formal coordinate substitutions are homeomorphisms. This scope is independent of
-`PowerSeries.WithPiTopology`, which uses a supplied topology on the coefficients.
+PowerSeries.WithPiTopology, which uses a supplied topology on the coefficients.
 -/
 
 public section
@@ -72,7 +74,7 @@ scoped instance : IsTopologicalRing K⟦X⟧ := by
       toContinuousMul := inferInstance
       toContinuousNeg := inferInstance }
 
-/-- Convergence is equivalently eventual agreement modulo each power of `X`. -/
+/-- Convergence is equivalently eventual agreement modulo each power of $`X`. -/
 theorem tendsto_iff_X_pow_dvd {ι : Type*} {l : Filter ι} (f : ι → K⟦X⟧) (g : K⟦X⟧) :
     Tendsto f l (𝓝 g) ↔
       ∀ n : ℕ, ∀ᶠ i in l, _root_.PowerSeries.X ^ n ∣ f i - g := by
@@ -89,7 +91,7 @@ theorem tendsto_iff_X_pow_dvd {ι : Type*} {l : Filter ι} (f : ι → K⟦X⟧)
     simpa only [map_sub, sub_eq_zero] using
       (_root_.PowerSeries.X_pow_dvd_iff.mp hi) n (Nat.lt_succ_self n)
 
-/-- The congruence classes modulo powers of `X` form a neighbourhood basis. -/
+/-- The congruence classes modulo powers of $`X` form a neighbourhood basis. -/
 theorem hasBasis_nhds (g : K⟦X⟧) :
     (𝓝 g).HasBasis (fun _ : ℕ ↦ True)
       (fun n ↦ {f : K⟦X⟧ | _root_.PowerSeries.X ^ n ∣ f - g}) := by

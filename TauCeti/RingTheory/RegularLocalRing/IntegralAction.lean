@@ -14,22 +14,24 @@ import TauCeti.RingTheory.Flat.TensorProduct
 import TauCeti.RingTheory.KrullDimension.Integral
 import TauCeti.RingTheory.RegularLocalRing.Free
 
+set_option doc.verso true
+
 /-!
 # Projectivity for finite actions of regular rings
 
-A nonzero finite projective module over a Noetherian domain `R` detects an action by a
-domain `S` of the same finite dimension. The action is faithful, `S` is finite over `R`,
-and if both rings are regular the module is projective over `S`.
+A nonzero finite projective module over a Noetherian domain $`R` detects an action by a
+domain $`S` of the same finite dimension. The action is faithful, $`S` is finite over $`R`,
+and if both rings are regular the module is projective over $`S`.
 
 For projectivity it suffices that the base is Cohen–Macaulay and that the acting algebra is
-integral and regular. At a prime `q` over `p`, incomparability bounds the height of `q` by
-that of `p`. The localized module is still flat over `R_p`, so its depth over `S_q` is at least
-the depth of `R_p`, which equals the height of `p`. The maximal Cohen–Macaulay freeness criterion
-then applies over `S_q`.
+integral and regular. At a prime $`q` over $`p`, incomparability bounds the height of $`q` by
+that of $`p`. The localized module is still flat over $`R_p`, so its depth over $`S_q` is at least
+the depth of $`R_p`, which equals the height of $`p`. The maximal Cohen–Macaulay freeness criterion
+then applies over $`S_q`.
 
 ## References
 
-* M. Kisin, *Moduli of finite flat group schemes, and modularity*, Lemma 3.3.4, p. 1159.
+* M. Kisin, _Moduli of finite flat group schemes, and modularity_, Lemma 3.3.4, p. 1159.
 -/
 
 public section

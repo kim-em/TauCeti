@@ -8,27 +8,29 @@ module
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import TauCeti.Order.Essential
 
+set_option doc.verso true
+
 /-!
 # Essential two-sided ideals
 
-A two-sided ideal is essential when it is an essential element (`TauCeti.IsEssential`) of the
-lattice of two-sided ideals, so the lattice API of `TauCeti.Order.Essential` applies to it
-directly. This file adds the results specific to two-sided ideals: invariance under pulling back
-along ring equivalences, and bridges to essentiality of `I.asIdeal` and `I.asIdealOpposite` as
-one-sided ideals.
+A two-sided ideal is essential when it is an essential element ({name}`TauCeti.IsEssential`) of
+the lattice of two-sided ideals, so the lattice API of {module}`TauCeti.Order.Essential` applies
+to it directly. This file adds the results specific to two-sided ideals: invariance under pulling
+back along ring equivalences, and bridges to essentiality of the one-sided ideals
+{name}`TwoSidedIdeal.asIdeal` and {name}`TwoSidedIdeal.asIdealOpposite` of $`I`.
 
 ## Main declarations
 
-* `TwoSidedIdeal.isEssential_comap_iff`.
-* `TwoSidedIdeal.isEssential_of_isEssential_asIdeal`,
-  `TwoSidedIdeal.isEssential_of_isEssential_asIdealOpposite`,
-  `TwoSidedIdeal.isEssential_iff_isEssential_asIdeal`.
+* {forward}`TwoSidedIdeal.isEssential_comap_iff`.
+* {forward}`TwoSidedIdeal.isEssential_of_isEssential_asIdeal`,
+  {forward}`TwoSidedIdeal.isEssential_of_isEssential_asIdealOpposite`,
+  {forward}`TwoSidedIdeal.isEssential_iff_isEssential_asIdeal`.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, §II.5.4.7.
-* G. J. Murphy, *C*-Algebras and Operator Theory*, §3.1.
-* T. Y. Lam, *Lectures on Modules and Rings*, §3D.
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_, §II.5.4.7.
+* G. J. Murphy, _C\*-Algebras and Operator Theory_, §3.1.
+* T. Y. Lam, _Lectures on Modules and Rings_, §3D.
 -/
 
 public section
@@ -51,15 +53,16 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- If `I.asIdeal` is essential as a left ideal, then `I` is essential as a two-sided ideal. -/
+/-- If {lean}`I.asIdeal` is essential as a left ideal, then {lean}`I` is essential as a two-sided
+ideal. -/
 theorem isEssential_of_isEssential_asIdeal {I : TwoSidedIdeal R}
     (hI : IsEssential I.asIdeal) : IsEssential I :=
   isEssential_iff.mpr fun J hIJ =>
     orderIsoIsTwoSided.injective <| Subtype.ext <|
       hI.eq_bot_of_inf_eq_bot (b := J.asIdeal) (by rw [← gc.u_inf, hIJ, bot_asIdeal])
 
-/-- If `I.asIdealOpposite` is essential as a right ideal, then `I` is essential as a two-sided
-ideal. -/
+/-- If {lean}`I.asIdealOpposite` is essential as a right ideal, then {lean}`I` is essential as a
+two-sided ideal. -/
 theorem isEssential_of_isEssential_asIdealOpposite {I : TwoSidedIdeal R}
     (hI : IsEssential I.asIdealOpposite) : IsEssential I := by
   refine isEssential_iff.mpr fun J hIJ => ?_
@@ -77,7 +80,7 @@ theorem isEssential_of_isEssential_asIdealOpposite {I : TwoSidedIdeal R}
 end Ring
 
 /-- In a commutative ring, a two-sided ideal is essential if and only if its underlying ideal is
-essential as an `R`-submodule. -/
+essential as an {lean}`R`-submodule. -/
 theorem isEssential_iff_isEssential_asIdeal {R : Type*} [CommRing R] {I : TwoSidedIdeal R} :
     IsEssential I ↔ IsEssential I.asIdeal :=
   (orderIsoIdeal.isEssential_iff I).symm

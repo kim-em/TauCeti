@@ -10,69 +10,79 @@ public import Mathlib.Data.Finsupp.Antidiagonal
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.Data.ZMod.IntUnitsPower
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal power series in supercommuting variables
 
-Let `Γ` be a linearly ordered set of labels, each with a parity `par γ : ZMod 2`, and let `Q` be an
-`R`-algebra with an `R`-algebra endomorphism `σ`, typically the parity involution of a
-superalgebra, which is `1` on even and `-1` on odd elements (for a `ℤ`-graded algebra this is
-`TauCeti.InternalGrading.koszulTwistAlgEquiv 𝒜 1`). This file constructs the ring
-`TauCeti.SuperMvPowerSeries par σ` of formal power series `∑_J a_J p^J` in variables `p_γ`,
-`γ ∈ Γ`, with coefficients `a_J ∈ Q` written to the left of the normal-ordered monomials `p^J`.
-The variables supercommute: `p_γ p_η = (-1) ^ (par γ * par η) p_η p_γ`, so odd variables square to
-zero and only *odd-squarefree* monomials `J` (`TauCeti.OddSquarefree`) carry coefficients. A
-variable passes a coefficient on its right through the twist `σ`: `p_γ a = σ a p_γ` for odd `γ`.
+Let $`\Gamma` be a linearly ordered set of labels, each with a parity
+$`\operatorname{par}(\gamma) \in \operatorname{ZMod} 2`, and let $`Q` be an $`R`-algebra with an
+$`R`-algebra endomorphism $`\sigma`, typically the parity involution of a superalgebra, which is
+$`1` on even and $`-1` on odd elements (for a $`\mathbb{Z}`-graded algebra this is
+$`\operatorname{koszulTwistAlgEquiv}(\mathcal{A}, 1)`). This file constructs the ring
+$`\operatorname{SuperMvPowerSeries}(\operatorname{par}, \sigma)` of formal power series
+$`\sum_J a_J p^J` in variables $`p_{\gamma}`, $`\gamma \in \Gamma`, with coefficients $`a_J \in Q`
+written to the left of the normal-ordered monomials $`p^J`. The variables supercommute:
+$`p_{\gamma} p_{\eta} = (-1)^{\operatorname{par}(\gamma) \cdot \operatorname{par}(\eta)} p_{\eta} p_{\gamma}`,
+so odd variables square to zero and only _odd-squarefree_ monomials $`J`
+({forward}`TauCeti.OddSquarefree`) carry coefficients. A variable passes a coefficient on its right
+through the twist $`\sigma`: $`p_{\gamma} a = \sigma a p_{\gamma}` for odd $`\gamma`.
 
-Concretely, an element is a coefficient function on all monomials `J : Γ →₀ ℕ`, with arbitrary
-(possibly infinite) support among the odd-squarefree monomials and zero elsewhere. The product is
-the twisted Cauchy product
+Concretely, an element is a coefficient function on all monomials $`J`, finitely supported functions
+from $`\Gamma` to $`\mathbb{N}`, with arbitrary (possibly infinite) support among the odd-squarefree
+monomials and zero elsewhere. The product is the twisted Cauchy product
 
-`(f * g)_J = ∑_{K + L = J} (-1) ^ ε(K, L) • f_K * σ ^ |K|₁ (g_L)`
+$`(f g)_J = \sum_{K + L = J} (-1)^{\varepsilon(K, L)} \cdot f_K \, \sigma^{|K|_1}(g_L)`
 
-over the finite antidiagonal of `J`, where `ε(K, L)` (`TauCeti.koszulExponent`) counts the pairs of
-an odd variable of `K` and a smaller odd variable of `L`, the swaps needed to normal-order
-`p^K p^L`, and `|K|₁` (`TauCeti.oddDegree`) is the number of odd variables in `K`. Every
-coefficient of a product is thus a finite sum, even with infinitely many labels and series with
-infinitely many monomials of each word length; the coefficients in word length below `m + n` of a
-product vanish when those of the factors vanish below `m` and `n`
-(`TauCeti.SuperMvPowerSeries.coeff_mul_eq_zero_of_degree_lt`), so the word-length filtration is
-multiplicative; the word-length topology itself is not introduced here. Only the variables are
-completed: the coefficients `a_J` are arbitrary elements of `Q`.
+over the finite antidiagonal of $`J`, where $`\varepsilon(K, L)` ({forward}`TauCeti.koszulExponent`)
+counts the pairs of an odd variable of $`K` and a smaller odd variable of $`L`, the swaps needed to
+normal-order $`p^K p^L`, and $`|K|_1` ({forward}`TauCeti.oddDegree`) is the number of odd variables
+in $`K`. Every coefficient of a product is thus a finite sum, even with infinitely many labels and
+series with infinitely many monomials of each word length; the coefficients in word length below
+$`m + n` of a product vanish when those of the factors vanish below $`m` and $`n`
+({forward}`TauCeti.SuperMvPowerSeries.coeff_mul_eq_zero_of_degree_lt`), so the word-length
+filtration is multiplicative; the word-length topology itself is not introduced here. Only the
+variables are completed: the coefficients $`a_J` are arbitrary elements of $`Q`.
 
-In rational symplectic field theory, with `Γ` the good Reeb orbits, `p_γ` the variables of the
-positive ends and `Q` the supercommutative algebra of polynomials in the variables `q_γ`, this is
-the normal-ordered carrier of formal `p`-series with polynomial `q`-coefficients on which the
-Poisson and Weyl formalisms are built (Eliashberg–Givental–Hofer, §2.2; Latschev, §2.1). The
-formal power series in `ℏ` over it are Mathlib's `PowerSeries (SuperMvPowerSeries par σ)`.
+In rational symplectic field theory, with $`\Gamma` the good Reeb orbits, $`p_{\gamma}` the
+variables of the positive ends and $`Q` the supercommutative algebra of polynomials in the variables
+$`q_{\gamma}`, this is the normal-ordered carrier of formal $`p`-series with polynomial
+$`q`-coefficients on which the Poisson and Weyl formalisms are built (Eliashberg–Givental–Hofer,
+§2.2; Latschev, §2.1). The formal power series in {forward_lean}`ℏ` over it are Mathlib's
+$`\operatorname{PowerSeries}(\operatorname{SuperMvPowerSeries}(\operatorname{par}, \sigma))`.
 
 ## Main definitions
 
-* `TauCeti.OddSquarefree par J`: every odd variable occurs in the monomial `J` at most once.
-* `TauCeti.oddDegree par`, `TauCeti.koszulExponent par`: the number of odd variables of a
-  monomial, and the Koszul exponent of a pair of monomials.
-* `TauCeti.SuperMvPowerSeries par σ`: the ring of power series, an `R`-algebra.
-* `TauCeti.SuperMvPowerSeries.monomial J`, `TauCeti.SuperMvPowerSeries.C`,
-  `TauCeti.SuperMvPowerSeries.X γ`: monomials, constants and variables.
-* `TauCeti.SuperMvPowerSeries.twist`: the parity twist `a p^J ↦ (-1) ^ |J|₁ • σ(a) p^J`, an
-  `R`-algebra endomorphism.
+* {forward}`TauCeti.OddSquarefree` of $`\operatorname{par}` and $`J`: every odd variable occurs in
+  the monomial $`J` at most once.
+* {forward}`TauCeti.oddDegree` of $`\operatorname{par}`, {forward}`TauCeti.koszulExponent` of
+  $`\operatorname{par}`: the number of odd variables of a monomial, and the Koszul exponent of a
+  pair of monomials.
+* $`\operatorname{SuperMvPowerSeries}(\operatorname{par}, \sigma)`: the ring of power series, an
+  $`R`-algebra.
+* {forward}`TauCeti.SuperMvPowerSeries.monomial` $`J`, {forward}`TauCeti.SuperMvPowerSeries.C`,
+  $`X(\gamma)`: monomials, constants and variables.
+* {forward}`TauCeti.SuperMvPowerSeries.twist`: the parity twist
+  $`a p^J \mapsto (-1)^{|J|_1} \cdot \sigma(a) p^J`, an $`R`-algebra endomorphism.
 
 ## Main results
 
-* `TauCeti.SuperMvPowerSeries.coeff_mul`: the coefficients of a product are finite sums.
-* `TauCeti.SuperMvPowerSeries.monomial_mul_monomial`: the signed product of monomials.
-* `TauCeti.SuperMvPowerSeries.X_mul_X`: the variables supercommute, and
-  `TauCeti.SuperMvPowerSeries.X_mul_self` odd variables square to zero.
-* `TauCeti.SuperMvPowerSeries.X_mul_C_of_odd`, `TauCeti.SuperMvPowerSeries.commute_X_C_of_even`:
-  moving a coefficient past a variable.
-* `TauCeti.SuperMvPowerSeries.coeff_mul_eq_zero_of_degree_lt`: the word-length filtration is
-  multiplicative.
+* {forward}`TauCeti.SuperMvPowerSeries.coeff_mul`: the coefficients of a product are finite sums.
+* {forward}`TauCeti.SuperMvPowerSeries.monomial_mul_monomial`: the signed product of monomials.
+* {forward}`TauCeti.SuperMvPowerSeries.X_mul_X`: the variables supercommute, and
+  {forward}`TauCeti.SuperMvPowerSeries.X_mul_self` odd variables square to zero.
+* {forward}`TauCeti.SuperMvPowerSeries.X_mul_C_of_odd`,
+  {forward}`TauCeti.SuperMvPowerSeries.commute_X_C_of_even`: moving a coefficient past a variable.
+* {forward}`TauCeti.SuperMvPowerSeries.coeff_mul_eq_zero_of_degree_lt`: the word-length filtration
+  is multiplicative.
 
 ## References
 
-* Y. Eliashberg, A. Givental and H. Hofer, *Introduction to symplectic field theory*, Geom. Funct.
+* Y. Eliashberg, A. Givental and H. Hofer, _Introduction to symplectic field theory_, Geom. Funct.
   Anal. (2000), Special Volume, Part II, 560–673, §2.2.
-* J. Latschev, *Remarks on the rational SFT formalism*, arXiv:2212.01814, §2.1.
+* J. Latschev, _Remarks on the rational SFT formalism_, arXiv:2212.01814, §2.1.
 -/
 
 public section
@@ -87,9 +97,9 @@ variable {Γ : Type*} (par : Γ → ZMod 2)
 
 /-! ### Odd-squarefree monomials and Koszul exponents -/
 
-/-- A monomial `J` is *odd-squarefree* for the parity `par` when every odd variable occurs in it at
-most once. These are the monomials whose normal-ordered product of supercommuting variables does
-not vanish. -/
+/-- A monomial {lean}`J` is _odd-squarefree_ for the parity {lean}`par` when every odd variable
+occurs in it at most once. These are the monomials whose normal-ordered product of supercommuting
+variables does not vanish. -/
 def OddSquarefree (J : Γ →₀ ℕ) : Prop :=
   ∀ γ, par γ = 1 → J γ ≤ 1
 
@@ -117,8 +127,8 @@ theorem not_oddSquarefree_single_add_single {γ : Γ} (hγ : par γ = 1) :
   fun h => by simpa using h γ hγ
 
 variable {par} in
-/-- Multiplying an odd-squarefree monomial by `p_γ` keeps it odd-squarefree exactly when `γ` is
-even or does not occur in it yet. -/
+/-- Multiplying an odd-squarefree monomial by $`p_{\gamma}` keeps it odd-squarefree exactly when
+{lean}`γ` is even or does not occur in it yet. -/
 theorem oddSquarefree_add_single_iff {J : Γ →₀ ℕ} {γ : Γ} :
     OddSquarefree par (J + Finsupp.single γ 1) ↔ OddSquarefree par J ∧ (par γ = 1 → J γ = 0) := by
   classical
@@ -146,10 +156,10 @@ section koszulExponent
 
 variable [LinearOrder Γ]
 
-/-- The Koszul exponent of a pair of monomials `K` and `L`: the number of pairs of an odd variable
-of `K` and a strictly smaller odd variable of `L`, counted with multiplicity. It is the number of
-transpositions of odd variables needed to normal-order `p^K p^L`, so that
-`p^K p^L = (-1) ^ koszulExponent par K L • p^(K + L)`. -/
+/-- The Koszul exponent of a pair of monomials $`K` and $`L`: the number of pairs of an odd variable
+of $`K` and a strictly smaller odd variable of $`L`, counted with multiplicity. It is the number of
+transpositions of odd variables needed to normal-order $`p^K p^L`, so that
+$`p^K p^L = (-1)^{\operatorname{koszulExponent}(\operatorname{par}, K, L)} \cdot p^{K + L}`. -/
 def koszulExponent : (Γ →₀ ℕ) →+ (Γ →₀ ℕ) →+ ℕ :=
   Finsupp.liftAddHom fun γ => (Finsupp.liftAddHom fun η =>
     if η < γ ∧ par γ = 1 ∧ par η = 1 then AddMonoidHom.mul else 0).flip
@@ -169,7 +179,8 @@ theorem koszulExponent_single_single (γ η : Γ) (m n : ℕ) :
   simp only [koszulExponent, Finsupp.liftAddHom_apply_single, AddMonoidHom.flip_apply]
   split_ifs <;> simp
 
-/-- Swapping two distinct variables changes their Koszul sign by `(-1) ^ (par γ * par η)`. -/
+/-- Swapping two distinct variables changes their Koszul sign by
+$`(-1)^{\operatorname{par}(\gamma) \cdot \operatorname{par}(\eta)}`. -/
 theorem neg_one_pow_koszulExponent_single_single_swap {γ η : Γ} (h : γ ≠ η) :
     (-1 : ℤˣ) ^ koszulExponent par (Finsupp.single γ 1) (Finsupp.single η 1) =
       (-1) ^ (par γ * par η) *
@@ -179,8 +190,8 @@ theorem neg_one_pow_koszulExponent_single_single_swap {γ η : Γ} (h : γ ≠ �
 
 variable {par} in
 /-- For two monomials without a common odd variable, the Koszul exponents of the two orders add up
-to the product of their odd degrees: each pair of an odd variable of `K` and an odd variable of `L`
-is counted in exactly one of them. -/
+to the product of their odd degrees: each pair of an odd variable of {lean}`K` and an odd variable
+of {lean}`L` is counted in exactly one of them. -/
 theorem koszulExponent_add_koszulExponent_swap {K L : Γ →₀ ℕ} (h : OddSquarefree par (K + L)) :
     koszulExponent par K L + koszulExponent par L K = oddDegree par K * oddDegree par L := by
   simp only [koszulExponent_apply, oddDegree_apply, Finsupp.sum, Finset.sum_mul_sum]
@@ -208,15 +219,16 @@ end koszulExponent
 
 variable {R Q : Type*} [CommSemiring R] [Ring Q] [Algebra R Q]
 
-/-- Formal power series `∑_J a_J p^J` in supercommuting variables `p_γ` of parity `par γ`, with
-coefficients `a_J` in `Q` written to the left of the normal-ordered monomials `p^J`. A variable
-passes a coefficient on its right through `σ`: `p_γ a = σ a p_γ` for odd `γ`.
+/-- Formal power series $`\sum_J a_J p^J` in supercommuting variables $`p_{\gamma}` of parity
+$`\operatorname{par}(\gamma)`, with coefficients $`a_J` in {lean}`Q` written to the left of the
+normal-ordered monomials $`p^J`. A variable passes a coefficient on its right through {lean}`σ`:
+$`p_{\gamma} a = \sigma a p_{\gamma}` for odd $`\gamma`.
 
-The coefficient function `coeff` is arbitrary on odd-squarefree monomials and zero on the others,
-where the corresponding monomial vanishes. -/
+The coefficient function {forward (full := TauCeti.SuperMvPowerSeries.coeff)}`coeff` is arbitrary on
+odd-squarefree monomials and zero on the others, where the corresponding monomial vanishes. -/
 @[ext]
 structure SuperMvPowerSeries (σ : Q →ₐ[R] Q) where
-  /-- The coefficient of the monomial `p^J`. -/
+  /-- The coefficient of the monomial $`p^J`. -/
   coeff : (Γ →₀ ℕ) → Q
   /-- A coefficient at a monomial that is not odd-squarefree vanishes. -/
   coeff_eq_zero_of_not_oddSquarefree {J : Γ →₀ ℕ} : ¬OddSquarefree par J → coeff J = 0
@@ -285,7 +297,7 @@ instance : Module R (SuperMvPowerSeries par σ) :=
 /-! #### Monomials -/
 
 variable (par σ) in
-/-- The monomial `a p^J`, which is zero when `J` is not odd-squarefree. -/
+/-- The monomial $`a p^J`, which is zero when {lean}`J` is not odd-squarefree. -/
 def monomial (J : Γ →₀ ℕ) : Q →ₗ[R] SuperMvPowerSeries par σ where
   toFun a := by
     classical
@@ -323,7 +335,7 @@ theorem monomial_eq_zero_of_not_oddSquarefree {J : Γ →₀ ℕ} (hJ : ¬OddSqu
   · exact coeff_monomial_ne hK a
 
 variable (par σ) in
-/-- The variable `p_γ`. -/
+/-- The variable $`p_{\gamma}`. -/
 def X (γ : Γ) : SuperMvPowerSeries par σ :=
   monomial par σ (Finsupp.single γ 1) 1
 
@@ -359,12 +371,12 @@ theorem coeff_one [DecidableEq Γ] (J : Γ →₀ ℕ) :
 
 variable [LinearOrder Γ]
 
-/-- The twisted Cauchy product of two coefficient functions at the monomial `J`. -/
+/-- The twisted Cauchy product of two coefficient functions at the monomial {lean}`J`. -/
 private def mulCoeff (f g : (Γ →₀ ℕ) → Q) (J : Γ →₀ ℕ) : Q :=
   ∑ p ∈ antidiagonal J,
     ((-1 : ℤˣ) ^ koszulExponent par p.1 p.2) • (f p.1 * (σ ^ oddDegree par p.1) (g p.2))
 
-/-- The twisted Cauchy product at `J` only depends on the coefficients below `J`. -/
+/-- The twisted Cauchy product at {lean}`J` only depends on the coefficients below {lean}`J`. -/
 private theorem mulCoeff_congr {f f' g g' : (Γ →₀ ℕ) → Q} {J : Γ →₀ ℕ}
     (hf : ∀ K ≤ J, f K = f' K) (hg : ∀ K ≤ J, g K = g' K) :
     mulCoeff (par := par) (σ := σ) f g J = mulCoeff (par := par) (σ := σ) f' g' J :=
@@ -386,7 +398,8 @@ private theorem mulCoeff_assoc_summand (f g h : (Γ →₀ ℕ) → Q) (i j k : 
   simp only [mul_comm, mul_left_comm]
 
 /-- Associativity of the twisted Cauchy product. The reindexing of the double antidiagonal is
-adapted from the proof of `MvPowerSeries.mul_assoc` in Mathlib. -/
+adapted from the proof of
+{name (scope := "Mathlib.RingTheory.MvPowerSeries.Basic")}`MvPowerSeries.mul_assoc` in Mathlib. -/
 private theorem mulCoeff_assoc (f g h : (Γ →₀ ℕ) → Q) (J : Γ →₀ ℕ) :
     mulCoeff (par := par) (σ := σ) (mulCoeff (par := par) (σ := σ) f g) h J =
       mulCoeff (par := par) (σ := σ) f (mulCoeff (par := par) (σ := σ) g h) J := by
@@ -408,9 +421,9 @@ instance : Mul (SuperMvPowerSeries par σ) :=
         (x.coeff p.1 * (σ ^ oddDegree par p.1) (y.coeff p.2))
     else 0, fun hJ => ite_eq_right hJ⟩⟩
 
-/-- **The coefficients of a product are finite sums.** At an odd-squarefree monomial `J`, the
-coefficient of `x * y` is the signed, twisted sum over the finitely many ways of writing `J` as a
-sum `K + L`. -/
+/-- *The coefficients of a product are finite sums.* At an odd-squarefree monomial {lean}`J`, the
+coefficient of $`x \cdot y` is the signed, twisted sum over the finitely many ways of writing
+{lean}`J` as a sum $`K + L`. -/
 theorem coeff_mul (x y : SuperMvPowerSeries par σ) {J : Γ →₀ ℕ} (hJ : OddSquarefree par J) :
     (x * y).coeff J = ∑ p ∈ antidiagonal J, ((-1 : ℤˣ) ^ koszulExponent par p.1 p.2) •
       (x.coeff p.1 * (σ ^ oddDegree par p.1) (y.coeff p.2)) :=
@@ -475,8 +488,9 @@ instance : Algebra R (SuperMvPowerSeries par σ) :=
       simp only [coeff_mul _ _ hJ, coeff_smul, map_smul, mul_smul_comm, smul_sum]
       exact sum_congr rfl fun _ _ => smul_comm _ _ _)
 
-/-- **The product of two monomials.** `a p^J * b p^K = (-1) ^ ε(J, K) • (a σ^|J|₁(b)) p^(J + K)`,
-which vanishes when `J + K` is not odd-squarefree. -/
+/-- *The product of two monomials.*
+$`a p^J \cdot b p^K = (-1)^{\varepsilon(J, K)} \cdot (a \, \sigma^{|J|_1}(b)) p^{J + K}`, which
+vanishes when $`J + K` is not odd-squarefree. -/
 theorem monomial_mul_monomial (J K : Γ →₀ ℕ) (a b : Q) :
     monomial par σ J a * monomial par σ K b =
       ((-1 : ℤˣ) ^ koszulExponent par J K) •
@@ -504,7 +518,7 @@ theorem monomial_mul_monomial (J K : Γ →₀ ℕ) (a b : Q) :
 /-! #### Constants and variables -/
 
 variable (par σ) in
-/-- The constant power series `a = a p^0`. -/
+/-- The constant power series $`a = a p^0`. -/
 def C : Q →+* SuperMvPowerSeries par σ where
   toFun := monomial par σ 0
   map_one' := rfl
@@ -527,20 +541,21 @@ theorem coeff_C [DecidableEq Γ] (J : Γ →₀ ℕ) (a : Q) :
   · exact h ▸ coeff_zero_C a
   · exact coeff_C_of_ne_zero h a
 
-/-- Left multiplication by a constant `a` multiplies every coefficient on the left by `a`. -/
+/-- Left multiplication by a constant {lean}`a` multiplies every coefficient on the left by
+{lean}`a`. -/
 @[simp]
 theorem coeff_C_mul (a : Q) (x : SuperMvPowerSeries par σ) (J : Γ →₀ ℕ) :
     (C par σ a * x).coeff J = a * x.coeff J :=
   coeff_monomial_zero_mul a x J
 
-/-- Right multiplication by a constant `a` multiplies the coefficient of `p^J` on the right by the
-twist of `a` by the odd variables of `J`. -/
+/-- Right multiplication by a constant {lean}`a` multiplies the coefficient of $`p^J` on the right
+by the twist of {lean}`a` by the odd variables of {lean}`J`. -/
 @[simp]
 theorem coeff_mul_C (x : SuperMvPowerSeries par σ) (a : Q) (J : Γ →₀ ℕ) :
     (x * C par σ a).coeff J = x.coeff J * (σ ^ oddDegree par J) a :=
   coeff_mul_monomial_zero x a J
 
-/-- The scalar action of `Q` is left multiplication by constants. -/
+/-- The scalar action of {lean}`Q` is left multiplication by constants. -/
 theorem smul_eq_C_mul (x : SuperMvPowerSeries par σ) (a : Q) : a • x = C par σ a * x := by
   ext J
   simp [smul_eq_mul]
@@ -561,7 +576,7 @@ theorem C_mul_X (a : Q) (γ : Γ) :
     C par σ a * X par σ γ = monomial par σ (Finsupp.single γ 1) a := by
   rw [X_def, C_mul_monomial, mul_one]
 
-/-- An odd variable moves past a coefficient on its right by applying `σ` to it. -/
+/-- An odd variable moves past a coefficient on its right by applying {lean}`σ` to it. -/
 theorem X_mul_C_of_odd {γ : Γ} (hγ : par γ = 1) (a : Q) :
     X par σ γ * C par σ a = C par σ (σ a) * X par σ γ := by
   rw [C_mul_X, X_def, monomial_mul_C, one_mul]
@@ -573,12 +588,14 @@ theorem commute_X_C_of_even {γ : Γ} (hγ : par γ = 0) (a : Q) :
   rw [Commute, SemiconjBy, C_mul_X, X_def, monomial_mul_C, one_mul]
   simp [hγ]
 
-/-- **Odd variables square to zero.** -/
+/-- *Odd variables square to zero.* -/
 theorem X_mul_self {γ : Γ} (hγ : par γ = 1) : X par σ γ * X par σ γ = 0 := by
   rw [X_def, monomial_mul_monomial,
     monomial_eq_zero_of_not_oddSquarefree (not_oddSquarefree_single_add_single par hγ), smul_zero]
 
-/-- **The variables supercommute**: `p_γ p_η = (-1) ^ (par γ * par η) p_η p_γ`. -/
+/-- *The variables supercommute*:
+$`p_{\gamma} p_{\eta} = (-1)^{\operatorname{par}(\gamma) \cdot \operatorname{par}(\eta)} p_{\eta} p_{\gamma}`.
+-/
 theorem X_mul_X (γ η : Γ) :
     X par σ γ * X par σ η = ((-1 : ℤˣ) ^ (par γ * par η)) • (X par σ η * X par σ γ) := by
   rcases eq_or_ne γ η with rfl | hne
@@ -590,7 +607,7 @@ theorem X_mul_X (γ η : Γ) :
 
 /-! #### The parity twist -/
 
-/-- The coefficient function of the parity twist of `x`. -/
+/-- The coefficient function of the parity twist of {lean}`x`. -/
 private def twistFun (x : SuperMvPowerSeries par σ) : SuperMvPowerSeries par σ :=
   ⟨fun J => ((-1 : ℤˣ) ^ oddDegree par J) • σ (x.coeff J), fun hJ => by
     rw [x.coeff_eq_zero_of_not_oddSquarefree hJ, map_zero, smul_zero]⟩
@@ -600,10 +617,10 @@ private theorem coeff_twistFun (x : SuperMvPowerSeries par σ) (J : Γ →₀ �
     (twistFun x).coeff J = ((-1 : ℤˣ) ^ oddDegree par J) • σ (x.coeff J) := (rfl)
 
 variable (par σ) in
-/-- The **parity twist** `a p^J ↦ (-1) ^ |J|₁ • σ(a) p^J`, an `R`-algebra endomorphism. When `σ`
-is the parity involution of a superalgebra `Q`, this is the parity involution of the power series
-ring: it fixes the even power series and negates the odd ones. It is the twist in the Leibniz rule
-for the derivative in an odd variable. -/
+/-- The *parity twist* $`a p^J \mapsto (-1)^{|J|_1} \cdot \sigma(a) p^J`, an {lean}`R`-algebra
+endomorphism. When {lean}`σ` is the parity involution of a superalgebra {lean}`Q`, this is the
+parity involution of the power series ring: it fixes the even power series and negates the odd ones.
+It is the twist in the Leibniz rule for the derivative in an odd variable. -/
 def twist : SuperMvPowerSeries par σ →ₐ[R] SuperMvPowerSeries par σ where
   toFun := twistFun
   map_one' := by
@@ -662,11 +679,11 @@ theorem twist_X_of_odd {γ : Γ} (hγ : par γ = 1) : twist par σ (X par σ γ)
 
 /-! #### The word-length filtration -/
 
-/-- **The word-length filtration is multiplicative.** If the coefficients of `x` vanish on the
-monomials of degree less than `m`, and those of `y` on the monomials of degree less than `n`, then
-those of `x * y` vanish on the monomials of degree less than `m + n`. This is what makes the
-product continuous for the word-length topology, once that topology is introduced; that each
-coefficient of a product is a finite sum is `coeff_mul`. -/
+/-- *The word-length filtration is multiplicative.* If the coefficients of {lean}`x` vanish on the
+monomials of degree less than {lean}`m`, and those of {lean}`y` on the monomials of degree less than
+{lean}`n`, then those of $`x \cdot y` vanish on the monomials of degree less than $`m + n`. This is
+what makes the product continuous for the word-length topology, once that topology is introduced;
+that each coefficient of a product is a finite sum is {name}`coeff_mul`. -/
 theorem coeff_mul_eq_zero_of_degree_lt {x y : SuperMvPowerSeries par σ} {m n : ℕ}
     (hx : ∀ K, K.degree < m → x.coeff K = 0) (hy : ∀ K, K.degree < n → y.coeff K = 0)
     {J : Γ →₀ ℕ} (hJ : J.degree < m + n) : (x * y).coeff J = 0 := by

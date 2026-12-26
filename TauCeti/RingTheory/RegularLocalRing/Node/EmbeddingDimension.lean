@@ -10,16 +10,19 @@ public import TauCeti.RingTheory.RegularLocalRing.Basic
 public import TauCeti.RingTheory.Node.Localization
 public import TauCeti.RingTheory.KrullDimension.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Embedding dimension at a thick node
 
-Over a regular local base `R`, the maximal ideal of the local ring of `xy = a` at the image
-of `(𝔪_R, x, y)` needs `dim R + 2` generators when `a ∈ 𝔪_R²`, for instance for `a = πⁿ` with
-`n ≥ 2`, and so exactly three generators over a discrete valuation ring: the equation belongs to
-the square of the ambient maximal ideal and therefore imposes no linear relation on the cotangent
-space. Together with the Krull dimension computed in `TauCeti.RingTheory.Node.Dimension`, this
-explains the failure of regularity at thick nodes in models of curves. For `a = πⁿ` these
-calculations only need `π` in the maximal ideal, not that it generate it.
+Over a regular local base $`R`, the maximal ideal of the local ring of $`xy = a` at the image of
+$`(\mathfrak{m}_R, x, y)` needs $`\dim R + 2` generators when $`a \in \mathfrak{m}_R^2`, for
+instance for $`a = \pi^n` with $`n \ge 2`, and so exactly three generators over a discrete valuation
+ring: the equation belongs to the square of the ambient maximal ideal and therefore imposes no
+linear relation on the cotangent space. Together with the Krull dimension computed in
+{module -checked}`TauCeti.RingTheory.Node.Dimension`, this explains the failure of regularity at
+thick nodes in models of curves. For $`a = \pi^n` these calculations only need $`\pi` in the maximal
+ideal, not that it generate it.
 
 ## References
 
@@ -38,9 +41,9 @@ section IsRegularRing
 
 variable [IsLocalRing R] [IsRegularRing R]
 
-/-- Over a regular local base, the maximal ideal at the closed point of the node `xy = a` with
-`a ∈ 𝔪_R²`, for instance `a = πⁿ` with `π ∈ 𝔪_R` and `2 ≤ n`, needs `dim R + 2` generators,
-since the equation has no linear term. -/
+/-- Over a regular local base, the maximal ideal at the closed point of the node $`xy = a` with
+$`a \in \mathfrak{m}_R^2`, for instance $`a = \pi^n` with $`\pi \in \mathfrak{m}_R` and $`2 \le n`,
+needs $`\dim R + 2` generators, since the equation has no linear term. -/
 theorem spanFinrank_maximalIdeal_localization_quotient_X_mul_X_sub_C
     (a : R) (ha : a ∈ maximalIdeal R ^ 2)
     [(((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map
@@ -79,8 +82,9 @@ section IsDiscreteValuationRing
 
 variable [IsDomain R] [IsDiscreteValuationRing R]
 
-/-- Over a DVR, the maximal ideal at the closed point of the node `xy = a` with `a ∈ 𝔪_R²`, for
-instance a node `xy = πⁿ` of thickness `n ≥ 2`, needs exactly three generators. -/
+/-- Over a DVR, the maximal ideal at the closed point of the node $`xy = a` with
+$`a \in \mathfrak{m}_R^2`, for instance a node $`xy = \pi^n` of thickness $`n \ge 2`, needs exactly
+three generators. -/
 theorem spanFinrank_maximalIdeal_localization_quotient_X_mul_X_sub_C_of_isDiscreteValuationRing
     (a : R) (ha : a ∈ maximalIdeal R ^ 2)
     [(((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map

@@ -12,12 +12,14 @@ import Mathlib.RingTheory.Ideal.BigOperators
 import Mathlib.RingTheory.TensorProduct.DirectLimitFG
 import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Unit ideals over finitely generated tensor stages
 
-If an ideal of `A ⊗[R] S` becomes the unit ideal in `B ⊗[R] S`, the unit relation
-already holds after enlarging the finitely generated coefficient subalgebra `A` to
-another finitely generated subalgebra of `B`.
+If an ideal of $`A \otimes_{R} S` becomes the unit ideal in $`B \otimes_{R} S`, the unit relation
+already holds after enlarging the finitely generated coefficient subalgebra $`A` to
+another finitely generated subalgebra of $`B`.
 -/
 
 public section
@@ -67,9 +69,9 @@ private theorem exists_fg_mem_map_over_one {A : Subalgebra R B} (hA : A.FG)
       exact ha' i
     · simp only [g, f, ← AlgHom.comp_apply, Subalgebra.rTensor_val_comp_rTensor_inclusion]
 
-/-- Given a finitely generated coefficient subalgebra `A`, an ideal in `A ⊗[R] S` that becomes
-the unit ideal over `B` already becomes the unit ideal at a finitely generated coefficient
-stage containing `A`. -/
+/-- Given a finitely generated coefficient subalgebra {lean}`A`, an ideal in $`A \otimes_{R} S` that
+becomes the unit ideal over {lean}`B` already becomes the unit ideal at a finitely generated
+coefficient stage containing {lean}`A`. -/
 theorem exists_fg_map_eq_top_tensorProduct {A : Subalgebra R B} (hA : A.FG)
     (J : Ideal (A ⊗[R] S))
     (hJ : J.map (Algebra.TensorProduct.rTensor S A.val).toRingHom = ⊤) :

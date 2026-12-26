@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Ideal.Primitive
 public import Mathlib.Topology.Order.HullKernel
 
+set_option doc.verso true
+
 /-!
 # The primitive spectrum and its hull–kernel topology
 
@@ -23,8 +25,8 @@ necessarily T₁.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §§1.3–1.5.
-* Mathlib's `Topology.Order.HullKernel` supplies the lattice hull, kernel, Galois
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §§1.3–1.5.
+* Mathlib's {module}`Mathlib.Topology.Order.HullKernel` supplies the lattice hull, kernel, Galois
   connection and relative lower topology, specialized to primitive two-sided ideals.
 -/
 

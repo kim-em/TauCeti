@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Filtration.Tail
 public import TauCeti.LinearAlgebra.TensorProduct.Submodule
 
+set_option doc.verso true
+
 /-!
 # Multiplicative total-degree tensor filtration tails
 
@@ -16,13 +18,14 @@ multiplicative. If both degree-zero terms are full, every term is a two-sided id
 even for noncommutative coefficient algebras. These ideals can be used to form quotient
 towers and completed tensor products.
 
-The multiplication estimate uses `Submodule.map₂_mk_mul_map₂_mk`. The input is expressed as
+The multiplication estimate uses {name}`Submodule.map₂_mk_mul_map₂_mk`. The input is expressed as
 submodule families so it applies to ideal filtrations after restriction of scalars,
 without imposing flatness or choosing tensor representatives.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`2f6cbcc81315ba2d32fd3e4bfc4c592476cf5471`,
-`Mei/RingTheory/TensorProduct/Filtration.lean` (Apache 2.0).
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+2f6cbcc81315ba2d32fd3e4bfc4c592476cf5471,
+[Mei/RingTheory/TensorProduct/Filtration.lean](https://github.com/yuma-mizuno-lean/Mei/blob/2f6cbcc81315ba2d32fd3e4bfc4c592476cf5471/Mei/RingTheory/TensorProduct/Filtration.lean)
+(Apache 2.0).
 -/
 
 public section

@@ -8,14 +8,17 @@ module
 public import Mathlib.RingTheory.RingHomProperties
 public import Mathlib.RingTheory.TensorProduct.Quotient
 import TauCeti.RingTheory.TensorProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base-change properties of induced quotient maps
 
-For a ring homomorphism `f : A →+* B`, the induced map `A/I → B/IB` is a base change
-of `f` (`TauCeti.quotient_map_isPushout`). Hence it inherits every ring-homomorphism
-property stable under base change, also when `IB` is presented as another ideal of `B`
-(`RingHom.IsStableUnderBaseChange.quotientMap_of_eq_map`). This applies, in particular, to
+For a ring homomorphism $`f` from $`A` to $`B`, the induced map $`A/I \to B/IB` is a base change
+of $`f` ({name}`TauCeti.quotient_map_isPushout`). Hence it inherits every ring-homomorphism
+property stable under base change, also when $`IB` is presented as another ideal of $`B`
+({forward}`RingHom.IsStableUnderBaseChange.quotientMap_of_eq_map`). This applies, in particular, to
 faithful flatness and finite presentation.
 -/
 
@@ -25,7 +28,7 @@ namespace RingHom.IsStableUnderBaseChange
 
 universe u
 
-/-- A property stable under base change passes from `f : A →+* B` to `A/I → B/IB`. -/
+/-- A property stable under base change passes from {lean}`f : A →+* B` to $`A/I \to B/IB`. -/
 theorem quotientMap
     {P : ∀ {A B : Type u} [CommRing A] [CommRing B], (A →+* B) → Prop}
     (hP : RingHom.IsStableUnderBaseChange P)
@@ -37,8 +40,8 @@ theorem quotientMap
   -- The quotient algebra structure on `B ⧸ I.map f` is induced by this very quotient map.
   exact hP A B (A ⧸ I) (B ⧸ I.map (algebraMap A B)) hf
 
-/-- A property stable under base change passes from `f : A →+* B` to `A/I → B/J` for any ideal `J`
-equal to `IB`, such as `J = (I' B) ^ n` for `I = I' ^ n`. -/
+/-- A property stable under base change passes from {lean}`f : A →+* B` to $`A/I \to B/J` for any
+ideal {lean}`J` equal to $`IB`, such as $`J = (I' B)^n` for $`I = I'^n`. -/
 theorem quotientMap_of_eq_map
     {P : ∀ {A B : Type u} [CommRing A] [CommRing B], (A →+* B) → Prop}
     (hP : RingHom.IsStableUnderBaseChange P)

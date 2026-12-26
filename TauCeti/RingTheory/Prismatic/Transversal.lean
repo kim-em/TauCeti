@@ -16,65 +16,76 @@ import TauCeti.RingTheory.Jacobson.Basic
 import TauCeti.RingTheory.Localization.Ideal
 import TauCeti.RingTheory.PicardGroup.Submodule
 import TauCeti.RingTheory.Regular.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ideals `I_r` of a transversal prism and their divided transition maps
+# The ideals $`I_r` of a transversal prism and their divided transition maps
 
-Let `(A, I)` be a transversal prism, that is, `p` is a nonzerodivisor on `A / I`, and let
-`I_r = I · φ(I) A ⋯ φ^(r - 1)(I) A` (`TauCeti.Prismatic.BKTwist.Ir`). Following Bhatt and Lurie
-(§2.2), this file shows:
+Let $`(A, I)` be a transversal prism, that is, $`p` is a nonzerodivisor on $`A / I`, and let
+$`I_r = I \cdot \varphi(I) A \cdots \varphi^{r - 1}(I) A` ({name}`TauCeti.Prismatic.BKTwist.Ir`).
+Following Bhatt and Lurie (§2.2), this file shows:
 
-* each quotient `A / φ^s(I) A` has no `p`-torsion, and each ideal `φ^s(I) A` is faithful;
-* `I_r` is the intersection of the ideals `φ^s(I) A` for `s < r`, and in particular
-  `I_r ∩ φ^r(I) A = I_(r + 1)`;
-* `A / I_r` and `A / φ(I_r) A` have no `p`-torsion;
-* `φ^r(I) A + I_r = (p) + I_r`;
-* the conormal module `I_r / I_r ^ 2` has no `p`-torsion, and `I_r ^ 2 ∩ I_(r + 1) = I_r I_(r + 1)`.
+* each quotient $`A / \varphi^s(I) A` has no $`p`-torsion, and each ideal $`\varphi^s(I) A` is
+  faithful;
+* $`I_r` is the intersection of the ideals $`\varphi^s(I) A` for $`s < r`, and in particular
+  $`I_r \cap \varphi^r(I) A = I_{r + 1}`;
+* $`A / I_r` and $`A / \varphi(I_r) A` have no $`p`-torsion;
+* $`\varphi^r(I) A + I_r = (p) + I_r`;
+* the conormal module $`I_r / I_r^2` has no $`p`-torsion, and
+  $`I_r^2 \cap I_{r + 1} = I_r I_{r + 1}`.
 
-By the second and the fourth item, the map `φ^r(I) A / I_(r + 1) → A / I_r` is injective with image
-`p (A / I_r)`. The map `I_(r + 1) / I_(r + 1) ^ 2 → I_r / I_r ^ 2` induced by the inclusion takes
-values in `p (I_r / I_r ^ 2)` (`TauCeti.Prismatic.BKTwist.range_mapCotangent_Ir_succ_le`), so by the
-fifth item it is `p` times a unique linear map, the divided transition map
-`c_r : I_(r + 1) / I_(r + 1) ^ 2 → I_r / I_r ^ 2`. It is surjective with kernel
-`I_r (I_(r + 1) / I_(r + 1) ^ 2)`, so it induces an isomorphism
-`I_(r + 1) / I_r I_(r + 1) ≃ I_r / I_r ^ 2`. The Breuil–Kisin twist of a transversal prism is the
-inverse limit `A{1} = lim_r I_r / I_r ^ 2` along the maps `c_r`.
+By the second and the fourth item, the map $`\varphi^r(I) A / I_{r + 1} \to A / I_r` is injective
+with image $`p (A / I_r)`. The map $`I_{r + 1} / I_{r + 1}^2 \to I_r / I_r^2` induced by the
+inclusion takes values in $`p (I_r / I_r^2)`
+({name}`TauCeti.Prismatic.BKTwist.range_mapCotangent_Ir_succ_le`), so by the fifth item it is $`p`
+times a unique linear map, the divided transition map
+$`c_r : I_{r + 1} / I_{r + 1}^2 \to I_r / I_r^2`. It is surjective with kernel
+$`I_r (I_{r + 1} / I_{r + 1}^2)`, so it induces an isomorphism
+$`I_{r + 1} / I_r I_{r + 1} \simeq I_r / I_r^2`. The Breuil–Kisin twist of a transversal prism is
+the inverse limit $`A\{1\} = \lim_r I_r / I_r^2` along the maps $`c_r`.
 
 ## Main results
 
-* `TauCeti.Prism.IsTransversal.isLeftRegular_natCast_quotient_frobeniusIdeal`: `A / φ^s(I) A` has
-  no `p`-torsion.
-* `TauCeti.Prism.IsTransversal.Ir_eq_iInf`: `I_r = ⋂_{s < r} φ^s(I) A`.
-* `TauCeti.Prism.IsTransversal.Ir_inf_frobeniusIdeal`: `I_r ∩ φ^r(I) A = I_(r + 1)`.
-* `TauCeti.Prism.IsTransversal.isLeftRegular_natCast_quotient_Ir`: `A / I_r` has no `p`-torsion.
-* `TauCeti.Prism.IsTransversal.isLeftRegular_natCast_quotient_map_Ir`: `A / φ(I_r) A` has no
-  `p`-torsion.
-* `TauCeti.Prism.IsTransversal.frobeniusIdeal_sup_Ir`: `φ^r(I) A + I_r = (p) + I_r`.
-* `TauCeti.Prism.IsTransversal.faithfulSMul_frobeniusIdeal`: `φ^s(I) A` is a faithful `A`-module.
-* `TauCeti.Prism.IsTransversal.isSMulRegular_cotangent_Ir`: `I_r / I_r ^ 2` has no `p`-torsion.
-* `TauCeti.Prism.IsTransversal.Ir_sq_inf_Ir_succ`: `I_r ^ 2 ∩ I_(r + 1) = I_r I_(r + 1)`.
-* `TauCeti.Prism.IsTransversal.cotangentTransition`: the divided transition map `c_r`, with
-  `TauCeti.Prism.IsTransversal.natCast_smul_cotangentTransition`,
-  `TauCeti.Prism.IsTransversal.eq_cotangentTransition_iff`,
-  `TauCeti.Prism.IsTransversal.cotangentTransition_surjective` and
-  `TauCeti.Prism.IsTransversal.ker_cotangentTransition`.
+* {forward}`TauCeti.Prism.IsTransversal.isLeftRegular_natCast_quotient_frobeniusIdeal`:
+  $`A / \varphi^s(I) A` has no $`p`-torsion.
+* {forward}`TauCeti.Prism.IsTransversal.Ir_eq_iInf`: $`I_r = \bigcap_{s < r} \varphi^s(I) A`.
+* {forward}`TauCeti.Prism.IsTransversal.Ir_inf_frobeniusIdeal`:
+  $`I_r \cap \varphi^r(I) A = I_{r + 1}`.
+* {forward}`TauCeti.Prism.IsTransversal.isLeftRegular_natCast_quotient_Ir`: $`A / I_r` has no
+  $`p`-torsion.
+* {forward}`TauCeti.Prism.IsTransversal.isLeftRegular_natCast_quotient_map_Ir`:
+  $`A / \varphi(I_r) A` has no $`p`-torsion.
+* {forward}`TauCeti.Prism.IsTransversal.frobeniusIdeal_sup_Ir`: $`\varphi^r(I) A + I_r = (p) + I_r`.
+* {forward}`TauCeti.Prism.IsTransversal.faithfulSMul_frobeniusIdeal`: $`\varphi^s(I) A` is a
+  faithful $`A`-module.
+* {forward}`TauCeti.Prism.IsTransversal.isSMulRegular_cotangent_Ir`: $`I_r / I_r^2` has no
+  $`p`-torsion.
+* {forward}`TauCeti.Prism.IsTransversal.Ir_sq_inf_Ir_succ`: $`I_r^2 \cap I_{r + 1} = I_r I_{r + 1}`.
+* {forward}`TauCeti.Prism.IsTransversal.cotangentTransition`: the divided transition map $`c_r`,
+  with {forward}`TauCeti.Prism.IsTransversal.natCast_smul_cotangentTransition`,
+  {forward}`TauCeti.Prism.IsTransversal.eq_cotangentTransition_iff`,
+  {forward}`TauCeti.Prism.IsTransversal.cotangentTransition_surjective` and
+  {forward}`TauCeti.Prism.IsTransversal.ker_cotangentTransition`.
 
 ## Implementation notes
 
-All statements are local on `Spec A`. Near a maximal ideal `m` the invertible ideal `I` is
-generated by one element `d`, and the elements `e_k = φ^k(d)` satisfy
-`e_(k + 1) = e_k ^ p + p φ^k(δ(d))`, where `φ^k(δ(d))` is a unit near `m`: transversality makes
-`d` distinguished near `m`, and `φ` preserves elements outside `m` because `p ∈ m`. In the
-localization `A_m`, `(p, e_0)` is a regular sequence, hence so is `(p, e_k)` as
-`e_k ≡ e_0 ^ (p ^ k)` modulo `p`, and `e_r ≡ p · (unit)` modulo `e_s` for `s < r`.
+All statements are local on $`\operatorname{Spec} A`. Near a maximal ideal $`m` the invertible ideal
+$`I` is generated by one element $`d`, and the elements $`e_k = \varphi^k(d)` satisfy
+$`e_{k + 1} = e_k^p + p \varphi^k(\delta(d))`, where $`\varphi^k(\delta(d))` is a unit near $`m`:
+transversality makes $`d` distinguished near $`m`, and $`\varphi` preserves elements outside $`m`
+because $`p \in m`. In the localization $`A_m`, $`(p, e_0)` is a regular sequence, hence so is
+$`(p, e_k)` as $`e_k \equiv e_0^{p^k}` modulo $`p`, and $`e_r \equiv p \cdot (\text{unit})` modulo
+$`e_s` for $`s < r`.
 
-That the `e_k` are nonzerodivisors in `A_m` is not local: an element killing `φ^k(I) A` lies in
-`(p)` near every maximal ideal, so the annihilator of `φ^k(I) A` is `p`-divisible, and it vanishes
-by derived Nakayama because `A` is derived `p`-complete and has no `p`-torsion.
+That the $`e_k` are nonzerodivisors in $`A_m` is not local: an element killing $`\varphi^k(I) A`
+lies in $`(p)` near every maximal ideal, so the annihilator of $`\varphi^k(I) A` is $`p`-divisible,
+and it vanishes by derived Nakayama because $`A` is derived $`p`-complete and has no $`p`-torsion.
 
 ## References
 
-* B. Bhatt and J. Lurie, *Absolute prismatic cohomology*, arXiv:2201.06120, Definition 2.1.3,
+* B. Bhatt and J. Lurie, _Absolute prismatic cohomology_, arXiv:2201.06120, Definition 2.1.3,
   Remark 2.1.7, §2.2 and Construction 2.2.11.
 -/
 
@@ -88,8 +99,8 @@ section Chain
 
 variable {R : Type*} [CommRing R] {p : ℕ}
 
-/-- If `p` is a nonzerodivisor modulo an element `d` of the Jacobson radical, then
-`p ∈ (d, d ^ p + p v)` forces `v` to be a unit. This is how transversality makes a local
+/-- If {lean}`p` is a nonzerodivisor modulo an element {lean}`d` of the Jacobson radical, then
+$`p \in (d, d^p + p v)` forces {lean}`v` to be a unit. This is how transversality makes a local
 generator of the ideal of a prism distinguished. -/
 private theorem isUnit_of_natCast_mem_span_sup (hp : 1 ≤ p) {d v : R}
     (hpd : ∀ z, (p : R) * z ∈ span {d} → z ∈ span {d}) (hdJ : d ∈ Ring.jacobson R)
@@ -104,10 +115,11 @@ private theorem isUnit_of_natCast_mem_span_sup (hp : 1 ≤ p) {d v : R}
     (neg_mem ((span_singleton_le_iff_mem _).mpr hdJ hmem))).2 isUnit_one
   exact isUnit_of_mul_isUnit_right (x := b) (by convert hunit using 1; ring)
 
-/-- The situation of a transversal prism near a maximal ideal: `e k` models `φ^k(d)` for a local
-generator `d` of the ideal, and `v k` models `φ^k(δ(d))`. The ring has no `p`-torsion, `e 0` is a
-nonzerodivisor, `p` is a nonzerodivisor modulo `e 0`, `e (k + 1) = e k ^ p + p v k` with `v k` a
-unit, and `p`, `e 0` lie in the Jacobson radical. -/
+/-- The situation of a transversal prism near a maximal ideal: $`e(k)` models $`\varphi^k(d)` for a
+local generator $`d` of the ideal, and $`v(k)` models $`\varphi^k(\delta(d))`. The ring has no
+{lean}`p`-torsion, {lean}`e 0` is a nonzerodivisor, {lean}`p` is a nonzerodivisor modulo
+{lean}`e 0`, $`e (k + 1) = e k^p + p v k` with $`v(k)` a unit, and {lean}`p`, {lean}`e 0` lie in the
+Jacobson radical. -/
 private structure IsTransversalChain (p : ℕ) (e v : ℕ → R) : Prop where
   two_le : 2 ≤ p
   natCast_mul_eq_zero : ∀ z : R, (p : R) * z = 0 → z = 0
@@ -122,7 +134,7 @@ namespace IsTransversalChain
 
 variable {e v : ℕ → R}
 
-/-- `e k ≡ e 0 ^ (p ^ k)` modulo `p`. -/
+/-- $`e k \equiv e 0^{p^k}` modulo {lean}`p`. -/
 private theorem mk_eq (h : IsTransversalChain p e v) (k : ℕ) :
     Ideal.Quotient.mk (span {(p : R)}) (e k) =
       Ideal.Quotient.mk (span {(p : R)}) (e 0) ^ p ^ k := by
@@ -133,14 +145,14 @@ private theorem mk_eq (h : IsTransversalChain p e v) (k : ℕ) :
       Ideal.Quotient.eq_zero_iff_mem.mpr (mul_mem_right _ _ (mem_span_singleton_self _)),
       add_zero]
 
-/-- `e 0` is a nonzerodivisor modulo `p`. -/
+/-- {lean}`e 0` is a nonzerodivisor modulo {lean}`p`. -/
 private theorem mem_span_natCast_of_mul_mem (h : IsTransversalChain p e v) {z : R}
     (hz : e 0 * z ∈ span {(p : R)}) :
     z ∈ span {(p : R)} :=
   mem_span_singleton_of_mul_mem_swap (isLeftRegular_iff_right_eq_zero_of_mul.mpr h.mul_eq_zero)
     h.mem_of_natCast_mul_mem hz
 
-/-- Each `e k` is a nonzerodivisor modulo `p`. -/
+/-- Each {lean}`e k` is a nonzerodivisor modulo {lean}`p`. -/
 private theorem mem_span_natCast_of_mul_mem' (h : IsTransversalChain p e v) (k : ℕ) {z : R}
     (hz : e k * z ∈ span {(p : R)}) :
     z ∈ span {(p : R)} := by
@@ -155,7 +167,7 @@ private theorem mem_span_natCast_of_mul_mem' (h : IsTransversalChain p e v) (k :
   rw [← Ideal.Quotient.eq_zero_iff_mem] at hz ⊢
   rwa [map_mul, map_pow, ← h.mk_eq, ← map_mul]
 
-/-- `p` is a nonzerodivisor modulo each `e k`. -/
+/-- {lean}`p` is a nonzerodivisor modulo each {lean}`e k`. -/
 private theorem mem_of_natCast_mul_mem' (h : IsTransversalChain p e v) (k : ℕ) {z : R}
     (hz : (p : R) * z ∈ span {e k}) :
     z ∈ span {e k} :=
@@ -163,7 +175,7 @@ private theorem mem_of_natCast_mul_mem' (h : IsTransversalChain p e v) (k : ℕ)
     (isLeftRegular_iff_right_eq_zero_of_mul.mpr h.natCast_mul_eq_zero)
     (fun _ => h.mem_span_natCast_of_mul_mem' k) hz
 
-/-- For `s < r`, `e r ≡ p u` modulo `e s` for a unit `u`. -/
+/-- For $`s < r`, $`e r \equiv p u` modulo {lean}`e s` for a unit $`u`. -/
 private theorem exists_eq_natCast_mul_add (h : IsTransversalChain p e v) (s : ℕ) {r : ℕ}
     (hsr : s < r) :
     ∃ u w, IsUnit u ∧ e r = p * u + e s * w := by
@@ -181,7 +193,7 @@ private theorem exists_eq_natCast_mul_add (h : IsTransversalChain p e v) (s : �
         (pow_mem_of_mem _ h.natCast_mem_jacobson _ (by omega)))).2 (h.isUnit r), ?_⟩
     linear_combination h.succ r + hc + c * hr + u ^ p * hpow (p : R)
 
-/-- For `s < r`, `e r` is a nonzerodivisor modulo `e s`. -/
+/-- For $`s < r`, {lean}`e r` is a nonzerodivisor modulo {lean}`e s`. -/
 private theorem mem_of_mul_mem (h : IsTransversalChain p e v) {s r : ℕ} (hsr : s < r) {z : R}
     (hz : e r * z ∈ span {e s}) :
     z ∈ span {e s} := by
@@ -191,7 +203,7 @@ private theorem mem_of_mul_mem (h : IsTransversalChain p e v) {s r : ℕ} (hsr :
   rw [this]
   exact sub_mem hz (mul_mem_right _ _ (mem_span_singleton_self _))
 
-/-- `(e 0 ⋯ e (r - 1)) = ⋂_{s < r} (e s)`. -/
+/-- $`(e(0) \cdots e(r - 1)) = \bigcap_{s < r} (e(s))`. -/
 private theorem span_prod_eq_iInf (h : IsTransversalChain p e v) (r : ℕ) :
     span {∏ s ∈ range r, e s} = ⨅ s < r, span {e s} := by
   induction r with
@@ -209,7 +221,7 @@ private theorem span_prod_eq_iInf (h : IsTransversalChain p e v) (r : ℕ) :
     obtain ⟨c, rfl⟩ := mem_span_singleton'.mp ha
     exact mem_span_singleton'.mpr ⟨c, by ring⟩
 
-/-- For `r > 0`, `p ∈ (e r) + (e 0 ⋯ e (r - 1))`. -/
+/-- For $`r > 0`, $`p \in (e r) + (e 0 \cdots e (r - 1))`. -/
 private theorem natCast_mem_span_sup (h : IsTransversalChain p e v) {r : ℕ} (hr : 0 < r) :
     (p : R) ∈ span {e r} ⊔ span {∏ s ∈ range r, e s} := by
   -- Modulo `p`, `e r = e 0 ^ (p ^ r)` is a multiple of
@@ -234,8 +246,8 @@ private theorem natCast_mem_span_sup (h : IsTransversalChain p e v) {r : ℕ} (h
   exact sub_mem (mem_sup_left (mem_span_singleton_self _))
     (mem_sup_right (mul_mem_right _ _ (mem_span_singleton_self _)))
 
-/-- Let `E = e 0 ⋯ e (r - 1)` with every `e k` a nonzerodivisor. If `x ∈ (E)` and
-`p x ∈ (E ^ 2)`, then `x ∈ (E ^ 2)`. -/
+/-- Let $`E = e 0 \cdots e (r - 1)` with every $`e(k)` a nonzerodivisor. If $`x \in (E)` and
+$`p x \in (E^2)`, then $`x \in (E^2)`. -/
 private theorem mem_span_sq_of_natCast_mul_mem (h : IsTransversalChain p e v)
     (he : ∀ k, e k ∈ nonZeroDivisors R) (r : ℕ) {x : R}
     (hx : x ∈ span {∏ s ∈ range r, e s})
@@ -254,8 +266,8 @@ private theorem mem_span_sq_of_natCast_mul_mem (h : IsTransversalChain p e v)
   obtain ⟨c, rfl⟩ := mem_span_singleton'.mp ha
   exact mem_span_singleton'.mpr ⟨c, by ring⟩
 
-/-- Let `E = e 0 ⋯ e (r - 1)` with every `e k` a nonzerodivisor. Then
-`(E ^ 2) ∩ (E · e r) ⊆ (E · E · e r)`. -/
+/-- Let $`E = e 0 \cdots e (r - 1)` with every $`e(k)` a nonzerodivisor. Then
+$`(E^2) \cap (E \cdot e r) \subseteq (E \cdot E \cdot e r)`. -/
 private theorem mem_span_mul_of_mem_span_sq (h : IsTransversalChain p e v)
     (he : ∀ k, e k ∈ nonZeroDivisors R) (r : ℕ) {x : R}
     (hx : x ∈ span {(∏ s ∈ range r, e s) ^ 2})
@@ -283,7 +295,8 @@ namespace Prism
 
 variable {p : ℕ} [hp : Fact p.Prime] {B : Type*} [CommRing B] [DeltaRing p B] {P : Prism p B}
 
-/-- If `t I ⊆ (d)` for the ideal `I` of a prism, then `φ^k(t) φ^k(I) B ⊆ (φ^k(d))`. -/
+/-- If $`t I \subseteq (d)` for the ideal $`I` of a prism, then
+$`\varphi^k(t) \varphi^k(I) B \subseteq (\varphi^k(d))`. -/
 private theorem frobeniusIdeal_le_colon {d t : B} (htd : ∀ x ∈ P.ideal, t * x ∈ span {d})
     (k : ℕ) :
     frobeniusIdeal (frobenius p B) P.ideal k ≤
@@ -295,8 +308,8 @@ private theorem frobeniusIdeal_le_colon {d t : B} (htd : ∀ x ∈ P.ideal, t * 
     map_mul]
   exact mul_mem_left _ _ (mem_span_singleton_self _)
 
-/-- Near a maximal ideal `m`, the ideal `φ^k(I) B` of a prism is generated by `φ^k(d)` for a local
-generator `d` of `I`. -/
+/-- Near a maximal ideal {lean}`m`, the ideal $`\varphi^k(I) B` of a prism is generated by
+$`\varphi^k(d)` for a local generator {lean}`d` of $`I`. -/
 private theorem map_frobeniusIdeal_eq_span (m : Ideal B) [m.IsMaximal] {d t : B}
     (hd : d ∈ P.ideal) (ht : t ∉ m) (htd : ∀ x ∈ P.ideal, t * x ∈ span {d}) (k : ℕ) :
     (frobeniusIdeal (frobenius p B) P.ideal k).map (algebraMap B (Localization.AtPrime m)) =
@@ -313,17 +326,18 @@ private theorem map_frobeniusIdeal_eq_span (m : Ideal B) [m.IsMaximal] {d t : B}
   · exact (IsLocalization.AtPrime.isUnit_to_map_iff _ m _).mpr
       ((frobenius_pow_mem_iff_of_natCast_mem hm hpm k).not.mpr ht)
 
-/-- Near a maximal ideal `m`, the ideal `I_r` of a prism is generated by the product of the
-generators of the ideals `φ^s(I) B_m` for `s < r`. -/
+/-- Near a maximal ideal $`m`, the ideal $`I_r` of a prism is generated by the product of the
+generators of the ideals $`\varphi^s(I) B_m` for $`s < r`. -/
 private theorem map_Ir_eq_span {S : Type*} [CommRing S] [Algebra B S] {e : ℕ → S}
     (hspan : ∀ k, (frobeniusIdeal (frobenius p B) P.ideal k).map (algebraMap B S) = span {e k})
     (r : ℕ) :
     (Ir (frobenius p B) P.ideal r).map (algebraMap B S) = span {∏ s ∈ range r, e s} := by
   rw [Ir_def, map_finset_prod, prod_congr rfl fun s _ => hspan s, prod_span_singleton]
 
-/-- Near each maximal ideal `m` of a transversal prism, the images in `B_m` of the iterates
-`φ^k(d)` of a local generator `d` of the ideal form a transversal chain, and generate the ideals
-`φ^k(I) B_m`. Each `φ^k(d)` is a nonzerodivisor in `B_m` provided `φ^k(I) B` is faithful. -/
+/-- Near each maximal ideal {lean}`m` of a transversal prism, the images in $`B_m` of the iterates
+$`\varphi^k(d)` of a local generator $`d` of the ideal form a transversal chain, and generate the
+ideals $`\varphi^k(I) B_m`. Each $`\varphi^k(d)` is a nonzerodivisor in $`B_m` provided
+$`\varphi^k(I) B` is faithful. -/
 private theorem exists_isTransversalChain (hP : P.IsTransversal) (m : Ideal B) [m.IsMaximal] :
     ∃ e v : ℕ → Localization.AtPrime m, IsTransversalChain p e v ∧
       (∀ k, (frobeniusIdeal (frobenius p B) P.ideal k).map
@@ -381,8 +395,8 @@ namespace IsTransversal
 variable (hP : P.IsTransversal)
 include hP
 
-/-- For a transversal prism `(B, I)`, `p` is a nonzerodivisor on `B ⧸ φ^k(I) B` for every `k`
-(Bhatt and Lurie, §2.2). -/
+/-- For a transversal prism $`(B, I)`, {lean}`p` is a nonzerodivisor on $`B / \varphi^k(I) B` for
+every {lean}`k` (Bhatt and Lurie, §2.2). -/
 theorem isLeftRegular_natCast_quotient_frobeniusIdeal (k : ℕ) :
     IsLeftRegular (p : B ⧸ frobeniusIdeal (frobenius p B) P.ideal k) := by
   rw [← map_natCast (Ideal.Quotient.mk _)]
@@ -394,8 +408,9 @@ theorem isLeftRegular_natCast_quotient_frobeniusIdeal (k : ℕ) :
   rw [hspan]
   exact h.mem_of_natCast_mul_mem' k this
 
-/-- For a transversal prism `(B, I)`, the product `I_r = I · φ(I) B ⋯ φ^(r - 1)(I) B` is the
-intersection of its factors (Bhatt and Lurie, §2.2). -/
+/-- For a transversal prism $`(B, I)`, the product
+$`I_r = I \cdot \varphi(I) B \cdots \varphi^{r - 1}(I) B` is the intersection of its factors (Bhatt
+and Lurie, §2.2). -/
 theorem Ir_eq_iInf (r : ℕ) :
     Ir (frobenius p B) P.ideal r = ⨅ s < r, frobeniusIdeal (frobenius p B) P.ideal s := by
   refine le_antisymm (Ir_le_iInf _ _ r) fun x hx => Ideal.mem_of_localization_maximal fun m _ => ?_
@@ -404,15 +419,15 @@ theorem Ir_eq_iInf (r : ℕ) :
   simp only [Submodule.mem_iInf] at hx ⊢
   exact fun s hs => hspan s ▸ mem_map_of_mem _ (hx s hs)
 
-/-- For a transversal prism `(B, I)`, `I_r ∩ φ^r(I) B = I_(r + 1)`: the map
-`φ^r(I) B / I_(r + 1) → B / I_r` is injective. -/
+/-- For a transversal prism $`(B, I)`, $`I_r \cap \varphi^r(I) B = I_{r + 1}`: the map
+$`\varphi^r(I) B / I_{r + 1} \to B / I_r` is injective. -/
 theorem Ir_inf_frobeniusIdeal (r : ℕ) :
     Ir (frobenius p B) P.ideal r ⊓ frobeniusIdeal (frobenius p B) P.ideal r =
       Ir (frobenius p B) P.ideal (r + 1) := by
   rw [hP.Ir_eq_iInf, hP.Ir_eq_iInf, Nat.iInf_lt_succ]
 
-/-- For a transversal prism `(B, I)`, `p` is a nonzerodivisor on `B ⧸ I_r` for every `r`
-(Bhatt and Lurie, §2.2). -/
+/-- For a transversal prism $`(B, I)`, {lean}`p` is a nonzerodivisor on $`B / I_r` for every
+{lean}`r` (Bhatt and Lurie, §2.2). -/
 theorem isLeftRegular_natCast_quotient_Ir (r : ℕ) :
     IsLeftRegular (p : B ⧸ Ir (frobenius p B) P.ideal r) := by
   rw [← map_natCast (Ideal.Quotient.mk _)]
@@ -422,9 +437,9 @@ theorem isLeftRegular_natCast_quotient_Ir (r : ℕ) :
   exact fun s hs => Ideal.Quotient.isLeftRegular_mk_iff.mp (by
     rw [map_natCast]; exact hP.isLeftRegular_natCast_quotient_frobeniusIdeal s) a (ha s hs)
 
-/-- For a transversal prism `(B, I)`, `B ⧸ φ(I_r) B` has no `p`-torsion. Since
-`I · φ(I_r) B = I_(r + 1)` and `B ⧸ I_(r + 1)` has no `p`-torsion, this follows by cancelling the
-invertible ideal `I`. -/
+/-- For a transversal prism $`(B, I)`, $`B / \varphi(I_r) B` has no {lean}`p`-torsion. Since
+$`I \cdot \varphi(I_r) B = I_{r + 1}` and $`B / I_{r + 1}` has no {lean}`p`-torsion, this follows by
+cancelling the invertible ideal $`I`. -/
 theorem isLeftRegular_natCast_quotient_map_Ir (r : ℕ) :
     IsLeftRegular (p : B ⧸ (Ir (frobenius p B) P.ideal r).map (frobenius p B)) := by
   rw [← map_natCast (Ideal.Quotient.mk _)]
@@ -438,8 +453,8 @@ theorem isLeftRegular_natCast_quotient_map_Ir (r : ℕ) :
   rw [hab]
   exact mul_mem_mul hb ha
 
-/-- For a transversal prism `(B, I)`, `φ^r(I) B + I_r = (p) + I_r`: the image of `φ^r(I) B` in
-`B ⧸ I_r` is generated by `p`. -/
+/-- For a transversal prism $`(B, I)`, $`\varphi^r(I) B + I_r = (p) + I_r`: the image of
+$`\varphi^r(I) B` in $`B / I_r` is generated by {lean}`p`. -/
 theorem frobeniusIdeal_sup_Ir (r : ℕ) :
     frobeniusIdeal (frobenius p B) P.ideal r ⊔ Ir (frobenius p B) P.ideal r =
       span {(p : B)} ⊔ Ir (frobenius p B) P.ideal r := by
@@ -452,8 +467,8 @@ theorem frobeniusIdeal_sup_Ir (r : ℕ) :
     rw [Ideal.map_sup, hspan, map_Ir_eq_span hspan, map_natCast]
     exact h.natCast_mem_span_sup hr
 
-/-- For a transversal prism `(B, I)`, each ideal `φ^k(I) B` is a faithful `B`-module, so
-its local generators `φ^k(d)` are nonzerodivisors (Bhatt and Lurie, §2.2). -/
+/-- For a transversal prism $`(B, I)`, each ideal $`\varphi^k(I) B` is a faithful {lean}`B`-module,
+so its local generators $`\varphi^k(d)` are nonzerodivisors (Bhatt and Lurie, §2.2). -/
 theorem faithfulSMul_frobeniusIdeal (k : ℕ) :
     FaithfulSMul B (frobeniusIdeal (frobenius p B) P.ideal k) := by
   rw [← Module.annihilator_eq_bot]
@@ -481,8 +496,8 @@ theorem faithfulSMul_frobeniusIdeal (k : ℕ) :
   simp only [Submodule.coe_smul, smul_eq_mul, Submodule.coe_zero, mul_zero]
   linear_combination hzJ y y.property
 
-/-- Near each maximal ideal `m` of a transversal prism, the transversal chain generating the ideals
-`φ^k(I) B_m` consists of nonzerodivisors. -/
+/-- Near each maximal ideal {lean}`m` of a transversal prism, the transversal chain generating the
+ideals $`\varphi^k(I) B_m` consists of nonzerodivisors. -/
 private theorem exists_isTransversalChain_mem_nonZeroDivisors (m : Ideal B) [m.IsMaximal] :
     ∃ e v : ℕ → Localization.AtPrime m, IsTransversalChain p e v ∧
       (∀ k, (frobeniusIdeal (frobenius p B) P.ideal k).map
@@ -492,7 +507,7 @@ private theorem exists_isTransversalChain_mem_nonZeroDivisors (m : Ideal B) [m.I
   exact ⟨e, v, h, hspan, fun k => mem_nonZeroDivisors_iff_right.mpr fun z hz =>
     he k (hP.faithfulSMul_frobeniusIdeal k) z (by rwa [mul_comm])⟩
 
-/-- For a transversal prism `(B, I)`, if `x ∈ I_r` and `p x ∈ I_r ^ 2`, then `x ∈ I_r ^ 2`. -/
+/-- For a transversal prism $`(B, I)`, if $`x \in I_r` and $`p x \in I_r^2`, then $`x \in I_r^2`. -/
 theorem mem_Ir_sq_of_natCast_mul_mem (r : ℕ) {x : B} (hx : x ∈ Ir (frobenius p B) P.ideal r)
     (hpx : (p : B) * x ∈ Ir (frobenius p B) P.ideal r ^ 2) :
     x ∈ Ir (frobenius p B) P.ideal r ^ 2 := by
@@ -505,7 +520,7 @@ theorem mem_Ir_sq_of_natCast_mul_mem (r : ℕ) {x : B} (hx : x ∈ Ir (frobenius
   rw [Ideal.map_pow, map_Ir_eq_span hspan, span_singleton_pow]
   exact h.mem_span_sq_of_natCast_mul_mem he r hx' hpx'
 
-/-- For a transversal prism `(B, I)`, `I_r ^ 2 ∩ I_(r + 1) = I_r I_(r + 1)`. -/
+/-- For a transversal prism $`(B, I)`, $`I_r^2 \cap I_{r + 1} = I_r I_{r + 1}`. -/
 theorem Ir_sq_inf_Ir_succ (r : ℕ) :
     Ir (frobenius p B) P.ideal r ^ 2 ⊓ Ir (frobenius p B) P.ideal (r + 1) =
       Ir (frobenius p B) P.ideal r * Ir (frobenius p B) P.ideal (r + 1) := by
@@ -521,7 +536,8 @@ theorem Ir_sq_inf_Ir_succ (r : ℕ) :
     span_singleton_mul_span_singleton]
   exact h.mem_span_mul_of_mem_span_sq he r hx₁' hx₂'
 
-/-- For a transversal prism `(B, I)`, the conormal module `I_r / I_r ^ 2` has no `p`-torsion. -/
+/-- For a transversal prism $`(B, I)`, the conormal module $`I_r / I_r^2` has no {lean}`p`-torsion.
+-/
 theorem isSMulRegular_cotangent_Ir (r : ℕ) :
     IsSMulRegular (Ir (frobenius p B) P.ideal r).Cotangent (p : B) := by
   refine IsSMulRegular.of_right_eq_zero_of_smul fun x hx => ?_
@@ -531,10 +547,10 @@ theorem isSMulRegular_cotangent_Ir (r : ℕ) :
   exact hP.mem_Ir_sq_of_natCast_mul_mem r x.property (by simpa using hx)
 
 open Pointwise in
-/-- The **divided transition map** `c_r : I_(r + 1) / I_(r + 1) ^ 2 → I_r / I_r ^ 2` of a
-transversal prism: the map induced by the inclusion `I_(r + 1) ⊆ I_r`, divided by `p`. It is
-characterized by `TauCeti.Prism.IsTransversal.natCast_smul_cotangentTransition` and
-`TauCeti.Prism.IsTransversal.eq_cotangentTransition_iff` (Bhatt and Lurie, §2.2). -/
+/-- The *divided transition map* $`c_r : I_{r + 1} / I_{r + 1}^2 \to I_r / I_r^2` of a transversal
+prism: the map induced by the inclusion $`I_{r + 1} \subseteq I_r`, divided by {lean}`p`. It is
+characterized by {forward}`TauCeti.Prism.IsTransversal.natCast_smul_cotangentTransition` and
+{forward}`TauCeti.Prism.IsTransversal.eq_cotangentTransition_iff` (Bhatt and Lurie, §2.2). -/
 noncomputable def cotangentTransition (r : ℕ) :
     (Ir (frobenius p B) P.ideal (r + 1)).Cotangent →ₗ[B]
       (Ir (frobenius p B) P.ideal r).Cotangent :=
@@ -546,7 +562,7 @@ noncomputable def cotangentTransition (r : ℕ) :
         (range_mapCotangent_Ir_succ_le P.ideal (isFrobeniusLift_frobenius p B) r ⟨x, rfl⟩)
       exact ⟨y, by rw [DistribSMul.toLinearMap_apply]; exact hy⟩
 
-/-- `p c_r(x)` is the image of `x` under the map `I_(r + 1) / I_(r + 1) ^ 2 → I_r / I_r ^ 2`
+/-- $`p c_r(x)` is the image of {lean}`x` under the map $`I_{r + 1} / I_{r + 1}^2 \to I_r / I_r^2`
 induced by the inclusion. -/
 @[simp]
 theorem natCast_smul_cotangentTransition (r : ℕ)
@@ -562,8 +578,8 @@ theorem natCast_smul_cotangentTransition (r : ℕ)
       (h := hP.isSMulRegular_cotangent_Ir r), e.apply_symm_apply]
   exact LinearMap.codRestrict_apply _ _ x
 
-/-- `c_r(x)` is the unique `y` with `p y` equal to the image of `x` under the map induced by the
-inclusion `I_(r + 1) ⊆ I_r`. -/
+/-- $`c_r(x)` is the unique {lean}`y` with {lean}`(p : B) • y` equal to the image of {lean}`x` under
+the map induced by the inclusion $`I_{r + 1} \subseteq I_r`. -/
 theorem eq_cotangentTransition_iff (r : ℕ) {x : (Ir (frobenius p B) P.ideal (r + 1)).Cotangent}
     {y : (Ir (frobenius p B) P.ideal r).Cotangent} :
     y = hP.cotangentTransition r x ↔ (p : B) • y =
@@ -572,7 +588,7 @@ theorem eq_cotangentTransition_iff (r : ℕ) {x : (Ir (frobenius p B) P.ideal (r
   rw [← hP.natCast_smul_cotangentTransition r x]
   exact (hP.isSMulRegular_cotangent_Ir r).eq_iff.symm
 
-/-- The divided transition map `c_r` is surjective (Bhatt and Lurie, §2.2). -/
+/-- The divided transition map $`c_r` is surjective (Bhatt and Lurie, §2.2). -/
 theorem cotangentTransition_surjective (r : ℕ) :
     Function.Surjective (hP.cotangentTransition r) := by
   intro y
@@ -589,8 +605,8 @@ theorem cotangentTransition_surjective (r : ℕ) :
   have hsub : (p : B) * y - y * f = y * g := by rw [← hfg]; ring
   simpa [hsub, sq] using mul_mem_mul y.property hg
 
-/-- The kernel of the divided transition map `c_r` is `I_r (I_(r + 1) / I_(r + 1) ^ 2)`, so that
-`c_r` induces an isomorphism `I_(r + 1) / I_r I_(r + 1) ≃ I_r / I_r ^ 2` (Bhatt and Lurie,
+/-- The kernel of the divided transition map $`c_r` is $`I_r (I_{r + 1} / I_{r + 1}^2)`, so that
+$`c_r` induces an isomorphism $`I_{r + 1} / I_r I_{r + 1} \simeq I_r / I_r^2` (Bhatt and Lurie,
 §2.2). -/
 theorem ker_cotangentTransition (r : ℕ) :
     LinearMap.ker (hP.cotangentTransition r) = Ir (frobenius p B) P.ideal r • ⊤ := by

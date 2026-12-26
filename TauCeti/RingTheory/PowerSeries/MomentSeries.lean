@@ -50,7 +50,8 @@ do not cancel.
   power sum, for the roots $`\beta`.
 * {forward}`TauCeti.sum_coeff_momentDenominator_mul_sum_mul_pow_eq_zero`: every weighted moment
   sequence $`\sum_i c(i) \beta(i)^n`, the zeroth moment included, satisfies the linear recurrence
-  whose coefficients are those of $`D`, from `n = Fintype.card ι` on.
+  whose coefficients are those of $`D`, from $`n = |\iota|` on, where $`|\iota|` is
+  {name}`Fintype.card` of $`\iota`.
 * {forward}`TauCeti.coe_weightedMomentSeries`: over a field, $`G` is the Laurent expansion of
   $`B / D`.
 * {forward}`TauCeti.eval_momentNumerator_div_eval_momentDenominator`: $`B(z) / D(z)` is the sum of
@@ -269,7 +270,8 @@ theorem momentDenominator_mul_weightedMomentSeries [DecidableEq ι] (β c : ι �
 /-- *Newton's identities with the zeroth power sum* for a finite family of roots {lean}`β`, repeated
 and zero roots allowed: if $`c(k)` are the coefficients of
 $`\operatorname{momentDenominator}(\beta) = \prod_i (1 - \beta_i X)`, then in every degree
-{lean}`m`, `∑ k ∈ range (m + 1), c k * ∑ᵢ βᵢ ^ (m - k) = (Fintype.card ι - m) * c m`. -/
+{lean}`m`, $`\sum_{k=0}^{m} c(k) \sum_i \beta_i^{m - k} = (|\iota| - m) \cdot c(m)`, where
+$`|\iota|` is {lean}`Fintype.card ι`. -/
 theorem sum_coeff_momentDenominator_mul_sum_pow (β : ι → R) (m : ℕ) :
     ∑ k ∈ range (m + 1), (momentDenominator β).coeff k * ∑ i, β i ^ (m - k) =
       ((Fintype.card ι : R) - m) * (momentDenominator β).coeff m := by

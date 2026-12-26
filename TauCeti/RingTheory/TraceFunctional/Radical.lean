@@ -10,22 +10,25 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+
 /-!
 # Radicals of tracial linear functionals
 
-For a tracial linear functional `τ : A →ₗ[R] R`, its trace radical consists of the elements
-`x` with `τ (x * y) = 0` for every `y`. It is a two-sided ideal, not merely the kernel of `τ`.
-The induced functional on the quotient is tracial and its multiplication pairing is
-nondegenerate. No positivity, finite dimensionality or field hypothesis is required.
+For a tracial linear functional $`\tau`, an $`R`-linear map from $`A` to $`R`,, its trace radical
+consists of the elements $`x` with $`\tau(x \cdot y) = 0` for every $`y`. It is a two-sided ideal,
+not merely the kernel of $`\tau`. The induced functional on the quotient is tracial and its
+multiplication pairing is nondegenerate. No positivity, finite dimensionality or field hypothesis is
+required.
 
 The radical is the largest left ideal (and, being two-sided, the largest two-sided ideal) on
-which `τ` vanishes. Under a surjective trace-preserving algebra map it pulls back exactly;
+which $`\tau` vanishes. Under a surjective trace-preserving algebra map it pulls back exactly;
 without surjectivity only one inclusion is asserted. These facts allow algebraic trace quotients
 to be compared before any completion.
 
 ## References
 
-* M. Geck and G. Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras*,
+* M. Geck and G. Pfeiffer, _Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras_,
   OUP (2000), Section 7.1, for trace forms on symmetric algebras.
 -/
 
@@ -33,9 +36,9 @@ public section
 
 namespace LinearMap
 
-/-- Precomposing a linear map `τ` with `τ (x * y) = τ (y * x)` with an algebra map preserves this
-identity. The values of `τ` lie in an arbitrary module; a tracial linear functional is the case of
-values in the scalars. -/
+/-- Precomposing a linear map {lean}`τ` with $`\tau(x \cdot y) = \tau(y \cdot x)` with an algebra
+map preserves this identity. The values of {lean}`τ` lie in an arbitrary module; a tracial linear
+functional is the case of values in the scalars. -/
 theorem comp_algHom_mul_comm {R A B N : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [Semiring B] [Algebra R B] [AddCommMonoid N] [Module R N] (τ : A →ₗ[R] N)
     (hτ : ∀ x y, τ (x * y) = τ (y * x)) (f : B →ₐ[R] A) (x y : B) :
@@ -63,7 +66,8 @@ theorem mem_traceRadical {x : A} :
 instance : (τ.traceRadical hτ).IsTwoSided where
   mul_mem_of_left b hx y := by simpa only [mul_assoc] using hx (b * y)
 
-/-- The underlying coefficient submodule is the kernel of `x ↦ (y ↦ τ (x * y))`. -/
+/-- The underlying coefficient submodule is the kernel of
+{lean}`fun x : A => fun y : A => τ (x * y)`. -/
 theorem traceRadical_restrictScalars_eq_ker :
     (τ.traceRadical hτ).restrictScalars R = ker ((LinearMap.mul R A).compr₂ τ) := by
   ext x

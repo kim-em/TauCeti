@@ -10,49 +10,56 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import TauCeti.Algebra.Algebra.Tower
 public import TauCeti.RingTheory.Pure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure ring homomorphisms
 
-A ring homomorphism `f : R →+* S` of commutative rings is *pure* if it is pure as a map of
-`R`-modules (`LinearMap.IsPure`): for every `R`-module `P`, the map `P → P ⊗[R] S` is injective.
-Pure ring maps are injective, every faithfully flat ring map is pure, and a ring map is faithfully
-flat exactly when it is flat and pure. Purity is what makes contracted ideals and, more generally,
-injectivity survive base change; it is the condition in the direct summand theorem.
+A ring homomorphism $`f` from $`R` to $`S` of commutative rings is _pure_ if it is pure as a map of
+$`R`-modules ({name}`LinearMap.IsPure`): for every $`R`-module $`P`, the map
+$`P \to P \otimes_{R} S` is injective. Pure ring maps are injective, every faithfully flat ring map
+is pure, and a ring map is faithfully flat exactly when it is flat and pure. Purity is what makes
+contracted ideals and, more generally, injectivity survive base change; it is the condition in the
+direct summand theorem.
 
 ## Main definitions
 
-* `RingHom.IsPure`: `f : R →+* S` is pure if `R → S` is a pure map of `R`-modules.
+* {forward}`RingHom.IsPure`: $`f` from $`R` to $`S` is pure if $`R \to S` is a pure map of
+  $`R`-modules.
 
 ## Main results
 
-* `RingHom.IsPure.injective_tensorProduct_mk`, `RingHom.isPure_algebraMap_iff_forall_injective`:
-  `R → S` is pure iff `P → S ⊗[R] P` is injective for every `R`-module `P`.
-* `RingHom.isPure_algebraMap_iff_forall_injective_algebraMap`: `R → S` is pure iff
-  `R' → R' ⊗[R] S` is injective for every commutative `R`-algebra `R'`.
-* `RingHom.IsPure.injective`, `RingHom.IsPure.id`, `RingHom.IsPure.comp`,
-  `RingHom.IsPure.of_comp`: pure ring maps are injective, contain the identities, are closed
-  under composition, and if `g ∘ f` is pure then so is `f`.
-* `RingHom.IsPure.algebraMap_tensorProduct`: purity is stable under base change.
-* `RingHom.IsPure.comap_map_eq_self`: along a pure map, every ideal is contracted from its
+* {forward}`RingHom.IsPure.injective_tensorProduct_mk`,
+  {forward}`RingHom.isPure_algebraMap_iff_forall_injective`: $`R \to S` is pure iff
+  $`P \to S \otimes_{R} P` is injective for every $`R`-module $`P`.
+* {forward}`RingHom.isPure_algebraMap_iff_forall_injective_algebraMap`: $`R \to S` is pure iff
+  $`R' \to R' \otimes_{R} S` is injective for every commutative $`R`-algebra $`R'`.
+* {forward}`RingHom.IsPure.injective`, {forward}`RingHom.IsPure.id`, {forward}`RingHom.IsPure.comp`,
+  {forward}`RingHom.IsPure.of_comp`: pure ring maps are injective, contain the identities, are
+  closed under composition, and if $`g \circ f` is pure then so is $`f`.
+* {forward}`RingHom.IsPure.algebraMap_tensorProduct`: purity is stable under base change.
+* {forward}`RingHom.IsPure.comap_map_eq_self`: along a pure map, every ideal is contracted from its
   extension.
-* `RingHom.IsPure.exists_isPrime_le_of_not_isUnit`: for a pure map `f` out of a domain and a
-  nonzero nonunit `t`, some prime of the target not containing `f t` specializes to one containing
-  it.
-* `RingHom.IsPure.of_bijective`, `RingHom.IsPure.containsIdentities`,
-  `RingHom.IsPure.stableUnderComposition`, `RingHom.IsPure.respectsIso`,
-  `RingHom.IsPure.isStableUnderBaseChange`: the same laws as properties of ring homomorphisms.
-* `RingHom.FaithfullyFlat.isPure`, `RingHom.faithfullyFlat_iff_flat_and_isPure`: a ring map is
-  faithfully flat iff it is flat and pure.
-* `Module.Flat.of_isPure_algebraMap_of_flat`, `RingHom.Flat.of_comp_of_isPure`: if `R → T` is
-  flat and factors through `R → S` with `S → T` pure, then `R → S` is flat. This is the ring
-  form of `LinearMap.IsPure.flat_of_flat`.
+* {forward}`RingHom.IsPure.exists_isPrime_le_of_not_isUnit`: for a pure map $`f` out of a domain and
+  a nonzero nonunit $`t`, some prime of the target not containing $`f(t)` specializes to one
+  containing it.
+* {forward}`RingHom.IsPure.of_bijective`, {forward}`RingHom.IsPure.containsIdentities`,
+  {forward}`RingHom.IsPure.stableUnderComposition`, {forward}`RingHom.IsPure.respectsIso`,
+  {forward}`RingHom.IsPure.isStableUnderBaseChange`: the same laws as properties of ring
+  homomorphisms.
+* {forward}`RingHom.FaithfullyFlat.isPure`, {forward}`RingHom.faithfullyFlat_iff_flat_and_isPure`: a
+  ring map is faithfully flat iff it is flat and pure.
+* {forward}`Module.Flat.of_isPure_algebraMap_of_flat`, {forward}`RingHom.Flat.of_comp_of_isPure`: if
+  $`R \to T` is flat and factors through $`R \to S` with $`S \to T` pure, then $`R \to S` is flat.
+  This is the ring form of {name}`LinearMap.IsPure.flat_of_flat`.
 
 ## References
 
-* Y. André, *La conjecture du facteur direct*, Publ. Math. IHÉS 127 (2018), Annexe A,
+* Y. André, _La conjecture du facteur direct_, Publ. Math. IHÉS 127 (2018), Annexe A,
   Lemme A.2.1.
-* The Stacks Project, Section *Universally injective module maps*.
+* The Stacks Project, Section _Universally injective module maps_.
 -/
 
 public section
@@ -65,13 +72,14 @@ namespace RingHom
 
 variable {R : Type u} {S : Type v} {T : Type*} [CommRing R] [CommRing S] [CommRing T]
 
-/-- A ring homomorphism `f : R →+* S` is *pure* if it is pure as a map of `R`-modules: the map
-`P ⊗[R] R → P ⊗[R] S` is injective for every `R`-module `P` (`LinearMap.IsPure`). -/
+/-- A ring homomorphism {lean}`f : R →+* S` is _pure_ if it is pure as a map of {lean}`R`-modules:
+the map $`P \otimes_{R} R \to P \otimes_{R} S` is injective for every {lean}`R`-module $`P`
+({name}`LinearMap.IsPure`). -/
 def IsPure (f : R →+* S) : Prop :=
   letI := f.toAlgebra
   (Algebra.linearMap R S).IsPure
 
-/-- The structure map of an algebra is pure iff it is pure as a map of `R`-modules. -/
+/-- The structure map of an algebra is pure iff it is pure as a map of {lean}`R`-modules. -/
 theorem isPure_algebraMap_iff [Algebra R S] :
     (algebraMap R S).IsPure ↔ (Algebra.linearMap R S).IsPure := by
   rw [IsPure, toAlgebra_algebraMap]
@@ -80,15 +88,15 @@ section Algebra
 
 variable [Algebra R S]
 
-/-- If `R → S` is pure, then `P → S ⊗[R] P`, `p ↦ 1 ⊗ p`, is injective for every `R`-module `P`,
-in any universe. -/
+/-- If $`R \to S` is pure, then $`P \to S \otimes_{R} P`, $`p \mapsto 1 \otimes p`, is injective for
+every {lean}`R`-module {lean}`P`, in any universe. -/
 theorem IsPure.injective_tensorProduct_mk (h : (algebraMap R S).IsPure) (P : Type*)
     [AddCommGroup P] [Module R P] : Function.Injective (TensorProduct.mk R S P 1) := by
   rw [injective_mk_one_iff]
   exact (isPure_algebraMap_iff.mp h).rTensor_injective P
 
-/-- `R → S` is pure if and only if `P → S ⊗[R] P`, `p ↦ 1 ⊗ p`, is injective for every
-`R`-module `P`. -/
+/-- $`R \to S` is pure if and only if $`P \to S \otimes_{R} P`, $`p \mapsto 1 \otimes p`, is
+injective for every {lean}`R`-module $`P`. -/
 theorem isPure_algebraMap_iff_forall_injective :
     (algebraMap R S).IsPure ↔ ∀ (P : Type u) [AddCommGroup P] [Module R P],
       Function.Injective (TensorProduct.mk R S P 1) := by
@@ -97,17 +105,17 @@ theorem isPure_algebraMap_iff_forall_injective :
   intro P _ _
   exact (LinearMap.lTensor_inj_iff_rTensor_inj P _).mpr ((injective_mk_one_iff P S).mp (H P))
 
-/-- If `R → S` is pure, then `R' → R' ⊗[R] S` is injective for every commutative `R`-algebra `R'`,
-in any universe. -/
+/-- If $`R \to S` is pure, then $`R' \to R' \otimes_{R} S` is injective for every commutative
+{lean}`R`-algebra {lean}`R'`, in any universe. -/
 theorem IsPure.injective_algebraMap_tensorProduct (h : (algebraMap R S).IsPure) (R' : Type*)
     [CommRing R'] [Algebra R R'] : Function.Injective (algebraMap R' (R' ⊗[R] S)) := by
   have := (isPure_algebraMap_iff.mp h).lTensor_injective R'
   rw [← Algebra.TensorProduct.linearMap_comp_rid, LinearMap.coe_comp] at this
   exact this.of_comp_right (Algebra.TensorProduct.rid R R R').surjective
 
-/-- `R → S` is pure if and only if `R' → R' ⊗[R] S` is injective for every commutative
-`R`-algebra `R'`. For the converse, an `R`-module `P` is a direct summand of the trivial
-square-zero extension `R ⊕ P`. -/
+/-- $`R \to S` is pure if and only if $`R' \to R' \otimes_{R} S` is injective for every commutative
+{lean}`R`-algebra $`R'`. For the converse, an {lean}`R`-module $`P` is a direct summand of the
+trivial square-zero extension $`R \oplus P`. -/
 theorem isPure_algebraMap_iff_forall_injective_algebraMap :
     (algebraMap R S).IsPure ↔ ∀ (R' : Type u) [CommRing R'] [Algebra R R'],
       Function.Injective (algebraMap R' (R' ⊗[R] S)) := by
@@ -124,7 +132,7 @@ theorem isPure_algebraMap_iff_forall_injective_algebraMap :
   ext p
   simp [Algebra.TensorProduct.algebraMap_apply]
 
-/-- If `R → S` is pure, then so is its base change `R' → R' ⊗[R] S`. -/
+/-- If $`R \to S` is pure, then so is its base change $`R' \to R' \otimes_{R} S`. -/
 theorem IsPure.algebraMap_tensorProduct (h : (algebraMap R S).IsPure) (R' : Type*)
     [CommRing R'] [Algebra R R'] : (algebraMap R' (R' ⊗[R] S)).IsPure := by
   rw [isPure_algebraMap_iff]
@@ -159,7 +167,7 @@ theorem comp {f : R →+* S} {g : S →+* T} (hf : f.IsPure) (hg : g.IsPure) : (
     IsScalarTower.linearMap_eq_restrictScalars_comp R S T]
   exact (LinearMap.IsPure.restrictScalars hg).comp hf
 
-/-- If `g ∘ f` is pure, then `f` is pure. -/
+/-- If $`g \circ f` is pure, then {lean}`f` is pure. -/
 theorem of_comp {f : R →+* S} {g : S →+* T} (h : (g.comp f).IsPure) : f.IsPure := by
   algebraize [f, g, g.comp f]
   rw [← algebraMap_toAlgebra (g.comp f), isPure_algebraMap_iff,
@@ -190,7 +198,7 @@ theorem isStableUnderBaseChange : IsStableUnderBaseChange IsPure :=
 
 open Algebra.TensorProduct in
 /-- Along a pure ring homomorphism, the extension of an ideal contracts to the ideal itself.
-This generalizes `Ideal.comap_map_eq_self_of_faithfullyFlat`. -/
+This generalizes {name}`Ideal.comap_map_eq_self_of_faithfullyFlat`. -/
 theorem comap_map_eq_self {f : R →+* S} (hf : f.IsPure) (I : Ideal R) : (I.map f).comap f = I := by
   algebraize [f]
   rw [← algebraMap_toAlgebra f] at hf ⊢
@@ -202,9 +210,10 @@ theorem comap_map_eq_self {f : R →+* S} (hf : f.IsPure) (I : Ideal R) : (I.map
   rw [map_zero, ← (quotIdealMapEquivTensorQuot S I).symm.map_eq_zero_iff]
   simp [← Algebra.algebraMap_eq_smul_one, hx]
 
-/-- Let `f : R →+* S` be pure, with `R` a domain, and let `t` be a nonzero nonunit of `R`. Then
-some prime of `S` not containing `f t` is contained in a prime containing `f t`. On spectra: the
-open set `D(f t)` of `Spec S` has a point specializing into the closed set `V(f t)`. -/
+/-- Let {lean}`f : R →+* S` be pure, with {lean}`R` a domain, and let {lean}`t` be a nonzero nonunit
+of {lean}`R`. Then some prime of {lean}`S` not containing {lean}`f t` is contained in a prime
+containing {lean}`f t`. On spectra: the open set $`D(f(t))` of $`\operatorname{Spec} S` has a point
+specializing into the closed set $`V(f(t))`. -/
 theorem exists_isPrime_le_of_not_isUnit [IsDomain R] {f : R →+* S} (hf : f.IsPure) {t : R}
     (ht : ¬IsUnit t) (ht0 : t ≠ 0) :
     ∃ P Q : Ideal S, P.IsPrime ∧ Q.IsPrime ∧ P ≤ Q ∧ f t ∉ P ∧ f t ∈ Q := by
@@ -269,15 +278,15 @@ namespace Module.Flat
 variable (R S T : Type*) [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra S T]
   [Algebra R T] [IsScalarTower R S T]
 
-/-- **Flatness descends along pure maps.** If `T` is flat over `R` and `S → T` is pure, then `S`
-is flat over `R`. -/
+/-- *Flatness descends along pure maps.* If {lean}`T` is flat over {lean}`R` and $`S \to T` is pure,
+then {lean}`S` is flat over {lean}`R`. -/
 theorem of_isPure_algebraMap_of_flat (h : (algebraMap S T).IsPure) [Flat R T] : Flat R S :=
   ((RingHom.isPure_algebraMap_iff.mp h).restrictScalars (R := R)).flat_of_flat
 
 end Module.Flat
 
-/-- **Flatness descends along pure maps.** If `g ∘ f` is flat and `g` is pure, then `f` is
-flat. -/
+/-- *Flatness descends along pure maps.* If $`g \circ f` is flat and {lean}`g` is pure, then
+{lean}`f` is flat. -/
 theorem RingHom.Flat.of_comp_of_isPure {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     {f : R →+* S} {g : S →+* T} (hgf : (g.comp f).Flat) (hg : g.IsPure) : f.Flat := by
   algebraize [f, g, g.comp f]

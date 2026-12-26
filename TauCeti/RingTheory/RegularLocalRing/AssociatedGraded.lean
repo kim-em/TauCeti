@@ -8,34 +8,42 @@ module
 public import TauCeti.RingTheory.LocalRing.AssociatedGraded
 public import TauCeti.RingTheory.Regular.AssociatedGraded
 public import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The associated graded ring of a regular local ring
 
-Let `(R, 𝔪)` be a regular local ring with residue field `κ = IsLocalRing.ResidueField R`, and let
-`x₁, …, x_d` be a regular system of parameters, that is, `d = dim R` elements generating `𝔪`.
-The associated graded
-ring `gr_𝔪 R = ⨁ ν, 𝔪ᵛ ⧸ 𝔪ᵛ⁺¹` is a `κ`-algebra through its degree-zero part, and sending `Xᵢ` to
-the degree-one class of `xᵢ` is a `κ`-algebra isomorphism `κ[X₁, …, X_d] ≃ gr_𝔪 R`. No coefficient
+Let $`(R, \mathfrak{m})` be a regular local ring with residue field $`\kappa`, i.e.
+{name}`IsLocalRing.ResidueField` of $`R`, and let $`x_1, \ldots, x_d` be a regular system of
+parameters, that is, $`d = \dim R` elements generating $`\mathfrak{m}`. The associated graded ring
+$`gr_{\mathfrak{m}} R = \bigoplus \nu, \mathfrak{m}^v / \mathfrak{m}^{v+1}` is a $`\kappa`-algebra
+through its degree-zero part, and sending $`X_i` to the degree-one class of $`x_i` is a
+$`\kappa`-algebra isomorphism $`\kappa[X_1, \ldots, X_d] \simeq gr_{\mathfrak{m}} R`. No coefficient
 field and no equicharacteristic hypothesis is needed: the parameters form a regular sequence, whose
-associated graded ring is a polynomial ring over `κ`.
+associated graded ring is a polynomial ring over $`\kappa`.
 
-Consequently `gr_𝔪 R` is a domain, and initial forms multiply: if `x ∈ 𝔪ʳ \ 𝔪ʳ⁺¹` and
-`y ∈ 𝔪ˢ \ 𝔪ˢ⁺¹`, then `x * y ∉ 𝔪ʳ⁺ˢ⁺¹`. This is the input for the multiplicativity of the order
-function `ord(x) = sup {r : x ∈ 𝔪ʳ}` on a regular local ring.
+Consequently $`gr_{\mathfrak{m}} R` is a domain, and initial forms multiply: if
+$`x \in \mathfrak{m}^r \setminus \mathfrak{m}^{r+1}` and
+$`y \in \mathfrak{m}^s \setminus \mathfrak{m}^{s+1}`, then $`x \cdot y \notin \mathfrak{m}^{r+s+1}`.
+This is the input for the multiplicativity of the order function
+$`\operatorname{ord}(x) = \sup \{r : x \in \mathfrak{m}^r\}` on a regular local ring.
 
 ## Main results
 
-* `TauCeti.IsRegularLocalRing.associatedGradedEquiv`: for a regular system of parameters, the
-  isomorphism `κ[X₁, …, X_d] ≃ₐ[κ] gr_𝔪 R`.
-* `TauCeti.IsRegularLocalRing.map_residue_eq_zero_iff_eval_mem_pow_succ`: a homogeneous form of
-  degree `ν` reduces to zero modulo `𝔪` iff its value on the parameters lies in `𝔪 ^ (ν + 1)`.
-* `TauCeti.IsRegularLocalRing.isDomain_associatedGraded`: `gr_𝔪 R` is a domain.
-* `TauCeti.IsRegularLocalRing.mul_notMem_maximalIdeal_pow_succ`: initial forms multiply.
+* {forward}`TauCeti.IsRegularLocalRing.associatedGradedEquiv`: for a regular system of parameters,
+  the isomorphism $`\kappa[X_1, \ldots, X_d] \simeq gr_{\mathfrak{m}} R` of $`\kappa`-algebras.
+* {forward}`TauCeti.IsRegularLocalRing.map_residue_eq_zero_iff_eval_mem_pow_succ`: a homogeneous
+  form of degree $`\nu` reduces to zero modulo $`\mathfrak{m}` iff its value on the parameters lies
+  in $`\mathfrak{m}^{\nu + 1}`.
+* {forward}`TauCeti.IsRegularLocalRing.isDomain_associatedGraded`: $`gr_{\mathfrak{m}} R` is a
+  domain.
+* {forward}`TauCeti.IsRegularLocalRing.mul_notMem_maximalIdeal_pow_succ`: initial forms multiply.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 14.4 and Theorem 16.2 (i).
+* H. Matsumura, _Commutative Ring Theory_, Theorem 14.4 and Theorem 16.2 (i).
 * [The Stacks Project, Lemma 10.106.1](https://stacks.math.columbia.edu/tag/00NO).
 -/
 
@@ -47,10 +55,12 @@ namespace TauCeti.IsRegularLocalRing
 
 variable {R : Type*} [CommRing R] [IsRegularLocalRing R]
 
-/-- **The associated graded ring of a regular local ring is a polynomial ring.** For a regular
-system of parameters `rs`, that is, at most `spanFinrank 𝔪 = dim R` elements generating `𝔪`, the
-`κ`-algebra map `κ[X₁, …, X_d] → gr_𝔪 R` sending `Xᵢ` to the degree-one class of the `i`-th
-parameter is an isomorphism, where `κ = IsLocalRing.ResidueField R` is the residue field. -/
+/-- *The associated graded ring of a regular local ring is a polynomial ring.* For a regular system
+of parameters {lean}`rs`, that is, at most $`\operatorname{spanFinrank}(\mathfrak{m}) = \dim R`
+elements generating $`\mathfrak{m}`, the $`\kappa`-algebra map
+$`\kappa[X_1, \ldots, X_d] \to gr_{\mathfrak{m}} R` sending $`X_i` to the degree-one class of the
+$`i`-th parameter is an isomorphism, where $`\kappa`, i.e. {name}`IsLocalRing.ResidueField` of $`R`
+is the residue field. -/
 @[stacks 00NO]
 noncomputable def associatedGradedEquiv {rs : List R} (hspan : ofList rs = maximalIdeal R)
     (hlen : rs.length ≤ (maximalIdeal R).spanFinrank) :
@@ -138,7 +148,8 @@ theorem homogeneousComponent_associatedGradedEquiv_symm {rs : List R}
   rw [associatedGradedEquiv_def]
   exact IsWeaklyRegular.homogeneousComponent_associatedGradedEquiv_symm _ hspan ν g
 
-/-- The inverse parameter comparison sends the degree-`ν` summand to degree-`ν` forms. -/
+/-- The inverse parameter comparison sends the degree-{lean}`ν` summand to degree-{lean}`ν` forms.
+-/
 theorem isHomogeneous_associatedGradedEquiv_symm_of {rs : List R}
     (hspan : ofList rs = maximalIdeal R) (hlen : rs.length ≤ (maximalIdeal R).spanFinrank)
     (ν : ℕ) (q : (maximalIdeal R).GradedPiece ν) :
@@ -147,7 +158,8 @@ theorem isHomogeneous_associatedGradedEquiv_symm_of {rs : List R}
   rw [associatedGradedEquiv_def]
   exact IsWeaklyRegular.isHomogeneous_associatedGradedEquiv_symm_of _ hspan ν q
 
-/-- The inverse parameter comparison sends a class from `𝔪ᵛ` to a degree-`ν` form. -/
+/-- The inverse parameter comparison sends a class from $`\mathfrak{m}^v` to a degree-{lean}`ν`
+form. -/
 theorem isHomogeneous_associatedGradedEquiv_symm_mk {rs : List R}
     (hspan : ofList rs = maximalIdeal R) (hlen : rs.length ≤ (maximalIdeal R).spanFinrank)
     (ν : ℕ) (x : ↥(maximalIdeal R ^ ν)) :
@@ -179,8 +191,9 @@ theorem associatedGradedEquiv_symm_mk_eval {rs : List R}
   rw [associatedGradedEquiv_def]
   exact IsWeaklyRegular.associatedGradedEquiv_symm_mk_eval _ hspan hF
 
-/-- A homogeneous polynomial of degree `ν` in a regular system of parameters reduces to zero
-modulo `𝔪` if and only if its evaluation at the parameters lies in `𝔪 ^ (ν + 1)`. -/
+/-- A homogeneous polynomial of degree {lean}`ν` in a regular system of parameters reduces to zero
+modulo $`\mathfrak{m}` if and only if its evaluation at the parameters lies in
+$`\mathfrak{m}^{\nu + 1}`. -/
 theorem map_residue_eq_zero_iff_eval_mem_pow_succ {rs : List R}
     (hspan : ofList rs = maximalIdeal R) (hlen : rs.length ≤ (maximalIdeal R).spanFinrank)
     {ν : ℕ} {F : MvPolynomial (Fin rs.length) R} (hF : F.IsHomogeneous ν) :
@@ -197,9 +210,11 @@ instance isDomain_associatedGraded : IsDomain (maximalIdeal R).AssociatedGraded 
   have hofList : ofList s.toList = maximalIdeal R := by simpa [ofList] using hspan
   exact (associatedGradedEquiv hofList (by simp [hcard])).symm.toMulEquiv.isDomain
 
-/-- **Initial forms multiply.** In a regular local ring, if `x ∈ 𝔪ʳ \ 𝔪ʳ⁺¹` and
-`y ∈ 𝔪ˢ \ 𝔪ˢ⁺¹`, then `x * y ∉ 𝔪ʳ⁺ˢ⁺¹`: the initial form of `x * y` is the nonzero product of
-the initial forms of `x` and `y`. -/
+/-- *Initial forms multiply.* In a regular local ring, if
+$`x \in \mathfrak{m}^r \setminus \mathfrak{m}^{r+1}` and
+$`y \in \mathfrak{m}^s \setminus \mathfrak{m}^{s+1}`, then $`x \cdot y \notin \mathfrak{m}^{r+s+1}`:
+the initial form of $`x \cdot y` is the nonzero product of the initial forms of {lean}`x` and
+{lean}`y`. -/
 theorem mul_notMem_maximalIdeal_pow_succ {x y : R} {r s : ℕ} (hx : x ∈ maximalIdeal R ^ r)
     (hx' : x ∉ maximalIdeal R ^ (r + 1)) (hy : y ∈ maximalIdeal R ^ s)
     (hy' : y ∉ maximalIdeal R ^ (s + 1)) : x * y ∉ maximalIdeal R ^ (r + s + 1) :=

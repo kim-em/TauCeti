@@ -12,59 +12,65 @@ public import TauCeti.RingTheory.Semisimple.Multiplicity
 public import TauCeti.RingTheory.SimpleModule.Basic
 import TauCeti.Algebra.Algebra.Tower
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple modules are determined by their traces
 
-Let `A` be an algebra over a field `k` of characteristic zero. A finite-dimensional semisimple
-`A`-module `M` gives the trace function `a ↦ tr_k (a • · : M → M)` on `A`. This file proves that
-the trace function determines `M` up to isomorphism
-(`IsSemisimpleModule.nonempty_linearEquiv_of_trace_eq`). No finiteness is asked of `A`,
-which is the point: for the group algebra of an infinite group, such as `GL n ℂ`, it is what lets
-characters determine semisimple representations.
+Let $`A` be an algebra over a field $`k` of characteristic zero. A finite-dimensional semisimple
+$`A`-module $`M` gives the trace function $`a \mapsto tr_k (a \cdot \cdot : M \to M)` on $`A`. This
+file proves that the trace function determines $`M` up to isomorphism
+({forward}`IsSemisimpleModule.nonempty_linearEquiv_of_trace_eq`). No finiteness is asked of $`A`,
+which is the point: for the group algebra of an infinite group, such as
+$`\operatorname{GL} n \mathbb{C}`, it is what lets characters determine semisimple representations.
 
-The argument isolates one isotypic type at a time by an element of `A`. For a semisimple module
-`X` finite over its endomorphism ring and a simple module `S`, the projection of `X` onto its
-`S`-isotypic component along the sum of the other isotypic components commutes with every
-endomorphism, because isotypic components are fully invariant. Jacobson density then writes it
-as the action of some `a : A` (`IsSemisimpleModule.exists_forall_smul_eq_ite`): `a` acts
-as the identity on every simple submodule of `X` isomorphic to `S`, and as zero on every other
-simple submodule. Applied to `X = M × N`, the trace of `a` on `M` is the multiplicity of `S` in
-`M` times the dimension of `S`, and likewise on `N`. In characteristic zero equal traces therefore
-give equal multiplicities, and finite semisimple modules with equal multiplicities are isomorphic
-(`IsSemisimpleModule.nonempty_linearEquiv_of_jordanHolderMultiplicity_eq`).
+The argument isolates one isotypic type at a time by an element of $`A`. For a semisimple module
+$`X` finite over its endomorphism ring and a simple module $`S`, the projection of $`X` onto its
+$`S`-isotypic component along the sum of the other isotypic components commutes with every
+endomorphism, because isotypic components are fully invariant. Jacobson density then writes it as
+the action of some $`a : A` ({name}`IsSemisimpleModule.exists_forall_smul_eq_ite`): $`a` acts as the
+identity on every simple submodule of $`X` isomorphic to $`S`, and as zero on every other simple
+submodule. Applied to $`X = M \times N`, the trace of $`a` on $`M` is the multiplicity of $`S` in
+$`M` times the dimension of $`S`, and likewise on $`N`. In characteristic zero equal traces
+therefore give equal multiplicities, and finite semisimple modules with equal multiplicities are
+isomorphic ({name}`IsSemisimpleModule.nonempty_linearEquiv_of_jordanHolderMultiplicity_eq`).
 
-Over any field, the trace of `a` on a semisimple module is `∑ i, [M : T_i] • tr(a | T_i)` for a
-family `T_i` of pairwise non-isomorphic modules covering its simple submodules
-(`IsSemisimpleModule.trace_lsmul_eq_sum`). Over an algebraically closed field of any
+Over any field, the trace of $`a` on a semisimple module is
+$`\sum_i [M : T_i] \bullet \operatorname{tr}(a \mid T_i)` for a family $`T_i` of pairwise
+non-isomorphic modules covering its simple submodules
+({forward}`IsSemisimpleModule.trace_lsmul_eq_sum`). Over an algebraically closed field of any
 characteristic, Burnside's theorem shows that the trace functionals of pairwise non-isomorphic
 finite-dimensional simple modules are linearly independent
-(`IsSemisimpleModule.linearIndependent_trace_lsmul`); over any field this holds when `A` maps
-onto each `End_k(T_i)` (`IsSemisimpleModule.linearIndependent_trace_lsmul_of_surjective`). So
-the traces on a spanning set of `A` determine the multiplicities cast into `k`
-(`IsSemisimpleModule.natCast_eq_of_sum_trace_eq`).
+({forward}`IsSemisimpleModule.linearIndependent_trace_lsmul`); over any field this holds when $`A`
+maps onto each $`\operatorname{End}_k(T_i)`
+({forward}`IsSemisimpleModule.linearIndependent_trace_lsmul_of_surjective`). So the traces on a
+spanning set of $`A` determine the multiplicities cast into $`k`
+({forward}`IsSemisimpleModule.natCast_eq_of_sum_trace_eq`).
 
 ## Main results
 
-* `IsSemisimpleModule.nonempty_linearEquiv_of_trace_eq`: **finite-dimensional semisimple
-  modules over an algebra in characteristic zero with the same traces are isomorphic.**
-* `AlgHom.forall_trace_eq_iff`: in characteristic zero, two finite-dimensional representations of a
-  semisimple algebra have the same traces if and only if a linear equivalence intertwines them.
-* `IsSemisimpleModule.trace_lsmul_eq_sum`: the trace on a semisimple module, computed from the
-  multiplicities of its simple constituents.
-* `IsSemisimpleModule.linearIndependent_trace_lsmul_of_surjective`: over any field, the trace
-  functionals of pairwise non-isomorphic finite-dimensional simple modules on which `A` acts
-  through all `k`-linear endomorphisms are linearly independent.
-* `IsSemisimpleModule.linearIndependent_trace_lsmul`: over an algebraically closed field, the
-  trace functionals of pairwise non-isomorphic finite-dimensional simple modules are linearly
+* {forward}`IsSemisimpleModule.nonempty_linearEquiv_of_trace_eq`: *finite-dimensional semisimple
+  modules over an algebra in characteristic zero with the same traces are isomorphic.*
+* {forward}`AlgHom.forall_trace_eq_iff`: in characteristic zero, two finite-dimensional
+  representations of a semisimple algebra have the same traces if and only if a linear equivalence
+  intertwines them.
+* {forward}`IsSemisimpleModule.trace_lsmul_eq_sum`: the trace on a semisimple module, computed from
+  the multiplicities of its simple constituents.
+* {forward}`IsSemisimpleModule.linearIndependent_trace_lsmul_of_surjective`: over any field, the
+  trace functionals of pairwise non-isomorphic finite-dimensional simple modules on which $`A` acts
+  through all $`k`-linear endomorphisms are linearly independent.
+* {forward}`IsSemisimpleModule.linearIndependent_trace_lsmul`: over an algebraically closed field,
+  the trace functionals of pairwise non-isomorphic finite-dimensional simple modules are linearly
   independent.
-* `IsSemisimpleModule.natCast_jordanHolderMultiplicity_eq_of_trace_eq`: over an algebraically
-  closed field, semisimple modules with the same trace on a spanning set have the same
-  multiplicities of every simple module, cast into `k`.
+* {forward}`IsSemisimpleModule.natCast_jordanHolderMultiplicity_eq_of_trace_eq`: over an
+  algebraically closed field, semisimple modules with the same trace on a spanning set have the same
+  multiplicities of every simple module, cast into $`k`.
 
 ## References
 
-* S. Lang, *Algebra*, revised third edition, Chapter XVII, Corollary 3.8.
+* S. Lang, _Algebra_, revised third edition, Chapter XVII, Corollary 3.8.
 -/
 
 public section
@@ -80,8 +86,8 @@ section Trace
 variable {k : Type*} [Field k] {A : Type u} [Ring A] [Algebra k A]
 
 open scoped Classical in
-/-- The trace of such an element on a module embedded in `X`, computed on a decomposition into
-simple submodules, adds up the dimensions of the summands isomorphic to `S`. -/
+/-- The trace of such an element on a module embedded in {lean}`X`, computed on a decomposition into
+simple submodules, adds up the dimensions of the summands isomorphic to {lean}`S`. -/
 private theorem trace_lsmul_eq_sum_ite {X : Type*} [AddCommGroup X] [Module A X]
     {S : Type*} [AddCommGroup S] [Module A S] {a : A}
     (ha : ∀ T : Submodule A X, IsSimpleModule A T → ∀ x ∈ T,
@@ -110,9 +116,9 @@ private theorem trace_lsmul_eq_sum_ite {X : Type*} [AddCommGroup X] [Module A X]
   rw [hblock]
   split_ifs <;> simp
 
-/-- **Semisimple modules are determined by their traces.** Over an algebra `A` over a field of
-characteristic zero, two finite-dimensional semisimple `A`-modules on which every element of `A`
-acts with the same trace are isomorphic. No finiteness is asked of `A`. -/
+/-- *Semisimple modules are determined by their traces.* Over an algebra {lean}`A` over a field of
+characteristic zero, two finite-dimensional semisimple {lean}`A`-modules on which every element of
+{lean}`A` acts with the same trace are isomorphic. No finiteness is asked of {lean}`A`. -/
 theorem nonempty_linearEquiv_of_trace_eq [CharZero k]
     (M : Type*) [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
     [FiniteDimensional k M] [IsSemisimpleModule A M]
@@ -179,9 +185,9 @@ variable {ι : Type*} [Fintype ι] {T : ι → Type*} [∀ i, AddCommGroup (T i)
 variable {M : Type*} [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
   [IsSemisimpleModule A M] [Module.Finite A M]
 
-/-- **The trace on a semisimple module.** If every simple submodule of `M` is isomorphic to one
-of the pairwise non-isomorphic modules `T i`, then the trace of `a` on `M` is
-`∑ i, [M : T i] • tr(a | T i)`. -/
+/-- *The trace on a semisimple module.* If every simple submodule of {lean}`M` is isomorphic to one
+of the pairwise non-isomorphic modules $`T(i)`, then the trace of {lean}`a` on {lean}`M` is
+$`\sum_i [M : T(i)] \bullet \operatorname{tr}(a \mid T(i))`. -/
 theorem trace_lsmul_eq_sum (hT : Pairwise fun i j => IsEmpty (T i ≃ₗ[A] T j))
     (hM : ∀ P : Submodule A M, IsSimpleModule A P → ∃ i, Nonempty (P ≃ₗ[A] T i)) (a : A) :
     LinearMap.trace k M (Algebra.lsmul k k M a) =
@@ -203,10 +209,10 @@ variable {ι : Type*} {T : ι → Type*} [∀ i, AddCommGroup (T i)] [∀ i, Mod
   [∀ i, Module A (T i)] [∀ i, IsScalarTower k A (T i)] [∀ i, IsSimpleModule A (T i)]
   [∀ i, FiniteDimensional k (T i)]
 
-/-- **Traces of simple modules with surjective action maps are linearly independent.** Over any
-field, the trace functionals `a ↦ tr(a | T i)` on `A` of pairwise non-isomorphic
-finite-dimensional simple modules `T i`, on each of which `A` acts through all of `End_k(T i)`,
-are linearly independent over `k`. -/
+/-- *Traces of simple modules with surjective action maps are linearly independent.* Over any field,
+the trace functionals $`a \mapsto tr(a | T i)` on {lean}`A` of pairwise non-isomorphic
+finite-dimensional simple modules $`T(i)`, on each of which {lean}`A` acts through all of
+$`\operatorname{End}_k(T i)`, are linearly independent over {lean}`k`. -/
 theorem linearIndependent_trace_lsmul_of_surjective
     (hT : Pairwise fun i j => IsEmpty (T i ≃ₗ[A] T j))
     (hs : ∀ i, Function.Surjective (Algebra.lsmul k k (T i) : A →ₐ[k] Module.End k (T i))) :
@@ -232,18 +238,19 @@ theorem linearIndependent_trace_lsmul_of_surjective
 
 variable [IsAlgClosed k]
 
-/-- **Traces of pairwise non-isomorphic simple modules are linearly independent.** Over an
-algebraically closed field, the trace functionals `a ↦ tr(a | T i)` on `A` of pairwise
-non-isomorphic finite-dimensional simple modules `T i` are linearly independent over `k`. -/
+/-- *Traces of pairwise non-isomorphic simple modules are linearly independent.* Over an
+algebraically closed field, the trace functionals $`a \mapsto tr(a | T i)` on {lean}`A` of pairwise
+non-isomorphic finite-dimensional simple modules $`T(i)` are linearly independent over {lean}`k`. -/
 theorem linearIndependent_trace_lsmul (hT : Pairwise fun i j => IsEmpty (T i ≃ₗ[A] T j)) :
     LinearIndependent k fun i =>
       (LinearMap.trace k (T i)).comp (Algebra.lsmul (A := A) k k (T i)).toLinearMap :=
   linearIndependent_trace_lsmul_of_surjective hT fun _ =>
     IsSimpleModule.lsmul_surjective_of_isAlgClosed k
 
-/-- **Traces separate multiplicities.** Over an algebraically closed field, if the trace
-combinations `∑ i, c i • tr(a | T i)` and `∑ i, d i • tr(a | T i)` agree on a spanning set of `A`,
-for pairwise non-isomorphic simple `T i`, then `c i` and `d i` agree in `k`. -/
+/-- *Traces separate multiplicities.* Over an algebraically closed field, if the trace combinations
+$`\sum_i c(i) \bullet \operatorname{tr}(a \mid T(i))` and
+$`\sum_i d(i) \bullet \operatorname{tr}(a \mid T(i))` agree on a spanning set of {lean}`A`, for
+pairwise non-isomorphic simple {lean}`T i`, then {lean}`c i` and {lean}`d i` agree in {lean}`k`. -/
 theorem natCast_eq_of_sum_trace_eq [Fintype ι]
     (hT : Pairwise fun i j => IsEmpty (T i ≃ₗ[A] T j)) {Γ : Type*} {g : Γ → A}
     (hg : Submodule.span k (Set.range g) = ⊤) (c d : ι → ℕ)
@@ -262,13 +269,13 @@ variable {M N : Type*} [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower
   [FiniteDimensional k M] [IsSemisimpleModule A M] [AddCommGroup N] [Module k N] [Module A N]
   [IsScalarTower k A N] [FiniteDimensional k N] [IsSemisimpleModule A N]
 
-/-- **Traces determine multiplicities modulo the characteristic.** Over an algebraically closed
-field, finite-dimensional semisimple modules on which every element of `A` acts with the same
-trace contain every simple module the same number of times, counted in `k`. In characteristic `p`
-the multiplicities are thus congruent modulo `p`, and need not be equal: over an algebraic closure
-of `𝔽₃`, three copies
-of the trivial representation of `ℤ/2` and three copies of its sign representation have the same
-trace everywhere, and contain the trivial representation `3` and `0` times. -/
+/-- *Traces determine multiplicities modulo the characteristic.* Over an algebraically closed field,
+finite-dimensional semisimple modules on which every element of {lean}`A` acts with the same trace
+contain every simple module the same number of times, counted in {lean}`k`. In characteristic $`p`
+the multiplicities are thus congruent modulo $`p`, and need not be equal: over an algebraic closure
+of $`\mathbb{F}_3`, three copies of the trivial representation of $`\mathbb{Z}/2` and three copies
+of its sign representation have the same trace everywhere, and contain the trivial representation
+$`3` and $`0` times. -/
 theorem natCast_jordanHolderMultiplicity_eq_of_trace_eq [Module.Finite A M] [Module.Finite A N]
     {Γ : Type*} {g : Γ → A} (hg : Submodule.span k (Set.range g) = ⊤)
     (h : ∀ γ, LinearMap.trace k M (Algebra.lsmul k k M (g γ)) =
@@ -296,10 +303,10 @@ variable {k C : Type*} [Field k] [Ring C] [Algebra k C] [IsSemisimpleRing C]
   {M N : Type*} [AddCommGroup M] [Module k M] [FiniteDimensional k M]
   [AddCommGroup N] [Module k N] [FiniteDimensional k N]
 
-/-- **Traces classify representations of a semisimple algebra in characteristic zero.** Over a
-field `k` of characteristic zero, two finite-dimensional representations `φ` and `ψ` of a
-semisimple `k`-algebra have the same trace at every element if and only if some `k`-linear
-equivalence intertwines them. -/
+/-- *Traces classify representations of a semisimple algebra in characteristic zero.* Over a field
+{lean}`k` of characteristic zero, two finite-dimensional representations {lean}`φ` and {lean}`ψ` of
+a semisimple {lean}`k`-algebra have the same trace at every element if and only if some
+{lean}`k`-linear equivalence intertwines them. -/
 theorem forall_trace_eq_iff [CharZero k] (φ : C →ₐ[k] Module.End k M)
     (ψ : C →ₐ[k] Module.End k N) :
     (∀ a, LinearMap.trace k M (φ a) = LinearMap.trace k N (ψ a)) ↔

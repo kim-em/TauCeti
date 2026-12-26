@@ -12,30 +12,39 @@ import TauCeti.RingTheory.Henselian.Quotient
 import TauCeti.RingTheory.StrictHenselization.Etale
 import TauCeti.RingTheory.StrictHenselization.Henselian
 import TauCeti.RingTheory.StrictHenselization.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict henselization of a quotient
 
-Let `R` be a local ring, `I` an ideal of `R`, and `Ω` a separable algebraic extension of the
-residue field of `R` which is also an `R ⧸ I`-algebra compatibly with `R`. Then the strict
-henselization of `R ⧸ I` with respect to `Ω` is the quotient of the strict henselization of `R`
-by the extended ideal: `R^{sh} ⧸ I R^{sh} ≃ (R ⧸ I)^{sh}`. Since `R ⧸ I` has the same residue
-field as `R`, taking `Ω` a separable closure of this common residue field gives Stacks,
-Lemma 10.156.4 (05WS).
+Let $`R` be a local ring, $`I` an ideal of $`R`, and $`\Omega` a separable algebraic extension of
+the residue field of $`R` which is also an $`R / I`-algebra compatibly with $`R`. Then the strict
+henselization of $`R / I` with respect to $`\Omega` is the quotient of the strict henselization of
+$`R` by the extended ideal: $`R^{sh} / I R^{sh} \simeq (R / I)^{sh}`. Since $`R / I` has the same
+residue field as $`R`, taking $`\Omega` a separable closure of this common residue field gives
+Stacks, Lemma 10.156.4 (05WS).
 
-The comparison `quotientAlgEquiv` is induced by the functoriality map `map` along `R → R ⧸ I`,
-which kills `I R^{sh}`. Its inverse comes from the universal property `lift` of `(R ⧸ I)^{sh}`:
-the quotient `R^{sh} ⧸ I R^{sh}` is henselian local, being a nontrivial quotient of a henselian
-local ring, and its residue field is `Ω`, because `toTarget` is surjective
-(`toTarget_surjective`) with kernel the maximal ideal. Both composites are identities by the
-uniqueness statements `map_unique` and `eq_lift`.
+The comparison {forward (full := TauCeti.StrictHenselization.quotientAlgEquiv)}`quotientAlgEquiv` is
+induced by the functoriality map {attr}`map` along $`R \to R / I`, which kills $`I R^{sh}`. Its
+inverse comes from the universal property {tactic}`lift` of $`(R / I)^{sh}`: the quotient
+$`R^{sh} / I R^{sh}` is henselian local, being a nontrivial quotient of a henselian local ring, and
+its residue field is $`\Omega`, because {forward_lean (ns := TauCeti.StrictHenselization)}`toTarget`
+is surjective
+({name (full := TauCeti.StrictHenselization.toTarget_surjective)}`toTarget_surjective`) with kernel
+the maximal ideal. Both composites are identities by the uniqueness statements
+{name (full := TauCeti.StrictHenselization.map_unique)}`map_unique` and
+{forward_lean (ns := TauCeti.StrictHenselization)}`eq_lift`.
 
 ## Main results
 
-* `TauCeti.StrictHenselization.quotientAlgEquiv`: the isomorphism
-  `algebra R Ω ⧸ I.map (algebraMap R (algebra R Ω)) ≃ₐ[R ⧸ I] algebra (R ⧸ I) Ω`.
-* `TauCeti.StrictHenselization.quotientAlgEquiv_mk`: it is induced by `map`, so it is
-  compatible with the points of the two colimits (`toTarget_map`).
+* {forward}`TauCeti.StrictHenselization.quotientAlgEquiv`: the isomorphism
+  $`R^{sh} / I R^{sh} \simeq_{R / I} (R / I)^{sh}` of $`R / I`-algebras, where $`R^{sh}` is
+  {name (full := TauCeti.StrictHenselization.algebra)}`algebra` $`R` $`\Omega`.
+* {forward}`TauCeti.StrictHenselization.quotientAlgEquiv_mk`: it is induced by {attr}`map`, so it is
+  compatible with the points of the two colimits
+  ({name (full := TauCeti.StrictHenselization.toTarget_map)}`toTarget_map`).
 
 ## References
 
@@ -55,13 +64,13 @@ section Map
 variable (R : Type u) [CommRing R] (I : Ideal R) (Ω : Type u) [CommRing Ω] [Algebra R Ω]
   [Algebra (R ⧸ I) Ω] [IsScalarTower R (R ⧸ I) Ω]
 
-/-- The quotient map `R → R ⧸ I` and the identity of `Ω` form a commuting square of pointed
+/-- The quotient map $`R \to R / I` and the identity of {lean}`Ω` form a commuting square of pointed
 rings. -/
 theorem id_comp_algebraMap_eq_comp_mk :
     (RingHom.id Ω).comp (algebraMap R Ω) = (algebraMap (R ⧸ I) Ω).comp (Ideal.Quotient.mk I) := by
   rw [RingHom.id_comp, IsScalarTower.algebraMap_eq R (R ⧸ I) Ω, Ideal.Quotient.algebraMap_eq]
 
-/-- The map of pointed étale colimits along `R → R ⧸ I` kills the extension of `I`. -/
+/-- The map of pointed étale colimits along $`R \to R / I` kills the extension of {lean}`I`. -/
 private theorem map_le_ker_map_mk :
     I.map (algebraMap R (algebra R Ω)) ≤
       RingHom.ker (map (Ideal.Quotient.mk I) (RingHom.id Ω)
@@ -70,14 +79,15 @@ private theorem map_le_ker_map_mk :
   intro i hi
   simp [Ideal.Quotient.eq_zero_iff_mem.mpr hi]
 
-/-- The point of the colimit vanishes on the extension of `I`. -/
+/-- The point of the colimit vanishes on the extension of {lean}`I`. -/
 private theorem map_le_ker_toTarget :
     I.map (algebraMap R (algebra R Ω)) ≤ RingHom.ker (toTarget R Ω).toRingHom := by
   rw [Ideal.map_le_iff_le_comap]
   intro i hi
   simp [IsScalarTower.algebraMap_apply R (R ⧸ I) Ω, Ideal.Quotient.eq_zero_iff_mem.mpr hi]
 
-/-- The comparison map from the quotient of the colimit over `R` to the colimit over `R ⧸ I`. -/
+/-- The comparison map from the quotient of the colimit over {lean}`R` to the colimit over $`R / I`.
+-/
 private noncomputable def quotientHom :
     (algebra R Ω ⧸ I.map (algebraMap R (algebra R Ω))) →ₐ[R ⧸ I] algebra (R ⧸ I) Ω where
   toRingHom := Ideal.Quotient.lift _ _ fun _ ha ↦ map_le_ker_map_mk R I Ω ha
@@ -90,7 +100,7 @@ private theorem quotientHom_mk (x : algebra R Ω) :
       map (Ideal.Quotient.mk I) (RingHom.id Ω) (id_comp_algebraMap_eq_comp_mk R I Ω) x :=
   Ideal.Quotient.lift_mk _ _ _
 
-/-- The point of the quotient of the colimit over `R`. -/
+/-- The point of the quotient of the colimit over {lean}`R`. -/
 private noncomputable def quotientToTarget :
     (algebra R Ω ⧸ I.map (algebraMap R (algebra R Ω))) →+* Ω :=
   Ideal.Quotient.lift _ (toTarget R Ω).toRingHom fun _ ha ↦ map_le_ker_toTarget R I Ω ha
@@ -116,7 +126,7 @@ section Field
 variable (R : Type u) [CommRing R] (I : Ideal R) (Ω : Type u) [Field Ω]
   [Algebra R Ω] [Algebra (R ⧸ I) Ω] [IsScalarTower R (R ⧸ I) Ω]
 
-/-- The quotient of the colimit over `R` is henselian local. -/
+/-- The quotient of the colimit over {lean}`R` is henselian local. -/
 private theorem henselianLocalRing_quotient :
     HenselianLocalRing (algebra R Ω ⧸ I.map (algebraMap R (algebra R Ω))) :=
   have := (quotientToTarget R I Ω).domain_nontrivial
@@ -140,7 +150,7 @@ private theorem bijective_lift_quotientToTarget :
   ⟨RingHom.injective _, fun ω ↦
     (quotientToTarget_surjective R I Ω ω).elim fun x hx ↦ ⟨residue _ x, hx⟩⟩
 
-/-- The residue field of the quotient of the colimit over `R` is `Ω`. -/
+/-- The residue field of the quotient of the colimit over {lean}`R` is {lean}`Ω`. -/
 private noncomputable def quotientResidueFieldEquiv :
     ResidueField (algebra R Ω ⧸ I.map (algebraMap R (algebra R Ω))) ≃ₐ[R ⧸ I] Ω :=
   AlgEquiv.ofCommutes (e := RingEquiv.ofBijective _ (bijective_lift_quotientToTarget R I Ω))
@@ -162,11 +172,12 @@ private theorem quotientToTarget_lift (b : algebra (R ⧸ I) Ω) :
   rw [← quotientResidueFieldEquiv_residue, residue_lift]
   exact (quotientResidueFieldEquiv R I Ω).apply_symm_apply _
 
-/-- **The strict henselization of a quotient.** For a local ring `R`, an ideal `I`, and a
-separable algebraic extension `Ω` of the residue field of `R` that is an `R ⧸ I`-algebra
-compatibly with `R`, the quotient of the colimit of pointed étale neighbourhoods of `(R, Ω)` by
-the extension of `I` is the colimit for `(R ⧸ I, Ω)`. For a separable closure `Ω`, this
-identifies `R^{sh} ⧸ I R^{sh}` with the strict henselization of `R ⧸ I`. -/
+/-- *The strict henselization of a quotient.* For a local ring {lean}`R`, an ideal {lean}`I`, and a
+separable algebraic extension {lean}`Ω` of the residue field of {lean}`R` that is an
+$`R / I`-algebra compatibly with {lean}`R`, the quotient of the colimit of pointed étale
+neighbourhoods of $`(R, \Omega)` by the extension of {lean}`I` is the colimit for
+$`(R / I, \Omega)`. For a separable closure {lean}`Ω`, this identifies $`R^{sh} / I R^{sh}` with the
+strict henselization of $`R / I`. -/
 @[stacks 05WS]
 noncomputable def quotientAlgEquiv :
     (algebra R Ω ⧸ I.map (algebraMap R (algebra R Ω))) ≃ₐ[R ⧸ I] algebra (R ⧸ I) Ω :=
@@ -197,7 +208,8 @@ noncomputable def quotientAlgEquiv :
           simp [point, quotientResidueFieldEquiv_residue, quotientToTarget_mk]
       exact congrArg AlgHom.toRingHom (hcomp.trans hid.symm))
 
-/-- The comparison `quotientAlgEquiv` is induced by the map of colimits along `R → R ⧸ I`. -/
+/-- The comparison {name}`quotientAlgEquiv` is induced by the map of colimits along $`R \to R / I`.
+-/
 @[simp]
 theorem quotientAlgEquiv_mk (x : algebra R Ω) :
     quotientAlgEquiv R I Ω (Ideal.Quotient.mk _ x) =

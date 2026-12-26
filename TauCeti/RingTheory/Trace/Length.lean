@@ -8,6 +8,9 @@ module
 public import TauCeti.RingTheory.Trace.IntegralBasis
 public import Mathlib.RingTheory.OrderOfVanishing.Basic
 import TauCeti.RingTheory.Length.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants as complementary-module lengths
@@ -17,15 +20,15 @@ the discriminant equals the length of the complementary module modulo the order.
 nonmaximal orders and does not require separable residue fields. In the discrete valuation ring
 case, it is the discriminant valuation formula.
 
-`Module.Basis.traceDualQuotientEquiv` identifies this quotient with the cokernel of the
-trace Gram matrix. The matrix cokernel-length formula then computes its length.
-`Module.Basis.length_traceDual_quotient_eq_length_quotient_range_algebraToTraceDual` transfers
-this length to the quotient of `Submodule.traceDual A K 1` by the integral elements, the
-presentation used by the different-ideal length formulas.
+{name}`Module.Basis.traceDualQuotientEquiv` identifies this quotient with the cokernel of the trace
+Gram matrix. The matrix cokernel-length formula then computes its length.
+{forward}`Module.Basis.length_traceDual_quotient_eq_length_quotient_range_algebraToTraceDual`
+transfers this length to the quotient of $`\operatorname{traceDual}_{A,K}(1)` by the integral
+elements, the presentation used by the different-ideal length formulas.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III, Section 3 (the complementary module and discriminant).
+* J.-P. Serre, _Local Fields_, Chapter III, Section 3 (the complementary module and discriminant).
 -/
 
 public section
@@ -60,9 +63,9 @@ theorem length_traceDual_quotient_eq_ord_discr [IsNoetherianRing A] [Ring.KrullD
   apply Matrix.length_quotient_range_mulVecLin_eq_ord_det
   simpa only [Algebra.discr_def] using hdiscr
 
-/-- The quotient of the complementary module `Submodule.traceDual A K 1` by the integral elements
-has the same length as its integral-basis presentation, the quotient by the range of
-`Module.Basis.algebraToTraceDual`. -/
+/-- The quotient of the complementary module {name}`Submodule.traceDual` of $`1` (over $`A` and
+$`K`) by the integral elements has the same length as its integral-basis presentation, the quotient
+by the range of {name}`Module.Basis.algebraToTraceDual`. -/
 theorem length_traceDual_quotient_eq_length_quotient_range_algebraToTraceDual [Finite ι]
     (b : Basis ι A B) :
     Module.length A ((Submodule.traceDual A K (1 : Submodule B L)) ⧸

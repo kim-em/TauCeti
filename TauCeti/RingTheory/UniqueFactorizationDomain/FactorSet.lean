@@ -7,10 +7,12 @@ module
 
 public import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
+set_option doc.verso true
+
 /-!
 # Complements on factor sets
 
-The count in the top factor set, `Associates.count_top`, which this file used to provide, is now in
-`Mathlib/RingTheory/UniqueFactorizationDomain/FactorSet.lean`. This file only re-exports that
-module for its importers.
+The count in the top factor set, {name}`Associates.count_top`, which this file used to provide, is
+now in {module}`Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet`. This file only re-exports
+that module for its importers.
 -/

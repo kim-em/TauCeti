@@ -9,70 +9,75 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.SimpleModule.Isotypic
 import Mathlib.LinearAlgebra.Finsupp.Pi
 import TauCeti.Algebra.Module.Submodule.LinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hom spaces and direct sums of isotypic components
 
 Mathlib shows that the isotypic components of a module are independent
-(`sSupIndep_isotypicComponents`) and, for a semisimple module, span it
-(`sSup_isotypicComponents`); it reads off the consequence for endomorphisms
-(`IsSemisimpleModule.endAlgEquiv`). This file records the consequence for the module itself: a
+({name}`sSupIndep_isotypicComponents`) and, for a semisimple module, span it
+({name}`sSup_isotypicComponents`); it reads off the consequence for endomorphisms
+({name}`IsSemisimpleModule.endAlgEquiv`). This file records the consequence for the module itself: a
 semisimple module is the internal direct sum of its isotypic components. When there are finitely
 many components, for instance when the module is Noetherian, composing with
-`DFinsupp.linearEquivFunOnFintype` presents it as their product.
+{name}`DFinsupp.linearEquivFunOnFintype` presents it as their product.
 
-Maps from a simple module `S` into `M` land in its `S`-isotypic component
-(`LinearMap.apply_mem_isotypicComponent`). Restricting the codomain therefore gives an
-equivalence of hom spaces, `Submodule.linearMapSubtypeEquiv` applied to that fact, without any
-semisimplicity or finiteness assumption on `M`; in particular it preserves `finrank`
-(`TauCeti.finrank_linearMap_isotypicComponent`). A map from a semisimple isotypic module into an
-isotypic module of a different type is zero (`IsIsotypicOfType.linearMap_eq_zero`), and arbitrary
-dependent products (hence direct sums of copies) preserve `IsIsotypicOfType`
-(`IsIsotypicOfType.pi`, `IsIsotypicOfType.finsupp`). The family indexed by the nonzero
-components is independent (`TauCeti.iSupIndep_isotypicComponents`). Indexing instead by pairwise
-non-isomorphic simple modules allows types that do not occur in the module. The resulting family
-is still independent (`TauCeti.iSupIndep_isotypicComponent`). In particular, the isotypic
-components of two non-isomorphic simple modules are disjoint
-(`TauCeti.disjoint_isotypicComponent`), and a module with finitely many isotypic components receives
-nonzero maps from only finitely many of a family of pairwise non-isomorphic simple modules
-(`TauCeti.finite_setOf_nontrivial_linearMap`).
+Maps from a simple module $`S` into $`M` land in its $`S`-isotypic component
+({forward}`LinearMap.apply_mem_isotypicComponent`). Restricting the codomain therefore gives an
+equivalence of hom spaces, {name}`Submodule.linearMapSubtypeEquiv` applied to that fact, without any
+semisimplicity or finiteness assumption on $`M`; in particular it preserves
+{name (full := Module.finrank)}`finrank` ({forward}`TauCeti.finrank_linearMap_isotypicComponent`). A
+map from a semisimple isotypic module into an isotypic module of a different type is zero
+({forward}`IsIsotypicOfType.linearMap_eq_zero`), and arbitrary dependent products (hence direct sums
+of copies) preserve {name}`IsIsotypicOfType` ({forward}`IsIsotypicOfType.pi`,
+{forward}`IsIsotypicOfType.finsupp`). The family indexed by the nonzero components is independent
+({forward}`TauCeti.iSupIndep_isotypicComponents`). Indexing instead by pairwise non-isomorphic
+simple modules allows types that do not occur in the module. The resulting family is still
+independent ({forward}`TauCeti.iSupIndep_isotypicComponent`). In particular, the isotypic components
+of two non-isomorphic simple modules are disjoint ({forward}`TauCeti.disjoint_isotypicComponent`),
+and a module with finitely many isotypic components receives nonzero maps from only finitely many of
+a family of pairwise non-isomorphic simple modules
+({forward}`TauCeti.finite_setOf_nontrivial_linearMap`).
 
 ## Main definitions
 
-* `IsSemisimpleModule.linearEquivIsotypicComponents`: a semisimple module is linearly
+* {forward}`IsSemisimpleModule.linearEquivIsotypicComponents`: a semisimple module is linearly
   equivalent to the direct sum of its isotypic components.
 
 ## Main statements
 
-* `TauCeti.finrank_linearMap_isotypicComponent`: restricting the target to its isotypic
-  component preserves the `finrank` of the hom space out of the simple module.
+* {forward}`TauCeti.finrank_linearMap_isotypicComponent`: restricting the target to its isotypic
+  component preserves the {name (full := Module.finrank)}`finrank` of the hom space out of the
+  simple module.
 
-* `TauCeti.isotypicComponent_mem_isotypicComponents_iff`: the `S`-isotypic component of a module
-  belongs to `isotypicComponents R M` if and only if it is nonzero.
+* {forward}`TauCeti.isotypicComponent_mem_isotypicComponents_iff`: the $`S`-isotypic component of a
+  module belongs to $`\operatorname{isotypicComponents}(R, M)` if and only if it is nonzero.
 
-* `IsIsotypicOfType.linearMap_eq_zero`: a linear map from a semisimple isotypic module into an
-  isotypic module of a different type is zero.
+* {forward}`IsIsotypicOfType.linearMap_eq_zero`: a linear map from a semisimple isotypic module into
+  an isotypic module of a different type is zero.
 
-* `IsIsotypicOfType.pi`: a dependent product of modules isotypic of type `N` is isotypic of type
-  `N`.
+* {forward}`IsIsotypicOfType.pi`: a dependent product of modules isotypic of type $`N` is isotypic
+  of type $`N`.
 
-* `IsSemisimpleModule.linearEquivIsotypicComponents_symm_apply`,
-  `IsSemisimpleModule.linearEquivIsotypicComponents_symm_single`, and
-  `IsSemisimpleModule.linearEquivIsotypicComponents_apply_coe`: the equivalence and its inverse
-  on general elements and on a single isotypic component.
+* {forward}`IsSemisimpleModule.linearEquivIsotypicComponents_symm_apply`,
+  {forward}`IsSemisimpleModule.linearEquivIsotypicComponents_symm_single`, and
+  {forward}`IsSemisimpleModule.linearEquivIsotypicComponents_apply_coe`: the equivalence and its
+  inverse on general elements and on a single isotypic component.
 
-* `IsSemisimpleModule.isCompl_isotypicComponent_sSup_sdiff`: an isotypic component is
+* {forward}`IsSemisimpleModule.isCompl_isotypicComponent_sSup_sdiff`: an isotypic component is
   complementary to the sum of the other isotypic components.
 
-* `IsSemisimpleModule.exists_forall_smul_eq_ite`: for a semisimple module finite over its
+* {forward}`IsSemisimpleModule.exists_forall_smul_eq_ite`: for a semisimple module finite over its
   endomorphism ring, an element of the ring acts as the identity on the simple submodules of a
   given type and as zero on all the others, by Jacobson density.
 
-* `IsSemisimpleModule.smul_eq_ite_of_injective`: such an element acts in the same way on every
-  simple module embedded in the semisimple module.
+* {forward}`IsSemisimpleModule.smul_eq_ite_of_injective`: such an element acts in the same way on
+  every simple module embedded in the semisimple module.
 
-* `IsIsotypic.isotypicComponents_eq_singleton_top`: a nonzero isotypic semisimple module is its
-  only isotypic component.
+* {forward}`IsIsotypic.isotypicComponents_eq_singleton_top`: a nonzero isotypic semisimple module is
+  its only isotypic component.
 -/
 
 public section
@@ -99,9 +104,10 @@ theorem _root_.LinearMap.apply_mem_isotypicComponent (f : S →ₗ[R] M) (s : S)
   rw [isotypicComponent_self_eq_top] at h
   exact h Submodule.mem_top
 
-/-- The `finrank` of a hom space out of `S` is unchanged by restricting the target to its
-`S`-isotypic component, because every map out of `S` lands there. The scalar semiring acts only
-on the target; no field or scalar action on `S` is needed. -/
+/-- The {name (full := Module.finrank)}`finrank` of a hom space out of {lean}`S` is unchanged by
+restricting the target to its {lean}`S`-isotypic component, because every map out of {lean}`S` lands
+there. The scalar semiring acts only on the target; no field or scalar action on {lean}`S` is
+needed. -/
 @[simp]
 theorem finrank_linearMap_isotypicComponent {k : Type*} [Semiring k] [SMul k R] [Module k M]
     [IsScalarTower k R M] [SMulCommClass R k M] :
@@ -109,8 +115,8 @@ theorem finrank_linearMap_isotypicComponent {k : Type*} [Semiring k] [SMul k R] 
   ((isotypicComponent R M S).linearMapSubtypeEquiv k
     LinearMap.apply_mem_isotypicComponent).finrank_eq
 
-/-- For a simple module `S`, the `S`-isotypic component of `M` belongs to `isotypicComponents R M`
-if and only if it is nonzero. -/
+/-- For a simple module {lean}`S`, the {lean}`S`-isotypic component of {lean}`M` belongs to
+{lean}`isotypicComponents R M` if and only if it is nonzero. -/
 theorem isotypicComponent_mem_isotypicComponents_iff :
     isotypicComponent R M S ∈ isotypicComponents R M ↔ isotypicComponent R M S ≠ ⊥ :=
   ⟨fun h ↦ (bot_lt_isotypicComponents h).ne', fun hne ↦ by_contra fun hc ↦
@@ -145,8 +151,8 @@ theorem linearMap_eq_zero {P M S N : Type*} [AddCommGroup P] [Module R P] [IsSem
     exact False.elim (hne ⟨(hP T).some.symm.trans (e.trans (hM _).some)⟩)
   · exact fun x hx ↦ LinearMap.congr_fun hzero ⟨x, hx⟩
 
-/-- An arbitrary dependent product of modules isotypic of type `N` is isotypic of type `N`.
-No semisimplicity or finiteness assumption on the factors or index type is required. -/
+/-- An arbitrary dependent product of modules isotypic of type {lean}`N` is isotypic of type
+{lean}`N`. No semisimplicity or finiteness assumption on the factors or index type is required. -/
 theorem pi {ι : Type*} {M : ι → Type*} {N : Type*} [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
     [AddCommGroup N] [Module R N] (h : ∀ i, IsIsotypicOfType R (M i) N) :
     IsIsotypicOfType R (∀ i, M i) N := by
@@ -165,8 +171,8 @@ theorem finsupp {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Mo
     IsIsotypicOfType R (ι →₀ M) N :=
   (pi fun _ : ι ↦ h).of_injective Finsupp.lcoeFun DFunLike.coe_injective
 
-/-- **Schur's lemma for multiples of simple modules.** If direct sums of copies of the simple
-modules `V` and `V'` are isomorphic, with at least one copy of `V`, then `V ≅ V'`. -/
+/-- *Schur's lemma for multiples of simple modules.* If direct sums of copies of the simple modules
+{lean}`V` and {lean}`V'` are isomorphic, with at least one copy of {lean}`V`, then $`V \cong V'`. -/
 theorem _root_.LinearEquiv.nonempty_linearEquiv_of_finsupp {V V' ι ι' : Type*}
     [AddCommGroup V] [Module R V] [AddCommGroup V'] [Module R V'] [IsSimpleModule R V]
     [IsSimpleModule R V'] [Nonempty ι] (e : (ι →₀ V) ≃ₗ[R] (ι' →₀ V')) :
@@ -186,9 +192,9 @@ section DirectSum
 
 variable (R M : Type*) [Ring R] [AddCommGroup M] [Module R M] [IsSemisimpleModule R M]
 
-/-- **A semisimple module is the direct sum of its isotypic components.** The equivalence sends
+/-- *A semisimple module is the direct sum of its isotypic components.* The equivalence sends
 an element to its family of components, and its inverse adds the components up. This is the
-module-level counterpart of `IsSemisimpleModule.endAlgEquiv`. -/
+module-level counterpart of {name}`IsSemisimpleModule.endAlgEquiv`. -/
 noncomputable def linearEquivIsotypicComponents : M ≃ₗ[R] Π₀ c : isotypicComponents R M, c.val := by
   classical
   exact .symm <| (TauCeti.iSupIndep_isotypicComponents R M).linearEquiv <|
@@ -196,7 +202,7 @@ noncomputable def linearEquivIsotypicComponents : M ≃ₗ[R] Π₀ c : isotypic
 
 variable {R M} [DecidableEq (isotypicComponents R M)]
 
-/-- The inverse of `linearEquivIsotypicComponents` sums the components in `M`. -/
+/-- The inverse of {name}`linearEquivIsotypicComponents` sums the components in {lean}`M`. -/
 theorem linearEquivIsotypicComponents_symm_apply (f : Π₀ c : isotypicComponents R M, c.val) :
     (linearEquivIsotypicComponents R M).symm f =
       DFinsupp.lsum ℕ (fun c : isotypicComponents R M ↦ c.val.subtype) f := by
@@ -206,15 +212,16 @@ theorem linearEquivIsotypicComponents_symm_apply (f : Π₀ c : isotypicComponen
   congr 2
   exact Subsingleton.elim _ _
 
-/-- The inverse of `linearEquivIsotypicComponents` sends the family that is `x` at the isotypic
-component `c` and zero elsewhere to `x`, viewed as an element of `M`. -/
+/-- The inverse of {name}`linearEquivIsotypicComponents` sends the family that is {lean}`x` at the
+isotypic component {lean}`c` and zero elsewhere to {lean}`x`, viewed as an element of {lean}`M`. -/
 @[simp]
 theorem linearEquivIsotypicComponents_symm_single (c : isotypicComponents R M) (x : c.val) :
     (linearEquivIsotypicComponents R M).symm (DFinsupp.single c x) = x := by
   simp [linearEquivIsotypicComponents_symm_apply]
 
-/-- `linearEquivIsotypicComponents` sends an element `x` of an isotypic component `c`, viewed as an
-element of `M`, to the family that is `x` at `c` and zero elsewhere. -/
+/-- {name}`linearEquivIsotypicComponents` sends an element {lean}`x` of an isotypic component
+{lean}`c`, viewed as an element of {lean}`M`, to the family that is {lean}`x` at {lean}`c` and zero
+elsewhere. -/
 @[simp]
 theorem linearEquivIsotypicComponents_apply_coe {c : isotypicComponents R M} (x : c.val) :
     linearEquivIsotypicComponents R M x = DFinsupp.single c x := by
@@ -224,8 +231,9 @@ theorem linearEquivIsotypicComponents_apply_coe {c : isotypicComponents R M} (x 
 -- find it by solving `x ∈ c.1` for `c`. The simp form is
 -- `linearEquivIsotypicComponents_apply_coe`, as with `DirectSum.decompose_coe` and
 -- `DirectSum.decompose_of_mem`.
-/-- An element `x` of `M` lying in an isotypic component `c` is sent by
-`linearEquivIsotypicComponents` to the family that is `x` at `c` and zero elsewhere. -/
+/-- An element {lean}`x` of {lean}`M` lying in an isotypic component {lean}`c` is sent by
+{name}`linearEquivIsotypicComponents` to the family that is {lean}`x` at {lean}`c` and zero
+elsewhere. -/
 theorem linearEquivIsotypicComponents_apply_of_mem {c : isotypicComponents R M} {x : M}
     (hx : x ∈ c.val) : linearEquivIsotypicComponents R M x = DFinsupp.single c ⟨x, hx⟩ :=
   linearEquivIsotypicComponents_apply_coe ⟨x, hx⟩
@@ -236,9 +244,9 @@ section Projection
 
 variable {R : Type*} [Ring R] {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- **An isotypic component and the other isotypic components are complementary.** In a
-semisimple module, the `S`-isotypic component and the sum of all the other isotypic components are
-complements. This holds also when `S` does not occur, the component then being zero. -/
+/-- *An isotypic component and the other isotypic components are complementary.* In a semisimple
+module, the {lean}`S`-isotypic component and the sum of all the other isotypic components are
+complements. This holds also when {lean}`S` does not occur, the component then being zero. -/
 theorem isCompl_isotypicComponent_sSup_sdiff [IsSemisimpleModule R M]
     (S : Type*) [AddCommGroup S] [Module R S] [IsSimpleModule R S] :
     IsCompl (isotypicComponent R M S)
@@ -255,11 +263,12 @@ theorem isCompl_isotypicComponent_sSup_sdiff [IsSemisimpleModule R M]
     · exact (le_sSup (Set.mem_sdiff_of_mem hd h)).trans le_sup_right
 
 open scoped Classical in
-/-- **Isotypic projections are actions of ring elements.** For a semisimple module `M` finite over
-its endomorphism ring and any module `S`, some `a : R` acts as the identity on every simple
-submodule of `M` isomorphic to `S` and as zero on every other simple submodule. When `S` is simple,
-its action on `M` is the projection onto the `S`-isotypic component along the sum of the other
-isotypic components; when `S` is not simple, `a = 0` works vacuously. -/
+/-- *Isotypic projections are actions of ring elements.* For a semisimple module {lean}`M` finite
+over its endomorphism ring and any module {lean}`S`, some $`a : R` acts as the identity on every
+simple submodule of {lean}`M` isomorphic to {lean}`S` and as zero on every other simple submodule.
+When {lean}`S` is simple, its action on {lean}`M` is the projection onto the {lean}`S`-isotypic
+component along the sum of the other isotypic components; when {lean}`S` is not simple, $`a = 0`
+works vacuously. -/
 theorem exists_forall_smul_eq_ite [IsSemisimpleModule R M] [Module.Finite (Module.End R M) M]
     (S : Type*) [AddCommGroup S] [Module R S] :
     ∃ a : R, ∀ T : Submodule R M, IsSimpleModule R T → ∀ x ∈ T,
@@ -304,8 +313,8 @@ theorem exists_forall_smul_eq_ite [IsSemisimpleModule R M] [Module.Finite (Modul
     simp [hne]
 
 open scoped Classical in
-/-- An element acting as in `IsSemisimpleModule.exists_forall_smul_eq_ite` on the simple
-submodules of `X` acts in the same way on every simple module embedded in `X`. -/
+/-- An element acting as in {name}`IsSemisimpleModule.exists_forall_smul_eq_ite` on the simple
+submodules of {lean}`X` acts in the same way on every simple module embedded in {lean}`X`. -/
 theorem smul_eq_ite_of_injective {X : Type*} [AddCommGroup X] [Module R X]
     {S : Type*} [AddCommGroup S] [Module R S] {a : R}
     (ha : ∀ T : Submodule R X, IsSimpleModule R T → ∀ x ∈ T,
@@ -365,7 +374,7 @@ theorem iSupIndep_isotypicComponent {κ : Type*} (S : κ → Type*) [∀ j, AddC
 
 /-- A module with finitely many isotypic components (for instance, a Noetherian module) has a
 nonzero space of maps from only finitely many of a family of pairwise non-isomorphic simple
-modules: each such `S j` yields a distinct nonzero element of `isotypicComponents R M`. -/
+modules: each such $`S(j)` yields a distinct nonzero element of {lean}`isotypicComponents R M`. -/
 theorem finite_setOf_nontrivial_linearMap [Finite (isotypicComponents R M)] {κ : Type*}
     (S : κ → Type*) [∀ j, AddCommGroup (S j)] [∀ j, Module R (S j)] [∀ j, IsSimpleModule R (S j)]
     (hS : ∀ i j, Nonempty (S i ≃ₗ[R] S j) → i = j) :

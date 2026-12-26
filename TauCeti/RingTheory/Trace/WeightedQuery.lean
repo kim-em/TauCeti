@@ -14,51 +14,57 @@ import Mathlib.Basic.Sign.Basic
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.LinearAlgebra.QuadraticForm.Signature
 import TauCeti.RingTheory.Trace.RealAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tarski queries over finite algebras as Hermite signatures
 
-Let `A` be an algebra over a commutative ring `K`, and let `R` be a linearly ordered
-`K`-algebra. For `h ∈ A`, the Tarski query `weightedQuery K R h` is the sum of the signs
-`SignType.sign (φ h)` over the `K`-algebra maps `φ : A → R`. For a quotient
-`A = K[x₁, …, xₙ] ⧸ I` these maps are the points of `I` with coordinates in `R`
-(`Ideal.zeroLocusEquivAlgHom`), so the query is the sum of the signs of a polynomial representative
-of `h` at those points (`Ideal.weightedQuery_mk`). When there are finitely many points, this is the
-number of points at which the representative is positive minus the number at which it is negative;
-when its signs are nonzero at infinitely many points, the sum is `0` by the convention of `finsum`.
+Let $`A` be an algebra over a commutative ring $`K`, and let $`R` be a linearly ordered
+$`K`-algebra. For $`h \in A`, the Tarski query {forward}`TauCeti.weightedQuery` of $`K`, $`R` and
+$`h` is the sum of the signs $`\operatorname{sign}(\varphi(h))` over the $`K`-algebra maps
+$`\varphi : A \to R`. For a quotient $`A = K[x_1, \ldots, x_n] / I` these maps are the points of
+$`I` with coordinates in $`R` ({name}`Ideal.zeroLocusEquivAlgHom`), so the query is the sum of the
+signs of a polynomial representative of $`h` at those points ({forward}`Ideal.weightedQuery_mk`).
+When there are finitely many points, this is the number of points at which the representative is
+positive minus the number at which it is negative; when its signs are nonzero at infinitely many
+points, the sum is $`0` by the convention of {name}`finsum`.
 
-When `R` is a real closed field and `A` has a finite basis `b` over `K`, the query is the
-signature of the quadratic form, over `R`, of the weighted Hermite matrix of `h` in `b` with its
-entries mapped to `R` (`Module.Basis.weightedQuery_eq_sigPos_sub_sigNeg`). No compatibility between
-the order of `R` and the ring `K` is needed. The proof extends scalars: the `K`-algebra maps
-`A → R` are the `R`-algebra maps `R ⊗[K] A → R` (`AlgHom.liftEquiv`), so the query of `h` is the
-query of `1 ⊗ h` over `R` (`TauCeti.weightedQuery_one_tmul`). Over a real closed field the query
-is the signature of the trace form twisted by `h`
-(`TauCeti.sigPos_sub_sigNeg_traceForm_compl₂_lmul`), whose matrix in the extended basis is the
-mapped weighted Hermite matrix (`TauCeti.weightedHermiteMatrix_baseChange`).
+When $`R` is a real closed field and $`A` has a finite basis $`b` over $`K`, the query is the
+signature of the quadratic form, over $`R`, of the weighted Hermite matrix of $`h` in $`b` with its
+entries mapped to $`R` ({forward}`Module.Basis.weightedQuery_eq_sigPos_sub_sigNeg`). No
+compatibility between the order of $`R` and the ring $`K` is needed. The proof extends scalars: the
+$`K`-algebra maps $`A \to R` are the $`R`-algebra maps $`R \otimes_{K} A \to R`
+({name}`AlgHom.liftEquiv`), so the query of $`h` is the query of $`1 \otimes h` over $`R`
+({forward}`TauCeti.weightedQuery_one_tmul`). Over a real closed field the query is the signature of
+the trace form twisted by $`h` ({name}`TauCeti.sigPos_sub_sigNeg_traceForm_compl₂_lmul`), whose
+matrix in the extended basis is the mapped weighted Hermite matrix
+({name}`TauCeti.weightedHermiteMatrix_baseChange`).
 
-The query of `h ^ 2` counts the maps `φ` with `φ h ≠ 0`, and that of `1` counts all maps. These
-counts are `Nat.card`s, so both sides are `0` when there are infinitely many such maps.
+The query of $`h^2` counts the maps $`\varphi` with $`\varphi h \ne 0`, and that of $`1` counts all
+maps. These counts are {name}`Nat.card`s, so both sides are $`0` when there are infinitely many such
+maps.
 
 ## Main definitions
 
-* `TauCeti.weightedQuery K R h`: the sum of the signs of `φ h` over the `K`-algebra maps
-  `φ : A → R`.
+* {forward}`TauCeti.weightedQuery` of $`K`, $`R` and $`h`: the sum of the signs of $`\varphi h` over
+  the $`K`-algebra maps $`\varphi : A \to R`.
 
 ## Main statements
 
-* `TauCeti.weightedQuery_eq_card_sub_card`: for finitely many maps, the query is the number of
-  maps with `φ h > 0` minus the number with `φ h < 0`.
-* `TauCeti.weightedQuery_one_tmul`: the query is unchanged by extending scalars to `R`.
-* `TauCeti.weightedQuery_eq_sigPos_sub_sigNeg_traceForm`: over a real closed field, the query of
-  a finite-dimensional algebra is the signature of its trace form twisted by `h`.
-* `Module.Basis.weightedQuery_eq_sigPos_sub_sigNeg`: the query is the signature over a real closed
-  field `R` of the weighted Hermite matrix in any finite basis, mapped to `R`.
+* {forward}`TauCeti.weightedQuery_eq_card_sub_card`: for finitely many maps, the query is the number
+  of maps with $`\varphi h > 0` minus the number with $`\varphi h < 0`.
+* {forward}`TauCeti.weightedQuery_one_tmul`: the query is unchanged by extending scalars to $`R`.
+* {forward}`TauCeti.weightedQuery_eq_sigPos_sub_sigNeg_traceForm`: over a real closed field, the
+  query of a finite-dimensional algebra is the signature of its trace form twisted by $`h`.
+* {forward}`Module.Basis.weightedQuery_eq_sigPos_sub_sigNeg`: the query is the signature over a real
+  closed field $`R` of the weighted Hermite matrix in any finite basis, mapped to $`R`.
 
 ## References
 
 * S. Basu, R. Pollack, M.-F. Roy,
-  [*Algorithms in Real Algebraic Geometry*](https://doi.org/10.1007/3-540-33099-2),
+  [_Algorithms in Real Algebraic Geometry_](https://doi.org/10.1007/3-540-33099-2),
   2nd ed., Springer, 2006. Theorem 4.100, pp. 151–152, and Algorithm 12.7, p. 455.
 -/
 
@@ -75,15 +81,16 @@ variable {K A R : Type*} [CommSemiring K] [Semiring A] [Algebra K A] [Semiring R
   [LinearOrder R]
 
 variable (K R) in
-/-- The Tarski query of `h ∈ A` over `R`: the sum of the signs of `φ h` over the `K`-algebra
-maps `φ : A → R`. It is the number of maps with `φ h > 0` minus the number with `φ h < 0` when
-there are finitely many maps (`weightedQuery_eq_card_sub_card`), and `0` by convention when the
-signs are nonzero at infinitely many maps. -/
+/-- The Tarski query of $`h \in A` over {lean}`R`: the sum of the signs of $`\varphi h` over the
+{lean}`K`-algebra maps $`\varphi : A \to R`. It is the number of maps with $`\varphi h > 0` minus
+the number with $`\varphi h < 0` when there are finitely many maps
+({forward}`weightedQuery_eq_card_sub_card`), and $`0` by convention when the signs are nonzero at
+infinitely many maps. -/
 noncomputable def weightedQuery (h : A) : ℤ :=
   ∑ᶠ φ : A →ₐ[K] R, (SignType.sign (φ h) : ℤ)
 
 variable (K R) in
-/-- The query as a sum of signs over all `K`-algebra maps `A → R`. -/
+/-- The query as a sum of signs over all {lean}`K`-algebra maps $`A \to R`. -/
 theorem weightedQuery_def (h : A) :
     weightedQuery K R h = ∑ᶠ φ : A →ₐ[K] R, (SignType.sign (φ h) : ℤ) :=
   (rfl)
@@ -93,8 +100,8 @@ theorem weightedQuery_eq_sum [Fintype (A →ₐ[K] R)] (h : A) :
     weightedQuery K R h = ∑ φ : A →ₐ[K] R, (SignType.sign (φ h) : ℤ) :=
   finsum_eq_sum_of_fintype _
 
-/-- For finitely many maps, the query is the number of maps `φ` with `φ h > 0` minus the number
-with `φ h < 0`. -/
+/-- For finitely many maps, the query is the number of maps $`\varphi` with $`\varphi h > 0` minus
+the number with $`\varphi h < 0`. -/
 theorem weightedQuery_eq_card_sub_card [Finite (A →ₐ[K] R)] (h : A) :
     weightedQuery K R h =
       (Nat.card {φ : A →ₐ[K] R // 0 < φ h} : ℤ) - Nat.card {φ : A →ₐ[K] R // φ h < 0} := by
@@ -114,8 +121,8 @@ theorem weightedQuery_eq_card_sub_card [Finite (A →ₐ[K] R)] (h : A) :
 theorem weightedQuery_zero : weightedQuery K R (0 : A) = 0 := by
   simp [weightedQuery_def]
 
-/-- The query of `1` is the number of `K`-algebra maps `A → R`, counted by `Nat.card`; when there
-are infinitely many maps, both sides are `0`. -/
+/-- The query of $`1` is the number of {lean}`K`-algebra maps $`A \to R`, counted by
+{name}`Nat.card`; when there are infinitely many maps, both sides are $`0`. -/
 @[simp]
 theorem weightedQuery_one [ZeroLEOneClass R] [NeZero (1 : R)] :
     weightedQuery K R (1 : A) = Nat.card (A →ₐ[K] R) := by
@@ -131,8 +138,9 @@ theorem weightedQuery_neg {K A R : Type*} [CommSemiring K] [Ring A] [Algebra K A
   simp only [weightedQuery_def, map_neg, Left.sign_neg, SignType.coe_neg]
   exact finsum_neg_distrib _
 
-/-- The query of a square counts the `K`-algebra maps `φ : A → R` with `φ h ≠ 0`, by `Nat.card`;
-when there are infinitely many such maps, both sides are `0`. -/
+/-- The query of a square counts the {lean}`K`-algebra maps $`\varphi : A \to R` with
+$`\varphi h \ne 0`, by {name}`Nat.card`; when there are infinitely many such maps, both sides are
+$`0`. -/
 theorem weightedQuery_sq {K A R : Type*} [CommSemiring K] [Semiring A] [Algebra K A] [Ring R]
     [Algebra K R] [LinearOrder R] [IsStrictOrderedRing R] (h : A) :
     weightedQuery K R (h ^ 2) = Nat.card {φ : A →ₐ[K] R // φ h ≠ 0} := by
@@ -146,8 +154,9 @@ theorem weightedQuery_sq {K A R : Type*} [CommSemiring K] [Semiring A] [Algebra 
   · simp [hφ]
   · simp [hφ, hφ.ne']
 
-/-- Extension of scalars: the query of `1 ⊗ h` over the `R`-algebra `R ⊗[K] A` is the query of
-`h`, since the `R`-algebra maps `R ⊗[K] A → R` are the `K`-algebra maps `A → R`. -/
+/-- Extension of scalars: the query of $`1 \otimes h` over the {lean}`R`-algebra $`R \otimes_{K} A`
+is the query of {lean}`h`, since the {lean}`R`-algebra maps $`R \otimes_{K} A \to R` are the
+{lean}`K`-algebra maps $`A \to R`. -/
 @[simp]
 theorem weightedQuery_one_tmul {K A R : Type*} [CommSemiring K] [Semiring A] [Algebra K A]
     [CommSemiring R] [Algebra K R] [LinearOrder R] (h : A) :
@@ -155,8 +164,9 @@ theorem weightedQuery_one_tmul {K A R : Type*} [CommSemiring K] [Semiring A] [Al
   rw [weightedQuery_def, weightedQuery_def, ← finsum_comp_equiv (AlgHom.liftEquiv K R A R)]
   simp only [← AlgHom.liftEquiv_symm_apply, Equiv.symm_apply_apply]
 
-/-- **Point evaluation.** For an ideal `I` of `MvPolynomial σ k`, the query of the class of `g`
-is the sum of the signs of `g` at the points of `I` with coordinates in `R`. -/
+/-- *Point evaluation.* For an ideal {lean}`I` of {lean}`MvPolynomial σ k`, the query of the class
+of {lean}`g` is the sum of the signs of {lean}`g` at the points of {lean}`I` with coordinates in
+{lean}`R`. -/
 theorem _root_.Ideal.weightedQuery_mk {σ k R : Type*} [Field k] [Field R] [Algebra k R]
     [LinearOrder R] (I : Ideal (MvPolynomial σ k)) (g : MvPolynomial σ k) :
     weightedQuery k R (Ideal.Quotient.mk I g) =
@@ -169,9 +179,9 @@ section RealClosed
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
 
 variable (R) in
-/-- Over a real closed field `R`, the query of `h` in a finite-dimensional commutative
-`R`-algebra `A` is the signature of the trace form of `A` twisted by `h`, the bilinear form
-`(x, y) ↦ Tr_{A/R} (x h y)`. -/
+/-- Over a real closed field {lean}`R`, the query of {lean}`h` in a finite-dimensional commutative
+{lean}`R`-algebra {lean}`A` is the signature of the trace form of {lean}`A` twisted by {lean}`h`,
+the bilinear form $`(x, y) \mapsto \operatorname{Tr}_{A/R} (x h y)`. -/
 theorem weightedQuery_eq_sigPos_sub_sigNeg_traceForm {A : Type*} [CommRing A] [Algebra R A]
     [Module.Finite R A] (h : A) :
     weightedQuery R R h =
@@ -181,11 +191,11 @@ theorem weightedQuery_eq_sigPos_sub_sigNeg_traceForm {A : Type*} [CommRing A] [A
           ((Algebra.traceForm R A).compl₂ (Algebra.lmul R A h))) := by
   rw [sigPos_sub_sigNeg_traceForm_compl₂_lmul R h, weightedQuery_eq_card_sub_card]
 
-/-- **The Tarski query as a signature.** Let `A` be a commutative algebra over a commutative ring
-`K` with a finite basis `b`, and let `R` be a real closed field which is a `K`-algebra. The query of
-`h ∈ A` over `R` is the signature of the quadratic form over `R` of the weighted Hermite matrix of
-`h` in `b`, with its entries mapped to `R`. In particular this signature does not depend on the
-basis. -/
+/-- *The Tarski query as a signature.* Let {lean}`A` be a commutative algebra over a commutative
+ring {lean}`K` with a finite basis {lean}`b`, and let {lean}`R` be a real closed field which is a
+{lean}`K`-algebra. The query of $`h \in A` over {lean}`R` is the signature of the quadratic form
+over {lean}`R` of the weighted Hermite matrix of {lean}`h` in {lean}`b`, with its entries mapped to
+{lean}`R`. In particular this signature does not depend on the basis. -/
 theorem _root_.Module.Basis.weightedQuery_eq_sigPos_sub_sigNeg {K A ι : Type*} [CommRing K]
     [CommRing A] [Algebra K A] [Algebra K R] [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K A)
     (h : A) :

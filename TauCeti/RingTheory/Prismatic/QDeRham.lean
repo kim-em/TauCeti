@@ -12,45 +12,51 @@ public import TauCeti.RingTheory.PowerSeries.DerivedComplete
 public import TauCeti.RingTheory.PowerSeries.QInteger
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.DistinguishedQuotient
 import TauCeti.RingTheory.Polynomial.QInteger
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `q`-de Rham prism
+# The $`q`-de Rham prism
 
-Write `t` for the variable of `ℤ_[p]⟦t⟧` and `q = 1 + t`. With the `δ`-structure
-`TauCeti.DeltaRing.qDeRham`, for which `φ(q) = q ^ p`, the pair `(ℤ_[p]⟦q - 1⟧, ([p]_q))` is an
-oriented prism, the **`q`-de Rham prism** (Bhatt and Scholze, Example 2.20 (2);
-`TauCeti.Prism.qDeRham`), where `[p]_q = 1 + q + ⋯ + q ^ (p - 1)`. The prism conditions:
+Write $`t` for the variable of $`\mathbb{Z}_p[[t]]` and $`q = 1 + t`. With the $`\delta`-structure
+{name}`TauCeti.DeltaRing.qDeRham`, for which $`\varphi(q) = q^p`, the pair
+$`(\mathbb{Z}_p[[q - 1]], ([p]_q))` is an oriented prism, the *$`q`-de Rham prism* (Bhatt and
+Scholze, Example 2.20 (2); {forward}`TauCeti.Prism.qDeRham`), where
+$`[p]_q = 1 + q + \cdots + q^{p - 1}`. The prism conditions:
 
-* `[p]_q` is distinguished (`TauCeti.DeltaRing.isDistinguished_qInteger_qDeRham`);
-* it is a nonzerodivisor, since `ℤ_[p]⟦t⟧` is a domain and its constant coefficient is `p ≠ 0`
-  (`TauCeti.isRegular_qInteger_one_add_X`);
-* `ℤ_[p]⟦t⟧` is derived `(p, [p]_q)`-complete (`TauCeti.isDerivedComplete_powerSeries`), since
-  `ℤ_[p]` is `p`-adically complete and the constant coefficient of `[p]_q` is `p`.
+* $`[p]_q` is distinguished ({name}`TauCeti.DeltaRing.isDistinguished_qInteger_qDeRham`);
+* it is a nonzerodivisor, since $`\mathbb{Z}_p[[t]]` is a domain and its constant coefficient is
+  $`p \ne 0` ({name}`TauCeti.isRegular_qInteger_one_add_X`);
+* $`\mathbb{Z}_p[[t]]` is derived $`(p, [p]_q)`-complete
+  ({name}`TauCeti.isDerivedComplete_powerSeries`), since $`\mathbb{Z}_p` is $`p`-adically complete
+  and the constant coefficient of $`[p]_q` is $`p`.
 
-The prism is transversal, hence bounded: as a polynomial in `t`, `[p]_q` is the image of the
-Eisenstein polynomial `Φ_p(t + 1)` over `ℤ`, so it is distinguished at `(p)`
-(`TauCeti.isDistinguishedAt_qInteger_one_add_X`) and
-`Polynomial.IsDistinguishedAt.isLeftRegular_algebraMap_quotient_span_coe` applies.
+The prism is transversal, hence bounded: as a polynomial in $`t`, $`[p]_q` is the image of the
+Eisenstein polynomial $`\Phi_p(t + 1)` over $`\mathbb{Z}`, so it is distinguished at $`(p)`
+({name}`TauCeti.isDistinguishedAt_qInteger_one_add_X`) and
+{name}`Polynomial.IsDistinguishedAt.isLeftRegular_algebraMap_quotient_span_coe` applies.
 
-For the same `δ`-structure, the ideal `(q - 1)` does not give a prism: `q - 1 = t` is not
-distinguished, its constant coefficient being `0` (`TauCeti.Prism.ideal_ne_span_X_qDeRham`).
+For the same $`\delta`-structure, the ideal $`(q - 1)` does not give a prism: $`q - 1 = t` is not
+distinguished, its constant coefficient being $`0`
+({forward}`TauCeti.Prism.ideal_ne_span_X_qDeRham`).
 
 ## Main definitions
 
-* `TauCeti.Prism.qDeRham`: the `q`-de Rham prism `(ℤ_[p]⟦q - 1⟧, ([p]_q))`.
-* `TauCeti.Prism.Orientation.qDeRham`: its orientation `[p]_q`.
+* {forward}`TauCeti.Prism.qDeRham`: the $`q`-de Rham prism $`(\mathbb{Z}_p[[q - 1]], ([p]_q))`.
+* {forward}`TauCeti.Prism.Orientation.qDeRham`: its orientation $`[p]_q`.
 
 ## Main results
 
-* `TauCeti.Prism.qDeRham_ideal`: the ideal of the `q`-de Rham prism is `([p]_q)`.
-* `TauCeti.Prism.isTransversal_qDeRham`, `TauCeti.Prism.isBounded_qDeRham`: it is transversal,
-  hence bounded.
-* `TauCeti.Prism.ideal_ne_span_X_qDeRham`: no prism on `ℤ_[p]⟦q - 1⟧` for the `δ`-structure
-  `TauCeti.DeltaRing.qDeRham` has ideal `(q - 1)`.
+* {forward}`TauCeti.Prism.qDeRham_ideal`: the ideal of the $`q`-de Rham prism is $`([p]_q)`.
+* {forward}`TauCeti.Prism.isTransversal_qDeRham`, {forward}`TauCeti.Prism.isBounded_qDeRham`: it is
+  transversal, hence bounded.
+* {forward}`TauCeti.Prism.ideal_ne_span_X_qDeRham`: no prism on $`\mathbb{Z}_p[[q - 1]]` for the
+  $`\delta`-structure {name}`TauCeti.DeltaRing.qDeRham` has ideal $`(q - 1)`.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Example 2.20 (2) and Example 3.3.
 -/
 
@@ -69,8 +75,8 @@ variable {p : ℕ} [hp : Fact p.Prime]
 namespace Prism
 
 variable (p) in
-/-- **The `q`-de Rham prism** `(ℤ_[p]⟦q - 1⟧, ([p]_q))`, for the `δ`-structure
-`TauCeti.DeltaRing.qDeRham` with `φ(q) = q ^ p` (Bhatt and Scholze, Example 2.20 (2)). -/
+/-- *The $`q`-de Rham prism* $`(\mathbb{Z}_p[[q - 1]], ([p]_q))`, for the $`\delta`-structure
+{name}`TauCeti.DeltaRing.qDeRham` with $`\varphi(q) = q^p` (Bhatt and Scholze, Example 2.20 (2)). -/
 def qDeRham : letI := DeltaRing.qDeRham p; Prism p ℤ_[p]⟦X⟧ :=
   letI := DeltaRing.qDeRham p
   ofIsDistinguished (isRegular_qInteger_one_add_X (Nat.cast_ne_zero.mpr hp.out.ne_zero))
@@ -79,7 +85,7 @@ def qDeRham : letI := DeltaRing.qDeRham p; Prism p ℤ_[p]⟦X⟧ :=
       simpa only [map_natCast] using isDerivedComplete_powerSeries (p : ℤ_[p])
         (by rw [constantCoeff_qInteger_one_add_X]; exact Ideal.mem_span_singleton_self _))
 
-/-- The ideal of the `q`-de Rham prism is `([p]_q)`. -/
+/-- The ideal of the $`q`-de Rham prism is $`([p]_q)`. -/
 @[simp]
 theorem qDeRham_ideal :
     letI := DeltaRing.qDeRham p
@@ -88,7 +94,7 @@ theorem qDeRham_ideal :
   ofIsDistinguished_ideal _ _ _
 
 variable (p) in
-/-- The orientation `[p]_q` of the `q`-de Rham prism. -/
+/-- The orientation $`[p]_q` of the $`q`-de Rham prism. -/
 def Orientation.qDeRham : letI := DeltaRing.qDeRham p; Orientation (Prism.qDeRham p) :=
   letI := DeltaRing.qDeRham p
   Orientation.ofIsDistinguished _ _ _
@@ -100,7 +106,8 @@ theorem Orientation.qDeRham_gen :
   letI := DeltaRing.qDeRham p
   Orientation.ofIsDistinguished_gen _ _ _
 
-/-- **The `q`-de Rham prism is transversal**: `p` is a nonzerodivisor on `ℤ_[p]⟦q - 1⟧ ⧸ ([p]_q)`.
+/-- *The $`q`-de Rham prism is transversal*: {lean}`p` is a nonzerodivisor on
+$`\mathbb{Z}_p[[q - 1]] / ([p]_q)`.
 -/
 theorem isTransversal_qDeRham : letI := DeltaRing.qDeRham p; (qDeRham p).IsTransversal := by
   let := DeltaRing.qDeRham p
@@ -112,14 +119,14 @@ theorem isTransversal_qDeRham : letI := DeltaRing.qDeRham p; (qDeRham p).IsTrans
     (Ideal.mem_span_singleton_self _)).isLeftRegular_algebraMap_quotient_span_coe
     PadicInt.isRegular_natCast_p
 
-/-- **The `q`-de Rham prism is bounded.** -/
+/-- *The $`q`-de Rham prism is bounded.* -/
 theorem isBounded_qDeRham : letI := DeltaRing.qDeRham p; (qDeRham p).IsBounded :=
   letI := DeltaRing.qDeRham p
   isTransversal_qDeRham.isBounded
 
-/-- **For the `q`-de Rham `δ`-structure, `(q - 1)` is not the ideal of a prism**: for the
-`δ`-structure `TauCeti.DeltaRing.qDeRham` (with `φ(q) = q ^ p`), `q - 1 = t` is not
-distinguished, its constant coefficient being `0`, while the generator of an oriented prism is
+/-- *For the $`q`-de Rham $`\delta`-structure, $`(q - 1)` is not the ideal of a prism*: for the
+$`\delta`-structure {name}`TauCeti.DeltaRing.qDeRham` (with $`\varphi(q) = q^p`), $`q - 1 = t` is
+not distinguished, its constant coefficient being $`0`, while the generator of an oriented prism is
 distinguished. -/
 theorem ideal_ne_span_X_qDeRham :
     letI := DeltaRing.qDeRham p

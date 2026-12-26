@@ -15,46 +15,54 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 -- Non-public: `Module.charP_end_of_nsmul_eq_zero` gives the characteristic of the
 -- endomorphism semiring of a module killed by a prime.
 import TauCeti.Algebra.CharP.LinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient field of a finite simple module
 
-Let `R` be a commutative ring, `A` an `R`-algebra and `S` a finite simple `A`-module killed by a
-prime `ℓ`. The ring `R` acts on `S` by `A`-linear endomorphisms, because the image of `R` in `A`
-is central. By Schur's lemma those endomorphisms form a division ring, which is finite because
-`S` is finite, and the image of `R` in it is a finite domain, hence a field: the *coefficient
-field* of `S`. It has characteristic `ℓ`, since `ℓ` kills `S`. Equivalently, some quotient of
-`R` is a finite field of characteristic `ℓ` through which the scalar action on `S` factors:
-every element of the kernel of the action map annihilates `S`.
+Let $`R` be a commutative ring, $`A` an $`R`-algebra and $`S` a finite simple $`A`-module killed by
+a prime $`\mathcal{l}`. The ring $`R` acts on $`S` by $`A`-linear endomorphisms, because the image
+of $`R` in $`A` is central. By Schur's lemma those endomorphisms form a division ring, which is
+finite because $`S` is finite, and the image of $`R` in it is a finite domain, hence a field: the
+*coefficient field* of $`S`. It has characteristic $`\mathcal{l}`, since $`\mathcal{l}` kills $`S`.
+Equivalently, some quotient of $`R` is a finite field of characteristic $`\mathcal{l}` through which
+the scalar action on $`S` factors: every element of the kernel of the action map annihilates $`S`.
 
-The motivating finite-module application is in [ShortProof],
-`grh/src/Lib/General/Algebra/CartanMap` in
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision
-`72fead102f663d5c7a407964a13dc0cf9d977207`.
+The motivating finite-module application is in \[ShortProof\],
+[grh/src/Lib/General/Algebra/CartanMap](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/CartanMap)
+in [lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
 
 ## Main results
 
-* `TauCeti.centralScalarRingHom`: the scalar action of the base ring on a module over an
+* {forward}`TauCeti.centralScalarRingHom`: the scalar action of the base ring on a module over an
   algebra, as a ring homomorphism into the endomorphism ring.
-* `TauCeti.exists_isField_quotient_forall_algebraMap_smul_eq_zero`: the coefficient field of a
-  finite simple module over an algebra, as a quotient of the base ring.
+* {forward}`TauCeti.exists_isField_quotient_forall_algebraMap_smul_eq_zero`: the coefficient field
+  of a finite simple module over an algebra, as a quotient of the base ring.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III (the coefficient field
-  of a simple module in characteristic `ℓ`).
-* [ShortProof], `grh/src/Lib/General/Algebra/CartanMap` in
-  [lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision
-  `72fead102f663d5c7a407964a13dc0cf9d977207` (the motivating finite-module application).
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III (the coefficient field
+  of a simple module in characteristic $`\mathcal{l}`).
+* \[ShortProof\],
+  [grh/src/Lib/General/Algebra/CartanMap](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/CartanMap)
+  in [lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (the motivating finite-module
+  application).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The scalar action of the base ring `R` on a module `S` over an `R`-algebra `A`, as a ring
-homomorphism into the endomorphism ring of `S`: the scalar `r` acts through `algebraMap R A r`,
-and the resulting endomorphism is `A`-linear because the image of `R` in `A` is central. -/
+/-- The scalar action of the base ring {lean}`R` on a module {lean}`S` over an {lean}`R`-algebra
+{lean}`A`, as a ring homomorphism into the endomorphism ring of {lean}`S`: the scalar $`r` acts
+through {lean}`algebraMap R A` applied to $`r`, and the resulting endomorphism is {lean}`A`-linear
+because the image of {lean}`R` in {lean}`A` is central. -/
 def centralScalarRingHom (R A S : Type*) [CommSemiring R] [Semiring A] [Algebra R A]
     [AddCommMonoid S]
     [Module A S] : R →+* Module.End A S :=
@@ -67,8 +75,8 @@ theorem centralScalarRingHom_apply (R A S : Type*) [CommSemiring R] [Semiring A]
     centralScalarRingHom R A S r s = (algebraMap R A r) • s := by
   rfl
 
-/-- The scalar action of `r` on `S` is the zero endomorphism if and only if `r` annihilates
-every element of `S` through the algebra map. -/
+/-- The scalar action of {lean}`r` on {lean}`S` is the zero endomorphism if and only if {lean}`r`
+annihilates every element of {lean}`S` through the algebra map. -/
 @[simp]
 theorem centralScalarRingHom_eq_zero_iff (R A S : Type*) [CommSemiring R] [Semiring A]
     [Algebra R A] [AddCommMonoid S] [Module A S] (r : R) :
@@ -82,18 +90,19 @@ theorem centralScalarRingHom_eq_zero_iff (R A S : Type*) [CommSemiring R] [Semir
     rw [centralScalarRingHom_apply, LinearMap.zero_apply]
     exact h s
 
-/-- A scalar `r` lies in the kernel of the scalar action of `R` on `S` if and only if it
-annihilates every element of `S` through the algebra map. -/
+/-- A scalar {lean}`r` lies in the kernel of the scalar action of {lean}`R` on {lean}`S` if and only
+if it annihilates every element of {lean}`S` through the algebra map. -/
 theorem mem_ker_centralScalarRingHom_iff (R A S : Type*) [CommSemiring R] [Semiring A]
     [Algebra R A] [AddCommMonoid S] [Module A S] (r : R) :
     r ∈ RingHom.ker (centralScalarRingHom R A S) ↔ ∀ s : S, (algebraMap R A r) • s = 0 := by
   rw [RingHom.mem_ker]
   exact centralScalarRingHom_eq_zero_iff R A S r
 
-/-- **The coefficient field of a finite simple module.** Let `S` be a finite simple module over
-an `R`-algebra `A`, killed by a prime `ℓ`. Then some ideal `I` of `R` has `R ⧸ I` a finite
-field of characteristic `ℓ`, and every element of `I` annihilates `S` through the algebra map:
-the scalar action of `R` on `S` factors through the finite field `R ⧸ I`. -/
+/-- *The coefficient field of a finite simple module.* Let {lean}`S` be a finite simple module over
+an {lean}`R`-algebra {lean}`A`, killed by a prime {lean}`ℓ`. Then some ideal $`I` of {lean}`R` has
+$`R / I` a finite field of characteristic {lean}`ℓ`, and every element of $`I` annihilates {lean}`S`
+through the algebra map: the scalar action of {lean}`R` on {lean}`S` factors through the finite
+field $`R / I`. -/
 theorem exists_isField_quotient_forall_algebraMap_smul_eq_zero {R A S : Type*} [CommRing R]
     [Ring A] [Algebra R A] [AddCommGroup S] [Module A S] [IsSimpleModule A S] [Finite S]
     {ℓ : ℕ} (hℓ : ℓ.Prime) (hkill : ∀ s : S, ℓ • s = 0) :

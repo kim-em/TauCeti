@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.PolynomialAlgebra
 import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
+set_option doc.verso true
+
 /-!
 # Unique factorization after localizing a polynomial base change
 
@@ -24,9 +26,10 @@ open Polynomial TensorProduct
 
 namespace Algebra.TensorProduct
 
-/-- Let `Aₘ` be a UFD localization of `A` at `M` and `B` a model of `A ⊗[k] k[X][1/f]`.
-If `f` stays nonzero over `Aₘ`, then inverting the image of `M` in `B` gives a UFD.
-This localization is isomorphic to `Aₘ ⊗[k] k[X][1/f]`. -/
+/-- Let {lean}`Aₘ` be a UFD localization of {lean}`A` at {lean}`M` and {lean}`B` a model of
+$`A \otimes_{k} k[X][1/f]`. If {lean}`f` stays nonzero over {lean}`Aₘ`, then inverting the image of
+{lean}`M` in {lean}`B` gives a UFD. This localization is isomorphic to $`A_m \otimes_{k} k[X][1/f]`.
+-/
 theorem isDomain_and_uniqueFactorizationMonoid_localization
     {k A Aₘ B P : Type*} [CommRing k] [CommRing A] [Algebra k A]
     [CommRing Aₘ] [Algebra A Aₘ] [Algebra k Aₘ] [IsScalarTower k A Aₘ]

@@ -10,56 +10,60 @@ public import Mathlib.RingTheory.Ideal.Pure
 public import Mathlib.RingTheory.TensorProduct.DirectLimitFG
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 public import TauCeti.RingTheory.Flat.Extensions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure (universally injective) linear maps
 
-A linear map `f : M → N` of modules over a commutative ring `R` is *pure*, or *universally
-injective*, if `P ⊗[R] M → P ⊗[R] N` is injective for every `R`-module `P`. Pure maps are
-injective, and they are the maps along which injectivity survives every base change; for
-instance the unit `R → S` of an algebra is pure when `S` is faithfully flat over `R`, or when it
-has an `R`-linear retraction. Purity is a module-theoretic notion, distinct from the spectral
+A linear map $`f : M \to N` of modules over a commutative ring $`R` is _pure_, or *universally
+injective*, if $`P \otimes_{R} M \to P \otimes_{R} N` is injective for every $`R`-module $`P`. Pure
+maps are injective, and they are the maps along which injectivity survives every base change; for
+instance the unit $`R \to S` of an algebra is pure when $`S` is faithfully flat over $`R`, or when
+it has an $`R`-linear retraction. Purity is a module-theoretic notion, distinct from the spectral
 universal injectivity of a morphism of schemes.
 
-The definition quantifies over test modules `P` in the universe of `R`. The first main result
+The definition quantifies over test modules $`P` in the universe of $`R`. The first main result
 shows that finitely presented test modules already suffice, and consequently that the
 definition does not depend on this choice of universe: a pure map stays injective after
-tensoring with a module in any universe (`LinearMap.IsPure.lTensor_injective`).
+tensoring with a module in any universe ({forward}`LinearMap.IsPure.lTensor_injective`).
 
 ## Main definitions
 
-* `LinearMap.IsPure`: `f : M →ₗ[R] N` is pure if `f.lTensor P` is injective for every `P`.
+* {forward}`LinearMap.IsPure`: an $`R`-linear map $`f : M \to N` is pure if
+  {name}`LinearMap.lTensor` of $`f` and $`P` is injective for every $`P`.
 
 ## Main results
 
-* `LinearMap.isPure_iff_forall_finitePresentation`: purity can be tested on finitely presented
-  modules.
-* `LinearMap.IsPure.lTensor_injective`, `LinearMap.IsPure.rTensor_injective`: a pure map stays
-  injective after tensoring, on either side, with a module in any universe.
-* `LinearMap.IsPure.injective`: pure maps are injective.
-* `LinearMap.IsPure.comp`, `LinearMap.IsPure.of_comp`: pure maps are closed under composition, and
-  if `g ∘ f` is pure then so is `f`.
-* `LinearMap.isPure_of_comp_eq_id`: split injections are pure.
-* `LinearMap.IsPure.lTensor`, `LinearMap.IsPure.rTensor`, `LinearMap.IsPure.baseChange`,
-  `LinearMap.IsPure.restrictScalars`: purity is stable under tensoring with a module, under base
-  change and under restriction of scalars.
-* `LinearMap.isPure_of_exact_of_flat`, `LinearMap.IsPure.flat_of_exact`: an injective map with
-  flat cokernel is pure, and the cokernel of a pure map into a flat module is flat; so an
-  injective map into a flat module is pure exactly when its cokernel is flat
-  (`LinearMap.isPure_iff_flat_of_exact`, `Submodule.isPure_subtype_iff_flat`).
-* `LinearMap.IsPure.flat_of_flat`: flatness descends along pure maps; the source of a pure map
-  into a flat module is flat.
-* `Ideal.pure_iff_isPure_subtype`: an ideal is pure in Mathlib's sense (`R ⧸ I` flat) exactly
-  when its inclusion into `R` is a pure map.
-* `Ideal.subtype_rTensor_injective_of_pure`: consequently, for a pure ideal `I` the map
-  `I ⊗[R] M → R ⊗[R] M` is injective for every module `M`.
+* {forward}`LinearMap.isPure_iff_forall_finitePresentation`: purity can be tested on finitely
+  presented modules.
+* {forward}`LinearMap.IsPure.lTensor_injective`, {forward}`LinearMap.IsPure.rTensor_injective`: a
+  pure map stays injective after tensoring, on either side, with a module in any universe.
+* {forward}`LinearMap.IsPure.injective`: pure maps are injective.
+* {forward}`LinearMap.IsPure.comp`, {forward}`LinearMap.IsPure.of_comp`: pure maps are closed under
+  composition, and if $`g \circ f` is pure then so is $`f`.
+* {forward}`LinearMap.isPure_of_comp_eq_id`: split injections are pure.
+* {forward}`LinearMap.IsPure.lTensor`, {forward}`LinearMap.IsPure.rTensor`,
+  {forward}`LinearMap.IsPure.baseChange`, {forward}`LinearMap.IsPure.restrictScalars`: purity is
+  stable under tensoring with a module, under base change and under restriction of scalars.
+* {forward}`LinearMap.isPure_of_exact_of_flat`, {forward}`LinearMap.IsPure.flat_of_exact`: an
+  injective map with flat cokernel is pure, and the cokernel of a pure map into a flat module is
+  flat; so an injective map into a flat module is pure exactly when its cokernel is flat
+  ({forward}`LinearMap.isPure_iff_flat_of_exact`, {forward}`Submodule.isPure_subtype_iff_flat`).
+* {forward}`LinearMap.IsPure.flat_of_flat`: flatness descends along pure maps; the source of a pure
+  map into a flat module is flat.
+* {forward}`Ideal.pure_iff_isPure_subtype`: an ideal is pure in Mathlib's sense ($`R / I` flat)
+  exactly when its inclusion into $`R` is a pure map.
+* {forward}`Ideal.subtype_rTensor_injective_of_pure`: consequently, for a pure ideal $`I` the map
+  $`I \otimes_{R} M \to R \otimes_{R} M` is injective for every module $`M`.
 
 ## References
 
-* Y. André, *La conjecture du facteur direct*, Publ. Math. IHÉS 127 (2018), Annexe A,
+* Y. André, _La conjecture du facteur direct_, Publ. Math. IHÉS 127 (2018), Annexe A,
   Lemmes A.1.1 and A.2.1.
-* H. Matsumura, *Commutative ring theory*, Appendix to §7 (pure submodules).
-* The Stacks Project, Section *Universally injective module maps*.
+* H. Matsumura, _Commutative ring theory_, Appendix to §7 (pure submodules).
+* The Stacks Project, Section _Universally injective module maps_.
 -/
 
 public section
@@ -73,22 +77,24 @@ namespace LinearMap
 variable {R : Type u} [CommRing R] {M N : Type*} [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N]
 
-/-- A linear map `f : M →ₗ[R] N` is *pure* (or *universally injective*) if
-`f.lTensor P : P ⊗[R] M → P ⊗[R] N` is injective for every `R`-module `P` in the universe of `R`.
-By `LinearMap.IsPure.lTensor_injective` the same then holds for modules in every universe. -/
+/-- A linear map {lean}`f : M →ₗ[R] N` is _pure_ (or _universally injective_) if
+$`\operatorname{id}_P \otimes f : P \otimes_R M \to P \otimes_R N` is injective for every
+{lean}`R`-module $`P` in the universe of {lean}`R`. By {forward}`LinearMap.IsPure.lTensor_injective`
+the same then holds for modules in every universe. -/
 def IsPure (f : M →ₗ[R] N) : Prop :=
   ∀ (P : Type u) [AddCommGroup P] [Module R P], Function.Injective (f.lTensor P)
 
-/-- Unfolding `LinearMap.IsPure`: injectivity of `f.lTensor P` for every `P` in the universe of
-`R`. -/
+/-- Unfolding {name}`LinearMap.IsPure`: injectivity of $`\operatorname{id}_P \otimes f` for every
+$`P` in the universe of {lean}`R`. -/
 theorem isPure_iff {f : M →ₗ[R] N} :
     f.IsPure ↔ ∀ (P : Type u) [AddCommGroup P] [Module R P], Function.Injective (f.lTensor P) :=
   Iff.rfl
 
-/-- If `f.lTensor Q` is injective for every finitely presented module `Q` in the universe of `R`,
-then `f.lTensor P` is injective for every finite module `P`, in any universe. Writing `P` as a
-quotient of `Rⁿ` by `K`, an element of the kernel lifts to `Rⁿ ⊗ M`, and its image in `Rⁿ ⊗ N`
-comes from a finitely generated submodule `L` of `K`; it already vanishes in `(Rⁿ ⧸ L) ⊗ N`. -/
+/-- If {name}`LinearMap.lTensor` of $`f` and $`Q` is injective for every finitely presented module
+$`Q` in the universe of {lean}`R`, then {lean}`f.lTensor P` is injective for every finite module
+{lean}`P`, in any universe. Writing {lean}`P` as a quotient of $`R^n` by $`K`, an element of the
+kernel lifts to $`R^n \otimes M`, and its image in $`R^n \otimes N` comes from a finitely generated
+submodule $`L` of $`K`; it already vanishes in $`(R^n / L) \otimes N`. -/
 private theorem lTensor_injective_of_finite {f : M →ₗ[R] N}
     (H : ∀ (Q : Type u) [AddCommGroup Q] [Module R Q] [Module.FinitePresentation R Q],
       Function.Injective (f.lTensor Q))
@@ -117,10 +123,10 @@ private theorem lTensor_injective_of_finite {f : M →ₗ[R] N}
     simp [← rTensor_comp_apply, hzero]
   rw [← L'.liftQ_mkQ π hL', rTensor_comp_apply, hy, map_zero]
 
-/-- If `f.lTensor Q` is injective for every finitely presented module `Q` in the universe of `R`,
-then `f.lTensor P` is injective for every module `P`, in any universe. An element of the kernel
-comes from a finitely generated submodule of `P`, and its image already vanishes after enlarging
-that submodule to another finitely generated one. -/
+/-- If {name}`LinearMap.lTensor` of $`f` and $`Q` is injective for every finitely presented module
+$`Q` in the universe of {lean}`R`, then {lean}`f.lTensor P` is injective for every module {lean}`P`,
+in any universe. An element of the kernel comes from a finitely generated submodule of {lean}`P`,
+and its image already vanishes after enlarging that submodule to another finitely generated one. -/
 theorem lTensor_injective_of_forall_finitePresentation {f : M →ₗ[R] N}
     (H : ∀ (Q : Type u) [AddCommGroup Q] [Module R Q] [Module.FinitePresentation R Q],
       Function.Injective (f.lTensor Q))
@@ -135,7 +141,7 @@ theorem lTensor_injective_of_forall_finitePresentation {f : M →ₗ[R] N}
     lTensor_injective_of_finite H P₁ <| by rw [lTensor_rTensor_comm, h, map_zero]
   rw [← Submodule.subtype_comp_inclusion _ _ hP₀₁, rTensor_comp_apply, hx₁, map_zero]
 
-/-- **Purity can be tested on finitely presented modules.** -/
+/-- *Purity can be tested on finitely presented modules.* -/
 theorem isPure_iff_forall_finitePresentation {f : M →ₗ[R] N} :
     f.IsPure ↔ ∀ (Q : Type u) [AddCommGroup Q] [Module R Q] [Module.FinitePresentation R Q],
       Function.Injective (f.lTensor Q) :=
@@ -188,13 +194,13 @@ theorem IsPure.comp (hg : g.IsPure) (hf : f.IsPure) : (g ∘ₗ f).IsPure := fun
   rw [lTensor_comp, coe_comp]
   exact (hg P).comp (hf P)
 
-/-- If `g ∘ f` is pure, then `f` is pure. -/
+/-- If $`g \circ f` is pure, then {lean}`f` is pure. -/
 theorem IsPure.of_comp (h : (g ∘ₗ f).IsPure) : f.IsPure := fun P _ _ ↦ by
   have := h P
   rw [lTensor_comp, coe_comp] at this
   exact this.of_comp
 
-/-- **Split injections are pure**: a linear map with a linear left inverse is pure. -/
+/-- *Split injections are pure*: a linear map with a linear left inverse is pure. -/
 theorem isPure_of_comp_eq_id {g : N →ₗ[R] M} (h : g ∘ₗ f = LinearMap.id) : f.IsPure :=
   IsPure.of_comp (g := g) (h ▸ isPure_id R M)
 
@@ -223,8 +229,8 @@ section BaseChange
 
 variable (A : Type*) [CommRing A] [Algebra R A]
 
-/-- **Purity is stable under base change**: if `f` is pure, then so is the `A`-linear map
-`A ⊗[R] M → A ⊗[R] N`. -/
+/-- *Purity is stable under base change*: if {lean}`f` is pure, then so is the {lean}`A`-linear map
+$`A \otimes_{R} M \to A \otimes_{R} N`. -/
 theorem IsPure.baseChange (hf : f.IsPure) : (f.baseChange A).IsPure := fun P _ _ ↦ by
   let _ : Module R P := Module.compHom P (algebraMap R A)
   have : IsScalarTower R A P := .of_algebraMap_smul fun _ _ ↦ rfl
@@ -250,8 +256,8 @@ variable {S : Type*} [CommRing S] [Algebra R S] {M' N' : Type*} [AddCommGroup M'
   [Module S M'] [IsScalarTower R S M'] [AddCommGroup N'] [Module R N'] [Module S N']
   [IsScalarTower R S N']
 
-/-- **Purity is stable under restriction of scalars**: an `S`-linear map that is pure over `S`
-is pure over `R`. -/
+/-- *Purity is stable under restriction of scalars*: an {lean}`S`-linear map that is pure over
+{lean}`S` is pure over {lean}`R`. -/
 theorem IsPure.restrictScalars {f : M' →ₗ[S] N'} (hf : f.IsPure) :
     (f.restrictScalars R).IsPure := fun P _ _ ↦ by
   rw [lTensor_inj_iff_rTensor_inj]
@@ -279,14 +285,14 @@ section Flat
 
 variable {P : Type*} [AddCommGroup P] [Module R P] {f : M →ₗ[R] N} {g : N →ₗ[R] P}
 
-/-- **An injective map with flat cokernel is pure.** If `0 → M → N → P → 0` is exact and `P` is
-flat, then `M → N` is pure. -/
+/-- *An injective map with flat cokernel is pure.* If $`0 \to M \to N \to P \to 0` is exact and
+{lean}`P` is flat, then $`M \to N` is pure. -/
 theorem isPure_of_exact_of_flat [Module.Flat R P] (hf : Function.Injective f)
     (hfg : Function.Exact f g) (hg : Function.Surjective g) : f.IsPure := fun _ _ _ ↦
   lTensor_injective_of_exact_of_flat g hg f hf hfg _
 
-/-- **The cokernel of a pure map into a flat module is flat.** If `M → N → P → 0` is exact,
-`M → N` is pure and `N` is flat, then `P` is flat. -/
+/-- *The cokernel of a pure map into a flat module is flat.* If $`M \to N \to P \to 0` is exact,
+$`M \to N` is pure and {lean}`N` is flat, then {lean}`P` is flat. -/
 theorem IsPure.flat_of_exact [Module.Flat R N] (hf : f.IsPure) (hfg : Function.Exact f g)
     (hg : Function.Surjective g) : Module.Flat R P :=
   Module.Flat.of_exact_of_lTensor_quotient_injective f g hfg hg fun _ _ ↦
@@ -297,9 +303,10 @@ theorem isPure_iff_flat_of_exact [Module.Flat R N] (hf : Function.Injective f)
     (hfg : Function.Exact f g) (hg : Function.Surjective g) : f.IsPure ↔ Module.Flat R P :=
   ⟨fun h ↦ h.flat_of_exact hfg hg, fun _ ↦ isPure_of_exact_of_flat hf hfg hg⟩
 
-/-- **Flatness descends along pure maps.** If `M → N` is pure and `N` is flat, then `M` is flat:
-for an ideal `I`, the map `M ⊗ I → M ⊗ R` followed by the injection `M ⊗ R → N ⊗ R` agrees with
-the injection `M ⊗ I → N ⊗ I → N ⊗ R`. -/
+/-- *Flatness descends along pure maps.* If $`M \to N` is pure and {lean}`N` is flat, then {lean}`M`
+is flat: for an ideal $`I`, the map $`M \otimes I \to M \otimes R` followed by the injection
+$`M \otimes R \to N \otimes R` agrees with the injection
+$`M \otimes I \to N \otimes I \to N \otimes R`. -/
 theorem IsPure.flat_of_flat [Module.Flat R N] (hf : f.IsPure) : Module.Flat R M := by
   rw [Module.Flat.iff_lTensor_injective']
   intro I
@@ -320,14 +327,14 @@ theorem Submodule.isPure_subtype_iff_flat {R N : Type*} [CommRing R] [AddCommGro
   LinearMap.isPure_iff_flat_of_exact M.injective_subtype (LinearMap.exact_subtype_mkQ M)
     M.mkQ_surjective
 
-/-- An ideal `I` is pure in Mathlib's sense, that is `R ⧸ I` is flat, if and only if the inclusion
-`I → R` is a pure map. -/
+/-- An ideal {lean}`I` is pure in Mathlib's sense, that is $`R / I` is flat, if and only if the
+inclusion $`I \to R` is a pure map. -/
 theorem Ideal.pure_iff_isPure_subtype {R : Type*} [CommRing R] (I : Ideal R) :
     I.Pure ↔ (Submodule.subtype I).IsPure :=
   (Submodule.isPure_subtype_iff_flat I).symm
 
-/-- For a pure ideal `I`, the map `I ⊗[R] M → R ⊗[R] M` is injective for every module `M`: that is,
-`Tor₁(R ⧸ I, M) = 0`. -/
+/-- For a pure ideal {lean}`I`, the map $`I \otimes_{R} M \to R \otimes_{R} M` is injective for
+every module {lean}`M`: that is, $`\operatorname{Tor}_1(R / I, M) = 0`. -/
 theorem Ideal.subtype_rTensor_injective_of_pure {R : Type*} [CommRing R] (I : Ideal R) [I.Pure]
     (M : Type*) [AddCommGroup M] [Module R M] : Function.Injective (I.subtype.rTensor M) :=
   ((Ideal.pure_iff_isPure_subtype I).1 inferInstance).rTensor_injective M

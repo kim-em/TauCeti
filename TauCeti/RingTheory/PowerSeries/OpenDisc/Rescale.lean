@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Normed.Ring.MulUnit
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Map
 public import TauCeti.RingTheory.PowerSeries.Restricted.Rescale
 import TauCeti.Algebra.Order.GroupWithZero.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling and affine coordinate changes on open discs
@@ -16,64 +19,77 @@ import TauCeti.Algebra.Order.GroupWithZero.Basic
 This file develops the rescaling and affine coordinate-change maps between algebras of power
 series on open discs:
 
-1. **Rescaling.** Over any normed commutative ring `R`, if `‖u‖ * S₀ ≤ R₀`, rescaling
-   `f(X) ↦ f(u X)` defines an `R`-algebra homomorphism `rescaleAlgHom` from the open disc of radius
-   `R₀` to that of radius `S₀`. When `u : Rˣ` is a multiplicative unit with `‖(u : R)‖ * S₀ = R₀`,
-   this upgrades to an `R`-algebra isomorphism `rescaleEquiv` whose inverse rescales by `u⁻¹`.
-   When `R` is ultrametric, rescaling satisfies smaller-disc Gauss estimates, is uniformly
-   continuous out of nonempty open discs (`0 < R₀`), and identifies the smaller-radius Gauss norms
-   at radii `s` and `‖u‖ * s` whenever `u` is norm-multiplicative (`∀ x, ‖u * x‖ = ‖u‖ * ‖x‖`).
-2. **Affine coordinate changes.** Over a complete ultrametric normed commutative ring `R`,
-   combining Taylor translation `taylorHom` at `a` (`‖a‖ < R₀`) with rescaling by `u`
-   (`‖u‖ * S₀ ≤ R₀`) defines the continuous `R`-algebra homomorphism `affineAlgHom` pulling back
-   along `X ↦ a + u X` without requiring `NormOneClass R`. Using the commutation identity
-   `taylor b (rescale u g) = rescale u (taylor (u * b) g)`
-   (`PowerSeries.OnOpenDisc.taylor_rescale`), affine pullbacks are contravariant in the coordinate
-   composition `(X ↦ a + u X) ∘ (X ↦ b + v X) = (X ↦ (a + u b) + (u v) X)`
-   (`(affineAlgHom hb hv).comp (affineAlgHom ha hu) = affineAlgHom haub huv`) and yield
-   `R`-algebra isomorphisms `affineEquiv` when `u` is a multiplicative unit with
-   `‖(u : R)‖ * S₀ = R₀`, with inverse pulling back along `X ↦ -u⁻¹ a + u⁻¹ X`. Without requiring
-   `NormOneClass R`, `affineAlgHom` agrees with `analyticSubst` on nonempty target open discs
-   (`0 < S₀`), and `rescaleAlgHom` agrees with `analyticSubst` when both open discs are nonempty
-   (`0 < R₀` and `0 < S₀`).
+1. *Rescaling.* Over any normed commutative ring $`R`, if $`\|u\| \cdot S_0 \le R_0`, rescaling
+   $`f(X) \mapsto f(u X)` defines an $`R`-algebra homomorphism
+   {forward (full := TauCeti.PowerSeries.OnOpenDisc.rescaleAlgHom)}`rescaleAlgHom` from the open
+   disc of radius $`R_0` to that of radius $`S_0`. When $`u : R^x` is a multiplicative unit with
+   $`\|(u : R)\| \cdot S_0 = R_0`, this upgrades to an $`R`-algebra isomorphism
+   {forward (full := TauCeti.PowerSeries.OnOpenDisc.rescaleEquiv)}`rescaleEquiv` whose inverse
+   rescales by $`u^{-1}`. When $`R` is ultrametric, rescaling satisfies smaller-disc Gauss
+   estimates, is uniformly continuous out of nonempty open discs ($`0 < R_0`), and identifies the
+   smaller-radius Gauss norms at radii $`s` and $`\|u\| \cdot s` whenever $`u` is
+   norm-multiplicative ($`\forall x, \|u x\| = \|u\| \cdot \|x\|`).
+2. *Affine coordinate changes.* Over a complete ultrametric normed commutative ring $`R`, combining
+   Taylor translation {name}`TauCeti.PowerSeries.OnOpenDisc.taylorHom` at $`a` ($`\|a\| < R_0`) with
+   rescaling by $`u` ($`\|u\| \cdot S_0 \le R_0`) defines the continuous $`R`-algebra homomorphism
+   {forward (full := TauCeti.PowerSeries.OnOpenDisc.affineAlgHom)}`affineAlgHom` pulling back along
+   $`X \mapsto a + u X` without requiring {name}`NormOneClass` on $`R`. Using the commutation
+   identity
+   $`\operatorname{taylor}(b, \operatorname{rescale}(u, g)) = \operatorname{rescale}(u, \operatorname{taylor}(u \cdot b, g))`
+   ({name}`PowerSeries.OnOpenDisc.taylor_rescale`), affine pullbacks are contravariant in the
+   coordinate composition
+   $`(X \mapsto a + u X) \circ (X \mapsto b + v X) = (X \mapsto (a + u b) + (u v) X)`
+   ($`\operatorname{affineAlgHom}(\mathit{hb}, \mathit{hv}) \circ \operatorname{affineAlgHom}(\mathit{ha}, \mathit{hu}) = \operatorname{affineAlgHom}(\mathit{haub}, \mathit{huv})`)
+   and yield $`R`-algebra isomorphisms
+   {forward (full := TauCeti.PowerSeries.OnOpenDisc.affineEquiv)}`affineEquiv` when $`u` is a
+   multiplicative unit with $`\|(u : R)\| \cdot S_0 = R_0`, with inverse pulling back along
+   $`X \mapsto -u^{-1} a + u^{-1} X`. Without requiring {name}`NormOneClass` on $`R`,
+   {forward (full := TauCeti.PowerSeries.OnOpenDisc.affineAlgHom)}`affineAlgHom` agrees with
+   {name}`TauCeti.PowerSeries.OnOpenDisc.analyticSubst` on nonempty target open discs ($`0 < S_0`),
+   and {forward (full := TauCeti.PowerSeries.OnOpenDisc.rescaleAlgHom)}`rescaleAlgHom` agrees with
+   {name}`TauCeti.PowerSeries.OnOpenDisc.analyticSubst` when both open discs are nonempty
+   ($`0 < R_0` and $`0 < S_0`).
 
 ## Main definitions
 
-* `TauCeti.PowerSeries.OnOpenDisc.rescaleAlgHom` and `TauCeti.PowerSeries.OnOpenDisc.rescaleEquiv`:
-  rescaling `f(X) ↦ f(u X)` on open discs, and the isomorphism for multiplicative units.
-* `TauCeti.PowerSeries.OnOpenDisc.affineAlgHom` and `TauCeti.PowerSeries.OnOpenDisc.affineEquiv`:
-  affine pullbacks `f(X) ↦ f(a + u X)` as `R`-algebra homomorphisms and isomorphisms.
-* `TauCeti.PowerSeries.OnOpenDisc.rescaleUniformEquiv` and
-  `TauCeti.PowerSeries.OnOpenDisc.affineHomeomorph`: the uniform equivalence and homeomorphism
-  induced by multiplicative-unit rescalings out of nonempty open discs and by affine
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.rescaleAlgHom` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.rescaleEquiv`: rescaling $`f(X) \mapsto f(u X)` on open
+  discs, and the isomorphism for multiplicative units.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.affineAlgHom` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.affineEquiv`: affine pullbacks $`f(X) \mapsto f(a + u X)`
+  as $`R`-algebra homomorphisms and isomorphisms.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.rescaleUniformEquiv` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.affineHomeomorph`: the uniform equivalence and
+  homeomorphism induced by multiplicative-unit rescalings out of nonempty open discs and by affine
   automorphisms.
 
 ## Main results
 
-* `TauCeti.PowerSeries.OnOpenDisc.norm_restrict_rescaleAlgHom_le`,
-  `TauCeti.PowerSeries.OnOpenDisc.norm_restrict_rescaleAlgHom`,
-  `TauCeti.PowerSeries.OnOpenDisc.norm_restrict_rescaleEquiv`, and
-  `TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_rescaleAlgHom`: Gauss bounds and uniform
-  continuity of rescaling.
-* `TauCeti.PowerSeries.OnOpenDisc.norm_restrict_affineEquiv`: affine automorphisms identify
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_restrict_rescaleAlgHom_le`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_restrict_rescaleAlgHom`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_restrict_rescaleEquiv`, and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_rescaleAlgHom`: Gauss bounds and
+  uniform continuity of rescaling.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_restrict_affineEquiv`: affine automorphisms identify
   smaller closed-disc Gauss norms.
-* `TauCeti.PowerSeries.OnOpenDisc.norm_restrict_C_add_C_mul_X`: the smaller closed-disc Gauss norm
-  of the affine polynomial `a + u X` over any ultrametric normed ring.
-* `TauCeti.PowerSeries.OnOpenDisc.evalAt_affineAlgHom`,
-  `TauCeti.PowerSeries.OnOpenDisc.evalAtHom_comp_affineAlgHom`,
-  `TauCeti.PowerSeries.OnOpenDisc.affineAlgHom_comp_affineAlgHom`, and
-  `TauCeti.PowerSeries.OnOpenDisc.affineEquiv_symm_apply`: point evaluation, composition, and
-  inversion of affine coordinate changes.
-* `TauCeti.PowerSeries.OnOpenDisc.mapHom_rescaleAlgHom` and
-  `TauCeti.PowerSeries.OnOpenDisc.mapHom_affineAlgHom`: naturality with bounded coefficient maps.
-* `TauCeti.PowerSeries.OnOpenDisc.affineAlgHom_eq_analyticSubst` and
-  `TauCeti.PowerSeries.OnOpenDisc.rescaleAlgHom_eq_analyticSubst`: agreement of affine pullbacks
-  and rescaling with analytic substitution.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.norm_restrict_C_add_C_mul_X`: the smaller closed-disc
+  Gauss norm of the affine polynomial $`a + u X` over any ultrametric normed ring.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.evalAt_affineAlgHom`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.evalAtHom_comp_affineAlgHom`,
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.affineAlgHom_comp_affineAlgHom`, and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.affineEquiv_symm_apply`: point evaluation, composition,
+  and inversion of affine coordinate changes.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom_rescaleAlgHom` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.mapHom_affineAlgHom`: naturality with bounded coefficient
+  maps.
+* {forward}`TauCeti.PowerSeries.OnOpenDisc.affineAlgHom_eq_analyticSubst` and
+  {forward}`TauCeti.PowerSeries.OnOpenDisc.rescaleAlgHom_eq_analyticSubst`: agreement of affine
+  pullbacks and rescaling with analytic substitution.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, §5.1.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, §5.1.
 -/
 
 public section
@@ -87,9 +103,9 @@ section Rescale
 
 variable {R : Type*} [NormedCommRing R] {R₀ S₀ T₀ : ℝ}
 
-/-- **Rescaling on open discs.** If `‖u‖ * S₀ ≤ R₀`, substituting `X ↦ u * X` carries series on
-the open disc of radius `R₀` to series on the open disc of radius `S₀` as an `R`-algebra
-homomorphism. -/
+/-- *Rescaling on open discs.* If $`\|u\| \cdot S_0 \le R_0`, substituting $`X \mapsto u \cdot X`
+carries series on the open disc of radius {lean}`R₀` to series on the open disc of radius {lean}`S₀`
+as an {lean}`R`-algebra homomorphism. -/
 noncomputable def rescaleAlgHom {u : R} (hu : ‖u‖ * S₀ ≤ R₀) :
     OnOpenDisc.subring R R₀ →ₐ[R] OnOpenDisc.subring R S₀ where
   toFun f := ⟨PowerSeries.rescale u (f : R⟦X⟧),
@@ -100,25 +116,25 @@ noncomputable def rescaleAlgHom {u : R} (hu : ‖u‖ * S₀ ≤ R₀) :
   map_add' f g := Subtype.ext (map_add (PowerSeries.rescale u) (f : R⟦X⟧) g)
   commutes' a := Subtype.ext (by simp)
 
-/-- `rescaleAlgHom` acts as `PowerSeries.rescale` on the underlying formal series. -/
+/-- {name}`rescaleAlgHom` acts as {name}`PowerSeries.rescale` on the underlying formal series. -/
 @[simp]
 theorem coe_rescaleAlgHom {u : R} (hu : ‖u‖ * S₀ ≤ R₀) (f : OnOpenDisc.subring R R₀) :
     (rescaleAlgHom hu f : R⟦X⟧) = PowerSeries.rescale u (f : R⟦X⟧) := (rfl)
 
-/-- `rescaleAlgHom` multiplies the `n`th coefficient by `u ^ n`. -/
+/-- {name}`rescaleAlgHom` multiplies the {lean}`n`th coefficient by $`u^n`. -/
 theorem coeff_rescaleAlgHom {u : R} (hu : ‖u‖ * S₀ ≤ R₀) (f : OnOpenDisc.subring R R₀)
     (n : ℕ) :
     coeff n (rescaleAlgHom hu f : R⟦X⟧) = u ^ n * coeff n (f : R⟦X⟧) := by
   rw [coe_rescaleAlgHom, coeff_rescale]
 
-/-- `rescaleAlgHom` sends `X` to `u * X`. -/
+/-- {name}`rescaleAlgHom` sends {name}`X` to $`u \cdot X`. -/
 @[simp]
 theorem rescaleAlgHom_X {u : R} (hu : ‖u‖ * S₀ ≤ R₀) :
     rescaleAlgHom hu (OnOpenDisc.polynomialHom Polynomial.X) =
       algebraMap R _ u * OnOpenDisc.polynomialHom Polynomial.X :=
   Subtype.ext <| PowerSeries.ext fun n ↦ by simp [coeff_C_mul]
 
-/-- On polynomials, `rescaleAlgHom` substitutes `u * X` for `X`. -/
+/-- On polynomials, {name}`rescaleAlgHom` substitutes $`u \cdot X` for {name}`X`. -/
 @[simp low]
 theorem rescaleAlgHom_polynomialHom {u : R} (hu : ‖u‖ * S₀ ≤ R₀) (p : Polynomial R) :
     rescaleAlgHom hu (OnOpenDisc.polynomialHom p) =
@@ -130,13 +146,13 @@ theorem rescaleAlgHom_polynomialHom {u : R} (hu : ‖u‖ * S₀ ≤ R₀) (p : 
   simpa only [RingHom.comp_apply, RingHom.coe_coe, Polynomial.coe_compRingHom_apply] using
     RingHom.congr_fun heq p
 
-/-- Rescaling by `1` at the same radius is the identity. -/
+/-- Rescaling by $`1` at the same radius is the identity. -/
 @[simp]
 theorem rescaleAlgHom_one (h1 : ‖(1 : R)‖ * R₀ ≤ R₀) :
     rescaleAlgHom h1 = AlgHom.id R (OnOpenDisc.subring R R₀) :=
   AlgHom.ext fun f ↦ Subtype.ext (by simp)
 
-/-- Rescaling by `0` evaluates at the origin. -/
+/-- Rescaling by $`0` evaluates at the origin. -/
 @[simp]
 theorem rescaleAlgHom_zero_apply (h0 : ‖(0 : R)‖ * S₀ ≤ R₀) (f : OnOpenDisc.subring R R₀) :
     rescaleAlgHom h0 f = algebraMap R _ (constantCoeff (f : R⟦X⟧)) :=
@@ -154,7 +170,7 @@ theorem rescaleAlgHom_rescaleAlgHom {u v : R} (hu : ‖u‖ * S₀ ≤ R₀) (hv
     rescaleAlgHom hv (rescaleAlgHom hu f) = rescaleAlgHom huv f :=
   AlgHom.congr_fun (rescaleAlgHom_comp_rescaleAlgHom hu hv huv) f
 
-/-- Open-disc radius restriction on the target commutes with `rescaleAlgHom`. -/
+/-- Open-disc radius restriction on the target commutes with {name}`rescaleAlgHom`. -/
 @[simp]
 theorem radiusHom_rescaleAlgHom {S₁ : ℝ} (hS : S₁ ≤ S₀) {u : R} (hu : ‖u‖ * S₀ ≤ R₀)
     (f : OnOpenDisc.subring R R₀) :
@@ -169,14 +185,15 @@ theorem rescaleAlgHom_radiusHom {R₁ : ℝ} (hR : R₀ ≤ R₁) {u : R} (hu : 
     rescaleAlgHom hu (radiusHom hR f) = rescaleAlgHom (hu.trans hR) f :=
   Subtype.ext (by simp)
 
-/-- Bounded coefficient maps intertwine `rescaleAlgHom` at `u` and at `φ u`. -/
+/-- Bounded coefficient maps intertwine {name}`rescaleAlgHom` at {lean}`u` and at {lean}`φ u`. -/
 theorem mapHom_rescaleAlgHom {S : Type*} [NormedCommRing S] (φ : R →+* S) {C : ℝ}
     (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖) {u : R} (hu : ‖u‖ * S₀ ≤ R₀) (hφu : ‖φ u‖ * S₀ ≤ R₀)
     (f : OnOpenDisc.subring R R₀) :
     mapHom φ hφ (rescaleAlgHom hu f) = rescaleAlgHom hφu (mapHom φ hφ f) :=
   Subtype.ext <| PowerSeries.ext fun n ↦ by simp [coeff_rescale]
 
-/-- Evaluating a rescaled open-disc series at `b` evaluates the original series at `u • b`. -/
+/-- Evaluating a rescaled open-disc series at {lean}`b` evaluates the original series at
+$`u \cdot b`. -/
 theorem evalAt_rescaleAlgHom {A : Type*} [Semiring A] [Algebra R A] [TopologicalSpace A]
     {u : R} (hu : ‖u‖ * S₀ ≤ R₀) (f : OnOpenDisc.subring R R₀) (b : A) :
     (rescaleAlgHom hu f : R⟦X⟧).evalAt b = (f : R⟦X⟧).evalAt (u • b) := by
@@ -189,8 +206,9 @@ private theorem onOpenDisc_rescale_units_inv (u : Rˣ) (hu : IsNormMulUnit (u : 
   · exact onOpenDisc_of_nonpos hR₀ _
   · exact (hg.mono (hu.norm_units_inv_mul_eq hR₀.ne' huS).le).rescale
 
-/-- **Rescaling by a multiplicative unit is an algebra isomorphism** between the open discs of
-radii `R₀` and `S₀` when `‖(u : R)‖ * S₀ = R₀`, with inverse rescaling by `u⁻¹`. -/
+/-- *Rescaling by a multiplicative unit is an algebra isomorphism* between the open discs of radii
+{lean}`R₀` and {lean}`S₀` when $`\|(u : R)\| \cdot S_0 = R_0`, with inverse rescaling by $`u^{-1}`.
+-/
 noncomputable def rescaleEquiv (u : Rˣ) (hu : IsNormMulUnit (u : R))
     (huS : ‖(u : R)‖ * S₀ = R₀) :
     OnOpenDisc.subring R R₀ ≃ₐ[R] OnOpenDisc.subring R S₀ :=
@@ -201,21 +219,21 @@ noncomputable def rescaleEquiv (u : Rˣ) (hu : IsNormMulUnit (u : R))
     left_inv f := Subtype.ext (by simp [PowerSeries.rescale_rescale])
     right_inv g := Subtype.ext (by simp [PowerSeries.rescale_rescale]) }
 
-/-- `rescaleEquiv` acts as `rescaleAlgHom`. -/
+/-- {name}`rescaleEquiv` acts as {name}`rescaleAlgHom`. -/
 @[simp]
 theorem rescaleEquiv_apply (u : Rˣ) (hu : IsNormMulUnit (u : R)) (huS : ‖(u : R)‖ * S₀ = R₀)
     (f : OnOpenDisc.subring R R₀) :
     rescaleEquiv u hu huS f = rescaleAlgHom huS.le f := (rfl)
 
-/-- The inverse of `rescaleEquiv` rescales by `u⁻¹` on the underlying formal series. -/
+/-- The inverse of {name}`rescaleEquiv` rescales by $`u^{-1}` on the underlying formal series. -/
 @[simp]
 theorem coe_rescaleEquiv_symm (u : Rˣ) (hu : IsNormMulUnit (u : R)) (huS : ‖(u : R)‖ * S₀ = R₀)
     (g : OnOpenDisc.subring R S₀) :
     ((rescaleEquiv u hu huS).symm g : R⟦X⟧) =
       PowerSeries.rescale (((u⁻¹ : Rˣ) : R)) (g : R⟦X⟧) := (rfl)
 
-/-- On a nonempty open disc (`0 < R₀`), the inverse of `rescaleEquiv` acts as `rescaleAlgHom` by
-`u⁻¹`. -/
+/-- On a nonempty open disc ($`0 < R_0`), the inverse of {name}`rescaleEquiv` acts as
+{name}`rescaleAlgHom` by $`u^{-1}`. -/
 @[simp]
 theorem rescaleEquiv_symm_apply [Fact (0 < R₀)] (u : Rˣ) (hu : IsNormMulUnit (u : R))
     (huS : ‖(u : R)‖ * S₀ = R₀) (g : OnOpenDisc.subring R S₀) :
@@ -229,7 +247,8 @@ variable [IsUltrametricDist R]
 
 attribute [local instance] radius_pos
 
-/-- Closed-to-open-disc inclusion intertwines `restrictedRescaleAlgHom` with `rescaleAlgHom`. -/
+/-- Closed-to-open-disc inclusion intertwines {name}`restrictedRescaleAlgHom` with
+{name}`rescaleAlgHom`. -/
 @[simp]
 theorem ofIsRestricted_restrictedRescaleAlgHom {u : R} (hs : 0 ≤ S₀) (hu : ‖u‖ * S₀ ≤ R₀)
     (f : IsRestricted.subring (R := R) R₀) :
@@ -237,9 +256,9 @@ theorem ofIsRestricted_restrictedRescaleAlgHom {u : R} (hs : 0 ≤ S₀) (hu : �
       rescaleAlgHom hu (ofIsRestricted f) :=
   Subtype.ext (by simp)
 
-/-- Restricting a rescaled open-disc series to a smaller closed disc of radius `s` applies
-`restrictedRescaleAlgHom` to the restriction at any smaller closed disc of radius `r` with
-`‖u‖ * s ≤ r`. -/
+/-- Restricting a rescaled open-disc series to a smaller closed disc of radius {lean}`s` applies
+{name}`restrictedRescaleAlgHom` to the restriction at any smaller closed disc of radius {lean}`r`
+with $`\|u\| \cdot s \le r`. -/
 theorem restrict_rescaleAlgHom {u : R} (hu : ‖u‖ * S₀ ≤ R₀)
     (s : Set.Ioo (0 : ℝ) S₀) (r : Set.Ioo (0 : ℝ) R₀) (hsr : ‖u‖ * s ≤ r)
     (f : OnOpenDisc.subring R R₀) :
@@ -247,8 +266,8 @@ theorem restrict_rescaleAlgHom {u : R} (hu : ‖u‖ * S₀ ≤ R₀)
       TauCeti.PowerSeries.restrictedRescaleAlgHom s.property.1.le hsr (restrict r f) :=
   Subtype.ext (by simp)
 
-/-- On smaller closed discs with `‖u‖ * s ≤ r`, rescaling does not increase the Gauss norm.
-No `NormOneClass R` hypothesis is needed. -/
+/-- On smaller closed discs with $`\|u\| \cdot s \le r`, rescaling does not increase the Gauss norm.
+No {lean}`NormOneClass R` hypothesis is needed. -/
 theorem norm_restrict_rescaleAlgHom_le {u : R} (hu : ‖u‖ * S₀ ≤ R₀)
     (s : Set.Ioo (0 : ℝ) S₀) (r : Set.Ioo (0 : ℝ) R₀) (hsr : ‖u‖ * s ≤ r)
     (f : OnOpenDisc.subring R R₀) :
@@ -256,8 +275,8 @@ theorem norm_restrict_rescaleAlgHom_le {u : R} (hu : ‖u‖ * S₀ ≤ R₀)
   rw [restrict_rescaleAlgHom hu s r hsr f]
   exact TauCeti.PowerSeries.norm_restrictedRescaleAlgHom_le s.property.1.le hsr (restrict r f)
 
-/-- Rescaling by a norm-multiplicative element `u` identifies the Gauss norm at a smaller radius
-`s < S₀` with the Gauss norm at `r = ‖u‖ * s < R₀`. -/
+/-- Rescaling by a norm-multiplicative element {lean}`u` identifies the Gauss norm at a smaller
+radius $`s < S_0` with the Gauss norm at $`r = \|u\| \cdot s < R_0`. -/
 theorem norm_restrict_rescaleAlgHom {u : R} (hu : ∀ x : R, ‖u * x‖ = ‖u‖ * ‖x‖)
     (huS : ‖u‖ * S₀ ≤ R₀) (s : Set.Ioo (0 : ℝ) S₀) (r : Set.Ioo (0 : ℝ) R₀)
     (hr : (r : ℝ) = ‖u‖ * s) (f : OnOpenDisc.subring R R₀) :
@@ -265,8 +284,8 @@ theorem norm_restrict_rescaleAlgHom {u : R} (hu : ∀ x : R, ‖u * x‖ = ‖u�
   rw [restrict_rescaleAlgHom huS s r hr.symm.le f]
   exact TauCeti.PowerSeries.norm_restrictedRescaleAlgHom hu s.property.1.le hr.symm (restrict r f)
 
-/-- Rescaling by a multiplicative unit `u` identifies the Gauss norm at a smaller radius `s < S₀`
-with the Gauss norm at `r = ‖(u : R)‖ * s < R₀`. -/
+/-- Rescaling by a multiplicative unit {lean}`u` identifies the Gauss norm at a smaller radius
+$`s < S_0` with the Gauss norm at $`r = \|(u : R)\| \cdot s < R_0`. -/
 theorem norm_restrict_rescaleEquiv (u : Rˣ) (hu : IsNormMulUnit (u : R))
     (huS : ‖(u : R)‖ * S₀ = R₀) (s : Set.Ioo (0 : ℝ) S₀) (r : Set.Ioo (0 : ℝ) R₀)
     (hr : (r : ℝ) = ‖(u : R)‖ * s) (f : OnOpenDisc.subring R R₀) :
@@ -274,7 +293,7 @@ theorem norm_restrict_rescaleEquiv (u : Rˣ) (hu : IsNormMulUnit (u : R))
   rw [rescaleEquiv_apply]
   exact norm_restrict_rescaleAlgHom hu.norm_mul huS.le s r hr f
 
-/-- Rescaling out of a nonempty open disc (`0 < R₀`) is uniformly continuous for the Gauss
+/-- Rescaling out of a nonempty open disc ($`0 < R_0`) is uniformly continuous for the Gauss
 uniformities. -/
 theorem uniformContinuous_rescaleAlgHom [Fact (0 < R₀)] {u : R} (hu : ‖u‖ * S₀ ≤ R₀) :
     UniformContinuous (rescaleAlgHom hu) := by
@@ -287,14 +306,14 @@ theorem uniformContinuous_rescaleAlgHom [Fact (0 < R₀)] {u : R} (hu : ‖u‖ 
   exact (TauCeti.PowerSeries.lipschitzWith_restrictedRescaleAlgHom s.property.1.le
     hsr.le).uniformContinuous.comp (uniformContinuous_restrict r')
 
-/-- Rescaling out of a nonempty open disc (`0 < R₀`) is continuous for the Gauss topologies. -/
+/-- Rescaling out of a nonempty open disc ($`0 < R_0`) is continuous for the Gauss topologies. -/
 @[continuity]
 theorem continuous_rescaleAlgHom [Fact (0 < R₀)] {u : R} (hu : ‖u‖ * S₀ ≤ R₀) :
     Continuous (rescaleAlgHom hu) :=
   (uniformContinuous_rescaleAlgHom hu).continuous
 
-/-- Out of a nonempty open disc (`0 < R₀`), rescaling by a multiplicative unit `u` with
-`‖(u : R)‖ * S₀ = R₀` is a uniform equivalence for the Gauss uniformities. -/
+/-- Out of a nonempty open disc ($`0 < R_0`), rescaling by a multiplicative unit {lean}`u` with
+$`\|(u : R)\| \cdot S_0 = R_0` is a uniform equivalence for the Gauss uniformities. -/
 noncomputable def rescaleUniformEquiv [Fact (0 < R₀)] (u : Rˣ)
     (hu : IsNormMulUnit (u : R)) (huS : ‖(u : R)‖ * S₀ = R₀) :
     OnOpenDisc.subring R R₀ ≃ᵤ OnOpenDisc.subring R S₀ where
@@ -308,13 +327,13 @@ noncomputable def rescaleUniformEquiv [Fact (0 < R₀)] (u : Rˣ)
     funext g
     exact rescaleEquiv_symm_apply u hu huS g
 
-/-- `rescaleUniformEquiv` acts as `rescaleEquiv`. -/
+/-- {name}`rescaleUniformEquiv` acts as {name}`rescaleEquiv`. -/
 @[simp]
 theorem rescaleUniformEquiv_apply [Fact (0 < R₀)] (u : Rˣ)
     (hu : IsNormMulUnit (u : R)) (huS : ‖(u : R)‖ * S₀ = R₀) (f : OnOpenDisc.subring R R₀) :
     rescaleUniformEquiv u hu huS f = rescaleEquiv u hu huS f := (rfl)
 
-/-- The inverse of `rescaleUniformEquiv` acts as the inverse of `rescaleEquiv`. -/
+/-- The inverse of {name}`rescaleUniformEquiv` acts as the inverse of {name}`rescaleEquiv`. -/
 @[simp]
 theorem rescaleUniformEquiv_symm_apply [Fact (0 < R₀)] (u : Rˣ)
     (hu : IsNormMulUnit (u : R)) (huS : ‖(u : R)‖ * S₀ = R₀) (g : OnOpenDisc.subring R S₀) :
@@ -330,8 +349,8 @@ variable {R : Type*} [NormedRing R] [IsUltrametricDist R] {S₀ : ℝ}
 
 attribute [local instance] radius_pos
 
-/-- Over any ultrametric normed ring, the affine polynomial `a + u * X` has smaller-disc Gauss
-norm `max ‖a‖ (‖u‖ * s)`. -/
+/-- Over any ultrametric normed ring, the affine polynomial $`a + u \cdot X` has smaller-disc Gauss
+norm $`\max \|a\| (\|u\| \cdot s)`. -/
 theorem norm_restrict_C_add_C_mul_X (a u : R) (s : Set.Ioo (0 : ℝ) S₀) :
     ‖restrict s (OnOpenDisc.polynomialHom (Polynomial.C a + Polynomial.C u * Polynomial.X))‖ =
       max ‖a‖ (‖u‖ * (s : ℝ)) := by
@@ -355,35 +374,36 @@ variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
 
 attribute [local instance] radius_pos
 
-/-- **Affine pullback `f(X) ↦ f(a + u X)` on open discs**, defined as Taylor translation by `a`
-(`‖a‖ < R₀`) followed by rescaling by `u` (`‖u‖ * S₀ ≤ R₀`). Unlike a direct definition through
-`analyticSubst`, this does not require positivity of `S₀`, and its Gauss-norm bound and composition
-law avoid the `NormOneClass R` hypothesis needed by `norm_restrict_analyticSubst_le` and
-`analyticSubst_comp_analyticSubst`. -/
+/-- *Affine pullback $`f(X) \mapsto f(a + u X)` on open discs*, defined as Taylor translation by
+{lean}`a` ($`\|a\| < R_0`) followed by rescaling by {lean}`u` ($`\|u\| \cdot S_0 \le R_0`). Unlike a
+direct definition through {name}`analyticSubst`, this does not require positivity of {lean}`S₀`, and
+its Gauss-norm bound and composition law avoid the {lean}`NormOneClass R` hypothesis needed by
+{name}`norm_restrict_analyticSubst_le` and {name}`analyticSubst_comp_analyticSubst`. -/
 noncomputable def affineAlgHom {a u : R} (ha : ‖a‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀) :
     OnOpenDisc.subring R R₀ →ₐ[R] OnOpenDisc.subring R S₀ :=
   (rescaleAlgHom hu).comp (taylorHom ha)
 
-/-- `affineAlgHom` acts as `rescaleAlgHom` applied to `taylorHom`. -/
+/-- {name}`affineAlgHom` acts as {name}`rescaleAlgHom` applied to {name}`taylorHom`. -/
 theorem affineAlgHom_apply {a u : R} (ha : ‖a‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀)
     (f : OnOpenDisc.subring R R₀) :
     affineAlgHom ha hu f = rescaleAlgHom hu (taylorHom ha f) := (rfl)
 
-/-- The underlying formal series of `affineAlgHom ha hu f` is `rescale u (taylor a f)`. -/
+/-- The underlying formal series of {lean}`affineAlgHom ha hu f` is {lean}`rescale u (taylor a f)`.
+-/
 @[simp]
 theorem coe_affineAlgHom {a u : R} (ha : ‖a‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀)
     (f : OnOpenDisc.subring R R₀) :
     (affineAlgHom ha hu f : R⟦X⟧) = PowerSeries.rescale u (PowerSeries.taylor a (f : R⟦X⟧)) := by
   simp [affineAlgHom_apply]
 
-/-- `affineAlgHom` sends `X` to `a + u * X`. -/
+/-- {name}`affineAlgHom` sends {name}`X` to $`a + u \cdot X`. -/
 @[simp]
 theorem affineAlgHom_X {a u : R} (ha : ‖a‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀) :
     affineAlgHom ha hu (OnOpenDisc.polynomialHom Polynomial.X) =
       algebraMap R _ a + algebraMap R _ u * OnOpenDisc.polynomialHom Polynomial.X := by
   simp [affineAlgHom_apply, polynomialHom_C, add_comm]
 
-/-- On polynomials, `affineAlgHom` substitutes `a + u * X` for `X`. -/
+/-- On polynomials, {name}`affineAlgHom` substitutes $`a + u \cdot X` for {name}`X`. -/
 @[simp low]
 theorem affineAlgHom_polynomialHom {a u : R} (ha : ‖a‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀)
     (p : Polynomial R) :
@@ -393,7 +413,7 @@ theorem affineAlgHom_polynomialHom {a u : R} (ha : ‖a‖ < R₀) (hu : ‖u‖
     Polynomial.taylor_apply, Polynomial.comp_assoc, Polynomial.add_comp, Polynomial.X_comp,
     Polynomial.C_comp, add_comm]
 
-/-- At centre `a = 0`, `affineAlgHom` reduces to `rescaleAlgHom`. -/
+/-- At centre $`a = 0`, {name}`affineAlgHom` reduces to {name}`rescaleAlgHom`. -/
 @[simp]
 theorem affineAlgHom_zero_left {u : R} (h0 : ‖(0 : R)‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀) :
     affineAlgHom h0 hu = rescaleAlgHom hu := by
@@ -401,14 +421,14 @@ theorem affineAlgHom_zero_left {u : R} (h0 : ‖(0 : R)‖ < R₀) (hu : ‖u‖
   ext f
   simp [affineAlgHom_apply]
 
-/-- For unit scale `u = 1` on the same disc, `affineAlgHom` reduces to `taylorHom`. -/
+/-- For unit scale $`u = 1` on the same disc, {name}`affineAlgHom` reduces to {name}`taylorHom`. -/
 @[simp]
 theorem affineAlgHom_one_right {a : R} (ha : ‖a‖ < R₀) (h1 : ‖(1 : R)‖ * R₀ ≤ R₀) :
     affineAlgHom ha h1 = taylorHom ha := by
   ext f
   simp [affineAlgHom_apply]
 
-/-- Open-disc radius restriction on the target commutes with `affineAlgHom`. -/
+/-- Open-disc radius restriction on the target commutes with {name}`affineAlgHom`. -/
 @[simp]
 theorem radiusHom_affineAlgHom {S₁ : ℝ} (hS : S₁ ≤ S₀) {a u : R} (ha : ‖a‖ < R₀)
     (hu : ‖u‖ * S₀ ≤ R₀) (f : OnOpenDisc.subring R R₀) :
@@ -423,8 +443,8 @@ theorem affineAlgHom_radiusHom {R₁ : ℝ} (hR : R₀ ≤ R₁) {a u : R} (ha :
     affineAlgHom ha hu (radiusHom hR f) = affineAlgHom (ha.trans_le hR) (hu.trans hR) f :=
   Subtype.ext (by simp)
 
-/-- Bounded coefficient maps intertwine `affineAlgHom` at `(a, u)` and at `(φ a, φ u)` whenever
-`‖φ a‖ < R₀` and `‖φ u‖ * S₀ ≤ R₀`. -/
+/-- Bounded coefficient maps intertwine {name}`affineAlgHom` at $`(a, u)` and at {lean}`(φ a, φ u)`
+whenever {lean}`‖φ a‖ < R₀` and {lean}`‖φ u‖ * S₀ ≤ R₀`. -/
 theorem mapHom_affineAlgHom {S : Type*} [NormedCommRing S] [IsUltrametricDist S]
     [CompleteSpace S] (φ : R →+* S) {C : ℝ} (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖) {a u : R}
     (ha : ‖a‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀) (hφa : ‖φ a‖ < R₀) (hφu : ‖φ u‖ * S₀ ≤ R₀)
@@ -433,8 +453,8 @@ theorem mapHom_affineAlgHom {S : Type*} [NormedCommRing S] [IsUltrametricDist S]
   rw [affineAlgHom_apply, mapHom_rescaleAlgHom φ hφ hu hφu, mapHom_taylorHom φ hφ ha hφa,
     ← affineAlgHom_apply]
 
-/-- Evaluating an affine pullback `affineAlgHom ha hu f` at an algebra point `b` with `‖b‖ < S₀`
-evaluates `f` at `u • b + algebraMap R A a`. -/
+/-- Evaluating an affine pullback {lean}`affineAlgHom ha hu f` at an algebra point {lean}`b` with
+$`\|b\| < S_0` evaluates {lean}`f` at {lean}`u • b + algebraMap R A a`. -/
 theorem evalAt_affineAlgHom {A : Type*} [NormedRing A] [Algebra R A] [IsBoundedSMul R A]
     [CompleteSpace A] [IsUltrametricDist A] [NormOneClass A] {a u : R} {b : A}
     (ha : ‖a‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀) (hb : ‖b‖ < S₀)
@@ -445,8 +465,8 @@ theorem evalAt_affineAlgHom {A : Type*} [NormedRing A] [Algebra R A] [IsBoundedS
     (mul_lt_of_lt_of_mul_le (norm_nonneg u) ((norm_nonneg a).trans_lt ha) hb hu)
   rw [affineAlgHom_apply, evalAt_rescaleAlgHom, evalAt_taylorHom ha hub]
 
-/-- On smaller closed discs with `‖a‖ ≤ r` and `‖u‖ * s ≤ r`, `affineAlgHom` does not increase the
-Gauss norm. -/
+/-- On smaller closed discs with $`\|a\| \le r` and $`\|u\| \cdot s \le r`, {name}`affineAlgHom`
+does not increase the Gauss norm. -/
 theorem norm_restrict_affineAlgHom_le {a u : R} (ha : ‖a‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀)
     (s : Set.Ioo (0 : ℝ) S₀) (r : Set.Ioo (0 : ℝ) R₀) (har : ‖a‖ ≤ r) (hsr : ‖u‖ * s ≤ r)
     (f : OnOpenDisc.subring R R₀) :
@@ -461,10 +481,10 @@ theorem continuous_affineAlgHom {a u : R} (ha : ‖a‖ < R₀) (hu : ‖u‖ * 
   have : Fact (0 < R₀) := ⟨(norm_nonneg a).trans_lt ha⟩
   exact (continuous_rescaleAlgHom hu).comp (continuous_taylorHom ha)
 
-/-- Evaluating affine pullbacks `f(a + u X)` at an algebra point `b` with `‖b‖ < S₀` is evaluation
-of `f` at `u • b + algebraMap R A a`, as ring homomorphisms. Unlike `evalAt_affineAlgHom`, this
-needs neither `IsUltrametricDist A` nor `NormOneClass A`, taking the bound on the evaluation point
-as a hypothesis instead. -/
+/-- Evaluating affine pullbacks $`f(a + u X)` at an algebra point {lean}`b` with $`\|b\| < S_0` is
+evaluation of $`f` at {lean}`u • b + algebraMap R A a`, as ring homomorphisms. Unlike
+{name}`evalAt_affineAlgHom`, this needs neither {lean}`IsUltrametricDist A` nor
+{lean}`NormOneClass A`, taking the bound on the evaluation point as a hypothesis instead. -/
 theorem evalAtHom_comp_affineAlgHom {A : Type*} [NormedRing A] [Algebra R A]
     [IsBoundedSMul R A] [CompleteSpace A] {a u : R} {b : A} (ha : ‖a‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀)
     (hb : ‖b‖ < S₀) (hab : ‖u • b + algebraMap R A a‖ < R₀) :
@@ -478,8 +498,8 @@ theorem evalAtHom_comp_affineAlgHom {A : Type*} [NormedRing A] [Algebra R A]
   · simp
   · simp [Algebra.smul_def, add_comm]
 
-/-- **Composition of affine pullbacks on open discs**: pulling back along `X ↦ a + u Y` and then
-along `Y ↦ b + v Z` pulls back along `X ↦ (a + u b) + (u v) Z`. -/
+/-- *Composition of affine pullbacks on open discs*: pulling back along $`X \mapsto a + u Y` and
+then along $`Y \mapsto b + v Z` pulls back along $`X \mapsto (a + u b) + (u v) Z`. -/
 theorem affineAlgHom_comp_affineAlgHom {a u b v : R} (ha : ‖a‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀)
     (hb : ‖b‖ < S₀) (hv : ‖v‖ * T₀ ≤ S₀)
     (haub : ‖a + u * b‖ < R₀) (huv : ‖u * v‖ * T₀ ≤ R₀) :
@@ -502,23 +522,23 @@ theorem affineAlgHom_comp_affineAlgHom {a u b v : R} (ha : ‖a‖ < R₀) (hu :
           rw [PowerSeries.rescale_rescale, h]
     _ = (affineAlgHom haub huv f : R⟦X⟧) := (coe_affineAlgHom haub huv f).symm
 
-/-- **Affine automorphism between open discs**: when `‖a‖ < R₀` and `u : Rˣ` is a multiplicative
-unit with `‖(u : R)‖ * S₀ = R₀`, pulling back along `X ↦ a + u X` is an `R`-algebra isomorphism
-between the open-disc algebras at `R₀` and `S₀`. -/
+/-- *Affine automorphism between open discs*: when $`\|a\| < R_0` and $`u : R^x` is a multiplicative
+unit with $`\|(u : R)\| \cdot S_0 = R_0`, pulling back along $`X \mapsto a + u X` is an
+{lean}`R`-algebra isomorphism between the open-disc algebras at {lean}`R₀` and {lean}`S₀`. -/
 noncomputable def affineEquiv {a : R} (ha : ‖a‖ < R₀) (u : Rˣ) (hu : IsNormMulUnit (u : R))
     (huS : ‖(u : R)‖ * S₀ = R₀) :
     OnOpenDisc.subring R R₀ ≃ₐ[R] OnOpenDisc.subring R S₀ :=
   (taylorEquiv ha).trans (rescaleEquiv u hu huS)
 
-/-- `affineEquiv` acts as `affineAlgHom`. -/
+/-- {name}`affineEquiv` acts as {name}`affineAlgHom`. -/
 @[simp]
 theorem affineEquiv_apply {a : R} (ha : ‖a‖ < R₀) (u : Rˣ) (hu : IsNormMulUnit (u : R))
     (huS : ‖(u : R)‖ * S₀ = R₀) (f : OnOpenDisc.subring R R₀) :
     affineEquiv ha u hu huS f = affineAlgHom ha huS.le f :=
   Subtype.ext (by simp [affineEquiv])
 
-/-- The inverse of `affineEquiv` is the affine pullback with centre `-((u⁻¹ : Rˣ) : R) * a` and
-scale `((u⁻¹ : Rˣ) : R)`. -/
+/-- The inverse of {name}`affineEquiv` is the affine pullback with centre
+$`-((u^{-1} : R^x) : R) \cdot a` and scale $`((u^{-1} : R^x) : R)`. -/
 @[simp]
 theorem affineEquiv_symm_apply {a : R} (ha : ‖a‖ < R₀) (u : Rˣ)
     (hu : IsNormMulUnit (u : R)) (huS : ‖(u : R)‖ * S₀ = R₀)
@@ -541,9 +561,9 @@ theorem affineEquiv_symm_apply {a : R} (ha : ‖a‖ < R₀) (u : Rˣ)
   rw [AlgEquiv.symm_apply_eq, affineEquiv_apply, hcomp]
   exact Subtype.ext (by simp [neg_mul])
 
-/-- An affine automorphism `affineEquiv` identifies the Gauss norm at a smaller radius `s < S₀`
-with the Gauss norm at `r = ‖(u : R)‖ * s < R₀`, provided the closed disc of radius `r` contains
-the centre `a`. -/
+/-- An affine automorphism {name}`affineEquiv` identifies the Gauss norm at a smaller radius
+$`s < S_0` with the Gauss norm at $`r = \|(u : R)\| \cdot s < R_0`, provided the closed disc of
+radius {lean}`r` contains the centre {lean}`a`. -/
 theorem norm_restrict_affineEquiv {a : R} (ha : ‖a‖ < R₀) (u : Rˣ) (hu : IsNormMulUnit (u : R))
     (huS : ‖(u : R)‖ * S₀ = R₀) (s : Set.Ioo (0 : ℝ) S₀) (r : Set.Ioo (0 : ℝ) R₀)
     (har : ‖a‖ ≤ r) (hr : (r : ℝ) = ‖(u : R)‖ * s) (f : OnOpenDisc.subring R R₀) :
@@ -552,7 +572,7 @@ theorem norm_restrict_affineEquiv {a : R} (ha : ‖a‖ < R₀) (u : Rˣ) (hu : 
   exact (norm_restrict_rescaleAlgHom hu.norm_mul huS.le s r hr (taylorHom ha f)).trans
     (norm_restrict_taylorHom ha r har f)
 
-/-- An affine automorphism `affineEquiv` is a homeomorphism for the Gauss topologies. -/
+/-- An affine automorphism {name}`affineEquiv` is a homeomorphism for the Gauss topologies. -/
 noncomputable def affineHomeomorph {a : R} (ha : ‖a‖ < R₀) (u : Rˣ)
     (hu : IsNormMulUnit (u : R)) (huS : ‖(u : R)‖ * S₀ = R₀) :
     OnOpenDisc.subring R R₀ ≃ₜ OnOpenDisc.subring R S₀ where
@@ -565,13 +585,13 @@ noncomputable def affineHomeomorph {a : R} (ha : ‖a‖ < R₀) (u : Rˣ)
       (hu.norm_units_inv_mul_eq ((norm_nonneg a).trans_lt ha).ne' huS).le).congr
       fun g ↦ (affineEquiv_symm_apply ha u hu huS g).symm
 
-/-- `affineHomeomorph` acts as `affineEquiv`. -/
+/-- {name}`affineHomeomorph` acts as {name}`affineEquiv`. -/
 @[simp]
 theorem affineHomeomorph_apply {a : R} (ha : ‖a‖ < R₀) (u : Rˣ)
     (hu : IsNormMulUnit (u : R)) (huS : ‖(u : R)‖ * S₀ = R₀) (f : OnOpenDisc.subring R R₀) :
     affineHomeomorph ha u hu huS f = affineEquiv ha u hu huS f := (rfl)
 
-/-- The inverse of `affineHomeomorph` acts as the inverse of `affineEquiv`. -/
+/-- The inverse of {name}`affineHomeomorph` acts as the inverse of {name}`affineEquiv`. -/
 @[simp]
 theorem affineHomeomorph_symm_apply {a : R} (ha : ‖a‖ < R₀) (u : Rˣ)
     (hu : IsNormMulUnit (u : R)) (huS : ‖(u : R)‖ * S₀ = R₀) (g : OnOpenDisc.subring R S₀) :
@@ -580,8 +600,9 @@ theorem affineHomeomorph_symm_apply {a : R} (ha : ‖a‖ < R₀) (u : Rˣ)
 section AnalyticSubstComparison
 
 omit [CompleteSpace R] in
-/-- The affine polynomial `a + u * X` has smaller-disc Gauss norm strictly below `R₀` whenever
-`‖a‖ < R₀` and `‖u‖ * S₀ ≤ R₀`. No `NormOneClass R` hypothesis is needed. -/
+/-- The affine polynomial $`a + u \cdot X` has smaller-disc Gauss norm strictly below {lean}`R₀`
+whenever $`\|a\| < R_0` and $`\|u\| \cdot S_0 \le R_0`. No {lean}`NormOneClass R` hypothesis is
+needed. -/
 theorem norm_restrict_algebraMap_add_algebraMap_mul_X_lt {a u : R} (ha : ‖a‖ < R₀)
     (hu : ‖u‖ * S₀ ≤ R₀) (s : Set.Ioo (0 : ℝ) S₀) :
     ‖restrict s (algebraMap R (OnOpenDisc.subring R S₀) a +
@@ -592,8 +613,8 @@ theorem norm_restrict_algebraMap_add_algebraMap_mul_X_lt {a u : R} (ha : ‖a‖
   rcases n with _ | _ | n <;> simp
 
 omit [CompleteSpace R] in
-/-- The rescaled coordinate `u * X` has smaller-disc Gauss norm strictly below `R₀ > 0` whenever
-`‖u‖ * S₀ ≤ R₀`. No `NormOneClass R` hypothesis is needed. -/
+/-- The rescaled coordinate $`u \cdot X` has smaller-disc Gauss norm strictly below $`R_0 > 0`
+whenever $`\|u\| \cdot S_0 \le R_0`. No {lean}`NormOneClass R` hypothesis is needed. -/
 theorem norm_restrict_algebraMap_mul_X_lt [Fact (0 < R₀)] {u : R} (hu : ‖u‖ * S₀ ≤ R₀)
     (s : Set.Ioo (0 : ℝ) S₀) :
     ‖restrict s (algebraMap R (OnOpenDisc.subring R S₀) u *
@@ -603,17 +624,17 @@ theorem norm_restrict_algebraMap_mul_X_lt [Fact (0 < R₀)] {u : R} (hu : ‖u�
 
 variable [Fact (0 < S₀)]
 
-/-- **Agreement of `affineAlgHom` with `analyticSubst`.** Over a complete ultrametric ring, the
-affine pullback `affineAlgHom ha hu` into a nonempty open disc coincides with analytic substitution
-by `a + u * X`, without requiring `NormOneClass R`. -/
+/-- *Agreement of {name}`affineAlgHom` with {name}`analyticSubst`.* Over a complete ultrametric
+ring, the affine pullback {lean}`affineAlgHom ha hu` into a nonempty open disc coincides with
+analytic substitution by $`a + u \cdot X`, without requiring {lean}`NormOneClass R`. -/
 theorem affineAlgHom_eq_analyticSubst {a u : R} (ha : ‖a‖ < R₀) (hu : ‖u‖ * S₀ ≤ R₀) :
     affineAlgHom ha hu =
       analyticSubst (algebraMap R _ a + algebraMap R _ u * OnOpenDisc.polynomialHom Polynomial.X)
         (norm_restrict_algebraMap_add_algebraMap_mul_X_lt ha hu) :=
   eq_analyticSubst _ _ (affineAlgHom ha hu) (continuous_affineAlgHom ha hu) (affineAlgHom_X ha hu)
 
-/-- **Agreement of `rescaleAlgHom` with `analyticSubst`** between nonempty open discs, without
-requiring `NormOneClass R`. -/
+/-- *Agreement of {name}`rescaleAlgHom` with {name}`analyticSubst`* between nonempty open discs,
+without requiring {lean}`NormOneClass R`. -/
 theorem rescaleAlgHom_eq_analyticSubst [Fact (0 < R₀)] {u : R} (hu : ‖u‖ * S₀ ≤ R₀) :
     rescaleAlgHom hu =
       analyticSubst (algebraMap R _ u * OnOpenDisc.polynomialHom Polynomial.X)

@@ -11,32 +11,37 @@ import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lifting roots of unity to cyclotomic rings over `ℤ`
+# Lifting roots of unity to cyclotomic rings over $`\mathbb{Z}`
 
-Every `m`-th root of unity `u` (`m ≠ 0`) in an integral domain `R` lifts to an `m`-th root of
-unity `z` in an integral domain `A` equipped with an injective ring homomorphism `ι : A →+* ℂ` and
-a ring homomorphism `f : A →+* R` sending `z` to `u` (`TauCeti.exists_cyclotomic_lift`).
+Every $`m`-th root of unity $`u` ($`m \ne 0`) in an integral domain $`R` lifts to an $`m`-th root of
+unity $`z` in an integral domain $`A` equipped with an injective ring homomorphism $`\iota` from
+$`A` to $`\mathbb{C}` and a ring homomorphism $`f` from $`A` to $`R` sending $`z` to $`u`
+({forward}`TauCeti.exists_cyclotomic_lift`).
 
-This provides a characteristic-zero witness over `ℂ` for finitely many roots of unity, allowing
-polynomial or character-sum identities proved over `ℂ`—such as the Hasse–Davenport lifting
-relation for Jacobi sums—to be transferred to arbitrary integral domains `R`.
+This provides a characteristic-zero witness over $`\mathbb{C}` for finitely many roots of unity,
+allowing polynomial or character-sum identities proved over $`\mathbb{C}`—such as the
+Hasse–Davenport lifting relation for Jacobi sums—to be transferred to arbitrary integral domains
+$`R`.
 
 ## Main results
 
-* `TauCeti.exists_cyclotomic_lift`: any `m`-th root of unity (`m ≠ 0`) in an integral domain `R`
-  lifts to an `m`-th root of unity in an integral domain `A` equipped with an injective ring
-  homomorphism `A →+* ℂ` and a ring homomorphism `A →+* R`.
+* {forward}`TauCeti.exists_cyclotomic_lift`: any $`m`-th root of unity ($`m \ne 0`) in an integral
+  domain $`R` lifts to an $`m`-th root of unity in an integral domain $`A` equipped with an
+  injective ring homomorphism from $`A` to $`\mathbb{C}` and a ring homomorphism from $`A` to $`R`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Any `m`-th root of unity `u` (`m ≠ 0`) in an integral domain `R` lifts to a root of unity `z`
-in an integral domain `A` equipped with an injective ring homomorphism `A →+* ℂ` and a ring
-homomorphism `A →+* R` sending `z` to `u`. -/
+/-- Any {lean}`m`-th root of unity {lean}`u` ($`m \ne 0`) in an integral domain {lean}`R` lifts to a
+root of unity $`z` in an integral domain $`A` equipped with an injective ring homomorphism from $`A`
+to $`\mathbb{C}` and a ring homomorphism from $`A` to $`R` sending $`z` to {lean}`u`. -/
 theorem exists_cyclotomic_lift {R : Type*} [CommRing R] [IsDomain R]
     {m : ℕ} (hm : m ≠ 0) (u : rootsOfUnity m R) :
     ∃ (A : Type) (_ : CommRing A) (_ : IsDomain A) (ι : A →+* ℂ) (f : A →+* R)

@@ -11,50 +11,59 @@ public import TauCeti.RingTheory.DeltaRing.PowerSeries
 public import TauCeti.RingTheory.DeltaRing.WittVector
 public import TauCeti.RingTheory.Polynomial.Eisenstein.DiscreteValuationRing
 public import TauCeti.RingTheory.WittVector.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Breuil–Kisin `δ`-ring and its distinguished Eisenstein polynomials
+# The Breuil–Kisin $`\delta`-ring and its distinguished Eisenstein polynomials
 
-For a perfect ring `k` of characteristic `p`, the Breuil–Kisin ring `𝔖 = W(k)⟦u⟧` carries the
-`δ`-structure whose Frobenius applies the Witt vector Frobenius to the coefficients and sends `u`
-to `u ^ p` (`TauCeti.instDeltaRingPowerSeriesWittVector`, an instance of
-`TauCeti.DeltaRing.powerSeries`). The prelog chart `ℕ → 𝔖`, `n ↦ u ^ n`, has a rank-one
-`δ_log`-structure and intertwines multiplication by `p` on `ℕ` with the ring Frobenius.
+For a perfect ring $`k` of characteristic $`p`, the Breuil–Kisin ring $`\mathfrak{S} = W(k)[[u]]`
+carries the $`\delta`-structure whose Frobenius applies the Witt vector Frobenius to the
+coefficients and sends $`u` to $`u^p` ({forward}`TauCeti.instDeltaRingPowerSeriesWittVector`, an
+instance of {name}`TauCeti.DeltaRing.powerSeries`). The prelog chart $`\mathbb{N} \to \mathfrak{S}`,
+$`n \mapsto u^n`, has a rank-one $`\delta_{\log}`-structure and intertwines multiplication by $`p`
+on $`\mathbb{N}` with the ring Frobenius.
 
-For a perfect field `k`, every Eisenstein polynomial `E ∈ W(k)[u]` at `(p)` of positive degree is
-distinguished in `W(k)⟦u⟧` (`TauCeti.isDistinguished_coe_of_isEisensteinAt`): `W(k)` is a
-discrete valuation ring with uniformizer `p`, so the constant coefficient of `E` is `p` times a
-unit, and `δ` of it is a unit. By the general criterion
-`TauCeti.DeltaRing.isDistinguished_of_constantCoeff_eq_mul` (over a `δ`-ring on which `p` is a
-nonzerodivisor and lies in the Jacobson radical, a power series whose constant coefficient is a
-unit multiple of `p` is distinguished), `E` is distinguished. Consequently `p ∈ (E, φ(E))`, the
-condition `p ∈ I + φ(I) A` on the ideal `I = (E)` of the Breuil–Kisin prism.
+For a perfect field $`k`, every Eisenstein polynomial $`E \in W(k)[u]` at $`(p)` of positive degree
+is distinguished in $`W(k)[[u]]` ({forward}`TauCeti.isDistinguished_coe_of_isEisensteinAt`): $`W(k)`
+is a discrete valuation ring with uniformizer $`p`, so the constant coefficient of $`E` is $`p`
+times a unit, and $`\delta` of it is a unit. By the general criterion
+{name}`TauCeti.DeltaRing.isDistinguished_of_constantCoeff_eq_mul` (over a $`\delta`-ring on which
+$`p` is a nonzerodivisor and lies in the Jacobson radical, a power series whose constant coefficient
+is a unit multiple of $`p` is distinguished), $`E` is distinguished. Consequently
+$`p \in (E, \varphi(E))`, the condition $`p \in I + \varphi(I) A` on the ideal $`I = (E)` of the
+Breuil–Kisin prism.
 
 ## Main definitions
 
-* `TauCeti.instDeltaRingPowerSeriesWittVector`: the `δ`-structure on `W(k)⟦u⟧`.
-* `TauCeti.BreuilKisin.prelogChart`: the power chart `n ↦ u ^ n`.
-* `TauCeti.BreuilKisin.deltaLogStructure`: the `δ_log`-structure with `δ_log = 0` on this chart.
+* {forward}`TauCeti.instDeltaRingPowerSeriesWittVector`: the $`\delta`-structure on $`W(k)[[u]]`.
+* {forward}`TauCeti.BreuilKisin.prelogChart`: the power chart $`n \mapsto u^n`.
+* {forward}`TauCeti.BreuilKisin.deltaLogStructure`: the $`\delta_{\log}`-structure with
+  $`\delta_{\log} = 0` on this chart.
 
 ## Main results
 
-* `TauCeti.frobenius_powerSeries_wittVector`, `TauCeti.frobenius_X_powerSeries_wittVector`: its
-  Frobenius `∑ aₙ uⁿ ↦ ∑ σ(aₙ) u ^ (p n)` and `φ(u) = u ^ p`.
-* `TauCeti.BreuilKisin.deltaLogStructure_deltaLog_apply` computes the logarithmic delta as zero;
-  `TauCeti.BreuilKisin.isRankOne_deltaLogStructure` shows that the structure is rank one.
-* `TauCeti.BreuilKisin.prelogChart_comp_powMonoidHom` applies
-  `TauCeti.DeltaLogStructure.IsRankOne.comp_powMonoidHom` to show that the chart intertwines
-  the `p`-th power map (multiplication by `p` on `ℕ`) with the ring Frobenius.
-* `TauCeti.isDistinguished_powerSeries_wittVector_iff`: a power series over `W(k)` is
+* {forward}`TauCeti.frobenius_powerSeries_wittVector`,
+  {forward}`TauCeti.frobenius_X_powerSeries_wittVector`: its Frobenius
+  $`\sum a_n u^n \mapsto \sum \sigma(a_n) u^{p n}` and $`\varphi(u) = u^p`.
+* {forward}`TauCeti.BreuilKisin.deltaLogStructure_deltaLog_apply` computes the logarithmic delta as
+  zero; {forward}`TauCeti.BreuilKisin.isRankOne_deltaLogStructure` shows that the structure is rank
+  one.
+* {forward}`TauCeti.BreuilKisin.prelogChart_comp_powMonoidHom` applies
+  {name}`TauCeti.DeltaLogStructure.IsRankOne.comp_powMonoidHom` to show that the chart intertwines
+  the $`p`-th power map (multiplication by $`p` on $`\mathbb{N}`) with the ring Frobenius.
+* {forward}`TauCeti.isDistinguished_powerSeries_wittVector_iff`: a power series over $`W(k)` is
   distinguished exactly when its constant coefficient is.
-* `TauCeti.isDistinguished_coe_of_isEisensteinAt`: Eisenstein polynomials are distinguished.
-* `TauCeti.natCast_mem_span_frobenius_of_isEisensteinAt`: `p ∈ (E, φ(E))`.
+* {forward}`TauCeti.isDistinguished_coe_of_isEisensteinAt`: Eisenstein polynomials are
+  distinguished.
+* {forward}`TauCeti.natCast_mem_span_frobenius_of_isEisensteinAt`: $`p \in (E, \varphi(E))`.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Example 2.20 (4).
-* T. Koshikawa, *Logarithmic prismatic cohomology I*, arXiv:2007.14037v3 (2022),
+* T. Koshikawa, _Logarithmic prismatic cohomology I_, arXiv:2007.14037v3 (2022),
   §2, Remark 2.3.
 -/
 
@@ -72,13 +81,13 @@ section PerfectRing
 
 variable {p : ℕ} [hp : Fact p.Prime] {k : Type*} [CommRing k] [CharP k p] [PerfectRing k p]
 
-/-- The `δ`-structure on the Breuil–Kisin ring `W(k)⟦u⟧`, whose Frobenius applies the Witt vector
-Frobenius to the coefficients and sends `u` to `u ^ p`. -/
+/-- The $`\delta`-structure on the Breuil–Kisin ring $`W(k)[[u]]`, whose Frobenius applies the Witt
+vector Frobenius to the coefficients and sends $`u` to $`u^p`. -/
 noncomputable instance instDeltaRingPowerSeriesWittVector : DeltaRing p (WittVector p k)⟦X⟧ :=
   powerSeries p _ WittVector.isRegular_natCast
 
-/-- The Frobenius of `W(k)⟦u⟧` is `∑ aₙ uⁿ ↦ ∑ σ(aₙ) u ^ (p n)`, for the Witt vector
-Frobenius `σ`. -/
+/-- The Frobenius of $`W(k)[[u]]` is $`\sum a_n u^n \mapsto \sum \sigma(a_n) u^{p n}`, for the Witt
+vector Frobenius $`\sigma`. -/
 theorem frobenius_powerSeries_wittVector :
     frobenius p (WittVector p k)⟦X⟧ =
       (PowerSeries.map WittVector.frobenius).comp
@@ -87,25 +96,26 @@ theorem frobenius_powerSeries_wittVector :
   rw [← frobenius_wittVector]
   exact frobenius_powerSeries WittVector.isRegular_natCast
 
-/-- The Frobenius of `W(k)⟦u⟧` sends `u` to `u ^ p`. -/
+/-- The Frobenius of $`W(k)[[u]]` sends $`u` to $`u^p`. -/
 @[simp]
 theorem frobenius_X_powerSeries_wittVector :
     frobenius p (WittVector p k)⟦X⟧ PowerSeries.X = PowerSeries.X ^ p :=
   frobenius_X_powerSeries WittVector.isRegular_natCast
 
-/-- In `W(k)⟦u⟧`, `δ u = 0`. -/
+/-- In $`W(k)[[u]]`, $`\delta u = 0`. -/
 @[simp]
 theorem delta_X_powerSeries_wittVector :
     delta p (PowerSeries.X : (WittVector p k)⟦X⟧) = 0 :=
   delta_X_powerSeries WittVector.isRegular_natCast
 
-/-- In `W(k)⟦u⟧`, the constant coefficient of `δ f` is `δ` of the constant coefficient of `f`. -/
+/-- In $`W(k)[[u]]`, the constant coefficient of $`\delta f` is $`\delta` of the constant
+coefficient of {lean}`f`. -/
 @[simp]
 theorem constantCoeff_delta_powerSeries_wittVector (f : (WittVector p k)⟦X⟧) :
     PowerSeries.constantCoeff (delta p f) = delta p (PowerSeries.constantCoeff f) :=
   constantCoeff_delta_powerSeries WittVector.isRegular_natCast f
 
-/-- A power series over `W(k)` is distinguished exactly when its constant coefficient is. -/
+/-- A power series over $`W(k)` is distinguished exactly when its constant coefficient is. -/
 theorem isDistinguished_powerSeries_wittVector_iff (f : (WittVector p k)⟦X⟧) :
     IsDistinguished p f ↔ IsDistinguished p (PowerSeries.constantCoeff f) :=
   isDistinguished_powerSeries_iff WittVector.isRegular_natCast f
@@ -114,19 +124,20 @@ end PerfectRing
 
 namespace BreuilKisin
 
-/-- The prelog chart of `W(k)⟦u⟧` sends `n` to `u ^ n`. -/
+/-- The prelog chart of $`W(k)[[u]]` sends $`n` to $`u^n`. -/
 def prelogChart (p : ℕ) (k : Type*) [Fact p.Prime] [CommRing k] :
     Multiplicative ℕ →* (WittVector p k)⟦X⟧ :=
   powersHom _ PowerSeries.X
 
-/-- Evaluating the chart at `n` gives the corresponding power of `u`. -/
+/-- Evaluating the chart at {lean}`n` gives the corresponding power of $`u`. -/
 @[simp]
 theorem prelogChart_apply (p : ℕ) (k : Type*) [Fact p.Prime] [CommRing k]
     (n : Multiplicative ℕ) : prelogChart p k n = PowerSeries.X ^ n.toAdd :=
   powersHom_apply _ _
 
-/-- For a perfect ring `k` of characteristic `p`, the Breuil–Kisin chart has the
-`δ_log`-structure with `δ_log = 0` because `δ` vanishes on all powers of `u`. -/
+/-- For a perfect ring {lean}`k` of characteristic {lean}`p`, the Breuil–Kisin chart has the
+$`\delta_{\log}`-structure with $`\delta_{\log} = 0` because $`\delta` vanishes on all powers of
+$`u`. -/
 def deltaLogStructure (p : ℕ) (k : Type*) [Fact p.Prime] [CommRing k] [CharP k p]
     [PerfectRing k p] : DeltaLogStructure p (prelogChart p k) :=
   DeltaLogStructure.ofDeltaEqZero fun n => by
@@ -139,13 +150,13 @@ theorem deltaLogStructure_deltaLog_apply (p : ℕ) (k : Type*) [Fact p.Prime] [C
     (deltaLogStructure p k).deltaLog n = 0 :=
   DeltaLogStructure.deltaLog_ofDeltaEqZero _ n
 
-/-- The Breuil–Kisin `δ_log`-structure is rank one. -/
+/-- The Breuil–Kisin $`\delta_{\log}`-structure is rank one. -/
 theorem isRankOne_deltaLogStructure (p : ℕ) (k : Type*) [Fact p.Prime] [CommRing k]
     [CharP k p] [PerfectRing k p] : (deltaLogStructure p k).IsRankOne :=
   DeltaLogStructure.isRankOne_ofDeltaEqZero _
 
-/-- The Breuil–Kisin chart intertwines the `p`-th power map of the monoid with Frobenius on
-`W(k)⟦u⟧` for perfect `k` of characteristic `p` (Koshikawa, *Logarithmic prismatic
+/-- The Breuil–Kisin chart intertwines the {lean}`p`-th power map of the monoid with Frobenius on
+$`W(k)[[u]]` for perfect {lean}`k` of characteristic {lean}`p` (Koshikawa, *Logarithmic prismatic
 cohomology I*, Remark 2.3). -/
 theorem prelogChart_comp_powMonoidHom (p : ℕ) (k : Type*) [Fact p.Prime] [CommRing k]
     [CharP k p] [PerfectRing k p] :
@@ -159,9 +170,10 @@ section PerfectField
 
 variable {p : ℕ} [hp : Fact p.Prime] {k : Type*} [Field k] [CharP k p] [PerfectRing k p]
 
-/-- **Eisenstein polynomials are distinguished.** For a perfect field `k` of characteristic `p`,
-an Eisenstein polynomial `E ∈ W(k)[u]` at `(p)` of positive degree is distinguished in the
-Breuil–Kisin `δ`-ring `W(k)⟦u⟧`: its constant coefficient is `p` times a unit. -/
+/-- *Eisenstein polynomials are distinguished.* For a perfect field {lean}`k` of characteristic
+{lean}`p`, an Eisenstein polynomial $`E \in W(k)[u]` at $`(p)` of positive degree is distinguished
+in the Breuil–Kisin $`\delta`-ring $`W(k)[[u]]`: its constant coefficient is {lean}`p` times a unit.
+-/
 theorem isDistinguished_coe_of_isEisensteinAt {E : Polynomial (WittVector p k)}
     (hE : E.IsEisensteinAt (Ideal.span {(p : WittVector p k)})) (hE₀ : 0 < E.natDegree) :
     IsDistinguished p (E : (WittVector p k)⟦X⟧) := by
@@ -172,8 +184,9 @@ theorem isDistinguished_coe_of_isEisensteinAt {E : Polynomial (WittVector p k)}
   exact isDistinguished_of_constantCoeff_eq_mul WittVector.isRegular_natCast
     WittVector.p_mem_jacobson u.isUnit (by rw [Polynomial.constantCoeff_coe, ← hu, mul_comm])
 
-/-- For an Eisenstein polynomial `E` of positive degree over `W(k)`, `p ∈ (E, φ(E))` in the
-Breuil–Kisin `δ`-ring `W(k)⟦u⟧`: the condition `p ∈ I + φ(I) A` for `I = (E)`. -/
+/-- For an Eisenstein polynomial {lean}`E` of positive degree over $`W(k)`, $`p \in (E, \varphi(E))`
+in the Breuil–Kisin $`\delta`-ring $`W(k)[[u]]`: the condition $`p \in I + \varphi(I) A` for
+$`I = (E)`. -/
 theorem natCast_mem_span_frobenius_of_isEisensteinAt {E : Polynomial (WittVector p k)}
     (hE : E.IsEisensteinAt (Ideal.span {(p : WittVector p k)})) (hE₀ : 0 < E.natDegree) :
     (p : (WittVector p k)⟦X⟧) ∈

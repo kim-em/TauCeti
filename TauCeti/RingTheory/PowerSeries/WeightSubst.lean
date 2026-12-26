@@ -9,58 +9,64 @@ public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.RingTheory.PowerSeries.CoeffProd
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-weight factorisations of power series
 
-For a weight `m : ℤ` and a power series `F ∈ S⟦X⟧`, `PowerSeries.weightSubst m F` is the series
-`F(T ^ m X)` with coefficients in the Laurent polynomials `S[T;T⁻¹]`: its coefficient of `X ^ n`
-is `F_n T ^ (n m)`. A product `∏_{m ∈ M} Q_m(T ^ m X)` over a finite set `M` of distinct weights
-remembers its factors:
+For a weight $`m : \mathbb{Z}` and a power series $`F \in S[\![X]\!]`,
+{forward}`PowerSeries.weightSubst` applied to $`m` and $`F` is the series $`F(T^m X)` with
+coefficients in the Laurent polynomials $`S[T;T^{-1}]`: its coefficient of $`X^n` is $`F_n T^{n m}`.
+A product $`\prod_{m \in M} Q_m(T^m X)` over a finite set $`M` of distinct weights remembers its
+factors:
 
-* if every `Q_m` has constant term `1`, the product determines each `Q_m`
-  (`PowerSeries.eq_of_prod_weightSubst_eq`);
-* if every `Q_m` has a unit constant term and the product is a polynomial in `X`, then every
-  `Q_m` is a polynomial (`PowerSeries.exists_coe_eq_of_coe_eq_prod_weightSubst`).
+* if every $`Q_m` has constant term $`1`, the product determines each $`Q_m`
+  ({forward}`PowerSeries.eq_of_prod_weightSubst_eq`);
+* if every $`Q_m` has a unit constant term and the product is a polynomial in $`X`, then every
+  $`Q_m` is a polynomial ({forward}`PowerSeries.exists_coe_eq_of_coe_eq_prod_weightSubst`).
 
-This is how a determinant of `G × ℤ` whose characteristic polynomials factor by weight is
-separated into one factor for each weight (Scholze, *On torsion in the cohomology of locally
-symmetric varieties*, Ann. of Math. 182 (2015), Lemma 5.3.10).
+This is how a determinant of $`G \times \mathbb{Z}` whose characteristic polynomials factor by
+weight is separated into one factor for each weight (Scholze, *On torsion in the cohomology of
+locally symmetric varieties*, Ann. of Math. 182 (2015), Lemma 5.3.10).
 
-For uniqueness, division reduces to a product `∏_{m ∈ M} U_m(T ^ m X) = 1` with `U_m(0) = 1`.
-If all `U_m` agree with `1` below degree `r ≥ 1`, the coefficient of `X ^ r` of the product is
-`∑_m U_{m,r} T ^ (r m)`; the exponents `r m` are distinct, so every `U_{m,r}` vanishes.
+For uniqueness, division reduces to a product $`\prod_{m \in M} U_m(T^m X) = 1` with $`U_m(0) = 1`.
+If all $`U_m` agree with $`1` below degree $`r \ge 1`, the coefficient of $`X^r` of the product is
+$`\sum_m U_{m,r} T^{r m}`; the exponents $`r m` are distinct, so every $`U_{m,r}` vanishes.
 
-For polynomiality, shifting the weights by the least weight `m₀` makes it `0`. In the product
-`G = ∏_{m > m₀} Q_m(T ^ (m - m₀) X)` of the remaining factors, the coefficient of `X ^ a T ^ e`
-vanishes for `e < a` (`PowerSeries.coeff_coeff_prod_weightSubst_eq_zero_of_lt_mul`). The
-`T ^ e`-part of the whole product is the `T ^ e`-part of `G` times `Q_{m₀}`, which is a unit of
-`S⟦X⟧`, so the `T ^ e`-parts of `G` vanish beyond the `T`-degree of the product; hence `G` is a
-polynomial in `X`, and so is `Q_{m₀}`, read off from the `T ^ 0`-part. Induction on `M` finishes.
+For polynomiality, shifting the weights by the least weight $`m_0` makes it $`0`. In the product
+$`G = \prod_{m > m_0} Q_m(T^{m - m_0} X)` of the remaining factors, the coefficient of $`X^a T^e`
+vanishes for $`e < a` ({forward}`PowerSeries.coeff_coeff_prod_weightSubst_eq_zero_of_lt_mul`). The
+$`T^e`-part of the whole product is the $`T^e`-part of $`G` times $`Q_{m_0}`, which is a unit of
+$`S[\![X]\!]`, so the $`T^e`-parts of $`G` vanish beyond the $`T`-degree of the product; hence $`G`
+is a polynomial in $`X`, and so is $`Q_{m_0}`, read off from the $`T^0`-part. Induction on $`M`
+finishes.
 
 No domain or characteristic hypothesis is needed. Finite weight support is essential, and the
 weights must be distinct: a repeated weight merges two factors.
 
 ## Main definitions
 
-* `PowerSeries.weightSubst m`: the ring homomorphism `F ↦ F(T ^ m X)` from `S⟦X⟧` to
-  `S[T;T⁻¹]⟦X⟧`.
+* {forward}`PowerSeries.weightSubst` $`m`: the ring homomorphism $`F \mapsto F(T^m X)` from
+  $`S[\![X]\!]` to $`S[T;T^{-1}][\![X]\!]`.
 
 ## Main results
 
-* `PowerSeries.mk_coeff_coeff_mul_map_C`: the `T ^ e`-part of a series with Laurent coefficients
-  is multiplicative against series with constant coefficients.
-* `PowerSeries.exists_coeff_coeff_eq_zero_of_lt`: a polynomial in `X` with Laurent coefficients
-  has bounded `T`-degree.
-* `PowerSeries.coeff_weightSubst`: the coefficient of `X ^ n` of `F(T ^ m X)` is `F_n T ^ (n m)`.
-* `PowerSeries.weightSubst_add`, `PowerSeries.prod_weightSubst_add`: substituting `T ^ k X` into
-  `F(T ^ m X)` gives `F(T ^ (m + k) X)`, also for finite products.
-* `PowerSeries.map_weightSubst`: the substitution is natural in the coefficient ring.
-* `PowerSeries.coeff_coeff_prod_weightSubst_eq_zero_of_lt_mul`: in a product of substitutions of
-  weights at least `c`, the coefficient of `X ^ a T ^ e` vanishes for `e < a c`.
-* `PowerSeries.eq_one_of_prod_weightSubst_eq_one`, `PowerSeries.eq_of_prod_weightSubst_eq`:
-  uniqueness of finite-weight factorisations.
-* `PowerSeries.exists_coe_eq_of_coe_eq_prod_weightSubst`: polynomiality of the factors of a
+* {forward}`PowerSeries.mk_coeff_coeff_mul_map_C`: the $`T^e`-part of a series with Laurent
+  coefficients is multiplicative against series with constant coefficients.
+* {forward}`PowerSeries.exists_coeff_coeff_eq_zero_of_lt`: a polynomial in $`X` with Laurent
+  coefficients has bounded $`T`-degree.
+* {forward}`PowerSeries.coeff_weightSubst`: the coefficient of $`X^n` of $`F(T^m X)` is
+  $`F_n T^{n m}`.
+* {forward}`PowerSeries.weightSubst_add`, {forward}`PowerSeries.prod_weightSubst_add`: substituting
+  $`T^k X` into $`F(T^m X)` gives $`F(T^{m + k} X)`, also for finite products.
+* {forward}`PowerSeries.map_weightSubst`: the substitution is natural in the coefficient ring.
+* {forward}`PowerSeries.coeff_coeff_prod_weightSubst_eq_zero_of_lt_mul`: in a product of
+  substitutions of weights at least $`c`, the coefficient of $`X^a T^e` vanishes for $`e < a c`.
+* {forward}`PowerSeries.eq_one_of_prod_weightSubst_eq_one`,
+  {forward}`PowerSeries.eq_of_prod_weightSubst_eq`: uniqueness of finite-weight factorisations.
+* {forward}`PowerSeries.exists_coe_eq_of_coe_eq_prod_weightSubst`: polynomiality of the factors of a
   finite-weight factorisation of a polynomial.
 -/
 
@@ -74,8 +80,8 @@ section CommSemiring
 
 variable {S : Type*} [CommSemiring S]
 
-/-- The `T ^ e`-part `∑_a [X ^ a T ^ e] G · X ^ a` of a series `G` with Laurent coefficients is
-multiplicative against series with constant Laurent coefficients. -/
+/-- The $`T^e`-part $`\sum_a [X^a T^e] G \cdot X^a` of a series {lean}`G` with Laurent coefficients
+is multiplicative against series with constant Laurent coefficients. -/
 theorem mk_coeff_coeff_mul_map_C (G : (LaurentPolynomial S)⟦X⟧) (P : S⟦X⟧) (e : ℤ) :
     mk (fun a ↦ (coeff a (G * map LaurentPolynomial.C P)).coeff e) =
       mk (fun a ↦ (coeff a G).coeff e) * P := by
@@ -83,7 +89,7 @@ theorem mk_coeff_coeff_mul_map_C (G : (LaurentPolynomial S)⟦X⟧) (P : S⟦X�
   simp only [coeff_mk, coeff_mul, coeff_map, AddMonoidAlgebra.coeff_sum, sum_apply,
     ← single_eq_C, AddMonoidAlgebra.coeff_mul_single_zero]
 
-/-- A polynomial in `X` with Laurent coefficients has bounded `T`-degree. -/
+/-- A polynomial in {name}`X` with Laurent coefficients has bounded {name}`T`-degree. -/
 theorem exists_coeff_coeff_eq_zero_of_lt {H : (LaurentPolynomial S)⟦X⟧} {N : ℕ}
     (hN : ∀ a, N ≤ a → coeff a H = 0) : ∃ E : ℤ, ∀ a e, E < e → (coeff a H).coeff e = 0 := by
   classical
@@ -95,8 +101,8 @@ theorem exists_coeff_coeff_eq_zero_of_lt {H : (LaurentPolynomial S)⟦X⟧} {N :
       ⟨a, mem_range.2 ha, Finsupp.mem_support_iff.2 hne⟩)))
   · simp [hN a ha]
 
-/-- The substitution `F ↦ F(T ^ m X)` of weight `m`: the coefficients of `F` are viewed as constant
-Laurent polynomials and the variable `X` is replaced by `T ^ m X`. -/
+/-- The substitution $`F \mapsto F(T^m X)` of weight {lean}`m`: the coefficients of $`F` are viewed
+as constant Laurent polynomials and the variable {name}`X` is replaced by $`T^m X`. -/
 noncomputable def weightSubst (m : ℤ) : S⟦X⟧ →+* (LaurentPolynomial S)⟦X⟧ :=
   (rescale (T m)).comp (map LaurentPolynomial.C)
 
@@ -104,7 +110,7 @@ theorem weightSubst_apply (m : ℤ) (F : S⟦X⟧) :
     weightSubst m F = rescale (T m) (map LaurentPolynomial.C F) :=
   (rfl)
 
-/-- The coefficient of `X ^ n` of `F(T ^ m X)` is `F_n T ^ (n m)`. -/
+/-- The coefficient of $`X^n` of $`F(T^m X)` is $`F_n T^{n m}`. -/
 @[simp]
 theorem coeff_weightSubst (m : ℤ) (F : S⟦X⟧) (n : ℕ) :
     coeff n (weightSubst m F) = LaurentPolynomial.C (coeff n F) * T (n * m) := by
@@ -116,24 +122,26 @@ theorem constantCoeff_weightSubst (m : ℤ) (F : S⟦X⟧) :
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_weightSubst, Nat.cast_zero, zero_mul, T_zero,
     mul_one, coeff_zero_eq_constantCoeff_apply]
 
-/-- The substitution of weight `0` only views the coefficients as constant Laurent polynomials. -/
+/-- The substitution of weight $`0` only views the coefficients as constant Laurent polynomials. -/
 @[simp]
 theorem weightSubst_zero (F : S⟦X⟧) : weightSubst 0 F = map LaurentPolynomial.C F := by
   simp [weightSubst_apply, T_zero]
 
-/-- Substituting `T ^ k X` for `X` in `F(T ^ m X)` gives `F(T ^ (m + k) X)`. -/
+/-- Substituting $`T^k X` for {name}`X` in $`F(T^m X)` gives $`F(T^{m + k} X)`. -/
 theorem weightSubst_add (m k : ℤ) (F : S⟦X⟧) :
     weightSubst (m + k) F = rescale (T k) (weightSubst m F) := by
   rw [weightSubst_apply, weightSubst_apply, rescale_rescale, T_add]
 
-/-- Substituting `T ^ k X` for `X` in `∏_i Q_i(T ^ (w i) X)` gives `∏_i Q_i(T ^ (w i + k) X)`. -/
+/-- Substituting $`T^k X` for {name}`X` in $`\prod_i Q_i(T^{w i} X)` gives
+$`\prod_i Q_i(T^{w i + k} X)`. -/
 theorem prod_weightSubst_add {ι : Type*} (s : Finset ι) (w : ι → ℤ) (k : ℤ) (Q : ι → S⟦X⟧) :
     ∏ i ∈ s, weightSubst (w i + k) (Q i) = rescale (T k) (∏ i ∈ s, weightSubst (w i) (Q i)) := by
   rw [map_prod]
   exact prod_congr rfl fun i _ ↦ weightSubst_add (w i) k (Q i)
 
-/-- The substitution of weight `m` is natural in the coefficient ring: mapping the Laurent
-coefficients of `F(T ^ m X)` along `f : S →+* S'` gives `(map f F)(T ^ m X)`. -/
+/-- The substitution of weight {lean}`m` is natural in the coefficient ring: mapping the Laurent
+coefficients of $`F(T^m X)` along {lean}`f : S →+* S'` gives {lean}`map f F` evaluated at $`T^m X`,
+that is {lean}`weightSubst m (map f F)`. -/
 @[simp]
 theorem map_weightSubst {S' : Type*} [CommSemiring S'] (f : S →+* S') (m : ℤ) (F : S⟦X⟧) :
     map (AddMonoidAlgebra.mapRingHom ℤ f) (weightSubst m F) = weightSubst m (map f F) := by
@@ -141,8 +149,8 @@ theorem map_weightSubst {S' : Type*} [CommSemiring S'] (f : S →+* S') (m : ℤ
   simp only [coeff_map, coeff_weightSubst, ← single_eq_C_mul_T,
     AddMonoidAlgebra.mapRingHom_single]
 
-/-- **Slope bound.** In a finite product of substitutions `Q_i(T ^ (w i) X)` of weights at least
-`c`, the coefficient of `X ^ a T ^ e` vanishes for `e < a c`. -/
+/-- *Slope bound.* In a finite product of substitutions $`Q_i(T^{w i} X)` of weights at least
+{lean}`c`, the coefficient of $`X^a T^e` vanishes for $`e < a c`. -/
 theorem coeff_coeff_prod_weightSubst_eq_zero_of_lt_mul {ι : Type*} (s : Finset ι) {w : ι → ℤ}
     {c : ℤ} (hw : ∀ i ∈ s, c ≤ w i) (Q : ι → S⟦X⟧) {a : ℕ} {e : ℤ} (he : e < a * c) :
     (coeff a (∏ i ∈ s, weightSubst (w i) (Q i))).coeff e = 0 := by
@@ -180,9 +188,9 @@ section CommRing
 
 variable {S : Type*} [CommRing S]
 
-/-- **Uniqueness of finite-weight factorisations, normalised form.** If a finite product of
-substitutions `U_m(T ^ m X)` of distinct weights, with `U_m(0) = 1`, equals `1`, then every
-`U_m` equals `1`. -/
+/-- *Uniqueness of finite-weight factorisations, normalised form.* If a finite product of
+substitutions $`U_m(T^m X)` of distinct weights, with $`U_m(0) = 1`, equals $`1`, then every
+$`U_m` equals $`1`. -/
 theorem eq_one_of_prod_weightSubst_eq_one {M : Finset ℤ} {U : ℤ → S⟦X⟧}
     (hU : ∀ m ∈ M, constantCoeff (U m) = 1) (h : ∏ m ∈ M, weightSubst m (U m) = 1) :
     ∀ m ∈ M, U m = 1 := by
@@ -212,8 +220,8 @@ theorem eq_one_of_prod_weightSubst_eq_one {M : Finset ℤ} {U : ℤ → S⟦X⟧
     ↓reduceIte] at hm'
   simp [← hm', coeff_one, hr]
 
-/-- **Uniqueness of finite-weight factorisations** (Scholze, Lemma 5.3.10). Over any commutative
-ring, the factors `Q_m`, with constant term `1`, of a finite product `∏_{m ∈ M} Q_m(T ^ m X)` of
+/-- *Uniqueness of finite-weight factorisations* (Scholze, Lemma 5.3.10). Over any commutative ring,
+the factors $`Q_m`, with constant term $`1`, of a finite product $`\prod_{m \in M} Q_m(T^m X)` of
 substitutions of distinct weights are determined by the product. -/
 theorem eq_of_prod_weightSubst_eq {M : Finset ℤ} {Q Q' : ℤ → S⟦X⟧}
     (hQ : ∀ m ∈ M, constantCoeff (Q m) = 1) (hQ' : ∀ m ∈ M, constantCoeff (Q' m) = 1)
@@ -230,9 +238,9 @@ theorem eq_of_prod_weightSubst_eq {M : Finset ℤ} {Q Q' : ℤ → S⟦X⟧}
         rw [mul_assoc, invOfUnit_mul _ _ (hinv m hm), mul_one]
     _ = Q' m := by rw [h1 m hm, one_mul]
 
-/-- The step of polynomiality at the least weight, shifted to `0`: if `Q₀(X) · G` is a polynomial
-in `X`, where `G = ∏_i Q_i(T ^ (w i) X)` has positive weights and all constant terms are units,
-then `Q₀` and `G` are polynomials in `X`. -/
+/-- The step of polynomiality at the least weight, shifted to $`0`: if $`Q_0(X) \cdot G` is a
+polynomial in {name}`X`, where $`G = \prod_i Q_i(T^{w i} X)` has positive weights and all constant
+terms are units, then {lean}`Q₀` and $`G` are polynomials in {name}`X`. -/
 private theorem exists_coeff_eq_zero_of_map_C_mul_prod_weightSubst {ι : Type*} {s : Finset ι}
     {w : ι → ℤ} (hw : ∀ i ∈ s, 1 ≤ w i) {Q : ι → S⟦X⟧}
     (hQ : ∀ i ∈ s, IsUnit (constantCoeff (Q i))) {Q₀ : S⟦X⟧} (hQ₀ : IsUnit (constantCoeff Q₀))
@@ -276,10 +284,10 @@ private theorem exists_coeff_eq_zero_of_map_C_mul_prod_weightSubst {ι : Type*} 
       simpa using this
     · exact hslope a e (by omega)
 
-/-- **Polynomiality of finite-weight factorisations** (Scholze, Lemma 5.3.10). Over any
-commutative ring, if a finite product `∏_{m ∈ M} Q_m(T ^ m X)` of substitutions of distinct
-weights, whose factors have unit constant terms, is a polynomial in `X` with Laurent-polynomial
-coefficients, then every factor `Q_m` is a polynomial. -/
+/-- *Polynomiality of finite-weight factorisations* (Scholze, Lemma 5.3.10). Over any commutative
+ring, if a finite product $`\prod_{m \in M} Q_m(T^m X)` of substitutions of distinct weights, whose
+factors have unit constant terms, is a polynomial in {name}`X` with Laurent-polynomial coefficients,
+then every factor $`Q_m` is a polynomial. -/
 theorem exists_coe_eq_of_coe_eq_prod_weightSubst {M : Finset ℤ} {Q : ℤ → S⟦X⟧}
     (hQ : ∀ m ∈ M, IsUnit (constantCoeff (Q m))) {F : Polynomial (LaurentPolynomial S)}
     (hF : (F : (LaurentPolynomial S)⟦X⟧) = ∏ m ∈ M, weightSubst m (Q m)) :

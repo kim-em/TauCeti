@@ -10,26 +10,30 @@ public import Mathlib.RingTheory.Jacobson.Ideal
 public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
 import TauCeti.RingTheory.Ideal.Quotient.IsPrincipal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoriality from a principal ideal domain quotient
 
-Let `R` be a Noetherian domain and `x` an element of its Jacobson radical such that `R ⧸ (x)` is a
-principal ideal domain. Then `R` is a unique factorization domain: every nonzero prime `𝔮`
-contains a prime element, namely `x` if `x ∈ 𝔮`, and otherwise a generator of `𝔮`, which is
-principal by `Ideal.IsPrime.isPrincipal_of_isPrincipal_map_quotient_span_singleton`. Kaplansky's
-criterion concludes.
+Let $`R` be a Noetherian domain and $`x` an element of its Jacobson radical such that $`R / (x)` is
+a principal ideal domain. Then $`R` is a unique factorization domain: every nonzero prime
+$`\mathfrak{q}` contains a prime element, namely $`x` if $`x \in \mathfrak{q}`, and otherwise a
+generator of $`\mathfrak{q}`, which is principal by
+{name}`Ideal.IsPrime.isPrincipal_of_isPrincipal_map_quotient_span_singleton`. Kaplansky's criterion
+concludes.
 
 ## Main results
 
-* `UniqueFactorizationMonoid.of_isPrincipalIdealRing_quotient_span_singleton`: a Noetherian domain
-  with an element `x` of its Jacobson radical such that `R ⧸ (x)` is a principal ideal domain is a
-  unique factorization domain.
+* {forward}`UniqueFactorizationMonoid.of_isPrincipalIdealRing_quotient_span_singleton`: a Noetherian
+  domain with an element $`x` of its Jacobson radical such that $`R / (x)` is a principal ideal
+  domain is a unique factorization domain.
 
 ## References
 
-* I. Kaplansky, *Commutative Rings*, for the criterion by prime elements in prime ideals, which is
-  Mathlib's `UniqueFactorizationMonoid.iff_exists_prime_mem_of_isPrime`.
+* I. Kaplansky, _Commutative Rings_, for the criterion by prime elements in prime ideals, which is
+  Mathlib's {name}`UniqueFactorizationMonoid.iff_exists_prime_mem_of_isPrime`.
 -/
 
 public section
@@ -38,9 +42,9 @@ open Ideal
 
 variable {R : Type*} [CommRing R]
 
-/-- **A domain is factorial if it is a principal ideal domain modulo a radical element.** Let `R`
-be a Noetherian domain and `x` an element of its Jacobson radical such that `R ⧸ (x)` is a principal
-ideal domain. Then `R` is a unique factorization domain. -/
+/-- *A domain is factorial if it is a principal ideal domain modulo a radical element.* Let
+{lean}`R` be a Noetherian domain and {lean}`x` an element of its Jacobson radical such that
+$`R / (x)` is a principal ideal domain. Then {lean}`R` is a unique factorization domain. -/
 theorem UniqueFactorizationMonoid.of_isPrincipalIdealRing_quotient_span_singleton [IsDomain R]
     [IsNoetherianRing R] {x : R} (hx : x ∈ Ring.jacobson R) [IsDomain (R ⧸ span {x})]
     [IsPrincipalIdealRing (R ⧸ span {x})] : UniqueFactorizationMonoid R := by
